@@ -18,7 +18,8 @@ class PostProcess {
     void sandstorm(float strength, float time);
     void end();
     // After end(): outline only silhouette edges hidden behind the rendered world depth.
-    void outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels);
+    void outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels,
+                         const std::function<void(Shader)> &drawMeshes = {});
     void unload();
     bool ready() const {
         return scene_.id && bloom_[0].id && bloom_[1].id && composite_.id && filter_.id;

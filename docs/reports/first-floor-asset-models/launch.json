@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "4bf3bce4",
+  "pid": 2053575,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "207",
+    "--review-source-room",
+    "414",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-asset-models/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-asset-models/campaign.save",
+  "binary_sha256": "ad9334b1e4088a8e4e4927a7b5e839b33af524fa785871afe349a07caa252c0b",
+  "accepted_preset": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json",
+  "prepared_paused": true,
+  "normal_health_half_hearts": 6,
+  "zoom_percent": 165,
+  "visual_review_pending": true
+}

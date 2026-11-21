@@ -297,7 +297,7 @@ Box SkinnedModel::bounds(Vector3 position, Vector3 facing, float scale) const {
     return result;
 }
 void SkinnedModel::draw(Vector3 position, Vector3 facing, float scale, Shader shader, Texture2D shadowMap,
-                        int costume) {
+                        int costume, Color tint, bool solidTint) {
     if (!loaded()) return;
     const auto &a = asset_;
     const auto p = add(position, {0, a.floor * scale, 0});
@@ -311,6 +311,13 @@ void SkinnedModel::draw(Vector3 position, Vector3 facing, float scale, Shader sh
         std::array<MaterialMap, 12> maps;
         std::copy_n(material.maps, maps.size(), maps.begin());
         material.maps = maps.data();
+        auto &albedo = maps[MATERIAL_MAP_ALBEDO];
+        if (solidTint) {
+            albedo.texture = {rlGetTextureIdDefault(), 1, 1, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
+            albedo.color = tint;
+        } else {
+            albedo.color = ColorTint(albedo.color, tint);
+        }
         if (shader.id) {
             material.shader = shader;
             maps[MATERIAL_MAP_METALNESS].texture = shadowMap;

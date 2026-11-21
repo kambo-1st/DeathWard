@@ -20,7 +20,7 @@ class SkinnedModel {
     const std::vector<std::string> &clipNames() const { return asset_.names; }
     float clipDuration(const std::string &name) const;
     void draw(Vector3 position, Vector3 facing, float scale, Shader shader = {}, Texture2D shadowMap = {},
-              int costume = 0);
+              int costume = 0, Color tint = WHITE, bool solidTint = false);
     Box bounds(Vector3 position, Vector3 facing, float scale) const;
     const Model &model() const { return asset_.model; }
     const std::vector<Transform> &bonePose() const { return asset_.world; }

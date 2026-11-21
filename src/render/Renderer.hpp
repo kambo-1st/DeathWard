@@ -1,6 +1,7 @@
 #pragma once
 #include "core/Game.hpp"
 #include "render/AnimalModels.hpp"
+#include "render/EnemyModels.hpp"
 #include "render/TownActorModels.hpp"
 #include "render/PlayerModel.hpp"
 #include "render/PostProcess.hpp"
@@ -57,6 +58,7 @@ class Renderer {
         campfireModel_.unload();chestModel_.unload();shopCartModel_.unload();minePortalModel_.unload();
         playerModel_.unload();
         animalModels_.unload();
+        enemyModels_.unload();
         characterModels_.unload();
         westernScene_.unload();
         townScene_.unload();
@@ -81,6 +83,7 @@ class Renderer {
     DonationModel donationModel_;
     PlayerModel playerModel_;
     AnimalModels animalModels_;
+    EnemyModels enemyModels_;
     TownActorModels characterModels_;
     PostProcess postProcess_;
     WesternScene westernScene_;

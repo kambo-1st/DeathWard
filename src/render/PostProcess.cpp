@@ -704,7 +704,8 @@ void PostProcess::end() {
     EndShaderMode();
     active_ = false;
 }
-void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels) {
+void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels,
+                                 const std::function<void(Shader)> &drawMeshes) {
     if (active_ || !ready())
         return;
     if (!outlineAttempted_) {
@@ -725,6 +726,8 @@ void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<vo
     BeginShaderMode(silhouetteShader_);
     drawModels();
     EndShaderMode();
+    // DrawMesh binds its material shader; BeginShaderMode alone only covers primitives.
+    if (drawMeshes) drawMeshes(silhouetteShader_);
     EndMode3D();
     EndTextureMode();
 

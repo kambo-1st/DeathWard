@@ -394,7 +394,7 @@ inline void drawPeepModel(const Enemy &e,bool drawShadow=true) {
         for(int n:{-1,1})sphere(add(p,add(mul(side,float(n)*r*.55f),add(mul(forward,r*.85f),{0,r*.12f,0}))),r*.16f,{169,46,51,255});
     }
 }
-inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool drawShadow = true, const ChargeDefinition *charge=nullptr) {
+inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool drawShadow = true, const ChargeDefinition *charge=nullptr, bool drawBody=true) {
     if(e.roundWorm) {
         const auto &r=*e.roundWorm;const float visible=r.visibility();if(visible<=0)return;
         const auto face=length(e.facing)>.01f?e.facing:Vector3{0,0,1};
@@ -555,6 +555,8 @@ inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool dr
     if(e.lump&&e.lump->visibility<=.01f)return;
     if (drawShadow)
         DrawCircle3D({p.x, (e.hop.active?0.f:base)+.04f, p.z}, r, {1, 0, 0}, 90, {43, 34, 35, 110});
+    // Asset-backed bodies retain the same champion/status glyphs and fallback shadow.
+    if (!drawBody) return;
     if(e.adultLeech) {
         const auto &adult=*e.adultLeech;
         const Color flesh=e.flash>0?Color{245,233,206,255}:Color{131,92,81,255};

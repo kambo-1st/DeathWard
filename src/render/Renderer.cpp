@@ -350,7 +350,7 @@ void frontierBossModel(const Enemy &e,bool drawShadow) {
     }
     rlPopMatrix();
 }
-void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawShadow = true) {
+void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawShadow = true, bool drawBody = true) {
     if(enemy.monster==monsterId(227)||enemy.monster==monsterId(277)){drawBonyModel(enemy,drawShadow);return;}
     if(const auto *rules=content.environmentActor(enemy.monster)){drawEnvironmentActorModel(enemy,*rules,drawShadow);return;}
     if(enemy.duke){drawDukeModel(enemy,drawShadow);return;}
@@ -370,7 +370,7 @@ void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawSh
             rlPushMatrix();rlTranslatef(anchor.x,anchor.y,anchor.z);
             rlScalef(scale,scale,scale);rlTranslatef(-anchor.x,-anchor.y,-anchor.z);
         }
-        drawMonsterModel(enemy, *content.monster(enemy.monster), drawShadow, content.charge(enemy.monster));
+        drawMonsterModel(enemy, *content.monster(enemy.monster), drawShadow, content.charge(enemy.monster), drawBody);
         if(scale!=1)rlPopMatrix();
         return;
     }
@@ -907,6 +907,15 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto drawCampfires=[&](Shader shader,Texture2D shadowMap) {
         for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap);
     };
+    std::vector<const Enemy *> assetEnemies;
+    for (int room = 0; room < run.arena.roomCount(); ++room) {
+        if (room != run.room && !visible(run.arena.rooms[size_t(room)].bounds)) continue;
+        for (const auto &e : run.roomEnemies(room))
+            if (e.alive && enemyModels_.prepare(e)) assetEnemies.push_back(&e);
+    }
+    const auto drawAssetEnemies = [&](Shader shader, Texture2D shadowMap) {
+        for (const auto *e : assetEnemies) enemyModels_.draw(*e, shader, shadowMap);
+    };
     auto enemies = [&](bool depthOnly) {
         for (int room = 0; room < run.arena.roomCount(); ++room) {
             if (room != run.room && !visible(run.arena.rooms[size_t(room)].bounds))
@@ -918,7 +927,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     (enemy.state == EnemyState::Buried || enemy.state == EnemyState::Teleporting))
                     continue;
                 if(!enemy.railCarrier&&enemy.monster==monsterId(33)&&enemy.environment&&campfireModel_.ready())continue;
-                enemyModel(enemy, *run.content, !depthOnly && !lighting.ready());
+                enemyModel(enemy, *run.content, !depthOnly && !lighting.ready(), !enemyModels_.ready(enemy));
             }
         }
     };
@@ -1232,6 +1241,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         else
             cowboy(run.player.position, run.player.facing, WHITE, 1, false, false);
         EndShaderMode();
+        drawAssetEnemies(meshDepth, {});
         drawCampfires(meshDepth,{});
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
@@ -1296,6 +1306,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     solids(false);
     enemies(false);
     lighting.endPrimitives();
+    drawAssetEnemies(lighting.actorShader(), lighting.texture());
     for (const auto &passage : run.arena.passages) {
         if(passage.secret)continue;
         if (!visible(passage.floor))
@@ -1850,8 +1861,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     [&](const Enemy *e) { return outlineEligible(*e); }))
         postProcess_.outlineOccluded(camera, [&] {
             for (const auto *e : drawnEnemies)
-                if (outlineEligible(*e))
+                if (outlineEligible(*e) && !enemyModels_.ready(*e))
                     enemyModel(*e, *run.content, false);
+        }, [&](Shader shader) {
+            for (const auto *e : drawnEnemies)
+                if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
         });
     for (const auto &e : run.enemies)
         if (e.alive && e.maxHp>0 && !e.dyingEggy() && !(e.adultLeech&&e.adultLeech->intangible) && (e.hp < e.maxHp || e.id == hoveredEnemy) && e.kind != EnemyKind::Boss) {
