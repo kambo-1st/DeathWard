@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+1/4 Test  #14: expedition_save_resume ...........   Passed   10.96 sec
+    Start  15: save_slots
+2/4 Test  #15: save_slots .......................   Passed    0.07 sec
+    Start 149: core_contracts
+3/4 Test #149: core_contracts ...................   Passed    1.30 sec
+    Start 151: balance_preset_contract
+4/4 Test #151: balance_preset_contract ..........   Passed    0.65 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  12.99 sec

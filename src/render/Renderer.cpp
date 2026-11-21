@@ -2541,7 +2541,7 @@ Action Renderer::expedition(const Game &game) {
         text("SEED "+game.seedText+"   /   "+timeLabel(run.stats.duration),435,207,11,Muted);
         panel(407, 240, 466, 318, Panel);
         text("TAKE A BREATH", 435, 269, 30, Paper);
-        wrap("Retreat ends your build and changes the town. Closing the game also counts as retreat.", 436,
+        wrap("Quit saves the expedition. Retreat ends it.", 436,
              326, 402, 17, Muted);
         text("WASD move / arrows fire / Space dodge", 436, 380, 12, Paper);
         text("B place dynamite / E or Enter interact", 436, 399, 12, Paper);
@@ -2550,7 +2550,7 @@ Action Renderer::expedition(const Game &game) {
         if (button(Action::Retreat, std::string("RETREAT TO ") + hubShortName(game.activeHub) + "   [T]",
                    436, 486, 408, 45))
             return Action::Retreat;
-        if(button(Action::Quit,"QUIT",436,566,408,38))return Action::Quit;
+        if(button(Action::Quit,"SAVE AND QUIT",436,566,408,38))return Action::Quit;
         if (game.debug && !run.dead) {
             panel(895, 240, 361, 318, Panel);
             text("PLAYER SETTINGS", 915, 263, 22, Gold);

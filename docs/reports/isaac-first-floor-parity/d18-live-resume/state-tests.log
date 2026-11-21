@@ -1,0 +1,5 @@
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1076222
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1113902
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1013393
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=991382
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery

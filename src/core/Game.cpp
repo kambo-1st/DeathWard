@@ -1,3 +1,4 @@
+#include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "world/ShopCartGeometry.hpp"
@@ -116,7 +117,7 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
 } // namespace
 
 Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(save), activeHub(initialHub) {
-    if (campaign.recover()) {
+    if (campaign.data().liveExpedition.empty() && campaign.recover()) {
         lastSummary = campaign.data().history.back();
         screen = Screen::Summary;
     }
@@ -134,6 +135,19 @@ Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(sav
     snapCamera();
     newSeed();
     initializeBalance();
+    if(!campaign.data().liveExpedition.empty()) {
+        auto restored=decodeExpedition(campaign.data().liveExpedition,*campaign.data().pending);
+        if(restored.hub!=activeHub&&!selectHub(restored.hub))throw std::runtime_error(error);
+        if(!balanceRestoreError_.empty()){balanceRestoreError_.clear();error.clear();}
+        balancePreset=std::move(restored.applied);balanceDraft=std::move(restored.draft);
+        nextBalancePreset=std::move(restored.next);run=std::move(restored.run);
+        retrySetup_=RetrySetup{run->expedition.seed,run->arena.theme,restored.canyonRiver,
+                              run->surveyTutorial,run->expedition.account,run->expedition.pacing};
+        seedText=std::to_string(run->expedition.seed);expeditionPacing=run->expedition.pacing;
+        screen=Screen::Expedition;paused=true;lastLiveCheckpoint_=run->stats.duration;
+        useDefaultZoom();resetPointerInput();snapCamera();
+        balanceNotice="Expedition restored. Pending map edits still require Apply map changes.";
+    }
 }
 std::filesystem::path Game::hubDirectory() const {
     return TownScene::assetDirectory(activeHub);
@@ -199,6 +213,10 @@ bool Game::selectHub(HubKind hub) {
     return true;
 }
 void Game::launch(bool freeMission) {
+    // --expedition may be used on every invocation. An existing live run wins;
+    // starting another run requires the explicit Retreat/death/retry workflow.
+    if(run){seedText=std::to_string(run->expedition.seed);return;}
+
     if(!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
         requestQuestAction();return;
     }
@@ -236,9 +254,13 @@ void Game::launch(bool freeMission) {
     if(search)run->announce("THE LOST SURVEY / Recover Bell's records from the near camp.",6);
 }
 void Game::checkpoint() {
-    if (run && run->checkpointNeeded) {
-        campaign.checkpoint(configuredSummary());
-        run->checkpointNeeded = false;
+    if(run&&(run->checkpointNeeded||run->stats.duration-lastLiveCheckpoint_>=10)) {
+        const bool needed=run->checkpointNeeded;run->checkpointNeeded=false;
+        try {
+            auto live=run->dead||run->finished?std::string{}:encodeExpedition(*run,balancePreset,balanceDraft,nextBalancePreset,activeHub);
+            campaign.checkpoint(configuredSummary(),std::move(live));
+            lastLiveCheckpoint_=run->stats.duration;
+        } catch(...) {run->checkpointNeeded=needed;throw;}
     }
 }
 void Game::finish(EndReason reason) {
@@ -269,8 +291,10 @@ void Game::resetPointerInput() {
     mouseMoveCooldown_ = 0;
 }
 void Game::close() {
-    if (run)
-        finish(run->dead ? EndReason::Death : EndReason::Retreat);
+    if(run) {
+        if(run->dead||run->finished)finish(run->dead?EndReason::Death:EndReason::Victory);
+        else {run->checkpointNeeded=true;checkpoint();}
+    }
     quit = true;
 }
 void Game::perform(Action action) {

@@ -313,6 +313,7 @@ class Game {
     void resetPointerInput();
     void debugInput();
     void checkpoint();
+    double lastLiveCheckpoint_ = 0;
     void updateHub(float dt);
     void newSeed();
     struct RetrySetup {

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-21",
+  "accepted_previous_commit": "1ba92ae5",
+  "implementation": "enabled in normal Game",
+  "human_acceptance": true,
+  "full_native_acceptance": false,
+  "campaign_format": 15,
+  "snapshot_schema": 1,
+  "snapshot_records": 232,
+  "declared_fields": 2426,
+  "focused_ctest_suites": 4,
+  "focused_ctest_pass": true,
+  "recorded_encounter_round_trips": [
+    414,
+    51,
+    505,
+    47
+  ],
+  "subsequent_state_comparison": "tick-by-tick identical under same input sequence",
+  "actual_game_renderer": true,
+  "fresh_process_resume": true,
+  "return_hub_preserved": true,
+  "live_and_staged_tuning": true,
+  "retry_and_retreat": true,
+  "os_window_close": true,
+  "failed_os_close_keeps_game_open_and_save_unchanged": true,
+  "cli_existing_run_beats_seed999": true,
+  "continuous_floor_resume_matches": 15,
+  "floor_two_resume": true,
+  "checksum_truncation_identity_schema_write_failure_checks": true,
+  "observed_save_bytes": 898767,
+  "observed_close_ms": 48.7863,
+  "performance_acceptance": false,
+  "original_user_preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "preset_unchanged": true,
+  "cross_build_migration": false,
+  "remaining": [
+    "Cross-build migrations",
+    "Exhaustive actor/status/crash-fault coverage and performance acceptance",
+    "Coherent source-floor allocation and remaining native content/economy parity"
+  ],
+  "human_acceptance_date": "2026-11-21"
+}

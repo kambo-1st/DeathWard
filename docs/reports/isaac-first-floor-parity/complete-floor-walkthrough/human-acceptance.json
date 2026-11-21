@@ -3,7 +3,7 @@
   "user": "Nice it works! Commit and continue",
   "scope": "Continuous main-game first-floor walkthrough with accepted settings; scoped gameplay acceptance, not full Isaac parity",
   "accepted": true,
-  "commit": "requested",
+  "commit": "1ba92ae5",
   "next_selected": "Live expedition save/resume (D18 dependency)",
   "full_native_acceptance": false
 }

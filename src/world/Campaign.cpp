@@ -173,6 +173,7 @@ std::string serialize(const Campaign &c) {
     out << c.history.size() << '\n';
     for (const auto &s : c.history)
         writeSummary(out, s);
+    out << std::quoted(c.liveExpedition) << '\n';
     return out.str();
 }
 Campaign deserialize(const std::string &payload, int version) {
@@ -201,6 +202,8 @@ Campaign deserialize(const std::string &payload, int version) {
     n = count(in, 100000);
     for (size_t i = 0; i < n; ++i)
         c.history.push_back(readSummary(in, version));
+    if(version>=15)in>>std::quoted(c.liveExpedition);
+    if(!c.liveExpedition.empty()&&!c.pending)throw std::runtime_error("Snapshot without a pending expedition");
     if (!in || c.nextRunId == 0 || w.population < 0 || w.prosperity < 0 || w.prosperity > 100 ||
         w.mineDebt < 0 || w.mineDebt > 50 || w.money > MaxMoney)
         throw std::runtime_error("Invalid campaign save");
@@ -226,7 +229,7 @@ void saveAtomic(const std::filesystem::path &path, const Campaign &c) {
         std::ofstream out(temp, std::ios::binary | std::ios::trunc);
         if (!out)
             throw std::runtime_error("Cannot create save: " + temp.string());
-        out << "DEATHWARD 14 " << checksum(payload) << '\n' << payload;
+        out << "DEATHWARD 15 " << checksum(payload) << '\n' << payload;
         out.flush();
         if (!out)
             throw std::runtime_error("Cannot write campaign save");
@@ -268,7 +271,7 @@ CampaignStore::CampaignStore(std::filesystem::path path) : path_(std::move(path)
     in >> magic >> version >> hash;
     in.get();
     std::string payload((std::istreambuf_iterator<char>(in)), {});
-    if (magic != "DEATHWARD" || version < 1 || version > 14 || checksum(payload) != hash)
+    if (magic != "DEATHWARD" || version < 1 || version > 15 || checksum(payload) != hash)
         throw std::runtime_error("Campaign save is damaged or unsupported. Original file was preserved: " +
                                  path_.string());
     campaign_ = deserialize(payload, version);
@@ -302,11 +305,12 @@ uint64_t CampaignStore::begin(uint64_t seed, const std::string &expedition, Expe
     commit(std::move(next));
     return s.id;
 }
-void CampaignStore::checkpoint(const RunSummary &s) {
+void CampaignStore::checkpoint(const RunSummary &s, std::string liveExpedition) {
     if (!campaign_.pending || campaign_.pending->id != s.id)
         throw std::runtime_error("Cannot checkpoint an inactive expedition");
     Campaign next = campaign_;
     next.pending = s;
+    next.liveExpedition=std::move(liveExpedition);
     next.world.donationBank=s.donationBank;
     if(s.donationUnlocks>AllDonationMilestones)throw std::runtime_error("Invalid donation milestones");
     next.world.donationUnlocks|=s.donationUnlocks;
@@ -319,6 +323,7 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     if (!campaign_.pending || campaign_.pending->id != input.id)
         throw std::runtime_error("Cannot resolve an inactive expedition");
     Campaign next = campaign_;
+    next.liveExpedition.clear();
     auto &w = next.world;
     RunSummary s = input;
     s.reason = reason;
@@ -402,6 +407,7 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     return s;
 }
 bool CampaignStore::recover() {
+    if(!campaign_.liveExpedition.empty())throw std::runtime_error("Live expedition must be resumed, not resolved as interrupted");
     if (!campaign_.pending)
         return false;
     resolve(*campaign_.pending, EndReason::Interrupted);

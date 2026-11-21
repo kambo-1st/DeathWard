@@ -33,7 +33,32 @@ FetchContent_MakeAvailable(raylib)
 # A missing output must fail initialization instead of succeeding with a silent null device.
 target_compile_definitions(raylib PRIVATE MA_NO_NULL)
 
+# A changed persistent type must never silently lose newly added members.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/src/persistence/SnapshotHeaders.txt" SNAPSHOT_HEADERS)
+foreach(entry IN LISTS SNAPSHOT_HEADERS)
+    string(SUBSTRING "${entry}" 0 64 expected_hash)
+    string(SUBSTRING "${entry}" 65 -1 header_path)
+    file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${header_path}" actual_hash)
+    if(NOT actual_hash STREQUAL expected_hash)
+        message(FATAL_ERROR "Snapshot fields need review: ${header_path}. Run scripts/persistence/generate-fields.py (see d18-live-resume report).")
+    endif()
+endforeach()
+
+# Live snapshots deliberately reject incompatible development builds. Include
+# every gameplay source/header, not just the generated field-layout schema.
+file(GLOB_RECURSE EXPEDITION_SOURCES CONFIGURE_DEPENDS src/*.hpp src/*.cpp)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${EXPEDITION_SOURCES})
+set(EXPEDITION_IDENTITY "${CMAKE_CXX_COMPILER_ID}/${CMAKE_CXX_COMPILER_VERSION}/${CMAKE_CXX_FLAGS}/${CMAKE_BUILD_TYPE}/${CMAKE_SYSTEM_NAME}")
+foreach(source IN LISTS EXPEDITION_SOURCES)
+    file(SHA256 "${source}" source_hash)
+    string(APPEND EXPEDITION_IDENTITY "${source_hash}")
+endforeach()
+string(SHA256 EXPEDITION_BUILD "${EXPEDITION_IDENTITY}")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/ExpeditionBuild.hpp"
+    "#pragma once\ninline constexpr char ExpeditionBuild[]=\"${EXPEDITION_BUILD}\";\n")
+
 add_library(deathward_core
+    src/persistence/ExpeditionSave.cpp
     src/core/BalancePreset.cpp
     src/content/ContentId.cpp
     src/content/Mechanics.cpp
@@ -179,7 +204,7 @@ add_library(deathward_core
     src/items/Items.cpp
     src/items/ItemPools.cpp
 )
-target_include_directories(deathward_core PUBLIC src)
+target_include_directories(deathward_core PUBLIC src PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_include_directories(deathward_core SYSTEM PUBLIC ${raylib_SOURCE_DIR}/src)
 if(DEATHWARD_PACKAGED_ASSETS)
     # sourceAssetDirectory uses raylib's executable-directory lookup in portable builds.
@@ -452,6 +477,9 @@ if(BUILD_TESTING)
     add_executable(deathward_flag_render_tests tests/flag_render_tests.cpp src/render/TownScene.cpp src/render/PostProcess.cpp)
     target_link_libraries(deathward_flag_render_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_flag_render_tests)
+    add_executable(deathward_expedition_save_tests tests/expedition_save_tests.cpp)
+    target_link_libraries(deathward_expedition_save_tests PRIVATE deathward_core)
+    add_test(NAME expedition_save_resume COMMAND deathward_expedition_save_tests)
     add_executable(deathward_save_slot_tests tests/save_slot_tests.cpp)
     target_link_libraries(deathward_save_slot_tests PRIVATE deathward_core)
     add_test(NAME save_slots COMMAND deathward_save_slot_tests)

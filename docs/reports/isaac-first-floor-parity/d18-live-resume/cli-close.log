@@ -1,0 +1,2 @@
+PASS CLI --expedition --seed999 preserves existing seed/state; OS window close; forced_write_failure=False
+PASS CLI --expedition --seed999 preserves existing seed/state; OS window close; forced_write_failure=True

@@ -54,6 +54,7 @@ struct Campaign {
     WorldState world;
     uint64_t nextRunId = 1;
     std::optional<RunSummary> pending;
+    std::string liveExpedition; // Versioned snapshot paired atomically with pending.
     std::vector<RunSummary> history;
 };
 class CampaignStore {
@@ -67,7 +68,7 @@ class CampaignStore {
     }
     uint64_t begin(uint64_t seed, const std::string &expedition = "Red Hollow Mine",
                    ExpeditionPacing pacing = ExpeditionPacing::Compact);
-    void checkpoint(const RunSummary &summary);
+    void checkpoint(const RunSummary &summary, std::string liveExpedition = {});
     RunSummary resolve(const RunSummary &summary, EndReason reason);
     bool recover();
     void reset();

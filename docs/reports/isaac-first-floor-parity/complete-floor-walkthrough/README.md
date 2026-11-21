@@ -21,12 +21,12 @@ The successful route took439.2simulation seconds. This is an automated driver me
 
 ## Concrete blocker list
 
-**No functional blocker to the uninterrupted seed2 route was reproduced.** The next gate for that milestone is your full-floor playthrough.
+**No functional blocker to the uninterrupted seed2 route was reproduced.** The user accepted that scoped milestone; it is committed as `1ba92ae5`.
 
-1. **Live expedition resume is missing.** A copy of the real pending checkpoint reopened as an interrupted summary at floor2, with no live Simulation. `Game::close` resolves a live expedition as retreat/death; startup `CampaignStore::recover` resolves pending summaries as interrupted. Existing saves store journal/campaign information, not enough state to reconstruct the current health, rooms, actors, purchases and pickups. Preset loading remains configuration persistence. This is the next functional implementation priority after the full-floor check; it is a D18 dependency, not another optional prop.
+1. **Historical blocker, now addressed by the D18 save/resume delivery.** See [live resume](../d18-live-resume/README.md); its scoped human acceptance is recorded on 2026-11-21. The following evidence describes the pre-D18 build: A copy of the real pending checkpoint reopened as an interrupted summary at floor2, with no live Simulation. `Game::close` resolves a live expedition as retreat/death; startup `CampaignStore::recover` resolves pending summaries as interrupted. Existing saves store journal/campaign information, not enough state to reconstruct the current health, rooms, actors, purchases and pickups. Preset loading remains configuration persistence. This is the next functional implementation priority after the full-floor check; it is a D18 dependency, not another optional prop.
 2. **Complete source-floor content acceptance remains open.** In this seed only ordinary room3 uses the recorded two-Gaper formation; rooms2/4/6 use the existing generated enemy mixes. The successful shop purchase also used retained DeathWard ore/drop economy. The first native-clear/pickup-only driver attempt reached the shop with2coins. Neither case proves a native drop/affordability defect, and this audit does not claim Isaac economy parity. Source allocation, eligible pools and coherent recorded-floor composition need a separate bounded integration delivery using the already enabled actors/items.
 
-The first item blocks stop-and-resume. The second blocks a full source-content claim. Neither should be represented as an unimplemented basic entrance-to-descent loop.
+The first item blocked stop-and-resume in this archived audit. The second still blocks a full source-content claim. Neither should be represented as an unimplemented basic entrance-to-descent loop.
 
 ## Human checkpoint
 
@@ -40,7 +40,7 @@ Launch starts at the entrance, with the unchanged165% zoom preset. This is the n
 build/deathward --expedition --seed 2 --mute --balance-preset /home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json --save /home/kambo/.local/share/deathward/reviews/complete-floor-walkthrough/interactive/campaign.save
 ```
 
-Do not use application close/reopen as a resume check expecting it to work; that missing capability is recorded above. Death retry is the existing accepted behavior; it was not newly exercised by the successful full-route attempt.
+Current builds include D18 live resume; follow its dedicated check. This archived launch originally predated that capability. Death retry is the existing accepted behavior; it was not newly exercised by the successful full-route attempt.
 
 ## Reproduce the automated audit
 
@@ -52,4 +52,4 @@ The helper links the current main-game objects and uses a unique temporary campa
 
 ## Remaining scope and order
 
-Next selected: live save/resume after this accepted continuous-floor checkpoint. Follow with coherent source-floor allocation/content. Preserve the remaining D01–D20 requirements: unfinished sacrifice props/offerings, other special rooms/outcomes, map artifact, broader actor/item coverage, procedural eligibility/counts, alternate opening floors and full native equivalence. Pixel/performance work remains deferred. D14a.33's accepted checkpoint commit remains pending; this audit does not silently complete D14 or D20.
+Next selected: live save/resume after this accepted continuous-floor checkpoint. Follow with coherent source-floor allocation/content. Preserve the remaining D01–D20 requirements: unfinished sacrifice props/offerings, other special rooms/outcomes, map artifact, broader actor/item coverage, procedural eligibility/counts, alternate opening floors and full native equivalence. Pixel/performance work remains deferred. D14a.33 and this accepted checkpoint are committed as `1ba92ae5`; this audit does not complete D14 or D20.

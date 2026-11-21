@@ -15,8 +15,8 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
         result.state = SlotState::Ready;
         const auto &data = campaign.data();
         const auto stage = ArrivalQuest::stage(data.world);
-        result.opening = stage == ArrivalStage::None;
-        result.interrupted = data.pending.has_value();
+        result.opening = stage == ArrivalStage::None && data.liveExpedition.empty();
+        result.interrupted = data.pending.has_value() && data.liveExpedition.empty();
         result.expeditions = data.history.size();
         switch (stage) {
         case ArrivalStage::None: result.chapter = "Westbound"; result.detail = "Aboard the evening train"; break;
@@ -33,6 +33,7 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
         case ArrivalStage::EleanorResponse: result.chapter = "Another account"; result.detail = "Speak to Eleanor Bell"; break;
         case ArrivalStage::AccountComplete: result.chapter = "Questions remain"; result.detail = "Rourke's account examined"; break;
         }
+        if(!data.liveExpedition.empty()){result.chapter="Expedition in progress";result.detail="Resume floor "+std::to_string(data.pending->floor+1)+" / "+std::to_string(data.pending->floorCount);}
         if (result.interrupted) result.detail = "Interrupted at floor "+std::to_string(data.pending->floor+1)+
             " / "+std::to_string(data.pending->floorCount)+": return to the fort";
     } catch (const std::exception &e) {

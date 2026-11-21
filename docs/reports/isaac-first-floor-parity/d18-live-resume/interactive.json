@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-21T20:20:45.619541",
+  "pid": 1817298,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d18/campaign.save"
+  ],
+  "resume_command": [
+    "build/deathward",
+    "--expedition",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d18/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-d18/campaign.save",
+  "log": "/tmp/deathward-resume/interactive.log",
+  "source_preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+  "preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "human_acceptance": true,
+  "normal_health": true,
+  "review_flags": false,
+  "human_acceptance_date": "2026-11-21"
+}

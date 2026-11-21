@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-21",
+  "user_message": "nice it works, commit!",
+  "accepted": true,
+  "scope": "Scoped human acceptance of live expedition save/resume in the main game",
+  "commit_requested": true,
+  "full_native_acceptance": false,
+  "cross_build_migration": false,
+  "next_proposed": "Coherent source-floor allocation/content using already enabled actors and items; not newly selected by this commit request"
+}

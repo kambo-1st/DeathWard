@@ -931,8 +931,10 @@ int main(int argc, char **argv) {
                     cinematic.requestClose(true);
                 else if (editor.active)
                     editor.requestClose(true);
-                else
-                    break;
+                else {
+                    game.perform(dw::Action::Quit);
+                    if(game.quit)break;
+                }
             }
 #endif
             if (editor.quitRequested || cinematic.quitRequested)

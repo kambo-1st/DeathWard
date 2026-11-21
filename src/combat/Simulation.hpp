@@ -1201,6 +1201,9 @@ struct PowerupReviewState {
     static constexpr std::array<int,4> Offerings{1,4,8,45};
 };
 class Simulation {
+    friend struct SnapshotAccess;
+    struct SnapshotTag {};
+    explicit Simulation(SnapshotTag) : expedition(0) {}
   public:
     Simulation(uint64_t seed, uint64_t runId, const WorldState &world,
                MissionTheme theme = MissionTheme::Mine, bool canyonRiver = true, bool tutorial = false,
