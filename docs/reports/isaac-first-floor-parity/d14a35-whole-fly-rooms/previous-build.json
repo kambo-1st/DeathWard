@@ -1,0 +1,6 @@
+{
+  "accepted_commit": "5edf597a",
+  "executable": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a34/accepted-build/deathward",
+  "sha256": "047b2021da2850fe8164a3fcd4b3c1766f0d48f68a54e079a9c37cd95fe6aaf7",
+  "resume_command": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a34/accepted-build/deathward --expedition --mute --save /home/kambo/.local/share/deathward/reviews/first-floor-d14a34/campaign.save"
+}

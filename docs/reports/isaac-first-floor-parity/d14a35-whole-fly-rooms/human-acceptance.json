@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-21",
+  "user_message": "nice commit it...",
+  "accepted": true,
+  "scope": "Scoped main-game acceptance of D14a.35 whole-room Full Fly and mixed Pooter/Attack Fly integration after the seed207/source414 handoff. This does not certify exhaustive native actor/pressure/floor equivalence.",
+  "commit_requested": true,
+  "commit_status": "included in this checkpoint",
+  "full_native_acceptance": false,
+  "next_proposed": "Remaining recorded sacrifice-room surrounding props: alternate rocks and TNT, then the yellow plate; further implementation requires selection.",
+  "next_implementation_selected": false
+}

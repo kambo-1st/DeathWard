@@ -26,7 +26,7 @@ void inspect(Simulation &s) {
   check(r.sourceRoomSpawnSeed==sourceRoomDescriptorSeeds(r.sourceRoomSelectionSeed).spawn,"descriptor seed relationship");
   int actors=0,grids=0,hearts=0,coins=0,keys=0,bombs=0,chests=0;uint32_t state=r.sourceRoomSpawnSeed;
   for(const auto &slot:sourceFloorSlots(*found)) {
-   ++slots;sourceRoomSpawnRandom(state);const auto at=sourceHeartCell(r,slot.x,slot.y);
+   ++slots;sourceRoomSpawnRandom(state);const auto at=add(r.center,{(slot.x-(found->width-1)*.5f)*r.sourcePropCellOverride,0,(slot.y-(found->height-1)*.5f)*r.sourcePropCellOverride});
    if(slot.type==1000||slot.type==1500) {
     ++grids;check(std::count_if(s.arena.breakables.begin(),s.arena.breakables.end(),[&](auto &b){return b.room==i&&b.kind==(slot.type==1500?BreakableKind::Dung:BreakableKind::CrackedRock)&&planarDistance(at,b.rewardPosition)<.001f;})==1,"every original grid at its cell");
    } else if(slot.type!=5) {
@@ -55,6 +55,53 @@ void inspect(Simulation &s) {
   std::cout<<"seed="<<s.expedition.seed<<" room="<<i+1<<" source="<<found->variant<<" actors="<<actors<<" grids="<<grids<<" cell="<<r.sourcePropCellOverride<<'\n';
  }
 }
+void flyingLifecycle(uint64_t seed,float scale,int lo,int hi,int variant) {
+ auto s=generated(seed,scale,lo,hi);check(s.enterSourceRoomReview(variant),"natural whole flying-room witness");
+ const int room=s.room;const int expected=variant==414?20:2;
+ check(s.arena.rooms[size_t(room)].wholeSourceContents&&s.enemies.size()==size_t(expected),"new allocator owns complete flying roster");
+ s.applyCombatBalance(3.5f,1);s.godMode=true; // Explicit collision/lifecycle fixture, not a human pressure test.
+ s.fullFlyTuning={.65f,1.25f};s.attackFlyMovementMultiplier=.7f;s.pooterTuning={.8f,.9f,1.1f};s.player.hp=4;
+ BalancePreset p;p.mechanicsFingerprint=defaultMechanics()->fingerprint();p.fullFly=s.fullFlyTuning;p.attackFlyMovementMultiplier=*s.attackFlyMovementMultiplier;
+ p.pooterMovementMultiplier=.8f;p.pooterShotSpeedMultiplier=.9f;p.pooterAttackIntervalMultiplier=1.1f;
+ for(int tick=0;tick<12;++tick)s.step({});
+ const auto snapshot=encodeExpedition(s,p,p,p);auto restored=decodeExpedition(snapshot,s.summary());
+ check(encodeExpedition(*restored.run,p,p,p)==snapshot,"flying-room snapshot includes fitted layout and active actors");
+ for(int tick=0;tick<90;++tick){s.step({});restored.run->step({});check(encodeExpedition(s,p,p,p)==encodeExpedition(*restored.run,p,p,p),"continued flying movement/shots identical after resume");}
+ for(int tick=0;tick<18000&&!s.roomClear;++tick){
+  Input input;
+  for(const auto &e:s.enemies)if(e.alive&&!e.environment){
+   for(auto dir:std::array<Vector3,4>{{{0,0,-1},{0,0,1},{1,0,0},{-1,0,0}}}){
+    auto at=add(e.position,mul(dir,2));at.y=.85f;
+    if(s.arena.roomAt(at)==room&&!s.arena.blocked(at,.48f)&&s.arena.clear(at,e.position,.15f)){s.player.position=at;input.fire=true;input.aim=e.position;break;}
+   }
+   if(input.fire)break;
+  }
+  s.step(input);
+ }
+ check(s.roomClear&&s.stats.kills==expected,"real projectiles clear the complete flying roster");
+ EntityId destroyed=0;uint32_t reward=0;
+ if(variant==414){
+  for(auto &b:s.arena.breakables)if(b.room==room&&!b.destroyed&&!destroyed){
+   for(auto dir:std::array<Vector3,4>{{{0,0,-1},{0,0,1},{1,0,0},{-1,0,0}}}){
+    auto at=add(b.rewardPosition,mul(dir,std::max(b.bounds.max.x-b.bounds.min.x,b.bounds.max.z-b.bounds.min.z)*.5f+.9f));
+    if(s.arena.roomAt(at)!=room||s.arena.blocked(at,.48f))continue;s.player.position=at;Input input;input.fire=true;input.aim=b.rewardPosition;
+    for(int tick=0;tick<360&&!b.destroyed;++tick)s.step(input);
+    if(b.destroyed){destroyed=b.id;reward=b.propReward.seed;break;}
+   }
+  }
+  check(destroyed!=0,"real shots open a source poop pile");
+ }
+ s.enterRoom(0);s.enterRoom(room);check(s.roomClear&&s.roomThreats()==0,"revisit retains cleared flying roster");
+ if(destroyed)check(std::any_of(s.arena.breakables.begin(),s.arena.breakables.end(),[&](auto &b){return b.id==destroyed&&b.destroyed&&b.propReward.seed==reward;}),"destroyed source pile and resolved reward persist");
+ const auto hp=s.player.hp;s.resizeRooms(.75f,5,5,.26f);
+ check(s.sourceFloorContents&&s.player.hp==hp&&s.fullFlyTuning==p.fullFly&&s.attackFlyMovementMultiplier==.7f&&s.pooterTuning&&s.pooterTuning->movement==.8f,"unrestricted resize retains injury and independent flying settings");
+ check(std::none_of(s.arena.rooms.begin(),s.arena.rooms.end(),[](auto&r){return r.sourceCombatTemplate==414;}),"small incompatible canyon omits the whole dense record");
+ s.resizeRooms(scale,lo,hi,.26f);check(s.arena.rooms[size_t(s.room)].sourceCombatTemplate==variant&&s.enemies.size()==size_t(expected),"Apply back restores full record deterministically");
+ s.jumpDebug(s.finalRoom());s.clearRoomDebug();s.step({});s.floorExitRequested=true;
+ check(s.advanceFloor()&&s.sourceFloorContents&&s.fullFlyTuning==p.fullFly&&s.attackFlyMovementMultiplier==.7f,"next floor retains flying settings");
+ std::cout<<"PASS whole flying lifecycle seed="<<seed<<" source="<<variant<<" size="<<scale<<": real kills, prop destruction, revisit, exact resume, resize and next floor\n";
+}
+
 int main(){try{
  std::cout<<std::unitbuf;
  for(int size=0;size<3;++size)for(uint64_t seed:{2,4,11,56,69,159,445,456}) {
@@ -62,6 +109,8 @@ int main(){try{
  }
  // Disabling the independent sacrifice allocation leaves ordinary quiet roles available.
  for(uint64_t seed:{14,17,20,34,51,69,102}){auto quiet=generated(seed,1,7,9,true,0,MissionTheme::Canyon,false,false);inspect(quiet);}
+ for(auto s:{generated(6,1.1f),generated(207)})inspect(s);
+ flyingLifecycle(2,1,7,9,704);flyingLifecycle(207,1,7,9,414);flyingLifecycle(56,1.5f,10,10,414);
  auto legacy=generated(2,1,7,9,false);check(std::none_of(legacy.arena.rooms.begin(),legacy.arena.rooms.end(),[](auto&r){return r.wholeSourceContents;}),"off retains old generation");check(legacy.enterSourceRoomReview(47),"off preserves historical seed2 Gaper room");
  for(auto s:{generated(2,1,7,9,true,1),generated(2,1,7,9,true,0,MissionTheme::Mine),generated(2,1,7,9,true,0,MissionTheme::Canyon,true)})check(std::none_of(s.arena.rooms.begin(),s.arena.rooms.end(),[](auto&r){return r.wholeSourceContents;}),"later floor/Mine/tutorial excluded");
  auto s=generated(2);auto p=BalancePreset::load(std::filesystem::path(DEATHWARD_TEST_ROOT)/"docs/reports/isaac-first-floor-parity/complete-floor-walkthrough/user-preset.json",defaultMechanics()->fingerprint());
@@ -75,7 +124,7 @@ int main(){try{
  const auto hp=s.player.hp;const auto id=s.expedition.seed;s.resizeRooms(.75f,5,5,.26f);check(s.sourceFloorContents&&s.player.hp==hp&&s.expedition.seed==id,"unrestricted regeneration retains player and identity");
  const auto dir=std::filesystem::temp_directory_path()/("dw-whole-room-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directories(dir);
  p.sourceFloorContents=false;p.save(dir/"preset.json");check(BalancePreset::load(dir/"preset.json",p.mechanicsFingerprint).json()==p.json(),"schema75 off export/load round trip");std::filesystem::remove_all(dir);
- check(seen.size()==SourceFloorPool.size(),"all 18 supported records have natural runtime witnesses");
- std::cout<<"PASS complete room contents: 31 generated floors, "<<reserved<<" reserved rooms, "<<omitted<<" omissions, "<<seen.size()<<" distinct records, "<<slots<<" admitted source slots; legacy/scope, snapshot continuation, resize and presets\n";
+ check(seen.size()==SourceFloorPool.size(),"all 20 supported records have natural runtime witnesses");
+ std::cout<<"PASS complete room contents: 33 allocation floors plus 3 flying lifecycle floors, "<<reserved<<" reserved rooms, "<<omitted<<" omissions, "<<seen.size()<<" distinct records, "<<slots<<" admitted source slots; legacy/scope, snapshot continuation, resize and presets\n";
  return 0;
 }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

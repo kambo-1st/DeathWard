@@ -1,0 +1,143 @@
+Start testing: Nov 21 21:14 CET
+----------------------------------------------------------
+159/226 Testing: complete_source_floor_contents
+159/226 Test: complete_source_floor_contents
+Command: "/home/kambo/workspace/DeathWard/build/deathward_source_floor_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"complete_source_floor_contents" start time: Nov 21 21:14 CET
+Output:
+----------------------------------------------------------
+seed=2 room=2 source=47 actors=2 grids=0 cell=1.32308
+seed=2 room=3 source=109 actors=5 grids=8 cell=1.32308
+seed=2 room=4 source=704 actors=2 grids=0 cell=1.22857
+seed=2 room=6 source=52 actors=1 grids=2 cell=1.19077
+seed=4 room=3 source=51 actors=2 grids=6 cell=1.17754
+seed=4 room=4 source=52 actors=1 grids=2 cell=1.25692
+seed=4 room=6 source=47 actors=2 grids=0 cell=1.32308
+seed=11 room=2 source=47 actors=2 grids=0 cell=1.32308
+seed=11 room=4 source=52 actors=1 grids=2 cell=1.15108
+seed=11 room=5 source=109 actors=5 grids=8 cell=1.32308
+seed=56 room=2 source=47 actors=2 grids=0 cell=1.32308
+seed=56 room=4 source=52 actors=1 grids=2 cell=1.15108
+seed=56 room=6 source=109 actors=5 grids=8 cell=1.32308
+seed=69 room=3 source=52 actors=1 grids=2 cell=1.08492
+seed=69 room=4 source=47 actors=2 grids=0 cell=1.32308
+seed=69 room=5 source=109 actors=5 grids=8 cell=1.32308
+seed=69 room=6 source=51 actors=2 grids=6 cell=1.09815
+seed=159 room=3 source=47 actors=2 grids=0 cell=1.32308
+seed=159 room=6 source=109 actors=5 grids=8 cell=1.32308
+seed=445 room=2 source=52 actors=1 grids=2 cell=1.12462
+seed=445 room=3 source=109 actors=5 grids=8 cell=1.32308
+seed=445 room=4 source=52 actors=1 grids=2 cell=1.17754
+seed=445 room=5 source=47 actors=2 grids=0 cell=1.32308
+seed=456 room=3 source=47 actors=2 grids=0 cell=1.32308
+seed=456 room=4 source=52 actors=1 grids=2 cell=1.17754
+seed=456 room=5 source=704 actors=2 grids=0 cell=1.22857
+seed=456 room=6 source=109 actors=5 grids=8 cell=1.32308
+seed=2 room=2 source=51 actors=2 grids=6 cell=1.40775
+seed=2 room=3 source=108 actors=4 grids=9 cell=2.38154
+seed=2 room=4 source=704 actors=2 grids=0 cell=1.85231
+seed=2 room=6 source=47 actors=2 grids=0 cell=2.38154
+seed=4 room=3 source=51 actors=2 grids=6 cell=1.48185
+seed=4 room=4 source=108 actors=4 grids=9 cell=2.38154
+seed=4 room=6 source=4 actors=2 grids=17 cell=2.28628
+seed=11 room=2 source=47 actors=2 grids=0 cell=2.38154
+seed=11 room=3 source=47 actors=2 grids=0 cell=2.11692
+seed=11 room=4 source=547 actors=2 grids=39 cell=1.48185
+seed=11 room=5 source=548 actors=1 grids=52 cell=1.76234
+seed=56 room=3 source=4 actors=2 grids=17 cell=1.57446
+seed=56 room=4 source=109 actors=5 grids=8 cell=2.38154
+seed=69 room=3 source=52 actors=1 grids=2 cell=1.58769
+seed=69 room=4 source=47 actors=2 grids=0 cell=2.38154
+seed=69 room=5 source=214 actors=0 grids=18 cell=2.38154
+seed=69 room=6 source=51 actors=2 grids=6 cell=1.78615
+seed=159 room=3 source=4 actors=2 grids=17 cell=1.53742
+seed=159 room=6 source=214 actors=0 grids=18 cell=2.11692
+seed=445 room=2 source=109 actors=5 grids=8 cell=2.11692
+seed=445 room=3 source=548 actors=1 grids=52 cell=1.63003
+seed=445 room=4 source=52 actors=1 grids=2 cell=1.55594
+seed=445 room=5 source=4 actors=2 grids=17 cell=1.53742
+seed=456 room=3 source=47 actors=2 grids=0 cell=2.38154
+seed=456 room=4 source=633 actors=9 grids=8 cell=1.77822
+seed=456 room=5 source=704 actors=2 grids=0 cell=2.21143
+seed=456 room=6 source=109 actors=5 grids=8 cell=2.11692
+seed=2 room=2 source=51 actors=2 grids=6 cell=2.97692
+seed=2 room=3 source=109 actors=5 grids=8 cell=3.96923
+seed=2 room=4 source=633 actors=9 grids=8 cell=3.096
+seed=2 room=6 source=47 actors=2 grids=0 cell=3.96923
+seed=4 room=3 source=51 actors=2 grids=6 cell=2.97692
+seed=4 room=4 source=109 actors=5 grids=8 cell=3.96923
+seed=4 room=5 source=47 actors=2 grids=0 cell=3.96923
+seed=4 room=6 source=4 actors=2 grids=17 cell=3.81046
+seed=11 room=2 source=51 actors=2 grids=6 cell=3.25477
+seed=11 room=3 source=47 actors=2 grids=0 cell=3.96923
+seed=11 room=4 source=547 actors=2 grids=39 cell=3.13569
+seed=11 room=5 source=548 actors=1 grids=52 cell=3.05631
+seed=56 room=2 source=47 actors=2 grids=0 cell=3.96923
+seed=56 room=3 source=4 actors=2 grids=17 cell=3.65169
+seed=56 room=4 source=414 actors=20 grids=20 cell=1.46862
+seed=69 room=3 source=52 actors=1 grids=2 cell=2.93723
+seed=69 room=4 source=47 actors=2 grids=0 cell=3.96923
+seed=69 room=5 source=633 actors=9 grids=8 cell=3.33415
+seed=69 room=6 source=51 actors=2 grids=6 cell=3.01662
+seed=159 room=3 source=47 actors=2 grids=0 cell=3.96923
+seed=159 room=4 source=547 actors=2 grids=39 cell=3.17538
+seed=159 room=5 source=51 actors=2 grids=6 cell=3.01662
+seed=159 room=6 source=505 actors=2 grids=36 cell=2.97692
+seed=445 room=2 source=505 actors=2 grids=36 cell=3.29446
+seed=445 room=3 source=548 actors=1 grids=52 cell=3.05631
+seed=445 room=4 source=109 actors=5 grids=8 cell=3.96923
+seed=445 room=5 source=4 actors=2 grids=17 cell=3.65169
+seed=456 room=3 source=47 actors=2 grids=0 cell=3.96923
+seed=456 room=4 source=505 actors=2 grids=36 cell=3.25477
+seed=456 room=5 source=704 actors=2 grids=0 cell=3.68571
+seed=456 room=6 source=414 actors=20 grids=20 cell=1.48846
+seed=14 room=2 source=32 actors=0 grids=34 cell=1.6512
+seed=14 room=3 source=51 actors=2 grids=6 cell=1.80997
+seed=14 room=4 source=52 actors=1 grids=2 cell=1.54535
+seed=14 room=6 source=47 actors=2 grids=0 cell=2.11692
+seed=17 room=2 source=4 actors=2 grids=17 cell=1.79674
+seed=17 room=3 source=109 actors=5 grids=8 cell=1.85231
+seed=17 room=4 source=633 actors=9 grids=8 cell=1.83378
+seed=17 room=6 source=26 actors=0 grids=2 cell=2.11692
+seed=20 room=2 source=87 actors=0 grids=0 cell=1.85231
+seed=20 room=3 source=633 actors=9 grids=8 cell=1.82055
+seed=20 room=4 source=4 actors=2 grids=17 cell=2.03225
+seed=20 room=5 source=108 actors=4 grids=9 cell=2.38154
+seed=34 room=2 source=91 actors=0 grids=19 cell=2.11692
+seed=34 room=3 source=547 actors=2 grids=39 cell=1.50302
+seed=34 room=4 source=633 actors=9 grids=8 cell=1.50037
+seed=34 room=6 source=52 actors=1 grids=2 cell=1.53742
+seed=51 room=3 source=4 actors=2 grids=17 cell=1.37071
+seed=51 room=4 source=704 actors=2 grids=0 cell=1.72
+seed=51 room=5 source=31 actors=0 grids=12 cell=2.38154
+seed=51 room=6 source=633 actors=9 grids=8 cell=1.8576
+seed=69 room=3 source=52 actors=1 grids=2 cell=1.58769
+seed=69 room=4 source=47 actors=2 grids=0 cell=2.38154
+seed=69 room=5 source=214 actors=0 grids=18 cell=2.38154
+seed=69 room=6 source=51 actors=2 grids=6 cell=1.78615
+seed=102 room=2 source=30 actors=0 grids=1 cell=2.11692
+seed=102 room=3 source=108 actors=4 grids=9 cell=2.38154
+seed=102 room=4 source=704 actors=2 grids=0 cell=1.85231
+seed=102 room=6 source=4 actors=2 grids=17 cell=1.79674
+seed=6 room=2 source=51 actors=2 grids=6 cell=1.93857
+seed=6 room=3 source=550 actors=2 grids=33 cell=1.81632
+seed=6 room=4 source=704 actors=2 grids=0 cell=1.892
+seed=6 room=6 source=109 actors=5 grids=8 cell=2.61969
+seed=207 room=2 source=4 actors=2 grids=17 cell=2.01108
+seed=207 room=3 source=109 actors=5 grids=8 cell=2.38154
+seed=207 room=4 source=414 actors=20 grids=20 cell=0.964523
+seed=207 room=5 source=52 actors=1 grids=2 cell=1.71471
+PASS whole flying lifecycle seed=2 source=704 size=1: real kills, prop destruction, revisit, exact resume, resize and next floor
+PASS whole flying lifecycle seed=207 source=414 size=1: real kills, prop destruction, revisit, exact resume, resize and next floor
+PASS whole flying lifecycle seed=56 source=414 size=1.5: real kills, prop destruction, revisit, exact resume, resize and next floor
+PASS complete room contents: 33 allocation floors plus 3 flying lifecycle floors, 128 reserved rooms, 7 omissions, 20 distinct records, 1600 admitted source slots; legacy/scope, snapshot continuation, resize and presets
+<end of output>
+Test time =  18.25 sec
+----------------------------------------------------------
+Test Passed.
+"complete_source_floor_contents" end time: Nov 21 21:14 CET
+"complete_source_floor_contents" time elapsed: 00:00:18
+----------------------------------------------------------
+
+End testing: Nov 21 21:14 CET

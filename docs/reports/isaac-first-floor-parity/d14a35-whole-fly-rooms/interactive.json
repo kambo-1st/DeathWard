@@ -1,0 +1,16 @@
+{
+  "pid": 2024739,
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a35/campaign.save",
+  "initial_save_sha256": "30a80ae4ea1988afb488f9e0714a25d271bece57a031e321463cb5e0e751d3d6",
+  "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+  "seed": 207,
+  "source": 414,
+  "displayed_room": 4,
+  "starts_paused": true,
+  "initial_health_half_hearts": 6,
+  "initial_gameplay_ticks": 0,
+  "direct_entry": true,
+  "forced_template": false,
+  "command": "/home/kambo/workspace/DeathWard/build/deathward --expedition --seed 207 --review-source-room 414 --mute --save /home/kambo/.local/share/deathward/reviews/first-floor-d14a35/campaign.save",
+  "human_acceptance": "scoped acceptance recorded in human-acceptance.json"
+}

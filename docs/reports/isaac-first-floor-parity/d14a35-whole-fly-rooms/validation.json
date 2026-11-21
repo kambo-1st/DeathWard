@@ -1,0 +1,79 @@
+{
+  "status": "developer_checks_passed_scoped_human_accepted",
+  "previous_commit": "5edf597a",
+  "pool": {
+    "records": 20,
+    "slots": 383,
+    "new_records": {
+      "704": {
+        "full_flies": 2,
+        "width": 13,
+        "height": 14,
+        "shape": 5
+      },
+      "414": {
+        "pooters": 8,
+        "attack_flies": 12,
+        "poop": 20,
+        "width": 26,
+        "height": 14,
+        "shape": 8
+      }
+    }
+  },
+  "settings": {
+    "schema": 75,
+    "prior_resolved_fields_preserved": 78,
+    "zoom": 165,
+    "room_scale": 1,
+    "range": [
+      7,
+      9
+    ],
+    "new_tunables": false,
+    "original_preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f"
+  },
+  "checks": {
+    "focused_suites": 7,
+    "initial_run": "6 pass; source-floor test incorrectly called the launch-only review helper after Apply",
+    "corrected_source_floor_rerun": "pass, checked the active restored room directly; no production resize fix was required",
+    "allocation_floors": 33,
+    "flying_lifecycle_floors": 3,
+    "reserved_rooms": 128,
+    "complete_omissions": 7,
+    "distinct_records": 20,
+    "source_slots_checked": 1600,
+    "lifecycle": "real projectile clears, poop destruction, revisit, exact snapshot continuation, resize and next floor; god mode and positioning used only in the collision/lifecycle fixture",
+    "actual_game_renderer": "pass for seeds2/207, existing controls/export/load/remember/Apply/retry",
+    "separate_process_resume": "pass",
+    "visual_inspection": "mixed-room and Full Fly doorway captures inspected"
+  },
+  "normal_floor_walkthrough": {
+    "seed": 2,
+    "includes_new_source704": true,
+    "normal_start_health": 6,
+    "debug_mutations": false,
+    "treasure": "collected",
+    "shop": "visited with4 coins and full red health; no purchase on this route",
+    "boss": "Duke defeated",
+    "reward": "Screw255 collected",
+    "descent_to_floor": 2,
+    "milestone_resume_matches": 14,
+    "simulation_seconds": 258.483,
+    "human_acceptance": false
+  },
+  "human_review": {
+    "status": "scoped acceptance recorded in human-acceptance.json",
+    "primary_seed": 207,
+    "primary_source": 414,
+    "displayed_room": 4,
+    "secondary_seed": 2,
+    "secondary_source": 704
+  },
+  "unfinished": [
+    "Full native pool/frequency/initial seed/door/shape eligibility equivalence",
+    "Broader profile/actor/physics and special-room content",
+    "Cross-build live-save migration",
+    "Pixel/performance work"
+  ]
+}
