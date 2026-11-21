@@ -1,0 +1,11 @@
+PASS 480 native stat / 1728 three-entry pool comparisons
+PASS 10s firing copies=0 shots=20 rate=1.92727
+PASS 10s firing copies=1 shots=27 rate=2.66114
+PASS 10s firing copies=2 shots=31 rate=3.09589
+PASS copy/combination/live/wait/Apply/descent boundaries
+PASS physical Squeezy + soul hearts / once-only / reachable size=0.75
+PASS physical Squeezy + soul hearts / once-only / reachable size=1.1
+PASS physical Squeezy + soul hearts / once-only / reachable size=1.5
+PASS capacity/timing snapshots/full-health/Apply deferred gifts
+PASS schema67 exact migration /68 roundtrip / invalid presets
+PASS Squeezy delivery

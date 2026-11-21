@@ -1,0 +1,46 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "item": {
+    "cache": "firedelay",
+    "description": "#SQUEEZY_DESCRIPTION",
+    "gfx": "Collectibles_196_Squeezy.png",
+    "id": "196",
+    "name": "#SQUEEZY_NAME"
+  },
+  "golden_pool_entry": {
+    "Id": "196",
+    "Weight": "1",
+    "DecreaseBy": "0.4",
+    "RemoveOn": "0.1"
+  },
+  "tear_cases": 480,
+  "pickup_cases": 64,
+  "pool_cases": 1728,
+  "dispatch": "0x72bbda",
+  "windows": [
+    {
+      "name": "tears-group",
+      "start": "0x72fbcd",
+      "end": "0x72fc8c",
+      "sha256": "a4a6230bf3c01f49dfa242bdcabbd6ea6e21613abde15ce638cdf930498abaa5"
+    },
+    {
+      "name": "pickup-dispatch",
+      "start": "0x72b944",
+      "end": "0x72b995",
+      "sha256": "bc28ddc9d53d1ceaca62f6e80b12c33b1715097750062f451194f43bb8e2eb37"
+    },
+    {
+      "name": "pickup-requests",
+      "start": "0x72bbda",
+      "end": "0x72bc89",
+      "sha256": "2edec1d2c5f72d5fc0f8355c3b67df469c99c488fd1b3f9452abdf5852b6c01e"
+    }
+  ],
+  "xml_sha256": {
+    "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+    "itempools.xml": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c"
+  },
+  "scope": "Original supported stat queries/group/curve with ordinary supplied base; original item196 dispatch/new-pickup gate/count/seed/ordinal and soul-heart5.10.3 requests with room position and actor factory hosted. Original reduced-weight kernel with restricted32/196/255 entries, profile supplied eligible/Bible off. Full cache/callback/profile/character/modifier/factory/physics/global seed and complete pool acceptance remain open.",
+  "full_native_acceptance": false
+}

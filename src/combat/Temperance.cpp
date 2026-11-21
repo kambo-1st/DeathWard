@@ -127,7 +127,7 @@ void Simulation::updateBloodMachines(float dt) {
             announce(std::string(activeName(item))+" / ACTIVE SWAPPED",3);return false;
         }
         grant(item);if(supportedActive(item))activeItem->charge=p.charge;
-        announce(item.number==32?"WIRE COAT HANGER / TEARS UP":item.number==255?"SCREW / TEARS + SHOT SPEED":item.number==64?"STEAM SALE / SHOP DISCOUNT":item.number==119?"BLOOD BAG / HEALTH + SPEED":supportedActive(item)?std::string(activeName(item))+" / ACTIVE ITEM":content->item(item)->name+" / UPGRADE",3);checkpointNeeded=true;return true;
+        announce(item.number==196?"SQUEEZY / TEARS UP + SOUL HEART DROPS":item.number==32?"WIRE COAT HANGER / TEARS UP":item.number==255?"SCREW / TEARS + SHOT SPEED":item.number==64?"STEAM SALE / SHOP DISCOUNT":item.number==119?"BLOOD BAG / HEALTH + SPEED":supportedActive(item)?std::string(activeName(item))+" / ACTIVE ITEM":content->item(item)->name+" / UPGRADE",3);checkpointNeeded=true;return true;
     });
 }
 }

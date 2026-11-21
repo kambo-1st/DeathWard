@@ -121,3 +121,7 @@ end
 # D14a.22: source item32; cache effect is composed once in effectivePlayerStats.
 item "isaac:collectible:32" "Wire Coat Hanger" "TEARS UP" "Raises Tears permanently. Copies stack."
 end
+
+# D14a.24: item196; fresh acquisition emits soul hearts, Tears stacks.
+item "isaac:collectible:196" "Squeezy" "TEARS / SOUL HEARTS" "Raises Tears and drops two full soul hearts. Copies stack."
+end

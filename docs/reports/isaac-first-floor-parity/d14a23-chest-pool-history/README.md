@@ -1,6 +1,8 @@
 # D14a.23 — Golden-chest item-pool history
 
-Selected on 2026-11-21 after accepted Wire Coat Hanger checkpoint `d44f6e4f`. The implementation adds expedition history to the existing supported golden-chest collectible pool. Developer verification passes; the user accepted the scoped main-game playtest (“nice it works!”). This checkpoint records the accepted delivery. See [human-acceptance.json](human-acceptance.json).
+**D14a.24 follow-up:** ordinary golden collectible requests now also include Squeezy196. This older four-chest review deliberately excludes Squeezy at fixture birth, retaining the accepted two-item history demonstration; its overlay labels that scope. See [D14a.24](../d14a24-squeezy/README.md).
+
+Selected on 2026-11-21 after accepted Wire Coat Hanger checkpoint `d44f6e4f`. The implementation adds expedition history to the existing supported golden-chest collectible pool. Developer verification passes; the user accepted the scoped main-game playtest (“nice it works!”). The accepted checkpoint is committed as `00d95846`. See [human-acceptance.json](human-acceptance.json).
 
 ## Playable check
 

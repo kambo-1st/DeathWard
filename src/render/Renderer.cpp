@@ -1279,6 +1279,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
+        if(item.item==196){
+            // Original editable desert stress-toy silhouette; no source bitmap artwork.
+            const Vector3 right{.7071068f,0,-.7071068f},front{.7071068f,0,.7071068f};
+            DrawSphereEx(p,.38f,6,8,Color{195,128,87,255});
+            for(int side:{-1,1}){const auto eye=add(p,add(mul(right,side*.16f),add(mul(front,.30f),{0,.09f,0})));
+                DrawSphereEx(eye,.13f,5,8,Paper);DrawSphereEx(add(eye,mul(front,.10f)),.055f,5,8,Ink);}
+            DrawCylinderEx(add(p,add(mul(right,-.13f),add(mul(front,.33f),{0,-.16f,0}))),add(p,add(mul(right,.13f),add(mul(front,.33f),{0,-.16f,0}))),.025f,.025f,5,Ink);continue;
+        }
         if(item.item==32){
             // Editable low-poly wire silhouette, oriented across the isometric view.
             const Vector3 right{.7071068f,0,-.7071068f};
@@ -2124,7 +2132,7 @@ Action Renderer::expedition(const Game &game) {
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
-        if(game.reviewChestPool)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
+        if(game.reviewChestPool||game.reviewSqueezy)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
             const auto *item=run.content->item({"isaac",ItemKind::Collectible,uint32_t(drop.item)});
             if(!item)continue;
             auto at=drop.position;at.y=1.2f;const auto screen=GetWorldToScreen(at,game.camera);
@@ -2132,10 +2140,16 @@ Action Renderer::expedition(const Game &game) {
         }
         if(game.reviewChestPool){
             panel(28,126,530,96,Panel);
-            text("POOL TEST / 4 GOLD CHESTS / 4 TEST KEYS",42,138,14,Gold);
+            text("TWO-ITEM POOL TEST / 4 CHESTS / 4 KEYS",42,138,14,Gold);
             const auto &pool=run.chestCollectiblePool;
             text("HANGER WEIGHT: "+std::to_string(int(std::round(pool.remaining[0]*100)))+"% / SCREW: "+std::to_string(int(std::round(pool.remaining[1]*100)))+"%",42,162,15,Paper);
             text(run.sourceChestPoolHistory?"OPEN IN ORDER / THEN COLLECT THE UPGRADES":"PREVIOUS DRAW MODE / HISTORY BYPASSED",42,190,13,Teal);
+        }
+        if(game.reviewSqueezy){
+            panel(28,126,550,96,Panel);
+            text("SQUEEZY TEST / 1 GOLD CHEST / 1 TEST KEY",42,138,14,Gold);
+            text("COPIES: "+std::to_string(run.itemStacks({"isaac",ItemKind::Collectible,196}))+" / TEARS: "+std::to_string(run.effectivePlayerStats().tearsPerSecond).substr(0,4)+" / SECOND",42,162,16,Paper);
+            text("SHOOT / COLLECT SQUEEZY / COLLECT THE TWO BLUE HEARTS",42,190,12,Teal);
         }
         if(game.reviewWireCoatHanger){
             panel(28,126,500,72,Panel);
@@ -2723,14 +2737,27 @@ Action Renderer::balancePanel(const Game &game) {
                 if(button(Action::CycleShopCollectiblePool,pool==0?"STEAM SALE TEST":pool==3?"COIN PURSE TEST":pool==2?"BOGO BOMBS TEST":"THREE ITEM POOL",600,449,475,36))return Action::CycleShopCollectiblePool;
             }
             text(game.hasPendingMapChanges()?"PENDING / RESETS THIS FLOOR":"MAP SETTINGS APPLIED",stock?205:585,stock?495:461,14,Muted);
+        } else if(game.balanceGoldenChestsOpen&&game.balanceSqueezyOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
+            const auto &t=game.balancePreset.squeezy;
+            text("SQUEEZY / TEARS AND SOUL HEARTS",205,220,22,Gold);
+            if(button(Action::ToggleSqueezyAvailable,t.available?"CHEST ITEM: AVAILABLE":"CHEST ITEM: DISABLED",205,265,870,40,t.available))return Action::ToggleSqueezyAvailable;
+            text("TEARS EFFECT: "+std::to_string(int(std::round(t.tearsStrength*100)))+"% / SOURCE 100%",205,332,18,Paper);
+            if(button(Action::SqueezyDown,"- 5%",795,320,130,36))return Action::SqueezyDown;
+            if(button(Action::SqueezyUp,"+ 5%",945,320,130,36))return Action::SqueezyUp;
+            text("FULL SOUL HEART DROPS: "+std::to_string(t.soulHearts)+" / SOURCE 2",205,386,18,Paper);
+            if(button(Action::SqueezyHeartsDown,"- 1",795,374,130,36))return Action::SqueezyHeartsDown;
+            if(button(Action::SqueezyHeartsUp,"+ 1",945,374,130,36))return Action::SqueezyHeartsUp;
+            text("Hearts are fixed when Squeezy is collected. Pending drops keep their count.",205,428,13,Muted);
+            if(button(Action::BalanceGoldenChestsTab,"BACK TO CHEST RULES",205,455,400,40))return Action::BalanceGoldenChestsTab;
+            if(button(Action::ResetSqueezy,"RESET SQUEEZY",665,455,410,40))return Action::ResetSqueezy;
         } else if(game.balanceGoldenChestsOpen&&game.balanceChestPoolOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
             text("GOLDEN CHEST ITEM HISTORY",205,220,22,Gold);
             const bool enabled=game.balancePreset.sourceChestPoolHistory;
             if(button(Action::ToggleChestPoolHistory,enabled?"NEW CHESTS: SOURCE HISTORY":"NEW CHESTS: PREVIOUS DRAWS",205,265,870,40,enabled))return Action::ToggleChestPoolHistory;
             if(game.run){const auto &pool=game.run->chestCollectiblePool;
-                for(int i=0;i<2;++i){const auto bit=uint16_t(1u<<i);
+                for(int row=0;row<3;++row){const int i=row==2?9:row;const auto bit=uint16_t(1u<<i);
                     const std::string status=pool.removed&bit?" / REMOVED":pool.roomSeen&bit?" / USED IN THIS ROOM":" / ELIGIBLE";
-                    text(std::string(i==0?"HANGER: ":"SCREW: ")+std::to_string(int(std::round(pool.remaining[size_t(i)]*100)))+"% WEIGHT"+status,205,330+35*i,18,Paper);
+                    text(std::string(i==0?"HANGER: ":i==1?"SCREW: ":"SQUEEZY: ")+std::to_string(int(std::round(pool.remaining[size_t(i)]*100)))+"% WEIGHT"+status,205,312+30*row,18,Paper);
                 }
             }
             text("Opening consumes a draw. Collecting excludes that item permanently.",205,410,14,Teal);
@@ -2755,7 +2782,8 @@ Action Renderer::balancePanel(const Game &game) {
             text("KEY COST: "+std::to_string(t.keyCost)+" / SOURCE 1",205,340,22,Paper);
             if(button(Action::GoldenChestCostDown,"- 1",795,325,130,40))return Action::GoldenChestCostDown;
             if(button(Action::GoldenChestCostUp,"+ 1",945,325,130,40))return Action::GoldenChestCostUp;
-            if(button(Action::BalanceChestPoolTab,"ITEM POOL HISTORY",205,385,870,30))return Action::BalanceChestPoolTab;
+            if(button(Action::BalanceChestPoolTab,"ITEM POOL HISTORY",205,385,400,30))return Action::BalanceChestPoolTab;
+            if(button(Action::BalanceSqueezyTab,"SQUEEZY",665,385,410,30))return Action::BalanceSqueezyTab;
             text("Gold keys open for free. Loot policy changes affect new chests.",205,418,14,Muted);
             if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;

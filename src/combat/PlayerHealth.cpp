@@ -116,6 +116,32 @@ bool Simulation::spawnHeartPickup(HeartKind kind,Vector3 position,int amount) {
     const int index=arena.roomAt(position);if(index<0)return false;
     heartPickups.push_back({position,kind,amount,index});checkpointNeeded=true;return true;
 }
+void Simulation::queueSqueezyHearts() {
+    // Dedicated DW seed adapter; original per-item xorshift and ordered requests.
+    // Count/timing snapshot on fresh acquisition, never when restoring an owned build.
+    for(int i=0;i<squeezy.soulHearts;++i){
+        squeezyRng_=squeezyRng_?squeezyRng_:1;
+        squeezyRng_^=squeezyRng_>>1;squeezyRng_^=squeezyRng_<<11;squeezyRng_^=squeezyRng_>>6;
+        pendingSqueezyHearts.push_back({player.position,room,i,squeezyRng_,redHeartAppearanceSpeed});
+    }
+}
+void Simulation::deliverSqueezyHearts() {
+    std::erase_if(pendingSqueezyHearts,[&](const PendingSqueezyHeart &p){
+        if(p.room!=room||heartPickups.size()>=1024)return false;
+        const auto safe=[&](Vector3 at){
+            if(arena.roomAt(at)!=room||arena.blocked(at,.48f)||arena.reservedSupplyCache(at,.5f)||arena.path(player.position,at,.48f).empty())return false;
+            for(int id:arena.rooms[size_t(room)].passages)for(const auto &gate:arena.passages[size_t(id)].gates)if(sphereBox(at,.5f,gate))return false;
+            for(const auto &other:heartPickups)if(other.room==room&&other.timing.phase!=RedHeartTiming::Phase::Gone&&planarDistance(other.position,at)<1.2f)return false;
+            return true;
+        };
+        for(int ring=0;ring<5;++ring)for(int step=0;step<16;++step){
+            const float angle=p.ordinal*Pi+step*Pi/8;auto at=add(p.origin,{std::cos(angle)*(1.8f+ring*.7f),0,std::sin(angle)*(1.8f+ring*.7f)});at.y=.85f;
+            if(!safe(at)||!spawnHeartPickup(HeartKind::Soul,at,2))continue;
+            auto &heart=heartPickups.back();heart.sourceSubtype=3;heart.timing.appear(p.appearanceSpeed);return true;
+        }
+        return false;
+    });
+}
 void Simulation::updateHeartPickups(float dt) {
     flushPlayerHealthEvents();
     std::erase_if(heartPickups,[&](auto &pickup) {
@@ -140,6 +166,7 @@ void Simulation::updateHeartPickups(float dt) {
         return true; // Existing directly placed typed-health fixtures stay idle.
     });
     // A deferred actor is born after this update, with no retroactive age.
+    deliverSqueezyHearts();
     deliverRoomHearts(room);
     deliverShopHeart();
     deliverRedHeartClearAward();

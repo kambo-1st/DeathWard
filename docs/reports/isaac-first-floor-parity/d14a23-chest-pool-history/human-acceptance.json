@@ -3,7 +3,7 @@
   "user_statement": "nice it works!",
   "status": "scoped-human-accepted",
   "scope": "D14a.23 golden-chest pool history and the launched four-chest main-game review",
-  "checkpoint_commit": "recorded in this checkpoint",
+  "checkpoint_commit": "00d95846",
   "next_proposed": "Commit D14a.23, then D14a.24 Squeezy196 as another supported golden-chest collectible, verifying its Tears and soul-heart behavior before implementation.",
   "next_selected": "D14a.24 Squeezy196",
   "proposal_source": {

@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 198: golden_chest_delivery
+    Start 196: wire_coat_hanger_delivery
+1/8 Test #196: wire_coat_hanger_delivery ........   Passed    4.14 sec
+    Start 195: chest_pool_history_delivery
+2/8 Test #195: chest_pool_history_delivery ......   Passed    3.87 sec
+    Start 197: wooden_chest_loot_delivery
+3/8 Test #198: golden_chest_delivery ............   Passed   11.18 sec
+    Start 214: screw_boss_reward
+4/8 Test #197: wooden_chest_loot_delivery .......   Passed    3.23 sec
+    Start  79: heart_gameplay
+5/8 Test #214: screw_boss_reward ................   Passed    3.46 sec
+    Start 150: balance_preset_contract
+6/8 Test #150: balance_preset_contract ..........   Passed    0.35 sec
+    Start 194: squeezy_delivery
+7/8 Test  #79: heart_gameplay ...................   Passed    5.06 sec
+8/8 Test #194: squeezy_delivery .................   Passed    2.99 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  17.99 sec

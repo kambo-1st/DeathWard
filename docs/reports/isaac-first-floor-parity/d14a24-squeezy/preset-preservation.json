@@ -1,0 +1,19 @@
+{
+  "source": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a23/campaign.save.balance/export.json",
+  "source_sha256": "346b2a3ca11368bfbc49e64f6bec2a690d2a0b09df087400b2d32dc87b58880d",
+  "backup": "previous-user-export.json",
+  "backup_sha256": "346b2a3ca11368bfbc49e64f6bec2a690d2a0b09df087400b2d32dc87b58880d",
+  "destination": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a24/campaign.save.balance/export.json",
+  "destination_sha256": "c5ba0f57d8e48145d2ebd1836b751a22c74b7e899be2f9bab00857ff57c4ef11",
+  "prior_resolved_fields_preserved": true,
+  "new_resolved_fields": {
+    "squeezy": {
+      "available": true,
+      "tears_strength": 1,
+      "soul_hearts": 2
+    }
+  },
+  "zoom": 165,
+  "previous_catalog": "162eac0ee3e7f012",
+  "new_catalog": "cb96b1960c3b4872"
+}
