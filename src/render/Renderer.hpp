@@ -9,6 +9,7 @@
 #include "render/ChestModel.hpp"
 #include "render/CampfireModel.hpp"
 #include "render/ShopCartModel.hpp"
+#include "render/MinePortalModel.hpp"
 #include "render/KeyModel.hpp"
 #include "render/BatteryModel.hpp"
 #include "render/GrabBagModel.hpp"
@@ -24,6 +25,7 @@ class Renderer {
     void setSandstormStrength(float strength) { sandstormStrength_=std::clamp(strength,0.f,1.f); }
     bool keyModelReady() const { return keyModel_.ready(); }
     bool mainFontReady() const { return mainFont_.ready(); }
+    bool minePortalModelReady() const { return minePortalModel_.ready(); }
     bool shopCartModelReady() const { return shopCartModel_.ready(); }
     bool campfireModelReady() const { return campfireModel_.ready(); }
     bool chestModelReady() const { return chestModel_.ready(); }
@@ -52,7 +54,7 @@ class Renderer {
     void unload() {
         mainFont_.unload();
         grabBagModel_.unload();batteryModel_.unload();keyModel_.unload();donationModel_.unload();
-        campfireModel_.unload();chestModel_.unload();shopCartModel_.unload();
+        campfireModel_.unload();chestModel_.unload();shopCartModel_.unload();minePortalModel_.unload();
         playerModel_.unload();
         animalModels_.unload();
         characterModels_.unload();
@@ -72,6 +74,7 @@ class Renderer {
     CampfireModel campfireModel_;
     ChestModel chestModel_;
     ShopCartModel shopCartModel_;
+    MinePortalModel minePortalModel_;
     BatteryModel batteryModel_;
     GrabBagModel grabBagModel_;
     KeyModel keyModel_;

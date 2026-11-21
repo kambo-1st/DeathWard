@@ -173,7 +173,7 @@ void Simulation::resolveExplosion(const Event &e) {
     if(e.demolition==Demolition::SpentDynamite&&e.radius>0&&e.damage>0) {
         for(size_t i=0;i<arena.passages.size();++i) {
             const auto &door=arena.passages[i];
-            if(!door.concealed())continue;
+            if(!door.concealed()||!door.portalReady)continue;
             const int side=door.rooms[0]==room?0:door.rooms[1]==room?1:-1;
             if(side<0)continue;
             const auto &gate=door.gates[size_t(side)];
@@ -206,9 +206,20 @@ void Simulation::resolveExplosion(const Event &e) {
         const auto &gate=door.gates[door.rooms[0]==room?0:1];
         particleEffect(ParticleEffect::Stone,mul(add(gate.min,gate.max),.5f),{0,1,0},1);
     }
-    if(discovered) {checkpointNeeded=true;announce("A secret passage opens.",3);}
+    if(discovered) {checkpointNeeded=true;announce("An old mine entrance is uncovered.",3);}
     if(discovered||!props.empty()) {
         arena.rebuildWalls();
+        if(discovered&&arena.blocked(player.position,.48f)) {
+            // Revealed timber must not strand a player standing on its new footprint.
+            float nearest=std::numeric_limits<float>::infinity();auto safe=player.position;
+            for(size_t link:secretEntrances) {
+                const auto &p=arena.passages[link];const int side=p.rooms[0]==room?0:1;
+                auto at=arena.doorApproach(int(link),side);at.y=player.position.y;
+                const float d=distance(at,player.position);
+                if(d<nearest&&!arena.blocked(at,.48f)){nearest=d;safe=at;}
+            }
+            player.position=safe;cancelMove();
+        }
         // Planned paths cannot retain a former collision boundary after demolition.
         for(auto &enemy:enemies)enemy.pathTime=0;
         payBreakables();

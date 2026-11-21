@@ -1,0 +1,7 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "native_cases": 96,
+  "entry": "0x6dfe30",
+  "scope": "Original complete CanBlowOpen helper with supplied ordinary room/door fields and empty inventory. TryBlowOpen preserved as static context only. Canyon blast geometry, gate rendering and optional-leaf allocation are adaptations. Special combat/miniboss/curse/ultra-secret overrides are not enabled.",
+  "full_native_acceptance": false
+}

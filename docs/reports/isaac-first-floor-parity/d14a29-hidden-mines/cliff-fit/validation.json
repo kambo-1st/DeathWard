@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "request": "Fit the old-mine portal into the cliff and optionally reduce its size",
+  "model_width_before": 3.8,
+  "model_width_after": 2.8,
+  "uniform_scale_factor": 0.7368421052631579,
+  "placement": "Five contour samples, local wall alignment, at most .32m contour depth spread, .10m front offset, reachable approach",
+  "ctest": "3/3 passed",
+  "actual_game_renderer": "passed",
+  "screenshots_inspected": [
+    "revealed.png",
+    "inside.png"
+  ],
+  "accepted_preset_unchanged": true,
+  "human_acceptance": "pending",
+  "remaining": [
+    "Human visual acceptance and checkpoint commit",
+    "Map-revealing artifact",
+    "Coin beggar and remaining special rooms",
+    "Coherent complete-floor integration and full native equivalence"
+  ]
+}

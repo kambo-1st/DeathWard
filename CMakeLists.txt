@@ -279,6 +279,7 @@ function(deathward_assets target)
         VERBATIM)
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/shop-cart" "$<TARGET_FILE_DIR:deathward>/assets/props/shop-cart"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/mine-portal" "$<TARGET_FILE_DIR:deathward>/assets/props/mine-portal"
         VERBATIM)
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/campfire" "$<TARGET_FILE_DIR:deathward>/assets/props/campfire"
@@ -368,7 +369,7 @@ if(EMSCRIPTEN)
     list(APPEND web_assets ${web_audio})
     file(GLOB web_cast CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/cinematic_cast/*.glb")
     list(APPEND web_assets ${web_cast} assets/train_opening/arrival.cinematic)
-    list(APPEND web_assets assets/pickups/grab-bag/grab-bag.glb assets/pickups/battery/battery.glb assets/props/donation/donation.glb assets/props/campfire/campfire.glb assets/props/shop-cart/shop-cart.glb assets/pickups/chest/base.glb assets/pickups/chest/lid.glb assets/pickups/key/key.glb)
+    list(APPEND web_assets assets/pickups/grab-bag/grab-bag.glb assets/pickups/battery/battery.glb assets/props/donation/donation.glb assets/props/campfire/campfire.glb assets/props/shop-cart/shop-cart.glb assets/props/mine-portal/mine-portal.glb assets/pickups/chest/base.glb assets/pickups/chest/lid.glb assets/pickups/key/key.glb)
     foreach(asset IN LISTS web_assets)
         target_link_options(deathward PRIVATE "SHELL:--preload-file '${CMAKE_CURRENT_SOURCE_DIR}/${asset}@/${asset}'")
         set_property(TARGET deathward APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${asset}")
@@ -1215,6 +1216,10 @@ add_executable(deathward_shopkeeper_tests tests/shopkeeper_tests.cpp)
 target_link_libraries(deathward_shopkeeper_tests PRIVATE deathward_core)
 target_compile_definitions(deathward_shopkeeper_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 add_test(NAME shopkeeper_delivery COMMAND deathward_shopkeeper_tests)
+    add_executable(deathward_super_secret_tests tests/super_secret_tests.cpp)
+    target_link_libraries(deathward_super_secret_tests PRIVATE deathward_core)
+    target_compile_definitions(deathward_super_secret_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME super_secret_delivery COMMAND deathward_super_secret_tests)
     add_executable(deathward_secret_contents_tests tests/secret_contents_tests.cpp)
     target_link_libraries(deathward_secret_contents_tests PRIVATE deathward_core)
     target_compile_definitions(deathward_secret_contents_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")

@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-21",
+  "request": "Automatic mine transition without E",
+  "cliff_fit": "user acknowledged",
+  "build": "passed",
+  "ctest": "3/3 passed",
+  "game_renderer": "actual WASD entry and return passed; mouse re-entry/camera/contents/staged settings/export/load/Apply/retry/startup passed",
+  "anti_bounce": "held movement and idle arrival checks passed",
+  "concealed_spot": "walking cannot reveal or enter",
+  "preset_unchanged": true,
+  "human_acceptance": "pending",
+  "remaining": [
+    "Human automatic travel review and checkpoint commit",
+    "Map-revealing artifact",
+    "Coin beggar and remaining special-room/full-floor integration",
+    "Full native equivalence"
+  ]
+}

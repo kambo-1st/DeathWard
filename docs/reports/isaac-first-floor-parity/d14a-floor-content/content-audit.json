@@ -253,7 +253,31 @@
         "6.4.0": 1
       },
       "singleton_slots": true,
-      "exact_stb_content_match": true
+      "exact_stb_content_match": true,
+      "deathward_integration": {
+        "delivery": "D14a.28",
+        "access": "compatible opening-floor optional leaf; native allocation unimplemented",
+        "enabled_slots": [
+          1
+        ],
+        "pending_slots": [
+          0
+        ],
+        "enabled_actor": "6.2.0 Blood Donation Machine",
+        "pending_actor": "6.4.0 ordinary coin Beggar",
+        "complete_contents": false,
+        "human_accepted": false,
+        "geometry": "retained canyon graph, dimensions and corridors; both positions checked with uniform content scale",
+        "report": "docs/reports/isaac-first-floor-parity/d14a28-super-secret/README.md"
+      },
+      "deathward_access": {
+        "delivery": "D14a.29",
+        "policy": "seeded non-boss host; concealed bomb spot; revealed old-mine portal; return preserves state",
+        "map": "hidden without revealing-artifact capability, even after visits",
+        "revealing_artifact_implemented": false,
+        "native_connection_geometry": false,
+        "human_accepted": false
+      }
     },
     {
       "native_list_index": 2,
@@ -852,7 +876,15 @@
         "5.20.0": 3
       },
       "singleton_slots": true,
-      "exact_stb_content_match": true
+      "exact_stb_content_match": true,
+      "deathward_access": {
+        "delivery": "D14a.29",
+        "policy": "seeded non-boss host; concealed bomb spot; revealed old-mine portal; return preserves state",
+        "map": "hidden without revealing-artifact capability, even after visits",
+        "revealing_artifact_implemented": false,
+        "native_connection_geometry": false,
+        "human_accepted": false
+      }
     },
     {
       "native_list_index": 6,

@@ -43,6 +43,7 @@ struct RoomCoinSpawn {
 };
 using RoomBombSpawn = RoomCoinSpawn;
 using RoomKeySpawn = RoomCoinSpawn; // Same original-cell/ordinal/identity descriptor.
+struct RoomMachineSpawn {Vector3 position{};uint32_t initSeed=0;int x=0,y=0,ordinal=0;};
 struct RoomLayout {
     Box bounds;
     Vector3 center{}, entry{}, exit{}, objective{}, bossSpawn{};
@@ -55,7 +56,9 @@ struct RoomLayout {
     // Room-wide condition (e.g. a future Flush effect). A river crossing is
     // not automatically a flooded room: dry banks must remain dry gameplay.
     bool flooded = false;
+    bool superSecret = false; // D28 optional second hidden room; not native floor selection.
     bool secret = false; // Optional canyon allocation; source floor selection remains separate.
+    std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1 only; beggar remains pending.
     int sourceSecretTemplate=-1; // Recorded type7/variant8; all twelve slots or none.
     std::array<bool,4> secretWebDestroyed{};
     int sourceCombatTemplate = -1; // Recorded opening-floor encounter, -1 = generated pool.
@@ -84,6 +87,8 @@ struct Passage {
     std::array<bool, 2> sealed{};
     bool locked = false;
     bool secret = false, discovered = false;
+    bool portalReady=false;
+    std::array<Vector3,2> mineFacing{};
     bool concealed() const { return secret && !discovered; }
     bool closed(int side) const {
         return concealed() || locked || sealed[size_t(side)];
@@ -133,9 +138,14 @@ struct Arena {
     int roomCount() const { return int(rooms.size()); }
     std::vector<Passage> passages;
     std::vector<KeyPickup> keys;
-    int shopRoom = -1, secretRoom = -1;
+    int shopRoom = -1, secretRoom = -1, superSecretRoom = -1;
     bool roomRevealed(int index) const;
-    void prepareSecretAccess();
+    bool roomShownOnMap(int index,bool revealingArtifact=false) const {return !rooms.at(size_t(index)).secret||revealingArtifact;}
+    Box surfaceMapBounds() const;
+    void detachSecretRooms();
+    void prepareMinePortals();
+    void prepareSecretAccess(bool super=false);
+    void prepareSuperSecretMachine();
     void prepareSecretContents(); // Uniform fit after terrain; source layout mode only.
     std::vector<Box> secretPits; // Grounded exclusion; shots and flight cross above.
     std::vector<Box> floors, boundaryWalls, obstacles, walls;
@@ -154,7 +164,7 @@ struct Arena {
     Arena() = default;
     explicit Arena(uint64_t seed, MissionTheme missionTheme = MissionTheme::Mine, bool canyonRiver = true,
                    bool tutorial = false, StoryRoom story = StoryRoom::None, int rooms = RoomCount,
-                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false,bool secretRooms=false);
+                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false,bool secretRooms=false,bool superSecretRooms=false);
     bool sourceRoomLocks = false; // Ordinary source lock policy adapted to canyon connections.
     void applyRoomLockPolicy();
     void prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts=0);

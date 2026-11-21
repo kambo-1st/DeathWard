@@ -70,6 +70,7 @@ void planCanyonRoad(Arena &arena) {
         for (size_t i = 0; i < room.passages.size(); ++i)
             for (size_t j = i + 1; j < room.passages.size(); ++j) {
                 const int left = room.passages[i], right = room.passages[j];
+                if(arena.passages[size_t(left)].secret||arena.passages[size_t(right)].secret)continue;
                 auto neighbor = [&](int link) {
                     const auto &p = arena.passages[size_t(link)];
                     return p.rooms[0] == middle ? p.rooms[1] : p.rooms[0];

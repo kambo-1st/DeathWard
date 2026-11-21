@@ -66,13 +66,15 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
     const float objectiveDistance = nearest;
     // Passage hit areas are intentionally generous. They must not steal a
     // visible evidence case, key, pedestal or exit lantern at their edge.
-    if (run.roomClear && !result.objective)
-        for (size_t i = 0; i < run.arena.passages.size(); ++i)
+    if (!result.objective)
+        for (size_t i = 0; i < run.arena.passages.size(); ++i) {
+            const auto &door=run.arena.passages[i];
+            if(door.secret?(!door.discovered||!door.portalReady):!run.roomClear)continue;
             for (int side = 0; side < 2; ++side)
-                if (hits(run.arena.doorApproach(int(i), side), 2.5f, 3.2f)) {
-                    result.objective.reset();
-                    result.door = std::pair{int(i), side};
+                if(door.rooms[size_t(side)]==run.room&&hits(door.secret?run.arena.doorPosition(int(i),side):run.arena.doorApproach(int(i),side),door.secret?2.f:2.5f,3.2f)) {
+                    result.objective.reset();result.door=std::pair{int(i),side};
                 }
+        }
     // Visible pickups and the shopkeeper take priority over passage click areas.
     // Keep opaque scenery and actual interaction objects in front of them solid.
     nearest = objectiveDistance;
@@ -227,7 +229,7 @@ void Game::launch(bool freeMission) {
                                                   nextBalancePreset?nextBalancePreset->shopCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->treasureCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->monstro:MonstroTuning{},
-                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true);
+                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSuperSecretRooms:true);
     startExpedition(std::move(candidate));
     if(search&&arrivalStage()==ArrivalStage::Trail)ArrivalQuest::advance(campaign,ArrivalStage::Trail);
     if(account&&arrivalStage()==ArrivalStage::RourkeTrail)ArrivalQuest::advance(campaign,ArrivalStage::RourkeTrail);
@@ -277,7 +279,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms)return;
+           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms&&action!=Action::ToggleSuperSecretRooms)return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -582,6 +584,7 @@ void Game::perform(Action action) {
             applyBalance(std::move(preset));
             balanceNotice="Owned Sad Onion: next firing interval. Current wait and emitted shots retained.";break;
         }
+        case Action::ToggleSuperSecretRooms:balanceDraft.sourceSuperSecretRooms=!balanceDraft.sourceSuperSecretRooms;balanceNotice="Super-secret access and SOURCE blood machines are staged until Apply map changes.";break;
         case Action::ToggleSecretRooms:balanceDraft.sourceSecretRooms=!balanceDraft.sourceSecretRooms;balanceNotice="Secret access and SOURCE contents are staged until Apply map changes.";break;
         case Action::BalanceRoomHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
         case Action::BalanceClearHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
@@ -1233,7 +1236,8 @@ void Game::updateCamera(float dt) {
         return;
     cameraZoom_ += (cameraZoomTarget_ - cameraZoom_) * (1 - std::exp(-12 * dt));
     const Vector3 target = cameraFocus();
-    camera.target = add(camera.target, mul(sub(target, camera.target), 1 - std::exp(-5 * dt)));
+    if(distance(target,camera.target)>80)camera.target=target; // A mine transition is not a camera flight across the map.
+    else camera.target = add(camera.target, mul(sub(target, camera.target), 1 - std::exp(-5 * dt)));
     camera.position = add(camera.target, cameraOffset());
 }
 bool Game::pointerOverControls() const {
@@ -1335,7 +1339,7 @@ std::vector<Action> Game::menuActions() const {
             balanceRewardsOpen&&balancePropsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::PropsOff,Action::PropsSource,Action::PropsTest,Action::FireDamageDown,Action::FireDamageUp,Action::TogglePropRewards,Action::ApplyMapChanges}:
             balanceRewardsOpen&&balanceRoomHeartsOpen?
-            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::ToggleSecretRooms,Action::BalancePropsTab,Action::ApplyMapChanges}:
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::ToggleSecretRooms,Action::ToggleSuperSecretRooms,Action::BalancePropsTab,Action::ApplyMapChanges}:
             balanceRewardsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::BalanceGoldenChestsTab,Action::ToggleRedHeartRewards,Action::ToggleCoinRewards,Action::ToggleChestRewards,Action::ToggleKeyRewards,Action::ToggleBombRewards,Action::RewardLuckDown,Action::RewardLuckUp,Action::ResetRewardLuck,Action::HeartAppearanceDown,Action::HeartAppearanceUp,Action::ResetHeartAppearance}:
             balanceCombatOpen&&balanceDoorsOpen?

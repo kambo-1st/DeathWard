@@ -1,0 +1,39 @@
+{
+  "scope": "User-selected concealed mine portal access, superseding visible surface-corridor access",
+  "build_passed": true,
+  "ctest": [
+    {
+      "name": "secret_access_delivery",
+      "passed": true
+    },
+    {
+      "name": "secret_contents_delivery",
+      "passed": true
+    },
+    {
+      "name": "super_secret_delivery",
+      "passed": true
+    }
+  ],
+  "sizes_checked": [
+    0.75,
+    1,
+    1.5
+  ],
+  "actual_game_renderer_passed": true,
+  "actual_mouse_portal_entry_passed": true,
+  "camera_snap_and_return_passed": true,
+  "preset_schema": 71,
+  "prior_resolved_fields_unchanged": 74,
+  "accepted_zoom": 165,
+  "revealing_artifact_implemented": false,
+  "native_connection_parity_claimed": false,
+  "human_accepted": false,
+  "remaining": [
+    "Human playtest and checkpoint commit",
+    "Concrete revealing artifact",
+    "Coin beggar and complete recorded super-secret contents",
+    "Other special rooms and coherent full-floor integration",
+    "Full native actor/factory/profile/save-resume acceptance"
+  ]
+}

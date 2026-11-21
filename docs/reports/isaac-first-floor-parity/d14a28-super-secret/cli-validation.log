@@ -1,0 +1,4 @@
+PASS schema69 SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1
+PASS schema70 SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1
+PASS schema71 SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1
+PASS off71 SECRET_ACCESS_REVIEW room=1 secret=2 hp=6 god=0 enabled=1

@@ -1,0 +1,11 @@
+{
+  "original": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a27/campaign.save.balance/export.json",
+  "original_sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+  "isolated": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a28/campaign.save.balance/export.json",
+  "isolated_sha256": "7d1537446a014f2a2589e3faf76b721057fd6dd7571aa7dcc1eaf4100b107138",
+  "prior_fields_unchanged": 73,
+  "new_fields": {
+    "source_super_secret_rooms": true
+  },
+  "schema_version": 71
+}

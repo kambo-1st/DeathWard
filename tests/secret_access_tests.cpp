@@ -1,103 +1,61 @@
 #include "combat/Simulation.hpp"
 #include "core/BalancePreset.hpp"
-#include <chrono>
-#include <fstream>
+#include "world/MinePortalGeometry.hpp"
 #include <iostream>
 #include <queue>
 using namespace dw;
 namespace {
 void check(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
-Simulation generated(uint64_t seed,float scale=1,float route=.26f,bool enabled=true,int level=0) {
-    return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,level,
-        ExpeditionPacing::Compact,defaultMechanics(),scale,7,9,route,true,1,true,true,true,true,true,true,1,1,
-        MonstroTuning{},DukeTuning{},true,25,RoomPropsTuning{},enabled);
-}
+Simulation generated(uint64_t seed=4,float scale=1,bool ordinary=true,bool super=false){return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),scale,7,9,.26f,true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},false,255,RoomPropsTuning{},ordinary,super);}
 void ticks(Simulation &s,int n){for(int i=0;i<n;++i)s.step({});}
-void walk(Simulation &s,Vector3 at){Input in;in.moveTarget=at;s.step(in);for(int i=0;i<4000&&s.moveDestination();++i)s.step({});Input stop;stop.standStill=true;s.step(stop);}
-std::pair<int,int> entrance(Simulation &s) {
-    check(s.arena.secretRoom>=0,"compatible optional secret site");
-    const int p=s.arena.rooms[size_t(s.arena.secretRoom)].passages.front();
-    return {p,s.arena.passages[size_t(p)].rooms[0]==s.arena.secretRoom?1:0};
+void walk(Simulation &s,Vector3 p){Input in;in.moveTarget=p;s.step(in);for(int i=0;i<4000&&s.moveDestination();++i)s.step({});Input stop;stop.standStill=true;s.step(stop);}
+void travel(Simulation &s,int link,int side){const int destination=s.arena.passages[size_t(link)].rooms[size_t(1-side)];Input in;in.doorTarget=std::pair{link,side};s.step(in);for(int i=0;i<2400&&s.room!=destination;++i)s.step({});check(s.room==destination,"mine command enters destination");}
+void walkIntoMine(Simulation &s,int link,int side) {
+ const int from=s.room,next=s.arena.passages[size_t(link)].rooms[size_t(1-side)];
+ walk(s,s.arena.doorApproach(link,side));check(s.room==from,"approach does not teleport from a distance");
+ Input move;move.movement=mul(s.arena.passages[size_t(link)].mineFacing[size_t(side)],-1);
+ for(int i=0;i<240&&s.room==from;++i)s.step(move);
+ check(s.room==next,"walking into opening travels without E or a door command");
 }
-void approach(Simulation &s,int p,int side){s.jumpDebug(s.arena.passages[size_t(p)].rooms[size_t(side)]);s.clearRoomDebug();s.player.position=s.arena.doorApproach(p,side);s.player.position.y=.85f;s.player.hp=6;}
-uint64_t witness() {
-    for(uint64_t seed=1;seed<=100;++seed) {
-        auto s=generated(seed);if(s.arena.secretRoom<0)continue;
-        const auto [p,side]=entrance(s);const auto at=s.arena.doorApproach(p,side);
-        if(s.arena.blocked(at,.48f))continue;
-        std::cout<<"WITNESS seed="<<seed<<" secret="<<s.arena.secretRoom+1<<" parent="<<s.arena.passages[size_t(p)].rooms[size_t(side)]+1<<'\n';return seed;
-    }
-    throw std::runtime_error("No review witness in first 100 seeds");
+void automaticReturn(Simulation &s,int link,int side) {
+ const int from=s.room;walkIntoMine(s,link,side);const int inside=s.room;
+ Input held;held.movement=mul(s.arena.passages[size_t(link)].mineFacing[size_t(1-side)],-1);
+ for(int i=0;i<180;++i)s.step(held);
+ check(s.room==inside,"held movement toward arrival mine cannot bounce back");
+ ticks(s,120);check(s.room==inside,"release and idle at entrance do not teleport");
+ // Walk out of the opening and back in: neither trip supplies Interact/doorTarget.
+ walkIntoMine(s,link,1-side);check(s.room==from,"walk-in return restores host");
+ ticks(s,90);check(s.room==from,"automatic return landing stays put");
 }
-void topology(uint64_t seed) {
-    auto s=generated(seed),old=generated(seed,1,.26f,false);check(s.arena.rooms.size()==old.arena.rooms.size()&&s.arena.passages.size()==old.arena.passages.size(),"same graph counts");
-    for(size_t i=0;i<s.arena.rooms.size();++i)check(distance(s.arena.rooms[i].center,old.arena.rooms[i].center)<.001f&&distance(s.arena.rooms[i].bounds.min,old.arena.rooms[i].bounds.min)<.001f,"room geometry retained");
-    const auto [p,side]=entrance(s);const int secret=s.arena.secretRoom;
-    check(s.arena.rooms[size_t(secret)].passages.size()==1&&!s.arena.roomRevealed(secret)&&!s.arena.passages[size_t(p)].locked,"hidden optional leaf, not keyed lock");
-    check(s.arena.rooms[size_t(secret)].heartSpawns.empty()&&(s.arena.rooms[size_t(secret)].coinSpawns.empty()||s.arena.rooms[size_t(secret)].sourceSecretTemplate==8&&s.arena.rooms[size_t(secret)].coinSpawns.size()==3)&&s.roomEnemies(secret).empty(),"secret keeps peaceful room identity; complete D27 contents or access-only omission");
-    std::vector<bool> seen(s.arena.rooms.size());std::queue<int> q;q.push(0);seen[0]=true;
-    while(!q.empty()){int r=q.front();q.pop();for(int link:s.arena.rooms[size_t(r)].passages){const auto &d=s.arena.passages[size_t(link)];if(d.secret)continue;int next=d.rooms[d.rooms[0]==r?1:0];if(!seen[size_t(next)]){seen[size_t(next)]=true;q.push(next);}}}
-    for(size_t i=0;i<seen.size();++i)check(seen[i]||(int(i)==secret),"secret closure does not block any required route");
-    for(const auto &key:s.arena.keys)check(key.room!=secret,"no mandatory key behind hidden gate");
-    check(old.arena.secretRoom<0&&generated(seed,1,.26f,true,1).arena.secretRoom<0,"OFF and later floors do not allocate opening secret access");
+void play(uint64_t seed,float scale,bool super) {
+ auto s=generated(seed,scale,true,super);const int secret=super?s.arena.superSecretRoom:s.arena.secretRoom;check(secret>=0,"hidden room exists");const auto &site=s.arena.rooms[size_t(secret)];const int link=site.passages.front();auto &door=s.arena.passages[size_t(link)];const int side=door.rooms[0]==secret?1:0,parent=door.rooms[size_t(side)];check(door.portalReady,"both mine endpoints fit");check(s.arena.rooms[size_t(parent)].kind!=RoomKind::Boss&&!s.arena.rooms[size_t(parent)].secret,"host is seeded nonboss surface room");
+ check(!s.arena.roomShownOnMap(secret)&&s.arena.roomShownOnMap(secret,true),"hidden map location requires explicit artifact capability");const auto map=s.arena.surfaceMapBounds();check(site.bounds.min.x>map.max.x+150,"hidden geometry is outside surface render range");
+ s.jumpDebug(parent);s.rooms[size_t(parent)].cleared=true;s.clearRoomDebug();s.player.position=s.arena.doorApproach(link,side);s.player.position.y=.85f;const auto outside=s.player.position;
+ check(s.demolitionHint().find("MINE")==std::string::npos&&s.demolitionHint().find("WALL")==std::string::npos,"no concealed entrance prompt");check(!s.useDoor(link,side),"undiscovered mine rejects interaction");s.requestDoor(link,side);check(!s.moveDestination(),"undiscovered mine cannot be targeted");check(s.arena.path(outside,s.arena.doorApproach(link,1-side),.48f).empty(),"no walkable surface connection");
+ for(int end=0;end<2;++end) {
+  const auto at=s.arena.doorPosition(link,end),facing=door.mineFacing[size_t(end)];const Vector3 right{facing.z,0,-facing.x};
+  check(!s.arena.blocked(s.arena.doorApproach(link,end),.6f),"cliff mine retains clear approach");
+  for(float offset:{-1.25f,-.65f,0.f,.65f,1.25f}) {
+   const auto back=add(add(at,mul(right,offset)),mul(facing,-.45f));
+   check(s.arena.canyon->height(back.x,back.z)>CanyonTerrain::WalkableHeight,"entire smaller frame seats against cliff within 45cm");
+  }
+ }
+ const auto body=minePortalGeometry::frame(s.arena.doorPosition(link,side),door.mineFacing[size_t(side)])[0];auto pillar=mul(add(body.min,body.max),.5f);pillar.y=.85f;
+ const auto hasFrame=[&]{return std::any_of(s.arena.walls.begin(),s.arena.walls.end(),[&](const Box &b){return distance(b.min,body.min)<.001f&&distance(b.max,body.max)<.001f;});};
+ check(!hasFrame(),"concealed entrance has no invisible timber collider (natural cliff retained)");
+ Input toward;toward.movement=mul(door.mineFacing[size_t(side)],-1);for(int i=0;i<100;++i)s.step(toward);
+ check(s.room==parent&&!door.discovered,"walking at concealed spot does not reveal or enter");s.player.position=outside;ticks(s,1);
+ Event wrong;wrong.type=EventType::Explosion;wrong.position=s.arena.rooms[size_t(parent)].center;wrong.radius=1;wrong.damage=100;wrong.demolition=Demolition::SpentDynamite;wrong.ordinaryRockBlast=true;s.queueRoot(wrong);ticks(s,1);check(!door.discovered,"bomb elsewhere does not reveal mine");
+ const int count=s.dynamite;check(s.placeDynamite()&&s.dynamite==count-1,"normal bomb placed near precise spot");walk(s,add(outside,mul(door.mineFacing[size_t(side)],5)));ticks(s,110);check(door.discovered&&s.player.hp==6,"correct spot reveals mine with safe retreat");check(hasFrame()&&s.arena.blocked(pillar,.1f),"revealed wood frame has physical collision");check(!s.arena.roomShownOnMap(secret),"discovery does not grant map artifact");
+ automaticReturn(s,link,side);
+ travel(s,link,side);check(s.roomClear&&s.arena.rooms[size_t(s.room)].secret,"portal reaches peaceful hidden room");const auto position=s.player.position;ticks(s,90);check(s.room==secret&&distance(position,s.player.position)<.01f,"arrival does not bounce back");travel(s,link,1-side);check(s.room==parent&&door.discovered,"return retains discovered entrance");travel(s,link,side);check(s.room==secret,"repeat entry remains usable");s.player.hp=4;s.resizeRooms(scale,7,9,.27f);check(s.player.hp==4&&!s.arena.rooms[size_t(s.room)].secret&&!s.arena.blocked(s.player.position,.48f),"Apply safely returns outside and preserves injury");
+ std::cout<<"PASS mine reveal/automatic walk/held-input guard/travel/return/map/Apply seed="<<seed<<" scale="<<scale<<" super="<<super<<'\n';
 }
-void play(uint64_t seed,float scale,float routes) {
-    auto s=generated(seed,scale,routes);const auto [p,side]=entrance(s);approach(s,p,side);
-    const int parent=s.room,secret=s.arena.secretRoom;const auto outside=s.player.position;
-    auto inside=s.arena.doorApproach(p,1-side);inside.y=.85f;
-    check(!s.arena.clear(outside,inside,.48f)&&s.arena.trace(outside,inside,.1f).hit,"closed entrance blocks bodies and shots");
-    const auto blockedPath=s.arena.path(outside,inside,.48f);
-    check(blockedPath.empty()||distance(blockedPath.back(),inside)>.2f,"navigation cannot flank the concealed wall");
-    s.keys=99;s.goldenKey=true;check(!s.useDoor(p,side)&&s.keys==99,"keys/golden key cannot reveal");s.requestDoor(p,side);check(!s.moveDestination(),"click cannot bypass");
-    Input push;push.movement=unit(sub(inside,outside));push.dodge=true;s.step(push);push.dodge=false;for(int i=0;i<90;++i)s.step(push);
-    check(s.room==parent&&!s.arena.passages[size_t(p)].discovered,"movement/dodge cannot bypass");
-    Input stop;stop.standStill=true;s.step(stop);s.player.position=outside;s.player.dodge=s.player.dodgeCooldown=0;
-    // Ordinary shots impact the same blocker but do not invoke demolition.
-    Input shot;shot.fire=true;shot.aim=inside;for(int i=0;i<90;++i)s.step(shot);
-    check(!s.arena.passages[size_t(p)].discovered,"ordinary shots cannot reveal");
-    s.player.position=outside;s.inventoryBombTuning=InventoryBombTuning{};const int bombs=s.dynamite;
-    check(s.placeDynamite()&&s.dynamite==bombs-1,"ordinary placed dynamite admission");
-    auto away=add(outside,mul(unit(sub(outside,s.arena.doorPosition(p,side))),5));walk(s,away);ticks(s,110);
-    check(s.arena.passages[size_t(p)].discovered&&s.arena.roomRevealed(secret)&&s.arena.clear(outside,inside,.48f),"blast reveals map and removes both physical barriers");
-    check(s.player.hp==6&&s.keys==99,"step away avoids damage, no key spent");
-    walk(s,inside);check(s.room==secret&&s.roomClear,"real movement enters peaceful secret");
-    walk(s,outside);check(s.room==parent&&s.arena.passages[size_t(p)].discovered,"real leave retains discovery");
-    walk(s,inside);check(s.room==secret,"real revisit stays open");
-    s.player.hp=4;s.resizeRooms(scale,7,9,routes==.26f?.27f:.26f);
-    check(s.sourceSecretRooms&&(s.arena.secretRoom<0||!s.arena.roomRevealed(s.arena.secretRoom))&&s.room!=s.arena.secretRoom&&s.player.hp==4&&!s.arena.blocked(s.player.position,.48f),"Apply resets discovery and safely returns outside while retaining injury");
-    std::cout<<"PASS physical access scale="<<scale<<" routes="<<routes<<'\n';
+void combatEscape() {
+ auto s=generated(159,1,true,true);const int secret=s.arena.superSecretRoom,link=s.arena.rooms[size_t(secret)].passages.front();auto &portal=s.arena.passages[size_t(link)];const int side=portal.rooms[0]==secret?1:0,parent=portal.rooms[size_t(side)];
+ s.jumpDebug(parent);check(!s.roomClear&&s.roomThreats()>0,"live combat host witness");s.player.position=s.arena.doorApproach(link,side);s.godMode=true;s.inventoryBombTuning=InventoryBombTuning{};s.inventoryBombTuning->damage=1;check(s.placeDynamite(),"combat discovery bomb");ticks(s,100);check(portal.discovered&&!s.roomClear,"mine opens without clearing host");walkIntoMine(s,link,side);check(!s.rooms[size_t(parent)].cleared&&!s.roomEnemies(parent).empty(),"escape preserves resident encounter");travel(s,link,1-side);check(!s.roomClear&&s.roomThreats()>0&&portal.discovered,"return restores unfinished combat");travel(s,link,side);check(s.room==secret,"mine remains usable during combat");
+ std::cout<<"PASS mine combat escape / resident persistence / return\n";
 }
-void rejected(uint64_t seed) {
-    for(int mode=0;mode<4;++mode) {
-        auto s=generated(seed);const auto [p,side]=entrance(s);approach(s,p,side);const auto outside=s.player.position;
-        Event e;e.type=EventType::Explosion;e.position=outside;e.position.y=.18f;e.radius=3.2f;e.damage=320;e.demolition=Demolition::SpentDynamite;e.ordinaryRockBlast=true;e.explosionLineCheck=true;
-        if(mode==0)e.position=add(e.position,mul(unit(sub(outside,s.arena.doorPosition(p,side))),8));
-        if(mode==1)e.demolition=Demolition::Soft;
-        if(mode==2)e.radius=0;
-        if(mode==3){auto middle=mul(add(outside,s.arena.doorPosition(p,side)),.5f);s.arena.obstacles.push_back({add(middle,{-1,-2,-1}),add(middle,{1,4,1})});s.arena.rebuildWalls();}
-        s.queueRoot(e);ticks(s,1);check(!s.arena.passages[size_t(p)].discovered,"distant/unsupported/occluded blast cannot reveal");
-    }
+void topology(){auto s=generated(159,1,true,true);auto old=generated(159,1,false,false);check(s.arena.roomCount()==old.arena.roomCount(),"surface count retained");for(size_t i=0;i<s.arena.rooms.size();++i)if(!s.arena.rooms[i].secret)check(distance(s.arena.rooms[i].center,old.arena.rooms[i].center)<.001f,"normal rooms retain coordinates");std::vector<bool> seen(s.rooms.size());std::queue<int> q;q.push(0);seen[0]=true;while(!q.empty()){auto r=q.front();q.pop();for(int p:s.arena.rooms[size_t(r)].passages){auto &d=s.arena.passages[size_t(p)];if(d.secret)continue;int n=d.rooms[d.rooms[0]==r?1:0];if(!seen[size_t(n)]){seen[size_t(n)]=true;q.push(n);}}}for(size_t i=0;i<seen.size();++i)check(seen[i]||s.arena.rooms[i].secret,"required surface routes remain open");for(const auto &key:s.arena.keys)check(!s.arena.rooms[size_t(key.room)].secret,"mandatory keys never hidden");auto duplicate=generated(159,1,true,true);for(size_t i=0;i<s.arena.passages.size();++i)if(s.arena.passages[i].secret){check(s.arena.passages[i].rooms==duplicate.arena.passages[i].rooms&&distance(s.arena.passages[i].from,duplicate.arena.passages[i].from)<.001f,"host and spot repeat with same seed");}}
 }
-void combatEscape(uint64_t seed) {
-    auto s=generated(seed);const auto [p,side]=entrance(s);const int parent=s.arena.passages[size_t(p)].rooms[size_t(side)],secret=s.arena.secretRoom;
-    s.jumpDebug(parent);check(!s.roomClear&&s.roomThreats()>0,"ordinary uncleared approach witness");
-    s.player.position=s.arena.doorApproach(p,side);const auto outside=s.player.position;
-    s.inventoryBombTuning=InventoryBombTuning{};s.inventoryBombTuning->damage=1;s.godMode=true;
-    check(s.placeDynamite(),"low-damage ordinary test bomb");ticks(s,100);
-    check(!s.roomClear&&s.arena.passages[size_t(p)].discovered&&s.arena.passages[size_t(p)].open(),"secret opens during combat without clearing enemies");
-    auto inside=s.arena.doorApproach(p,1-side);inside.y=.85f;walk(s,inside);
-    check(s.room==secret&&!s.rooms[size_t(parent)].cleared&&!s.roomEnemies(parent).empty(),"physical escape preserves resident encounter");
-    walk(s,outside);check(s.room==parent&&!s.roomClear&&s.arena.passages[size_t(p)].open(),"re-entry restores fight but retains secret escape");
-    walk(s,inside);check(s.room==secret,"escape remains usable after re-entry");
-    std::cout<<"PASS uncleared combat escape/re-entry and resident persistence\n";
-}
-void presets(){
-    auto p=BalancePreset::load(std::filesystem::path(DEATHWARD_TEST_ROOT)/"docs/reports/isaac-first-floor-parity/d14a25-latch-key/review-preset.json",defaultMechanics()->fingerprint());
-    check(p.sourceSecretRooms&&p.defaultZoomPercent==165,"schema69 migration keeps accepted zoom and enables selected access");
-    const auto file=std::filesystem::temp_directory_path()/("dw-secret-preset-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count())+".json");
-    for(bool enabled:{true,false}){p.sourceSecretRooms=enabled;p.save(file);check(BalancePreset::load(file,p.mechanicsFingerprint).json()==p.json(),"schema70 roundtrip");}
-    for(const char *section:{"reference","resolved","overrides"}){auto bad=p.json();auto pos=bad.find("\"source_secret_rooms\":",bad.find(std::string("\"")+section+"\""));auto end=bad.find(',',pos);bad.replace(pos,end-pos,"\"source_secret_rooms\": 1");std::ofstream(file)<<bad;bool rejected=false;try{BalancePreset::load(file,p.mechanicsFingerprint);}catch(...){rejected=true;}check(rejected,"invalid reference/setting/override rejected");}
-    std::filesystem::remove(file);
-}
-}
-int main(int argc,char **argv){try{std::cout<<std::unitbuf;const auto seed=witness();if(argc>1)return 0;topology(seed);for(float scale:{.75f,1.f,1.5f})play(seed,scale,.26f);for(float routes:{.25f,2.f})play(seed,1,routes);rejected(seed);combatEscape(seed);presets();std::cout<<"PASS secret access delivery\n";}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
+int main(){try{std::cout<<std::unitbuf;topology();combatEscape();for(float scale:{.75f,1.f,1.5f})play(4,scale,false);play(159,1,true);std::cout<<"PASS concealed mine access\n";}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

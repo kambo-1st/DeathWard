@@ -1,0 +1,77 @@
+{
+  "accepted_previous_commit": "476bddaf",
+  "build": {
+    "target": "deathward",
+    "passed": true
+  },
+  "native": {
+    "door_admission_cases": 96,
+    "slot_sequence_cases": 258,
+    "cpp_slot_comparisons": 258,
+    "passed": true
+  },
+  "focused_ctest_suites": [
+    {
+      "name": "super_secret_delivery",
+      "passed": true
+    },
+    {
+      "name": "secret_contents_delivery",
+      "passed": true
+    },
+    {
+      "name": "secret_access_delivery",
+      "passed": true
+    },
+    {
+      "name": "temperance_delivery",
+      "passed": true
+    },
+    {
+      "name": "blood_machine_explosion_delivery",
+      "passed": true
+    },
+    {
+      "name": "balance_preset_contract",
+      "passed": true
+    }
+  ],
+  "generated_sizes": [
+    {
+      "scale": 0.75,
+      "seed": 48,
+      "hidden_displayed_room": 2,
+      "passed": true
+    },
+    {
+      "scale": 1,
+      "seed": 159,
+      "hidden_displayed_room": 5,
+      "passed": true
+    },
+    {
+      "scale": 1.5,
+      "seed": 163,
+      "hidden_displayed_room": 6,
+      "passed": true
+    }
+  ],
+  "actual_game_renderer": {
+    "passed": true,
+    "log": "game-validation.log"
+  },
+  "cli_cases": 4,
+  "prior_user_fields_preserved": 73,
+  "human_accepted": false,
+  "complete_recorded_room": false,
+  "missing_recorded_slot": {
+    "ordinal": 0,
+    "actor": "6.4.0 coin beggar"
+  },
+  "limitations": [
+    "Native floor selection and complete8.14.20 contents remain open.",
+    "No compatible optional leaf means no allocation; fit failure retains access only.",
+    "Canyon geometry, descriptor seed/direct initialization and supported machine profile are adapters.",
+    "Full native actor/factory/profile/physics/save-resume and remaining special rooms remain unfinished."
+  ]
+}

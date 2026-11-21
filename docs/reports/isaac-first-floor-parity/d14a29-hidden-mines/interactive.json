@@ -1,0 +1,20 @@
+{
+  "pid": 1296972,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "159",
+    "--review-super-secret-room",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a29/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a29/interactive-review/campaign.save"
+  ],
+  "log": "/tmp/deathward-hidden-mines/auto-interactive.log",
+  "review_starts_near_unmarked_spot": true,
+  "ordinary_launch_has_no_hint": true,
+  "cliff_fit": true,
+  "automatic_travel": true
+}

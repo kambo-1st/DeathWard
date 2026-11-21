@@ -1,0 +1,68 @@
+Start testing: Nov 21 17:05 CET
+----------------------------------------------------------
+196/221 Testing: secret_access_delivery
+196/221 Test: secret_access_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_secret_access_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"secret_access_delivery" start time: Nov 21 17:05 CET
+Output:
+----------------------------------------------------------
+PASS mine combat escape / resident persistence / return
+PASS mine reveal/travel/return/map/Apply seed=4 scale=0.75 super=0
+PASS mine reveal/travel/return/map/Apply seed=4 scale=1 super=0
+PASS mine reveal/travel/return/map/Apply seed=4 scale=1.5 super=0
+PASS mine reveal/travel/return/map/Apply seed=159 scale=1 super=1
+PASS concealed mine access
+<end of output>
+Test time =  10.62 sec
+----------------------------------------------------------
+Test Passed.
+"secret_access_delivery" end time: Nov 21 17:05 CET
+"secret_access_delivery" time elapsed: 00:00:10
+----------------------------------------------------------
+
+195/221 Testing: secret_contents_delivery
+195/221 Test: secret_contents_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_secret_contents_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"secret_contents_delivery" start time: Nov 21 17:05 CET
+Output:
+----------------------------------------------------------
+PASS native slots/secret coins/web admission/player slow/variant0 keeper comparisons
+LAYOUT scale=0.75 room=2 template=8 cell=1.12726
+PASS scale=0.75 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+LAYOUT scale=1 room=2 template=8 cell=1.54535
+PASS scale=1 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+LAYOUT scale=1.5 room=2 template=8 cell=2.38154
+PASS scale=1.5 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+PASS secret contents delivery
+<end of output>
+Test time =  15.64 sec
+----------------------------------------------------------
+Test Passed.
+"secret_contents_delivery" end time: Nov 21 17:05 CET
+"secret_contents_delivery" time elapsed: 00:00:15
+----------------------------------------------------------
+
+194/221 Testing: super_secret_delivery
+194/221 Test: super_secret_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_super_secret_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"super_secret_delivery" start time: Nov 21 17:05 CET
+Output:
+----------------------------------------------------------
+PASS 258 native slot comparisons
+PASS topology/independent switches/source mode
+PASS real access/donation/revisit/destruction/Apply scale=1
+PASS real access/donation/revisit/destruction/Apply scale=0.75
+PASS real access/donation/revisit/destruction/Apply scale=1.5
+PASS super-secret delivery
+<end of output>
+Test time =   8.86 sec
+----------------------------------------------------------
+Test Passed.
+"super_secret_delivery" end time: Nov 21 17:05 CET
+"super_secret_delivery" time elapsed: 00:00:08
+----------------------------------------------------------
+
+End testing: Nov 21 17:05 CET

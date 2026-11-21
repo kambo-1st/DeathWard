@@ -73,11 +73,11 @@ void planBoundaryRiver(const Arena &arena, CanyonTerrain &field) {
     float best = 10000;
     for (Vector3 outward : {Vector3{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}}) {
         float outer = -10000;
-        for (const auto &room : arena.rooms)
+        for (const auto &room : arena.rooms)if(!room.secret)
             outer = std::max(outer, dot(room.center, outward));
         std::vector<int> rooms;
         for (int i = 0; i < int(arena.rooms.size()); ++i)
-            if (dot(arena.rooms[size_t(i)].center, outward) >= outer - .1f &&
+            if (!arena.rooms[size_t(i)].secret&&dot(arena.rooms[size_t(i)].center, outward) >= outer - .1f &&
                 !(arena.profile.active()&&arena.rooms[size_t(i)].kind==RoomKind::Boss)&&
                 arena.rooms[size_t(i)].sourceCombatTemplate<0&&arena.rooms[size_t(i)].sourceObstacleTemplate<0)
                 rooms.push_back(i);
@@ -99,7 +99,8 @@ void planBoundaryRiver(const Arena &arena, CanyonTerrain &field) {
         maximum{field.x + (field.width - 1) * field.step, 0, field.z + (field.depth - 1) * field.step};
     const float start = std::min(dot(minimum, tangent), dot(maximum, tangent));
     const float end = std::max(dot(minimum, tangent), dot(maximum, tangent));
-    const float outer = std::max(dot(arena.bounds.min, outward), dot(arena.bounds.max, outward));
+    const auto surface=arena.surfaceMapBounds();
+    const float outer = std::max(dot(surface.min, outward), dot(surface.max, outward));
     const float phase = rng.real(0, 2 * Pi);
     float along = 0;
     const int count = int(std::ceil((end - start) / field.step));

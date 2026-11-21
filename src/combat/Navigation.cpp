@@ -292,6 +292,11 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         movePath_=arena.path(player.position,target,.48f);
         return;
     }
+    for(size_t i=0;i<arena.passages.size();++i) {
+        const auto &portal=arena.passages[i];if(!portal.secret||!portal.discovered||!portal.portalReady)continue;
+        const int side=portal.rooms[0]==room?0:portal.rooms[1]==room?1:-1;
+        if(side>=0&&planarDistance(target,arena.doorPosition(int(i),side))<2.2f){requestDoor(int(i),side);return;}
+    }
     // A chest click means approach its reachable edge, not its blocked center.
     // Choose by actual path length so cover and other bodies still participate.
     for(const auto &m:coinDonationMachines)if(m.room==room&&m.phase!=CoinDonationMachine::Phase::Destroyed&&planarDistance(target,m.position)<1) {
@@ -423,7 +428,7 @@ std::string Simulation::nearbyInteraction() const {
     for (size_t i = 0; i < arena.passages.size(); ++i)
             for (int side = 0; side < 2; ++side)
                 if ((roomClear||arena.passages[i].secret)&&!arena.passages[i].concealed()&&arena.passages[i].rooms[size_t(side)]==room&&distance(player.position, arena.doorApproach(int(i), side)) < 2.8f)
-                    return arena.passages[i].locked ? keyedDoorCost==0?"UNLOCK (FREE)":
+                    return arena.passages[i].secret ? "OLD MINE / WALK INTO ENTRANCE" : arena.passages[i].locked ? keyedDoorCost==0?"UNLOCK (FREE)":
                         "UNLOCK ("+std::to_string(keyedDoorCost)+(keyedDoorCost==1?" KEY)":" KEYS)") : "ENTER";
     return {};
 }
@@ -436,12 +441,6 @@ std::string Simulation::demolitionWarning() const {
 }
 std::string Simulation::demolitionHint() const {
     if(const auto warning=demolitionWarning();!warning.empty())return warning;
-    for(size_t i=0;i<arena.passages.size();++i) {
-        const auto &door=arena.passages[i];
-        const int side=door.rooms[0]==room?0:door.rooms[1]==room?1:-1;
-        if(side>=0&&door.concealed()&&distance(player.position,arena.doorApproach(int(i),side))<2.8f)
-            return "CRACKED WALL / DYNAMITE";
-    }
     for (const auto &prop : arena.breakables) {
         if (!prop.solid() || prop.room != room || prop.kind == BreakableKind::CacheSide || prop.kind == BreakableKind::Dung) continue;
         if (distance(player.position,mul(add(prop.bounds.min,prop.bounds.max),.5f)) > 3.8f) continue;

@@ -139,6 +139,7 @@ void buildCanyon(Arena &arena, bool river) {
         const Vector3 side{-direction.z, 0, direction.x};
         const float span = distance(passage.from, passage.to);
         const float bend = rng.real(-1, 1) * std::min(7.f, span * .22f);
+        if(passage.secret)continue; // Hidden mines have no physical surface corridor.
         std::vector<Vector3> points;
         for (int n = 0; n <= 16; ++n) {
             const float t = float(n) / 16;
@@ -297,13 +298,14 @@ void buildCanyon(Arena &arena, bool river) {
         for (int x = 0; x < field->width; ++x) {
             Vector3 p{field->x + x * field->step, 0, field->z + z * field->step};
             const float d = distanceToFloor(p);
+            const bool hiddenPocket=std::any_of(arena.rooms.begin(),arena.rooms.end(),[&](const auto &r){return r.secret&&p.x>r.bounds.min.x-12&&p.x<r.bounds.max.x+12&&p.z>r.bounds.min.z-12&&p.z<r.bounds.max.z+12;});
             const float crag =
                 .65f * std::sin(p.x * .63f + p.z * .41f) + .4f * std::sin(p.z * .87f - p.x * .33f);
             const float plateau = mesa.height(p.x, p.z);
             // A short, irregular shoulder produces tall angular faces, rather
             // than a broad ramp. The foot still starts outside the reserved floor.
             float height = plateau * smooth(.35f, 2.8f + crag, d);
-            if (field->riverKind == CanyonRiverKind::Boundary) {
+            if (!hiddenPocket&&field->riverKind == CanyonRiverKind::Boundary) {
                 const auto water = field->riverSample(p);
                 const float outward = -water.side;
                 if (outward >= 0) {

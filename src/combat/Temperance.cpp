@@ -80,7 +80,13 @@ void Simulation::deliverBloodRewards() {
         }return false;
     });
 }
+void Simulation::deliverRoomBloodMachine() {
+    if(room<0||room>=int(rooms.size())||rooms[size_t(room)].roomBloodMachineDelivered)return;
+    const auto &spawn=arena.rooms[size_t(room)].bloodMachineSpawn;
+    if(spawn&&spawnBloodMachine(spawn->position,spawn->initSeed))rooms[size_t(room)].roomBloodMachineDelivered=true;
+}
 void Simulation::updateBloodMachines(float dt) {
+    deliverRoomBloodMachine();
     ivBagCooldown=std::max(0.,ivBagCooldown-double(dt));deliverShopCard();
     for(auto &m:bloodMachines)if(m.room==room){
         if(m.phase==BloodMachine::Phase::Idle){

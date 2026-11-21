@@ -1,5 +1,6 @@
 #include "world/DungGeometry.hpp"
 #include "world/SourceSecretRoom.hpp"
+#include "world/MinePortalGeometry.hpp"
 #include "render/Renderer.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "items/Items.hpp"
@@ -840,6 +841,11 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
         const auto hit=GetRayCollisionBox(ray,{box.min,box.max});
         if(hit.hit&&(!best.hit||hit.distance<best.distance))best=hit;
     }
+    for(const auto &portal:run.arena.passages)if(portal.secret&&portal.discovered&&portal.portalReady) {
+        const int side=portal.rooms[0]==run.room?0:portal.rooms[1]==run.room?1:-1;if(side<0)continue;
+        const auto b=minePortalGeometry::pickBounds(side==0?portal.from:portal.to,portal.mineFacing[size_t(side)]);
+        const auto hit=GetRayCollisionBox(ray,{b.min,b.max});if(hit.hit&&(!best.hit||hit.distance<best.distance))best=hit;
+    }
     for(const auto &p:run.arena.breakables) {
         if(!p.solid()||propOccludes(p,camera,run.player.position))continue;
         auto hit=GetRayCollisionBox(ray,{p.bounds.min,p.bounds.max});
@@ -935,6 +941,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if(visible(prop.bounds)&&(depthOnly||!propOccludes(prop,camera,run.player.position)))
                 breakableModel(prop,float(run.stats.duration),Color{130,115,92,255},255,depthOnly);
         for (const auto &passage : run.arena.passages) {
+            if(passage.secret)continue;
             if (!visible(passage.floor))
                 continue;
             const auto direction = unit(sub(passage.to, passage.from));
@@ -1094,6 +1101,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     if(run.arena.shopRoom>=0)shopCartModel_.prepare();
     const auto drawShopCarts=[&](Shader shader,Texture2D shadowMap) {
+        for(const auto &portal:run.arena.passages)if(portal.secret&&portal.discovered&&portal.portalReady) {
+            const int side=portal.rooms[0]==run.room?0:portal.rooms[1]==run.room?1:-1;
+            if(side>=0)minePortalModel_.draw(side==0?portal.from:portal.to,portal.mineFacing[size_t(side)],shader,shadowMap);
+        }
         for(const auto &site:run.arena.rooms)if(site.kind==RoomKind::Shop&&!site.keeper.destroyed&&distance(run.player.position,site.center)<60)
             shopCartModel_.draw(site.center,shader,shadowMap);
     };
@@ -1231,6 +1242,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     enemies(false);
     lighting.endPrimitives();
     for (const auto &passage : run.arena.passages) {
+        if(passage.secret)continue;
         if (!visible(passage.floor))
             continue;
         Vector3 direction = unit(sub(passage.to, passage.from));
@@ -2015,7 +2027,7 @@ void Renderer::dungeonMap(const Game &game) {
              "KEYS " + std::to_string(run.keys) + (run.goldenKey?" + GOLD":"") + "   POWERS " + std::to_string(run.powerUpsTaken) + " / " + std::to_string(totalPowers),
          1053, 201, 11, Paper);
     text("MONEY " + number(run.money()), 1053, 216, 11, Gold);
-    const auto &bounds = run.arena.bounds;
+    const auto bounds = run.arena.surfaceMapBounds();
     const float scale = std::min(188 / (bounds.max.x - bounds.min.x), 120 / (bounds.max.z - bounds.min.z));
     auto point = [&](Vector3 p) -> Vector2 {
         return {1148 + (p.x - (bounds.min.x + bounds.max.x) / 2) * scale,
@@ -2028,9 +2040,9 @@ void Renderer::dungeonMap(const Game &game) {
             color);
     };
     for (const auto &passage : run.arena.passages)
-        if(!passage.concealed())rectangle(passage.floor, passage.locked ? Gold : passage.open() ? Teal : Rust);
+        if(!passage.secret)rectangle(passage.floor, passage.locked ? Gold : passage.open() ? Teal : Rust);
     for (int i = 0; i < run.arena.roomCount(); ++i) {
-        if(!run.arena.roomRevealed(i))continue;
+        if(!run.arena.roomShownOnMap(i))continue;
         for (const auto &box : run.arena.rooms[size_t(i)].floors)
             rectangle(box, i == run.room ? Gold : run.rooms[size_t(i)].cleared ? Teal : Border);
         auto at = point(run.arena.rooms[size_t(i)].center);
@@ -2051,7 +2063,13 @@ void Renderer::dungeonMap(const Game &game) {
         }
         text(label, at.x - 4, at.y - 4, 9, run.rooms[size_t(i)].visited ? Ink : Paper);
     }
-    auto at = point(run.player.position);
+    auto mapPlayer=run.player.position;
+    if(run.arena.rooms[size_t(run.room)].secret) {
+        const int link=run.arena.rooms[size_t(run.room)].passages.front();
+        const auto &portal=run.arena.passages[size_t(link)];
+        mapPlayer=run.arena.doorPosition(link,portal.rooms[0]==run.room?1:0);
+    }
+    auto at = point(mapPlayer);
     DrawCircleV({at.x * sx_, at.y * sy_}, 3.5f * std::min(sx_, sy_), Paper);
 }
 void Renderer::floorExitMarker(const Game &game) {
@@ -2850,11 +2868,13 @@ Action Renderer::balancePanel(const Game &game) {
             if(button(Action::RoomHeartsOff,"OFF",205,250,150,40,mode==0))return Action::RoomHeartsOff;
             if(button(Action::RoomHeartsSource,"SOURCE LAYOUTS",375,250,300,40,mode==1))return Action::RoomHeartsSource;
             if(button(Action::RoomHeartsTest,"FULL + HALF TEST",695,250,380,40,mode==2))return Action::RoomHeartsTest;
+            if(button(Action::ToggleSuperSecretRooms,game.balanceDraft.sourceSuperSecretRooms?"SUPER-SECRET ACCESS: ON":"SUPER-SECRET ACCESS: OFF",655,301,420,34,game.balanceDraft.sourceSuperSecretRooms))return Action::ToggleSuperSecretRooms;
             if(button(Action::ToggleSecretRooms,game.balanceDraft.sourceSecretRooms?"SECRET ACCESS: ON":"SECRET ACCESS: OFF",205,301,420,34,game.balanceDraft.sourceSecretRooms))return Action::ToggleSecretRooms;
-            text("SOURCE + FIRE/POOP layouts: three coins, a keeper, four webs and four pits.",205,347,13,Muted);
+            text("Secret entrances are hidden. Dynamite can uncover an old mine.",205,347,13,Muted);
             text("Opening floor only. Room-clear rewards keep their separate settings.",205,364,14,Teal);
             std::string locations;
             if(game.run)for(int i=0;i<game.run->arena.roomCount();++i) {
+                if(!game.run->arena.roomShownOnMap(i))continue;
                 if(!game.run->arena.rooms[size_t(i)].bombSpawns.empty()||!game.run->arena.rooms[size_t(i)].keySpawns.empty()||!game.run->arena.rooms[size_t(i)].coinSpawns.empty()||!game.run->arena.rooms[size_t(i)].chestSpawns.empty()||
                    std::any_of(game.run->heartPickups.begin(),game.run->heartPickups.end(),[&](const auto &h){return h.placedInLayout&&h.room==i;}))
                     locations+=(locations.empty()?"":", ")+std::to_string(i+1);

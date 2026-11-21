@@ -32,8 +32,8 @@ void Game::archiveBalance(const BalancePreset &preset) const {
 void Game::applyBalance(BalancePreset preset,bool refreshShop) {
     preset.validate();archiveBalance(preset); // No partial runtime update on validation/write failure.
     const bool zoomChanged=preset.defaultZoomPercent!=balancePreset.defaultZoomPercent;
-    const bool resize=run&&(preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
-    if(resize)run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms); // Constructs first; an invalid/unsafe edit leaves the expedition intact.
+    const bool resize=run&&(preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
+    if(resize)run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms); // Constructs first; an invalid/unsafe edit leaves the expedition intact.
     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
     balanceDraft.tearsPerSecond=balancePreset.tearsPerSecond;balanceDraft.shotSpeed=balancePreset.shotSpeed;
@@ -140,7 +140,7 @@ bool Game::hasPendingMapChanges() const {
     return (run&&balanceDraft.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||balanceDraft.shopLevelOverride!=balancePreset.shopLevelOverride||balanceDraft.roomSizeScale!=balancePreset.roomSizeScale||
         balanceDraft.roomMinHalfTiles!=balancePreset.roomMinHalfTiles||
         balanceDraft.roomMaxHalfTiles!=balancePreset.roomMaxHalfTiles||
-        balanceDraft.sourceSecretRooms!=balancePreset.sourceSecretRooms||balanceDraft.roomProps.layouts!=balancePreset.roomProps.layouts||balanceDraft.bossRewardItem!=balancePreset.bossRewardItem||balanceDraft.seededBosses!=balancePreset.seededBosses||balanceDraft.duke.enabled!=balancePreset.duke.enabled||balanceDraft.monstro.enabled!=balancePreset.monstro.enabled||balanceDraft.routeLengthScale!=balancePreset.routeLengthScale||balanceDraft.sourceCombatRoom!=balancePreset.sourceCombatRoom||balanceDraft.roomHeartLayouts!=balancePreset.roomHeartLayouts||balanceDraft.sourceRoomLocks!=balancePreset.sourceRoomLocks||balanceDraft.sourceTreasureUpgrade!=balancePreset.sourceTreasureUpgrade||balanceDraft.sourceShopHeart!=balancePreset.sourceShopHeart||balanceDraft.sourceShopKey!=balancePreset.sourceShopKey||balanceDraft.sourceShopVariation!=balancePreset.sourceShopVariation||balanceDraft.shopCollectiblePool!=balancePreset.shopCollectiblePool||balanceDraft.treasureCollectiblePool!=balancePreset.treasureCollectiblePool;
+        balanceDraft.sourceSuperSecretRooms!=balancePreset.sourceSuperSecretRooms||balanceDraft.sourceSecretRooms!=balancePreset.sourceSecretRooms||balanceDraft.roomProps.layouts!=balancePreset.roomProps.layouts||balanceDraft.bossRewardItem!=balancePreset.bossRewardItem||balanceDraft.seededBosses!=balancePreset.seededBosses||balanceDraft.duke.enabled!=balancePreset.duke.enabled||balanceDraft.monstro.enabled!=balancePreset.monstro.enabled||balanceDraft.routeLengthScale!=balancePreset.routeLengthScale||balanceDraft.sourceCombatRoom!=balancePreset.sourceCombatRoom||balanceDraft.roomHeartLayouts!=balancePreset.roomHeartLayouts||balanceDraft.sourceRoomLocks!=balancePreset.sourceRoomLocks||balanceDraft.sourceTreasureUpgrade!=balancePreset.sourceTreasureUpgrade||balanceDraft.sourceShopHeart!=balancePreset.sourceShopHeart||balanceDraft.sourceShopKey!=balancePreset.sourceShopKey||balanceDraft.sourceShopVariation!=balancePreset.sourceShopVariation||balanceDraft.shopCollectiblePool!=balancePreset.shopCollectiblePool||balanceDraft.treasureCollectiblePool!=balancePreset.treasureCollectiblePool;
 }
 void Game::setRoomSizeRange(int minimum,int maximum) {
     auto preset=balanceDraft;preset.roomMinHalfTiles=minimum;preset.roomMaxHalfTiles=maximum;preset.validate();
@@ -358,10 +358,10 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
         candidate->squeezy.available=squeezyAvailable;candidate->latchKey.available=latchAvailable;
         candidate->announce("POOL HISTORY TEST / OPEN FOUR CHESTS / THEN COLLECT THEIR UPGRADES",10);
     }
-    if(reviewSecretRoom) {
-        const int secret=candidate->arena.secretRoom;
-        if(secret<0) {
-            if(!retry)throw std::runtime_error("No compatible secret access site. Enable SECRET ACCESS and use the review seed/preset.");
+    if(reviewSecretRoom||reviewSuperSecretRoom) {
+        const int secret=reviewSuperSecretRoom?candidate->arena.superSecretRoom:candidate->arena.secretRoom;
+        if(secret<0||!candidate->arena.passages[size_t(candidate->arena.rooms[size_t(secret)].passages.front())].portalReady) {
+            if(!retry)throw std::runtime_error("No compatible hidden room. Enable its access toggle and use the review seed/preset.");
             candidate->announce("Secret access review ended: this generated floor has no enabled compatible entrance.",6);
         } else {
         const int link=candidate->arena.rooms[size_t(secret)].passages.front();
@@ -373,7 +373,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
         candidate->player.position=candidate->arena.doorApproach(link,side);
         candidate->player.position.y=.85f;
         candidate->player.facing=unit(sub(candidate->arena.doorPosition(link,side),candidate->player.position));
-        candidate->announce("SECRET ACCESS REVIEW / Place dynamite by the cracked wall, step away, then enter. Contents follow separately.",12);
+        candidate->announce("HIDDEN MINE REVIEW / Bomb the ground just ahead, step away, then walk into the revealed mine.",12);
         }
     }
     if(reviewLatchKey) {
@@ -518,6 +518,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewSuperSecretRoom)std::cout<<"SUPER_SECRET_REVIEW room="<<run->room+1<<" secret="<<run->arena.superSecretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSuperSecretRooms<<'\n';
     if(reviewSecretRoom)std::cout<<"SECRET_ACCESS_REVIEW room="<<run->room+1<<" secret="<<run->arena.secretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSecretRooms<<'\n';
     if(reviewLatchKey)std::cout<<"LATCH_KEY_REVIEW room="<<run->room+1<<" test_chests="<<run->chests.size()<<" keys="<<run->keys<<" available="<<run->latchKey.available<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewSqueezy)std::cout<<"SQUEEZY_REVIEW room="<<run->room+1<<" test_chests="<<run->chests.size()<<" keys="<<run->keys<<" available="<<run->squeezy.available<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
@@ -551,7 +552,7 @@ void Game::retryExpedition() {
     const auto setup=*retrySetup_;
     if(run)finish(EndReason::Death); // Resolve consequences once; never reset the campaign.
     auto candidate=std::make_unique<Simulation>(setup.seed,campaign.data().nextRunId,campaign.data().world,
-        setup.theme,setup.river,setup.tutorial,setup.account,0,setup.pacing,defaultMechanics(),balancePreset.roomSizeScale,balancePreset.roomMinHalfTiles,balancePreset.roomMaxHalfTiles,balancePreset.routeLengthScale,balancePreset.sourceCombatRoom,balancePreset.roomHeartLayouts,balancePreset.coinClearRewards,balancePreset.sourceRoomLocks,balancePreset.sourceTreasureUpgrade,balancePreset.sourceShopHeart,balancePreset.sourceShopKey,balancePreset.sourceShopVariation,balancePreset.shopCollectiblePool,balancePreset.treasureCollectiblePool,balancePreset.monstro,balancePreset.duke,balancePreset.seededBosses,balancePreset.bossRewardItem,balancePreset.roomProps,balancePreset.sourceSecretRooms);
+        setup.theme,setup.river,setup.tutorial,setup.account,0,setup.pacing,defaultMechanics(),balancePreset.roomSizeScale,balancePreset.roomMinHalfTiles,balancePreset.roomMaxHalfTiles,balancePreset.routeLengthScale,balancePreset.sourceCombatRoom,balancePreset.roomHeartLayouts,balancePreset.coinClearRewards,balancePreset.sourceRoomLocks,balancePreset.sourceTreasureUpgrade,balancePreset.sourceShopHeart,balancePreset.sourceShopKey,balancePreset.sourceShopVariation,balancePreset.shopCollectiblePool,balancePreset.treasureCollectiblePool,balancePreset.monstro,balancePreset.duke,balancePreset.seededBosses,balancePreset.bossRewardItem,balancePreset.roomProps,balancePreset.sourceSecretRooms,balancePreset.sourceSuperSecretRooms);
     startExpedition(std::move(candidate),true);
     balanceNotice="Retried the same expedition seed with the applied player, enemy, view and map settings.";
 }

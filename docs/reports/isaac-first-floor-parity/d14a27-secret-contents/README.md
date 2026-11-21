@@ -1,5 +1,7 @@
 # D14a.27 — recorded ordinary secret-room contents
 
+Accepted checkpoint committed as `476bddaf`. The next partial special-room delivery is [D14a.28](../d14a28-super-secret/README.md).
+
 The user accepted D14a.26 with “it works good! Commit and continue”. That access checkpoint is committed as `57ec85aa`. This continuation fills the compatible secret room with recorded source **7.8.0**, in the main game. The user accepted this scoped playtest on2026-11-21 ("nice commit and continue") and requested its checkpoint commit; see `human-acceptance.json`.
 
 ## Enabled scope

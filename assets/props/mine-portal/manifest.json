@@ -1,0 +1,27 @@
+{
+  "source": "assets/frontier/town.glb",
+  "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "source_prefab": "SM_Env_Mine_Entrance_01",
+  "asset": "part_0100",
+  "source_bounds": [
+    [
+      -2.027482509613037,
+      -0.11923963576555252,
+      -0.6573593020439148
+    ],
+    [
+      2.0102310180664062,
+      3.1207079887390137,
+      0.334442138671875
+    ]
+  ],
+  "dimensions": [
+    2.8,
+    2.2467798387436777,
+    0.6877763900204766
+  ],
+  "scale": 0.6934617775147652,
+  "triangles": 506,
+  "output_sha256": "711eb508abc9af70a222403eb37d3eda0931f08fc4b0ed0b01c2005847ef9f32",
+  "adaptation": "Uniform width2.8; centered XZ and grounded. Original authored frame mesh/material/UVs retained; two new untextured triangles provide a dark opening inside the timber, just ahead of the cliff contour."
+}

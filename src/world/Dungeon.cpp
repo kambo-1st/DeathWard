@@ -1,6 +1,7 @@
 #include "world/SourceRecordedShop.hpp"
 #include "world/Dungeon.hpp"
 #include "world/SourceSecretRoom.hpp"
+#include "world/MinePortalGeometry.hpp"
 #include "world/SourceTreasureStock.hpp"
 #include "world/SourceHeartRockRoom.hpp"
 #include "world/SourceRoomSelection.hpp"
@@ -89,7 +90,7 @@ bool connectedFloor(const Arena &arena, Box bounds, float radius) {
 } // namespace
 
 Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tutorial, StoryRoom story,
-             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms)
+             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms,bool superSecretRooms)
     : visualSeed(seed), theme(missionTheme), profile(floorProfile) {
     if(roomHeartLayouts<0||roomHeartLayouts>2)throw std::invalid_argument("Invalid room-heart layout mode");
     if(dimensions.minHalfTiles<5||dimensions.maxHalfTiles<dimensions.minHalfTiles||dimensions.maxHalfTiles>10||
@@ -474,6 +475,8 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     }
     if(profile.active())allocateServices();
     if(secretRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0)prepareSecretAccess();
+    if(superSecretRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0)prepareSecretAccess(true);
+    if(secretRoom>=0||superSecretRoom>=0)detachSecretRooms();
     sourceRoomLocks=requestedRoomLocks&&!tutorial&&theme==MissionTheme::Canyon&&profile.active();
     if(sourceRoomLocks)applyRoomLockPolicy();
     if(sourceCombatRoom&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0) {
@@ -520,7 +523,9 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(profile.active()) { dressFloor(); prepareBossArena(); }
     if(profile.bossRails)prepareRailArena();
     prepareSourceHeartRocks();
+    if(secretRoom>=0||superSecretRoom>=0)prepareMinePortals();
     if(secretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSecretContents();
+    if(superSecretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSuperSecretMachine();
     // Treasure pedestals and shop carts use the reserved room center. Do this after
     // seeded layout/terrain placement so moving the offering cannot reroll
     // other room contents. Center clearance is shared with terrain and decor.
@@ -531,33 +536,28 @@ bool Arena::roomRevealed(int index) const {
     return !site.secret || std::any_of(site.passages.begin(),site.passages.end(),
         [&](int i){return passages[size_t(i)].discovered;});
 }
-void Arena::prepareSecretAccess() {
+void Arena::prepareSecretAccess(bool super) {
     std::vector<int> sites;
     for(int i=1;i<roomCount()-1;++i) {
         const auto &site=rooms[size_t(i)];
-        if(i==2||i==3||site.story!=StoryRoom::None||site.passages.size()!=1||
+        if(site.secret||i==2||i==3||site.story!=StoryRoom::None||site.passages.size()!=1||
            (site.kind!=RoomKind::Empty&&site.kind!=RoomKind::Combat)||
            std::any_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==i;}))continue;
         const auto &door=passages[size_t(site.passages.front())];
         const int other=door.rooms[door.rooms[0]==i?1:0];
-        if(door.locked||rooms[size_t(other)].kind==RoomKind::Boss||rooms[size_t(other)].kind==RoomKind::Power)continue;
+        if(door.locked||rooms[size_t(other)].secret||rooms[size_t(other)].kind==RoomKind::Boss||rooms[size_t(other)].kind==RoomKind::Power)continue;
         sites.push_back(i);
     }
     if(sites.empty())return; // No compatible optional site: never seal a required route or block resize.
     std::stable_sort(sites.begin(),sites.end(),[&](int a,int b){
+        if(super&&rooms[size_t(a)].depth!=rooms[size_t(b)].depth)return rooms[size_t(a)].depth>rooms[size_t(b)].depth;
         return rooms[size_t(a)].vacantServiceSite>rooms[size_t(b)].vacantServiceSite;
     });
-    secretRoom=sites.front();auto &site=rooms[size_t(secretRoom)];
+    const int selected=sites.front();
+    (super?superSecretRoom:secretRoom)=selected;auto &site=rooms[size_t(selected)];site.superSecret=super;
     site.secret=true;site.kind=RoomKind::Empty;
     auto &door=passages[size_t(site.passages.front())];door.secret=true;door.locked=false;
-    for(auto &gate:door.gates) {
-        if(gate.max.x-gate.min.x<gate.max.z-gate.min.z){gate.min.x-=.6f;gate.max.x+=.6f;}
-        else {gate.min.z-=.6f;gate.max.z+=.6f;}
-    }
-    // One outer closure covers the retained physical corridor. Both interaction
-    // endpoints share its state and geometry; no second wall inside the passage.
-    const int outer=door.rooms[0]==secretRoom?1:0;
-    door.gates[1-outer]=door.gates[outer];
+    // Seeded host assignment and terrain-fitted mine endpoints follow separately.
 }
 void Arena::applyRoomLockPolicy() {
     // Ordinary source family: both room types are free on source stage1.
@@ -616,9 +616,13 @@ void Arena::rebuildWalls() {
     for(const auto &prop:storyProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:floorProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:breakables)if(prop.solid())walls.push_back(prop.bounds);
+    for(const auto &portal:passages)if(portal.secret&&portal.discovered&&portal.portalReady)
+        for(int side=0;side<2;++side)for(auto body:minePortalGeometry::frame(side==0?portal.from:portal.to,portal.mineFacing[size_t(side)])) {
+            walls.push_back(body);flightWalls.push_back(body);
+        }
     for (const auto &passage : passages)
         for (int side = 0; side < 2; ++side)
-            if (passage.closed(side)&&!(passage.concealed()&&side==1)) {
+            if (!passage.secret&&passage.closed(side)) {
                 walls.push_back(passage.gates[size_t(side)]);
                 flightWalls.push_back(passage.gates[size_t(side)]);
             }
@@ -704,6 +708,7 @@ Vector3 Arena::doorPosition(int passage, int side) const {
 Vector3 Arena::doorApproach(int passage, int side) const {
     const auto &p = passages[size_t(passage)];
     const auto at = doorPosition(passage, side);
+    if(p.secret)return add(at,mul(p.mineFacing[size_t(side)],2.4f));
     return add(at, mul(unit(sub(rooms[size_t(p.rooms[size_t(side)])].center, at)), 2));
 }
 float RoomLayout::usableArea() const {

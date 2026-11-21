@@ -1,0 +1,42 @@
+Start testing: Nov 21 16:36 CET
+----------------------------------------------------------
+150/221 Testing: balance_preset_contract
+150/221 Test: balance_preset_contract
+Command: "/home/kambo/workspace/DeathWard/build/deathward_balance_preset_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"balance_preset_contract" start time: Nov 21 16:36 CET
+Output:
+----------------------------------------------------------
+PASS preset round-trip, schema migrations and rejection cases, invalid-export protection and atomic replacement failure
+<end of output>
+Test time =   0.39 sec
+----------------------------------------------------------
+Test Passed.
+"balance_preset_contract" end time: Nov 21 16:36 CET
+"balance_preset_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+194/221 Testing: super_secret_delivery
+194/221 Test: super_secret_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_super_secret_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"super_secret_delivery" start time: Nov 21 16:36 CET
+Output:
+----------------------------------------------------------
+PASS 258 native slot comparisons
+PASS topology/independent switches/source mode
+PASS real access/donation/revisit/destruction/Apply scale=1
+WITNESS seed=48 scale=0.75 super=2 ordinary=5 parent=1
+PASS real access/donation/revisit/destruction/Apply scale=0.75
+WITNESS seed=163 scale=1.5 super=6 ordinary=5 parent=2
+PASS real access/donation/revisit/destruction/Apply scale=1.5
+PASS super-secret delivery
+<end of output>
+Test time =  56.46 sec
+----------------------------------------------------------
+Test Passed.
+"super_secret_delivery" end time: Nov 21 16:37 CET
+"super_secret_delivery" time elapsed: 00:00:56
+----------------------------------------------------------
+
+End testing: Nov 21 16:37 CET

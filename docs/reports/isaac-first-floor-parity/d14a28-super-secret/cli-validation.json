@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "case": "schema69",
+      "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a25/campaign.save.balance/export.json",
+      "sha256": "c2404eb4ea717a1260a4f3e0eceb47bc2bd8296763a381477b3cd096fd724c9d",
+      "startup": "SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1",
+      "accepted_zoom": 165,
+      "accepted_speed": 1.1,
+      "passed": true
+    },
+    {
+      "case": "schema70",
+      "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a27/campaign.save.balance/export.json",
+      "sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+      "startup": "SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1",
+      "accepted_zoom": 165,
+      "accepted_speed": 1.1,
+      "passed": true
+    },
+    {
+      "case": "schema71",
+      "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a28-super-secret/review-preset.json",
+      "sha256": "7d1537446a014f2a2589e3faf76b721057fd6dd7571aa7dcc1eaf4100b107138",
+      "startup": "SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1",
+      "accepted_zoom": 165,
+      "accepted_speed": 1.1,
+      "passed": true
+    },
+    {
+      "case": "off71",
+      "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a28-super-secret/test-off-preset.json",
+      "sha256": "a70a0d418ed3221007a52d14203a83e647390564a5652ed61089dda60dd91dfe",
+      "startup": "SECRET_ACCESS_REVIEW room=1 secret=2 hp=6 god=0 enabled=1",
+      "accepted_zoom": 165,
+      "accepted_speed": 1.1,
+      "passed": true
+    }
+  ],
+  "preserved_prior_fields": 73,
+  "original_preset_sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+  "new_preset_sha256": "7d1537446a014f2a2589e3faf76b721057fd6dd7571aa7dcc1eaf4100b107138"
+}

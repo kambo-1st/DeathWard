@@ -1,0 +1,21 @@
+{
+  "pid": 1289270,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "159",
+    "--review-super-secret-room",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a28/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a28/interactive-review/campaign.save"
+  ],
+  "startup": "SUPER_SECRET_REVIEW room=1 secret=5 hp=6 god=0 enabled=1",
+  "zoom": 165,
+  "normal_health": 6,
+  "god_mode": false,
+  "only_approach_cleared": true,
+  "snapshot_log": "interactive-startup.log"
+}

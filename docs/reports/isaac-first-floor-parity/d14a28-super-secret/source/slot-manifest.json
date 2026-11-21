@@ -1,0 +1,12 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "stb": {
+    "path": "reference/isaac-repentance-1.7.9b/extracted/repentance/resources-dlc3/rooms/00.special rooms.stb",
+    "sha256": "a8f7bd23a0362703ffe6ad4a6b80756a2894b01ba710266cc80f1d40e93eb432",
+    "templates": 1300
+  },
+  "native_cases": 258,
+  "captured_spawn_seed": 2681287266,
+  "scope": "Two singleton slot RNG steps in original order. Ordinal0 beggar remains unsupported; ordinal1 blood machine reuses bounded D14a.9/.12 behavior. DW descriptor seed and direct machine initialization are adapters; source floor allocation, full factory and beggar are not claimed.",
+  "full_native_acceptance": false
+}
