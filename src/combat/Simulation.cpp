@@ -682,6 +682,9 @@ void Simulation::enterRoom(int index) {
     } else {
         arena.sealRoom(-1);
     }
+    if(arena.rooms[size_t(room)].yellowPlate.fighting()) {
+        roomClear=false;arena.sealRoom(room);
+    }
     if(!progress.cleared&&roomThreats()>0)progress.activeChargeEligible=true;
     deliverRoomHearts(room);
     deliverShopHeart();deliverShopKey();deliverShopBomb();
@@ -695,6 +698,14 @@ void Simulation::enterRoom(int index) {
 }
 void Simulation::clearRoom() {
     auto &progress = rooms[size_t(room)];
+    auto &plate=arena.rooms[size_t(room)].yellowPlate;
+    if(plate.fighting()) {
+        if(plate.phase!=YellowPlateState::Phase::Combat)return;
+        plate.phase=YellowPlateState::Phase::Spent;roomClear=true;
+        arena.sealRoom(-1);checkpointNeeded=true;
+        announce("YELLOW PLATE / ENCOUNTER COMPLETE",3);
+        return; // An already cleared special room must never pay a second clear award.
+    }
     if (progress.cleared)
         return;
     progress.cleared = roomClear = true;
@@ -2093,7 +2104,7 @@ void Simulation::step(const Input &input, float dt) {
     updatePills(dt);updateBatteries(dt);updateGrabBags(dt);
     updateCoinDonation(dt);
     updateBloodMachines(dt);
-    updateCoinBeggars(dt);updateSacrifice();
+    updateCoinBeggars(dt);updateSacrifice();updateYellowPlate(dt);
     updateOrdinaryBombs(dt);
     updateChestSupplies(dt);
     deliverPropRewards();

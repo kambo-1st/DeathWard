@@ -1,0 +1,42 @@
+{
+  "accepted_previous_commit": "740cbb4f",
+  "main_game_enabled": true,
+  "build_pass": true,
+  "ctest_pass": 8,
+  "native_choice_cases": 4096,
+  "native_spawn_requests": 8902,
+  "native_contact_cases": 24,
+  "native_completion_reentry_cases": 36,
+  "native_sacrifice_pickup_context_cases": 384,
+  "supported_event_families": 13,
+  "unsupported_branches_omitted_without_reroll": 8,
+  "actual_simulation": [
+    "all supported event consumers",
+    "once-only contact and5-frame press at30/60/120Hz",
+    "capacity retains exact outcome/cursor and closed room",
+    "exact pending save continuation",
+    "resident-wave revisit without duplication",
+    "actual natural generated plate access at75/100/150percent",
+    "natural compatible wave at75/100/150percent and physical door sealing/reopening"
+  ],
+  "actual_game_renderer": [
+    "normal-health seed2/displayed room5",
+    "real inventory bombing and walking contact",
+    "physical donation-machine collision",
+    "midpress exact save",
+    "spent state and pending map in fresh-process resume",
+    "78 resolved preset fields unchanged",
+    "export/load/remember and staged Apply",
+    "retry normal-health fresh plate"
+  ],
+  "user_preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "snapshot_schema_check": true,
+  "git_diff_check": true,
+  "human_review": "Scoped main-game acceptance on2026-11-21; checkpoint commit requested. Full native acceptance remains open.",
+  "full_native_acceptance": false,
+  "development_findings": [
+    "Dart Fly has no enabled consumer: original256 choice now omits the plate, with no substitution.",
+    "A save fixture compared checkpointNeeded before/after close; compare the persisted normalized state instead.",
+    "Seed10 legitimately omits its sacrifice site at150percent. Wave witness selection now checks all three compatible sizes; no resize restriction or allocation forcing was added."
+  ]
+}

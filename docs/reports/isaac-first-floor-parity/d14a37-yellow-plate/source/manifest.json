@@ -1,0 +1,33 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "seeds": 4096,
+  "spawn_requests": 8902,
+  "windows": [
+    {
+      "name": "trigger-contact",
+      "start": "0x8db4e0",
+      "end": "0x8db5cf",
+      "sha256": "59c157f09a00f121bfaed6a93344e4372de84309b6be00c8f344e5209b77bd08"
+    },
+    {
+      "name": "press-finish-reentry",
+      "start": "0x8db6d8",
+      "end": "0x8db7dc",
+      "sha256": "572cdbfc918b617614f13d8256b6976a41527d63facce16459924a1139879878"
+    },
+    {
+      "name": "outcomes",
+      "start": "0x8dc6e0",
+      "end": "0x8dda4b",
+      "sha256": "f847e679cf139c40c3fde822efc0a6b2f31ddc05819f93b414e376cd25930f7e"
+    },
+    {
+      "name": "animation-update-order",
+      "start": "0x8db3a0",
+      "end": "0x8db423",
+      "sha256": "9db83c768c8b640a8059e8204ec530fbbab8a88b7f189b97b6b401126286840d"
+    }
+  ],
+  "scope": "Original variant1 choice with stage1/stageType0, supplied trapdoor eligibility, zero existing enemies and free placement. Sound/physical factory endpoints captured. Enemy choice stops before door placement; original local RNG separately advances one anchor draw and each child seed. Full native global geometry, entity birth/scheduler/profile not claimed.",
+  "full_native_acceptance": false
+}

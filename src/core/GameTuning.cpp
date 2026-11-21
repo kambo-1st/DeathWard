@@ -367,7 +367,9 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
             bool placed=false;
             for(int i=0;i<16&&!placed;++i){const float a=i*Pi/8;auto at=add(center,{std::cos(a)*3.5f,0,std::sin(a)*3.5f});if(!candidate->arena.blocked(at,.6f)&&candidate->arena.roomAt(at)==target&&!candidate->arena.path(at,center,.48f).empty()){candidate->player.position=at;placed=true;}}
             if(!placed)throw std::runtime_error("No safe sacrifice review approach");
-            candidate->announce("SACRIFICE REVIEW / Walk onto the spikes: one full heart per offering. First two offerings available; later stages pending.",15);
+            candidate->announce(candidate->arena.rooms[size_t(target)].yellowPlate.phase!=YellowPlateState::Phase::Absent?
+                "SACRIFICE REVIEW / Clear the pots beside the yellow plate, then step onto it. The central spikes still take one full heart per offering.":
+                "SACRIFICE REVIEW / Walk onto the spikes: one full heart per offering. First two offerings available; later stages pending.",15);
         }
     }
     if(reviewSecretRoom||reviewSuperSecretRoom) {

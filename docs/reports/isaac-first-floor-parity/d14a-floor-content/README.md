@@ -1,5 +1,14 @@
 # D14a — recorded first-floor content review
 
+## Current status after accepted D14a.37, 2026-11-21
+
+The first-floor entrance-to-descent loop is playable and scoped human-accepted. Live save/resume works in the matching build; whole-room allocation uses20 supported source records, including the four captured combat formations. Shop/treasure/boss content and ordinary secret/super-secret deliveries are enabled. The user has now accepted D14a.37's supported yellow-plate events and requested its checkpoint commit. This is not full native floor acceptance.
+
+D14a remains open for complete captured-floor allocation and unresolved special content: ultra-secret access/item, later sacrifice offerings and unsupported yellow-plate branches. Native procedural counts/frequencies/seeds, wider eligible actor/item/pool coverage, alternate opening floors and D20 acceptance also remain open; cross-build save migration is unfinished. Exact source room size/shape/connections are retained exceptions, not missing work. See the [current first-floor status](../../../isaac_first_floor_delivery_plan.md#first-floor-status-after-accepted-d14a37) for the broader ledger. Next proposed: a current-build full-floor acceptance pass with concrete blockers; this status request selects no new implementation.
+
+The dated paragraphs below and the final capture/proposal sections are historical. Their descriptions of unimplemented secret rooms, shop behavior or saves are superseded by the current status and linked deliveries.
+
+
 **D18 live resume scoped human-accepted, 2026-11-21:** The accepted sacrifice-surroundings/complete-floor checkpoint is committed as `1ba92ae5`. Closing now saves the live expedition; reopening the same campaign restores it paused. Campaign format15 atomically includes simulation state plus applied/staged/next tuning and the return hub. Existing milestone and ten-second simulation checkpoints support bounded crash recovery. Four recorded encounter round trips and identical continued trajectories, four focused CTest suites, actual Game/Renderer and separate-process lifecycle, fifteen continuous-floor milestone restores through floor2, and actual CLI/window close including a failed-write recovery pass. The original165% user preset is unchanged. The user accepted the main-game save/resume check ("nice it works, commit!") and requested this checkpoint commit. Cross-build migration, exhaustive actor/fault/performance coverage and coherent source-floor allocation remain unfinished; do not claim full D18/D20/native parity. This initial snapshot rejects changed game/mechanics builds while preserving the original save. See `docs/reports/isaac-first-floor-parity/d18-live-resume/README.md`. Do not resume optional catalog expansion without selection.
 
 
@@ -127,38 +136,47 @@ The user supplied the paused game with "ready". Read-only capture confirms insta
 
 ## Delivery index
 
-- [D14a.25 — Latch Key](../d14a25-latch-key/README.md): scoped human-accepted; checkpoint uncommitted.
-
-- [D14a.24 — Squeezy](../d14a24-squeezy/README.md): scoped human-accepted; recorded in this checkpoint.
-- [D14a.23 — Golden-chest pool history](../d14a23-chest-pool-history/README.md): enabled, developer-verified and scoped human-accepted; checkpoint commit pending.
-- [D14a.22 — Wire Coat Hanger](../d14a22-wire-coat-hanger/README.md): scoped human-accepted; recorded in this checkpoint.
-
-- [D14a.21 — wooden-chest loot](../d14a21-wooden-chest-loot/README.md): accepted, committed as `e70aa317`.
-- [D14a.20 — locked golden chests](../d14a20-golden-chests/README.md): accepted, committed as `f95b2f13`.
-- [D14a.19 — golden keys](../d14a19-golden-keys/README.md): accepted, committed as `4f456be6`.
-- [D14a.18 — Troll/Megatroll bag outcomes](../d14a18-bag-bombs/README.md): accepted, committed as `c7815541`.
-- [D14a.17 — ordinary shop grab bags](../d14a17-shop-grab-bags/README.md): accepted, committed as `1e3933d1`.
-
-These are D14a sub-deliveries. Each report records its own implementation, verification, acceptance and remaining gaps; inclusion here does not mean full native parity. D14a.15 is now scoped human-accepted.
+Each entry is a bounded main-game delivery, with its own evidence and acceptance. D14a.37 now has scoped human acceptance; the family remains unfinished.
 
 | ID | Report |
 | --- | --- |
-| D14a.1 | [Screw boss reward](../d14a1-screw-reward/README.md) |
-| D14a.2 | [Full Fly encounter](../d14a2-full-fly/README.md) |
-| D14a.3 | [Round Worm encounter](../d14a3-round-worm/README.md) |
-| D14a.4 | [Frowning Gaper room](../d14a4-frowning-room/README.md) |
-| D14a.5 | [Mixed flies and poop room](../d14a5-mixed-flies/README.md) |
-| D14a.6 | [Recorded Duke boss room](../d14a6-duke-room/README.md) |
-| D14a.7 | [Mom’s Eye and treasure room](../d14a7-moms-eye/README.md) |
-| D14a.8 | [Coin Purse and pills](../d14a8-coin-purse/README.md) |
+| D14a.1 | [Screw boss reward and wider zoom](../d14a1-screw-reward/README.md) |
+| D14a.2 | [Full Fly in the recorded two-enemy encounter](../d14a2-full-fly/README.md) |
+| D14a.3 | [ordinary Round Worm and recorded room505](../d14a3-round-worm/README.md) |
+| D14a.4 | [Frowning Gaper and recorded room51](../d14a4-frowning-room/README.md) |
+| D14a.5 | [recorded mixed fly room](../d14a5-mixed-flies/README.md) |
+| D14a.6 | [recorded Duke starting arrangement](../d14a6-duke-room/README.md) |
+| D14a.7 | [Mom's Eye and the recorded treasure room](../d14a7-moms-eye/README.md) |
+| D14a.8 | [Mom's Coin Purse and ordinary health/stat pills](../d14a8-coin-purse/README.md) |
 | D14a.9 | [Temperance and blood donation](../d14a9-temperance/README.md) |
-| D14a.10 | [Recorded shop arrangement](../d14a10-recorded-shop/README.md) |
-| D14a.11 | [Shopkeeper destruction and drops](../d14a11-shopkeeper/README.md) |
-| D14a.12 | [Blood-machine explosions](../d14a12-blood-machine-explosions/README.md) |
-| D14a.13 | [Coin-donation eligibility research](../d14a13-donation-eligibility/README.md) |
-| D14a.14 | [Playable coin donation and bank](../d14a14-coin-donation/README.md) |
-| D14a.15 | [Donation milestones and shop upgrades](../d14a15-donation-milestones/README.md) |
-| D14a.16 | [Shop batteries and active-item recharge](../d14a16-shop-batteries/README.md) |
+| D14a.10 | [recorded shop arrangement](../d14a10-recorded-shop/README.md) |
+| D14a.11 | [recorded keeper destruction and drops](../d14a11-shopkeeper/README.md) |
+| D14a.12 | [blood-machine explosion destruction](../d14a12-blood-machine-explosions/README.md) |
+| D14a.13 | [recorded shop coin-donation eligibility](../d14a13-donation-eligibility/README.md) |
+| D14a.14 | [ordinary coin donation in the main game](../d14a14-coin-donation/README.md) |
+| D14a.15 | [donation milestones and shop upgrades](../d14a15-donation-milestones/README.md) |
+| D14a.16 | [ordinary shop batteries and active-item recharge](../d14a16-shop-batteries/README.md) |
+| D14a.17 | [ordinary shop grab bags](../d14a17-shop-grab-bags/README.md) |
+| D14a.18 | [armed bomb outcomes from ordinary shop grab bags](../d14a18-bag-bombs/README.md) |
+| D14a.19 | [golden keys from ordinary shop grab bags](../d14a19-golden-keys/README.md) |
+| D14a.20 | [locked golden chests](../d14a20-golden-chests/README.md) |
+| D14a.21 | [ordinary wooden-chest loot](../d14a21-wooden-chest-loot/README.md) |
+| D14a.22 | [Wire Coat Hanger in golden chests](../d14a22-wire-coat-hanger/README.md) |
+| D14a.23 | [Golden-chest item-pool history](../d14a23-chest-pool-history/README.md) |
+| D14a.24 | [Squeezy in golden chests](../d14a24-squeezy/README.md) |
+| D14a.25 | [Latch Key in golden chests](../d14a25-latch-key/README.md) |
+| D14a.26 | [ordinary secret-room access](../d14a26-secret-access/README.md) |
+| D14a.27 | [recorded ordinary secret-room contents](../d14a27-secret-contents/README.md) |
+| D14a.28 | [super-secret access and preplaced blood machine](../d14a28-super-secret/README.md) |
+| D14a.29 | [concealed old-mine portals](../d14a29-hidden-mines/README.md) |
+| D14a.30 | [ordinary coin beggar in the main game](../d14a30-coin-beggar/README.md) |
+| D14a.31 | [ordinary coin-beggar destruction](../d14a31-beggar-explosions/README.md) |
+| D14a.32 | [sacrifice spike interaction, first two offerings](../d14a32-sacrifice-spikes/README.md) |
+| D14a.33 | [sacrifice surroundings, first playable slice](../d14a33-sacrifice-surroundings/README.md) |
+| D14a.34 | [supported complete ordinary rooms](../d14a34-source-floor/README.md) |
+| D14a.35 | [whole-room flying encounters](../d14a35-whole-fly-rooms/README.md) |
+| D14a.36 | [sacrifice alternate rocks and TNT](../d14a36-sacrifice-rocks-tnt/README.md) |
+| D14a.37 | [yellow random-event plate](../d14a37-yellow-plate/README.md) |
 
 ## Observed source content
 
@@ -166,17 +184,17 @@ There are **12 descriptors**: entrance, four ordinary combat rooms, one shop, on
 
 | Role | Native template | Recorded candidate content | DeathWard gap |
 | --- | --- | --- | --- |
-| Entrance | 1.2.0 | Empty start room | Frozen-floor role mapping not implemented |
+| Entrance | 1.2.0 | Empty start room | Ordinary start role enabled; complete captured12-role/native allocation remains open |
 | Combat | 1.704.0 | Two Full Flies249.0.0 | D14a.2 now enables Full Fly and the two-enemy arrangement; developer checks pass and scoped human acceptance is recorded |
 | Combat | 1.51.0 | Two Frowning Gapers10.0.0, two plain rocks, four poop grids | D14a.4 now enables the distinct Frowning movement/Head consumer and this arrangement; developer checks pass and scoped human acceptance is recorded |
 | Combat | 1.505.0 | Two Round Worms244.0.0,36 plain rocks | D14a.3 now enables Round Worm and this arrangement; scoped user acceptance recorded and committed as00313e5b |
 | Combat | 1.414.0 | Eight Pooters14.0.0,12 Attack Flies18.0.0,20 poop grids | D14a.5 now enables the complete mixed encounter and ordinary Attack Fly scale/tuning; developer checks pass, human pressure/full native acceptance remain open |
 | Boss | 5.2012.13 | Duke67.0.0 plus one initial Attack Fly, four rocks and two poop grids; **observed clear reward: Screw255** | D14a.6 now enables the exact eight-slot starting arrangement with canyon spatial fitting; developer checks pass and scoped human acceptance is recorded; full native acceptance remains open; Screw reward/effect is D14a.1 |
 | Treasure | 4.6.0 | **Observed: Mom’s Eye55 and two pennies**, uncollected after the same-seed restart | D14a.7 enables the ordinary backward-shot/Luck effect and recorded arrangement in compatible canyon treasure selections; developer checks pass and scoped human acceptance is recorded; full native acceptance remains open |
-| Shop | 2.0.0, source title Shop L1 | **Observed: Mom’s Coin Purse195 for15coins; Temperance card15 for5coins**, still present | Purse/pills and Temperance/donation scoped handoffs accepted; D14a.10 rocks/stock arrangement enabled with retained wagon adapter, awaiting human review. Native keeper destruction/drops, donation gates and full shop equivalence remain open |
-| Secret | 7.8.0 | Three unresolved penny subtypes plus props/grids | Hidden access and complete interaction/content support remain open |
-| Super-secret | 8.14.20 | Slot entities6.4.0 and6.2.0 | Special interaction support remains open |
-| Sacrifice | 13.7.0 | Special grid/prop arrangement | Sacrifice behavior remains open |
+| Shop | 2.0.0, source title Shop L1 | **Observed: Mom’s Coin Purse195 for15coins; Temperance card15 for5coins**, still present | Recorded stock/rocks/wagon, Purse/pills, Temperance, keeper destruction and donation deliveries have scoped acceptance. Complete native pool/profile/shop equivalence remains open |
+| Secret | 7.8.0 | Three unresolved penny subtypes plus props/grids | D14a.26/27 hidden access and complete recorded contents are enabled and scoped accepted with canyon/seed adapters; full native acceptance remains open |
+| Super-secret | 8.14.20 | Slot entities6.4.0 and6.2.0 | D14a.28–31 hidden access, blood machine, coin beggar and destruction are enabled and scoped accepted; full native acceptance remains open |
+| Sacrifice | 13.7.0 | Special grid/prop arrangement | D14a.32–37 enable two offerings and surrounding props plus supported plate events. Later offerings and eight original plate branches remain open |
 | Ultra-secret | 29.1.0 | Random collectible and surrounding grids | Access, resolved item and interaction support remain open |
 
 All **12 template identities and163 placement slots** match the preserved installed STB files exactly, including slot order, coordinates and weighted entries. The shop keeper stack has two weighted alternatives; the other162 stacks are singletons. This corrects the earlier prose claim that every slot was a singleton; the preserved audit already records `singleton_slots: false` for the shop. Factory/category outcomes can still be unresolved. The original audit identifies seven such pickup slots; the treasure and two shop observations resolve three, leaving four secret/ultra-secret pickup slots outside these observations. Boss clear rewards are separate: the subsequent live boss-room observation identifies Screw255. These are reference candidates, not proof of eventual champions, offspring, item choices or live actors in unvisited rooms. `content-audit.json` preserves full records, file hashes and registry evidence. Registry presence is kept separate from scoped actor acceptance.
@@ -203,11 +221,13 @@ Both output filenames must be new. The capture wrapper hosts the C# reader throu
 
 Unvisited config slots may still contain random categories or subtype0 entries. A descriptor snapshot does not establish the eventual collectible, pickup conversion, champion or factory result. The log's seed text identifies this source expedition; it is not a claim that entering that seed in DeathWard reproduces native generation.
 
-## Unfinished
+## Historical capture status (2026-11-17)
+
+The observations below document research at capture time. Their implementation status is superseded by the current status and delivery index above.
 
 The user restarted the same source seed and supplied "treasure ready." All12 room identities/spawn seeds match the original capture. `treasure-observation.json`, `treasure-source-log.txt` and `treasure-verification.json` record the live Mom’s Eye55 actor and both pennies; the installed XML identifies it as passive. This is identity/placement observation, not an implemented item effect. The subsequent "shop ready" observation resolves its two slots as Mom’s Coin Purse195/15coins and Temperance card15/5coins at(280,320)/(360,320). `shop-verification.json` links both captures, pinned passive/card definitions and the native signed-price field evidence. The source log records Mom’s Eye being collected between treasure and shop observations; no reset is required or requested. These are observed offerings, not implemented item/card effects. The final "boss reward ready" capture records Screw255 at(320,360), price0, with no boss/fly actors present. The installed XML identifies it as a passive with firedelay/shot-speed cache tags; those tags do not establish numeric effects. A full and a half red heart are also present, but their producers are unverified. `boss-reward-verification.json` preserves this distinction. The latest source log has another same-seed attempt with Mom’s Eye collected and no shop visit; earlier shop observations remain valid observations of that seed under their recorded context, not proof of one uninterrupted playthrough. The complete playable floor, dependency implementations, resolved special-room content and human review remain unfinished. No new boss actor, complete item pool or bulk parity implementation has been enabled. The capture made no gameplay changes; subsequently selected D14a.1 now enables the bounded Screw reward/effects. Full-floor gameplay is still unfinished.
 
-## Next proposed implementation checkpoint
+## Historical implementation proposal (2026-11-17)
 
 **D14a.1 — Screw255 as the recorded boss reward** was explicitly selected on 2026-11-17, with wider zoom. Implementation and developer checks pass; human review is pending in [the D14a.1 report](../d14a1-screw-reward/README.md). Verify its native Tears/Shot Speed arithmetic and copy/cache behavior, integrate the passive through existing independent consumers, and provide a staged fixed-reward review plus live/export/load controls. The short human check is to defeat the boss, take Screw, then compare firing in the next encounter/floor. Do not replace the established Breakfast default globally without the selected reward-policy change.
 

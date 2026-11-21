@@ -945,6 +945,15 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
         for(const auto &site:run.arena.rooms)if(site.sacrifice&&visible(site.bounds)) {
+            if(site.yellowPlate.phase!=YellowPlateState::Phase::Absent) {
+                const auto at=secretCell(site,0,0);const float side=secretCellSize(site)*.92f;
+                const bool up=site.yellowPlate.phase==YellowPlateState::Phase::Idle;
+                const Color brass=up?Color{223,172,49,255}:Color{122,100,48,255};
+                DrawCube({at.x,.065f,at.z},side,.13f,side,Color{63,53,40,255});
+                DrawCube({at.x,up?.17f:.095f,at.z},side*.82f,up?.13f:.035f,side*.82f,brass);
+                for(float x:{-.32f,.32f})for(float z:{-.32f,.32f})
+                    DrawCube({at.x+x*side,up?.245f:.125f,at.z+z*side},side*.045f,.025f,side*.045f,Color{68,60,41,255});
+            }
             auto p=site.center;p.y=0;
             const bool active=run.sacrificeTuning.enabled&&run.sacrificeState.offerings<EnabledSacrificeOfferings;
             // Editable frontier spike trap: heavy timber rim, iron bed, nine low-poly teeth.

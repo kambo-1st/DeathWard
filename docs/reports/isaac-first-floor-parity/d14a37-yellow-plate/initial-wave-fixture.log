@@ -1,0 +1,22 @@
+PASS8902 native spawn requests /4096 choices
+EVENT 18.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 222.0 delivered4/4 phase4 origin-12,-6 cell2
+EVENT 12.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 23.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 85.0 delivered4/4 phase4 origin-12,-6 cell2
+EVENT 5.10 delivered2/2 phase5 origin-12,-6 cell2
+EVENT 5.20 delivered3/3 phase5 origin-12,-6 cell2
+EVENT 5.40 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 5.50 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 5.60 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 6.8 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 4.3 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 14.0 delivered1/1 phase5 origin-12,-6 cell2
+PASS13 supported event families;8 unsupported branches preserved
+PASS contact/timing partitions/capacity/exact-save/reentry/completion
+WITNESS seed2 size0.75 room5 plateSeed1131121642 type6 variant8 enabled1
+WITNESS seed2 size1 room5 plateSeed1131121642 type6 variant8 enabled1
+WITNESS seed2 size1.5 room5 plateSeed1131121642 type6 variant8 enabled1
+WAVE seed10 size0.75 type222 count3
+WAVE seed10 size1 type222 count3
+FAIL wave site exists

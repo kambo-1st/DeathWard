@@ -1,6 +1,7 @@
 #pragma once
 #include "world/ShopKeeper.hpp"
 #include "world/RoomProps.hpp"
+#include "world/SourceYellowPlate.hpp"
 #include "core/Types.hpp"
 #include "world/CanyonTerrain.hpp"
 #include "world/MissionTheme.hpp"
@@ -60,6 +61,7 @@ struct RoomLayout {
     bool sacrifice = false; // Central13.7.0 interaction, first two offerings.
     uint32_t sacrificeSeed=1;
     bool sacrificeSurroundings=false, sacrificeWebDestroyed=false; // D33 ordinary rock/web slice.
+    YellowPlateState yellowPlate{};
     bool superSecret = false; // D28 optional second hidden room; not native floor selection.
     bool secret = false; // Optional canyon allocation; source floor selection remains separate.
     std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1.

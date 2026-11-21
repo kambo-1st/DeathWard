@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-21",
+  "user": "ok, nice commit... How far we from a firt floor?",
+  "scope": "Scoped main-game yellow-plate acceptance; not full native actor/event/floor parity.",
+  "commit_requested": true,
+  "next_implementation_selected": false,
+  "remaining": [
+    "unsupported plate outcomes and later sacrifice offerings",
+    "complete recorded-floor allocation and unresolved ultra-secret content/access",
+    "native procedural eligibility/counts/distributions",
+    "remaining eligible actor and item/pool interactions",
+    "eligible alternate opening floors and final D20 acceptance",
+    "cross-build save migration"
+  ]
+}

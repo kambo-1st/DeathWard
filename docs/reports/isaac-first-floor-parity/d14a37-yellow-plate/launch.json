@@ -1,0 +1,22 @@
+{
+  "pid": 2051001,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-sacrifice",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a37/campaign.save"
+  ],
+  "prepared_paused": true,
+  "seed": 2,
+  "displayed_room": 5,
+  "plate_seed": 1131121642,
+  "source_outcome": "6.8.0 donation machine",
+  "normal_health": true,
+  "god_mode": false,
+  "preset_unchanged": true,
+  "binary_sha256": "3343fe915d1c58ee1c045fb9702e957d7d069884621570b883ecd2369ae899b0"
+}

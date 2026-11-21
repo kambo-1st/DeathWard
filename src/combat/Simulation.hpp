@@ -1330,6 +1330,7 @@ class Simulation {
     SacrificeTuning sacrificeTuning{};
     SacrificeState sacrificeState{};
     void updateSacrifice();
+    void updateYellowPlate(float dt);
     bool sourceCombatRoom = false;
     int roomHeartLayouts=0; // 0 off, 1 source pickup-layer pool, 2 explicit full/half test.
     int roomMinHalfTiles = 0, roomMaxHalfTiles = 0;

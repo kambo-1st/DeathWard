@@ -262,6 +262,12 @@ void Arena::prepareSacrificeContents() {
         }
         if(!fits){breakables.resize(before);rebuildWalls();continue;}
         site.sourceRoomSelectionSeed=selection?selection:1;site.sourceRoomSpawnSeed=spawn;
+        // Slot0 uses its original ordinal seed. Preserve unsupported selections
+        // without rerolling; only their plate is omitted, not the accepted props.
+        auto plateSeed=spawn;sourceRoomSpawnRandom(plateSeed);
+        site.yellowPlate.seed=plateSeed;
+        site.yellowPlate.outcome=sourceYellowPlate(plateSeed);
+        if(supportedYellowPlate(site.yellowPlate.outcome))site.yellowPlate.phase=YellowPlateState::Phase::Idle;
         site.sacrificeSurroundings=true;return;
     }
     site.sourcePropCellOverride=0; // Keep the accepted central interaction if this slice cannot fit.

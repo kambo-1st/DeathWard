@@ -1512,21 +1512,21 @@ struct SnapshotAccess {
         a(v.bounds,v.center,v.entry,v.exit,v.objective,v.bossSpawn);
         a(v.shape,v.depth,v.floorArea,v.kind,v.story,v.service);
         a(v.vacantServiceSite,v.flooded,v.wholeSourceContents,v.sacrifice,v.sacrificeSeed,v.sacrificeSurroundings);
-        a(v.sacrificeWebDestroyed,v.superSecret,v.secret,v.bloodMachineSpawn,v.coinBeggarSpawn,v.sourceSecretTemplate);
-        a(v.secretWebDestroyed,v.sourceCombatTemplate,v.keeper,v.sourceShopTemplate,v.sourceTreasureTemplate,v.sourceHeartTemplate);
-        a(v.sourceObstacleTemplate,v.sourceRoomSelectionSeed,v.sourceRoomSpawnSeed,v.sourcePropCellOverride,v.heartSpawns,v.chestSpawns);
-        a(v.coinSpawns,v.keySpawns,v.bombSpawns,v.reward,v.passages,v.floors);
-        a(v.obstacles);
+        a(v.sacrificeWebDestroyed,v.yellowPlate,v.superSecret,v.secret,v.bloodMachineSpawn,v.coinBeggarSpawn);
+        a(v.sourceSecretTemplate,v.secretWebDestroyed,v.sourceCombatTemplate,v.keeper,v.sourceShopTemplate,v.sourceTreasureTemplate);
+        a(v.sourceHeartTemplate,v.sourceObstacleTemplate,v.sourceRoomSelectionSeed,v.sourceRoomSpawnSeed,v.sourcePropCellOverride,v.heartSpawns);
+        a(v.chestSpawns,v.coinSpawns,v.keySpawns,v.bombSpawns,v.reward,v.passages);
+        a(v.floors,v.obstacles);
     }
     template<class A> static void fields(A &a,const dw::RoomLayout &v) {
         a(v.bounds,v.center,v.entry,v.exit,v.objective,v.bossSpawn);
         a(v.shape,v.depth,v.floorArea,v.kind,v.story,v.service);
         a(v.vacantServiceSite,v.flooded,v.wholeSourceContents,v.sacrifice,v.sacrificeSeed,v.sacrificeSurroundings);
-        a(v.sacrificeWebDestroyed,v.superSecret,v.secret,v.bloodMachineSpawn,v.coinBeggarSpawn,v.sourceSecretTemplate);
-        a(v.secretWebDestroyed,v.sourceCombatTemplate,v.keeper,v.sourceShopTemplate,v.sourceTreasureTemplate,v.sourceHeartTemplate);
-        a(v.sourceObstacleTemplate,v.sourceRoomSelectionSeed,v.sourceRoomSpawnSeed,v.sourcePropCellOverride,v.heartSpawns,v.chestSpawns);
-        a(v.coinSpawns,v.keySpawns,v.bombSpawns,v.reward,v.passages,v.floors);
-        a(v.obstacles);
+        a(v.sacrificeWebDestroyed,v.yellowPlate,v.superSecret,v.secret,v.bloodMachineSpawn,v.coinBeggarSpawn);
+        a(v.sourceSecretTemplate,v.secretWebDestroyed,v.sourceCombatTemplate,v.keeper,v.sourceShopTemplate,v.sourceTreasureTemplate);
+        a(v.sourceHeartTemplate,v.sourceObstacleTemplate,v.sourceRoomSelectionSeed,v.sourceRoomSpawnSeed,v.sourcePropCellOverride,v.heartSpawns);
+        a(v.chestSpawns,v.coinSpawns,v.keySpawns,v.bombSpawns,v.reward,v.passages);
+        a(v.floors,v.obstacles);
     }
     template<class A> static void fields(A &a,dw::RoomMachineSpawn &v) {
         a(v.position,v.initSeed,v.x,v.y,v.ordinal);
@@ -1926,6 +1926,24 @@ struct SnapshotAccess {
         a(v.altarDestroyed,v.mineDebt,v.completed,v.money,v.donationBank,v.donationUnlocks);
         a(v.flags,v.npcs);
     }
+    template<class A> static void fields(A &a,dw::YellowPlateOutcome &v) {
+        a(v.entries,v.count,v.combat);
+    }
+    template<class A> static void fields(A &a,const dw::YellowPlateOutcome &v) {
+        a(v.entries,v.count,v.combat);
+    }
+    template<class A> static void fields(A &a,dw::YellowPlateRequest &v) {
+        a(v.grid,v.type,v.variant,v.subtype,v.seed);
+    }
+    template<class A> static void fields(A &a,const dw::YellowPlateRequest &v) {
+        a(v.grid,v.type,v.variant,v.subtype,v.seed);
+    }
+    template<class A> static void fields(A &a,dw::YellowPlateState &v) {
+        a(v.phase,v.seed,v.outcome,v.delivered,v.elapsed);
+    }
+    template<class A> static void fields(A &a,const dw::YellowPlateState &v) {
+        a(v.phase,v.seed,v.outcome,v.delivered,v.elapsed);
+    }
     template<class A> static void fields(A &a,dw::YumHeartTuning &v) {
         a(v.healing,v.recharge,v.binding);
     }
@@ -1953,5 +1971,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="312e065beeec017beb8a5f963d01e8367e00e5924ebc61b0ed1fc4337fe41d93";
+inline constexpr char SnapshotSchema[]="fd0ed7cf931f8d624b62a49fac94b48c65652d2ccbf3e9db8a4bf6951f71c6ba";
 } // namespace dw
