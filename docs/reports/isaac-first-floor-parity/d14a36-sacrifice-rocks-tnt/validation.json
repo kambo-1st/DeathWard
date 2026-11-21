@@ -1,0 +1,42 @@
+{
+  "build": "passed; GNU make initially used its pre-regeneration target list, so the newly added test target required a second build invocation",
+  "native": {
+    "tnt_hits": 150,
+    "countdown_states": 15,
+    "rock_hit_rejections": 3,
+    "alt_drop_outcomes": 4096,
+    "blast_arguments": [
+      100,
+      75,
+      "0x1004"
+    ],
+    "reproduction_check": "passed"
+  },
+  "ctest_passed": [
+    "sacrifice_destructibles_delivery",
+    "sacrifice_spikes_delivery",
+    "expedition_save_resume",
+    "balance_preset_contract",
+    "player_dynamite"
+  ],
+  "generated_room_scales": [
+    0.75,
+    1,
+    1.5
+  ],
+  "game_renderer": "passed: seed2/displayed room5,6 solid props,real inventory demolition,live save,staged export/load/remember,Apply,retry",
+  "fresh_process_resume": "passed",
+  "preset_fields_preserved": 78,
+  "user_preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "zoom_percent": 165,
+  "corrected_test": "Initial shooting assertion counted emitted bullets including in-flight shots. Corrected to count real impact transitions; two-to-four impacts and identical stages at damage1/100 pass. No production shooting fix was needed.",
+  "human_acceptance": false,
+  "remaining": [
+    "yellow plate",
+    "third and later offerings",
+    "rare/profile/catalog outcomes",
+    "native factory/global seed/throw/grid/geometry/full scheduler acceptance",
+    "cross-build save migration",
+    "pixel/performance"
+  ]
+}

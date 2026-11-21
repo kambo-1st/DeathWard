@@ -455,6 +455,8 @@ std::string Simulation::demolitionHint() const {
     if(const auto warning=demolitionWarning();!warning.empty())return warning;
     for (const auto &prop : arena.breakables) {
         if (!prop.solid() || prop.room != room || prop.kind == BreakableKind::CacheSide || prop.kind == BreakableKind::Dung) continue;
+        if(prop.kind==BreakableKind::SourceTnt&&distance(player.position,prop.rewardPosition)<3)return "TNT / SHOOT OR BOMB";
+        if(prop.kind==BreakableKind::BasementAltRock&&distance(player.position,prop.rewardPosition)<3)return "CLAY POT / BREAK WITH DYNAMITE";
         if (distance(player.position,mul(add(prop.bounds.min,prop.bounds.max),.5f)) > 3.8f) continue;
         if (prop.kind == BreakableKind::CacheGate)
             return prop.health == 2 ? "SUPPLY CACHE / TWO DYNAMITE BLASTS" : "CRACKED CACHE SEAL / ONE MORE BLAST";

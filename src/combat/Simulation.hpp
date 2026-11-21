@@ -771,7 +771,7 @@ enum class EventType {
     CompanionKilled,
     RoomHazardDestroyed
 };
-enum class Demolition { Soft, SpentDynamite, RockWave, SuppliedBomb, EnemyBomb };
+enum class Demolition { Soft, SpentDynamite, RockWave, SuppliedBomb, EnemyBomb, SourceTnt };
 struct Event {
     EventType type = EventType::Shot;
     Context context;

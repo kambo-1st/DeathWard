@@ -1,0 +1,19 @@
+{
+  "pid": 2045400,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-sacrifice",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a36/campaign.save"
+  ],
+  "seed": 2,
+  "displayed_room": 5,
+  "health_half_units": 6,
+  "zoom_percent": 165,
+  "starts_paused": true,
+  "review_state": "pristine, zero gameplay ticks"
+}

@@ -243,11 +243,13 @@ void Arena::prepareSacrificeContents() {
         const auto spawn=state;
         for(const auto &slot:SacrificeSlots) {
             sourceRoomSpawnRandom(state); // Preserve ordinal even for deferred slots.
-            if(slot.type!=1000)continue;
-            Breakable rock;rock.room=sacrificeRoom;rock.kind=BreakableKind::CrackedRock;
+            if(slot.type!=1000&&slot.type!=1002&&slot.type!=1300)continue;
+            Breakable rock;rock.room=sacrificeRoom;
+            rock.kind=slot.type==1000?BreakableKind::CrackedRock:slot.type==1002?BreakableKind::BasementAltRock:BreakableKind::SourceTnt;
+            if(slot.type==1300)rock.health=rock.initialHealth=4;
             rock.sourceGridIndex=(slot.y+1)*15+slot.x+1;
             rock.id=0x534143000000ULL+uint64_t(sacrificeRoom)*256+uint64_t(rock.sourceGridIndex);
-            rock.bounds=sacrificeRockBounds(site);rock.rewardPosition=secretCell(site,slot.x,slot.y);
+            rock.bounds=sacrificeRockBounds(site,slot.x,slot.y);rock.rewardPosition=secretCell(site,slot.x,slot.y);
             rock.lootSeed=state;rock.paid=true; // Suppress the unrelated custom coin producer.
             breakables.push_back(rock);
         }

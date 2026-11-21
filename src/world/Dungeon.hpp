@@ -110,7 +110,7 @@ struct KeyPickup {
 enum class StoryPropKind { Cart, Crate, SplitRock, Rail, Timber };
 struct StoryProp { StoryPropKind kind; Box bounds; };
 struct ScorchPatch { Vector3 position; float radius=1, angle=0; };
-enum class BreakableKind { CrackedRock, OreSeam, PowderBarrel, CacheGate, CacheSide, Dung };
+enum class BreakableKind { CrackedRock, OreSeam, PowderBarrel, CacheGate, CacheSide, Dung, BasementAltRock, SourceTnt };
 struct Breakable {
     uint64_t id = 0, lootSeed = 0;
     int room = 0;
@@ -123,7 +123,10 @@ struct Breakable {
     int initialHealth = 1;
     int sourceGridIndex = -1;
     PropRewardState propReward;
-    bool solid() const { return !destroyed; }
+    KeeperDrops sourceDrops;
+    int sourceDelivered=0;
+    bool sourceDropsResolved=false;
+    bool solid() const { return !destroyed && !(kind==BreakableKind::SourceTnt&&health<=0); }
 };
 struct SupplyCache {
     int room = -1;

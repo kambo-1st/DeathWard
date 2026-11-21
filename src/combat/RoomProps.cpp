@@ -46,5 +46,29 @@ void Simulation::deliverPropRewards() {
         deliver(prop.propReward,prop.rewardPosition);
     for(auto &enemy:enemies)if(enemy.environment&&enemy.environment->spent)
         deliver(enemy.environment->propReward,enemy.position);
+    for(auto &prop:arena.breakables)if(prop.room==room&&prop.destroyed&&prop.kind==BreakableKind::BasementAltRock) {
+        while(prop.sourceDelivered<prop.sourceDrops.count) {
+            const auto &drop=prop.sourceDrops.entries[size_t(prop.sourceDelivered)];
+            if(drop.type==5) {
+                if(pendingBloodRewards.size()>=1024)break;
+                const auto coin=sourceOrdinaryPickup(drop.seed,20);
+                pendingBloodRewards.push_back({prop.rewardPosition,room,0,coin.subtype,prop.sourceDelivered,drop.seed});
+            } else if(drop.type==85) {
+                if(livingEnemies()>=limits.enemies)break;
+                std::optional<Vector3> at;
+                for(int i=0;i<64&&!at;++i) {
+                    const float angle=float(i+prop.sourceDelivered*7)*2.399963f;
+                    auto p=add(prop.rewardPosition,{std::cos(angle)*(1.2f+float(i/16)*.8f),0,std::sin(angle)*(1.2f+float(i/16)*.8f)});p.y=.85f;
+                    if(arena.roomAt(p)!=room||arena.blocked(p,.55f)||planarDistance(player.position,p)<1.5f||arena.path(prop.rewardPosition,p,.48f).empty())continue;
+                    if(std::any_of(enemies.begin(),enemies.end(),[&](const auto &e){return e.alive&&planarDistance(e.position,p)<e.radius+.65f;}))continue;
+                    at=p;
+                }
+                if(!at)break;
+                const auto id=spawnMonster(monsterId(85),*at);if(!id)break;
+                findEnemy(id)->keeperSpawn=true; // Existing neutral-prop offspring policy, including no room-clear reroll.
+            } else break;
+            ++prop.sourceDelivered;checkpointNeeded=true;
+        }
+    }
 }
 } // namespace dw

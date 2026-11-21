@@ -44,7 +44,7 @@ void surroundings(){
   std::cout<<"SURROUNDINGS scale="<<scale<<" room="<<room+1<<" fit="<<site.sacrificeSurroundings<<" cell="<<site.sourcePropCellOverride<<'\n';
   check(site.sacrificeSurroundings,"ordinary rock/web fit as one uniform arrangement");
   std::vector<size_t> props;for(size_t i=0;i<s.arena.breakables.size();++i)if(s.arena.breakables[i].room==room)props.push_back(i);
-  check(props.size()==1,"no unrelated random props or fabricated deferred types");auto &rock=s.arena.breakables[props[0]];
+  check(props.size()==6,"one ordinary rock, four alternate rocks and TNT; no yellow plate");auto &rock=*std::find_if(s.arena.breakables.begin(),s.arena.breakables.end(),[&](const auto &p){return p.room==room&&p.kind==BreakableKind::CrackedRock;});
   const auto rockAt=secretCell(site,11,1),web=secretCell(site,1,5),safe=add(site.center,{0,0,3});
   check(rock.kind==BreakableKind::CrackedRock&&rock.sourceGridIndex==42&&planarDistance(rockAt,rock.rewardPosition)<.001f&&s.arena.blocked(rockAt,.48f),"original rock cell and real collision");
   auto rng=site.sourceRoomSpawnSeed;for(int i=0;i<=3;++i)sourceRoomSpawnRandom(rng);check(rock.lootSeed==rng,"rock seed retains all prior singleton steps");

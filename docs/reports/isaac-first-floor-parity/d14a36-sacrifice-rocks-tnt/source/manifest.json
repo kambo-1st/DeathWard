@@ -1,0 +1,85 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "tnt_hit_cases": 150,
+  "tnt_update_cases": 15,
+  "alt_drop_cases": 4096,
+  "windows": [
+    {
+      "name": "rock-destroy",
+      "start": "0x6e93e0",
+      "end": "0x6e96a0",
+      "sha256": "7705331316cdb0ec1faf280bc6a082172ff913eb331c1cd99714b71a5ef52684"
+    },
+    {
+      "name": "rock-hit",
+      "start": "0x6dad60",
+      "end": "0x6dad65",
+      "sha256": "cc0e3cb106eb0fdec984d44a563d98c3da80700bbb8d2be4e66ebd54a9919626"
+    },
+    {
+      "name": "tnt-hit",
+      "start": "0x6ee720",
+      "end": "0x6ee771",
+      "sha256": "4d6dd93838c91175440e2055d230c7581829f30f0358c484d8eebb560b974d7a"
+    },
+    {
+      "name": "tnt-countdown",
+      "start": "0x6ee310",
+      "end": "0x6ee3b2",
+      "sha256": "d03cb537cb2330a2c6fa19a3ce5304f8bc622069f979f71ba2aa5fe1d58b1483"
+    },
+    {
+      "name": "tnt-blast",
+      "start": "0x6ee623",
+      "end": "0x6ee6d7",
+      "sha256": "efdb8546643a47af21b191b2ecb7e0e9d4ed84a7e2d3d9d9f919f08b1c9445a0"
+    },
+    {
+      "name": "tnt-init-timer",
+      "start": "0x6ee2d9",
+      "end": "0x6ee2f2",
+      "sha256": "74e36c89804eac82dd20ccc097989e2cc95c173c232ec45e1db451979463215f"
+    },
+    {
+      "name": "tnt-destroy",
+      "start": "0x6ee780",
+      "end": "0x6ee85f",
+      "sha256": "b98808479b565cf222a6597c015a6208eb876c0ee73a84812020296db8f0c04a"
+    },
+    {
+      "name": "tnt-profile-drops",
+      "start": "0x6ee920",
+      "end": "0x6eea46",
+      "sha256": "0d40455ea02d1809b7d9a2643c62681fa01b16a84296c3117af612e5842c8cec"
+    },
+    {
+      "name": "alt-kind",
+      "start": "0x6e8bc0",
+      "end": "0x6e8c09",
+      "sha256": "799e31e6e1aab0ff11788eb56e588047c786fc1c7b3e75fda79840ca730e2e75"
+    },
+    {
+      "name": "alt-rare-gates",
+      "start": "0x6eb8ff",
+      "end": "0x6ebd50",
+      "sha256": "423c5b3d704814c949be368a2f7a1d93d34e3663a6e564ec7bf1a79da8365ffd"
+    },
+    {
+      "name": "alt-outcome",
+      "start": "0x6ebd50",
+      "end": "0x6ebdc6",
+      "sha256": "737311f164794e5619d1cca818544ea6a3ea6a1ea29b3af542dfbe18c481aa94"
+    },
+    {
+      "name": "alt-spiders",
+      "start": "0x6ec150",
+      "end": "0x6ec1e1",
+      "sha256": "c1d004019b5cdce39bf66d4284c5c091e304bd7b88955f572f88c58e2a55af93"
+    }
+  ],
+  "source_tnt_damage": 100,
+  "source_tnt_radius": 75,
+  "source_tnt_flags": "0x1004",
+  "scope": "TNT hit uses supplied global draws; update supplies unfinished animation endpoints and stops before world explosion. Original blast-argument construction executes to a captured explosion endpoint; rare-drop gates are disassembly evidence. Three ordinary rock hit calls reject damage. Alternate-rock original Basement outcome kernel with Quarter/Swallowed Penny availability off and no held modifiers; stops before physical actor birth. Native factory/global seeds/profile/throw/geometry/full scheduling not claimed.",
+  "full_native_acceptance": false
+}

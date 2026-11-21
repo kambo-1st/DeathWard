@@ -150,6 +150,31 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
         return;
     }
     const Color seam=tint({57,44,37,255});
+    if(p.kind==BreakableKind::BasementAltRock) {
+        // Basement's alternate rocks are pottery. Same bounds feed navigation,
+        // picking and the solid clay body; an open rim distinguishes them.
+        const auto clay=tint({152,91,56,255});
+        const float radius=std::min(size.x,size.z)*.48f;
+        DrawCylinderEx(base,add(base,{0,size.y*.18f,0}),radius*.55f,radius*.75f,8,clay);
+        DrawCylinderEx(add(base,{0,size.y*.18f,0}),add(base,{0,size.y*.70f,0}),radius*.75f,radius,8,clay);
+        DrawCylinderEx(add(base,{0,size.y*.70f,0}),add(base,{0,size.y*.92f,0}),radius,radius*.55f,8,clay);
+        DrawCylinderEx(add(base,{0,size.y*.92f,0}),add(base,{0,size.y,0}),radius*.6f,radius*.6f,8,tint({180,120,77,255}));
+        DrawCylinderEx(add(base,{0,size.y+.002f,0}),add(base,{0,size.y+.004f,0}),radius*.43f,radius*.43f,8,seam);
+        return;
+    }
+    if(p.kind==BreakableKind::SourceTnt) {
+        const auto wood=tint({133,83,44,255}),red=tint({166,51,34,255});
+        DrawCubeV(add(base,{0,size.y*.38f,0}),{size.x*.94f,size.y*.76f,size.z*.94f},wood);
+        for(float side:{-1.f,1.f}) {
+            DrawCubeV(add(base,{side*size.x*.39f,size.y*.4f,0}),{size.x*.12f,size.y*.8f,size.z},seam);
+            DrawCubeV(add(base,{0,size.y*.4f,side*size.z*.39f}),{size.x,size.y*.8f,size.z*.12f},seam);
+        }
+        for(int i=-1;i<=1;++i)DrawCylinderEx(add(base,{float(i)*size.x*.24f,size.y*.78f,-size.z*.35f}),add(base,{float(i)*size.x*.24f,size.y*.78f,size.z*.35f}),size.y*.13f,size.y*.13f,7,red);
+        // Visible wear uses the four source damage states, independent of gun damage.
+        for(int i=0;i<4-p.health;++i)DrawCylinderEx(add(base,{-size.x*.3f+i*size.x*.2f,size.y*.2f,size.z*.48f}),add(base,{-size.x*.2f+i*size.x*.2f,size.y*.65f,size.z*.48f}),.025f,.025f,4,seam);
+        if(p.fuse>=0&&!depthOnly)DrawSphereEx(add(base,{0,size.y,0}),.16f,4,6,tint(Gold));
+        return;
+    }
     if(p.kind==BreakableKind::PowderBarrel) {
         DrawCylinderEx(base,add(base,{0,size.y-.035f,0}),size.x*.5f,size.x*.5f,8,tint({119,66,43,255}));
         for(float y:{.24f,1.08f})

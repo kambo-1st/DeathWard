@@ -1,6 +1,7 @@
 #include "combat/Simulation.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/SourceSacrificeRoom.hpp"
+#include "world/SourceDestructibles.hpp"
 
 namespace dw {
 void Simulation::advanceRockWave(Hazard &wave,float dt) {
@@ -104,6 +105,14 @@ void Simulation::advanceSteppedRockWave(Hazard &wave,float dt) {
 }
 void Simulation::hitBreakable(Breakable &prop,float damage,bool hard) {
     if (!prop.solid() || prop.kind==BreakableKind::CacheSide || damage<=0) return;
+    if(prop.kind==BreakableKind::SourceTnt) {
+        prop.health=4-sourceTntHitState(4-prop.health,hard?4:1,combatRng.next());
+        if(prop.health<=0) {
+            prop.fuse=SourceTntDelay;arena.rebuildWalls();
+            for(auto &enemy:enemies)enemy.pathTime=0;
+        }
+        checkpointNeeded=true;return;
+    }
     if(prop.kind==BreakableKind::Dung) {
         const auto &profile=*content->dung();
         const int loss=hard?profile.hits:1+int(combatRng.bounded(unsigned(profile.bonusChance))==0)+int(combatRng.bounded(unsigned(profile.bonusChance))==0);
@@ -154,7 +163,7 @@ void Simulation::resolveExplosion(const Event &e) {
     for(size_t i=0;i<arena.breakables.size();++i) {
         const auto &p=arena.breakables[i];
         if(!p.solid()||p.kind==BreakableKind::CacheSide)continue;
-        const bool ordinary=e.ordinaryRockBlast&&e.demolition==Demolition::SpentDynamite&&p.kind==BreakableKind::CrackedRock;
+        const bool ordinary=e.ordinaryRockBlast&&(e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SourceTnt)&&p.kind==BreakableKind::CrackedRock;
         if(ordinary&&p.room!=room)continue;
         const Vector3 surface{std::clamp(e.position.x,p.bounds.min.x,p.bounds.max.x),
                               std::clamp(e.position.y,p.bounds.min.y,p.bounds.max.y),
@@ -207,7 +216,7 @@ void Simulation::resolveExplosion(const Event &e) {
     for(auto index:bloodMachineHits)destroyBloodMachine(index);
     for(auto index:beggarHits)destroyCoinBeggar(index);
     for(auto i:props)hitBreakable(arena.breakables[i],e.damage,
-        e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb);
+        e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb||e.demolition==Demolition::SourceTnt);
     const bool discovered=!secretEntrances.empty();
     for(size_t i:secretEntrances) {
         auto &door=arena.passages[i];door.discovered=true;door.sealed={false,false};
@@ -234,6 +243,12 @@ void Simulation::resolveExplosion(const Event &e) {
     }
 }
 void Simulation::payBreakables() {
+    for(auto &prop:arena.breakables)if(prop.destroyed&&prop.kind==BreakableKind::BasementAltRock&&!prop.sourceDropsResolved) {
+        prop.sourceDropsResolved=true;
+        auto seed=uint32_t(prop.lootSeed);if(!seed)seed=1;
+        if(roomProps.rewards)prop.sourceDrops=sourceBasementAltDrops(seed);
+        checkpointNeeded=true;
+    }
     for(auto &prop:arena.breakables)if(prop.destroyed&&!prop.paid&&prop.kind==BreakableKind::Dung)
         resolvePropReward(prop.propReward,uint32_t(prop.lootSeed)?uint32_t(prop.lootSeed):uint32_t(prop.id)^0x504f4f50u,false);
     for(auto &p:arena.breakables) {
@@ -258,7 +273,21 @@ void Simulation::updateBreakables(float dt) {
         // the telegraphed fuse; no remote detonation can hit the player through a corridor.
         if(p.destroyed||p.fuse<0||p.room!=room)continue;
         p.fuse-=dt;
-        if(p.fuse>0)continue;
+        if(p.fuse>1e-6f)continue;
+        if(p.kind==BreakableKind::SourceTnt) {
+            Event blast;blast.type=EventType::Explosion;
+            blast.position=blast.origin=p.rewardPosition;
+            blast.damage=100*CombatHealthUnitsPerSource;
+            blast.radius=75*InventoryBombTuning::WorldPerSourceCoordinate;
+            blast.playerDamage=20;blast.harmsCompanions=true;
+            blast.areaDamage=true;blast.ignoreAdaptiveArmor=true;
+            blast.demolition=Demolition::SourceTnt;blast.ordinaryRockBlast=true;
+            blast.context.damageSource=DamageSource::Tnt;
+            // Retain a due source until its complete event can be admitted.
+            // Collision already opened at state4; the blast cannot self-occlude.
+            if(!queueRoot(blast)){p.fuse=0;continue;}
+            p.destroyed=p.paid=true;checkpointNeeded=true;continue;
+        }
         p.destroyed=true;p.paid=true;
         arena.rebuildWalls();
         Event blast;blast.type=EventType::Explosion;

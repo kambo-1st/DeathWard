@@ -285,12 +285,12 @@ struct SnapshotAccess {
     template<class A> static void fields(A &a,dw::Breakable &v) {
         a(v.id,v.lootSeed,v.room,v.kind,v.bounds,v.rewardPosition);
         a(v.health,v.fuse,v.destroyed,v.paid,v.initialHealth,v.sourceGridIndex);
-        a(v.propReward);
+        a(v.propReward,v.sourceDrops,v.sourceDelivered,v.sourceDropsResolved);
     }
     template<class A> static void fields(A &a,const dw::Breakable &v) {
         a(v.id,v.lootSeed,v.room,v.kind,v.bounds,v.rewardPosition);
         a(v.health,v.fuse,v.destroyed,v.paid,v.initialHealth,v.sourceGridIndex);
-        a(v.propReward);
+        a(v.propReward,v.sourceDrops,v.sourceDelivered,v.sourceDropsResolved);
     }
     template<class A> static void fields(A &a,dw::BrotherBobbyRuntime &v) {
         a(v.id,v.position,v.previous,v.nativeVelocity,v.cooldown,v.room);
@@ -1953,5 +1953,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="23ca5e19ec90d061da7c07c55e7319c4275d1425cc0f1b0c25805d18721e7653";
+inline constexpr char SnapshotSchema[]="312e065beeec017beb8a5f963d01e8367e00e5924ebc61b0ed1fc4337fe41d93";
 } // namespace dw

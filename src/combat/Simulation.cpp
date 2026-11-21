@@ -1909,7 +1909,7 @@ void Simulation::updateProjectiles(float dt) {
             }
             if (wall) {
                 for (auto &prop : arena.breakables) {
-                    if (!prop.solid() || (prop.kind != BreakableKind::PowderBarrel&&prop.kind!=BreakableKind::Dung)) continue;
+                    if (!prop.solid() || (prop.kind != BreakableKind::PowderBarrel&&prop.kind!=BreakableKind::Dung&&prop.kind!=BreakableKind::SourceTnt)) continue;
                     if (p.blastRadius<=0&&sphereBox(p.position, p.radius + .025f, prop.bounds))
                         hitBreakable(prop, p.damage, false);
                 }
