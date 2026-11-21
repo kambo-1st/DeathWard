@@ -1,0 +1,41 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "donation_cases": 3619,
+  "reward_cases": 517,
+  "contact_cases": 15,
+  "payment_cases": 5,
+  "windows": [
+    {
+      "name": "counter",
+      "start": "0x63f0a5",
+      "end": "0x63f180",
+      "sha256": "26ef8b407ae7ca03fa1dca78a962739cf6589e771af9215e3a1e8a3915d69adc"
+    },
+    {
+      "name": "payout",
+      "start": "0x63be16",
+      "end": "0x63c1e0",
+      "sha256": "475c4fa5786230f4b768205ff88f598f4e2454182c84e6fbf580410f107858b2"
+    },
+    {
+      "name": "contact",
+      "start": "0x63e7cd",
+      "end": "0x63e8f2",
+      "sha256": "b2d8f2e48ec9dfbf0e1ecfb691928507091a21acbd9df6ffecf1d7563594812f"
+    },
+    {
+      "name": "animation-state",
+      "start": "0x63ece7",
+      "end": "0x63ed1e",
+      "sha256": "f5688f59176412e4f3109f992144c705185c7ec3f814a07fce03088c8ebe5d44"
+    },
+    {
+      "name": "departure",
+      "start": "0x63e5fb",
+      "end": "0x63e643",
+      "sha256": "3e01aa32082a1ee383f11dc8d3abe416db58413a29749f5c4162f410ffb749c3"
+    }
+  ],
+  "scope": "Normal6.4, no Bumbo/Maggys Faith/alternate pool overrides. Original RNG/counter/category/food/prize-seed/departure decisions. Animation/physical contact, throwing placement, collectible pool10 result, factory/profile endpoints hosted. Source values remain separate from supported DW reward adapters.",
+  "full_native_acceptance": false
+}

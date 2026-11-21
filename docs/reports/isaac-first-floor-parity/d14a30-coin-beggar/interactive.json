@@ -1,0 +1,18 @@
+{
+  "pid": 1300684,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "159",
+    "--review-coin-beggar",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a30/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a30/interactive-review/campaign.save"
+  ],
+  "log": "/tmp/deathward-beggar/interactive.log",
+  "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a30/campaign.save.balance/export.json",
+  "date": "2026-11-21T16:52:48.591353+00:00"
+}

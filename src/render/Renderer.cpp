@@ -1301,6 +1301,28 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawLine3D(add(p,{0,.25f*scale,0}),add(p,{.16f*scale,.42f*scale,0}),Gold);
         }
     }
+    for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone) {
+        // Original seated frontier traveler, built from editable low-poly geometry.
+        const float fade=m.phase==CoinBeggar::Phase::Leaving?std::clamp(float(22-m.frame)/9,0.f,1.f):1.f;
+        auto p=m.position;p.y=0;shadow(p,.65f*fade);
+        const Vector3 right{.7071068f,0,-.7071068f},front{.7071068f,0,.7071068f};
+        const auto at=[&](float x,float y,float z){return add(p,add(mul(right,x),add({0,y,0},mul(front,z))));};
+        const Color coat=ColorAlpha(Color{100,112,82,255},fade),skin=ColorAlpha(Color{190,133,88,255},fade),hat=ColorAlpha(Color{85,57,37,255},fade),boots=ColorAlpha(Color{47,38,31,255},fade);
+        const float nod=m.phase==CoinBeggar::Phase::Idle?0:.04f*std::sin(float(m.frame)*.3f);
+        for(int side:{-1,1}) {
+            DrawCylinderEx(at(side*.28f,.22f,.04f),at(side*.32f,.19f,.52f),.19f,.17f,6,boots);
+            DrawCylinderEx(at(side*.22f,.85f,0),at(side*.28f,.60f,.43f),.13f,.11f,6,coat);
+            DrawSphereEx(at(side*.27f,.61f,.47f),.12f,5,6,skin);
+        }
+        DrawCylinderEx(at(0,.27f,0),at(0,.98f,0),.35f,.26f,7,coat);
+        DrawSphereEx(at(0,1.19f+nod,.04f),.25f,5,7,skin);
+        DrawCylinderEx(at(0,1.36f+nod,0),at(0,1.42f+nod,0),.43f,.43f,8,hat);
+        DrawCylinderEx(at(0,1.42f+nod,0),at(0,1.67f+nod,0),.25f,.21f,7,hat);
+        DrawCylinderEx(at(0,.61f,.52f),at(0,.81f,.52f),.16f,.19f,8,ColorAlpha(Muted,fade));
+        DrawCylinderEx(at(0,.812f,.52f),at(0,.82f,.52f),.14f,.14f,8,ColorAlpha(Ink,fade));
+        if(m.phase==CoinBeggar::Phase::PayPrize||m.phase==CoinBeggar::Phase::Nothing)
+            DrawSphereEx(at(0,.95f,.52f),.075f,5,6,ColorAlpha(Gold,fade));
+    }
     for(const auto &m:run.bloodMachines)if(m.room==run.room) {
         auto p=m.position;p.y=0;shadow(p,.8f);
         const bool broken=m.phase==BloodMachine::Phase::Broken;
@@ -1347,6 +1369,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawCube(add(p,{0,.395f,0}),.32f,.015f,.045f,Ink);continue;
         }
         if(item.item==64){DrawCube(p,.82f,1.02f,.16f,Gold);DrawSphereEx(add(p,{-.17f,.23f,-.1f}),.09f,6,8,Paper);DrawSphereEx(add(p,{.17f,-.23f,-.1f}),.09f,6,8,Paper);DrawCylinderEx(add(p,{-.21f,-.29f,-.1f}),add(p,{.21f,.29f,-.1f}),.035f,.035f,6,Paper);continue;}
+        if(item.item>=22&&item.item<=26) {
+            DrawCylinderEx(add(p,{0,-.3f,0}),add(p,{0,.3f,0}),.26f,.26f,8,Paper);
+            DrawCylinderEx(add(p,{0,.3f,0}),add(p,{0,.34f,0}),.28f,.28f,8,Muted);
+            DrawCube(add(p,{0,0,.255f}),.28f,.32f,.04f,Rust);continue;
+        }
         const Color color=item.item==58?Color{66,52,103,255}:Rust;
         DrawCube(p,.55f,.65f,.25f,color);DrawCubeWires(p,.55f,.65f,.25f,Gold);
         if(item.item==135){DrawCylinderEx(add(p,{.4f,-.6f,0}),add(p,{.4f,.5f,0}),.035f,.035f,6,Gold);DrawLine3D(add(p,{.4f,.5f,0}),add(p,{0,.4f,0}),Gold);}
@@ -2245,6 +2272,13 @@ Action Renderer::expedition(const Game &game) {
             text("COIN BANK "+std::to_string(run.donation.bank%1000),x+8,y+5,13,Gold);
             text(m.phase==CoinDonationMachine::Phase::Jammed?"JAMMED":!run.coinDonationTuning.enabled?"DISABLED":"TOUCH: 1 COIN",x+8,y+23,13,Paper);
         }
+        for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone&&planarDistance(m.position,run.player.position)<5) {
+            auto at=m.position;at.y=2.1f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-105,y=screen.y/sy_-45;panel(x,y,210,43,Panel);
+            text("COIN BEGGAR",x+8,y+5,13,Gold);
+            const auto cost=std::to_string(run.coinBeggarTuning.cost);
+            text(!run.coinBeggarTuning.enabled?"DONATIONS DISABLED":run.money()<uint64_t(run.coinBeggarTuning.cost)?"NEED "+cost+" COIN(S)":"TOUCH: "+cost+" COIN(S)",x+8,y+23,13,Paper);
+        }
         for(const auto &m:run.bloodMachines)if(m.room==run.room&&m.phase==BloodMachine::Phase::Idle&&planarDistance(m.position,run.player.position)<3){
             panel(420,558,440,48,Panel);
             text("DONATE "+std::to_string(run.bloodMachineTuning.healthCost)+" HALF-HEART",438,565,16,Gold);
@@ -2861,6 +2895,22 @@ Action Renderer::balancePanel(const Game &game) {
             text("Gold keys open for free. Loot policy changes affect new chests.",205,418,14,Muted);
             if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
+        } else if(game.balanceRoomHeartsOpen&&game.balanceBeggarOpen) {
+            const auto &t=game.balancePreset.coinBeggar;
+            text("COIN BEGGAR",205,214,22,Gold);
+            text("Walk up to donate. Step away to stop. Gifts land beside the traveler.",205,249,14,Paper);
+            if(button(Action::ToggleCoinBeggar,t.enabled?"DONATIONS: ON":"DONATIONS: OFF",205,280,300,35,t.enabled))return Action::ToggleCoinBeggar;
+            text("COINS / DONATION: "+std::to_string(t.cost),205,339,17,Paper);
+            if(button(Action::BeggarCostDown,"-1",540,327,70,35))return Action::BeggarCostDown;
+            if(button(Action::BeggarCostUp,"+1",620,327,70,35))return Action::BeggarCostUp;
+            text("ANIMATION: "+std::to_string(int(std::round(t.cycleSpeed*100)))+"%",205,386,17,Paper);
+            if(button(Action::BeggarCycleDown,"-5%",540,374,70,35))return Action::BeggarCycleDown;
+            if(button(Action::BeggarCycleUp,"+5%",620,374,70,35))return Action::BeggarCycleUp;
+            const char *modes[]={"SOURCE","TEST: NOTHING","TEST: HEART","TEST: KEY","TEST: DYNAMITE","TEST: FOOD","TEST: CARD","TEST: ITEM POOL"};
+            if(button(Action::CycleBeggarOutcome,modes[t.outcome],735,280,340,35,t.outcome!=0))return Action::CycleBeggarOutcome;
+            if(button(Action::ResetCoinBeggar,"RESET COIN BEGGAR",735,374,340,35))return Action::ResetCoinBeggar;
+            text("Edits apply to the next donation; an already paid cycle stays fixed.",205,440,14,Teal);
+            text("Export / Load / Remember retain these controls for the next expedition.",205,475,13,Muted);
         } else if(game.balanceRoomHeartsOpen) {
             const int mode=game.balanceDraft.roomHeartLayouts;
             text("SOURCE ROOM LAYOUTS",205,184,22,Gold);
@@ -2882,7 +2932,8 @@ Action Renderer::balancePanel(const Game &game) {
             text(locations.empty()?"Current floor: no placed pickup rooms.":"Current floor: placed pickup room(s) "+locations,205,395,14,Paper);
             if(button(Action::ApplyMapChanges,game.hasPendingMapChanges()?"APPLY MAP CHANGES":"MAP SETTINGS APPLIED",205,427,420,40,game.hasPendingMapChanges()))return Action::ApplyMapChanges;
             if(button(Action::BalancePropsTab,"FIRE / POOP",655,427,420,40))return Action::BalancePropsTab;
-            text("Apply resets floor encounters/pickups; keeps your player and build.",205,480,13,Muted);
+            if(button(Action::BalanceBeggarTab,"COIN BEGGAR",655,476,420,30))return Action::BalanceBeggarTab;
+            text("Apply resets encounters; keeps your build.",205,480,13,Muted);
         } else {
         const auto &p=game.balancePreset;
         text("ROOM-CLEAR REWARDS",205,184,22,Gold);

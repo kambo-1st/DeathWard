@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 194: coin_beggar_delivery
+1/1 Test #194: coin_beggar_delivery .............   Passed    4.90 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   4.91 sec

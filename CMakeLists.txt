@@ -145,6 +145,7 @@ add_library(deathward_core
     src/combat/PowerupReview.cpp
     src/combat/CoinDonation.cpp
     src/combat/Temperance.cpp
+    src/combat/CoinBeggar.cpp
     src/combat/BloodMachineExplosions.cpp
     src/combat/ShopKeeper.cpp
     src/combat/Pills.cpp
@@ -1216,6 +1217,11 @@ add_executable(deathward_shopkeeper_tests tests/shopkeeper_tests.cpp)
 target_link_libraries(deathward_shopkeeper_tests PRIVATE deathward_core)
 target_compile_definitions(deathward_shopkeeper_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 add_test(NAME shopkeeper_delivery COMMAND deathward_shopkeeper_tests)
+    add_executable(deathward_coin_beggar_tests tests/coin_beggar_tests.cpp)
+    target_link_libraries(deathward_coin_beggar_tests PRIVATE deathward_core)
+    target_compile_definitions(deathward_coin_beggar_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME coin_beggar_delivery COMMAND deathward_coin_beggar_tests)
+
     add_executable(deathward_super_secret_tests tests/super_secret_tests.cpp)
     target_link_libraries(deathward_super_secret_tests PRIVATE deathward_core)
     target_compile_definitions(deathward_super_secret_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")

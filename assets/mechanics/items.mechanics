@@ -129,3 +129,19 @@ end
 # D14a.25: item343; Luck stacks, soul health and key requests occur once per acquisition.
 item "isaac:collectible:343" "Latch Key" "LUCK / SOUL HEART / KEYS" "Raises Luck, grants a full soul heart and drops two keys. Copies stack."
 end
+
+# Ordinary beggar food branch; preserved Repentance maxhearts=2 / hearts=4.
+item "isaac:collectible:22" "Lunch" "HEALTH UP" "Adds one red-heart container and heals up to two red hearts. Permanent; keeps your active item."
+end
+
+# Ordinary beggar food branch; preserved Repentance maxhearts=2 / hearts=4.
+item "isaac:collectible:23" "Dinner" "HEALTH UP" "Adds one red-heart container and heals up to two red hearts. Permanent; keeps your active item."
+end
+
+# Ordinary beggar food branch; preserved Repentance maxhearts=2 / hearts=4.
+item "isaac:collectible:24" "Dessert" "HEALTH UP" "Adds one red-heart container and heals up to two red hearts. Permanent; keeps your active item."
+end
+
+# Ordinary beggar food branch; preserved Repentance maxhearts=2 / hearts=4.
+item "isaac:collectible:26" "Rotten Meat" "HEALTH UP" "Adds one red-heart container and heals up to two red hearts. Permanent; keeps your active item."
+end

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-21",
+  "accepted_commit": "cb204fa9",
+  "source_counter_comparisons": 3619,
+  "source_reward_comparisons": 517,
+  "source_supported_pool_comparisons": 414,
+  "native_contact_cases": 15,
+  "native_payment_requests": 5,
+  "focused_ctest_suites": 7,
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "game_renderer": "passed",
+  "prior_user_fields_unchanged": 74,
+  "preset_schema": 72,
+  "user_zoom": 165,
+  "preset_sha256": "3fe2bab27a68f1e66f45867889b60a5b5636405a69d47a5115c50e4a60f040e4",
+  "human_acceptance": "scoped main-game playtest accepted, 2026-11-21",
+  "full_native_acceptance": false,
+  "retry_fix": "Review tops up to a minimum of20 coins; does not accumulate another20 on each retry.",
+  "remaining": [
+    "Beggar explosion/destruction/drop behavior",
+    "21 unsupported beggar-pool collectibles and full card subtype pool",
+    "Native complete actor/profile/pool/factory/physics/scheduler/live-save equivalence",
+    "Map-revealing artifact, remaining special rooms and coherent complete-floor integration"
+  ]
+}

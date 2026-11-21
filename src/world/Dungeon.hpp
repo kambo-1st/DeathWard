@@ -58,7 +58,8 @@ struct RoomLayout {
     bool flooded = false;
     bool superSecret = false; // D28 optional second hidden room; not native floor selection.
     bool secret = false; // Optional canyon allocation; source floor selection remains separate.
-    std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1 only; beggar remains pending.
+    std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1.
+    std::optional<RoomMachineSpawn> coinBeggarSpawn; // Source8.14.20 ordinal0.
     int sourceSecretTemplate=-1; // Recorded type7/variant8; all twelve slots or none.
     std::array<bool,4> secretWebDestroyed{};
     int sourceCombatTemplate = -1; // Recorded opening-floor encounter, -1 = generated pool.

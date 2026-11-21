@@ -1,0 +1,16 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "cases": 414,
+  "ids": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    195
+  ],
+  "pool": 10,
+  "weights": "1/.5/.1",
+  "scope": "Original numeric pool kernel with six supplied eligible items. Full 27-item pool/profile/eligibility not claimed.",
+  "full_native_acceptance": false
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-21",
+  "user_message": "nice it works, whats next?",
+  "scope": "Scoped main-game coin beggar playtest accepted; not full native actor, pool or complete-floor equivalence.",
+  "commit": "requested by user",
+  "full_native_acceptance": false,
+  "next_proposed": "Commit D14a.30, then D14a.31 ordinary coin-beggar explosion/destruction/drop behavior with a short main-game check.",
+  "next_implementation_selected": true,
+  "remaining": [
+    "Beggar explosion/destruction/drop behavior",
+    "Full beggar collectible/card pools and native profile/actor equivalence",
+    "Map-revealing artifact and remaining special rooms",
+    "Coherent complete-floor integration and human walkthrough"
+  ],
+  "selection_message": "lest go!"
+}

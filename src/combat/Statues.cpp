@@ -80,6 +80,7 @@ void Simulation::syncMovementBodies() {
     for(const auto &chest:chests)arena.movementBodies.push_back(chestGeometry::body(chest.position));
     for(const auto &m:coinDonationMachines)if(m.phase!=CoinDonationMachine::Phase::Destroyed)arena.movementBodies.push_back(coinDonationBody(m.position));
     for(const auto &m:bloodMachines)if(m.phase!=BloodMachine::Phase::Broken)arena.movementBodies.push_back(bloodMachineBody(m.position));
+    for(const auto &m:coinBeggars)if(m.solid())arena.movementBodies.push_back(coinBeggarBody(m.position));
     refreshStatueAttraction();
 }
 void Simulation::updateStatue(Enemy &e,float dt) {

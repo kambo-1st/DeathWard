@@ -1,6 +1,7 @@
 #include "combat/Pills.hpp"
 #include "combat/Temperance.hpp"
 #include "combat/CoinDonation.hpp"
+#include "combat/CoinBeggar.hpp"
 #include "world/ShopProgress.hpp"
 #pragma once
 #include "combat/Monstro.hpp"
@@ -1096,6 +1097,7 @@ struct RedHeartClearAward {
     bool pending=false,delivered=false;
 };
 struct RoomProgress {
+    bool roomCoinBeggarDelivered=false;
     bool roomBloodMachineDelivered=false;
     bool activeChargeEligible=false, activePickupContact=false;
     std::optional<ActiveItemState> droppedActive;
@@ -1219,6 +1221,11 @@ class Simulation {
     bool beginTrinketReview();
     bool visitPowerupReviewEncounter(bool bossRoom=false);
     CoinDonationTuning coinDonationTuning{};
+    CoinBeggarTuning coinBeggarTuning{};
+    BeggarPool beggarPool{};
+    std::vector<CoinBeggar> coinBeggars;
+    std::vector<BeggarReward> beggarRewards;
+    void deliverRoomCoinBeggar();void updateCoinBeggars(float dt);void deliverBeggarRewards();
     DonationProgress donation{};
     std::vector<CoinDonationMachine> coinDonationMachines;
     void prepareCoinDonation();void updateCoinDonation(float dt);

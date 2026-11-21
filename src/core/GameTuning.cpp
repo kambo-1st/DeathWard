@@ -50,7 +50,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop) {
     balanceDraft.playerDamage=balancePreset.playerDamage;balanceDraft.regularHealthMultiplier=balancePreset.regularHealthMultiplier;
     balanceDraft.gaperMovementMultiplier=balancePreset.gaperMovementMultiplier;
     balanceDraft.frowningMovementMultiplier=balancePreset.frowningMovementMultiplier;
-    balanceDraft.latchKey=balancePreset.latchKey;balanceDraft.squeezy=balancePreset.squeezy;balanceDraft.sourceChestPoolHistory=balancePreset.sourceChestPoolHistory;balanceDraft.wireCoatHanger=balancePreset.wireCoatHanger;balanceDraft.sourceWoodenChestLoot=balancePreset.sourceWoodenChestLoot;balanceDraft.goldenChests=balancePreset.goldenChests;balanceDraft.grabBags=balancePreset.grabBags;balanceDraft.batteries=balancePreset.batteries;balanceDraft.coinDonation=balancePreset.coinDonation;balanceDraft.bloodExplosions=balancePreset.bloodExplosions;balanceDraft.keeper=balancePreset.keeper;balanceDraft.temperance=balancePreset.temperance;
+    balanceDraft.coinBeggar=balancePreset.coinBeggar;balanceDraft.latchKey=balancePreset.latchKey;balanceDraft.squeezy=balancePreset.squeezy;balanceDraft.sourceChestPoolHistory=balancePreset.sourceChestPoolHistory;balanceDraft.wireCoatHanger=balancePreset.wireCoatHanger;balanceDraft.sourceWoodenChestLoot=balancePreset.sourceWoodenChestLoot;balanceDraft.goldenChests=balancePreset.goldenChests;balanceDraft.grabBags=balancePreset.grabBags;balanceDraft.batteries=balancePreset.batteries;balanceDraft.coinDonation=balancePreset.coinDonation;balanceDraft.bloodExplosions=balancePreset.bloodExplosions;balanceDraft.keeper=balancePreset.keeper;balanceDraft.temperance=balancePreset.temperance;
     balanceDraft.pills=balancePreset.pills;
     balanceDraft.momsEyeChanceMultiplier=balancePreset.momsEyeChanceMultiplier;
     balanceDraft.attackFlyMovementMultiplier=balancePreset.attackFlyMovementMultiplier;
@@ -80,7 +80,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop) {
         run->player.attributes.rangeTiles=balancePreset.rangeTiles;
         run->gaperMovementMultiplier=balancePreset.gaperMovementMultiplier;
         run->frowningMovementMultiplier=balancePreset.frowningMovementMultiplier;
-        run->latchKey=balancePreset.latchKey;run->squeezy=balancePreset.squeezy;run->sourceChestPoolHistory=balancePreset.sourceChestPoolHistory;run->wireCoatHanger=balancePreset.wireCoatHanger;run->sourceWoodenChestLoot=balancePreset.sourceWoodenChestLoot;run->goldenChests=balancePreset.goldenChests;run->grabBagTuning=balancePreset.grabBags;run->batteryTuning=balancePreset.batteries;run->coinDonationTuning=balancePreset.coinDonation;run->bloodExplosionTuning=balancePreset.bloodExplosions;run->keeperTuning=balancePreset.keeper;run->bloodMachineTuning=balancePreset.temperance;
+        run->coinBeggarTuning=balancePreset.coinBeggar;run->latchKey=balancePreset.latchKey;run->squeezy=balancePreset.squeezy;run->sourceChestPoolHistory=balancePreset.sourceChestPoolHistory;run->wireCoatHanger=balancePreset.wireCoatHanger;run->sourceWoodenChestLoot=balancePreset.sourceWoodenChestLoot;run->goldenChests=balancePreset.goldenChests;run->grabBagTuning=balancePreset.grabBags;run->batteryTuning=balancePreset.batteries;run->coinDonationTuning=balancePreset.coinDonation;run->bloodExplosionTuning=balancePreset.bloodExplosions;run->keeperTuning=balancePreset.keeper;run->bloodMachineTuning=balancePreset.temperance;
         run->pillTuning=balancePreset.pills;
         run->momsEyeChanceMultiplier=balancePreset.momsEyeChanceMultiplier;
         run->attackFlyMovementMultiplier=balancePreset.attackFlyMovementMultiplier;
@@ -249,7 +249,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     candidate->player.attributes.rangeTiles=preset.rangeTiles;
     candidate->gaperMovementMultiplier=preset.gaperMovementMultiplier;
     candidate->frowningMovementMultiplier=preset.frowningMovementMultiplier;
-    candidate->latchKey=preset.latchKey;candidate->squeezy=preset.squeezy;candidate->sourceChestPoolHistory=preset.sourceChestPoolHistory;candidate->wireCoatHanger=preset.wireCoatHanger;candidate->sourceWoodenChestLoot=preset.sourceWoodenChestLoot;candidate->goldenChests=preset.goldenChests;candidate->grabBagTuning=preset.grabBags;candidate->batteryTuning=preset.batteries;candidate->coinDonationTuning=preset.coinDonation;candidate->bloodExplosionTuning=preset.bloodExplosions;candidate->keeperTuning=preset.keeper;candidate->bloodMachineTuning=preset.temperance;
+    candidate->coinBeggarTuning=preset.coinBeggar;candidate->latchKey=preset.latchKey;candidate->squeezy=preset.squeezy;candidate->sourceChestPoolHistory=preset.sourceChestPoolHistory;candidate->wireCoatHanger=preset.wireCoatHanger;candidate->sourceWoodenChestLoot=preset.sourceWoodenChestLoot;candidate->goldenChests=preset.goldenChests;candidate->grabBagTuning=preset.grabBags;candidate->batteryTuning=preset.batteries;candidate->coinDonationTuning=preset.coinDonation;candidate->bloodExplosionTuning=preset.bloodExplosions;candidate->keeperTuning=preset.keeper;candidate->bloodMachineTuning=preset.temperance;
     candidate->pillTuning=preset.pills;
     candidate->momsEyeChanceMultiplier=preset.momsEyeChanceMultiplier;
     candidate->attackFlyMovementMultiplier=preset.attackFlyMovementMultiplier;
@@ -373,7 +373,8 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
         candidate->player.position=candidate->arena.doorApproach(link,side);
         candidate->player.position.y=.85f;
         candidate->player.facing=unit(sub(candidate->arena.doorPosition(link,side),candidate->player.position));
-        candidate->announce("HIDDEN MINE REVIEW / Bomb the ground just ahead, step away, then walk into the revealed mine.",12);
+        if(reviewCoinBeggar){if(candidate->money()<20)candidate->moneyCollected+=20-candidate->money();candidate->announce("COIN BEGGAR REVIEW / At least 20 test coins. Bomb ahead, enter the mine, then walk up to the traveler.",15);}
+        else candidate->announce("HIDDEN MINE REVIEW / Bomb the ground just ahead, step away, then walk into the revealed mine.",12);
         }
     }
     if(reviewLatchKey) {
@@ -518,6 +519,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewCoinBeggar)std::cout<<"COIN_BEGGAR_REVIEW minimum_test_coins=20\n";
     if(reviewSuperSecretRoom)std::cout<<"SUPER_SECRET_REVIEW room="<<run->room+1<<" secret="<<run->arena.superSecretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSuperSecretRooms<<'\n';
     if(reviewSecretRoom)std::cout<<"SECRET_ACCESS_REVIEW room="<<run->room+1<<" secret="<<run->arena.secretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSecretRooms<<'\n';
     if(reviewLatchKey)std::cout<<"LATCH_KEY_REVIEW room="<<run->room+1<<" test_chests="<<run->chests.size()<<" keys="<<run->keys<<" available="<<run->latchKey.available<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';

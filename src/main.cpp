@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     std::filesystem::path balancePresetPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
-    bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false,reviewSecretRoom=false,reviewSuperSecretRoom=false;
+    bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false,reviewSecretRoom=false,reviewSuperSecretRoom=false,reviewCoinBeggar=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
     std::string screenshot, scene = "combat";
@@ -110,6 +110,7 @@ int main(int argc, char **argv) {
             }
         }
         else if(arg=="--review-shop-grab-bag")reviewShopGrabBag=true;
+        else if(arg=="--review-coin-beggar"){reviewCoinBeggar=reviewSuperSecretRoom=true;}
         else if(arg=="--review-super-secret-room"){reviewSuperSecretRoom=true;}
         else if(arg=="--review-secret-room"){reviewSecretRoom=true;}
         else if(arg=="--review-latch-key"){reviewLatchKey=true;reviewRoom=0;}
@@ -358,6 +359,7 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
+                         " --review-coin-beggar        Hidden mine review with 20 labeled test coins\n"
                          " --review-super-secret-room   Start outside a generated super-secret entrance\n"
                          " --review-secret-room   Start outside a generated secret entrance\n"
                          " --review-latch-key     Golden-chest Latch Key example / one test key\n"
@@ -570,7 +572,7 @@ int main(int argc, char **argv) {
         game.expeditionPacing = expeditionPacing;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;
-        game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
+        game.reviewCoinBeggar=reviewCoinBeggar;game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
         game.audioSettings = audioSettings; game.visualSettings = visualSettings; game.audioStatus = audioStatus;
         game.visualStyle = styleChoice.value_or(dw::VisualStyle::Original);
         auto savedAudioSettings = audioSettings;

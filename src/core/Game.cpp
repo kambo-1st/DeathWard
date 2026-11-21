@@ -279,7 +279,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms&&action!=Action::ToggleSuperSecretRooms)return;
+           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms&&action!=Action::ToggleSuperSecretRooms&&(action<Action::BalanceBeggarTab||action>Action::ResetCoinBeggar))return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -586,7 +586,17 @@ void Game::perform(Action action) {
         }
         case Action::ToggleSuperSecretRooms:balanceDraft.sourceSuperSecretRooms=!balanceDraft.sourceSuperSecretRooms;balanceNotice="Super-secret access and SOURCE blood machines are staged until Apply map changes.";break;
         case Action::ToggleSecretRooms:balanceDraft.sourceSecretRooms=!balanceDraft.sourceSecretRooms;balanceNotice="Secret access and SOURCE contents are staged until Apply map changes.";break;
-        case Action::BalanceRoomHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
+        case Action::BalanceBeggarTab:balanceGoldenChestsOpen=balancePropsOpen=balanceShopOpen=false;balanceRewardsOpen=balanceRoomHeartsOpen=balanceBeggarOpen=true;break;
+        case Action::ToggleCoinBeggar:case Action::BeggarCostDown:case Action::BeggarCostUp:case Action::BeggarCycleDown:case Action::BeggarCycleUp:case Action::CycleBeggarOutcome:case Action::ResetCoinBeggar: {
+            auto preset=balancePreset;auto &t=preset.coinBeggar;
+            if(action==Action::ResetCoinBeggar)t={};
+            else if(action==Action::ToggleCoinBeggar)t.enabled=!t.enabled;
+            else if(action==Action::BeggarCostDown||action==Action::BeggarCostUp)t.cost=std::clamp(t.cost+(action==Action::BeggarCostUp?1:-1),0,10);
+            else if(action==Action::BeggarCycleDown||action==Action::BeggarCycleUp)t.cycleSpeed=std::clamp(std::round((t.cycleSpeed+(action==Action::BeggarCycleUp?.05f:-.05f))*20)/20,.25f,4.f);
+            else t.outcome=(t.outcome+1)%8;
+            applyBalance(std::move(preset));balanceNotice="Next donation. Paid cycles and existing rewards keep their settings.";break;
+        }
+        case Action::BalanceRoomHeartsTab:balanceBeggarOpen=false;balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
         case Action::BalanceClearHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
         case Action::BalancePropsTab:balanceGoldenChestsOpen=false;balancePropsOpen=true;balanceShopOpen=balanceRoomHeartsOpen=false;break;
         case Action::PropsOff:case Action::PropsSource:case Action::PropsTest:
@@ -1338,8 +1348,10 @@ std::vector<Action> Game::menuActions() const {
                 balanceShopSoulHeartOpen?Action::ResetShopSoulHeartPrice:balanceShopBombOpen?Action::ResetShopBombPrice:balanceShopKeyOpen?Action::ResetShopKeyPrice:Action::ResetShopHeartPrice,Action::ApplyMapChanges}:
             balanceRewardsOpen&&balancePropsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::PropsOff,Action::PropsSource,Action::PropsTest,Action::FireDamageDown,Action::FireDamageUp,Action::TogglePropRewards,Action::ApplyMapChanges}:
+            balanceRewardsOpen&&balanceRoomHeartsOpen&&balanceBeggarOpen?
+            std::vector<Action>{Action::BalanceRoomHeartsTab,Action::ToggleCoinBeggar,Action::BeggarCostDown,Action::BeggarCostUp,Action::BeggarCycleDown,Action::BeggarCycleUp,Action::CycleBeggarOutcome,Action::ResetCoinBeggar}:
             balanceRewardsOpen&&balanceRoomHeartsOpen?
-            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::ToggleSecretRooms,Action::ToggleSuperSecretRooms,Action::BalancePropsTab,Action::ApplyMapChanges}:
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::ToggleSecretRooms,Action::ToggleSuperSecretRooms,Action::BalanceBeggarTab,Action::BalancePropsTab,Action::ApplyMapChanges}:
             balanceRewardsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::BalanceGoldenChestsTab,Action::ToggleRedHeartRewards,Action::ToggleCoinRewards,Action::ToggleChestRewards,Action::ToggleKeyRewards,Action::ToggleBombRewards,Action::RewardLuckDown,Action::RewardLuckUp,Action::ResetRewardLuck,Action::HeartAppearanceDown,Action::HeartAppearanceUp,Action::ResetHeartAppearance}:
             balanceCombatOpen&&balanceDoorsOpen?

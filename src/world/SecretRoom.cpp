@@ -49,8 +49,7 @@ void Arena::prepareSuperSecretMachine() {
     const int link=site.passages.front(),side=passages[size_t(link)].rooms[0]==superSecretRoom?0:1;
     const auto landing=doorApproach(link,side);
     // Recorded8.14.20: beggar6.4 at(4,3), blood machine6.2 at(8,3).
-    // Preserve both slot positions/order, but enable only the supported machine.
-    // No substitute for the missing beggar and no complete-room parity claim.
+    // Both original positions and singleton RNG steps share one content fit.
     for(int percent=100;percent>0;--percent) {
         const float cell=initial*percent/100;if(cell<1.1f)break;
         site.sourcePropCellOverride=cell;bool fits=true;
@@ -65,7 +64,8 @@ void Arena::prepareSuperSecretMachine() {
         site.sourceRoomSelectionSeed=uint32_t(rng.next());if(!site.sourceRoomSelectionSeed)site.sourceRoomSelectionSeed=1;
         site.sourceRoomSpawnSeed=sourceRoomDescriptorSeeds(site.sourceRoomSelectionSeed).spawn;
         auto state=site.sourceRoomSpawnSeed;
-        sourceRoomSpawnRandom(state); // Ordinal0 beggar still consumes its slot.
+        sourceRoomSpawnRandom(state); // Ordinal0 coin beggar.
+        site.coinBeggarSpawn=RoomMachineSpawn{secretCell(site,4,3),state,4,3,0};
         sourceRoomSpawnRandom(state); // Ordinal1 blood machine.
         site.bloodMachineSpawn=RoomMachineSpawn{secretCell(site,8,3),state,8,3,1};
         return;
