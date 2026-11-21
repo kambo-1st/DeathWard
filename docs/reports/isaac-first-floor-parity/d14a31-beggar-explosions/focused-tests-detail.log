@@ -1,0 +1,182 @@
+Start testing: Nov 21 18:09 CET
+----------------------------------------------------------
+195/223 Testing: coin_beggar_delivery
+195/223 Test: coin_beggar_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_coin_beggar_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"coin_beggar_delivery" start time: Nov 21 18:09 CET
+Output:
+----------------------------------------------------------
+PASS 3619 native donations / 517 rewards / 414 supported pool kernels
+PASS contact/once-only payment/cycle snapshots/all payout categories/food/departure collision
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=1
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=0.75
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=1.5
+PASS preset migration/roundtrip/invalid rejection
+PASS coin beggar delivery
+<end of output>
+Test time =   6.10 sec
+----------------------------------------------------------
+Test Passed.
+"coin_beggar_delivery" end time: Nov 21 18:10 CET
+"coin_beggar_delivery" time elapsed: 00:00:06
+----------------------------------------------------------
+
+194/223 Testing: beggar_explosion_delivery
+194/223 Test: beggar_explosion_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_beggar_explosion_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"beggar_explosion_delivery" start time: Nov 21 18:09 CET
+Output:
+----------------------------------------------------------
+PASS 4102 native drop/RNG comparisons, 90 gates, 8 floor flags
+PASS all phases/zero damage/once-only/collision/cover/toggles/resolved donation
+PASS all drop categories/collection/capacity and placement retry identity
+WITNESS seed=159 drops=2 variants=10,30,
+PASS real canyon dynamite/revisit/Apply/floor scale=1
+WITNESS seed=48 drops=2 variants=20,40,
+PASS real canyon dynamite/revisit/Apply/floor scale=0.75
+WITNESS seed=163 drops=3 variants=10,20,20,
+PASS real canyon dynamite/revisit/Apply/floor scale=1.5
+PASS schema72 migration/schema73 roundtrip/invalid atomic export
+PASS beggar explosion delivery
+<end of output>
+Test time =   6.58 sec
+----------------------------------------------------------
+Test Passed.
+"beggar_explosion_delivery" end time: Nov 21 18:10 CET
+"beggar_explosion_delivery" time elapsed: 00:00:06
+----------------------------------------------------------
+
+203/223 Testing: wooden_chest_loot_delivery
+203/223 Test: wooden_chest_loot_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_wooden_chest_loot_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"wooden_chest_loot_delivery" start time: Nov 21 18:10 CET
+Output:
+----------------------------------------------------------
+PASS544 native wooden categories / ordered requests / final RNG
+PASS physical category=0 seed=2 once-only
+PASS physical category=1 seed=44 once-only
+PASS physical category=2 seed=232 once-only
+PASS physical category=3 seed=1 once-only
+PASS physical category=4 seed=4 once-only
+PASS live future-birth boundary / deferred seed / golden independence / Apply / floors
+NESTED contact kind=1 count=2 delivered=1
+NESTED contact kind=2 count=2 delivered=1
+PASS nested solids try alternate positions while player stays at parent
+PASS rare golden key / Troll / Megatroll wooden outcomes
+PASS schema64 migration /65 roundtrip / reference/type/override rejection
+<end of output>
+Test time =   3.01 sec
+----------------------------------------------------------
+Test Passed.
+"wooden_chest_loot_delivery" end time: Nov 21 18:10 CET
+"wooden_chest_loot_delivery" time elapsed: 00:00:03
+----------------------------------------------------------
+
+204/223 Testing: golden_chest_delivery
+204/223 Test: golden_chest_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_golden_chest_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"golden_chest_delivery" start time: Nov 21 18:09 CET
+Output:
+----------------------------------------------------------
+PASS544 native contents / ordered seeds / categories / pool request
+PASS24 native opening comparisons /6 guards / live cost and toggle
+PASS physical loot categories / actual Screw / nesting / once-only / deferred admission
+PASS schema63 migration /64 roundtrip / strict invalid controls
+PASS rare gold/bomb delivery / unchanged solid walk and dodge footprint
+PASS natural seed=741 scale=0.75 displayed room=6 revisit/Apply/descent
+PASS natural seed=741 scale=1 displayed room=6 revisit/Apply/descent
+PASS150%/20-tile range absent-layout check and live restoration to source87
+PASS golden chest delivery
+<end of output>
+Test time =  10.98 sec
+----------------------------------------------------------
+Test Passed.
+"golden_chest_delivery" end time: Nov 21 18:10 CET
+"golden_chest_delivery" time elapsed: 00:00:10
+----------------------------------------------------------
+
+196/223 Testing: super_secret_delivery
+196/223 Test: super_secret_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_super_secret_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"super_secret_delivery" start time: Nov 21 18:10 CET
+Output:
+----------------------------------------------------------
+PASS 258 native slot comparisons
+PASS topology/independent switches/source mode
+PASS real access/donation/revisit/destruction/Apply scale=1
+PASS real access/donation/revisit/destruction/Apply scale=0.75
+PASS real access/donation/revisit/destruction/Apply scale=1.5
+PASS super-secret delivery
+<end of output>
+Test time =   7.36 sec
+----------------------------------------------------------
+Test Passed.
+"super_secret_delivery" end time: Nov 21 18:10 CET
+"super_secret_delivery" time elapsed: 00:00:07
+----------------------------------------------------------
+
+211/223 Testing: blood_machine_explosion_delivery
+211/223 Test: blood_machine_explosion_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_blood_machine_explosion_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"blood_machine_explosion_delivery" start time: Nov 21 18:10 CET
+Output:
+----------------------------------------------------------
+PASS 1030 native ordered drops/RNG and 90 damage/state cases
+PASS zero-damage blasts, all machine phases, no duplicate or delayed donation, gates and cover
+PASS heart kinds, timing/healing, capacity and resolved donation boundaries
+PASS canyon size=0.75 card purchase / use / real dynamite / revisit / Apply / floor
+PASS canyon size=1 card purchase / use / real dynamite / revisit / Apply / floor
+PASS canyon size=1.5 card purchase / use / real dynamite / revisit / Apply / floor
+PASS blood-machine explosion delivery
+<end of output>
+Test time =   2.64 sec
+----------------------------------------------------------
+Test Passed.
+"blood_machine_explosion_delivery" end time: Nov 21 18:10 CET
+"blood_machine_explosion_delivery" time elapsed: 00:00:02
+----------------------------------------------------------
+
+150/223 Testing: balance_preset_contract
+150/223 Test: balance_preset_contract
+Command: "/home/kambo/workspace/DeathWard/build/deathward_balance_preset_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"balance_preset_contract" start time: Nov 21 18:10 CET
+Output:
+----------------------------------------------------------
+PASS preset round-trip, schema migrations and rejection cases, invalid-export protection and atomic replacement failure
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"balance_preset_contract" end time: Nov 21 18:10 CET
+"balance_preset_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+198/223 Testing: secret_access_delivery
+198/223 Test: secret_access_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_secret_access_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"secret_access_delivery" start time: Nov 21 18:10 CET
+Output:
+----------------------------------------------------------
+PASS mine combat escape / resident persistence / return
+PASS mine reveal/automatic walk/held-input guard/travel/return/map/Apply seed=4 scale=0.75 super=0
+PASS mine reveal/automatic walk/held-input guard/travel/return/map/Apply seed=4 scale=1 super=0
+PASS mine reveal/automatic walk/held-input guard/travel/return/map/Apply seed=4 scale=1.5 super=0
+PASS mine reveal/automatic walk/held-input guard/travel/return/map/Apply seed=159 scale=1 super=1
+PASS concealed mine access
+<end of output>
+Test time =   6.52 sec
+----------------------------------------------------------
+Test Passed.
+"secret_access_delivery" end time: Nov 21 18:10 CET
+"secret_access_delivery" time elapsed: 00:00:06
+----------------------------------------------------------
+
+End testing: Nov 21 18:10 CET

@@ -199,7 +199,7 @@ void Game::loadBalancePreset(const std::filesystem::path &path) {
     live.playerDamage=candidate.playerDamage;live.regularHealthMultiplier=candidate.regularHealthMultiplier;
     live.gaperMovementMultiplier=candidate.gaperMovementMultiplier;
     live.frowningMovementMultiplier=candidate.frowningMovementMultiplier;
-    live.latchKey=candidate.latchKey;live.squeezy=candidate.squeezy;live.sourceChestPoolHistory=candidate.sourceChestPoolHistory;live.wireCoatHanger=candidate.wireCoatHanger;live.sourceWoodenChestLoot=candidate.sourceWoodenChestLoot;live.goldenChests=candidate.goldenChests;live.grabBags=candidate.grabBags;live.batteries=candidate.batteries;live.coinDonation=candidate.coinDonation;live.bloodExplosions=candidate.bloodExplosions;live.keeper=candidate.keeper;live.temperance=candidate.temperance;
+    live.coinBeggar=candidate.coinBeggar;live.latchKey=candidate.latchKey;live.squeezy=candidate.squeezy;live.sourceChestPoolHistory=candidate.sourceChestPoolHistory;live.wireCoatHanger=candidate.wireCoatHanger;live.sourceWoodenChestLoot=candidate.sourceWoodenChestLoot;live.goldenChests=candidate.goldenChests;live.grabBags=candidate.grabBags;live.batteries=candidate.batteries;live.coinDonation=candidate.coinDonation;live.bloodExplosions=candidate.bloodExplosions;live.keeper=candidate.keeper;live.temperance=candidate.temperance;
     live.pills=candidate.pills;
     live.momsEyeChanceMultiplier=candidate.momsEyeChanceMultiplier;
     live.attackFlyMovementMultiplier=candidate.attackFlyMovementMultiplier;
@@ -373,7 +373,8 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
         candidate->player.position=candidate->arena.doorApproach(link,side);
         candidate->player.position.y=.85f;
         candidate->player.facing=unit(sub(candidate->arena.doorPosition(link,side),candidate->player.position));
-        if(reviewCoinBeggar){if(candidate->money()<20)candidate->moneyCollected+=20-candidate->money();candidate->announce("COIN BEGGAR REVIEW / At least 20 test coins. Bomb ahead, enter the mine, then walk up to the traveler.",15);}
+        if(reviewBeggarExplosions)candidate->announce("BEGGAR DESTRUCTION REVIEW / Reveal the mine, enter, then place dynamite near the seated traveler and retreat.",15);
+        else if(reviewCoinBeggar){if(candidate->money()<20)candidate->moneyCollected+=20-candidate->money();candidate->announce("COIN BEGGAR REVIEW / At least 20 test coins. Bomb ahead, enter the mine, then walk up to the traveler.",15);}
         else candidate->announce("HIDDEN MINE REVIEW / Bomb the ground just ahead, step away, then walk into the revealed mine.",12);
         }
     }
@@ -519,6 +520,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewBeggarExplosions)std::cout<<"BEGGAR_EXPLOSIONS_REVIEW enabled="<<run->coinBeggarTuning.destructible<<" drops="<<run->coinBeggarTuning.blastRewards<<" outcome="<<run->coinBeggarTuning.blastOutcome<<"\n";
     if(reviewCoinBeggar)std::cout<<"COIN_BEGGAR_REVIEW minimum_test_coins=20\n";
     if(reviewSuperSecretRoom)std::cout<<"SUPER_SECRET_REVIEW room="<<run->room+1<<" secret="<<run->arena.superSecretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSuperSecretRooms<<'\n';
     if(reviewSecretRoom)std::cout<<"SECRET_ACCESS_REVIEW room="<<run->room+1<<" secret="<<run->arena.secretRoom+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<" enabled="<<run->sourceSecretRooms<<'\n';

@@ -1,0 +1,45 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "gate_cases": 90,
+  "drop_cases": 4102,
+  "floor_flag_cases": 8,
+  "windows": [
+    {
+      "name": "damage-gate",
+      "start": "0x640070",
+      "end": "0x6400d9",
+      "sha256": "40022711942583b264e9d9d7f293d6db5351fa181c6064ffbc8de9821dde95cf"
+    },
+    {
+      "name": "damage-state",
+      "start": "0x64087e",
+      "end": "0x640916",
+      "sha256": "c93e8a23d27747e0c85280453e95a39afe307326ee1f39bf933da96006c9ce99"
+    },
+    {
+      "name": "removal-floor-flag",
+      "start": "0x640df4",
+      "end": "0x640f0b",
+      "sha256": "b5ae27a3c884a762d3a8a39cbcb6e41fdd71abea0ce043e5f007b2cac9baf63f"
+    },
+    {
+      "name": "destroy-setup",
+      "start": "0x63f660",
+      "end": "0x63f6c3",
+      "sha256": "a8f89256a5e7554d4b47368e0d218be88815e810cc8a0454a2a43898f4fb4976"
+    },
+    {
+      "name": "beggar-drops",
+      "start": "0x63fa5d",
+      "end": "0x64000e",
+      "sha256": "fb015041838c929dda85f3c7fbdbd48a06aca5a6cbf82cc233def5aab44479f2"
+    }
+  ],
+  "rng_shifts": [
+    1,
+    11,
+    6
+  ],
+  "scope": "Original6.4 explosion/state gates, destruction category/count/seed ordering and floor flag bit0. Supplied accepted donation RNG shift triplet1/11/6; initial source actor RNG wrapper remains unverified. Daemons Tail and other trinket modifiers absent. Cosmetic throwing placement and factory hosted. Full source actor/factory/physics/profile/eligibility/scheduler equivalence not claimed.",
+  "full_native_acceptance": false
+}

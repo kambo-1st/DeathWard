@@ -2,7 +2,7 @@
   "date": "2026-11-21",
   "user_message": "nice it works, whats next?",
   "scope": "Scoped main-game coin beggar playtest accepted; not full native actor, pool or complete-floor equivalence.",
-  "commit": "requested by user",
+  "commit": "bd64a966",
   "full_native_acceptance": false,
   "next_proposed": "Commit D14a.30, then D14a.31 ordinary coin-beggar explosion/destruction/drop behavior with a short main-game check.",
   "next_implementation_selected": true,

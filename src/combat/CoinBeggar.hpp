@@ -6,10 +6,12 @@ struct CoinBeggarTuning {
     int cost=1;
     float cycleSpeed=1;
     int outcome=0; // Source, nothing, heart, key, dynamite, food, supported card, supported pool.
+    bool destructible=true,blastRewards=true;
+    int blastOutcome=0; // Source / test nothing, heart, two pennies, trinket, pill, wood chest, gold chest, key, dynamite.
     bool operator==(const CoinBeggarTuning&)const=default;
     bool custom()const{return *this!=CoinBeggarTuning{};}
     void validate()const {
-        if(cost<0||cost>10||!std::isfinite(cycleSpeed)||cycleSpeed<.25f||cycleSpeed>4||outcome<0||outcome>7)
+        if(cost<0||cost>10||!std::isfinite(cycleSpeed)||cycleSpeed<.25f||cycleSpeed>4||outcome<0||outcome>7||blastOutcome<0||blastOutcome>9)
             throw std::runtime_error("Invalid coin beggar settings");
     }
 };
@@ -59,10 +61,32 @@ struct BeggarPool {
         return Items[size_t(selected)];
     }
 };
+struct BeggarBlastDrop {int variant=0,subtype=0;uint32_t seed=0;};
+struct BeggarBlastDrops {std::array<BeggarBlastDrop,9> entries{};int count=0;};
+// Native63fa5d..64000e with ordinary absent-trinket gates and the accepted actor RNG.
+// Full source actor RNG initialization and modifier profiles remain separate.
+inline BeggarBlastDrops sourceBeggarExplosionDrops(uint32_t &rng) {
+    BeggarBlastDrops out;
+    const auto next=[&]{return bloodRandom(rng);};
+    const auto unit=[&]{return float(next())*0x1.fffffcp-33f;};
+    const auto emit=[&](int variant){out.entries[size_t(out.count++)]={variant,0,next()};};
+    if(next()%5==0){const int variant=next()%2==0?350:70;emit(variant);return out;}
+    if(unit()<.01f){emit(50);return out;}
+    if(unit()<.01f){emit(60);return out;}
+    int batches=std::max(2,int(next()%4));next(); // Modifier gate; bounded profile has no relevant trinkets.
+    for(int i=0;i<batches;++i) {
+        const float roll=unit();
+        if(roll<.35f){const int count=1+int(next()%3);for(int n=0;n<count;++n)emit(20);}
+        else if(roll<.55f){emit(10);if(next()%2==0)--batches;}
+        else emit(roll<.7f?30:40);
+    }
+    return out;
+}
 struct CoinBeggar {
     Vector3 position{};int room=-1;uint32_t rng=1;int counter=0;
     enum class Phase{Idle,Nothing,PayPrize,Prize,Leaving,Gone};Phase phase=Phase::Idle;
     double frame=0;CoinBeggarTuning cycle{};bool paid=false;
+    bool blastDestroyed=false;BeggarBlastDrops blastDrops{};int blastDelivered=0;
     bool solid()const{return phase!=Phase::Gone&&(phase!=Phase::Leaving||frame<13);}
 };
 inline Box coinBeggarBody(Vector3 at){return {{at.x-.48f,0,at.z-.48f},{at.x+.48f,1.6f,at.z+.48f}};}

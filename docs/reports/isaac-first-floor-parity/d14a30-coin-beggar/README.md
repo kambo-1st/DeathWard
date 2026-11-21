@@ -1,6 +1,6 @@
 # D14a.30 — ordinary coin beggar in the main game
 
-Scoped main-game playtest accepted, 2026-11-21. Accepted cliff-fitted hidden mines with automatic walk-in travel are committed as `cb204fa9`. This next selected dependency adds ordinary coin beggar6.4.0, the first source slot in recorded super-secret8.14.20, beside the existing blood machine. The user accepted the playtest ("nice it works, whats next?"). This checkpoint is awaiting commit; full native equivalence remains open. See `human-acceptance.json`.
+Scoped main-game playtest accepted, 2026-11-21. Accepted cliff-fitted hidden mines with automatic walk-in travel are committed as `cb204fa9`. This next selected dependency adds ordinary coin beggar6.4.0, the first source slot in recorded super-secret8.14.20, beside the existing blood machine. The user accepted the playtest ("nice it works, whats next?"). This checkpoint is committed as `bd64a966`; full native equivalence remains open. See `human-acceptance.json`.
 
 The player walks up to donate one coin, steps away to stop, and collects physical gifts. A collectible gift makes the traveler depart. The original source cells and singleton seed order are retained: beggar(4,3)/ordinal0, blood machine(8,3)/ordinal1. Both use the existing uniform canyon placement. No surface entrance or minimap disclosure is added.
 
@@ -42,3 +42,5 @@ The review only adds enough test funds to reach20; it does not add another20 on 
 ## Next proposed delivery
 
 Commit this accepted checkpoint, then D14a.31: verify and implement ordinary beggar explosion/destruction/drop behavior in the main game, with live/export/load controls and a short bomb/collect/revisit check. This status request does not select the next implementation. Broader collectible expansion stays separate from the remaining special-room and complete-floor work.
+
+D14a.31 follow-up: its stronger changed-value reload check found and fixed a live-load omission for coin_beggar. D14a.30 export/CLI/remembered values were present, but Load failed to copy them into the live preset. Both donation and destruction controls now reload correctly; see the D14a.31 report.

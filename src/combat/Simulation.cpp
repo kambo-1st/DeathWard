@@ -197,6 +197,11 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
         }
     }
     if(!std::isfinite(best))throw std::runtime_error("Resized room has no safe player position");
+    next.beggarRewards=beggarRewards;
+    for(const auto &m:coinBeggars)if(m.blastDestroyed)for(int i=m.blastDelivered;i<m.blastDrops.count;++i) {
+        const auto &d=m.blastDrops.entries[size_t(i)];next.beggarRewards.push_back({m.position,m.room,{d.variant,0,d.seed,0,false},d.subtype});
+    }
+    for(auto &r:next.beggarRewards){r.room=std::clamp(r.room,0,next.arena.roomCount()-1);r.origin=next.arena.rooms[size_t(r.room)].center;}
     next.pendingBloodRewards=pendingBloodRewards;
     // Preserve already resolved destruction drops that were waiting behind a full queue.
     for(const auto &m:bloodMachines)if(m.blastDestroyed) {

@@ -1,0 +1,48 @@
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CoinBeggar.cpp.o
+[ 12%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Temperance.cpp.o
+[ 12%] Built target deathward_runtime_assets
+[ 12%] Linking CXX static library libdeathward_core.a
+[ 83%] Built target deathward_core
+[ 83%] Built target deathward_cloth
+[ 83%] Built target deathward_skinning
+[ 87%] Built target deathward_particles
+[ 91%] Built target deathward_mission_lighting
+Consolidate compiler generated dependencies of target deathward
+[ 91%] Linking CXX executable deathward
+[100%] Built target deathward
+Consolidate compiler generated dependencies of target deathward_core
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_beggar_explosion_tests
+[100%] Building CXX object CMakeFiles/deathward_beggar_explosion_tests.dir/tests/beggar_explosion_tests.cpp.o
+[100%] Linking CXX executable deathward_beggar_explosion_tests
+[100%] Built target deathward_beggar_explosion_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_coin_beggar_tests
+[100%] Linking CXX executable deathward_coin_beggar_tests
+[100%] Built target deathward_coin_beggar_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_blood_machine_explosion_tests
+[100%] Linking CXX executable deathward_blood_machine_explosion_tests
+[100%] Built target deathward_blood_machine_explosion_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_super_secret_tests
+[100%] Linking CXX executable deathward_super_secret_tests
+[100%] Built target deathward_super_secret_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_secret_access_tests
+[ 94%] Linking CXX executable deathward_secret_access_tests
+[100%] Built target deathward_secret_access_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_balance_preset_tests
+[100%] Linking CXX executable deathward_balance_preset_tests
+[100%] Built target deathward_balance_preset_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_wooden_chest_loot_tests
+[100%] Linking CXX executable deathward_wooden_chest_loot_tests
+[100%] Built target deathward_wooden_chest_loot_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_golden_chest_tests
+[100%] Linking CXX executable deathward_golden_chest_tests
+[100%] Built target deathward_golden_chest_tests

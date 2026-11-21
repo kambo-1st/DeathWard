@@ -137,6 +137,7 @@ void Simulation::resolveExplosion(const Event &e) {
     const bool keeperHit=keeperBlastHit(e);
     const auto donationHits=coinDonationBlastTargets(e);
     const auto bloodMachineHits=bloodMachineBlastTargets(e);
+    const auto beggarHits=coinBeggarBlastTargets(e);
     std::vector<EntityId> victims;
     for(const auto &enemy:enemies) {
         const auto *c=content->charge(enemy.monster);const bool tail=c&&c->tailRadius>0;
@@ -198,6 +199,7 @@ void Simulation::resolveExplosion(const Event &e) {
     if(keeperHit)damageKeeper(e.damage);
     for(auto index:donationHits)destroyCoinDonation(index);
     for(auto index:bloodMachineHits)destroyBloodMachine(index);
+    for(auto index:beggarHits)destroyCoinBeggar(index);
     for(auto i:props)hitBreakable(arena.breakables[i],e.damage,
         e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb);
     const bool discovered=!secretEntrances.empty();

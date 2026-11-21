@@ -1222,9 +1222,12 @@ class Simulation {
     bool visitPowerupReviewEncounter(bool bossRoom=false);
     CoinDonationTuning coinDonationTuning{};
     CoinBeggarTuning coinBeggarTuning{};
+    bool floorBeggarDestroyed=false; // Source floor flag bit0; future special-room consumers remain separate.
     BeggarPool beggarPool{};
     std::vector<CoinBeggar> coinBeggars;
     std::vector<BeggarReward> beggarRewards;
+    std::vector<size_t> coinBeggarBlastTargets(const Event &e)const;
+    void destroyCoinBeggar(size_t index);void deliverBeggarExplosionDrops();
     void deliverRoomCoinBeggar();void updateCoinBeggars(float dt);void deliverBeggarRewards();
     DonationProgress donation{};
     std::vector<CoinDonationMachine> coinDonationMachines;

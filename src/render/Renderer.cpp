@@ -1301,6 +1301,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawLine3D(add(p,{0,.25f*scale,0}),add(p,{.16f*scale,.42f*scale,0}),Gold);
         }
     }
+    for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.blastDestroyed) {
+        auto p=m.position;p.y=0;shadow(p,.38f);
+        DrawCylinderEx(add(p,{0,.04f,0}),add(p,{0,.10f,0}),.38f,.38f,8,Color{74,49,33,255});
+        DrawCylinderEx(add(p,{0,.10f,0}),add(p,{0,.25f,0}),.22f,.19f,7,Color{74,49,33,255});
+    }
     for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone) {
         // Original seated frontier traveler, built from editable low-poly geometry.
         const float fade=m.phase==CoinBeggar::Phase::Leaving?std::clamp(float(22-m.frame)/9,0.f,1.f):1.f;
@@ -2895,9 +2900,22 @@ Action Renderer::balancePanel(const Game &game) {
             text("Gold keys open for free. Loot policy changes affect new chests.",205,418,14,Muted);
             if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
+        } else if(game.balanceRoomHeartsOpen&&game.balanceBeggarOpen&&game.balanceBeggarExplosionsOpen) {
+            const auto &t=game.balancePreset.coinBeggar;
+            text("COIN BEGGAR / DESTRUCTION",205,214,22,Gold);
+            if(button(Action::BalanceBeggarTab,"DONATIONS",840,211,235,30))return Action::BalanceBeggarTab;
+            text("Dynamite kills the traveler. Ordinary bullets do not.",205,258,15,Paper);
+            if(button(Action::ToggleBeggarDestruction,t.destructible?"DESTRUCTION: ON":"DESTRUCTION: OFF",205,300,420,40,t.destructible))return Action::ToggleBeggarDestruction;
+            if(button(Action::ToggleBeggarBlastRewards,t.blastRewards?"DROPS: ON":"DROPS: OFF",655,300,420,40,t.blastRewards))return Action::ToggleBeggarBlastRewards;
+            const char *modes[]={"SOURCE DROPS","TEST: NOTHING","TEST: RED HEART","TEST: TWO PENNIES","TEST: TRINKET","TEST: PILL","TEST: WOODEN CHEST","TEST: GOLDEN CHEST","TEST: KEY","TEST: DYNAMITE"};
+            if(button(Action::CycleBeggarBlastOutcome,modes[t.blastOutcome],205,365,420,40,t.blastOutcome!=0))return Action::CycleBeggarBlastOutcome;
+            if(button(Action::ResetBeggarExplosions,"RESET DESTRUCTION",655,365,420,40))return Action::ResetBeggarExplosions;
+            text("Edits affect the next explosion. Existing drops keep their identity.",205,440,14,Teal);
+            text("Leave and return: the beggar stays gone and drops never repeat.",205,475,14,Muted);
         } else if(game.balanceRoomHeartsOpen&&game.balanceBeggarOpen) {
             const auto &t=game.balancePreset.coinBeggar;
             text("COIN BEGGAR",205,214,22,Gold);
+            if(button(Action::BalanceBeggarExplosionsTab,"DESTRUCTION",840,211,235,30))return Action::BalanceBeggarExplosionsTab;
             text("Walk up to donate. Step away to stop. Gifts land beside the traveler.",205,249,14,Paper);
             if(button(Action::ToggleCoinBeggar,t.enabled?"DONATIONS: ON":"DONATIONS: OFF",205,280,300,35,t.enabled))return Action::ToggleCoinBeggar;
             text("COINS / DONATION: "+std::to_string(t.cost),205,339,17,Paper);

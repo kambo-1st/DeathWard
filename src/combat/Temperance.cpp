@@ -61,6 +61,10 @@ void Simulation::deliverBloodRewards() {
             bool crowded=false;for(const auto &v:machineCollectibles)if(v.room==room&&planarDistance(at,v.position)<1.2f)crowded=true;
             for(const auto &v:moneyPickups)if(arena.roomAt(v.position)==room&&planarDistance(at,v.position)<.75f)crowded=true;
             for(const auto &v:heartPickups)if(v.room==room&&planarDistance(at,v.position)<.75f)crowded=true;
+            for(const auto &v:keyPickups)if(v.room==room&&planarDistance(at,v.position)<.9f)crowded=true;
+            for(const auto &v:bombPickups)if(v.room==room&&planarDistance(at,v.position)<.9f)crowded=true;
+            for(const auto &v:pillPickups)if(v.room==room&&planarDistance(at,v.position)<.9f)crowded=true;
+            for(const auto &v:trinketPickups)if(v.room==room&&planarDistance(at,v.position)<.9f)crowded=true;
             if(crowded)continue;
             if(p.item)machineCollectibles.push_back({at,room,p.item,0});
             else if(p.variant==10) {

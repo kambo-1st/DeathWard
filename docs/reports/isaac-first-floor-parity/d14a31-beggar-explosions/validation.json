@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-21",
+  "accepted_previous_commit": "bd64a966",
+  "native_destruction_comparisons": 4102,
+  "native_damage_gates": 90,
+  "native_flag_updates": 8,
+  "ctest_suites": 8,
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "game_renderer": "passed",
+  "preset_schema": 73,
+  "prior_user_values": "all retained, including old nested coin_beggar settings",
+  "new_fields": [
+    "coin_beggar.destructible",
+    "coin_beggar.blast_rewards",
+    "coin_beggar.blast_outcome"
+  ],
+  "user_zoom": 165,
+  "preset_sha256": "3edc93ea8c4093f517ddd7a1e5740d2209972fa9cb087b50bbe913e29432bde1",
+  "review_seed": 159,
+  "unforced_review_drops": [
+    "heart",
+    "key"
+  ],
+  "fixes": [
+    "Live Load now copies coinBeggar for donation and destruction settings; regression resets values before reloading.",
+    "Mixed physical drops reject occupied pickup sites; generated room tests and rendered check verify separation."
+  ],
+  "human_acceptance": "pending",
+  "full_native_acceptance": false,
+  "remaining": [
+    "Human destruction/drop acceptance and checkpoint commit",
+    "Complete pool/profile/modifier/RNG/factory/physics/scheduler/live-save equivalence",
+    "Native flag reset/eligibility consumers",
+    "Map artifact and remaining special-room/complete-floor integration"
+  ]
+}
