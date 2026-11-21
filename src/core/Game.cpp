@@ -227,7 +227,7 @@ void Game::launch(bool freeMission) {
                                                   nextBalancePreset?nextBalancePreset->shopCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->treasureCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->monstro:MonstroTuning{},
-                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{});
+                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true);
     startExpedition(std::move(candidate));
     if(search&&arrivalStage()==ArrivalStage::Trail)ArrivalQuest::advance(campaign,ArrivalStage::Trail);
     if(account&&arrivalStage()==ArrivalStage::RourkeTrail)ArrivalQuest::advance(campaign,ArrivalStage::RourkeTrail);
@@ -277,7 +277,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey))return;
+           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms)return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -582,6 +582,7 @@ void Game::perform(Action action) {
             applyBalance(std::move(preset));
             balanceNotice="Owned Sad Onion: next firing interval. Current wait and emitted shots retained.";break;
         }
+        case Action::ToggleSecretRooms:balanceDraft.sourceSecretRooms=!balanceDraft.sourceSecretRooms;balanceNotice="Secret access is staged until Apply map changes.";break;
         case Action::BalanceRoomHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
         case Action::BalanceClearHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
         case Action::BalancePropsTab:balanceGoldenChestsOpen=false;balancePropsOpen=true;balanceShopOpen=balanceRoomHeartsOpen=false;break;
@@ -1334,7 +1335,7 @@ std::vector<Action> Game::menuActions() const {
             balanceRewardsOpen&&balancePropsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::PropsOff,Action::PropsSource,Action::PropsTest,Action::FireDamageDown,Action::FireDamageUp,Action::TogglePropRewards,Action::ApplyMapChanges}:
             balanceRewardsOpen&&balanceRoomHeartsOpen?
-            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::BalancePropsTab,Action::ApplyMapChanges}:
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::ToggleSecretRooms,Action::BalancePropsTab,Action::ApplyMapChanges}:
             balanceRewardsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::BalanceGoldenChestsTab,Action::ToggleRedHeartRewards,Action::ToggleCoinRewards,Action::ToggleChestRewards,Action::ToggleKeyRewards,Action::ToggleBombRewards,Action::RewardLuckDown,Action::RewardLuckUp,Action::ResetRewardLuck,Action::HeartAppearanceDown,Action::HeartAppearanceUp,Action::ResetHeartAppearance}:
             balanceCombatOpen&&balanceDoorsOpen?

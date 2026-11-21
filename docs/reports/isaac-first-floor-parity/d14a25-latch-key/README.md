@@ -1,5 +1,7 @@
 # D14a.25 — Latch Key in golden chests
 
+**Committed, 2026-11-21:** accepted Latch Key is `781ce9af`. The user selected a return to special rooms/full-floor integration; the subsequent Torn Photo proposal is superseded and remains unselected. Current work: `../d14a26-secret-access/README.md`.
+
 Selected on 2026-11-21 (“ok, continue”) after accepted Squeezy checkpoint `3518a70a`. Main-game implementation, developer checks, actual Game/Renderer and separate CLI loads pass. The user accepted the scoped main-game playtest ("nice it works! Whats next?"); see [human-acceptance.json](human-acceptance.json). The accepted delivery is recorded in this checkpoint.
 
 ## Source verification

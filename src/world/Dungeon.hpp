@@ -55,6 +55,7 @@ struct RoomLayout {
     // Room-wide condition (e.g. a future Flush effect). A river crossing is
     // not automatically a flooded room: dry banks must remain dry gameplay.
     bool flooded = false;
+    bool secret = false; // Bounded ordinary secret access; no complete source contents claim.
     int sourceCombatTemplate = -1; // Recorded opening-floor encounter, -1 = generated pool.
     ShopKeeperState keeper{};
     int sourceShopTemplate=-1; // Type2 recorded observed shop contents; keeper uses the merchant wagon adapter.
@@ -80,8 +81,10 @@ struct Passage {
     std::array<Box, 2> gates;
     std::array<bool, 2> sealed{};
     bool locked = false;
+    bool secret = false, discovered = false;
+    bool concealed() const { return secret && !discovered; }
     bool closed(int side) const {
-        return locked || sealed[size_t(side)];
+        return concealed() || locked || sealed[size_t(side)];
     }
     bool open() const {
         return !closed(0) && !closed(1);
@@ -128,7 +131,9 @@ struct Arena {
     int roomCount() const { return int(rooms.size()); }
     std::vector<Passage> passages;
     std::vector<KeyPickup> keys;
-    int shopRoom = -1;
+    int shopRoom = -1, secretRoom = -1;
+    bool roomRevealed(int index) const;
+    void prepareSecretAccess();
     std::vector<Box> floors, boundaryWalls, obstacles, walls;
     // Solid actor/prop footprints affect movement and navigation, not world-ray
     // hits. Statues still receive their actual projectile/entity damage hooks;
@@ -145,7 +150,7 @@ struct Arena {
     Arena() = default;
     explicit Arena(uint64_t seed, MissionTheme missionTheme = MissionTheme::Mine, bool canyonRiver = true,
                    bool tutorial = false, StoryRoom story = StoryRoom::None, int rooms = RoomCount,
-                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false);
+                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false,bool secretRooms=false);
     bool sourceRoomLocks = false; // Ordinary source lock policy adapted to canyon connections.
     void applyRoomLockPolicy();
     void prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts=0);

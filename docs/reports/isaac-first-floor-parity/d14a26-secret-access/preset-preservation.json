@@ -1,0 +1,10 @@
+{
+  "old_schema": 69,
+  "new_schema": 70,
+  "preserved_resolved_fields": 72,
+  "differences": {},
+  "added_fields": {
+    "source_secret_rooms": true
+  },
+  "zoom": 165
+}

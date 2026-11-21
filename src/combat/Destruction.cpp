@@ -162,6 +162,22 @@ void Simulation::resolveExplosion(const Event &e) {
         if(dist<e.radius && (!e.explosionLineCheck||dist<.001f||
            (ordinary?arena.ordinaryRockBlastClear(e.position,endpoint):arena.sight(e.position,endpoint))))props.push_back(i);
     }
+    std::vector<size_t> secretEntrances;
+    if(e.demolition==Demolition::SpentDynamite&&e.radius>0&&e.damage>0) {
+        for(size_t i=0;i<arena.passages.size();++i) {
+            const auto &door=arena.passages[i];
+            if(!door.concealed())continue;
+            const int side=door.rooms[0]==room?0:door.rooms[1]==room?1:-1;
+            if(side<0)continue;
+            const auto &gate=door.gates[size_t(side)];
+            const Vector3 surface{std::clamp(e.position.x,gate.min.x,gate.max.x),
+                std::clamp(e.position.y,gate.min.y,gate.max.y),std::clamp(e.position.z,gate.min.z,gate.max.z)};
+            const float dist=distance(e.position,surface);
+            const auto endpoint=dist>.025f?sub(surface,mul(unit(sub(surface,e.position)),.025f)):e.position;
+            if(dist>=e.radius||(e.explosionLineCheck&&dist>.001f&&!(e.ordinaryRockBlast?arena.ordinaryRockBlastClear(e.position,endpoint):arena.sight(e.position,endpoint))))continue;
+            secretEntrances.push_back(i);
+        }
+    }
     for(auto id:victims) {
         if(auto *eye=findEnemy(id))if(const auto *rule=content->component(eye->monster)) {
             const auto away=unit(horizontal(sub(eye->position,e.position)));
@@ -176,7 +192,14 @@ void Simulation::resolveExplosion(const Event &e) {
     for(auto index:bloodMachineHits)destroyBloodMachine(index);
     for(auto i:props)hitBreakable(arena.breakables[i],e.damage,
         e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb);
-    if(!props.empty()) {
+    const bool discovered=!secretEntrances.empty();
+    for(size_t i:secretEntrances) {
+        auto &door=arena.passages[i];door.discovered=true;door.sealed={false,false};
+        const auto &gate=door.gates[door.rooms[0]==room?0:1];
+        particleEffect(ParticleEffect::Stone,mul(add(gate.min,gate.max),.5f),{0,1,0},1);
+    }
+    if(discovered) {checkpointNeeded=true;announce("A secret passage opens.",3);}
+    if(discovered||!props.empty()) {
         arena.rebuildWalls();
         // Planned paths cannot retain a former collision boundary after demolition.
         for(auto &enemy:enemies)enemy.pathTime=0;

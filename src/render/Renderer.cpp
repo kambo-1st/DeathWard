@@ -922,6 +922,13 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             const bool eastWest = std::abs(direction.x) > .5f;
             for (int end = 0; end < 2; ++end) {
                 const auto at = end == 0 ? passage.from : passage.to;
+                if(passage.concealed()) {
+                    if(end==1)continue; // Both endpoints share the single outer rock closure.
+                    Breakable cover;cover.kind=BreakableKind::CrackedRock;cover.bounds=passage.gates[size_t(end)];
+                    cover.id=0x534543524554ULL+uint64_t(passage.rooms[0])*2+uint64_t(end);
+                    breakableModel(cover,float(run.stats.duration),Color{153,112,77,255},255,depthOnly);
+                    continue;
+                }
                 const Color color = passage.locked ? Gold : passage.closed(end) ? Rust : Teal;
                 if (!canyon)
                     DrawCube({at.x, 3.1f, at.z}, eastWest ? .5f : 8, .4f, eastWest ? 8 : .5f, theme.gate);
@@ -1227,7 +1234,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for (int end = 0; end < 2; ++end) {
             const auto at = end == 0 ? passage.from : passage.to;
             const Color color = passage.locked ? Gold : passage.closed(end) ? Rust : Teal;
-            if (passage.closed(end)) {
+            if (passage.closed(end)&&!passage.concealed()) {
                 if (canyon) {
                     auto veil = color;
                     veil.a = 65;
@@ -2001,8 +2008,9 @@ void Renderer::dungeonMap(const Game &game) {
             color);
     };
     for (const auto &passage : run.arena.passages)
-        rectangle(passage.floor, passage.locked ? Gold : passage.open() ? Teal : Rust);
+        if(!passage.concealed())rectangle(passage.floor, passage.locked ? Gold : passage.open() ? Teal : Rust);
     for (int i = 0; i < run.arena.roomCount(); ++i) {
+        if(!run.arena.roomRevealed(i))continue;
         for (const auto &box : run.arena.rooms[size_t(i)].floors)
             rectangle(box, i == run.room ? Gold : run.rooms[size_t(i)].cleared ? Teal : Border);
         auto at = point(run.arena.rooms[size_t(i)].center);
@@ -2012,7 +2020,7 @@ void Renderer::dungeonMap(const Game &game) {
                             : kind == RoomKind::Boss  ? "B"
                             : kind == RoomKind::Empty ? "E"
                                                       : std::to_string(i + 1);
-        if(run.arena.rooms[size_t(i)].story!=StoryRoom::None)label="?";
+        if(run.arena.rooms[size_t(i)].story!=StoryRoom::None||run.arena.rooms[size_t(i)].secret)label="?";
         for (const auto &key : run.arena.keys)
             if (key.room == i && !key.collected && run.rooms[size_t(i)].visited)
                 label = "K";
@@ -2822,8 +2830,8 @@ Action Renderer::balancePanel(const Game &game) {
             if(button(Action::RoomHeartsOff,"OFF",205,250,150,40,mode==0))return Action::RoomHeartsOff;
             if(button(Action::RoomHeartsSource,"SOURCE LAYOUTS",375,250,300,40,mode==1))return Action::RoomHeartsSource;
             if(button(Action::RoomHeartsTest,"FULL + HALF TEST",695,250,380,40,mode==2))return Action::RoomHeartsTest;
-            text("Source layouts include pickups, enclosed chests and enemies among rocks.",205,312,14,Muted);
-            text("Full + half test: puts both in one nearby room. This is a testing override.",205,338,14,Muted);
+            if(button(Action::ToggleSecretRooms,game.balanceDraft.sourceSecretRooms?"SECRET ACCESS: ON":"SECRET ACCESS: OFF",205,301,420,34,game.balanceDraft.sourceSecretRooms))return Action::ToggleSecretRooms;
+            text("Secret access: optional hidden room, opened with placed dynamite. Contents follow.",205,347,13,Muted);
             text("Opening floor only. Room-clear rewards keep their separate settings.",205,364,14,Teal);
             std::string locations;
             if(game.run)for(int i=0;i<game.run->arena.roomCount();++i) {

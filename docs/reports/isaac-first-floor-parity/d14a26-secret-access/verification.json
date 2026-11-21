@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-21",
+  "latch_key_commit": "781ce9af",
+  "delivery": "D14a.26 ordinary secret access",
+  "build": "pass",
+  "native_admission_cases": 72,
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "route_scales": [
+    0.25,
+    0.26,
+    2
+  ],
+  "ctest_suites": [
+    "secret_access_delivery",
+    "balance_preset_contract",
+    "keyed_door_spending",
+    "player_dynamite",
+    "room_lock_policy"
+  ],
+  "actual_game_renderer": "pass",
+  "cli_loads": 4,
+  "preserved_previous_resolved_fields": 72,
+  "human_acceptance": "scoped-human-accepted",
+  "full_native_acceptance": false,
+  "complete_recorded_secret_contents": false,
+  "complete_recorded_floor": false,
+  "notes": [
+    "CanBlowOpen executes original installed instructions; TryBlowOpen static context only.",
+    "Closed movement/dodge/shot/key/navigation gates, inventory bomb reveal, physical leave/revisit and uncleared fight persistence checked.",
+    "Incompatible regenerated sites omit access; no required routes are sealed and resize remains available.",
+    "Actual Game caught/fixed action admission; visual inspection removed duplicate corridor closure."
+  ],
+  "acceptance_record": "human-acceptance.json"
+}

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-21T14:04:18.756580+01:00",
+  "pid": 1276800,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "4",
+    "--review-secret-room",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a26/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a26/interactive-review/campaign.save"
+  ],
+  "preset_sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+  "seed": 4,
+  "displayed_room": 4,
+  "hidden_room": 2,
+  "zoom": 165,
+  "god": false,
+  "contents": "access-only; recorded secret-room contents pending",
+  "manual_acceptance": "pending",
+  "prior_owned_review_stopped": false,
+  "startup_verified": true,
+  "first_launch_closed": true,
+  "exec_session_id": 3235,
+  "human_acceptance": "scoped-human-accepted",
+  "acceptance_record": "human-acceptance.json"
+}

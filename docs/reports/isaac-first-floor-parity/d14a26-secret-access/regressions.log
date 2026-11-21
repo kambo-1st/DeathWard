@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  47: room_lock_policy
+    Start  46: keyed_door_spending
+    Start  29: player_dynamite
+1/4 Test  #29: player_dynamite ..................   Passed    1.41 sec
+    Start 150: balance_preset_contract
+2/4 Test #150: balance_preset_contract ..........   Passed    0.38 sec
+3/4 Test  #46: keyed_door_spending ..............   Passed   23.85 sec
+4/4 Test  #47: room_lock_policy .................   Passed   34.95 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  34.96 sec

@@ -420,10 +420,9 @@ std::string Simulation::nearbyInteraction() const {
         return hasSourceTreasure(room)?(content->item({"isaac",ItemKind::Collectible,uint32_t(treasureUpgradeItem(room))})->name+" / TOUCH TO COLLECT"):"CLAIM POWER";
     if (canUseFloorExit() && distance(player.position, arena.exit) < 2.8f)
         return !lastFloor()?"NEXT FLOOR":surveyTutorial||testimony()?"RETURN TO FORT":"RETURN HOME";
-    if (roomClear)
-        for (size_t i = 0; i < arena.passages.size(); ++i)
+    for (size_t i = 0; i < arena.passages.size(); ++i)
             for (int side = 0; side < 2; ++side)
-                if (arena.passages[i].rooms[size_t(side)]==room&&distance(player.position, arena.doorApproach(int(i), side)) < 2.8f)
+                if ((roomClear||arena.passages[i].secret)&&!arena.passages[i].concealed()&&arena.passages[i].rooms[size_t(side)]==room&&distance(player.position, arena.doorApproach(int(i), side)) < 2.8f)
                     return arena.passages[i].locked ? keyedDoorCost==0?"UNLOCK (FREE)":
                         "UNLOCK ("+std::to_string(keyedDoorCost)+(keyedDoorCost==1?" KEY)":" KEYS)") : "ENTER";
     return {};
@@ -437,6 +436,12 @@ std::string Simulation::demolitionWarning() const {
 }
 std::string Simulation::demolitionHint() const {
     if(const auto warning=demolitionWarning();!warning.empty())return warning;
+    for(size_t i=0;i<arena.passages.size();++i) {
+        const auto &door=arena.passages[i];
+        const int side=door.rooms[0]==room?0:door.rooms[1]==room?1:-1;
+        if(side>=0&&door.concealed()&&distance(player.position,arena.doorApproach(int(i),side))<2.8f)
+            return "CRACKED WALL / DYNAMITE";
+    }
     for (const auto &prop : arena.breakables) {
         if (!prop.solid() || prop.room != room || prop.kind == BreakableKind::CacheSide || prop.kind == BreakableKind::Dung) continue;
         if (distance(player.position,mul(add(prop.bounds.min,prop.bounds.max),.5f)) > 3.8f) continue;
