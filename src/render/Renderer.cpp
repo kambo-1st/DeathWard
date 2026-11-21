@@ -2115,6 +2115,13 @@ Action Renderer::expedition(const Game &game) {
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
+        if(game.reviewWoodenChests)for(const auto &chest:run.chests)if(chest.room==run.room&&!chest.golden&&!chest.opened) {
+            int category;woodenChestContents(chest.seed,nullptr,&category);
+            const char *label=!chest.nativeLoot?"PREVIOUS LOOT":category==0?"TRINKET":category==1?"WOOD INSIDE":category==2?"GOLD INSIDE":category==4?"PILL":"PICKUPS";
+            auto at=chest.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-65,y=screen.y/sy_+14;
+            panel(x,y,130,26,Panel);text(label,x+6,y+6,12,Gold);
+        }
         if(game.reviewGoldenChest)for(const auto &key:run.keyPickups)if(key.room==run.room&&key.timing.collectible()) {
             auto at=key.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
             const float x=screen.x/sx_-85,y=screen.y/sy_+14;
@@ -2690,13 +2697,14 @@ Action Renderer::balancePanel(const Game &game) {
             text(game.hasPendingMapChanges()?"PENDING / RESETS THIS FLOOR":"MAP SETTINGS APPLIED",stock?205:585,stock?495:461,14,Muted);
         } else if(game.balanceGoldenChestsOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
             const auto &t=game.balancePreset.goldenChests;
-            text("GOLDEN CHESTS",205,220,22,Gold);
-            if(button(Action::ToggleGoldenChests,t.enabled?"OPENING ON":"OPENING OFF",205,265,400,40,t.enabled))return Action::ToggleGoldenChests;
+            text("CHEST RULES",205,220,22,Gold);
+            if(button(Action::ToggleGoldenChests,t.enabled?"GOLD: OPENING ON":"GOLD: OPENING OFF",205,265,400,40,t.enabled))return Action::ToggleGoldenChests;
             text("KEY COST: "+std::to_string(t.keyCost)+" / SOURCE 1",205,340,22,Paper);
             if(button(Action::GoldenChestCostDown,"- 1",795,325,130,40))return Action::GoldenChestCostDown;
             if(button(Action::GoldenChestCostUp,"+ 1",945,325,130,40))return Action::GoldenChestCostUp;
             text("An owned golden key opens these chests without spending ordinary keys.",205,390,14,Teal);
-            text("Changes affect unopened chests. Loot and opened chests stay fixed.",205,418,14,Muted);
+            text("Gold controls affect opening. Wood rules affect new chests only.",205,418,14,Muted);
+            if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
         } else if(game.balanceRoomHeartsOpen) {
             const int mode=game.balanceDraft.roomHeartLayouts;
@@ -2735,7 +2743,7 @@ Action Renderer::balancePanel(const Game &game) {
         if(button(Action::HeartAppearanceDown,"- 0.05",650,363,130,40))return Action::HeartAppearanceDown;
         if(button(Action::HeartAppearanceUp,"+ 0.05",795,363,130,40))return Action::HeartAppearanceUp;
         text("New hearts only. Base: 1x; faster appearance makes them collectible sooner.",205,422,13,Teal);
-        if(button(Action::BalanceGoldenChestsTab,"GOLDEN CHESTS",795,465,280,36))return Action::BalanceGoldenChestsTab;
+        if(button(Action::BalanceGoldenChestsTab,"CHEST RULES",795,465,280,36))return Action::BalanceGoldenChestsTab;
         if(button(Action::ResetRewardLuck,"RESET LUCK",205,465,250,36))return Action::ResetRewardLuck;
         if(button(Action::ResetHeartAppearance,"RESET APPEAR SPEED",475,465,300,36))return Action::ResetHeartAppearance;
         const auto next=game.nextBalancePreset.value_or(BalancePreset{});

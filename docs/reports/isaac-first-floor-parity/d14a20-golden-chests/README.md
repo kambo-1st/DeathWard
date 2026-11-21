@@ -1,6 +1,6 @@
 # D14a.20 — locked golden chests
 
-Selected on 2026-11-20 by “yes you are right, lets go!” after scoped acceptance of D14a.19. That golden-key checkpoint is committed as `4f456be6`. Golden chests are enabled in the main game and scoped human-accepted on2026-11-20 (“nice itgs working, what next?”); see [acceptance](human-acceptance.json). The checkpoint commit remains pending. Full native equivalence is not claimed.
+Selected on 2026-11-20 by “yes you are right, lets go!” after scoped acceptance of D14a.19. That golden-key checkpoint is committed as `4f456be6`. Golden chests are enabled in the main game and scoped human-accepted on2026-11-20 (“nice itgs working, what next?”); see [acceptance](human-acceptance.json). The checkpoint commit is `f95b2f13`. Full native equivalence is not claimed.
 
 A naturally selected opening-floor template `1.87.0` supplies one golden chest and no enemies or other source contents. Touching it with no key leaves it closed. One ordinary key opens it once; an owned golden key opens it without consuming finite stock, including at zero keys. Opening and resolved contents persist on room revisit. The owned chest model, small scale, lid hinge, lighting/shadows, solid collision and navigation are retained, with a gold material.
 
@@ -49,6 +49,6 @@ Birth/opening delay remains the accepted DeathWard chest timing (.8s/.4s), with 
 
 ## Remaining work / next proposal
 
-The scoped playtest is accepted; this delivery's commit remains pending. The golden-chest collectible/card/trinket pools, source opening/lifecycle/physics, complete source floor allocation, other special rooms/milestone items and live expedition save/resume are unfinished. Pixel/performance work remains deferred.
+The scoped playtest is accepted and committed as `f95b2f13`. The golden-chest collectible/card/trinket pools, source opening/lifecycle/physics, complete source floor allocation, other special rooms/milestone items and live expedition save/resume are unfinished. Pixel/performance work remains deferred.
 
 The recommended next small delivery is D14a.21, the ordinary wooden-chest outcome selector: its current always-pickup-batches policy is still an explicit adaptation. This is a proposal, not selection or automatic bulk continuation.

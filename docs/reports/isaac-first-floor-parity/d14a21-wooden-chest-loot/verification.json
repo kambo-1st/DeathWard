@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-21",
+  "accepted_previous_commit": "f95b2f13",
+  "native_content_comparisons": 544,
+  "focused_suites": 5,
+  "natural_source31_sizes": [
+    {
+      "seed": 1290,
+      "scale": 0.75,
+      "range": [
+        5,
+        5
+      ]
+    },
+    {
+      "seed": 1290,
+      "scale": 1.1,
+      "range": [
+        7,
+        9
+      ]
+    },
+    {
+      "seed": 1213,
+      "scale": 1.5,
+      "range": [
+        10,
+        10
+      ]
+    }
+  ],
+  "actual_game_renderer": "passed",
+  "cli_schemas": [
+    "63",
+    "64",
+    "65",
+    "custom65"
+  ],
+  "previous_preset_values_preserved": true,
+  "review": {
+    "seed": 741,
+    "room": 1,
+    "test_chests": 5,
+    "test_keys": 2,
+    "god": false,
+    "zoom": 165
+  },
+  "human_acceptance": "scoped-human-accepted; see human-acceptance.json",
+  "full_native_acceptance": false,
+  "remaining": [
+    "Complete downstream pools and depletion",
+    "Special chest modifiers/stages and native factory/timing/physics/global RNG",
+    "Broader floor allocation and live expedition save/resume"
+  ]
+}

@@ -1,0 +1,33 @@
+#include "core/Game.hpp"
+#include "render/Renderer.hpp"
+#include "rlgl.h"
+#include <chrono>
+#include <iostream>
+using namespace dw;
+void check(bool value,const char *why){if(!value)throw std::runtime_error(why);}
+int main(int argc,char **argv){try{
+ std::cout<<std::unitbuf;SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Wooden chest verification");SetTargetFPS(0);
+ const auto root=std::filesystem::path("/tmp")/("deathward-wooden-chest-game-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));const auto report=std::filesystem::path("docs/reports/isaac-first-floor-parity/d14a21-wooden-chest-loot");
+ auto preset=BalancePreset::load("/home/kambo/.local/share/deathward/reviews/first-floor-d14a20/campaign.save.balance/export.json",defaultMechanics()->fingerprint());preset.save(report/"review-preset.json");
+ Game game(root/"campaign.save");game.themeChoice=ThemeChoice::Canyon;game.seedText=argc>1?argv[1]:"1";game.reviewRoomIndex=0;game.reviewWoodenChests=true;game.nextBalancePreset=preset;game.launch(true);check(game.run&&game.error.empty(),"Game launch");Renderer renderer;game.updateCamera(10);
+ auto frame=[&]{game.update(Tick);BeginDrawing();auto a=renderer.draw(game);EndDrawing();game.perform(a);};
+ auto click=[&](int x,int y){PlayAutomationEvent({0,7,{x,y,0,0}});frame();PlayAutomationEvent({0,6,{MOUSE_BUTTON_LEFT,0,0,0}});frame();PlayAutomationEvent({0,5,{MOUSE_BUTTON_LEFT,0,0,0}});frame();};
+ auto capture=[&](const char *name){game.updateCamera(10);BeginDrawing();renderer.draw(game);rlDrawRenderBatchActive();auto im=LoadImageFromScreen();check(ExportImage(im,(report/name).string().c_str()),"screenshot");UnloadImage(im);EndDrawing();};
+ auto ticks=[&](int n){for(int i=0;i<n;++i)game.run->step({});};
+ auto walk=[&](Vector3 at){Input in;in.moveTarget=at;game.run->step(in);for(int i=0;i<1600&&game.run->moveDestination();++i)game.run->step({});Input stop;stop.standStill=true;game.run->step(stop);};
+ auto retry=[&]{game.run->dead=true;game.run->player.hp=0;game.perform(Action::RetryExpedition);check(game.run&&!game.run->dead&&game.error.empty(),"death retry");frame();};
+ frame();check(game.run->chests.size()==5&&game.balancePreset.defaultZoomPercent==165&&game.run->keys==2,"five labelled test chests and retained zoom");capture("closed.png");
+ std::vector<Vector3> positions;for(auto &c:game.run->chests){check(c.nativeLoot&&!c.golden,"source wooden fixture");positions.push_back(c.position);}
+ // Pill example is second; real movement/collection/use, no direct opening edits.
+ walk(positions[1]);ticks(90);check(game.run->chests[1].opened&&game.run->pillPickups.size()==1,"actual pill chest opens and emits pill");capture("pill-drop.png");const int color=game.run->pillPickups[0].color;walk(game.run->pillPickups[0].position);check(game.run->pills.held==color,"actual pill collection");game.perform(Action::UsePill);frame();check(!game.run->pills.held&&game.run->pills.known(color),"F-use action applies pill");
+ for(size_t i=0;i<positions.size();++i)if(i!=1){walk(positions[i]);ticks(70);check(game.run->chests[i].opened,"actual click opens each wooden chest");}
+ for(size_t i=0;i<5;++i)for(const auto &d:game.run->chests[i].contents)if(!d.delivered)std::cerr<<"PENDING test chest="<<i<<" drop="<<d.variant<<'.'<<d.subtype<<" hp="<<game.run->player.totalHealth()<<" dead="<<game.run->dead<<'\n';
+ for(size_t i=0;i<5;++i)check(std::all_of(game.run->chests[i].contents.begin(),game.run->chests[i].contents.end(),[](auto &d){return d.delivered;}),"all categories admitted");
+ check(game.run->chests.size()>=7,"both nested chest categories visible");capture("opened.png");
+ const auto drops=game.run->chests[0].contents;game.run->enterRoom(1);game.run->player.position=game.run->arena.rooms[1].entry;ticks(10);game.run->enterRoom(0);game.run->player.position=game.run->arena.rooms[0].entry;frame();check(game.run->chests[0].opened&&game.run->chests[0].contents[0].delivered,"revisit no duplicate");
+ game.perform(Action::OpenBalance);game.perform(Action::BalanceRewardsTab);frame();click(930,483);check(game.balanceGoldenChestsOpen,"mouse opens chest rules");click(860,475);check(!game.run->sourceWoodenChestLoot&&!game.balanceDraft.sourceWoodenChestLoot&&game.run->chests[0].nativeLoot,"mouse live policy preserves born loot and syncs draft");capture("tuning.png");
+ game.perform(Action::BalanceWorldTab);game.perform(Action::RoomSizeUp);const auto pending=game.balanceDraft.roomSizeScale;game.balanceFile=(root/"export.json").string();game.perform(Action::ExportBalance);game.perform(Action::RememberBalance);auto custom=BalancePreset::load(game.balanceFile,preset.mechanicsFingerprint);check(!custom.sourceWoodenChestLoot,"export source policy");custom.save(report/"test-custom-preset.json");auto controlsOnly=custom;controlsOnly.roomSizeScale=preset.roomSizeScale;controlsOnly.save(report/"test-control-preset.json");game.perform(Action::ToggleWoodenChestLoot);game.perform(Action::LoadBalance);check(!game.run->sourceWoodenChestLoot&&game.balanceDraft.roomSizeScale==pending&&game.run->roomSizeScale==preset.roomSizeScale,"load live policy with staged map");const auto health=game.run->player.totalHealth();game.perform(Action::ApplyMapChanges);game.perform(Action::CloseBalance);game.paused=false;frame();check(!game.run->sourceWoodenChestLoot&&game.run->roomSizeScale==pending&&game.run->player.totalHealth()==health&&game.run->chests.empty(),"Apply preserves config/build and removes review fixture");
+ retry();check(game.run->chests.size()==5&&std::all_of(game.run->chests.begin(),game.run->chests.end(),[](auto &c){return !c.nativeLoot;}),"retry remembers previous policy for new chests");
+ game.perform(Action::OpenBalance);game.perform(Action::ToggleWoodenChestLoot);game.perform(Action::BalanceWorldTab);game.perform(Action::RoomSizeDown);game.perform(Action::ApplyMapChanges);game.perform(Action::RememberBalance);game.perform(Action::CloseBalance);game.paused=false;retry();check(game.run->chests.size()==5&&game.run->sourceWoodenChestLoot&&std::all_of(game.run->chests.begin(),game.run->chests.end(),[](auto &c){return c.nativeLoot;}),"retry resets fixture with restored source policy");
+ game.close();renderer.unload();Game fresh(root/"campaign.save");check(fresh.nextBalancePreset&&fresh.nextBalancePreset->sourceWoodenChestLoot&&fresh.nextBalancePreset->defaultZoomPercent==165,"fresh remembered configuration");fresh.close();CloseWindow();std::cout<<"PASS actual Game/Renderer five source outcomes / physical pill use / nested chests / mouse live policy / export-load / staged Apply / revisit / retry / fresh startup\n";
+}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

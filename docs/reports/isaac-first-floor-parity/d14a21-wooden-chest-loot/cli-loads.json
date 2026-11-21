@@ -1,0 +1,38 @@
+[
+  {
+    "case": "schema63",
+    "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a19/campaign.save.balance/export.json",
+    "sha256": "66c548b606fe953d7b8436425ab2017c92ddc5f59d853eb5a841a8d3e6709741",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "schema64",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a20-golden-chests/review-preset.json",
+    "sha256": "20f0c4f5a6368c3a44959df749cb101338afce1238a81ec75e5740e2fbb097bf",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "schema65",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a21-wooden-chest-loot/review-preset.json",
+    "sha256": "d333bc11b16b05bd55b1f7884adb5a6880f9c8717e98ffe832b441143be1e4af",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "custom65",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a21-wooden-chest-loot/test-control-preset.json",
+    "sha256": "fc709e7ecb4b2aa82d5bf8d9ac37f892621777f103e7fb95cdc1534fad059cd8",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  }
+]

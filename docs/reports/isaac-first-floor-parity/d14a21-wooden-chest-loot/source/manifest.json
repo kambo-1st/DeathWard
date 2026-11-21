@@ -1,0 +1,13 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "contents_cases": 544,
+  "scope": "Original ordinary wooden variant50 selector and ordered content requests with supplied DropRNG4/3/17 and ordinary empty inventory. Original RNG, weighted selector and modifier queries execute. Append observes requests instead of world spawning; no pool requests occur. Full factory/subtype/pill/trinket pools, opening wrappers, animation/physics and global state remain outside this capture.",
+  "weights": {
+    "trinket": 10,
+    "ordinary_chest": 1,
+    "golden_chest": 1,
+    "pill": 10,
+    "pickup_batches": 78
+  },
+  "full_native_acceptance": false
+}

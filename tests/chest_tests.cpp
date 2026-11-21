@@ -15,7 +15,7 @@ uint64_t witness() {
         Random adapter(e.floorSeed(0)^0x4845415254415744ULL^(2*0x9e3779b97f4a7c15ULL));
         auto state=uint32_t(adapter.next());if(!state)state=1;
         SourceAwardRng rng{state};if(sourceOrdinaryRoomAward(rng)!=50)continue;
-        auto drops=chestPickupBatches(rng.next());
+        auto drops=woodenChestContents(rng.next());
         if(!std::any_of(drops.begin(),drops.end(),[](auto &d){return d.variant==20;})||
            !std::any_of(drops.begin(),drops.end(),[](auto &d){return d.variant==10;}))continue;
         auto r=create(seed);const auto &l=r.arena.rooms[1];
@@ -70,8 +70,8 @@ void supplies(uint64_t seed) {
     {
         uint32_t lootSeed=1;
         for(;lootSeed<10000;++lootSeed) {
-            const auto drops=chestPickupBatches(lootSeed);
-            if(std::any_of(drops.begin(),drops.end(),[](auto &d){return d.variant==30;})&&
+            const auto drops=woodenChestContents(lootSeed);
+            if(std::none_of(drops.begin(),drops.end(),[](auto &d){return (d.variant==30&&sourceOrdinaryPickup(d.seed,30).subtype==2)||(d.variant==40&&sourceOrdinaryPickup(d.seed,40).subtype!=1&&sourceOrdinaryPickup(d.seed,40).subtype!=2);})&&std::any_of(drops.begin(),drops.end(),[](auto &d){return d.variant==30;})&&
                std::any_of(drops.begin(),drops.end(),[](auto &d){return d.variant==40;}))break;
         }
         check(lootSeed<10000,"key/bomb contents witness");

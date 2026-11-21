@@ -1117,6 +1117,7 @@ struct ChestPickup {
     std::vector<ChestDrop> contents;
     bool placedInLayout=false;
     bool golden=false;
+    bool nativeLoot=false; // Snapshotted on admission; tuning never rerolls existing contents.
 };
 struct ChestSupply {
     Vector3 position{};int room=-1;bool bomb=false;CoinTiming timing{};
@@ -1324,6 +1325,7 @@ class Simulation {
     bool spawnGoldenKey(Vector3 position,uint32_t seed);
     bool chestClearRewards=false;
     GoldenChestTuning goldenChests{};
+    bool sourceWoodenChestLoot=true;
     bool spawnChest(Vector3 position,uint32_t seed,bool golden=false);
     uint64_t moneyCollected = 0;
     uint64_t moneySpent = 0;

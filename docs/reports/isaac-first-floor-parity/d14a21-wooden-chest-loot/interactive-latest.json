@@ -1,0 +1,25 @@
+{
+  "pid": 1254141,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "741",
+    "--review-wooden-chests",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a21/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a21/playtest-20261121-095817/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a21/playtest-20261121-095817/campaign.save",
+  "preset_sha256": "d333bc11b16b05bd55b1f7884adb5a6880f9c8717e98ffe832b441143be1e4af",
+  "seed": 741,
+  "displayed_room": 1,
+  "zoom": 165,
+  "labelled_test_chests": 5,
+  "test_keys": 2,
+  "god": false,
+  "source_loot": true,
+  "status": "running at handoff; startup verified"
+}

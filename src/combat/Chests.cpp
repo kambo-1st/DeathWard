@@ -2,6 +2,27 @@
 #include "combat/ChestGeometry.hpp"
 
 namespace dw {
+namespace {
+bool chestPlacementClear(const Simulation &s,Vector3 position) {
+    if(s.dead||s.finished||s.chests.size()>=128||!std::isfinite(position.x)||
+       !std::isfinite(position.y)||!std::isfinite(position.z)||s.arena.blocked(position,chestGeometry::PlacementRadius))return false;
+    const int owner=s.arena.roomAt(position);if(owner<0)return false;
+    const auto body=chestGeometry::body(position);
+    // A new solid must never materialize around a character or another pickup.
+    if(sphereBox(s.player.position,chestGeometry::PlayerRadius+.05f,body))return false;
+    for(const auto &enemy:s.roomEnemies(owner))if(enemy.alive&&sphereBox(enemy.position,enemy.radius+.05f,body))return false;
+    for(const auto &pickup:s.moneyPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.heartPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.chestSupplies)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.bombPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.keyPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &key:s.arena.keys)if(!key.collected&&sphereBox(key.position,.6f,body))return false;
+    for(const auto &pickup:s.trinketPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.pillPickups)if(sphereBox(pickup.position,.4f,body))return false;
+    for(const auto &pickup:s.machineCollectibles)if(sphereBox(pickup.position,.4f,body))return false;
+    return true;
+}
+}
 void Simulation::deliverRoomChests(int index) {
     const auto &spawns=arena.rooms[size_t(index)].chestSpawns;
     auto &delivered=rooms[size_t(index)].roomChestsDelivered;
@@ -15,25 +36,15 @@ void Simulation::deliverRoomChests(int index) {
     }
 }
 bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
-    if(!seed||dead||finished||chests.size()>=128||!std::isfinite(position.x)||
-       !std::isfinite(position.y)||!std::isfinite(position.z)||arena.blocked(position,chestGeometry::PlacementRadius))return false;
-    const int owner=arena.roomAt(position);if(owner<0)return false;
-    const auto body=chestGeometry::body(position);
-    // A new solid must never materialize around a character or another pickup.
-    if(sphereBox(player.position,chestGeometry::PlayerRadius+.05f,body))return false;
-    for(const auto &enemy:roomEnemies(owner))if(enemy.alive&&sphereBox(enemy.position,enemy.radius+.05f,body))return false;
-    for(const auto &pickup:moneyPickups)if(sphereBox(pickup.position,.4f,body))return false;
-    for(const auto &pickup:heartPickups)if(sphereBox(pickup.position,.4f,body))return false;
-    for(const auto &pickup:chestSupplies)if(sphereBox(pickup.position,.4f,body))return false;
-    for(const auto &pickup:bombPickups)if(sphereBox(pickup.position,.4f,body))return false;
-    for(const auto &pickup:keyPickups)if(sphereBox(pickup.position,.4f,body))return false;
-    for(const auto &key:arena.keys)if(!key.collected&&sphereBox(key.position,.6f,body))return false;
+    if(!seed||!chestPlacementClear(*this,position))return false;
+    const int owner=arena.roomAt(position);
     ChestPickup chest;chest.position=position;chest.room=owner;chest.seed=seed;
     chest.heartAppearanceSpeed=redHeartAppearanceSpeed;
-    chest.golden=golden;
-    chest.contents=golden?goldenChestContents(seed):chestPickupBatches(seed);
-    if(golden)for(auto &d:chest.contents) {
+    chest.golden=golden;chest.nativeLoot=golden||sourceWoodenChestLoot;
+    chest.contents=golden?goldenChestContents(seed):chest.nativeLoot?woodenChestContents(seed):chestPickupBatches(seed);
+    if(chest.nativeLoot)for(auto &d:chest.contents) {
         if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
+        else if(d.variant==70)d.subtype=sourceOrdinaryPillColor(d.seed);
         else if(d.variant==300)d.subtype=TemperanceCard; // Existing bounded card producer.
         else if(d.variant==50||d.variant==60)d.subtype=1;
         else if(d.variant!=100)d.subtype=sourceOrdinaryPickup(d.seed,d.variant).subtype;
@@ -81,7 +92,7 @@ void Simulation::updateChests(float dt) {
                (drop.variant==10&&heartPickups.size()>=1024)||
                (drop.variant==30&&keyPickups.size()>=1024)||(drop.variant==40&&bombPickups.size()>=1024)||
                (drop.variant==100&&machineCollectibles.size()>=256)||(drop.variant==350&&trinketPickups.size()>=1024)||
-               (drop.variant==300&&pillPickups.size()>=1024)||((drop.variant==50||drop.variant==60)&&chests.size()>=128))continue;
+               ((drop.variant==70||drop.variant==300)&&pillPickups.size()>=1024)||((drop.variant==50||drop.variant==60)&&chests.size()>=128))continue;
             // Deterministic reachable scatter; do not lose or reroll a blocked
             // drop. Capacity/terrain failures retry this same drop later.
             std::optional<Vector3> position;
@@ -100,6 +111,9 @@ void Simulation::updateChests(float dt) {
                    std::any_of(trinketPickups.begin(),trinketPickups.end(),near)||
                    std::any_of(pillPickups.begin(),pillPickups.end(),near)||
                    std::any_of(machineCollectibles.begin(),machineCollectibles.end(),near))continue;
+                // Nested solids must pass their full admission footprint here.
+                // Otherwise the first pickup-sized candidate could fail forever.
+                if((drop.variant==50||drop.variant==60)&&!chestPlacementClear(*this,at))continue;
                 bool gate=false;
                 for(int p:arena.rooms[size_t(room)].passages)for(auto box:arena.passages[size_t(p)].gates)
                     gate|=sphereBox(at,.5f,box);
@@ -121,19 +135,19 @@ void Simulation::updateChests(float dt) {
                 heartPickups.back().sourceSubtype=drop.subtype;
                 heartPickups.back().timing.appear(chest.heartAppearanceSpeed);
             } else if(drop.variant==30) {
-                if(chest.golden&&drop.subtype==2){if(!spawnGoldenKey(*position,drop.seed))continue;}
-                else if(!spawnOrdinaryKey(*position,drop.subtype,chest.golden?drop.seed:chest.seed))continue;
+                if(chest.nativeLoot&&drop.subtype==2){if(!spawnGoldenKey(*position,drop.seed))continue;}
+                else if(!spawnOrdinaryKey(*position,drop.subtype,chest.nativeLoot?drop.seed:chest.seed))continue;
             } else if(drop.variant==40) {
-                if(chest.golden&&(drop.subtype==3||drop.subtype==5)){if(!spawnBagBomb(*position,drop.subtype,drop.seed))continue;}
-                else if(!spawnOrdinaryBomb(*position,drop.subtype,chest.golden?drop.seed:chest.seed))continue;
-            } else if(chest.golden&&drop.variant==350) {
+                if(chest.nativeLoot&&(drop.subtype==3||drop.subtype==5)){if(!spawnBagBomb(*position,drop.subtype,drop.seed))continue;}
+                else if(!spawnOrdinaryBomb(*position,drop.subtype,chest.nativeLoot?drop.seed:chest.seed))continue;
+            } else if(chest.nativeLoot&&drop.variant==350) {
                 if(!spawnTrinket(*position,{"isaac",ItemKind::Trinket,uint32_t(drop.subtype)},drop.seed))continue;
-            } else if(chest.golden&&drop.variant==300) {
+            } else if(chest.nativeLoot&&(drop.variant==70||drop.variant==300)) {
                 if(!spawnPill(*position,drop.subtype,drop.seed))continue;
-            } else if(chest.golden&&drop.variant==100) {
+            } else if(chest.nativeLoot&&drop.variant==100) {
                 if(!content->item({"isaac",ItemKind::Collectible,uint32_t(drop.subtype)}))continue;
                 machineCollectibles.push_back({*position,room,drop.subtype,0});
-            } else if(chest.golden&&(drop.variant==50||drop.variant==60)) {
+            } else if(chest.nativeLoot&&(drop.variant==50||drop.variant==60)) {
                 nested.push_back({index,i,*position});continue; // Admit after iteration; vector may grow.
             } else continue;
             drop.delivered=true;checkpointNeeded=true;

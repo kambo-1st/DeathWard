@@ -54,6 +54,7 @@ void verify(uint64_t seed,float size,int lo,int hi,bool lifecycle) {
     check(destroyed>0,"real blast opens source enclosure"+tag);
     r.step(click);advance(r,300);
     check(r.chests[0].opened&&!r.arena.blocked(r.player.position,.48f),"ordinary click enters breach and opens from legal edge"+tag);
+    for(const auto &d:r.chests[0].contents)if(!d.delivered)std::cerr<<"PENDING source chest drop "<<d.variant<<'.'<<d.subtype<<" seed="<<d.seed<<" player hp="<<r.player.totalHealth()<<" dead="<<r.dead<<tag<<'\n';
     check(std::all_of(r.chests[0].contents.begin(),r.chests[0].contents.end(),[](const auto &d){return d.delivered;}),"fixed contents scatter after opening"+tag);
     check(r.arena.blocked(at,.48f),"opened chest retains collision"+tag);
     for(const auto &p:r.moneyPickups)if(p.room==index)check(!r.arena.path(r.player.position,p.position,.48f).empty(),"coins reachable after demolition"+tag);

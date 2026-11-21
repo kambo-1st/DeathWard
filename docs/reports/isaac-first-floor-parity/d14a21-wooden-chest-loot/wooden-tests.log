@@ -1,0 +1,12 @@
+PASS544 native wooden categories / ordered requests / final RNG
+PASS physical category=0 seed=2 once-only
+PASS physical category=1 seed=44 once-only
+PASS physical category=2 seed=232 once-only
+PASS physical category=3 seed=1 once-only
+PASS physical category=4 seed=4 once-only
+PASS live future-birth boundary / deferred seed / golden independence / Apply / floors
+NESTED contact kind=1 count=2 delivered=1
+NESTED contact kind=2 count=2 delivered=1
+PASS nested solids try alternate positions while player stays at parent
+PASS rare golden key / Troll / Megatroll wooden outcomes
+PASS schema64 migration /65 roundtrip / reference/type/override rejection
