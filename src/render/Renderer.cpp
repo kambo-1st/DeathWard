@@ -1092,7 +1092,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto drawChests=[&](Shader shader,Texture2D shadowMap) {
         for(const auto &chest:run.chests)if(chest.room==run.room) {
             const float t=chest.opened?std::clamp(chest.openAge/.4f,0.f,1.f):0;
-            chestModel_.draw(chest.position,t*t*(3-2*t),shader,shadowMap);
+            chestModel_.draw(chest.position,t*t*(3-2*t),shader,shadowMap,chest.golden);
         }
     };
     const auto drawKeys=[&](Shader shader,Texture2D shadowMap) {
@@ -1279,6 +1279,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
+        if(item.item==255){
+            DrawCylinderEx(add(p,{0,-.35f,0}),add(p,{0,.25f,0}),.07f,.07f,8,Paper);
+            DrawCylinderEx(add(p,{0,.25f,0}),add(p,{0,.38f,0}),.22f,.22f,8,Paper);
+            for(int i=0;i<5;++i)DrawCylinderEx(add(p,{0,-.33f+i*.11f,0}),add(p,{0,-.3f+i*.11f,0}),.11f,.11f,8,Muted);
+            DrawCube(add(p,{0,.395f,0}),.32f,.015f,.045f,Ink);continue;
+        }
         if(item.item==64){DrawCube(p,.82f,1.02f,.16f,Gold);DrawSphereEx(add(p,{-.17f,.23f,-.1f}),.09f,6,8,Paper);DrawSphereEx(add(p,{.17f,-.23f,-.1f}),.09f,6,8,Paper);DrawCylinderEx(add(p,{-.21f,-.29f,-.1f}),add(p,{.21f,.29f,-.1f}),.035f,.035f,6,Paper);continue;}
         const Color color=item.item==58?Color{66,52,103,255}:Rust;
         DrawCube(p,.55f,.65f,.25f,color);DrawCubeWires(p,.55f,.65f,.25f,Gold);
@@ -2102,6 +2108,18 @@ Action Renderer::expedition(const Game &game) {
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
+        for(const auto &chest:run.chests)if(chest.room==run.room&&chest.golden&&!chest.opened) {
+            auto at=chest.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-90,y=screen.y/sy_+15;
+            panel(x,y,180,44,Panel);text("GOLDEN CHEST",x+8,y+5,14,Paper);
+            const auto cost=run.goldenChests.keyCost;
+            text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
+        }
+        if(game.reviewGoldenChest)for(const auto &key:run.keyPickups)if(key.room==run.room&&key.timing.collectible()) {
+            auto at=key.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-85,y=screen.y/sy_+14;
+            panel(x,y,170,26,Panel);text(key.sourceSubtype==2?"GOLD TEST KEY":"ORDINARY TEST KEY",x+6,y+6,12,Gold);
+        }
         const auto priceTag=[&](Vector3 at,int price,const char *name=nullptr) {
             at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
             const float x=screen.x/sx_-(name?70:44),y=screen.y/sy_+12;
@@ -2670,6 +2688,16 @@ Action Renderer::balancePanel(const Game &game) {
                 if(button(Action::CycleShopCollectiblePool,pool==0?"STEAM SALE TEST":pool==3?"COIN PURSE TEST":pool==2?"BOGO BOMBS TEST":"THREE ITEM POOL",600,449,475,36))return Action::CycleShopCollectiblePool;
             }
             text(game.hasPendingMapChanges()?"PENDING / RESETS THIS FLOOR":"MAP SETTINGS APPLIED",stock?205:585,stock?495:461,14,Muted);
+        } else if(game.balanceGoldenChestsOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
+            const auto &t=game.balancePreset.goldenChests;
+            text("GOLDEN CHESTS",205,220,22,Gold);
+            if(button(Action::ToggleGoldenChests,t.enabled?"OPENING ON":"OPENING OFF",205,265,400,40,t.enabled))return Action::ToggleGoldenChests;
+            text("KEY COST: "+std::to_string(t.keyCost)+" / SOURCE 1",205,340,22,Paper);
+            if(button(Action::GoldenChestCostDown,"- 1",795,325,130,40))return Action::GoldenChestCostDown;
+            if(button(Action::GoldenChestCostUp,"+ 1",945,325,130,40))return Action::GoldenChestCostUp;
+            text("An owned golden key opens these chests without spending ordinary keys.",205,390,14,Teal);
+            text("Changes affect unopened chests. Loot and opened chests stay fixed.",205,418,14,Muted);
+            if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
         } else if(game.balanceRoomHeartsOpen) {
             const int mode=game.balanceDraft.roomHeartLayouts;
             text("SOURCE ROOM LAYOUTS",205,184,22,Gold);
@@ -2707,11 +2735,11 @@ Action Renderer::balancePanel(const Game &game) {
         if(button(Action::HeartAppearanceDown,"- 0.05",650,363,130,40))return Action::HeartAppearanceDown;
         if(button(Action::HeartAppearanceUp,"+ 0.05",795,363,130,40))return Action::HeartAppearanceUp;
         text("New hearts only. Base: 1x; faster appearance makes them collectible sooner.",205,422,13,Teal);
-        text("Chests open on touch and scatter supplies. Rare chest contents are pending.",205,445,13,Muted);
+        if(button(Action::BalanceGoldenChestsTab,"GOLDEN CHESTS",795,465,280,36))return Action::BalanceGoldenChestsTab;
         if(button(Action::ResetRewardLuck,"RESET LUCK",205,465,250,36))return Action::ResetRewardLuck;
         if(button(Action::ResetHeartAppearance,"RESET APPEAR SPEED",475,465,300,36))return Action::ResetHeartAppearance;
         const auto next=game.nextBalancePreset.value_or(BalancePreset{});
-        text("Next: Luck "+decimal(next.playerLuck)+" / appear "+decimal(next.redHeartAppearanceSpeed)+"x",795,478,12,Teal);
+        text("Next: Luck "+decimal(next.playerLuck)+" / appear "+decimal(next.redHeartAppearanceSpeed)+"x",795,442,12,Teal);
         }
     } else if(game.balanceCombatOpen&&game.balanceDoorsOpen) {
         const auto cost=game.balancePreset.keyedDoorCost;

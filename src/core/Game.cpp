@@ -277,7 +277,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ToggleBagGoldenKeys))return;
+           (action<Action::BalanceHaloTab||action>Action::ResetGoldenChests))return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -294,7 +294,17 @@ void Game::perform(Action action) {
         case Action::BalanceWorldTab:balanceRewardsOpen=balanceShootingOpen=balanceEnemiesOpen=balanceCombatOpen=false;break;
         case Action::BalanceShootingTab:balancePillsOpen=false;balanceTrinketOpen=false;balanceActiveOpen=balanceFamiliarOpen=balanceTreasureOpen=false;balanceShootingOpen=true;balanceEnemiesOpen=balanceRewardsOpen=balanceCombatOpen=false;break;
         case Action::BalanceEnemiesTab:balanceAttackFlyOpen=false;balanceFrowningOpen=false;balanceRoundWormOpen=balanceFullFlyOpen=false;balanceMonstroOpen=false;balanceEnemiesOpen=true;balanceShootingOpen=balanceRewardsOpen=balanceCombatOpen=false;balancePooterOpen=false;break;
-        case Action::BalanceRewardsTab:balanceShopOpen=false;balanceRewardsOpen=true;balanceShootingOpen=balanceEnemiesOpen=balanceCombatOpen=false;break;
+        case Action::BalanceRewardsTab:balanceGoldenChestsOpen=false;balanceShopOpen=false;balanceRewardsOpen=true;balanceShootingOpen=balanceEnemiesOpen=balanceCombatOpen=false;break;
+        case Action::BalanceGoldenChestsTab:
+            balanceRewardsOpen=balanceGoldenChestsOpen=true;balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
+        case Action::ToggleGoldenChests:case Action::GoldenChestCostDown:case Action::GoldenChestCostUp:case Action::ResetGoldenChests:{
+            auto p=balancePreset;auto &t=p.goldenChests;
+            if(action==Action::ToggleGoldenChests)t.enabled=!t.enabled;
+            if(action==Action::GoldenChestCostDown)t.keyCost=std::max(0,t.keyCost-1);
+            if(action==Action::GoldenChestCostUp)t.keyCost=std::min(5,t.keyCost+1);
+            if(action==Action::ResetGoldenChests)t=GoldenChestTuning{};
+            applyBalance(std::move(p));balanceNotice="Opening and key cost apply live; opened chests and resolved loot stay fixed.";break;
+        }
         case Action::BalanceGrabBagTab:balanceBatteryOpen=balancePropsOpen=balanceKeeperOpen=balanceCoinDonationOpen=false;balanceRewardsOpen=balanceShopOpen=balanceGrabBagOpen=true;break;
         case Action::ToggleGrabBags:case Action::GrabBagPriceDown:case Action::GrabBagPriceUp:case Action::ResetGrabBags:case Action::BagBombFuseDown:case Action::BagBombFuseUp:case Action::BagBombMovementDown:case Action::BagBombMovementUp:case Action::ToggleBagGoldenKeys:{
             auto p=balancePreset;auto &t=p.grabBags;
@@ -345,7 +355,7 @@ void Game::perform(Action action) {
             else t.outcome=(t.outcome+1)%5;
             applyBalance(std::move(preset));balanceNotice="Next blast / destruction. Destroyed keepers and resolved drops stay fixed.";break;
         }
-        case Action::BalanceShopTab:balanceGrabBagOpen=balanceBatteryOpen=false;balanceCoinDonationOpen=false;balanceKeeperOpen=false;balancePropsOpen=false;balanceShopOpen=true;balanceShopKeyOpen=balanceShopStockOpen=balanceShopBombOpen=balanceShopSoulHeartOpen=false;break;
+        case Action::BalanceShopTab:balanceGoldenChestsOpen=false;balanceGrabBagOpen=balanceBatteryOpen=false;balanceCoinDonationOpen=false;balanceKeeperOpen=false;balancePropsOpen=false;balanceShopOpen=true;balanceShopKeyOpen=balanceShopStockOpen=balanceShopBombOpen=balanceShopSoulHeartOpen=false;break;
         case Action::BalanceShopHeartTab:balanceShopKeyOpen=balanceShopStockOpen=balanceShopBombOpen=balanceShopSoulHeartOpen=false;break;
         case Action::BalanceShopKeyTab:balanceShopKeyOpen=true;balanceShopStockOpen=balanceShopBombOpen=balanceShopSoulHeartOpen=false;break;
         case Action::BalanceShopStockTab:balanceKeeperOpen=false;balanceShopStockOpen=true;balanceShopKeyOpen=balanceShopBombOpen=balanceShopSoulHeartOpen=false;break;
@@ -524,9 +534,9 @@ void Game::perform(Action action) {
             applyBalance(std::move(preset));
             balanceNotice="Owned Sad Onion: next firing interval. Current wait and emitted shots retained.";break;
         }
-        case Action::BalanceRoomHeartsTab:balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
-        case Action::BalanceClearHeartsTab:balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
-        case Action::BalancePropsTab:balancePropsOpen=true;balanceShopOpen=balanceRoomHeartsOpen=false;break;
+        case Action::BalanceRoomHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
+        case Action::BalanceClearHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
+        case Action::BalancePropsTab:balanceGoldenChestsOpen=false;balancePropsOpen=true;balanceShopOpen=balanceRoomHeartsOpen=false;break;
         case Action::PropsOff:case Action::PropsSource:case Action::PropsTest:
             balanceDraft.roomProps.layouts=action==Action::PropsOff?0:action==Action::PropsSource?1:2;
             balanceNotice="Prop layout pending. APPLY MAP CHANGES resets this floor; player/build retained.";break;
@@ -1244,7 +1254,9 @@ std::vector<Action> Game::menuActions() const {
             actions.push_back(Action::BalanceShopRedHeartTab);actions.push_back(Action::BalanceShopSoulHeartTab);
         }
         if(balanceRewardsOpen&&balanceShopOpen){actions.push_back(Action::BalanceGrabBagTab);actions.push_back(Action::BalanceBatteryTab);actions.push_back(Action::BalanceKeeperTab);actions.push_back(Action::BalanceCoinDonationTab);}
-        const std::vector<Action> page=balanceRewardsOpen&&balanceShopOpen&&balanceGrabBagOpen?
+        const std::vector<Action> page=balanceRewardsOpen&&balanceGoldenChestsOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::ToggleGoldenChests,Action::GoldenChestCostDown,Action::GoldenChestCostUp,Action::ResetGoldenChests}:
+            balanceRewardsOpen&&balanceShopOpen&&balanceGrabBagOpen?
             std::vector<Action>{Action::ToggleGrabBags,Action::ToggleBagGoldenKeys,Action::GrabBagPriceDown,Action::GrabBagPriceUp,Action::BagBombFuseDown,Action::BagBombFuseUp,Action::BagBombMovementDown,Action::BagBombMovementUp,Action::ResetGrabBags}:
             balanceRewardsOpen&&balanceShopOpen&&balanceBatteryOpen?
             std::vector<Action>{Action::ToggleBatteries,Action::BatteryChargeDown,Action::BatteryChargeUp,Action::BatteryPriceDown,Action::BatteryPriceUp,Action::ResetBatteries}:
@@ -1268,7 +1280,7 @@ std::vector<Action> Game::menuActions() const {
             balanceRewardsOpen&&balanceRoomHeartsOpen?
             std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::RoomHeartsOff,Action::RoomHeartsSource,Action::RoomHeartsTest,Action::BalancePropsTab,Action::ApplyMapChanges}:
             balanceRewardsOpen?
-            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::ToggleRedHeartRewards,Action::ToggleCoinRewards,Action::ToggleChestRewards,Action::ToggleKeyRewards,Action::ToggleBombRewards,Action::RewardLuckDown,Action::RewardLuckUp,Action::ResetRewardLuck,Action::HeartAppearanceDown,Action::HeartAppearanceUp,Action::ResetHeartAppearance}:
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::BalanceGoldenChestsTab,Action::ToggleRedHeartRewards,Action::ToggleCoinRewards,Action::ToggleChestRewards,Action::ToggleKeyRewards,Action::ToggleBombRewards,Action::RewardLuckDown,Action::RewardLuckUp,Action::ResetRewardLuck,Action::HeartAppearanceDown,Action::HeartAppearanceUp,Action::ResetHeartAppearance}:
             balanceCombatOpen&&balanceDoorsOpen?
             std::vector<Action>{Action::BalanceDamageHealthTab,Action::BalanceBombsTab,Action::BalanceDoorsTab,Action::DoorKeyCostDown,Action::DoorKeyCostUp,Action::ToggleSourceRoomLocks,Action::ApplyMapChanges,Action::ResetKeyedDoors}:
             balanceCombatOpen&&balanceBombsOpen?

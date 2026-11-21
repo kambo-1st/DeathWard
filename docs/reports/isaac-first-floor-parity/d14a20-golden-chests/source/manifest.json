@@ -1,0 +1,15 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "contents_cases": 544,
+  "opening_cases": 24,
+  "scope": "Native golden variant60 contents with ordinary empty-inventory state and supplied DropRNG4/3/17. Original weighted selection, batch counts, query helpers and RNG execute. Append is observed instead of world spawning. Pool8 call is recorded and explicitly returns supported Screw255; complete native pool eligibility/depletion is NOT executed. Opening stops before TryOpenChest and skips earlier collision callbacks.",
+  "weights": {
+    "trinket": 10,
+    "ordinary_chest": 1,
+    "golden_chest": 1,
+    "card": 10,
+    "collectible": 20,
+    "pickup_batches": 58
+  },
+  "full_native_acceptance": false
+}

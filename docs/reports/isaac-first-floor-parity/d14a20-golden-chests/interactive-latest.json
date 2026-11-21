@@ -1,0 +1,25 @@
+{
+  "pid": 1229513,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "741",
+    "--review-golden-chest",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a20/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a20/playtest-20261120-223646/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a20/playtest-20261120-223646/campaign.save",
+  "preset_sha256": "20f0c4f5a6368c3a44959df749cb101338afce1238a81ec75e5740e2fbb097bf",
+  "seed": 741,
+  "displayed_room": 6,
+  "zoom": 165,
+  "ordinary_keys": 0,
+  "gold": false,
+  "labelled_test_pickups": 2,
+  "god": false,
+  "status": "running at handoff; startup verified"
+}

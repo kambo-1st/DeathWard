@@ -7,14 +7,14 @@ void Simulation::deliverRoomChests(int index) {
     auto &delivered=rooms[size_t(index)].roomChestsDelivered;
     delivered.resize(spawns.size(),false);
     for(size_t i=0;i<spawns.size();++i) {
-        if(delivered[i]||!spawnChest(spawns[i].preferred,spawns[i].pickupSeed))continue;
+        if(delivered[i]||!spawnChest(spawns[i].preferred,spawns[i].pickupSeed,spawns[i].golden))continue;
         // Already present on entry: no clear-reward birth wait. Keep the source
         // cell even when enclosed by rocks; never move it onto reachable floor.
         auto &chest=chests.back();chest.age=.8f;chest.placedInLayout=true;
         delivered[i]=true;
     }
 }
-bool Simulation::spawnChest(Vector3 position,uint32_t seed) {
+bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
     if(!seed||dead||finished||chests.size()>=128||!std::isfinite(position.x)||
        !std::isfinite(position.y)||!std::isfinite(position.z)||arena.blocked(position,chestGeometry::PlacementRadius))return false;
     const int owner=arena.roomAt(position);if(owner<0)return false;
@@ -30,7 +30,15 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed) {
     for(const auto &key:arena.keys)if(!key.collected&&sphereBox(key.position,.6f,body))return false;
     ChestPickup chest;chest.position=position;chest.room=owner;chest.seed=seed;
     chest.heartAppearanceSpeed=redHeartAppearanceSpeed;
-    chest.contents=chestPickupBatches(seed);chests.push_back(std::move(chest));
+    chest.golden=golden;
+    chest.contents=golden?goldenChestContents(seed):chestPickupBatches(seed);
+    if(golden)for(auto &d:chest.contents) {
+        if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
+        else if(d.variant==300)d.subtype=TemperanceCard; // Existing bounded card producer.
+        else if(d.variant==50||d.variant==60)d.subtype=1;
+        else if(d.variant!=100)d.subtype=sourceOrdinaryPickup(d.seed,d.variant).subtype;
+    }
+    chests.push_back(std::move(chest));
     syncMovementBodies();
     // Paths chosen before this birth must respect the newly occupied floor.
     if(!movePath_.empty()) {
@@ -42,7 +50,9 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed) {
 }
 
 void Simulation::updateChests(float dt) {
-    for(auto &chest:chests) {
+    struct Nested {size_t chest,drop;Vector3 at;};std::vector<Nested> nested;
+    for(size_t index=0;index<chests.size();++index) {
+        auto &chest=chests[index];
         if(chest.room!=room)continue;
         chest.age+=dt;
         // Arena movement/navigation owns the solid body in both states. This
@@ -54,6 +64,12 @@ void Simulation::updateChests(float dt) {
         if(!chest.opened) {
             if(chest.age<.8f||dead||player.totalHealth()<=0||!touching||
                !arena.clear(player.position,chest.position,.15f))continue;
+            if(chest.golden) {
+                if(!goldenChests.enabled||goldenChests.keyCost<0||goldenChests.keyCost>5)continue;
+                if(!goldenKey&&keys<goldenChests.keyCost)continue;
+                if(!goldenKey)keys-=goldenChests.keyCost;
+                announce(goldenKey?"GOLDEN CHEST / GOLD KEY USED":"GOLDEN CHEST / UNLOCKED",2);
+            }
             chest.opened=true;chest.openAge=0;checkpointNeeded=true;
             continue; // Opening starts now, without retroactive time.
         }
@@ -63,7 +79,9 @@ void Simulation::updateChests(float dt) {
             auto &drop=chest.contents[i];if(drop.delivered)continue;
             if((drop.variant==20&&moneyPickups.size()>=1024)||
                (drop.variant==10&&heartPickups.size()>=1024)||
-               (drop.variant==30&&keyPickups.size()>=1024)||(drop.variant==40&&bombPickups.size()>=1024))continue;
+               (drop.variant==30&&keyPickups.size()>=1024)||(drop.variant==40&&bombPickups.size()>=1024)||
+               (drop.variant==100&&machineCollectibles.size()>=256)||(drop.variant==350&&trinketPickups.size()>=1024)||
+               (drop.variant==300&&pillPickups.size()>=1024)||((drop.variant==50||drop.variant==60)&&chests.size()>=128))continue;
             // Deterministic reachable scatter; do not lose or reroll a blocked
             // drop. Capacity/terrain failures retry this same drop later.
             std::optional<Vector3> position;
@@ -78,7 +96,10 @@ void Simulation::updateChests(float dt) {
                    std::any_of(heartPickups.begin(),heartPickups.end(),near)||
                    std::any_of(chestSupplies.begin(),chestSupplies.end(),near)||
                    std::any_of(bombPickups.begin(),bombPickups.end(),near)||
-                   std::any_of(keyPickups.begin(),keyPickups.end(),near))continue;
+                   std::any_of(keyPickups.begin(),keyPickups.end(),near)||
+                   std::any_of(trinketPickups.begin(),trinketPickups.end(),near)||
+                   std::any_of(pillPickups.begin(),pillPickups.end(),near)||
+                   std::any_of(machineCollectibles.begin(),machineCollectibles.end(),near))continue;
                 bool gate=false;
                 for(int p:arena.rooms[size_t(room)].passages)for(auto box:arena.passages[size_t(p)].gates)
                     gate|=sphereBox(at,.5f,box);
@@ -100,11 +121,29 @@ void Simulation::updateChests(float dt) {
                 heartPickups.back().sourceSubtype=drop.subtype;
                 heartPickups.back().timing.appear(chest.heartAppearanceSpeed);
             } else if(drop.variant==30) {
-                if(!spawnOrdinaryKey(*position,drop.subtype,chest.seed))continue;
+                if(chest.golden&&drop.subtype==2){if(!spawnGoldenKey(*position,drop.seed))continue;}
+                else if(!spawnOrdinaryKey(*position,drop.subtype,chest.golden?drop.seed:chest.seed))continue;
             } else if(drop.variant==40) {
-                if(!spawnOrdinaryBomb(*position,drop.subtype,chest.seed))continue;
+                if(chest.golden&&(drop.subtype==3||drop.subtype==5)){if(!spawnBagBomb(*position,drop.subtype,drop.seed))continue;}
+                else if(!spawnOrdinaryBomb(*position,drop.subtype,chest.golden?drop.seed:chest.seed))continue;
+            } else if(chest.golden&&drop.variant==350) {
+                if(!spawnTrinket(*position,{"isaac",ItemKind::Trinket,uint32_t(drop.subtype)},drop.seed))continue;
+            } else if(chest.golden&&drop.variant==300) {
+                if(!spawnPill(*position,drop.subtype,drop.seed))continue;
+            } else if(chest.golden&&drop.variant==100) {
+                if(!content->item({"isaac",ItemKind::Collectible,uint32_t(drop.subtype)}))continue;
+                machineCollectibles.push_back({*position,room,drop.subtype,0});
+            } else if(chest.golden&&(drop.variant==50||drop.variant==60)) {
+                nested.push_back({index,i,*position});continue; // Admit after iteration; vector may grow.
             } else continue;
             drop.delivered=true;checkpointNeeded=true;
+        }
+    }
+    for(const auto &pending:nested) {
+        const auto drop=chests[pending.chest].contents[pending.drop];
+        if(spawnChest(pending.at,drop.seed,drop.variant==60)) {
+            chests[pending.chest].contents[pending.drop].delivered=true;
+            checkpointNeeded=true;
         }
     }
     deliverRoomChests(room); // Deferred admission gets no retroactive update.

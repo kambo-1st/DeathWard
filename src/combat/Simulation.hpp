@@ -1116,6 +1116,7 @@ struct ChestPickup {
     bool opened=false;float age=0,openAge=0,heartAppearanceSpeed=1;
     std::vector<ChestDrop> contents;
     bool placedInLayout=false;
+    bool golden=false;
 };
 struct ChestSupply {
     Vector3 position{};int room=-1;bool bomb=false;CoinTiming timing{};
@@ -1322,7 +1323,8 @@ class Simulation {
     bool spawnOrdinaryKey(Vector3 position,int subtype,uint32_t seed,bool preplaced=false);
     bool spawnGoldenKey(Vector3 position,uint32_t seed);
     bool chestClearRewards=false;
-    bool spawnChest(Vector3 position,uint32_t seed);
+    GoldenChestTuning goldenChests{};
+    bool spawnChest(Vector3 position,uint32_t seed,bool golden=false);
     uint64_t moneyCollected = 0;
     uint64_t moneySpent = 0;
     std::array<ShopOffer, 4> shopOffers{};

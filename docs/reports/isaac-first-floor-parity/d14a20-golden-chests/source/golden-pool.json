@@ -1,0 +1,161 @@
+{
+  "source": "reference/isaac-repentance-1.7.9b/extracted/repentance/resources-dlc3/itempools.xml",
+  "sha256": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c",
+  "source_pool": 8,
+  "entries": [
+    {
+      "Id": "28",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "29",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "32",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "74",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "179",
+      "Weight": "0.5",
+      "DecreaseBy": "0.2",
+      "RemoveOn": "0.05"
+    },
+    {
+      "Id": "194",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "196",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "255",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "341",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "343",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "344",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "354",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "355",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "370",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "428",
+      "Weight": "0.5",
+      "DecreaseBy": "0.2",
+      "RemoveOn": "0.05"
+    },
+    {
+      "Id": "438",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "444",
+      "Weight": "0.1",
+      "DecreaseBy": "0.04",
+      "RemoveOn": "0.01"
+    },
+    {
+      "Id": "455",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "456",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "534",
+      "Weight": "0.5",
+      "DecreaseBy": "0.2",
+      "RemoveOn": "0.05"
+    },
+    {
+      "Id": "571",
+      "Weight": "0.1",
+      "DecreaseBy": "0.04",
+      "RemoveOn": "0.01"
+    },
+    {
+      "Id": "644",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "708",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "730",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "732",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    }
+  ],
+  "enabled_subset": [
+    255
+  ],
+  "full_pool": false
+}

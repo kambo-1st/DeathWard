@@ -46,7 +46,7 @@ class ChestModel {
         lid_=LoadModel((path/"lid.glb").string().c_str());
         return ready();
     }
-    void draw(Vector3 at,float open,Shader shader={},Texture2D shadowMap={}) {
+    void draw(Vector3 at,float open,Shader shader={},Texture2D shadowMap={},bool golden=false) {
         if(!prepare())return;
         constexpr float scale=chestGeometry::ModelScale;at.y=.04f;
         const auto body=MatrixMultiply(MatrixScale(scale,scale,scale),MatrixTranslate(at.x,at.y,at.z));
@@ -54,18 +54,22 @@ class ChestModel {
                                       MatrixTranslate(at.x,at.y+.48f*scale,at.z-.29f*scale));
         rlDrawRenderBatchActive();
         rlDisableBackfaceCulling(); // Scene-library props include two-sided shells.
-        drawPart(base_,body,shader,shadowMap);
-        drawPart(lid_,lid,shader,shadowMap);
+        drawPart(base_,body,shader,shadowMap,golden);
+        drawPart(lid_,lid,shader,shadowMap,golden);
         rlEnableBackfaceCulling();
     }
   private:
     Model base_{},lid_{};bool attempted_=false;
-    static void drawPart(const Model &model,Matrix transform,Shader shader,Texture2D shadowMap) {
+    static void drawPart(const Model &model,Matrix transform,Shader shader,Texture2D shadowMap,bool golden) {
         transform=MatrixMultiply(model.transform,transform);
         for(int i=0;i<model.meshCount;++i) {
             auto material=model.materials[model.meshMaterial[i]];
             std::array<MaterialMap,12> maps;
             std::copy_n(material.maps,maps.size(),maps.begin());material.maps=maps.data();
+            if(golden) {
+                maps[MATERIAL_MAP_ALBEDO].texture={rlGetTextureIdDefault(),1,1,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
+                maps[MATERIAL_MAP_ALBEDO].color={224,176,65,255};
+            }
             if(shader.id) {
                 material.shader=shader;
                 maps[MATERIAL_MAP_METALNESS].texture=shadowMap;

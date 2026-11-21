@@ -1,0 +1,12 @@
+{
+  "source": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a19/campaign.save.balance/export.json",
+  "source_sha256": "66c548b606fe953d7b8436425ab2017c92ddc5f59d853eb5a841a8d3e6709741",
+  "new_export": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a20/campaign.save.balance/export.json",
+  "new_sha256": "20f0c4f5a6368c3a44959df749cb101338afce1238a81ec75e5740e2fbb097bf",
+  "all_previous_resolved_fields_equal": true,
+  "added_defaults": {
+    "enabled": true,
+    "key_cost": 1
+  },
+  "default_zoom_percent": 165
+}

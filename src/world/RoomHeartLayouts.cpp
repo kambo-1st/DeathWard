@@ -66,6 +66,8 @@ void Arena::prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts) {
             const auto &selected=BasementHeartLayouts[size_t(selectedIndex)];
             const bool completeChest=selected.variant==SourceChestRockRoom&&index!=2&&index!=3&&
                 std::none_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==index;});
+            const bool completeGoldenChest=selected.variant==87&&index!=2&&index!=3&&
+                std::none_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==index;});
             const bool completeCoins=selected.variant==SourceCoinRockRoom&&index!=2&&index!=3&&
                 std::none_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==index;});
             const bool completeKeys=selected.variant==SourceKeyRockRoom&&index!=2&&index!=3&&
@@ -88,6 +90,7 @@ void Arena::prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts) {
                     const auto cell=Basement31ChestCell;
                     layout.chestSpawns.push_back({heartCell(layout,cell[0],cell[1]),spawnState,cell[0],cell[1],ordinal});
                 }
+                if(completeGoldenChest&&ordinal==0)layout.chestSpawns.push_back({heartCell(layout,6,3),spawnState,6,3,ordinal,true});
                 if(completeCoins)for(const auto &slot:Basement30Coins)if(slot.ordinal==ordinal) {
                     const int subtype=slot.subtype==0?sourceOrdinaryPickup(spawnState,20,{}).subtype:slot.subtype;
                     layout.coinSpawns.push_back({heartCell(layout,slot.x,slot.y),spawnState,slot.x,slot.y,ordinal,slot.subtype,subtype});
@@ -114,6 +117,7 @@ void Arena::prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts) {
                 // only selected full/half red actors are admitted below.
                 append(slot.x,slot.y,choice.subtype,subtype,seed);
             }
+            if(completeGoldenChest){layout.sourceObstacleTemplate=87;layout.kind=RoomKind::Empty;}
             if(completeChest) {
                 layout.sourceObstacleTemplate=SourceChestRockRoom;
                 layout.kind=RoomKind::Empty;

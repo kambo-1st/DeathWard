@@ -34,6 +34,7 @@ struct RoomChestSpawn {
     Vector3 preferred{};
     uint32_t pickupSeed=0;
     int x=0,y=0,ordinal=0;
+    bool golden=false;
 };
 struct RoomCoinSpawn {
     Vector3 preferred{};

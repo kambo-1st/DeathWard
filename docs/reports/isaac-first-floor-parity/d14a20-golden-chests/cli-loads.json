@@ -1,0 +1,38 @@
+[
+  {
+    "case": "schema62",
+    "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a18/campaign.save.balance/export.json",
+    "sha256": "9edd1f77929fcb3161c12c5f5541311522e34479af34e9ed55ded622ae001f7c",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 6
+  },
+  {
+    "case": "schema63",
+    "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a19/campaign.save.balance/export.json",
+    "sha256": "66c548b606fe953d7b8436425ab2017c92ddc5f59d853eb5a841a8d3e6709741",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 6
+  },
+  {
+    "case": "schema64",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a20-golden-chests/review-preset.json",
+    "sha256": "20f0c4f5a6368c3a44959df749cb101338afce1238a81ec75e5740e2fbb097bf",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 6
+  },
+  {
+    "case": "custom64",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a20-golden-chests/test-control-preset.json",
+    "sha256": "ba350a09e9459d23e6b67ece26d0389929c53ff1424f58dfefef942a4c4a432c",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 6
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-20",
+  "accepted_previous_commit": "4f456be6",
+  "source_contents_comparisons": 544,
+  "source_opening_comparisons": 24,
+  "focused_suites_passed": 6,
+  "final_chest_regression": "passed after nested checkpoint flag change",
+  "sizes": [
+    {
+      "seed": 741,
+      "scale": 0.75,
+      "range": [
+        5,
+        5
+      ],
+      "source87": "present",
+      "displayed_room": 6
+    },
+    {
+      "seed": 741,
+      "scale": 1,
+      "range": [
+        7,
+        9
+      ],
+      "source87": "present",
+      "displayed_room": 6
+    },
+    {
+      "seed": 741,
+      "scale": 1.5,
+      "range": [
+        10,
+        10
+      ],
+      "source87": "absent; live resize to recorded geometry restores it"
+    }
+  ],
+  "actual_game_renderer": "passed",
+  "cli_schemas": [
+    "62",
+    "63",
+    "64",
+    "custom64"
+  ],
+  "previous_preset_values_preserved": true,
+  "human_acceptance": "scoped-human-accepted; see human-acceptance.json",
+  "full_native_acceptance": false,
+  "remaining": [
+    "Full downstream collectible/card/trinket pools and depletion",
+    "Native timing, physics, modifiers and complete factory callbacks",
+    "Native floor allocation and remaining special contents",
+    "Live expedition save/resume"
+  ]
+}

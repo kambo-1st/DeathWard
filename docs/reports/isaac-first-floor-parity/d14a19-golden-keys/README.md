@@ -1,6 +1,6 @@
 # D14a.19 — golden keys from ordinary shop grab bags
 
-Selected after the user accepted D14a.18 and requested “itasawesome commit and continue”. The accepted Troll/Megatroll checkpoint is committed as `c7815541`. Golden-key delivery is enabled, developer-verified and scoped human-accepted on2026-11-20 (“its its perfect whats next?”). See [acceptance](human-acceptance.json). Its checkpoint commit remains pending. Full native acceptance is still open.
+Selected after the user accepted D14a.18 and requested “itasawesome commit and continue”. The accepted Troll/Megatroll checkpoint is committed as `c7815541`. Golden-key delivery is enabled, developer-verified and scoped human-accepted on2026-11-20 (“its its perfect whats next?”). See [acceptance](human-acceptance.json). Its checkpoint commit is `4f456be6`. Full native acceptance is still open.
 
 A naturally resolved key subtype2 now produces a golden key. Collection grants free ordinary lock use for the rest of the current floor, without changing the finite key count. It works at zero or99 ordinary keys; collecting another admitted golden key is idempotent. Room travel and testing Apply preserve the owned flag. Successful descent clears it; a refused descent preserves it. Retry/new expeditions start without it.
 

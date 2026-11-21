@@ -15,8 +15,8 @@ bool Simulation::spawnOrdinaryKey(Vector3 at,int subtype,uint32_t seed,bool prep
     return sourceOrdinaryKeyValue(subtype)&&admitKey(*this,at,subtype,seed,preplaced);
 }
 bool Simulation::spawnGoldenKey(Vector3 at,uint32_t seed) {
-    // Selected bag producer only. Other unresolved key producers retain their scope.
-    return grabBagTuning.goldenKeys&&admitKey(*this,at,2,seed,false);
+    // Each selected producer owns its admission policy.
+    return admitKey(*this,at,2,seed,false);
 }
 void Simulation::deliverRoomKeys(int index) {
     const auto &spawns=arena.rooms[size_t(index)].keySpawns;

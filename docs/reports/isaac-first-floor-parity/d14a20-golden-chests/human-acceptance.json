@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-20",
+  "user_statement": "nice itgs working, what next?",
+  "status": "scoped-human-accepted",
+  "scope": "D14a.20 locked golden chests and the launched main-game playtest",
+  "checkpoint_commit": "requested",
+  "next_proposed": "Commit D14a.20, then D14a.21 ordinary wooden-chest native outcome selection",
+  "next_selected": "D14a.21 ordinary wooden-chest native outcome selection",
+  "full_native_acceptance": false,
+  "selection_statement": "ok, lets go!"
+}
