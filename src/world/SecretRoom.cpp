@@ -1,4 +1,5 @@
 #include "world/SourceSecretRoom.hpp"
+#include "world/SourceSacrificeRoom.hpp"
 #include "combat/SourceRoomRewards.hpp"
 namespace dw {
 void Arena::prepareSecretContents() {
@@ -215,5 +216,52 @@ void Arena::prepareSacrificeAccess() {
         // Explicit DW grid-seed adapter. Never claim the recorded native seed/floor order.
         return;
     }
+}
+void Arena::prepareSacrificeContents() {
+    auto &site=rooms.at(size_t(sacrificeRoom));
+    const float initial=sourceHeartCellSize(site);
+    const auto before=breakables.size();
+    for(int percent=100;percent>0;--percent) {
+        const float cell=initial*percent/100;if(cell<1.1f)break;
+        site.sourcePropCellOverride=cell;bool fits=true;
+        // Reserve one uniform placement for ALL original slots, including the
+        // behavior dependencies not enabled yet. Never scatter individual props
+        // onto arbitrary reachable cells to make a rejected layout appear to fit.
+        for(const auto &slot:SacrificeSlots) {
+            const auto p=secretCell(site,slot.x,slot.y);
+            const float radius=slot.type==1930?2.2f:cell*.707107f+.15f;
+            if(roomAt(p)!=sacrificeRoom||blocked(p,radius)){fits=false;break;}
+            for(int link:site.passages) {
+                const int side=passages[size_t(link)].rooms[0]==sacrificeRoom?0:1;
+                if(planarDistance(p,doorApproach(link,side))<radius+1.2f||sphereBox(p,radius+1.2f,passages[size_t(link)].gates[size_t(side)]))fits=false;
+            }
+        }
+        if(!fits)continue;
+        Random rng(visualSeed^0x534143524f4f4d37ULL^uint64_t(sacrificeRoom));
+        const auto selection=uint32_t(rng.next());
+        auto state=sourceRoomDescriptorSeeds(selection?selection:1).spawn;
+        const auto spawn=state;
+        for(const auto &slot:SacrificeSlots) {
+            sourceRoomSpawnRandom(state); // Preserve ordinal even for deferred slots.
+            if(slot.type!=1000)continue;
+            Breakable rock;rock.room=sacrificeRoom;rock.kind=BreakableKind::CrackedRock;
+            rock.sourceGridIndex=(slot.y+1)*15+slot.x+1;
+            rock.id=0x534143000000ULL+uint64_t(sacrificeRoom)*256+uint64_t(rock.sourceGridIndex);
+            rock.bounds=sacrificeRockBounds(site);rock.rewardPosition=secretCell(site,slot.x,slot.y);
+            rock.lootSeed=state;rock.paid=true; // Suppress the unrelated custom coin producer.
+            breakables.push_back(rock);
+        }
+        rebuildWalls();
+        const auto web=secretCell(site,SacrificeWebSlot.x,SacrificeWebSlot.y);
+        for(int link:site.passages) {
+            const int side=passages[size_t(link)].rooms[0]==sacrificeRoom?0:1;
+            const auto entry=doorApproach(link,side);
+            if(path(entry,site.center,.48f).empty()||path(entry,web,.48f).empty())fits=false;
+        }
+        if(!fits){breakables.resize(before);rebuildWalls();continue;}
+        site.sourceRoomSelectionSeed=selection?selection:1;site.sourceRoomSpawnSeed=spawn;
+        site.sacrificeSurroundings=true;return;
+    }
+    site.sourcePropCellOverride=0; // Keep the accepted central interaction if this slice cannot fit.
 }
 }

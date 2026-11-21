@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-21",
+  "accepted_previous_commit": "2af7bc40",
+  "status": "first surrounding-content slice accepted; commit pending",
+  "build": "pass",
+  "native_slot_cases": 1161,
+  "metadata_slots": 9,
+  "reused_native_web_admission_cases": 896,
+  "reused_native_player_web_states": 1440,
+  "native_web_capture_check": "pass",
+  "ctest_passed": [
+    "sacrifice_spikes_delivery",
+    "secret_contents_delivery",
+    "heart_rock_room",
+    "balance_preset_contract",
+    "secret_access_delivery"
+  ],
+  "ctest_note": "Four suites passed in ctest.log; sacrifice suite passed in sacrifice-ctest.log after correcting fixture bomb settings, room-scoped pickup assertion and optional-site resize expectations. No production changes were needed for those fixture corrections.",
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "actual_game_renderer": "pass: physical walking, web slow, real Game dynamite, rock/web removal, revisit, two source offerings/penny collection, mouse tuning, staged map, export/load/Apply/retry/remembered startup",
+  "previous_resolved_fields_unchanged": 77,
+  "preset_original_hash_unchanged": true,
+  "enabled_original_ordinals": [
+    3,
+    4,
+    5
+  ],
+  "deferred_original_ordinals": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+  ],
+  "review_seed": 2,
+  "displayed_room": 5,
+  "initial_red_half_hearts": 6,
+  "zoom_percent": 165,
+  "complete_source_room": false,
+  "human_acceptance": true,
+  "full_native_acceptance": false,
+  "cli_launch": "pass: original user schema74 preset, seed2/displayed room5, 6 half hearts, zoom165"
+}

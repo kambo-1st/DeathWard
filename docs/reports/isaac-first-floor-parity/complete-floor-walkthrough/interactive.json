@@ -1,0 +1,20 @@
+{
+  "pid": 1660746,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/complete-floor-walkthrough/interactive/campaign.save"
+  ],
+  "log": "/tmp/deathward-floor-walkthrough/interactive.log",
+  "seed": 2,
+  "direct_room_review": false,
+  "starting_room": 1,
+  "preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "human_acceptance": false
+}

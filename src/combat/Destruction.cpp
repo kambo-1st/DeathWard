@@ -1,5 +1,6 @@
 #include "combat/Simulation.hpp"
 #include "world/SourceSecretRoom.hpp"
+#include "world/SourceSacrificeRoom.hpp"
 
 namespace dw {
 void Simulation::advanceRockWave(Hazard &wave,float dt) {
@@ -170,6 +171,10 @@ void Simulation::resolveExplosion(const Event &e) {
         const auto &slot=SecretSlots[SecretWebSlots[i]];const auto at=secretCell(secret,slot.x,slot.y);
         if(!secret.secretWebDestroyed[i]&&distance(at,e.position)<e.radius&&(!e.explosionLineCheck||arena.sight(e.position,at)))webs.push_back(i);
     }
+    const auto sacrificeWeb=secretCell(secret,SacrificeWebSlot.x,SacrificeWebSlot.y);
+    const bool destroySacrificeWeb=secret.sacrificeSurroundings&&!secret.sacrificeWebDestroyed&&
+        e.radius>0&&e.damage>0&&distance(sacrificeWeb,e.position)<e.radius&&
+        (!e.explosionLineCheck||arena.sight(e.position,sacrificeWeb));
     std::vector<size_t> secretEntrances;
     if(e.demolition==Demolition::SpentDynamite&&e.radius>0&&e.damage>0) {
         for(size_t i=0;i<arena.passages.size();++i) {
@@ -196,6 +201,7 @@ void Simulation::resolveExplosion(const Event &e) {
     }
     if(playerHit)hurtPlayer(e.playerDamage,e.context,e.playerDamageHostile);
     for(size_t i:webs){arena.rooms[size_t(room)].secretWebDestroyed[i]=true;checkpointNeeded=true;}
+    if(destroySacrificeWeb){arena.rooms[size_t(room)].sacrificeWebDestroyed=true;checkpointNeeded=true;}
     if(keeperHit)damageKeeper(e.damage);
     for(auto index:donationHits)destroyCoinDonation(index);
     for(auto index:bloodMachineHits)destroyBloodMachine(index);

@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-21",
+  "base_commit": "2af7bc40",
+  "includes_accepted_uncommitted_D14a33": true,
+  "preset_source": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+  "preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "preset_fields_unchanged": 77,
+  "gameplay_values_changed": false,
+  "review_flags": [],
+  "debug_mutations": false,
+  "automation": "Scripted legal movement/8-way firing/dodge/bomb/contact inputs in ordinary Game-owned Simulation; real generated rooms, physics, damage, stock, rewards and Game descent. Driver inspects world state; this is not human input or full native acceptance.",
+  "seed": 2,
+  "initial_half_hearts": 6,
+  "initial_money": 0,
+  "initial_bombs": 3,
+  "first_floor_rooms": 9,
+  "combat_rooms": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "treasure": {
+    "room": 8,
+    "item": 55,
+    "name": "Mom's Eye"
+  },
+  "shop": {
+    "room": 7,
+    "purchase": "full red heart",
+    "paid": 3,
+    "coins_before": 10,
+    "coins_after": 7,
+    "hp_before": 2,
+    "hp_after": 4
+  },
+  "boss": {
+    "room": 9,
+    "type": 67,
+    "name": "Duke of Flies",
+    "reward": 255,
+    "reward_name": "Screw"
+  },
+  "descent": {
+    "floor": 2,
+    "half_hearts": 4,
+    "coins": 10,
+    "keys": 6,
+    "bombs": 2,
+    "items": [
+      55,
+      255
+    ],
+    "health_inventory_continuity": "pass"
+  },
+  "simulation_seconds": 439.200022906065,
+  "human_duration_estimate": null,
+  "source_parity": false,
+  "human_acceptance": true,
+  "continuous_route": "pass",
+  "native_economy": "not claimed: retained custom ore scenery used to obtain spending money; native-clear-only attempt had2coins",
+  "save_resume": {
+    "result": "missing",
+    "runtime": "Copied real pending checkpoint reopens as interrupted summary at floor2; no live run restored",
+    "evidence": "interrupted-recovery.save"
+  },
+  "retry": "Previously verified in accepted D14a.33; this successful full-route attempt did not exercise death/retry.",
+  "performance": "Not measured; screenshot FPS includes the automated work between sporadic draw calls.",
+  "remaining": [
+    "live expedition save/resume",
+    "coherent native full-floor content/allocation and remaining source parity catalog/rules"
+  ]
+}

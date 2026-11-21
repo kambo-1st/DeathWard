@@ -1,0 +1,28 @@
+Start testing: Nov 21 18:52 CET
+----------------------------------------------------------
+194/224 Testing: sacrifice_spikes_delivery
+194/224 Test: sacrifice_spikes_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_sacrifice_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"sacrifice_spikes_delivery" start time: Nov 21 18:52 CET
+Output:
+----------------------------------------------------------
+PASS 4108 native early reward comparisons
+PASS damage/immunity/cost/queue/two-offering boundary
+SURROUNDINGS scale=0.75 room=5 fit=1 cell=1.14314
+DEMOLITION destroyed=1 blocked=0 money=0 before=0 pickups=3 hp=6
+SURROUNDINGS scale=1 room=5 fit=1 cell=1.56652
+DEMOLITION destroyed=1 blocked=0 money=0 before=0 pickups=3 hp=6
+SURROUNDINGS scale=1.5 room=5 fit=1 cell=2.41329
+DEMOLITION destroyed=1 blocked=0 money=0 before=0 pickups=4 hp=6
+PASS source rock/web placement, shots, demolition, slow/dodge, revisit, Apply and omission
+PASS generated sizes, walking, revisit, Apply, next floor
+<end of output>
+Test time =   3.34 sec
+----------------------------------------------------------
+Test Passed.
+"sacrifice_spikes_delivery" end time: Nov 21 18:52 CET
+"sacrifice_spikes_delivery" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Nov 21 18:52 CET

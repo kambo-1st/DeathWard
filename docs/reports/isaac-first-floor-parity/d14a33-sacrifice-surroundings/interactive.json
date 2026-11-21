@@ -1,0 +1,19 @@
+{
+  "pid": 1317426,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-sacrifice",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a33/interactive-review/campaign.save"
+  ],
+  "log": "/tmp/deathward-sacrifice-layout/interactive-rerun.log",
+  "preset_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f",
+  "review": "Interactive main game, seed2/displayed room5, normal health, ordinary rock/web slice and accepted first two offerings",
+  "human_acceptance": false
+}

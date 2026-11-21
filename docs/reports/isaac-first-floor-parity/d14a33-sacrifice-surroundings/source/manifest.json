@@ -1,0 +1,20 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "native_slot_cases": 1161,
+  "metadata_slots": 9,
+  "enabled_ordinals": [
+    3,
+    4,
+    5
+  ],
+  "deferred_ordinals": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+  ],
+  "web_evidence": "../../d14a27-secret-contents/source/manifest.json",
+  "scope": "Original STB coordinates/order and native singleton RNG steps; central spike retains accepted D32 seed adapter. D33 enables ordinary rock and web only. Native floor selection, grid initialization/seed wrapper and all remaining props are not claimed."
+}

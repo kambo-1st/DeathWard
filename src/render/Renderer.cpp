@@ -1,5 +1,6 @@
 #include "world/DungGeometry.hpp"
 #include "world/SourceSecretRoom.hpp"
+#include "world/SourceSacrificeRoom.hpp"
 #include "world/MinePortalGeometry.hpp"
 #include "render/Renderer.hpp"
 #include "core/ExpeditionHud.hpp"
@@ -929,6 +930,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 DrawCylinderEx(base,add(base,{0,active?.58f:.06f,0}),.19f,.015f,4,active?Color{177,165,143,255}:Color{94,91,80,255});
             }
             for(int side:{-1,1})DrawCube(add(p,{side*1.11f,.23f,0}),.12f,.18f,2.3f,Color{108,75,48,255});
+            if(site.sacrificeSurroundings&&!site.sacrificeWebDestroyed&&!depthOnly) {
+                auto center=secretCell(site,SacrificeWebSlot.x,SacrificeWebSlot.y);center.y=.035f;
+                const float h=secretCellSize(site)*.48f;const Color thread{195,182,155,255};
+                for(int spoke=0;spoke<8;++spoke) {
+                    const auto direction=rotateY({h,0,0},spoke*Pi/4);DrawCylinderEx(center,add(center,direction),.018f,.012f,4,thread);
+                    for(float ring:{.33f,.66f,1.f})DrawCylinderEx(add(center,mul(direction,ring)),add(center,mul(rotateY({h,0,0},(spoke+1)*Pi/4),ring)),.016f,.012f,4,thread);
+                }
+            }
         }
         for(const auto &site:run.arena.rooms)if(site.sourceSecretTemplate==8&&visible(site.bounds)) {
             const auto p=secretCell(site,6,1);

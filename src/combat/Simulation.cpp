@@ -7,6 +7,7 @@
 #include "world/SourceTreasureStock.hpp"
 #include "combat/Simulation.hpp"
 #include "world/SourceSecretRoom.hpp"
+#include "world/SourceSacrificeRoom.hpp"
 #include "combat/ChestGeometry.hpp"
 #include "world/PedestalGeometry.hpp"
 #include "world/SourceCombatRockRooms.hpp"
@@ -1479,6 +1480,8 @@ void Simulation::updatePlayer(const Input &input, float dt) {
             const auto &slot=SecretSlots[SecretWebSlots[i]];
             if(!site.secretWebDestroyed[i]&&secretWebContact(site,slot,player.position))player.webSlowTime=4.f/30;
         }
+        if(site.sacrificeSurroundings&&!site.sacrificeWebDestroyed&&!player.launch&&
+           secretWebContact(site,SacrificeWebSlot,player.position))player.webSlowTime=4.f/30;
     }
     const auto walkingStats=effectivePlayerStats();
     const float walkSpeed = WalkingPace(Player::AcceptedWalkingPace).worldSpeed(walkingStats)*(player.webSlowTime>0?sourceWebWalkingRatio(walkingStats.speed):1.f);

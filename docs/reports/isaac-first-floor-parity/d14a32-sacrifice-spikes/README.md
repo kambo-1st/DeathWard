@@ -1,5 +1,7 @@
 # D14a.32 — sacrifice spike interaction, first two offerings
 
+This accepted D14a.32 checkpoint is committed as `2af7bc40`. Its surrounding-content continuation is tracked in [D14a.33](../d14a33-sacrifice-surroundings/README.md).
+
 Accepted D14a.31 is committed as `2379a325`. The user selected continuation on2026-11-21. This delivery implements the central spike interaction needed by recorded sacrifice room13.7.0 in ordinary opening-floor canyon generation. Build, six focused CTest suites, bounded native comparisons, actual Game/Renderer and three CLI preset loads pass. The user accepted this bounded playtest on2026-11-21 ("nice commit and contoinue") and requested its commit and continuation. Full native acceptance remains open.
 
 ## Bounded playable delivery

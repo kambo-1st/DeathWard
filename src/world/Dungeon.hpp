@@ -56,8 +56,9 @@ struct RoomLayout {
     // Room-wide condition (e.g. a future Flush effect). A river crossing is
     // not automatically a flooded room: dry banks must remain dry gameplay.
     bool flooded = false;
-    bool sacrifice = false; // Central13.7.0 interaction only; surrounding slots remain open.
+    bool sacrifice = false; // Central13.7.0 interaction, first two offerings.
     uint32_t sacrificeSeed=1;
+    bool sacrificeSurroundings=false, sacrificeWebDestroyed=false; // D33 ordinary rock/web slice.
     bool superSecret = false; // D28 optional second hidden room; not native floor selection.
     bool secret = false; // Optional canyon allocation; source floor selection remains separate.
     std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1.
@@ -150,6 +151,7 @@ struct Arena {
     void prepareSecretAccess(bool super=false);
     void prepareSuperSecretMachine();
     void prepareSacrificeAccess();
+    void prepareSacrificeContents();
     int sacrificeRoom=-1;
     void prepareSecretContents(); // Uniform fit after terrain; source layout mode only.
     std::vector<Box> secretPits; // Grounded exclusion; shots and flight cross above.

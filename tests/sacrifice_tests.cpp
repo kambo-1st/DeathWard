@@ -1,5 +1,6 @@
 #include "combat/Simulation.hpp"
 #include "core/BalancePreset.hpp"
+#include "world/SourceSacrificeRoom.hpp"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -29,4 +30,52 @@ void geometry(uint64_t seed){
  auto s=generated(seed);s.sacrificeTuning={false,3};s.jumpDebug(s.finalRoom());s.clearRoomDebug();s.step({});s.floorExitRequested=true;check(s.advanceFloor(),"floor advance admitted");check(s.floor==1&&s.arena.sacrificeRoom<0&&s.sacrificeTuning==SacrificeTuning{false,3},"next floor retains controls without opening-floor room");
  std::cout<<"PASS generated sizes, walking, revisit, Apply, next floor\n";
 }
-int main(int argc,char **argv){try{if(argc>1&&std::string(argv[1])=="--find"){for(uint64_t seed=1;seed<500;++seed){auto s=generated(seed);if(s.arena.sacrificeRoom>=0){auto r=s.sacrificeState.rng;const auto one=sourceEarlySacrifice(r),two=sourceEarlySacrifice(r);if(!one&&!two)continue;bool fit=true;for(float scale:{.75f,1.5f})if(generated(seed,scale).arena.sacrificeRoom<0)fit=false;if(fit){std::cout<<"WITNESS "<<seed<<" room "<<s.arena.sacrificeRoom+1<<"\n";return 0;}}}throw std::runtime_error("no witness");}native();admission();geometry(argc>1?std::stoull(argv[1]):2);return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
+void surroundings(){
+ {
+  std::ifstream in(Root/"docs/reports/isaac-first-floor-parity/d14a33-sacrifice-surroundings/source/native-slots.csv");check(bool(in),"native sacrifice slot evidence exists");
+  std::string line;std::getline(in,line);uint32_t rng=0;int count=0;
+  while(std::getline(in,line)) {std::replace(line.begin(),line.end(),',',' ');std::istringstream row(line);uint32_t seed,after;int ordinal,x,y,type,variant,subtype;row>>seed>>ordinal>>after>>x>>y>>type>>variant>>subtype;
+   if(ordinal==0)rng=seed;sourceRoomSpawnRandom(rng);const auto &slot=SacrificeSlots.at(size_t(ordinal));
+   check(rng==after&&slot.ordinal==ordinal&&slot.x==x&&slot.y==y&&slot.type==type&&slot.variant==variant&&slot.subtype==subtype,"all original singleton steps/slots match native");++count;
+  }check(count==1161,"1161 native singleton steps");
+ }
+ for(float scale:{.75f,1.f,1.5f}) {
+  auto s=generated(2,scale);s.inventoryBombTuning=InventoryBombTuning{};const int room=s.arena.sacrificeRoom;check(room>=0,"site remains allocated");auto &site=s.arena.rooms[size_t(room)];
+  std::cout<<"SURROUNDINGS scale="<<scale<<" room="<<room+1<<" fit="<<site.sacrificeSurroundings<<" cell="<<site.sourcePropCellOverride<<'\n';
+  check(site.sacrificeSurroundings,"ordinary rock/web fit as one uniform arrangement");
+  std::vector<size_t> props;for(size_t i=0;i<s.arena.breakables.size();++i)if(s.arena.breakables[i].room==room)props.push_back(i);
+  check(props.size()==1,"no unrelated random props or fabricated deferred types");auto &rock=s.arena.breakables[props[0]];
+  const auto rockAt=secretCell(site,11,1),web=secretCell(site,1,5),safe=add(site.center,{0,0,3});
+  check(rock.kind==BreakableKind::CrackedRock&&rock.sourceGridIndex==42&&planarDistance(rockAt,rock.rewardPosition)<.001f&&s.arena.blocked(rockAt,.48f),"original rock cell and real collision");
+  auto rng=site.sourceRoomSpawnSeed;for(int i=0;i<=3;++i)sourceRoomSpawnRandom(rng);check(rock.lootSeed==rng,"rock seed retains all prior singleton steps");
+  s.jumpDebug(room);s.player.position=safe;s.player.hurt=0;
+  walk(s,web);ticks(s,10);check(s.player.webSlowTime>0,"physical path reaches native web contact");
+  Input move;move.movement={1,0,0};auto start=s.player.position;s.step(move);const float slow=planarDistance(start,s.player.position);
+  s.player.position=safe;s.player.webSlowTime=0;start=s.player.position;s.step(move);const float normal=planarDistance(start,s.player.position);
+  check(std::abs(slow/normal-sourceWebWalkingRatio())<.001f,"source web ratio against accepted walking");
+  s.player.position=web;s.player.webSlowTime=.13f;s.player.dodge=s.player.dodgeCooldown=0;start=s.player.position;move.dodge=true;s.step(move);
+  check(planarDistance(start,s.player.position)>normal*2,"universal dodge retains its absolute speed");
+  s.player.dodge=s.player.dodgeCooldown=0;s.player.position=safe;ticks(s,20);check(s.player.webSlowTime==0,"slow expires after leaving web");
+  // Actual inventory dynamite and ordinary projectile interactions; destruction
+  // must open collision, preserve room state, and never add the legacy coin roll.
+  s.player.position=add(rockAt,{0,0,secretCellSize(site)*.5f+1});s.player.aim=rockAt;
+  Input fire;fire.fire=true;fire.aim=rockAt;for(int i=0;i<150;++i)s.step(fire);
+  check(!rock.destroyed,"ordinary shots cannot destroy the rock");s.projectiles.clear();
+  const auto money=s.money();check(s.placeDynamite(),"real rock demolition charge");s.player.position=safe;ticks(s,100);
+  std::cout<<"DEMOLITION destroyed="<<rock.destroyed<<" blocked="<<s.arena.blocked(rockAt,.48f)<<" money="<<s.money()<<" before="<<money<<" pickups="<<s.moneyPickups.size()<<" hp="<<s.player.hp<<"\n";
+  check(rock.destroyed&&!s.arena.blocked(rockAt,.48f)&&s.money()==money&&std::none_of(s.moneyPickups.begin(),s.moneyPickups.end(),[&](const auto &p){return p.room==room;}),"demolition opens collision without custom coin reward");
+  s.player.position=web;check(s.placeDynamite(),"real web demolition charge");s.player.position=safe;ticks(s,100);
+  check(site.sacrificeWebDestroyed,"blast removes web");s.player.position=web;ticks(s,12);check(s.player.webSlowTime==0,"destroyed web no longer slows");
+  s.player.position=s.arena.rooms[0].center;s.enterRoom(0);s.player.position=safe;s.enterRoom(room);ticks(s,10);
+  check(site.sacrificeWebDestroyed&&rock.destroyed,"both destroyed states survive room revisit");
+  const auto hp=s.player.hp;s.resizeRooms(scale==1.5f?1.49f:scale+.01f,7,9,.26f);check(s.player.hp==hp&&!s.arena.blocked(s.player.position,.48f),"resize retains current health and safe placement even when site is omitted");
+  s.resizeRooms(scale,7,9,.26f);check(s.arena.sacrificeRoom>=0&&s.player.hp==hp,"restoring compatible dimensions retains current health");
+  const auto &reset=s.arena.rooms[size_t(s.arena.sacrificeRoom)];check(reset.sacrificeSurroundings&&!reset.sacrificeWebDestroyed,"Apply resets the current floor web");
+ }
+ // Explicit all-or-none omission must leave accepted offerings and unrestricted
+ // map testing available even if the full reserved placement cannot fit.
+ Arena a;a.rooms.resize(1);a.sacrificeRoom=0;auto &r=a.rooms[0];r.sacrifice=true;r.center={0,.85f,0};r.bounds={{-2,-1,-2},{2,4,2}};r.floors={{{-2,-.4f,-2},{2,0,2}}};a.rebuildWalls();a.prepareSacrificeContents();
+ check(r.sacrifice&&!r.sacrificeSurroundings&&a.breakables.empty()&&r.sourcePropCellOverride==0,"incompatible surroundings omitted without losing spike site");
+ std::cout<<"PASS source rock/web placement, shots, demolition, slow/dodge, revisit, Apply and omission\n";
+}
+int main(int argc,char **argv){try{std::cout<<std::unitbuf;if(argc>1&&std::string(argv[1])=="--find"){for(uint64_t seed=1;seed<500;++seed){auto s=generated(seed);if(s.arena.sacrificeRoom>=0){auto r=s.sacrificeState.rng;const auto one=sourceEarlySacrifice(r),two=sourceEarlySacrifice(r);if(!one&&!two)continue;bool fit=true;for(float scale:{.75f,1.5f})if(generated(seed,scale).arena.sacrificeRoom<0)fit=false;if(fit){std::cout<<"WITNESS "<<seed<<" room "<<s.arena.sacrificeRoom+1<<"\n";return 0;}}}throw std::runtime_error("no witness");}native();admission();surroundings();geometry(argc>1?std::stoull(argv[1]):2);return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

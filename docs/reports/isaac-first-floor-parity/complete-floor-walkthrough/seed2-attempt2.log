@@ -1,0 +1,64 @@
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=1 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=67 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=255 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=4b03b17f6dac5b7c profile=custom
+SAVE "/tmp/deathward-floor-walkthrough/run-2-436251020068453/campaign.save"
+START floor=1 room=1 hp=6 coins=0 keys=0 bombs=3 kills=0 seconds=0.0166667
+ROOM 1 kind=3 secret=0 sacrifice=0 source=-1/-1 center=0,0 enemies=
+ROOM 2 kind=0 secret=0 sacrifice=0 source=-1/-1 center=38.16,0 enemies=13.0:9.6,884.0:15.04,884.0:15.04,884.0:15.04,884.0:15.04,10.1:32,11.1:32,217.2:9.6,
+ROOM 3 kind=0 secret=0 sacrifice=0 source=47/-1 center=0,-38.6 enemies=10.1:32,10.1:32,
+ROOM 4 kind=0 secret=0 sacrifice=0 source=-1/-1 center=0,39.64 enemies=16.0:41.6,10.0:32,85.0:20.8,85.0:20.8,217.0:12.8,
+ROOM 5 kind=3 secret=0 sacrifice=1 source=-1/-1 center=38.16,-38.6 enemies=
+ROOM 6 kind=0 secret=0 sacrifice=0 source=-1/-1 center=77.8,0 enemies=22.0:64,217.0:12.8,10.0:32,10.1:32,11.1:32,217.0:12.8,
+ROOM 7 kind=4 secret=0 sacrifice=0 source=-1/-1 center=38.16,39.64 enemies=
+ROOM 8 kind=1 secret=0 sacrifice=0 source=-1/-1 center=0,-74.76 enemies=
+ROOM 9 kind=2 secret=0 sacrifice=0 source=2012/2012 center=77.8,-38.6 enemies=67.0:352,18.0:16,
+PASSAGE 0 1->4 locked=0 secret=0
+PASSAGE 1 1->3 locked=0 secret=0
+PASSAGE 2 1->2 locked=0 secret=0
+PASSAGE 3 2->6 locked=0 secret=0
+PASSAGE 4 3->5 locked=0 secret=0
+PASSAGE 5 2->5 locked=0 secret=0
+PASSAGE 6 6->9 locked=0 secret=0
+PASSAGE 7 3->8 locked=0 secret=0
+PASSAGE 8 2->7 locked=0 secret=0
+ENTER floor=1 room=2 hp=6 coins=0 keys=0 bombs=3 kills=0 seconds=6.96667
+COMBAT_BEGIN floor=1 room=2 hp=6 coins=0 keys=0 bombs=3 kills=0 seconds=6.96667
+COMBAT_PROGRESS floor=1 room=2 hp=6 coins=0 keys=0 bombs=3 kills=8 seconds=36.9667
+COMBAT_CLEAR floor=1 room=2 hp=6 coins=0 keys=0 bombs=3 kills=8 seconds=36.9667
+ENTER floor=1 room=5 hp=6 coins=0 keys=2 bombs=3 kills=8 seconds=46.9
+ENTER floor=1 room=3 hp=6 coins=0 keys=2 bombs=3 kills=8 seconds=53.0667
+COMBAT_BEGIN floor=1 room=3 hp=6 coins=0 keys=2 bombs=3 kills=8 seconds=53.0667
+COMBAT_CLEAR floor=1 room=3 hp=6 coins=0 keys=2 bombs=3 kills=10 seconds=56.7833
+ENTER floor=1 room=8 hp=6 coins=0 keys=3 bombs=3 kills=10 seconds=64.8
+TREASURE_TAKEN floor=1 room=8 hp=6 coins=2 keys=3 bombs=3 kills=10 seconds=72.65
+ENTER floor=1 room=3 hp=6 coins=2 keys=3 bombs=3 kills=10 seconds=77.1167
+ENTER floor=1 room=1 hp=6 coins=2 keys=3 bombs=3 kills=10 seconds=84.55
+ENTER floor=1 room=4 hp=6 coins=2 keys=3 bombs=3 kills=10 seconds=92.9333
+COMBAT_BEGIN floor=1 room=4 hp=6 coins=2 keys=3 bombs=3 kills=10 seconds=92.9333
+COMBAT_PROGRESS floor=1 room=4 hp=6 coins=2 keys=3 bombs=3 kills=14 seconds=122.933
+COMBAT_CLEAR floor=1 room=4 hp=6 coins=2 keys=3 bombs=3 kills=19 seconds=142.267
+ENTER floor=1 room=1 hp=6 coins=2 keys=4 bombs=3 kills=19 seconds=149.617
+ENTER floor=1 room=2 hp=6 coins=2 keys=4 bombs=3 kills=19 seconds=156.7
+ENTER floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=19 seconds=164.333
+COMBAT_BEGIN floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=19 seconds=164.333
+COMBAT_PROGRESS floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=22 seconds=194.333
+COMBAT_PROGRESS floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=24 seconds=224.333
+COMBAT_PROGRESS floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=34 seconds=254.333
+COMBAT_PROGRESS floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=44 seconds=284.333
+COMBAT_CLEAR floor=1 room=6 hp=6 coins=2 keys=4 bombs=3 kills=52 seconds=297.15
+ENTER floor=1 room=2 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=312.05
+ENTER floor=1 room=7 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=318.717
+SHOP_VISIT floor=1 room=7 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=319.717
+SHOP_NO_AFFORDABLE_PURCHASE floor=1 room=7 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=325.2
+PRE_BOSS floor=1 room=7 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=325.217
+ENTER floor=1 room=2 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=331.317
+ENTER floor=1 room=6 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=337.617
+ENTER floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=345.133
+COMBAT_BEGIN floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=52 seconds=345.133
+COMBAT_PROGRESS floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=71 seconds=375.133
+COMBAT_PROGRESS floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=85 seconds=405.133
+COMBAT_PROGRESS floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=91 seconds=435.133
+COMBAT_PROGRESS floor=1 room=9 hp=6 coins=2 keys=6 bombs=3 kills=101 seconds=465.133
+COMBAT_PROGRESS floor=1 room=9 hp=4 coins=2 keys=6 bombs=3 kills=115 seconds=495.133
+COMBAT_PROGRESS floor=1 room=9 hp=3 coins=2 keys=6 bombs=3 kills=129 seconds=525.133
+COMBAT_PROGRESS floor=1 room=9 hp=1 coins=2 keys=6 bombs=3 kills=140 seconds=555.133
+AUTOMATION_DIED floor=1 room=9 hp=0 coins=2 keys=6 bombs=3 kills=141 seconds=557.933
+AUDIT_STOP Normal-health automation died; this alone does not establish a gameplay defect

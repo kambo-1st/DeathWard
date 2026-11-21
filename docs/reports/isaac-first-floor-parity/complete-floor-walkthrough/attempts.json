@@ -1,0 +1,7 @@
+{
+  "attempt1": "Stopped at treasure because the driver incorrectly rejected the solid pedestal center; corrected driver to use ordinary click approach. No gameplay change.",
+  "attempt2": "Normal-health driver cleared rooms and visited shop, but had2coins and died targeting Duke minions. Not labelled a balance defect.",
+  "attempt3": "Improved target selection killed Duke and collected Screw. Driver incorrectly required standing on exit although ordinary arrival had already requested descent; corrected driver.",
+  "currency_scan": "Read-only candidates1\u201364, unchanged preset; no candidate with5accessible preplaced surface coins. This is not a source distribution audit.",
+  "final": "Same seed2 and unchanged preset. Includes ordinary demolition of retained custom ore and collection of legacy-positioned drops; earned-money heart purchase, Duke/Screw/descent and runtime restart gap verified."
+}

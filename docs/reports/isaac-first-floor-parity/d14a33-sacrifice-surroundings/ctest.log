@@ -1,0 +1,25 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 198: secret_contents_delivery
+    Start 199: secret_access_delivery
+    Start 194: sacrifice_spikes_delivery
+1/5 Test #194: sacrifice_spikes_delivery ........***Failed    0.41 sec
+PASS 4108 native early reward comparisons
+PASS damage/immunity/cost/queue/two-offering boundary
+SURROUNDINGS scale=0.75 room=5 fit=1 cell=1.14314
+FAIL demolition opens collision without custom coin reward
+
+    Start 159: heart_rock_room
+2/5 Test #159: heart_rock_room ..................   Passed    2.70 sec
+    Start 150: balance_preset_contract
+3/5 Test #150: balance_preset_contract ..........   Passed    0.67 sec
+4/5 Test #199: secret_access_delivery ...........   Passed    5.76 sec
+5/5 Test #198: secret_contents_delivery .........   Passed    9.19 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =   9.20 sec
+
+The following tests FAILED:
+	194 - sacrifice_spikes_delivery (Failed)
+Errors while running CTest

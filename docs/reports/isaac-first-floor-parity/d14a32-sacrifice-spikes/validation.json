@@ -1,7 +1,7 @@
 {
   "date": "2026-11-21",
   "accepted_previous_commit": "2379a325",
-  "status": "enabled for human review",
+  "status": "bounded delivery accepted and committed",
   "build": "pass",
   "native_reward_cases": 4108,
   "native_reward_gate_cases": 24,
@@ -27,6 +27,7 @@
   "enabled_offerings": 2,
   "later_offerings_enabled": false,
   "complete_source_room": false,
-  "human_acceptance": false,
-  "full_native_acceptance": false
+  "human_acceptance": true,
+  "full_native_acceptance": false,
+  "commit": "2af7bc40"
 }

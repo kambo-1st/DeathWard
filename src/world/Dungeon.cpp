@@ -532,6 +532,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
         for(int link:site.passages){const int side=passages[size_t(link)].rooms[0]==sacrificeRoom?0:1;if(path(doorApproach(link,side),site.center,.48f).empty())fit=false;}
         if(!fit){site.sacrifice=false;sacrificeRoom=-1;} // Safe omission, never block resize.
     }
+    if(sacrificeRoom>=0)prepareSacrificeContents();
     // Treasure pedestals and shop carts use the reserved room center. Do this after
     // seeded layout/terrain placement so moving the offering cannot reroll
     // other room contents. Center clearance is shared with terrain and decor.

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-21",
+  "user": "Nice it works! Commit and continue",
+  "scope": "Continuous main-game first-floor walkthrough with accepted settings; scoped gameplay acceptance, not full Isaac parity",
+  "accepted": true,
+  "commit": "requested",
+  "next_selected": "Live expedition save/resume (D18 dependency)",
+  "full_native_acceptance": false
+}
