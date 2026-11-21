@@ -1,0 +1,38 @@
+[
+  {
+    "case": "schema69",
+    "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a26/campaign.save.balance/export.json",
+    "sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+    "startup": "pass",
+    "zoom": 165,
+    "normal_health": true,
+    "secret_access": true
+  },
+  {
+    "case": "schema66",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a22-wire-coat-hanger/review-preset.json",
+    "sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+    "startup": "pass",
+    "zoom": 165,
+    "normal_health": true,
+    "secret_access": true
+  },
+  {
+    "case": "schema70",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a27-secret-contents/review-preset.json",
+    "sha256": "0cd83fe8386222dc42cecfadc2206f291b1fc96220b743c28a4c9c1cf5d75c87",
+    "startup": "pass",
+    "zoom": 165,
+    "normal_health": true,
+    "secret_access": true
+  },
+  {
+    "case": "off70",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a27-secret-contents/test-off-preset.json",
+    "sha256": "438c56fc192d6b9f79797a3d4aeaa1b8e0a9c65317e820081025863afef7c924",
+    "startup": "pass",
+    "zoom": 165,
+    "normal_health": true,
+    "secret_access": false
+  }
+]

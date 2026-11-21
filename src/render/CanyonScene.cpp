@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "world/PitGeometry.hpp"
 #include "raymath.h"
 #include "render/ShaderPlatform.hpp"
 #include "render/WesternScene.hpp"
@@ -180,9 +181,10 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 auto a = field.vertex(x, z), b = field.vertex(x + 1, z), c = field.vertex(x, z + 1),
                      d = field.vertex(x + 1, z + 1);
                 for (const auto &t : std::array<Triangle, 2>{Triangle{a, d, b}, Triangle{a, c, d}})
-                    addTriangle(t, std::max({t[0].y, t[1].y, t[2].y}) > .001f, x, z);
+                    for(const auto &piece:cutPits(t,arena.secretPits))addTriangle(piece, std::max({t[0].y, t[1].y, t[2].y}) > .001f, x, z);
             }
     }
+    if(!parameters.enabled)for(const auto &pit:arena.secretPits)for(const auto &t:pitInterior(pit))addTriangle(t,false,0,0);
     std::vector<unsigned char> shores(size_t(field.width * field.depth), 0);
     if (!field.river.empty())
         for (int z = 0; z < field.depth; ++z)
@@ -191,7 +193,10 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 const float weight = std::clamp(1.f - (sample.distance - sample.width) / 4.f, 0.f, 1.f);
                 shores[size_t(z * field.width + x)] = static_cast<unsigned char>(weight * 255);
             }
-    auto makeMesh = [&](const std::vector<Triangle> &triangles) {
+    auto makeMesh = [&](const std::vector<Triangle> &input,bool cutUnderlay=false) {
+        std::vector<Triangle> clipped;
+        if(cutUnderlay)for(const auto &t:input){auto pieces=cutPits(t,arena.secretPits);clipped.insert(clipped.end(),pieces.begin(),pieces.end());}
+        const auto &triangles=cutUnderlay?clipped:input;
         Mesh mesh{};
         mesh.triangleCount = int(triangles.size());
         mesh.vertexCount = mesh.triangleCount * 3;
@@ -206,7 +211,9 @@ void WesternScene::generateCanyon(const Arena &arena) {
             const bool rock = std::max({a.y, b.y, c.y}) > .15f;
             const bool cap = normal.y > .72f;
             const auto uv = rock ? (cap ? capUv : wallUv) : sandUv;
-            const Color tint = WHITE;
+            const auto center=mul(add(add(a,b),c),1.f/3);
+            const bool secretPitFace=std::min({a.y,b.y,c.y}) < -1.f&&std::any_of(arena.secretPits.begin(),arena.secretPits.end(),[&](const auto &pit){return center.x>=pit.min.x-.001f&&center.x<=pit.max.x+.001f&&center.z>=pit.min.z-.001f&&center.z<=pit.max.z+.001f;});
+            const Color tint = secretPitFace ? Color{95,73,62,255} : WHITE;
             const float variation = !parameters.enabled ?
                 (rock&&!cap?.96f+.04f*std::sin(dot(add(add(a,b),c),{1.17f,.73f,2.31f})):1.f):
                 rock&&cap?.94f+.06f*std::sin(dot(normal,{9.1f,0,12.7f})):
@@ -264,7 +271,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     const Vector3 a{field.x, -.05f, field.z}, b{field.x + (field.width - 1) * field.step, -.05f, field.z},
         c{field.x, -.05f, field.z + (field.depth - 1) * field.step}, d{b.x, -.05f, c.z};
     if (field.river.empty()) {
-        terrainBase_ = makeMesh({Triangle{a, d, b}, Triangle{a, c, d}});
+        terrainBase_ = makeMesh({Triangle{a, d, b}, Triangle{a, c, d}},true);
     } else {
         // The old flat underlay would cap the riverbed. Keep it flat beneath
         // mesas, but let it follow the channel below the visible terrain.
@@ -294,7 +301,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
             }
             flat(field.width - 1);
         }
-        terrainBase_ = makeMesh(base);
+        terrainBase_ = makeMesh(base,true);
     }
     if (!loaded())
         return;

@@ -6,6 +6,7 @@
 #include "items/CricketHead.hpp"
 #include "world/SourceTreasureStock.hpp"
 #include "combat/Simulation.hpp"
+#include "world/SourceSecretRoom.hpp"
 #include "combat/ChestGeometry.hpp"
 #include "world/PedestalGeometry.hpp"
 #include "world/SourceCombatRockRooms.hpp"
@@ -1441,7 +1442,18 @@ void Simulation::collectChains() {
     }
 }
 void Simulation::updatePlayer(const Input &input, float dt) {
-    const float walkSpeed = WalkingPace(Player::AcceptedWalkingPace).worldSpeed(effectivePlayerStats());
+    player.webSlowTime=std::max(0.f,player.webSlowTime-dt);
+    player.webClock+=dt;
+    while(player.webClock+1e-8>=4.0/30) {
+        player.webClock-=4.0/30;
+        const auto &site=arena.rooms[size_t(room)];
+        if(site.sourceSecretTemplate==8&&!player.launch)for(size_t i=0;i<SecretWebSlots.size();++i) {
+            const auto &slot=SecretSlots[SecretWebSlots[i]];
+            if(!site.secretWebDestroyed[i]&&secretWebContact(site,slot,player.position))player.webSlowTime=4.f/30;
+        }
+    }
+    const auto walkingStats=effectivePlayerStats();
+    const float walkSpeed = WalkingPace(Player::AcceptedWalkingPace).worldSpeed(walkingStats)*(player.webSlowTime>0?sourceWebWalkingRatio(walkingStats.speed):1.f);
     const auto shooting = canonicalShooting ? AcceptedPlayerShooting.resolve(effectivePlayerStats())
                                            : ResolvedPlayerShooting{0,0,0};
     const Vector3 previousPosition = player.position;
@@ -1518,7 +1530,7 @@ void Simulation::updatePlayer(const Input &input, float dt) {
     const float moveSpeed=player.slowTime>0&&player.dodge<=0?(dodgeFrame?3.2f:slowWalkSpeed):(dodgeFrame?6.f:walkSpeed);
     auto playerVelocity=add(mul(movement,moveSpeed),statueAttraction(player.position,false));
     if(player.launch){player.position.y=player.launch->baseY;playerVelocity=add(playerVelocity,player.launch->impulse);}
-    if(nativePlayerMovement&&!dodgeFrame&&player.slowTime<=0&&!player.launch&&player.pullTime<=0) {
+    if(nativePlayerMovement&&!dodgeFrame&&player.slowTime<=0&&player.webSlowTime<=0&&!player.launch&&player.pullTime<=0) {
         auto &reference=*nativePlayerMovement;reference.clock+=dt;
         while(reference.clock+1e-6f>=1.f/60) {
             reference.clock=std::max(0.f,reference.clock-1.f/60);

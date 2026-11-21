@@ -1,0 +1,24 @@
+{
+  "previous_accepted_commit": "57ec85aa",
+  "delivery": "D14a.27",
+  "build": "pass",
+  "native_comparisons": 8391,
+  "focused_ctest": [
+    "secret_contents_delivery",
+    "secret_access_delivery",
+    "shopkeeper_delivery",
+    "balance_preset_contract",
+    "preplaced_coin_layout"
+  ],
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "game_renderer": "pass",
+  "cli_cases": 4,
+  "preset_schema": 70,
+  "preserved_resolved_fields": 73,
+  "human_acceptance": false,
+  "full_native_acceptance": false
+}

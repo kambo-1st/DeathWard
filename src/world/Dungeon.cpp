@@ -1,5 +1,6 @@
 #include "world/SourceRecordedShop.hpp"
 #include "world/Dungeon.hpp"
+#include "world/SourceSecretRoom.hpp"
 #include "world/SourceTreasureStock.hpp"
 #include "world/SourceHeartRockRoom.hpp"
 #include "world/SourceRoomSelection.hpp"
@@ -519,6 +520,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(profile.active()) { dressFloor(); prepareBossArena(); }
     if(profile.bossRails)prepareRailArena();
     prepareSourceHeartRocks();
+    if(secretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSecretContents();
     // Treasure pedestals and shop carts use the reserved room center. Do this after
     // seeded layout/terrain placement so moving the offering cannot reroll
     // other room contents. Center clearance is shared with terrain and decor.
@@ -725,6 +727,7 @@ int Arena::roomAt(Vector3 p) const {
     return -1;
 }
 bool Arena::contains(Vector3 p) const {
+    for(auto pit:secretPits){pit.min.y=-100;pit.max.y=100;if(inside(p,pit))return false;}
     if(rails)for(const auto &pit:rails->pits)if(inside(p,pit))return false;
     if (canyon)
         return !canyon->blocked(p, 0);
@@ -733,6 +736,8 @@ bool Arena::contains(Vector3 p) const {
     return floorCells.contains({int(std::floor(p.x / FloorTile)), int(std::floor(p.z / FloorTile))});
 }
 bool Arena::blocked(Vector3 p, float radius) const {
+    for(auto pit:secretPits){pit.min.y=-100;pit.max.y=100;if(sphereBox(p,radius,pit))return true;}
+    for(const auto &site:rooms)if(site.sourceSecretTemplate==8&&!site.keeper.destroyed&&sphereBox(p,radius,secretKeeperBounds(site)))return true;
     if(bossRewardPedestal&&pedestalGeometry::intersects(p,p,*bossRewardPedestal,radius))return true;
     for(const auto &room:rooms)if(room.kind==RoomKind::Shop&&!room.keeper.destroyed&&sphereBox(p,radius,shopCartGeometry::bounds(room.center)))return true;
     for(const auto &room:rooms)if(room.kind==RoomKind::Power&&
@@ -749,6 +754,8 @@ bool Arena::blocked(Vector3 p, float radius) const {
     return false;
 }
 bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
+    if(radius>.25f)for(auto pit:secretPits){pit.min.y=-100;pit.max.y=100;if(segmentBox(from,to,pit,radius).hit)return false;}
+    if(radius>.25f)for(const auto &site:rooms)if(site.sourceSecretTemplate==8&&!site.keeper.destroyed&&segmentBox(from,to,secretKeeperBounds(site),radius).hit)return false;
     if(radius>.25f&&bossRewardPedestal&&pedestalGeometry::intersects(from,to,*bossRewardPedestal,radius))return false;
     if(radius>.25f)for(const auto &room:rooms)if(room.kind==RoomKind::Shop&&!room.keeper.destroyed&&segmentBox(from,to,shopCartGeometry::bounds(room.center),radius).hit)return false;
     // Low treasure pedestals block grounded bodies, like chests, not sight/tears.

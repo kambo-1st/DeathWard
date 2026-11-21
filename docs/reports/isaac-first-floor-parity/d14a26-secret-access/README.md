@@ -40,3 +40,7 @@ See `interactive-latest.json` for the actual isolated review save and process. T
 4. Assemble the recorded floor coherently and perform the entrance/shop/treasure/boss walkthrough.
 
 Broad catalog expansion/Torn Photo is unselected. Full procedural generation, native actor/physics equivalence and gameplay save/resume are not certified. Pixel/performance work remains deferred.
+
+## Subsequent continuation
+
+This accepted access checkpoint is committed as `57ec85aa`. [D14a.27](../d14a27-secret-contents/README.md) now enables the complete twelve-slot secret-room arrangement for review when SOURCE and prop layouts are on. Its human acceptance and the remaining special-room/floor work are still open. The access-only notes above describe the original checkpoint.

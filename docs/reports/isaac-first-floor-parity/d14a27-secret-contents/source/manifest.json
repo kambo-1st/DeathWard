@@ -1,0 +1,58 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "stb": {
+    "path": "reference/isaac-repentance-1.7.9b/extracted/repentance/resources-dlc3/rooms/00.special rooms.stb",
+    "sha256": "a8f7bd23a0362703ffe6ad4a6b80756a2894b01ba710266cc80f1d40e93eb432",
+    "templates": 1300
+  },
+  "slot_cases": 1548,
+  "coin_cases": 387,
+  "web_cases": 896,
+  "player_motion_cases": 1440,
+  "windows": [
+    {
+      "name": "player-web-friction",
+      "start": "0x750a4a",
+      "end": "0x750a77",
+      "sha256": "8ff762f3514c44ba9a625832918ca411eaca0308bb9c98b5e6bb65a49f291c8e"
+    },
+    {
+      "name": "player-base",
+      "start": "0x686406",
+      "end": "0x686497",
+      "sha256": "8aa58bee7866dda1c899c521ab22f0ae7ac378a07817f277bb1ff1e08ab7e2cf"
+    },
+    {
+      "name": "web-update",
+      "start": "0x6f03e0",
+      "end": "0x6f0647",
+      "sha256": "47a4872bcb5c5712e59fc09f89fbfcbc7cb0905726c0cafbf3e99e1b30319aed"
+    },
+    {
+      "name": "web-destroy",
+      "start": "0x6f0650",
+      "end": "0x6f0699",
+      "sha256": "8b22b9feac8670798f244695071def5ff830ab70f845e086ca43bbcf012537a9"
+    },
+    {
+      "name": "slow-request",
+      "start": "0x685400",
+      "end": "0x685508",
+      "sha256": "28ff488427e43a9c7314f706ede4a3e450a54c2ef577947bd857a2ed61b12409"
+    },
+    {
+      "name": "xml-grid-dispatch",
+      "start": "0x7acd9b",
+      "end": "0x7ace1f",
+      "sha256": "e020cae8c56c239003f0b17860785e6bc38a0473dc0171a94ea798bccd791db7"
+    },
+    {
+      "name": "web-constructor",
+      "start": "0x6dc1b9",
+      "end": "0x6dc1e4",
+      "sha256": "107a46c31b4db61d91b42c548a69ad5203e544b385fa61f7cc1584f4568b968b"
+    }
+  ],
+  "scope": "Original RNG and whole coin resolver with room type7, empty inventory and represented rare gates off. Original web Update with supplied frame, grid collision, grid index, player position and destroyed state; AddSlowing observed only. Player base/steering/slow friction execute in source order with supplied persistent Slow state, producing1440 native states. Native destroy routine preserved as static context. No whole status scheduler, NPC web response, fire/bomb caller, native geometry or full actor acceptance claimed.",
+  "full_native_acceptance": false
+}

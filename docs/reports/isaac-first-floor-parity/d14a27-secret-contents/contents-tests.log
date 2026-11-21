@@ -1,0 +1,45 @@
+Start testing: Nov 21 14:28 CET
+----------------------------------------------------------
+168/220 Testing: preplaced_coin_layout
+168/220 Test: preplaced_coin_layout
+Command: "/home/kambo/workspace/DeathWard/build/deathward_coin_layout_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"preplaced_coin_layout" start time: Nov 21 14:28 CET
+Output:
+----------------------------------------------------------
+PASS exact source slots/seeds/rock, idle coins, physical click collection, values, revisit/Apply seed=84 scale=0.750000 range=5,5 total=4
+PASS exact source slots/seeds/rock, idle coins, physical click collection, values, revisit/Apply seed=84 scale=1.100000 range=7,9 total=4
+PASS exact source slots/seeds/rock, idle coins, physical click collection, values, revisit/Apply seed=84 scale=1.500000 range=10,10 total=4
+PASS capacity/blocked identity, partial revisit/inactive clock, all three coin values/caps and scope exclusions
+<end of output>
+Test time =   3.85 sec
+----------------------------------------------------------
+Test Passed.
+"preplaced_coin_layout" end time: Nov 21 14:28 CET
+"preplaced_coin_layout" time elapsed: 00:00:03
+----------------------------------------------------------
+
+194/220 Testing: secret_contents_delivery
+194/220 Test: secret_contents_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_secret_contents_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"secret_contents_delivery" start time: Nov 21 14:28 CET
+Output:
+----------------------------------------------------------
+PASS native slots/secret coins/web admission/player slow/variant0 keeper comparisons
+LAYOUT scale=0.75 room=2 template=8 cell=1.17489
+PASS scale=0.75 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+LAYOUT scale=1 room=2 template=8 cell=1.60886
+PASS scale=1 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+LAYOUT scale=1.5 room=2 template=8 cell=2.31803
+PASS scale=1.5 pits/flight/shots/visual holes/web walk-dodge/coins/keeper/revisit/Apply
+PASS secret contents delivery
+<end of output>
+Test time =   3.76 sec
+----------------------------------------------------------
+Test Passed.
+"secret_contents_delivery" end time: Nov 21 14:28 CET
+"secret_contents_delivery" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Nov 21 14:28 CET

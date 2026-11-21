@@ -1,4 +1,5 @@
 #include "world/CanyonAppearance.hpp"
+#include "world/PitGeometry.hpp"
 #include "core/VisualSettings.hpp"
 #include "world/CliffWallTopology.hpp"
 #include <tuple>
@@ -963,6 +964,21 @@ CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualPar
         out.triangles = std::move(detailed);
         out.cellOffsets = std::move(offsets);
         indexSurface(out);
+    }
+    if(!arena.secretPits.empty()) {
+        std::vector<CanyonSurfaceTriangle> cut;std::vector<size_t> offsets;
+        for(size_t cell=0;cell+1<out.cellOffsets.size();++cell) {
+            offsets.push_back(cut.size());
+            for(size_t i=out.cellOffsets[cell];i<out.cellOffsets[cell+1];++i)
+                for(const auto &t:cutPits(out.triangles[i].vertices,arena.secretPits))cut.push_back({t,out.triangles[i].rock});
+            for(const auto &pit:arena.secretPits) {
+                const int x=std::clamp(int((pit.min.x-source.x)/source.step),0,source.width-2);
+                const int z=std::clamp(int((pit.min.z-source.z)/source.step),0,source.depth-2);
+                if(cell==size_t(z*(source.width-1)+x))for(const auto &t:pitInterior(pit))cut.push_back({t,false});
+            }
+        }
+        offsets.push_back(cut.size());out.triangles=std::move(cut);out.cellOffsets=std::move(offsets);indexSurface(out);
+        std::erase_if(out.decorations,[&](const auto &dec){return std::any_of(arena.secretPits.begin(),arena.secretPits.end(),[&](auto pit){pit.min.y=-100;pit.max.y=100;return sphereBox(dec.position,dec.span,pit);});});
     }
     return out;
 }

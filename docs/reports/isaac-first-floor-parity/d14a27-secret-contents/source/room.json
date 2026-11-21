@@ -1,0 +1,180 @@
+{
+  "type": 7,
+  "variant": 8,
+  "subtype": 0,
+  "difficulty": 1,
+  "shape_metadata_only": 1,
+  "width_metadata_only": 13,
+  "height_metadata_only": 7,
+  "title": "",
+  "source_weight": 1.0,
+  "allowed_doors": [
+    [
+      6,
+      7,
+      true
+    ],
+    [
+      -1,
+      3,
+      true
+    ],
+    [
+      6,
+      -1,
+      true
+    ],
+    [
+      13,
+      3,
+      true
+    ]
+  ],
+  "slots": [
+    {
+      "x": 0,
+      "y": 0,
+      "choices": [
+        {
+          "type": 3000,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "choices": [
+        {
+          "type": 1940,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "choices": [
+        {
+          "type": 3000,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "choices": [
+        {
+          "type": 1940,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "choices": [
+        {
+          "type": 17,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "choices": [
+        {
+          "type": 1940,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "choices": [
+        {
+          "type": 1940,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "choices": [
+        {
+          "type": 5,
+          "variant": 20,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "choices": [
+        {
+          "type": 5,
+          "variant": 20,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "choices": [
+        {
+          "type": 5,
+          "variant": 20,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "choices": [
+        {
+          "type": 3000,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "choices": [
+        {
+          "type": 3000,
+          "variant": 0,
+          "subtype": 0,
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "source_file": "reference/isaac-repentance-1.7.9b/extracted/repentance/resources-dlc3/rooms/00.special rooms.stb"
+}

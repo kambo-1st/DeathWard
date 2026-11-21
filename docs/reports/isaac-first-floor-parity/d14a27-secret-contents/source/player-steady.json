@@ -1,0 +1,32 @@
+[
+  {
+    "speed": 1,
+    "strength": 1,
+    "velocity": 4.414238452911377
+  },
+  {
+    "speed": 1,
+    "strength": 0.75,
+    "velocity": 1.9252252578735352
+  },
+  {
+    "speed": 1.1,
+    "strength": 1,
+    "velocity": 4.709784030914307
+  },
+  {
+    "speed": 1.1,
+    "strength": 0.75,
+    "velocity": 2.007789134979248
+  },
+  {
+    "speed": 2,
+    "strength": 1,
+    "velocity": 9.79891586303711
+  },
+  {
+    "speed": 2,
+    "strength": 0.75,
+    "velocity": 2.973039388656616
+  }
+]

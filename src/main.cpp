@@ -357,7 +357,7 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
-                         " --review-secret-room   Start outside a generated secret entrance (contents pending)\n"
+                         " --review-secret-room   Start outside a generated secret entrance\n"
                          " --review-latch-key     Golden-chest Latch Key example / one test key\n"
                          " --review-squeezy       Golden-chest Squeezy example / one test key\n"
                          " --review-chest-pool    Four golden-chest examples / four test keys\n"

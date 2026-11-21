@@ -55,7 +55,9 @@ struct RoomLayout {
     // Room-wide condition (e.g. a future Flush effect). A river crossing is
     // not automatically a flooded room: dry banks must remain dry gameplay.
     bool flooded = false;
-    bool secret = false; // Bounded ordinary secret access; no complete source contents claim.
+    bool secret = false; // Optional canyon allocation; source floor selection remains separate.
+    int sourceSecretTemplate=-1; // Recorded type7/variant8; all twelve slots or none.
+    std::array<bool,4> secretWebDestroyed{};
     int sourceCombatTemplate = -1; // Recorded opening-floor encounter, -1 = generated pool.
     ShopKeeperState keeper{};
     int sourceShopTemplate=-1; // Type2 recorded observed shop contents; keeper uses the merchant wagon adapter.
@@ -134,6 +136,8 @@ struct Arena {
     int shopRoom = -1, secretRoom = -1;
     bool roomRevealed(int index) const;
     void prepareSecretAccess();
+    void prepareSecretContents(); // Uniform fit after terrain; source layout mode only.
+    std::vector<Box> secretPits; // Grounded exclusion; shots and flight cross above.
     std::vector<Box> floors, boundaryWalls, obstacles, walls;
     // Solid actor/prop footprints affect movement and navigation, not world-ray
     // hits. Statues still receive their actual projectile/entity damage hooks;

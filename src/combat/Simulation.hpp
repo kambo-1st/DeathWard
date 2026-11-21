@@ -663,6 +663,8 @@ struct Player {
     Vector3 pullTarget{};
     float pullTime = 0;
     float slowTime = 0;
+    float webSlowTime = 0; // Local source web status, separate from enemy creep.
+    double webClock = 0; // Active simulation30Hz poll adapter; no wall-clock progress.
     // Half-heart units. Red HP/capacity stay in hp/maxHp for existing consumers.
     int soulHearts = 0;
     int eternalHearts = 0, goldenHearts = 0, boneHearts = 0, brokenHearts = 0, rottenHearts = 0;

@@ -1,4 +1,5 @@
 #include "world/DungGeometry.hpp"
+#include "world/SourceSecretRoom.hpp"
 #include "render/Renderer.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "items/Items.hpp"
@@ -909,6 +910,25 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             for(int n=0;n<(bomb.sourceSubtype==2?2:1);++n) {
                 auto p=add(at,Vector3{0,0,n*.35f*scale});
                 dynamiteStick(p,scale);
+            }
+        }
+        for(const auto &site:run.arena.rooms)if(site.sourceSecretTemplate==8&&visible(site.bounds)) {
+            const auto p=secretCell(site,6,1);
+            if(!site.keeper.destroyed) {
+                // Reuse our editable bone actor geometry as a motionless desert
+                // keeper, with a low hat silhouette; no imported source artwork.
+                Enemy keeper;keeper.monster=monsterId(227);keeper.position=p;keeper.radius=.55f;keeper.facing={.7071f,0,.7071f};
+                drawBonyModel(keeper,false);
+                DrawCylinder(add(p,{0,.86f,0}),.39f,.39f,.08f,8,Color{83,56,36,255});
+                DrawCylinder(add(p,{0,.95f,0}),.22f,.24f,.22f,7,Color{83,56,36,255});
+            } else DrawCube({p.x,.045f,p.z},.55f,.09f,.35f,Color{115,95,66,255});
+            if(!depthOnly)for(size_t i=0;i<SecretWebSlots.size();++i)if(!site.secretWebDestroyed[i]) {
+                const auto &slot=SecretSlots[SecretWebSlots[i]];auto center=secretCell(site,slot.x,slot.y);center.y=.035f;
+                const float h=secretCellSize(site)*.48f;const Color thread{195,182,155,255};
+                for(int spoke=0;spoke<8;++spoke) {
+                    const auto direction=rotateY({h,0,0},spoke*Pi/4);DrawCylinderEx(center,add(center,direction),.018f,.012f,4,thread);
+                    for(float ring:{.33f,.66f,1.f})DrawCylinderEx(add(center,mul(direction,ring)),add(center,mul(rotateY({h,0,0},(spoke+1)*Pi/4),ring)),.016f,.012f,4,thread);
+                }
             }
         }
         for(const auto &prop:run.arena.breakables)
@@ -2831,7 +2851,7 @@ Action Renderer::balancePanel(const Game &game) {
             if(button(Action::RoomHeartsSource,"SOURCE LAYOUTS",375,250,300,40,mode==1))return Action::RoomHeartsSource;
             if(button(Action::RoomHeartsTest,"FULL + HALF TEST",695,250,380,40,mode==2))return Action::RoomHeartsTest;
             if(button(Action::ToggleSecretRooms,game.balanceDraft.sourceSecretRooms?"SECRET ACCESS: ON":"SECRET ACCESS: OFF",205,301,420,34,game.balanceDraft.sourceSecretRooms))return Action::ToggleSecretRooms;
-            text("Secret access: optional hidden room, opened with placed dynamite. Contents follow.",205,347,13,Muted);
+            text("SOURCE + FIRE/POOP layouts: three coins, a keeper, four webs and four pits.",205,347,13,Muted);
             text("Opening floor only. Room-clear rewards keep their separate settings.",205,364,14,Teal);
             std::string locations;
             if(game.run)for(int i=0;i<game.run->arena.roomCount();++i) {

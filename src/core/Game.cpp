@@ -582,7 +582,7 @@ void Game::perform(Action action) {
             applyBalance(std::move(preset));
             balanceNotice="Owned Sad Onion: next firing interval. Current wait and emitted shots retained.";break;
         }
-        case Action::ToggleSecretRooms:balanceDraft.sourceSecretRooms=!balanceDraft.sourceSecretRooms;balanceNotice="Secret access is staged until Apply map changes.";break;
+        case Action::ToggleSecretRooms:balanceDraft.sourceSecretRooms=!balanceDraft.sourceSecretRooms;balanceNotice="Secret access and SOURCE contents are staged until Apply map changes.";break;
         case Action::BalanceRoomHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=true;break;
         case Action::BalanceClearHeartsTab:balanceGoldenChestsOpen=false;balancePropsOpen=false;balanceShopOpen=false;balanceRoomHeartsOpen=false;break;
         case Action::BalancePropsTab:balanceGoldenChestsOpen=false;balancePropsOpen=true;balanceShopOpen=balanceRoomHeartsOpen=false;break;

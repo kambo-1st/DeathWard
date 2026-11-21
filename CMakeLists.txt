@@ -125,6 +125,7 @@ add_library(deathward_core
     src/world/Campaign.cpp
     src/world/Expedition.cpp
     src/world/Dungeon.cpp
+    src/world/SecretRoom.cpp
     src/world/RailNetwork.cpp
     src/world/RailArena.cpp
     src/world/FlightNavigation.cpp
@@ -1214,6 +1215,10 @@ add_executable(deathward_shopkeeper_tests tests/shopkeeper_tests.cpp)
 target_link_libraries(deathward_shopkeeper_tests PRIVATE deathward_core)
 target_compile_definitions(deathward_shopkeeper_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
 add_test(NAME shopkeeper_delivery COMMAND deathward_shopkeeper_tests)
+    add_executable(deathward_secret_contents_tests tests/secret_contents_tests.cpp)
+    target_link_libraries(deathward_secret_contents_tests PRIVATE deathward_core)
+    target_compile_definitions(deathward_secret_contents_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME secret_contents_delivery COMMAND deathward_secret_contents_tests)
     add_executable(deathward_secret_access_tests tests/secret_access_tests.cpp)
     target_link_libraries(deathward_secret_access_tests PRIVATE deathward_core)
     target_compile_definitions(deathward_secret_access_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")

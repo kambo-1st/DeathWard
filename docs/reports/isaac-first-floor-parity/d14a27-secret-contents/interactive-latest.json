@@ -1,0 +1,22 @@
+{
+  "pid": 1282630,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "4",
+    "--review-secret-room",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a27/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a27/interactive-review/campaign.save"
+  ],
+  "normal_health": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "review_parent_room": 4,
+  "secret_room": 2,
+  "contents_template": "7.8.0",
+  "human_acceptance": "pending"
+}

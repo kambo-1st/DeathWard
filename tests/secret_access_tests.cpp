@@ -34,7 +34,7 @@ void topology(uint64_t seed) {
     for(size_t i=0;i<s.arena.rooms.size();++i)check(distance(s.arena.rooms[i].center,old.arena.rooms[i].center)<.001f&&distance(s.arena.rooms[i].bounds.min,old.arena.rooms[i].bounds.min)<.001f,"room geometry retained");
     const auto [p,side]=entrance(s);const int secret=s.arena.secretRoom;
     check(s.arena.rooms[size_t(secret)].passages.size()==1&&!s.arena.roomRevealed(secret)&&!s.arena.passages[size_t(p)].locked,"hidden optional leaf, not keyed lock");
-    check(s.arena.rooms[size_t(secret)].heartSpawns.empty()&&s.arena.rooms[size_t(secret)].coinSpawns.empty()&&s.roomEnemies(secret).empty(),"access-only room does not claim a complete source arrangement");
+    check(s.arena.rooms[size_t(secret)].heartSpawns.empty()&&(s.arena.rooms[size_t(secret)].coinSpawns.empty()||s.arena.rooms[size_t(secret)].sourceSecretTemplate==8&&s.arena.rooms[size_t(secret)].coinSpawns.size()==3)&&s.roomEnemies(secret).empty(),"secret keeps peaceful room identity; complete D27 contents or access-only omission");
     std::vector<bool> seen(s.arena.rooms.size());std::queue<int> q;q.push(0);seen[0]=true;
     while(!q.empty()){int r=q.front();q.pop();for(int link:s.arena.rooms[size_t(r)].passages){const auto &d=s.arena.passages[size_t(link)];if(d.secret)continue;int next=d.rooms[d.rooms[0]==r?1:0];if(!seen[size_t(next)]){seen[size_t(next)]=true;q.push(next);}}}
     for(size_t i=0;i<seen.size();++i)check(seen[i]||(int(i)==secret),"secret closure does not block any required route");
