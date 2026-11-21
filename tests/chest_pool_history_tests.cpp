@@ -11,7 +11,7 @@ namespace {
 const auto Root=std::filesystem::path(DEATHWARD_TEST_ROOT);
 void check(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
 void ticks(Simulation &s,int n){for(int i=0;i<n;++i)s.step({});}
-Simulation canyon(float scale=1){Simulation s(741,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),scale,7,9,.26f);s.squeezy.available=false;return s;}
+Simulation canyon(float scale=1){Simulation s(741,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),scale,7,9,.26f);s.latchKey.available=false;s.squeezy.available=false;return s;}
 uint32_t seedFor(int item,const ChestCollectiblePool &state={}){for(uint32_t seed=1;seed<10000;++seed){uint32_t pool;auto d=goldenChestContents(seed,nullptr,nullptr,&pool);auto p=state;if(d.size()==1&&d[0].variant==100&&p.draw(pool,false)==item)return seed;}throw std::runtime_error("missing pool witness");}
 Vector3 addChest(Simulation &s,uint32_t seed){for(auto [x,z]:s.arena.floorCells){Vector3 at{(x+.5f)*FloorTile,.85f,(z+.5f)*FloorTile};if(s.arena.roomAt(at)!=s.room||s.arena.blocked(at,1.7f)||planarDistance(at,s.player.position)<4)continue;if(s.spawnChest(at,seed,true)){s.chests.back().age=.8f;return at;}}throw std::runtime_error("chest placement");}
 void touch(Simulation &s,Vector3 at){s.player.position=add(at,{chestGeometry::StopX,0,0});s.step({});}

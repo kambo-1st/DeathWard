@@ -48,10 +48,10 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
         // Category/seed/policy snapshot at birth. Native pool previews are non-consuming;
         // their item commits against current history only when opening succeeds.
         if(d.variant==100&&golden) {
-            chest.collectiblePoolSeed=poolSeed;chest.poolHangerAvailable=wireCoatHanger.available;chest.poolSqueezyAvailable=squeezy.available;
+            chest.collectiblePoolSeed=poolSeed;chest.poolHangerAvailable=wireCoatHanger.available;chest.poolSqueezyAvailable=squeezy.available;chest.poolLatchKeyAvailable=latchKey.available;
             chest.poolPending=sourceChestPoolHistory;
-            d.subtype=chest.poolPending?chestCollectiblePool.draw(poolSeed,false,chest.poolHangerAvailable,chest.poolSqueezyAvailable):
-                chest.poolSqueezyAvailable?ChestCollectiblePool{}.draw(poolSeed,false,chest.poolHangerAvailable,true):
+            d.subtype=chest.poolPending?chestCollectiblePool.draw(poolSeed,false,chest.poolHangerAvailable,chest.poolSqueezyAvailable,chest.poolLatchKeyAvailable):
+                (chest.poolSqueezyAvailable||chest.poolLatchKeyAvailable)?ChestCollectiblePool{}.draw(poolSeed,false,chest.poolHangerAvailable,chest.poolSqueezyAvailable,chest.poolLatchKeyAvailable):
                 wireCoatHanger.available?sourceTwoCollectibleChoice(poolSeed,32,255):255;
         }
         else if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
@@ -94,7 +94,7 @@ void Simulation::updateChests(float dt) {
             }
             if(chest.poolPending){
                 for(auto &drop:chest.contents)if(drop.variant==100)
-                    drop.subtype=chestCollectiblePool.draw(chest.collectiblePoolSeed,true,chest.poolHangerAvailable,chest.poolSqueezyAvailable);
+                    drop.subtype=chestCollectiblePool.draw(chest.collectiblePoolSeed,true,chest.poolHangerAvailable,chest.poolSqueezyAvailable,chest.poolLatchKeyAvailable);
                 chest.poolPending=false;
             }
             chest.opened=true;chest.openAge=0;checkpointNeeded=true;

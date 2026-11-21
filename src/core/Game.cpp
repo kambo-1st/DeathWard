@@ -277,7 +277,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ResetSqueezy))return;
+           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey))return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -295,7 +295,23 @@ void Game::perform(Action action) {
         case Action::BalanceShootingTab:balancePillsOpen=false;balanceTrinketOpen=false;balanceActiveOpen=balanceFamiliarOpen=balanceTreasureOpen=false;balanceShootingOpen=true;balanceEnemiesOpen=balanceRewardsOpen=balanceCombatOpen=false;break;
         case Action::BalanceEnemiesTab:balanceAttackFlyOpen=false;balanceFrowningOpen=false;balanceRoundWormOpen=balanceFullFlyOpen=false;balanceMonstroOpen=false;balanceEnemiesOpen=true;balanceShootingOpen=balanceRewardsOpen=balanceCombatOpen=false;balancePooterOpen=false;break;
         case Action::BalanceRewardsTab:balanceGoldenChestsOpen=false;balanceShopOpen=false;balanceRewardsOpen=true;balanceShootingOpen=balanceEnemiesOpen=balanceCombatOpen=false;break;
+        case Action::BalanceLatchKeyTab:
+            balanceRewardsOpen=balanceGoldenChestsOpen=balanceLatchKeyOpen=true;
+            balanceSqueezyOpen=balanceHangerOpen=balanceChestPoolOpen=balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
+        case Action::ToggleLatchKeyAvailable:case Action::LatchLuckDown:case Action::LatchLuckUp:case Action::LatchKeysDown:case Action::LatchKeysUp:case Action::LatchSoulDown:case Action::LatchSoulUp:case Action::ResetLatchKey:{
+            auto p=balancePreset;auto &t=p.latchKey;
+            if(action==Action::ToggleLatchKeyAvailable)t.available=!t.available;
+            if(action==Action::LatchLuckDown)t.luckStrength=std::max(0.f,std::round(t.luckStrength*20-1)/20);
+            if(action==Action::LatchLuckUp)t.luckStrength=std::min(2.f,std::round(t.luckStrength*20+1)/20);
+            if(action==Action::LatchKeysDown)t.keys=std::max(0,t.keys-1);
+            if(action==Action::LatchKeysUp)t.keys=std::min(4,t.keys+1);
+            if(action==Action::LatchSoulDown)t.soulHalfHearts=std::max(0,t.soulHalfHearts-1);
+            if(action==Action::LatchSoulUp)t.soulHalfHearts=std::min(4,t.soulHalfHearts+1);
+            if(action==Action::ResetLatchKey)t=LatchKeyTuning{};
+            applyBalance(std::move(p));balanceNotice="Availability: new chests. Luck: immediate. Keys and health: next Latch Key pickup.";break;
+        }
         case Action::BalanceSqueezyTab:
+            balanceLatchKeyOpen=false;
             balanceRewardsOpen=balanceGoldenChestsOpen=balanceSqueezyOpen=true;balanceHangerOpen=balanceChestPoolOpen=balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
         case Action::ToggleSqueezyAvailable:case Action::SqueezyDown:case Action::SqueezyUp:case Action::SqueezyHeartsDown:case Action::SqueezyHeartsUp:case Action::ResetSqueezy:{
             auto p=balancePreset;auto &t=p.squeezy;
@@ -308,13 +324,13 @@ void Game::perform(Action action) {
             applyBalance(std::move(p));balanceNotice="Availability: new chests. Tears: new shots. Hearts: next Squeezy pickup.";break;
         }
         case Action::BalanceChestPoolTab:
-            balanceRewardsOpen=balanceGoldenChestsOpen=balanceChestPoolOpen=true;balanceSqueezyOpen=balanceHangerOpen=balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
+            balanceRewardsOpen=balanceGoldenChestsOpen=balanceChestPoolOpen=true;balanceLatchKeyOpen=balanceSqueezyOpen=balanceHangerOpen=balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
         case Action::ToggleChestPoolHistory:{
             auto p=balancePreset;p.sourceChestPoolHistory=!p.sourceChestPoolHistory;applyBalance(std::move(p));
             balanceNotice="Applies to new chests. Existing opening rules and expedition history stay fixed.";break;
         }
         case Action::BalanceHangerTab:
-            balanceSqueezyOpen=balanceChestPoolOpen=false;balanceRewardsOpen=balanceGoldenChestsOpen=balanceHangerOpen=true;balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
+            balanceLatchKeyOpen=balanceSqueezyOpen=balanceChestPoolOpen=false;balanceRewardsOpen=balanceGoldenChestsOpen=balanceHangerOpen=true;balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
         case Action::ToggleHangerAvailable:case Action::HangerDown:case Action::HangerUp:case Action::ResetHanger:{
             auto p=balancePreset;auto &t=p.wireCoatHanger;
             if(action==Action::ToggleHangerAvailable)t.available=!t.available;
@@ -328,7 +344,7 @@ void Game::perform(Action action) {
             balanceNotice="Wooden loot rules apply to new chests. Existing contents stay fixed.";break;
         }
         case Action::BalanceGoldenChestsTab:
-            balanceSqueezyOpen=balanceChestPoolOpen=balanceHangerOpen=false;balanceRewardsOpen=balanceGoldenChestsOpen=true;balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
+            balanceLatchKeyOpen=balanceSqueezyOpen=balanceChestPoolOpen=balanceHangerOpen=false;balanceRewardsOpen=balanceGoldenChestsOpen=true;balancePropsOpen=balanceRoomHeartsOpen=balanceShopOpen=false;break;
         case Action::ToggleGoldenChests:case Action::GoldenChestCostDown:case Action::GoldenChestCostUp:case Action::ResetGoldenChests:{
             auto p=balancePreset;auto &t=p.goldenChests;
             if(action==Action::ToggleGoldenChests)t.enabled=!t.enabled;
@@ -1286,14 +1302,16 @@ std::vector<Action> Game::menuActions() const {
             actions.push_back(Action::BalanceShopRedHeartTab);actions.push_back(Action::BalanceShopSoulHeartTab);
         }
         if(balanceRewardsOpen&&balanceShopOpen){actions.push_back(Action::BalanceGrabBagTab);actions.push_back(Action::BalanceBatteryTab);actions.push_back(Action::BalanceKeeperTab);actions.push_back(Action::BalanceCoinDonationTab);}
-        const std::vector<Action> page=balanceRewardsOpen&&balanceGoldenChestsOpen&&balanceSqueezyOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
+        const std::vector<Action> page=balanceRewardsOpen&&balanceGoldenChestsOpen&&balanceLatchKeyOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
+            std::vector<Action>{Action::ToggleLatchKeyAvailable,Action::LatchLuckDown,Action::LatchLuckUp,Action::LatchKeysDown,Action::LatchKeysUp,Action::LatchSoulDown,Action::LatchSoulUp,Action::ResetLatchKey,Action::BalanceGoldenChestsTab}:
+            balanceRewardsOpen&&balanceGoldenChestsOpen&&balanceSqueezyOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
             std::vector<Action>{Action::BalanceGoldenChestsTab,Action::ToggleSqueezyAvailable,Action::SqueezyDown,Action::SqueezyUp,Action::SqueezyHeartsDown,Action::SqueezyHeartsUp,Action::ResetSqueezy}:
             balanceRewardsOpen&&balanceGoldenChestsOpen&&balanceChestPoolOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
             std::vector<Action>{Action::BalanceGoldenChestsTab,Action::ToggleChestPoolHistory}:
             balanceRewardsOpen&&balanceGoldenChestsOpen&&balanceHangerOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
             std::vector<Action>{Action::BalanceGoldenChestsTab,Action::ToggleHangerAvailable,Action::HangerDown,Action::HangerUp,Action::ResetHanger}:
             balanceRewardsOpen&&balanceGoldenChestsOpen&&!balanceShopOpen&&!balancePropsOpen&&!balanceRoomHeartsOpen?
-            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::ToggleGoldenChests,Action::GoldenChestCostDown,Action::GoldenChestCostUp,Action::ResetGoldenChests,Action::ToggleWoodenChestLoot,Action::BalanceHangerTab,Action::BalanceChestPoolTab,Action::BalanceSqueezyTab}:
+            std::vector<Action>{Action::BalanceClearHeartsTab,Action::BalanceRoomHeartsTab,Action::ToggleGoldenChests,Action::GoldenChestCostDown,Action::GoldenChestCostUp,Action::ResetGoldenChests,Action::ToggleWoodenChestLoot,Action::BalanceHangerTab,Action::BalanceChestPoolTab,Action::BalanceSqueezyTab,Action::BalanceLatchKeyTab}:
             balanceRewardsOpen&&balanceShopOpen&&balanceGrabBagOpen?
             std::vector<Action>{Action::ToggleGrabBags,Action::ToggleBagGoldenKeys,Action::GrabBagPriceDown,Action::GrabBagPriceUp,Action::BagBombFuseDown,Action::BagBombFuseUp,Action::BagBombMovementDown,Action::BagBombMovementUp,Action::ResetGrabBags}:
             balanceRewardsOpen&&balanceShopOpen&&balanceBatteryOpen?

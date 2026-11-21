@@ -1,6 +1,6 @@
 # D14a.24 — Squeezy in golden chests
 
-Selected on 2026-11-21 (“lest go!”) after accepted pool-history checkpoint `00d95846`. Squeezy196 is integrated into the main game; developer verification, actual Game/Renderer and CLI checks pass. The user accepted the scoped main-game playtest (“nice perfect! Continue”); this checkpoint records the accepted delivery. See [human-acceptance.json](human-acceptance.json).
+Selected on 2026-11-21 (“lest go!”) after accepted pool-history checkpoint `00d95846`. Squeezy196 is integrated into the main game; developer verification, actual Game/Renderer and CLI checks pass. The user accepted the scoped main-game playtest (“nice perfect! Continue”); the accepted delivery is committed as `3518a70a`. See [human-acceptance.json](human-acceptance.json).
 
 ## Playable check
 
@@ -51,4 +51,4 @@ The main game builds and all eight focused CTest suites pass: Squeezy, chest his
 
 The scoped human playtest is accepted and recorded in this checkpoint. Complete golden/treasure item pools, full native profile/unlocks/cache/callback/global RNG/factory/physics, broader complete room/floor allocation, remaining special contents and live expedition save/resume remain unfinished. Canyon shapes/connections, eight-direction firing and universal dodge remain explicit exceptions. Pixel/performance work stays deferred.
 
-Next proposed: D14a.25 Latch Key343 in golden chests. Preserved XML confirms golden-pool membership, the Luck cache and two soul half-heart units. Verify the exact Luck contribution, key acquisition, stacking and health behavior before implementing live/export/load controls and a short main-game check. This new slice remains unselected. No unrelated bulk parity is resumed.
+Next proposed: D14a.25 Latch Key343 in golden chests. Preserved XML confirms golden-pool membership, the Luck cache and two soul half-heart units. Verify the exact Luck contribution, key acquisition, stacking and health behavior before implementing live/export/load controls and a short main-game check. The user subsequently selected D14a.25 ("ok, continue"); see [Latch Key progress](../d14a25-latch-key/README.md). No unrelated bulk parity is resumed.

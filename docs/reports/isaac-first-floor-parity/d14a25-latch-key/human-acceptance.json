@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-21",
+  "user_statement": "nice it works! Whats next?",
+  "status": "scoped-human-accepted",
+  "scope": "D14a.25 Latch Key golden-chest acquisition, Luck, direct soul health and physical key main-game review",
+  "checkpoint_commit": "recorded in this checkpoint",
+  "next_proposed": "Commit D14a.25, then D14a.26 Torn Photo341 in golden chests with verified Tears/Shot Speed effects, live/export/load controls and a short main-game check",
+  "next_selected": "D14a remaining special rooms and complete recorded-floor integration",
+  "proposal_source": {
+    "item": {
+      "cache": "shotspeed firedelay",
+      "description": "#TORN_PHOTO_DESCRIPTION",
+      "gfx": "collectibles_341_TornPhoto.png",
+      "id": "341",
+      "name": "#TORN_PHOTO_NAME"
+    },
+    "golden_chest_pool_entry": {
+      "Id": "341",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    "xml_sha256": {
+      "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "itempools.xml": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c"
+    },
+    "limits": "XML verifies pool membership and the firedelay/shot-speed cache flags. Exact numeric effects, stacking, cache order and acquisition behavior require native verification before enabling."
+  },
+  "full_native_acceptance": false,
+  "commit_authorization": "ok, lets do this: committing Latch Key, then returning to D14a\u2019s remaining special rooms and complete-floor integration.",
+  "supersedes_next_proposal": "Torn Photo remains unselected catalog work"
+}

@@ -5,7 +5,7 @@
   "scope": "D14a.24 Squeezy golden-chest acquisition, Tears effect and physical soul-heart main-game review",
   "checkpoint_commit": "recorded in this checkpoint",
   "next_proposed": "D14a.25 Latch Key343 in golden chests, verifying Luck, keys and soul-heart acquisition before implementation",
-  "next_selected": null,
+  "next_selected": "D14a.25 Latch Key343",
   "proposal_source": {
     "item": {
       "cache": "luck",
@@ -27,5 +27,6 @@
     },
     "limits": "XML verifies golden-pool membership, Luck cache and two soul half-heart units; exact Luck contribution, key grants/spawns, stacking and native acquisition behavior require verification before implementation."
   },
-  "full_native_acceptance": false
+  "full_native_acceptance": false,
+  "checkpoint": "3518a70a"
 }

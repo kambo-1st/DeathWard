@@ -7,8 +7,8 @@ namespace dw {
 // Bounded supported catalog, in the preserved XML order within each pool.
 // Source profile eligibility and other producers' pools remain separate.
 struct ChestCollectiblePool {
-    static constexpr std::array<int,10> Items{32,255,1,4,8,10,45,55,58,196};
-    std::array<float,10> remaining{1,1,1,1,1,1,1,1,1,1};
+    static constexpr std::array<int,11> Items{32,255,1,4,8,10,45,55,58,196,343};
+    std::array<float,11> remaining{1,1,1,1,1,1,1,1,1,1,1};
     uint16_t removed=0,roomSeen=0;
     bool operator==(const ChestCollectiblePool &)const=default;
     void newRoom(){roomSeen=0;}
@@ -16,13 +16,13 @@ struct ChestCollectiblePool {
     struct Choice {int item=25;uint32_t rngAfter=0;bool fallback=false;};
     // Original ordinary numeric kernel: base weights stay fixed. Reduced
     // weights reject/remap the initial draw; they are not renormalized weights.
-    Choice kernel(uint32_t seed,int pool,bool commit,bool hangerAvailable=true,bool squeezyAvailable=false) {
+    Choice kernel(uint32_t seed,int pool,bool commit,bool hangerAvailable=true,bool squeezyAvailable=false,bool latchKeyAvailable=false) {
         if(!seed)seed=1;
         seed^=seed>>1;seed^=seed<<11;seed^=seed>>6;
         Choice result{25,seed,pool==8};
         // Stable state indices preserve historical evidence; draw order follows XML.
-        std::array<size_t,10> order{};size_t end=0;
-        if(pool==8){if(hangerAvailable)order[end++]=0;if(squeezyAvailable)order[end++]=9;order[end++]=1;}
+        std::array<size_t,11> order{};size_t end=0;
+        if(pool==8){if(hangerAvailable)order[end++]=0;if(squeezyAvailable)order[end++]=9;order[end++]=1;if(latchKeyAvailable)order[end++]=10;}
         else for(size_t i=2;i<9;++i)order[end++]=i;
         constexpr size_t begin=0;
         const float total=float(end);
@@ -60,8 +60,8 @@ struct ChestCollectiblePool {
         }
         return result;
     }
-    int draw(uint32_t seed,bool commit,bool hangerAvailable=true,bool squeezyAvailable=false) {
-        const auto gold=kernel(seed,8,commit,hangerAvailable,squeezyAvailable);
+    int draw(uint32_t seed,bool commit,bool hangerAvailable=true,bool squeezyAvailable=false,bool latchKeyAvailable=false) {
+        const auto gold=kernel(seed,8,commit,hangerAvailable,squeezyAvailable,latchKeyAvailable);
         return gold.fallback?kernel(seed,0,commit).item:gold.item;
     }
 };

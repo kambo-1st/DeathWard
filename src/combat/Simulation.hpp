@@ -11,6 +11,7 @@
 #include "items/Screw.hpp"
 #include "items/WireCoatHanger.hpp"
 #include "items/Squeezy.hpp"
+#include "items/LatchKey.hpp"
 #include "combat/ChestCollectiblePool.hpp"
 #include "combat/BrotherBobby.hpp"
 #include "combat/HaloOfFlies.hpp"
@@ -1122,7 +1123,7 @@ struct ChestPickup {
     bool golden=false;
     bool nativeLoot=false; // Snapshotted on admission.
     uint32_t collectiblePoolSeed=0;
-    bool poolPending=false,poolHangerAvailable=true,poolSqueezyAvailable=false; // Preview at birth; commit once on opening.
+    bool poolPending=false,poolHangerAvailable=true,poolSqueezyAvailable=false,poolLatchKeyAvailable=false; // Preview at birth; commit once on opening.
 };
 struct ChestSupply {
     Vector3 position{};int room=-1;bool bomb=false;CoinTiming timing{};
@@ -1164,6 +1165,7 @@ struct ServiceOffer {
 };
 
 enum class HeartKind { Red, Soul, Black, Eternal, Golden, Bone, Rotten, Blended, Scared };
+struct PendingLatchKey {Vector3 origin{};int room=0,ordinal=0;uint32_t seed=1;};
 struct PendingSqueezyHeart {Vector3 origin{};int room=0,ordinal=0;uint32_t seed=1;float appearanceSpeed=1;};
 struct HeartPickup {Vector3 position{};HeartKind kind=HeartKind::Red;int amount=2,room=0;int sourceSubtype=0;RedHeartTiming timing{};bool placedInLayout=false,shopStock=false;int upgradedShopSlot=-1;};
 struct BlueFlyRuntime {
@@ -1333,6 +1335,8 @@ class Simulation {
     GoldenChestTuning goldenChests{};
     bool sourceWoodenChestLoot=true;
     WireCoatHangerTuning wireCoatHanger{};
+    LatchKeyTuning latchKey{};
+    std::vector<PendingLatchKey> pendingLatchKeys;
     SqueezyTuning squeezy{};
     std::vector<PendingSqueezyHeart> pendingSqueezyHearts;
     bool sourceChestPoolHistory=true;
@@ -1865,9 +1869,11 @@ class Simulation {
     uint32_t temperanceRng_=1;bool ivBagAvailable_=true;
     bool useTemperance();bool useIvBag();bool payBlood(bool portable);
     void updateBloodMachines(float dt);void deliverBloodRewards();void deliverShopCard();
-    uint32_t purseRng_=1,squeezyRng_=1;
+    uint32_t purseRng_=1,squeezyRng_=1,latchKeyRng_=1;
     bool pillUseHeld_=false,pillDropHeld_=false;
     void queuePursePills();
+    void queueLatchKeys();
+    void deliverLatchKeys();
     void queueSqueezyHearts();
     void deliverSqueezyHearts();
     void deliverPursePills();

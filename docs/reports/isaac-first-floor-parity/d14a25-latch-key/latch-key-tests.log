@@ -1,0 +1,9 @@
+PASS 40 native Luck / 32 health / 3456 four-entry pool comparisons
+PASS stacking/composed Luck/unrelated stats/live boundaries/Apply/descent
+PASS physical chest / upgrade / keys / revisit size=0.75
+PASS physical chest / upgrade / keys / revisit size=1.1
+PASS physical chest / upgrade / keys / revisit size=1.5
+PASS capacity/birth timing/99-key cap/deferred Apply
+PASS native rare golden outcome uses existing golden-key actor
+PASS schema68 migration /69 roundtrip / invalid values
+PASS Latch Key delivery

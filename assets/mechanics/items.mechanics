@@ -125,3 +125,7 @@ end
 # D14a.24: item196; fresh acquisition emits soul hearts, Tears stacks.
 item "isaac:collectible:196" "Squeezy" "TEARS / SOUL HEARTS" "Raises Tears and drops two full soul hearts. Copies stack."
 end
+
+# D14a.25: item343; Luck stacks, soul health and key requests occur once per acquisition.
+item "isaac:collectible:343" "Latch Key" "LUCK / SOUL HEART / KEYS" "Raises Luck, grants a full soul heart and drops two keys. Copies stack."
+end

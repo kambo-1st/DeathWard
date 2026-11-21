@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     std::filesystem::path balancePresetPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
-    bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false;
+    bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
     std::string screenshot, scene = "combat";
@@ -110,6 +110,7 @@ int main(int argc, char **argv) {
             }
         }
         else if(arg=="--review-shop-grab-bag")reviewShopGrabBag=true;
+        else if(arg=="--review-latch-key"){reviewLatchKey=true;reviewRoom=0;}
         else if(arg=="--review-squeezy"){reviewSqueezy=true;reviewRoom=0;}
         else if(arg=="--review-chest-pool"){reviewChestPool=true;reviewRoom=0;}
         else if(arg=="--review-wire-coat-hanger"){reviewWireCoatHanger=true;reviewRoom=0;}
@@ -355,6 +356,7 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
+                         " --review-latch-key     Golden-chest Latch Key example / one test key\n"
                          " --review-squeezy       Golden-chest Squeezy example / one test key\n"
                          " --review-chest-pool    Four golden-chest examples / four test keys\n"
                          " --review-wire-coat-hanger  Two labelled golden chest examples / two test keys\n"
@@ -564,7 +566,7 @@ int main(int argc, char **argv) {
         game.expeditionPacing = expeditionPacing;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;
-        game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
+        game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
         game.audioSettings = audioSettings; game.visualSettings = visualSettings; game.audioStatus = audioStatus;
         game.visualStyle = styleChoice.value_or(dw::VisualStyle::Original);
         auto savedAudioSettings = audioSettings;

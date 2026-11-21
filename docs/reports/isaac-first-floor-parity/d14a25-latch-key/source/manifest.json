@@ -1,0 +1,61 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "item": {
+    "cache": "luck",
+    "description": "#LATCH_KEY_DESCRIPTION",
+    "gfx": "collectibles_343_LatchKey.png",
+    "id": "343",
+    "name": "#LATCH_KEY_NAME",
+    "soulhearts": "2"
+  },
+  "golden_pool_entry": {
+    "Id": "343",
+    "Weight": "1",
+    "DecreaseBy": "0.4",
+    "RemoveOn": "0.1"
+  },
+  "luck_cases": 40,
+  "health_cases": 32,
+  "pickup_cases": 64,
+  "pool_cases": 3456,
+  "key_resolver_cases": 1088,
+  "dispatch": "0x72c43b",
+  "windows": [
+    {
+      "name": "luck-group",
+      "start": "0x739c75",
+      "end": "0x739cba",
+      "sha256": "caaab136017a7fed83345d211a02823f49aee9f8c8055bda1bfa22848b3ebfd3"
+    },
+    {
+      "name": "health-gate",
+      "start": "0x72b689",
+      "end": "0x72b752",
+      "sha256": "b38cc4f6271d19eb98e4a8f8994ae1230c4e8d4e4ece311a7bf12da7975fb6d5"
+    },
+    {
+      "name": "dispatch-high",
+      "start": "0x72c332",
+      "end": "0x72c363",
+      "sha256": "390cad9875db1ccaec663dcf6f30c7da46dbd98ceae04dec7d20d75cc800aa64"
+    },
+    {
+      "name": "pickup-dispatch",
+      "start": "0x72b944",
+      "end": "0x72b995",
+      "sha256": "bc28ddc9d53d1ceaca62f6e80b12c33b1715097750062f451194f43bb8e2eb37"
+    },
+    {
+      "name": "pickup-requests",
+      "start": "0x72c43b",
+      "end": "0x72c4e5",
+      "sha256": "994e5ea42350fdcb809f1454a62da5be1f4318c7ccbb74fe15cebb234a1e484d"
+    }
+  ],
+  "xml_sha256": {
+    "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+    "itempools.xml": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c"
+  },
+  "scope": "Original supported stat queries/group/curve with ordinary supplied base; original item343 dispatch/new-pickup gate/count/seed/ordinal and key5.30.0 requests plus ordinary key subtype resolver (charged unlock off) with room position and actor factory hosted. Original reduced-weight kernel with restricted32/196/255/343 entries, profile supplied eligible/Bible off. Full cache/callback/profile/character/modifier/factory/physics/global seed and complete pool acceptance remain open.",
+  "full_native_acceptance": false
+}
