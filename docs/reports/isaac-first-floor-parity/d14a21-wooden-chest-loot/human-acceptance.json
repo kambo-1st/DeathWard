@@ -3,7 +3,7 @@
   "user_statement": "cool, its awesome, whats next?",
   "status": "scoped-human-accepted",
   "scope": "D14a.21 ordinary wooden-chest loot and the launched five-chest main-game review",
-  "checkpoint_commit": "requested",
+  "checkpoint_commit": "e70aa317",
   "next_proposed": "Commit D14a.21, then D14a.22 Wire Coat Hanger32 as another supported golden-chest collectible",
   "next_selected": "D14a.22 Wire Coat Hanger32 in golden chests",
   "proposal_source": "Preserved Repentance items.xml identifies item32/firedelay cache/achievement139; preserved pool8 lists item32. Exact native effect, acquisition eligibility and stacking need verification before implementation.",

@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     std::filesystem::path balancePresetPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
-    bool reviewGoldenChest=false,reviewWoodenChests=false;
+    bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
     std::string screenshot, scene = "combat";
@@ -110,6 +110,7 @@ int main(int argc, char **argv) {
             }
         }
         else if(arg=="--review-shop-grab-bag")reviewShopGrabBag=true;
+        else if(arg=="--review-wire-coat-hanger"){reviewWireCoatHanger=true;reviewRoom=0;}
         else if(arg=="--review-wooden-chests"){reviewWoodenChests=true;reviewRoom=0;}
         else if(arg=="--review-golden-chest"){reviewGoldenChest=true;reviewSourceRoom=87;}
         else if(arg=="--review-golden-key"){reviewGoldenKey=true;reviewShopGrabBag=true;}
@@ -352,6 +353,7 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
+                         " --review-wire-coat-hanger  Two labelled golden chest examples / two test keys\n"
                          " --review-golden-chest  Source87 chest + labelled ordinary/gold test keys\n"
                          " --review-golden-key    Natural gold-key bag + labelled test exit lock\n"
                          " --review-shop-battery   Natural battery stock + test Yum Heart/20 coins (seed15)\n"
@@ -558,7 +560,7 @@ int main(int argc, char **argv) {
         game.expeditionPacing = expeditionPacing;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;
-        game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
+        game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
         game.audioSettings = audioSettings; game.visualSettings = visualSettings; game.audioStatus = audioStatus;
         game.visualStyle = styleChoice.value_or(dw::VisualStyle::Original);
         auto savedAudioSettings = audioSettings;

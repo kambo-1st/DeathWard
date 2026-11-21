@@ -1,0 +1,72 @@
+{
+  "version": "Repentance1.7.9b",
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "item": {
+    "achievement": "139",
+    "cache": "firedelay",
+    "description": "#WIRE_COAT_HANGER_DESCRIPTION",
+    "gfx": "Collectibles_032_WireCoatHanger.png",
+    "id": "32",
+    "name": "#WIRE_COAT_HANGER_NAME"
+  },
+  "achievement": {
+    "id": "139",
+    "text": "\"Wire Coat Hanger\" has appeared in the basement",
+    "gfx": "Achievement_WireCoatHanger.png"
+  },
+  "restricted_pool_entries": [
+    {
+      "Id": "32",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    {
+      "Id": "255",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    }
+  ],
+  "tear_cases": 540,
+  "pool_cases": 524,
+  "windows": [
+    {
+      "name": "hanger-onion-counts",
+      "start": "0x72f922",
+      "end": "0x72fb7c",
+      "sha256": "ea4776601f3822109ce2a587c519ed35d5cf73c35d0f67bbaa9876eca00eaa01"
+    },
+    {
+      "name": "screw-count",
+      "start": "0x72fbcd",
+      "end": "0x72fc21",
+      "sha256": "afa64309b71b8dd6acc374cc37614ee1e5ab2b92a3296fbc556b14b29d30173a"
+    },
+    {
+      "name": "ordinary-curve",
+      "start": "0x73006a",
+      "end": "0x730143",
+      "sha256": "3704b8e20e6209cf978acac5c8105c3f70752547ea0187a8f65b5d3f2f025552"
+    },
+    {
+      "name": "pool-rng",
+      "start": "0x7015e9",
+      "end": "0x701614",
+      "sha256": "b43b7db716c937f70693e80f638f7e52ec6d8b5fb860bc4d876dca6a28238871"
+    },
+    {
+      "name": "weighted-scan",
+      "start": "0x700c60",
+      "end": "0x700e55",
+      "sha256": "c49a31b6ddc61d5f25967e957b7d18b5aaeb8d336345726536ecfeb2e48ea734"
+    }
+  ],
+  "xml_sha256": {
+    "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+    "itempools.xml": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c",
+    "achievements.xml": "7d3eb9582d761fe6d432d3c339b7e1268097e7da8968f45fa2a148cb3deca39b"
+  },
+  "scope": "Original inventory queries and combined Hanger/Onion +0.7-per-copy group plus Screw +0.5, then ordinary curve under supplied base and neutral multiplier. Original first numeric pool8 draw/weighted scan under supplied eligible32/255 entries; before profile/filter/depletion. Hanger requires achievement139 in preserved XML. DW availability is an explicit supported-content override, not native unlock progression. Full cache/callback/character/modifier/actor and pool/profile equivalence remain open.",
+  "full_native_acceptance": false
+}

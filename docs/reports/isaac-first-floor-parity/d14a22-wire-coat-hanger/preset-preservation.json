@@ -1,0 +1,17 @@
+{
+  "source": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a21/campaign.save.balance/export.json",
+  "source_sha256": "d333bc11b16b05bd55b1f7884adb5a6880f9c8717e98ffe832b441143be1e4af",
+  "migrated_sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+  "source_schema": 65,
+  "target_schema": 66,
+  "old_resolved_fields_unchanged": true,
+  "new_resolved_fields": {
+    "wire_coat_hanger": {
+      "available": true,
+      "tears_strength": 1
+    }
+  },
+  "source_untouched": true,
+  "catalog_before": "6e7b8382ade04b60",
+  "catalog_after": "162eac0ee3e7f012"
+}

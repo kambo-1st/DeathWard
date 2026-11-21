@@ -9,6 +9,7 @@
 #include "combat/RoundWorm.hpp"
 #include "world/OpeningBossSelection.hpp"
 #include "items/Screw.hpp"
+#include "items/WireCoatHanger.hpp"
 #include "combat/BrotherBobby.hpp"
 #include "combat/HaloOfFlies.hpp"
 #include "combat/ActiveItem.hpp"
@@ -1326,6 +1327,7 @@ class Simulation {
     bool chestClearRewards=false;
     GoldenChestTuning goldenChests{};
     bool sourceWoodenChestLoot=true;
+    WireCoatHangerTuning wireCoatHanger{};
     bool spawnChest(Vector3 position,uint32_t seed,bool golden=false);
     uint64_t moneyCollected = 0;
     uint64_t moneySpent = 0;

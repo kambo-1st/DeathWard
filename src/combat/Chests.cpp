@@ -1,5 +1,6 @@
 #include "combat/Simulation.hpp"
 #include "combat/ChestGeometry.hpp"
+#include "world/SourceShopStock.hpp"
 
 namespace dw {
 namespace {
@@ -41,9 +42,12 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
     ChestPickup chest;chest.position=position;chest.room=owner;chest.seed=seed;
     chest.heartAppearanceSpeed=redHeartAppearanceSpeed;
     chest.golden=golden;chest.nativeLoot=golden||sourceWoodenChestLoot;
-    chest.contents=golden?goldenChestContents(seed):chest.nativeLoot?woodenChestContents(seed):chestPickupBatches(seed);
+    uint32_t poolSeed=0;
+    chest.contents=golden?goldenChestContents(seed,nullptr,nullptr,&poolSeed):chest.nativeLoot?woodenChestContents(seed):chestPickupBatches(seed);
     if(chest.nativeLoot)for(auto &d:chest.contents) {
-        if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
+        // Resolve at birth; later availability edits never reroll this contents list.
+        if(d.variant==100&&golden)d.subtype=wireCoatHanger.available?sourceTwoCollectibleChoice(poolSeed,32,255):255;
+        else if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
         else if(d.variant==70)d.subtype=sourceOrdinaryPillColor(d.seed);
         else if(d.variant==300)d.subtype=TemperanceCard; // Existing bounded card producer.
         else if(d.variant==50||d.variant==60)d.subtype=1;

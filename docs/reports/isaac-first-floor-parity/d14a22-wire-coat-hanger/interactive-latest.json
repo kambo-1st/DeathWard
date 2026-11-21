@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-21T11:13:24.044189+01:00",
+  "pid": 1258746,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "741",
+    "--review-wire-coat-hanger",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a22/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a22/playtest-20261121-111324/campaign.save"
+  ],
+  "preset_sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+  "seed": 741,
+  "displayed_room": 1,
+  "zoom": 165,
+  "test_golden_chests": 2,
+  "test_keys": 2,
+  "god": false,
+  "manual_acceptance": "pending"
+}

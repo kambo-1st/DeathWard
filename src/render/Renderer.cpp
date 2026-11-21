@@ -1279,6 +1279,15 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
+        if(item.item==32){
+            // Editable low-poly wire silhouette, oriented across the isometric view.
+            const Vector3 right{.7071068f,0,-.7071068f};
+            const auto point=[&](float x,float y){return add(p,add(mul(right,x),{0,y,0}));};
+            const auto wire=[&](float x,float y,float xx,float yy){DrawCylinderEx(point(x,y),point(xx,yy),.035f,.035f,6,Paper);};
+            wire(-.5f,-.2f,.5f,-.2f);wire(-.5f,-.2f,0,.18f);wire(.5f,-.2f,0,.18f);
+            wire(0,.18f,0,.30f);wire(0,.30f,-.10f,.39f);wire(-.10f,.39f,-.10f,.48f);
+            wire(-.10f,.48f,0,.55f);wire(0,.55f,.12f,.52f);wire(.12f,.52f,.14f,.42f);continue;
+        }
         if(item.item==255){
             DrawCylinderEx(add(p,{0,-.35f,0}),add(p,{0,.25f,0}),.07f,.07f,8,Paper);
             DrawCylinderEx(add(p,{0,.25f,0}),add(p,{0,.38f,0}),.22f,.22f,8,Paper);
@@ -2115,6 +2124,12 @@ Action Renderer::expedition(const Game &game) {
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
+        if(game.reviewWireCoatHanger){
+            panel(28,126,500,72,Panel);
+            text("HANGER TEST / 2 GOLD CHESTS / 2 TEST KEYS",42,138,14,Gold);
+            const auto copies=run.itemStacks({"isaac",ItemKind::Collectible,32});
+            text("COPIES: "+std::to_string(copies)+" / TEARS: "+std::to_string(run.effectivePlayerStats().tearsPerSecond).substr(0,4)+" / SECOND",42,162,16,Paper);
+        }
         if(game.reviewWoodenChests)for(const auto &chest:run.chests)if(chest.room==run.room&&!chest.golden&&!chest.opened) {
             int category;woodenChestContents(chest.seed,nullptr,&category);
             const char *label=!chest.nativeLoot?"PREVIOUS LOOT":category==0?"TRINKET":category==1?"WOOD INSIDE":category==2?"GOLD INSIDE":category==4?"PILL":"PICKUPS";
@@ -2695,9 +2710,21 @@ Action Renderer::balancePanel(const Game &game) {
                 if(button(Action::CycleShopCollectiblePool,pool==0?"STEAM SALE TEST":pool==3?"COIN PURSE TEST":pool==2?"BOGO BOMBS TEST":"THREE ITEM POOL",600,449,475,36))return Action::CycleShopCollectiblePool;
             }
             text(game.hasPendingMapChanges()?"PENDING / RESETS THIS FLOOR":"MAP SETTINGS APPLIED",stock?205:585,stock?495:461,14,Muted);
+        } else if(game.balanceGoldenChestsOpen&&game.balanceHangerOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
+            const auto &t=game.balancePreset.wireCoatHanger;
+            text("WIRE COAT HANGER",205,220,22,Gold);
+            if(button(Action::ToggleHangerAvailable,t.available?"CHEST ITEM: AVAILABLE":"CHEST ITEM: DISABLED",205,265,400,40,t.available))return Action::ToggleHangerAvailable;
+            text("TEARS EFFECT: "+std::to_string(int(std::round(t.tearsStrength*100)))+"% / SOURCE 100%",205,340,20,Paper);
+            if(button(Action::HangerDown,"- 5%",795,325,130,40))return Action::HangerDown;
+            if(button(Action::HangerUp,"+ 5%",945,325,130,40))return Action::HangerUp;
+            text("Availability affects newly created chests. Owned copies keep working.",205,390,14,Teal);
+            text("Strength affects new shots; current firing wait and flying bullets stay fixed.",205,418,14,Muted);
+            if(button(Action::BalanceGoldenChestsTab,"BACK TO CHEST RULES",205,455,400,40))return Action::BalanceGoldenChestsTab;
+            if(button(Action::ResetHanger,"RESET HANGER",665,455,410,40))return Action::ResetHanger;
         } else if(game.balanceGoldenChestsOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
             const auto &t=game.balancePreset.goldenChests;
             text("CHEST RULES",205,220,22,Gold);
+            if(button(Action::BalanceHangerTab,"WIRE COAT HANGER",665,265,410,40))return Action::BalanceHangerTab;
             if(button(Action::ToggleGoldenChests,t.enabled?"GOLD: OPENING ON":"GOLD: OPENING OFF",205,265,400,40,t.enabled))return Action::ToggleGoldenChests;
             text("KEY COST: "+std::to_string(t.keyCost)+" / SOURCE 1",205,340,22,Paper);
             if(button(Action::GoldenChestCostDown,"- 1",795,325,130,40))return Action::GoldenChestCostDown;
