@@ -155,6 +155,7 @@ add_library(deathward_core
     src/world/RailArena.cpp
     src/world/FlightNavigation.cpp
     src/world/Breakables.cpp
+    src/world/SourceFloorContents.cpp
     src/world/RoomHeartLayouts.cpp
     src/world/FloorDressing.cpp
     src/combat/FloorEncounters.cpp
@@ -1107,6 +1108,10 @@ if(BUILD_TESTING)
     target_include_directories(deathward_red_heart_timing_reference_tests PRIVATE src)
     target_compile_definitions(deathward_red_heart_timing_reference_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME red_heart_timing_reference COMMAND deathward_red_heart_timing_reference_tests)
+    add_executable(deathward_source_floor_tests tests/source_floor_contents_tests.cpp)
+    target_link_libraries(deathward_source_floor_tests PRIVATE deathward_core)
+    target_compile_definitions(deathward_source_floor_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME complete_source_floor_contents COMMAND deathward_source_floor_tests)
     add_executable(deathward_room_heart_tests tests/room_heart_tests.cpp)
     target_link_libraries(deathward_room_heart_tests PRIVATE deathward_core)
     add_test(NAME room_heart_layouts COMMAND deathward_room_heart_tests)

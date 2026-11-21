@@ -1,0 +1,127 @@
+{
+  "status": "developer_checks_passed_scoped_human_accepted",
+  "base_commit": "f4e7d5ff",
+  "preset": {
+    "source_schema": 74,
+    "export_schema": 75,
+    "preserved_resolved_fields": 77,
+    "default_zoom": 165,
+    "source_sha256": "ec41e45dd643cfdfa954254d8a3f2856dd24b43c7ca624a724d32f7c365b643f"
+  },
+  "pool": {
+    "records": 18,
+    "original_slots": 341,
+    "combat_records": 11,
+    "quiet_records": 7,
+    "full_native_floor_parity": false
+  },
+  "checks": {
+    "ctest_suites": 6,
+    "generated_floors": 31,
+    "reserved_rooms": 120,
+    "omitted_rooms": 7,
+    "distinct_runtime_records": 18,
+    "source_slots_checked": 1603,
+    "actual_game_renderer": "pass",
+    "separate_process_resume": "pass",
+    "previous_preset_values": "all77 preserved",
+    "quiet_room_witnesses": "quiet-witnesses.json",
+    "ui_screenshot_inspected": true,
+    "interactive_cli_running": true
+  },
+  "walkthrough": {
+    "seed": 2,
+    "normal_start_health": 6,
+    "debug_mutations": false,
+    "rooms": [
+      {
+        "displayed": 1,
+        "kind": 3,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": -1,
+        "source_obstacles": -1
+      },
+      {
+        "displayed": 2,
+        "kind": 0,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": 51,
+        "source_obstacles": 51
+      },
+      {
+        "displayed": 3,
+        "kind": 0,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": 108,
+        "source_obstacles": 108
+      },
+      {
+        "displayed": 4,
+        "kind": 0,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": 633,
+        "source_obstacles": 633
+      },
+      {
+        "displayed": 5,
+        "kind": 3,
+        "secret": false,
+        "sacrifice": true,
+        "source_combat": -1,
+        "source_obstacles": -1
+      },
+      {
+        "displayed": 6,
+        "kind": 0,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": 4,
+        "source_obstacles": 4
+      },
+      {
+        "displayed": 7,
+        "kind": 4,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": -1,
+        "source_obstacles": -1
+      },
+      {
+        "displayed": 8,
+        "kind": 1,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": -1,
+        "source_obstacles": -1
+      },
+      {
+        "displayed": 9,
+        "kind": 2,
+        "secret": false,
+        "sacrifice": false,
+        "source_combat": 2012,
+        "source_obstacles": 2012
+      }
+    ],
+    "shop_purchase": true,
+    "custom_ore_used": false,
+    "boss": "Duke",
+    "reward": "Screw255",
+    "descent_to_floor": 2,
+    "simulation_seconds": 276.067,
+    "milestone_resume_comparisons": 15,
+    "human_accepted": false
+  },
+  "unfinished": [
+    "Full native eligibility/pools/frequencies/descriptor order and initial RNG",
+    "Unsupported pickup subtype/profile outcomes and full actor/physics equivalence",
+    "Remaining special-room content/map artifact/ultra-secret",
+    "Cross-build live-save migration",
+    "Pixel and performance work"
+  ],
+  "human_acceptance": "human-acceptance.json"
+}

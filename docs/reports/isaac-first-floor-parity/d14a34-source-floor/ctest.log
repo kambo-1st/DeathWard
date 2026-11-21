@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+    Start 162: combat_rock_room
+1/6 Test #162: combat_rock_room .................   Passed    3.97 sec
+    Start 161: heart_rock_room
+2/6 Test #161: heart_rock_room ..................   Passed    2.40 sec
+    Start 222: ordinary_room_props
+3/6 Test  #14: expedition_save_resume ...........   Passed   10.11 sec
+    Start 151: balance_preset_contract
+4/6 Test #222: ordinary_room_props ..............   Passed    3.80 sec
+    Start 159: complete_source_floor_contents
+5/6 Test #151: balance_preset_contract ..........   Passed    0.59 sec
+6/6 Test #159: complete_source_floor_contents ...   Passed   12.43 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  22.60 sec

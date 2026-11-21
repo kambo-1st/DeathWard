@@ -1,0 +1,34 @@
+{
+  "sacrifice_room_setting": false,
+  "reason": "Leaves the retained quiet room role available for ordinary content selection. No template forcing.",
+  "witnesses": [
+    {
+      "seed": 14,
+      "source_record": 32
+    },
+    {
+      "seed": 17,
+      "source_record": 26
+    },
+    {
+      "seed": 20,
+      "source_record": 87
+    },
+    {
+      "seed": 34,
+      "source_record": 91
+    },
+    {
+      "seed": 51,
+      "source_record": 31
+    },
+    {
+      "seed": 69,
+      "source_record": 214
+    },
+    {
+      "seed": 102,
+      "source_record": 30
+    }
+  ]
+}

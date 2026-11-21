@@ -10,7 +10,7 @@ inline Vector3 sourceCombatSpawn(const RoomLayout &room, int slot) {
     // Embed the source formation uniformly in the retained canyon basin.
     // This is a dynamic spatial adapter, not native room geometry/pressure parity.
     const auto size=sub(room.bounds.max,room.bounds.min);
-    const float cell=std::min(size.x*.86f/13.f,size.z*.86f/7.f);
+    const float cell=room.wholeSourceContents&&room.sourcePropCellOverride>0?room.sourcePropCellOverride:std::min(size.x*.86f/13.f,size.z*.86f/7.f);
     return add(room.center,{(slot==0?-1.f:1.f)*cell,0,0});
 }
 } // namespace dw

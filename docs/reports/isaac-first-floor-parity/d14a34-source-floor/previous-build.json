@@ -1,0 +1,7 @@
+{
+  "accepted_commit": "f4e7d5ff",
+  "executable": "/home/kambo/.local/share/deathward/reviews/first-floor-d18/accepted-build/deathward",
+  "sha256": "b8fa43ab585256f52719cf7f89561531f456d490fe2627b1d421ed1dc90b4c85",
+  "assets": "Unchanged local assets via symlink; this is a local compatibility copy, not a packaged release",
+  "resume_command": "/home/kambo/.local/share/deathward/reviews/first-floor-d18/accepted-build/deathward --expedition --mute --save /home/kambo/.local/share/deathward/reviews/first-floor-d18/campaign.save"
+}

@@ -79,7 +79,7 @@ void planBoundaryRiver(const Arena &arena, CanyonTerrain &field) {
         for (int i = 0; i < int(arena.rooms.size()); ++i)
             if (!arena.rooms[size_t(i)].secret&&dot(arena.rooms[size_t(i)].center, outward) >= outer - .1f &&
                 !(arena.profile.active()&&arena.rooms[size_t(i)].kind==RoomKind::Boss)&&
-                arena.rooms[size_t(i)].sourceCombatTemplate<0&&arena.rooms[size_t(i)].sourceObstacleTemplate<0)
+                !arena.rooms[size_t(i)].wholeSourceContents&&arena.rooms[size_t(i)].sourceCombatTemplate<0&&arena.rooms[size_t(i)].sourceObstacleTemplate<0)
                 rooms.push_back(i);
         if(rooms.empty())continue;
         std::stable_sort(rooms.begin(), rooms.end(), [&](int a, int b) {
@@ -131,7 +131,7 @@ void planInteriorRiver(const Arena &arena, CanyonTerrain &field) {
     std::erase_if(links,[&](int index) {
         const auto &p=arena.passages[size_t(index)];
         const auto &room=arena.rooms[size_t(p.rooms[0]==0?p.rooms[1]:p.rooms[0])];
-        return room.sacrifice||room.secret||room.sourceCombatTemplate>=0||room.sourceObstacleTemplate>=0||room.sourceTreasureTemplate>=0||room.sourceShopTemplate>=0;
+        return room.sacrifice||room.secret||room.wholeSourceContents||room.sourceCombatTemplate>=0||room.sourceObstacleTemplate>=0||room.sourceTreasureTemplate>=0||room.sourceShopTemplate>=0;
     });
     if (links.size() < 2)
         return;

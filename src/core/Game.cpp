@@ -247,7 +247,7 @@ void Game::launch(bool freeMission) {
                                                   nextBalancePreset?nextBalancePreset->shopCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->treasureCollectiblePool:1,
                                                   nextBalancePreset?nextBalancePreset->monstro:MonstroTuning{},
-                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSuperSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSacrificeRooms:true);
+                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSuperSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSacrificeRooms:true,nextBalancePreset?nextBalancePreset->sourceFloorContents:true);
     startExpedition(std::move(candidate));
     if(search&&arrivalStage()==ArrivalStage::Trail)ArrivalQuest::advance(campaign,ArrivalStage::Trail);
     if(account&&arrivalStage()==ArrivalStage::RourkeTrail)ArrivalQuest::advance(campaign,ArrivalStage::RourkeTrail);
@@ -303,7 +303,7 @@ void Game::perform(Action action) {
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
            (action<Action::BalanceTrinketTab||action>Action::ResetTrinkets)&&action!=Action::WhipDown&&action!=Action::WhipUp&&
-           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms&&action!=Action::ToggleSuperSecretRooms&&(action<Action::BalanceBeggarTab||action>Action::ResetSacrifice))return;
+           (action<Action::BalanceHaloTab||action>Action::ResetLatchKey)&&action!=Action::ToggleSecretRooms&&action!=Action::ToggleSuperSecretRooms&&(action<Action::BalanceBeggarTab||action>Action::ToggleSourceFloorContents))return;
         if(balanceOpen&&action!=Action::None)balancePathEditing=false;
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
@@ -844,6 +844,7 @@ void Game::perform(Action action) {
             setRoomSize(std::clamp(std::round(balanceDraft.roomSizeScale*100+(action==Action::RoomSizeUp?1:-1))/100,.75f,1.5f));break;
         case Action::RouteLengthDown:case Action::RouteLengthUp:
             setRouteLength(std::clamp(std::round(balanceDraft.routeLengthScale*100+(action==Action::RouteLengthUp?1:-1))/100,.25f,2.f));break;
+        case Action::ToggleSourceFloorContents:balanceDraft.sourceFloorContents=!balanceDraft.sourceFloorContents;balanceNotice="Whole rooms staged: needs source rooms, source layouts and props. Apply map changes.";break;
         case Action::ToggleSourceCombatRoom:setSourceCombatRoom(!balanceDraft.sourceCombatRoom);break;
         case Action::ApplyMapChanges:applyMapChanges();break;
         case Action::DefaultZoomDown:case Action::DefaultZoomUp:
@@ -1447,7 +1448,7 @@ std::vector<Action> Game::menuActions() const {
             std::vector<Action>{Action::BalancePillsTab,Action::BalanceTreasureTab,Action::TearsDown,Action::TearsUp,Action::ShotSpeedDown,Action::ShotSpeedUp,Action::RangeDown,Action::RangeUp,Action::ResetShooting}:
             std::vector<Action>{Action::SpeedDown,Action::SpeedUp,Action::DefaultZoomDown,Action::DefaultZoomUp,Action::DefaultZoomCurrent,Action::DefaultZoomReset,
                 Action::RoomSizeDown,Action::RoomSizeUp,Action::RoomMinDown,Action::RoomMinUp,Action::RoomMaxDown,Action::RoomMaxUp,Action::RoomRangeAuto,
-                Action::RouteLengthDown,Action::RouteLengthUp,Action::ApplyMapChanges,Action::ToggleSourceCombatRoom,Action::ResetBalance};
+                Action::RouteLengthDown,Action::RouteLengthUp,Action::ApplyMapChanges,Action::ToggleSourceCombatRoom,Action::ToggleSourceFloorContents,Action::ResetBalance};
         actions.insert(actions.end(),page.begin(),page.end());
         actions.insert(actions.end(),{Action::ExportBalance,Action::LoadBalance,Action::RememberBalance,Action::EditBalancePath});
         return actions;

@@ -30,6 +30,7 @@ void Arena::prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts) {
         auto &boss=rooms.back();
         boss.sourceCombatTemplate=boss.sourceObstacleTemplate=RecordedDukeRoom;
     }
+    if(std::any_of(rooms.begin(),rooms.end(),[](const auto &r){return r.wholeSourceContents;}))return;
     std::vector<int> eligible;
     for(int i=1;i<roomCount()-1;++i) {
         const auto &layout=rooms[size_t(i)];

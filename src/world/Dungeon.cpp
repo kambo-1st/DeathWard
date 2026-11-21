@@ -90,7 +90,7 @@ bool connectedFloor(const Arena &arena, Box bounds, float radius) {
 } // namespace
 
 Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tutorial, StoryRoom story,
-             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms,bool superSecretRooms,bool sacrificeRooms)
+             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms,bool superSecretRooms,bool sacrificeRooms,bool sourceFloorContents)
     : visualSeed(seed), theme(missionTheme), profile(floorProfile) {
     if(roomHeartLayouts<0||roomHeartLayouts>2)throw std::invalid_argument("Invalid room-heart layout mode");
     if(dimensions.minHalfTiles<5||dimensions.maxHalfTiles<dimensions.minHalfTiles||dimensions.maxHalfTiles>10||
@@ -498,6 +498,13 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
             site.sourceRoomSpawnSeed=sourceRoomDescriptorSeeds(site.sourceRoomSelectionSeed).spawn;
         }
     }
+    const bool wholeSource=sourceFloorContents&&sourceCombatRoom&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0&&roomHeartLayouts==1&&propLayouts==1;
+    if(wholeSource)for(int i=1;i<roomCount()-1;++i) {
+        auto &r=rooms[size_t(i)];
+        if(!r.secret&&!r.sacrifice&&!r.vacantServiceSite&&r.story==StoryRoom::None&&(r.kind==RoomKind::Combat||r.kind==RoomKind::Empty)) {
+            r.wholeSourceContents=true;r.sourceCombatTemplate=-1;
+        }
+    }
     if(!tutorial)prepareRoomHeartLayouts(seed,roomHeartLayouts,propLayouts);
     if(!tutorial&&profile.active()&&profile.floor==0&&theme==MissionTheme::Canyon&&roomHeartLayouts==1&&treasurePool>=0) {
         for(int i=0;i<roomCount();++i) {
@@ -520,10 +527,18 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
         buildCanyon(*this, canyonRiver);
         if(!fitRecordedPropRoom())buildCanyon(*this,canyonRiver);
     }
+    if(wholeSource)prepareSourceFloorContents(seed);
     dressStoryRoom();
     if(profile.active()) { dressFloor(); prepareBossArena(); }
     if(profile.bossRails)prepareRailArena();
     prepareSourceHeartRocks();
+    for(auto &key:keys)if(rooms[size_t(key.room)].wholeSourceContents&&(blocked(key.position,.48f)||path(rooms[size_t(key.room)].entry,key.position,.48f).empty())) {
+        const auto start=rooms[size_t(key.room)].entry;key.position=start;
+        for(const auto &tile:floorCells) {
+            Vector3 at{(tile.first+.5f)*FloorTile,.85f,(tile.second+.5f)*FloorTile};
+            if(roomAt(at)==key.room&&!blocked(at,.6f)&&planarDistance(start,at)<3&&!path(start,at,.48f).empty()){key.position=at;break;}
+        }
+    }
     if(secretRoom>=0||superSecretRoom>=0)prepareMinePortals();
     if(secretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSecretContents();
     if(superSecretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSuperSecretMachine();

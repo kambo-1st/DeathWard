@@ -1,0 +1,9 @@
+{
+  "pid": 1846631,
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a34/campaign.save",
+  "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+  "seed": 2,
+  "direct_review_teleport": false,
+  "command": "/home/kambo/workspace/DeathWard/build/deathward --expedition --seed 2 --mute --save /home/kambo/.local/share/deathward/reviews/first-floor-d14a34/campaign.save --balance-preset /home/kambo/.local/share/deathward/reviews/first-floor-d14a32/campaign.save.balance/export.json",
+  "human_acceptance": "scoped acceptance recorded in human-acceptance.json"
+}

@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 159: complete_source_floor_contents
+1/1 Test #159: complete_source_floor_contents ...   Passed   10.65 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  10.66 sec

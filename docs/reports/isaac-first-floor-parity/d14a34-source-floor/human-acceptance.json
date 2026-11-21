@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-21",
+  "user_message": "Nice it works!",
+  "accepted": true,
+  "scope": "Scoped main-game acceptance of D14a.34 supported whole-room content allocation after the seed2 handoff. The message does not establish an exhaustive floor walkthrough or full native parity.",
+  "commit_requested": true,
+  "commit_status": "included in this checkpoint",
+  "full_native_acceptance": false,
+  "next_proposed": "User selected committing D14a.34 and integrating Full Fly1.704.0 and mixed1.414.0 into whole-room allocation.",
+  "next_implementation_selected": true
+}

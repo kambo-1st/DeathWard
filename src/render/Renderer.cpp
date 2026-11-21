@@ -3242,10 +3242,7 @@ Action Renderer::balancePanel(const Game &game) {
         text(game.run?"Apply regenerates this floor for testing: encounters/pickups reset; player/build retained.":
                      "Apply saves map settings before generation. Range is before room size %.",205,441,12,Muted);
         if(button(Action::ToggleSourceCombatRoom,game.balanceDraft.sourceCombatRoom?"SOURCE COMBAT ROOM: ON":"SOURCE COMBAT ROOM: OFF",205,462,380,34))return Action::ToggleSourceCombatRoom;
-        std::string sourceRoom="Opening floor / two Gapers / pending until Apply";
-        if(game.run)for(size_t i=0;i<game.run->arena.rooms.size();++i)
-            if(game.run->arena.rooms[i].sourceCombatTemplate==47)sourceRoom="Active: room "+std::to_string(i+1)+" / two Gapers";
-        text(sourceRoom,610,474,13,Teal);
+        if(button(Action::ToggleSourceFloorContents,game.balanceDraft.sourceFloorContents?"WHOLE ROOM CONTENTS: ON":"WHOLE ROOM CONTENTS: OFF",610,462,465,34))return Action::ToggleSourceFloorContents;
     } else if(game.balancePillsOpen&&game.balanceTemperanceOpen) {
         const auto &t=game.balancePreset.temperance;
         text("TEMPERANCE / BLOOD",205,182,22,Gold);
