@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-21",
+  "accepted_previous_commit": "2379a325",
+  "status": "enabled for human review",
+  "build": "pass",
+  "native_reward_cases": 4108,
+  "native_reward_gate_cases": 24,
+  "cpp_reward_comparisons": 4108,
+  "ctest_passed": 6,
+  "ctest_total": 6,
+  "generated_sizes": [
+    0.75,
+    1,
+    1.5
+  ],
+  "actual_game_renderer": "pass: walking, source penny collection, health, revisit, mouse tuning, export/load, staged Apply, retry, remembered startup",
+  "cli_preset_loads": [
+    "schema73 previous user",
+    "schema74 migrated baseline",
+    "schema74 custom/off"
+  ],
+  "previous_resolved_fields_unchanged": 75,
+  "review_seed": 2,
+  "displayed_room": 5,
+  "initial_red_half_hearts": 6,
+  "zoom_percent": 165,
+  "enabled_offerings": 2,
+  "later_offerings_enabled": false,
+  "complete_source_room": false,
+  "human_acceptance": false,
+  "full_native_acceptance": false
+}

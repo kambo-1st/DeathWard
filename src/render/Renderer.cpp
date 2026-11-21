@@ -918,6 +918,18 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 dynamiteStick(p,scale);
             }
         }
+        for(const auto &site:run.arena.rooms)if(site.sacrifice&&visible(site.bounds)) {
+            auto p=site.center;p.y=0;
+            const bool active=run.sacrificeTuning.enabled&&run.sacrificeState.offerings<EnabledSacrificeOfferings;
+            // Editable frontier spike trap: heavy timber rim, iron bed, nine low-poly teeth.
+            DrawCube(add(p,{0,.08f,0}),2.3f,.16f,2.3f,Color{77,53,37,255});
+            DrawCube(add(p,{0,.18f,0}),2.08f,.08f,2.08f,Color{67,66,62,255});
+            for(int x=-1;x<=1;++x)for(int z=-1;z<=1;++z) {
+                const auto base=add(p,{x*.61f,.22f,z*.61f});
+                DrawCylinderEx(base,add(base,{0,active?.58f:.06f,0}),.19f,.015f,4,active?Color{177,165,143,255}:Color{94,91,80,255});
+            }
+            for(int side:{-1,1})DrawCube(add(p,{side*1.11f,.23f,0}),.12f,.18f,2.3f,Color{108,75,48,255});
+        }
         for(const auto &site:run.arena.rooms)if(site.sourceSecretTemplate==8&&visible(site.bounds)) {
             const auto p=secretCell(site,6,1);
             if(!site.keeper.destroyed) {
@@ -2079,7 +2091,7 @@ void Renderer::dungeonMap(const Game &game) {
             rectangle(box, i == run.room ? Gold : run.rooms[size_t(i)].cleared ? Teal : Border);
         auto at = point(run.arena.rooms[size_t(i)].center);
         const auto kind = run.arena.rooms[size_t(i)].kind;
-        std::string label = kind==RoomKind::Service?(run.arena.rooms[size_t(i)].service==RoomService::Surgeon?"H":"D"):kind == RoomKind::Shop    ? "S"
+        std::string label = run.arena.rooms[size_t(i)].sacrifice?"^":kind==RoomKind::Service?(run.arena.rooms[size_t(i)].service==RoomService::Surgeon?"H":"D"):kind == RoomKind::Shop    ? "S"
                             : kind == RoomKind::Power ? "P"
                             : kind == RoomKind::Boss  ? "B"
                             : kind == RoomKind::Empty ? "E"
@@ -2276,6 +2288,12 @@ Action Renderer::expedition(const Game &game) {
             const float x=screen.x/sx_-90,y=screen.y/sy_-45;panel(x,y,180,43,Panel);
             text("COIN BANK "+std::to_string(run.donation.bank%1000),x+8,y+5,13,Gold);
             text(m.phase==CoinDonationMachine::Phase::Jammed?"JAMMED":!run.coinDonationTuning.enabled?"DISABLED":"TOUCH: 1 COIN",x+8,y+23,13,Paper);
+        }
+        if(run.arena.sacrificeRoom==run.room) {
+            const bool done=run.sacrificeState.offerings>=EnabledSacrificeOfferings;
+            panel(450,115,480,52,Ink);
+            text("SACRIFICE / "+std::to_string(run.sacrificeState.offerings)+" OF 2 OFFERINGS",465,124,15,Gold);
+            text(done?"Later offerings are not available yet.":!run.sacrificeTuning.enabled?"Offerings are disabled in tuning.":"Walk onto spikes. Cost: "+std::to_string(run.sacrificeTuning.healthCost)+" half hearts.",465,147,12,Paper);
         }
         for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone&&planarDistance(m.position,run.player.position)<5) {
             auto at=m.position;at.y=2.1f;const auto screen=GetWorldToScreen(at,game.camera);
@@ -2900,6 +2918,19 @@ Action Renderer::balancePanel(const Game &game) {
             text("Gold keys open for free. Loot policy changes affect new chests.",205,418,14,Muted);
             if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
+        } else if(game.balanceRoomHeartsOpen&&game.balanceSacrificeOpen) {
+            const auto &t=game.balancePreset.sacrifice;
+            text("SACRIFICE / FIRST TWO OFFERINGS",205,214,22,Gold);
+            text("Source: one full heart; 50% chance of one penny.",205,249,14,Paper);
+            if(button(Action::ToggleSacrificeRooms,game.balanceDraft.sourceSacrificeRooms?"ROOM: ON (APPLY)":"ROOM: OFF (APPLY)",205,280,420,35,game.balanceDraft.sourceSacrificeRooms))return Action::ToggleSacrificeRooms;
+            if(button(Action::ToggleSacrifice,t.enabled?"OFFERINGS: ON":"OFFERINGS: OFF",655,280,420,35,t.enabled))return Action::ToggleSacrifice;
+            text("COST: "+std::to_string(t.healthCost)+" HALF HEARTS"+(t.healthCost==2?"":" (TEST OVERRIDE)"),205,339,17,Paper);
+            if(button(Action::SacrificeCostDown,"-1",820,327,100,35))return Action::SacrificeCostDown;
+            if(button(Action::SacrificeCostUp,"+1",935,327,100,35))return Action::SacrificeCostUp;
+            if(button(Action::ResetSacrifice,"RESET OFFERINGS",205,385,420,40))return Action::ResetSacrifice;
+            if(button(Action::ApplyMapChanges,game.hasPendingMapChanges()?"APPLY MAP CHANGES":"MAP SETTINGS APPLIED",655,385,420,40,game.hasPendingMapChanges()))return Action::ApplyMapChanges;
+            text("Cost/on-off edits apply on next contact; paid offerings stay fixed.",205,447,14,Teal);
+            text("Later offerings and surrounding source props are still unfinished.",205,477,14,Muted);
         } else if(game.balanceRoomHeartsOpen&&game.balanceBeggarOpen&&game.balanceBeggarExplosionsOpen) {
             const auto &t=game.balancePreset.coinBeggar;
             text("COIN BEGGAR / DESTRUCTION",205,214,22,Gold);
@@ -2951,7 +2982,7 @@ Action Renderer::balancePanel(const Game &game) {
             if(button(Action::ApplyMapChanges,game.hasPendingMapChanges()?"APPLY MAP CHANGES":"MAP SETTINGS APPLIED",205,427,420,40,game.hasPendingMapChanges()))return Action::ApplyMapChanges;
             if(button(Action::BalancePropsTab,"FIRE / POOP",655,427,420,40))return Action::BalancePropsTab;
             if(button(Action::BalanceBeggarTab,"COIN BEGGAR",655,476,420,30))return Action::BalanceBeggarTab;
-            text("Apply resets encounters; keeps your build.",205,480,13,Muted);
+            if(button(Action::BalanceSacrificeTab,"SACRIFICE",205,476,420,30))return Action::BalanceSacrificeTab;
         } else {
         const auto &p=game.balancePreset;
         text("ROOM-CLEAR REWARDS",205,184,22,Gold);

@@ -90,7 +90,7 @@ bool connectedFloor(const Arena &arena, Box bounds, float radius) {
 } // namespace
 
 Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tutorial, StoryRoom story,
-             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms,bool superSecretRooms)
+             int requestedRooms, FloorDimensions dimensions, FloorProfile floorProfile, bool sourceCombatRoom,int roomHeartLayouts,bool requestedRoomLocks,int propLayouts,int treasurePool,bool recordedShop,bool secretRooms,bool superSecretRooms,bool sacrificeRooms)
     : visualSeed(seed), theme(missionTheme), profile(floorProfile) {
     if(roomHeartLayouts<0||roomHeartLayouts>2)throw std::invalid_argument("Invalid room-heart layout mode");
     if(dimensions.minHalfTiles<5||dimensions.maxHalfTiles<dimensions.minHalfTiles||dimensions.maxHalfTiles>10||
@@ -476,6 +476,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(profile.active())allocateServices();
     if(secretRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0)prepareSecretAccess();
     if(superSecretRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0)prepareSecretAccess(true);
+    if(sacrificeRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0&&roomHeartLayouts==1&&propLayouts==1)prepareSacrificeAccess();
     if(secretRoom>=0||superSecretRoom>=0)detachSecretRooms();
     sourceRoomLocks=requestedRoomLocks&&!tutorial&&theme==MissionTheme::Canyon&&profile.active();
     if(sourceRoomLocks)applyRoomLockPolicy();
@@ -526,6 +527,11 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(secretRoom>=0||superSecretRoom>=0)prepareMinePortals();
     if(secretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSecretContents();
     if(superSecretRoom>=0&&roomHeartLayouts==1&&propLayouts==1)prepareSuperSecretMachine();
+    if(sacrificeRoom>=0) {
+        auto &site=rooms[size_t(sacrificeRoom)];bool fit=!blocked(site.center,2.2f);
+        for(int link:site.passages){const int side=passages[size_t(link)].rooms[0]==sacrificeRoom?0:1;if(path(doorApproach(link,side),site.center,.48f).empty())fit=false;}
+        if(!fit){site.sacrifice=false;sacrificeRoom=-1;} // Safe omission, never block resize.
+    }
     // Treasure pedestals and shop carts use the reserved room center. Do this after
     // seeded layout/terrain placement so moving the offering cannot reroll
     // other room contents. Center clearance is shared with terrain and decor.

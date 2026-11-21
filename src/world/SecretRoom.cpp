@@ -201,3 +201,19 @@ void Arena::prepareMinePortals() {
     }
 }
 }
+
+namespace dw {
+void Arena::prepareSacrificeAccess() {
+    for(int i=1;i<roomCount()-1;++i) {
+        auto &site=rooms[size_t(i)];
+        if(site.secret||site.kind!=RoomKind::Empty||site.story!=StoryRoom::None||site.passages.empty()||
+           std::any_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==i;}))continue;
+        if(std::any_of(site.passages.begin(),site.passages.end(),[&](int link){return passages[size_t(link)].locked;}))continue;
+        sacrificeRoom=i;site.sacrifice=true;
+        Random rng(visualSeed^0x5341435249464943ULL^uint64_t(i));
+        site.sacrificeSeed=uint32_t(rng.next());if(!site.sacrificeSeed)site.sacrificeSeed=1;
+        // Explicit DW grid-seed adapter. Never claim the recorded native seed/floor order.
+        return;
+    }
+}
+}

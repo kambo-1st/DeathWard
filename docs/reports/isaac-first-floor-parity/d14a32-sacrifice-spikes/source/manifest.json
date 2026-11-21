@@ -1,0 +1,58 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "reward_cases": 4108,
+  "gate_cases": 24,
+  "windows": [
+    {
+      "name": "spike-damage",
+      "start": "0x6edca0",
+      "end": "0x6edd0a",
+      "sha256": "059f08696c6780b6c34473cbc6f48f8905a3f61ce2c9e60387bb65decd01cb09"
+    },
+    {
+      "name": "damage-admission",
+      "start": "0x6db231",
+      "end": "0x6db261",
+      "sha256": "3d5c96b572a725a57c7292a1b9d14460b0c02dac5e91948cfe0c806553ad2428"
+    },
+    {
+      "name": "reward-gates-counter",
+      "start": "0x6db30f",
+      "end": "0x6db3c4",
+      "sha256": "165340bb900fc4f439485365a4d335414771085bc5c32d99dc2f608d89b36644"
+    },
+    {
+      "name": "early-rewards",
+      "start": "0x6db659",
+      "end": "0x6db76a",
+      "sha256": "b0fe184d979fec41038f83e927f3ef55e03e74d351a86fc8ce7c0fbe573c3134"
+    },
+    {
+      "name": "later-dependencies",
+      "start": "0x6db76a",
+      "end": "0x6db93c",
+      "sha256": "b419bba766e88dca72da36fa084506909d97dc868e5e34b80e626064d65184aa"
+    },
+    {
+      "name": "grid-rng-constructor",
+      "start": "0x6dad90",
+      "end": "0x6dadf4",
+      "sha256": "faf98c8500b9f1f177677d7c887ac44d7df4c3bdc078599c5c3ccd47b83f1b66"
+    }
+  ],
+  "grid_rng_shifts": [
+    5,
+    9,
+    7
+  ],
+  "reward_rng_shifts": [
+    1,
+    5,
+    19
+  ],
+  "source_damage_half_hearts": 2,
+  "source_damage_flags": "0x10000080",
+  "source_grid_radius": 11,
+  "scope": "First two sacrifices only, ordinary supplied profile (special bomb achievement flag absent). Source original grid RNG shifts and supplied nonzero grid state; grid seed initialization wrapper remains unverified. Damage gate branch disassembly preserved; full TakeDamage, contact/scheduler, knockback, flying/items and source factory/placement not claimed. Later offerings not enabled.",
+  "full_native_acceptance": false
+}

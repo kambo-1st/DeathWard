@@ -56,6 +56,8 @@ struct RoomLayout {
     // Room-wide condition (e.g. a future Flush effect). A river crossing is
     // not automatically a flooded room: dry banks must remain dry gameplay.
     bool flooded = false;
+    bool sacrifice = false; // Central13.7.0 interaction only; surrounding slots remain open.
+    uint32_t sacrificeSeed=1;
     bool superSecret = false; // D28 optional second hidden room; not native floor selection.
     bool secret = false; // Optional canyon allocation; source floor selection remains separate.
     std::optional<RoomMachineSpawn> bloodMachineSpawn; // Source8.14.20 ordinal1.
@@ -147,6 +149,8 @@ struct Arena {
     void prepareMinePortals();
     void prepareSecretAccess(bool super=false);
     void prepareSuperSecretMachine();
+    void prepareSacrificeAccess();
+    int sacrificeRoom=-1;
     void prepareSecretContents(); // Uniform fit after terrain; source layout mode only.
     std::vector<Box> secretPits; // Grounded exclusion; shots and flight cross above.
     std::vector<Box> floors, boundaryWalls, obstacles, walls;
@@ -165,7 +169,7 @@ struct Arena {
     Arena() = default;
     explicit Arena(uint64_t seed, MissionTheme missionTheme = MissionTheme::Mine, bool canyonRiver = true,
                    bool tutorial = false, StoryRoom story = StoryRoom::None, int rooms = RoomCount,
-                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false,bool secretRooms=false,bool superSecretRooms=false);
+                   FloorDimensions dimensions = {}, FloorProfile profile = {}, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool sourceRoomLocks = false,int propLayouts=0,int treasurePool=-1,bool recordedShop=false,bool secretRooms=false,bool superSecretRooms=false,bool sacrificeRooms=false);
     bool sourceRoomLocks = false; // Ordinary source lock policy adapted to canyon connections.
     void applyRoomLockPolicy();
     void prepareRoomHeartLayouts(uint64_t seed,int mode,int propLayouts=0);
