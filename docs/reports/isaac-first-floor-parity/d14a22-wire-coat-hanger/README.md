@@ -1,5 +1,7 @@
 # D14a.22 — Wire Coat Hanger in golden chests
 
+**Follow-up:** this accepted checkpoint is committed as `d44f6e4f`. Selected [D14a.23](../d14a23-chest-pool-history/README.md) now supersedes its ordinary fixed collectible selection with opening-time pool history. The two-copy Hanger CLI review explicitly bypasses history for its stacking fixture; the effect/controls remain unchanged.
+
 Selected on 2026-11-21 after the user accepted wooden-chest loot. The accepted D14a.21 checkpoint is `e70aa317`. D14a.22 is enabled in the main game, developer-verified and scoped human-accepted (“OK, COOL, NEXT”). This checkpoint records the accepted delivery; it is not full native acceptance.
 
 ## Playable check

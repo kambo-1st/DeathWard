@@ -1,0 +1,69 @@
+{
+  "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+  "kernel_cases": 4416,
+  "stateful_transitions": 240,
+  "chest_gate_cases": 2,
+  "ids": [
+    32,
+    255,
+    1,
+    4,
+    8,
+    10,
+    45,
+    55,
+    58
+  ],
+  "windows": [
+    {
+      "name": "picker",
+      "start": "0x700c60",
+      "end": "0x701003",
+      "sha256": "0637e207e0b11ac11ac281406bafc61304475c8b6348018070296cb9d22fea4c"
+    },
+    {
+      "name": "ordinary-wrapper",
+      "start": "0x7015e9",
+      "end": "0x7017e2",
+      "sha256": "2cb200bc5197b3a50cec65837761193d6d5b45141aca23547c4127cbee67f2da"
+    },
+    {
+      "name": "temporary-reset",
+      "start": "0x704a50",
+      "end": "0x704a8d",
+      "sha256": "806b2a78e4fd4068637971f11ff6f094e837a563018a533bc3ea9a99f0122638"
+    },
+    {
+      "name": "collection-removal",
+      "start": "0x701bd0",
+      "end": "0x701cb1",
+      "sha256": "9cafae7da526570ace76970446d8d6ced075e5304870d8822af3973c61d82b38"
+    },
+    {
+      "name": "chest-gate",
+      "start": "0x6b1ed3",
+      "end": "0x6b1ef9",
+      "sha256": "60746f7d8b9d532456c4d7d2f4e59ccf1c9c08c46bc3570f15e80e63908aa099"
+    },
+    {
+      "name": "opening-call",
+      "start": "0x6bd63a",
+      "end": "0x6bd68e",
+      "sha256": "076a049b938b7e5b1fb44b0757ac6b43cc6ab21e6f906c63bfc36135100054c8"
+    },
+    {
+      "name": "room-reset-call",
+      "start": "0x7b10e0",
+      "end": "0x7b114e",
+      "sha256": "00c8a80201f9bd0a33f5de85897757d0b72c64892ade438087b4188c2c83a3b1"
+    },
+    {
+      "name": "collection-call",
+      "start": "0x6c1238",
+      "end": "0x6c1280",
+      "sha256": "c14d91efc51ccb507f9bee4ffa7ea33ed54ab1b392f5f1a7826c6563e3da0b93"
+    }
+  ],
+  "scope": "Original ordinary RNG/picker/rejection remap/weight update/removal/temp blacklist/fallback-request logic. Source eligibility supplied true and Bible gate false; pool8 fallback request recorded then pool0 kernel executed for stateful sequences. Source room-reset and ordinary collection callsites preserved. Full source pools/profile/character/modifier/callback/factory/scheduler/save equivalence remains open.",
+  "full_native_acceptance": false
+}

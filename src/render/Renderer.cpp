@@ -2120,13 +2120,26 @@ Action Renderer::expedition(const Game &game) {
         for(const auto &chest:run.chests)if(chest.room==run.room&&chest.golden&&!chest.opened) {
             auto at=chest.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
             const float x=screen.x/sx_-90,y=screen.y/sy_+15;
-            panel(x,y,180,44,Panel);text("GOLDEN CHEST",x+8,y+5,14,Paper);
+            panel(x,y,180,44,Panel);text(game.reviewChestPool?"TEST CHEST "+std::to_string(size_t(&chest-run.chests.data())+1):"GOLDEN CHEST",x+8,y+5,14,Paper);
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
+        if(game.reviewChestPool)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
+            const auto *item=run.content->item({"isaac",ItemKind::Collectible,uint32_t(drop.item)});
+            if(!item)continue;
+            auto at=drop.position;at.y=1.2f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-100,y=screen.y/sy_-18;panel(x,y,200,24,Panel);text(item->name,x+7,y+5,12,Paper);
+        }
+        if(game.reviewChestPool){
+            panel(28,126,530,96,Panel);
+            text("POOL TEST / 4 GOLD CHESTS / 4 TEST KEYS",42,138,14,Gold);
+            const auto &pool=run.chestCollectiblePool;
+            text("HANGER WEIGHT: "+std::to_string(int(std::round(pool.remaining[0]*100)))+"% / SCREW: "+std::to_string(int(std::round(pool.remaining[1]*100)))+"%",42,162,15,Paper);
+            text(run.sourceChestPoolHistory?"OPEN IN ORDER / THEN COLLECT THE UPGRADES":"PREVIOUS DRAW MODE / HISTORY BYPASSED",42,190,13,Teal);
+        }
         if(game.reviewWireCoatHanger){
             panel(28,126,500,72,Panel);
-            text("HANGER TEST / 2 GOLD CHESTS / 2 TEST KEYS",42,138,14,Gold);
+            text("HANGER STACKING TEST / POOL HISTORY BYPASSED",42,138,13,Gold);
             const auto copies=run.itemStacks({"isaac",ItemKind::Collectible,32});
             text("COPIES: "+std::to_string(copies)+" / TEARS: "+std::to_string(run.effectivePlayerStats().tearsPerSecond).substr(0,4)+" / SECOND",42,162,16,Paper);
         }
@@ -2710,6 +2723,19 @@ Action Renderer::balancePanel(const Game &game) {
                 if(button(Action::CycleShopCollectiblePool,pool==0?"STEAM SALE TEST":pool==3?"COIN PURSE TEST":pool==2?"BOGO BOMBS TEST":"THREE ITEM POOL",600,449,475,36))return Action::CycleShopCollectiblePool;
             }
             text(game.hasPendingMapChanges()?"PENDING / RESETS THIS FLOOR":"MAP SETTINGS APPLIED",stock?205:585,stock?495:461,14,Muted);
+        } else if(game.balanceGoldenChestsOpen&&game.balanceChestPoolOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
+            text("GOLDEN CHEST ITEM HISTORY",205,220,22,Gold);
+            const bool enabled=game.balancePreset.sourceChestPoolHistory;
+            if(button(Action::ToggleChestPoolHistory,enabled?"NEW CHESTS: SOURCE HISTORY":"NEW CHESTS: PREVIOUS DRAWS",205,265,870,40,enabled))return Action::ToggleChestPoolHistory;
+            if(game.run){const auto &pool=game.run->chestCollectiblePool;
+                for(int i=0;i<2;++i){const auto bit=uint16_t(1u<<i);
+                    const std::string status=pool.removed&bit?" / REMOVED":pool.roomSeen&bit?" / USED IN THIS ROOM":" / ELIGIBLE";
+                    text(std::string(i==0?"HANGER: ":"SCREW: ")+std::to_string(int(std::round(pool.remaining[size_t(i)]*100)))+"% WEIGHT"+status,205,330+35*i,18,Paper);
+                }
+            }
+            text("Opening consumes a draw. Collecting excludes that item permanently.",205,410,14,Teal);
+            text("Room entry clears temporary exclusions; retry starts fresh history.",205,432,14,Muted);
+            if(button(Action::BalanceGoldenChestsTab,"BACK TO CHEST RULES",205,470,870,32))return Action::BalanceGoldenChestsTab;
         } else if(game.balanceGoldenChestsOpen&&game.balanceHangerOpen&&!game.balanceShopOpen&&!game.balancePropsOpen&&!game.balanceRoomHeartsOpen) {
             const auto &t=game.balancePreset.wireCoatHanger;
             text("WIRE COAT HANGER",205,220,22,Gold);
@@ -2729,8 +2755,8 @@ Action Renderer::balancePanel(const Game &game) {
             text("KEY COST: "+std::to_string(t.keyCost)+" / SOURCE 1",205,340,22,Paper);
             if(button(Action::GoldenChestCostDown,"- 1",795,325,130,40))return Action::GoldenChestCostDown;
             if(button(Action::GoldenChestCostUp,"+ 1",945,325,130,40))return Action::GoldenChestCostUp;
-            text("An owned golden key opens these chests without spending ordinary keys.",205,390,14,Teal);
-            text("Gold controls affect opening. Wood rules affect new chests only.",205,418,14,Muted);
+            if(button(Action::BalanceChestPoolTab,"ITEM POOL HISTORY",205,385,870,30))return Action::BalanceChestPoolTab;
+            text("Gold keys open for free. Loot policy changes affect new chests.",205,418,14,Muted);
             if(button(Action::ToggleWoodenChestLoot,game.balancePreset.sourceWoodenChestLoot?"WOOD LOOT: SOURCE":"WOOD LOOT: PREVIOUS",665,455,410,40,game.balancePreset.sourceWoodenChestLoot))return Action::ToggleWoodenChestLoot;
             if(button(Action::ResetGoldenChests,"RESET GOLDEN CHESTS",205,455,400,40))return Action::ResetGoldenChests;
         } else if(game.balanceRoomHeartsOpen) {

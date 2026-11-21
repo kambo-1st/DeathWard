@@ -16,7 +16,8 @@ struct GoldenChestTuning {
     void validate()const{if(keyCost<0||keyCost>5)throw std::runtime_error("Golden chest cost must be 0-5 keys");}
 };
 // Native ordinary variant50/60 outcome and ordered requests. Pool consumers are
-// separately bounded: collectible pool8 currently supports Screw255 only.
+// separately bounded. The capture hook returns Screw255; production resolves
+// its recorded pool seed through the supported collectible/history adapter.
 inline std::vector<ChestDrop> sourceChestContents(uint32_t seed,bool golden,uint32_t *after=nullptr,int *category=nullptr,uint32_t *poolSeed=nullptr) {
     if(!seed)throw std::invalid_argument("Chest requires a nonzero seed");
     const auto next=[&]{seed^=seed>>4;seed^=seed<<3;seed^=seed>>17;return seed;};

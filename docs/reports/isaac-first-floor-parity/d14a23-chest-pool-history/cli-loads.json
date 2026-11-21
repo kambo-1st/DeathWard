@@ -1,0 +1,38 @@
+[
+  {
+    "case": "schema66",
+    "preset": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a22/campaign.save.balance/export.json",
+    "sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "schema64",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a20-golden-chests/review-preset.json",
+    "sha256": "20f0c4f5a6368c3a44959df749cb101338afce1238a81ec75e5740e2fbb097bf",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "schema67",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a23-chest-pool-history/review-preset.json",
+    "sha256": "346b2a3ca11368bfbc49e64f6bec2a690d2a0b09df087400b2d32dc87b58880d",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  },
+  {
+    "case": "custom67",
+    "preset": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a23-chest-pool-history/test-control-preset.json",
+    "sha256": "a4cadc307e26da888fdfc6cf075a1f2d74dfc6d34b10b03d7fd21c6e0eb591dc",
+    "startup": "pass",
+    "zoom": 165,
+    "god": false,
+    "room": 1
+  }
+]

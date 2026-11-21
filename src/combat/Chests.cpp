@@ -45,8 +45,14 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
     uint32_t poolSeed=0;
     chest.contents=golden?goldenChestContents(seed,nullptr,nullptr,&poolSeed):chest.nativeLoot?woodenChestContents(seed):chestPickupBatches(seed);
     if(chest.nativeLoot)for(auto &d:chest.contents) {
-        // Resolve at birth; later availability edits never reroll this contents list.
-        if(d.variant==100&&golden)d.subtype=wireCoatHanger.available?sourceTwoCollectibleChoice(poolSeed,32,255):255;
+        // Category/seed/policy snapshot at birth. Native pool previews are non-consuming;
+        // their item commits against current history only when opening succeeds.
+        if(d.variant==100&&golden) {
+            chest.collectiblePoolSeed=poolSeed;chest.poolHangerAvailable=wireCoatHanger.available;
+            chest.poolPending=sourceChestPoolHistory;
+            d.subtype=chest.poolPending?chestCollectiblePool.draw(poolSeed,false,chest.poolHangerAvailable):
+                wireCoatHanger.available?sourceTwoCollectibleChoice(poolSeed,32,255):255;
+        }
         else if(d.variant==350)d.subtype=sourceSupportedTrinket(d.seed); // Existing bounded pool.
         else if(d.variant==70)d.subtype=sourceOrdinaryPillColor(d.seed);
         else if(d.variant==300)d.subtype=TemperanceCard; // Existing bounded card producer.
@@ -84,6 +90,11 @@ void Simulation::updateChests(float dt) {
                 if(!goldenKey&&keys<goldenChests.keyCost)continue;
                 if(!goldenKey)keys-=goldenChests.keyCost;
                 announce(goldenKey?"GOLDEN CHEST / GOLD KEY USED":"GOLDEN CHEST / UNLOCKED",2);
+            }
+            if(chest.poolPending){
+                for(auto &drop:chest.contents)if(drop.variant==100)
+                    drop.subtype=chestCollectiblePool.draw(chest.collectiblePoolSeed,true,chest.poolHangerAvailable);
+                chest.poolPending=false;
             }
             chest.opened=true;chest.openAge=0;checkpointNeeded=true;
             continue; // Opening starts now, without retroactive time.
@@ -150,7 +161,8 @@ void Simulation::updateChests(float dt) {
                 if(!spawnPill(*position,drop.subtype,drop.seed))continue;
             } else if(chest.nativeLoot&&drop.variant==100) {
                 if(!content->item({"isaac",ItemKind::Collectible,uint32_t(drop.subtype)}))continue;
-                machineCollectibles.push_back({*position,room,drop.subtype,0});
+                const ItemKey item{"isaac",ItemKind::Collectible,uint32_t(drop.subtype)};
+                machineCollectibles.push_back({*position,room,drop.subtype,supportedActive(item)?activeCapacity(item):0});
             } else if(chest.nativeLoot&&(drop.variant==50||drop.variant==60)) {
                 nested.push_back({index,i,*position});continue; // Admit after iteration; vector may grow.
             } else continue;

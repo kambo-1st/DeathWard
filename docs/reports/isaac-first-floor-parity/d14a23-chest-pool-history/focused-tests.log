@@ -1,0 +1,131 @@
+Start testing: Nov 21 11:51 CET
+----------------------------------------------------------
+195/216 Testing: wire_coat_hanger_delivery
+195/216 Test: wire_coat_hanger_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_wire_coat_hanger_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"wire_coat_hanger_delivery" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS 540 native combined Tears / 524 native restricted-pool comparisons
+PASS real 10s cadence copies=0 shots=20 rate=1.92727
+PASS real 10s cadence copies=1 shots=30 rate=2.9947
+PASS real 10s cadence copies=2 shots=38 rate=3.76337
+PASS actual effects / stacking / active retention / emitted shots / Apply / descent
+PASS physical gold Hanger and Screw / three sizes / birth boundary / capacity deferral
+PASS old catalog migration / schema66 / strict invalid settings
+PASS Wire Coat Hanger delivery
+<end of output>
+Test time =   3.44 sec
+----------------------------------------------------------
+Test Passed.
+"wire_coat_hanger_delivery" end time: Nov 21 11:51 CET
+"wire_coat_hanger_delivery" time elapsed: 00:00:03
+----------------------------------------------------------
+
+196/216 Testing: wooden_chest_loot_delivery
+196/216 Test: wooden_chest_loot_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_wooden_chest_loot_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"wooden_chest_loot_delivery" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS544 native wooden categories / ordered requests / final RNG
+PASS physical category=0 seed=2 once-only
+PASS physical category=1 seed=44 once-only
+PASS physical category=2 seed=232 once-only
+PASS physical category=3 seed=1 once-only
+PASS physical category=4 seed=4 once-only
+PASS live future-birth boundary / deferred seed / golden independence / Apply / floors
+NESTED contact kind=1 count=2 delivered=1
+NESTED contact kind=2 count=2 delivered=1
+PASS nested solids try alternate positions while player stays at parent
+PASS rare golden key / Troll / Megatroll wooden outcomes
+PASS schema64 migration /65 roundtrip / reference/type/override rejection
+<end of output>
+Test time =   2.89 sec
+----------------------------------------------------------
+Test Passed.
+"wooden_chest_loot_delivery" end time: Nov 21 11:51 CET
+"wooden_chest_loot_delivery" time elapsed: 00:00:02
+----------------------------------------------------------
+
+197/216 Testing: golden_chest_delivery
+197/216 Test: golden_chest_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_golden_chest_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"golden_chest_delivery" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS544 native contents / ordered seeds / categories / pool request
+PASS24 native opening comparisons /6 guards / live cost and toggle
+PASS physical loot categories / actual Screw / nesting / once-only / deferred admission
+PASS schema63 migration /64 roundtrip / strict invalid controls
+PASS rare gold/bomb delivery / unchanged solid walk and dodge footprint
+PASS natural seed=741 scale=0.75 displayed room=6 revisit/Apply/descent
+PASS natural seed=741 scale=1 displayed room=6 revisit/Apply/descent
+PASS150%/20-tile range absent-layout check and live restoration to source87
+PASS golden chest delivery
+<end of output>
+Test time =   9.10 sec
+----------------------------------------------------------
+Test Passed.
+"golden_chest_delivery" end time: Nov 21 11:51 CET
+"golden_chest_delivery" time elapsed: 00:00:09
+----------------------------------------------------------
+
+213/216 Testing: screw_boss_reward
+213/216 Test: screw_boss_reward
+Command: "/home/kambo/workspace/DeathWard/build/deathward_screw_reward_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"screw_boss_reward" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS Screw: 258 native cases, combined effects, real attacks, two boss rewards, lifecycle and schema46 migration/zoom
+<end of output>
+Test time =   2.88 sec
+----------------------------------------------------------
+Test Passed.
+"screw_boss_reward" end time: Nov 21 11:51 CET
+"screw_boss_reward" time elapsed: 00:00:02
+----------------------------------------------------------
+
+150/216 Testing: balance_preset_contract
+150/216 Test: balance_preset_contract
+Command: "/home/kambo/workspace/DeathWard/build/deathward_balance_preset_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"balance_preset_contract" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS preset round-trip, schema migrations and rejection cases, invalid-export protection and atomic replacement failure
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"balance_preset_contract" end time: Nov 21 11:51 CET
+"balance_preset_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+194/216 Testing: chest_pool_history_delivery
+194/216 Test: chest_pool_history_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_chest_pool_history_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"chest_pool_history_delivery" start time: Nov 21 11:51 CET
+Output:
+----------------------------------------------------------
+PASS 4416 native kernels / 240 persistent draw-room-collection transitions
+PASS physical source draws/fallback/collection/Previous/revisit/Apply/descent size=0.75
+PASS physical source draws/fallback/collection/Previous/revisit/Apply/descent size=1.1
+PASS physical source draws/fallback/collection/Previous/revisit/Apply/descent size=1.5
+PASS snapshot/capacity/Breakfast/full-charge active fallback
+PASS schema66 migration /67 roundtrip / strict invalid controls
+PASS chest pool history delivery
+<end of output>
+Test time =   2.66 sec
+----------------------------------------------------------
+Test Passed.
+"chest_pool_history_delivery" end time: Nov 21 11:52 CET
+"chest_pool_history_delivery" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 21 11:52 CET

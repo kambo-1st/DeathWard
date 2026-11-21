@@ -139,7 +139,7 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     if(!canResizeRooms())throw std::runtime_error("No floor to resize");
     Simulation next(expedition.seed,runId_,startingWorld_,arena.theme,canyonRiver_,surveyTutorial,
                     expedition.account,floor,expedition.pacing,content,scale,minimum,maximum,routeScale,enabled,heartMode,coinClearRewards,locks,treasure,shop,keyStock,variation,pool,treasureChoice,boss,flies,seededChoice,rewardChoice,propChoice);
-    next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=levelChoice;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
+    next.sourceChestPoolHistory=sourceChestPoolHistory;next.chestCollectiblePool=chestCollectiblePool;next.chestCollectiblePool.newRoom();next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=levelChoice;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
     next.keeperTuning=keeperTuning;
     next.bloodExplosionTuning=bloodExplosionTuning;next.bloodMachineTuning=bloodMachineTuning;next.ivBagCooldown=ivBagCooldown;next.temperanceRng_=temperanceRng_;next.ivBagAvailable_=ivBagAvailable_;
     next.pills=pills;next.pillTuning=pillTuning;next.purseRng_=purseRng_;next.pillUseHeld_=pillUseHeld_;next.pillDropHeld_=pillDropHeld_;
@@ -234,7 +234,7 @@ bool Simulation::advanceFloor() {
     // Construct first: a load failure leaves the previous floor and player intact.
     Simulation next(expedition.seed,runId_,startingWorld_,arena.theme,canyonRiver_,false,expedition.account,floor+1,
                     expedition.pacing,content,roomSizeScale,roomMinHalfTiles,roomMaxHalfTiles,routeLengthScale,sourceCombatRoom,roomHeartLayouts,coinClearRewards,sourceRoomLocks,sourceTreasureUpgrade,sourceShopHeart,sourceShopKey,sourceShopVariation,shopCollectiblePool,treasureCollectiblePool,monstroTuning,dukeTuning,seededBosses,bossRewardItem,roomProps);
-    next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=shopLevelOverride;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
+    next.sourceChestPoolHistory=sourceChestPoolHistory;next.chestCollectiblePool=chestCollectiblePool;next.chestCollectiblePool.newRoom();next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=shopLevelOverride;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
     next.keeperTuning=keeperTuning;
     next.bloodExplosionTuning=bloodExplosionTuning;next.bloodMachineTuning=bloodMachineTuning;next.ivBagCooldown=ivBagCooldown;next.temperanceRng_=temperanceRng_;next.ivBagAvailable_=ivBagAvailable_;
     next.pills=pills;next.pillTuning=pillTuning;next.purseRng_=purseRng_;next.pillUseHeld_=pillUseHeld_;next.pillDropHeld_=pillDropHeld_;
@@ -356,6 +356,7 @@ void Simulation::grant(const ItemKey &item) {
         activeItem=ActiveItemState{item,activeCapacity(item)};
     }
     items.push_back(item);
+    if(item.package=="isaac"&&item.kind==ItemKind::Collectible)chestCollectiblePool.collect(int(item.number));
     if(item==ItemKey{"isaac",ItemKind::Collectible,195})queuePursePills();
     if(item==ItemKey{"isaac",ItemKind::Collectible,119}) {auto health=player.sourceHealth();health.addMaxRed(2);health.addRed(10);applyPlayerHealth(std::move(health));}
     if(item==ItemKey{"isaac",ItemKind::Collectible,25}) {
@@ -578,6 +579,7 @@ void Simulation::chooseReward(int index) {
     rewardOpen = shopOpen = false;
 }
 void Simulation::enterRoom(int index) {
+    chestCollectiblePool.newRoom();
     resetPlayerLaunch();
     if(roomClear)reviveRoom_=room;
     for(auto &e:enemies)if(e.alive&&e.permanentCharmed)charmFollowers_.push_back(std::move(e));

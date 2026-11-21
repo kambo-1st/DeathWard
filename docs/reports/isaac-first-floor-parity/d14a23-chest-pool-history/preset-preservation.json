@@ -1,0 +1,14 @@
+{
+  "source": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a22/campaign.save.balance/export.json",
+  "source_sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+  "backup": "previous-user-export.json",
+  "backup_sha256": "aacc31e9daece16f57b860a048052b4c33d9b856dc75459cafe5b22bb130cbb4",
+  "destination": "/home/kambo/.local/share/deathward/reviews/first-floor-d14a23/campaign.save.balance/export.json",
+  "destination_sha256": "346b2a3ca11368bfbc49e64f6bec2a690d2a0b09df087400b2d32dc87b58880d",
+  "prior_resolved_fields_preserved": true,
+  "new_resolved_fields": {
+    "source_chest_pool_history": true
+  },
+  "zoom": 165,
+  "gameplay_state_exported": false
+}

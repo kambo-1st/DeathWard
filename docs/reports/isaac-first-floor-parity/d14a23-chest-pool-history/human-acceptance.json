@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-21",
+  "user_statement": "nice it works!",
+  "status": "scoped-human-accepted",
+  "scope": "D14a.23 golden-chest pool history and the launched four-chest main-game review",
+  "checkpoint_commit": "recorded in this checkpoint",
+  "next_proposed": "Commit D14a.23, then D14a.24 Squeezy196 as another supported golden-chest collectible, verifying its Tears and soul-heart behavior before implementation.",
+  "next_selected": "D14a.24 Squeezy196",
+  "proposal_source": {
+    "item": {
+      "cache": "firedelay",
+      "description": "#SQUEEZY_DESCRIPTION",
+      "gfx": "Collectibles_196_Squeezy.png",
+      "id": "196",
+      "name": "#SQUEEZY_NAME"
+    },
+    "golden_chest_pool_entry": {
+      "Id": "196",
+      "Weight": "1",
+      "DecreaseBy": "0.4",
+      "RemoveOn": "0.1"
+    },
+    "xml_sha256": {
+      "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "itempools.xml": "da5391ba59626b0fe349fa6d143df82cd7c19c648f04311d8e21a441d5aa502c"
+    },
+    "limits": "XML verifies membership/cache metadata only. Native effect, soul-heart spawning, acquisition and stacking require verification before enabling."
+  },
+  "full_native_acceptance": false,
+  "selection_statement": "lest go!"
+}

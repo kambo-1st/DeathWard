@@ -10,6 +10,7 @@
 #include "world/OpeningBossSelection.hpp"
 #include "items/Screw.hpp"
 #include "items/WireCoatHanger.hpp"
+#include "combat/ChestCollectiblePool.hpp"
 #include "combat/BrotherBobby.hpp"
 #include "combat/HaloOfFlies.hpp"
 #include "combat/ActiveItem.hpp"
@@ -1118,7 +1119,9 @@ struct ChestPickup {
     std::vector<ChestDrop> contents;
     bool placedInLayout=false;
     bool golden=false;
-    bool nativeLoot=false; // Snapshotted on admission; tuning never rerolls existing contents.
+    bool nativeLoot=false; // Snapshotted on admission.
+    uint32_t collectiblePoolSeed=0;
+    bool poolPending=false,poolHangerAvailable=true; // Preview at birth; commit once on opening.
 };
 struct ChestSupply {
     Vector3 position{};int room=-1;bool bomb=false;CoinTiming timing{};
@@ -1328,6 +1331,8 @@ class Simulation {
     GoldenChestTuning goldenChests{};
     bool sourceWoodenChestLoot=true;
     WireCoatHangerTuning wireCoatHanger{};
+    bool sourceChestPoolHistory=true;
+    ChestCollectiblePool chestCollectiblePool{};
     bool spawnChest(Vector3 position,uint32_t seed,bool golden=false);
     uint64_t moneyCollected = 0;
     uint64_t moneySpent = 0;
