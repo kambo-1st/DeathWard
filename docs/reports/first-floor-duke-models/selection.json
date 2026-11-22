@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-22",
+  "quote": "A",
+  "choice": "Bumblebee",
+  "asset": "assets/animals/bumblebee.glb",
+  "sha256": "cbbf6a3355485651f1335b4d7400c148f763140bbfc31b12db08f98172f5b09b",
+  "scope": "ordinary Duke67.0.0 presentation only",
+  "status": "enabled; scoped human visual acceptance recorded",
+  "human_gameplay_visual_acceptance": "accepted: ok, continue"
+}

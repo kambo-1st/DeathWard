@@ -1,0 +1,36 @@
+{
+  "status": "A selected and integrated for Frowning Gaper; B/C/D remain previews",
+  "render": "pack-candidates.png",
+  "candidates": [
+    {
+      "label": "A",
+      "name": "Thug 02",
+      "source_mesh": "Character_Thug_Male_02",
+      "file": "/tmp/deathward-gaper-candidates/thug_02.glb",
+      "sha256": "946c8972d0d46bd491bfc8d9be00f5cb35a9849a18c1861ce0749afcc3cc77f3"
+    },
+    {
+      "label": "B",
+      "name": "Frontier Bandit",
+      "source_mesh": "Character_Bandit_Male_01",
+      "file": "/tmp/deathward-gaper-candidates/frontier_bandit.glb",
+      "sha256": "f793fb11d626fd34eb4e5a6f4e30af408c955b96f9b02b09cc63ac19cd67b79e"
+    },
+    {
+      "label": "C",
+      "name": "Boar",
+      "source_mesh": "Polyperfect boar",
+      "file": "assets/animals/boar.glb",
+      "sha256": "cba8a6ec1afee7cf27198fcaba90d83ba532a1585aea3cdaf4b8ad4f68ed32dc"
+    },
+    {
+      "label": "D",
+      "name": "Wolf",
+      "source_mesh": "Polyperfect wolf",
+      "file": "assets/animals/wolf.glb",
+      "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f"
+    }
+  ],
+  "preview_notes": "Same camera, lighting and radius reference. Humans fit two-unit height; animals fit two-unit longest planar span. Ground offset is fitted to the sampled pose. Not approved final gameplay sizes. Animal activation adaptation remains unimplemented.",
+  "selected": "A"
+}

@@ -1,0 +1,3632 @@
+{
+  "assets": 98,
+  "total_exported_clips": 784,
+  "catalog": [
+    {
+      "asset": "anteater.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.792
+        },
+        {
+          "name": "Death",
+          "seconds": 1.167
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.083
+        },
+        {
+          "name": "Idle2",
+          "seconds": 6.25
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.833
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.667
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "bear_grizzly.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "bear_grizzly_black.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "bear_grizzly_wild.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "bear_grizzly_wild_black.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "bear_polar.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "bear_polar_wild.glb",
+      "clips": [
+        {
+          "name": "AttackBite",
+          "seconds": 1.208
+        },
+        {
+          "name": "AttackSwipe",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.417
+        },
+        {
+          "name": "Rub",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "beaver.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 0.958
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.667
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.292
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.625
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.333
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.625
+        }
+      ]
+    },
+    {
+      "asset": "boar.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.083
+        },
+        {
+          "name": "AttackV2",
+          "seconds": 1.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "DeathV2",
+          "seconds": 1.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleLeftRight",
+          "seconds": 6.667
+        },
+        {
+          "name": "IdleLeftRightV2",
+          "seconds": 6.667
+        },
+        {
+          "name": "IdletoRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "IdletoWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 3.333
+        },
+        {
+          "name": "Run",
+          "seconds": 0.542
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.333
+        },
+        {
+          "name": "RuntoIdle",
+          "seconds": 0.333
+        },
+        {
+          "name": "RunV2",
+          "seconds": 0.542
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "WalktoIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "buffalo.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.542
+        },
+        {
+          "name": "AttackV2",
+          "seconds": 1.542
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "DeathV2",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 2
+        },
+        {
+          "name": "IdleLeft",
+          "seconds": 4
+        },
+        {
+          "name": "IdleLeftV2",
+          "seconds": 4
+        },
+        {
+          "name": "IdleRight",
+          "seconds": 4
+        },
+        {
+          "name": "IdleRightV2",
+          "seconds": 4
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.5
+        },
+        {
+          "name": "IdletoRun",
+          "seconds": 0.5
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "IdletoWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 2
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "RuntoIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "RunV2",
+          "seconds": 0.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.667
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.833
+        },
+        {
+          "name": "WalktoIdle",
+          "seconds": 0.833
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 1.667
+        }
+      ]
+    },
+    {
+      "asset": "bumblebee.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.542
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "IdleA",
+          "seconds": 2.5
+        },
+        {
+          "name": "IdleB",
+          "seconds": 2.5
+        }
+      ]
+    },
+    {
+      "asset": "camel_bactrain.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.25
+        },
+        {
+          "name": "Run",
+          "seconds": 0.542
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.208
+        }
+      ]
+    },
+    {
+      "asset": "camel_dromedary.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.25
+        },
+        {
+          "name": "Run",
+          "seconds": 0.542
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.167
+        }
+      ]
+    },
+    {
+      "asset": "capybara.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 0.958
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        }
+      ]
+    },
+    {
+      "asset": "cat.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.583
+        },
+        {
+          "name": "Death",
+          "seconds": 2.917
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.458
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "StandToSleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        },
+        {
+          "name": "WalkToRun",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "cat_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.583
+        },
+        {
+          "name": "Death",
+          "seconds": 2.917
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.458
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "StandToSleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        },
+        {
+          "name": "WalkToRun",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "cat_white.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.583
+        },
+        {
+          "name": "Death",
+          "seconds": 2.917
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.458
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "StandToSleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        },
+        {
+          "name": "WalkToRun",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "chick.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.583
+        },
+        {
+          "name": "Death",
+          "seconds": 0.667
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 4.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.625
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 1.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "asset": "chimpanzee.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.5
+        },
+        {
+          "name": "Death",
+          "seconds": 1.5
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.667
+        },
+        {
+          "name": "IdleBangingChest",
+          "seconds": 3.458
+        },
+        {
+          "name": "IdleScreaming",
+          "seconds": 1.667
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.25
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.417
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.625
+        }
+      ]
+    },
+    {
+      "asset": "cockroach.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 0.833
+        },
+        {
+          "name": "Death",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.917
+        },
+        {
+          "name": "Run",
+          "seconds": 0.292
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.583
+        }
+      ]
+    },
+    {
+      "asset": "cow.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "cow_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "cow_horns_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "cow_horns_brown.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "cow_horns_white.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "cow_white.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Sleep",
+          "seconds": 1.25
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.75
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "crab.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 4.167
+        },
+        {
+          "name": "Run",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.375
+        }
+      ]
+    },
+    {
+      "asset": "crocodile.glb",
+      "clips": [
+        {
+          "name": "Attack1",
+          "seconds": 1.875
+        },
+        {
+          "name": "Attack1V2",
+          "seconds": 1.875
+        },
+        {
+          "name": "Attack2",
+          "seconds": 2.292
+        },
+        {
+          "name": "Attack2V2",
+          "seconds": 2.292
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "DeathV2",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.458
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 6.458
+        },
+        {
+          "name": "Swim",
+          "seconds": 1.667
+        },
+        {
+          "name": "SwimV2",
+          "seconds": 1.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 1.333
+        }
+      ]
+    },
+    {
+      "asset": "deer.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1
+        },
+        {
+          "name": "Eat",
+          "seconds": 11.625
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.25
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 7.75
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "deer_gray.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1
+        },
+        {
+          "name": "Eat",
+          "seconds": 11.625
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.25
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 7.75
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "dog_chihuahua.glb",
+      "clips": [
+        {
+          "name": "Bark",
+          "seconds": 0.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Sit",
+          "seconds": 1.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.417
+        }
+      ]
+    },
+    {
+      "asset": "dog_chihuahua_black.glb",
+      "clips": [
+        {
+          "name": "Bark",
+          "seconds": 0.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 10.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Sit",
+          "seconds": 1.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.417
+        }
+      ]
+    },
+    {
+      "asset": "dog_goldenretriever.glb",
+      "clips": [
+        {
+          "name": "Bark",
+          "seconds": 1.042
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.708
+        },
+        {
+          "name": "Sit",
+          "seconds": 1.042
+        },
+        {
+          "name": "Stand",
+          "seconds": 0.833
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.208
+        }
+      ]
+    },
+    {
+      "asset": "dog_greatdane.glb",
+      "clips": [
+        {
+          "name": "Bark",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.542
+        },
+        {
+          "name": "Sit",
+          "seconds": 1.458
+        },
+        {
+          "name": "Stand",
+          "seconds": 1.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "dog_greatdane_black.glb",
+      "clips": [
+        {
+          "name": "Bark",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.542
+        },
+        {
+          "name": "Sit",
+          "seconds": 1.458
+        },
+        {
+          "name": "Stand",
+          "seconds": 1.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "dolphin.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.5
+        },
+        {
+          "name": "DeathInplace",
+          "seconds": 2.917
+        },
+        {
+          "name": "DeathProgressive",
+          "seconds": 6.917
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.667
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleToSwim",
+          "seconds": 0.625
+        },
+        {
+          "name": "Swim",
+          "seconds": 1.25
+        },
+        {
+          "name": "SwimJump",
+          "seconds": 2.792
+        },
+        {
+          "name": "SwimToIdle",
+          "seconds": 1.25
+        }
+      ]
+    },
+    {
+      "asset": "dove_rock.glb",
+      "clips": [
+        {
+          "name": "Death",
+          "seconds": 0.875
+        },
+        {
+          "name": "DoveRockAtttack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.583
+        },
+        {
+          "name": "FlyToIdle",
+          "seconds": 0.417
+        },
+        {
+          "name": "IdleLeft",
+          "seconds": 3.958
+        },
+        {
+          "name": "IdleRight",
+          "seconds": 3.958
+        },
+        {
+          "name": "IdleToFly",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.292
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.417
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.292
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.167
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.417
+        }
+      ]
+    },
+    {
+      "asset": "eagle.glb",
+      "clips": [
+        {
+          "name": "Death",
+          "seconds": 1
+        },
+        {
+          "name": "Fly",
+          "seconds": 3.5
+        },
+        {
+          "name": "FlyIdle",
+          "seconds": 3.333
+        },
+        {
+          "name": "FlyIdleToFlying",
+          "seconds": 0.458
+        },
+        {
+          "name": "FlyingAttack",
+          "seconds": 1.5
+        },
+        {
+          "name": "FlyingToFlyIdle",
+          "seconds": 0.417
+        },
+        {
+          "name": "FlyingToIdle",
+          "seconds": 2.083
+        },
+        {
+          "name": "FlyStart",
+          "seconds": 1.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.167
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.292
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.583
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.167
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.542
+        }
+      ]
+    },
+    {
+      "asset": "elephant_female.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 1.292
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.25
+        },
+        {
+          "name": "Run",
+          "seconds": 0.792
+        },
+        {
+          "name": "Walk",
+          "seconds": 2.125
+        }
+      ]
+    },
+    {
+      "asset": "elephant_male.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.833
+        },
+        {
+          "name": "Death",
+          "seconds": 1.292
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 2.5
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.833
+        },
+        {
+          "name": "Run",
+          "seconds": 0.75
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 2.167
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "fish.glb",
+      "clips": [
+        {
+          "name": "Swim",
+          "seconds": 1.417
+        },
+        {
+          "name": "SwimV2",
+          "seconds": 1.417
+        }
+      ]
+    },
+    {
+      "asset": "flamingo.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.625
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 6.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.625
+        }
+      ]
+    },
+    {
+      "asset": "fox.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.333
+        },
+        {
+          "name": "Death",
+          "seconds": 1.458
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.083
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.417
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.708
+        }
+      ]
+    },
+    {
+      "asset": "giraffe.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.333
+        },
+        {
+          "name": "Death",
+          "seconds": 0.833
+        },
+        {
+          "name": "Drink",
+          "seconds": 1.833
+        },
+        {
+          "name": "DrinkTo",
+          "seconds": 2.5
+        },
+        {
+          "name": "Eat",
+          "seconds": 2.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.958
+        }
+      ]
+    },
+    {
+      "asset": "giraffe_spots.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.333
+        },
+        {
+          "name": "Death",
+          "seconds": 0.833
+        },
+        {
+          "name": "Drink",
+          "seconds": 1.833
+        },
+        {
+          "name": "DrinkTo",
+          "seconds": 2.5
+        },
+        {
+          "name": "Eat",
+          "seconds": 2.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.958
+        }
+      ]
+    },
+    {
+      "asset": "goat.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1.208
+        },
+        {
+          "name": "Eat",
+          "seconds": 2.917
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.25
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Scream",
+          "seconds": 2.208
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.917
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.958
+        }
+      ]
+    },
+    {
+      "asset": "goose.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.5
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 6.25
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle3",
+          "seconds": 3.833
+        },
+        {
+          "name": "Idle4",
+          "seconds": 1.25
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.083
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        }
+      ]
+    },
+    {
+      "asset": "gorilla_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 1.667
+        },
+        {
+          "name": "GorillaChestHit",
+          "seconds": 3.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.875
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "asset": "gorilla_brown.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 1.667
+        },
+        {
+          "name": "GorillaChestHit",
+          "seconds": 3.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.875
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "asset": "gorilla_silver.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 1.667
+        },
+        {
+          "name": "GorillaChestHit",
+          "seconds": 3.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.875
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "asset": "hen.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.5
+        },
+        {
+          "name": "AttackV2",
+          "seconds": 1.5
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "DeathV2",
+          "seconds": 1.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 4.167
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "Flytoidle",
+          "seconds": 0.417
+        },
+        {
+          "name": "FlyV2",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 4.5
+        },
+        {
+          "name": "Idle2V2",
+          "seconds": 4.5
+        },
+        {
+          "name": "Idle3",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle3V2",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idleroast",
+          "seconds": 2.5
+        },
+        {
+          "name": "IdleRoost",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idletofly",
+          "seconds": 0.417
+        },
+        {
+          "name": "Idletorun",
+          "seconds": 0.333
+        },
+        {
+          "name": "Idletoslowwalk",
+          "seconds": 0.625
+        },
+        {
+          "name": "Idletowalk",
+          "seconds": 0.625
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 2.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Runtoidle",
+          "seconds": 0.458
+        },
+        {
+          "name": "RunV2",
+          "seconds": 0.667
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 1.042
+        },
+        {
+          "name": "Slowwalk",
+          "seconds": 2
+        },
+        {
+          "name": "Slowwalktoidle",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "Walktoidle",
+          "seconds": 0.625
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 1.25
+        }
+      ]
+    },
+    {
+      "asset": "hippo.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.417
+        },
+        {
+          "name": "Death",
+          "seconds": 1.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.667
+        },
+        {
+          "name": "Idle2",
+          "seconds": 5
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.625
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.333
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "honeybee.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.542
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "IdleA",
+          "seconds": 2.5
+        },
+        {
+          "name": "IdleB",
+          "seconds": 2.5
+        }
+      ]
+    },
+    {
+      "asset": "horse.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.917
+        },
+        {
+          "name": "Death",
+          "seconds": 3.25
+        },
+        {
+          "name": "Eat",
+          "seconds": 7.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.958
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Sleeping",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 3.125
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.75
+        }
+      ]
+    },
+    {
+      "asset": "horse_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.917
+        },
+        {
+          "name": "Death",
+          "seconds": 3.25
+        },
+        {
+          "name": "Eat",
+          "seconds": 7.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.958
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Sleeping",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 3.125
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.75
+        }
+      ]
+    },
+    {
+      "asset": "horse_grey.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.917
+        },
+        {
+          "name": "Death",
+          "seconds": 3.25
+        },
+        {
+          "name": "Eat",
+          "seconds": 7.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.958
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Sleeping",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 3.125
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.75
+        }
+      ]
+    },
+    {
+      "asset": "jellyfish_blue.glb",
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2.875
+        }
+      ]
+    },
+    {
+      "asset": "jellyfish_orange.glb",
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2.875
+        }
+      ]
+    },
+    {
+      "asset": "jellyfish_white.glb",
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2.875
+        }
+      ]
+    },
+    {
+      "asset": "lion_female.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.458
+        },
+        {
+          "name": "Death",
+          "seconds": 1.458
+        },
+        {
+          "name": "Idle",
+          "seconds": 5.833
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.375
+        }
+      ]
+    },
+    {
+      "asset": "lion_male.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.417
+        },
+        {
+          "name": "Death",
+          "seconds": 2.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleRoar",
+          "seconds": 2.75
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.458
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "meerkat.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1.042
+        },
+        {
+          "name": "IdleFloor",
+          "seconds": 11.25
+        },
+        {
+          "name": "IdleStanding",
+          "seconds": 0.583
+        },
+        {
+          "name": "IdleStandingIn",
+          "seconds": 0.625
+        },
+        {
+          "name": "IdleStandingOut",
+          "seconds": 0.792
+        },
+        {
+          "name": "Run",
+          "seconds": 0.417
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "octopus.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 2
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleToSwim",
+          "seconds": 1.25
+        },
+        {
+          "name": "Swim",
+          "seconds": 3.333
+        },
+        {
+          "name": "SwimToIdle",
+          "seconds": 1.458
+        }
+      ]
+    },
+    {
+      "asset": "orca.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.375
+        },
+        {
+          "name": "Death",
+          "seconds": 2.292
+        },
+        {
+          "name": "Eat",
+          "seconds": 1.375
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.375
+        },
+        {
+          "name": "Swim",
+          "seconds": 1.375
+        }
+      ]
+    },
+    {
+      "asset": "ostrich.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.083
+        },
+        {
+          "name": "Death",
+          "seconds": 2.167
+        },
+        {
+          "name": "Idle",
+          "seconds": 8.333
+        },
+        {
+          "name": "Run",
+          "seconds": 0.833
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.625
+        }
+      ]
+    },
+    {
+      "asset": "panda.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.333
+        },
+        {
+          "name": "Death",
+          "seconds": 1.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.875
+        },
+        {
+          "name": "Idle2",
+          "seconds": 6.167
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.583
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.417
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.667
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.583
+        }
+      ]
+    },
+    {
+      "asset": "parrot.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1.25
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.708
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.792
+        }
+      ]
+    },
+    {
+      "asset": "penguin.glb",
+      "clips": [
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.083
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 3.083
+        },
+        {
+          "name": "PenguinShake",
+          "seconds": 3.083
+        },
+        {
+          "name": "PenguinShakeV2",
+          "seconds": 3.083
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.167
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 1.167
+        }
+      ]
+    },
+    {
+      "asset": "pig.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.167
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 6.117
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.333
+        },
+        {
+          "name": "Idle2",
+          "seconds": 6.667
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.533
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.333
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 2.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.333
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "rabbit_brown.glb",
+      "clips": [
+        {
+          "name": "Death1",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death2",
+          "seconds": 1.208
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.542
+        },
+        {
+          "name": "RabbitJumpUp",
+          "seconds": 2.458
+        },
+        {
+          "name": "RabbitLookOut",
+          "seconds": 2.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.875
+        }
+      ]
+    },
+    {
+      "asset": "rabbit_white.glb",
+      "clips": [
+        {
+          "name": "Death1",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death2",
+          "seconds": 1.208
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.542
+        },
+        {
+          "name": "RabbitJumpUp",
+          "seconds": 2.458
+        },
+        {
+          "name": "RabbitLookOut",
+          "seconds": 2.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.875
+        }
+      ]
+    },
+    {
+      "asset": "rat.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 0.958
+        },
+        {
+          "name": "Death",
+          "seconds": 1.208
+        },
+        {
+          "name": "Idle",
+          "seconds": 5.833
+        },
+        {
+          "name": "Idle2",
+          "seconds": 2.917
+        },
+        {
+          "name": "Run",
+          "seconds": 0.333
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "reindeer.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.333
+        },
+        {
+          "name": "Death",
+          "seconds": 2.7
+        },
+        {
+          "name": "Eat",
+          "seconds": 2.4
+        },
+        {
+          "name": "EatIn",
+          "seconds": 0.533
+        },
+        {
+          "name": "EatOut",
+          "seconds": 0.567
+        },
+        {
+          "name": "Idle",
+          "seconds": 9.2
+        },
+        {
+          "name": "Run",
+          "seconds": 0.6
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.833
+        }
+      ]
+    },
+    {
+      "asset": "rhino.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.208
+        },
+        {
+          "name": "Death",
+          "seconds": 1.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 8.292
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.375
+        }
+      ]
+    },
+    {
+      "asset": "rooster.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.5
+        },
+        {
+          "name": "Death",
+          "seconds": 1.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 4.167
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 4.5
+        },
+        {
+          "name": "Idle3",
+          "seconds": 1.25
+        },
+        {
+          "name": "IdleRoast",
+          "seconds": 2.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Sleep",
+          "seconds": 2.083
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 1.042
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        }
+      ]
+    },
+    {
+      "asset": "seagul.glb",
+      "clips": [
+        {
+          "name": "Fly",
+          "seconds": 0.958
+        },
+        {
+          "name": "FlyV2",
+          "seconds": 0.958
+        },
+        {
+          "name": "Sitting",
+          "seconds": 4.958
+        },
+        {
+          "name": "SittingV2",
+          "seconds": 4.958
+        }
+      ]
+    },
+    {
+      "asset": "seahorse.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "FastSwim",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.292
+        },
+        {
+          "name": "Swim",
+          "seconds": 1.458
+        }
+      ]
+    },
+    {
+      "asset": "seal.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.458
+        },
+        {
+          "name": "Death",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 7.917
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "shark_black.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.25
+        },
+        {
+          "name": "AttackV2",
+          "seconds": 1.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1.458
+        },
+        {
+          "name": "Swim",
+          "seconds": 3.625
+        },
+        {
+          "name": "SwimV2",
+          "seconds": 3.625
+        }
+      ]
+    },
+    {
+      "asset": "shark_white.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.25
+        },
+        {
+          "name": "AttackV2",
+          "seconds": 1.25
+        },
+        {
+          "name": "Death",
+          "seconds": 1.458
+        },
+        {
+          "name": "Swim",
+          "seconds": 3.625
+        },
+        {
+          "name": "SwimV2",
+          "seconds": 3.625
+        }
+      ]
+    },
+    {
+      "asset": "sheep.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.292
+        },
+        {
+          "name": "Death",
+          "seconds": 1.042
+        },
+        {
+          "name": "Eat",
+          "seconds": 5.417
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle2",
+          "seconds": 7.75
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "Sleep",
+          "seconds": 5
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 1.875
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "sheep_wool.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 2.292
+        },
+        {
+          "name": "Death",
+          "seconds": 1.042
+        },
+        {
+          "name": "Eat",
+          "seconds": 5.417
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.25
+        },
+        {
+          "name": "Idle2",
+          "seconds": 7.75
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.458
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.458
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.5
+        },
+        {
+          "name": "Sleep",
+          "seconds": 5
+        },
+        {
+          "name": "SleepStand",
+          "seconds": 1.875
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "snake_red.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 11.417
+        },
+        {
+          "name": "Slither",
+          "seconds": 0.958
+        }
+      ]
+    },
+    {
+      "asset": "snake_yellow.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.458
+        },
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Idle",
+          "seconds": 11.417
+        },
+        {
+          "name": "Slither",
+          "seconds": 0.958
+        }
+      ]
+    },
+    {
+      "asset": "spider_green.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Death2",
+          "seconds": 2.208
+        },
+        {
+          "name": "Death3",
+          "seconds": 3.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.083
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 3.083
+        },
+        {
+          "name": "SpiderScared",
+          "seconds": 3.708
+        },
+        {
+          "name": "SpiderScaredV2",
+          "seconds": 3.708
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.75
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 0.75
+        }
+      ]
+    },
+    {
+      "asset": "spider_red.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Death2",
+          "seconds": 2.208
+        },
+        {
+          "name": "Death3",
+          "seconds": 3.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.083
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 3.083
+        },
+        {
+          "name": "SpiderScared",
+          "seconds": 3.708
+        },
+        {
+          "name": "SpiderScaredV2",
+          "seconds": 3.708
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.75
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 0.75
+        }
+      ]
+    },
+    {
+      "asset": "spider_yellow.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 1.333
+        },
+        {
+          "name": "Death2",
+          "seconds": 2.208
+        },
+        {
+          "name": "Death3",
+          "seconds": 3.25
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.083
+        },
+        {
+          "name": "IdleV2",
+          "seconds": 3.083
+        },
+        {
+          "name": "SpiderScared",
+          "seconds": 3.708
+        },
+        {
+          "name": "SpiderScaredV2",
+          "seconds": 3.708
+        },
+        {
+          "name": "Walk",
+          "seconds": 0.75
+        },
+        {
+          "name": "WalkV2",
+          "seconds": 0.75
+        }
+      ]
+    },
+    {
+      "asset": "squid.glb",
+      "clips": [
+        {
+          "name": "Death",
+          "seconds": 1.792
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.083
+        },
+        {
+          "name": "IdleToSwim",
+          "seconds": 0.833
+        },
+        {
+          "name": "Swim",
+          "seconds": 1.75
+        },
+        {
+          "name": "SwimToIdle",
+          "seconds": 1.083
+        }
+      ]
+    },
+    {
+      "asset": "squirrel.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.5
+        },
+        {
+          "name": "Death",
+          "seconds": 1.208
+        },
+        {
+          "name": "Idle",
+          "seconds": 1.417
+        },
+        {
+          "name": "Idle2",
+          "seconds": 7.458
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.208
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.417
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.292
+        },
+        {
+          "name": "Walk",
+          "seconds": 1
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.417
+        }
+      ]
+    },
+    {
+      "asset": "starfish.glb",
+      "clips": [
+        {
+          "name": "Walk",
+          "seconds": 1.833
+        }
+      ]
+    },
+    {
+      "asset": "tapir.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.542
+        },
+        {
+          "name": "Death",
+          "seconds": 1.292
+        },
+        {
+          "name": "Idle",
+          "seconds": 9.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.583
+        }
+      ]
+    },
+    {
+      "asset": "tiger.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.583
+        },
+        {
+          "name": "Attack2",
+          "seconds": 2.417
+        },
+        {
+          "name": "Death",
+          "seconds": 2.667
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.333
+        },
+        {
+          "name": "IdleRoar",
+          "seconds": 2.75
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.667
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.458
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.667
+        }
+      ]
+    },
+    {
+      "asset": "tucan.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.667
+        },
+        {
+          "name": "Death",
+          "seconds": 0.875
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.583
+        },
+        {
+          "name": "FlyToIdle",
+          "seconds": 0.417
+        },
+        {
+          "name": "IdleLeft",
+          "seconds": 3.958
+        },
+        {
+          "name": "IdleRight",
+          "seconds": 3.958
+        },
+        {
+          "name": "IdleToFly",
+          "seconds": 0.375
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.292
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.417
+        },
+        {
+          "name": "Run",
+          "seconds": 0.583
+        },
+        {
+          "name": "RunToIidle",
+          "seconds": 0.292
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.167
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.417
+        }
+      ]
+    },
+    {
+      "asset": "vulture.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.708
+        },
+        {
+          "name": "Death",
+          "seconds": 1.5
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 9.958
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "asset": "walrus.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.458
+        },
+        {
+          "name": "Death",
+          "seconds": 0.833
+        },
+        {
+          "name": "Idle",
+          "seconds": 2.5
+        },
+        {
+          "name": "Idle2",
+          "seconds": 7.917
+        },
+        {
+          "name": "IdleToRun",
+          "seconds": 0.333
+        },
+        {
+          "name": "IdleToWalk",
+          "seconds": 0.5
+        },
+        {
+          "name": "Run",
+          "seconds": 0.667
+        },
+        {
+          "name": "RunToIdle",
+          "seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.25
+        },
+        {
+          "name": "WalkToIdle",
+          "seconds": 0.5
+        }
+      ]
+    },
+    {
+      "asset": "whale.glb",
+      "clips": [
+        {
+          "name": "Death",
+          "seconds": 2.083
+        },
+        {
+          "name": "Eat",
+          "seconds": 4.167
+        },
+        {
+          "name": "Fast",
+          "seconds": 1.208
+        },
+        {
+          "name": "Slow",
+          "seconds": 4.167
+        }
+      ]
+    },
+    {
+      "asset": "wolf.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 3.333
+        },
+        {
+          "name": "Death",
+          "seconds": 1.458
+        },
+        {
+          "name": "Howl",
+          "seconds": 3.708
+        },
+        {
+          "name": "Idle",
+          "seconds": 7.083
+        },
+        {
+          "name": "Run",
+          "seconds": 0.5
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.417
+        }
+      ]
+    },
+    {
+      "asset": "zebra.glb",
+      "clips": [
+        {
+          "name": "Attack",
+          "seconds": 1.625
+        },
+        {
+          "name": "Death",
+          "seconds": 2.167
+        },
+        {
+          "name": "Idle",
+          "seconds": 3.208
+        },
+        {
+          "name": "Idle2",
+          "seconds": 3.208
+        },
+        {
+          "name": "Run",
+          "seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.542
+        }
+      ]
+    }
+  ]
+}

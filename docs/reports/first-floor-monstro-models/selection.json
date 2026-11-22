@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-22",
+  "quote": "A",
+  "choice": "Wild boar",
+  "asset": "assets/animals/boar.glb",
+  "sha256": "cba8a6ec1afee7cf27198fcaba90d83ba532a1585aea3cdaf4b8ad4f68ed32dc",
+  "scope": "ordinary Monstro20.0.0 presentation only",
+  "status": "enabled; scoped human visual acceptance recorded",
+  "human_gameplay_visual_acceptance": "accepted: nice continue with a rest"
+}

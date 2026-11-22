@@ -1,0 +1,190 @@
+{
+  "scope": "Current supported opening-floor source pool plus identified boss/morph/prop/yellow-plate combat producers. Not the complete XML roster, other floors, legacy/test configurations, all variants or full gameplay parity.",
+  "source_pool": {
+    "records": 20,
+    "slots": 383,
+    "combat_identities": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        10,
+        1,
+        0
+      ],
+      [
+        14,
+        0,
+        0
+      ],
+      [
+        18,
+        0,
+        0
+      ],
+      [
+        244,
+        0,
+        0
+      ],
+      [
+        249,
+        0,
+        0
+      ]
+    ],
+    "evidence": "src/world/SourceFloorContents.cpp and d14a35-whole-fly-rooms/source-pool.json"
+  },
+  "combat_identities": [
+    {
+      "identity": "10.1.0",
+      "name": "Gaper",
+      "visual": "Thug01",
+      "path": "ordinary source rooms",
+      "status": "accepted"
+    },
+    {
+      "identity": "10.0.0",
+      "name": "Frowning Gaper",
+      "visual": "Thug02",
+      "path": "ordinary source rooms",
+      "status": "accepted"
+    },
+    {
+      "identity": "11.0.0",
+      "name": "Gusher",
+      "visual": "matching headless Thug01/02",
+      "path": "Gaper death morph",
+      "status": "accepted"
+    },
+    {
+      "identity": "11.1.0",
+      "name": "Pacer",
+      "visual": "matching headless Thug01/02",
+      "path": "Gaper death morph",
+      "status": "accepted"
+    },
+    {
+      "identity": "12.0.0",
+      "name": "Horf",
+      "visual": "procedural fallback",
+      "path": "yellow-plate ambush",
+      "status": "needs candidate choice"
+    },
+    {
+      "identity": "13.0.0",
+      "name": "Fly",
+      "visual": "small muted honeybee",
+      "path": "Duke death offspring; other enabled fly producers",
+      "status": "accepted"
+    },
+    {
+      "identity": "14.0.0",
+      "name": "Pooter",
+      "visual": "bumblebee",
+      "path": "ordinary source rooms; Fly/dung morph",
+      "status": "accepted"
+    },
+    {
+      "identity": "18.0.0",
+      "name": "Attack Fly",
+      "visual": "honeybee",
+      "path": "ordinary source rooms; Duke; yellow plate",
+      "status": "accepted"
+    },
+    {
+      "identity": "20.0.0",
+      "name": "Monstro",
+      "visual": "wild boar",
+      "path": "alternate opening boss",
+      "status": "accepted"
+    },
+    {
+      "identity": "23.0.0",
+      "name": "Charger",
+      "visual": "procedural fallback",
+      "path": "yellow-plate ambush",
+      "status": "needs candidate choice"
+    },
+    {
+      "identity": "67.0.0",
+      "name": "Duke",
+      "visual": "large bumblebee",
+      "path": "configured opening boss",
+      "status": "accepted"
+    },
+    {
+      "identity": "85.0.0",
+      "name": "Spider",
+      "visual": "red spider",
+      "path": "pot/keeper offspring; yellow plate; retained Spider encounters",
+      "status": "accepted"
+    },
+    {
+      "identity": "222.0.0",
+      "name": "Ring Fly",
+      "visual": "cooler-tinted honeybee",
+      "path": "yellow-plate ambush",
+      "status": "accepted"
+    },
+    {
+      "identity": "244.0.0",
+      "name": "Round Worm",
+      "visual": "meerkat",
+      "path": "ordinary source rooms",
+      "status": "accepted"
+    },
+    {
+      "identity": "249.0.0",
+      "name": "Full Fly",
+      "visual": "rust-tinted bumblebee",
+      "path": "ordinary source rooms",
+      "status": "accepted"
+    }
+  ],
+  "mapped_identities": 13,
+  "unmapped_identities": 2,
+  "unsupported_not_enabled": [
+    "Dart Fly256 from native yellow-plate selector remains omitted; this visual work does not enable it."
+  ],
+  "separate_visual_audit": [
+    "Secret-room keeper procedural skeleton",
+    "Coin beggar procedural seated frontier traveller",
+    "Blood machine procedural frontier prop",
+    "Familiar presentation (dedicated path, not EnemyModels)",
+    "Collectible/pickup symbols and authored grid/obstacle art need separate retention/replacement decisions"
+  ],
+  "asset_backed_props_retained": [
+    "chests",
+    "keys",
+    "shop cart",
+    "coin donation machine",
+    "campfire",
+    "mine portal",
+    "grab bags",
+    "battery"
+  ],
+  "limits": [
+    "Scope-bounded static producer audit, not exhaustive live route coverage",
+    "Baseline canyon-shadow regression and broader performance testing remain open",
+    "Cross-build save migration and full native first-floor parity remain open"
+  ],
+  "checkpoint": "included in this accepted model-replacement checkpoint",
+  "next_batch": {
+    "status": "proposed; asset choices and integration pending",
+    "size": 3,
+    "items": [
+      "Horf12",
+      "Charger23",
+      "coin beggar"
+    ],
+    "workflow": [
+      "show owned-pack candidates for all three together",
+      "integrate selected models preserving gameplay",
+      "combined main-game human check",
+      "commit accepted batch"
+    ]
+  }
+}

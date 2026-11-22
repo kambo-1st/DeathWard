@@ -294,6 +294,14 @@ function(deathward_assets target)
             VERBATIM)
     endforeach()
     set(bandit_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/bandit/bandit.glb")
+    foreach(enemy_character thug thug_02 thug_headless thug_02_headless)
+        add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/enemies/western"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/assets/enemies/western/${enemy_character}.glb"
+                "$<TARGET_FILE_DIR:deathward>/assets/enemies/western/${enemy_character}.glb"
+            VERBATIM)
+    endforeach()
     set(cowgirl_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/cowgirl/cowgirl.glb")
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/cowgirl"
@@ -378,7 +386,9 @@ if(EMSCRIPTEN)
     set(web_assets
         assets/ui/title.ttf assets/ui/body.ttf assets/ui/LICENSE.txt
         assets/ui/deathward-display/DeathWardDisplay-Regular.otf assets/ui/deathward-display/OFL.txt
-        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog)
+        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog
+        assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
+        assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb)
     file(GLOB mechanics_assets CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/mechanics/*.mechanics")
     list(APPEND web_assets ${mechanics_assets} assets/visual/canyon.cfg assets/visual/canyon-legacy.cfg)
     file(GLOB web_particles CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"

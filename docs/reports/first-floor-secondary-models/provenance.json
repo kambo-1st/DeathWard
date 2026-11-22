@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-22",
+  "files": [
+    {
+      "path": "assets/animals/honeybee.glb",
+      "sha256": "dd3f9f8fd3e039cde89e74dd9abb9c996c7403d1471d821fe3a648e2eb027e03"
+    },
+    {
+      "path": "build/assets/animals/honeybee.glb",
+      "sha256": "dd3f9f8fd3e039cde89e74dd9abb9c996c7403d1471d821fe3a648e2eb027e03"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json",
+      "sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+    },
+    {
+      "path": "build/deathward",
+      "sha256": "c00592d30d18f268ec603894d4e93681f935639b751a2cc1531864b2a41cbf04"
+    }
+  ],
+  "prior_accepted_build": "/home/kambo/.local/share/deathward/reviews/first-floor-monstro-models/accepted-build/manifest.json",
+  "settings": "Exact resolved canonical preset equality asserted by actual Game harness; no new tunables"
+}

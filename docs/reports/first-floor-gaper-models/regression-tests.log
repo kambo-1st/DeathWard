@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 177: gaper_gameplay
+1/2 Test #177: gaper_gameplay ...................   Passed    1.38 sec
+    Start 221: frowning_room_delivery
+2/2 Test #221: frowning_room_delivery ...........   Passed    4.06 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   5.46 sec

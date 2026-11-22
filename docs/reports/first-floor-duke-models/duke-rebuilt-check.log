@@ -1,0 +1,3 @@
+NATIVE_DUKE states=3144 births=4345 maximum_numeric_difference=0 releases=304 retained_graphics_rng=1
+PASS Duke world live/big/release/death payloads, capacity recovery, sourceHP and debug-clear isolation; full native acceptance and broad production pool remain open
+PASS D13b kernels, fly lifecycle, three generated reward/descent loops and presets

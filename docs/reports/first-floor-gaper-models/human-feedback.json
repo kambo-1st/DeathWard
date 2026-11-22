@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-21",
+  "quote": "Hmmmm for - Frowning Gape Western miner is not a good choice",
+  "status": "Candidate A integrated and human-accepted on 2026-11-22; see human-acceptance.json",
+  "scope": "Frowning Gaper appearance only; no new acceptance inferred for ordinary Gaper",
+  "gameplay": "unchanged",
+  "followup": "Show me pack candidates first",
+  "selection_quote": "A (btw we have an animals assets with an animatious double checkthis)",
+  "selection": "A \u2014 Character_Thug_Male_02",
+  "animal_animation_note": "Existing clips rechecked: 98 variants / 784 clips, boar20 and wolf6. Reuse clips and map timing to enemy states; new animation creation is not inherently required."
+}

@@ -1,0 +1,12 @@
+boar scale=31.4253 authored_idle_xyz=0.0372666,0.0748198,0.120922
+POSE boar Idle phase=0.25 height=2.35123 ground=0.025
+POSE boar Attack phase=0.45 height=2.14766 ground=0.025
+PASS boar clips=20 three clamped samples per clip
+bear_grizzly_wild scale=1.60772 authored_idle_xyz=0.867373,1.31061,2.3636
+POSE bear_grizzly_wild Idle phase=0.25 height=2.10708 ground=0.025
+POSE bear_grizzly_wild AttackBite phase=0.45 height=1.97247 ground=0.025
+PASS bear_grizzly_wild clips=7 three clamped samples per clip
+rabbit_brown scale=8.47738 authored_idle_xyz=0.223239,0.250556,0.448252
+POSE rabbit_brown Idle phase=0.25 height=2.12406 ground=0.025
+POSE rabbit_brown RabbitJumpUp phase=0.45 height=3.06483 ground=0.025
+PASS rabbit_brown clips=7 three clamped samples per clip

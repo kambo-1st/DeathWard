@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-22",
+  "scope": "selected A bumblebee visual for ordinary Duke67.0.0",
+  "selected_asset_sha256": "cbbf6a3355485651f1335b4d7400c148f763140bbfc31b12db08f98172f5b09b",
+  "game_sha256": "ee9f7ccfd1eac21dc9af421def949d764b1359ae0c6ec0495478aa2cef51cb0e",
+  "preset_sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "checks": {
+    "native_build": "pass",
+    "save_ctest": "pass",
+    "recorded_duke_room_ctest": "pass",
+    "duke_ctest": "pass after rebuilding stale executable",
+    "pose_samples": 156,
+    "identical_drawn_undrawn_simulation_ticks": 2400,
+    "observed_attack_states": [
+      8,
+      13,
+      14
+    ],
+    "real_shot_boss_and_swarm_clear": true,
+    "shot_count_in_scripted_route": 58,
+    "reward_and_exit": true,
+    "same_build_save_resume": true,
+    "retry_and_revisit": true,
+    "flash_status_outline_and_instance_isolation": true,
+    "bumblebee_and_meerkat_clip_tests": "pass"
+  },
+  "human_visual_acceptance": "accepted: ok, continue",
+  "commit": "included in this accepted model-replacement checkpoint",
+  "not_verified": [
+    "browser execution",
+    "broad performance",
+    "full native actor parity",
+    "cross-build save migration"
+  ],
+  "existing_unresolved": [
+    "canyon1866 shadow regression documented in meerkat report"
+  ]
+}

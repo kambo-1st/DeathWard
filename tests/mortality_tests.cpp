@@ -127,6 +127,7 @@ void gaperMorph() {
         hit(s,id,e->hp+1);e=s.findEnemy(id);
         const int child=(choice==0&&variant!=2)?1:0;
         check(e&&e->alive&&e->id==id&&e->monster==monsterId(11,child),"Gaper source weighted morph keeps original entity at capacity");
+        check(e->visualOrigin==monsterId(10,variant),"headless appearance retains original Gaper identity without another RNG draw");
         check(e->summoner==1234&&e->spawnerType==906&&near(e->hp,64)&&near(e->maxHp,64),"Gaper ownership and health multiplier survive morph");
         check(distance(e->velocity,{3,0,-6})<.001f&&distance(e->position,{0,.85f,0})<.001f&&near(e->radius,.6f),"Gaper momentum and body placement survive");
         check(e->state==EnemyState::Ready&&e->headless&&e->headless->initialized&&e->headless->cooldown==timer&&e->path.empty(),"morphed headless body resumes initialized with source timer");
@@ -136,6 +137,7 @@ void gaperMorph() {
         check(e&&e->headless->initialized&&e->headless->cooldown==(child==0?timer-1:timer)&&e->headless->shots==0,"first morphed update does not redraw spawn timer or fire early");
         s.enterRoom(1);s.enterRoom(0);e=s.findEnemy(id);
         check(e&&e->alive&&e->headless&&e->monster==monsterId(11,child),"same-entity morph survives room re-entry");
+        check(e->visualOrigin==monsterId(10,variant),"original clothing identity survives room re-entry");
         hit(s,id,e->hp+1);check(!s.findEnemy(id)->alive&&s.stats.kills==1,"only final headless death awards the kill");
     }
     for(int variant:{0,1,2})for(float overkill:{79.99f,80.f,80.01f}) {

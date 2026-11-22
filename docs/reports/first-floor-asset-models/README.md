@@ -40,12 +40,10 @@ The review uses the ordinary generated encounter, normal three-heart health and 
 
 The prior accepted executable and save are preserved under `/home/kambo/.local/share/deathward/reviews/first-floor-d14a37/accepted-build/`, with hashes in `preservation.json`. Cross-build save migration remains unfinished; the new review uses a separate save.
 
-## Remaining work
+## Current coverage and remaining work
 
-1. First-batch scoped human acceptance is recorded in `human-acceptance.json`; broader visual/performance acceptance remains open.
-2. Gaper/Frowning Gaper: choose and integrate distinguishable Western pack characters, including readable activation/movement poses. The original Western `Characters.fbx` libraries were found in `/mnt/c/Users/bohus/My project/Assets/`.
-3. Round Worm: choose a suitable asset/pose that preserves its emergence and shot telegraph. The pack's long straight snake is not a drop-in upright burrower.
-4. Duke/Monstro and other reachable enemy identities: choose appropriate boss/actor silhouettes, preserve all their attack/phase cues, then review in the main game.
-5. Inventory any remaining temporary props/pickups separately; existing asset-backed chests, keys, shop cart, donation machines, campfire and mine portal already use the established rendering path.
+The first insect batch is accepted/committed as `2a61a029`. Subsequent Western Gapers, matching headless forms, meerkat Round Worm, bumblebee Duke and wild-boar Monstro have scoped human visual acceptance; those later changes are included in the accepted model-replacement checkpoint.
 
-Only the first four identities above have been replaced. Full visual conversion, broader actor/variant coverage, performance acceptance and the remaining first-floor parity ledger are unfinished.
+Ordinary Fly13 and Ring Fly222 now reuse the honeybee, with scoped human visual acceptance. The [current model inventory](../first-floor-secondary-models/coverage.md) covers the supported opening-floor source records and identified secondary producers:13 of15 combat identities have owned-model mappings. Horf12 and Charger23 still need candidate selection. This bounded count does not measure full first-floor parity, all variants or later floors.
+
+A separate NPC/prop/familiar audit remains, including the secret-room keeper, coin beggar and blood machine. Existing asset-backed chests, keys, shop cart, donation machines, campfire, mine portal, grab bags and batteries stay in place. Broader performance acceptance, the recorded existing canyon-shadow regression, cross-build save migration and remaining first-floor parity work are unfinished.

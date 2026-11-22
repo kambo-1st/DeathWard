@@ -1,0 +1,12 @@
+bumblebee scale=53.4456 authored_flight_xyz=0.0860687,0.0853156,0.0739438
+POSE bumblebee Fly phase=0.25 height=4.55975 ground=0.320127
+POSE bumblebee Attack phase=0.45 height=3.64062 ground=0.779688
+PASS bumblebee clips=5 three clamped samples per clip
+vulture scale=3.22991 authored_flight_xyz=1.42419,0.907427,0.695829
+POSE vulture Fly phase=0.25 height=2.9309 ground=1.13455
+POSE vulture Attack phase=0.45 height=1.56223 ground=1.81888
+PASS vulture clips=5 three clamped samples per clip
+eagle scale=1.81112 authored_flight_xyz=2.53986,0.37068,1.08768
+POSE eagle FlyIdle phase=0.25 height=0.671346 ground=2.26433
+POSE eagle FlyingAttack phase=0.45 height=1.35501 ground=1.9225
+PASS eagle clips=15 three clamped samples per clip

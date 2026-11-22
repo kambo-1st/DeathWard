@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-22",
+  "status": "previews; visual choice pending; no boss mapping changed",
+  "target": "ordinary Duke67.0.0, selected by current resolved preset",
+  "recommended": "A",
+  "candidates": [
+    {
+      "label": "A",
+      "name": "bumblebee",
+      "path": "assets/animals/bumblebee.glb",
+      "sha256": "cbbf6a3355485651f1335b4d7400c148f763140bbfc31b12db08f98172f5b09b",
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 3.5416666666666665
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.25
+        },
+        {
+          "name": "Fly",
+          "source_seconds": 0.8333333333333334
+        },
+        {
+          "name": "IdleA",
+          "source_seconds": 2.5
+        },
+        {
+          "name": "IdleB",
+          "source_seconds": 2.5
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "name": "vulture",
+      "path": "assets/animals/vulture.glb",
+      "sha256": "eaf56ca83d7c016a86c9a76bd79a37bed9e099b8a3925be6fcc746fab0638d61",
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 1.7083333333333333
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.5
+        },
+        {
+          "name": "Fly",
+          "source_seconds": 0.8333333333333334
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 9.958333333333334
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 1.5
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "name": "eagle",
+      "path": "assets/animals/eagle.glb",
+      "sha256": "d646386cf47a45098298d16501bb522488853d7e30217e0a1f310ad6ebbbd1a5",
+      "clips": [
+        {
+          "name": "Death",
+          "source_seconds": 1
+        },
+        {
+          "name": "Fly",
+          "source_seconds": 3.5
+        },
+        {
+          "name": "FlyIdle",
+          "source_seconds": 3.3333333333333335
+        },
+        {
+          "name": "FlyIdleToFlying",
+          "source_seconds": 0.4583333333333333
+        },
+        {
+          "name": "FlyingAttack",
+          "source_seconds": 1.5
+        },
+        {
+          "name": "FlyingToFlyIdle",
+          "source_seconds": 0.4166666666666667
+        },
+        {
+          "name": "FlyingToIdle",
+          "source_seconds": 2.0833333333333335
+        },
+        {
+          "name": "FlyStart",
+          "source_seconds": 1.7083333333333333
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 3.1666666666666665
+        },
+        {
+          "name": "IdleToRun",
+          "source_seconds": 0.2916666666666667
+        },
+        {
+          "name": "IdleToWalk",
+          "source_seconds": 0.5833333333333334
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.5833333333333334
+        },
+        {
+          "name": "RunToIdle",
+          "source_seconds": 0.375
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 1.1666666666666667
+        },
+        {
+          "name": "WalkToIdle",
+          "source_seconds": 0.5416666666666666
+        }
+      ]
+    }
+  ],
+  "validated_clips": 25,
+  "preview_scope": "Fixed per-model scale fitted to4.6 maximum planar flight span; each still centred at2.6height, original joint poses unchanged. Not final combat fit or root-motion playback.",
+  "retained_boss": {
+    "hp": 352,
+    "radius": 1.61538462,
+    "cohort_birth_frame": 20,
+    "strong_fly_birth_frame": 18,
+    "release_frame": 17
+  }
+}

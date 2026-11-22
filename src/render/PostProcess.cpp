@@ -6,9 +6,24 @@
 
 namespace dw {
 namespace {
+constexpr const char *SilhouetteVertex = R"GLSL(#version 330
+in vec3 vertexPosition;
+uniform mat4 mvp;
+uniform mat4 matModel;
+out float worldHeight;
+void main() {
+    worldHeight=(matModel*vec4(vertexPosition,1.)).y;
+    gl_Position=mvp*vec4(vertexPosition,1.);
+}
+)GLSL";
 constexpr const char *Silhouette = R"GLSL(#version 330
+in float worldHeight;
+uniform vec2 actorClipFloor;
 out vec4 finalColor;
-void main() { finalColor = vec4(1.); }
+void main() {
+    if (actorClipFloor.x > .5 && worldHeight < actorClipFloor.y) discard;
+    finalColor = vec4(1.);
+}
 )GLSL";
 constexpr const char *Outline = R"GLSL(#version 330
 in vec2 fragTexCoord;
@@ -710,7 +725,7 @@ void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<vo
         return;
     if (!outlineAttempted_) {
         outlineAttempted_ = true;
-        silhouetteShader_ = loadWorldShader(nullptr, Silhouette);
+        silhouetteShader_ = loadWorldShader(SilhouetteVertex, Silhouette);
         outlineShader_ = loadWorldShader(nullptr, Outline);
         silhouette_ = target(width_, height_, true);
         if (silhouette_.id)

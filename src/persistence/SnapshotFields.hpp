@@ -510,24 +510,24 @@ struct SnapshotAccess {
         a(v.cooldown,v.flash,v.age,v.phase,v.alive,v.state);
         a(v.facing,v.target,v.stateTime,v.aura,v.pathTime,v.partner);
         a(v.summoner,v.spawnerType,v.formation,v.path,v.keeperSpawn,v.monster);
-        a(v.generation,v.auxiliary,v.trailTime,v.lift,v.beamCooldown,v.chargeRecovery);
-        a(v.home,v.observedShots,v.awakened,v.friendly,v.permanentCharmed,v.chargeDeathShot);
-        a(v.chargeDeathPending,v.creature,v.champion,v.championDeathShot,v.championSpeed,v.championVisual);
-        a(v.championDamage,v.championTrail,v.championAbility,v.championTint,v.championDeathPending,v.championPile);
-        a(v.championOrbiter,v.crowned,v.championDeathStage,v.championTargets,v.statuses,v.charmContact);
-        a(v.selfDetonated,v.flyFollow,v.environment,v.lob,v.headShooter,v.maw);
-        a(v.spitty,v.cardinalWalker,v.brain,v.vis,v.guts,v.mirror);
-        a(v.adultLeech,v.memBrain,v.slide,v.lump,v.roundWorm,v.leech);
-        a(v.maskArmor,v.knight,v.linkedRemnant,v.landingCreep,v.returningBody,v.linkedHead);
-        a(v.baby,v.eternalFly,v.host,v.mushroom,v.targetHop,v.leaper);
-        a(v.eggy,v.monstro,v.duke,v.dukeChild,v.adaptiveArmor,v.hopRings);
-        a(v.buzz,v.evader,v.swimmer,v.willo,v.spider,v.rockSpider);
-        a(v.hardy,v.danny,v.gaper,v.blackGlobin,v.leperFlesh,v.leper);
-        a(v.rottenGaper,v.smallMaggot,v.headless,v.faceless,v.strider,v.longLegs);
-        a(v.sack,v.swarmSpider,v.thrownOffspring,v.railCarrier,v.regrowthSplits,v.behavior);
-        a(v.hop,v.idleTime,v.fireContactCooldown,v.companionAttackCooldown,v.companionHurtCooldown,v.companionItem);
-        a(v.statueDisabled,v.statuePullActive,v.statuePhase,v.statueFacing,v.statueVolley,v.supplyCooldown);
-        a(v.supplyProduced,v.supplyDeathPending,v.deathBlastPending);
+        a(v.visualOrigin,v.generation,v.auxiliary,v.trailTime,v.lift,v.beamCooldown);
+        a(v.chargeRecovery,v.home,v.observedShots,v.awakened,v.friendly,v.permanentCharmed);
+        a(v.chargeDeathShot,v.chargeDeathPending,v.creature,v.champion,v.championDeathShot,v.championSpeed);
+        a(v.championVisual,v.championDamage,v.championTrail,v.championAbility,v.championTint,v.championDeathPending);
+        a(v.championPile,v.championOrbiter,v.crowned,v.championDeathStage,v.championTargets,v.statuses);
+        a(v.charmContact,v.selfDetonated,v.flyFollow,v.environment,v.lob,v.headShooter);
+        a(v.maw,v.spitty,v.cardinalWalker,v.brain,v.vis,v.guts);
+        a(v.mirror,v.adultLeech,v.memBrain,v.slide,v.lump,v.roundWorm);
+        a(v.leech,v.maskArmor,v.knight,v.linkedRemnant,v.landingCreep,v.returningBody);
+        a(v.linkedHead,v.baby,v.eternalFly,v.host,v.mushroom,v.targetHop);
+        a(v.leaper,v.eggy,v.monstro,v.duke,v.dukeChild,v.adaptiveArmor);
+        a(v.hopRings,v.buzz,v.evader,v.swimmer,v.willo,v.spider);
+        a(v.rockSpider,v.hardy,v.danny,v.gaper,v.blackGlobin,v.leperFlesh);
+        a(v.leper,v.rottenGaper,v.smallMaggot,v.headless,v.faceless,v.strider);
+        a(v.longLegs,v.sack,v.swarmSpider,v.thrownOffspring,v.railCarrier,v.regrowthSplits);
+        a(v.behavior,v.hop,v.idleTime,v.fireContactCooldown,v.companionAttackCooldown,v.companionHurtCooldown);
+        a(v.companionItem,v.statueDisabled,v.statuePullActive,v.statuePhase,v.statueFacing,v.statueVolley);
+        a(v.supplyCooldown,v.supplyProduced,v.supplyDeathPending,v.deathBlastPending);
     }
     template<class A> static void fields(A &a,const dw::Enemy &v) {
         a(v.id,v.kind,v.bossKind,v.bossForm,v.bossParts,v.bossGroup);
@@ -537,24 +537,24 @@ struct SnapshotAccess {
         a(v.cooldown,v.flash,v.age,v.phase,v.alive,v.state);
         a(v.facing,v.target,v.stateTime,v.aura,v.pathTime,v.partner);
         a(v.summoner,v.spawnerType,v.formation,v.path,v.keeperSpawn,v.monster);
-        a(v.generation,v.auxiliary,v.trailTime,v.lift,v.beamCooldown,v.chargeRecovery);
-        a(v.home,v.observedShots,v.awakened,v.friendly,v.permanentCharmed,v.chargeDeathShot);
-        a(v.chargeDeathPending,v.creature,v.champion,v.championDeathShot,v.championSpeed,v.championVisual);
-        a(v.championDamage,v.championTrail,v.championAbility,v.championTint,v.championDeathPending,v.championPile);
-        a(v.championOrbiter,v.crowned,v.championDeathStage,v.championTargets,v.statuses,v.charmContact);
-        a(v.selfDetonated,v.flyFollow,v.environment,v.lob,v.headShooter,v.maw);
-        a(v.spitty,v.cardinalWalker,v.brain,v.vis,v.guts,v.mirror);
-        a(v.adultLeech,v.memBrain,v.slide,v.lump,v.roundWorm,v.leech);
-        a(v.maskArmor,v.knight,v.linkedRemnant,v.landingCreep,v.returningBody,v.linkedHead);
-        a(v.baby,v.eternalFly,v.host,v.mushroom,v.targetHop,v.leaper);
-        a(v.eggy,v.monstro,v.duke,v.dukeChild,v.adaptiveArmor,v.hopRings);
-        a(v.buzz,v.evader,v.swimmer,v.willo,v.spider,v.rockSpider);
-        a(v.hardy,v.danny,v.gaper,v.blackGlobin,v.leperFlesh,v.leper);
-        a(v.rottenGaper,v.smallMaggot,v.headless,v.faceless,v.strider,v.longLegs);
-        a(v.sack,v.swarmSpider,v.thrownOffspring,v.railCarrier,v.regrowthSplits,v.behavior);
-        a(v.hop,v.idleTime,v.fireContactCooldown,v.companionAttackCooldown,v.companionHurtCooldown,v.companionItem);
-        a(v.statueDisabled,v.statuePullActive,v.statuePhase,v.statueFacing,v.statueVolley,v.supplyCooldown);
-        a(v.supplyProduced,v.supplyDeathPending,v.deathBlastPending);
+        a(v.visualOrigin,v.generation,v.auxiliary,v.trailTime,v.lift,v.beamCooldown);
+        a(v.chargeRecovery,v.home,v.observedShots,v.awakened,v.friendly,v.permanentCharmed);
+        a(v.chargeDeathShot,v.chargeDeathPending,v.creature,v.champion,v.championDeathShot,v.championSpeed);
+        a(v.championVisual,v.championDamage,v.championTrail,v.championAbility,v.championTint,v.championDeathPending);
+        a(v.championPile,v.championOrbiter,v.crowned,v.championDeathStage,v.championTargets,v.statuses);
+        a(v.charmContact,v.selfDetonated,v.flyFollow,v.environment,v.lob,v.headShooter);
+        a(v.maw,v.spitty,v.cardinalWalker,v.brain,v.vis,v.guts);
+        a(v.mirror,v.adultLeech,v.memBrain,v.slide,v.lump,v.roundWorm);
+        a(v.leech,v.maskArmor,v.knight,v.linkedRemnant,v.landingCreep,v.returningBody);
+        a(v.linkedHead,v.baby,v.eternalFly,v.host,v.mushroom,v.targetHop);
+        a(v.leaper,v.eggy,v.monstro,v.duke,v.dukeChild,v.adaptiveArmor);
+        a(v.hopRings,v.buzz,v.evader,v.swimmer,v.willo,v.spider);
+        a(v.rockSpider,v.hardy,v.danny,v.gaper,v.blackGlobin,v.leperFlesh);
+        a(v.leper,v.rottenGaper,v.smallMaggot,v.headless,v.faceless,v.strider);
+        a(v.longLegs,v.sack,v.swarmSpider,v.thrownOffspring,v.railCarrier,v.regrowthSplits);
+        a(v.behavior,v.hop,v.idleTime,v.fireContactCooldown,v.companionAttackCooldown,v.companionHurtCooldown);
+        a(v.companionItem,v.statueDisabled,v.statuePullActive,v.statuePhase,v.statueFacing,v.statueVolley);
+        a(v.supplyCooldown,v.supplyProduced,v.supplyDeathPending,v.deathBlastPending);
     }
     template<class A> static void fields(A &a,dw::EnemyBomb &v) {
         a(v.bagBomb,v.id,v.source,v.blastIgnore,v.sourceMonster,v.ordnance);
@@ -1971,5 +1971,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="fd0ed7cf931f8d624b62a49fac94b48c65652d2ccbf3e9db8a4bf6951f71c6ba";
+inline constexpr char SnapshotSchema[]="971765b50ff3e50c2e3c50b473ef0006f2892fb08a4d3f45bbb88ae9c432c730";
 } // namespace dw

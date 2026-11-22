@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+    Start 221: frowning_room_delivery
+    Start 101: source_immunity_and_lethal_morph
+1/5 Test #101: source_immunity_and_lethal_morph ...   Passed    1.09 sec
+    Start 117: gaper_family
+2/5 Test #117: gaper_family .......................   Passed    0.54 sec
+    Start 120: headless_family
+3/5 Test #120: headless_family ....................   Passed    0.74 sec
+4/5 Test #221: frowning_room_delivery .............   Passed    4.19 sec
+5/5 Test  #14: expedition_save_resume .............   Passed   10.24 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  10.24 sec

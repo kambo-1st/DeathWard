@@ -1,0 +1,12 @@
+snake_yellow scale=0.53202 authored_idle_xyz=0.41195,0.296922,2.91343
+POSE snake_yellow Idle time=0.2 height=0.157968 ground=0.015
+POSE snake_yellow Attack time=0.65025 height=0.26739 ground=0.12185
+PASS snake_yellow clips=4 three samples per clip
+meerkat scale=2.39173 authored_idle_xyz=0.171567,0.46828,0.285717
+POSE meerkat IdleStanding time=0.2 height=1.12 ground=0.015
+POSE meerkat Attack time=0.55845 height=0.776567 ground=0.0137357
+PASS meerkat clips=8 three samples per clip
+rat scale=3.17697 authored_idle_xyz=0.105772,0.136183,0.409195
+POSE rat Idle2 time=0.2 height=0.432648 ground=0.015
+POSE rat Attack time=0.4284 height=0.436808 ground=0.00990974
+PASS rat clips=6 three samples per clip

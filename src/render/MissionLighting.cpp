@@ -49,10 +49,13 @@ void main() {
 constexpr const char *Depth = R"GLSL(#version 330
 in vec2 uv;
 in vec4 color;
+in vec3 world;
+uniform vec2 actorClipFloor;
 uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 out vec4 finalColor;
 void main() {
+    if (actorClipFloor.x > .5 && world.y < actorClipFloor.y) discard;
     if ((texture(texture0,uv)*colDiffuse*color).a < .5) discard;
     finalColor=vec4(1.);
 }
@@ -62,10 +65,12 @@ in vec2 uv;
 in vec4 color;
 in vec3 world;
 in vec3 normal;
+uniform vec2 actorClipFloor;
 uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 out vec4 finalColor;
 void main() {
+    if (actorClipFloor.x > .5 && world.y < actorClipFloor.y) discard;
     vec4 surface=texture(texture0,uv)*colDiffuse*color;
     if (surface.a < .02) discard;
 #ifdef PRIMITIVE

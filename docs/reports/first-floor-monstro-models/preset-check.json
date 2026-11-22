@@ -1,0 +1,13 @@
+{
+  "resolved_differences": [
+    {
+      "field": "duke.enabled",
+      "accepted": true,
+      "review": false
+    }
+  ],
+  "accepted_duke_config_files_unchanged": [
+    "/home/kambo/.local/share/deathward/reviews/first-floor-duke-models/campaign.save.balance/revisions/e9b9cda911392f1d.json"
+  ],
+  "default_zoom_percent": 165
+}

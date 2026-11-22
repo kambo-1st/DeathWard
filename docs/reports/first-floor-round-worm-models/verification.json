@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-22",
+  "status": "enabled; scoped human appearance acceptance on2026-11-22; included in this accepted model-replacement checkpoint",
+  "selected": "B \u2014 Meerkat",
+  "asset": {
+    "path": "assets/animals/meerkat.glb",
+    "sha256": "f1a88c4c66d483aa9bbd89957dbc35517c8d5819e7414224f4881451315f6a4a",
+    "modified": false
+  },
+  "checks": {
+    "native_build": "pass",
+    "ctest_passed": [
+      "round_worm_delivery",
+      "expedition_save_resume"
+    ],
+    "post_process": "pass including occluded primitive outlines",
+    "actual_game_renderer": "pass",
+    "rendered_vs_undrawn_simulation": "exact serialized equality after480 ticks",
+    "clip_floor": "color, depth and silhouette pass with per-draw reset",
+    "same_build_resume": "exact",
+    "real_bullet_clear": "both actors killed; revisit empty",
+    "retry": "normal health, source505, all78 preset values retained",
+    "human_appearance": "accepted; see human-acceptance.json"
+  },
+  "lighting_regression": {
+    "status": "existing failure reproduced with baseline shader; left unchanged",
+    "passed": "shared mesh/primitive depth, batch flush, cache and mine274/274",
+    "failure": "Canyon1866:95/228 shadow-ray samples; requires >80%",
+    "baseline_commit": "2a61a0292e56c376506d87388aab0d1db3ff8cbb",
+    "baseline_shader_sha256": "aac6a2e25609ef3bb335f574dd424d4ecf4a9ebe6519485fd61f80f25fc24887",
+    "method": "Same freshly built lighting test/scene/core objects, replacing only MissionLighting.cpp with HEAD version in a separate temporary executable",
+    "logs": [
+      "lighting.log",
+      "lighting-baseline.log"
+    ]
+  },
+  "review": {
+    "seed": 47,
+    "source": 505,
+    "room": 4,
+    "health": 6,
+    "zoom": 165,
+    "forced_template": false,
+    "god_mode": false
+  },
+  "remaining": [
+    "commit visual checkpoint",
+    "existing baseline canyon-shadow regression",
+    "boss candidates and remaining temporary models",
+    "broader performance checks and first-floor parity ledger",
+    "cross-build save migration"
+  ]
+}

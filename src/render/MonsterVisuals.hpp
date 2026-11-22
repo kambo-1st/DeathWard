@@ -395,7 +395,8 @@ inline void drawPeepModel(const Enemy &e,bool drawShadow=true) {
     }
 }
 inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool drawShadow = true, const ChargeDefinition *charge=nullptr, bool drawBody=true) {
-    if(e.roundWorm) {
+    if(e.roundWorm && e.roundWorm->visibility() <= 0) return;
+    if(e.roundWorm && drawBody) {
         const auto &r=*e.roundWorm;const float visible=r.visibility();if(visible<=0)return;
         const auto face=length(e.facing)>.01f?e.facing:Vector3{0,0,1};
         const Vector3 side{-face.z,0,face.x};

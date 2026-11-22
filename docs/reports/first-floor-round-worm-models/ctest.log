@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+    Start 222: round_worm_delivery
+1/2 Test #222: round_worm_delivery ..............   Passed    2.55 sec
+2/2 Test  #14: expedition_save_resume ...........   Passed    9.83 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   9.84 sec

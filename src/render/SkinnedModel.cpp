@@ -213,6 +213,43 @@ float SkinnedModel::clipDuration(const std::string &name) const {
     const auto at = std::find(asset_.names.begin(), asset_.names.end(), name);
     return at == asset_.names.end() ? 0 : asset_.clips[size_t(at - asset_.names.begin())].duration;
 }
+bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walking, float alert) {
+    auto &a = asset_;
+    if (!loaded()) return false;
+    const auto &walk = a.clips[size_t(a.slots[1])];
+    const double walkSeconds = std::clamp(walkCycle, 0.f, 1.f) * walk.duration;
+    for (size_t bone = 0; bone < a.world.size(); ++bone) {
+        const auto value = mix(sample(a.clips[size_t(a.slots[0])], idleSeconds, bone),
+                               sample(walk, walkSeconds, bone), std::clamp(walking, 0.f, 1.f));
+        const int parent = a.model.bones[bone].parent;
+        a.world[bone] = parent < 0 ? value : combine(a.world[size_t(parent)], value);
+    }
+    const auto tilt = [&](const char *name, float angle) {
+        int root = -1;
+        for (int i = 0; i < a.model.boneCount; ++i)
+            if (std::string(a.model.bones[i].name) == name) { root = i; break; }
+        if (root < 0) return;
+        const auto pivot = a.world[size_t(root)].translation;
+        const auto rotation = QuaternionFromAxisAngle({1, 0, 0}, angle);
+        for (int i = root; i < a.model.boneCount; ++i) {
+            int parent = i;
+            while (parent >= 0 && parent != root) parent = a.model.bones[parent].parent;
+            if (parent != root) continue;
+            auto &bone = a.world[size_t(i)];
+            bone.translation = add(pivot, Vector3RotateByQuaternion(sub(bone.translation, pivot), rotation));
+            bone.rotation = QuaternionMultiply(rotation, bone.rotation);
+        }
+    };
+    alert = std::clamp(alert, 0.f, 1.f);
+    // A lowered head/torso straightens with the existing Frowning Head progress.
+    // Hands rise into an unarmed pursuit pose; no new attack or wake timer exists.
+    tilt("Spine_01", .28f*(1-alert));
+    tilt("Head", .48f*(1-alert));
+    for (const char *name : {"Shoulder_L", "Shoulder_R"}) tilt(name, -.25f*alert);
+    for (const char *name : {"Elbow_L", "Elbow_R"}) tilt(name, -.55f*alert);
+    applyPose(a.model, a.world.data());
+    return true;
+}
 bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool talking) {
     if(!pose(seconds,walking?1.f:0.f)) return false;
     auto &a=asset_;
@@ -243,6 +280,32 @@ bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool
         rotate("Elbow_R",{1,0,0},-.08f-.06f*std::sin(float(seconds)*2.4f));
     }
     applyPose(a.model,a.world.data());return true;
+}
+bool SkinnedModel::poseBlend(const char *first, float firstPhase, const char *second, float secondPhase, float blend,
+                             const char *anchoredRoot) {
+    auto &a = asset_;
+    if (!loaded()) return false;
+    const auto one = std::find(a.names.begin(), a.names.end(), first);
+    const auto two = std::find(a.names.begin(), a.names.end(), second);
+    if (one == a.names.end() || two == a.names.end()) return false;
+    const auto &from = a.clips[size_t(one-a.names.begin())], &to = a.clips[size_t(two-a.names.begin())];
+    // Last stored sample, not duration: phase 1 must hold the endpoint rather
+    // than wrapping to frame zero at the transition into the next state.
+    const auto samplePhase = [&](const Clip &clip, float phase, size_t bone) {
+        return phase >= 1 ? clip.frames.back()[bone] : sample(clip,std::max(0.f,phase)*clip.duration,bone);
+    };
+    for (size_t bone = 0; bone < a.world.size(); ++bone) {
+        const auto reference = samplePhase(from,firstPhase,bone);
+        auto value = mix(reference,samplePhase(to,secondPhase,bone),std::clamp(blend,0.f,1.f));
+        if (anchoredRoot && std::string_view(a.model.bones[bone].name) == anchoredRoot) {
+            value.translation = reference.translation;
+            value.rotation = reference.rotation;
+        }
+        const int parent = a.model.bones[bone].parent;
+        a.world[bone] = parent < 0 ? value : combine(a.world[size_t(parent)],value);
+    }
+    applyPose(a.model,a.world.data());
+    return true;
 }
 bool SkinnedModel::poseSequence(double seconds, const std::vector<std::string> &names, float speed) {
     auto &a = asset_;
@@ -279,6 +342,19 @@ bool SkinnedModel::poseSequence(double seconds, const std::vector<std::string> &
     applyPose(a.model, a.world.data());
     return true;
 }
+std::optional<Vector3> SkinnedModel::jointPosition(const char *name, Vector3 offset, Vector3 position, Vector3 facing, float scale) const {
+    const auto &a = asset_;
+    for (int i = 0; i < a.model.boneCount; ++i) if (std::string(a.model.bones[i].name) == name) {
+        const auto &joint = a.world[size_t(i)];
+        const auto local = add(joint.translation, Vector3RotateByQuaternion(offset, joint.rotation));
+        const auto p = add(position, {0, a.floor * scale, 0});
+        const auto transform = MatrixMultiply(a.model.transform,
+            MatrixMultiply(MatrixMultiply(MatrixScale(scale, scale, scale),
+                MatrixRotateY(std::atan2(facing.x, facing.z))), MatrixTranslate(p.x, p.y, p.z)));
+        return Vector3Transform(local, transform);
+    }
+    return {};
+}
 Box SkinnedModel::bounds(Vector3 position, Vector3 facing, float scale) const {
     const auto p = add(position, {0, asset_.floor * scale, 0});
     const auto transform = MatrixMultiply(asset_.model.transform,
@@ -297,9 +373,12 @@ Box SkinnedModel::bounds(Vector3 position, Vector3 facing, float scale) const {
     return result;
 }
 void SkinnedModel::draw(Vector3 position, Vector3 facing, float scale, Shader shader, Texture2D shadowMap,
-                        int costume, Color tint, bool solidTint) {
+                        int costume, Color tint, bool solidTint, std::optional<float> clipFloor) {
     if (!loaded()) return;
     const auto &a = asset_;
+    const int clipLocation = shader.id ? GetShaderLocation(shader,"actorClipFloor") : -1;
+    const float clip[]{clipFloor ? 1.f : 0.f,clipFloor.value_or(0)};
+    if (clipLocation >= 0) SetShaderValue(shader,clipLocation,clip,SHADER_UNIFORM_VEC2);
     const auto p = add(position, {0, a.floor * scale, 0});
     const auto transform = MatrixMultiply(
         a.model.transform,
@@ -326,5 +405,9 @@ void SkinnedModel::draw(Vector3 position, Vector3 facing, float scale, Shader sh
     }
     if (costume > 0 && costume <= int(wardrobe_.size()))
         wardrobe_[size_t(costume - 1)].draw(a.model, a.world, transform, shader, shadowMap, costume);
+    if (clipLocation >= 0) {
+        const float disabled[]{0,0};
+        SetShaderValue(shader,clipLocation,disabled,SHADER_UNIFORM_VEC2);
+    }
 }
 } // namespace dw

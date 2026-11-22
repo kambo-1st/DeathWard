@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "blender": "3.6.23",
+  "source": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Models/Characters.fbx",
+  "source_sha256": "86dda1ace01ba7b1e7d53f5df9b9d00919eff0a4fe92f853c25a86674a9454c2",
+  "texture": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Textures/PolygonWesternFrontier_Texture_01_A.png",
+  "texture_sha256": "45216099e741cbb598daeef1c9b2f5bc261e99fc9b1efd5a966f785c66997547",
+  "animation_source": "assets/bandit/bandit.glb",
+  "animation_sha256": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+  "characters": [
+    {
+      "mesh": "Character_Thug_Male_01",
+      "source_vertices": 1144,
+      "source_triangles": 2237,
+      "normalized_source_vertices": 26,
+      "pruned_to_four_influences": 24,
+      "maximum_discarded_weight_fraction": 0.005192620129444774,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "thug.glb",
+      "output_sha256": "88ab355cf8329023c7b58f2ba8c831e5e9577eeeafc71de22748292921719c26"
+    },
+    {
+      "mesh": "Character_Thug_Male_02",
+      "source_vertices": 1186,
+      "source_triangles": 2264,
+      "normalized_source_vertices": 20,
+      "pruned_to_four_influences": 17,
+      "maximum_discarded_weight_fraction": 0.005192620129444774,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "thug_02.glb",
+      "output_sha256": "946c8972d0d46bd491bfc8d9be00f5cb35a9849a18c1861ce0749afcc3cc77f3"
+    },
+    {
+      "mesh": "Character_Thug_Male_01",
+      "source_vertices": 842,
+      "source_triangles": 1676,
+      "normalized_source_vertices": 26,
+      "pruned_to_four_influences": 24,
+      "maximum_discarded_weight_fraction": 0.005192620129444774,
+      "authored_full_height": 1.9399846051819623,
+      "neck_cut_z": 1.49,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "thug_headless.glb",
+      "output_sha256": "e0cb62b6c556ab3228627902eba077421672c856ff01b55ac054ad7ece48198e"
+    },
+    {
+      "mesh": "Character_Thug_Male_02",
+      "source_vertices": 963,
+      "source_triangles": 1866,
+      "normalized_source_vertices": 22,
+      "pruned_to_four_influences": 22,
+      "maximum_discarded_weight_fraction": 0.005192620129444774,
+      "authored_full_height": 1.871790210389701,
+      "neck_cut_z": 1.49,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "thug_02_headless.glb",
+      "output_sha256": "c9ad5dd5c4ce65ad4e3fa85fe00647f194bedd87574950db31910698b3e49a10"
+    }
+  ]
+}

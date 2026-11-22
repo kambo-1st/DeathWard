@@ -353,8 +353,8 @@ void frontierBossModel(const Enemy &e,bool drawShadow) {
 void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawShadow = true, bool drawBody = true) {
     if(enemy.monster==monsterId(227)||enemy.monster==monsterId(277)){drawBonyModel(enemy,drawShadow);return;}
     if(const auto *rules=content.environmentActor(enemy.monster)){drawEnvironmentActorModel(enemy,*rules,drawShadow);return;}
-    if(enemy.duke){drawDukeModel(enemy,drawShadow);return;}
-    if(enemy.monstro){drawMonstroModel(enemy,drawShadow);return;}
+    if(enemy.duke){if(drawBody)drawDukeModel(enemy,drawShadow);return;}
+    if(enemy.monstro){if(drawBody)drawMonstroModel(enemy,drawShadow);return;}
     if(enemy.bossKind==BossKind::Ridgeback){ridgebackModel(enemy,drawShadow);return;}
     if(enemy.bossKind==BossKind::PowderForeman||enemy.bossKind==BossKind::StormMarshal){frontierBossModel(enemy,drawShadow);return;}
     if(enemy.segmentedEncounter){drawSegmentedBossModel(enemy,drawShadow);return;}
@@ -928,6 +928,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     continue;
                 if(!enemy.railCarrier&&enemy.monster==monsterId(33)&&enemy.environment&&campfireModel_.ready())continue;
                 enemyModel(enemy, *run.content, !depthOnly && !lighting.ready(), !enemyModels_.ready(enemy));
+                enemyModels_.drawEffects(enemy);
             }
         }
     };

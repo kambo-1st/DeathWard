@@ -31,7 +31,7 @@ int main(int argc,char **argv){try{
  std::array<Enemy,4> actors;const std::array<int,4> types{85,18,14,249};
  auto fixture=*g.run;fixture.enemies.clear();
  for(size_t i=0;i<actors.size();++i){const auto id=fixture.spawnMonster(monsterId(types[i]),{0,.85f,0});check(id!=0,"real actor factory");actors[i]=*fixture.findEnemy(id);actors[i].position={float(i)*3.2f-4.8f,.85f,0};actors[i].facing={0,0,1};actors[i].age=.4f;actors[i].velocity={0,0,3};check(models.prepare(actors[i]),"owned model loads");}
- Enemy unknown=actors[0];unknown.monster=monsterId(10,1);check(!models.prepare(unknown),"unmapped actor retains procedural fallback");
+ Enemy unknown=actors[0];unknown.monster=monsterId(10,2);check(!models.prepare(unknown),"unmapped actor retains procedural fallback");
  for(auto &e:actors){
   const auto base=models.bounds(e);check(base.has_value(),"visible animated bounds");
   const float width=base->max.x-base->min.x,depth=base->max.z-base->min.z,height=base->max.y-base->min.y;

@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-22",
+  "status": "previews; visual choice pending; no Monstro mapping changed",
+  "target": "ordinary Monstro20.0.0",
+  "recommended": "A",
+  "recommendation_basis": "Western silhouette and bulky boss body; jump and spit still require presentation adaptation",
+  "candidates": [
+    {
+      "label": "A",
+      "name": "boar",
+      "path": "assets/animals/boar.glb",
+      "sha256": "cba8a6ec1afee7cf27198fcaba90d83ba532a1585aea3cdaf4b8ad4f68ed32dc",
+      "shown_clips": [
+        "Idle",
+        "Attack"
+      ],
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 1.0833333333333333
+        },
+        {
+          "name": "AttackV2",
+          "source_seconds": 1.0833333333333333
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.0833333333333333
+        },
+        {
+          "name": "DeathV2",
+          "source_seconds": 1.0833333333333333
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 3.3333333333333335
+        },
+        {
+          "name": "IdleLeftRight",
+          "source_seconds": 6.666666666666667
+        },
+        {
+          "name": "IdleLeftRightV2",
+          "source_seconds": 6.666666666666667
+        },
+        {
+          "name": "IdletoRun",
+          "source_seconds": 0.3333333333333333
+        },
+        {
+          "name": "IdleToRun",
+          "source_seconds": 0.3333333333333333
+        },
+        {
+          "name": "IdleToWalk",
+          "source_seconds": 0.5
+        },
+        {
+          "name": "IdletoWalk",
+          "source_seconds": 0.5
+        },
+        {
+          "name": "IdleV2",
+          "source_seconds": 3.3333333333333335
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.5416666666666666
+        },
+        {
+          "name": "RunToIdle",
+          "source_seconds": 0.3333333333333333
+        },
+        {
+          "name": "RuntoIdle",
+          "source_seconds": 0.3333333333333333
+        },
+        {
+          "name": "RunV2",
+          "source_seconds": 0.5416666666666666
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 1.3333333333333333
+        },
+        {
+          "name": "WalkToIdle",
+          "source_seconds": 0.5
+        },
+        {
+          "name": "WalktoIdle",
+          "source_seconds": 0.5
+        },
+        {
+          "name": "WalkV2",
+          "source_seconds": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "name": "bear_grizzly_wild",
+      "path": "assets/animals/bear_grizzly_wild.glb",
+      "sha256": "a99b651145b326c8316944584da9222087dc7ded2a307d120c42f9a3ae07cf76",
+      "shown_clips": [
+        "Idle",
+        "AttackBite"
+      ],
+      "clips": [
+        {
+          "name": "AttackBite",
+          "source_seconds": 1.2083333333333333
+        },
+        {
+          "name": "AttackSwipe",
+          "source_seconds": 2.0833333333333335
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.3333333333333333
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 10.416666666666666
+        },
+        {
+          "name": "Rub",
+          "source_seconds": 4.166666666666667
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.625
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 1.3333333333333333
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "name": "rabbit_brown",
+      "path": "assets/animals/rabbit_brown.glb",
+      "sha256": "12de02f6cf8030dae47525964995d9b7d449ca30925ea57e7e199d38eac529fb",
+      "shown_clips": [
+        "Idle",
+        "RabbitJumpUp"
+      ],
+      "clips": [
+        {
+          "name": "Death1",
+          "source_seconds": 1.625
+        },
+        {
+          "name": "Death2",
+          "source_seconds": 1.2083333333333333
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 1.5416666666666667
+        },
+        {
+          "name": "RabbitJumpUp",
+          "source_seconds": 2.4583333333333335
+        },
+        {
+          "name": "RabbitLookOut",
+          "source_seconds": 2.4583333333333335
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.6666666666666666
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 1.875
+        }
+      ]
+    }
+  ],
+  "preview_scope": "Fixed per-model scale fitted to3.8 longest planar idle span; each still centered horizontally and grounded. Existing joint poses, not gameplay jump trajectories. Ring is retained physical radius1.84615385.",
+  "expected_clip_count": 34,
+  "dedicated_spit_clips": false,
+  "retained_boss": {
+    "hp": 800,
+    "radius": 1.84615385,
+    "spit_frame": 21,
+    "short_hop_intangible": [
+      6,
+      22
+    ],
+    "large_landing_frame": 32,
+    "landing_volley_frame": 34
+  },
+  "verified_clips": 34,
+  "runtime_checks": "pass: all three animal-model tests and clamped start/middle/end in candidate renderer"
+}

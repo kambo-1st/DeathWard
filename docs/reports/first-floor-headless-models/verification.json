@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-22",
+  "status": "enabled; scoped headless visual acceptance on 2026-11-22; included in this accepted model-replacement checkpoint",
+  "build": "native passed; no web run",
+  "ctest": {
+    "passed": 5,
+    "failed": 0
+  },
+  "renderer": {
+    "parent_child_pairs": 4,
+    "clip_samples": 80,
+    "snapshot_roundtrip": "exact",
+    "render_state": "unchanged",
+    "cold_scale": "matches warm cache",
+    "real_projectiles": "both controlled headless forms cleared; natural seed4 morph observed"
+  },
+  "natural_witness": {
+    "seed": 4,
+    "source": 51,
+    "room": 3,
+    "player_hp": 6,
+    "shots": 3,
+    "forced_rng": false,
+    "god_mode": false,
+    "scripted_placement_and_aim": true
+  },
+  "preset": {
+    "file": "../isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json",
+    "sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+    "fields_preserved": 78,
+    "zoom": 165
+  },
+  "remaining": [
+    "commit current visual checkpoint",
+    "Round Worm and bosses/remaining temporary models",
+    "broader visual/performance checks and first-floor parity ledger",
+    "cross-build save migration"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-22",
+  "build": "passed",
+  "ctest": {
+    "passed": 4,
+    "failed": 0,
+    "suites": [
+      "buzzing_flies",
+      "yellow_plate_delivery",
+      "duke_boss_loop",
+      "expedition_save_resume"
+    ]
+  },
+  "actual_game_renderer": {
+    "natural_duke_offspring": {
+      "seed": 2,
+      "displayed_room": 9,
+      "ordinary_flies": 2,
+      "scripted_real_shots": 35
+    },
+    "natural_ring_wave": {
+      "seed": 10,
+      "displayed_room": 2,
+      "ring_flies": 3
+    },
+    "full_state_preserved_by_draw": true,
+    "rendered_undrawn_ticks_per_case": 120,
+    "save_resume_exact": true,
+    "retry_settings_normal_health": true,
+    "shared_mesh_scale_pose_reset": true,
+    "captures_inspected": true
+  },
+  "human_acceptance": "accepted: ok, cool, commit whats next? And can you things in batches of three?",
+  "commit": "included in this accepted model-replacement checkpoint",
+  "preserved_preset": "exact resolved equality including165% default zoom",
+  "limitations": [
+    "Scoped model inventory; not all XML identities or full first-floor parity",
+    "Horf and Charger still need candidate choices",
+    "NPC/prop/familiar visual review open",
+    "Existing canyon-shadow regression not addressed",
+    "No performance acceptance or cross-build save migration"
+  ]
+}

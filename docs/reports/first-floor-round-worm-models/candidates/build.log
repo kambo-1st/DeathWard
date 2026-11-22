@@ -1,0 +1,7 @@
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-round-worm-models/candidates/render.cpp: In function ‘int main()’:
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-round-worm-models/candidates/render.cpp:60:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   60 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();if(!ok)throw std::runtime_error("image export");return 0;
+      |  ^~~
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-round-worm-models/candidates/render.cpp:60:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   60 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();if(!ok)throw std::runtime_error("image export");return 0;
+      |                                                 ^~~~

@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-22",
+  "status": "B selected and integrated for Round Worm; A/C remain previews",
+  "recommended": "B",
+  "scope": "Actual owned models and source clips; gallery sizes are provisional; no gameplay/physics changes",
+  "candidates": [
+    {
+      "label": "A",
+      "name": "snake_yellow",
+      "path": "assets/animals/snake_yellow.glb",
+      "sha256": "932fb962fba33cb7f58b1fb584a8493276a7d60c8b3e41460235b6085e6ba631",
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 1.4583333333333333
+        },
+        {
+          "name": "Death",
+          "source_seconds": 2.0833333333333335
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 11.416666666666666
+        },
+        {
+          "name": "Slither",
+          "source_seconds": 0.9583333333333334
+        }
+      ],
+      "has_dig_clip": false
+    },
+    {
+      "label": "B",
+      "name": "meerkat",
+      "path": "assets/animals/meerkat.glb",
+      "sha256": "f1a88c4c66d483aa9bbd89957dbc35517c8d5819e7414224f4881451315f6a4a",
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 1.25
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.0416666666666667
+        },
+        {
+          "name": "IdleFloor",
+          "source_seconds": 11.25
+        },
+        {
+          "name": "IdleStanding",
+          "source_seconds": 0.5833333333333334
+        },
+        {
+          "name": "IdleStandingIn",
+          "source_seconds": 0.625
+        },
+        {
+          "name": "IdleStandingOut",
+          "source_seconds": 0.7916666666666666
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.4166666666666667
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 0.6666666666666666
+        }
+      ],
+      "has_dig_clip": false
+    },
+    {
+      "label": "C",
+      "name": "rat",
+      "path": "assets/animals/rat.glb",
+      "sha256": "3e3c30604822a199282a78f77b363cd0d0825fdcd41e193dc9809ab1d4b93d60",
+      "clips": [
+        {
+          "name": "Attack",
+          "source_seconds": 0.9583333333333334
+        },
+        {
+          "name": "Death",
+          "source_seconds": 1.2083333333333333
+        },
+        {
+          "name": "Idle",
+          "source_seconds": 5.833333333333333
+        },
+        {
+          "name": "Idle2",
+          "source_seconds": 2.9166666666666665
+        },
+        {
+          "name": "Run",
+          "source_seconds": 0.3333333333333333
+        },
+        {
+          "name": "Walk",
+          "source_seconds": 0.5
+        }
+      ],
+      "has_dig_clip": false
+    }
+  ],
+  "validated_clips": 18,
+  "selected": "B"
+}

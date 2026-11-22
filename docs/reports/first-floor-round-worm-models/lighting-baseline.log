@@ -1,0 +1,4 @@
+PASS shared mesh/primitive lighting, batch flush, animated depth, cache invalidation
+Mine: static prop shadow rays 274/274
+Canyon 1866: shadow rays 95/228, open sky 1601/1661
+FAIL: actual canyon walls shadow the floor where sun rays hit terrain

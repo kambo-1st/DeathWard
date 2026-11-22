@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+1/4 Test  #14: expedition_save_resume ...........   Passed    9.43 sec
+    Start 106: buzzing_flies
+2/4 Test #106: buzzing_flies ....................   Passed   36.52 sec
+    Start 196: yellow_plate_delivery
+3/4 Test #196: yellow_plate_delivery ............   Passed   14.68 sec
+    Start 227: duke_boss_loop
+4/4 Test #227: duke_boss_loop ...................   Passed    1.72 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  62.36 sec

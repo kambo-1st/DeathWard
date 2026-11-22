@@ -46,6 +46,7 @@ bool Simulation::tryLethalMorph(Enemy &enemy,const Event &event) {
             choice-=weight;
         }
     }
+    enemy.visualOrigin=enemy.monster;
     enemy.monster=target;
     enemy.hp=enemy.maxHp=content->monsterHealth(target,arena.profile.sourceStage)*scale;
     enemy.state=EnemyState::Ready;enemy.stateTime=0;enemy.phase=0;

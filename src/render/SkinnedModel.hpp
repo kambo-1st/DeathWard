@@ -15,13 +15,21 @@ class SkinnedModel {
     bool loaded() const { return asset_.model.meshCount > 0; }
     bool attempted() const { return asset_.attempted; }
     bool pose(double phase, float walking, float alternate = 0);
+    // Render-only humanoid posture; caller supplies existing locomotion/alert state.
+    bool posePursuer(double idleSeconds, float walkCycle, float walking, float alert);
     bool poseSequence(double seconds, const std::vector<std::string> &clips, float speed = 1);
+    // Stateless, clamped clip phases for presentation driven by a gameplay clock.
+    // Optional body root retains the first clip's translation/orientation while
+    // descendant joints blend normally (e.g. a flying actor's attack posture).
+    bool poseBlend(const char *first, float firstPhase, const char *second, float secondPhase, float blend,
+                   const char *anchoredRoot = nullptr);
     bool poseCinematic(double seconds, bool seated, bool walking, bool talking);
     const std::vector<std::string> &clipNames() const { return asset_.names; }
     float clipDuration(const std::string &name) const;
     void draw(Vector3 position, Vector3 facing, float scale, Shader shader = {}, Texture2D shadowMap = {},
-              int costume = 0, Color tint = WHITE, bool solidTint = false);
+              int costume = 0, Color tint = WHITE, bool solidTint = false, std::optional<float> clipFloor = {});
     Box bounds(Vector3 position, Vector3 facing, float scale) const;
+    std::optional<Vector3> jointPosition(const char *name, Vector3 offset, Vector3 position, Vector3 facing, float scale) const;
     const Model &model() const { return asset_.model; }
     const std::vector<Transform> &bonePose() const { return asset_.world; }
     static void applyPose(Model model, const Transform *pose);

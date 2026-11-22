@@ -523,6 +523,7 @@ struct Enemy {
     std::vector<Vector3> path;
     bool keeperSpawn=false; // Live shop offspring persist through cleared-room revisits.
     MonsterId monster{};
+    MonsterId visualOrigin{}; // Presentation-only identity retained through lethal morph/save/revisit.
     int generation = 0;
     float auxiliary = 0, trailTime = 0, lift = 0;
     float beamCooldown=0, chargeRecovery=0;
