@@ -1,0 +1,16 @@
+DEATHWARD 7 2820324395517955250
+2 42 50 50 0 0 0 0 0 0 13
+0
+"Sheriff Cole" "alive" 0
+"Mary Bell" "alive" 0
+"Father Gabriel" "alive" 0
+"Silas Reed" "alive" 0
+"Dr. Whitmore" "alive" 0
+0
+1
+1 7 "legacy-fixture" "Fixture expedition" "Preserve item slots" 3 0 0 0 1 5 2 0 0 1 0 1 "frozen-legacy-catalog"
+12.5 0 3.5 1 7 7 2 0 0 0 0 2 1 0 1 0
+1 "isaac:collectible:45"
+1
+"Legacy fixture consequence"
+0

@@ -172,9 +172,9 @@
     "Cross-build save migration and full native first-floor parity remain open",
     "Original brother_bobby CTest natural seed4 witness fails on unchanged inputs; supplied Bobby-only-pool lifecycle copy passes, not natural pool selection acceptance"
   ],
-  "checkpoint": "645c9889",
+  "checkpoint": "a12b0f1b",
   "next_batch": {
-    "status": "all three scoped human-accepted; included in accepted model checkpoint",
+    "status": "all three scoped human-accepted and committed",
     "size": 3,
     "items": [
       "Horf12",
@@ -190,7 +190,8 @@
     "report": "../first-floor-model-batch-01/buffalo-integration/README.md",
     "candidate_report": "../first-floor-model-batch-01/buffalo-candidate/README.md",
     "completion_review": "../first-floor-model-batch-01/completion-review/README.md",
-    "human_acceptance": "../first-floor-model-batch-01/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-01/human-acceptance.json",
+    "commit": "a12b0f1b"
   },
   "human_accepted_identities": 15,
   "following_proposal": [
@@ -467,9 +468,22 @@
       "6A"
     ],
     "production_enabled": true,
-    "status": "all A enabled and scoped human-accepted; included in accepted model checkpoint",
+    "status": "integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-07/README.md",
     "integration_report": "../first-floor-model-batch-07/integration/README.md",
-    "human_acceptance": "../first-floor-model-batch-07/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-07/human-acceptance.json",
+    "commit": "a12b0f1b"
+  },
+  "validation_followup": {
+    "report": "../first-floor-model-validation/README.md",
+    "resolved_test_fixtures": [
+      "yum_heart",
+      "cancer_trinket",
+      "whip_worm_trinket"
+    ],
+    "human_full_floor_review": "scoped ordinary main-game playtest accepted; individual route completion not independently recorded",
+    "production_changes": false,
+    "human_acceptance": "../first-floor-model-validation/human-acceptance.json",
+    "fixture_checkpoint": "included in requested checkpoint"
   }
 }

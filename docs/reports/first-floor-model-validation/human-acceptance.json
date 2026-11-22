@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-22",
+  "user_statement": "it works good!",
+  "accepted": true,
+  "scope": "Scoped human acceptance of the ordinary seed2 main-game playtest with accepted models and the complete unchanged 165% preset",
+  "model_commit": "a12b0f1b",
+  "launch": "interactive-launch.json",
+  "individual_route_completion_independently_verified": false,
+  "full_native_parity": false,
+  "remaining": [
+    "Commit the three passing test-fixture repairs and validation report",
+    "Recorded Bobby natural-seed, Charger23.3 starting-kit and canyon-shadow regressions",
+    "Broader browser/performance, cross-build migration and full native parity"
+  ]
+}

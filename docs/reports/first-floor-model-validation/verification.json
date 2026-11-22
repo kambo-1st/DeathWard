@@ -1,0 +1,36 @@
+{
+  "model_commit": "a12b0f1b",
+  "scope": "test fixtures and ordinary review preparation; no production changes",
+  "before_failed": [
+    "yum_heart",
+    "cancer_trinket",
+    "whip_worm_trinket"
+  ],
+  "after_passed": [
+    "yum_heart",
+    "cancer_trinket",
+    "whip_worm_trinket"
+  ],
+  "test_inputs": {
+    "tests/cancer_tests.cpp": "f81af4a83dd81b2933fde4fd91d7a2cbc1f610e6cf79d3ec7e5dd6b446b76ae9",
+    "tests/yum_heart_tests.cpp": "10ed261282b7d27e197f3dd25822a76334698a5f3189f0e924af36af8e867cd2",
+    "tests/whip_worm_tests.cpp": "6d38c2b9edb725bf0ea851b2e5b402893b75e508eb83cf68531e39539c5407cb",
+    "tests/fixtures/campaign-v7.txt": "1b5bfe8995bbe696c4fbd3339259100fb638e99e8fd3715701af8ee4f1054ada",
+    "tests/fixtures/campaign-v8.txt": "40f426130668c8b4f9fd89b7fc89d33454243278108d54709a0111c32d33c1c7",
+    "tests/fixtures/campaign-v9.txt": "82f67af06fac033500ead15b4bde701f61b6468ddbd23e547efc82892f35a9e1"
+  },
+  "production_diff_empty": true,
+  "ordinary_preparation": {
+    "passed": true,
+    "seed": 2,
+    "rooms": 9,
+    "render_state_unchanged": true,
+    "exact_same_build_paused_resume": true,
+    "preset_unchanged": true,
+    "log": "prepare.log"
+  },
+  "interactive_launch": "interactive-launch.json",
+  "human_ordinary_playtest_acceptance": true,
+  "human_acceptance": "human-acceptance.json",
+  "individual_route_completion_independently_verified": false
+}

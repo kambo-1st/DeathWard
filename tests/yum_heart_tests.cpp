@@ -75,15 +75,14 @@ void persistence(){
     {CampaignStore c(dir/"campaign.save");auto id=c.begin(7);auto summary=s.summary();summary.id=id;c.checkpoint(summary);}
     CampaignStore loaded(dir/"campaign.save");check(loaded.data().pending&&loaded.data().pending->activeItem==s.activeItem,"Campaign checkpoint records exact charge");loaded.recover();check(loaded.data().history.back().activeItem==s.activeItem,"Interrupted history retains slot; no live resume claim");
     std::ifstream input(dir/"campaign.save");const std::string bytes((std::istreambuf_iterator<char>(input)),{});const auto payload=bytes.substr(bytes.find('\n')+1);
-    const auto fixture=[&](const char *name,int version,std::string body){uint64_t hash=14695981039346656037ULL;for(unsigned char c:body){hash^=c;hash*=1099511628211ULL;}std::ofstream(dir/name)<<"DEATHWARD "<<version<<' '<<hash<<'\n'<<body;};
-    auto legacy=payload;
-    // Schema13/14 added bank and milestone fields to world/summary headers. A version7
-    // fixture must remove those fields as well as the later active/trinket records.
-    const auto stripDonation=[&](size_t start){const auto end=legacy.find('\n',start);auto last=legacy.rfind(' ',end);last=legacy.rfind(' ',last-1);legacy.erase(last,end-last);};
-    stripDonation(0);const auto &history=loaded.data().history.back();const auto fingerprint="\""+history.mechanicsFingerprint+"\"";const auto tail=fingerprint+" "+std::to_string(history.donationBank)+" "+std::to_string(history.donationUnlocks)+"\n";const auto summaryTail=legacy.find(tail);check(summaryTail!=legacy.npos,"Summary tail fixture");legacy.replace(summaryTail,tail.size(),fingerprint+"\n");
-    const std::string slot="1 \"isaac:collectible:45\" 2\n";const auto slotAt=payload.find(slot);check(slotAt!=payload.npos,"Slot serialization fixture");legacy.erase(legacy.find(slot),slot.size()+2);fixture("legacy.save",7,legacy);
-    CampaignStore old(dir/"legacy.save");check(!old.data().history.back().activeItem&&old.data().history.back().items==s.items,"Version7 migration keeps inventory without inventing charge");
-    auto corrupt=payload;corrupt.replace(slotAt,slot.size(),"1 \"isaac:collectible:45\" 9\n");std::istringstream header(bytes);std::string magic;int version=0;header>>magic>>version;fixture("bad.save",version,corrupt);rejected=false;try{CampaignStore invalid(dir/"bad.save");}catch(...){rejected=true;}check(rejected,"Out-of-range saved charge rejected");
+    const auto fixture=[&](const char *name,int version,std::string body){uint64_t hash=14695981039346656037ULL;for(unsigned char c:body){hash^=c;hash*=1099511628211ULL;}std::ofstream(dir/name,std::ios::binary)<<"DEATHWARD "<<version<<' '<<hash<<'\n'<<body;};
+    // A frozen v7 record stays v7 when the current writer adds new fields.
+    std::filesystem::copy_file(Root/"tests/fixtures/campaign-v7.txt",dir/"legacy.save");
+    CampaignStore old(dir/"legacy.save");const auto &history=old.data().history.back();
+    check(old.data().history.size()==1&&!history.activeItem&&!history.heldTrinket&&history.items==std::vector<ItemKey>{YumHeartKey},"Version7 retains inventory without inventing active/trinket slots");
+    check(history.moneyCollected==5&&history.moneySpent==2&&history.stats.shots==7&&old.data().world.money==13&&old.data().world.donationBank==0&&old.data().world.donationUnlocks==0&&old.data().liveExpedition.empty(),"Version7 fields and absent later defaults remain aligned");
+    const std::string slot="1 \"isaac:collectible:45\" 2\n";const auto slotAt=payload.find(slot);check(slotAt!=payload.npos,"Slot serialization fixture");
+    auto corrupt=payload;corrupt.replace(slotAt,slot.size(),"1 \"isaac:collectible:45\" 9\n");std::istringstream header(bytes);std::string magic;int version=0;header>>magic>>version;fixture("bad.save",version,corrupt);rejected=false;try{CampaignStore invalid(dir/"bad.save");}catch(const std::exception &e){rejected=std::string(e.what())=="Invalid active item or charge";}check(rejected,"Out-of-range saved charge rejected");
     std::filesystem::remove_all(dir);std::cout<<"PASS preset validation/migration and campaign slot/charge checkpoint\n";
 }
 }

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-validation/campaign.save"
+  ],
+  "prepared_save_sha256": "b3087b40161d50e50033a4772f1a62ba9cdeb789df35c7512d4f8d70f75b42c0",
+  "binary_sha256": "65c4f5e9b75f59246b1206b2ee19207f98b191414892ce8e3466eba4e838cbdd",
+  "starting_half_hearts": 6,
+  "starting_money": 0,
+  "starting_dynamite": 3,
+  "default_zoom_percent": 165,
+  "model_fixture_flags": false,
+  "human_full_floor_acceptance": false,
+  "time": "2026-11-22T21:47:24.182624+00:00",
+  "pid": 2817879,
+  "alive_after_5_seconds": true
+}

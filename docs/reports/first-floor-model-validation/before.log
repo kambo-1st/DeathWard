@@ -1,0 +1,35 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 33: cancer_trinket
+    Start 34: whip_worm_trinket
+    Start 35: yum_heart
+1/3 Test #33: cancer_trinket ...................***Failed    2.70 sec
+PASS 60 native Cancer/Onion rates and 30/60/120Hz appearance gates
+PASS slot/actual attack/drop/recollect/swap/revisit/Apply/floor/capacity/control lifecycle
+WITNESS seed=1 room=5 variant=350 subtype=39 seed=1416295006 enemies-cleared
+PASS natural producer/three sizes/revisit/off/pending identity
+FAIL Invalid save collection size
+
+2/3 Test #35: yum_heart ........................***Failed    4.51 sec
+PASS 53 native health comparisons, charge admission, actual held/released action
+PASS 15 native charge comparisons through actual encounter completion
+PASS first clears/revisit/replay/Apply, second-pedestal swaps and floor continuity
+FAIL Unexpected data in save
+
+3/3 Test #34: whip_worm_trinket ................***Failed    8.64 sec
+PASS 24 native Whip cache cases and 8 native pair draws
+PASS actual attacks, Cancer/Whip swaps/drop/recollect, other categories and floor/Apply lifecycle
+WHIP_WITNESS seed=32 room=5 pickup_seed=3303011089
+PASS natural Whip producer, three sizes, capacity and immutable pending identity
+FAIL Audited additive content hash including Screw and Full Fly
+
+
+0% tests passed, 3 tests failed out of 3
+
+Total Test time (real) =   8.65 sec
+
+The following tests FAILED:
+	 33 - cancer_trinket (Failed)
+	 34 - whip_worm_trinket (Failed)
+	 35 - yum_heart (Failed)
+Errors while running CTest

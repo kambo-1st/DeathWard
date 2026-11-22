@@ -84,9 +84,18 @@ void persistence() {
     {CampaignStore store(dir/"campaign.save");const auto id=store.begin(1);auto summary=s.summary();summary.id=id;store.checkpoint(summary);}
     CampaignStore read(dir/"campaign.save");check(read.data().pending->heldTrinket==CancerKey&&read.data().pending->activeItem==s.activeItem&&read.data().pending->items==s.items,"Campaign slot checkpoint independent from collectible ownership");read.recover();check(read.data().history.back().heldTrinket==CancerKey,"Interrupted summary preserves trinket, no resume claim");
     std::ifstream file(dir/"campaign.save");std::string bytes((std::istreambuf_iterator<char>(file)),{});auto payload=bytes.substr(bytes.find('\n')+1);const std::string slot="1 \"isaac:trinket:39\"\n";const auto index=payload.find(slot);check(index!=payload.npos,"Serialized slot row");
-    const auto fixture=[&](const char *name,int version,const std::string &body){uint64_t hash=14695981039346656037ULL;for(unsigned char c:body){hash^=c;hash*=1099511628211ULL;}std::ofstream(dir/name)<<"DEATHWARD "<<version<<' '<<hash<<'\n'<<body;};
-    auto legacy=payload;legacy.erase(index,slot.size());fixture("old.save",8,legacy);CampaignStore old(dir/"old.save");check(!old.data().history.back().heldTrinket&&old.data().history.back().activeItem==s.activeItem,"Version8 migration preserves charge and empty trinket");
-    auto corrupt=payload;corrupt.replace(index,slot.size(),"1 \"isaac:collectible:39\"\n");fixture("bad.save",9,corrupt);rejected=false;try{CampaignStore invalid(dir/"bad.save");}catch(...){rejected=true;}check(rejected,"Collectible/trinket numeric collision rejected");
+    const auto fixture=[&](const char *name,int version,const std::string &body){uint64_t hash=14695981039346656037ULL;for(unsigned char c:body){hash^=c;hash*=1099511628211ULL;}std::ofstream(dir/name,std::ios::binary)<<"DEATHWARD "<<version<<' '<<hash<<'\n'<<body;};
+    std::filesystem::copy_file(Root/"tests/fixtures/campaign-v8.txt",dir/"old.save");
+    CampaignStore old(dir/"old.save");const auto &history=old.data().history.back();
+    check(old.data().history.size()==1&&!history.heldTrinket&&history.activeItem==ActiveItemState{YumHeartKey,2}&&history.items==std::vector<ItemKey>{YumHeartKey},"Version8 preserves active charge and has no trinket slot");
+    check(history.moneyCollected==5&&history.stats.shots==7&&old.data().world.money==13&&old.data().world.donationBank==0&&old.data().world.donationUnlocks==0&&old.data().liveExpedition.empty(),"Version8 fields and absent later defaults remain aligned");
+    std::filesystem::copy_file(Root/"tests/fixtures/campaign-v9.txt",dir/"nine.save");
+    CampaignStore nine(dir/"nine.save");check(nine.data().history.back().heldTrinket==CancerKey&&nine.data().history.back().activeItem==history.activeItem,"Valid frozen version9 accepts Cancer separately from the active item");
+    // Corrupt only the current record's slot namespace. Keep its actual format
+    // version so an unrelated structural failure cannot satisfy this assertion.
+    auto corrupt=payload;corrupt.replace(index,slot.size(),"1 \"isaac:collectible:39\"\n");
+    std::istringstream header(bytes);std::string magic;int version=0;header>>magic>>version;
+    fixture("bad.save",version,corrupt);rejected=false;try{CampaignStore invalid(dir/"bad.save");}catch(const std::exception &e){rejected=std::string(e.what())=="Invalid saved trinket ownership";}check(rejected,"Collectible/trinket numeric collision rejected by ownership validation");
     std::filesystem::remove_all(dir);std::cout<<"PASS presets and version9/8 campaign slot validation\n";
 }
 }

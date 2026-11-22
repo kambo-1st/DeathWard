@@ -54,8 +54,11 @@ void producer() {
 }
 void persistence() {
     const auto dir=std::filesystem::temp_directory_path()/("deathward-whip-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directories(dir);
-    const auto fp=defaultMechanics()->fingerprint();check(fp=="112a252173ba98d0","Audited additive content hash including Screw and Full Fly");
-    for(const auto file:{"d03-shooting/user-preset-2026-11-11.json","pw-t01-cancer/cancer-preset.json","pw-c01-category-check/combined-preset.json"}){const auto p=BalancePreset::load(Root/"docs/reports/isaac-first-floor-parity"/file,fp);check(p.defaultZoomPercent==165&&p.trinkets.whipStrength==1,"Old schema preserves accepted view, adds baseline Whip");}
+    // Verify supported migrations into the current catalog instead of pinning
+    // this Whip test to the older Screw/Full Fly catalog.
+    const auto fp=defaultMechanics()->fingerprint();
+    for(const auto file:{"d03-shooting/user-preset-2026-11-11.json","pw-t01-cancer/cancer-preset.json","pw-c01-category-check/combined-preset.json"}){const auto p=BalancePreset::load(Root/"docs/reports/isaac-first-floor-parity"/file,fp);check(p.mechanicsFingerprint==fp&&p.defaultZoomPercent==165&&p.trinkets.whipStrength==1,"Supported old schema migrates into current catalog with accepted view and baseline Whip");}
+    bool incompatible=false;try{BalancePreset::load(Root/"docs/reports/isaac-first-floor-parity/pw-t01-cancer/cancer-preset.json","unrelated-test-catalog");}catch(...){incompatible=true;}check(incompatible,"Unrelated content fingerprint still rejected");
     BalancePreset p{1,fp};p.trinkets={.75f,false,1,1.35f};p.save(dir/"preset.json");check(BalancePreset::load(dir/"preset.json",fp).json()==p.json(),"Exact independent trinket roundtrip");
     auto bad=p.json();auto pos=bad.find("\"whip_strength\": 1.35");check(pos!=bad.npos,"Custom strength field");bad.replace(pos,21,"\"whip_strength\": 3.35");std::ofstream(dir/"bad.json")<<bad;bool rejected=false;try{BalancePreset::load(dir/"bad.json",fp);}catch(...){rejected=true;}check(rejected,"Invalid strength rejected atomically");
     auto s=make();s.grant(WhipWormKey);s.grant(YumHeartKey);s.activeItem->charge=2;{CampaignStore c(dir/"campaign.save");const auto id=c.begin(1);auto record=s.summary();record.id=id;c.checkpoint(record);}
