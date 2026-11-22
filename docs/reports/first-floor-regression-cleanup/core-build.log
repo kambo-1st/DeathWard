@@ -1,0 +1,10 @@
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_brother_bobby_tests
+[100%] Building CXX object CMakeFiles/deathward_brother_bobby_tests.dir/tests/brother_bobby_tests.cpp.o
+[100%] Linking CXX executable deathward_brother_bobby_tests
+[100%] Built target deathward_brother_bobby_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_charger_tests
+[100%] Building CXX object CMakeFiles/deathward_charger_tests.dir/tests/charger_variant_tests.cpp.o
+[100%] Linking CXX executable deathward_charger_tests
+[100%] Built target deathward_charger_tests

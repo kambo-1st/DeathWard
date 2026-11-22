@@ -25,7 +25,19 @@ void native() {
  check(n==48,"all native birth states");std::cout<<"PASS 315 source follow/free-physics and 48 independent tear births\n";
 }
 void lifecycle() {
- auto s=make(4);s.jumpDebug(treasure(s));check(s.treasureUpgradeItem(s.room)==8,"natural Bobby witness seed4");
+ // The supported treasure pool grows as items are delivered. Keep testing real
+ // mixed-pool acquisition without pinning an obsolete seed-to-item mapping.
+ auto s=[] {
+  for(uint64_t seed=0;seed<64;++seed){
+   auto candidate=make(seed);
+   if(candidate.treasureUpgradeItem(treasure(candidate))==8){
+    std::cout<<"BOBBY_NATURAL seed="<<seed<<" room="<<treasure(candidate)+1<<'\n';
+    return candidate;
+   }
+  }
+  throw std::runtime_error("Bobby missing from 64 ordinary mixed-pool expeditions");
+ }();
+ s.jumpDebug(treasure(s));check(s.treasureUpgradeItem(s.room)==8,"natural mixed-pool Bobby offering");
  check(s.content->item(Bobby)->category==CollectibleCategory::Familiar,"real category metadata");
  const auto attack=primaryPlayerAttack(s,s.player.shotDamage,false);const auto pace=s.player.walkingSpeed();
  s.player.position=pedestalGeometry::approach(s.rewardPosition(s.room),{1,0,0},.85f);check(s.collectTreasureUpgrade()&&!s.collectTreasureUpgrade(),"ordinary once-only acquisition");s.step({},Tick);

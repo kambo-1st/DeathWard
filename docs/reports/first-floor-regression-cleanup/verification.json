@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-22",
+  "previous_checkpoint": "be105671",
+  "scope": "Selected regression cleanup; test corrections only",
+  "production_changes": false,
+  "preset_changes": false,
+  "checks": {
+    "brother_bobby": "passed; natural mixed-pool seed6/displayed room8, all subsequent original checks",
+    "charger_variants": "passed; all five starting-kit defeats, weak-point, champion, lifecycle and natural reachability checks",
+    "mission_lighting": "passed; unchanged thresholds against rendered cliff geometry, both seeds and all subsequent checks",
+    "canyon_visual_geometry": "passed before edits; no geometry changed"
+  },
+  "lighting": {
+    "1866": {
+      "shadow_matched": 110,
+      "shadow_samples": 125,
+      "open_matched": 1700,
+      "open_samples": 1764
+    },
+    "69175541": {
+      "shadow_matched": 82,
+      "shadow_samples": 84,
+      "open_matched": 889,
+      "open_samples": 917
+    },
+    "shadow_threshold": 0.8,
+    "open_threshold": 0.85
+  },
+  "charger": {
+    "historical_fixture_player_damage": 24,
+    "princess_kill_seconds": 1.78333,
+    "player_half_hearts_remaining": 6,
+    "god_mode": false,
+    "bombs": 0,
+    "live_main_game_balance_claim": false
+  },
+  "test_inputs": {
+    "tests/brother_bobby_tests.cpp": "d82ba778a77d7146744f296bea5e81edc022419faffa2e82056cbac871f036cc",
+    "tests/charger_variant_tests.cpp": "69951b9e6d302f418c0072317523f3a48ad9c439729feb8e5fe8e76f638e3d95",
+    "tests/mission_lighting_tests.cpp": "0f1c836296b868bc9a1b10b81fc2dd71dd1a83753d18879ad194fcaf6512b682"
+  },
+  "remaining": [
+    "Checkpoint the new test corrections/report",
+    "Broader browser and performance checks",
+    "Cross-build live-save migration and full native parity"
+  ]
+}

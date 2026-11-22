@@ -1,0 +1,16 @@
+policy=0 t=0 hp=83.2 player=6 shots=1
+policy=0 t=10 hp=59.2 player=6 shots=28
+policy=0 t=20 hp=59.2 player=6 shots=55
+policy=0 t=30 hp=59.2 player=6 shots=82
+policy=0 t=40 hp=59.2 player=6 shots=110
+policy=0 t=50 hp=59.2 player=6 shots=137
+policy=0 final_hp=59.2 player=6 kills=0
+policy=1 t=0 hp=83.2 player=6 shots=1
+policy=1 t=10 hp=59.2 player=6 shots=28
+policy=1 t=20 hp=59.2 player=6 shots=55
+policy=1 t=30 hp=59.2 player=6 shots=82
+policy=1 t=40 hp=35.2 player=6 shots=110
+policy=1 t=50 hp=35.2 player=6 shots=137
+policy=1 final_hp=35.2 player=6 kills=0
+policy=2 t=0 hp=83.2 player=6 shots=1
+policy=2 final_hp=0 player=6 kills=1

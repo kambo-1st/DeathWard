@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 38: brother_bobby
+    Start 86: charger_variants
+1/2 Test #38: brother_bobby ....................   Passed    2.93 sec
+2/2 Test #86: charger_variants .................   Passed   25.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  25.05 sec

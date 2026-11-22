@@ -1,0 +1,30 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 20: canyon_visual_geometry
+    Start 38: brother_bobby
+    Start 86: charger_variants
+1/3 Test #38: brother_bobby ....................***Failed    0.27 sec
+PASS 315 source follow/free-physics and 48 independent tear births
+FAIL natural Bobby witness seed4
+
+2/3 Test #86: charger_variants .................***Failed    0.39 sec
+DROWNED hp=70.4 immediate=1 diagonal_death_shots=4 execution_cleanup=1
+DANK fast_dash=1 swept_wall_reflection=1 stationary_recovery=1 slowing_nondamaging_trail=1
+PRINCESS diagonal=1 real_tail_projectile=1 head_piercing_blocked=1 spatial_explosions=1
+LEVEL2 hp=128 cardinal_start=1 steering=1 slower=1 contact_damage=25
+CHARGER_STARTING_KIT id=23.0 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.1 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.2 seconds=52.2833 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.3 seconds=60 post_death_seconds=1.5 hp=6 kills=0
+FAIL synthetic-room starting-kit bot defeats each variant without items, bombs or god mode
+
+3/3 Test #20: canyon_visual_geometry ...........   Passed   50.17 sec
+
+33% tests passed, 2 tests failed out of 3
+
+Total Test time (real) =  50.18 sec
+
+The following tests FAILED:
+	 38 - brother_bobby (Failed)
+	 86 - charger_variants (Failed)
+Errors while running CTest

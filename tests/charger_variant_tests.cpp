@@ -94,6 +94,16 @@ void startingKit() {
             Input input;input.fire=true;input.aim=s.findEnemy(id)->position;
             input.movement=unit(add(tangent,mul(radial,std::clamp((8-length(horizontal(s.player.position)))*.7f,-2.f,2.f))));
             input.dodge=s.findEnemy(id)->state==EnemyState::Charging&&distance(s.player.position,s.findEnemy(id)->position)<4.5f;
+            const auto &enemy=*s.findEnemy(id);
+            const auto &charge=*s.content->charge(monster);
+            if(charge.tailRadius>0) {
+                // Circling the room center while aiming at armor does not test
+                // the starting weapon's ability to hit this variant's weak spot.
+                const auto facing=unit(horizontal(enemy.facing));
+                const auto tail=add(enemy.position,mul(facing,-charge.tailOffset*enemy.radius));
+                input.aim=tail;
+                input.movement=unit(horizontal(sub(add(tail,mul(facing,-3)),s.player.position)));
+            }
             s.step(input);
         }
         // Keep moving after the body dies so the death volley is part of the trial.

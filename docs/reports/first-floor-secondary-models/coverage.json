@@ -168,9 +168,8 @@
   ],
   "limits": [
     "Scope-bounded static producer audit, not exhaustive live route coverage",
-    "Baseline canyon-shadow regression and broader performance testing remain open",
-    "Cross-build save migration and full native first-floor parity remain open",
-    "Original brother_bobby CTest natural seed4 witness fails on unchanged inputs; supplied Bobby-only-pool lifecycle copy passes, not natural pool selection acceptance"
+    "Canyon-shadow test oracle corrected; broader performance testing remains open",
+    "Cross-build save migration and full native first-floor parity remain open"
   ],
   "checkpoint": "a12b0f1b",
   "next_batch": {
@@ -484,6 +483,12 @@
     "human_full_floor_review": "scoped ordinary main-game playtest accepted; individual route completion not independently recorded",
     "production_changes": false,
     "human_acceptance": "../first-floor-model-validation/human-acceptance.json",
-    "fixture_checkpoint": "included in requested checkpoint"
+    "fixture_checkpoint": "be105671"
+  },
+  "regression_cleanup": {
+    "report": "../first-floor-regression-cleanup/README.md",
+    "status": "three reported failures resolved; test-only corrections",
+    "checkpoint": "included in requested checkpoint",
+    "production_changes": false
   }
 }

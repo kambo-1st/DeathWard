@@ -1,0 +1,61 @@
+Start testing: Nov 22 22:53 CET
+----------------------------------------------------------
+38/228 Testing: brother_bobby
+38/228 Test: brother_bobby
+Command: "/home/kambo/workspace/DeathWard/build/deathward_brother_bobby_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"brother_bobby" start time: Nov 22 22:53 CET
+Output:
+----------------------------------------------------------
+PASS 315 source follow/free-physics and 48 independent tear births
+BOBBY_NATURAL seed=6 room=8
+PASS natural acquisition, copies/removal, room/revisit/Apply/floor ownership
+PASS source cadence/release/pause at 30Hz
+PASS source cadence/release/pause at 60Hz
+PASS source cadence/release/pause at 120Hz
+PASS actual friendly damage/wall collision, independent/frozen birth and player-item isolation
+PASS preset boundaries/migration and campaign owned-key serialization
+<end of output>
+Test time =   2.93 sec
+----------------------------------------------------------
+Test Passed.
+"brother_bobby" end time: Nov 22 22:53 CET
+"brother_bobby" time elapsed: 00:00:02
+----------------------------------------------------------
+
+86/228 Testing: charger_variants
+86/228 Test: charger_variants
+Command: "/home/kambo/workspace/DeathWard/build/deathward_charger_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"charger_variants" start time: Nov 22 22:53 CET
+Output:
+----------------------------------------------------------
+DROWNED hp=70.4 immediate=1 diagonal_death_shots=4 execution_cleanup=1
+DANK fast_dash=1 swept_wall_reflection=1 stationary_recovery=1 slowing_nondamaging_trail=1
+PRINCESS diagonal=1 real_tail_projectile=1 head_piercing_blocked=1 spatial_explosions=1
+LEVEL2 hp=128 cardinal_start=1 steering=1 slower=1 contact_damage=25
+CHARGER_STARTING_KIT id=23.0 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.1 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.2 seconds=52.2833 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.3 seconds=1.78333 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=855.0 seconds=10.2333 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_BATCH3 duration=5 swept_contact=5 champion_combinations=40 death_retry=1 practice_seeds=8
+CHARGER_NATURAL id=23.0 seed=0 floor=2 room=3
+CHARGER_NATURAL id=23.1 seed=0 floor=2 room=5
+CHARGER_NATURAL id=23.3 seed=0 floor=2 room=7
+CHARGER_NATURAL id=23.2 seed=3 floor=2 room=2
+CHARGER_NATURAL id=855.0 seed=16 floor=3 room=7
+CHARGER_REACHABILITY floors=68 identities=5
+CHAMPION_COLORS new_types=5 charger_combinations=25 white_gate=1 white_softlock=1 coin_loss=1 owner_lifetime=1 visibility=1
+CHAMPION_FIELDS new_types=5 charger_combinations=25 ghost=1 spectral=1 magenta=1 attraction=1 repulsion=1 heal=1
+CHAMPION_LIFECYCLES new_types=8 charger_combinations=40 collapse=1 split=1 orbiter=1 capped_spawn=1 crown=1 skull=1 dung=1 rainbow=1
+PASS Charger variants and weak-point collision
+<end of output>
+Test time =  25.05 sec
+----------------------------------------------------------
+Test Passed.
+"charger_variants" end time: Nov 22 22:53 CET
+"charger_variants" time elapsed: 00:00:25
+----------------------------------------------------------
+
+End testing: Nov 22 22:53 CET

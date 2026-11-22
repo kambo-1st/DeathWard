@@ -1,0 +1,8 @@
+PASS shared mesh/primitive lighting, batch flush, animated depth, cache invalidation
+Mine: static prop shadow rays 274/274
+Canyon 1866: shadow rays 110/125, open sky 1700/1764
+Canyon 69175541: shadow rays 82/84, open sky 889/917
+PASS generated terrain sun rays, camera fading, theme switching and resource reload
+PASS mine floor variation and exact toggle restoration (257708 pixels)
+PASS canyon floor variation and exact toggle restoration (157451 pixels)
+Road surface: 94/96 visibly worn samples

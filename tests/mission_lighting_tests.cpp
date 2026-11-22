@@ -155,7 +155,9 @@ void verifyCanyon() {
         auto shaded = render();
         ExportImage(shaded, ("artifacts/mission-shadow-terrain-" + std::to_string(seed) + ".png").c_str());
         int shadowSamples = 0, matched = 0, open = 0, openMatched = 0;
-        const auto &field = *arena.canyon;
+        // The depth pass uses displaced visual cliffs, not the gameplay heightfield.
+        check(scene.canyonAppearance(), "rendered canyon geometry is available for shadow rays");
+        const auto &field = *scene.canyonAppearance();
         for (float z = focus.z - 27; z < focus.z + 27; z += .8f)
             for (float x = focus.x - 27; x < focus.x + 27; x += .8f) {
                 const Vector3 p{x, .12f, z};
