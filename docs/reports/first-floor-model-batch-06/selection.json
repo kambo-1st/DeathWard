@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-22",
+  "user": "all A with following exceptions: 3B, 4A,  7B, 5B",
+  "selected": [
+    "1A",
+    "2A",
+    "3B",
+    "4A",
+    "5B",
+    "6A",
+    "7B"
+  ],
+  "items": {
+    "22": "Provision sack / Town Sack01",
+    "23": "Camp bowl / Frontier GoldPan01",
+    "24": "Milk can / Town MilkContainer01",
+    "26": "Worn ration sack / Town Sack02",
+    "119": "Blood-tonic bottle / Town Bottle01",
+    "135": "Infusion bottle / Town Bottle04",
+    "45": "Healing flask / Town Bottle02"
+  },
+  "implementation": "enabled; native build and actual Game/Renderer checks pass; three CTests pass, existing Yum legacy fixture failure recorded",
+  "human_appearance_acceptance": true,
+  "checkpoint": "included in requested accepted batch06 commit",
+  "human_acceptance_record": "human-acceptance.json"
+}

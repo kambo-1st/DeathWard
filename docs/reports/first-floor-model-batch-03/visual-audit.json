@@ -2,8 +2,8 @@
   "scope": "bounded current first-floor collectible/trinket consumers, excluding legacy My Shadow/Skatole/1up and custom DW items",
   "collectibles": 21,
   "trinkets": 2,
-  "owned_pack_item_presentations": 10,
-  "authored_or_fallback_item_presentations": 13,
+  "owned_pack_item_presentations": 17,
+  "authored_or_fallback_item_presentations": 6,
   "items": [
     {
       "kind": "collectible",
@@ -39,7 +39,7 @@
       "kind": "collectible",
       "id": 45,
       "name": "Yum Heart",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack healing flask; scoped appearance accepted"
     },
     {
       "kind": "trinket",
@@ -93,13 +93,13 @@
       "kind": "collectible",
       "id": 119,
       "name": "Blood Bag",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack blood-tonic bottle; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 135,
       "name": "IV Bag",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack infusion bottle; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -123,25 +123,25 @@
       "kind": "collectible",
       "id": 22,
       "name": "Lunch",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack provision sack; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 23,
       "name": "Dinner",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack camp bowl; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 24,
       "name": "Dessert",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack milk can; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 26,
       "name": "Rotten Meat",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack worn ration sack; scoped appearance accepted"
     }
   ],
   "helper_visuals": [
@@ -172,7 +172,15 @@
     "isaac:collectible:10",
     "isaac:collectible:250",
     "isaac:collectible:25",
-    "isaac:collectible:64"
+    "isaac:collectible:64",
+    "isaac:collectible:22",
+    "isaac:collectible:23",
+    "isaac:collectible:24",
+    "isaac:collectible:26",
+    "isaac:collectible:119",
+    "isaac:collectible:135",
+    "isaac:collectible:45"
   ],
-  "current_report": "../first-floor-model-batch-05/integration/README.md"
+  "current_report": "../first-floor-model-batch-06/integration/README.md",
+  "next_schedule": "../first-floor-model-batch-06/two-batch-plan.json"
 }

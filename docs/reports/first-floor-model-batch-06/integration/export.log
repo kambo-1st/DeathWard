@@ -1,0 +1,128 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.13s
+19:46:22 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:22 | INFO: Starting glTF 2.0 export
+19:46:22 | INFO: Extracting primitive: Mesh.001
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.001
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.003
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.004
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.005
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.006
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.007
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Extracting primitive: Cube.008
+19:46:22 | INFO: Primitives created: 1
+19:46:22 | INFO: Finished glTF 2.0 export in 0.07769465446472168 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.33s
+19:46:24 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:24 | INFO: Starting glTF 2.0 export
+19:46:24 | INFO: Extracting primitive: Mesh.223
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Mesh.224
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Mesh.225
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cylinder
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.009
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.010
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.011
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Finished glTF 2.0 export in 0.07685971260070801 s
+
+19:46:24 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:24 | INFO: Starting glTF 2.0 export
+19:46:24 | INFO: Extracting primitive: Mesh.226
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.012
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.013
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.014
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Extracting primitive: Cube.015
+19:46:24 | INFO: Primitives created: 1
+19:46:24 | INFO: Finished glTF 2.0 export in 0.02115035057067871 s
+
+19:46:25 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:25 | INFO: Starting glTF 2.0 export
+19:46:25 | INFO: Extracting primitive: Mesh.227
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.016
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.017
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.018
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.019
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.020
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.021
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Finished glTF 2.0 export in 0.020986318588256836 s
+
+19:46:25 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:25 | INFO: Starting glTF 2.0 export
+19:46:25 | INFO: Extracting primitive: Mesh.228
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.022
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Blood drop
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.023
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Blood drop.001
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Finished glTF 2.0 export in 0.020450830459594727 s
+
+19:46:25 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:25 | INFO: Starting glTF 2.0 export
+19:46:25 | INFO: Extracting primitive: Mesh.229
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.024
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.025
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.026
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.027
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.028
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Cube.029
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Extracting primitive: Infusion tube
+19:46:25 | INFO: Primitives created: 1
+19:46:25 | INFO: Finished glTF 2.0 export in 0.022783994674682617 s
+
+19:46:26 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+19:46:26 | INFO: Starting glTF 2.0 export
+19:46:26 | INFO: Extracting primitive: Mesh.230
+19:46:26 | INFO: Primitives created: 1
+19:46:26 | INFO: Extracting primitive: Cube.030
+19:46:26 | INFO: Primitives created: 1
+19:46:26 | INFO: Extracting primitive: Healing heart
+19:46:26 | INFO: Primitives created: 1
+19:46:26 | INFO: Extracting primitive: Cube.031
+19:46:26 | INFO: Primitives created: 1
+19:46:26 | INFO: Extracting primitive: Healing heart.001
+19:46:26 | INFO: Primitives created: 1
+19:46:26 | INFO: Finished glTF 2.0 export in 0.018125295639038086 s
+
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

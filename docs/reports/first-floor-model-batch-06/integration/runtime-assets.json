@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "path": "assets/pickups/collectible-models/lunch-provisions.glb",
+      "sha256": "c8d0734f87d9bc68db8932d149eaf49ae70606f627194fe3fedd3d50fc0c0a8a",
+      "runtime_sha256": "c8d0734f87d9bc68db8932d149eaf49ae70606f627194fe3fedd3d50fc0c0a8a",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/dinner-bowl.glb",
+      "sha256": "c67ed0d756730fe5e3a495b2294b6d5b256d0cbeb61dcc186165b4d5bb7eb3ee",
+      "runtime_sha256": "c67ed0d756730fe5e3a495b2294b6d5b256d0cbeb61dcc186165b4d5bb7eb3ee",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/dessert-milk.glb",
+      "sha256": "52a2f71a651369eb98194d66a2947b29ca8cf37a545d9fe0b01b20ef3320befc",
+      "runtime_sha256": "52a2f71a651369eb98194d66a2947b29ca8cf37a545d9fe0b01b20ef3320befc",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/rotten-rations.glb",
+      "sha256": "d6cc06b407067668d4ca6546a4ad873a8e368ae00180118167cf39d545b16a05",
+      "runtime_sha256": "d6cc06b407067668d4ca6546a4ad873a8e368ae00180118167cf39d545b16a05",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/blood-tonic.glb",
+      "sha256": "32c4c416ae706912268d301dc302be6972a2682f0805ac6d3720b26ea5c73b78",
+      "runtime_sha256": "32c4c416ae706912268d301dc302be6972a2682f0805ac6d3720b26ea5c73b78",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/iv-infusion.glb",
+      "sha256": "63f04764211869edf8a59386c80a06850aa752432f5731ce9f98ec6b5425777b",
+      "runtime_sha256": "63f04764211869edf8a59386c80a06850aa752432f5731ce9f98ec6b5425777b",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/yum-flask.glb",
+      "sha256": "36afd6f9ac1de0621b01bd0a40b69084fa06f7207c8aad9e58f7137a8571006a",
+      "runtime_sha256": "36afd6f9ac1de0621b01bd0a40b69084fa06f7207c8aad9e58f7137a8571006a",
+      "match": true
+    }
+  ],
+  "matched": 7
+}

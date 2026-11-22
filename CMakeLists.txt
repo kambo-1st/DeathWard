@@ -395,6 +395,8 @@ if(EMSCRIPTEN)
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
         assets/familiars/fly-helpers/defensive-bumblebee.glb assets/familiars/fly-helpers/blue-honeybee.glb assets/pickups/collectible-models/eye-lamp.glb
+        assets/pickups/collectible-models/lunch-provisions.glb assets/pickups/collectible-models/dinner-bowl.glb assets/pickups/collectible-models/dessert-milk.glb
+        assets/pickups/collectible-models/rotten-rations.glb assets/pickups/collectible-models/blood-tonic.glb assets/pickups/collectible-models/iv-infusion.glb assets/pickups/collectible-models/yum-flask.glb
         assets/pickups/collectible-models/bogo-tnt-box.glb assets/pickups/collectible-models/breakfast-tonic.glb assets/pickups/collectible-models/sale-register.glb
         assets/pickups/collectible-models/medicine-case.glb assets/pickups/collectible-models/whip-rope.glb assets/pickups/collectible-models/cricket-relic.glb
         assets/props/support-models/coffin.glb assets/props/support-models/coffin-broken.glb

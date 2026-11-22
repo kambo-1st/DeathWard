@@ -2357,7 +2357,7 @@ Action Renderer::expedition(const Game &game) {
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
-        if(game.reviewChestPool||game.reviewSqueezy||game.reviewLatchKey)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
+        if(game.reviewChestPool||game.reviewSqueezy||game.reviewLatchKey||game.reviewProvisionModels)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
             const auto *item=run.content->item({"isaac",ItemKind::Collectible,uint32_t(drop.item)});
             if(!item)continue;
             auto at=drop.position;at.y=1.2f;const auto screen=GetWorldToScreen(at,game.camera);

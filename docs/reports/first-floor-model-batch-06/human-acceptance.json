@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-22",
+  "user": "nice commit",
+  "selection": [
+    "1A",
+    "2A",
+    "3B",
+    "4A",
+    "5B",
+    "6A",
+    "7B"
+  ],
+  "scope": [
+    "Lunch22 provision sack",
+    "Dinner23 camp bowl",
+    "Dessert24 milk can",
+    "Rotten Meat26 ration sack",
+    "Blood Bag119 blood tonic",
+    "IV Bag135 infusion bottle",
+    "Yum Heart45 healing flask"
+  ],
+  "acceptance": "scoped main-game appearance and interaction review",
+  "next": "commit accepted batch06; final six model candidates are next",
+  "does_not_certify": [
+    "separate batch01 gun/Miner01 acceptance",
+    "Yum legacy-save fixture success",
+    "full native parity",
+    "web/performance",
+    "cross-build migration"
+  ]
+}

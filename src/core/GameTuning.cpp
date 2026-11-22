@@ -5,6 +5,7 @@
 #include "core/CollectibleModelReview.hpp"
 #include "core/FlyModelReview.hpp"
 #include "core/SupplyModelReview.hpp"
+#include "core/ProvisionModelReview.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include <iostream>
 
@@ -178,7 +179,7 @@ void Game::applyMapChanges() {
     if(!hasPendingMapChanges()){balanceNotice="Map settings are already applied.";return;}
     auto preset=balanceDraft;preset.playerSpeed=balancePreset.playerSpeed;applyBalance(std::move(preset),true);
     balanceDraft=balancePreset;
-    balanceNotice=run?((reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
+    balanceNotice=run?((reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels||reviewProvisionModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
                       "Map settings saved for generation of the next expedition.";
 }
 void Game::resetBalance() {
@@ -228,6 +229,7 @@ RunSummary Game::configuredSummary() const {
     if(reviewPowerups&&summary.startingContext.find("PW-C01")==std::string::npos)summary.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";
     if(reviewActives)summary.startingContext+=" / PW-A02 ACTIVE REVIEW: two staged test offerings";
     if(reviewTrinkets)summary.startingContext+=" / PW-T02 TRINKET REVIEW: two staged test pickups";
+    if(reviewProvisionModels)summary.startingContext+=" / MODEL BATCH06 REVIEW: seven provision and medical test pickups";
     if(reviewSupplyModels)summary.startingContext+=" / MODEL BATCH05 REVIEW: TNT, tonic and register test pickups";
     if(reviewFlyModels)summary.startingContext+=" / MODEL BATCH04 REVIEW: Eye/Halo test pickups and two attack helpers";
     if(reviewCollectibleModels)summary.startingContext+=" / MODEL BATCH03 REVIEW: test case, rope and skull pickups";
@@ -370,6 +372,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewCollectibleModels)prepareCollectibleModelReview(*candidate);
     if(reviewFlyModels)prepareFlyModelReview(*candidate);
     if(reviewSupplyModels)prepareSupplyModelReview(*candidate);
+    if(reviewProvisionModels)prepareProvisionModelReview(*candidate);
     if(reviewSacrifice) {
         const int target=candidate->arena.sacrificeRoom;
         if(target<0){if(!retry)throw std::runtime_error("No compatible sacrifice site. Use the supplied review seed and SOURCE layouts.");}
@@ -546,6 +549,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewProvisionModels)std::cout<<"PROVISION_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" god="<<run->godMode<<'\n';
     if(reviewSupplyModels)std::cout<<"SUPPLY_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" god="<<run->godMode<<'\n';
     if(reviewFlyModels)std::cout<<"FLY_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" blue_helpers="<<run->blueFlies.size()<<" god="<<run->godMode<<'\n';
     if(reviewCollectibleModels)std::cout<<"COLLECTIBLE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" trinkets="<<run->trinketPickups.size()<<" god="<<run->godMode<<'\n';

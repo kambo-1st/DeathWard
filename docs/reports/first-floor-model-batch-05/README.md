@@ -27,6 +27,8 @@ python3 docs/reports/first-floor-model-batch-05/candidates/run.py
 
 ## Next and unfinished
 
-Selected B-A/F-B/S-A. The combined main-game check uses the retained165% zoom. Scoped human appearance acceptance is recorded in `human-acceptance.json`; this batch is included in the requested checkpoint. The supported item audit now has10 asset-backed displays out of23; all ten have scoped human appearance acceptance. This bounded art inventory is not a first-floor completion percentage.
+The user subsequently selected [two deliveries of seven and six](../first-floor-model-batch-06/README.md) for the remaining13 visuals. The first seven candidate pairs are ready; their model choice/integration remains pending.
+
+Selected B-A/F-B/S-A. The combined main-game check uses the retained165% zoom. Scoped human appearance acceptance is recorded in `human-acceptance.json`; this batch is committed as `d06b1778`. The supported item audit now has10 asset-backed displays out of23; all ten have scoped human appearance acceptance. This bounded art inventory is not a first-floor completion percentage.
 
 The earlier gun/Miner01 appearance acceptance and batch01 commit remain separate; Cape buffalo is accepted. Remaining collectible decisions, recorded Whip content-fingerprint/Bobby seed-witness/Charger23.3/canyon-shadow failures, broader performance/web checks, cross-build migration and full native/first-floor parity remain open. No additional parity mechanics are selected here.

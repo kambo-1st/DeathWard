@@ -1,0 +1,99 @@
+{
+  "user_request": "yes time to finsih those those 13 can we do them in a two batches?",
+  "remaining_count": 13,
+  "batch06": {
+    "status": "enabled and scoped human-accepted; included in requested checkpoint",
+    "items": [
+      {
+        "kind": "collectible",
+        "id": 22,
+        "name": "Lunch"
+      },
+      {
+        "kind": "collectible",
+        "id": 23,
+        "name": "Dinner"
+      },
+      {
+        "kind": "collectible",
+        "id": 24,
+        "name": "Dessert"
+      },
+      {
+        "kind": "collectible",
+        "id": 26,
+        "name": "Rotten Meat"
+      },
+      {
+        "kind": "collectible",
+        "id": 119,
+        "name": "Blood Bag"
+      },
+      {
+        "kind": "collectible",
+        "id": 135,
+        "name": "IV Bag"
+      },
+      {
+        "kind": "collectible",
+        "id": 45,
+        "name": "Yum Heart"
+      }
+    ],
+    "selected": [
+      "1A",
+      "2A",
+      "3B",
+      "4A",
+      "5B",
+      "6A",
+      "7B"
+    ]
+  },
+  "batch07": {
+    "status": "planned second batch; candidates and selection pending",
+    "items": [
+      {
+        "kind": "collectible",
+        "id": 1,
+        "name": "The Sad Onion"
+      },
+      {
+        "kind": "collectible",
+        "id": 58,
+        "name": "Book of Shadows"
+      },
+      {
+        "kind": "collectible",
+        "id": 255,
+        "name": "Screw"
+      },
+      {
+        "kind": "collectible",
+        "id": 32,
+        "name": "Wire Coat Hanger"
+      },
+      {
+        "kind": "collectible",
+        "id": 196,
+        "name": "Squeezy"
+      },
+      {
+        "kind": "trinket",
+        "id": 39,
+        "name": "Cancer"
+      }
+    ]
+  },
+  "preserve": [
+    "existing names/effects/prices/pools",
+    "controls and complete165% preset",
+    "shared producer display and same-build save boundaries"
+  ],
+  "workflow": [
+    "choose model bases",
+    "integrate seven or six together",
+    "combined main-game human check",
+    "commit accepted delivery"
+  ]
+}

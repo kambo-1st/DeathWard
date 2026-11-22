@@ -1,0 +1,23 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  35: yum_heart
+1/4 Test  #35: yum_heart ........................***Failed    3.73 sec
+PASS 53 native health comparisons, charge admission, actual held/released action
+PASS 15 native charge comparisons through actual encounter completion
+PASS first clears/revisit/replay/Apply, second-pedestal swaps and floor continuity
+FAIL Unexpected data in save
+
+    Start 200: coin_beggar_delivery
+2/4 Test #200: coin_beggar_delivery .............   Passed    3.60 sec
+    Start 218: temperance_delivery
+3/4 Test #218: temperance_delivery ..............   Passed    2.31 sec
+    Start 225: screw_boss_reward
+4/4 Test #225: screw_boss_reward ................   Passed    2.55 sec
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =  12.20 sec
+
+The following tests FAILED:
+	 35 - yum_heart (Failed)
+Errors while running CTest

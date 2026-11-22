@@ -1,0 +1,47 @@
+{
+  "selection": [
+    "1A",
+    "2A",
+    "3B",
+    "4A",
+    "5B",
+    "6A",
+    "7B"
+  ],
+  "native_build": "pass",
+  "ctest": {
+    "passed": [
+      "coin_beggar_delivery",
+      "temperance_delivery",
+      "screw_boss_reward"
+    ],
+    "failed": {
+      "yum_heart": "Unexpected data in save in older migration fixture; health/charge/lifecycle pass; 267 audited inputs identical to d06b1778"
+    }
+  },
+  "game_renderer": {
+    "status": "pass",
+    "models": 7,
+    "exact_rendered_undrawn_steps": 240,
+    "food_health_and_Blood_Bag_speed": "pass",
+    "actual_IV_and_Yum_use": "pass",
+    "held_input_and_swap_contact_gates": "pass",
+    "drop_recollect_charge_retention": "pass",
+    "treasure_and_dropped_active_pedestals": "pass",
+    "same_build_save_resume": "pass including applied passive build and spent active",
+    "retry_and_staged_apply": "pass",
+    "full_accepted_preset": "unchanged"
+  },
+  "runtime_hashes": "7/7 match",
+  "human_appearance_acceptance": true,
+  "limits": [
+    "Yum legacy migration fixture remains failing; not a separate historical binary execution",
+    "No native pool/selection frequency or full parity claim",
+    "Batch06 scoped human-accepted; batch07 six model choices pending",
+    "Separate batch01 acceptance/commit and recorded broader gaps remain"
+  ],
+  "interactive_handoff": "fresh exact paused snapshot verified; main game launched and alive after five seconds",
+  "checkpoint": "included in requested accepted batch06 commit",
+  "human_acceptance_record": "../human-acceptance.json",
+  "staged_source_check": "pass: Renderer.cpp, GameTuning.cpp and main.cpp compile against index-only headers independently of pending batch01 changes"
+}

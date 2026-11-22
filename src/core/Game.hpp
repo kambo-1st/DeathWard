@@ -184,6 +184,7 @@ class Game {
     bool balanceMomsEyeOpen=false;
     bool balanceSacrificeOpen=false;
     bool reviewSacrifice=false;
+    bool reviewProvisionModels=false; // Seven provision/medical test pickups.
     bool reviewSupplyModels=false; // TNT/tonic/register ordinary test pickups.
     bool reviewFlyModels=false; // Eye/Halo pickups and two labelled attack helpers.
     bool reviewCollectibleModels=false; // Three test pickups; ordinary item effects.

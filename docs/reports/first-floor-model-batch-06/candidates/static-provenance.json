@@ -1,0 +1,564 @@
+[
+  {
+    "name": "lunch_sack",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0075",
+        "transform": [
+          0.49394193291664124,
+          0.0,
+          -0.8694949150085449,
+          -14.810500144958496,
+          0.0,
+          1.0,
+          0.0,
+          1.1239999532699585,
+          0.8694949150085449,
+          0.0,
+          0.49394193291664124,
+          -37.77000045776367,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "159159070:1749112667620164",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_01.prefab",
+        "name": "SM_Prop_Sack_01 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/lunch_sack.glb",
+    "sha256": "de2d7b49c71335d24be9e605d0f731c222e281e00899108cc9375f7a440a8627",
+    "animations": []
+  },
+  {
+    "name": "lunch_basket",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Basket_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0359",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -5.460999965667725,
+          0.0,
+          1.0,
+          0.0,
+          -0.026000000536441803,
+          0.0,
+          0.0,
+          1.0,
+          -40.0989990234375,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1897813492:1001812619532944",
+        "prefab": "Prefabs/Props/SM_Prop_Basket_01.prefab",
+        "name": "SM_Prop_Basket_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/lunch_basket.glb",
+    "sha256": "7ad3c88eb7ac7b2fac99dd83a33e7fba53325e42d3b4b8a5deeb222fa8218f9a",
+    "animations": []
+  },
+  {
+    "name": "dinner_pot",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_GoldPan_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0130",
+        "transform": [
+          0.9849094748497009,
+          0.08958856761455536,
+          0.14807847142219543,
+          56.164794921875,
+          -0.05601870268583298,
+          0.9745585322380066,
+          -0.21701976656913757,
+          0.2315906584262848,
+          -0.16375362873077393,
+          0.2054496556520462,
+          0.9648705720901489,
+          18.51993179321289,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "265296317:1607872224918496",
+        "prefab": "Prefabs/Props/SM_Prop_GoldPan_01.prefab",
+        "name": "SM_Prop_GoldPan_Nugget_01"
+      },
+      {
+        "asset": "part_0131",
+        "transform": [
+          0.9849094748497009,
+          0.08958856761455536,
+          0.14807847142219543,
+          56.13811492919922,
+          -0.05601870268583298,
+          0.9745585322380066,
+          -0.21701976656913757,
+          0.2271384447813034,
+          -0.16375362873077393,
+          0.2054496556520462,
+          0.9648705720901489,
+          18.494558334350586,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "265296317:1546022574954858",
+        "prefab": "Prefabs/Props/SM_Prop_GoldPan_01.prefab",
+        "name": "SM_Prop_GoldPan_Dirt_01"
+      },
+      {
+        "asset": "part_0132",
+        "transform": [
+          0.9849094748497009,
+          0.08958856761455536,
+          0.14807847142219543,
+          56.137001037597656,
+          -0.05601870268583298,
+          0.9745585322380066,
+          -0.21701976656913757,
+          0.2150000035762787,
+          -0.16375362873077393,
+          0.2054496556520462,
+          0.9648705720901489,
+          18.492000579833984,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "265296317:1238547219191160",
+        "prefab": "Prefabs/Props/SM_Prop_GoldPan_01.prefab",
+        "name": "SM_Prop_GoldPan_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/dinner_pot.glb",
+    "sha256": "0b6c7793ed671a1b7ffe8469342917767641533736e921b654aa67ea94666db1",
+    "animations": []
+  },
+  {
+    "name": "dinner_cup",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0259",
+        "transform": [
+          0.3599969744682312,
+          0.0,
+          0.9329534769058228,
+          -15.836799621582031,
+          0.0,
+          1.0,
+          0.0,
+          0.574400007724762,
+          -0.9329534769058228,
+          0.0,
+          0.3599969744682312,
+          84.98619842529297,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "973989259:1086334561061816",
+        "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+        "name": "SM_Prop_Cup_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/dinner_cup.glb",
+    "sha256": "d7e4beadf052502e8602652dd67fa62b7689f9924c218cf073d8168975b900aa",
+    "animations": []
+  },
+  {
+    "name": "dessert_basket",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Basket_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0156",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -14.637999534606934,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -36.80699920654297,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "493052436:1837795322833142",
+        "prefab": "Prefabs/Props/SM_Prop_Basket_03.prefab",
+        "name": "SM_Prop_Basket_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/dessert_basket.glb",
+    "sha256": "107ff490e910d61000ed73b89ea6fabf4641b3ad0088805a7158ffcba1abff86",
+    "animations": []
+  },
+  {
+    "name": "dessert_milk",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Milk_Container_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0082",
+        "transform": [
+          0.873214066028595,
+          0.0,
+          -0.4873368740081787,
+          -7.550000190734863,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.4873368740081787,
+          0.0,
+          0.873214066028595,
+          -28.488000869750977,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "172475561:1773980324640446",
+        "prefab": "Prefabs/Props/SM_Prop_Milk_Container_01.prefab",
+        "name": "SM_Prop_Milk_Container_01 (7)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/dessert_milk.glb",
+    "sha256": "55089b35cd765f36065a98e756d144edcf7488633d2feb2ae2070def18c0726a",
+    "animations": []
+  },
+  {
+    "name": "ration_sack",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0340",
+        "transform": [
+          -1.4142136706141173e-07,
+          0.0,
+          -1.0,
+          -14.922900199890137,
+          0.0,
+          1.0,
+          0.0,
+          1.684999942779541,
+          1.0,
+          0.0,
+          -1.4142136706141173e-07,
+          -38.91969680786133,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1649507449:1135317922788764",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_02.prefab",
+        "name": "SM_Prop_Sack_02"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/ration_sack.glb",
+    "sha256": "c252bf2a64d0f066fe412b3fd118ecdc84dee4fbc26dbcfd8ef6dfe3ad39ffe3",
+    "animations": []
+  },
+  {
+    "name": "ration_bone",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bone_Cracked_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0205",
+        "transform": [
+          0.5797079801559448,
+          0.0,
+          0.8148242831230164,
+          -11.350000381469727,
+          0.0,
+          1.0,
+          0.0,
+          -0.2980000078678131,
+          -0.8148242831230164,
+          0.0,
+          0.5797079801559448,
+          -45.65999984741211,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "765018102:1303147346084854",
+        "prefab": "Prefabs/Props/SM_Prop_Bone_Cracked_01.prefab",
+        "name": "SM_Prop_Bone_Cracked_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/ration_bone.glb",
+    "sha256": "522c240b9b3f70b7f2ba51f0ded0a4aee72aaf4b4140a06cd35ab00b317cfaed",
+    "animations": []
+  },
+  {
+    "name": "blood_bottle",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0161",
+        "transform": [
+          0.3189593553543091,
+          0.0,
+          0.9477683901786804,
+          -6.866000175476074,
+          0.0,
+          1.0,
+          0.0,
+          -0.03700000047683716,
+          -0.9477683901786804,
+          0.0,
+          0.3189593553543091,
+          -43.97200012207031,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "539006320:1120658469607168",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_01.prefab",
+        "name": "SM_Prop_Bottle_01 (8)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/blood_bottle.glb",
+    "sha256": "99af318af8e111f3660d61e10b480e3ba118524b518d6dc18d2ff1ad7a6ce405",
+    "animations": []
+  },
+  {
+    "name": "blood_sack",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0271",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -6.114999771118164,
+          0.0,
+          1.0,
+          0.0,
+          -0.02800000086426735,
+          0.0,
+          0.0,
+          1.0,
+          -42.70600128173828,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1072984851:1308709337793218",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+        "name": "SM_Prop_Sack_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/blood_sack.glb",
+    "sha256": "139122d4590a5fdd5c6b73efbc127ea6f7589219650f66541964f1a62374d9e6",
+    "animations": []
+  },
+  {
+    "name": "iv_bottle",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_04.prefab",
+    "parts": [
+      {
+        "asset": "part_0172",
+        "transform": [
+          0.774853527545929,
+          0.0,
+          -0.6321408748626709,
+          -9.57800006866455,
+          0.0,
+          1.0,
+          0.0,
+          1.4780000448226929,
+          0.6321408748626709,
+          0.0,
+          0.774853527545929,
+          -15.253999710083008,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "603499280:1339504309711656",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_04.prefab",
+        "name": "SM_Prop_Bottle_04 (4)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/iv_bottle.glb",
+    "sha256": "94c5f5f5979c5843320d7fd72960cda207f9c5f1b00955a647af059ab8be72d7",
+    "animations": []
+  },
+  {
+    "name": "iv_bottle2",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+    "parts": [
+      {
+        "asset": "part_0128",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.133999824523926,
+          0.0,
+          1.0,
+          0.0,
+          2.0399999618530273,
+          0.0,
+          0.0,
+          1.0,
+          -17.174999237060547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "344814637:1740934192802220",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+        "name": "SM_Prop_Bottle_06 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/iv_bottle2.glb",
+    "sha256": "3b440df684139bb55e06d297f42f6804b1ab61ab4734fee2f0dd79258c374fda",
+    "animations": []
+  },
+  {
+    "name": "yum_bottle",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0007",
+        "transform": [
+          0.6247106790542603,
+          0.0,
+          -0.7808563113212585,
+          -12.354000091552734,
+          0.0,
+          1.0,
+          0.0,
+          1.1349999904632568,
+          0.7808563113212585,
+          0.0,
+          0.6247106790542603,
+          -29.465999603271484,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "14432214:1764847289020834",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_02.prefab",
+        "name": "SM_Prop_Bottle_02 (12)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/yum_bottle.glb",
+    "sha256": "81f48b0a64bbef2a863fecb682f9a74b376d107c61f0108c87b7c94f62cac2eb",
+    "animations": []
+  },
+  {
+    "name": "yum_case",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0017",
+        "transform": [
+          -0.5497152805328369,
+          0.0,
+          0.8353521227836609,
+          -9.116872787475586,
+          0.0,
+          1.0,
+          0.0,
+          1.0810145139694214,
+          -0.8353521227836609,
+          0.0,
+          -0.5497152805328369,
+          15.15243148803711,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "46802579:1042869313859010",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+        "name": "SM_Prop_Suitcase_02_Lid"
+      },
+      {
+        "asset": "part_0018",
+        "transform": [
+          -0.5497152805328369,
+          0.0,
+          0.8353521227836609,
+          -8.84000015258789,
+          0.0,
+          1.0,
+          0.0,
+          0.8199999928474426,
+          -0.8353521227836609,
+          0.0,
+          -0.5497152805328369,
+          14.970000267028809,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "46802579:1967322254841212",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+        "name": "SM_Prop_Suitcase_02 (5)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-06/yum_case.glb",
+    "sha256": "d580fc88804d52a3afd59c00610176160a28edc495b75d3f604f429afe82abd8",
+    "animations": []
+  }
+]

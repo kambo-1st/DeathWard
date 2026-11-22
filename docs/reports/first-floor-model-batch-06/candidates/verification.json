@@ -1,0 +1,24 @@
+{
+  "scope": "candidate previews only; production mappings and human model choices pending",
+  "complete_prefabs": 14,
+  "lit_front_side_views": 28,
+  "finite_fit_ground_bounds": "pass",
+  "original_mesh_material_uv_preserved": true,
+  "source_pack_hashes_match_HEAD": true,
+  "exported_candidate_hashes": "14/14 match provenance",
+  "preview_panels_visually_inspected": [
+    "food-candidates.png",
+    "medical-candidates.png"
+  ],
+  "remaining_schedule_matches_audit": "exact13 = 7+6, no duplicate/omitted identity",
+  "recommendation": "A for all seven; alternatives B remain selectable",
+  "gameplay_changes": false,
+  "human_acceptance": false,
+  "remaining": [
+    "Choose batch06 models",
+    "Add agreed identity cues and integrate shared main-game displays",
+    "Real interactions/save/retry/Apply checks and combined human review",
+    "Batch07 model search, choice and six-item delivery",
+    "Separate earlier gun/Miner01/batch01 and recorded broader gaps"
+  ]
+}

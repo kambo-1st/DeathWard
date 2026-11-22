@@ -243,11 +243,12 @@
   "collectible_audit": "../first-floor-model-batch-03/visual-audit.json",
   "collectible_presentations": {
     "bounded_total": 23,
-    "asset_backed": 10,
+    "asset_backed": 17,
     "batch03_acceptance_pending": 0,
-    "authored_or_fallback": 13,
+    "authored_or_fallback": 6,
     "batch04_acceptance_pending": 0,
-    "batch05_acceptance_pending": 0
+    "batch05_acceptance_pending": 0,
+    "batch06_acceptance_pending": 0
   },
   "candidate_batch_04": {
     "items": [
@@ -287,9 +288,107 @@
       "F-B",
       "S-A"
     ],
-    "status": "A/B/A integrated and scoped human-accepted; included in requested checkpoint",
+    "status": "A/B/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-05/README.md",
     "integration_report": "../first-floor-model-batch-05/integration/README.md",
-    "human_acceptance": "../first-floor-model-batch-05/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-05/human-acceptance.json",
+    "commit": "d06b1778"
+  },
+  "remaining_visual_deliveries": {
+    "count": 13,
+    "batch_sizes": [
+      7,
+      6
+    ],
+    "report": "../first-floor-model-batch-06/README.md",
+    "batch06": {
+      "status": "enabled and scoped human-accepted; included in requested checkpoint",
+      "items": [
+        {
+          "kind": "collectible",
+          "id": 22,
+          "name": "Lunch"
+        },
+        {
+          "kind": "collectible",
+          "id": 23,
+          "name": "Dinner"
+        },
+        {
+          "kind": "collectible",
+          "id": 24,
+          "name": "Dessert"
+        },
+        {
+          "kind": "collectible",
+          "id": 26,
+          "name": "Rotten Meat"
+        },
+        {
+          "kind": "collectible",
+          "id": 119,
+          "name": "Blood Bag"
+        },
+        {
+          "kind": "collectible",
+          "id": 135,
+          "name": "IV Bag"
+        },
+        {
+          "kind": "collectible",
+          "id": 45,
+          "name": "Yum Heart"
+        }
+      ]
+    },
+    "batch07": {
+      "status": "planned second batch; candidates and selection pending",
+      "items": [
+        {
+          "kind": "collectible",
+          "id": 1,
+          "name": "The Sad Onion"
+        },
+        {
+          "kind": "collectible",
+          "id": 58,
+          "name": "Book of Shadows"
+        },
+        {
+          "kind": "collectible",
+          "id": 255,
+          "name": "Screw"
+        },
+        {
+          "kind": "collectible",
+          "id": 32,
+          "name": "Wire Coat Hanger"
+        },
+        {
+          "kind": "collectible",
+          "id": 196,
+          "name": "Squeezy"
+        },
+        {
+          "kind": "trinket",
+          "id": 39,
+          "name": "Cancer"
+        }
+      ]
+    }
+  },
+  "candidate_batch_06": {
+    "selected": [
+      "1A",
+      "2A",
+      "3B",
+      "4A",
+      "5B",
+      "6A",
+      "7B"
+    ],
+    "status": "enabled and scoped human-accepted; included in requested checkpoint",
+    "integration_report": "../first-floor-model-batch-06/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-06/human-acceptance.json"
   }
 }

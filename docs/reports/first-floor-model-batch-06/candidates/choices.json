@@ -1,0 +1,134 @@
+{
+  "choices": [
+    {
+      "number": 1,
+      "kind": "collectible",
+      "id": 22,
+      "item": "Lunch",
+      "recommended": "A",
+      "A": {
+        "name": "Provision sack",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_01.prefab"
+      },
+      "B": {
+        "name": "Woven basket",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Basket_01.prefab"
+      }
+    },
+    {
+      "number": 2,
+      "kind": "collectible",
+      "id": 23,
+      "item": "Dinner",
+      "recommended": "A",
+      "A": {
+        "name": "Camp bowl",
+        "pack": "frontier",
+        "prefab": "Prefabs/Props/SM_Prop_GoldPan_01.prefab"
+      },
+      "B": {
+        "name": "Camp cup",
+        "pack": "frontier",
+        "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab"
+      }
+    },
+    {
+      "number": 3,
+      "kind": "collectible",
+      "id": 24,
+      "item": "Dessert",
+      "recommended": "A",
+      "A": {
+        "name": "Produce basket",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Basket_03.prefab"
+      },
+      "B": {
+        "name": "Milk can",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Milk_Container_01.prefab"
+      }
+    },
+    {
+      "number": 4,
+      "kind": "collectible",
+      "id": 26,
+      "item": "Rotten Meat",
+      "recommended": "A",
+      "A": {
+        "name": "Worn ration sack",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_02.prefab"
+      },
+      "B": {
+        "name": "Cracked bone",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Bone_Cracked_01.prefab"
+      }
+    },
+    {
+      "number": 5,
+      "kind": "collectible",
+      "id": 119,
+      "item": "Blood Bag",
+      "recommended": "A",
+      "A": {
+        "name": "Medical pouch",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab"
+      },
+      "B": {
+        "name": "Blood-tonic bottle",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_01.prefab"
+      }
+    },
+    {
+      "number": 6,
+      "kind": "collectible",
+      "id": 135,
+      "item": "IV Bag",
+      "recommended": "A",
+      "A": {
+        "name": "Tall infusion bottle",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_04.prefab"
+      },
+      "B": {
+        "name": "Broad infusion bottle",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab"
+      }
+    },
+    {
+      "number": 7,
+      "kind": "collectible",
+      "id": 45,
+      "item": "Yum Heart",
+      "recommended": "A",
+      "A": {
+        "name": "Healing case",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab"
+      },
+      "B": {
+        "name": "Healing flask",
+        "pack": "town",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_02.prefab"
+      }
+    }
+  ],
+  "selected": [
+    "1A",
+    "2A",
+    "3B",
+    "4A",
+    "5B",
+    "6A",
+    "7B"
+  ],
+  "production_enabled": true,
+  "scope": "Original asset bases; selected identity badges/tube, final fitting and main-game review follow selection."
+}
