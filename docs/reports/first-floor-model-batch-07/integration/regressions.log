@@ -1,0 +1,26 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 207: wire_coat_hanger_delivery
+    Start 205: squeezy_delivery
+    Start  33: cancer_trinket
+1/5 Test  #33: cancer_trinket ...................***Failed    3.18 sec
+PASS 60 native Cancer/Onion rates and 30/60/120Hz appearance gates
+PASS slot/actual attack/drop/recollect/swap/revisit/Apply/floor/capacity/control lifecycle
+WITNESS seed=1 room=5 variant=350 subtype=39 seed=1416295006 enemies-cleared
+PASS natural producer/three sizes/revisit/off/pending identity
+FAIL Invalid save collection size
+
+    Start  36: book_of_shadows
+2/5 Test #205: squeezy_delivery .................   Passed    3.64 sec
+    Start 225: screw_boss_reward
+3/5 Test #207: wire_coat_hanger_delivery ........   Passed    3.95 sec
+4/5 Test #225: screw_boss_reward ................   Passed    3.02 sec
+5/5 Test  #36: book_of_shadows ..................   Passed    4.31 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =   7.49 sec
+
+The following tests FAILED:
+	 33 - cancer_trinket (Failed)
+Errors while running CTest

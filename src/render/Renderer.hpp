@@ -2,6 +2,7 @@
 #include "core/Game.hpp"
 #include "render/AnimalModels.hpp"
 #include "render/EnemyModels.hpp"
+#include "render/CoinBeggarModel.hpp"
 #include "render/SupportModels.hpp"
 #include "render/CollectibleModels.hpp"
 #include "render/FlyHelperModels.hpp"
@@ -62,6 +63,7 @@ class Renderer {
         playerModel_.unload();
         animalModels_.unload();
         enemyModels_.unload();
+        coinBeggarModel_.unload();
         collectibleModels_.unload();
         flyHelperModels_.unload();
         coffinKeeperModel_.unload();bloodPumpModel_.unload();eagleFamiliarModel_.unload();
@@ -90,6 +92,7 @@ class Renderer {
     PlayerModel playerModel_;
     AnimalModels animalModels_;
     EnemyModels enemyModels_;
+    CoinBeggarModel coinBeggarModel_;
     CollectibleModels collectibleModels_;
     FlyHelperModels flyHelperModels_;
     CoffinKeeperModel coffinKeeperModel_;

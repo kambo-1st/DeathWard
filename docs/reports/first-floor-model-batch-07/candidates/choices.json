@@ -1,0 +1,149 @@
+{
+  "choices": [
+    {
+      "number": 1,
+      "kind": "collectible",
+      "id": 1,
+      "item": "The Sad Onion",
+      "recommended": "A",
+      "A": {
+        "name": "Vegetable bulb",
+        "file": "onion_bulb",
+        "source": "assets/town/town.glb",
+        "kind": "complete connected source component",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_03.prefab",
+        "component": 1
+      },
+      "B": {
+        "name": "Red bulb",
+        "file": "red_bulb",
+        "source": "assets/town/town.glb",
+        "kind": "complete connected source component",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_05.prefab",
+        "component": 1
+      }
+    },
+    {
+      "number": 2,
+      "kind": "collectible",
+      "id": 58,
+      "item": "Book of Shadows",
+      "recommended": "A",
+      "A": {
+        "name": "Ward scroll",
+        "file": "ward_scroll",
+        "source": "assets/town/town.glb",
+        "kind": "complete original prefab",
+        "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab"
+      },
+      "B": {
+        "name": "Ward card deck",
+        "file": "ward_deck",
+        "source": "assets/town/town.glb",
+        "kind": "complete original prefab",
+        "prefab": "Prefabs/Props/SM_Prop_Card_Pile_01.prefab"
+      }
+    },
+    {
+      "number": 3,
+      "kind": "collectible",
+      "id": 255,
+      "item": "Screw",
+      "recommended": "A",
+      "A": {
+        "name": "Hardware bolt",
+        "file": "engine_fitting",
+        "source": "assets/frontier/town.glb",
+        "kind": "assembly of complete original machine components",
+        "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+        "adaptation": "Original shaft and rivet head combined into a bolt-shaped hardware charm; no original screw prefab or threads claimed.",
+        "components": [
+          7,
+          18
+        ]
+      },
+      "B": {
+        "name": "Iron collar",
+        "file": "iron_collar",
+        "source": "assets/frontier/town.glb",
+        "kind": "complete connected source component",
+        "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+        "component": 4
+      }
+    },
+    {
+      "number": 4,
+      "kind": "collectible",
+      "id": 32,
+      "item": "Wire Coat Hanger",
+      "recommended": "A",
+      "A": {
+        "name": "Stirrup charm",
+        "file": "stirrup",
+        "source": "assets/town/town.glb",
+        "kind": "complete connected source component",
+        "prefab": "Prefabs/Props/SM_Prop_Saddle_01.prefab",
+        "component": 1
+      },
+      "B": {
+        "name": "Looped cord",
+        "file": "looped_cord",
+        "source": "assets/town/town.glb",
+        "kind": "complete original prefab",
+        "prefab": "Prefabs/Props/SM_Prop_Rope_Hanging_01.prefab"
+      }
+    },
+    {
+      "number": 5,
+      "kind": "collectible",
+      "id": 196,
+      "item": "Squeezy",
+      "recommended": "A",
+      "A": {
+        "name": "Rabbit figurine",
+        "file": "rabbit_figurine",
+        "source": "assets/animals/rabbit_white.glb",
+        "kind": "complete static animal rest-pose derivative",
+        "adaptation": "rest pose baked; original material/UV retained; no animation, skin or AI needed for figurine"
+      },
+      "B": {
+        "name": "Soft fur roll",
+        "file": "soft_roll",
+        "source": "assets/town/town.glb",
+        "kind": "complete original prefab",
+        "prefab": "Prefabs/Props/SM_Prop_Fur_Roll_01.prefab"
+      }
+    },
+    {
+      "number": 6,
+      "kind": "trinket",
+      "id": 39,
+      "item": "Cancer",
+      "recommended": "A",
+      "A": {
+        "name": "Crab charm",
+        "file": "crab_charm",
+        "source": "assets/animals/crab.glb",
+        "kind": "complete static animal rest-pose derivative",
+        "adaptation": "rest pose baked; original material/UV retained; no animation, skin or AI needed for figurine"
+      },
+      "B": {
+        "name": "Zodiac token",
+        "file": "charm_token",
+        "source": "assets/town/town.glb",
+        "kind": "complete original prefab",
+        "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_02.prefab"
+      }
+    }
+  ],
+  "selected": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "production_enabled": true,
+  "scope": "Owned mesh bases and explicit assembly/figurine adaptations; final identity cues and main-game fitting follow user selection."
+}

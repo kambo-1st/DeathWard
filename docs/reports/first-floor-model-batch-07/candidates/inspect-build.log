@@ -1,0 +1,10 @@
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/inspect-render.cpp: In function ‘int main()’:
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/inspect-render.cpp:48:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   48 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();std::cout<<"PASS fourteen complete static prefabs and twenty-eight lit views; no production mappings\n";return 0;
+      |  ^~~
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/inspect-render.cpp:48:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   48 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();std::cout<<"PASS fourteen complete static prefabs and twenty-eight lit views; no production mappings\n";return 0;
+      |                                                 ^~~~
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/inspect-render.cpp:42:59: warning: unused variable ‘muted’ [-Wunused-variable]
+   42 |  const Color paper{242,226,198,255},gold{244,210,150,255},muted{184,191,184,255};
+      |                                                           ^~~~~

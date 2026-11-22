@@ -1,0 +1,133 @@
+{
+  "status": "pass",
+  "production_enabled": true,
+  "selected": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "accepted_checkpoint": "d176e892",
+  "source_files_unchanged_from_HEAD": {
+    "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "assets/animals/rabbit_white.glb": "56a3ff1761861e0e1f0d57b851ca7f444af5b237cf191a00c3bee2208da078d5",
+    "assets/animals/crab.glb": "fcc25887a3a1d8aabc99cd1f71fb225138bc2b9da9d8498bb0191985a32b2d11"
+  },
+  "candidate_outputs": [
+    {
+      "name": "onion_bulb",
+      "sha256": "a0a8fe268a8e43f57602cbad18eda7444da99d0a8ee111115b328bba2c2ad485"
+    },
+    {
+      "name": "red_bulb",
+      "sha256": "e20d51e80cb8319c0f89c5fc438b584fe1f4a08cb4425d37998fd2f5c769efc6"
+    },
+    {
+      "name": "ward_scroll",
+      "sha256": "208935d8a22ccf698b9ef87efbad43081880df6d44e4f35076cfe19bb90ea5b3"
+    },
+    {
+      "name": "ward_deck",
+      "sha256": "71ab9a93c4859f4ac7a09811a35efd71cf3b1b76dbc483dea3002325505e4f88"
+    },
+    {
+      "name": "engine_fitting",
+      "sha256": "303d137669157d17e51e05a2ea1d86aa9771c3699a3c84f9a076752463eefd37"
+    },
+    {
+      "name": "iron_collar",
+      "sha256": "b61f7c79de5e46932430e2072853aab9c8f09b6350359b4eb1f0cf549dc32718"
+    },
+    {
+      "name": "stirrup",
+      "sha256": "3cb45e703f6342738b17d81f58677ea5ed4aba1f91cc7750fc9cb58135984ba2"
+    },
+    {
+      "name": "looped_cord",
+      "sha256": "df7fadbfd3d9972c04e61f94ac1660011ab6356b51f9e10194769337e23b1bc1"
+    },
+    {
+      "name": "rabbit_figurine",
+      "sha256": "de5fd82b07c0ba0efd354455dc8d4c4f609e408f0b93f50bce9496086b7b6347"
+    },
+    {
+      "name": "soft_roll",
+      "sha256": "288b961d52256bb5cf30de1233911381d11e19e61800b14c96f0ff0eab3a1ccc"
+    },
+    {
+      "name": "crab_charm",
+      "sha256": "7f95d66f2d11cc0977bf95cf04fa10cbe7883449926b2619fb3cb4671b462363"
+    },
+    {
+      "name": "charm_token",
+      "sha256": "56e2de74b005d88623f03b997c5cfe5e76c5a6833063caefa70923eeca5003d0"
+    }
+  ],
+  "preserved_components": [
+    {
+      "candidate": "onion_bulb",
+      "component": 1,
+      "faces": 32,
+      "checked_during_export": "positions/UV/material index"
+    },
+    {
+      "candidate": "red_bulb",
+      "component": 1,
+      "faces": 32,
+      "checked_during_export": "positions/UV/material index"
+    },
+    {
+      "candidate": "engine_fitting",
+      "component": 7,
+      "faces": 32,
+      "checked_during_export": "positions/UV/material index"
+    },
+    {
+      "candidate": "engine_fitting",
+      "component": 18,
+      "faces": 10,
+      "checked_during_export": "positions/UV/material index"
+    },
+    {
+      "candidate": "iron_collar",
+      "component": 4,
+      "faces": 72,
+      "checked_during_export": "positions/UV/material index"
+    },
+    {
+      "candidate": "stirrup",
+      "component": 1,
+      "faces": 48,
+      "checked_during_export": "positions/UV/material index"
+    }
+  ],
+  "static_animal_face_counts": [
+    {
+      "candidate": "rabbit_figurine",
+      "faces": 630
+    },
+    {
+      "candidate": "crab_charm",
+      "faces": 1470
+    }
+  ],
+  "rendered_views": 24,
+  "image_sha256": {
+    "relics-candidates.png": "903e3d4fcd0013593fa6a3bb66a571dde7c10fb72a844c25a2c326c84cb773d8",
+    "charms-candidates.png": "71201029997bb0825ad94729963419cf222d4d61dfa4e0fd55e77957fb99c004",
+    "onion-detail.png": "f5b9363c7ae2a4dcb0687240068631c0ecfb2ce4a2a5a48b0d55c57855db4f6f",
+    "book-detail.png": "cb3073dd2dc79355030139bc6d81ce9c8b67bc1c9ca9724c035a36a59cc2a9e2",
+    "screw-detail.png": "9daba75a6fdcb0726958560c544354b62db6eb119d31133f7873f8efefcf78ec",
+    "hanger-detail.png": "fb9974729a139884ff1394ff53d4afd78c8c55a626d0bdbee345b1070f424624",
+    "squeezy-detail.png": "e75ed8d9397c901ce33fb8e398d9d79db04552c93f62304dd53c66005e4afa74",
+    "cancer-detail.png": "656594ca50e863c545b9de7de10d85a7333f1f96830f6d732226abd6a3c48046"
+  },
+  "second_batch_exactly_matches_six": true,
+  "limits": [
+    "Preview verification only; no main-game acceptance",
+    "Current production status and human review are documented separately in ../integration"
+  ]
+}

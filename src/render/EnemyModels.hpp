@@ -2,6 +2,7 @@
 #include "combat/Simulation.hpp"
 #include "platform/Assets.hpp"
 #include "render/SkinnedModel.hpp"
+#include "render/MountedGunModel.hpp"
 #include "rlgl.h"
 
 namespace dw {
@@ -17,6 +18,8 @@ class EnemyModels {
         bool burrower = false;
         bool swarmBoss = false;
         bool hoppingBoss = false;
+        bool sentry = false;
+        bool charger = false;
     };
     static std::optional<Selection> selection(const Enemy &e) {
         if (e.kind == EnemyKind::Boss && !e.railCarrier && e.monster == monsterId(67) && e.duke)
@@ -24,6 +27,8 @@ class EnemyModels {
         if (e.kind == EnemyKind::Boss && !e.railCarrier && e.monster == monsterId(20) && e.monstro)
             return Selection{"boar", 9, false, 3.8f/1.84615385f, WHITE, "animals", false, -1, false, false, true};
         if (e.kind != EnemyKind::Monster || e.railCarrier) return {};
+        if (e.monster == monsterId(12)) {Selection s{"mounted_gun",-1,false,1,WHITE,"enemies/mounted-gun"};s.sentry=true;return s;}
+        if (e.monster == monsterId(23)) {Selection s{"buffalo",10,false,1.8f/.6f,WHITE};s.charger=true;return s;}
         if (e.monster == monsterId(85)) return Selection{"spider_red", 0, false, 3.6f, WHITE};
         if (e.monster == monsterId(13)) return Selection{"honeybee", 1, true, 2.3f, {190,207,218,255}};
         if (e.monster == monsterId(18)) return Selection{"honeybee", 1, true, 2.8f, WHITE};
@@ -43,10 +48,11 @@ class EnemyModels {
         }
         return {};
     }
-    void unload() { for (auto &asset : assets_) { asset.model.unload(); asset.span = 1; asset.centerY = 0; } }
+    void unload() { sentry_.unload(); for (auto &asset : assets_) { asset.model.unload(); asset.span = 1; asset.centerY = asset.groundY = 0; } }
     bool prepare(const Enemy &e) {
         const auto choice = selection(e);
         if (!choice) return false;
+        if (choice->sentry) return sentry_.prepare();
         if (choice->referenceSlot >= 0) {
             Enemy parent;
             parent.kind = EnemyKind::Monster;
@@ -64,6 +70,7 @@ class EnemyModels {
 #endif
             if (asset.model.load(directory / (std::string(choice->asset) + ".glb"))) {
                 asset.model.pose(0, choice->flying ? 1.f : 0.f);
+                if(choice->charger)asset.model.poseBlend("Idle",.25f,"Idle",.25f,0);
                 if (choice->burrower)
                     asset.model.poseBlend("IdleStanding",.35f,"IdleStanding",.35f,0);
                 if (choice->swarmBoss)
@@ -74,6 +81,7 @@ class EnemyModels {
                 asset.span = choice->humanoid || choice->burrower ? std::max(box.max.y-box.min.y, .001f)
                     : std::max({box.max.x-box.min.x, box.max.z-box.min.z, .001f});
                 asset.centerY = (box.min.y+box.max.y)*.5f;
+                asset.groundY = box.min.y;
                 if (choice->referenceSlot >= 0)
                     asset.span = assets_[size_t(choice->referenceSlot)].span;
             }
@@ -82,15 +90,12 @@ class EnemyModels {
     }
     bool ready(const Enemy &e) const {
         const auto choice = selection(e);
-        return choice && assets_[size_t(choice->slot)].model.loaded();
+        return choice && (choice->sentry ? sentry_.ready() : assets_[size_t(choice->slot)].model.loaded());
     }
     bool draw(const Enemy &e, Shader shader = {}, Texture2D shadow = {}) {
         if (!prepare(e)) return false;
         if (!visible(e)) return true;
         const auto choice = *selection(e);
-        auto &asset = assets_[size_t(choice.slot)];
-        pose(asset, e, choice);
-        const auto [position, scale] = placement(asset, e, choice);
         // Per-draw copies in SkinnedModel keep hit flashes/champions from leaking
         // between actors that share a mesh, or into Fort Mercy residents.
         Color tint = choice.tint;
@@ -108,6 +113,10 @@ class EnemyModels {
         if (e.flash > 0) tint = {245,233,206,255};
         tint = ColorAlpha(tint, e.championVisibility());
         rlDrawRenderBatchActive();
+        if (choice.sentry) {sentry_.draw(e,shader,shadow,tint,e.flash>0||midas);return true;}
+        auto &asset = assets_[size_t(choice.slot)];
+        pose(asset,e,choice);
+        const auto [position,scale]=placement(asset,e,choice);
         asset.model.draw(position, e.facing, scale, shader, shadow, 0, tint, e.flash > 0 || midas,
                          choice.burrower ? std::optional<float>{e.position.y-.85f} : std::nullopt);
         return true;
@@ -115,6 +124,7 @@ class EnemyModels {
     std::optional<Box> bounds(const Enemy &e) {
         if (!prepare(e) || !visible(e)) return {};
         const auto choice = *selection(e);
+        if(choice.sentry)return sentry_.bounds(e);
         auto &asset = assets_[size_t(choice.slot)];
         pose(asset, e, choice);
         const auto [position, scale] = placement(asset, e, choice);
@@ -126,6 +136,7 @@ class EnemyModels {
         return box;
     }
     void drawEffects(const Enemy &e) {
+        if(visible(e)&&e.monster==monsterId(12)&&ready(e)){sentry_.effects(e);return;}
         if (!visible(e) || !e.headless || e.monster != monsterId(11) || !ready(e)) return;
         const auto choice = *selection(e);
         auto &asset = assets_[size_t(choice.slot)];
@@ -144,8 +155,9 @@ class EnemyModels {
         }
     }
   private:
-    struct Asset { SkinnedModel model; float span = 1, centerY = 0; };
-    std::array<Asset, 10> assets_;
+    struct Asset { SkinnedModel model; float span = 1, centerY = 0, groundY = 0; };
+    std::array<Asset, 11> assets_;
+    MountedGunModel sentry_;
     static bool visible(const Enemy &e) {
         return e.alive && e.state != EnemyState::Buried && e.state != EnemyState::Teleporting
             && (!e.roundWorm || e.roundWorm->phase != RoundWormPhase::Hidden);
@@ -154,6 +166,13 @@ class EnemyModels {
         // Actor time already holds during pause/inactive rooms and Freeze, and
         // accounts for Slow. Rendering never advances AI or fires an attack.
         const double phase = e.animationTime() + double(e.id % 31)*.071;
+        if(choice.charger) {
+            const char *clip=e.state==EnemyState::Charging?"Run":"Walk";
+            const float idle=float(std::fmod(phase/std::max(asset.model.clipDuration("Idle"),.001f),1.));
+            const float move=float(std::fmod(phase/std::max(asset.model.clipDuration(clip),.001f),1.));
+            asset.model.poseBlend("Idle",idle,clip,move,std::clamp(e.animationSpeed()*2,0.f,1.f));
+            return;
+        }
         if (choice.hoppingBoss) {
             const auto &r = *e.monstro;
             const float frame = float(r.frame);
@@ -256,6 +275,11 @@ class EnemyModels {
         if (choice.flying)
             at.y += (1.1f+e.lift+.08f*std::sin(e.animationTime()*6+float(e.id)))*shrink - asset.centerY*scale;
         else at.y += e.lift*shrink;
+        if (choice.charger) {
+            // The buffalo uses a small source scale. Replace scaled loader
+            // padding with world-space clearance, retaining authored stride lift.
+            at.y += .025f*(radius/.6f)*e.championVisual*shrink - asset.groundY*scale;
+        }
         if (choice.burrower && e.roundWorm) {
             const auto box=asset.model.bounds({}, {0,0,1}, scale);
             at.y -= (1-e.roundWorm->visibility()) * std::max(0.f,box.max.y);

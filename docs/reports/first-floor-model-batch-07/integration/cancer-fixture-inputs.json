@@ -1,0 +1,1093 @@
+{
+  "baseline_commit": "d176e8927947185dd9edcd6fe602d01db80fe70c",
+  "checked_count": 271,
+  "changed": [],
+  "checked": [
+    {
+      "path": "docs/reports/isaac-first-floor-parity/d03-shooting/user-preset-2026-11-11.json",
+      "sha256": "77cc7d6783fb903be3b0aeb88b456c64d6ac1c12b30b09d53ea5d831e1bb40cf"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/cancer-query-contribution.asm",
+      "sha256": "eaff90c565ba3ce695627158bf1f52802f1936a803aba15419facf0e9c305325"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/manifest.json",
+      "sha256": "dcac4b028313c3e638e54e1c06099e34cbfae02036b963b3d7a01fc20f5b6c96"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/native-factory.json",
+      "sha256": "983e95b224a262c7902329bfd4e49223dbfc1135735d10a3d66c205ae076b69c"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/native-tears.csv",
+      "sha256": "e2dbb22716e706e93052bb390028a1cf0f82732d1bea6358a68760382ee9ac42"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/ordinary-final-delay.asm",
+      "sha256": "468df2a9a922cd9e1997c566f6f08638a67b4d530fe2fa8b125a17a21138090a"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/post-curve-addition.asm",
+      "sha256": "49cf3134b0cf3881eaefb287c8daa736b9a3c626a40a3bfad3f04347cfe997ca"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/trinket-factory.asm",
+      "sha256": "6f4e5ddf9c0af8569818f64b888904c7db3c8944680e315eec39c3c0ea33106e"
+    },
+    {
+      "path": "docs/reports/isaac-first-floor-parity/pw-t01-cancer/source/trinket-pool.asm",
+      "sha256": "53819cbf3360fca0b23377ff27bb24ebaceaf6910ec3bea71309ffe5cd5aa664"
+    },
+    {
+      "path": "src/audio/AudioState.hpp",
+      "sha256": "f7ca3a7620eb5b7ff18fcd6ac905a51eed05d19b669f86247084724d1df97274"
+    },
+    {
+      "path": "src/cinematic/Cinematic.cpp",
+      "sha256": "e77ca441044d41333b8a20c72d0df0bd479a677fc1a752c4e106ff5b2ffcecb7"
+    },
+    {
+      "path": "src/cinematic/Cinematic.hpp",
+      "sha256": "1a6b535889f2b44ee533a31b90a172eb3af6fc28ba194def1323f465200ab6b6"
+    },
+    {
+      "path": "src/combat/ActiveItem.hpp",
+      "sha256": "1980650340b8f60cc18a23345b41c9a3984cc3e36f739c64bb2629c348ac310d"
+    },
+    {
+      "path": "src/combat/AdaptiveArmor.cpp",
+      "sha256": "84d31993a1d2360fbdbf54b58f8093610f7bf03e51cefe42de8e7fe035c52c5f"
+    },
+    {
+      "path": "src/combat/AdultLeeches.cpp",
+      "sha256": "6e9582b98a742d1f40ce07738d61b6acf3bf3dcd1220d803ea3165ae993257f4"
+    },
+    {
+      "path": "src/combat/Babies.cpp",
+      "sha256": "36fa412017347dca13006f488f296a55047f693132c91271eb2ce235c5451127"
+    },
+    {
+      "path": "src/combat/BagBomb.hpp",
+      "sha256": "196c14a88cf9a0adad5a464fe54cefad38fc052022d46bdeac305aae4a921f3f"
+    },
+    {
+      "path": "src/combat/Batteries.cpp",
+      "sha256": "677a2761548a64f279129508f8a213a1e04c9705bfba59cd614db1f5c771691d"
+    },
+    {
+      "path": "src/combat/Batteries.hpp",
+      "sha256": "4e3d84302c52bd7c9445fadbe1cde2c9bccb650425ae287af87523761313e1a9"
+    },
+    {
+      "path": "src/combat/Behavior.cpp",
+      "sha256": "0e9b0b1bd1aa96b2a7579de098459b35103db351ac8ea93eca473b4570fd8d17"
+    },
+    {
+      "path": "src/combat/BlackGlobin.cpp",
+      "sha256": "4c98a7b7d54d34c1cd0a159e803219ef8853e6c5f105f820f1d08d85b36b63c7"
+    },
+    {
+      "path": "src/combat/BloatBoss.cpp",
+      "sha256": "47c37be2acf282cb0ba6478218e8baced89f00a2d376e57fdca092c57d947770"
+    },
+    {
+      "path": "src/combat/BloodMachineExplosions.cpp",
+      "sha256": "9ca9b2c7f72c40259ad6af01dc70e787e2a099cc9467251ef6ebec24e055391d"
+    },
+    {
+      "path": "src/combat/BloodMachineExplosions.hpp",
+      "sha256": "3cff2869e2016bedbf2f00a1b7f44a73a68965f29cee80c93d74052ff2bed6da"
+    },
+    {
+      "path": "src/combat/BlueFly.hpp",
+      "sha256": "fec717905b7377ad270ff4870b7402f2207881210d7d4f6f4078bd01671c649d"
+    },
+    {
+      "path": "src/combat/Boils.cpp",
+      "sha256": "3299b9f041de805c9f1760703ad0f419fc160f45a7110e2d2d2453954e1cade8"
+    },
+    {
+      "path": "src/combat/BombTiming.hpp",
+      "sha256": "fbffe24bcf7f497f50f0c37a2a21af0edab94d0ef38e177ee1b762fa4df8da79"
+    },
+    {
+      "path": "src/combat/Bombs.cpp",
+      "sha256": "6b2fb70c27c56daa04d5774d63631439b1842ce16c480aea374f7f07789566fe"
+    },
+    {
+      "path": "src/combat/BoomFlies.cpp",
+      "sha256": "5afff95d89b7679d6a0ae0e0fb2515d988c064c0e3a8bcc4166638837f88e9ad"
+    },
+    {
+      "path": "src/combat/Brains.cpp",
+      "sha256": "59074fa7ec9da08e7ef29bef23ecb71cc60e43d1632435b864ba4d570f69e971"
+    },
+    {
+      "path": "src/combat/BrotherBobby.hpp",
+      "sha256": "d21a80865b79845ea62e19254d7d21b60d18fd2471933288f5966ddd05122268"
+    },
+    {
+      "path": "src/combat/BuzzFlies.cpp",
+      "sha256": "da1524c26bd8c36dac9d0c15c899acd375d6dca95014035d920eaea7e9e42c78"
+    },
+    {
+      "path": "src/combat/CanyonBoss.cpp",
+      "sha256": "d1034d7a851a88ab7552c38cffef2187232ee076f090bbed695a838510937c7d"
+    },
+    {
+      "path": "src/combat/CardinalWalkers.cpp",
+      "sha256": "f5126eb90d8fa385a6910fb08666ae32d80a8c49ad9e50677b45d09b0e649f2a"
+    },
+    {
+      "path": "src/combat/Champions.cpp",
+      "sha256": "8b5e136571fde1fb19a28bf34d22dbf0e144dd76b57b0f96506b97d2934b5892"
+    },
+    {
+      "path": "src/combat/Charging.cpp",
+      "sha256": "f89b4decf8b6b2370880f669c80c2b99e8909766818e7aa6479f8c6fee4efd1c"
+    },
+    {
+      "path": "src/combat/Charm.cpp",
+      "sha256": "19151031ddccabe5b19b49f4705c9bfe057cd4b032ffea3555f3d081b3688210"
+    },
+    {
+      "path": "src/combat/ChestCollectiblePool.hpp",
+      "sha256": "4cc4961652fd2bc2607354477b72cd45ea72112bb62b32dfb98faa0435aae064"
+    },
+    {
+      "path": "src/combat/ChestGeometry.hpp",
+      "sha256": "2114500f69817fa7231817a72abcc510909c4099c6b3a088008ba5b9ce13fb0c"
+    },
+    {
+      "path": "src/combat/ChestLoot.hpp",
+      "sha256": "390788252145c37e8d872dc27dba4aa538559ee30b5203dfe633882a7e4eae01"
+    },
+    {
+      "path": "src/combat/Chests.cpp",
+      "sha256": "874d8b8785af8ff8eba522e704ecc7ebaefa43d6705aff599f65fa3bcf4d6940"
+    },
+    {
+      "path": "src/combat/CoinBeggar.cpp",
+      "sha256": "169e9d3ddcb8afa7046c57ca134e2052d85743710f48150dec6de6d52f39b962"
+    },
+    {
+      "path": "src/combat/CoinBeggar.hpp",
+      "sha256": "ea07b309903bb98411d0d61e2d4c2a53d359891a28f3358d1d62fd3473246cb6"
+    },
+    {
+      "path": "src/combat/CoinDonation.cpp",
+      "sha256": "f8a662f252acc6bcaabd4e0fdb461ddac0c917d499fbef5b0c5a38792bfa4ab0"
+    },
+    {
+      "path": "src/combat/CoinDonation.hpp",
+      "sha256": "2065110aa20fb32368848989277bb132064bda10979e7b6b18fc3eeafc519534"
+    },
+    {
+      "path": "src/combat/CoinTiming.hpp",
+      "sha256": "15e072129ef595bfd5615bf373d03adb2315fd64a857d6642df4ac66d5fa90b4"
+    },
+    {
+      "path": "src/combat/Companions.cpp",
+      "sha256": "5765335174de701455a957929de93db042c59e0d994435b599752f964a346137"
+    },
+    {
+      "path": "src/combat/CreatureCycles.cpp",
+      "sha256": "8e95fff167702c3858c6703fe1d0aa81cafa157dbe3637610443e72aa37f5981"
+    },
+    {
+      "path": "src/combat/Dannies.cpp",
+      "sha256": "6b36c152c286dab8832e81577fdcc31637289deddf9bd29e08271a8de216251f"
+    },
+    {
+      "path": "src/combat/Destruction.cpp",
+      "sha256": "d016a05c6ae3bea9c93e8dd9faab5643f445d73cb8e40b805352416487a4db69"
+    },
+    {
+      "path": "src/combat/Dips.cpp",
+      "sha256": "37fbbccdd0453f8db3c649d2c2e855b341f0a0d70738150943527cfb39b93bc6"
+    },
+    {
+      "path": "src/combat/Duke.cpp",
+      "sha256": "70a552ac45d065c05f02d6f8119639de4bea5c844738f1e3a20628c2fbc6a99c"
+    },
+    {
+      "path": "src/combat/Duke.hpp",
+      "sha256": "995df69c4860cb0511cec9c349a422f9c76c4bfccbd3791894df05708cf27abe"
+    },
+    {
+      "path": "src/combat/Dynamite.cpp",
+      "sha256": "f635ffcc18eeb467b1a5e79dbbab2ca64a946cf52632d833eca769a4cfaa8cae"
+    },
+    {
+      "path": "src/combat/Eggies.cpp",
+      "sha256": "01df3f92a8cc1698c4f110c120e48a792007cab1060c0b75e240a206a9b4f92e"
+    },
+    {
+      "path": "src/combat/Encounters.cpp",
+      "sha256": "485cd2c6fb7ebe6a223efcf9f47a203e3b0644ce6ed48995e13e0fdedb79778c"
+    },
+    {
+      "path": "src/combat/Enemies.cpp",
+      "sha256": "c88211827781fb20d22cac7f5ef7b0fb77f001e6412771b0d5fbb273202a0f4c"
+    },
+    {
+      "path": "src/combat/EnemyBombs.cpp",
+      "sha256": "f2c622e436cfd7ea18acaccd1adb6ecf35816f28317f902d26eb27a98e6a1aa6"
+    },
+    {
+      "path": "src/combat/EnemyStatuses.cpp",
+      "sha256": "ca1760bd9b39bdb6693d3e96bbc8a462f11f65829981a769a97d18ccfbc3cbc4"
+    },
+    {
+      "path": "src/combat/EnvironmentActors.cpp",
+      "sha256": "c30c01c5490430c05a3f3056f4c33524402c098901b2a5e432492f656a4366c1"
+    },
+    {
+      "path": "src/combat/Evaders.cpp",
+      "sha256": "22514bd440dc109ca8aca6355a6a62dae3c895ff08ac135081476e5ea257e1c0"
+    },
+    {
+      "path": "src/combat/Faceless.cpp",
+      "sha256": "664af90384610210ba96d7fa4efb1408d466d0a63b8f665cbabf8ccfa333f266"
+    },
+    {
+      "path": "src/combat/FireReactions.cpp",
+      "sha256": "18307e06f82e0b435184430dfb1a339fd53692dec5a2fc73e5c664d9751df376"
+    },
+    {
+      "path": "src/combat/FireWaves.cpp",
+      "sha256": "98a15630695fe1e5bf71e3c67a9c3441785c23aa0a2a1c220b8686e637b4dde9"
+    },
+    {
+      "path": "src/combat/FloorEncounters.cpp",
+      "sha256": "fceb74618b3601369ea64102e8cc4d294180ffdc33762a4a77e52f6edb9670fb"
+    },
+    {
+      "path": "src/combat/FlyBombs.cpp",
+      "sha256": "cf8aa9f49480692a385d48e2436bcc5770b3917176ed30b22f5ab0984d402448"
+    },
+    {
+      "path": "src/combat/Formations.cpp",
+      "sha256": "7a2401c22c9c3eebecb51c829f49a5a4171695aacb5cd38cadf0dd2bdfe80bbe"
+    },
+    {
+      "path": "src/combat/FrontierBoss.cpp",
+      "sha256": "74d7fb4619be18a44e38dbd40e99add6b005efebb95f6d2384ad6a2dba3cb723"
+    },
+    {
+      "path": "src/combat/FullFly.hpp",
+      "sha256": "eae00af48e76ca80b795180640f8d52713aeb234f515a35ebca8604c70e19c6f"
+    },
+    {
+      "path": "src/combat/Gapers.cpp",
+      "sha256": "2dc00b0556bc8bd04f98f293df5eeaf53a785708a2e79d4296c732dae3b6f6ec"
+    },
+    {
+      "path": "src/combat/GrabBags.cpp",
+      "sha256": "17db7a911335962bb6b8b8d11753325ad67edfe3a099e9eb8225659ec5729f88"
+    },
+    {
+      "path": "src/combat/GrabBags.hpp",
+      "sha256": "8b1083bc65a12a461973dfecfd965c857b9f8f30662959f1a23037b1f13c449d"
+    },
+    {
+      "path": "src/combat/GroundPursuit.cpp",
+      "sha256": "99a92bc66565809d9f3bb02e7c84c28647570e9b20814d7defce52689e7d6c17"
+    },
+    {
+      "path": "src/combat/Guts.cpp",
+      "sha256": "d9fd2aa1d9e63f74398a69dc178675387d58617a6cd7ff2a6925fd176e4af47c"
+    },
+    {
+      "path": "src/combat/HaloOfFlies.hpp",
+      "sha256": "cd78aba67f2236a7cd09ceb8edea43be1dd0fb2f9d7e23f8a2f6ed9ca9e6e36f"
+    },
+    {
+      "path": "src/combat/Hardies.cpp",
+      "sha256": "3dd59d8abef3b5adcd4bc572fcc3abb7cbdb40d02a6d152507e075052b8f1468"
+    },
+    {
+      "path": "src/combat/HeadShooters.cpp",
+      "sha256": "dd6f3398610a78abec93f3813a23960ba875a91706078fe9428c95d086c51005"
+    },
+    {
+      "path": "src/combat/Headless.cpp",
+      "sha256": "d45dc22b46990fa666ac15c2e7e949fbd8ef04a71a7e90c87573e09e58766d4a"
+    },
+    {
+      "path": "src/combat/Hopping.cpp",
+      "sha256": "f101721200e94b1074b0b355f21bfef26a2c0aebc1ca307e00697f5959daef53"
+    },
+    {
+      "path": "src/combat/HornfelBoss.cpp",
+      "sha256": "8962f13e50e7e74474b18c18fd67e3d9f0c88287d4b9a03079b9354ca90731e5"
+    },
+    {
+      "path": "src/combat/HornfelDecoys.cpp",
+      "sha256": "3f4f08a050f8b5a14b2797521502e2347aebf0b2e1383390350ee0966266b485"
+    },
+    {
+      "path": "src/combat/HornfelEscorts.cpp",
+      "sha256": "8ffb58eced7e27181e1e4d5d17d116d31372e31c3d15fd177cc5f251015b26a0"
+    },
+    {
+      "path": "src/combat/Hosts.cpp",
+      "sha256": "fc40d2c3e0770d473e48c1e35635394356222e10e90d2383cb1cf1a5a46db089"
+    },
+    {
+      "path": "src/combat/InventoryBombTuning.hpp",
+      "sha256": "38890843e4dc983362dc1912790103baed811645ed16cfb11406c88fe167ff8d"
+    },
+    {
+      "path": "src/combat/KeyTiming.hpp",
+      "sha256": "150fc7f2f77d5f125c1ef1ec2332b01b01176cd7e0b516a6cc9acfa249876518"
+    },
+    {
+      "path": "src/combat/Keys.cpp",
+      "sha256": "889440a63750bf3db40ec9243e21d4cf5a6082839b5ada2acf8e190a52029541"
+    },
+    {
+      "path": "src/combat/Leapers.cpp",
+      "sha256": "015137d94fa97f61ad6548dc9b82517e8328c060e2fe85b57d0e8fd80bf93ca9"
+    },
+    {
+      "path": "src/combat/Leeches.cpp",
+      "sha256": "9f04a45a4d7da71dd6c3bdadb507ec19575c1337c540e248360eff0f9e448358"
+    },
+    {
+      "path": "src/combat/LeperFlesh.cpp",
+      "sha256": "0902ee3c5c1b18826eaf264d68d63993600a4f560c6f07270570e8d411426573"
+    },
+    {
+      "path": "src/combat/Lepers.cpp",
+      "sha256": "e59b820fecafcf334fb8c3c53ee775ea4024018f862aaf2d93636f7f485947d9"
+    },
+    {
+      "path": "src/combat/LinkedHeads.cpp",
+      "sha256": "106f4efe0dc6e68f43febcb0c7388add4053b89c59a5521252de5dc378912e14"
+    },
+    {
+      "path": "src/combat/LobFlight.hpp",
+      "sha256": "713b8540948b1afa7b71a553ef91d8048d6b2715383cf835b9e667d4976b3e78"
+    },
+    {
+      "path": "src/combat/LobWalkers.cpp",
+      "sha256": "6f0bfcc09790d6d07c91e3c7045c34416cd6968c8873d992291d61f7732021e0"
+    },
+    {
+      "path": "src/combat/LokiBoss.cpp",
+      "sha256": "d0f2d4257d613d428e332d810155ff70b55b3014f12f8f9368494d2a5d4470e6"
+    },
+    {
+      "path": "src/combat/LongLegs.cpp",
+      "sha256": "af719d7b20e93a045965682abe4911f94255da6ca4b367e7110ff8bbc261378d"
+    },
+    {
+      "path": "src/combat/Loot.cpp",
+      "sha256": "12708417ed279c622b231dc2d08be3728b585f05aa96feea75be74411121de57"
+    },
+    {
+      "path": "src/combat/Lumps.cpp",
+      "sha256": "36452cf8b144559fb29bbc1e91c4ec3d05ac8d74306870a73dbd7e7f975cdc4d"
+    },
+    {
+      "path": "src/combat/MasksAndRemnants.cpp",
+      "sha256": "2ea8129d51b688b61194507010d9ea13bed4219dcbd32c12d038eec1165c78bf"
+    },
+    {
+      "path": "src/combat/MawFamily.cpp",
+      "sha256": "2c24a5047f22b71a84e91d84f9d73cb1c3a6487fbb370034c505c4a7591c3889"
+    },
+    {
+      "path": "src/combat/MemBrains.cpp",
+      "sha256": "414c9520e22e408e6c56643e93bd3acd96c7b780b5bfa59c4a39e4613bd7dc81"
+    },
+    {
+      "path": "src/combat/MidasFreeze.hpp",
+      "sha256": "59f2c78d69de249e233dc13aa3b7b7d2d7558478db91f67fc7a3d65cd2ac5f15"
+    },
+    {
+      "path": "src/combat/Mirrors.cpp",
+      "sha256": "52bb20ff2e1453f3ffbb7dbaa247c6a13da1982c3193640d2c61cd2e4fc4ce34"
+    },
+    {
+      "path": "src/combat/MonsterBoss.cpp",
+      "sha256": "e81a907040d8f81ece09808b56dec1433e062ac77d6be4f9521c107ba7876e90"
+    },
+    {
+      "path": "src/combat/MonsterMovement.cpp",
+      "sha256": "e4ed2d5ddfb07e09f1ed64699a83fd195359b10b5abbbbae08c4ad4d83875301"
+    },
+    {
+      "path": "src/combat/Monsters.cpp",
+      "sha256": "fccc3f4efb2ca691ee24c244cb616b21ea9cc5776ae4dc509a824023731d304f"
+    },
+    {
+      "path": "src/combat/Monsters.hpp",
+      "sha256": "59f5cf799d55e50b83c56c7f31d59cf3fbf433dbba32dfe1a80c057ef44f6047"
+    },
+    {
+      "path": "src/combat/Monstro.cpp",
+      "sha256": "fdc75f8cb6a6a8854af7a0b3bdf9efd4a729ec3703785de0549533eca46dbf4c"
+    },
+    {
+      "path": "src/combat/Monstro.hpp",
+      "sha256": "5ddaee39f5a0f5a191632070a03e9fdddae4fd64ce04673d51d2ee398f2efda5"
+    },
+    {
+      "path": "src/combat/Mortality.cpp",
+      "sha256": "accf11f6afb8e6cbf7aa3c5bb5995777a53fb530d9a2ba2ad390079a0b508efa"
+    },
+    {
+      "path": "src/combat/Mushrooms.cpp",
+      "sha256": "737e9453c3d9d019d1927d2e5433f2f3fa69be869691ff53b53f10cc8d690d17"
+    },
+    {
+      "path": "src/combat/Navigation.cpp",
+      "sha256": "e0ce83f68b38510912e7c56d31ec863112b44c522dac2ece6a4d1254c6332d6a"
+    },
+    {
+      "path": "src/combat/OwnedComponents.cpp",
+      "sha256": "830754ef50812f1cedff3d9252c08d699388543ba43401544f233dea95ea7a9b"
+    },
+    {
+      "path": "src/combat/Pills.cpp",
+      "sha256": "2e070a1eb7abfa6a787cd75ac37bfad44ee88ddec449ca9d5aad2d2ae4be24ad"
+    },
+    {
+      "path": "src/combat/Pills.hpp",
+      "sha256": "996a3048d1c333d76e5143806b7970411e682224ab1394abba14da591cd89edd"
+    },
+    {
+      "path": "src/combat/PlayerAttributes.hpp",
+      "sha256": "21c579d6a5a594d3401932b0324c85af99c66a6bed758ac9bbe5e30b3c6ef051"
+    },
+    {
+      "path": "src/combat/PlayerHealth.cpp",
+      "sha256": "94cde77d7aeed7c30d8b829c59f7cfbdcc6e98ab47602c88dc8082eb61259177"
+    },
+    {
+      "path": "src/combat/PlayerHealth.hpp",
+      "sha256": "fcfec2f10917c158c627e494f91636db899ba5c763163705211e203100e26754"
+    },
+    {
+      "path": "src/combat/PlayerHurt.hpp",
+      "sha256": "acbc52e16c2f80708211f0471f3a1d3a6030f6d041b72f34f8441f2ef0e8b015"
+    },
+    {
+      "path": "src/combat/PlayerShooting.hpp",
+      "sha256": "6af5d9c02a81e29d862eb67d3f8e0458653d639aadf7cbe75461ecb7b9648ca9"
+    },
+    {
+      "path": "src/combat/PlayerTear.hpp",
+      "sha256": "6c272b5399716461f5b0f1edd3ae5fef01b63a6ecf2fb6763dd1e7f4f5571e4b"
+    },
+    {
+      "path": "src/combat/PowerupReview.cpp",
+      "sha256": "f3cf0e0bdf15a1fed7ccc4dceadfe90d62ef6241241e90cd28fb958a692e3d97"
+    },
+    {
+      "path": "src/combat/ProjectileMotion.cpp",
+      "sha256": "3e3105caf4781bd7c0470472c0494f5bc9e74ff9ccde2a3cb19c363f54075fb2"
+    },
+    {
+      "path": "src/combat/RailTraffic.cpp",
+      "sha256": "ceb94896391ca3625ae1b4c27ccfe1286e03d40a4e45888ab380589ce8538a5e"
+    },
+    {
+      "path": "src/combat/RedHeartRewards.cpp",
+      "sha256": "7170bcb8cf3f6fb1c4eb1193fd08d23acac754a5c770de2a56bfdcae34f3eb03"
+    },
+    {
+      "path": "src/combat/RedHeartTiming.hpp",
+      "sha256": "a652740958358388ac5ba64c18967fa7453b4d05071ccea3e2a4490705f312ed"
+    },
+    {
+      "path": "src/combat/ReturningBodies.cpp",
+      "sha256": "3954d16fe346323a3cc40987328d86aee71f271a526befeb75aaca88e0b5cdbe"
+    },
+    {
+      "path": "src/combat/RockSpiders.cpp",
+      "sha256": "e0605b462d6bc196dc03352a061286e8029978b6f80cdc228aa518f580ca4161"
+    },
+    {
+      "path": "src/combat/RoomHearts.cpp",
+      "sha256": "0565c570a73b3a697769339a743e4dd8262c3878eacd5f2f57c0d95b6b62f981"
+    },
+    {
+      "path": "src/combat/RoomProps.cpp",
+      "sha256": "55a385eac3d10fc3bb94a727e41638649d56a65e12dab1347c3b2e0c2dbcdfc8"
+    },
+    {
+      "path": "src/combat/RottenGapers.cpp",
+      "sha256": "9509916ac147519cd3728015ef6843f6e1d60ff9f54bb0bddc9906c5358cb2f9"
+    },
+    {
+      "path": "src/combat/RoundWorm.cpp",
+      "sha256": "99762abe6a0cf85f34cdfbf3d610f030060668d6ee2bd046bc42f038b6593399"
+    },
+    {
+      "path": "src/combat/RoundWorm.hpp",
+      "sha256": "5f516b54d1925c52067fc94a5aa2e82568d2423c06e65e9ca9da21cfc0f9f8d7"
+    },
+    {
+      "path": "src/combat/Sacrifice.cpp",
+      "sha256": "29f167cb4e3a72276e67119518606f3d61b52f4097c882695081c5c4ec2bef9e"
+    },
+    {
+      "path": "src/combat/Sacrifice.hpp",
+      "sha256": "e9e96850e043766a2ff5050ede1d3284f09ba9ae5ad5fa9f8552702d9ddf9bd6"
+    },
+    {
+      "path": "src/combat/SegmentedBoss.cpp",
+      "sha256": "00784b7ee4805c1c83d26fee588685a24748d41cdf493549b6384c26e7662fe4"
+    },
+    {
+      "path": "src/combat/Services.cpp",
+      "sha256": "0e1705d464e471150bd4e2d3e62822939b105878f02883c483b52c4bbf25aab8"
+    },
+    {
+      "path": "src/combat/ShellBoss.cpp",
+      "sha256": "25aaa2ba95797a8ed3ac96169a5dbf5c9cd05701e326ae970d9681704618ef57"
+    },
+    {
+      "path": "src/combat/Shop.cpp",
+      "sha256": "f8f32151bba4836c518c4ae266fdbacd87902bb278918c9ee0856e93fdaeb0a4"
+    },
+    {
+      "path": "src/combat/ShopKeeper.cpp",
+      "sha256": "f40b242fc6ed9e8e0b435a140656c29e15e769fe7c5987731c1f45a1a4d6abcf"
+    },
+    {
+      "path": "src/combat/ShopProgress.cpp",
+      "sha256": "3e7892e80b65ab191cf4b308325ee664222f599a0468eccc1649ae103e0d35bd"
+    },
+    {
+      "path": "src/combat/Simulation.cpp",
+      "sha256": "0f376b6dec9bba6d9f0b688d24a70a1dd53095028a317bf2de9a091fda57ad74"
+    },
+    {
+      "path": "src/combat/Simulation.hpp",
+      "sha256": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be"
+    },
+    {
+      "path": "src/combat/SmallMaggots.cpp",
+      "sha256": "1000bc6a878172a96c7d174f94d8fb1921bdde3f02f51d9849766ae1b8342e18"
+    },
+    {
+      "path": "src/combat/SourceRoomRewards.hpp",
+      "sha256": "b6efa41ad7d54395b7f19131b889b95544c504b6fe9efa1d6a8f05cbd2978800"
+    },
+    {
+      "path": "src/combat/SourceTime.hpp",
+      "sha256": "5fbe2b9f91ccd43c08eab44bb3e057f8160e5f8e8a0e3802bddb2d07a46b9fa7"
+    },
+    {
+      "path": "src/combat/SpiderVariants.cpp",
+      "sha256": "4a13c48c9edf877e26d27f2c5d7b23d579cc87cbc8f9a1c76be8bc097c8c1e6a"
+    },
+    {
+      "path": "src/combat/Spiders.cpp",
+      "sha256": "eca1219aafccfcd47ad60db3ff08ee21b7e9df17ac4a64fa3942b870da6d95c8"
+    },
+    {
+      "path": "src/combat/Spitties.cpp",
+      "sha256": "c27bb2a59ddd7b999f417208f69e0013553f74a2fcf0f4d020d01bb891dea0b9"
+    },
+    {
+      "path": "src/combat/Statues.cpp",
+      "sha256": "cacb9602954cdd0f7bc18fbecf21d971d2a4b1b0d7174011ff9a8c980cf78b3f"
+    },
+    {
+      "path": "src/combat/SuppliedBombs.cpp",
+      "sha256": "b1f52506bc75a3e0f345eb466e8589c06ba1102be1cb92a2656d0c88a03cc3c3"
+    },
+    {
+      "path": "src/combat/Swimmers.cpp",
+      "sha256": "b3a7cdffa347e34e60062c5a0945eb7a76c1f70dfb5b7ffa65b1637b4c4a0b53"
+    },
+    {
+      "path": "src/combat/TargetHops.cpp",
+      "sha256": "d06c53d4f70450f02e294da29c64fac9ebc23a7a07b8d3090e6b2fe56285869d"
+    },
+    {
+      "path": "src/combat/Temperance.cpp",
+      "sha256": "b0063b600b7ba69e32ab26473dbf9236c398fadc135c9ee3d9bb2937aa30c995"
+    },
+    {
+      "path": "src/combat/Temperance.hpp",
+      "sha256": "d6610fa2bce1444203a92228e69dd5a7e61af425fd1ca14ec70f50a54b143030"
+    },
+    {
+      "path": "src/combat/Trinket.hpp",
+      "sha256": "6b55d16209df8da4a8f9e464849f1f18c35907280d48595a80c2e28bd5ec5282"
+    },
+    {
+      "path": "src/combat/Trinkets.cpp",
+      "sha256": "8f53a4f5d776c309c14effbca87785184bc5c8fd6c8983273f1f89602bd1bb2e"
+    },
+    {
+      "path": "src/combat/Vis.cpp",
+      "sha256": "b6ca43ac1870f4f79d32b26849f84d7e318e1941551ff04f4fa4b8d3c53e1bb4"
+    },
+    {
+      "path": "src/combat/Willos.cpp",
+      "sha256": "41af9010745f9ffe7733d306f3df3d7c756ad009bb3eb2381e49ad3bf5d584d3"
+    },
+    {
+      "path": "src/combat/YellowPlate.cpp",
+      "sha256": "b36d78b36f99deb1e45053107c5035b92e50bb61c90e7e716b21582d609710c6"
+    },
+    {
+      "path": "src/combat/reference/NativeGridPath.hpp",
+      "sha256": "d7785042554033cffa2453c412015e4ca4b242e430796f1a8566828d03008ac9"
+    },
+    {
+      "path": "src/combat/reference/NativeMotion.hpp",
+      "sha256": "0f46a15ae8295b94fe94ef5783e2a9102dcf6f11482c659ef2d04f09527961b1"
+    },
+    {
+      "path": "src/content/ContentId.cpp",
+      "sha256": "29fc1b324ed6d4c7b95e478502b4d044af8110ae831f3708bc8f0096d0f08dba"
+    },
+    {
+      "path": "src/content/ContentId.hpp",
+      "sha256": "53aedee4b4388c868ba0d09c3f56010bc891a07638307f66e2243a2e94493c82"
+    },
+    {
+      "path": "src/content/EncounterVariants.cpp",
+      "sha256": "3f4f8201e4b7f94947c72074dfc0f9ebaa7f254029e7325464a10751053844c4"
+    },
+    {
+      "path": "src/content/Mechanics.cpp",
+      "sha256": "cba98b19f24250e5add3caee5dfc74d9f8be5989373e920d6027e2ea75f6a860"
+    },
+    {
+      "path": "src/content/Mechanics.hpp",
+      "sha256": "f11ade0072c146934478185628e9ed7c7b4a1df2f9704e21f09784e1f3c572f0"
+    },
+    {
+      "path": "src/core/BalancePreset.cpp",
+      "sha256": "8a81e19ed06d88189d4883c8c35c487522dbe0cfc4dcd9f5fcce343a5a5af3a6"
+    },
+    {
+      "path": "src/core/BalancePreset.hpp",
+      "sha256": "d1c453ec3d03e3c92eda4c6ca19f0ab46a0aecba529098f191ca7735c1e3233c"
+    },
+    {
+      "path": "src/core/Types.hpp",
+      "sha256": "d4e82dd337e04d0046a70252be3f1bda14700691e6d66f46933c811695b4894f"
+    },
+    {
+      "path": "src/core/VisualSettings.hpp",
+      "sha256": "1276baac4d10b78654d21db775a745e32b5c056db97ddd4d11397ed925e8c4ca"
+    },
+    {
+      "path": "src/items/CricketHead.hpp",
+      "sha256": "8b302dc02f0c484ef3e5422ec015157e57914dedc0560bdd0d13193ac1c483bd"
+    },
+    {
+      "path": "src/items/ItemPools.cpp",
+      "sha256": "7b03c6a5ae43f03052fc0f9dc1607fdfb271c477d14e99697068a40fb85131de"
+    },
+    {
+      "path": "src/items/ItemPools.hpp",
+      "sha256": "eca1e7a332db48866f1a388eaa937e2553112333515e8dafa3f402c0de9117ac"
+    },
+    {
+      "path": "src/items/Items.cpp",
+      "sha256": "24675ce8165d7ff02a0a44fcde7062c6eb8a557580512b773cbd3f530a043e5d"
+    },
+    {
+      "path": "src/items/Items.hpp",
+      "sha256": "63c9d0cbd69f9d30ffba741257e5d6615e2ea9142a2a37d18ddb99f9c3243fbf"
+    },
+    {
+      "path": "src/items/LatchKey.hpp",
+      "sha256": "cbf0c9f7232ced349c480c9f1ca9fe1af0fc852d093ca8db7eb2805ff6fd8545"
+    },
+    {
+      "path": "src/items/MomsEye.hpp",
+      "sha256": "161d23ad8492db779ab4f3d95de6cebd72065b8f00d453d52dd9cc5d4022821a"
+    },
+    {
+      "path": "src/items/SadOnion.hpp",
+      "sha256": "d349fa53f9e1bb7a865fb6ff1b43b2cf25da846fbce62efaf447b8a352f56239"
+    },
+    {
+      "path": "src/items/Screw.hpp",
+      "sha256": "9c66cf15cf4b8f0f6660a82c8dd12eafc7dbfe44f1b564bb136846aca7c875f8"
+    },
+    {
+      "path": "src/items/Squeezy.hpp",
+      "sha256": "a3f0573b8013d89d1b03573d796cdaba29cd4541a3764939255f16f7f8a0c399"
+    },
+    {
+      "path": "src/items/WireCoatHanger.hpp",
+      "sha256": "37eed99fa95228002b3447f17574a9f92b806460cc47274cb7de7de9508e42b8"
+    },
+    {
+      "path": "src/persistence/ExpeditionSave.cpp",
+      "sha256": "9c03dc0347bd37f4d4d1a27bc5cbcce821bc4a4c14051a53cc104929f66cc93a"
+    },
+    {
+      "path": "src/persistence/ExpeditionSave.hpp",
+      "sha256": "98b5a5cfe690cc03093f449709375b925c8a9599644aac34870e759a52084f5d"
+    },
+    {
+      "path": "src/persistence/SnapshotArchive.hpp",
+      "sha256": "951a541fecd0b9a4a9c43fbf61e1f0c69a2aeff6006a6a816a12e579a0461852"
+    },
+    {
+      "path": "src/persistence/SnapshotFields.hpp",
+      "sha256": "50a363b00e7c2c35a8d4e0c4e930673aa3d5d37fcacdf48a871826a5fb2a5564"
+    },
+    {
+      "path": "src/platform/Assets.hpp",
+      "sha256": "9c94a4af79279759f2a6a5fbf511f4f9a869f5f89ae59ee02358fe39d5af0038"
+    },
+    {
+      "path": "src/platform/Browser.hpp",
+      "sha256": "d371855685c10e2df610191a8065eeb9d6892ed135dd02e3ee61763483db393d"
+    },
+    {
+      "path": "src/world/AnimalCatalog.inc",
+      "sha256": "b7aea73afccb3efb9a7deb516714adc36e010508c876c1ac8f08201bf0fadeb5"
+    },
+    {
+      "path": "src/world/AnimalPlacement.hpp",
+      "sha256": "a733d8fee0b2584122a833aca7f30e715f77dd215cf66600a557a2071e130ac5"
+    },
+    {
+      "path": "src/world/Animals.cpp",
+      "sha256": "3c9664b33bed34e7d071ca5c349c8bcc62d7316afabdf5914ee62eda23b50f8e"
+    },
+    {
+      "path": "src/world/Animals.hpp",
+      "sha256": "c06817e41b5e2c5662ea262b58d73de915428eaf58d06a602e323c4f7faf5304"
+    },
+    {
+      "path": "src/world/ArrivalQuest.cpp",
+      "sha256": "b16d2c8279c98bed658ff37edc70dd1ba6ea3b2ae9de000ebc3e14936913b7ee"
+    },
+    {
+      "path": "src/world/ArrivalQuest.hpp",
+      "sha256": "96f09368fe555645be50d9a294b3452342508cb41dd53bf782e4952b1366e06f"
+    },
+    {
+      "path": "src/world/Breakables.cpp",
+      "sha256": "73ad22d85cbd53e3025564d9f05ad46eead739abca94b47cd2ee05c12a3bcc05"
+    },
+    {
+      "path": "src/world/Campaign.cpp",
+      "sha256": "90ba86c7eb1f3a7f145a612f76be4cbef3b9eb4eead9f2653fe968036fd44121"
+    },
+    {
+      "path": "src/world/Campaign.hpp",
+      "sha256": "0a2c3c01110c15193be36afd75c72406c80885190e2eb6317e918156bb49d0c0"
+    },
+    {
+      "path": "src/world/CanyonAppearance.cpp",
+      "sha256": "778a798a7bedfb35650a6759a8a67e14eb8e133f003e6e967721d1ea5d17d68e"
+    },
+    {
+      "path": "src/world/CanyonAppearance.hpp",
+      "sha256": "c3773785985a6a775449ada902b7f6fca59098ea207ecff7606f5d3332504ade"
+    },
+    {
+      "path": "src/world/CanyonRiver.cpp",
+      "sha256": "6bec47fbf65b12d4517f4c9940d58b0f85355abfcb6350604e0384453a5059db"
+    },
+    {
+      "path": "src/world/CanyonRoad.cpp",
+      "sha256": "244d3cf75e9c9df78f2c8f9c78fd0f56419444e65a2e5e099c1fb2f931e9e7bc"
+    },
+    {
+      "path": "src/world/CanyonTerrain.cpp",
+      "sha256": "b123e23580f6ee60f67f6fdaddebe933b370f791acc8c8294375e8d9f40e4e94"
+    },
+    {
+      "path": "src/world/CanyonTerrain.hpp",
+      "sha256": "e0c7aa5f9683372ae450f18280a11526cd456cf9176121f99763f9c458bfab33"
+    },
+    {
+      "path": "src/world/CliffFacetRefinement.cpp",
+      "sha256": "c6d4b7b6d19234b3db0c7b460fecc221fc35d0dfbd127b28af046faf307cf089"
+    },
+    {
+      "path": "src/world/CliffWallTopology.cpp",
+      "sha256": "08199883f8005e8c30a737bac6099eb7e6abdff981abac3bb06bfcb02fb33cce"
+    },
+    {
+      "path": "src/world/CliffWallTopology.hpp",
+      "sha256": "be986dbd688fa41d77f803d816d0fd9cd259b0a87ab32e227bac48366dc7eb13"
+    },
+    {
+      "path": "src/world/DungGeometry.hpp",
+      "sha256": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa"
+    },
+    {
+      "path": "src/world/Dungeon.cpp",
+      "sha256": "c490b2b6c2d8fe0172652a1feddc59e196c8aff7ac387a30828030477d5b4469"
+    },
+    {
+      "path": "src/world/Dungeon.hpp",
+      "sha256": "d12d3bd5eda6386a1536ff19a6d6dd99a9fe38f7097a1aa6728eef68a3b85eb9"
+    },
+    {
+      "path": "src/world/Expedition.cpp",
+      "sha256": "870857599d815c30fcce78ccdc256d94dc53d574db4982199a4e16f0027cf50a"
+    },
+    {
+      "path": "src/world/Expedition.hpp",
+      "sha256": "211049d80efc0964c1316eb174e004d732fa02175ec950265c9e86df10d9bb1f"
+    },
+    {
+      "path": "src/world/FlagCloth.cpp",
+      "sha256": "54c059792de7c51ae8fa07d0a8dfe6bd0e55cb275b8e6d4bc965fd2daaa4dc84"
+    },
+    {
+      "path": "src/world/FlagCloth.hpp",
+      "sha256": "0fefb0b7c74ca0ff2e75005bca614c0589f025adc7a380dc6947a6ac2bc8060b"
+    },
+    {
+      "path": "src/world/FlightNavigation.cpp",
+      "sha256": "1dcaf25ffffbe8f8543a5269685e9fba21030fb63fee82efcf9061d3b4000964"
+    },
+    {
+      "path": "src/world/FloorDressing.cpp",
+      "sha256": "7d86fc789cb77f4c4ca9317952a7e95458f15c1221415be92784b06e6ca26d90"
+    },
+    {
+      "path": "src/world/HubDefinition.hpp",
+      "sha256": "32389a91ff75eac6ff1b3712ac4c9e0f1427436468cb10d4c49474e981d24740"
+    },
+    {
+      "path": "src/world/HubWorld.cpp",
+      "sha256": "2749437e49b9d1be2f2a9d9f501db0ac69353d39ffe0208726f418bdd0c9ab49"
+    },
+    {
+      "path": "src/world/HubWorld.hpp",
+      "sha256": "3da48ca97813f5619ef7a82e8ac527e0e00fb1d984820f2f98b150a19eee1a16"
+    },
+    {
+      "path": "src/world/MinePortalGeometry.hpp",
+      "sha256": "02a5fb6ba8be1aa602355d0239d1091e4c8c06e7428eceda3e54cef2b74417c3"
+    },
+    {
+      "path": "src/world/MissionTheme.hpp",
+      "sha256": "142033a8cc9eabd0167fe7ddc9d4eb7f43f9c89b0ccd9c8e52ff92ac75d9d9c0"
+    },
+    {
+      "path": "src/world/ObjectAnimation.cpp",
+      "sha256": "dca6903ca16b259f2b4acdf529c23fc9f8331901196601c747a59d7323403c9d"
+    },
+    {
+      "path": "src/world/ObjectAnimation.hpp",
+      "sha256": "6fa42ad4486bfadd9d9f50a797e877c61d480ba4a48e15df2f744f54c0aaf7e0"
+    },
+    {
+      "path": "src/world/OpeningBossSelection.hpp",
+      "sha256": "f3b6ebcbb5f79888f87e95c31e32b20c1b0ab69805ec15dd1c4eb571dca83aac"
+    },
+    {
+      "path": "src/world/Particles.cpp",
+      "sha256": "bb3e84ff0e10a4868371b0c8f65edf763a30bf57bd5d9be2f994d6a0d5c6dacb"
+    },
+    {
+      "path": "src/world/Particles.hpp",
+      "sha256": "0565fe372bac117f2518f0c2747f79541f7d1938e4c3faa1be7de2e3c505816d"
+    },
+    {
+      "path": "src/world/PedestalGeometry.hpp",
+      "sha256": "5621c0f3f7f8ed0674f09cef08774bf72000d7194e39757a97693e9dc184b5ee"
+    },
+    {
+      "path": "src/world/PitGeometry.hpp",
+      "sha256": "7732abd9a0f836316bd4a70d1c724cc1b0a3c67d1c14a91d8620cb15531e9c51"
+    },
+    {
+      "path": "src/world/RailArena.cpp",
+      "sha256": "0330ac072ae3f5911dbe9681b4a48ed6b76515058bd168a00edccc35c61a6804"
+    },
+    {
+      "path": "src/world/RailNetwork.cpp",
+      "sha256": "c5d2ca28af8915610c84db34c07550370685e8854f00253184f7f276f4430ccb"
+    },
+    {
+      "path": "src/world/RailNetwork.hpp",
+      "sha256": "937898a4862e548a046f2b5211d796d3d27be96126882306276b246a5f4aa115"
+    },
+    {
+      "path": "src/world/RoomGraph.cpp",
+      "sha256": "db98dce6272821147c04925b230b65a9d809993ff49ab20c8370fdd29d74c2fe"
+    },
+    {
+      "path": "src/world/RoomHeartLayouts.cpp",
+      "sha256": "c80af6e0ec522ea7684f67f650dd27ec16cd99945f1bb54341e8b154c467ed9c"
+    },
+    {
+      "path": "src/world/RoomProps.hpp",
+      "sha256": "a9633a34467b0a63c0d813e337df2a9c9edcee375a7747bf1f6f0e652e0c3b8f"
+    },
+    {
+      "path": "src/world/SaveSlots.cpp",
+      "sha256": "c298c926e60b9b3d86b8727fed0a1bb02ad5c1064a0c5368ec82e5d40ee704e7"
+    },
+    {
+      "path": "src/world/SaveSlots.hpp",
+      "sha256": "2c2e5bd85402c4d0a8c7b7cb222c971d980acce9330c7ad16dc738e604628931"
+    },
+    {
+      "path": "src/world/SecretRoom.cpp",
+      "sha256": "85b2d4dcada6af819cff4589bf5805fbcc32d943e45862a7872f5406daefa9a1"
+    },
+    {
+      "path": "src/world/ShopCartGeometry.hpp",
+      "sha256": "4dc1ed8b95878563b2cc63eff7ea2db1ebc5196ad4be643bb012e3ee50cce445"
+    },
+    {
+      "path": "src/world/ShopKeeper.hpp",
+      "sha256": "31f1b1dc036d226dc3ed755053b280326a2f36e9945d19d077c5e03493f7cdf8"
+    },
+    {
+      "path": "src/world/ShopProgress.hpp",
+      "sha256": "08952027bce516bbe6fb3c4a3f4533fdc5536ca66a4ff57139a7e6abb2abd5e5"
+    },
+    {
+      "path": "src/world/SourceBombRockRoomData.hpp",
+      "sha256": "9ceb9c95066ee781119397fd2f23aa2c2f55bc82fda662106926014762569cbd"
+    },
+    {
+      "path": "src/world/SourceChestRockRoomData.hpp",
+      "sha256": "e794722d0cac45288f58b82a46f2f6421f37c65836217fc19110e1524d141b6d"
+    },
+    {
+      "path": "src/world/SourceCoinRockRoomData.hpp",
+      "sha256": "ca575b80c5678c2dd4c49abcb1a0320d0edfc414740a6b58a3015eba89028a24"
+    },
+    {
+      "path": "src/world/SourceCombatRockRoomData.hpp",
+      "sha256": "22e0153a4d26ae51fbb2ae0558af9d7003b50a8b0baa2481e93ad80d348fc442"
+    },
+    {
+      "path": "src/world/SourceCombatRockRooms.hpp",
+      "sha256": "eda631582fb012d9490944a3c3d7243c5d942e02019a812f1b701a31f7de793b"
+    },
+    {
+      "path": "src/world/SourceCombatRoom.hpp",
+      "sha256": "5a36eec2dba7a66929a9a2e1372d8ad18a24b44b489d5f3bee54da2810b98daf"
+    },
+    {
+      "path": "src/world/SourceDestructibles.hpp",
+      "sha256": "e7e67029de8640bfb5d5bd7cad0f176a321c9e4f7e18eb04c5c28af1fc4a3c35"
+    },
+    {
+      "path": "src/world/SourceFloorContents.cpp",
+      "sha256": "d5813af98f557eec92659293799c798bdf92f474e6e88734d8aafb79e72ea67b"
+    },
+    {
+      "path": "src/world/SourceFloorPool.hpp",
+      "sha256": "b11004757d9b3a397d54519889acd6fccebaacbb17e2b8aa66ea3d4e042040ca"
+    },
+    {
+      "path": "src/world/SourceFullFlyRoom.hpp",
+      "sha256": "9d454c59c6e2cb798c580d2afde4b899ddb310b60cd59f2f1772592da475f17e"
+    },
+    {
+      "path": "src/world/SourceHeartRockRoom.hpp",
+      "sha256": "d2b96e7f4f7ad1dece800faac94bb99c431908ce0e806eb8ce66d3eb41ea23cb"
+    },
+    {
+      "path": "src/world/SourceHeartRockRoomData.hpp",
+      "sha256": "75b6185f18395355ddae1c34a581eef73953a4ee1671a79e8ebf14aa9e07f610"
+    },
+    {
+      "path": "src/world/SourceKeyRockRoomData.hpp",
+      "sha256": "3c2bf6f2fede4f29fe854c42ed105bb8ff25d3cb8d8380f2269e9dc7e63434a2"
+    },
+    {
+      "path": "src/world/SourcePropRooms.hpp",
+      "sha256": "3f607b451be5b8f771251c776a0d961e32df717d548f986334b67adfb201297b"
+    },
+    {
+      "path": "src/world/SourceRecordedShop.hpp",
+      "sha256": "4be14df309a6f76a73a0f895a1360dded15076e7ab8005ee28a016097d4033ae"
+    },
+    {
+      "path": "src/world/SourceRoomHeartsData.hpp",
+      "sha256": "414bc10716fcf556fdd8e82ddd10bb2e15236d6f1410d9ba8cc13f0813615367"
+    },
+    {
+      "path": "src/world/SourceRoomSelection.hpp",
+      "sha256": "e0e646a0ad113ef9ecc36b16460b7ef97900df1d2ec61ab87e5024f942e5f374"
+    },
+    {
+      "path": "src/world/SourceRoundWormRoom.hpp",
+      "sha256": "039623879c5184e0ef11ec26309dc5db7f0ab89efa80a9e491998a09c01fc7af"
+    },
+    {
+      "path": "src/world/SourceSacrificeRoom.hpp",
+      "sha256": "fb4b3752afdbf75d6de914d7c31a6cf3f5d4c986643b6474dd28c5c88614cd1e"
+    },
+    {
+      "path": "src/world/SourceSecretRoom.hpp",
+      "sha256": "81f4c089bb098ee1f5984419d5fa649738e2a11f205d10d2103afbcde49e7034"
+    },
+    {
+      "path": "src/world/SourceShopHeart.hpp",
+      "sha256": "6037f0dc0a997265031b97d6344cd62d2db3f330a38716bd91110d6e6f7b8444"
+    },
+    {
+      "path": "src/world/SourceShopStock.hpp",
+      "sha256": "8ec3b4589f9b563af4ad0ea03c8a56063fd083ea593b2346042280358ba264a3"
+    },
+    {
+      "path": "src/world/SourceTreasureStock.hpp",
+      "sha256": "9f0f2b5da13b0a54853afc195dca1e1ccb1171322b03e285c24ae3a80c6013b2"
+    },
+    {
+      "path": "src/world/SourceYellowPlate.hpp",
+      "sha256": "b94beddd4c9d3d7bb031e2e145569fa5e444e0b8cc752a7f9c12b4a9d6f12dff"
+    },
+    {
+      "path": "src/world/TownBuildings.hpp",
+      "sha256": "1b8902670e02c4c1156091896de24095c05382581d370150e11872c4a8d91676"
+    },
+    {
+      "path": "src/world/TownCharacters.cpp",
+      "sha256": "e10bcb8da90f871b7eb50f97245d965e075f8338801f4a47848883db5d045491"
+    },
+    {
+      "path": "src/world/TownCharacters.hpp",
+      "sha256": "8e4fb355c66e03222a9ac45ab948261f77f36ff7ae75bb555ac8c99580aed96e"
+    },
+    {
+      "path": "src/world/TownDocument.cpp",
+      "sha256": "3bd128dec866f69fa159fdbc6974afd4927f20fe429cc0eaffc000c4f40892f1"
+    },
+    {
+      "path": "src/world/TownDocument.hpp",
+      "sha256": "a88f960ad6b7c6d59b36a0ee9d4cdf9c329fd47546a760afc69625202415648f"
+    },
+    {
+      "path": "src/world/TownNavigation.cpp",
+      "sha256": "cf85ea6c65a3d7edec99ba0682b26b3f0a5a673d4cdd23d2a3dc7884e9ea2501"
+    },
+    {
+      "path": "src/world/TownNavigation.hpp",
+      "sha256": "1b26b64f967ebf5f33fc71eaafc6bbb9a499d712cebd762a2ad1e5e0774df23a"
+    },
+    {
+      "path": "src/world/TownWalkArea.cpp",
+      "sha256": "fc03d75667bc45b05d15f3c4316f36054d8132b86e175691744533d812916bce"
+    },
+    {
+      "path": "tests/cancer_tests.cpp",
+      "sha256": "09c4b4354a05dddf9cb52f9322f751c188b21420c27d1b8f3fd790602e598f46"
+    }
+  ],
+  "result": "all dependency/source fixture inputs identical",
+  "limit": "Input comparison only; no historical binary rerun. Original Cancer CTest fails its legacy save migration after passing numeric, lifecycle and producer cases."
+}

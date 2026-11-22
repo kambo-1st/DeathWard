@@ -303,9 +303,13 @@ function(deathward_assets target)
             VERBATIM)
     endforeach()
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb" "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models/crate.glb"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/enemies/mounted-gun" "$<TARGET_FILE_DIR:deathward>/assets/enemies/mounted-gun"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/familiars/fly-helpers" "$<TARGET_FILE_DIR:deathward>/assets/familiars/fly-helpers"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/pickups/collectible-models" "$<TARGET_FILE_DIR:deathward>/assets/pickups/collectible-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/support-models" "$<TARGET_FILE_DIR:deathward>/assets/props/support-models"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/npcs/coin-beggar" "$<TARGET_FILE_DIR:deathward>/assets/npcs/coin-beggar"
         VERBATIM)
     set(cowgirl_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/cowgirl/cowgirl.glb")
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
@@ -394,9 +398,13 @@ if(EMSCRIPTEN)
         assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
+        assets/npcs/coin-beggar/miner_01.glb assets/props/actor-models/crate.glb
+        assets/enemies/mounted-gun/carriage.glb assets/enemies/mounted-gun/receiver.glb assets/enemies/mounted-gun/barrel.glb
         assets/familiars/fly-helpers/defensive-bumblebee.glb assets/familiars/fly-helpers/blue-honeybee.glb assets/pickups/collectible-models/eye-lamp.glb
         assets/pickups/collectible-models/lunch-provisions.glb assets/pickups/collectible-models/dinner-bowl.glb assets/pickups/collectible-models/dessert-milk.glb
         assets/pickups/collectible-models/rotten-rations.glb assets/pickups/collectible-models/blood-tonic.glb assets/pickups/collectible-models/iv-infusion.glb assets/pickups/collectible-models/yum-flask.glb
+        assets/pickups/collectible-models/sad-onion-bulb.glb assets/pickups/collectible-models/shadow-ward-scroll.glb assets/pickups/collectible-models/screw-hardware-bolt.glb
+        assets/pickups/collectible-models/hanger-stirrup.glb assets/pickups/collectible-models/squeezy-rabbit.glb assets/pickups/collectible-models/cancer-crab.glb
         assets/pickups/collectible-models/bogo-tnt-box.glb assets/pickups/collectible-models/breakfast-tonic.glb assets/pickups/collectible-models/sale-register.glb
         assets/pickups/collectible-models/medicine-case.glb assets/pickups/collectible-models/whip-rope.glb assets/pickups/collectible-models/cricket-relic.glb
         assets/props/support-models/coffin.glb assets/props/support-models/coffin-broken.glb

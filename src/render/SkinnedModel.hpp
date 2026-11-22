@@ -23,7 +23,7 @@ class SkinnedModel {
     // descendant joints blend normally (e.g. a flying actor's attack posture).
     bool poseBlend(const char *first, float firstPhase, const char *second, float secondPhase, float blend,
                    const char *anchoredRoot = nullptr);
-    bool poseCinematic(double seconds, bool seated, bool walking, bool talking);
+    bool poseCinematic(double seconds, bool seated, bool walking, bool talking, float seatAmount = 1);
     const std::vector<std::string> &clipNames() const { return asset_.names; }
     float clipDuration(const std::string &name) const;
     void draw(Vector3 position, Vector3 facing, float scale, Shader shader = {}, Texture2D shadowMap = {},

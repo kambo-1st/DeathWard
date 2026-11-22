@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-22",
+  "user": "all A",
+  "selected": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "items": [
+    {
+      "kind": "collectible",
+      "id": 1,
+      "name": "Vegetable bulb"
+    },
+    {
+      "kind": "collectible",
+      "id": 58,
+      "name": "Ward scroll"
+    },
+    {
+      "kind": "collectible",
+      "id": 255,
+      "name": "Hardware bolt"
+    },
+    {
+      "kind": "collectible",
+      "id": 32,
+      "name": "Stirrup charm"
+    },
+    {
+      "kind": "collectible",
+      "id": 196,
+      "name": "Rabbit figurine"
+    },
+    {
+      "kind": "trinket",
+      "id": 39,
+      "name": "Crab charm"
+    }
+  ],
+  "implementation": "enabled; native build and actual Game/Renderer checks pass; four CTests pass and unchanged-input Cancer legacy-save fixture fails",
+  "human_appearance_acceptance": true,
+  "integration_report": "integration/README.md",
+  "human_acceptance_record": "human-acceptance.json",
+  "checkpoint": "included in accepted model checkpoint"
+}

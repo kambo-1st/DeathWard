@@ -1,0 +1,7 @@
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/render.cpp: In function ‘int main()’:
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/render.cpp:54:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   54 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();std::cout<<"PASS twelve source-derived static candidates and twenty-four lit views; no production mappings\n";return 0;
+      |  ^~~
+/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-07/candidates/render.cpp:54:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   54 |  for(auto &card:cards)UnloadRenderTexture(card);font.unload();CloseWindow();std::cout<<"PASS twelve source-derived static candidates and twenty-four lit views; no production mappings\n";return 0;
+      |                                                 ^~~~

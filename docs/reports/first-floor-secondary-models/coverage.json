@@ -71,7 +71,7 @@
       "name": "Horf",
       "visual": "Owned Frontier mounted chain gun",
       "path": "yellow-plate ambush",
-      "status": "selected A enabled; human review pending"
+      "status": "scoped human appearance accepted; included in accepted model checkpoint"
     },
     {
       "identity": "13.0.0",
@@ -106,7 +106,7 @@
       "name": "Charger",
       "visual": "Cape buffalo",
       "path": "yellow-plate ambush",
-      "status": "scoped human appearance accepted; uncommitted"
+      "status": "scoped human appearance accepted; included in accepted model checkpoint"
     },
     {
       "identity": "67.0.0",
@@ -151,7 +151,7 @@
   ],
   "separate_visual_audit": [
     "Secret-room keeper: owned upright/fallen coffin; scoped appearance accepted",
-    "Coin beggar: owned Miner01 seated on Western crate; enabled, human review pending",
+    "Coin beggar: owned Miner01 seated on Western crate; scoped appearance accepted",
     "Blood machine: owned quarry engine/crate/bottle plus authored pipe/heart signs; scoped appearance accepted",
     "Brother Bobby: owned eagle with flight and saved-cooldown firing cue; scoped appearance accepted",
     "Other familiar, collectible/pickup symbols and authored grid/obstacle art need separate retention/replacement decisions"
@@ -174,7 +174,7 @@
   ],
   "checkpoint": "645c9889",
   "next_batch": {
-    "status": "Cape buffalo accepted; explicit mounted-gun/Miner01 acceptance and batch01 commit remain open",
+    "status": "all three scoped human-accepted; included in accepted model checkpoint",
     "size": 3,
     "items": [
       "Horf12",
@@ -189,9 +189,10 @@
     ],
     "report": "../first-floor-model-batch-01/buffalo-integration/README.md",
     "candidate_report": "../first-floor-model-batch-01/buffalo-candidate/README.md",
-    "completion_review": "../first-floor-model-batch-01/completion-review/README.md"
+    "completion_review": "../first-floor-model-batch-01/completion-review/README.md",
+    "human_acceptance": "../first-floor-model-batch-01/human-acceptance.json"
   },
-  "human_accepted_identities": 14,
+  "human_accepted_identities": 15,
   "following_proposal": [
     "Secret-room keeper",
     "Blood machine",
@@ -243,12 +244,14 @@
   "collectible_audit": "../first-floor-model-batch-03/visual-audit.json",
   "collectible_presentations": {
     "bounded_total": 23,
-    "asset_backed": 17,
+    "asset_backed": 23,
     "batch03_acceptance_pending": 0,
-    "authored_or_fallback": 6,
+    "authored_or_fallback": 0,
     "batch04_acceptance_pending": 0,
     "batch05_acceptance_pending": 0,
-    "batch06_acceptance_pending": 0
+    "batch06_acceptance_pending": 0,
+    "batch07_acceptance_pending": 0,
+    "human_accepted": 23
   },
   "candidate_batch_04": {
     "items": [
@@ -295,14 +298,14 @@
     "commit": "d06b1778"
   },
   "remaining_visual_deliveries": {
-    "count": 13,
+    "count": 0,
     "batch_sizes": [
       7,
       6
     ],
     "report": "../first-floor-model-batch-06/README.md",
     "batch06": {
-      "status": "enabled and scoped human-accepted; included in requested checkpoint",
+      "status": "enabled, scoped human-accepted and committed",
       "items": [
         {
           "kind": "collectible",
@@ -339,10 +342,20 @@
           "id": 45,
           "name": "Yum Heart"
         }
-      ]
+      ],
+      "selected": [
+        "1A",
+        "2A",
+        "3B",
+        "4A",
+        "5B",
+        "6A",
+        "7B"
+      ],
+      "commit": "d176e892"
     },
     "batch07": {
-      "status": "planned second batch; candidates and selection pending",
+      "status": "all A enabled and scoped human-accepted; included in accepted model checkpoint",
       "items": [
         {
           "kind": "collectible",
@@ -374,8 +387,20 @@
           "id": 39,
           "name": "Cancer"
         }
-      ]
-    }
+      ],
+      "report": "../first-floor-model-batch-07/README.md",
+      "selected": [
+        "1A",
+        "2A",
+        "3A",
+        "4A",
+        "5A",
+        "6A"
+      ],
+      "integration_report": "../first-floor-model-batch-07/integration/README.md"
+    },
+    "original_scheduled_count": 13,
+    "human_review_pending_count": 0
   },
   "candidate_batch_06": {
     "selected": [
@@ -387,8 +412,64 @@
       "6A",
       "7B"
     ],
-    "status": "enabled and scoped human-accepted; included in requested checkpoint",
+    "status": "enabled, scoped human-accepted and committed",
     "integration_report": "../first-floor-model-batch-06/integration/README.md",
-    "human_acceptance": "../first-floor-model-batch-06/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-06/human-acceptance.json",
+    "commit": "d176e892"
+  },
+  "candidate_batch_07": {
+    "items": [
+      {
+        "kind": "collectible",
+        "id": 1,
+        "name": "The Sad Onion"
+      },
+      {
+        "kind": "collectible",
+        "id": 58,
+        "name": "Book of Shadows"
+      },
+      {
+        "kind": "collectible",
+        "id": 255,
+        "name": "Screw"
+      },
+      {
+        "kind": "collectible",
+        "id": 32,
+        "name": "Wire Coat Hanger"
+      },
+      {
+        "kind": "collectible",
+        "id": 196,
+        "name": "Squeezy"
+      },
+      {
+        "kind": "trinket",
+        "id": 39,
+        "name": "Cancer"
+      }
+    ],
+    "recommended": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "5A",
+      "6A"
+    ],
+    "selected": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "5A",
+      "6A"
+    ],
+    "production_enabled": true,
+    "status": "all A enabled and scoped human-accepted; included in accepted model checkpoint",
+    "report": "../first-floor-model-batch-07/README.md",
+    "integration_report": "../first-floor-model-batch-07/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-07/human-acceptance.json"
   }
 }

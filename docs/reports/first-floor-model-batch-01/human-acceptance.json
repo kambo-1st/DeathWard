@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-22",
+  "user": "Yes, both looked good",
+  "scope": [
+    "mounted gun Horf12",
+    "Cape buffalo Charger23 (previously accepted)",
+    "seated Miner01 coin beggar"
+  ],
+  "acceptance": "scoped main-game appearance and interaction review",
+  "checkpoint": "included in requested accepted model commit",
+  "does_not_certify": [
+    "legacy regression success",
+    "full native parity",
+    "web/performance",
+    "cross-build migration"
+  ]
+}

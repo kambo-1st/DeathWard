@@ -932,6 +932,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
     };
+    if(std::any_of(run.coinBeggars.begin(),run.coinBeggars.end(),[&](const auto &m){return m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone;}))coinBeggarModel_.prepare();
+    const auto drawCoinBeggars=[&](Shader shader,Texture2D shadowMap){
+        for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.draw(m,shader,shadowMap);
+    };
     if(std::any_of(run.arena.rooms.begin(),run.arena.rooms.end(),[&](const auto &r){return r.sourceSecretTemplate==8&&visible(r.bounds);}))coffinKeeperModel_.prepare();
     if(std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room;}))bloodPumpModel_.prepare();
     bool eaglePickup=false;
@@ -980,6 +984,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &f:run.blueFlies)if(f.alive&&f.room==run.room)flyHelperModels_.draw(true,f.position,f.nativeVelocity,f.id,run.stats.duration,shader,shadowMap);
     };
     auto solids = [&](bool depthOnly) {
+        for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
         for(const auto &hazard:run.hazards)if(hazard.kind==HazardKind::PlayerDynamite&&hazard.alive) {
@@ -1295,6 +1300,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             cowboy(run.player.position, run.player.facing, WHITE, 1, false, false);
         EndShaderMode();
         drawAssetEnemies(meshDepth, {});
+        drawCoinBeggars(meshDepth, {});
         drawSupportModels(meshDepth,{});
         drawCollectibleModels(meshDepth,{});
         drawFlyHelpers(meshDepth,{});
@@ -1363,6 +1369,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     enemies(false);
     lighting.endPrimitives();
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
+    drawCoinBeggars(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
     drawCollectibleModels(lighting.actorShader(),lighting.texture());
     drawFlyHelpers(lighting.actorShader(),lighting.texture());
@@ -1432,7 +1439,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         DrawCylinderEx(add(p,{0,.10f,0}),add(p,{0,.25f,0}),.22f,.19f,7,Color{74,49,33,255});
     }
     for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone) {
-        // Original seated frontier traveler, built from editable low-poly geometry.
+        if(coinBeggarModel_.ready())continue;
+        // Load-failure fallback for the selected owned miner.
         const float fade=m.phase==CoinBeggar::Phase::Leaving?std::clamp(float(22-m.frame)/9,0.f,1.f):1.f;
         auto p=m.position;p.y=0;shadow(p,.65f*fade);
         const Vector3 right{.7071068f,0,-.7071068f},front{.7071068f,0,.7071068f};
@@ -1925,6 +1933,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     if (std::any_of(drawnEnemies.begin(), drawnEnemies.end(),
                     [&](const Enemy *e) { return outlineEligible(*e); }) ||
+        (coinBeggarModel_.ready()&&std::any_of(run.coinBeggars.begin(),run.coinBeggars.end(),[&](const auto &m){return m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone;}))||
         (coffinKeeperModel_.ready()&&run.arena.rooms[size_t(run.room)].sourceSecretTemplate==8&&!run.arena.rooms[size_t(run.room)].keeper.destroyed)||
         (bloodPumpModel_.ready()&&std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room&&m.phase!=BloodMachine::Phase::Broken;}))||
         (eagleFamiliarModel_.ready()&&!run.brotherBobbies.empty())||
@@ -1937,6 +1946,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }, [&](Shader shader) {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
+            drawCoinBeggars(shader,{});
             drawSupportModels(shader,{},true);
             drawFlyHelpers(shader,{});
         });
@@ -2357,11 +2367,15 @@ Action Renderer::expedition(const Game &game) {
             const auto cost=run.goldenChests.keyCost;
             text(!run.goldenChests.enabled?"OPENING DISABLED":run.goldenKey?"GOLD KEY / FREE":cost==0?"FREE":std::to_string(cost)+(cost==1?" KEY":" KEYS"),x+8,y+24,13,Gold);
         }
-        if(game.reviewChestPool||game.reviewSqueezy||game.reviewLatchKey||game.reviewProvisionModels)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
+        if(game.reviewChestPool||game.reviewSqueezy||game.reviewLatchKey||game.reviewProvisionModels||game.reviewFinalModels)for(const auto &drop:run.machineCollectibles)if(drop.room==run.room){
             const auto *item=run.content->item({"isaac",ItemKind::Collectible,uint32_t(drop.item)});
             if(!item)continue;
             auto at=drop.position;at.y=1.2f;const auto screen=GetWorldToScreen(at,game.camera);
             const float x=screen.x/sx_-100,y=screen.y/sy_-18;panel(x,y,200,24,Panel);text(item->name,x+7,y+5,12,Paper);
+        }
+        if(game.reviewFinalModels)for(const auto &drop:run.trinketPickups)if(drop.room==run.room&&drop.item==CancerKey&&drop.timing.phase!=TrinketTiming::Phase::Gone&&drop.timing.phase!=TrinketTiming::Phase::Collect){
+            auto at=drop.position;at.y=1.2f;const auto screen=GetWorldToScreen(at,game.camera);
+            const float x=screen.x/sx_-100,y=screen.y/sy_-18;panel(x,y,200,24,Panel);text("CANCER / TRINKET",x+7,y+5,12,Paper);
         }
         if(game.reviewChestPool){
             panel(28,126,530,96,Panel);

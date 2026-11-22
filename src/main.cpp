@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     std::filesystem::path balancePresetPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
-    bool reviewSacrifice=false,reviewSupportModels=false,reviewCollectibleModels=false,reviewFlyModels=false,reviewSupplyModels=false,reviewProvisionModels=false;
+    bool reviewSacrifice=false,reviewModelBatch=false,reviewSupportModels=false,reviewCollectibleModels=false,reviewFlyModels=false,reviewSupplyModels=false,reviewProvisionModels=false,reviewFinalModels=false;
     bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false,reviewSecretRoom=false,reviewSuperSecretRoom=false,reviewCoinBeggar=false,reviewBeggarExplosions=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
@@ -112,6 +112,8 @@ int main(int argc, char **argv) {
         }
         else if(arg=="--review-shop-grab-bag")reviewShopGrabBag=true;
         else if(arg=="--review-sacrifice")reviewSacrifice=true;
+        else if(arg=="--review-model-batch")reviewModelBatch=true;
+        else if(arg=="--review-final-models")reviewFinalModels=true;
         else if(arg=="--review-provision-models")reviewProvisionModels=true;
         else if(arg=="--review-supply-models")reviewSupplyModels=true;
         else if(arg=="--review-fly-models")reviewFlyModels=true;
@@ -367,6 +369,8 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
+                         " --review-model-batch      Three-model visual fixture with 20 test coins\n"
+                         " --review-final-models  Six final stat/protection pickup models\n"
                          " --review-provision-models  Seven provision and medical pickup models\n"
                          " --review-supply-models  TNT box, tonic and sale register pickup review\n"
                          " --review-fly-models  Eye lamp, defensive bees and attack helper review\n"
@@ -587,7 +591,7 @@ int main(int argc, char **argv) {
         game.expeditionPacing = expeditionPacing;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;
-        game.reviewProvisionModels=reviewProvisionModels;game.reviewSupplyModels=reviewSupplyModels;game.reviewFlyModels=reviewFlyModels;game.reviewCollectibleModels=reviewCollectibleModels;game.reviewSupportModels=reviewSupportModels;game.reviewSacrifice=reviewSacrifice;game.reviewBeggarExplosions=reviewBeggarExplosions;game.reviewCoinBeggar=reviewCoinBeggar;game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
+        game.reviewFinalModels=reviewFinalModels;game.reviewProvisionModels=reviewProvisionModels;game.reviewSupplyModels=reviewSupplyModels;game.reviewFlyModels=reviewFlyModels;game.reviewCollectibleModels=reviewCollectibleModels;game.reviewSupportModels=reviewSupportModels;game.reviewModelBatch=reviewModelBatch;game.reviewSacrifice=reviewSacrifice;game.reviewBeggarExplosions=reviewBeggarExplosions;game.reviewCoinBeggar=reviewCoinBeggar;game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
         game.audioSettings = audioSettings; game.visualSettings = visualSettings; game.audioStatus = audioStatus;
         game.visualStyle = styleChoice.value_or(dw::VisualStyle::Original);
         auto savedAudioSettings = audioSettings;

@@ -250,7 +250,7 @@ bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walkin
     applyPose(a.model, a.world.data());
     return true;
 }
-bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool talking) {
+bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool talking, float seatAmount) {
     if(!pose(seconds,walking?1.f:0.f)) return false;
     auto &a=asset_;
     auto rotate=[&](const char *name,Vector3 axis,float angle) {
@@ -268,11 +268,12 @@ bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool
         }
     };
     if(seated) {
-        rotate("UpperLeg_L",{1,0,0},-82*DEG2RAD);rotate("UpperLeg_R",{1,0,0},-82*DEG2RAD);
-        rotate("LowerLeg_L",{1,0,0},82*DEG2RAD);rotate("LowerLeg_R",{1,0,0},82*DEG2RAD);
-        rotate("Shoulder_L",{1,0,0},-25*DEG2RAD);rotate("Shoulder_R",{1,0,0},-25*DEG2RAD);
-        rotate("Elbow_L",{1,0,0},-45*DEG2RAD);rotate("Elbow_R",{1,0,0},-45*DEG2RAD);
-        for(auto &bone:a.world)bone.translation.y-=.46f;
+        seatAmount=std::clamp(seatAmount,0.f,1.f);
+        rotate("UpperLeg_L",{1,0,0},-82*DEG2RAD*seatAmount);rotate("UpperLeg_R",{1,0,0},-82*DEG2RAD*seatAmount);
+        rotate("LowerLeg_L",{1,0,0},82*DEG2RAD*seatAmount);rotate("LowerLeg_R",{1,0,0},82*DEG2RAD*seatAmount);
+        rotate("Shoulder_L",{1,0,0},-25*DEG2RAD*seatAmount);rotate("Shoulder_R",{1,0,0},-25*DEG2RAD*seatAmount);
+        rotate("Elbow_L",{1,0,0},-45*DEG2RAD*seatAmount);rotate("Elbow_R",{1,0,0},-45*DEG2RAD*seatAmount);
+        for(auto &bone:a.world)bone.translation.y-=.46f*seatAmount;
     }
     if(talking) {
         rotate("Head",{0,1,0},.075f*std::sin(float(seconds)*1.8f));

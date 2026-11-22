@@ -1,0 +1,492 @@
+[
+  {
+    "name": "vegetables1",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0268",
+        "transform": [
+          0.9820738434791565,
+          0.010352080687880516,
+          -0.18821202218532562,
+          -5.499635696411133,
+          0.0015111156972125173,
+          0.9980263113975525,
+          0.0627785474061966,
+          0.14800000190734863,
+          0.18849045038223267,
+          -0.06193757802248001,
+          0.9801199436187744,
+          -43.31101608276367,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1045875949:1454351293084580",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_01.prefab",
+        "name": "SM_Prop_Vegetables_Box_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/vegetables1.glb",
+    "sha256": "b162e0cef82862bc622d9da21bcde73987a03d6da720054d993b5da1d726e58e",
+    "animations": []
+  },
+  {
+    "name": "vegetables2",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0055",
+        "transform": [
+          -1.4142136706141173e-07,
+          -0.2216297686100006,
+          -0.9751309156417847,
+          -10.442999839782715,
+          0.0,
+          0.9751309156417847,
+          -0.2216297686100006,
+          0.6869999766349792,
+          1.0,
+          -3.134318404818259e-08,
+          -1.379043368388011e-07,
+          -37.5369987487793,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "87626629:1176333402219506",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_02.prefab",
+        "name": "SM_Prop_Vegetables_Box_02"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/vegetables2.glb",
+    "sha256": "e64bb2be1afab4c9321ceabab27c3253a399a070a62f474e792801ec59b65d94",
+    "animations": []
+  },
+  {
+    "name": "vegetables3",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0107",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -5.560999870300293,
+          0.0,
+          1.0,
+          0.0,
+          -0.04399999976158142,
+          0.0,
+          0.0,
+          1.0,
+          -41.01499938964844,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "265448952:1179626597500956",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_03.prefab",
+        "name": "SM_Prop_Vegetables_Box_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/vegetables3.glb",
+    "sha256": "6145eb47b64b7f9a3b0b3e04c294f4ee557df33683fb50ce95f116f985ede65c",
+    "animations": []
+  },
+  {
+    "name": "vegetables4",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_04.prefab",
+    "parts": [
+      {
+        "asset": "part_0060",
+        "transform": [
+          -1.4142136706141173e-07,
+          -0.1791650801897049,
+          -0.9838190078735352,
+          -10.450002670288086,
+          0.0,
+          0.9838190078735352,
+          -0.1791650801897049,
+          0.6909999847412109,
+          1.0,
+          -2.5337769216093875e-08,
+          -1.3913302154833218e-07,
+          -36.76000213623047,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "104513459:1663591858592772",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_04.prefab",
+        "name": "SM_Prop_Vegetables_Box_04"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/vegetables4.glb",
+    "sha256": "aa443bd43ed15a68414d5aabbf513cc1b72190b0066b5f6777e2c24fa5898695",
+    "animations": []
+  },
+  {
+    "name": "vegetables5",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_05.prefab",
+    "parts": [
+      {
+        "asset": "part_0232",
+        "transform": [
+          -0.008351070806384087,
+          0.4298199713230133,
+          0.9028760194778442,
+          -4.9730000495910645,
+          0.0040755425579845905,
+          0.9029145836830139,
+          -0.4298006594181061,
+          -0.1770000010728836,
+          -0.9999568462371826,
+          9.041409794008359e-05,
+          -0.009292053058743477,
+          -42.55099868774414,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "905589400:1605395507023206",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_05.prefab",
+        "name": "SM_Prop_Vegetables_Box_05 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/vegetables5.glb",
+    "sha256": "9f28e244abba716918215201df94f4775164025c5eb5b410c0ee1ec1de35b1b2",
+    "animations": []
+  },
+  {
+    "name": "podium",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Church_Podium_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0337",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.49399998784065247,
+          0.0,
+          1.0,
+          0.0,
+          2.7709999084472656,
+          0.0,
+          0.0,
+          1.0,
+          -71.14600372314453,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1641508476:1075896842894784",
+        "prefab": "Prefabs/Props/SM_Prop_Church_Podium_01.prefab",
+        "name": "SM_Prop_Church_Podium_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/podium.glb",
+    "sha256": "99efeb64822a0311190b5e7c4fecef452d5688095c300d6f1f254c0d5cf164e4",
+    "animations": []
+  },
+  {
+    "name": "map",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0260",
+        "transform": [
+          0.6198217272758484,
+          0.0,
+          0.7847426533699036,
+          -12.41100025177002,
+          0.0,
+          1.0,
+          0.0,
+          1.253000020980835,
+          -0.7847426533699036,
+          0.0,
+          0.6198217272758484,
+          -10.07800006866455,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1004722934:1241307816769658",
+        "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+        "name": "SM_Prop_Map_02"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/map.glb",
+    "sha256": "570b6621031c3240ab9e6ee97c88c1c44c166936301b9decf07fdb6e4dd6307c",
+    "animations": []
+  },
+  {
+    "name": "washing",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_WashingLine_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0093",
+        "transform": [
+          0.70808345079422,
+          0.0,
+          0.7061287760734558,
+          25.040000915527344,
+          0.0,
+          1.0,
+          0.0,
+          2.2300000190734863,
+          -0.7061287760734558,
+          0.0,
+          0.70808345079422,
+          -45.16999816894531,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "168870134:1521941677234152",
+        "prefab": "Prefabs/Props/SM_Prop_WashingLine_01.prefab",
+        "name": "SM_Prop_WashingLine_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/washing.glb",
+    "sha256": "e1a548f70c19aad8e36a128d1e6f1ba1d4efbf669fddb01e60b4421229441c7e",
+    "animations": []
+  },
+  {
+    "name": "machine",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0187",
+        "transform": [
+          -0.03153141587972641,
+          0.0,
+          -0.9995027780532837,
+          83.95700073242188,
+          0.0,
+          1.0,
+          0.0,
+          1.2059999704360962,
+          0.9995027780532837,
+          0.0,
+          -0.03153141587972641,
+          71.87300109863281,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "482809708:1298374764553232",
+        "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+        "name": "SM_Prop_Quarry_Machine_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/machine.glb",
+    "sha256": "692af4e052f728b53cae3babaf4db4f2b21c461bcde4eb68769e7ee34dff30f9",
+    "animations": []
+  },
+  {
+    "name": "rail",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Curtain_Rail_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0068",
+        "transform": [
+          -0.4911801218986511,
+          0.0,
+          0.059433892369270325,
+          -19.242000579833984,
+          0.0,
+          1.0,
+          0.0,
+          6.006999969482422,
+          -0.029244430363178253,
+          0.0,
+          -0.9982327222824097,
+          -7.616029262542725,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "128633205:1156994372719934",
+        "prefab": "Prefabs/Props/SM_Prop_Curtain_Rail_01.prefab",
+        "name": "SM_Prop_Curtain_Rail_01 (13)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/rail.glb",
+    "sha256": "b69c6d60b78e272b2c30a2351841bf0a0f646047d0eddf38ba2346671ffee88b",
+    "animations": []
+  },
+  {
+    "name": "saddle",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Saddle_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0204",
+        "transform": [
+          -1.4142136706141173e-07,
+          0.0,
+          -1.0,
+          4.668000221252441,
+          0.0,
+          1.0,
+          0.0,
+          0.8809999823570251,
+          1.0,
+          0.0,
+          -1.4142136706141173e-07,
+          -7.716000080108643,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "743468117:1788998558609744",
+        "prefab": "Prefabs/Props/SM_Prop_Saddle_01.prefab",
+        "name": "SM_Prop_Saddle_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/saddle.glb",
+    "sha256": "b75420b27c95839545eec99be6f18a08c507f4152844560b382da3ca0668b8da",
+    "animations": []
+  },
+  {
+    "name": "pipes",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Pipes_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0124",
+        "transform": [
+          0.9481304287910461,
+          0.0,
+          -0.3178815543651581,
+          83.52999877929688,
+          0.0,
+          1.0,
+          0.0,
+          1.3630000352859497,
+          0.3178815543651581,
+          0.0,
+          0.9481304287910461,
+          62.45000076293945,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "243598811:1231500772584458",
+        "prefab": "Prefabs/Props/SM_Prop_Pipes_01.prefab",
+        "name": "SM_Prop_Pipes_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/pipes.glb",
+    "sha256": "eb718c86a4561e54d9a91c5c6102431df05bb8a826eb6c1bb7c5d32050edab88",
+    "animations": []
+  },
+  {
+    "name": "cards",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Card_Pile_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0219",
+        "transform": [
+          0.7452719807624817,
+          0.0,
+          0.6667606234550476,
+          -15.122169494628906,
+          0.0,
+          1.0,
+          0.0,
+          1.2670999765396118,
+          -0.6667606234550476,
+          0.0,
+          0.7452719807624817,
+          -12.750361442565918,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "800926103:1456361842301228",
+        "prefab": "Prefabs/Props/SM_Prop_Card_Pile_01.prefab",
+        "name": "SM_Prop_Card_Pile_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/cards.glb",
+    "sha256": "428366776dffb41755fb16d851bb3f73c8b27c8ae533ca98e831e9528ac4e993",
+    "animations": []
+  },
+  {
+    "name": "fur",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Fur_Roll_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0303",
+        "transform": [
+          -0.17613279819488525,
+          0.0,
+          0.6730839014053345,
+          -7.063000202178955,
+          0.0,
+          0.683255672454834,
+          0.0,
+          0.3490000069141388,
+          -1.009315013885498,
+          0.0,
+          -0.1174580305814743,
+          -11.968000411987305,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1286662928:1932383284628992",
+        "prefab": "Prefabs/Props/SM_Prop_Fur_Roll_01.prefab",
+        "name": "SM_Prop_Fur_Roll_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-07-research/fur.glb",
+    "sha256": "a74a769c9cb925dd0af169a2dafc458b44fc4f9d52ee053d7490ac540767dd6a",
+    "animations": []
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-22",
+  "user": "nice commit... Continue",
+  "scope": [
+    "Sad Onion1 bulb",
+    "Book58 ward scroll",
+    "Screw255 hardware bolt",
+    "Hanger32 stirrup",
+    "Squeezy196 rabbit",
+    "Cancer39 crab"
+  ],
+  "acceptance": "scoped main-game appearance and interaction review",
+  "checkpoint": "included in requested accepted model commit",
+  "does_not_certify": [
+    "legacy regression success",
+    "full native parity",
+    "web/performance",
+    "cross-build migration"
+  ]
+}

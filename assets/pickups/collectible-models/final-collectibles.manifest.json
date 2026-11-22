@@ -1,0 +1,504 @@
+{
+  "recipe": "scripts/export_final_collectibles.py",
+  "selection": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "outputs": [
+    {
+      "file": "sad-onion-bulb.glb",
+      "sha256": "06135838fb811c424dbd1dcc6c0d910bbc57f40cf4b2e89de885730de1857d00",
+      "source": {
+        "name": "onion_bulb",
+        "output": "/tmp/deathward-model-batch-07/onion_bulb.glb",
+        "sha256": "a0a8fe268a8e43f57602cbad18eda7444da99d0a8ee111115b328bba2c2ad485",
+        "kind": "complete connected source component",
+        "source": "assets/town/town.glb",
+        "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+        "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_03.prefab",
+        "parts": [
+          {
+            "asset": "part_0107",
+            "transform": [
+              1.0,
+              0.0,
+              0.0,
+              -5.560999870300293,
+              0.0,
+              1.0,
+              0.0,
+              -0.04399999976158142,
+              0.0,
+              0.0,
+              1.0,
+              -41.01499938964844,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "265448952:1179626597500956",
+            "prefab": "Prefabs/Props/SM_Prop_Vegetables_Box_03.prefab",
+            "name": "SM_Prop_Vegetables_Box_03"
+          }
+        ],
+        "component": 1,
+        "original_polygons": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "retained_faces": 32,
+        "geometry_uv_material_sha256": "520f0010910779ba1946a05b7ea6bb0997aef0179a689a8a27ac5c9d5cea4906",
+        "preservation_verified": true,
+        "rotation_x": 0
+      },
+      "min_z_up": [
+        -0.35999998450279236,
+        -0.3389987647533417,
+        -0.2629866600036621
+      ],
+      "max_z_up": [
+        0.35999998450279236,
+        0.3389987349510193,
+        0.6229867339134216
+      ],
+      "polygons": 61,
+      "adaptations": [
+        "Complete original vegetable component uniformly fitted",
+        "Authored connected neck/leaves and small two-sided cream tear"
+      ]
+    },
+    {
+      "file": "shadow-ward-scroll.glb",
+      "sha256": "c1fae86d34c093be58e674ef6f0b5e6b6e5830e062a6b2b3bf4788f374944b1a",
+      "source": {
+        "name": "ward_scroll",
+        "output": "/tmp/deathward-model-batch-07/ward_scroll.glb",
+        "sha256": "208935d8a22ccf698b9ef87efbad43081880df6d44e4f35076cfe19bb90ea5b3",
+        "kind": "complete original prefab",
+        "source": "assets/town/town.glb",
+        "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+        "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+        "parts": [
+          {
+            "asset": "part_0260",
+            "transform": [
+              0.6198217272758484,
+              0.0,
+              0.7847426533699036,
+              -12.41100025177002,
+              0.0,
+              1.0,
+              0.0,
+              1.253000020980835,
+              -0.7847426533699036,
+              0.0,
+              0.6198217272758484,
+              -10.07800006866455,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "1004722934:1241307816769658",
+            "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+            "name": "SM_Prop_Map_02"
+          }
+        ]
+      },
+      "min_z_up": [
+        -0.4265221059322357,
+        -0.49000000953674316,
+        -0.143215149641037
+      ],
+      "max_z_up": [
+        0.4265221059322357,
+        0.49000000953674316,
+        0.143215149641037
+      ],
+      "polygons": 167,
+      "adaptations": [
+        "Complete original map prefab fitted",
+        "Small shield/seal on actual parchment surface; existing Book protection effect"
+      ]
+    },
+    {
+      "file": "screw-hardware-bolt.glb",
+      "sha256": "e63294f9f55fda5adcdf0af2d4c449a4b81ee9ac3034565b866a96779333a509",
+      "source": {
+        "name": "engine_fitting",
+        "output": "/tmp/deathward-model-batch-07/engine_fitting.glb",
+        "sha256": "303d137669157d17e51e05a2ea1d86aa9771c3699a3c84f9a076752463eefd37",
+        "kind": "assembly of complete original machine components",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+        "components": [
+          {
+            "kind": "complete connected source component",
+            "source": "assets/frontier/town.glb",
+            "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+            "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+            "parts": [
+              {
+                "asset": "part_0187",
+                "transform": [
+                  -0.03153141587972641,
+                  0.0,
+                  -0.9995027780532837,
+                  83.95700073242188,
+                  0.0,
+                  1.0,
+                  0.0,
+                  1.2059999704360962,
+                  0.9995027780532837,
+                  0.0,
+                  -0.03153141587972641,
+                  71.87300109863281,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "object": "482809708:1298374764553232",
+                "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+                "name": "SM_Prop_Quarry_Machine_01"
+              }
+            ],
+            "component": 7,
+            "original_polygons": [
+              560,
+              561,
+              562,
+              563,
+              564,
+              565,
+              566,
+              567,
+              568,
+              569,
+              570,
+              571,
+              572,
+              573,
+              574,
+              575,
+              576,
+              577,
+              578,
+              579,
+              580,
+              581,
+              582,
+              583,
+              584,
+              585,
+              586,
+              587,
+              588,
+              589,
+              590,
+              591
+            ],
+            "retained_faces": 32,
+            "geometry_uv_material_sha256": "83c35df11ba84466178cbbdf5cc73f81804741e797dd2921191aa2ff3f1aa1b4",
+            "preservation_verified": true,
+            "rotation_x": 1.5707963267948966
+          },
+          {
+            "kind": "complete connected source component",
+            "source": "assets/frontier/town.glb",
+            "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+            "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+            "parts": [
+              {
+                "asset": "part_0187",
+                "transform": [
+                  -0.03153141587972641,
+                  0.0,
+                  -0.9995027780532837,
+                  83.95700073242188,
+                  0.0,
+                  1.0,
+                  0.0,
+                  1.2059999704360962,
+                  0.9995027780532837,
+                  0.0,
+                  -0.03153141587972641,
+                  71.87300109863281,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "object": "482809708:1298374764553232",
+                "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+                "name": "SM_Prop_Quarry_Machine_01"
+              }
+            ],
+            "component": 18,
+            "original_polygons": [
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165
+            ],
+            "retained_faces": 10,
+            "geometry_uv_material_sha256": "60424520b3ce8901f3e9afb8d2d5293c2ac7371c64e02281129f65674f649358",
+            "preservation_verified": true,
+            "rotation_x": 1.5707963267948966
+          }
+        ],
+        "adaptation": "Original shaft and rivet head combined into a bolt-shaped hardware charm; no original screw prefab or threads claimed.",
+        "assembly_head_transform": [
+          [
+            5.220335960388184,
+            0.0,
+            0.0,
+            1.123274326324463
+          ],
+          [
+            0.0,
+            -7.013983918113809e-07,
+            -5.220336437225342,
+            3.5775599479675293
+          ],
+          [
+            0.0,
+            5.220336437225342,
+            -7.013983918113809e-07,
+            -9.427969932556152
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "min_z_up": [
+        -0.2899112105369568,
+        -0.28990232944488525,
+        -0.4249999523162842
+      ],
+      "max_z_up": [
+        0.2899112105369568,
+        0.28990238904953003,
+        0.4350000321865082
+      ],
+      "polygons": 48,
+      "adaptations": [
+        "Complete original machine shaft and rivet-head assembly uniformly fitted",
+        "Small authored slot on head; no mechanical or collision changes"
+      ]
+    },
+    {
+      "file": "hanger-stirrup.glb",
+      "sha256": "712997bdb6510458c0f99a9e4c2b44d622e780122d94630f82893ac22977ae8f",
+      "source": {
+        "name": "stirrup",
+        "output": "/tmp/deathward-model-batch-07/stirrup.glb",
+        "sha256": "3cb45e703f6342738b17d81f58677ea5ed4aba1f91cc7750fc9cb58135984ba2",
+        "kind": "complete connected source component",
+        "source": "assets/town/town.glb",
+        "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+        "prefab": "Prefabs/Props/SM_Prop_Saddle_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              -1.4142136706141173e-07,
+              0.0,
+              -1.0,
+              4.668000221252441,
+              0.0,
+              1.0,
+              0.0,
+              0.8809999823570251,
+              1.0,
+              0.0,
+              -1.4142136706141173e-07,
+              -7.716000080108643,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "743468117:1788998558609744",
+            "prefab": "Prefabs/Props/SM_Prop_Saddle_01.prefab",
+            "name": "SM_Prop_Saddle_01"
+          }
+        ],
+        "component": 1,
+        "original_polygons": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "retained_faces": 48,
+        "geometry_uv_material_sha256": "ba601902974583213e7f543e7aebef92d13cfbc4e8a233f536a5b9a5835ead29",
+        "preservation_verified": true,
+        "rotation_x": 0
+      },
+      "min_z_up": [
+        -0.38738563656806946,
+        -0.1670209765434265,
+        -0.38000011444091797
+      ],
+      "max_z_up": [
+        0.38738563656806946,
+        0.1670209765434265,
+        0.37999987602233887
+      ],
+      "polygons": 48,
+      "adaptations": [
+        "Complete original saddle stirrup, uniformly fitted; no new geometry"
+      ]
+    },
+    {
+      "file": "squeezy-rabbit.glb",
+      "sha256": "46da9a0ca612eaefac1da770c306832318eb3f4cae66b439f40e9589f5287601",
+      "source": {
+        "name": "rabbit_figurine",
+        "output": "/tmp/deathward-model-batch-07/rabbit_figurine.glb",
+        "sha256": "de5fd82b07c0ba0efd354455dc8d4c4f609e408f0b93f50bce9496086b7b6347",
+        "kind": "complete static animal rest-pose derivative",
+        "source": "assets/animals/rabbit_white.glb",
+        "source_sha256": "56a3ff1761861e0e1f0d57b851ca7f444af5b237cf191a00c3bee2208da078d5",
+        "original_faces": 630,
+        "exported_faces": 630,
+        "adaptation": "rest pose baked; original material/UV retained; no animation, skin or AI needed for figurine"
+      },
+      "min_z_up": [
+        -0.1979987472295761,
+        -0.429999977350235,
+        -0.3587571680545807
+      ],
+      "max_z_up": [
+        0.1979987621307373,
+        0.4300000071525574,
+        0.3587571382522583
+      ],
+      "polygons": 630,
+      "adaptations": [
+        "Complete original static rabbit rest pose, uniformly fitted; original materials and shape retained",
+        "No animation or animal AI; existing Squeezy effects unchanged"
+      ]
+    },
+    {
+      "file": "cancer-crab.glb",
+      "sha256": "41389165eef572de31456df6f4984b9d7f1ae141165bc36cfe716c2033b3ff8b",
+      "source": {
+        "name": "crab_charm",
+        "output": "/tmp/deathward-model-batch-07/crab_charm.glb",
+        "sha256": "7f95d66f2d11cc0977bf95cf04fa10cbe7883449926b2619fb3cb4671b462363",
+        "kind": "complete static animal rest-pose derivative",
+        "source": "assets/animals/crab.glb",
+        "source_sha256": "fcc25887a3a1d8aabc99cd1f71fb225138bc2b9da9d8498bb0191985a32b2d11",
+        "original_faces": 1470,
+        "exported_faces": 1470,
+        "adaptation": "rest pose baked; original material/UV retained; no animation, skin or AI needed for figurine"
+      },
+      "min_z_up": [
+        -0.3999999761581421,
+        -0.32500627636909485,
+        -0.15204842388629913
+      ],
+      "max_z_up": [
+        0.4000000059604645,
+        0.32500624656677246,
+        0.15204840898513794
+      ],
+      "polygons": 1470,
+      "adaptations": [
+        "Complete original static crab rest pose fitted as a trinket; no animation or animal AI"
+      ]
+    }
+  ]
+}

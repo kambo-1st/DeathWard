@@ -1,0 +1,25 @@
+1A  VEGETABLE BULB view=0 scale=3.96248 height=0.620941 span=0.85
+1A  VEGETABLE BULB view=1 scale=3.96248 height=0.620941 span=0.85
+1B  RED BULB view=0 scale=5.1062 height=0.825191 span=0.85
+1B  RED BULB view=1 scale=5.1062 height=0.825191 span=0.85
+2A  WARD SCROLL view=0 scale=2.40672 height=0.30689 span=1.05
+2A  WARD SCROLL view=1 scale=2.40672 height=0.30689 span=1.05
+2B  WARD DECK view=0 scale=4.70026 height=0.220446 span=0.9
+2B  WARD DECK view=1 scale=4.70026 height=0.220446 span=0.9
+3A  HARDWARE BOLT view=0 scale=1.96279 height=1 span=0.682145
+3A  HARDWARE BOLT view=1 scale=1.96279 height=1 span=0.682145
+3B  IRON COLLAR view=0 scale=1.12922 height=0.8 span=0.848944
+3B  IRON COLLAR view=1 scale=1.12922 height=0.8 span=0.848944
+4A  STIRRUP CHARM view=0 scale=5.00376 height=0.833794 span=0.85
+4A  STIRRUP CHARM view=1 scale=5.00376 height=0.833794 span=0.85
+4B  LOOPED CORD view=0 scale=0.697014 height=0.961528 span=0.9
+4B  LOOPED CORD view=1 scale=0.697014 height=0.961528 span=0.9
+5A  RABBIT FIGURINE view=0 scale=2.18545 height=0.834319 span=1
+5A  RABBIT FIGURINE view=1 scale=2.18545 height=0.834319 span=1
+5B  SOFT ROLL view=0 scale=1.03677 height=0.7 span=0.844127
+5B  SOFT ROLL view=1 scale=1.03677 height=0.7 span=0.844127
+6A  CRAB CHARM view=0 scale=2.58012 height=0.342109 span=0.9
+6A  CRAB CHARM view=1 scale=2.58012 height=0.342109 span=0.9
+6B  ZODIAC TOKEN view=0 scale=8.96516 height=0.684999 span=0.8
+6B  ZODIAC TOKEN view=1 scale=8.96516 height=0.684999 span=0.8
+PASS twelve source-derived static candidates and twenty-four lit views; no production mappings

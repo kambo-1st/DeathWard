@@ -6,8 +6,8 @@ The remaining work is grouped into **seven items in batch06 and six in batch07**
 
 | Delivery | Items | State |
 | --- | --- | --- |
-| Batch06: provisions and medical items | Lunch22, Dinner23, Dessert24, Rotten Meat26, Blood Bag119, IV Bag135, Yum Heart45 | Selected1A/2A/3B/4A/5B/6A/7B enabled and scoped human-accepted; included in requested checkpoint |
-| Batch07: remaining stat/protection items | Sad Onion1, Book of Shadows58, Screw255, Wire Coat Hanger32, Squeezy196, Cancer trinket39 | Scheduled next; suitable models still need review/selection |
+| Batch06: provisions and medical items | Lunch22, Dinner23, Dessert24, Rotten Meat26, Blood Bag119, IV Bag135, Yum Heart45 | Selected1A/2A/3B/4A/5B/6A/7B enabled, scoped human-accepted and committed as `d176e892` |
+| Batch07: remaining stat/protection items | Sad Onion1, Book of Shadows58, Screw255, Wire Coat Hanger32, Squeezy196, Cancer trinket39 | [All A integrated](../first-floor-model-batch-07/integration/README.md); scoped human-accepted; included in checkpoint |
 
 After both accepted deliveries, all23 currently audited collectible/trinket presentations will have an explicit visual decision and consistent supported producer rendering. This target is not a full first-floor/native-parity completion claim. Where a pack has no literal match, approve a suitable asset adaptation or an explicit retained authored symbol; do not silently replace it with an unrelated prop merely to reach23.
 
@@ -36,7 +36,7 @@ These are actual original meshes/materials/UVs from the retained Town and Fronti
 3. Verify the build, relevant existing suites, real pickup/use/payment paths, render-state immutability, and same-build save/retry/staged Apply with the unchanged complete preset. No new settings/schema or gameplay changes are needed for model replacement.
 4. Open a direct, normal-health main-game review covering the whole selected batch. Test-only pickups are labelled and separate from ordinary item selection rules. Keep the review short; record scoped human appearance/interaction acceptance, then commit.
 
-Batch07 follows the same boundaries for Tears/Shot Speed, invulnerability, soul-heart requests and held-trinket drop/swap. Its exact model choices remain pending.
+Batch07 follows the same boundaries for Tears/Shot Speed, invulnerability, soul-heart requests and held-trinket drop/swap. All A is selected and integrated; its scoped human appearance check is accepted.
 
 ## Evidence and limits
 
@@ -47,4 +47,4 @@ Batch07 follows the same boundaries for Tears/Shot Speed, invulnerability, soul-
 python3 docs/reports/first-floor-model-batch-06/candidates/run.py
 ```
 
-Batch06 enables seven selected models and is scoped human-accepted, included in its requested checkpoint. The final six remain unintegrated and unselected for batch07. Earlier gun/Miner01 acceptance and batch01 commit remain separate; Cape buffalo is accepted. Recorded unrelated regressions, web/performance work, cross-build migration and full native parity remain open.
+Batch06 enables seven selected models and is scoped human-accepted, committed as `d176e892`. The final six are selected as all A and integrated for batch07; the scoped human appearance check is accepted. Earlier gun/Miner01 acceptance and batch01 commit remain separate; Cape buffalo is accepted. Recorded unrelated regressions, web/performance work, cross-build migration and full native parity remain open.

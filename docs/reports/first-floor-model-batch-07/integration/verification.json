@@ -1,0 +1,110 @@
+{
+  "status": "scoped developer checks pass; one unchanged-input legacy-save CTest failure remains",
+  "selection": [
+    "1A",
+    "2A",
+    "3A",
+    "4A",
+    "5A",
+    "6A"
+  ],
+  "production_enabled": true,
+  "human_acceptance": false,
+  "native_build": "pass",
+  "ctest_passed": [
+    "book_of_shadows",
+    "squeezy_delivery",
+    "wire_coat_hanger_delivery",
+    "screw_boss_reward"
+  ],
+  "ctest_failed": [
+    {
+      "name": "cancer_trinket",
+      "stage": "legacy save migration after native numeric/lifecycle/producer checks",
+      "error": "Invalid save collection size",
+      "input_audit": "cancer-fixture-inputs.json",
+      "unchanged_inputs": 271
+    }
+  ],
+  "actual_game": {
+    "model_loads": 6,
+    "exact_rendered_undrawn_steps": 240,
+    "contact_collection": true,
+    "passive_stats": true,
+    "physical_soul_hearts": true,
+    "book_activation_charge_drop_swap": true,
+    "cancer_drop_recollect_swap": true,
+    "treasure_and_boss_displays": true,
+    "same_build_save_resume": true,
+    "retry": true,
+    "staged_apply": true,
+    "complete_preset_unchanged": true
+  },
+  "runtime_assets": [
+    {
+      "file": "sad-onion-bulb.glb",
+      "sha256": "06135838fb811c424dbd1dcc6c0d910bbc57f40cf4b2e89de885730de1857d00",
+      "bytes": 229316,
+      "staged": true,
+      "web_preload_declared": true
+    },
+    {
+      "file": "shadow-ward-scroll.glb",
+      "sha256": "c1fae86d34c093be58e674ef6f0b5e6b6e5830e062a6b2b3bf4788f374944b1a",
+      "bytes": 231928,
+      "staged": true,
+      "web_preload_declared": true
+    },
+    {
+      "file": "screw-hardware-bolt.glb",
+      "sha256": "e63294f9f55fda5adcdf0af2d4c449a4b81ee9ac3034565b866a96779333a509",
+      "bytes": 363604,
+      "staged": true,
+      "web_preload_declared": true
+    },
+    {
+      "file": "hanger-stirrup.glb",
+      "sha256": "712997bdb6510458c0f99a9e4c2b44d622e780122d94630f82893ac22977ae8f",
+      "bytes": 221788,
+      "staged": true,
+      "web_preload_declared": true
+    },
+    {
+      "file": "squeezy-rabbit.glb",
+      "sha256": "46da9a0ca612eaefac1da770c306832318eb3f4cae66b439f40e9589f5287601",
+      "bytes": 143564,
+      "staged": true,
+      "web_preload_declared": true
+    },
+    {
+      "file": "cancer-crab.glb",
+      "sha256": "41389165eef572de31456df6f4984b9d7f1ae141165bc36cfe716c2033b3ff8b",
+      "bytes": 163184,
+      "staged": true,
+      "web_preload_declared": true
+    }
+  ],
+  "screenshots": {
+    "bolt-boss-reward.png": "08136352a284b0b30ff893c946630471c91644dc12a46f232a14b05e83579c8f",
+    "crab-dropped.png": "da6de51f9749c3726884aecf11f9cd9f2706b3f67c17c95cc3661ffc25ea7017",
+    "crab-swapped.png": "1368638472bd095ffb355e5c5d42a05de93a67eacc447df9b831998ae4e3c0a9",
+    "detail-0.png": "4e789ecfe8c20cb19a212b561cde2527eda4c04b18d4e9d4608f57ccde77c69a",
+    "detail-1.png": "f91fd80566d51ee4dcae2dfafd873ed83edb23a79e8a533bbab3663a417eb508",
+    "detail-2.png": "387d68cbc536957ccd71e1381c4dc04552f2cde131697da5f660f774cb079e88",
+    "detail-3.png": "4a374ea547988f47cb6430a5ac3c05805699aec9e67726f639432446688d10c6",
+    "detail-4.png": "2c3b7a6167a34422116b948a2fc294678cf13e2ff76474ec1f6131dd14d8364b",
+    "detail-5.png": "e7415b23ff515ee0cec2ee7a38e1749f8abc9e31433d475d59deb3f15dc41781",
+    "entry.png": "215d5df932dcf605745093fc0f2202a602991fba5bd7c72cd55ae6917486d59b",
+    "squeezy-hearts.png": "9aa13e30b180c3aaa05add1b40cd96de1fa9a60ba95eeefd6b5fa6f1fbbb3ca1",
+    "ward-active.png": "74cbe3a510cef2c063b37a856ac71609d832fdf165c06343600c0cc070da27eb",
+    "ward-dropped.png": "f0228d90b73323633aab4c1de950e1e802b71f294845fdb1e6e57f7db957e2af",
+    "ward-pedestal.png": "d001906e500a57abfcad1e2e51337e1cddbea59d7a18ccdae33ead6037f1bad4",
+    "ward-treasure.png": "9fc4e25b64770ef6af7278119e54c1b680bf49c6577a896834a9f8376b4921da"
+  },
+  "remaining": [
+    "Scoped human appearance/interaction acceptance and batch07 commit",
+    "Separate mounted-gun/Miner01 acceptance and batch01 commit",
+    "Cancer legacy-save and previously recorded regression gaps",
+    "Browser/performance checks, cross-build migration and full native parity"
+  ]
+}

@@ -1,0 +1,288 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.23s
+21:31:17 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:17 | INFO: Starting glTF 2.0 export
+21:31:17 | INFO: Extracting primitive: Mesh.1032
+21:31:17 | INFO: Primitives created: 1
+21:31:17 | INFO: Finished glTF 2.0 export in 0.09376764297485352 s
+
+21:31:17 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:17 | INFO: Starting glTF 2.0 export
+21:31:17 | INFO: Extracting primitive: Mesh.819
+21:31:17 | INFO: Primitives created: 1
+21:31:17 | INFO: Finished glTF 2.0 export in 0.012975454330444336 s
+
+21:31:17 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:17 | INFO: Starting glTF 2.0 export
+21:31:17 | INFO: Extracting primitive: Mesh.871
+21:31:17 | INFO: Primitives created: 1
+21:31:17 | INFO: Finished glTF 2.0 export in 0.011851787567138672 s
+
+21:31:17 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:17 | INFO: Starting glTF 2.0 export
+21:31:17 | INFO: Extracting primitive: Mesh.824
+21:31:17 | INFO: Primitives created: 1
+21:31:17 | INFO: Finished glTF 2.0 export in 0.011273384094238281 s
+
+21:31:17 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:17 | INFO: Starting glTF 2.0 export
+21:31:17 | INFO: Extracting primitive: Mesh.996
+21:31:18 | INFO: Primitives created: 1
+21:31:18 | INFO: Finished glTF 2.0 export in 0.009584188461303711 s
+
+21:31:18 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:18 | INFO: Starting glTF 2.0 export
+21:31:18 | INFO: Extracting primitive: Mesh.1101
+21:31:18 | INFO: Primitives created: 1
+21:31:18 | INFO: Finished glTF 2.0 export in 0.009725809097290039 s
+
+21:31:18 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:18 | INFO: Starting glTF 2.0 export
+21:31:18 | INFO: Extracting primitive: Mesh.1024
+21:31:18 | INFO: Primitives created: 1
+21:31:18 | INFO: Finished glTF 2.0 export in 0.010824203491210938 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.41s
+21:31:19 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:19 | INFO: Starting glTF 2.0 export
+21:31:19 | INFO: Extracting primitive: Mesh.733
+21:31:19 | INFO: Primitives created: 1
+21:31:19 | INFO: Finished glTF 2.0 export in 0.08103609085083008 s
+
+21:31:19 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:19 | INFO: Starting glTF 2.0 export
+21:31:19 | INFO: Extracting primitive: Mesh.064
+21:31:19 | INFO: Primitives created: 1
+21:31:19 | INFO: Finished glTF 2.0 export in 0.0177762508392334 s
+
+21:31:19 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:19 | INFO: Starting glTF 2.0 export
+21:31:19 | INFO: Extracting primitive: Mesh.832
+21:31:19 | INFO: Primitives created: 1
+21:31:19 | INFO: Finished glTF 2.0 export in 0.013124465942382812 s
+
+21:31:19 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:19 | INFO: Starting glTF 2.0 export
+21:31:19 | INFO: Extracting primitive: Mesh.968
+21:31:19 | INFO: Primitives created: 1
+21:31:19 | INFO: Finished glTF 2.0 export in 0.01561737060546875 s
+
+21:31:19 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:19 | INFO: Starting glTF 2.0 export
+21:31:20 | INFO: Extracting primitive: Mesh.001
+21:31:20 | INFO: Primitives created: 1
+21:31:20 | INFO: Finished glTF 2.0 export in 0.015067577362060547 s
+
+21:31:20 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:20 | INFO: Starting glTF 2.0 export
+21:31:20 | INFO: Extracting primitive: Mesh.983
+21:31:20 | INFO: Primitives created: 1
+21:31:20 | INFO: Finished glTF 2.0 export in 0.01470947265625 s
+
+21:31:20 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:20 | INFO: Starting glTF 2.0 export
+21:31:20 | INFO: Extracting primitive: Mesh.1067
+21:31:20 | INFO: Primitives created: 1
+21:31:20 | INFO: Finished glTF 2.0 export in 0.01544642448425293 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:20 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:20 | INFO: Starting glTF 2.0 export
+21:31:20 | INFO: Extracting primitive: Mesh.871
+21:31:20 | INFO: Primitives created: 1
+21:31:20 | INFO: Finished glTF 2.0 export in 0.0592656135559082 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:20 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:20 | INFO: Starting glTF 2.0 export
+21:31:20 | INFO: Extracting primitive: Mesh.996
+21:31:20 | INFO: Primitives created: 1
+21:31:20 | INFO: Finished glTF 2.0 export in 0.05678367614746094 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.14s
+21:31:22 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:22 | INFO: Starting glTF 2.0 export
+21:31:22 | INFO: Extracting primitive: Mesh.1024
+21:31:22 | INFO: Primitives created: 1
+21:31:22 | INFO: Finished glTF 2.0 export in 0.06306076049804688 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.18s
+21:31:23 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:23 | INFO: Starting glTF 2.0 export
+21:31:23 | INFO: Extracting primitive: Mesh.983
+21:31:23 | INFO: Primitives created: 1
+21:31:23 | INFO: Finished glTF 2.0 export in 0.06416916847229004 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+21:31:23 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:23 | INFO: Starting glTF 2.0 export
+21:31:23 | INFO: Extracting primitive: Mesh.064
+21:31:23 | INFO: Primitives created: 1
+21:31:23 | INFO: Finished glTF 2.0 export in 0.05350780487060547 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:23 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:23 | INFO: Starting glTF 2.0 export
+21:31:23 | INFO: Extracting primitive: Mesh.064
+21:31:23 | INFO: Primitives created: 1
+21:31:23 | INFO: Extracting primitive: Mesh.001
+21:31:23 | INFO: Primitives created: 1
+21:31:24 | INFO: Finished glTF 2.0 export in 0.10983943939208984 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+21:31:24 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:24 | INFO: Starting glTF 2.0 export
+21:31:24 | INFO: Extracting primitive: Mesh.064
+21:31:24 | INFO: Primitives created: 1
+21:31:24 | INFO: Finished glTF 2.0 export in 0.0556182861328125 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+21:31:24 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:24 | INFO: Starting glTF 2.0 export
+21:31:24 | INFO: Extracting primitive: Mesh.968
+21:31:24 | INFO: Primitives created: 1
+21:31:24 | INFO: Finished glTF 2.0 export in 0.05353355407714844 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.18s
+21:31:25 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:25 | INFO: Starting glTF 2.0 export
+21:31:25 | INFO: Extracting primitive: Mesh.1014
+21:31:25 | INFO: Primitives created: 1
+21:31:25 | INFO: Finished glTF 2.0 export in 0.09932732582092285 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.13s
+21:31:25 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:25 | INFO: Starting glTF 2.0 export
+21:31:25 | INFO: Extracting primitive: Mesh.002
+21:31:25 | INFO: Primitives created: 1
+21:31:25 | INFO: Finished glTF 2.0 export in 0.02914571762084961 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.24s
+21:31:27 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:27 | INFO: Starting glTF 2.0 export
+21:31:27 | INFO: Extracting primitive: Mesh.1067
+21:31:27 | INFO: Primitives created: 1
+21:31:27 | INFO: Finished glTF 2.0 export in 0.06057906150817871 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+21:31:27 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:27 | INFO: Starting glTF 2.0 export
+21:31:27 | INFO: Extracting primitive: Mesh.002
+21:31:27 | INFO: Primitives created: 1
+21:31:27 | INFO: Finished glTF 2.0 export in 0.08156561851501465 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.20s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.880
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.06098318099975586 s
+
+PASS twelve source-derived candidates; six preserved components (two assembled) and two static rest-pose animals
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.871
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Cone
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Bulb leaf
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Bulb leaf.001
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Tear identity
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Tear identity.001
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.06887030601501465 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.1024
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Ward shield
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Cube
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.06308102607727051 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.064
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Mesh.001
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Extracting primitive: Cube
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.06518268585205078 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.968
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.05457711219787598 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.002
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.030526161193847656 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+21:31:29 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:31:29 | INFO: Starting glTF 2.0 export
+21:31:29 | INFO: Extracting primitive: Mesh.002
+21:31:29 | INFO: Primitives created: 1
+21:31:29 | INFO: Finished glTF 2.0 export in 0.06918978691101074 s
+
+PASS six selected final collectible models exported; original assets unchanged
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

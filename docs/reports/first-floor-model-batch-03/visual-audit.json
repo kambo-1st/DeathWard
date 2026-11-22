@@ -2,14 +2,14 @@
   "scope": "bounded current first-floor collectible/trinket consumers, excluding legacy My Shadow/Skatole/1up and custom DW items",
   "collectibles": 21,
   "trinkets": 2,
-  "owned_pack_item_presentations": 17,
-  "authored_or_fallback_item_presentations": 6,
+  "owned_pack_item_presentations": 23,
+  "authored_or_fallback_item_presentations": 0,
   "items": [
     {
       "kind": "collectible",
       "id": 1,
       "name": "The Sad Onion",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack vegetable bulb; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -45,7 +45,7 @@
       "kind": "trinket",
       "id": 39,
       "name": "Cancer",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack static crab; scoped appearance accepted"
     },
     {
       "kind": "trinket",
@@ -63,7 +63,7 @@
       "kind": "collectible",
       "id": 58,
       "name": "Book of Shadows",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack ward scroll; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -75,7 +75,7 @@
       "kind": "collectible",
       "id": 255,
       "name": "Screw",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack assembled hardware bolt; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -105,13 +105,13 @@
       "kind": "collectible",
       "id": 32,
       "name": "Wire Coat Hanger",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack saddle stirrup; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 196,
       "name": "Squeezy",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack static rabbit; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -179,8 +179,61 @@
     "isaac:collectible:26",
     "isaac:collectible:119",
     "isaac:collectible:135",
-    "isaac:collectible:45"
+    "isaac:collectible:45",
+    "isaac:collectible:1",
+    "isaac:trinket:39",
+    "isaac:collectible:58",
+    "isaac:collectible:255",
+    "isaac:collectible:32",
+    "isaac:collectible:196"
   ],
-  "current_report": "../first-floor-model-batch-06/integration/README.md",
-  "next_schedule": "../first-floor-model-batch-06/two-batch-plan.json"
+  "current_report": "../first-floor-model-batch-07/integration/README.md",
+  "next_schedule": "../first-floor-model-batch-06/two-batch-plan.json",
+  "next_report": "../first-floor-model-batch-07/integration/README.md",
+  "candidate_batch_07": {
+    "items": [
+      {
+        "kind": "collectible",
+        "id": 1,
+        "name": "The Sad Onion"
+      },
+      {
+        "kind": "collectible",
+        "id": 58,
+        "name": "Book of Shadows"
+      },
+      {
+        "kind": "collectible",
+        "id": 255,
+        "name": "Screw"
+      },
+      {
+        "kind": "collectible",
+        "id": 32,
+        "name": "Wire Coat Hanger"
+      },
+      {
+        "kind": "collectible",
+        "id": 196,
+        "name": "Squeezy"
+      },
+      {
+        "kind": "trinket",
+        "id": 39,
+        "name": "Cancer"
+      }
+    ],
+    "selected": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "5A",
+      "6A"
+    ],
+    "production_enabled": true
+  },
+  "current_commit": "d176e892",
+  "human_accepted_item_presentations": 23,
+  "human_acceptance_pending": 0
 }

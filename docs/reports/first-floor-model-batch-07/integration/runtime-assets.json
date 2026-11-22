@@ -1,0 +1,44 @@
+[
+  {
+    "file": "sad-onion-bulb.glb",
+    "sha256": "06135838fb811c424dbd1dcc6c0d910bbc57f40cf4b2e89de885730de1857d00",
+    "bytes": 229316,
+    "staged": true,
+    "web_preload_declared": true
+  },
+  {
+    "file": "shadow-ward-scroll.glb",
+    "sha256": "c1fae86d34c093be58e674ef6f0b5e6b6e5830e062a6b2b3bf4788f374944b1a",
+    "bytes": 231928,
+    "staged": true,
+    "web_preload_declared": true
+  },
+  {
+    "file": "screw-hardware-bolt.glb",
+    "sha256": "e63294f9f55fda5adcdf0af2d4c449a4b81ee9ac3034565b866a96779333a509",
+    "bytes": 363604,
+    "staged": true,
+    "web_preload_declared": true
+  },
+  {
+    "file": "hanger-stirrup.glb",
+    "sha256": "712997bdb6510458c0f99a9e4c2b44d622e780122d94630f82893ac22977ae8f",
+    "bytes": 221788,
+    "staged": true,
+    "web_preload_declared": true
+  },
+  {
+    "file": "squeezy-rabbit.glb",
+    "sha256": "46da9a0ca612eaefac1da770c306832318eb3f4cae66b439f40e9589f5287601",
+    "bytes": 143564,
+    "staged": true,
+    "web_preload_declared": true
+  },
+  {
+    "file": "cancer-crab.glb",
+    "sha256": "41389165eef572de31456df6f4984b9d7f1ae141165bc36cfe716c2033b3ff8b",
+    "bytes": 163184,
+    "staged": true,
+    "web_preload_declared": true
+  }
+]

@@ -1,8 +1,8 @@
 {
   "user_request": "yes time to finsih those those 13 can we do them in a two batches?",
-  "remaining_count": 13,
+  "remaining_count": 0,
   "batch06": {
-    "status": "enabled and scoped human-accepted; included in requested checkpoint",
+    "status": "enabled, scoped human-accepted and committed",
     "items": [
       {
         "kind": "collectible",
@@ -48,10 +48,11 @@
       "5B",
       "6A",
       "7B"
-    ]
+    ],
+    "commit": "d176e892"
   },
   "batch07": {
-    "status": "planned second batch; candidates and selection pending",
+    "status": "all A enabled and scoped human-accepted; included in accepted model checkpoint",
     "items": [
       {
         "kind": "collectible",
@@ -83,7 +84,17 @@
         "id": 39,
         "name": "Cancer"
       }
-    ]
+    ],
+    "report": "../first-floor-model-batch-07/README.md",
+    "selected": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "5A",
+      "6A"
+    ],
+    "integration_report": "../first-floor-model-batch-07/integration/README.md"
   },
   "preserve": [
     "existing names/effects/prices/pools",
@@ -95,5 +106,7 @@
     "integrate seven or six together",
     "combined main-game human check",
     "commit accepted delivery"
-  ]
+  ],
+  "original_scheduled_count": 13,
+  "human_review_pending_count": 0
 }

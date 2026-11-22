@@ -1,0 +1,22 @@
+{
+  "pid": 2593985,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-model-batch",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/cape-buffalo/campaign.save"
+  ],
+  "review": "Mounted gun Horf, selected Cape buffalo Charger and seated Miner01",
+  "seed": 2,
+  "displayed_room": 1,
+  "normal_red_half_hearts": 6,
+  "god_mode": false,
+  "test_coins": 20,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true,
+  "binary_sha256": "aeeb60d4d2893bdf379b836423c81be212f5c672c296de036b75b2872d33a03e"
+}

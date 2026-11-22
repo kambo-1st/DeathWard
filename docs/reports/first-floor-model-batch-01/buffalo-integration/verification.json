@@ -1,0 +1,27 @@
+{
+  "user_selection": "yes use a Cape buffalo",
+  "native_build": "pass",
+  "actual_game_renderer": "pass",
+  "rendered_undrawn_comparison_ticks": 900,
+  "buffalo_idle_walk_run_samples": 24,
+  "sampled_ground_min": -0.00200875,
+  "sampled_ground_max": 0.0252253,
+  "unchanged_horf_shot_and_charger_dash": "pass",
+  "retained_charger_hp": 64,
+  "retained_charger_radius": 0.6,
+  "real_projectile_kills": "pass",
+  "freeze_shrink_flash_three_outlines": "pass",
+  "beggar_pose_samples": 20,
+  "natural_payment_prize_departure_bomb_revisit": "pass",
+  "same_build_save_retry_apply": "pass",
+  "accepted_preset_exact_equality": true,
+  "staged_asset_hashes": "six match",
+  "combat_world_mechanics_changes": false,
+  "reused_core_regression_results": "Four suites passed in preceding mounted-gun checkpoint; unchanged core not rerun for asset substitution",
+  "remaining": [
+    "Human appearance check and batch commit",
+    "Previously recorded Princess23.3 bot/canyon-shadow failures",
+    "Other art, broad performance/native parity and cross-build save migration",
+    "Web build/playtest not performed"
+  ]
+}
