@@ -2,8 +2,8 @@
   "scope": "bounded current first-floor collectible/trinket consumers, excluding legacy My Shadow/Skatole/1up and custom DW items",
   "collectibles": 21,
   "trinkets": 2,
-  "owned_pack_item_presentations": 7,
-  "authored_or_fallback_item_presentations": 16,
+  "owned_pack_item_presentations": 10,
+  "authored_or_fallback_item_presentations": 13,
   "items": [
     {
       "kind": "collectible",
@@ -15,13 +15,13 @@
       "kind": "collectible",
       "id": 64,
       "name": "Steam Sale",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack Town cash register; scoped appearance accepted"
     },
     {
       "kind": "collectible",
       "id": 250,
       "name": "BOGO Bombs",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack Frontier TNT box; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -69,7 +69,7 @@
       "kind": "collectible",
       "id": 25,
       "name": "Breakfast",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack Town bottle05 tonic; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -169,7 +169,10 @@
     "isaac:trinket:27",
     "isaac:collectible:4",
     "isaac:collectible:55",
-    "isaac:collectible:10"
+    "isaac:collectible:10",
+    "isaac:collectible:250",
+    "isaac:collectible:25",
+    "isaac:collectible:64"
   ],
-  "current_report": "../first-floor-model-batch-04/integration/README.md"
+  "current_report": "../first-floor-model-batch-05/integration/README.md"
 }

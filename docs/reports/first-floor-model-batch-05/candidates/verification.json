@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-22",
+  "accepted_previous_commit": "f9b79ac9",
+  "status": "candidates only; selection and integration pending",
+  "recommended": [
+    "B-A",
+    "F-A",
+    "S-A"
+  ],
+  "selected": [],
+  "production_changes": false,
+  "static_props": 6,
+  "lit_views": 12,
+  "source_assets_unchanged": true,
+  "checks": [
+    "complete original prefab part transforms",
+    "runtime model loading",
+    "finite fitting scale",
+    "ground-bound checks",
+    "combined and three detail sheets visually inspected"
+  ],
+  "pending": [
+    "Human A/B choices",
+    "Paired-bomb/health/discount readability cues",
+    "Final gameplay fit",
+    "Main-game producer integration and acceptance"
+  ]
+}

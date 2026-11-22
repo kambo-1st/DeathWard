@@ -29,6 +29,6 @@ python3 docs/reports/first-floor-model-batch-04/candidates/run.py
 
 ## Next and unfinished
 
-Selected E-A/H-A/B-A. The verified combined main-game check is open at the retained165% zoom. Scoped human acceptance is recorded in `human-acceptance.json`; this batch is included in its requested checkpoint. Next: BOGO Bombs, Breakfast and Steam Sale candidates.
+Selected E-A/H-A/B-A. The verified combined main-game check is open at the retained165% zoom. Scoped human acceptance is recorded in `human-acceptance.json`; this batch is committed as `f9b79ac9`. The subsequent [BOGO Bombs, Breakfast and Steam Sale batch](../first-floor-model-batch-05/README.md) is integrated and human-accepted as A/B/A.
 
 Batch01 mounted-gun/Miner01 appearance acceptance and its commit remain separate and pending; Cape buffalo is already accepted. Other collectible art, recorded Whip content-fingerprint/Bobby seed-witness/Charger23.3/canyon-shadow failures, broader performance/web checks, cross-build save migration and full native/first-floor parity remain open. This visual batch does not select additional parity mechanics.

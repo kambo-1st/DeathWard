@@ -1,0 +1,13 @@
+B-A  TNT BOX view=0 scale=2.26402 height=0.676089 span=1.15
+B-A  TNT BOX view=1 scale=2.26402 height=0.676089 span=1.15
+B-B  TNT DETONATOR view=0 scale=1.77831 height=1 span=0.52365
+B-B  TNT DETONATOR view=1 scale=1.77831 height=1 span=0.52365
+F-A  MILK CAN view=0 scale=1.5327 height=1 span=0.572641
+F-A  MILK CAN view=1 scale=1.5327 height=1 span=0.572641
+F-B  TONIC BOTTLE view=0 scale=3.49345 height=1 span=0.513175
+F-B  TONIC BOTTLE view=1 scale=3.49345 height=1 span=0.513175
+S-A  CASH REGISTER view=0 scale=1.69595 height=0.8 span=0.743075
+S-A  CASH REGISTER view=1 scale=1.69595 height=0.8 span=0.743075
+S-B  DISCOUNT TOKEN view=0 scale=9.52548 height=0.727811 span=0.85
+S-B  DISCOUNT TOKEN view=1 scale=9.52548 height=0.727811 span=0.85
+PASS six complete static prefabs and twelve lit views; no production mappings

@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-22",
+  "user": "coool, nice and commit",
+  "scope": [
+    "BOGO Bombs250 Frontier TNT box",
+    "Breakfast25 Town bottle05 health tonic",
+    "Steam Sale64 Town cash register"
+  ],
+  "acceptance": "scoped main-game appearance and interaction review",
+  "next": "commit accepted batch05; remaining item candidates can follow in batches of three",
+  "does_not_certify": [
+    "separate batch01 gun/Miner01 acceptance",
+    "full native parity",
+    "performance/web",
+    "cross-build migration"
+  ]
+}

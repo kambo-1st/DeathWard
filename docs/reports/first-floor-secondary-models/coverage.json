@@ -243,10 +243,11 @@
   "collectible_audit": "../first-floor-model-batch-03/visual-audit.json",
   "collectible_presentations": {
     "bounded_total": 23,
-    "asset_backed": 7,
+    "asset_backed": 10,
     "batch03_acceptance_pending": 0,
-    "authored_or_fallback": 16,
-    "batch04_acceptance_pending": 0
+    "authored_or_fallback": 13,
+    "batch04_acceptance_pending": 0,
+    "batch05_acceptance_pending": 0
   },
   "candidate_batch_04": {
     "items": [
@@ -264,9 +265,31 @@
       "H-A",
       "B-A"
     ],
-    "status": "A/A/A integrated and scoped human-accepted; included in batch04 checkpoint",
+    "status": "A/A/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-04/README.md",
     "integration_report": "../first-floor-model-batch-04/integration/README.md",
-    "human_acceptance": "../first-floor-model-batch-04/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-04/human-acceptance.json",
+    "commit": "f9b79ac9"
+  },
+  "candidate_batch_05": {
+    "items": [
+      "BOGO Bombs250",
+      "Breakfast25",
+      "Steam Sale64"
+    ],
+    "recommended": [
+      "B-A",
+      "F-A",
+      "S-A"
+    ],
+    "selected": [
+      "B-A",
+      "F-B",
+      "S-A"
+    ],
+    "status": "A/B/A integrated and scoped human-accepted; included in requested checkpoint",
+    "report": "../first-floor-model-batch-05/README.md",
+    "integration_report": "../first-floor-model-batch-05/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-05/human-acceptance.json"
   }
 }

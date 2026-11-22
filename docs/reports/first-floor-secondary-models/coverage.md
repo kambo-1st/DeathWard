@@ -1,6 +1,6 @@
 # Opening-floor model coverage
 
-**Current:** batch03 is accepted and committed as `d29e83fa`. [Batch04 selected A/A/A](../first-floor-model-batch-04/integration/README.md) is enabled: eye lamp55, mint bumblebee defensive pair and smaller blue honeybee attack helpers. Developer checks and scoped human appearance acceptance pass; batch04 is included in this checkpoint. Next: BOGO Bombs, Breakfast and Steam Sale candidates. The bounded item audit has7 asset-backed displays and16 authored/fallback displays; attack helpers are counted separately.
+**Current:** batch04 is accepted and committed as `f9b79ac9`. [Batch05 A/B/A integration](../first-floor-model-batch-05/integration/README.md) enables the BOGO TNT box, Breakfast tonic and Steam Sale register. Build, three focused CTests, actual Game/Renderer interactions and save/retry/Apply checks pass. The fresh normal-health review retains165% zoom. Scoped human appearance acceptance is recorded; batch05 is included in its requested checkpoint. The bounded item audit now has10 accepted asset-backed displays and13 authored/fallback displays; attack helpers are counted separately. Next proposed work is another three owned-pack candidate choices.
 
 [Current next choices and collectible audit](../first-floor-model-batch-03/README.md): selected medicine case, coiled rope and cattle-skull relic are integrated. Main-game checks and scoped human acceptance pass; batch03 is included in this checkpoint. The earlier gun/miner review has reopened; acceptance/commit remain pending.
 

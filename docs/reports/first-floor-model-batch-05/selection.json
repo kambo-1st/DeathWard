@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-22",
+  "user": "A/B/A",
+  "selected": {
+    "250": "B-A Frontier TNT box",
+    "25": "F-B Town bottle05 as health tonic",
+    "64": "S-A Town cash register"
+  },
+  "implementation": "enabled; native build, three focused CTests and actual Game/Renderer checks pass",
+  "human_appearance_acceptance": true,
+  "human_acceptance_record": "human-acceptance.json",
+  "checkpoint": "included in requested accepted batch05 commit"
+}

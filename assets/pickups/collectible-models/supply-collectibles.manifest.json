@@ -1,0 +1,151 @@
+{
+  "recipe": "scripts/export_supply_collectibles.py",
+  "sources": [
+    {
+      "pack": "frontier",
+      "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "parts": [
+        {
+          "asset": "part_0193",
+          "transform": [
+            0.5693275332450867,
+            0.0,
+            0.8221108317375183,
+            123.61699676513672,
+            0.0,
+            1.0,
+            0.0,
+            4.460000038146973,
+            -0.8221108317375183,
+            0.0,
+            0.5693275332450867,
+            90.23600006103516,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "505538837:1750966419667470",
+          "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "name": "SM_Prop_Tnt_Box"
+        }
+      ]
+    },
+    {
+      "pack": "town",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "parts": [
+        {
+          "asset": "part_0023",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.024999618530273,
+            0.0,
+            1.0,
+            0.0,
+            1.4919999837875366,
+            0.0,
+            0.0,
+            1.0,
+            -17.160999298095703,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "55196941:1102153083266412",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+          "name": "SM_Prop_Bottle_05"
+        }
+      ]
+    },
+    {
+      "pack": "town",
+      "prefab": "Prefabs/Props/SM_Prop_Cash_Register_01.prefab",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "parts": [
+        {
+          "asset": "part_0147",
+          "transform": [
+            -1.0,
+            0.0,
+            0.0,
+            -13.586999893188477,
+            0.0,
+            1.0,
+            0.0,
+            1.4800000190734863,
+            0.0,
+            0.0,
+            -1.0,
+            -15.189000129699707,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "425433715:1422698500791382",
+          "prefab": "Prefabs/Props/SM_Prop_Cash_Register_01.prefab",
+          "name": "SM_Prop_Cash_Register_01"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "file": "bogo-tnt-box.glb",
+      "sha256": "ec32ddacb868186409b659ec306caef39a79299edb0d220fe1d2b62e0e59825e",
+      "min_z_up": [
+        -0.5249999761581421,
+        -0.48728039860725403,
+        -0.3086493909358978
+      ],
+      "max_z_up": [
+        0.5250000357627869,
+        0.48728036880493164,
+        0.3086494207382202
+      ],
+      "polygons": 1006
+    },
+    {
+      "file": "breakfast-tonic.glb",
+      "sha256": "7347b3edfc886a98067d6d12773b16ed57f05da66f61d1ce538aa1977b5559ef",
+      "min_z_up": [
+        -0.2565876543521881,
+        -0.28558430075645447,
+        -0.5000000596046448
+      ],
+      "max_z_up": [
+        0.2565876543521881,
+        0.28558433055877686,
+        0.5
+      ],
+      "polygons": 196
+    },
+    {
+      "file": "sale-register.glb",
+      "sha256": "c37b2ffa9f8c7c313fa22a0ea847e02e30641a5182906ca124711d78270f6001",
+      "min_z_up": [
+        -0.3297058343887329,
+        -0.4647584557533264,
+        -0.42500001192092896
+      ],
+      "max_z_up": [
+        0.37470585107803345,
+        0.3947584927082062,
+        0.42500004172325134
+      ],
+      "polygons": 840
+    }
+  ],
+  "adaptations": [
+    "Complete source props uniformly fitted and centered",
+    "Authored two-stick passive badge on TNT box",
+    "Authored two-sided heart label on tonic bottle",
+    "Authored percent tag on register; no interactive machine behavior"
+  ]
+}

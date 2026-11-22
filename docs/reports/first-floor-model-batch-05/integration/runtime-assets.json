@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "path": "assets/pickups/collectible-models/bogo-tnt-box.glb",
+      "source_sha256": "ec32ddacb868186409b659ec306caef39a79299edb0d220fe1d2b62e0e59825e",
+      "runtime_sha256": "ec32ddacb868186409b659ec306caef39a79299edb0d220fe1d2b62e0e59825e",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/breakfast-tonic.glb",
+      "source_sha256": "7347b3edfc886a98067d6d12773b16ed57f05da66f61d1ce538aa1977b5559ef",
+      "runtime_sha256": "7347b3edfc886a98067d6d12773b16ed57f05da66f61d1ce538aa1977b5559ef",
+      "match": true
+    },
+    {
+      "path": "assets/pickups/collectible-models/sale-register.glb",
+      "source_sha256": "c37b2ffa9f8c7c313fa22a0ea847e02e30641a5182906ca124711d78270f6001",
+      "runtime_sha256": "c37b2ffa9f8c7c313fa22a0ea847e02e30641a5182906ca124711d78270f6001",
+      "match": true
+    }
+  ],
+  "original_frontier_town_unchanged": true
+}

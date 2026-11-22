@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-11-22T19:15:26.717035+00:00",
+  "pid": 2795980,
+  "command": [
+    "./build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-supply-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-05/campaign.save"
+  ],
+  "binary_sha256": "9551a4e45d12a7a7a9ece0b303645fd8055fdb135bfe7501316afe8c63fc6848",
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-05/campaign.save",
+  "prepared_save_sha256": "10cd9295ee984dce0bfa87638c1543ef6e740fd9e301b90a18eb25918a33bfdf",
+  "prepared_paused": true,
+  "seed": 2,
+  "displayed_room": 1,
+  "red_half_hearts": 6,
+  "max_red_half_hearts": 6,
+  "dynamite": 3,
+  "money": 0,
+  "preowned_items": 0,
+  "test_pickups": [
+    250,
+    25,
+    64
+  ],
+  "zoom_percent": 165,
+  "preset_source": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json",
+  "human_acceptance": false,
+  "previous_launch": {
+    "pid": 2795809,
+    "result": "window closed successfully; resumed same save"
+  },
+  "resumed_utc": "2026-11-22T19:16:50.440620+00:00",
+  "verified_alive_after_seconds": 5
+}

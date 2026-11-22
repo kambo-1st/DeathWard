@@ -1,0 +1,43 @@
+{
+  "selected": "A/B/A",
+  "native_build": "pass",
+  "ctest": {
+    "passed": 3,
+    "failed": 0,
+    "names": [
+      "source_shop_collectibles",
+      "source_shop_stock",
+      "screw_boss_reward"
+    ]
+  },
+  "game_renderer": {
+    "status": "pass",
+    "exact_rendered_undrawn_steps": 240,
+    "models_loaded": 3,
+    "ordinary_and_upgraded_shop_cases": 4,
+    "boss_reward_admission_and_collection": "pass with supplied reward and debug clear",
+    "real_health_dynamite_discount_acquisition": "pass",
+    "same_build_save_resume_retry_staged_apply": "pass",
+    "unchanged_full_preset": "pass",
+    "visual_inspection": [
+      "entry",
+      "three detailed models",
+      "BOGO shop",
+      "upgraded Sale shop",
+      "tonic boss pedestal"
+    ]
+  },
+  "runtime_model_hashes": "3/3 match; original source packs unchanged",
+  "interactive_handoff": "fresh paused save verified and launched",
+  "human_appearance_acceptance": true,
+  "limits": [
+    "Supplied shop/reward branches are not native selection-frequency or live boss-defeat acceptance",
+    "Earlier gun/Miner01 acceptance and batch01 commit separate",
+    "13 authored/fallback item displays remain",
+    "Recorded unrelated Whip/Bobby/Charger23.3/canyon-shadow failures remain",
+    "Web/performance/full native parity/cross-build migration unverified"
+  ],
+  "human_acceptance_record": "../human-acceptance.json",
+  "checkpoint": "included in requested accepted batch05 commit",
+  "staged_source_check": "pass: Renderer.cpp, GameTuning.cpp and main.cpp compile against index-only headers; independent of pending batch01 changes"
+}
