@@ -1,0 +1,34 @@
+[
+  {
+    "path": "assets/animals/eagle.glb",
+    "sha256": "d646386cf47a45098298d16501bb522488853d7e30217e0a1f310ad6ebbbd1a5",
+    "clips": [
+      "Death",
+      "Fly",
+      "FlyIdle",
+      "FlyIdleToFlying",
+      "FlyingAttack",
+      "FlyingToFlyIdle",
+      "FlyingToIdle",
+      "FlyStart",
+      "Idle",
+      "IdleToRun",
+      "IdleToWalk",
+      "Run",
+      "RunToIdle",
+      "Walk",
+      "WalkToIdle"
+    ]
+  },
+  {
+    "path": "assets/animals/vulture.glb",
+    "sha256": "eaf56ca83d7c016a86c9a76bd79a37bed9e099b8a3925be6fcc746fab0638d61",
+    "clips": [
+      "Attack",
+      "Death",
+      "Fly",
+      "Idle",
+      "Walk"
+    ]
+  }
+]

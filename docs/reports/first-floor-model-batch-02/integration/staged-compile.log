@@ -1,0 +1,22 @@
+STAGED syntax check: src/render/Renderer.cpp
+In file included from /tmp/deathward-batch02-index-nkzq62gk/src/render/Renderer.hpp:15,
+                 from /tmp/deathward-batch02-index-nkzq62gk/src/render/Renderer.cpp:5:
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+STAGED syntax check: src/core/GameTuning.cpp
+STAGED syntax check: src/main.cpp
+In file included from /tmp/deathward-batch02-index-nkzq62gk/src/render/Renderer.hpp:15,
+                 from /tmp/deathward-batch02-index-nkzq62gk/src/main.cpp:7:
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/tmp/deathward-batch02-index-nkzq62gk/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+PASS three staged translation units with index-only source headers

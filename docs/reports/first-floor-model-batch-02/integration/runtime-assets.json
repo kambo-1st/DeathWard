@@ -1,0 +1,44 @@
+[
+  {
+    "source": "assets/props/support-models/coffin-broken.glb",
+    "runtime": "build/assets/props/support-models/coffin-broken.glb",
+    "sha256": "001fe5e1bd11b778e8ecdbe63ce7a02743c2f147ab635995a240117f79ea8914",
+    "runtime_sha256": "001fe5e1bd11b778e8ecdbe63ce7a02743c2f147ab635995a240117f79ea8914",
+    "matches": true
+  },
+  {
+    "source": "assets/props/support-models/blood-pump-broken.glb",
+    "runtime": "build/assets/props/support-models/blood-pump-broken.glb",
+    "sha256": "14937721bccfeb6b3136e2f7e0bd92a2245332a100720d27ffb9f7612ba873ad",
+    "runtime_sha256": "14937721bccfeb6b3136e2f7e0bd92a2245332a100720d27ffb9f7612ba873ad",
+    "matches": true
+  },
+  {
+    "source": "assets/props/support-models/coffin.glb",
+    "runtime": "build/assets/props/support-models/coffin.glb",
+    "sha256": "f335f1b1638564c8766e419329ba850127eba81861c335459f32b12172cd5279",
+    "runtime_sha256": "f335f1b1638564c8766e419329ba850127eba81861c335459f32b12172cd5279",
+    "matches": true
+  },
+  {
+    "source": "assets/props/support-models/blood-pump.glb",
+    "runtime": "build/assets/props/support-models/blood-pump.glb",
+    "sha256": "a110c363895170d7c76cf020b9e3cc7f3fa38ceddf47f2f55c23f070ff277028",
+    "runtime_sha256": "a110c363895170d7c76cf020b9e3cc7f3fa38ceddf47f2f55c23f070ff277028",
+    "matches": true
+  },
+  {
+    "source": "assets/props/support-models/blood-reservoir.glb",
+    "runtime": "build/assets/props/support-models/blood-reservoir.glb",
+    "sha256": "db55d991674938f350168a83d935b0b00451602aab1682eae56cf65607ec4242",
+    "runtime_sha256": "db55d991674938f350168a83d935b0b00451602aab1682eae56cf65607ec4242",
+    "matches": true
+  },
+  {
+    "source": "assets/animals/eagle.glb",
+    "runtime": "build/assets/animals/eagle.glb",
+    "sha256": "d646386cf47a45098298d16501bb522488853d7e30217e0a1f310ad6ebbbd1a5",
+    "runtime_sha256": "d646386cf47a45098298d16501bb522488853d7e30217e0a1f310ad6ebbbd1a5",
+    "matches": true
+  }
+]

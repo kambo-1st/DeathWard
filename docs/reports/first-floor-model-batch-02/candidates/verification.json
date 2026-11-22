@@ -1,0 +1,19 @@
+{
+  "static_prefabs": 4,
+  "birds": 2,
+  "lit_views": 12,
+  "bird_clips": 20,
+  "bounded_clip_samples": 100,
+  "selected": null,
+  "recommended": [
+    "K-A",
+    "M-A",
+    "F-A"
+  ],
+  "production_changes": false,
+  "remaining": [
+    "User model choices",
+    "Fit chosen presentations, including donation cues/broken states/familiar flight and shot cue",
+    "Main-game integration checks and human review"
+  ]
+}

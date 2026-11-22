@@ -2,6 +2,7 @@
 #include "core/Game.hpp"
 #include "render/AnimalModels.hpp"
 #include "render/EnemyModels.hpp"
+#include "render/SupportModels.hpp"
 #include "render/TownActorModels.hpp"
 #include "render/PlayerModel.hpp"
 #include "render/PostProcess.hpp"
@@ -59,6 +60,7 @@ class Renderer {
         playerModel_.unload();
         animalModels_.unload();
         enemyModels_.unload();
+        coffinKeeperModel_.unload();bloodPumpModel_.unload();eagleFamiliarModel_.unload();
         characterModels_.unload();
         westernScene_.unload();
         townScene_.unload();
@@ -84,6 +86,9 @@ class Renderer {
     PlayerModel playerModel_;
     AnimalModels animalModels_;
     EnemyModels enemyModels_;
+    CoffinKeeperModel coffinKeeperModel_;
+    BloodPumpModel bloodPumpModel_;
+    EagleFamiliarModel eagleFamiliarModel_;
     TownActorModels characterModels_;
     PostProcess postProcess_;
     WesternScene westernScene_;

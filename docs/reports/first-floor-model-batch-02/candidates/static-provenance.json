@@ -1,0 +1,166 @@
+[
+  {
+    "name": "coffin",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Coffin_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0102",
+        "transform": [
+          0.4164577126502991,
+          0.0,
+          -0.9091550707817078,
+          6.329999923706055,
+          0.0,
+          1.0,
+          0.0,
+          -0.13699999451637268,
+          0.9091550707817078,
+          0.0,
+          0.4164577126502991,
+          -21.770000457763672,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "249024253:1088537799813982",
+        "prefab": "Prefabs/Props/SM_Prop_Coffin_01.prefab",
+        "name": "SM_Prop_Coffin_01 (8)"
+      },
+      {
+        "asset": "part_0103",
+        "transform": [
+          0.4164577126502991,
+          0.0,
+          -0.9091550707817078,
+          6.133677959442139,
+          0.0,
+          1.0,
+          0.0,
+          0.2520885765552521,
+          0.9091550707817078,
+          0.0,
+          0.4164577126502991,
+          -21.693866729736328,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "249024253:1608131232078724",
+        "prefab": "Prefabs/Props/SM_Prop_Coffin_01.prefab",
+        "name": "SM_Prop_Coffin_Lid_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-02/coffin.glb",
+    "sha256": "d73dfd7f8834efc735ed92fd961655f6d11880be0bb4737c9ff23224dae8e1f9",
+    "animations": []
+  },
+  {
+    "name": "grave",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Environments/SM_Env_Grave_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0070",
+        "transform": [
+          0.6175137162208557,
+          0.0,
+          -0.7865601181983948,
+          3.5299999713897705,
+          0.0,
+          1.0,
+          0.0,
+          2.187000036239624,
+          0.7865601181983948,
+          0.0,
+          0.6175137162208557,
+          -82.2699966430664,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "144358063:1325594452626922",
+        "prefab": "Prefabs/Environments/SM_Env_Grave_01.prefab",
+        "name": "SM_Env_Grave_01 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-02/grave.glb",
+    "sha256": "f942512fbf2f5870aff057a9f1c814c1c425922e0cc2561a57a3f0b456dd9efc",
+    "animations": []
+  },
+  {
+    "name": "quarry_machine",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0187",
+        "transform": [
+          -0.03153141587972641,
+          0.0,
+          -0.9995027780532837,
+          83.95700073242188,
+          0.0,
+          1.0,
+          0.0,
+          1.2059999704360962,
+          0.9995027780532837,
+          0.0,
+          -0.03153141587972641,
+          71.87300109863281,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "482809708:1298374764553232",
+        "prefab": "Prefabs/Props/SM_Prop_Quarry_Machine_01.prefab",
+        "name": "SM_Prop_Quarry_Machine_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-02/quarry_machine.glb",
+    "sha256": "a64c67c173127b8646771ac284bbba64374fd762c04c16d82186a1c6e7e48dee",
+    "animations": []
+  },
+  {
+    "name": "alcohol_barrel",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Alcohol_Barrel_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0284",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -33.0,
+          0.0,
+          1.0,
+          0.0,
+          0.33899998664855957,
+          0.0,
+          0.0,
+          1.0,
+          93.48600006103516,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1333181092:1564341398154904",
+        "prefab": "Prefabs/Props/SM_Prop_Alcohol_Barrel_01.prefab",
+        "name": "SM_Prop_Alcohol_Barrel_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-02/alcohol_barrel.glb",
+    "sha256": "8ef724ebc14e80f1885c1e6728f61c56a7a49646312505b22b6fa577fbe04098",
+    "animations": []
+  }
+]

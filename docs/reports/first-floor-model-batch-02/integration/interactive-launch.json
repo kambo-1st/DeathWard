@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-22T17:23:35.464569+00:00",
+  "pid": 2780008,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "4",
+    "--review-support-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-02/campaign.save"
+  ],
+  "cwd": "/home/kambo/workspace/DeathWard",
+  "binary_sha256": "c812ccd8a0e6aa1728b712c9696c37db5d5b324fd889c0c69c9fd59a7fe443a6",
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-02/campaign.save",
+  "seed": 4,
+  "displayed_room": 2,
+  "prepared_paused": true,
+  "health_half_hearts": 6,
+  "default_zoom_percent": 165,
+  "test_content": [
+    "one blood pump",
+    "one Brother Bobby/eagle item",
+    "existing mine opened for review exit/revisit"
+  ],
+  "preset_source": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json"
+}

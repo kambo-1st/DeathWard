@@ -1,0 +1,21 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  38: brother_bobby
+1/4 Test  #38: brother_bobby ......................***Failed    0.19 sec
+PASS 315 source follow/free-physics and 48 independent tear births
+FAIL natural Bobby witness seed4
+
+    Start 202: secret_contents_delivery
+2/4 Test #202: secret_contents_delivery ...........   Passed    8.85 sec
+    Start 216: blood_machine_explosion_delivery
+3/4 Test #216: blood_machine_explosion_delivery ...   Passed    2.03 sec
+    Start 218: temperance_delivery
+4/4 Test #218: temperance_delivery ................   Passed    2.25 sec
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =  13.33 sec
+
+The following tests FAILED:
+	 38 - brother_bobby (Failed)
+Errors while running CTest

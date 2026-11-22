@@ -1,8 +1,12 @@
 # Opening-floor model coverage
 
+**Latest:** [Batch02 selected A/A/A](../first-floor-model-batch-02/integration/README.md) is enabled: coffin secret keeper, quarry-engine blood pump and animated eagle Brother Bobby. Combined main-game developer checks pass, and the user accepted these three and requested their checkpoint commit. The unchanged original Bobby seed-witness test failure is recorded separately. Cape buffalo is human-accepted; explicit mounted-gun/Miner01 acceptance and batch01 commit remain open.
+
+**Current:** [selected A mounted gun Horf, Cape buffalo Charger and Miner01](../first-floor-model-batch-01/buffalo-integration/README.md) are enabled for main-game review. The gun replaces the rejected bandit; human acceptance and the batch commit remain pending.
+
 Current supported opening-floor source pool plus identified boss/morph/prop/yellow-plate combat producers. Not the complete XML roster, other floors, legacy/test configurations, all variants or full gameplay parity.
 
-The 20 supported source records contain 383 slots and six ordinary combat identities; all six already have accepted pack models. Identified secondary producers expand this bounded combat inventory to 15 identities: 13 now mapped, two still procedural. This is a model inventory, not a first-floor completion percentage.
+The 20 supported source records contain 383 slots and six ordinary combat identities; all six already have accepted pack models. Identified secondary producers expand this bounded combat inventory to 15 identities: 15 now mapped:14 human-accepted and one enabled for human review. This is a model inventory, not a first-floor completion percentage.
 
 | Identity | Actor | Current visual | Spawn path | Status |
 | --- | --- | --- | --- | --- |
@@ -10,30 +14,26 @@ The 20 supported source records contain 383 slots and six ordinary combat identi
 | 10.0.0 | Frowning Gaper | Thug02 | ordinary source rooms | accepted |
 | 11.0.0 | Gusher | matching headless Thug01/02 | Gaper death morph | accepted |
 | 11.1.0 | Pacer | matching headless Thug01/02 | Gaper death morph | accepted |
-| 12.0.0 | Horf | procedural fallback | yellow-plate ambush | needs candidate choice |
+| 12.0.0 | Horf | Owned Frontier mounted chain gun | yellow-plate ambush | enabled; human review pending |
 | 13.0.0 | Fly | small muted honeybee | Duke death offspring; other enabled fly producers | accepted |
 | 14.0.0 | Pooter | bumblebee | ordinary source rooms; Fly/dung morph | accepted |
 | 18.0.0 | Attack Fly | honeybee | ordinary source rooms; Duke; yellow plate | accepted |
 | 20.0.0 | Monstro | wild boar | alternate opening boss | accepted |
-| 23.0.0 | Charger | procedural fallback | yellow-plate ambush | needs candidate choice |
+| 23.0.0 | Charger | Cape buffalo | yellow-plate ambush | scoped appearance accepted; uncommitted |
 | 67.0.0 | Duke | large bumblebee | configured opening boss | accepted |
 | 85.0.0 | Spider | red spider | pot/keeper offspring; yellow plate; retained Spider encounters | accepted |
 | 222.0.0 | Ring Fly | cooler-tinted honeybee | yellow-plate ambush | accepted |
 | 244.0.0 | Round Worm | meerkat | ordinary source rooms | accepted |
 | 249.0.0 | Full Fly | rust-tinted bumblebee | ordinary source rooms | accepted |
 
-The two remaining combat choices are **Horf12** and **Charger23**, both reachable through yellow-plate ambushes. Show owned-pack candidates before selecting their new silhouettes. Source Dart Fly256 is still unsupported and omitted; adding its art would not authorize its gameplay. Other floors, test/legacy configurations and unselected variants are outside this count.
+**Horf12** and **Charger23**, both reachable through yellow-plate ambushes, now use the selected mounted gun and Cape buffalo. Cape buffalo is scoped human-accepted; explicit mounted-gun acceptance remains pending. Source Dart Fly256 is still unsupported and omitted; adding its art would not authorize its gameplay. Other floors, test/legacy configurations and unselected variants are outside this count.
 
-Separate prop/NPC review remains: the secret-room keeper, coin beggar, blood machine, familiars and collectible symbols use dedicated presentation paths. Some are deliberately authored frontier geometry, so procedural does not automatically mean rejected or temporary. Preserve readable pickup cues while agreeing on replacements. Existing asset-backed chests, keys, shop cart, donation machines, campfire, mine portal, grab bags and batteries remain.
+Separate prop/NPC paths now include the human-accepted coffin keeper, quarry-engine blood pump and eagle familiar; Miner01 remains pending separate human appearance acceptance. Other familiar/collectible symbols still need a retention/replacement decision. Some are deliberately authored frontier geometry, so procedural does not automatically mean rejected or temporary. Preserve readable pickup cues while agreeing on replacements. Existing asset-backed chests, keys, shop cart, donation machines, campfire, mine portal, grab bags and batteries remain.
 
 Accepted human visual checks do not certify native actor behavior or full first-floor parity. The user accepted the secondary flies and requested the accumulated Western/headless/meerkat/boss/fly checkpoint; those changes are included in this commit. The existing canyon-shadow regression, broader performance testing and cross-build save migration remain open.
 
-## Next batch of three
+## Current batch of three
 
-The user requested batches of three on 2026-11-22. Proposed next visual batch:
+The user selected A mounted gun after rejecting the bandit; the user subsequently selected Cape buffalo to replace the wolf Charger. They are enabled with the unchanged Miner01 beggar in a combined main-game review; [implementation and checks](../first-floor-model-batch-01/README.md) are recorded. Gameplay, accepted settings and controls remain unchanged. Human visual acceptance and this batch's commit remain pending; the previous accepted checkpoint is `645c9889`.
 
-1. **Horf12** — replace the stationary shooter fallback, preserving its firing cue and collision.
-2. **Charger23** — replace the rushing enemy fallback, preserving its movement and attack cues.
-3. **Coin beggar** — replace the procedural seated traveller with an owned-pack character while preserving payment, prize and departure cues.
-
-Present owned-pack candidate sets for all three together. After model choices, integrate the three visuals into ordinary gameplay, provide a combined main-game check, then commit the accepted batch. No new model is chosen or implemented by this queue, and the batch preference does not authorize unselected parity mechanics. The remaining secret-room keeper, blood machine, familiars and collectible symbols need their own later scope/asset decisions.
+The subsequent three (secret-room keeper, blood machine and Brother Bobby) were selected as A/A/A and integrated in batch02. Their combined human check is accepted; next is the remaining visual audit. This does not authorize unrelated parity mechanics; other familiar and collectible-symbol decisions remain separate.

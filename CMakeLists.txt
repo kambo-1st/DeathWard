@@ -302,6 +302,9 @@ function(deathward_assets target)
                 "$<TARGET_FILE_DIR:deathward>/assets/enemies/western/${enemy_character}.glb"
             VERBATIM)
     endforeach()
+    add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/support-models" "$<TARGET_FILE_DIR:deathward>/assets/props/support-models"
+        VERBATIM)
     set(cowgirl_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/cowgirl/cowgirl.glb")
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/cowgirl"
@@ -388,7 +391,9 @@ if(EMSCRIPTEN)
         assets/ui/deathward-display/DeathWardDisplay-Regular.otf assets/ui/deathward-display/OFL.txt
         assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
-        assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb)
+        assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
+        assets/props/support-models/coffin.glb assets/props/support-models/coffin-broken.glb
+        assets/props/support-models/blood-pump.glb assets/props/support-models/blood-reservoir.glb assets/props/support-models/blood-pump-broken.glb)
     file(GLOB mechanics_assets CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/mechanics/*.mechanics")
     list(APPEND web_assets ${mechanics_assets} assets/visual/canyon.cfg assets/visual/canyon-legacy.cfg)
     file(GLOB web_particles CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"

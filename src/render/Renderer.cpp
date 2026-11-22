@@ -932,6 +932,25 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
     };
+    if(std::any_of(run.arena.rooms.begin(),run.arena.rooms.end(),[&](const auto &r){return r.sourceSecretTemplate==8&&visible(r.bounds);}))coffinKeeperModel_.prepare();
+    if(std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room;}))bloodPumpModel_.prepare();
+    bool eaglePickup=false;
+    for(int i=0;i<run.arena.roomCount();++i)if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&run.treasureUpgradeItem(i)==8&&distance(run.player.position,run.rewardPosition(i))<60)eaglePickup=true;
+    for(const auto &p:run.machineCollectibles)if(p.room==run.room&&p.item==8)eaglePickup=true;
+    if(eaglePickup||!run.brotherBobbies.empty())eagleFamiliarModel_.prepare();
+    const auto drawSupportModels=[&](Shader shader,Texture2D shadowMap,bool outline=false){
+        if(coffinKeeperModel_.ready())for(int i=0;i<run.arena.roomCount();++i){const auto &r=run.arena.rooms[size_t(i)];
+            if(r.sourceSecretTemplate==8&&visible(r.bounds)&&(!outline||(i==run.room&&!r.keeper.destroyed)))
+                coffinKeeperModel_.draw(secretCell(r,6,1),r.keeper.destroyed,shader,shadowMap);
+        }
+        if(bloodPumpModel_.ready())for(const auto &m:run.bloodMachines)if(m.room==run.room&&(!outline||m.phase!=BloodMachine::Phase::Broken))bloodPumpModel_.draw(m,shader,shadowMap);
+        if(eagleFamiliarModel_.ready())for(const auto &f:run.brotherBobbies)if(f.room==run.room)eagleFamiliarModel_.draw(f,sub(run.player.aim,run.player.position),run.stats.duration,shader,shadowMap);
+        if(outline||!eagleFamiliarModel_.ready())return;
+        for(int i=0;i<run.arena.roomCount();++i)if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&run.treasureUpgradeItem(i)==8&&distance(run.player.position,run.rewardPosition(i))<60){
+            auto p=run.rewardPosition(i);p.y=1.35f+.07f*std::sin(float(run.stats.duration)*2);eagleFamiliarModel_.pickup(p,run.stats.duration,shader,shadowMap);
+        }
+        for(const auto &item:run.machineCollectibles)if(item.room==run.room&&item.item==8){auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);eagleFamiliarModel_.pickup(p,run.stats.duration,shader,shadowMap);}
+    };
     auto solids = [&](bool depthOnly) {
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
@@ -985,7 +1004,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         for(const auto &site:run.arena.rooms)if(site.sourceSecretTemplate==8&&visible(site.bounds)) {
             const auto p=secretCell(site,6,1);
-            if(!site.keeper.destroyed) {
+            if(coffinKeeperModel_.ready()) {
+                // Owned coffin uses the mesh light/depth passes below.
+            } else if(!site.keeper.destroyed) {
                 // Reuse our editable bone actor geometry as a motionless desert
                 // keeper, with a low hat silhouette; no imported source artwork.
                 Enemy keeper;keeper.monster=monsterId(227);keeper.position=p;keeper.radius=.55f;keeper.facing={.7071f,0,.7071f};
@@ -1119,7 +1140,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     DrawSphereEx({p.x+.18f,y+.12f,p.z},.27f,7,9,red);
                     DrawCylinderEx({p.x,y+.08f,p.z},{p.x,y-.42f,p.z},.34f,0,8,red);
                 } else if(run.treasureUpgradeItem(i)==8) {
-                    brotherBobbyModel({p.x,y,p.z},{0,0,1});
+                    if(!eagleFamiliarModel_.ready())brotherBobbyModel({p.x,y,p.z},{0,0,1});
                 } else if(run.treasureUpgradeItem(i)==10) {
                     haloFlyModel({p.x-.32f,y,p.z},float(run.stats.duration),.9f);
                     haloFlyModel({p.x+.32f,y+.15f,p.z},float(run.stats.duration)+1,.9f);
@@ -1243,6 +1264,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             cowboy(run.player.position, run.player.facing, WHITE, 1, false, false);
         EndShaderMode();
         drawAssetEnemies(meshDepth, {});
+        drawSupportModels(meshDepth,{});
         drawCampfires(meshDepth,{});
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
@@ -1308,6 +1330,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     enemies(false);
     lighting.endPrimitives();
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
+    drawSupportModels(lighting.actorShader(),lighting.texture());
     for (const auto &passage : run.arena.passages) {
         if(passage.secret)continue;
         if (!visible(passage.floor))
@@ -1396,6 +1419,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawSphereEx(at(0,.95f,.52f),.075f,5,6,ColorAlpha(Gold,fade));
     }
     for(const auto &m:run.bloodMachines)if(m.room==run.room) {
+        if(bloodPumpModel_.ready())continue;
         auto p=m.position;p.y=0;shadow(p,.8f);
         const bool broken=m.phase==BloodMachine::Phase::Broken;
         DrawCube(add(p,{0,.12f,0}),1.1f,.24f,1.1f,Color{74,48,35,255});
@@ -1415,6 +1439,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(int i=0;i<3;++i)DrawCube(add(site.center,{float(i-1)*.6f,.06f,float(i%2)*.7f}),1.8f,.12f,.2f,Color{69,44,33,255});
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
+        if(item.item==8&&eagleFamiliarModel_.ready())continue;
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
         if(item.item==343)continue; // Owned key mesh is in the lit/shadowed key pass.
         if(item.item==196){
@@ -1537,6 +1562,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         shadow(fly.position,.24f);haloFlyModel(fly.position,float(run.stats.duration));
     }
     for(const auto &f:run.brotherBobbies)if(f.room==run.room) {
+        if(eagleFamiliarModel_.ready())continue;
         shadow(f.position,.3f);
         brotherBobbyModel(add(f.position,{0,.18f+.04f*std::sin(float(run.stats.duration)*3),0}),sub(run.player.aim,run.player.position));
     }
@@ -1859,7 +1885,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         return e.alive && !e.friendly && e.state != EnemyState::Buried && e.state != EnemyState::Teleporting;
     };
     if (std::any_of(drawnEnemies.begin(), drawnEnemies.end(),
-                    [&](const Enemy *e) { return outlineEligible(*e); }))
+                    [&](const Enemy *e) { return outlineEligible(*e); }) ||
+        (coffinKeeperModel_.ready()&&run.arena.rooms[size_t(run.room)].sourceSecretTemplate==8&&!run.arena.rooms[size_t(run.room)].keeper.destroyed)||
+        (bloodPumpModel_.ready()&&std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room&&m.phase!=BloodMachine::Phase::Broken;}))||
+        (eagleFamiliarModel_.ready()&&!run.brotherBobbies.empty()))
         postProcess_.outlineOccluded(camera, [&] {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && !enemyModels_.ready(*e))
@@ -1867,6 +1896,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }, [&](Shader shader) {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
+            drawSupportModels(shader,{},true);
         });
     for (const auto &e : run.enemies)
         if (e.alive && e.maxHp>0 && !e.dyingEggy() && !(e.adultLeech&&e.adultLeech->intangible) && (e.hp < e.maxHp || e.id == hoveredEnemy) && e.kind != EnemyKind::Boss) {

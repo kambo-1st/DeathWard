@@ -69,9 +69,9 @@
     {
       "identity": "12.0.0",
       "name": "Horf",
-      "visual": "procedural fallback",
+      "visual": "Owned Frontier mounted chain gun",
       "path": "yellow-plate ambush",
-      "status": "needs candidate choice"
+      "status": "selected A enabled; human review pending"
     },
     {
       "identity": "13.0.0",
@@ -104,9 +104,9 @@
     {
       "identity": "23.0.0",
       "name": "Charger",
-      "visual": "procedural fallback",
+      "visual": "Cape buffalo",
       "path": "yellow-plate ambush",
-      "status": "needs candidate choice"
+      "status": "scoped human appearance accepted; uncommitted"
     },
     {
       "identity": "67.0.0",
@@ -144,17 +144,17 @@
       "status": "accepted"
     }
   ],
-  "mapped_identities": 13,
-  "unmapped_identities": 2,
+  "mapped_identities": 15,
+  "unmapped_identities": 0,
   "unsupported_not_enabled": [
     "Dart Fly256 from native yellow-plate selector remains omitted; this visual work does not enable it."
   ],
   "separate_visual_audit": [
-    "Secret-room keeper procedural skeleton",
-    "Coin beggar procedural seated frontier traveller",
-    "Blood machine procedural frontier prop",
-    "Familiar presentation (dedicated path, not EnemyModels)",
-    "Collectible/pickup symbols and authored grid/obstacle art need separate retention/replacement decisions"
+    "Secret-room keeper: owned upright/fallen coffin; scoped appearance accepted",
+    "Coin beggar: owned Miner01 seated on Western crate; enabled, human review pending",
+    "Blood machine: owned quarry engine/crate/bottle plus authored pipe/heart signs; scoped appearance accepted",
+    "Brother Bobby: owned eagle with flight and saved-cooldown firing cue; scoped appearance accepted",
+    "Other familiar, collectible/pickup symbols and authored grid/obstacle art need separate retention/replacement decisions"
   ],
   "asset_backed_props_retained": [
     "chests",
@@ -169,11 +169,12 @@
   "limits": [
     "Scope-bounded static producer audit, not exhaustive live route coverage",
     "Baseline canyon-shadow regression and broader performance testing remain open",
-    "Cross-build save migration and full native first-floor parity remain open"
+    "Cross-build save migration and full native first-floor parity remain open",
+    "Original brother_bobby CTest natural seed4 witness fails on unchanged inputs; supplied Bobby-only-pool lifecycle copy passes, not natural pool selection acceptance"
   ],
-  "checkpoint": "included in this accepted model-replacement checkpoint",
+  "checkpoint": "645c9889",
   "next_batch": {
-    "status": "proposed; asset choices and integration pending",
+    "status": "Cape buffalo accepted; explicit mounted-gun/Miner01 acceptance and batch01 commit remain open",
     "size": 3,
     "items": [
       "Horf12",
@@ -185,6 +186,35 @@
       "integrate selected models preserving gameplay",
       "combined main-game human check",
       "commit accepted batch"
-    ]
+    ],
+    "report": "../first-floor-model-batch-01/buffalo-integration/README.md",
+    "candidate_report": "../first-floor-model-batch-01/buffalo-candidate/README.md"
+  },
+  "human_accepted_identities": 14,
+  "following_proposal": [
+    "Secret-room keeper",
+    "Blood machine",
+    "Brother Bobby familiar"
+  ],
+  "candidate_batch_02": {
+    "items": [
+      "Secret-room keeper",
+      "Blood machine",
+      "Brother Bobby familiar"
+    ],
+    "status": "A/A/A integrated and human-accepted; included in batch02 checkpoint",
+    "recommended": [
+      "K-A",
+      "M-A",
+      "F-A"
+    ],
+    "report": "../first-floor-model-batch-02/README.md",
+    "selected": [
+      "K-A",
+      "M-A",
+      "F-A"
+    ],
+    "integration_report": "../first-floor-model-batch-02/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-02/human-acceptance.json"
   }
 }

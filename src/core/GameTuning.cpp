@@ -1,6 +1,7 @@
 #include "world/SourceShopStock.hpp"
 #include "world/SourceRecordedShop.hpp"
 #include "core/Game.hpp"
+#include "core/SupportModelReview.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include <iostream>
 
@@ -174,7 +175,7 @@ void Game::applyMapChanges() {
     if(!hasPendingMapChanges()){balanceNotice="Map settings are already applied.";return;}
     auto preset=balanceDraft;preset.playerSpeed=balancePreset.playerSpeed;applyBalance(std::move(preset),true);
     balanceDraft=balancePreset;
-    balanceNotice=run?(reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
+    balanceNotice=run?(reviewSupportModels?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
                       "Map settings saved for generation of the next expedition.";
 }
 void Game::resetBalance() {
@@ -224,6 +225,7 @@ RunSummary Game::configuredSummary() const {
     if(reviewPowerups&&summary.startingContext.find("PW-C01")==std::string::npos)summary.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";
     if(reviewActives)summary.startingContext+=" / PW-A02 ACTIVE REVIEW: two staged test offerings";
     if(reviewTrinkets)summary.startingContext+=" / PW-T02 TRINKET REVIEW: two staged test pickups";
+    if(reviewSupportModels)summary.startingContext+=" / MODEL BATCH02 REVIEW: test eagle and blood pump in generated secret room";
     summary.mechanicsFingerprint+="/balance-v13:"+balancePreset.revision();
     return summary;
 }
@@ -358,6 +360,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
         candidate->squeezy.available=squeezyAvailable;candidate->latchKey.available=latchAvailable;
         candidate->announce("POOL HISTORY TEST / OPEN FOUR CHESTS / THEN COLLECT THEIR UPGRADES",10);
     }
+    if(reviewSupportModels)prepareSupportModelReview(*candidate);
     if(reviewSacrifice) {
         const int target=candidate->arena.sacrificeRoom;
         if(target<0){if(!retry)throw std::runtime_error("No compatible sacrifice site. Use the supplied review seed and SOURCE layouts.");}
@@ -534,6 +537,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewSupportModels)std::cout<<"SUPPORT_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" eagle="<<run->brotherBobbies.size()<<" pumps="<<run->bloodMachines.size()<<" god="<<run->godMode<<'\n';
     if(reviewSacrifice)std::cout<<"SACRIFICE_REVIEW room="<<run->arena.sacrificeRoom+1<<" hp="<<run->player.hp<<" cost="<<run->sacrificeTuning.healthCost<<" offerings="<<run->sacrificeState.offerings<<"\n";
     if(reviewBeggarExplosions)std::cout<<"BEGGAR_EXPLOSIONS_REVIEW enabled="<<run->coinBeggarTuning.destructible<<" drops="<<run->coinBeggarTuning.blastRewards<<" outcome="<<run->coinBeggarTuning.blastOutcome<<"\n";
     if(reviewCoinBeggar)std::cout<<"COIN_BEGGAR_REVIEW minimum_test_coins=20\n";

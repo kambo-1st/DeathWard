@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-22",
+  "user": "A/A/A",
+  "selected": {
+    "keeper": "K-A upright coffin",
+    "blood_machine": "M-A quarry machinery blood pump",
+    "brother_bobby": "F-A eagle"
+  },
+  "enabled": true,
+  "human_appearance_acceptance": true,
+  "acceptance_quote": "Cool, I love it, commit!",
+  "checkpoint": "included in the commit containing human-acceptance.json"
+}

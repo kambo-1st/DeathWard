@@ -1,0 +1,32 @@
+{
+  "build": "pass",
+  "game_renderer": "pass",
+  "eagle_pose_samples": 32,
+  "detailed_lit_views": 7,
+  "rendered_undrawn_simulation_steps": 600,
+  "runtime_glbs_match": 6,
+  "automatic_mine_revisit": "pass",
+  "same_build_resume_retry_apply": "pass",
+  "ctest_pass": [
+    "secret_contents_delivery",
+    "blood_machine_explosion_delivery",
+    "temperance_delivery"
+  ],
+  "ctest_fail": {
+    "brother_bobby": "historical natural seed4 witness;331 inspected inputs match HEAD"
+  },
+  "bobby_pool3_fixture": "pass; does not verify natural selection",
+  "human_appearance_acceptance": true,
+  "remaining": [
+    "old natural Bobby seed witness",
+    "mounted-gun/Miner01 acceptance",
+    "other art",
+    "existing Charger23.3 and canyon-shadow failures",
+    "web/performance checks",
+    "native parity",
+    "cross-build save migration"
+  ],
+  "acceptance_quote": "Cool, I love it, commit!",
+  "checkpoint": "included in the commit containing human-acceptance.json",
+  "staged_translation_units": "Renderer.cpp, GameTuning.cpp and main.cpp pass against index-only source headers"
+}

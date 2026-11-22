@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-22",
+  "user": "Cool, I love it, commit!",
+  "scope": [
+    "K-A coffin secret-room keeper",
+    "M-A blood pump",
+    "F-A eagle Brother Bobby"
+  ],
+  "accepted": "scoped main-game appearance and interaction review",
+  "does_not_certify": [
+    "full native parity",
+    "other actors appearance",
+    "performance",
+    "cross-build save migration"
+  ],
+  "commit_requested": true
+}
