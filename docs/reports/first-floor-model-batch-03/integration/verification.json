@@ -1,0 +1,37 @@
+{
+  "build": "pass",
+  "actual_game_renderer": "pass",
+  "rendered_undrawn_steps": 240,
+  "detail_views": 3,
+  "runtime_asset_hashes": 3,
+  "pickup_checks": [
+    "four pills",
+    "Whip Shot Speed only",
+    "drop/recollect no stacking",
+    "original converted Cricket damage",
+    "once-only pedestal",
+    "ordinary shop exact price",
+    "upgraded shop exact price"
+  ],
+  "same_build_resume_retry_apply": "pass",
+  "ctest_pass": [
+    "cricket_head_treasure",
+    "coin_purse_pill_delivery"
+  ],
+  "ctest_fail": {
+    "whip_worm_trinket": "old fixed content fingerprint; functional cases pass and331 inspected inputs match84afa24d"
+  },
+  "producer_pool_inputs": "supplied explicit pool/level controls; not native frequency acceptance",
+  "human_appearance_acceptance": true,
+  "remaining": [
+    "earlier gun/Miner01 review and batch01 commit",
+    "Mom's Eye visual fallback",
+    "other item/helper visuals",
+    "legacy Whip/Bobby/Princess Charger/canyon-shadow regressions",
+    "web/performance/native parity",
+    "cross-build save migration"
+  ],
+  "acceptance_quote": "nice, look goo, next please!",
+  "checkpoint": "commit containing human-acceptance.json",
+  "staged_sources": "Renderer.cpp, GameTuning.cpp and main.cpp pass syntax compilation against index-only source headers"
+}

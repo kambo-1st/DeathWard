@@ -1,0 +1,13 @@
+P-A  MEDICINE CASE view=0 scale=1.34059 height=0.376461 span=1.1
+P-A  MEDICINE CASE view=1 scale=1.34059 height=0.376461 span=1.1
+P-B  CLOTH POUCH view=0 scale=1.81214 height=0.839574 span=0.9
+P-B  CLOTH POUCH view=1 scale=1.81214 height=0.839574 span=0.9
+W-A  ROPE 01 view=0 scale=0.507787 height=0.0498593 span=0.95
+W-A  ROPE 01 view=1 scale=0.507787 height=0.0498593 span=0.95
+W-B  ROPE 03 view=0 scale=0.764302 height=0.45 span=0.333856
+W-B  ROPE 03 view=1 scale=0.764302 height=0.45 span=0.333856
+C-A  CATTLE SKULL view=0 scale=0.956809 height=0.400002 span=1.1
+C-A  CATTLE SKULL view=1 scale=0.956809 height=0.400002 span=1.1
+C-B  HUNTING TROPHY view=0 scale=0.962614 height=0.9 span=1.00913
+C-B  HUNTING TROPHY view=1 scale=0.962614 height=0.9 span=1.00913
+PASS six complete static prefabs and twelve lit views; no production mappings

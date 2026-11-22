@@ -1,0 +1,172 @@
+{
+  "scope": "bounded current first-floor collectible/trinket consumers, excluding legacy My Shadow/Skatole/1up and custom DW items",
+  "collectibles": 21,
+  "trinkets": 2,
+  "owned_pack_item_presentations": 5,
+  "authored_or_fallback_item_presentations": 18,
+  "items": [
+    {
+      "kind": "collectible",
+      "id": 1,
+      "name": "The Sad Onion",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 64,
+      "name": "Steam Sale",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 250,
+      "name": "BOGO Bombs",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 4,
+      "name": "Cricket's Head",
+      "presentation": "owned pack; scoped appearance accepted"
+    },
+    {
+      "kind": "collectible",
+      "id": 8,
+      "name": "Brother Bobby",
+      "presentation": "owned pack"
+    },
+    {
+      "kind": "collectible",
+      "id": 45,
+      "name": "Yum Heart",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "trinket",
+      "id": 39,
+      "name": "Cancer",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "trinket",
+      "id": 27,
+      "name": "Whip Worm",
+      "presentation": "owned pack; scoped appearance accepted"
+    },
+    {
+      "kind": "collectible",
+      "id": 10,
+      "name": "Halo of Flies",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 58,
+      "name": "Book of Shadows",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 25,
+      "name": "Breakfast",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 255,
+      "name": "Screw",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 55,
+      "name": "Mom's Eye",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 195,
+      "name": "Mom's Coin Purse",
+      "presentation": "owned pack; scoped appearance accepted"
+    },
+    {
+      "kind": "collectible",
+      "id": 119,
+      "name": "Blood Bag",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 135,
+      "name": "IV Bag",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 32,
+      "name": "Wire Coat Hanger",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 196,
+      "name": "Squeezy",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 343,
+      "name": "Latch Key",
+      "presentation": "owned pack"
+    },
+    {
+      "kind": "collectible",
+      "id": 22,
+      "name": "Lunch",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 23,
+      "name": "Dinner",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 24,
+      "name": "Dessert",
+      "presentation": "authored geometry or generic fallback"
+    },
+    {
+      "kind": "collectible",
+      "id": 26,
+      "name": "Rotten Meat",
+      "presentation": "authored geometry or generic fallback"
+    }
+  ],
+  "helper_visuals": [
+    "Halo of Flies: procedural orbitals and pickup pair",
+    "Blue flies: procedural allied fly bodies/wings"
+  ],
+  "priority_findings": [
+    {
+      "item": 55,
+      "path": "src/render/Renderer.cpp treasure collectible else branch",
+      "finding": "Mom's Eye uses the generic onion-shaped fallback; dedicated display absent"
+    },
+    {
+      "path": "src/render/Renderer.cpp treasure/shop/machineCollectibles branches",
+      "finding": "Some items have detailed pedestal/shop forms but generic spawned-collectible fallback; selected replacements should share a visual dispatcher across their producers"
+    }
+  ],
+  "candidate_batch": [
+    "isaac:collectible:195",
+    "isaac:trinket:27",
+    "isaac:collectible:4"
+  ],
+  "selected_replacements": [
+    "isaac:collectible:195",
+    "isaac:trinket:27",
+    "isaac:collectible:4"
+  ]
+}

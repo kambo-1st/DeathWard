@@ -1,0 +1,23 @@
+[
+  {
+    "source": "assets/pickups/collectible-models/medicine-case.glb",
+    "runtime": "build/assets/pickups/collectible-models/medicine-case.glb",
+    "sha256": "b83376a9fbbc2595af803121d0520a5587acf68760f3c286abdc110b596f05f9",
+    "runtime_sha256": "b83376a9fbbc2595af803121d0520a5587acf68760f3c286abdc110b596f05f9",
+    "matches": true
+  },
+  {
+    "source": "assets/pickups/collectible-models/cricket-relic.glb",
+    "runtime": "build/assets/pickups/collectible-models/cricket-relic.glb",
+    "sha256": "88354f28e6920105f65ce4a752012ffbe2dd3a51bf0d30f0dea78fb8ddb0c461",
+    "runtime_sha256": "88354f28e6920105f65ce4a752012ffbe2dd3a51bf0d30f0dea78fb8ddb0c461",
+    "matches": true
+  },
+  {
+    "source": "assets/pickups/collectible-models/whip-rope.glb",
+    "runtime": "build/assets/pickups/collectible-models/whip-rope.glb",
+    "sha256": "ffc222be3bcd41b91d0e34033c2389dbfdad3a8771d9e924d08845bfb48344be",
+    "runtime_sha256": "ffc222be3bcd41b91d0e34033c2389dbfdad3a8771d9e924d08845bfb48344be",
+    "matches": true
+  }
+]

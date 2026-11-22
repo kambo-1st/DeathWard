@@ -1,0 +1,236 @@
+[
+  {
+    "name": "medicine_case",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0100",
+        "transform": [
+          -0.7099834680557251,
+          0.0,
+          -0.704218327999115,
+          -5.340953826904297,
+          0.0,
+          1.0,
+          0.0,
+          0.9958476424217224,
+          0.704218327999115,
+          0.0,
+          -0.7099834680557251,
+          14.886035919189453,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "246198172:1502948385925920",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+        "name": "SM_Prop_Suitcase_01_Lid"
+      },
+      {
+        "asset": "part_0101",
+        "transform": [
+          -0.7099834680557251,
+          0.0,
+          -0.704218327999115,
+          -5.584000110626221,
+          0.0,
+          1.0,
+          0.0,
+          0.8050000071525574,
+          0.704218327999115,
+          0.0,
+          -0.7099834680557251,
+          14.640999794006348,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "246198172:1493000582585652",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+        "name": "SM_Prop_Suitcase_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/medicine_case.glb",
+    "sha256": "93674a0bb8e5ad106776f83a87aa70627eaa3783621b7839632591bc06633ea5",
+    "animations": []
+  },
+  {
+    "name": "medicine_sack",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0075",
+        "transform": [
+          0.49394193291664124,
+          0.0,
+          -0.8694949150085449,
+          -14.810500144958496,
+          0.0,
+          1.0,
+          0.0,
+          1.1239999532699585,
+          0.8694949150085449,
+          0.0,
+          0.49394193291664124,
+          -37.77000045776367,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "159159070:1749112667620164",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_01.prefab",
+        "name": "SM_Prop_Sack_01 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/medicine_sack.glb",
+    "sha256": "905cde708e98c6571a5d9f37b6e3cd389025ad3652e1c0e62d8c62a5dcc5cb82",
+    "animations": []
+  },
+  {
+    "name": "rope_01",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0008",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -6.644999980926514,
+          0.0,
+          1.0,
+          0.0,
+          -0.027000000700354576,
+          0.0,
+          0.0,
+          1.0,
+          -40.645999908447266,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "15004142:1872122206584950",
+        "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+        "name": "SM_Prop_Rope_01 (2)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/rope_01.glb",
+    "sha256": "dd7aebc324fc1e0bab5e215dd0882351f09e883caf8b805c5eb8d915b4963b0e",
+    "animations": []
+  },
+  {
+    "name": "rope_03",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Rope_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0233",
+        "transform": [
+          -1.4061774322726706e-07,
+          -1.7281449160577722e-08,
+          -1.0,
+          4.686999797821045,
+          -0.12438759952783585,
+          0.9922336935997009,
+          3.4386798963836895e-10,
+          0.878000020980835,
+          0.9922336935997009,
+          0.12438759952783585,
+          -1.4167527240260824e-07,
+          -6.13100004196167,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "905692967:1012116966521640",
+        "prefab": "Prefabs/Props/SM_Prop_Rope_03.prefab",
+        "name": "SM_Prop_Rope_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/rope_03.glb",
+    "sha256": "d2250fb2096a7d59691fc458a1bf76e26a61234d6903a449f72198c3de30c983",
+    "animations": []
+  },
+  {
+    "name": "cow_skull",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Cow_Skull_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0126",
+        "transform": [
+          0.0,
+          1.0,
+          0.0,
+          -7.074999809265137,
+          0.0,
+          0.0,
+          -1.0,
+          7.2820000648498535,
+          -1.0,
+          0.0,
+          0.0,
+          -38.97600173950195,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "333627701:1219180939491230",
+        "prefab": "Prefabs/Props/SM_Prop_Cow_Skull_01.prefab",
+        "name": "SM_Prop_Cow_Skull_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/cow_skull.glb",
+    "sha256": "96ad02f75de7927aeaff1b19f9ba079ee1963ba9b4017a2cf5e128c8acd18326",
+    "animations": []
+  },
+  {
+    "name": "moose_head",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_MooseHead_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0360",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -17.444000244140625,
+          0.0,
+          1.0,
+          0.0,
+          2.1659998893737793,
+          0.0,
+          0.0,
+          1.0,
+          -17.388999938964844,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1902061413:1196660105724704",
+        "prefab": "Prefabs/Props/SM_Prop_MooseHead_01.prefab",
+        "name": "SM_Prop_MooseHead_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-03/moose_head.glb",
+    "sha256": "be54f0cd4af60bc663b6c36c8bcad049adc9544c62d7c7094c84bac27acc9e9d",
+    "animations": []
+  }
+]

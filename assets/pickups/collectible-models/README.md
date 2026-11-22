@@ -1,0 +1,11 @@
+# Selected collectible models
+
+User selection on2026-11-22: A/A/A. Complete Town suitcase01 (body/lid), rope01 and cow skull01 provide the medicine case195, Whip Worm27 and Cricket's Head4 presentation. Original source geometry/material/UV data remain; the case has an authored two-color pill badge. Rope is tilted48 degrees, then darkened per draw for contrast. All models are uniformly fitted and centered on the existing item anchors; no collider or gameplay changes.
+
+Reproduction:
+
+```sh
+/tmp/deathward-blender/blender --background --threads 2 --python-exit-code 1 --python scripts/export_collectible_models.py
+```
+
+`manifest.json` records complete prefab parts/transforms, source/output hashes and adaptations. Source pack files remain unchanged; derived assets retain owned-pack distribution restrictions. Native and web runtime staging includes all three GLBs. See `docs/reports/first-floor-model-batch-03/integration/README.md`. The user accepted the main-game appearance and pickup check on2026-11-22.

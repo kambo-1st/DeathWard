@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  34: whip_worm_trinket
+1/3 Test  #34: whip_worm_trinket ................***Failed    8.26 sec
+PASS 24 native Whip cache cases and 8 native pair draws
+PASS actual attacks, Cancer/Whip swaps/drop/recollect, other categories and floor/Apply lifecycle
+WHIP_WITNESS seed=32 room=5 pickup_seed=3303011089
+PASS natural Whip producer, three sizes, capacity and immutable pending identity
+FAIL Audited additive content hash including Screw and Full Fly
+
+    Start  39: cricket_head_treasure
+2/3 Test  #39: cricket_head_treasure ............   Passed    5.26 sec
+    Start 219: coin_purse_pill_delivery
+3/3 Test #219: coin_purse_pill_delivery .........   Passed    2.62 sec
+
+67% tests passed, 1 tests failed out of 3
+
+Total Test time (real) =  16.16 sec
+
+The following tests FAILED:
+	 34 - whip_worm_trinket (Failed)
+Errors while running CTest

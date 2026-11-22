@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-22T18:11:41.519308+00:00",
+  "pid": 2786972,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-collectible-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-03/campaign.save"
+  ],
+  "cwd": "/home/kambo/workspace/DeathWard",
+  "binary_sha256": "0f94a3c4ed9a80ddd52bfb26ccf1ec87eacc9ce73c6ad12b26cc529193e7e676",
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-03/campaign.save",
+  "seed": 2,
+  "displayed_room": 1,
+  "prepared_paused": true,
+  "health_half_hearts": 6,
+  "default_zoom_percent": 165,
+  "test_content": [
+    "case195 pickup",
+    "Whip Worm27 pickup",
+    "Cricket4 pickup"
+  ],
+  "pregranted_items": 0,
+  "preset_source": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json"
+}

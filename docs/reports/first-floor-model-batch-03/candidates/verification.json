@@ -1,0 +1,24 @@
+{
+  "scope": "candidate preview only",
+  "static_prefabs": 6,
+  "lit_views": 12,
+  "original_mesh_material_uv": true,
+  "preserves_prefab_children": true,
+  "source_provenance": "static-provenance.json",
+  "visually_inspected": [
+    "candidates.png"
+  ],
+  "selected": null,
+  "recommended": [
+    "P-A",
+    "W-A",
+    "C-A"
+  ],
+  "production_changes": false,
+  "remaining": [
+    "explicit model selection",
+    "pickup presentation across all producers",
+    "small-size legibility and final fitting",
+    "main-game interaction and human acceptance"
+  ]
+}

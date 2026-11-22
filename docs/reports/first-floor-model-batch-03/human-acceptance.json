@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-22",
+  "user": "nice, look goo, next please!",
+  "scope": [
+    "medicine case195",
+    "coiled rope Whip Worm27",
+    "cattle-skull Cricket4"
+  ],
+  "acceptance": "scoped main-game appearance and pickup check",
+  "next": "checkpoint accepted trio, then next three candidate previews",
+  "does_not_certify": [
+    "unreviewed batch01 actors",
+    "full native parity",
+    "performance",
+    "cross-build migration"
+  ]
+}

@@ -951,6 +951,26 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         for(const auto &item:run.machineCollectibles)if(item.room==run.room&&item.item==8){auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);eagleFamiliarModel_.pickup(p,run.stats.duration,shader,shadowMap);}
     };
+    // One model identity in every existing item producer; gameplay owns all
+    // admission, prices, contact geometry and saved collection clocks.
+    const auto visitCollectibleModels=[&](auto emit){
+        const auto collectible=[&](int id,Vector3 at){emit(ItemKey{"isaac",ItemKind::Collectible,uint32_t(id)},at,1.f);};
+        for(int i=0;i<run.arena.roomCount();++i)if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&distance(run.player.position,run.rewardPosition(i))<60){
+            auto at=run.rewardPosition(i);at.y=1.35f+.07f*std::sin(float(run.stats.duration)*2);collectible(run.treasureUpgradeItem(i),at);
+        }
+        const auto stock=[&](int id,Vector3 at){at.y=1.1f+.08f*std::sin(float(run.stats.duration)*2);collectible(id,at);};
+        if(run.hasSourceShop(run.room)&&run.shopVariationActive()&&!run.shopUpgradeSold)stock(run.shopUpgradeItem,run.shopUpgradePosition());
+        if(run.hasSourceShop(run.room))for(const auto &offer:run.upgradedShop)if(offer.category==8&&!offer.sold)stock(offer.item,offer.position);
+        for(const auto &p:run.machineCollectibles)if(p.room==run.room){auto at=p.position;at.y=.7f+.06f*std::sin(float(run.stats.duration)*3);collectible(p.item,at);}
+        for(const auto &p:run.trinketPickups)if(p.room==run.room&&p.timing.phase!=TrinketTiming::Phase::Gone){
+            auto at=p.position;at.y=.65f+.06f*std::sin(float(run.stats.duration)*3);float scale=1;
+            if(p.timing.phase==TrinketTiming::Phase::Appear)at.y+=1.2f*(1-std::min(1.f,float(p.timing.frame)/TrinketTiming::DropFrame));
+            if(p.timing.phase==TrinketTiming::Phase::Collect){scale=1-float(p.timing.frame)/TrinketTiming::CollectFrames;at.y+=1-scale;}
+            emit(p.item,at,scale);
+        }
+    };
+    visitCollectibleModels([&](const ItemKey &key,Vector3,float){collectibleModels_.prepare(key);});
+    const auto drawCollectibleModels=[&](Shader shader,Texture2D shadowMap){visitCollectibleModels([&](const ItemKey &key,Vector3 at,float scale){collectibleModels_.draw(key,at,scale,shader,shadowMap);});};
     auto solids = [&](bool depthOnly) {
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
@@ -1114,7 +1134,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                          pedestalGeometry::Height,pedestalGeometry::Sides,Border);
             if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)) {
                 const float y=1.35f+.07f*std::sin(float(run.stats.duration)*2);
-                if(run.treasureUpgradeItem(i)==255) {
+                if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(run.treasureUpgradeItem(i))})) {
+                    // Selected mesh uses the shared light/depth passes.
+                } else if(run.treasureUpgradeItem(i)==255) {
                     const Color steel{167,182,187,255},shade{74,86,92,255};
                     DrawCylinder({p.x,y-.40f,p.z},.10f,.035f,.70f,8,steel);
                     for(int thread=0;thread<5;++thread)
@@ -1160,6 +1182,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
         const auto drawStockCollectible=[&](Vector3 p,int item) {
+            if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(item)}))return;
             const float y=1.1f+.08f*std::sin(float(run.stats.duration)*2);
             if(item==195) {
                 DrawSphereEx({p.x,y,p.z},.48f,6,8,Color{114,65,43,255});
@@ -1265,6 +1288,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         EndShaderMode();
         drawAssetEnemies(meshDepth, {});
         drawSupportModels(meshDepth,{});
+        drawCollectibleModels(meshDepth,{});
         drawCampfires(meshDepth,{});
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
@@ -1331,6 +1355,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     lighting.endPrimitives();
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
+    drawCollectibleModels(lighting.actorShader(),lighting.texture());
     for (const auto &passage : run.arena.passages) {
         if(passage.secret)continue;
         if (!visible(passage.floor))
@@ -1439,6 +1464,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(int i=0;i<3;++i)DrawCube(add(site.center,{float(i-1)*.6f,.06f,float(i%2)*.7f}),1.8f,.12f,.2f,Color{69,44,33,255});
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
+        if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(item.item)}))continue;
         if(item.item==8&&eagleFamiliarModel_.ready())continue;
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
         if(item.item==343)continue; // Owned key mesh is in the lit/shadowed key pass.
@@ -1492,6 +1518,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(pickup.color==5||pickup.color==10)for(float x:{-.22f,.05f,.22f})DrawSphereEx(add(p,{x*scale,.16f*scale,0}),.045f*scale,4,5,ColorAlpha(pickup.color==5?Paper:Color{85,126,176,255},scale));
     }
     for(const auto &pickup:run.trinketPickups)if(pickup.room==run.room) {
+        if(collectibleModels_.ready(pickup.item))continue;
         auto at=pickup.position;at.y=.65f+.06f*std::sin(float(run.stats.duration)*3);
         float scale=1;
         if(pickup.timing.phase==TrinketTiming::Phase::Appear)at.y+=1.2f*(1-std::min(1.f,float(pickup.timing.frame)/TrinketTiming::DropFrame));

@@ -1,0 +1,174 @@
+{
+  "sources": [
+    {
+      "pack": "town",
+      "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "parts": [
+        {
+          "asset": "part_0100",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.340953826904297,
+            0.0,
+            1.0,
+            0.0,
+            0.9958476424217224,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.886035919189453,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1502948385925920",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01_Lid"
+        },
+        {
+          "asset": "part_0101",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.584000110626221,
+            0.0,
+            1.0,
+            0.0,
+            0.8050000071525574,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.640999794006348,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1493000582585652",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01 (1)"
+        }
+      ]
+    },
+    {
+      "pack": "town",
+      "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "parts": [
+        {
+          "asset": "part_0008",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -6.644999980926514,
+            0.0,
+            1.0,
+            0.0,
+            -0.027000000700354576,
+            0.0,
+            0.0,
+            1.0,
+            -40.645999908447266,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "15004142:1872122206584950",
+          "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+          "name": "SM_Prop_Rope_01 (2)"
+        }
+      ]
+    },
+    {
+      "pack": "town",
+      "prefab": "Prefabs/Props/SM_Prop_Cow_Skull_01.prefab",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "parts": [
+        {
+          "asset": "part_0126",
+          "transform": [
+            0.0,
+            1.0,
+            0.0,
+            -7.074999809265137,
+            0.0,
+            0.0,
+            -1.0,
+            7.2820000648498535,
+            -1.0,
+            0.0,
+            0.0,
+            -38.97600173950195,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "333627701:1219180939491230",
+          "prefab": "Prefabs/Props/SM_Prop_Cow_Skull_01.prefab",
+          "name": "SM_Prop_Cow_Skull_01 (1)"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "file": "medicine-case.glb",
+      "sha256": "b83376a9fbbc2595af803121d0520a5587acf68760f3c286abdc110b596f05f9",
+      "min_z_up": [
+        -0.5249999761581421,
+        -0.4545953869819641,
+        -0.1796744018793106
+      ],
+      "max_z_up": [
+        0.5249999761581421,
+        0.4545953571796417,
+        0.20667436718940735
+      ],
+      "polygons": 510
+    },
+    {
+      "file": "whip-rope.glb",
+      "sha256": "ffc222be3bcd41b91d0e34033c2389dbfdad3a8771d9e924d08845bfb48344be",
+      "min_z_up": [
+        -0.5,
+        -0.37357765436172485,
+        -0.4130386412143707
+      ],
+      "max_z_up": [
+        0.5,
+        0.37357768416404724,
+        0.4130386412143707
+      ],
+      "polygons": 296
+    },
+    {
+      "file": "cricket-relic.glb",
+      "sha256": "88354f28e6920105f65ce4a752012ffbe2dd3a51bf0d30f0dea78fb8ddb0c461",
+      "min_z_up": [
+        -0.5250000357627869,
+        -0.3781707286834717,
+        -0.19091013073921204
+      ],
+      "max_z_up": [
+        0.5249999761581421,
+        0.3781706988811493,
+        0.19091013073921204
+      ],
+      "polygons": 272
+    }
+  ],
+  "adaptations": [
+    "Complete original case/lid uniformly fitted to1.05; authored two-color pill badge",
+    "Complete original rope tilted48 degrees and uniformly fitted to1.0",
+    "Complete original cattle skull uniformly fitted to1.05",
+    "All three centered on the existing item presentation anchor; no gameplay collider change"
+  ]
+}

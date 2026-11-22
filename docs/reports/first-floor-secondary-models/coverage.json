@@ -188,7 +188,8 @@
       "commit accepted batch"
     ],
     "report": "../first-floor-model-batch-01/buffalo-integration/README.md",
-    "candidate_report": "../first-floor-model-batch-01/buffalo-candidate/README.md"
+    "candidate_report": "../first-floor-model-batch-01/buffalo-candidate/README.md",
+    "completion_review": "../first-floor-model-batch-01/completion-review/README.md"
   },
   "human_accepted_identities": 14,
   "following_proposal": [
@@ -216,5 +217,33 @@
     ],
     "integration_report": "../first-floor-model-batch-02/integration/README.md",
     "human_acceptance": "../first-floor-model-batch-02/human-acceptance.json"
+  },
+  "candidate_batch_03": {
+    "items": [
+      "Mom's Coin Purse195",
+      "Whip Worm27",
+      "Cricket's Head4"
+    ],
+    "recommended": [
+      "P-A",
+      "W-A",
+      "C-A"
+    ],
+    "status": "A/A/A integrated and scoped human-accepted; included in batch03 checkpoint",
+    "report": "../first-floor-model-batch-03/README.md",
+    "selected": [
+      "P-A",
+      "W-A",
+      "C-A"
+    ],
+    "integration_report": "../first-floor-model-batch-03/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-03/human-acceptance.json"
+  },
+  "collectible_audit": "../first-floor-model-batch-03/visual-audit.json",
+  "collectible_presentations": {
+    "bounded_total": 23,
+    "asset_backed": 5,
+    "batch03_acceptance_pending": 0,
+    "authored_or_fallback": 18
   }
 }

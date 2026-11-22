@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-22",
+  "user": "A/A/A",
+  "selected": {
+    "195": "P-A medicine case",
+    "trinket27": "W-A coiled rope01",
+    "4": "C-A cattle skull"
+  },
+  "enabled": true,
+  "human_appearance_acceptance": true,
+  "acceptance_quote": "nice, look goo, next please!",
+  "checkpoint": "commit containing human-acceptance.json"
+}

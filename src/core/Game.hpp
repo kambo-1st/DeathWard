@@ -184,6 +184,7 @@ class Game {
     bool balanceMomsEyeOpen=false;
     bool balanceSacrificeOpen=false;
     bool reviewSacrifice=false;
+    bool reviewCollectibleModels=false; // Three test pickups; ordinary item effects.
     bool reviewSupportModels=false; // Generated keeper plus a test pump/familiar.
     bool balanceBeggarOpen=false,balanceBeggarExplosionsOpen=false;
     bool balanceEnemiesOpen = false, balancePooterOpen = false, balanceCombatOpen = false, balanceRewardsOpen = false, balanceRoomHeartsOpen = false, balanceTreasureOpen = false, balanceShopOpen=false, balanceShopKeyOpen=false, balanceShopStockOpen=false, balanceShopBombOpen=false, balanceShopSoulHeartOpen=false;

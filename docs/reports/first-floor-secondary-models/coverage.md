@@ -1,5 +1,7 @@
 # Opening-floor model coverage
 
+[Current next choices and collectible audit](../first-floor-model-batch-03/README.md): selected medicine case, coiled rope and cattle-skull relic are integrated. Main-game checks and scoped human acceptance pass; batch03 is included in this checkpoint. The earlier gun/miner review has reopened; acceptance/commit remain pending.
+
 **Latest:** [Batch02 selected A/A/A](../first-floor-model-batch-02/integration/README.md) is enabled: coffin secret keeper, quarry-engine blood pump and animated eagle Brother Bobby. Combined main-game developer checks pass, and the user accepted these three and requested their checkpoint commit. The unchanged original Bobby seed-witness test failure is recorded separately. Cape buffalo is human-accepted; explicit mounted-gun/Miner01 acceptance and batch01 commit remain open.
 
 **Current:** [selected A mounted gun Horf, Cape buffalo Charger and Miner01](../first-floor-model-batch-01/buffalo-integration/README.md) are enabled for main-game review. The gun replaces the rejected bandit; human acceptance and the batch commit remain pending.
@@ -28,7 +30,7 @@ The 20 supported source records contain 383 slots and six ordinary combat identi
 
 **Horf12** and **Charger23**, both reachable through yellow-plate ambushes, now use the selected mounted gun and Cape buffalo. Cape buffalo is scoped human-accepted; explicit mounted-gun acceptance remains pending. Source Dart Fly256 is still unsupported and omitted; adding its art would not authorize its gameplay. Other floors, test/legacy configurations and unselected variants are outside this count.
 
-Separate prop/NPC paths now include the human-accepted coffin keeper, quarry-engine blood pump and eagle familiar; Miner01 remains pending separate human appearance acceptance. Other familiar/collectible symbols still need a retention/replacement decision. Some are deliberately authored frontier geometry, so procedural does not automatically mean rejected or temporary. Preserve readable pickup cues while agreeing on replacements. Existing asset-backed chests, keys, shop cart, donation machines, campfire, mine portal, grab bags and batteries remain.
+Separate prop/NPC paths now include the human-accepted coffin keeper, quarry-engine blood pump and eagle familiar; Miner01 remains pending separate human appearance acceptance. Medicine case195, Whip Worm27 rope and Cricket4 skull are also scoped human-accepted. Other familiar/collectible symbols still need a retention/replacement decision. Some are deliberately authored frontier geometry, so procedural does not automatically mean rejected or temporary. Preserve readable pickup cues while agreeing on replacements. Existing asset-backed chests, keys, shop cart, donation machines, campfire, mine portal, grab bags and batteries remain.
 
 Accepted human visual checks do not certify native actor behavior or full first-floor parity. The user accepted the secondary flies and requested the accumulated Western/headless/meerkat/boss/fly checkpoint; those changes are included in this commit. The existing canyon-shadow regression, broader performance testing and cross-build save migration remain open.
 

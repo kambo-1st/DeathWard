@@ -1,0 +1,1331 @@
+{
+  "HEAD": "84afa24d0399de8190aec776dc24afdbdfbc4033",
+  "unchanged_inputs": true,
+  "files": [
+    {
+      "path": "assets/mechanics/adaptive_armor.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/adult_leeches.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/babies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/behaviors.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/black_bony.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/black_globin.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/boils.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/bony.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/boom_flies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/bosses.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/brains.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/builds.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/buzz_flies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/champions.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/chargers.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/chubber.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/companions.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/creature_cycles.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/dannies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/deaths.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/dinga.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/dip_variants.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/duke.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/eggies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/encounters.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/enemy_bombs.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/evaders.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/faceless.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/fire.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/first_floor_statuses.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/fly_bombs.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/formations.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/gapers.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/gurgle.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/guts.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/hardies.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/headless.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/hit_responses.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/hops.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/horf.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/hornfel.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/hosts.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/items.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/knights.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/leapers.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/leeches.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/leper.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/linked_heads.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/loki.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/long_legs.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/lumps.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/maggots.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/maw_family.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/membrains.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/mirrors.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/monsters.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/monstro.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/mulligans.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/mullighoul.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/mushrooms.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/nest.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/pools.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/prey.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/rail_passengers.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/rails.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/regular_enemy_health.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/replacements.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/rock_spiders.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/rotten_gapers.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/round_worm.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/segmented.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/shell.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/small_maggots.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/spider_variants.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/spiders.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/spitties.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/stages.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/statues.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/sub_horf.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/tainted_hopper.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/trites.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "assets/mechanics/vis.mechanics",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/audio/AudioState.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ActiveItem.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/AdaptiveArmor.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/AdultLeeches.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Babies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BagBomb.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Batteries.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Batteries.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Behavior.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BlackGlobin.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BloatBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BloodMachineExplosions.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BloodMachineExplosions.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BlueFly.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Boils.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BombTiming.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Bombs.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BoomFlies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Brains.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BrotherBobby.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/BuzzFlies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CanyonBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CardinalWalkers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Champions.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Charging.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Charm.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ChestCollectiblePool.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ChestGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ChestLoot.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Chests.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CoinBeggar.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CoinBeggar.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CoinDonation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CoinDonation.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CoinTiming.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Companions.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/CreatureCycles.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Dannies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Destruction.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Dips.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Duke.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Duke.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Dynamite.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Eggies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Encounters.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Enemies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/EnemyBombs.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/EnemyStatuses.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/EnvironmentActors.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Evaders.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Faceless.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FireReactions.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FireWaves.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FloorEncounters.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FlyBombs.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Formations.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FrontierBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/FullFly.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Gapers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/GrabBags.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/GrabBags.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/GroundPursuit.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Guts.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/HaloOfFlies.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Hardies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/HeadShooters.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Headless.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Hopping.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/HornfelBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/HornfelDecoys.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/HornfelEscorts.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Hosts.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/InventoryBombTuning.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/KeyTiming.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Keys.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Leapers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Leeches.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LeperFlesh.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Lepers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LinkedHeads.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LobFlight.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LobWalkers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LokiBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/LongLegs.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Loot.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Lumps.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MasksAndRemnants.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MawFamily.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MemBrains.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MidasFreeze.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Mirrors.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MonsterBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/MonsterMovement.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Monsters.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Monsters.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Monstro.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Monstro.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Mortality.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Mushrooms.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Navigation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/OwnedComponents.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Pills.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Pills.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerAttributes.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerHealth.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerHealth.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerHurt.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerShooting.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PlayerTear.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/PowerupReview.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ProjectileMotion.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RailTraffic.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RedHeartRewards.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RedHeartTiming.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ReturningBodies.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RockSpiders.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RoomHearts.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RoomProps.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RottenGapers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RoundWorm.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/RoundWorm.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Sacrifice.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Sacrifice.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SegmentedBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Services.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ShellBoss.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Shop.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ShopKeeper.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/ShopProgress.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Simulation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Simulation.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SmallMaggots.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SourceRoomRewards.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SourceTime.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SpiderVariants.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Spiders.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Spitties.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Statues.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/SuppliedBombs.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Swimmers.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/TargetHops.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Temperance.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Temperance.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Trinket.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Trinkets.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Vis.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/Willos.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/YellowPlate.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/reference/NativeGridPath.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/combat/reference/NativeMotion.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/content/ContentId.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/content/Mechanics.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/core/BalancePreset.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/core/Types.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/CricketHead.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/ItemPools.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/ItemPools.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/Items.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/Items.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/LatchKey.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/MomsEye.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/SadOnion.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/Screw.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/Squeezy.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/items/WireCoatHanger.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/AnimalCatalog.inc",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/AnimalPlacement.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Animals.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Animals.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ArrivalQuest.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ArrivalQuest.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Breakables.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Campaign.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Campaign.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonAppearance.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonAppearance.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonRiver.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonRoad.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonTerrain.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CanyonTerrain.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CliffFacetRefinement.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CliffWallTopology.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/CliffWallTopology.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/DungGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Dungeon.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Dungeon.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Expedition.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Expedition.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/FlagCloth.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/FlagCloth.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/FlightNavigation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/FloorDressing.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/HubDefinition.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/HubWorld.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/HubWorld.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/MinePortalGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/MissionTheme.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ObjectAnimation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ObjectAnimation.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/OpeningBossSelection.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Particles.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/Particles.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/PedestalGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/PitGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RailArena.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RailNetwork.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RailNetwork.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RoomGraph.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RoomHeartLayouts.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/RoomProps.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SaveSlots.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SaveSlots.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SecretRoom.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ShopCartGeometry.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ShopKeeper.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/ShopProgress.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceBombRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceChestRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceCoinRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceCombatRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceCombatRockRooms.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceCombatRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceDestructibles.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceFloorContents.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceFloorPool.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceFullFlyRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceHeartRockRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceHeartRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceKeyRockRoomData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourcePropRooms.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceRecordedShop.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceRoomHeartsData.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceRoomSelection.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceRoundWormRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceSacrificeRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceSecretRoom.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceShopHeart.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceShopStock.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceTreasureStock.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/SourceYellowPlate.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownBuildings.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownCharacters.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownCharacters.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownDocument.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownDocument.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownNavigation.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownNavigation.hpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "src/world/TownWalkArea.cpp",
+      "matches_HEAD": true
+    },
+    {
+      "path": "tests/whip_worm_tests.cpp",
+      "matches_HEAD": true
+    }
+  ],
+  "failure": "whip_worm_trinket stops at old hardcoded fingerprint112a252173ba98d0; preceding functional cases pass"
+}
