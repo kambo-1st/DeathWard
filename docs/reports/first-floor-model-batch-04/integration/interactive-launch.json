@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-22T18:57:23.168078+00:00",
+  "pid": 2792758,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-fly-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-04/campaign.save"
+  ],
+  "cwd": "/home/kambo/workspace/DeathWard",
+  "binary_sha256": "f7124c11c59d7a2ba1c9a21e49b92fffa3d43fe2c7cd51a85cd05c22c0832e80",
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-04/campaign.save",
+  "seed": 2,
+  "displayed_room": 1,
+  "prepared_paused": true,
+  "health_half_hearts": 6,
+  "rotten_hearts": 0,
+  "default_zoom_percent": 165,
+  "test_content": [
+    "Eye55 pickup",
+    "Halo10 pickup",
+    "two supplied blue-fly helpers"
+  ],
+  "pregranted_collectibles": 0,
+  "preset_source": "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json"
+}

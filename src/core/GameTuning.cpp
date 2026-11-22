@@ -3,6 +3,7 @@
 #include "core/Game.hpp"
 #include "core/SupportModelReview.hpp"
 #include "core/CollectibleModelReview.hpp"
+#include "core/FlyModelReview.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include <iostream>
 
@@ -176,7 +177,7 @@ void Game::applyMapChanges() {
     if(!hasPendingMapChanges()){balanceNotice="Map settings are already applied.";return;}
     auto preset=balanceDraft;preset.playerSpeed=balancePreset.playerSpeed;applyBalance(std::move(preset),true);
     balanceDraft=balancePreset;
-    balanceNotice=run?((reviewSupportModels||reviewCollectibleModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
+    balanceNotice=run?((reviewSupportModels||reviewCollectibleModels||reviewFlyModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
                       "Map settings saved for generation of the next expedition.";
 }
 void Game::resetBalance() {
@@ -226,6 +227,7 @@ RunSummary Game::configuredSummary() const {
     if(reviewPowerups&&summary.startingContext.find("PW-C01")==std::string::npos)summary.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";
     if(reviewActives)summary.startingContext+=" / PW-A02 ACTIVE REVIEW: two staged test offerings";
     if(reviewTrinkets)summary.startingContext+=" / PW-T02 TRINKET REVIEW: two staged test pickups";
+    if(reviewFlyModels)summary.startingContext+=" / MODEL BATCH04 REVIEW: Eye/Halo test pickups and two attack helpers";
     if(reviewCollectibleModels)summary.startingContext+=" / MODEL BATCH03 REVIEW: test case, rope and skull pickups";
     if(reviewSupportModels)summary.startingContext+=" / MODEL BATCH02 REVIEW: test eagle and blood pump in generated secret room";
     summary.mechanicsFingerprint+="/balance-v13:"+balancePreset.revision();
@@ -364,6 +366,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     }
     if(reviewSupportModels)prepareSupportModelReview(*candidate);
     if(reviewCollectibleModels)prepareCollectibleModelReview(*candidate);
+    if(reviewFlyModels)prepareFlyModelReview(*candidate);
     if(reviewSacrifice) {
         const int target=candidate->arena.sacrificeRoom;
         if(target<0){if(!retry)throw std::runtime_error("No compatible sacrifice site. Use the supplied review seed and SOURCE layouts.");}
@@ -540,6 +543,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewTrinkets)std::cout<<"TRINKET_REVIEW room="<<run->room+1<<" pickups="<<run->trinketPickups.size()<<" owned="<<run->items.size()<<" held="<<bool(run->heldTrinket)<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
+    if(reviewFlyModels)std::cout<<"FLY_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" blue_helpers="<<run->blueFlies.size()<<" god="<<run->godMode<<'\n';
     if(reviewCollectibleModels)std::cout<<"COLLECTIBLE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" trinkets="<<run->trinketPickups.size()<<" god="<<run->godMode<<'\n';
     if(reviewSupportModels)std::cout<<"SUPPORT_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" eagle="<<run->brotherBobbies.size()<<" pumps="<<run->bloodMachines.size()<<" god="<<run->godMode<<'\n';
     if(reviewSacrifice)std::cout<<"SACRIFICE_REVIEW room="<<run->arena.sacrificeRoom+1<<" hp="<<run->player.hp<<" cost="<<run->sacrificeTuning.healthCost<<" offerings="<<run->sacrificeState.offerings<<"\n";

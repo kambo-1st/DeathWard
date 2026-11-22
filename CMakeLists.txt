@@ -303,6 +303,7 @@ function(deathward_assets target)
             VERBATIM)
     endforeach()
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/familiars/fly-helpers" "$<TARGET_FILE_DIR:deathward>/assets/familiars/fly-helpers"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/pickups/collectible-models" "$<TARGET_FILE_DIR:deathward>/assets/pickups/collectible-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/support-models" "$<TARGET_FILE_DIR:deathward>/assets/props/support-models"
         VERBATIM)
@@ -393,6 +394,7 @@ if(EMSCRIPTEN)
         assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
+        assets/familiars/fly-helpers/defensive-bumblebee.glb assets/familiars/fly-helpers/blue-honeybee.glb assets/pickups/collectible-models/eye-lamp.glb
         assets/pickups/collectible-models/medicine-case.glb assets/pickups/collectible-models/whip-rope.glb assets/pickups/collectible-models/cricket-relic.glb
         assets/props/support-models/coffin.glb assets/props/support-models/coffin-broken.glb
         assets/props/support-models/blood-pump.glb assets/props/support-models/blood-reservoir.glb assets/props/support-models/blood-pump-broken.glb)

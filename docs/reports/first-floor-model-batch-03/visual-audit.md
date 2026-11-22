@@ -2,17 +2,17 @@
 
 This is a repository consumer audit, not a claim about complete native item support or exhaustive live producer coverage. It covers21 currently supported comparison collectibles and2 trinkets in `assets/mechanics/items.mechanics`; legacy My Shadow/Skatole/1up and custom DeathWard items are outside this count. Full machine/shop/treasure pool acceptance is a separate task.
 
-**Five of these23 item presentations now use owned models:** accepted Brother Bobby8 (eagle) and Latch Key343 (key), plus selected medicine case195, rope27 and cattle-skull relic4 (scoped appearance accepted). The other18 use authored primitives or generic fallbacks. Readable symbols can be retained by choice.
+**Seven of these23 item presentations now use owned models:** accepted eagle8, key343, medicine case195, rope27 and cattle-skull relic4; selected batch04 eye lamp55 and mint bee pair10 have scoped human appearance acceptance. The other16 use authored primitives or generic fallbacks. Blue attack helpers are a separate actor path. See [batch04 integration](../first-floor-model-batch-04/integration/README.md).
 
 | Group | Current presentation | Recommendation |
 | --- | --- | --- |
-| Mom's Coin Purse195 | Handmade purse in shop; generic spawned-item display | Next candidate: owned compact case or sack, with pill cue and consistent producer rendering |
-| Whip Worm27 | Handmade leather coil | Next candidate: owned coiled rope; verify small-size readability |
-| Cricket's Head4 | Handmade head on treasure pedestal; generic spawned-item display | Next candidate: owned cattle-skull relic or moose trophy |
-| Mom's Eye55 | Falls through the treasure's generic onion shape | Dedicated eye/rear-vision visual needed; no correction implemented in this audit |
+| Mom's Coin Purse195 | Complete owned case with pill badge | Integrated and scoped appearance accepted |
+| Whip Worm27 | Owned coiled rope | Integrated and scoped appearance accepted |
+| Cricket's Head4 | Owned cattle-skull relic | Integrated and scoped appearance accepted |
+| Mom's Eye55 | Owned lamp with two-sided eye badge | Batch04 scoped appearance accepted |
 | The Sad Onion1 | Handmade onion | Keep recognizable bulb until an appropriate owned part or an explicitly approved alternative is identified; vegetable crates are combined meshes, not isolated onion assets |
-| Halo of Flies10 | Primitive fly pair plus procedural orbiting actors | Future friendly-fly model batch; preserve orbit/block/contact geometry and distinguish enemy bees |
-| Blue-fly helpers | Primitive blue bodies/wings | Future helper-fly presentation; separate runtime path from enemy models |
+| Halo of Flies10 | Mint owned bumblebee pair and orbiters | Batch04 scoped appearance accepted |
+| Blue-fly helpers | Smaller blue owned honeybees | Batch04 scoped appearance accepted |
 | Book of Shadows58, Yum Heart45 | Handmade book/heart on pedestal, generic spawned forms | Preserve recognizable symbols; unify item presentation across producers before claiming complete visual coverage |
 | Breakfast25; Lunch22/Dinner23/Dessert24/Rotten Meat26 | Handmade provision tins | Low priority; distinct food cues are a decision, not automatically missing mechanics |
 | Screw255, Wire Coat Hanger32 | Dedicated procedural metal shapes | Retain clear shapes unless a suitable owned asset is selected |

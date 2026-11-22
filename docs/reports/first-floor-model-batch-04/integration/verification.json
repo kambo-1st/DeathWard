@@ -1,0 +1,46 @@
+{
+  "status": "developer verification passed; scoped human appearance/interaction accepted",
+  "build": "build-final.log",
+  "ctest": {
+    "log": "regressions.log",
+    "passed": [
+      "moms_eye_treasure_delivery",
+      "halo_of_flies",
+      "native_blue_fly"
+    ]
+  },
+  "game_renderer": {
+    "log": "game-review.log",
+    "bounded_flight_samples": 192,
+    "rendered_undrawn_comparison_steps": 360,
+    "checks": [
+      "exact rendering state/RNG/preset equality",
+      "real contact acquisition for Eye55/Halo10",
+      "ordinary chance backward projectile",
+      "actual blue-helper target/contact damage and consumption",
+      "actual swept hostile-shot interception",
+      "two real treasure producers with explicitly supplied offering controls",
+      "room transfer",
+      "same-build exact resume",
+      "normal-health Retry",
+      "staged Apply with retained owned build",
+      "three detailed models and actual165% views visually inspected"
+    ]
+  },
+  "source_assets_unchanged": true,
+  "runtime_assets": "runtime-assets.json",
+  "interactive_launch": "interactive-launch.json",
+  "pending": [
+    "Broader performance and web execution",
+    "Cross-build save migration",
+    "Full native/first-floor parity"
+  ],
+  "unrelated_recorded_failures": [
+    "Whip content fingerprint",
+    "Bobby seed witness",
+    "Charger23.3",
+    "canyon shadows"
+  ],
+  "human_acceptance": "../human-acceptance.json",
+  "staged_translation_units": "staged-compile.log"
+}

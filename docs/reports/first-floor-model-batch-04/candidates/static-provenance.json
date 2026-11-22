@@ -1,0 +1,96 @@
+[
+  {
+    "name": "lookout_lantern",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0323",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -12.92300033569336,
+          0.0,
+          1.0,
+          0.0,
+          3.99399995803833,
+          0.0,
+          0.0,
+          1.0,
+          -18.395000457763672,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1485281318:1011461379307374",
+        "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+        "name": "SM_Prop_Lantern_Lit_02"
+      },
+      {
+        "asset": "part_0324",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -12.92300033569336,
+          0.0,
+          1.0,
+          0.0,
+          4.172760486602783,
+          0.0,
+          0.0,
+          1.0,
+          -18.395000457763672,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1485281318:1890567401564294",
+        "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+        "name": "SM_Prop_Lantern_02_Glass"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-04/lookout_lantern.glb",
+    "sha256": "2a0a4daf3ce8e045c6f55544c2761a645395ae00e54d8b87f3693c7635007c01",
+    "animations": []
+  },
+  {
+    "name": "framed_keepsake",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Photo_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0297",
+        "transform": [
+          0.1529858559370041,
+          0.0,
+          -0.9882283806800842,
+          -16.104000091552734,
+          0.0,
+          1.0,
+          0.0,
+          0.5249999761581421,
+          0.9882283806800842,
+          0.0,
+          0.1529858559370041,
+          87.802001953125,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1585596097:1273133783833488",
+        "prefab": "Prefabs/Props/SM_Prop_Photo_01.prefab",
+        "name": "SM_Prop_Photo_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-04/framed_keepsake.glb",
+    "sha256": "07e49aea58408add11f26dcf41600328238b5bd123892bd4c22f7b17486b094a",
+    "animations": []
+  }
+]

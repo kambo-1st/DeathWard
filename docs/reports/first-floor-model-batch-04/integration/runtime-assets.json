@@ -1,0 +1,17 @@
+[
+  {
+    "asset": "pickups/collectible-models/eye-lamp.glb",
+    "sha256": "4a578434ce65af9e0d9ebda80d09e81498a188965e46df5a48f4e4cdae093237",
+    "runtime_identical": true
+  },
+  {
+    "asset": "familiars/fly-helpers/defensive-bumblebee.glb",
+    "sha256": "a8d18b12fb6962353fd4030a2bbe093d6e967a93ec6c001f3373e2e2b456cd67",
+    "runtime_identical": true
+  },
+  {
+    "asset": "familiars/fly-helpers/blue-honeybee.glb",
+    "sha256": "0188cfde6912f6e4dc73678cacbdddc81adc17b6de30c7b1511f0783b072af09",
+    "runtime_identical": true
+  }
+]

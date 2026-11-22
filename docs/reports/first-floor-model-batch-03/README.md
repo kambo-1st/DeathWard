@@ -1,6 +1,6 @@
 # Model batch03: collectible candidates
 
-The user selected continuation after accepted batch02 commit `84afa24d`. The user then selected **A/A/A**. The medicine case, coiled rope and cattle-skull relic are now enabled through their main-game pickup consumers. [Integration, review and checks](integration/README.md). The user accepted the main-game trio ("nice, look goo, next please!"); this checkpoint records that scoped acceptance. The candidate evidence below is retained.
+The user selected continuation after accepted batch02 commit `84afa24d`. The user then selected **A/A/A**. The medicine case, coiled rope and cattle-skull relic are now enabled through their main-game pickup consumers. [Integration, review and checks](integration/README.md). The user accepted the main-game trio ("nice, look goo, next please!"); commit `d29e83fa` records that scoped acceptance. The candidate evidence below is retained.
 
 ![Actual owned-pack choices](candidates/candidates.png)
 
@@ -27,4 +27,4 @@ python3 docs/reports/first-floor-model-batch-03/candidates/run.py
 
 A fresh paused main-game review of the mounted gun, accepted buffalo and seated miner was opened with the original165% preset, three hearts and20 labelled test coins. Its snapshot was verified through the actual Game save/resume path; launch metadata is in `../first-floor-model-batch-01/completion-review/interactive-launch.json`. The window subsequently closed cleanly and its save is retained. Gun/Miner01 acceptance and that batch's commit remain pending; a human question is open. Batch02 coffin/pump/eagle is accepted and committed.
 
-Next: owned-pack choices for Mom's Eye, orbiting flies and blue-fly helpers. The earlier batch remains separate. Other collectibles, Mom's Eye's incorrect onion fallback, remaining helper-fly visuals, earlier recorded regression failures, performance/web/native parity and cross-build save migration remain unfinished. No new parity mechanics are selected here.
+Next: [batch04 owned-pack choices](../first-floor-model-batch-04/README.md) for Mom's Eye, orbiting flies and blue-fly helpers are ready; selection/integration are pending. The earlier batch remains separate. Other collectibles, Mom's Eye's incorrect onion fallback, remaining helper-fly visuals, earlier recorded regression failures, performance/web/native parity and cross-build save migration remain unfinished. No new parity mechanics are selected here.

@@ -229,7 +229,7 @@
       "W-A",
       "C-A"
     ],
-    "status": "A/A/A integrated and scoped human-accepted; included in batch03 checkpoint",
+    "status": "A/A/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-03/README.md",
     "selected": [
       "P-A",
@@ -237,13 +237,36 @@
       "C-A"
     ],
     "integration_report": "../first-floor-model-batch-03/integration/README.md",
-    "human_acceptance": "../first-floor-model-batch-03/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-03/human-acceptance.json",
+    "commit": "d29e83fa"
   },
   "collectible_audit": "../first-floor-model-batch-03/visual-audit.json",
   "collectible_presentations": {
     "bounded_total": 23,
-    "asset_backed": 5,
+    "asset_backed": 7,
     "batch03_acceptance_pending": 0,
-    "authored_or_fallback": 18
+    "authored_or_fallback": 16,
+    "batch04_acceptance_pending": 0
+  },
+  "candidate_batch_04": {
+    "items": [
+      "Mom's Eye55",
+      "Halo of Flies10",
+      "Blue-fly attack helpers"
+    ],
+    "recommended": [
+      "E-A",
+      "H-A",
+      "B-A"
+    ],
+    "selected": [
+      "E-A",
+      "H-A",
+      "B-A"
+    ],
+    "status": "A/A/A integrated and scoped human-accepted; included in batch04 checkpoint",
+    "report": "../first-floor-model-batch-04/README.md",
+    "integration_report": "../first-floor-model-batch-04/integration/README.md",
+    "human_acceptance": "../first-floor-model-batch-04/human-acceptance.json"
   }
 }

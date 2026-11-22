@@ -1,5 +1,7 @@
 # Selected collectible models
 
+Batch04 adds selected Mom's Eye55: the complete Town lamp body/glass, centered at1.05 height, with an authored two-sided brass/cream eye badge. Reproduce with Blender running `scripts/export_eye_lamp.py`; `eye-lamp.manifest.json` records source parts and hashes. The existing item name, backward-shot rule, acquisition and pickup bounds remain unchanged. The user accepted the main-game appearance in batch04.
+
 User selection on2026-11-22: A/A/A. Complete Town suitcase01 (body/lid), rope01 and cow skull01 provide the medicine case195, Whip Worm27 and Cricket's Head4 presentation. Original source geometry/material/UV data remain; the case has an authored two-color pill badge. Rope is tilted48 degrees, then darkened per draw for contrast. All models are uniformly fitted and centered on the existing item anchors; no collider or gameplay changes.
 
 Reproduction:

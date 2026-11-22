@@ -184,6 +184,7 @@ class Game {
     bool balanceMomsEyeOpen=false;
     bool balanceSacrificeOpen=false;
     bool reviewSacrifice=false;
+    bool reviewFlyModels=false; // Eye/Halo pickups and two labelled attack helpers.
     bool reviewCollectibleModels=false; // Three test pickups; ordinary item effects.
     bool reviewSupportModels=false; // Generated keeper plus a test pump/familiar.
     bool balanceBeggarOpen=false,balanceBeggarExplosionsOpen=false;

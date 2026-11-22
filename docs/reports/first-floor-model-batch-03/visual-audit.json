@@ -2,8 +2,8 @@
   "scope": "bounded current first-floor collectible/trinket consumers, excluding legacy My Shadow/Skatole/1up and custom DW items",
   "collectibles": 21,
   "trinkets": 2,
-  "owned_pack_item_presentations": 5,
-  "authored_or_fallback_item_presentations": 18,
+  "owned_pack_item_presentations": 7,
+  "authored_or_fallback_item_presentations": 16,
   "items": [
     {
       "kind": "collectible",
@@ -57,7 +57,7 @@
       "kind": "collectible",
       "id": 10,
       "name": "Halo of Flies",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -81,7 +81,7 @@
       "kind": "collectible",
       "id": 55,
       "name": "Mom's Eye",
-      "presentation": "authored geometry or generic fallback"
+      "presentation": "owned pack; scoped appearance accepted"
     },
     {
       "kind": "collectible",
@@ -145,14 +145,14 @@
     }
   ],
   "helper_visuals": [
-    "Halo of Flies: procedural orbitals and pickup pair",
-    "Blue flies: procedural allied fly bodies/wings"
+    "Halo of Flies: mint owned bumblebee orbitals and pickup pair; scoped appearance accepted",
+    "Blue flies: blue owned honeybee helpers; scoped appearance accepted"
   ],
   "priority_findings": [
     {
       "item": 55,
       "path": "src/render/Renderer.cpp treasure collectible else branch",
-      "finding": "Mom's Eye uses the generic onion-shaped fallback; dedicated display absent"
+      "finding": "Corrected in batch04: dedicated owned eye lamp across shared item producers; scoped appearance accepted"
     },
     {
       "path": "src/render/Renderer.cpp treasure/shop/machineCollectibles branches",
@@ -167,6 +167,9 @@
   "selected_replacements": [
     "isaac:collectible:195",
     "isaac:trinket:27",
-    "isaac:collectible:4"
-  ]
+    "isaac:collectible:4",
+    "isaac:collectible:55",
+    "isaac:collectible:10"
+  ],
+  "current_report": "../first-floor-model-batch-04/integration/README.md"
 }

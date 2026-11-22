@@ -4,6 +4,7 @@
 #include "render/EnemyModels.hpp"
 #include "render/SupportModels.hpp"
 #include "render/CollectibleModels.hpp"
+#include "render/FlyHelperModels.hpp"
 #include "render/TownActorModels.hpp"
 #include "render/PlayerModel.hpp"
 #include "render/PostProcess.hpp"
@@ -62,6 +63,7 @@ class Renderer {
         animalModels_.unload();
         enemyModels_.unload();
         collectibleModels_.unload();
+        flyHelperModels_.unload();
         coffinKeeperModel_.unload();bloodPumpModel_.unload();eagleFamiliarModel_.unload();
         characterModels_.unload();
         westernScene_.unload();
@@ -89,6 +91,7 @@ class Renderer {
     AnimalModels animalModels_;
     EnemyModels enemyModels_;
     CollectibleModels collectibleModels_;
+    FlyHelperModels flyHelperModels_;
     CoffinKeeperModel coffinKeeperModel_;
     BloodPumpModel bloodPumpModel_;
     EagleFamiliarModel eagleFamiliarModel_;

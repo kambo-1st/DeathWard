@@ -953,9 +953,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     // One model identity in every existing item producer; gameplay owns all
     // admission, prices, contact geometry and saved collection clocks.
+    const auto haloItem=[](const ItemKey &key){return key==ItemKey{"isaac",ItemKind::Collectible,10};};
+    const auto itemModelReady=[&](const ItemKey &key){return haloItem(key)?flyHelperModels_.ready(false):collectibleModels_.ready(key);};
     const auto visitCollectibleModels=[&](auto emit){
         const auto collectible=[&](int id,Vector3 at){emit(ItemKey{"isaac",ItemKind::Collectible,uint32_t(id)},at,1.f);};
-        for(int i=0;i<run.arena.roomCount();++i)if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&distance(run.player.position,run.rewardPosition(i))<60){
+        for(int i=0;i<run.arena.roomCount();++i)if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&(!run.hasSourceBoss(i)||run.arena.bossRewardPedestal)&&distance(run.player.position,run.rewardPosition(i))<60){
             auto at=run.rewardPosition(i);at.y=1.35f+.07f*std::sin(float(run.stats.duration)*2);collectible(run.treasureUpgradeItem(i),at);
         }
         const auto stock=[&](int id,Vector3 at){at.y=1.1f+.08f*std::sin(float(run.stats.duration)*2);collectible(id,at);};
@@ -969,8 +971,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             emit(p.item,at,scale);
         }
     };
-    visitCollectibleModels([&](const ItemKey &key,Vector3,float){collectibleModels_.prepare(key);});
-    const auto drawCollectibleModels=[&](Shader shader,Texture2D shadowMap){visitCollectibleModels([&](const ItemKey &key,Vector3 at,float scale){collectibleModels_.draw(key,at,scale,shader,shadowMap);});};
+    visitCollectibleModels([&](const ItemKey &key,Vector3,float){if(haloItem(key))flyHelperModels_.prepare(false);else collectibleModels_.prepare(key);});
+    if(!run.haloFlies.empty())flyHelperModels_.prepare(false);
+    if(!run.blueFlies.empty())flyHelperModels_.prepare(true);
+    const auto drawCollectibleModels=[&](Shader shader,Texture2D shadowMap){visitCollectibleModels([&](const ItemKey &key,Vector3 at,float scale){if(haloItem(key))flyHelperModels_.pickup(at,run.stats.duration,shader,shadowMap);else collectibleModels_.draw(key,at,scale,shader,shadowMap);});};
+    const auto drawFlyHelpers=[&](Shader shader,Texture2D shadowMap){
+        for(const auto &f:run.haloFlies)if(f.room==run.room)flyHelperModels_.draw(false,f.position,sub(f.position,f.previous),f.id,run.stats.duration,shader,shadowMap);
+        for(const auto &f:run.blueFlies)if(f.alive&&f.room==run.room)flyHelperModels_.draw(true,f.position,f.nativeVelocity,f.id,run.stats.duration,shader,shadowMap);
+    };
     auto solids = [&](bool depthOnly) {
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
@@ -1134,7 +1142,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                          pedestalGeometry::Height,pedestalGeometry::Sides,Border);
             if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)) {
                 const float y=1.35f+.07f*std::sin(float(run.stats.duration)*2);
-                if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(run.treasureUpgradeItem(i))})) {
+                if(itemModelReady({"isaac",ItemKind::Collectible,uint32_t(run.treasureUpgradeItem(i))})) {
                     // Selected mesh uses the shared light/depth passes.
                 } else if(run.treasureUpgradeItem(i)==255) {
                     const Color steel{167,182,187,255},shade{74,86,92,255};
@@ -1182,7 +1190,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
         const auto drawStockCollectible=[&](Vector3 p,int item) {
-            if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(item)}))return;
+            if(itemModelReady({"isaac",ItemKind::Collectible,uint32_t(item)}))return;
             const float y=1.1f+.08f*std::sin(float(run.stats.duration)*2);
             if(item==195) {
                 DrawSphereEx({p.x,y,p.z},.48f,6,8,Color{114,65,43,255});
@@ -1289,6 +1297,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawAssetEnemies(meshDepth, {});
         drawSupportModels(meshDepth,{});
         drawCollectibleModels(meshDepth,{});
+        drawFlyHelpers(meshDepth,{});
         drawCampfires(meshDepth,{});
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
@@ -1356,6 +1365,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
     drawCollectibleModels(lighting.actorShader(),lighting.texture());
+    drawFlyHelpers(lighting.actorShader(),lighting.texture());
     for (const auto &passage : run.arena.passages) {
         if(passage.secret)continue;
         if (!visible(passage.floor))
@@ -1464,7 +1474,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(int i=0;i<3;++i)DrawCube(add(site.center,{float(i-1)*.6f,.06f,float(i%2)*.7f}),1.8f,.12f,.2f,Color{69,44,33,255});
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
-        if(collectibleModels_.ready({"isaac",ItemKind::Collectible,uint32_t(item.item)}))continue;
+        if(itemModelReady({"isaac",ItemKind::Collectible,uint32_t(item.item)}))continue;
         if(item.item==8&&eagleFamiliarModel_.ready())continue;
         auto p=item.position;p.y=.7f+.06f*std::sin(float(run.stats.duration)*3);shadow(p,.5f);
         if(item.item==343)continue; // Owned key mesh is in the lit/shadowed key pass.
@@ -1518,7 +1528,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(pickup.color==5||pickup.color==10)for(float x:{-.22f,.05f,.22f})DrawSphereEx(add(p,{x*scale,.16f*scale,0}),.045f*scale,4,5,ColorAlpha(pickup.color==5?Paper:Color{85,126,176,255},scale));
     }
     for(const auto &pickup:run.trinketPickups)if(pickup.room==run.room) {
-        if(collectibleModels_.ready(pickup.item))continue;
+        if(itemModelReady(pickup.item))continue;
         auto at=pickup.position;at.y=.65f+.06f*std::sin(float(run.stats.duration)*3);
         float scale=1;
         if(pickup.timing.phase==TrinketTiming::Phase::Appear)at.y+=1.2f*(1-std::min(1.f,float(pickup.timing.frame)/TrinketTiming::DropFrame));
@@ -1586,6 +1596,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         DrawCircle3D({at.x,at.y+.25f,at.z},pulse,{0,1,0},90,shield);
     }
     for(const auto &fly:run.haloFlies) {
+        if(fly.room!=run.room||flyHelperModels_.ready(false))continue;
         shadow(fly.position,.24f);haloFlyModel(fly.position,float(run.stats.duration));
     }
     for(const auto &f:run.brotherBobbies)if(f.room==run.room) {
@@ -1594,6 +1605,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         brotherBobbyModel(add(f.position,{0,.18f+.04f*std::sin(float(run.stats.duration)*3),0}),sub(run.player.aim,run.player.position));
     }
     for(const auto &fly:run.blueFlies) {
+        if(!fly.alive||fly.room!=run.room||flyHelperModels_.ready(true))continue;
         DrawSphere(fly.position,.14f,{78,141,205,255});
         DrawSphere(add(fly.position,{-.14f,.1f,0}),.1f,ColorAlpha(Paper,.6f));
         DrawSphere(add(fly.position,{.14f,.1f,0}),.1f,ColorAlpha(Paper,.6f));
@@ -1915,7 +1927,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     [&](const Enemy *e) { return outlineEligible(*e); }) ||
         (coffinKeeperModel_.ready()&&run.arena.rooms[size_t(run.room)].sourceSecretTemplate==8&&!run.arena.rooms[size_t(run.room)].keeper.destroyed)||
         (bloodPumpModel_.ready()&&std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room&&m.phase!=BloodMachine::Phase::Broken;}))||
-        (eagleFamiliarModel_.ready()&&!run.brotherBobbies.empty()))
+        (eagleFamiliarModel_.ready()&&!run.brotherBobbies.empty())||
+        (flyHelperModels_.ready(false)&&!run.haloFlies.empty())||
+        (flyHelperModels_.ready(true)&&!run.blueFlies.empty()))
         postProcess_.outlineOccluded(camera, [&] {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && !enemyModels_.ready(*e))
@@ -1924,6 +1938,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
             drawSupportModels(shader,{},true);
+            drawFlyHelpers(shader,{});
         });
     for (const auto &e : run.enemies)
         if (e.alive && e.maxHp>0 && !e.dyingEggy() && !(e.adultLeech&&e.adultLeech->intangible) && (e.hp < e.maxHp || e.id == hoveredEnemy) && e.kind != EnemyKind::Boss) {

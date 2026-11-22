@@ -1,0 +1,58 @@
+{
+  "recipe": "scripts/export_fly_helper_models.py",
+  "assets": [
+    {
+      "source": "assets/animals/bumblebee.glb",
+      "source_sha256": "cbbf6a3355485651f1335b4d7400c148f763140bbfc31b12db08f98172f5b09b",
+      "file": "defensive-bumblebee.glb",
+      "sha256": "a8d18b12fb6962353fd4030a2bbe093d6e967a93ec6c001f3373e2e2b456cd67",
+      "source_binary_prefix_preserved": true,
+      "vertex_colors": 1296,
+      "joints": 57,
+      "clips": [
+        "Attack",
+        "Death",
+        "Fly",
+        "IdleA",
+        "IdleB"
+      ],
+      "band_rgb": [
+        104,
+        224,
+        176
+      ],
+      "body_rgb": [
+        35,
+        77,
+        69
+      ]
+    },
+    {
+      "source": "assets/animals/honeybee.glb",
+      "source_sha256": "dd3f9f8fd3e039cde89e74dd9abb9c996c7403d1471d821fe3a648e2eb027e03",
+      "file": "blue-honeybee.glb",
+      "sha256": "0188cfde6912f6e4dc73678cacbdddc81adc17b6de30c7b1511f0783b072af09",
+      "source_binary_prefix_preserved": true,
+      "vertex_colors": 1319,
+      "joints": 57,
+      "clips": [
+        "Attack",
+        "Death",
+        "Fly",
+        "IdleA",
+        "IdleB"
+      ],
+      "band_rgb": [
+        65,
+        158,
+        245
+      ],
+      "body_rgb": [
+        30,
+        60,
+        103
+      ]
+    }
+  ],
+  "adaptation": "Isolated vertex-color material palette; original positions/normals/UV/indices/skin/animation bytes retained"
+}

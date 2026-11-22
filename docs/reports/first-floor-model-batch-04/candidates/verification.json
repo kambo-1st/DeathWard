@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-22",
+  "accepted_previous_commit": "d29e83fa",
+  "status": "candidates only; selection and integration pending",
+  "recommended": [
+    "E-A",
+    "H-A",
+    "B-A"
+  ],
+  "selected": [],
+  "production_changes": false,
+  "source_meshes_unchanged_from_head": true,
+  "static_props": 2,
+  "unique_insect_assets": [
+    {
+      "path": "assets/animals/honeybee.glb",
+      "sha256": "dd3f9f8fd3e039cde89e74dd9abb9c996c7403d1471d821fe3a648e2eb027e03",
+      "unchanged_from_head": true,
+      "joints": 57,
+      "clips": [
+        "Attack",
+        "Death",
+        "Fly",
+        "IdleA",
+        "IdleB"
+      ]
+    },
+    {
+      "path": "assets/animals/bumblebee.glb",
+      "sha256": "cbbf6a3355485651f1335b4d7400c148f763140bbfc31b12db08f98172f5b09b",
+      "unchanged_from_head": true,
+      "joints": 57,
+      "clips": [
+        "Attack",
+        "Death",
+        "Fly",
+        "IdleA",
+        "IdleB"
+      ]
+    }
+  ],
+  "unique_clips": 10,
+  "unique_pose_samples": 50,
+  "loaded_clip_evaluations": 20,
+  "bounded_pose_evaluations": 100,
+  "lit_views": 12,
+  "visually_inspected": [
+    "candidates.png",
+    "eye-detail.png",
+    "halo-detail.png",
+    "blue-flies-detail.png"
+  ],
+  "render_log": "render.log",
+  "pending": [
+    "Human model choice",
+    "Eye / rear-shot cue",
+    "Friendly helper palette separated from enemy assets",
+    "Final gameplay scale and saved animation anchoring",
+    "Main-game integration and human acceptance"
+  ]
+}

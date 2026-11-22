@@ -1,0 +1,26 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.31s
+18:51:06 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+18:51:06 | INFO: Starting glTF 2.0 export
+18:51:06 | INFO: Extracting primitive: Mesh.1087
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Mesh.1088
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere.001
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere.002
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere.003
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere.004
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Extracting primitive: Sphere.005
+18:51:06 | INFO: Primitives created: 1
+18:51:06 | INFO: Finished glTF 2.0 export in 0.10291910171508789 s
+
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

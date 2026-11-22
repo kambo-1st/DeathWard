@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
     std::filesystem::path balancePresetPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
-    bool reviewSacrifice=false,reviewSupportModels=false,reviewCollectibleModels=false;
+    bool reviewSacrifice=false,reviewSupportModels=false,reviewCollectibleModels=false,reviewFlyModels=false;
     bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false,reviewSecretRoom=false,reviewSuperSecretRoom=false,reviewCoinBeggar=false,reviewBeggarExplosions=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
@@ -112,6 +112,7 @@ int main(int argc, char **argv) {
         }
         else if(arg=="--review-shop-grab-bag")reviewShopGrabBag=true;
         else if(arg=="--review-sacrifice")reviewSacrifice=true;
+        else if(arg=="--review-fly-models")reviewFlyModels=true;
         else if(arg=="--review-collectible-models")reviewCollectibleModels=true;
         else if(arg=="--review-support-models")reviewSupportModels=true;
         else if(arg=="--review-beggar-explosions"){reviewBeggarExplosions=reviewSuperSecretRoom=true;}
@@ -364,6 +365,7 @@ int main(int argc, char **argv) {
                          " --seed NUMBER        Repeatable expedition seed\n "
                          " --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n"
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
+                         " --review-fly-models  Eye lamp, defensive bees and attack helper review\n"
                          " --review-collectible-models  Case, rope and skull test pickup review\n"
                          " --review-support-models   Coffin, blood pump and test eagle review\n"
                          " --review-sacrifice        Start beside a generated sacrifice spike plate\n"
@@ -581,7 +583,7 @@ int main(int argc, char **argv) {
         game.expeditionPacing = expeditionPacing;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;
-        game.reviewCollectibleModels=reviewCollectibleModels;game.reviewSupportModels=reviewSupportModels;game.reviewSacrifice=reviewSacrifice;game.reviewBeggarExplosions=reviewBeggarExplosions;game.reviewCoinBeggar=reviewCoinBeggar;game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
+        game.reviewFlyModels=reviewFlyModels;game.reviewCollectibleModels=reviewCollectibleModels;game.reviewSupportModels=reviewSupportModels;game.reviewSacrifice=reviewSacrifice;game.reviewBeggarExplosions=reviewBeggarExplosions;game.reviewCoinBeggar=reviewCoinBeggar;game.reviewSuperSecretRoom=reviewSuperSecretRoom;game.reviewSecretRoom=reviewSecretRoom;game.reviewLatchKey=reviewLatchKey;game.reviewSqueezy=reviewSqueezy;game.reviewChestPool=reviewChestPool;game.reviewWireCoatHanger=reviewWireCoatHanger;game.reviewWoodenChests=reviewWoodenChests;game.reviewGoldenChest=reviewGoldenChest;game.reviewActives=reviewActives;game.reviewTrinkets=reviewTrinkets;game.reviewPowerups=reviewPowerups;game.reviewSourceRoomTemplate=reviewSourceRoom;game.reviewRoomIndex=reviewRoom;game.reviewShopPurchase=reviewShopPurchase;game.reviewShopKeyPurchase=reviewShopKeyPurchase;game.reviewShopStock=reviewShopStock;game.reviewShopBattery=reviewShopBattery;game.reviewShopGrabBag=reviewShopGrabBag;game.reviewGoldenKey=reviewGoldenKey;
         game.audioSettings = audioSettings; game.visualSettings = visualSettings; game.audioStatus = audioStatus;
         game.visualStyle = styleChoice.value_or(dw::VisualStyle::Original);
         auto savedAudioSettings = audioSettings;

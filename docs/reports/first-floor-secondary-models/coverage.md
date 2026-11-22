@@ -1,5 +1,7 @@
 # Opening-floor model coverage
 
+**Current:** batch03 is accepted and committed as `d29e83fa`. [Batch04 selected A/A/A](../first-floor-model-batch-04/integration/README.md) is enabled: eye lamp55, mint bumblebee defensive pair and smaller blue honeybee attack helpers. Developer checks and scoped human appearance acceptance pass; batch04 is included in this checkpoint. Next: BOGO Bombs, Breakfast and Steam Sale candidates. The bounded item audit has7 asset-backed displays and16 authored/fallback displays; attack helpers are counted separately.
+
 [Current next choices and collectible audit](../first-floor-model-batch-03/README.md): selected medicine case, coiled rope and cattle-skull relic are integrated. Main-game checks and scoped human acceptance pass; batch03 is included in this checkpoint. The earlier gun/miner review has reopened; acceptance/commit remain pending.
 
 **Latest:** [Batch02 selected A/A/A](../first-floor-model-batch-02/integration/README.md) is enabled: coffin secret keeper, quarry-engine blood pump and animated eagle Brother Bobby. Combined main-game developer checks pass, and the user accepted these three and requested their checkpoint commit. The unchanged original Bobby seed-witness test failure is recorded separately. Cape buffalo is human-accepted; explicit mounted-gun/Miner01 acceptance and batch01 commit remain open.

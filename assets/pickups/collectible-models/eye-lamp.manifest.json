@@ -1,0 +1,62 @@
+{
+  "recipe": "scripts/export_eye_lamp.py",
+  "source": "assets/town/town.glb",
+  "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+  "parts": [
+    {
+      "asset": "part_0323",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -12.92300033569336,
+        0.0,
+        1.0,
+        0.0,
+        3.99399995803833,
+        0.0,
+        0.0,
+        1.0,
+        -18.395000457763672,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "object": "1485281318:1011461379307374",
+      "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+      "name": "SM_Prop_Lantern_Lit_02"
+    },
+    {
+      "asset": "part_0324",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        -12.92300033569336,
+        0.0,
+        1.0,
+        0.0,
+        4.172760486602783,
+        0.0,
+        0.0,
+        1.0,
+        -18.395000457763672,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "object": "1485281318:1890567401564294",
+      "prefab": "Prefabs/Props/SM_Prop_Lantern_Lit_02.prefab",
+      "name": "SM_Prop_Lantern_02_Glass"
+    }
+  ],
+  "file": "eye-lamp.glb",
+  "sha256": "4a578434ce65af9e0d9ebda80d09e81498a188965e46df5a48f4e4cdae093237",
+  "adaptations": [
+    "Complete original body/glass centered and uniformly fitted to1.05 height",
+    "Authored two-sided brass/cream/dark eye badge; visual cue only"
+  ]
+}

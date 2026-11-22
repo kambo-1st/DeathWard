@@ -1,0 +1,13 @@
+E-A  LOOKOUT LANTERN view=0 scale=1.68843 height=1.1 span=0.365261
+E-A  LOOKOUT LANTERN view=1 scale=1.68843 height=1.1 span=0.365261
+E-B  FRAMED KEEPSAKE view=0 scale=2.35273 height=0.689356 span=0.9
+E-B  FRAMED KEEPSAKE view=1 scale=2.35273 height=0.689356 span=0.9
+H-A  BUMBLEBEE PAIR view=0 scale=10.4568 height=0.892124 span=0.9
+H-A  BUMBLEBEE PAIR view=1 scale=10.4568 height=0.603926 span=1.12048
+H-B  HONEYBEE PAIR view=0 scale=10.6797 height=0.784022 span=0.9
+H-B  HONEYBEE PAIR view=1 scale=10.6797 height=0.600672 span=0.92258
+B-A  SMALL HONEYBEE view=0 scale=7.71314 height=0.566238 span=0.65
+B-A  SMALL HONEYBEE view=1 scale=7.71314 height=0.433819 span=0.666308
+B-B  SMALL BUMBLEBEE view=0 scale=7.5521 height=0.644312 span=0.65
+B-B  SMALL BUMBLEBEE view=1 scale=7.5521 height=0.436169 span=0.809235
+PASS two complete props; two insects loaded in four configurations; 20 loaded clips / 100 bounded samples; twelve lit views; no production changes
