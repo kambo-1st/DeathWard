@@ -1,0 +1,36 @@
+{
+  "batch": "09",
+  "status": "A/A/A integrated and scoped human-accepted; commit pending",
+  "recommended": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "choices": [
+    {
+      "number": 1,
+      "role": "loose health",
+      "A": "heart-faceted",
+      "B": "heart-pouch",
+      "A_source": "authored heart mesh; not a pack asset"
+    },
+    {
+      "number": 2,
+      "role": "loose money",
+      "A": "coin-token",
+      "B": "coin-nugget"
+    },
+    {
+      "number": 3,
+      "role": "dynamite",
+      "A": "dynamite-stick",
+      "B": "dynamite-bundle",
+      "charge_units_per_model": 1
+    }
+  ],
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ]
+}

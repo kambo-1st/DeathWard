@@ -1,0 +1,204 @@
+{
+  "recipe": "scripts/export_breakable_models.py",
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "models": [
+    {
+      "name": "clay-pot",
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+      "prefab": "Prefabs/Props/SM_Prop_PlantPot_02.prefab",
+      "parts": [
+        {
+          "asset": "part_0296",
+          "transform": [
+            -0.8222432136535645,
+            0.0,
+            0.5691362619400024,
+            90.9280014038086,
+            0.0,
+            1.0,
+            0.0,
+            1.7719999551773071,
+            -0.5691362619400024,
+            0.0,
+            -0.8222432136535645,
+            -44.566253662109375,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "1579413309:1153387728714064",
+          "prefab": "Prefabs/Props/SM_Prop_PlantPot_02.prefab",
+          "name": "SM_Prop_PlantPot_02 (2)"
+        }
+      ],
+      "intact": {
+        "file": "clay-pot.glb",
+        "sha256": "64c4e15675658a406dbb94650cc8908be78031c6dfce0d4ec039e16fa90ec1fc",
+        "min_z_up": [
+          -0.5000000596046448,
+          -0.48929157853126526,
+          0.0
+        ],
+        "max_z_up": [
+          0.5000000596046448,
+          0.48929157853126526,
+          0.8569623231887817
+        ],
+        "faces": 142
+      },
+      "broken": {
+        "file": "clay-pot-broken.glb",
+        "sha256": "18fc1daf89d8b3609011f7a5df854cd4cc0070b30bbd4ebb966c52804d33c22a",
+        "min_z_up": [
+          -0.44630563259124756,
+          -0.4218471646308899,
+          0.004876750987023115
+        ],
+        "max_z_up": [
+          0.4546603262424469,
+          0.4230874180793762,
+          0.10000000149011612
+        ],
+        "faces": 144
+      }
+    },
+    {
+      "name": "tnt-box",
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+      "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+      "parts": [
+        {
+          "asset": "part_0193",
+          "transform": [
+            0.5693275332450867,
+            0.0,
+            0.8221108317375183,
+            123.61699676513672,
+            0.0,
+            1.0,
+            0.0,
+            4.460000038146973,
+            -0.8221108317375183,
+            0.0,
+            0.5693275332450867,
+            90.23600006103516,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "505538837:1750966419667470",
+          "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "name": "SM_Prop_Tnt_Box"
+        }
+      ],
+      "intact": {
+        "file": "tnt-box.glb",
+        "sha256": "78db7dc85257ff99c6960fadb07f7957dd92064cd5ed82c96705845621208207",
+        "min_z_up": [
+          -0.5,
+          -0.4316956400871277,
+          0.0
+        ],
+        "max_z_up": [
+          0.5,
+          0.4316956102848053,
+          0.5879036784172058
+        ],
+        "faces": 946
+      },
+      "broken": {
+        "file": "tnt-box-broken.glb",
+        "sha256": "099e844f30a8805918b7bb75218a7c2d16f1840543a950e1d7bf36d80e0bf243",
+        "min_z_up": [
+          -0.3999632000923157,
+          -0.3732525706291199,
+          0.006069061812013388
+        ],
+        "max_z_up": [
+          0.4079171419143677,
+          0.3820131719112396,
+          0.09999999403953552
+        ],
+        "faces": 1221
+      }
+    },
+    {
+      "name": "powder-barrel",
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+      "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0204",
+          "transform": [
+            0.8823733329772949,
+            0.0,
+            -0.4705500304698944,
+            92.35282135009766,
+            0.0,
+            1.0,
+            0.0,
+            1.2139999866485596,
+            0.4705500304698944,
+            0.0,
+            0.8823733329772949,
+            64.44586944580078,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "585514583:1996911910993298",
+          "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+          "name": "SM_Prop_Tnt_Barrel_01 (7)"
+        }
+      ],
+      "intact": {
+        "file": "powder-barrel.glb",
+        "sha256": "4c150a82a7d5639375b3b200a47b78d05181667f4bb7650c3086c16da7c28ad1",
+        "min_z_up": [
+          -0.4092116057872772,
+          -0.41694191098213196,
+          0.0
+        ],
+        "max_z_up": [
+          0.4092116057872772,
+          0.41694194078445435,
+          1.0
+        ],
+        "faces": 784
+      },
+      "broken": {
+        "file": "powder-barrel-broken.glb",
+        "sha256": "6d5282adbdfd382b2c07cf6184a22528a4c6ecbd4b879b89a0fee106cbbcbd49",
+        "min_z_up": [
+          -0.45504167675971985,
+          -0.4374977648258209,
+          0.005576294381171465
+        ],
+        "max_z_up": [
+          0.4630369246006012,
+          0.43192851543426514,
+          0.09999999403953552
+        ],
+        "faces": 990
+      }
+    }
+  ],
+  "adaptations": [
+    "Uniform intact normalization; runtime fits the existing collision bounds",
+    "Four separated low debris sections cut from original mesh copies",
+    "Damage, fuse, collision and rewards remain Simulation-owned"
+  ]
+}

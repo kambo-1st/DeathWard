@@ -1,0 +1,236 @@
+[
+  {
+    "name": "medicine_pouch",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0271",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -6.114999771118164,
+          0.0,
+          1.0,
+          0.0,
+          -0.02800000086426735,
+          0.0,
+          0.0,
+          1.0,
+          -42.70600128173828,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1072984851:1308709337793218",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+        "name": "SM_Prop_Sack_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/medicine_pouch.glb",
+    "sha256": "96c403dcc3f473ef10a3372da41183deb7f4b2bf47bb3d7d2a9be5840281578d",
+    "animations": []
+  },
+  {
+    "name": "medicine_bottle",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0094",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -10.531999588012695,
+          0.0,
+          1.0,
+          0.0,
+          1.2589999437332153,
+          0.0,
+          0.0,
+          1.0,
+          -12.847999572753906,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "206682124:1511784397513214",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_03.prefab",
+        "name": "SM_Prop_Bottle_03 (6)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/medicine_bottle.glb",
+    "sha256": "a80fb48c27d7bb78c52adf1584a9d5f1dea5912cc57c5471d150948efb6800f9",
+    "animations": []
+  },
+  {
+    "name": "coin_token",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0160",
+        "transform": [
+          0.7452719807624817,
+          0.0,
+          0.6667606234550476,
+          -14.390294075012207,
+          0.0,
+          1.0,
+          0.0,
+          1.2670999765396118,
+          -0.6667606234550476,
+          0.0,
+          0.7452719807624817,
+          -12.93416690826416,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "529390767:1200326791346388",
+        "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+        "name": "SM_Prop_Poker_Chip_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/coin_token.glb",
+    "sha256": "c680b3eee2cb6ec00e5225986f73a5d6910f802696ea73f23a1c76c32ead2b1c",
+    "animations": []
+  },
+  {
+    "name": "coin_nugget",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Gold_Nugget_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0323",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          56.576175689697266,
+          0.0,
+          1.0,
+          0.0,
+          -0.31209999322891235,
+          0.0,
+          0.0,
+          1.0,
+          21.590795516967773,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1745496298:1100876338342808",
+        "prefab": "Prefabs/Props/SM_Prop_Gold_Nugget_01.prefab",
+        "name": "SM_Prop_Gold_Nugget_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/coin_nugget.glb",
+    "sha256": "63061ce3cf02b0bdb3b613392230c49f54669eb3b30f993eed751e8c8d5b1bbe",
+    "animations": []
+  },
+  {
+    "name": "tnt_box",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+    "parts": [
+      {
+        "asset": "part_0193",
+        "transform": [
+          0.5693275332450867,
+          0.0,
+          0.8221108317375183,
+          123.61699676513672,
+          0.0,
+          1.0,
+          0.0,
+          4.460000038146973,
+          -0.8221108317375183,
+          0.0,
+          0.5693275332450867,
+          90.23600006103516,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "505538837:1750966419667470",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "name": "SM_Prop_Tnt_Box"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/tnt_box.glb",
+    "sha256": "ff49702d043d6913a8d6ae3c3f7d25f3d6d855aab7ce0be30335dc4b1ad70721",
+    "animations": []
+  },
+  {
+    "name": "tnt_detonator",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Detonator_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0234",
+        "transform": [
+          0.8233473896980286,
+          0.3007889688014984,
+          -0.48127445578575134,
+          91.0469970703125,
+          -0.34316572546958923,
+          0.9392748475074768,
+          -4.379481106298044e-05,
+          1.2549999952316284,
+          0.4520358443260193,
+          0.16519294679164886,
+          0.8765699863433838,
+          62.25600051879883,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "817882989:1286605837594756",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Detonator_01.prefab",
+        "name": "SM_Prop_Tnt_Detonator_01 (1)"
+      },
+      {
+        "asset": "part_0235",
+        "transform": [
+          0.8233473896980286,
+          0.3007889688014984,
+          -0.48127445578575134,
+          91.14132690429688,
+          -0.34316572546958923,
+          0.9392748475074768,
+          -4.379481106298044e-05,
+          1.6269757747650146,
+          0.4520358443260193,
+          0.16519294679164886,
+          0.8765699863433838,
+          62.3665771484375,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "817882989:1164109595669590",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Detonator_01.prefab",
+        "name": "SM_Prop_Tnt_Detonator_Handle_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-09-research/tnt_detonator.glb",
+    "sha256": "c85844b63e1f40d6bac565b8854f9a8fc159d602ff68b6ce348958cfdf11c8f9",
+    "animations": []
+  }
+]

@@ -1,0 +1,317 @@
+[
+  {
+    "name": "pot_round",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_PlantPot_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0291",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -32.099998474121094,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          85.29999542236328,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1515927845:1017141482415768",
+        "prefab": "Prefabs/Props/SM_Prop_PlantPot_03.prefab",
+        "name": "SM_Prop_PlantPot_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/pot_round.glb",
+    "sha256": "ca9384b8d2caae33461ee05dd1e00e1c55cb481b72a59bde86b987f8c81ff3db",
+    "animations": []
+  },
+  {
+    "name": "pot_wide",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_PlantPot_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0062",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          46.00382614135742,
+          0.0,
+          1.0,
+          0.0,
+          1.307329773902893,
+          0.0,
+          0.0,
+          1.0,
+          40.834556579589844,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "109662992:1961906746629936",
+        "prefab": "Prefabs/Props/SM_Prop_PlantPot_01.prefab",
+        "name": "SM_Prop_PlantPot_01 (2)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/pot_wide.glb",
+    "sha256": "26c895a38136d724ad7a60f964327d0d6110720384882c5b3f71bb833dcf7a52",
+    "animations": []
+  },
+  {
+    "name": "tnt_box",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+    "parts": [
+      {
+        "asset": "part_0193",
+        "transform": [
+          0.5693275332450867,
+          0.0,
+          0.8221108317375183,
+          123.61699676513672,
+          0.0,
+          1.0,
+          0.0,
+          4.460000038146973,
+          -0.8221108317375183,
+          0.0,
+          0.5693275332450867,
+          90.23600006103516,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "505538837:1750966419667470",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "name": "SM_Prop_Tnt_Box"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/tnt_box.glb",
+    "sha256": "ff49702d043d6913a8d6ae3c3f7d25f3d6d855aab7ce0be30335dc4b1ad70721",
+    "animations": []
+  },
+  {
+    "name": "closed_crate",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Crate_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0197",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -17.266000747680664,
+          0.0,
+          1.0,
+          0.0,
+          0.020999999716877937,
+          0.0,
+          0.0,
+          1.0,
+          102.88899993896484,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "544948540:1974190181668560",
+        "prefab": "Prefabs/Props/SM_Prop_Crate_02.prefab",
+        "name": "SM_Prop_Crate_02 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/closed_crate.glb",
+    "sha256": "8952576aaf94c2f5aa15c22288c07724c88717c5f39ec0d3349aaac75f198613",
+    "animations": []
+  },
+  {
+    "name": "powder_tnt_barrel",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0204",
+        "transform": [
+          0.8823733329772949,
+          0.0,
+          -0.4705500304698944,
+          92.35282135009766,
+          0.0,
+          1.0,
+          0.0,
+          1.2139999866485596,
+          0.4705500304698944,
+          0.0,
+          0.8823733329772949,
+          64.44586944580078,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "585514583:1996911910993298",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "name": "SM_Prop_Tnt_Barrel_01 (7)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/powder_tnt_barrel.glb",
+    "sha256": "ac4d4d5cb4fa7d1eeb47d54b0c0334bc10ac6ef28776ad8499e91d075daa91bc",
+    "animations": []
+  },
+  {
+    "name": "powder_wood_barrel",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Barrel_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0077",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.048999786376953,
+          0.0,
+          1.0,
+          0.0,
+          0.7400000095367432,
+          0.0,
+          0.0,
+          1.0,
+          12.791999816894531,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "161909226:1358722407381910",
+        "prefab": "Prefabs/Props/SM_Prop_Barrel_01.prefab",
+        "name": "SM_Prop_Barrel_01 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/powder_wood_barrel.glb",
+    "sha256": "0686698090401d4c541b7bdf0ff51cdcf69605654e56db951d9780b4871bc717",
+    "animations": []
+  },
+  {
+    "name": "pot_town",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Pot_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0301",
+        "transform": [
+          0.4305942952632904,
+          0.0,
+          -0.9025455713272095,
+          -19.1200008392334,
+          0.0,
+          1.0,
+          0.0,
+          0.3610000014305115,
+          0.9025455713272095,
+          0.0,
+          0.4305942952632904,
+          -20.562999725341797,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1270649486:1288878496670072",
+        "prefab": "Prefabs/Props/SM_Prop_Pot_01.prefab",
+        "name": "SM_Prop_Pot_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/pot_town.glb",
+    "sha256": "b4fbbd0a25bf8a5e485483ca586130c9df17bb3592f30dbee8326eeb2a7a18a6",
+    "animations": []
+  },
+  {
+    "name": "pot_02",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_PlantPot_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0296",
+        "transform": [
+          -0.8222432136535645,
+          0.0,
+          0.5691362619400024,
+          90.9280014038086,
+          0.0,
+          1.0,
+          0.0,
+          1.7719999551773071,
+          -0.5691362619400024,
+          0.0,
+          -0.8222432136535645,
+          -44.566253662109375,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1579413309:1153387728714064",
+        "prefab": "Prefabs/Props/SM_Prop_PlantPot_02.prefab",
+        "name": "SM_Prop_PlantPot_02 (2)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/pot_02.glb",
+    "sha256": "4d81d9a068ab1ef13a71ae7acd86cf67f13987e3e0ea444b46c791df93d9cc8f",
+    "animations": []
+  },
+  {
+    "name": "pot_04",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_PlantPot_04.prefab",
+    "parts": [
+      {
+        "asset": "part_0097",
+        "transform": [
+          -0.5791388154029846,
+          0.0,
+          -0.8152289390563965,
+          89.71537780761719,
+          0.0,
+          1.0,
+          0.0,
+          1.746000051498413,
+          0.8152289390563965,
+          0.0,
+          -0.5791388154029846,
+          -40.68299865722656,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "179154290:1024339657532494",
+        "prefab": "Prefabs/Props/SM_Prop_PlantPot_04.prefab",
+        "name": "SM_Prop_PlantPot_04 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-08/pot_04.glb",
+    "sha256": "30f5dd6aa0bebbe542a1a42ba582ce9205e618393bb2f1421fb1c43f6f960eb1",
+    "animations": []
+  }
+]

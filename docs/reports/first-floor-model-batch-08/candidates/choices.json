@@ -1,0 +1,32 @@
+{
+  "batch": "08",
+  "status": "A/A/A selected and integrated; scoped human integration review pending",
+  "choices": [
+    {
+      "number": 1,
+      "role": "breakable pots",
+      "A": "pot_02",
+      "B": "pot_town",
+      "recommended": "A"
+    },
+    {
+      "number": 2,
+      "role": "shootable TNT crates",
+      "A": "tnt_box",
+      "B": "closed_crate",
+      "recommended": "A"
+    },
+    {
+      "number": 3,
+      "role": "powder barrels",
+      "A": "powder_tnt_barrel",
+      "B": "powder_wood_barrel",
+      "recommended": "A"
+    }
+  ],
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ]
+}

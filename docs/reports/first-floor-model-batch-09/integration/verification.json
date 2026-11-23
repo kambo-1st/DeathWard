@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-23",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "production_enabled": true,
+  "human_acceptance": "scoped visual handoff accepted; see ../human-acceptance.json",
+  "commit": "included in this accepted batches08\u201309 checkpoint",
+  "native_build": "pass",
+  "browser_build": "not run; assets added to preload list",
+  "ctest": {
+    "passed": 9,
+    "main_log": "ctest.log",
+    "rerun": "heart-test-rerun.log",
+    "note": "Eight passed after rebuilding old binaries; stale shared-award assertion corrected in test only, remaining heart suite passes separately."
+  },
+  "actual_game": "game-review.log",
+  "fresh_process": "game-review-resume.log",
+  "source_preset_and_simulation_header_unchanged": {
+    "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+    "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+  },
+  "models": [
+    {
+      "file": "assets/props/pickup-models/heart-faceted.glb",
+      "sha256": "66ce10ef5c384f607571db152ea8f49a5682ddd6d0ffca1215123e6fb13d96c9",
+      "staged_match": true
+    },
+    {
+      "file": "assets/props/pickup-models/heart-faceted-half.glb",
+      "sha256": "67351a1f5adfeb53fa1cc4ea1dae20eb71d6256a87f4ecaced022b73a9f060ec",
+      "staged_match": true
+    },
+    {
+      "file": "assets/props/pickup-models/coin-1.glb",
+      "sha256": "aa718ce1b9e7ac8314778ee96404c9ed45612948d9ac1988cb4f31b236be3223",
+      "staged_match": true
+    },
+    {
+      "file": "assets/props/pickup-models/coin-5.glb",
+      "sha256": "f421351cb4243d010ea562c32edc645cb8cda39a98631b8fb7da37190dc788d3",
+      "staged_match": true
+    },
+    {
+      "file": "assets/props/pickup-models/coin-10.glb",
+      "sha256": "297c28b804c71693d3a28471ddde99b48c13877cc7171b1c085c06eefebfdefc",
+      "staged_match": true
+    },
+    {
+      "file": "assets/props/pickup-models/dynamite-stick.glb",
+      "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+      "staged_match": true
+    }
+  ],
+  "previous_binary_preserved": true,
+  "normal_starting_health": 6,
+  "review_labelled_injury_health": 3,
+  "zoom": 165,
+  "unfinished": [
+    "remaining procedural families",
+    "full native parity and cross-build saves"
+  ],
+  "optimization": "deferred"
+}

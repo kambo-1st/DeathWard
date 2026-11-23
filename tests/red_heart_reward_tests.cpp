@@ -31,8 +31,18 @@ void boundaries(){
     r.jumpDebug(0);r.heartPickups.pop_back();r.step({});check(a->pending&&r.heartPickups.size()==1023,"inactive room does not spawn its pending award");
     r.jumpDebug(2);r.step({});check(a->delivered&&a->pickupSeed==seed&&a->luck==0&&r.heartPickups.size()==1024,"pending award survives toggle/Luck edit without reroll");
     check(r.heartPickups.back().amount==2&&r.heartPickups.back().room==2,"committed birth identity and room retained");
-    auto off=create(69);off.redHeartClearRewards=false;off.jumpDebug(2);off.clearRoomDebug();off.redHeartClearRewards=true;off.jumpDebug(0);off.jumpDebug(2);off.step({});
-    check(!off.rooms[2].redHeartAward&&off.heartPickups.empty(),"enabling does not pay already-cleared rooms");
+    auto off=create(69);off.redHeartClearRewards=false;off.jumpDebug(2);off.clearRoomDebug();
+    // Other selected reward families now share this selector. A disabled heart
+    // can have a recorded outcome, but must never be pending or delivered.
+    const auto disabled=off.rooms[2].redHeartAward;
+    check(disabled&&disabled->variant==10&&!disabled->pending&&!disabled->delivered,"shared selector records disabled heart without delivery");
+    off.redHeartClearRewards=true;off.jumpDebug(0);off.jumpDebug(2);off.step({});
+    const auto &retained=off.rooms[2].redHeartAward;
+    check(retained&&retained->seed==disabled->seed&&retained->pickupSeed==disabled->pickupSeed&&
+          !retained->pending&&!retained->delivered&&off.heartPickups.empty(),"enabling does not pay or reroll already-cleared rooms");
+    auto allOff=create(69);allOff.redHeartClearRewards=false;allOff.trinkets.clearRewards=false;
+    allOff.jumpDebug(2);allOff.clearRoomDebug();allOff.redHeartClearRewards=true;allOff.jumpDebug(0);allOff.jumpDebug(2);allOff.step({});
+    check(!allOff.rooms[2].redHeartAward&&allOff.heartPickups.empty(),"all-disabled first clear stays unpaid after enabling");
     auto special=create(13);special.jumpDebug(2);special.clearRoomDebug();
     check(special.rooms[2].redHeartAward&&special.rooms[2].redHeartAward->subtype==3&&special.heartPickups.empty(),"unselected soul outcome is recorded, not substituted or enabled");
     auto lucky=create(69);lucky.player.attributes.luck=10;lucky.jumpDebug(2);lucky.clearRoomDebug();

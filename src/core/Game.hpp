@@ -186,6 +186,8 @@ class Game {
     bool reviewSacrifice=false;
     bool reviewModelBatch=false; // Explicit three-model main-game fixture.
     bool reviewProvisionModels=false; // Seven provision/medical test pickups.
+    bool reviewPickupModels=false; // Seven loose pickups and labelled test injury.
+    bool reviewBreakableModels=false; // Three labelled destructible props; no granted resources.
     bool reviewFinalModels=false; // Six stat/protection models and held trinket.
     bool reviewSupplyModels=false; // TNT/tonic/register ordinary test pickups.
     bool reviewFlyModels=false; // Eye/Halo pickups and two labelled attack helpers.

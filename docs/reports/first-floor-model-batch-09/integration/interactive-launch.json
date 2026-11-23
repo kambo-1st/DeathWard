@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23T21:58:38.375814+00:00",
+  "pid": 2883346,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-pickup-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-09/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-09/campaign.save",
+  "initial_save_sha256": "e5a512c2bf9f414537a8ef5ad133eb6c0565ac940929d9d54a320fafde3b27b6",
+  "binary_sha256": "490f5f047bff9342db5a6bf00c00ab0f97bde5e6a37c25db4ea20ea8f02b037d",
+  "paused_handoff": true,
+  "review_starting_health": "3/6 labelled test injury",
+  "normal_starting_health": "6/6",
+  "zoom": 165,
+  "human_acceptance": "pending"
+}

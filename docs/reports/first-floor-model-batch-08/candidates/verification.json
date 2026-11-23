@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-23",
+  "scope": "static candidate export and C++ preview only",
+  "candidate_count": 6,
+  "inspected_exports": 9,
+  "final_lit_views": 12,
+  "all_source_output_hashes_match": true,
+  "unchanged_inputs": {
+    "src/render/Renderer.cpp": true,
+    "src/render/EnemyModels.hpp": true,
+    "src/render/CollectibleModels.hpp": true,
+    "src/combat/Simulation.hpp": true,
+    "build/deathward": true,
+    "assets/frontier/town.glb": true,
+    "assets/town/town.glb": true,
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": true
+  },
+  "images": {
+    "candidates.png": {
+      "size": [
+        1200,
+        1360
+      ],
+      "sha256": "6709639677b11a689b7a5e609b71f34c8d850dfc21e148e88e1a33f712203050"
+    },
+    "pots-detail.png": {
+      "size": [
+        1200,
+        900
+      ],
+      "sha256": "554e9a43b2ba9d80bd6bae802d6442249a2f1155f7fdcd9e0076e42e172e8ae2"
+    },
+    "tnt-detail.png": {
+      "size": [
+        1200,
+        900
+      ],
+      "sha256": "24dc8baa4ab0d5727bf23f2f0e01824e49f01d141fb28eaa8f99f9503a7e5c8d"
+    },
+    "barrels-detail.png": {
+      "size": [
+        1200,
+        900
+      ],
+      "sha256": "b41f2843962db1b1b9094c74e0fca14c800d6a970880bcd2394c53c6c0fe9f51"
+    }
+  },
+  "combined_sheet_visually_inspected": true,
+  "production_mapping_changed": false,
+  "user_choices_pending": true,
+  "integration_and_gameplay_checks_pending": true
+}

@@ -1,0 +1,48 @@
+--- profile/PostProcess.cpp
++++ startup/PostProcess.cpp
+@@ -1,3 +1,15 @@
++#include "/home/kambo/workspace/DeathWard/docs/reports/first-floor-render-profile/Profile.hpp"
++
++#include <iostream>
++#include <type_traits>
++namespace {
++template<class F> auto startupCall(const char *name,int width,int height,F&& fn) {
++    const auto start=std::chrono::steady_clock::now();
++    const auto log=[&]{if(floorProfile::current.number==0)std::cout<<"STARTUP_CALL name="<<name<<" width="<<width<<" height="<<height<<" ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()<<'\n';};
++    if constexpr(std::is_void_v<decltype(fn())>){fn();log();}
++    else {auto result=fn();log();return result;}
++}
++}
+ #include "/home/kambo/workspace/DeathWard/docs/reports/first-floor-render-profile/Profile.hpp"
+ #include "render/PostProcess.hpp"
+ #include "render/ShaderPlatform.hpp"
+@@ -590,23 +602,23 @@
+ RenderTexture2D target(int width, int height, bool depth) {
+     floorProfile::Scope profile(floorProfile::PostTargets);
+     RenderTexture2D result{};
+-    result.id = rlLoadFramebuffer();
++    result.id = startupCall("framebuffer_create",width,height,[&]{return rlLoadFramebuffer();});
+     if (!result.id)
+         return result;
+     const int format = worldColorFormat();
+-    result.texture = {rlLoadTexture(nullptr, width, height, format, 1), width, height, 1, format};
++    result.texture = {startupCall("color_texture",width,height,[&]{return rlLoadTexture(nullptr, width, height, format, 1);}), width, height, 1, format};
+     if (depth) {
+-        result.depth = {loadDepthTexture(width, height), width, height, 1, 0};
++        result.depth = {startupCall("depth_texture",width,height,[&]{return loadDepthTexture(width, height);}), width, height, 1, 0};
+         rlFramebufferAttach(result.id, result.depth.id, RL_ATTACHMENT_DEPTH, RL_ATTACHMENT_TEXTURE2D, 0);
+     }
+     rlFramebufferAttach(result.id, result.texture.id, RL_ATTACHMENT_COLOR_CHANNEL0, RL_ATTACHMENT_TEXTURE2D,
+                         0);
+-    if (!result.texture.id || (depth && !result.depth.id) || !rlFramebufferComplete(result.id)) {
++    if (!result.texture.id || (depth && !result.depth.id) || !startupCall("complete",width,height,[&]{return rlFramebufferComplete(result.id);})) {
+         UnloadRenderTexture(result);
+         return {};
+     }
+-    SetTextureFilter(result.texture, TEXTURE_FILTER_BILINEAR);
+-    SetTextureWrap(result.texture, TEXTURE_WRAP_CLAMP);
++    startupCall("filter",width,height,[&]{return SetTextureFilter(result.texture, TEXTURE_FILTER_BILINEAR);});
++    startupCall("wrap",width,height,[&]{return SetTextureWrap(result.texture, TEXTURE_WRAP_CLAMP);});
+     return result;
+ }
+ void screenQuad(Texture2D texture, int width, int height) {

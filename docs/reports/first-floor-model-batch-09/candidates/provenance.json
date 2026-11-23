@@ -1,0 +1,342 @@
+[
+  {
+    "name": "heart-faceted",
+    "output": "/tmp/deathward-model-batch-09/heart-faceted.glb",
+    "sha256": "66ce10ef5c384f607571db152ea8f49a5682ddd6d0ffca1215123e6fb13d96c9",
+    "min_z_up": [
+      -0.4399999976158142,
+      -0.15000000596046448,
+      -0.46000000834465027
+    ],
+    "max_z_up": [
+      0.4399999976158142,
+      0.15000000596046448,
+      0.27000001072883606
+    ],
+    "kind": "authored low-poly full/half heart mesh; no pack source",
+    "reference": "Retains the current heart-shaped pickup meaning; replaces the sphere/cube placeholder only if selected"
+  },
+  {
+    "name": "heart-pouch",
+    "output": "/tmp/deathward-model-batch-09/heart-pouch.glb",
+    "sha256": "e312d84e2046583b6d9d9c210cd1eec83fba401efcfccf1475676b3635603318",
+    "min_z_up": [
+      -0.3412865698337555,
+      -0.40000003576278687,
+      -0.16799423098564148
+    ],
+    "max_z_up": [
+      0.3412865698337555,
+      0.4000000059604645,
+      0.19799423217773438
+    ],
+    "kind": "complete owned pouch with authored health patch",
+    "adaptations": [
+      "Uniform fit",
+      "Full or half heart patch"
+    ],
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0271",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -6.114999771118164,
+          0.0,
+          1.0,
+          0.0,
+          -0.02800000086426735,
+          0.0,
+          0.0,
+          1.0,
+          -42.70600128173828,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1072984851:1308709337793218",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+        "name": "SM_Prop_Sack_03"
+      }
+    ]
+  },
+  {
+    "name": "heart-faceted-half",
+    "output": "/tmp/deathward-model-batch-09/heart-faceted-half.glb",
+    "sha256": "67351a1f5adfeb53fa1cc4ea1dae20eb71d6256a87f4ecaced022b73a9f060ec",
+    "min_z_up": [
+      -0.4399999976158142,
+      -0.15000000596046448,
+      -0.46000000834465027
+    ],
+    "max_z_up": [
+      0.0,
+      0.15000000596046448,
+      0.27000001072883606
+    ],
+    "kind": "authored low-poly full/half heart mesh; no pack source",
+    "reference": "Retains the current heart-shaped pickup meaning; replaces the sphere/cube placeholder only if selected"
+  },
+  {
+    "name": "heart-pouch-half",
+    "output": "/tmp/deathward-model-batch-09/heart-pouch-half.glb",
+    "sha256": "7f7c335c03d2a56ca7328af8c87c1090d5629f307302ff01d7b857018a3bd898",
+    "min_z_up": [
+      -0.3412865698337555,
+      -0.40000003576278687,
+      -0.16799423098564148
+    ],
+    "max_z_up": [
+      0.3412865698337555,
+      0.4000000059604645,
+      0.19799423217773438
+    ],
+    "kind": "complete owned pouch with authored health patch",
+    "adaptations": [
+      "Uniform fit",
+      "Full or half heart patch"
+    ],
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0271",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -6.114999771118164,
+          0.0,
+          1.0,
+          0.0,
+          -0.02800000086426735,
+          0.0,
+          0.0,
+          1.0,
+          -42.70600128173828,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1072984851:1308709337793218",
+        "prefab": "Prefabs/Props/SM_Prop_Sack_03.prefab",
+        "name": "SM_Prop_Sack_03"
+      }
+    ]
+  },
+  {
+    "name": "coin-token",
+    "output": "/tmp/deathward-model-batch-09/coin-token.glb",
+    "sha256": "6c9ffb857d5790541747f81814cf431954fb22c814c165fdbce7b996fc1e5c73",
+    "min_z_up": [
+      -0.28443488478660583,
+      -0.28442731499671936,
+      -0.07400000095367432
+    ],
+    "max_z_up": [
+      0.28443488478660583,
+      0.284427285194397,
+      0.07400000095367432
+    ],
+    "kind": "owned token geometry with explicit gold palette and numeral",
+    "adaptations": [
+      "Uniform fit",
+      "Two gold materials replace original chip palette",
+      "Raised value 1 on both faces"
+    ],
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0160",
+        "transform": [
+          0.7452719807624817,
+          0.0,
+          0.6667606234550476,
+          -14.390294075012207,
+          0.0,
+          1.0,
+          0.0,
+          1.2670999765396118,
+          -0.6667606234550476,
+          0.0,
+          0.7452719807624817,
+          -12.93416690826416,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "529390767:1200326791346388",
+        "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+        "name": "SM_Prop_Poker_Chip_01"
+      }
+    ]
+  },
+  {
+    "name": "coin-nugget",
+    "output": "/tmp/deathward-model-batch-09/coin-nugget.glb",
+    "sha256": "fd65e22130d06e95a86b8cf8fb9bacc190ebebd874e3a98dbb42c84c34d4c860",
+    "min_z_up": [
+      -0.34563538432121277,
+      -0.375,
+      -0.23722058534622192
+    ],
+    "max_z_up": [
+      0.34563541412353516,
+      0.375,
+      0.23722058534622192
+    ],
+    "kind": "complete original gold nugget",
+    "adaptations": [
+      "Uniform fit"
+    ],
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Gold_Nugget_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0323",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          56.576175689697266,
+          0.0,
+          1.0,
+          0.0,
+          -0.31209999322891235,
+          0.0,
+          0.0,
+          1.0,
+          21.590795516967773,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1745496298:1100876338342808",
+        "prefab": "Prefabs/Props/SM_Prop_Gold_Nugget_01.prefab",
+        "name": "SM_Prop_Gold_Nugget_01 (1)"
+      }
+    ]
+  },
+  {
+    "name": "dynamite-stick",
+    "output": "/tmp/deathward-model-batch-09/dynamite-stick.glb",
+    "sha256": "077a09a9b423fef15c348a9f0aac5fe06ef8b84ca69d72ac84c187eb6bf22265",
+    "min_z_up": [
+      -0.5,
+      -0.0754859521985054,
+      -0.07937079668045044
+    ],
+    "max_z_up": [
+      0.6863846778869629,
+      0.0754859521985054,
+      0.1514691859483719
+    ],
+    "kind": "intact source TNT component, with authored fuse/binding",
+    "component": 3,
+    "preserved_faces": 72,
+    "geometry_uv_material_sha256": "e0ff189006feab21aecfe17d5efdb1a53075d0fe3e0660741b9eb9e6cc857acb",
+    "preservation_verified": true,
+    "adaptations": [
+      "Uniform fit and orientation",
+      "Single component",
+      "Authored fuse"
+    ],
+    "charge_units": 1,
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+    "parts": [
+      {
+        "asset": "part_0193",
+        "transform": [
+          0.5693275332450867,
+          0.0,
+          0.8221108317375183,
+          123.61699676513672,
+          0.0,
+          1.0,
+          0.0,
+          4.460000038146973,
+          -0.8221108317375183,
+          0.0,
+          0.5693275332450867,
+          90.23600006103516,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "505538837:1750966419667470",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "name": "SM_Prop_Tnt_Box"
+      }
+    ]
+  },
+  {
+    "name": "dynamite-bundle",
+    "output": "/tmp/deathward-model-batch-09/dynamite-bundle.glb",
+    "sha256": "eaa3e5837e01f223602f47abf4ad87d5ed9a379e5d3f0cd18f9aad38e790cd5d",
+    "min_z_up": [
+      -0.5,
+      -0.20648594200611115,
+      -0.10537080466747284
+    ],
+    "max_z_up": [
+      0.6863846778869629,
+      0.20547577738761902,
+      0.28537067770957947
+    ],
+    "kind": "intact source TNT component, with authored fuse/binding",
+    "component": 3,
+    "preserved_faces": 72,
+    "geometry_uv_material_sha256": "e0ff189006feab21aecfe17d5efdb1a53075d0fe3e0660741b9eb9e6cc857acb",
+    "preservation_verified": true,
+    "adaptations": [
+      "Uniform fit and orientation",
+      "Three component copies and two cords",
+      "Authored fuse"
+    ],
+    "charge_units": 1,
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+    "parts": [
+      {
+        "asset": "part_0193",
+        "transform": [
+          0.5693275332450867,
+          0.0,
+          0.8221108317375183,
+          123.61699676513672,
+          0.0,
+          1.0,
+          0.0,
+          4.460000038146973,
+          -0.8221108317375183,
+          0.0,
+          0.5693275332450867,
+          90.23600006103516,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "505538837:1750966419667470",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "name": "SM_Prop_Tnt_Box"
+      }
+    ]
+  }
+]

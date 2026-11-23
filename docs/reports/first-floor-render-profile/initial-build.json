@@ -1,0 +1,79 @@
+{
+  "commit": "3ad4ffd6f569d25787e45036320e1850cc6e5754",
+  "binary": "/tmp/deathward-first-floor-render-profile/deathward-profile",
+  "binary_sha256": "dcd18a59c414e95218550ea194158491277c03ae5aeb67c0f09f74e5f0607d69",
+  "production_binary_sha256": "65c4f5e9b75f59246b1206b2ee19207f98b191414892ce8e3466eba4e838cbdd",
+  "source_sha256": {
+    "src/main.cpp": "4805695712d01dec8aa543115dea035b60dc753c3f20fcbab95b729fa784eb6b",
+    "src/render/Renderer.cpp": "9179f3e5262477df399326de091e730ce3912600c4b359af44cda55ec32cb17c",
+    "src/render/SkinnedModel.cpp": "ea9a0251622000cddca5a90665046fb0cb8a9ff539d3b96888584aa588aebad7",
+    "src/render/WesternScene.cpp": "36ab5fdf46cedf0328ab176af4ef5a3372f2b30a1330e2f4bf63a72dfa210d3a",
+    "src/render/CanyonScene.cpp": "1516337e72b2f857e0aeba43fca26bf59b66ef6cf8b5d523cdef49773af504ef",
+    "src/render/MissionLighting.cpp": "4c2b2f2e28f18b7312e6235c977b896b0d65a402ca158b0a061293305fc639e4",
+    "src/render/PostProcess.cpp": "7b42eb8c710dc01fbb849be45560dd9a24ba16d5daa51b7958c7986c8feadc26"
+  },
+  "link": [
+    "/usr/bin/c++",
+    "-O3",
+    "-DNDEBUG",
+    "/tmp/deathward-first-floor-render-profile/main.o",
+    "CMakeFiles/deathward.dir/src/core/FrontEnd.cpp.o",
+    "CMakeFiles/deathward.dir/src/audio/AudioSystem.cpp.o",
+    "CMakeFiles/deathward.dir/src/audio/MusicDirector.cpp.o",
+    "CMakeFiles/deathward.dir/src/cinematic/CinematicAudio.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/CinematicEditor.cpp.o",
+    "/tmp/deathward-first-floor-render-profile/PostProcess.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditor.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditorAnimals.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditorNavigation.cpp.o",
+    "/tmp/deathward-first-floor-render-profile/Renderer.o",
+    "CMakeFiles/deathward.dir/src/render/PlayerModel.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/AnimalModels.cpp.o",
+    "/tmp/deathward-first-floor-render-profile/WesternScene.o",
+    "/tmp/deathward-first-floor-render-profile/CanyonScene.o",
+    "CMakeFiles/deathward.dir/src/render/TownScene.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/Game.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/GameTuning.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/GameQuest.cpp.o",
+    "-o",
+    "/tmp/deathward-first-floor-render-profile/deathward-profile",
+    "/tmp/deathward-first-floor-render-profile/SkinnedModel.o",
+    "/tmp/deathward-first-floor-render-profile/MissionLighting.o",
+    "libdeathward_core.a",
+    "_deps/raylib-build/raylib/libraylib.a",
+    "libdeathward_skinning.a",
+    "libdeathward_particles.a",
+    "libdeathward_mission_lighting.a",
+    "libdeathward_cloth.a",
+    "libdeathward_core.a",
+    "_deps/raylib-build/raylib/libraylib.a",
+    "-lm",
+    "-lpthread",
+    "/usr/lib/x86_64-linux-gnu/libOpenGL.so",
+    "/usr/lib/x86_64-linux-gnu/libGLX.so",
+    "/usr/lib/x86_64-linux-gnu/librt.a",
+    "-lm",
+    "-ldl"
+  ],
+  "flags": {
+    "CXX_DEFINES": [
+      "-DDEATHWARD_ASSET_DIR=\"/home/kambo/workspace/DeathWard/assets\"",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-DPLATFORM_DESKTOP"
+    ],
+    "CXX_INCLUDES": [
+      "-I/home/kambo/workspace/DeathWard/src",
+      "-I/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/glfw/include",
+      "-isystem",
+      "/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src"
+    ],
+    "CXX_FLAGS": [
+      "-O3",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-std=c++20"
+    ]
+  }
+}

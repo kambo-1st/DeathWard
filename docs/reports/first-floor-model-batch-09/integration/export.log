@@ -1,0 +1,206 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+21:47:50 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:50 | INFO: Starting glTF 2.0 export
+21:47:50 | INFO: Extracting primitive: Authored faceted heart
+21:47:50 | INFO: Primitives created: 1
+21:47:50 | INFO: Finished glTF 2.0 export in 0.004512786865234375 s
+
+21:47:50 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:50 | INFO: Starting glTF 2.0 export
+21:47:50 | INFO: Extracting primitive: Authored faceted heart
+21:47:50 | INFO: Primitives created: 1
+21:47:50 | INFO: Finished glTF 2.0 export in 0.0034368038177490234 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.20s
+21:47:52 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:52 | INFO: Starting glTF 2.0 export
+21:47:52 | INFO: Extracting primitive: Mesh.001
+21:47:52 | INFO: Primitives created: 2
+21:47:52 | INFO: Extracting primitive: Cube
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.001
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.003
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.004
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.005
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.006
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.007
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.008
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.009
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.010
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.011
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.012
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.013
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.014
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.015
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Extracting primitive: Cube.016
+21:47:52 | INFO: Primitives created: 1
+21:47:52 | INFO: Finished glTF 2.0 export in 0.03287649154663086 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.15s
+21:47:54 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:54 | INFO: Starting glTF 2.0 export
+21:47:54 | INFO: Extracting primitive: Mesh.001
+21:47:54 | INFO: Primitives created: 2
+21:47:54 | INFO: Extracting primitive: Cube
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.001
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.003
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.004
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.005
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.006
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.007
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.008
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.009
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.010
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.011
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.012
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.013
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.014
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.015
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.016
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.017
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.018
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.019
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.020
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.021
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Extracting primitive: Cube.022
+21:47:54 | INFO: Primitives created: 1
+21:47:54 | INFO: Finished glTF 2.0 export in 0.03510880470275879 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.23s
+21:47:57 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:57 | INFO: Starting glTF 2.0 export
+21:47:57 | INFO: Extracting primitive: Mesh.001
+21:47:57 | INFO: Primitives created: 2
+21:47:57 | INFO: Extracting primitive: Cube
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.001
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.003
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.004
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.005
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.006
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.007
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.008
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.009
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.010
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.011
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.012
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.013
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.014
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.015
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.016
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.017
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.018
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.019
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.020
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.021
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.022
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.023
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.024
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.025
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.026
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.027
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.028
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.029
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.030
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.031
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.032
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.033
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.034
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.035
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.036
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.037
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.038
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.039
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Extracting primitive: Cube.040
+21:47:57 | INFO: Primitives created: 1
+21:47:57 | INFO: Finished glTF 2.0 export in 0.0517575740814209 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.18s
+21:47:58 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+21:47:58 | INFO: Starting glTF 2.0 export
+21:47:58 | INFO: Extracting primitive: Mesh.001
+21:47:58 | INFO: Primitives created: 1
+21:47:58 | INFO: Extracting primitive: Visible fuse
+21:47:58 | INFO: Primitives created: 1
+21:47:58 | INFO: Finished glTF 2.0 export in 0.07222819328308105 s
+
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

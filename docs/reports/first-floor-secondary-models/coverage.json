@@ -499,7 +499,51 @@
       "ordinary": 74.8,
       "crowded": 44.0
     },
-    "checkpoint": "included in requested checkpoint",
+    "checkpoint": "3ad4ffd6",
     "broader_coverage_complete": false
+  },
+  "render_profile": {
+    "report": "../first-floor-render-profile/README.md",
+    "status": "profiling complete; optimization deferred by user on 2026-11-23; not implemented",
+    "checkpoint": "pending",
+    "next_proposed": "deferred: bounded per-actor animation cache across rendering passes"
+  },
+  "prop_batch_08": {
+    "selected": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "families": [
+      "BasementAltRock",
+      "SourceTnt",
+      "PowderBarrel"
+    ],
+    "status": "scoped human-accepted; included in this accepted checkpoint",
+    "production_enabled": true,
+    "report": "../first-floor-model-batch-08/integration/README.md",
+    "combat_and_collectible_counts_unchanged": true,
+    "human_acceptance": "../first-floor-model-batch-08/human-acceptance.json",
+    "checkpoint": "this accepted batches08\u201309 checkpoint"
+  },
+  "pickup_batch_09": {
+    "status": "A/A/A integrated; developer checks pass; scoped human-accepted; included in this accepted checkpoint",
+    "report": "../first-floor-model-batch-09/integration/README.md",
+    "recommended": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "production_enabled": true,
+    "heart_option_A": "explicit authored mesh, not a pack asset",
+    "selected": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "mesh_variants": 6,
+    "combat_and_collectible_counts_unchanged": true,
+    "human_acceptance": "../first-floor-model-batch-09/human-acceptance.json",
+    "checkpoint": "this accepted batches08\u201309 checkpoint"
   }
 }

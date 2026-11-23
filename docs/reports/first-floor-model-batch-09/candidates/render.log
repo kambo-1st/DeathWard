@@ -1,0 +1,13 @@
+1A  FACETED HEARTS view=0 scale=0.818182 height=0.597273 span=0.72
+1A  FACETED HEARTS view=1 scale=0.818182 height=0.597273 span=0.72
+1B  MEDICINE POUCH view=0 scale=0.9 height=0.32939 span=0.72
+1B  MEDICINE POUCH view=1 scale=0.9 height=0.32939 span=0.72
+2A  GOLD COIN view=0 scale=1.50006 height=0.85 span=0.853341
+2A  GOLD COIN view=1 scale=1.50006 height=0.85 span=0.853341
+2B  GOLD NUGGET view=0 scale=1.33333 height=0.632588 span=1
+2B  GOLD NUGGET view=1 scale=1.33333 height=0.632588 span=1
+3A  SINGLE TNT STICK view=0 scale=1.01148 height=0.233489 span=1.2
+3A  SINGLE TNT STICK view=1 scale=1.01148 height=0.233489 span=1.2
+3B  TIED TNT BUNDLE view=0 scale=1.01148 height=0.395226 span=1.2
+3B  TIED TNT BUNDLE view=1 scale=1.01148 height=0.395226 span=1.2
+PASS six visual choices and twelve lit views; authored heart option explicit; no production mappings

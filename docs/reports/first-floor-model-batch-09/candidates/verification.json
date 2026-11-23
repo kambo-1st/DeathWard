@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-23",
+  "scope": "candidate asset/export/C++ preview checks only",
+  "choices": 6,
+  "preview_meshes": 8,
+  "lit_views": 12,
+  "intact_source_TNT_component_faces": 72,
+  "TNT_source_component_preservation_verified": true,
+  "source_output_hashes_match": true,
+  "production_source_and_preset_unchanged": true,
+  "unchanged_inputs": {
+    "src/render/Renderer.cpp": "03ad400246750730e65ac750c123b96109e0587fca9006b9c337896da4d461a3",
+    "src/core/Game.hpp": "22a64bd3844ef211ac0ebaa7e86c71b26818a8b12709194df7aeb3954f0e3ed9",
+    "src/core/GameTuning.cpp": "fd7e0e1c62a4aa09c114133a81cccf753d22b06b01e512a60430e8958d2a5e73",
+    "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+    "build/deathward": "8912544fb4b13a8c0de7a84f314ed146155c42476391d4bb3222aac255280c4b",
+    "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+  },
+  "combined_sheet_visually_inspected": true,
+  "images": {
+    "candidates.png": {
+      "dimensions": [
+        1200,
+        1360
+      ],
+      "sha256": "de3cd5cd1fd07cb7d58bf6f4c4d91a6ef87d4fb2d179202c60734fcf6490c8fc"
+    },
+    "hearts-detail.png": {
+      "dimensions": [
+        1200,
+        900
+      ],
+      "sha256": "021a17711999e18c9f1ad587ba0cf07ca0dfbefe9cd7a619ec0fb2c91c934d1d"
+    },
+    "coins-detail.png": {
+      "dimensions": [
+        1200,
+        900
+      ],
+      "sha256": "e729fe8f4e087e42eb7c7244bee7066bfc9a5d93d3930144d9dcd0c8bfd295d6"
+    },
+    "dynamite-detail.png": {
+      "dimensions": [
+        1200,
+        900
+      ],
+      "sha256": "8dc5a7f66cd71f88e9ea840c4c71cc617f1b77bd841ab1ac9aa0265e862df18a"
+    }
+  },
+  "human_choice_pending": true,
+  "production_integration": false
+}

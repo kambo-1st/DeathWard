@@ -1,0 +1,38 @@
+[
+  {
+    "asset": "assets/props/breakable-models/clay-pot-broken.glb",
+    "staged": "build/assets/props/breakable-models/clay-pot-broken.glb",
+    "sha256": "18fc1daf89d8b3609011f7a5df854cd4cc0070b30bbd4ebb966c52804d33c22a",
+    "bytes": 371328
+  },
+  {
+    "asset": "assets/props/breakable-models/clay-pot.glb",
+    "staged": "build/assets/props/breakable-models/clay-pot.glb",
+    "sha256": "64c4e15675658a406dbb94650cc8908be78031c6dfce0d4ec039e16fa90ec1fc",
+    "bytes": 368300
+  },
+  {
+    "asset": "assets/props/breakable-models/powder-barrel-broken.glb",
+    "staged": "build/assets/props/breakable-models/powder-barrel-broken.glb",
+    "sha256": "6d5282adbdfd382b2c07cf6184a22528a4c6ecbd4b879b89a0fee106cbbcbd49",
+    "bytes": 440408
+  },
+  {
+    "asset": "assets/props/breakable-models/powder-barrel.glb",
+    "staged": "build/assets/props/breakable-models/powder-barrel.glb",
+    "sha256": "4c150a82a7d5639375b3b200a47b78d05181667f4bb7650c3086c16da7c28ad1",
+    "bytes": 412464
+  },
+  {
+    "asset": "assets/props/breakable-models/tnt-box-broken.glb",
+    "staged": "build/assets/props/breakable-models/tnt-box-broken.glb",
+    "sha256": "099e844f30a8805918b7bb75218a7c2d16f1840543a950e1d7bf36d80e0bf243",
+    "bytes": 456800
+  },
+  {
+    "asset": "assets/props/breakable-models/tnt-box.glb",
+    "staged": "build/assets/props/breakable-models/tnt-box.glb",
+    "sha256": "78db7dc85257ff99c6960fadb07f7957dd92064cd5ed82c96705845621208207",
+    "bytes": 422544
+  }
+]

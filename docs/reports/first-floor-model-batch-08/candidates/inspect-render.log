@@ -1,0 +1,13 @@
+TOWN POT 01 view=0 scale=1.99846 height=1 span=0.733924
+TOWN POT 01 view=1 scale=1.99846 height=1 span=0.733924
+FRONTIER PLANT POT 01 view=0 scale=0.46203 height=1 span=0.363932
+FRONTIER PLANT POT 01 view=1 scale=0.46203 height=1 span=0.363932
+FRONTIER PLANT POT 02 view=0 scale=3.08466 height=0.985507 span=1.15
+FRONTIER PLANT POT 02 view=1 scale=3.08466 height=0.985507 span=1.15
+FRONTIER PLANT POT 03 view=0 scale=2.00773 height=0.70257 span=1.15
+FRONTIER PLANT POT 03 view=1 scale=2.00773 height=0.70257 span=1.15
+FRONTIER PLANT POT 04 view=0 scale=1.45338 height=1.1 span=0.832476
+FRONTIER PLANT POT 04 view=1 scale=1.45338 height=1.1 span=0.832476
+TOWN BARREL 01 view=0 scale=0.940111 height=1.1 span=0.831527
+TOWN BARREL 01 view=1 scale=0.940111 height=1.1 span=0.831527
+PASS six complete static prefabs and twelve lit views; no production mappings

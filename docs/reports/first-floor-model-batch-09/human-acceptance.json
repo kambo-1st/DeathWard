@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-23",
+  "user_message": "NIce awesome",
+  "scope": "Scoped human visual acceptance of the batch09 A/A/A main-game handoff",
+  "models": [
+    "authored faceted full/half hearts",
+    "owned token with 1/5/10 coin variants",
+    "single owned TNT component for ordinary pickups and player charges"
+  ],
+  "commit": "included in this accepted batches08\u201309 checkpoint",
+  "full_first_floor_parity": false,
+  "exhaustive_producer_and_mechanics_acceptance": false
+}

@@ -1,0 +1,252 @@
+{
+  "recipe": "scripts/export_pickup_models.py",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "models": [
+    {
+      "name": "heart-faceted",
+      "output": "assets/props/pickup-models/heart-faceted.glb",
+      "sha256": "66ce10ef5c384f607571db152ea8f49a5682ddd6d0ffca1215123e6fb13d96c9",
+      "min_z_up": [
+        -0.4399999976158142,
+        -0.15000000596046448,
+        -0.46000000834465027
+      ],
+      "max_z_up": [
+        0.4399999976158142,
+        0.15000000596046448,
+        0.27000001072883606
+      ],
+      "kind": "authored low-poly full/half heart mesh; no pack source",
+      "reference": "Selected authored replacement of the sphere/cube placeholder"
+    },
+    {
+      "name": "heart-faceted-half",
+      "output": "assets/props/pickup-models/heart-faceted-half.glb",
+      "sha256": "67351a1f5adfeb53fa1cc4ea1dae20eb71d6256a87f4ecaced022b73a9f060ec",
+      "min_z_up": [
+        -0.4399999976158142,
+        -0.15000000596046448,
+        -0.46000000834465027
+      ],
+      "max_z_up": [
+        0.0,
+        0.15000000596046448,
+        0.27000001072883606
+      ],
+      "kind": "authored low-poly full/half heart mesh; no pack source",
+      "reference": "Selected authored replacement of the sphere/cube placeholder"
+    },
+    {
+      "name": "coin-1",
+      "output": "assets/props/pickup-models/coin-1.glb",
+      "sha256": "aa718ce1b9e7ac8314778ee96404c9ed45612948d9ac1988cb4f31b236be3223",
+      "min_z_up": [
+        -0.28443488478660583,
+        -0.284427285194397,
+        -0.07399999350309372
+      ],
+      "max_z_up": [
+        0.28443488478660583,
+        0.284427285194397,
+        0.07400000095367432
+      ],
+      "kind": "owned token geometry with explicit palette and raised value",
+      "adaptations": [
+        "Uniform fit",
+        "Gold penny / silver nickel / pale dime",
+        "Raised 1 on both faces"
+      ],
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0160",
+          "transform": [
+            0.7452719807624817,
+            0.0,
+            0.6667606234550476,
+            -14.390294075012207,
+            0.0,
+            1.0,
+            0.0,
+            1.2670999765396118,
+            -0.6667606234550476,
+            0.0,
+            0.7452719807624817,
+            -12.93416690826416,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "529390767:1200326791346388",
+          "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+          "name": "SM_Prop_Poker_Chip_01"
+        }
+      ],
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a"
+    },
+    {
+      "name": "coin-5",
+      "output": "assets/props/pickup-models/coin-5.glb",
+      "sha256": "f421351cb4243d010ea562c32edc645cb8cda39a98631b8fb7da37190dc788d3",
+      "min_z_up": [
+        -0.28443488478660583,
+        -0.284427285194397,
+        -0.07399999350309372
+      ],
+      "max_z_up": [
+        0.28443488478660583,
+        0.284427285194397,
+        0.07400000095367432
+      ],
+      "kind": "owned token geometry with explicit palette and raised value",
+      "adaptations": [
+        "Uniform fit",
+        "Gold penny / silver nickel / pale dime",
+        "Raised 5 on both faces"
+      ],
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0160",
+          "transform": [
+            0.7452719807624817,
+            0.0,
+            0.6667606234550476,
+            -14.390294075012207,
+            0.0,
+            1.0,
+            0.0,
+            1.2670999765396118,
+            -0.6667606234550476,
+            0.0,
+            0.7452719807624817,
+            -12.93416690826416,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "529390767:1200326791346388",
+          "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+          "name": "SM_Prop_Poker_Chip_01"
+        }
+      ],
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a"
+    },
+    {
+      "name": "coin-10",
+      "output": "assets/props/pickup-models/coin-10.glb",
+      "sha256": "297c28b804c71693d3a28471ddde99b48c13877cc7171b1c085c06eefebfdefc",
+      "min_z_up": [
+        -0.28443488478660583,
+        -0.284427285194397,
+        -0.07399999350309372
+      ],
+      "max_z_up": [
+        0.28443488478660583,
+        0.284427285194397,
+        0.07400000095367432
+      ],
+      "kind": "owned token geometry with explicit palette and raised value",
+      "adaptations": [
+        "Uniform fit",
+        "Gold penny / silver nickel / pale dime",
+        "Raised 10 on both faces"
+      ],
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0160",
+          "transform": [
+            0.7452719807624817,
+            0.0,
+            0.6667606234550476,
+            -14.390294075012207,
+            0.0,
+            1.0,
+            0.0,
+            1.2670999765396118,
+            -0.6667606234550476,
+            0.0,
+            0.7452719807624817,
+            -12.93416690826416,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "529390767:1200326791346388",
+          "prefab": "Prefabs/Props/SM_Prop_Poker_Chip_01.prefab",
+          "name": "SM_Prop_Poker_Chip_01"
+        }
+      ],
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a"
+    },
+    {
+      "name": "dynamite-stick",
+      "output": "assets/props/pickup-models/dynamite-stick.glb",
+      "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+      "min_z_up": [
+        -0.5,
+        -0.0754859521985054,
+        -0.07937079668045044
+      ],
+      "max_z_up": [
+        0.6459999680519104,
+        0.0754859521985054,
+        0.13199999928474426
+      ],
+      "kind": "intact source TNT component with authored fuse",
+      "component": 3,
+      "preserved_faces": 72,
+      "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8",
+      "preservation_verified": true,
+      "adaptations": [
+        "Uniform fit and orientation",
+        "Authored fuse ending at existing runtime spark"
+      ],
+      "charge_units": 1,
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+      "parts": [
+        {
+          "asset": "part_0193",
+          "transform": [
+            0.5693275332450867,
+            0.0,
+            0.8221108317375183,
+            123.61699676513672,
+            0.0,
+            1.0,
+            0.0,
+            4.460000038146973,
+            -0.8221108317375183,
+            0.0,
+            0.5693275332450867,
+            90.23600006103516,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "505538837:1750966419667470",
+          "prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "name": "SM_Prop_Tnt_Box"
+        }
+      ],
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7"
+    }
+  ]
+}

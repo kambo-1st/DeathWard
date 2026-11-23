@@ -1,0 +1,13 @@
+MEDICINE POUCH view=0 scale=1.97563 height=0.482983 span=1.15
+MEDICINE POUCH view=1 scale=1.97563 height=0.482983 span=1.15
+MEDICINE BOTTLE view=0 scale=2.79262 height=1 span=0.256402
+MEDICINE BOTTLE view=1 scale=2.79262 height=1 span=0.256402
+POKER TOKEN view=0 scale=10.9587 height=0.95 span=0.977895
+POKER TOKEN view=1 scale=10.9587 height=0.95 span=0.977895
+GOLD NUGGET view=0 scale=10.3616 height=0.727476 span=1.15
+GOLD NUGGET view=1 scale=10.3616 height=0.727476 span=1.15
+SOURCE TNT BOX view=0 scale=2.26402 height=0.676089 span=1.15
+SOURCE TNT BOX view=1 scale=2.26402 height=0.676089 span=1.15
+SOURCE DETONATOR view=0 scale=1.95615 height=1.1 span=0.576015
+SOURCE DETONATOR view=1 scale=1.95615 height=1.1 span=0.576015
+PASS six complete static prefabs and twelve lit views; no production mappings

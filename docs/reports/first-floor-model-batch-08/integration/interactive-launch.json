@@ -1,0 +1,32 @@
+{
+  "date_utc": "2026-11-23T21:31:43.863748+00:00",
+  "pid": 2878481,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-breakable-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-08/campaign.save"
+  ],
+  "cwd": "/home/kambo/workspace/DeathWard",
+  "binary_sha256": "8912544fb4b13a8c0de7a84f314ed146155c42476391d4bb3222aac255280c4b",
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-08/campaign.save",
+  "prepared_paused": true,
+  "prepared_save_sha256": "0cb52bf13fd15140e70e76aa7fdc4eb078861cd9c9d17c8d8e4b40c84c54a7e1",
+  "seed": 2,
+  "displayed_room": 1,
+  "health_half_hearts": 6,
+  "dynamite": 3,
+  "money": 0,
+  "test_props": [
+    "clay pot",
+    "shootable TNT box",
+    "powder barrel"
+  ],
+  "zoom_percent": 165,
+  "human_acceptance": false,
+  "verified_alive": true
+}

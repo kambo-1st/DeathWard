@@ -1,0 +1,45 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  30: player_dynamite
+1/9 Test  #30: player_dynamite ..................   Passed    1.43 sec
+    Start  41: source_shop_heart
+2/9 Test  #41: source_shop_heart ................***Failed    0.02 sec
+FAIL /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+    Start  43: source_shop_soul_heart
+3/9 Test  #43: source_shop_soul_heart ...........***Failed    0.01 sec
+FAIL /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+    Start  50: money_pickups
+4/9 Test  #50: money_pickups ....................***Failed    0.01 sec
+FAIL /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+    Start  80: heart_gameplay
+5/9 Test  #80: heart_gameplay ...................   Passed    4.91 sec
+    Start 158: red_heart_timing_reference
+6/9 Test #158: red_heart_timing_reference .......   Passed    0.01 sec
+    Start 168: ordinary_bomb_gameplay
+7/9 Test #168: ordinary_bomb_gameplay ...........***Failed    0.01 sec
+FAIL /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+    Start 171: coin_reward_gameplay
+8/9 Test #171: coin_reward_gameplay .............***Failed    0.01 sec
+FAIL /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+    Start 174: red_heart_reward_gameplay
+9/9 Test #174: red_heart_reward_gameplay ........***Failed    0.01 sec
+FAIL: /home/kambo/workspace/DeathWard/assets/mechanics/duke.mechanics:6: Unknown command 'boss_duke'
+
+
+33% tests passed, 6 tests failed out of 9
+
+Total Test time (real) =   6.43 sec
+
+The following tests FAILED:
+	 41 - source_shop_heart (Failed)
+	 43 - source_shop_soul_heart (Failed)
+	 50 - money_pickups (Failed)
+	168 - ordinary_bomb_gameplay (Failed)
+	171 - coin_reward_gameplay (Failed)
+	174 - red_heart_reward_gameplay (Failed)
+Errors while running CTest

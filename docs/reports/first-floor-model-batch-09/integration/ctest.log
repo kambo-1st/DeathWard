@@ -1,0 +1,33 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  41: source_shop_heart
+    Start  43: source_shop_soul_heart
+1/9 Test  #41: source_shop_heart ................   Passed    9.96 sec
+    Start  50: money_pickups
+2/9 Test  #43: source_shop_soul_heart ...........   Passed   10.94 sec
+    Start 168: ordinary_bomb_gameplay
+3/9 Test  #50: money_pickups ....................   Passed    1.42 sec
+    Start 171: coin_reward_gameplay
+4/9 Test #171: coin_reward_gameplay .............   Passed    3.21 sec
+    Start 174: red_heart_reward_gameplay
+5/9 Test #174: red_heart_reward_gameplay ........***Failed    1.06 sec
+HEART seed=69 room=3 subtype=1 healed=2
+HEART seed=1 room=2 subtype=2 healed=1
+HEART seed=355 room=3 subtype=5 healed=4
+FAIL: enabling does not pay already-cleared rooms
+
+    Start  80: heart_gameplay
+6/9 Test #168: ordinary_bomb_gameplay ...........   Passed    5.02 sec
+    Start  30: player_dynamite
+7/9 Test  #30: player_dynamite ..................   Passed    0.96 sec
+    Start 158: red_heart_timing_reference
+8/9 Test #158: red_heart_timing_reference .......   Passed    0.00 sec
+9/9 Test  #80: heart_gameplay ...................   Passed    3.12 sec
+
+89% tests passed, 1 tests failed out of 9
+
+Total Test time (real) =  18.79 sec
+
+The following tests FAILED:
+	174 - red_heart_reward_gameplay (Failed)
+Errors while running CTest

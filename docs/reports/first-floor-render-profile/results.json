@@ -1,0 +1,1641 @@
+{
+  "commit": "3ad4ffd6f569d25787e45036320e1850cc6e5754",
+  "runs": [
+    {
+      "name": "crowded-detail-2",
+      "scene": "crowded",
+      "control": false,
+      "mean_frame_ms": 21.666096833333334,
+      "mean_update_ms": 0.551825275,
+      "mean_draw_submit_ms": 10.444553747222223,
+      "mean_present_tail_ms": 10.669717811111111,
+      "first_frame_ms": 2705.934772,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "42cd4d7249374911bab32f95028af525fddf0814f46a17c81c033ee1f4d0d328",
+      "stages": {
+        "renderer": {
+          "first_ms": 2696.03669,
+          "first_calls": 1,
+          "mean_ms": 10.443791447222223,
+          "mean_calls": 1
+        },
+        "world": {
+          "first_ms": 2655.966862,
+          "first_calls": 1,
+          "mean_ms": 10.029019605555556,
+          "mean_calls": 1
+        },
+        "player_update": {
+          "first_ms": 101.950319,
+          "first_calls": 1,
+          "mean_ms": 0.10160195555555555,
+          "mean_calls": 1
+        },
+        "particles_prepare": {
+          "first_ms": 0.13012,
+          "first_calls": 1,
+          "mean_ms": 0.07665300833333333,
+          "mean_calls": 1
+        },
+        "scene_prepare": {
+          "first_ms": 1130.747913,
+          "first_calls": 1,
+          "mean_ms": 0.0004322666666666667,
+          "mean_calls": 2
+        },
+        "enemy_prepare": {
+          "first_ms": 211.36233,
+          "first_calls": 30,
+          "mean_ms": 0.0016987972222222221,
+          "mean_calls": 28.61111111111111
+        },
+        "shadows": {
+          "first_ms": 56.624943,
+          "first_calls": 1,
+          "mean_ms": 2.7630142194444445,
+          "mean_calls": 1
+        },
+        "static_shadow": {
+          "first_ms": 2.472047,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "dynamic_shadow": {
+          "first_ms": 17.76037,
+          "first_calls": 1,
+          "mean_ms": 2.743544977777778,
+          "mean_calls": 1
+        },
+        "scene_color": {
+          "first_ms": 2.962988,
+          "first_calls": 1,
+          "mean_ms": 0.6231988611111111,
+          "mean_calls": 1
+        },
+        "enemy_color": {
+          "first_ms": 1.931591,
+          "first_calls": 1,
+          "mean_ms": 1.8038228222222221,
+          "mean_calls": 1
+        },
+        "post_composite": {
+          "first_ms": 0.04107,
+          "first_calls": 1,
+          "mean_ms": 0.03159847222222222,
+          "mean_calls": 1
+        },
+        "outline": {
+          "first_ms": 872.37145,
+          "first_calls": 1,
+          "mean_ms": 1.8411356416666667,
+          "mean_calls": 1
+        },
+        "scene_transparent": {
+          "first_ms": 0.00907,
+          "first_calls": 1,
+          "mean_ms": 0.008527822222222222,
+          "mean_calls": 1
+        },
+        "model_load": {
+          "first_ms": 207.354116,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "model_file": {
+          "first_ms": 146.695561,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "animation_file": {
+          "first_ms": 54.400179,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "fix_animation": {
+          "first_ms": 3.80216,
+          "first_calls": 17,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "pose_sampling": {
+          "first_ms": 87.239351,
+          "first_calls": 95,
+          "mean_ms": 5.195178866666667,
+          "mean_calls": 85.83333333333333
+        },
+        "pose": {
+          "first_ms": 86.600153,
+          "first_calls": 95,
+          "mean_ms": 4.720699313888889,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_bones": {
+          "first_ms": 0.434418,
+          "first_calls": 95,
+          "mean_ms": 0.3657756166666667,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_vertices": {
+          "first_ms": 4.141315,
+          "first_calls": 95,
+          "mean_ms": 3.7550526833333335,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_upload": {
+          "first_ms": 81.98905,
+          "first_calls": 95,
+          "mean_ms": 0.5850699666666667,
+          "mean_calls": 85.83333333333333
+        },
+        "model_draw": {
+          "first_ms": 0.729585,
+          "first_calls": 90,
+          "mean_ms": 0.19183565277777778,
+          "mean_calls": 85.83333333333333
+        },
+        "model_bounds": {
+          "first_ms": 0.166289,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_load": {
+          "first_ms": 211.095502,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_generate": {
+          "first_ms": 884.756977,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "room_decoration": {
+          "first_ms": 0.00026,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "generate_canyon": {
+          "first_ms": 884.754797,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "appearance": {
+          "first_ms": 515.73604,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "ground_detail": {
+          "first_ms": 34.830955,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_resize": {
+          "first_ms": 157.331935,
+          "first_calls": 1,
+          "mean_ms": 8.502777777777778e-05,
+          "mean_calls": 1
+        },
+        "post_shader": {
+          "first_ms": 151.67369,
+          "first_calls": 2,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_silhouette_shader": {
+          "first_ms": 1.133994,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_composite_shader": {
+          "first_ms": 2.513976,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_targets": {
+          "first_ms": 807.864198,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_shader": {
+          "first_ms": 30.912766,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "water_prepare": {
+          "first_ms": 45.628162,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_upload": {
+          "first_ms": 200.795482,
+          "first_calls": 104,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_shader": {
+          "first_ms": 28.139727,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_model": {
+          "first_ms": 177.5381,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        }
+      },
+      "mean_skin_vertices": 187704.16666666666,
+      "mean_upload_bytes": 4504900,
+      "profile_csv_sha256": "d7ad9c3d5ad28fbb006febb7746f74a2d1113e6ea2087823bd9a17c49660e7a6"
+    },
+    {
+      "name": "crowded-detail-3",
+      "scene": "crowded",
+      "control": false,
+      "mean_frame_ms": 22.262023522222222,
+      "mean_update_ms": 0.5632862555555556,
+      "mean_draw_submit_ms": 10.76858695,
+      "mean_present_tail_ms": 10.930150316666667,
+      "first_frame_ms": 2802.313951,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "ed322459f0b658a5d3d50fbe0da22311af948f3586a106115a9db27693fd0575",
+      "stages": {
+        "renderer": {
+          "first_ms": 2789.65781,
+          "first_calls": 1,
+          "mean_ms": 10.76766165,
+          "mean_calls": 1
+        },
+        "world": {
+          "first_ms": 2749.591649,
+          "first_calls": 1,
+          "mean_ms": 10.343581805555555,
+          "mean_calls": 1
+        },
+        "player_update": {
+          "first_ms": 104.678328,
+          "first_calls": 1,
+          "mean_ms": 0.10630795555555556,
+          "mean_calls": 1
+        },
+        "particles_prepare": {
+          "first_ms": 0.122189,
+          "first_calls": 1,
+          "mean_ms": 0.078895525,
+          "mean_calls": 1
+        },
+        "scene_prepare": {
+          "first_ms": 1191.757227,
+          "first_calls": 1,
+          "mean_ms": 0.0006808888888888889,
+          "mean_calls": 2
+        },
+        "enemy_prepare": {
+          "first_ms": 216.867903,
+          "first_calls": 30,
+          "mean_ms": 0.002046738888888889,
+          "mean_calls": 28.61111111111111
+        },
+        "shadows": {
+          "first_ms": 58.811468,
+          "first_calls": 1,
+          "mean_ms": 2.867816197222222,
+          "mean_calls": 1
+        },
+        "static_shadow": {
+          "first_ms": 2.569656,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "dynamic_shadow": {
+          "first_ms": 18.929095,
+          "first_calls": 1,
+          "mean_ms": 2.846266386111111,
+          "mean_calls": 1
+        },
+        "scene_color": {
+          "first_ms": 3.515751,
+          "first_calls": 1,
+          "mean_ms": 0.6276363722222222,
+          "mean_calls": 1
+        },
+        "enemy_color": {
+          "first_ms": 3.499,
+          "first_calls": 1,
+          "mean_ms": 1.8618237555555555,
+          "mean_calls": 1
+        },
+        "post_composite": {
+          "first_ms": 0.038459,
+          "first_calls": 1,
+          "mean_ms": 0.032518483333333334,
+          "mean_calls": 1
+        },
+        "outline": {
+          "first_ms": 878.475821,
+          "first_calls": 1,
+          "mean_ms": 1.9202988944444443,
+          "mean_calls": 1
+        },
+        "scene_transparent": {
+          "first_ms": 0.0092,
+          "first_calls": 1,
+          "mean_ms": 0.008963930555555555,
+          "mean_calls": 1
+        },
+        "model_load": {
+          "first_ms": 211.702329,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "model_file": {
+          "first_ms": 150.094809,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "animation_file": {
+          "first_ms": 54.887758,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "fix_animation": {
+          "first_ms": 4.016517,
+          "first_calls": 17,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "pose_sampling": {
+          "first_ms": 94.156945,
+          "first_calls": 95,
+          "mean_ms": 5.3999054527777774,
+          "mean_calls": 85.83333333333333
+        },
+        "pose": {
+          "first_ms": 93.559069,
+          "first_calls": 95,
+          "mean_ms": 4.9153859055555555,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_bones": {
+          "first_ms": 0.464577,
+          "first_calls": 95,
+          "mean_ms": 0.3734384694444444,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_vertices": {
+          "first_ms": 4.146362,
+          "first_calls": 95,
+          "mean_ms": 3.8139530194444444,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_upload": {
+          "first_ms": 88.91275,
+          "first_calls": 95,
+          "mean_ms": 0.7138315166666667,
+          "mean_calls": 85.83333333333333
+        },
+        "model_draw": {
+          "first_ms": 0.696495,
+          "first_calls": 90,
+          "mean_ms": 0.19948946666666667,
+          "mean_calls": 85.83333333333333
+        },
+        "model_bounds": {
+          "first_ms": 0.158048,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_load": {
+          "first_ms": 233.671493,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_generate": {
+          "first_ms": 923.09017,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "room_decoration": {
+          "first_ms": 0.00028,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "generate_canyon": {
+          "first_ms": 923.08757,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "appearance": {
+          "first_ms": 520.14468,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "ground_detail": {
+          "first_ms": 34.926014,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_resize": {
+          "first_ms": 163.646215,
+          "first_calls": 1,
+          "mean_ms": 9.330555555555555e-05,
+          "mean_calls": 1
+        },
+        "post_shader": {
+          "first_ms": 158.512063,
+          "first_calls": 2,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_silhouette_shader": {
+          "first_ms": 1.146199,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_composite_shader": {
+          "first_ms": 2.092569,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_targets": {
+          "first_ms": 811.119164,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_shader": {
+          "first_ms": 32.644371,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "water_prepare": {
+          "first_ms": 50.770043,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_upload": {
+          "first_ms": 223.074744,
+          "first_calls": 104,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_shader": {
+          "first_ms": 30.380312,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_model": {
+          "first_ms": 197.660291,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        }
+      },
+      "mean_skin_vertices": 187704.16666666666,
+      "mean_upload_bytes": 4504900,
+      "profile_csv_sha256": "05244acdc28e74f852140e7786b8929457ad22f74931ba193a0d033fe40c9dc2"
+    },
+    {
+      "name": "crowded-detail-4",
+      "scene": "crowded",
+      "control": false,
+      "mean_frame_ms": 25.39105398611111,
+      "mean_update_ms": 0.5923332027777778,
+      "mean_draw_submit_ms": 11.490120438888889,
+      "mean_present_tail_ms": 13.308600344444445,
+      "first_frame_ms": 3476.324661,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "0c627987567ce3c0c8e0a7f5ecdf2b697be4b80bcf395e2a94542a5c1d24e29e",
+      "stages": {
+        "renderer": {
+          "first_ms": 3459.366106,
+          "first_calls": 1,
+          "mean_ms": 11.489090552777778,
+          "mean_calls": 1
+        },
+        "world": {
+          "first_ms": 3413.900813,
+          "first_calls": 1,
+          "mean_ms": 11.032308794444445,
+          "mean_calls": 1
+        },
+        "player_update": {
+          "first_ms": 133.226298,
+          "first_calls": 1,
+          "mean_ms": 0.11683828055555555,
+          "mean_calls": 1
+        },
+        "particles_prepare": {
+          "first_ms": 0.163569,
+          "first_calls": 1,
+          "mean_ms": 0.08386356666666667,
+          "mean_calls": 1
+        },
+        "scene_prepare": {
+          "first_ms": 1684.533391,
+          "first_calls": 1,
+          "mean_ms": 0.00061655,
+          "mean_calls": 2
+        },
+        "enemy_prepare": {
+          "first_ms": 227.401446,
+          "first_calls": 30,
+          "mean_ms": 0.0022584833333333335,
+          "mean_calls": 28.61111111111111
+        },
+        "shadows": {
+          "first_ms": 59.216135,
+          "first_calls": 1,
+          "mean_ms": 3.057450438888889,
+          "mean_calls": 1
+        },
+        "static_shadow": {
+          "first_ms": 2.846865,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "dynamic_shadow": {
+          "first_ms": 18.709045,
+          "first_calls": 1,
+          "mean_ms": 3.034472272222222,
+          "mean_calls": 1
+        },
+        "scene_color": {
+          "first_ms": 3.995105,
+          "first_calls": 1,
+          "mean_ms": 0.6798043611111111,
+          "mean_calls": 1
+        },
+        "enemy_color": {
+          "first_ms": 3.857929,
+          "first_calls": 1,
+          "mean_ms": 1.9847723472222223,
+          "mean_calls": 1
+        },
+        "post_composite": {
+          "first_ms": 0.045619,
+          "first_calls": 1,
+          "mean_ms": 0.037746158333333335,
+          "mean_calls": 1
+        },
+        "outline": {
+          "first_ms": 960.392141,
+          "first_calls": 1,
+          "mean_ms": 2.0201810194444443,
+          "mean_calls": 1
+        },
+        "scene_transparent": {
+          "first_ms": 0.01026,
+          "first_calls": 1,
+          "mean_ms": 0.00905295,
+          "mean_calls": 1
+        },
+        "model_load": {
+          "first_ms": 222.570502,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "model_file": {
+          "first_ms": 159.15385,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "animation_file": {
+          "first_ms": 55.921911,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "fix_animation": {
+          "first_ms": 4.426917,
+          "first_calls": 17,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "pose_sampling": {
+          "first_ms": 112.599528,
+          "first_calls": 95,
+          "mean_ms": 5.718006286111111,
+          "mean_calls": 85.83333333333333
+        },
+        "pose": {
+          "first_ms": 111.950853,
+          "first_calls": 95,
+          "mean_ms": 5.1943051944444445,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_bones": {
+          "first_ms": 0.484046,
+          "first_calls": 95,
+          "mean_ms": 0.4057489805555556,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_vertices": {
+          "first_ms": 4.618558,
+          "first_calls": 95,
+          "mean_ms": 4.133381236111111,
+          "mean_calls": 85.83333333333333
+        },
+        "pose_upload": {
+          "first_ms": 106.8138,
+          "first_calls": 95,
+          "mean_ms": 0.6389989027777778,
+          "mean_calls": 85.83333333333333
+        },
+        "model_draw": {
+          "first_ms": 0.760424,
+          "first_calls": 90,
+          "mean_ms": 0.22543928333333332,
+          "mean_calls": 85.83333333333333
+        },
+        "model_bounds": {
+          "first_ms": 0.151249,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_load": {
+          "first_ms": 349.232174,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_generate": {
+          "first_ms": 1300.290484,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "room_decoration": {
+          "first_ms": 0.00027,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "generate_canyon": {
+          "first_ms": 1300.287374,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "appearance": {
+          "first_ms": 897.80637,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "ground_detail": {
+          "first_ms": 34.924983,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_resize": {
+          "first_ms": 188.273491,
+          "first_calls": 1,
+          "mean_ms": 0.00014602777777777777,
+          "mean_calls": 1
+        },
+        "post_shader": {
+          "first_ms": 181.627424,
+          "first_calls": 2,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_silhouette_shader": {
+          "first_ms": 1.265715,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_composite_shader": {
+          "first_ms": 2.568236,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_targets": {
+          "first_ms": 875.269984,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_shader": {
+          "first_ms": 32.969449,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "water_prepare": {
+          "first_ms": 72.956142,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_upload": {
+          "first_ms": 201.745301,
+          "first_calls": 104,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_shader": {
+          "first_ms": 105.328226,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_model": {
+          "first_ms": 235.944483,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        }
+      },
+      "mean_skin_vertices": 187704.16666666666,
+      "mean_upload_bytes": 4504900,
+      "profile_csv_sha256": "97dd360fa41df1487cb18b0c5abcbc3031db8c52601ad700a70cfb5074d88183"
+    },
+    {
+      "name": "entrance-detail-1",
+      "scene": "entrance",
+      "control": false,
+      "mean_frame_ms": 13.306670405555556,
+      "mean_update_ms": 0.6716394888888889,
+      "mean_draw_submit_ms": 5.764260208333333,
+      "mean_present_tail_ms": 6.870770708333334,
+      "first_frame_ms": 2613.186661,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "c8b18a092f6ded97da0edf5d1e260f0ca6e626570a5da1540d852475f8ee30e2",
+      "stages": {
+        "renderer": {
+          "first_ms": 2601.554024,
+          "first_calls": 1,
+          "mean_ms": 5.763613211111111,
+          "mean_calls": 1
+        },
+        "world": {
+          "first_ms": 2560.772953,
+          "first_calls": 1,
+          "mean_ms": 5.379769141666666,
+          "mean_calls": 1
+        },
+        "player_update": {
+          "first_ms": 93.395222,
+          "first_calls": 1,
+          "mean_ms": 0.09575288333333333,
+          "mean_calls": 1
+        },
+        "particles_prepare": {
+          "first_ms": 0.11228,
+          "first_calls": 1,
+          "mean_ms": 0.08094236388888888,
+          "mean_calls": 1
+        },
+        "scene_prepare": {
+          "first_ms": 1081.110706,
+          "first_calls": 1,
+          "mean_ms": 0.0005060555555555556,
+          "mean_calls": 2
+        },
+        "enemy_prepare": {
+          "first_ms": 189.182398,
+          "first_calls": 10,
+          "mean_ms": 0.0008698833333333334,
+          "mean_calls": 10
+        },
+        "shadows": {
+          "first_ms": 44.910284,
+          "first_calls": 1,
+          "mean_ms": 1.5719195055555555,
+          "mean_calls": 1
+        },
+        "static_shadow": {
+          "first_ms": 2.834885,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "dynamic_shadow": {
+          "first_ms": 6.464583,
+          "first_calls": 1,
+          "mean_ms": 1.5549652833333334,
+          "mean_calls": 1
+        },
+        "scene_color": {
+          "first_ms": 2.107816,
+          "first_calls": 1,
+          "mean_ms": 0.6988876666666667,
+          "mean_calls": 1
+        },
+        "enemy_color": {
+          "first_ms": 1.304683,
+          "first_calls": 1,
+          "mean_ms": 1.188241486111111,
+          "mean_calls": 1
+        },
+        "post_composite": {
+          "first_ms": 0.04113,
+          "first_calls": 1,
+          "mean_ms": 0.03820560277777778,
+          "mean_calls": 1
+        },
+        "outline": {
+          "first_ms": 874.238216,
+          "first_calls": 1,
+          "mean_ms": 1.1776091888888889,
+          "mean_calls": 1
+        },
+        "scene_transparent": {
+          "first_ms": 0.00929,
+          "first_calls": 1,
+          "mean_ms": 0.006655772222222222,
+          "mean_calls": 1
+        },
+        "model_load": {
+          "first_ms": 185.479309,
+          "first_calls": 3,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "model_file": {
+          "first_ms": 126.593404,
+          "first_calls": 3,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "animation_file": {
+          "first_ms": 54.594598,
+          "first_calls": 3,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "fix_animation": {
+          "first_ms": 2.563126,
+          "first_calls": 9,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "pose_sampling": {
+          "first_ms": 84.875255,
+          "first_calls": 33,
+          "mean_ms": 3.415154975,
+          "mean_calls": 30
+        },
+        "pose": {
+          "first_ms": 84.622745,
+          "first_calls": 33,
+          "mean_ms": 3.227045238888889,
+          "mean_calls": 30
+        },
+        "pose_bones": {
+          "first_ms": 0.145839,
+          "first_calls": 33,
+          "mean_ms": 0.12333683333333334,
+          "mean_calls": 30
+        },
+        "pose_vertices": {
+          "first_ms": 3.22554,
+          "first_calls": 33,
+          "mean_ms": 2.7839582666666667,
+          "mean_calls": 30
+        },
+        "pose_upload": {
+          "first_ms": 81.236956,
+          "first_calls": 33,
+          "mean_ms": 0.31353029444444447,
+          "mean_calls": 30
+        },
+        "model_draw": {
+          "first_ms": 0.404369,
+          "first_calls": 30,
+          "mean_ms": 0.08866581666666666,
+          "mean_calls": 30
+        },
+        "model_bounds": {
+          "first_ms": 0.198228,
+          "first_calls": 3,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_load": {
+          "first_ms": 208.390483,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_generate": {
+          "first_ms": 850.445979,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "room_decoration": {
+          "first_ms": 0.00028,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "generate_canyon": {
+          "first_ms": 850.443939,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "appearance": {
+          "first_ms": 497.750978,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "ground_detail": {
+          "first_ms": 22.183664,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_resize": {
+          "first_ms": 160.675375,
+          "first_calls": 1,
+          "mean_ms": 6.719444444444444e-05,
+          "mean_calls": 1
+        },
+        "post_shader": {
+          "first_ms": 156.125604,
+          "first_calls": 2,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_silhouette_shader": {
+          "first_ms": 1.441452,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "outline_composite_shader": {
+          "first_ms": 2.493467,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "post_targets": {
+          "first_ms": 799.675847,
+          "first_calls": 4,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_shader": {
+          "first_ms": 31.511398,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "water_prepare": {
+          "first_ms": 48.993703,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "terrain_upload": {
+          "first_ms": 185.523512,
+          "first_calls": 103,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_shader": {
+          "first_ms": 28.306565,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        },
+        "scene_model": {
+          "first_ms": 174.838867,
+          "first_calls": 1,
+          "mean_ms": 0.0,
+          "mean_calls": 0
+        }
+      },
+      "mean_skin_vertices": 125238,
+      "mean_upload_bytes": 3005712,
+      "profile_csv_sha256": "046eaff604dfcdea4a7a0432e05aefc9bc2a730ee43d3f6f52ad0f11d928ebe4"
+    },
+    {
+      "name": "crowded-control-1",
+      "scene": "crowded",
+      "control": true,
+      "mean_frame_ms": 21.636719533333334,
+      "mean_update_ms": 0.5546606277777778,
+      "mean_draw_submit_ms": 10.381478247222223,
+      "mean_present_tail_ms": 10.700580658333333,
+      "first_frame_ms": 2660.029335,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "c868cdf16837a6f627b1d83f8577a689750dc0cf2bd513c028b18bde0eeb825f"
+    },
+    {
+      "name": "crowded-control-2",
+      "scene": "crowded",
+      "control": true,
+      "mean_frame_ms": 22.168996011111112,
+      "mean_update_ms": 0.5713409277777778,
+      "mean_draw_submit_ms": 10.670760475,
+      "mean_present_tail_ms": 10.926894608333333,
+      "first_frame_ms": 2757.520026,
+      "gameplay_matches_baseline": true,
+      "frame_csv_sha256": "ca7a83f85ee824384f1cbad9b4fd078f7a1faf14db54fd4050b878607d2568a2"
+    }
+  ],
+  "crowded_stage_medians": {
+    "renderer": {
+      "first_ms": 2789.65781,
+      "first_calls": 1,
+      "mean_ms": 10.76766165,
+      "mean_calls": 1
+    },
+    "world": {
+      "first_ms": 2749.591649,
+      "first_calls": 1,
+      "mean_ms": 10.343581805555555,
+      "mean_calls": 1
+    },
+    "player_update": {
+      "first_ms": 104.678328,
+      "first_calls": 1,
+      "mean_ms": 0.10630795555555556,
+      "mean_calls": 1
+    },
+    "particles_prepare": {
+      "first_ms": 0.13012,
+      "first_calls": 1,
+      "mean_ms": 0.078895525,
+      "mean_calls": 1
+    },
+    "scene_prepare": {
+      "first_ms": 1191.757227,
+      "first_calls": 1,
+      "mean_ms": 0.00061655,
+      "mean_calls": 2
+    },
+    "enemy_prepare": {
+      "first_ms": 216.867903,
+      "first_calls": 30,
+      "mean_ms": 0.002046738888888889,
+      "mean_calls": 28.61111111111111
+    },
+    "shadows": {
+      "first_ms": 58.811468,
+      "first_calls": 1,
+      "mean_ms": 2.867816197222222,
+      "mean_calls": 1
+    },
+    "static_shadow": {
+      "first_ms": 2.569656,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "dynamic_shadow": {
+      "first_ms": 18.709045,
+      "first_calls": 1,
+      "mean_ms": 2.846266386111111,
+      "mean_calls": 1
+    },
+    "scene_color": {
+      "first_ms": 3.515751,
+      "first_calls": 1,
+      "mean_ms": 0.6276363722222222,
+      "mean_calls": 1
+    },
+    "enemy_color": {
+      "first_ms": 3.499,
+      "first_calls": 1,
+      "mean_ms": 1.8618237555555555,
+      "mean_calls": 1
+    },
+    "post_composite": {
+      "first_ms": 0.04107,
+      "first_calls": 1,
+      "mean_ms": 0.032518483333333334,
+      "mean_calls": 1
+    },
+    "outline": {
+      "first_ms": 878.475821,
+      "first_calls": 1,
+      "mean_ms": 1.9202988944444443,
+      "mean_calls": 1
+    },
+    "scene_transparent": {
+      "first_ms": 0.0092,
+      "first_calls": 1,
+      "mean_ms": 0.008963930555555555,
+      "mean_calls": 1
+    },
+    "model_load": {
+      "first_ms": 211.702329,
+      "first_calls": 4,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "model_file": {
+      "first_ms": 150.094809,
+      "first_calls": 4,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "animation_file": {
+      "first_ms": 54.887758,
+      "first_calls": 4,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "fix_animation": {
+      "first_ms": 4.016517,
+      "first_calls": 17,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "pose_sampling": {
+      "first_ms": 94.156945,
+      "first_calls": 95,
+      "mean_ms": 5.3999054527777774,
+      "mean_calls": 85.83333333333333
+    },
+    "pose": {
+      "first_ms": 93.559069,
+      "first_calls": 95,
+      "mean_ms": 4.9153859055555555,
+      "mean_calls": 85.83333333333333
+    },
+    "pose_bones": {
+      "first_ms": 0.464577,
+      "first_calls": 95,
+      "mean_ms": 0.3734384694444444,
+      "mean_calls": 85.83333333333333
+    },
+    "pose_vertices": {
+      "first_ms": 4.146362,
+      "first_calls": 95,
+      "mean_ms": 3.8139530194444444,
+      "mean_calls": 85.83333333333333
+    },
+    "pose_upload": {
+      "first_ms": 88.91275,
+      "first_calls": 95,
+      "mean_ms": 0.6389989027777778,
+      "mean_calls": 85.83333333333333
+    },
+    "model_draw": {
+      "first_ms": 0.729585,
+      "first_calls": 90,
+      "mean_ms": 0.19948946666666667,
+      "mean_calls": 85.83333333333333
+    },
+    "model_bounds": {
+      "first_ms": 0.158048,
+      "first_calls": 4,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "scene_load": {
+      "first_ms": 233.671493,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "scene_generate": {
+      "first_ms": 923.09017,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "room_decoration": {
+      "first_ms": 0.00027,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "generate_canyon": {
+      "first_ms": 923.08757,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "appearance": {
+      "first_ms": 520.14468,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "ground_detail": {
+      "first_ms": 34.924983,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "post_resize": {
+      "first_ms": 163.646215,
+      "first_calls": 1,
+      "mean_ms": 9.330555555555555e-05,
+      "mean_calls": 1
+    },
+    "post_shader": {
+      "first_ms": 158.512063,
+      "first_calls": 2,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "outline_silhouette_shader": {
+      "first_ms": 1.146199,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "outline_composite_shader": {
+      "first_ms": 2.513976,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "post_targets": {
+      "first_ms": 811.119164,
+      "first_calls": 4,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "terrain_shader": {
+      "first_ms": 32.644371,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "water_prepare": {
+      "first_ms": 50.770043,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "terrain_upload": {
+      "first_ms": 201.745301,
+      "first_calls": 104,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "scene_shader": {
+      "first_ms": 30.380312,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    },
+    "scene_model": {
+      "first_ms": 197.660291,
+      "first_calls": 1,
+      "mean_ms": 0.0,
+      "mean_calls": 0
+    }
+  },
+  "all_gameplay_matches_baseline": true,
+  "median_skin_vertices": 187704.16666666666,
+  "median_upload_bytes": 4504900,
+  "profiled_mean_frame_ms": 22.262023522222222,
+  "control_mean_frames_ms": [
+    21.636719533333334,
+    22.168996011111112
+  ],
+  "scope": "Inclusive CPU wall-clock scopes; driver/GPU waits can occur inside API calls. No GPU timer queries or production optimizations.",
+  "startup_diagnostic": {
+    "crowded-startup-1": {
+      "calls": [
+        {
+          "name": "framebuffer_create",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00655"
+        },
+        {
+          "name": "color_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "3.11304"
+        },
+        {
+          "name": "depth_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.896534"
+        },
+        {
+          "name": "complete",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.0038"
+        },
+        {
+          "name": "filter",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00127"
+        },
+        {
+          "name": "wrap",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00042"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "360",
+          "height": "225",
+          "ms": "0.0013"
+        },
+        {
+          "name": "color_texture",
+          "width": "360",
+          "height": "225",
+          "ms": "0.353198"
+        },
+        {
+          "name": "complete",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00194"
+        },
+        {
+          "name": "filter",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00082"
+        },
+        {
+          "name": "wrap",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00047"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00047"
+        },
+        {
+          "name": "color_texture",
+          "width": "360",
+          "height": "225",
+          "ms": "0.325769"
+        },
+        {
+          "name": "complete",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00179"
+        },
+        {
+          "name": "filter",
+          "width": "360",
+          "height": "225",
+          "ms": "0.0008"
+        },
+        {
+          "name": "wrap",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00043"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00409"
+        },
+        {
+          "name": "color_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "931.284"
+        },
+        {
+          "name": "depth_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.694586"
+        },
+        {
+          "name": "complete",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00439"
+        },
+        {
+          "name": "filter",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00186"
+        },
+        {
+          "name": "wrap",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00038"
+        }
+      ],
+      "gameplay_matches_baseline": true,
+      "binary_sha256": "f8a7e977a89284e990ba8497c179b6a67cb96e2a25e946f0fd503e503b40c60b"
+    },
+    "crowded-startup-sync": {
+      "calls": [
+        {
+          "name": "sync_before_target",
+          "width": "1440",
+          "height": "900",
+          "ms": "7.22495"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00425"
+        },
+        {
+          "name": "color_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.790705"
+        },
+        {
+          "name": "depth_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.533177"
+        },
+        {
+          "name": "complete",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00386"
+        },
+        {
+          "name": "filter",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00142"
+        },
+        {
+          "name": "wrap",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00038"
+        },
+        {
+          "name": "sync_before_target",
+          "width": "360",
+          "height": "225",
+          "ms": "0.211579"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00189"
+        },
+        {
+          "name": "color_texture",
+          "width": "360",
+          "height": "225",
+          "ms": "0.317033"
+        },
+        {
+          "name": "complete",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00234"
+        },
+        {
+          "name": "filter",
+          "width": "360",
+          "height": "225",
+          "ms": "0.0009"
+        },
+        {
+          "name": "wrap",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00043"
+        },
+        {
+          "name": "sync_before_target",
+          "width": "360",
+          "height": "225",
+          "ms": "0.183604"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00134"
+        },
+        {
+          "name": "color_texture",
+          "width": "360",
+          "height": "225",
+          "ms": "0.313063"
+        },
+        {
+          "name": "complete",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00174"
+        },
+        {
+          "name": "filter",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00083"
+        },
+        {
+          "name": "wrap",
+          "width": "360",
+          "height": "225",
+          "ms": "0.00044"
+        },
+        {
+          "name": "sync_before_target",
+          "width": "1440",
+          "height": "900",
+          "ms": "983.848"
+        },
+        {
+          "name": "framebuffer_create",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00588"
+        },
+        {
+          "name": "color_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.652957"
+        },
+        {
+          "name": "depth_texture",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.579847"
+        },
+        {
+          "name": "complete",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00374"
+        },
+        {
+          "name": "filter",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00214"
+        },
+        {
+          "name": "wrap",
+          "width": "1440",
+          "height": "900",
+          "ms": "0.00042"
+        }
+      ],
+      "gameplay_matches_baseline": true,
+      "binary_sha256": "58fc93fc894efb14e4ff1e047ff8ace63778918bb9807893a9f581dc71fee20a"
+    }
+  },
+  "production_unchanged": true
+}

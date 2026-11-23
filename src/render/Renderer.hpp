@@ -5,6 +5,8 @@
 #include "render/CoinBeggarModel.hpp"
 #include "render/SupportModels.hpp"
 #include "render/CollectibleModels.hpp"
+#include "render/BreakableModels.hpp"
+#include "render/PickupModels.hpp"
 #include "render/FlyHelperModels.hpp"
 #include "render/TownActorModels.hpp"
 #include "render/PlayerModel.hpp"
@@ -65,6 +67,8 @@ class Renderer {
         enemyModels_.unload();
         coinBeggarModel_.unload();
         collectibleModels_.unload();
+        breakableModels_.unload();
+        pickupModels_.unload();
         flyHelperModels_.unload();
         coffinKeeperModel_.unload();bloodPumpModel_.unload();eagleFamiliarModel_.unload();
         characterModels_.unload();
@@ -94,6 +98,8 @@ class Renderer {
     EnemyModels enemyModels_;
     CoinBeggarModel coinBeggarModel_;
     CollectibleModels collectibleModels_;
+    BreakableModels breakableModels_;
+    PickupModels pickupModels_;
     FlyHelperModels flyHelperModels_;
     CoffinKeeperModel coffinKeeperModel_;
     BloodPumpModel bloodPumpModel_;

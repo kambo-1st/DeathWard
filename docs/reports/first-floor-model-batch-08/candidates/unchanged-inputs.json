@@ -1,0 +1,10 @@
+{
+  "src/render/Renderer.cpp": "9179f3e5262477df399326de091e730ce3912600c4b359af44cda55ec32cb17c",
+  "src/render/EnemyModels.hpp": "8a2c013234dfef6dc43e31f88d39e29bf356992184454ff848c6bf8931ca0585",
+  "src/render/CollectibleModels.hpp": "0ce6b52e50beae12f8893006d065ddf477473ac6157ffd4a4144665bf8e158ca",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "build/deathward": "65c4f5e9b75f59246b1206b2ee19207f98b191414892ce8e3466eba4e838cbdd",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

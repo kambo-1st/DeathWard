@@ -1,0 +1,20 @@
+Consolidate compiler generated dependencies of target deathward_core
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_sacrifice_destructibles_tests
+[ 94%] Building CXX object CMakeFiles/deathward_sacrifice_destructibles_tests.dir/tests/sacrifice_destructibles_tests.cpp.o
+[100%] Linking CXX executable deathward_sacrifice_destructibles_tests
+[100%] Built target deathward_sacrifice_destructibles_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_sacrifice_tests
+[100%] Building CXX object CMakeFiles/deathward_sacrifice_tests.dir/tests/sacrifice_tests.cpp.o
+[100%] Linking CXX executable deathward_sacrifice_tests
+[100%] Built target deathward_sacrifice_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_dynamite_tests
+[100%] Building CXX object CMakeFiles/deathward_dynamite_tests.dir/tests/dynamite_tests.cpp.o
+[100%] Linking CXX executable deathward_dynamite_tests
+[100%] Built target deathward_dynamite_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_yellow_plate_tests
+[ 94%] Linking CXX executable deathward_yellow_plate_tests
+[100%] Built target deathward_yellow_plate_tests

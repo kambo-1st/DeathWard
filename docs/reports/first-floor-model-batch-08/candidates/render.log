@@ -1,0 +1,13 @@
+1A  CLAY PLANTER view=0 scale=3.08466 height=0.985507 span=1.15
+1A  CLAY PLANTER view=1 scale=3.08466 height=0.985507 span=1.15
+1B  HANDLED CAMP POT view=0 scale=1.99846 height=1 span=0.733924
+1B  HANDLED CAMP POT view=1 scale=1.99846 height=1 span=0.733924
+2A  OPEN TNT BOX view=0 scale=2.46089 height=0.734879 span=1.25
+2A  OPEN TNT BOX view=1 scale=2.46089 height=0.734879 span=1.25
+2B  CLOSED WOOD CRATE view=0 scale=0.583679 height=0.882572 span=1.25
+2B  CLOSED WOOD CRATE view=1 scale=0.583679 height=0.882572 span=1.25
+3A  EXPLOSIVE BARREL view=0 scale=1.57173 height=1.1 span=0.917272
+3A  EXPLOSIVE BARREL view=1 scale=1.57173 height=1.1 span=0.917272
+3B  WOODEN KEG view=0 scale=0.940111 height=1.1 span=0.831527
+3B  WOODEN KEG view=1 scale=0.940111 height=1.1 span=0.831527
+PASS six complete static prefabs and twelve lit views; no production mappings

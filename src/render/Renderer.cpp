@@ -4,6 +4,7 @@
 #include "world/MinePortalGeometry.hpp"
 #include "render/Renderer.hpp"
 #include "core/ExpeditionHud.hpp"
+#include "core/BreakableModelReview.hpp"
 #include "items/Items.hpp"
 #include "combat/PlayerShooting.hpp"
 #include "render/MonsterVisuals.hpp"
@@ -109,7 +110,7 @@ void fracturedRock(Box box,Color color) {
     }
     rlEnd();
 }
-void breakableModel(const Breakable &p,float time,Color stone,unsigned char alpha=255,bool depthOnly=false) {
+void breakableModel(const Breakable &p,float time,Color stone,unsigned char alpha=255,bool depthOnly=false,bool drawBody=true) {
     auto tint=[&](Color c){c.a=alpha;return c;};
     const auto center=mul(add(p.bounds.min,p.bounds.max),.5f),size=sub(p.bounds.max,p.bounds.min);
     const auto base=Vector3{center.x,.035f,center.z};
@@ -142,6 +143,7 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
         return;
     }
     if(p.destroyed) {
+        if(!drawBody)return;
         // Low, nonblocking remnants are visibly flat and cannot resemble intact cover.
         for(int i=0;i<4;++i) {
             auto at=add(base,{(float(i%2)-.5f)*size.x*.45f,.04f,(float(i/2)-.5f)*size.z*.45f});
@@ -151,6 +153,7 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
     }
     const Color seam=tint({57,44,37,255});
     if(p.kind==BreakableKind::BasementAltRock) {
+        if(!drawBody)return;
         // Basement's alternate rocks are pottery. Same bounds feed navigation,
         // picking and the solid clay body; an open rim distinguishes them.
         const auto clay=tint({152,91,56,255});
@@ -164,28 +167,33 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
     }
     if(p.kind==BreakableKind::SourceTnt) {
         const auto wood=tint({133,83,44,255}),red=tint({166,51,34,255});
-        DrawCubeV(add(base,{0,size.y*.38f,0}),{size.x*.94f,size.y*.76f,size.z*.94f},wood);
-        for(float side:{-1.f,1.f}) {
-            DrawCubeV(add(base,{side*size.x*.39f,size.y*.4f,0}),{size.x*.12f,size.y*.8f,size.z},seam);
-            DrawCubeV(add(base,{0,size.y*.4f,side*size.z*.39f}),{size.x,size.y*.8f,size.z*.12f},seam);
+        if(drawBody) {
+            DrawCubeV(add(base,{0,size.y*.38f,0}),{size.x*.94f,size.y*.76f,size.z*.94f},wood);
+            for(float side:{-1.f,1.f}) {
+                DrawCubeV(add(base,{side*size.x*.39f,size.y*.4f,0}),{size.x*.12f,size.y*.8f,size.z},seam);
+                DrawCubeV(add(base,{0,size.y*.4f,side*size.z*.39f}),{size.x,size.y*.8f,size.z*.12f},seam);
+            }
+            for(int i=-1;i<=1;++i)DrawCylinderEx(add(base,{float(i)*size.x*.24f,size.y*.78f,-size.z*.35f}),add(base,{float(i)*size.x*.24f,size.y*.78f,size.z*.35f}),size.y*.13f,size.y*.13f,7,red);
         }
-        for(int i=-1;i<=1;++i)DrawCylinderEx(add(base,{float(i)*size.x*.24f,size.y*.78f,-size.z*.35f}),add(base,{float(i)*size.x*.24f,size.y*.78f,size.z*.35f}),size.y*.13f,size.y*.13f,7,red);
         // Visible wear uses the four source damage states, independent of gun damage.
-        for(int i=0;i<4-p.health;++i)DrawCylinderEx(add(base,{-size.x*.3f+i*size.x*.2f,size.y*.2f,size.z*.48f}),add(base,{-size.x*.2f+i*size.x*.2f,size.y*.65f,size.z*.48f}),.025f,.025f,4,seam);
+        for(int i=0;i<4-p.health;++i)DrawCylinderEx(add(base,{-size.x*.3f+i*size.x*.2f,size.y*.2f,size.z*(drawBody?.48f:.505f)}),add(base,{-size.x*.2f+i*size.x*.2f,size.y*.65f,size.z*(drawBody?.48f:.505f)}),.025f,.025f,4,seam);
         if(p.fuse>=0&&!depthOnly)DrawSphereEx(add(base,{0,size.y,0}),.16f,4,6,tint(Gold));
         return;
     }
     if(p.kind==BreakableKind::PowderBarrel) {
-        DrawCylinderEx(base,add(base,{0,size.y-.035f,0}),size.x*.5f,size.x*.5f,8,tint({119,66,43,255}));
-        for(float y:{.24f,1.08f})
-            DrawCylinderEx({center.x,y,center.z},{center.x,y+.1f,center.z},size.x*.51f,size.x*.51f,8,seam);
-        DrawCylinderEx({center.x,size.y,center.z},{center.x+.12f,size.y+.26f,center.z},.04f,.03f,5,tint(Paper));
-        // An X identifies explosive powder without relying on red alone.
-        for(float side:{-1.f,1.f}) {
-            const float z=center.z+side*(size.z*.5f+.012f);
-            DrawCylinderEx({center.x-.24f,.42f,z},{center.x+.24f,.87f,z},.035f,.035f,5,tint(Gold));
-            DrawCylinderEx({center.x-.24f,.87f,z},{center.x+.24f,.42f,z},.035f,.035f,5,tint(Gold));
+        if(drawBody) {
+            DrawCylinderEx(base,add(base,{0,size.y-.035f,0}),size.x*.5f,size.x*.5f,8,tint({119,66,43,255}));
+            for(float y:{.24f,1.08f})
+                DrawCylinderEx({center.x,y,center.z},{center.x,y+.1f,center.z},size.x*.51f,size.x*.51f,8,seam);
+            DrawCylinderEx({center.x,size.y,center.z},{center.x+.12f,size.y+.26f,center.z},.04f,.03f,5,tint(Paper));
+            // An X identifies explosive powder without relying on red alone.
+            for(float side:{-1.f,1.f}) {
+                const float z=center.z+side*(size.z*.5f+.012f);
+                DrawCylinderEx({center.x-.24f,.42f,z},{center.x+.24f,.87f,z},.035f,.035f,5,tint(Gold));
+                DrawCylinderEx({center.x-.24f,.87f,z},{center.x+.24f,.42f,z},.035f,.035f,5,tint(Gold));
+            }
         }
+        if(!drawBody)DrawCylinderEx({center.x,size.y,center.z},{center.x+.12f,size.y+.26f,center.z},.04f,.03f,5,tint(Paper));
         if(p.fuse>=0&&!depthOnly) {
             DrawSphereEx({center.x+.12f,size.y+.29f,center.z},.1f,4,6,tint(Gold));
             // This runs under the lit primitive shader, which obtains face
@@ -983,17 +991,19 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &f:run.haloFlies)if(f.room==run.room)flyHelperModels_.draw(false,f.position,sub(f.position,f.previous),f.id,run.stats.duration,shader,shadowMap);
         for(const auto &f:run.blueFlies)if(f.alive&&f.room==run.room)flyHelperModels_.draw(true,f.position,f.nativeVelocity,f.id,run.stats.duration,shader,shadowMap);
     };
+    PickupModels::visit(run,[&](const PickupModels::Instance &i){pickupModels_.prepare(i.slot);});
+    const auto drawPickupModels=[&](Shader shader,Texture2D shadowMap){PickupModels::visit(run,[&](const PickupModels::Instance &i){pickupModels_.draw(i,shader,shadowMap);});};
     auto solids = [&](bool depthOnly) {
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
-        for(const auto &hazard:run.hazards)if(hazard.kind==HazardKind::PlayerDynamite&&hazard.alive) {
+        for(const auto &hazard:run.hazards)if(hazard.kind==HazardKind::PlayerDynamite&&hazard.alive&&!pickupModels_.ready(PickupModels::Dynamite)) {
             rlPushMatrix();
             dynamiteTransform(hazard);
             dynamiteStick({});
             rlPopMatrix();
         }
-        for(const auto &bomb:run.bombPickups)if(bomb.room==run.room) {
+        for(const auto &bomb:run.bombPickups)if(bomb.room==run.room&&!pickupModels_.ready(PickupModels::Dynamite)) {
             auto at=bomb.position;at.y=.42f;float scale=1;
             if(bomb.timing.phase==BombTiming::Phase::Appear)
                 at.y+=.6f*(1-std::clamp(bomb.timing.frame/BombTiming::DropFrame,0.f,1.f));
@@ -1058,7 +1068,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         for(const auto &prop:run.arena.breakables)
             if(visible(prop.bounds)&&(depthOnly||!propOccludes(prop,camera,run.player.position)))
-                breakableModel(prop,float(run.stats.duration),Color{130,115,92,255},255,depthOnly);
+                breakableModel(prop,float(run.stats.duration),Color{130,115,92,255},255,depthOnly,!breakableModels_.ready(prop));
         for (const auto &passage : run.arena.passages) {
             if(passage.secret)continue;
             if (!visible(passage.floor))
@@ -1281,6 +1291,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             keyModel_.draw(at,scale,false,shader,shadowMap);
         }
     };
+    for(const auto &prop:run.arena.breakables)if(visible(prop.bounds))breakableModels_.prepare(prop);
+    const auto drawBreakableModels=[&](Shader shader,Texture2D shadowMap,bool depthOnly=false,bool occluders=false) {
+        for(const auto &prop:run.arena.breakables)if(visible(prop.bounds)&&breakableModels_.ready(prop)&&
+            (depthOnly||propOccludes(prop,camera,run.player.position)==occluders))
+            breakableModels_.draw(prop,shader,shadowMap,occluders?56:255);
+    };
     westernScene_.prepareLighting(camera, [&](Shader meshDepth, Shader primitiveDepth) {
         BeginShaderMode(primitiveDepth);
         solids(true);
@@ -1299,6 +1315,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         else
             cowboy(run.player.position, run.player.facing, WHITE, 1, false, false);
         EndShaderMode();
+        drawBreakableModels(meshDepth,{},true);
+        drawPickupModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
         drawCoinBeggars(meshDepth, {});
         drawSupportModels(meshDepth,{});
@@ -1368,6 +1386,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     solids(false);
     enemies(false);
     lighting.endPrimitives();
+    drawBreakableModels(lighting.actorShader(),lighting.texture());
+    drawPickupModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
     drawCoinBeggars(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
@@ -1422,7 +1442,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawCampfires(lighting.actorShader(),lighting.texture());
     drawChests(lighting.actorShader(),lighting.texture());
     drawBatteries(lighting.actorShader(),lighting.texture());drawKeys(lighting.actorShader(),lighting.texture());drawDonations(lighting.actorShader(),lighting.texture());
-    for(const auto &supply:run.chestSupplies)if(supply.bomb&&supply.room==run.room) {
+    for(const auto &supply:run.chestSupplies)if(supply.bomb&&supply.room==run.room&&!pickupModels_.ready(PickupModels::Dynamite)) {
         auto p=supply.position;p.y=.5f;
         const bool collecting=supply.timing.phase==CoinTiming::Phase::Collect;
         const float scale=collecting?std::max(0.f,1-supply.timing.frame/CoinTiming::CollectFrames):1;
@@ -1587,6 +1607,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         shadow(point,.4f*scale);
         const auto heart=[&](Vector3 at,bool half) {
+            if(pickupModels_.ready(half?PickupModels::HalfHeart:PickupModels::Heart))return;
             DrawSphere(add(at,{-.14f*scale,.08f*scale,0}),.22f*scale,color);
             if(!half)DrawSphere(add(at,{.14f*scale,.08f*scale,0}),.22f*scale,color);
             DrawCubeV(add(at,{half?-.09f*scale:0.f,-.1f*scale,0}),{(half?.18f:.36f)*scale,.35f*scale,.25f*scale},color);
@@ -1626,6 +1647,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                                  ? std::abs(std::sin(coin.age / .45f * 2 * Pi)) * (1 - coin.age / .45f) * 1.1f
                                  : 0;
         DrawCircle3D({coin.position.x, .07f, coin.position.z}, .45f, {1, 0, 0}, 90, Color{234, 187, 75, 150});
+        if(pickupModels_.ready(coin.sourceSubtype==2?PickupModels::Nickel:coin.sourceSubtype==3?PickupModels::Dime:PickupModels::Penny))continue;
         const bool collecting=coin.sourceSubtype&&coin.timing.phase==CoinTiming::Phase::Collect;
         const float alpha=collecting?std::max(0.f,1-coin.timing.frame/CoinTiming::CollectFrames):1;
         const Color color=coin.sourceSubtype==2?Color{188,196,205,255}:coin.sourceSubtype==3?Color{215,229,240,255}:Gold;
@@ -1920,10 +1942,13 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     rlDisableDepthMask();
     for(const auto &prop:run.arena.breakables)
         if(visible(prop.bounds)&&propOccludes(prop,camera,run.player.position))
-            breakableModel(prop,float(run.stats.duration),Color{130,115,92,255},56);
+            breakableModel(prop,float(run.stats.duration),Color{130,115,92,255},56,false,!breakableModels_.ready(prop));
     rlDrawRenderBatchActive();
     rlEnableDepthMask();
     lighting.endPrimitives();
+    rlDisableDepthMask();
+    drawBreakableModels(lighting.actorShader(),lighting.texture(),false,true);
+    rlEnableDepthMask();
     westernScene_.drawOccluders();
     westernScene_.drawGlass();
     EndMode3D();
@@ -2360,6 +2385,22 @@ Action Renderer::expedition(const Game &game) {
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
+        if(game.reviewPickupModels&&run.room==0) {
+            const auto label=[&](Vector3 p,const std::string &name){const auto at=GetWorldToScreen({p.x,0,p.z},game.camera);const float x=at.x/sx_-61,y=at.y/sy_+12;panel(x,y,122,23,Panel);text(name,x+5,y+5,12,Paper);};
+            for(const auto &p:run.heartPickups)if(p.room==0&&p.timing.collectible())label(p.position,p.amount==1?"HALF HEART +1":"FULL HEART +2");
+            for(const auto &p:run.moneyPickups)if(p.room==0&&p.timing.collectible())label(p.position,"COIN +"+std::to_string(p.value));
+            for(const auto &p:run.bombPickups)if(p.room==0&&p.timing.collectible())label(p.position,p.sourceSubtype==2?"DYNAMITE +2":"DYNAMITE +1");
+        }
+        if(game.reviewBreakableModels)for(const auto &prop:run.arena.breakables) {
+            if(prop.room!=run.room||prop.id<BreakableModelReviewId||prop.id>=BreakableModelReviewId+3)continue;
+            const auto at=GetWorldToScreen({prop.rewardPosition.x,0,prop.rewardPosition.z},game.camera);
+            const float x=at.x/sx_-80,y=at.y/sy_+12;
+            const auto index=size_t(prop.id-BreakableModelReviewId);
+            const char *names[]{"TEST CLAY POT","TEST TNT BOX","TEST POWDER BARREL"};
+            const char *hints[]{"DEMOLISH WITH DYNAMITE","SHOOT AND RETREAT","SHOOT AND RETREAT"};
+            panel(x,y,160,40,Panel);text(names[index],x+6,y+5,13,Paper);
+            text(prop.destroyed?"DESTROYED / WALK THROUGH":hints[index],x+6,y+24,10,Gold);
+        }
         for(const auto &chest:run.chests)if(chest.room==run.room&&chest.golden&&!chest.opened) {
             auto at=chest.position;at.y=.1f;const auto screen=GetWorldToScreen(at,game.camera);
             const float x=screen.x/sx_-90,y=screen.y/sy_+15;
