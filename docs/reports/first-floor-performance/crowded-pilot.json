@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/tmp/deathward-first-floor-performance/deathward-performance",
+    "--expedition",
+    "--mute",
+    "--save",
+    "/tmp/deathward-perf-crowded-pilot-jlbzmwks/campaign.save",
+    "--balance-preset",
+    "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json",
+    "--seed",
+    "207",
+    "--review-source-room",
+    "414"
+  ],
+  "environment": {
+    "DISPLAY": ":0",
+    "WAYLAND_DISPLAY": "wayland-0",
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "MESA_D3D12_DEFAULT_ADAPTER_NAME": null,
+    "vblank_mode": null
+  },
+  "binary_sha256": "1d28ff1e8c3f32d9ff62ca681404b9e85f70ea56a23eb4f7c25e313b0ef53324",
+  "preset_sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "started_utc": "2026-11-22T22:01:49.984644+00:00",
+  "gpu_before": {
+    "returncode": 0,
+    "stdout": "name, driver_version, utilization.gpu [%], utilization.memory [%], power.draw [W], clocks.current.graphics [MHz], memory.used [MiB], temperature.gpu\nNVIDIA GeForce RTX 4070 Ti SUPER, 610.88, 19 %, 8 %, 22.47 W, 210 MHz, 6898 MiB, 27",
+    "stderr": ""
+  },
+  "default_visual_settings": {
+    "vegetation": 100,
+    "ground_detail": true,
+    "canyon_river": true
+  },
+  "sample_dt": 0.016666666666666666,
+  "warmup_frames": 120,
+  "sample_frames": 240,
+  "workload": "crowded",
+  "returncode": 0,
+  "elapsed_seconds": 12.946402086061426,
+  "gpu_after": {
+    "returncode": 0,
+    "stdout": "name, driver_version, utilization.gpu [%], utilization.memory [%], power.draw [W], clocks.current.graphics [MHz], memory.used [MiB], temperature.gpu\nNVIDIA GeForce RTX 4070 Ti SUPER, 610.88, 5 %, 3 %, 30.89 W, 1125 MHz, 7030 MiB, 28",
+    "stderr": ""
+  }
+}

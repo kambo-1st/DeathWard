@@ -1,0 +1,70 @@
+{
+  "base_commit": "6cc469649c4784d187b8d32aba9c9d64a98d4b30",
+  "main_source_sha256": "4805695712d01dec8aa543115dea035b60dc753c3f20fcbab95b729fa784eb6b",
+  "generated_main_sha256": "2018748f50262663cb3f982012d889fd946b9b8171286f6f95c09038215d4892",
+  "binary": "/tmp/deathward-first-floor-performance/deathward-performance",
+  "binary_sha256": "1d28ff1e8c3f32d9ff62ca681404b9e85f70ea56a23eb4f7c25e313b0ef53324",
+  "production_binary_sha256": "65c4f5e9b75f59246b1206b2ee19207f98b191414892ce8e3466eba4e838cbdd",
+  "flags": {
+    "CXX_DEFINES": [
+      "-DDEATHWARD_ASSET_DIR=\"/home/kambo/workspace/DeathWard/assets\"",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-DPLATFORM_DESKTOP"
+    ],
+    "CXX_INCLUDES": [
+      "-I/home/kambo/workspace/DeathWard/src",
+      "-I/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/glfw/include",
+      "-isystem",
+      "/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src"
+    ],
+    "CXX_FLAGS": [
+      "-O3",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-std=c++20"
+    ]
+  },
+  "link": [
+    "/usr/bin/c++",
+    "-O3",
+    "-DNDEBUG",
+    "/tmp/deathward-first-floor-performance/main.o",
+    "CMakeFiles/deathward.dir/src/core/FrontEnd.cpp.o",
+    "CMakeFiles/deathward.dir/src/audio/AudioSystem.cpp.o",
+    "CMakeFiles/deathward.dir/src/audio/MusicDirector.cpp.o",
+    "CMakeFiles/deathward.dir/src/cinematic/CinematicAudio.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/CinematicEditor.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/PostProcess.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditor.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditorAnimals.cpp.o",
+    "CMakeFiles/deathward.dir/src/editor/TownEditorNavigation.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/Renderer.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/PlayerModel.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/AnimalModels.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/WesternScene.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/CanyonScene.cpp.o",
+    "CMakeFiles/deathward.dir/src/render/TownScene.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/Game.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/GameTuning.cpp.o",
+    "CMakeFiles/deathward.dir/src/core/GameQuest.cpp.o",
+    "-o",
+    "/tmp/deathward-first-floor-performance/deathward-performance",
+    "libdeathward_core.a",
+    "_deps/raylib-build/raylib/libraylib.a",
+    "libdeathward_skinning.a",
+    "libdeathward_particles.a",
+    "libdeathward_mission_lighting.a",
+    "libdeathward_cloth.a",
+    "libdeathward_core.a",
+    "_deps/raylib-build/raylib/libraylib.a",
+    "-lm",
+    "-lpthread",
+    "/usr/lib/x86_64-linux-gnu/libOpenGL.so",
+    "/usr/lib/x86_64-linux-gnu/libGLX.so",
+    "/usr/lib/x86_64-linux-gnu/librt.a",
+    "-lm",
+    "-ldl"
+  ]
+}

@@ -488,7 +488,18 @@
   "regression_cleanup": {
     "report": "../first-floor-regression-cleanup/README.md",
     "status": "three reported failures resolved; test-only corrections",
-    "checkpoint": "included in requested checkpoint",
+    "checkpoint": "6cc46964",
     "production_changes": false
+  },
+  "performance_baseline": {
+    "report": "../first-floor-performance/README.md",
+    "status": "native observed baseline measured; no production optimization",
+    "uncapped_equivalent_fps": {
+      "entrance": 80.7,
+      "ordinary": 74.8,
+      "crowded": 44.0
+    },
+    "checkpoint": "included in requested checkpoint",
+    "broader_coverage_complete": false
   }
 }

@@ -1,0 +1,114 @@
+--- src/main.cpp
++++ temporary/performance-main.cpp
+@@ -11,6 +11,9 @@
+ #include <fstream>
+ #include <iostream>
+ #include <numeric>
++#include <iomanip>
++#include <cstdlib>
++#include "persistence/ExpeditionSave.hpp"
+ 
+ #ifdef __EMSCRIPTEN__
+ EM_ASYNC_JS(void, nextBrowserFrame, (), { await new Promise(requestAnimationFrame); });
+@@ -512,7 +515,11 @@
+     }
+     try {
+         dw::prepareBrowserFiles();
+-        SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
++        const auto floorPerfStart = std::chrono::steady_clock::now();
++        const char *floorPerfPath = std::getenv("DW_FLOOR_PERF_CSV");
++        if (!floorPerfPath || !startExpedition || !explicitSave || smoke || benchmark || !mute)
++            throw std::runtime_error("Performance probe requires explicit fresh save, expedition, mute and CSV path");
++        SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | FLAG_WINDOW_HIDDEN);
+         InitWindow(1440, 900, "DeathWard | The consequences remain");
+         if (!IsWindowReady())
+             throw std::runtime_error("Cannot create a graphics window");
+@@ -526,7 +533,8 @@
+         // The browser schedules frames. Never busy-wait or nanosleep on its UI thread.
+         SetTargetFPS(0);
+ #else
+-        SetTargetFPS(benchmark ? 0 : 60);
++        ClearWindowState(FLAG_VSYNC_HINT);
++        SetTargetFPS(0);
+ #endif
+         dw::AudioSystem audio;
+         const auto preferencesDirectory = slotsDirectory.empty() ? save.parent_path() : slotsDirectory;
+@@ -920,6 +928,31 @@
+         size_t minEnemies = 1000, minProjectiles = 100000;
+         uint64_t totalSuppressed = 0, maxProjectiles = 0, maxChain = 0, totalKills = 0;
+         int frame = 0;
++        constexpr int perfWarmup = 120, perfSamples = 360;
++        struct PerfRow { int frame; double update, draw, present, total; size_t enemies, projectiles; float hp; };
++        std::vector<PerfRow> perfRows;
++        perfRows.reserve(perfWarmup + perfSamples);
++        if (!game.run || game.paused || !game.error.empty() || game.run->godMode || game.run->debugScenario)
++            throw std::runtime_error("Invalid ordinary performance start: " + game.error);
++        const auto perfPreset = game.balancePreset.json();
++        const auto perfExpected = dw::BalancePreset::load(balancePresetPath, dw::defaultMechanics()->fingerprint()).json();
++        if(perfPreset != perfExpected || game.balancePreset.defaultZoomPercent != 165)
++            throw std::runtime_error("Accepted preset changed");
++        const int perfRoom = game.run->room;
++        game.updateCamera(10);
++        auto stateHash = [&] {
++            const auto bytes=dw::encodeExpedition(*game.run,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
++            uint64_t hash=14695981039346656037ULL;
++            for(unsigned char c:bytes){hash^=c;hash*=1099511628211ULL;}
++            return hash;
++        };
++        const auto perfInitialHash = stateHash();
++        std::cout << "PERF_SETUP seed=" << expeditionSeedText << " room=" << perfRoom+1
++                  << " enemies=" << game.run->livingEnemies() << " hp=" << game.run->player.hp
++                  << " zoom=" << game.balancePreset.defaultZoomPercent << " vegetation=" << game.visualSettings.vegetation
++                  << " ground_detail=" << game.visualSettings.groundDetail << " river=" << game.visualSettings.canyonRiver
++                  << " setup_ms=" << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-floorPerfStart).count()
++                  << " initial_state=" << perfInitialHash << std::endl;
+ #ifdef __EMSCRIPTEN__
+         EM_ASM({
+             if (Module.gameReady)
+@@ -1105,8 +1138,14 @@
+                 maxProjectiles = game.run->stats.maxProjectiles;
+                 maxChain = game.run->stats.maxDepth;
+                 totalKills = game.run->stats.kills;
+-            } else if (!smoke && !benchmark)
+-                game.update(GetFrameTime(), pickScenery);
++            } else if (!smoke && !benchmark && frame >= perfWarmup) {
++                // Exercise the normal eight-direction keyboard firing path.
++                if(game.reviewSourceRoomTemplate) {
++                    PlayAutomationEvent({0,2,{KEY_UP,0,0,0}});
++                    PlayAutomationEvent({0,2,{KEY_LEFT,0,0,0}});
++                }
++                game.update(dw::Tick, pickScenery);
++            }
+             const auto simulated = std::chrono::steady_clock::now();
+ #ifdef __EMSCRIPTEN__
+             if(enemyScene&&game.run) {
+@@ -1843,6 +1882,29 @@
+             },cinematic.runtimeIntro(),renderedCinematicEditor);
+ #endif
+             const auto end = std::chrono::steady_clock::now();
++            if (!game.run || game.paused || game.run->dead || game.run->room != perfRoom || !game.error.empty())
++                throw std::runtime_error("Performance slice left live unpaused encounter: " + game.error);
++            if(frame==perfWarmup-1 && stateHash()!=perfInitialHash)
++                throw std::runtime_error("Static warmup changed gameplay");
++            const auto ms=[](auto a,auto b){return std::chrono::duration<double,std::milli>(b-a).count();};
++            perfRows.push_back({frame,ms(start,simulated),ms(simulated,drawn),ms(drawn,end),ms(start,end),
++                               game.run->livingEnemies(),game.run->projectiles.size(),game.run->player.hp});
++            if(frame+1==perfWarmup+perfSamples) {
++                if(game.balancePreset.json()!=perfPreset)throw std::runtime_error("Measurement changed preset");
++                std::ofstream csv(floorPerfPath);csv << std::setprecision(10);
++                csv << "frame,phase,update_ms,draw_submit_ms,present_tail_ms,total_ms,enemies,projectiles,hp\n";
++                for(const auto &r:perfRows)csv << r.frame << ',' << (r.frame<perfWarmup?"warmup":"sample") << ','
++                    << r.update << ',' << r.draw << ',' << r.present << ',' << r.total << ',' << r.enemies << ',' << r.projectiles << ',' << r.hp << '\n';
++                csv.close();if(!csv)throw std::runtime_error("Cannot write frame samples");
++                const auto picture=std::filesystem::path(floorPerfPath).replace_extension(".png");
++                auto capture=LoadImageFromScreen();bool saved=ExportImage(capture,picture.string().c_str());UnloadImage(capture);
++                if(!saved)throw std::runtime_error("Cannot write performance capture");
++                std::cout << "PERF_COMPLETE samples=" << perfSamples << " fixed_dt=" << dw::Tick
++                          << " final_state=" << stateHash() << " hp=" << game.run->player.hp
++                          << " shots=" << game.run->stats.shots << " enemies=" << game.run->livingEnemies() << " projectiles=" << game.run->projectiles.size()
++                          << " error_empty=1 preset_unchanged=1 warmup_state_unchanged=1" << std::endl;
++                break;
++            }
+             if (benchmark) {
+                 timings.push_back(std::chrono::duration<double, std::milli>(end - start).count());
+                 simulationMs += std::chrono::duration<double, std::milli>(simulated - start).count();
