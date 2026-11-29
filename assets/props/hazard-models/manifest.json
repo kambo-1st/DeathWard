@@ -1,0 +1,1322 @@
+{
+  "recipe": "scripts/export_hazard_models.py",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "models": [
+    {
+      "name": "rock-angular",
+      "output": "assets/props/hazard-models/rock-angular.glb",
+      "sha256": "4cc8b506c90477ccc64ec253b3b0b66f5fe5f876234ca81341a92a865ad1a0fe",
+      "sources": [
+        {
+          "name": "rock-01",
+          "component": null,
+          "faces": 210,
+          "source": "assets/town/town.glb",
+          "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+          "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+          "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0198",
+              "transform": [
+                -2.8385744094848633,
+                0.0,
+                2.7485015392303467,
+                17.420000076293945,
+                0.0,
+                0.929144561290741,
+                0.0,
+                2.9590001106262207,
+                -2.748502016067505,
+                0.0,
+                -2.838573932647705,
+                39.16999816894531,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "715169948:1720305142932156",
+              "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+              "name": "SM_Env_Rock_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Complete owned Rock01 body; axis fit",
+        "Authored dark crack/gold ore cues projected onto actual mesh surfaces; retained semantic distinction"
+      ],
+      "faces": 418,
+      "min_z_up": [
+        -1.0,
+        -1.0,
+        0.0
+      ],
+      "max_z_up": [
+        1.0,
+        1.0014809370040894,
+        1.3539541959762573
+      ]
+    },
+    {
+      "name": "rock-ore",
+      "output": "assets/props/hazard-models/rock-ore.glb",
+      "sha256": "50379079f37ce4cdfdad4defa1ff17d47276547732066c44c14b35e0968f7f15",
+      "sources": [
+        {
+          "name": "rock-01",
+          "component": null,
+          "faces": 210,
+          "source": "assets/town/town.glb",
+          "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+          "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+          "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0198",
+              "transform": [
+                -2.8385744094848633,
+                0.0,
+                2.7485015392303467,
+                17.420000076293945,
+                0.0,
+                0.929144561290741,
+                0.0,
+                2.9590001106262207,
+                -2.748502016067505,
+                0.0,
+                -2.838573932647705,
+                39.16999816894531,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "715169948:1720305142932156",
+              "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+              "name": "SM_Env_Rock_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Complete owned Rock01 body; axis fit",
+        "Authored dark crack/gold ore cues projected onto actual mesh surfaces; retained semantic distinction"
+      ],
+      "faces": 418,
+      "min_z_up": [
+        -1.0,
+        -1.0,
+        0.0
+      ],
+      "max_z_up": [
+        1.0,
+        1.0014809370040894,
+        1.3539541959762573
+      ]
+    },
+    {
+      "name": "rock-angular-broken",
+      "output": "assets/props/hazard-models/rock-angular-broken.glb",
+      "sha256": "ae88470fa2b6320829ccdc44de91f51eaf6658a729984ec2968583049cc5a86b",
+      "sources": [
+        {
+          "name": "rock-small-01",
+          "component": null,
+          "faces": 74,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Environments/SM_Env_RockSmall_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0002",
+              "transform": [
+                0.7562105059623718,
+                0.0,
+                -0.9743449091911316,
+                -29.190000534057617,
+                0.0,
+                1.2333705425262451,
+                0.0,
+                0.025227999314665794,
+                0.9743449091911316,
+                0.0,
+                0.7562105059623718,
+                83.85700225830078,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "3108822:1562130074064418",
+              "prefab": "Prefabs/Environments/SM_Env_RockSmall_01.prefab",
+              "name": "SM_Env_RockSmall_01 (28)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Complete owned small-rock group; low nonblocking debris"
+      ],
+      "faces": 74,
+      "min_z_up": [
+        -0.699999988079071,
+        -0.699999988079071,
+        0.0
+      ],
+      "max_z_up": [
+        0.699999988079071,
+        0.699999988079071,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "spikes-iron",
+      "output": "assets/props/hazard-models/spikes-iron.glb",
+      "sha256": "3a52aabe3547de562ef9dfebd7a3bc3b9a064d191a4d49dfdf5d56d6a38ddcf0",
+      "sources": [
+        {
+          "name": "iron-panel",
+          "component": null,
+          "faces": 268,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Assembled owned panel/board components; 2.3x2.3 footprint",
+        "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+        "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+      ],
+      "faces": 719,
+      "min_z_up": [
+        -1.1500000953674316,
+        -1.1500000953674316,
+        0.0
+      ],
+      "max_z_up": [
+        1.1500000953674316,
+        1.1500000953674316,
+        0.8000000715255737
+      ]
+    },
+    {
+      "name": "spikes-iron-spent",
+      "output": "assets/props/hazard-models/spikes-iron-spent.glb",
+      "sha256": "49efa79a66b6d1e622c8766c86dfbc43c0eaa1f685578c693a220c16a474f672",
+      "sources": [
+        {
+          "name": "iron-panel",
+          "component": null,
+          "faces": 268,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "quarry-planks-03",
+          "component": 2,
+          "faces": 52,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        },
+        {
+          "name": "pike-fence-01",
+          "component": 0,
+          "faces": 48,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Assembled owned panel/board components; 2.3x2.3 footprint",
+        "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+        "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+      ],
+      "faces": 719,
+      "min_z_up": [
+        -1.1500000953674316,
+        -1.1500000953674316,
+        0.0
+      ],
+      "max_z_up": [
+        1.1500000953674316,
+        1.1500000953674316,
+        0.2800000011920929
+      ]
+    },
+    {
+      "name": "plate-iron",
+      "output": "assets/props/hazard-models/plate-iron.glb",
+      "sha256": "8fea03c5d9b3a1cafda7e0d2c0030477ef1bde0c161dcddaac2ebbb4bd8c6bc4",
+      "sources": [
+        {
+          "name": "iron-panel",
+          "component": null,
+          "faces": 268,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Whole corrugated panel or complete board component assembly",
+        "Authored recessed base, yellow state paint/bands and corner fasteners",
+        "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+      ],
+      "faces": 298,
+      "min_z_up": [
+        -0.75,
+        -0.75,
+        0.0
+      ],
+      "max_z_up": [
+        0.75,
+        0.75,
+        0.26749998331069946
+      ]
+    },
+    {
+      "name": "plate-iron-spent",
+      "output": "assets/props/hazard-models/plate-iron-spent.glb",
+      "sha256": "ff906861d613bacb279dda4374a43cb3a524f51c36345cc7de2595c59d211c36",
+      "sources": [
+        {
+          "name": "iron-panel",
+          "component": null,
+          "faces": 268,
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ]
+        }
+      ],
+      "adaptations": [
+        "Whole corrugated panel or complete board component assembly",
+        "Authored recessed base, yellow state paint/bands and corner fasteners",
+        "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+      ],
+      "faces": 298,
+      "min_z_up": [
+        -0.75,
+        -0.75,
+        0.0
+      ],
+      "max_z_up": [
+        0.75,
+        0.75,
+        0.17750000953674316
+      ]
+    }
+  ]
+}

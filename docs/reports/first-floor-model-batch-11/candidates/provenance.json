@@ -1,0 +1,4046 @@
+[
+  {
+    "name": "rock-angular",
+    "output": "/tmp/deathward-model-batch-11/rock-angular.glb",
+    "sha256": "204bbbe9ce9e0e383e7555de461625f4991344f84cd38f76d32b1fd622c91d98",
+    "sources": [
+      {
+        "name": "rock-01",
+        "component": null,
+        "faces": 210,
+        "source": {
+          "name": "rock-01",
+          "source": "assets/town/town.glb",
+          "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+          "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+          "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0198",
+              "transform": [
+                -2.8385744094848633,
+                0.0,
+                2.7485015392303467,
+                17.420000076293945,
+                0.0,
+                0.929144561290741,
+                0.0,
+                2.9590001106262207,
+                -2.748502016067505,
+                0.0,
+                -2.838573932647705,
+                39.16999816894531,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "715169948:1720305142932156",
+              "prefab": "Prefabs/Environments/SM_Env_Rock_01.prefab",
+              "name": "SM_Env_Rock_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/rock-01.glb",
+          "sha256": "6afcee4ca435e2b7a4eef74cb8cfcad592e212b67c2f4366b0f54dc11e314a87",
+          "faces": 210,
+          "min_z_up": [
+            -0.3893282413482666,
+            -0.3334057331085205,
+            -0.11201246827840805
+          ],
+          "max_z_up": [
+            0.389331579208374,
+            0.3334033489227295,
+            0.574791431427002
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Complete owned prefab; documented axis fitting to illustrative 2x2x1.35 collision box",
+      "Existing crack/gold ore cues would remain in integration"
+    ],
+    "faces": 210,
+    "min_z_up": [
+      -1.0,
+      -1.0,
+      0.0
+    ],
+    "max_z_up": [
+      1.0,
+      1.0,
+      1.350000023841858
+    ]
+  },
+  {
+    "name": "rock-angular-spent",
+    "output": "/tmp/deathward-model-batch-11/rock-angular-spent.glb",
+    "sha256": "3adf51d357a1bd1a0ced924eeb9bf7c06d483d08e49c8a721b24805eb76205b5",
+    "sources": [
+      {
+        "name": "rock-small-01",
+        "component": null,
+        "faces": 74,
+        "source": {
+          "name": "rock-small-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Environments/SM_Env_RockSmall_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0002",
+              "transform": [
+                0.7562105059623718,
+                0.0,
+                -0.9743449091911316,
+                -29.190000534057617,
+                0.0,
+                1.2333705425262451,
+                0.0,
+                0.025227999314665794,
+                0.9743449091911316,
+                0.0,
+                0.7562105059623718,
+                83.85700225830078,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "3108822:1562130074064418",
+              "prefab": "Prefabs/Environments/SM_Env_RockSmall_01.prefab",
+              "name": "SM_Env_RockSmall_01 (28)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/rock-small-01.glb",
+          "sha256": "5b37b494d5d109c4fd65b8e403d0685bc2323339a54c93d82142dda0af37f58d",
+          "faces": 74,
+          "min_z_up": [
+            -0.355682373046875,
+            -0.2870381474494934,
+            -0.026216916739940643
+          ],
+          "max_z_up": [
+            0.35567668080329895,
+            0.2870381474494934,
+            0.11729840189218521
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole owned small-rock group; low nonblocking preview debris; final actor bounds remain authoritative"
+    ],
+    "faces": 74,
+    "min_z_up": [
+      -0.699999988079071,
+      -0.699999988079071,
+      0.0
+    ],
+    "max_z_up": [
+      0.699999988079071,
+      0.699999988079071,
+      0.07999999821186066
+    ]
+  },
+  {
+    "name": "rock-cluster",
+    "output": "/tmp/deathward-model-batch-11/rock-cluster.glb",
+    "sha256": "1ad2ab5daabfc37f3bc5369f0ecf126232f2336f68a99a45b721b0fb2e48f441",
+    "sources": [
+      {
+        "name": "quarry-rocks",
+        "component": null,
+        "faces": 250,
+        "source": {
+          "name": "quarry-rocks",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Environments/SM_Env_Quarry_Rocks_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0325",
+              "transform": [
+                1.0,
+                0.0,
+                0.0,
+                83.69000244140625,
+                0.0,
+                1.0,
+                0.0,
+                10.09000015258789,
+                0.0,
+                0.0,
+                1.0,
+                45.869998931884766,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "1776854863:1295446054154484",
+              "prefab": "Prefabs/Environments/SM_Env_Quarry_Rocks_01.prefab",
+              "name": "SM_Env_Quarry_Rocks_01"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-rocks.glb",
+          "sha256": "ff690111b131ff895459942f0d2d4424a5b85e63f825d641fdb9d0ec975c7999",
+          "faces": 250,
+          "min_z_up": [
+            -1.6577260494232178,
+            -0.9632536172866821,
+            -0.8663688898086548
+          ],
+          "max_z_up": [
+            1.6577246189117432,
+            0.963253915309906,
+            0.8663687109947205
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Complete owned prefab; documented axis fitting to illustrative 2x2x1.35 collision box",
+      "Existing crack/gold ore cues would remain in integration"
+    ],
+    "faces": 250,
+    "min_z_up": [
+      -1.0,
+      -1.0000001192092896,
+      0.0
+    ],
+    "max_z_up": [
+      1.0,
+      1.0,
+      1.3500001430511475
+    ]
+  },
+  {
+    "name": "rock-cluster-spent",
+    "output": "/tmp/deathward-model-batch-11/rock-cluster-spent.glb",
+    "sha256": "cdea670ab3fea1047c413d990d9a49e985ed772059560dbd3a5bcbd1c456b850",
+    "sources": [
+      {
+        "name": "rock-small-02",
+        "component": null,
+        "faces": 68,
+        "source": {
+          "name": "rock-small-02",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Environments/SM_Env_RockSmall_02.prefab",
+          "parts": [
+            {
+              "asset": "part_0030",
+              "transform": [
+                2.092702627182007,
+                0.0,
+                0.0,
+                22.07699966430664,
+                0.0,
+                1.5648013353347778,
+                0.0,
+                2.1570000648498535,
+                0.0,
+                0.0,
+                2.0927040576934814,
+                -6.867000102996826,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "53188035:1117463650499090",
+              "prefab": "Prefabs/Environments/SM_Env_RockSmall_02.prefab",
+              "name": "SM_Env_RockSmall_02 (46)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/rock-small-02.glb",
+          "sha256": "7722e3be30a4edc0b013b4aff6e23936703b0b8aa5bd37ac08ccaf9e58ee042f",
+          "faces": 68,
+          "min_z_up": [
+            -0.45600607991218567,
+            -0.3405296206474304,
+            -0.027757134288549423
+          ],
+          "max_z_up": [
+            0.3584309220314026,
+            0.2634545564651489,
+            0.2107321172952652
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole owned small-rock group; low nonblocking preview debris; final actor bounds remain authoritative"
+    ],
+    "faces": 68,
+    "min_z_up": [
+      -0.699999988079071,
+      -0.699999988079071,
+      0.0
+    ],
+    "max_z_up": [
+      0.699999988079071,
+      0.6999999284744263,
+      0.07999999821186066
+    ]
+  },
+  {
+    "name": "spikes-iron",
+    "output": "/tmp/deathward-model-batch-11/spikes-iron.glb",
+    "sha256": "4772b33d8df42d27931f3c61e136426f8bc5f9d0b9e1d204312eee62770b39d3",
+    "sources": [
+      {
+        "name": "iron-panel",
+        "component": null,
+        "faces": 268,
+        "source": {
+          "name": "iron-panel",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/iron-panel.glb",
+          "sha256": "14e079a0f66530f86a5cd7fe89d0531fb0330f6fb344a3439258d67b033d1787",
+          "faces": 268,
+          "min_z_up": [
+            -0.862179160118103,
+            -1.6980446577072144,
+            -0.07493773847818375
+          ],
+          "max_z_up": [
+            0.8621799349784851,
+            1.6980336904525757,
+            0.0749378651380539
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Assembled owned panel/board components; 2.3x2.3 footprint",
+      "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+      "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+    ],
+    "faces": 719,
+    "min_z_up": [
+      -1.149999976158142,
+      -1.1500000953674316,
+      0.0
+    ],
+    "max_z_up": [
+      1.149999976158142,
+      1.1500000953674316,
+      0.8000000715255737
+    ]
+  },
+  {
+    "name": "spikes-iron-spent",
+    "output": "/tmp/deathward-model-batch-11/spikes-iron-spent.glb",
+    "sha256": "ec05075130cf6af65349962b3b01788f887905f35fb246a0c4345ee5130a431b",
+    "sources": [
+      {
+        "name": "iron-panel",
+        "component": null,
+        "faces": 268,
+        "source": {
+          "name": "iron-panel",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/iron-panel.glb",
+          "sha256": "14e079a0f66530f86a5cd7fe89d0531fb0330f6fb344a3439258d67b033d1787",
+          "faces": 268,
+          "min_z_up": [
+            -0.862179160118103,
+            -1.6980446577072144,
+            -0.07493773847818375
+          ],
+          "max_z_up": [
+            0.8621799349784851,
+            1.6980336904525757,
+            0.0749378651380539
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Assembled owned panel/board components; 2.3x2.3 footprint",
+      "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+      "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+    ],
+    "faces": 719,
+    "min_z_up": [
+      -1.149999976158142,
+      -1.1500000953674316,
+      0.0
+    ],
+    "max_z_up": [
+      1.149999976158142,
+      1.1500000953674316,
+      0.2800000011920929
+    ]
+  },
+  {
+    "name": "spikes-timber",
+    "output": "/tmp/deathward-model-batch-11/spikes-timber.glb",
+    "sha256": "8d0c40dc2d28571747073c682459fb71bd0778e6975a8e9819355d7fc8195de9",
+    "sources": [
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Assembled owned panel/board components; 2.3x2.3 footprint",
+      "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+      "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+    ],
+    "faces": 659,
+    "min_z_up": [
+      -1.149999976158142,
+      -1.1500000953674316,
+      0.0
+    ],
+    "max_z_up": [
+      1.149999976158142,
+      1.1500000953674316,
+      0.8000000715255737
+    ]
+  },
+  {
+    "name": "spikes-timber-spent",
+    "output": "/tmp/deathward-model-batch-11/spikes-timber-spent.glb",
+    "sha256": "690ff39a1918b21e198b153ed1b4a7cb0d698600eabfb4159f91c503ee63feb8",
+    "sources": [
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      },
+      {
+        "name": "pike-fence-01",
+        "component": 0,
+        "faces": 48,
+        "source": {
+          "name": "pike-fence-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0090",
+              "transform": [
+                -0.049688540399074554,
+                0.0,
+                -0.9987647533416748,
+                8.600000381469727,
+                0.0,
+                1.0,
+                0.0,
+                1.7490662336349487,
+                0.9987647533416748,
+                0.0,
+                -0.049688540399074554,
+                -37.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "159050077:1448791207079454",
+              "prefab": "Prefabs/Props/SM_Prop_PikeFence_01.prefab",
+              "name": "SM_Prop_PikeFence_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/pike-fence-01.glb",
+          "sha256": "e7889cb46673ff74c25fae13cca217d3efb041c2460daf202174cf18aedc9584",
+          "faces": 380,
+          "min_z_up": [
+            -0.8694756031036377,
+            -0.26143866777420044,
+            -0.02951994352042675
+          ],
+          "max_z_up": [
+            0.902992844581604,
+            0.26143935322761536,
+            2.8936924934387207
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Assembled owned panel/board components; 2.3x2.3 footprint",
+      "Nine upper .75 portions of a complete owned pike component, trimmed and capped; fitted/repeated",
+      "Iron variant recolours the derived tips; spent preview retracts them; no contact/health changes"
+    ],
+    "faces": 659,
+    "min_z_up": [
+      -1.149999976158142,
+      -1.1500000953674316,
+      0.0
+    ],
+    "max_z_up": [
+      1.149999976158142,
+      1.1500000953674316,
+      0.2800000011920929
+    ]
+  },
+  {
+    "name": "plate-iron",
+    "output": "/tmp/deathward-model-batch-11/plate-iron.glb",
+    "sha256": "40e5ad28e20dff27416e8b87d64b5e04992da6d9fc335e8ea6317fc175cd4271",
+    "sources": [
+      {
+        "name": "iron-panel",
+        "component": null,
+        "faces": 268,
+        "source": {
+          "name": "iron-panel",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/iron-panel.glb",
+          "sha256": "14e079a0f66530f86a5cd7fe89d0531fb0330f6fb344a3439258d67b033d1787",
+          "faces": 268,
+          "min_z_up": [
+            -0.862179160118103,
+            -1.6980446577072144,
+            -0.07493773847818375
+          ],
+          "max_z_up": [
+            0.8621799349784851,
+            1.6980336904525757,
+            0.0749378651380539
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole corrugated panel or complete board component assembly",
+      "Authored recessed base, yellow state paint/bands and corner fasteners",
+      "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+    ],
+    "faces": 298,
+    "min_z_up": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "max_z_up": [
+      0.75,
+      0.75,
+      0.26749998331069946
+    ]
+  },
+  {
+    "name": "plate-iron-spent",
+    "output": "/tmp/deathward-model-batch-11/plate-iron-spent.glb",
+    "sha256": "f8a06d77707b9b0a917c27eed59aeb1d11e60f348459c0d331c129195def4975",
+    "sources": [
+      {
+        "name": "iron-panel",
+        "component": null,
+        "faces": 268,
+        "source": {
+          "name": "iron-panel",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0211",
+              "transform": [
+                0.10919790714979172,
+                0.10673771798610687,
+                0.9882726669311523,
+                73.64199829101562,
+                -0.11085112392902374,
+                0.989324152469635,
+                -0.09460293501615524,
+                1.3530000448226929,
+                -0.9878197312355042,
+                -0.09922069311141968,
+                0.11986412107944489,
+                2.1659998893737793,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "636557495:1430969906922044",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Iron_Panel_01.prefab",
+              "name": "SM_Prop_Quarry_Iron_Panel_01 (1)"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/iron-panel.glb",
+          "sha256": "14e079a0f66530f86a5cd7fe89d0531fb0330f6fb344a3439258d67b033d1787",
+          "faces": 268,
+          "min_z_up": [
+            -0.862179160118103,
+            -1.6980446577072144,
+            -0.07493773847818375
+          ],
+          "max_z_up": [
+            0.8621799349784851,
+            1.6980336904525757,
+            0.0749378651380539
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole corrugated panel or complete board component assembly",
+      "Authored recessed base, yellow state paint/bands and corner fasteners",
+      "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+    ],
+    "faces": 298,
+    "min_z_up": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "max_z_up": [
+      0.75,
+      0.75,
+      0.17750000953674316
+    ]
+  },
+  {
+    "name": "plate-timber",
+    "output": "/tmp/deathward-model-batch-11/plate-timber.glb",
+    "sha256": "ca9a82fcbc76f71a9030c616bade24fcab856e46e9b1ddb67a1987ddde5278c7",
+    "sources": [
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole corrugated panel or complete board component assembly",
+      "Authored recessed base, yellow state paint/bands and corner fasteners",
+      "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+    ],
+    "faces": 210,
+    "min_z_up": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "max_z_up": [
+      0.75,
+      0.75,
+      0.26749998331069946
+    ]
+  },
+  {
+    "name": "plate-timber-spent",
+    "output": "/tmp/deathward-model-batch-11/plate-timber-spent.glb",
+    "sha256": "69391e95bf7f64a60d7027931b96b7fb46c9fca5714646cb587f68eebc4c3b9f",
+    "sources": [
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      },
+      {
+        "name": "quarry-planks-03",
+        "component": 2,
+        "faces": 52,
+        "source": {
+          "name": "quarry-planks-03",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "parts": [
+            {
+              "asset": "part_0254",
+              "transform": [
+                2.722787030506879e-06,
+                -8.620240521395317e-08,
+                -1.0,
+                78.91999816894531,
+                -0.5120043158531189,
+                0.8589828610420227,
+                -1.4681251059300848e-06,
+                8.189000129699707,
+                0.8589828610420227,
+                0.5120043158531189,
+                2.2946912849874934e-06,
+                53.612998962402344,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "942829729:1495804700239948",
+              "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+              "name": "SM_Prop_Quarry_Planks_03"
+            }
+          ],
+          "output": "/tmp/deathward-model-batch-11-research/quarry-planks-03.glb",
+          "sha256": "c1eecd01538e52c320f4f700bfc902e0c4ddb72c5bf59168740894bfbc8ea2bb",
+          "faces": 186,
+          "min_z_up": [
+            -1.5005794763565063,
+            -0.1172424927353859,
+            -0.7261424660682678
+          ],
+          "max_z_up": [
+            1.5005801916122437,
+            0.12984764575958252,
+            0.7261447310447693
+          ]
+        }
+      }
+    ],
+    "adaptations": [
+      "Whole corrugated panel or complete board component assembly",
+      "Authored recessed base, yellow state paint/bands and corner fasteners",
+      "Illustrative 1.5-wide raised/depressed plate; real footprint must follow secretCellSize"
+    ],
+    "faces": 210,
+    "min_z_up": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "max_z_up": [
+      0.75,
+      0.75,
+      0.17750000953674316
+    ]
+  }
+]

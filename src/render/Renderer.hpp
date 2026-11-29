@@ -6,6 +6,7 @@
 #include "render/SupportModels.hpp"
 #include "render/CollectibleModels.hpp"
 #include "render/BreakableModels.hpp"
+#include "render/FloorHazardModels.hpp"
 #include "render/PickupModels.hpp"
 #include "render/PillModels.hpp"
 #include "render/FlyHelperModels.hpp"
@@ -69,6 +70,7 @@ class Renderer {
         coinBeggarModel_.unload();
         collectibleModels_.unload();
         breakableModels_.unload();
+        floorHazardModels_.unload();
         pickupModels_.unload();
         pillModels_.unload();
         flyHelperModels_.unload();
@@ -101,6 +103,7 @@ class Renderer {
     CoinBeggarModel coinBeggarModel_;
     CollectibleModels collectibleModels_;
     BreakableModels breakableModels_;
+    FloorHazardModels floorHazardModels_;
     PickupModels pickupModels_;
     PillModels pillModels_;
     FlyHelperModels flyHelperModels_;

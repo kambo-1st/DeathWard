@@ -1,0 +1,42 @@
+{
+  "batch": 11,
+  "previous_checkpoint": "51fe66a1",
+  "status": "A/A/A integrated and scoped human-accepted; included in requested checkpoint",
+  "recommended": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "choices": [
+    {
+      "number": 1,
+      "role": "destructible rock",
+      "A": "rock-angular",
+      "B": "rock-cluster",
+      "source": "complete owned bodies and complete small-rock debris groups; axis fit"
+    },
+    {
+      "number": 2,
+      "role": "sacrifice spikes",
+      "A": "spikes-iron",
+      "B": "spikes-timber",
+      "source": "owned panel/board components and trimmed/capped owned fence-tip adaptations; assembled, not a source trap prefab"
+    },
+    {
+      "number": 3,
+      "role": "yellow plate",
+      "A": "plate-iron",
+      "B": "plate-timber",
+      "source": "complete owned panel or assembled board components; authored paint/bands, base and fasteners"
+    }
+  ],
+  "retain_existing_allowed": true,
+  "production_enabled": true,
+  "human_appearance_acceptance": "../human-acceptance.json",
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "selection_record": "../selection.json"
+}

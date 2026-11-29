@@ -1,0 +1,15 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 161: heart_rock_room
+1/5 Test #161: heart_rock_room ....................   Passed    3.18 sec
+    Start 162: combat_rock_room
+2/5 Test #162: combat_rock_room ...................   Passed    4.84 sec
+    Start 196: yellow_plate_delivery
+3/5 Test #196: yellow_plate_delivery ..............   Passed   21.23 sec
+    Start 197: sacrifice_destructibles_delivery
+4/5 Test #197: sacrifice_destructibles_delivery ...   Passed    0.35 sec
+    Start 198: sacrifice_spikes_delivery
+5/5 Test #198: sacrifice_spikes_delivery ..........   Passed    3.78 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  33.39 sec

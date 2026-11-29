@@ -237,6 +237,7 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
         for(float y:{.57f,1.19f})DrawCube({center.x,y,center.z},size.x+.012f,.024f,size.z+.012f,seam);
         return;
     }
+    if(!drawBody)return; // Loaded rock models carry fitted surface crack/ore cues.
     fracturedRock(p.bounds,tint(stone));
     for(float side:{-1.f,1.f}) {
         const float z=center.z+side*(size.z*.5f+.012f);
@@ -996,6 +997,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto drawPickupModels=[&](Shader shader,Texture2D shadowMap){PickupModels::visit(run,[&](const PickupModels::Instance &i){pickupModels_.draw(i,shader,shadowMap);});};
     PillModels::visit(run,[&](const PillModels::Instance &i){pillModels_.prepare(i.color);});
     const auto drawPillModels=[&](Shader shader,Texture2D shadowMap){PillModels::visit(run,[&](const PillModels::Instance &i){pillModels_.draw(i,shader,shadowMap);});};
+    FloorHazardModels::visit(run,[&](const auto &i){if(visible(run.arena.rooms[size_t(i.room)].bounds))floorHazardModels_.prepare(i.slot);});
+    const auto drawFloorHazards=[&](Shader shader,Texture2D shadowMap){FloorHazardModels::visit(run,[&](const auto &i){if(visible(run.arena.rooms[size_t(i.room)].bounds))floorHazardModels_.draw(i,shader,shadowMap);});};
     auto solids = [&](bool depthOnly) {
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
@@ -1023,14 +1026,17 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if(site.yellowPlate.phase!=YellowPlateState::Phase::Absent) {
                 const auto at=secretCell(site,0,0);const float side=secretCellSize(site)*.92f;
                 const bool up=site.yellowPlate.phase==YellowPlateState::Phase::Idle;
+                if(!floorHazardModels_.ready(up?FloorHazardModels::PlateRaised:FloorHazardModels::PlateSpent)) {
                 const Color brass=up?Color{223,172,49,255}:Color{122,100,48,255};
                 DrawCube({at.x,.065f,at.z},side,.13f,side,Color{63,53,40,255});
                 DrawCube({at.x,up?.17f:.095f,at.z},side*.82f,up?.13f:.035f,side*.82f,brass);
                 for(float x:{-.32f,.32f})for(float z:{-.32f,.32f})
                     DrawCube({at.x+x*side,up?.245f:.125f,at.z+z*side},side*.045f,.025f,side*.045f,Color{68,60,41,255});
+                }
             }
             auto p=site.center;p.y=0;
             const bool active=run.sacrificeTuning.enabled&&run.sacrificeState.offerings<EnabledSacrificeOfferings;
+            if(!floorHazardModels_.ready(active?FloorHazardModels::SpikesRaised:FloorHazardModels::SpikesSpent)) {
             // Editable frontier spike trap: heavy timber rim, iron bed, nine low-poly teeth.
             DrawCube(add(p,{0,.08f,0}),2.3f,.16f,2.3f,Color{77,53,37,255});
             DrawCube(add(p,{0,.18f,0}),2.08f,.08f,2.08f,Color{67,66,62,255});
@@ -1039,6 +1045,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 DrawCylinderEx(base,add(base,{0,active?.58f:.06f,0}),.19f,.015f,4,active?Color{177,165,143,255}:Color{94,91,80,255});
             }
             for(int side:{-1,1})DrawCube(add(p,{side*1.11f,.23f,0}),.12f,.18f,2.3f,Color{108,75,48,255});
+            }
             if(site.sacrificeSurroundings&&!site.sacrificeWebDestroyed&&!depthOnly) {
                 auto center=secretCell(site,SacrificeWebSlot.x,SacrificeWebSlot.y);center.y=.035f;
                 const float h=secretCellSize(site)*.48f;const Color thread{195,182,155,255};
@@ -1319,6 +1326,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             cowboy(run.player.position, run.player.facing, WHITE, 1, false, false);
         EndShaderMode();
         drawBreakableModels(meshDepth,{},true);
+        drawFloorHazards(meshDepth,{});
         drawPickupModels(meshDepth,{});
         drawPillModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
@@ -1391,6 +1399,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     enemies(false);
     lighting.endPrimitives();
     drawBreakableModels(lighting.actorShader(),lighting.texture());
+    drawFloorHazards(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());

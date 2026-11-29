@@ -312,6 +312,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/breakable-models" "$<TARGET_FILE_DIR:deathward>/assets/props/breakable-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/pickup-models" "$<TARGET_FILE_DIR:deathward>/assets/props/pickup-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/medicine-models" "$<TARGET_FILE_DIR:deathward>/assets/props/medicine-models"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/hazard-models" "$<TARGET_FILE_DIR:deathward>/assets/props/hazard-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/npcs/coin-beggar" "$<TARGET_FILE_DIR:deathward>/assets/npcs/coin-beggar"
         VERBATIM)
     set(cowgirl_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/cowgirl/cowgirl.glb")
@@ -431,7 +432,11 @@ if(EMSCRIPTEN)
         assets/props/medicine-models/pill-11.glb
         assets/props/medicine-models/pill-12.glb
         assets/props/medicine-models/pill-13.glb
-        assets/props/medicine-models/temperance-cups.glb)
+        assets/props/medicine-models/temperance-cups.glb
+        assets/props/hazard-models/rock-angular.glb assets/props/hazard-models/rock-ore.glb
+        assets/props/hazard-models/rock-angular-broken.glb
+        assets/props/hazard-models/spikes-iron.glb assets/props/hazard-models/spikes-iron-spent.glb
+        assets/props/hazard-models/plate-iron.glb assets/props/hazard-models/plate-iron-spent.glb)
     file(GLOB mechanics_assets CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/mechanics/*.mechanics")
     list(APPEND web_assets ${mechanics_assets} assets/visual/canyon.cfg assets/visual/canyon-legacy.cfg)
     file(GLOB web_particles CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"

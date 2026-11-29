@@ -1,0 +1,17 @@
+{
+  "src/combat/Sacrifice.cpp": "29f167cb4e3a72276e67119518606f3d61b52f4097c882695081c5c4ec2bef9e",
+  "src/combat/YellowPlate.cpp": "b36d78b36f99deb1e45053107c5035b92e50bb61c90e7e716b21582d609710c6",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/world/Dungeon.hpp": "d12d3bd5eda6386a1536ff19a6d6dd99a9fe38f7097a1aa6728eef68a3b85eb9",
+  "src/world/DungGeometry.hpp": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa",
+  "src/world/Breakables.cpp": "73ad22d85cbd53e3025564d9f05ad46eead739abca94b47cd2ee05c12a3bcc05",
+  "src/world/RoomHeartLayouts.cpp": "c80af6e0ec522ea7684f67f650dd27ec16cd99945f1bb54341e8b154c467ed9c",
+  "src/core/Game.hpp": "fa3b4d6d7fae52271e75bc89d9d3670b1fdf240cfb80b13bf0ed7734df7b97f4",
+  "src/core/GameTuning.cpp": "2dcba361f5014d8ff035296d996fee7b2c16ece05139193dc64f6bb23adfa05f",
+  "src/main.cpp": "bb8b35b6be0a34d5c19602fccd3661de459ceac28a26e601169449b20a4eeeec",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/frontier/town.manifest.json": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

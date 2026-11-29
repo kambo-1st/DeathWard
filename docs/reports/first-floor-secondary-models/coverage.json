@@ -547,7 +547,7 @@
     "checkpoint": "4046e367"
   },
   "model_batch_10": {
-    "status": "integrated and scoped human-accepted; included in requested checkpoint",
+    "status": "integrated, scoped human-accepted and committed; existing poop explicitly retained",
     "report": "../first-floor-model-batch-10/README.md",
     "production_enabled": true,
     "explicit_custom_option": "3B coiled poop and small crumbs; no pack poop claimed",
@@ -565,6 +565,36 @@
     "mesh_variants": 14,
     "poop": "existing intact/damaged/remnant code unchanged by explicit user selection",
     "combat_and_collectible_counts_unchanged": true,
-    "human_acceptance": "../first-floor-model-batch-10/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-10/human-acceptance.json",
+    "checkpoint": "51fe66a1"
+  },
+  "model_batch_11": {
+    "status": "A/A/A integrated and scoped human-accepted; included in requested checkpoint",
+    "report": "../first-floor-model-batch-11/README.md",
+    "recommended": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "roles": [
+      "destructible rocks",
+      "sacrifice spikes",
+      "yellow plates"
+    ],
+    "preview_meshes": 12,
+    "lit_state_angle_views": 24,
+    "production_enabled": true,
+    "adaptations": "owned bodies/components; trimmed/capped fence tips and authored plate base/paint/fittings explicitly identified",
+    "gameplay_collision_acceptance": false,
+    "selected": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "runtime_meshes": 7,
+    "integration_report": "../first-floor-model-batch-11/integration/README.md",
+    "developer_gameplay_collision_checks": "pass; unchanged existing bounds/rules",
+    "human_appearance_acceptance": true,
+    "human_acceptance": "../first-floor-model-batch-11/human-acceptance.json"
   }
 }

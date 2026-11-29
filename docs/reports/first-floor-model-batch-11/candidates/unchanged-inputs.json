@@ -1,0 +1,17 @@
+{
+  "src/render/Renderer.cpp": "8e8ae5a59bbd8f2376b9dcc0c1ce6c418ae5cb58615a50dea5cb088dcd64b44b",
+  "src/render/PillModels.hpp": "b8e2904531371cf84e88893929444348f40d7644fb83b43ebd82633dec81d3d0",
+  "src/render/BreakableModels.hpp": "57d7c172ed726cd1291f932babc9ab7b63540a27ea761ed2f85d12c2611a2684",
+  "src/core/Game.hpp": "fa3b4d6d7fae52271e75bc89d9d3670b1fdf240cfb80b13bf0ed7734df7b97f4",
+  "src/core/GameTuning.cpp": "2dcba361f5014d8ff035296d996fee7b2c16ece05139193dc64f6bb23adfa05f",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/world/Dungeon.hpp": "d12d3bd5eda6386a1536ff19a6d6dd99a9fe38f7097a1aa6728eef68a3b85eb9",
+  "src/combat/Sacrifice.cpp": "29f167cb4e3a72276e67119518606f3d61b52f4097c882695081c5c4ec2bef9e",
+  "src/combat/YellowPlate.cpp": "b36d78b36f99deb1e45053107c5035b92e50bb61c90e7e716b21582d609710c6",
+  "build/deathward": "e612e2e94e565d40295ef2423fbff65eabd6862403c109cec992d5bb5696a440",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/frontier/town.manifest.json": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

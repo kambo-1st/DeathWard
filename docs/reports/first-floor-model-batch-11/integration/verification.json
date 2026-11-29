@@ -1,0 +1,84 @@
+{
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "native_build": "pass",
+  "focused_suites": [
+    "heart_rock_room",
+    "combat_rock_room",
+    "yellow_plate_delivery",
+    "sacrifice_destructibles_delivery",
+    "sacrifice_spikes_delivery"
+  ],
+  "actual_game_renderer": "pass; seven loaded meshes, fitted bounds,120-step render-state equality, real bomb/walking interactions, three sizes, retry/Apply",
+  "fresh_process_resume": "pass; exact full state",
+  "pristine_handoff": "pass; normal health, unchanged preset, no injected actors",
+  "human_appearance_acceptance": "scoped human-accepted; see ../human-acceptance.json",
+  "assets": [
+    {
+      "path": "assets/props/hazard-models/rock-angular.glb",
+      "sha256": "4cc8b506c90477ccc64ec253b3b0b66f5fe5f876234ca81341a92a865ad1a0fe",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/rock-ore.glb",
+      "sha256": "50379079f37ce4cdfdad4defa1ff17d47276547732066c44c14b35e0968f7f15",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/rock-angular-broken.glb",
+      "sha256": "ae88470fa2b6320829ccdc44de91f51eaf6658a729984ec2968583049cc5a86b",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/spikes-iron.glb",
+      "sha256": "3a52aabe3547de562ef9dfebd7a3bc3b9a064d191a4d49dfdf5d56d6a38ddcf0",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/spikes-iron-spent.glb",
+      "sha256": "49efa79a66b6d1e622c8766c86dfbc43c0eaa1f685578c693a220c16a474f672",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/plate-iron.glb",
+      "sha256": "8fea03c5d9b3a1cafda7e0d2c0030477ef1bde0c161dcddaac2ebbb4bd8c6bc4",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/hazard-models/plate-iron-spent.glb",
+      "sha256": "ff906861d613bacb279dda4374a43cb3a524f51c36345cc7de2595c59d211c36",
+      "staged_matches": true
+    }
+  ],
+  "retained_inputs": {
+    "src/combat/Sacrifice.cpp": "29f167cb4e3a72276e67119518606f3d61b52f4097c882695081c5c4ec2bef9e",
+    "src/combat/YellowPlate.cpp": "b36d78b36f99deb1e45053107c5035b92e50bb61c90e7e716b21582d609710c6",
+    "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+    "src/world/Dungeon.hpp": "d12d3bd5eda6386a1536ff19a6d6dd99a9fe38f7097a1aa6728eef68a3b85eb9",
+    "src/world/DungGeometry.hpp": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa",
+    "src/world/Breakables.cpp": "73ad22d85cbd53e3025564d9f05ad46eead739abca94b47cd2ee05c12a3bcc05",
+    "src/world/RoomHeartLayouts.cpp": "c80af6e0ec522ea7684f67f650dd27ec16cd99945f1bb54341e8b154c467ed9c",
+    "src/core/Game.hpp": "fa3b4d6d7fae52271e75bc89d9d3670b1fdf240cfb80b13bf0ed7734df7b97f4",
+    "src/core/GameTuning.cpp": "2dcba361f5014d8ff035296d996fee7b2c16ece05139193dc64f6bb23adfa05f",
+    "src/main.cpp": "bb8b35b6be0a34d5c19602fccd3661de459ceac28a26e601169449b20a4eeeec",
+    "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "assets/frontier/town.manifest.json": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+  },
+  "retained_dung_block_sha256": "de5a7b6b755179c0cbfc8b88187f0df4ffccd8306b035e4424711e3efe76c79b",
+  "previous_executable": {
+    "path": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-11/previous-build/deathward-before-batch11",
+    "sha256": "e612e2e94e565d40295ef2423fbff65eabd6862403c109cec992d5bb5696a440"
+  },
+  "current_executable_sha256": "c5f48eda096a7a32769085deaf78d7dc93715d5fc9eab62713691858f405cedb",
+  "test_fixture_correction": "initial route crossed central spikes on the way to the plate; now walks around before testing independent payments; no gameplay change",
+  "browser": "not run",
+  "optimization": "deferred",
+  "full_native_parity": "unfinished",
+  "cross_build_saves": "not claimed; prior executable preserved"
+}

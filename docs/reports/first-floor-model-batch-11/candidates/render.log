@@ -1,0 +1,25 @@
+1A  ANGULAR ROCK spent=0 side=0 height=1.35 span=2
+1A  ANGULAR ROCK spent=0 side=1 height=1.35 span=2
+1A  ANGULAR ROCK spent=1 side=0 height=0.08 span=1.4
+1A  ANGULAR ROCK spent=1 side=1 height=0.08 span=1.4
+1B  QUARRY ROCK CLUSTER spent=0 side=0 height=1.35 span=2
+1B  QUARRY ROCK CLUSTER spent=0 side=1 height=1.35 span=2
+1B  QUARRY ROCK CLUSTER spent=1 side=0 height=0.08 span=1.4
+1B  QUARRY ROCK CLUSTER spent=1 side=1 height=0.08 span=1.4
+2A  IRON SPIKE BED spent=0 side=0 height=0.8 span=2.3
+2A  IRON SPIKE BED spent=0 side=1 height=0.8 span=2.3
+2A  IRON SPIKE BED spent=1 side=0 height=0.28 span=2.3
+2A  IRON SPIKE BED spent=1 side=1 height=0.28 span=2.3
+2B  TIMBER STAKE BED spent=0 side=0 height=0.8 span=2.3
+2B  TIMBER STAKE BED spent=0 side=1 height=0.8 span=2.3
+2B  TIMBER STAKE BED spent=1 side=0 height=0.28 span=2.3
+2B  TIMBER STAKE BED spent=1 side=1 height=0.28 span=2.3
+3A  METAL PRESSURE PLATE spent=0 side=0 height=0.2675 span=1.5
+3A  METAL PRESSURE PLATE spent=0 side=1 height=0.2675 span=1.5
+3A  METAL PRESSURE PLATE spent=1 side=0 height=0.1775 span=1.5
+3A  METAL PRESSURE PLATE spent=1 side=1 height=0.1775 span=1.5
+3B  TIMBER PRESSURE PLATE spent=0 side=0 height=0.2675 span=1.5
+3B  TIMBER PRESSURE PLATE spent=0 side=1 height=0.2675 span=1.5
+3B  TIMBER PRESSURE PLATE spent=1 side=0 height=0.1775 span=1.5
+3B  TIMBER PRESSURE PLATE spent=1 side=1 height=0.1775 span=1.5
+PASS six choices/twelve meshes;24 lit state/views; grounded bounds and low spent states; no production mappings

@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "user_choice": "A/A/A",
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "models": [
+    "owned angular Town rock with fitted dark/gold cues and owned low debris",
+    "assembled iron spike bed with owned panel/boards and adapted fence tips",
+    "owned corrugated yellow pressure plate with authored state paint/base/fittings"
+  ],
+  "production_enabled": true,
+  "human_appearance_acceptance": "accepted 2026-11-29; see human-acceptance.json",
+  "commit": "included in this user-requested accepted batch11 checkpoint",
+  "review": "existing --review-sacrifice seed2; natural room, normal health, full165% preset"
+}

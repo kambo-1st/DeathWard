@@ -1,0 +1,35 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+pike-fence-01 part_0090.001 0 48 [0.314, 0.286, 2.915]
+pike-fence-01 part_0090.001 1 46 [0.283, 0.346, 2.666]
+pike-fence-01 part_0090.001 2 50 [0.37, 0.377, 2.663]
+pike-fence-01 part_0090.001 3 48 [0.342, 0.341, 2.71]
+pike-fence-01 part_0090.001 4 46 [0.37, 0.273, 2.237]
+pike-fence-01 part_0090.001 5 48 [0.304, 0.372, 2.669]
+pike-fence-01 part_0090.001 6 48 [0.273, 0.264, 2.748]
+pike-fence-01 part_0090.001 7 46 [0.292, 0.295, 2.664]
+quarry-planks-02 part_0191.001 0 10 [0.127, 0.045, 0.129]
+quarry-planks-02 part_0191.001 1 10 [0.139, 0.045, 0.146]
+quarry-planks-02 part_0191.001 2 52 [1.361, 0.201, 2.906]
+quarry-planks-02 part_0191.001 3 52 [1.123, 0.124, 2.191]
+quarry-planks-02 part_0191.001 4 10 [0.124, 0.06, 0.127]
+quarry-planks-02 part_0191.001 5 52 [1.422, 0.267, 0.767]
+quarry-planks-02 part_0191.001 6 10 [0.139, 0.062, 0.147]
+quarry-planks-02 part_0191.001 7 52 [1.375, 0.202, 0.594]
+quarry-planks-03 part_0254.001 0 52 [2.804, 0.124, 1.452]
+quarry-planks-03 part_0254.001 1 52 [1.61, 0.18, 0.988]
+quarry-planks-03 part_0254.001 2 52 [3.001, 0.201, 0.381]
+quarry-planks-03 part_0254.001 3 10 [0.139, 0.045, 0.146]
+quarry-planks-03 part_0254.001 4 10 [0.136, 0.055, 0.143]
+quarry-planks-03 part_0254.001 5 10 [0.135, 0.045, 0.142]
+iron-panel part_0211.001 0 268 [1.724, 3.396, 0.15]
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit
