@@ -87,7 +87,11 @@ void Arena::dressFloor() {
 }
 void Arena::prepareBossArena() {
     if(!profile.active()||theme!=MissionTheme::Canyon)return;
-    if((profile.bossMonster==monsterId(20)||profile.bossMonster==monsterId(67))){rooms.back().reward=rooms.back().center;return;}
+    const bool simpleBoss=profile.bossMonster==monsterId(20)||profile.bossMonster==monsterId(67);
+    // The opening source reward is centered. Later story exits can occupy that
+    // spot; retain the separate reward approach when Monstro replaces a custom boss.
+    if(simpleBoss&&!blocked(rooms.back().center,1.1f)&&distance(rooms.back().center,exit)>=4&&
+       distance(rooms.back().center,rooms.back().objective)>=4){rooms.back().reward=rooms.back().center;return;}
     if(profile.bossRails){rooms.back().reward=rooms.back().center;return;}
     const int index=roomCount()-1;
     const auto &room=rooms.back();
@@ -95,12 +99,12 @@ void Arena::prepareBossArena() {
     // dodge loop, away from the entrance, exit, evidence and broad cardinal paths.
     Random rng(visualSeed^0x424f5353434f5645ULL);
     const int turn=int(rng.bounded(4));
-    for(int n=0;n<2;++n) {
+    for(int n=0;!simpleBoss&&n<2;++n) {
         Vector3 offset=rotateY({5.2f,0,n?5.2f:-5.2f},float(turn)*Pi/2);
         auto p=add(room.center,offset);
         if(blocked(p,1.8f)||distance(p,room.objective)<3||distance(p,room.entry)<6)continue;
         Breakable prop;prop.id=0x424f53530000ULL+uint64_t(n);prop.room=index;
-        prop.kind=profile.boss==BossKind::PowderForeman?BreakableKind::PowderBarrel:BreakableKind::CrackedRock;
+        prop.kind=BreakableKind::CrackedRock;
         prop.health=prop.kind==BreakableKind::PowderBarrel?30:1;prop.paid=true;
         prop.bounds={{p.x-.8f,0,p.z-.8f},{p.x+.8f,1.1f,p.z+.8f}};
         prop.rewardPosition=p;

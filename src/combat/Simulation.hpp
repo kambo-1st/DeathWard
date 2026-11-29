@@ -1866,8 +1866,6 @@ class Simulation {
     void spawnFloorEnemies();
     void spawnCanyonBoss();
     void updateCanyonBoss(Enemy &enemy,float dt);
-    void updateFrontierBoss(Enemy &enemy,float dt);
-    void throwBossCharge(const Enemy &enemy,Vector3 target);
     void rewardCanyonBoss(const Enemy &enemy);
     void prepareRoomEnemies(int index);
     bool roomSpawnClear(Vector3 position, float radius) const;

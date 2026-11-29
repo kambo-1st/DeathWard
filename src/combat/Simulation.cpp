@@ -339,9 +339,8 @@ std::string Simulation::roomName() const {
     if (arena.rooms[size_t(room)].kind == RoomKind::Shop)
         return "Trader's Rest";
     if (arena.rooms[size_t(room)].kind == RoomKind::Boss)
-        return arena.profile.active()?(arena.profile.boss==BossKind::PowderForeman?"Foreman's Yard":
-            arena.profile.boss==BossKind::Isaac?(content->loki(arena.profile.bossMonster)?"The Divided Hollow":content->segmentedBoss(arena.profile.bossMonster)?"The Burrowed Quarry":"The Seeping Basin"):
-            arena.profile.boss==BossKind::StormMarshal?"Stormwatch Ring":"Ridgeback Hollow"):roomName(FinalRoom, arena.theme);
+        return arena.profile.active()?(content->loki(arena.profile.bossMonster)?"The Divided Hollow":
+            content->segmentedBoss(arena.profile.bossMonster)?"The Burrowed Quarry":"The Seeping Basin"):roomName(FinalRoom, arena.theme);
     if (arena.rooms[size_t(room)].kind == RoomKind::Power)
         return roomName(RoomCount - 2 - (finalRoom() - 1 - room), arena.theme);
     return roomName(room, arena.theme);
@@ -815,6 +814,7 @@ void Simulation::requestDoor(int passage, int side) {
     doorOnArrival_ = std::pair{passage, side};
 }
 void Simulation::startBoss(BossKind kind) {
+    if(retiredCustomBoss(kind))throw std::invalid_argument("Custom DeathWard bosses are retired");
     if(arena.profile.active()&&canyonBoss(kind)) {
         arena.profile.boss=kind;
         std::erase_if(arena.breakables,[&](const auto &prop){return prop.room==finalRoom();});
@@ -831,7 +831,7 @@ void Simulation::beginBossEncounter() {
         (lastFloor()?" / THE DRY CREEK. Clear the room, then examine the evidence.":" / Clear the final room to continue deeper."),6);return;}
     announce(arena.theme == MissionTheme::Canyon ? "THE INFESTED MESA / clear the final monster group"
              : followup                          ? "Finish what remains"
-                                                 : "THE HOLLOW SHERIFF",
+                                                 : "THE MINE GUARDIAN",
              4);
 }
 void Simulation::killAll() {

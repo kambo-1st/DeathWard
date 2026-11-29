@@ -1,0 +1,29 @@
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_floor_progression_tests
+[100%] Building CXX object CMakeFiles/deathward_floor_progression_tests.dir/tests/floor_progression_tests.cpp.o
+[100%] Linking CXX executable deathward_floor_progression_tests
+[100%] Built target deathward_floor_progression_tests
+NATURAL_CHARGER id=23.1 seed=0 floor=2 room=5 variant=0
+NATURAL_CHARGER id=23.3 seed=0 floor=2 room=7 variant=0
+NATURAL_STATUE id=235.0 seed=0 floor=3 room=7
+NATURAL_STATUE id=202.10 seed=0 floor=3 room=8
+NATURAL_STATUE id=42.0 seed=0 floor=5 room=1
+NATURAL_STATUE id=203.0 seed=0 floor=5 room=2
+NATURAL_STATUE id=201.0 seed=0 floor=5 room=7
+NATURAL_STATUE id=202.0 seed=0 floor=5 room=8
+NATURAL_STATUE id=202.10.1 seed=0 floor=5 room=10
+NATURAL_REPLACEMENT seed=1 floor=0 room=2 source=10.0 target=10.2
+NATURAL_REPLACEMENT seed=1 floor=0 room=2 source=10.0 target=10.2
+NATURAL_REPLACEMENT seed=2 floor=2 room=4 source=85.0 target=814.0
+NATURAL_REPLACEMENT seed=2 floor=2 room=4 source=85.0 target=814.0
+NATURAL_STATUE id=42.1 seed=2 floor=3 room=2
+NATURAL_STATUE id=236.0 seed=3 floor=1 room=6
+NATURAL_STATUE id=42.2 seed=3 floor=1 room=7
+NATURAL_CHARGER id=23.2 seed=3 floor=2 room=2 variant=0
+NATURAL_STATUE id=804.0 seed=4 floor=2 room=2
+NATURAL_STATUE id=804.0.3 seed=9 floor=2 room=7
+NATURAL_REPLACEMENT seed=12 floor=2 room=7 source=23.0 target=23.1
+NATURAL_CHARGER id=855.0 seed=16 floor=3 room=7 variant=0
+NATURAL_STATUE id=804.0.2 seed=17 floor=1 room=7
+NATURAL_GRILLED seed=21 floor=0 room=5
+FAIL objective approach reachable without bombs: seed=22 floor=2 room=10 kind=2

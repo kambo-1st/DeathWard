@@ -416,7 +416,6 @@ int main(int argc, char **argv) {
                          "power, reward, empty, cheats, "
                          "boss, summary, demolition, demolition-open, demolition-run,\n"
                          "                      build-bank, build-shrapnel, build-return, build-braid,\n"
-                         "                      ridgeback, foreman, marshal (also -late or -fight),\n"
                          "                      profile-quarry, profile-works, profile-storm,\n"
                          "                      boss-reward,\n"
                          "                      enemy-TYPE.VARIANT.SUBTYPE (isolated enemy capture; with --smoke)\n  --benchmark          Render the 100-enemy / "
@@ -503,16 +502,12 @@ int main(int argc, char **argv) {
         scene != "health" && scene != "boss" && scene != "summary" && scene != "empty" && scene != "cheats" &&
         scene != "demolition" && scene != "demolition-open" && scene != "demolition-run" &&
         scene != "build-bank" && scene != "build-shrapnel" && scene != "build-return" && scene != "build-braid" &&
-        scene != "ridgeback" && scene != "ridgeback-late" && scene != "ridgeback-fight" &&
         scene != "boss-reward" &&
-        scene != "foreman" && scene != "foreman-late" && scene != "foreman-fight" &&
-        scene != "marshal" && scene != "marshal-late" && scene != "marshal-fight" &&
         scene != "profile-quarry" && scene != "profile-works" && scene != "profile-storm") {
         std::cerr << "Unknown smoke scene: " << scene << '\n';
         return 2;
     }
-    const bool guardianScene=scene.starts_with("ridgeback")||scene.starts_with("foreman")||scene.starts_with("marshal");
-    if (smoke && (enemyScene || guardianScene || scene.starts_with("profile-") || scene.starts_with("service-") || scene=="boss-reward") &&
+    if (smoke && (enemyScene || scene.starts_with("profile-") || scene.starts_with("service-") || scene=="boss-reward") &&
         (themeChoice != dw::ThemeChoice::Canyon || expeditionPacing == dw::ExpeditionPacing::Classic)) {
         std::cerr << "Canyon progression scenes require --theme canyon and a non-Classic pacing preset.\n";
         return 2;
@@ -652,7 +647,7 @@ int main(int argc, char **argv) {
             game.launch(true);
             if (!game.run)
                 throw std::runtime_error(game.error);
-            if(smoke&&((guardianScene&&scene.ends_with("-late"))||scene.starts_with("profile-"))) {
+            if(smoke&&scene.starts_with("profile-")) {
                 int floor=game.run->expedition.floorCount-1;
                 if(scene.starts_with("profile-")) {
                     const int band=scene=="profile-quarry"?1:scene=="profile-works"?2:3;
@@ -674,15 +669,6 @@ int main(int argc, char **argv) {
             }
             if (smoke && scene == "boss")
                 game.run->startBoss();
-            if(smoke&&guardianScene) {
-                game.run->startBoss(scene.starts_with("foreman")?dw::BossKind::PowderForeman:
-                    scene.starts_with("marshal")?dw::BossKind::StormMarshal:dw::BossKind::Ridgeback);
-                game.run->player.position=dw::add(game.run->arena.rooms.back().center,{0,0,9.7f});
-                if(scene.ends_with("-late")&&game.run->boss()) {
-                    auto *boss=game.run->findEnemy(game.run->boss()->id);boss->hp=boss->maxHp*.49f;
-                }
-                if(scene.ends_with("-fight")) {game.run->godMode=false;game.run->dynamite=0;}
-            }
             if(smoke&&scene.starts_with("profile-"))game.run->jumpDebug(2);
             if(residentScene) {
                 const auto seed=residentSeed.value_or(1866);const int floor=residentFloor.value_or(0);
@@ -1030,17 +1016,6 @@ int main(int argc, char **argv) {
                         if(frame==350)input.moveTarget=*demolitionTarget;
                     }
                     if(scene=="build-braid")input.placeDynamite=frame==30;
-                }
-                if(guardianScene) {
-                    input={};
-                    if(const auto *boss=game.run->boss();boss&&scene.ends_with("-fight")) {
-                        const auto center=game.run->arena.rooms.back().center;
-                        auto delta=dw::sub(game.run->player.position,center);delta.y=0;
-                        const auto radial=dw::unit(delta);const Vector3 tangent{-radial.z,0,radial.x};
-                        input.fire=true;input.aim=boss->position;
-                        input.movement=dw::unit(dw::add(tangent,dw::mul(radial,std::clamp((9.7f-dw::length(delta))*.7f,-2.f,2.f))));
-                        input.dodge=boss->state==dw::EnemyState::Charging&&dw::distance(boss->position,game.run->player.position)<5;
-                    }
                 }
                 if(enemyScene) {
                     input={};

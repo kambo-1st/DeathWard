@@ -161,11 +161,16 @@ void externalBossPools() {
         const std::string from="boss_pool 1 19.2.0 normal 2 standard";const auto at=text.find(from);check(at!=std::string::npos,"Tuff pool fixture exists");
         text.replace(at,from.size(),"boss_pool 1 19.2.0 normal 0 standard");std::ofstream(f)<<text;}
     auto changed=p.load();Simulation after(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,floor,ExpeditionPacing::Compact,changed);
-    check(before.arena.profile.boss==BossKind::Isaac&&after.arena.profile.boss==plan.bossOnFloor(floor)&&old->fingerprint()!=changed->fingerprint(),"boss pool edits affect a new snapshot, not an existing run");
-    check(before.arena.canyon->heights==after.arena.canyon->heights&&before.arena.passages.size()==after.arena.passages.size(),"dedicated boss selection does not reroll terrain/topology");
+    check(before.arena.profile.boss==BossKind::Isaac&&after.arena.profile.boss==BossKind::Isaac&&after.arena.profile.bossMonster==monsterId(20)&&old->fingerprint()!=changed->fingerprint(),"boss pool edits affect a new snapshot, not an existing run");
+    // Monstro reserves its own clear arena footprint; the ordinary room graph remains fixed.
+    check(before.arena.passages.size()==after.arena.passages.size(),"boss fallback retains room topology");
+    for(int room=0;room<before.finalRoom();++room) {
+        const auto &a=before.arena.rooms[size_t(room)],&b=after.arena.rooms[size_t(room)];
+        check(distance(a.center,b.center)<.001f&&a.kind==b.kind&&a.passages==b.passages,"boss fallback does not reroll ordinary room roles or positions");
+    }
     for(int room=0;room<before.finalRoom();++room)check(before.floorEncounter(room).monsters==after.floorEncounter(room).monsters,"boss selection does not consume ordinary composition RNG");
     check(!old->configureFloor(ExpeditionPlan(0,true).profileOnFloor(0),0).active(),"tutorial never receives boss pool routing");
-    std::cout<<"PEEP_CONFIG immutable=1 geometry_unchanged=1 ordinary_pools_unchanged=1 tutorial_unchanged=1\n";
+    std::cout<<"PEEP_CONFIG immutable=1 ordinary_room_graph_unchanged=1 ordinary_pools_unchanged=1 tutorial_unchanged=1\n";
 }
 void startingKit() {
     for(auto form:{BossForm::Normal,BossForm::Cyan,BossForm::Yellow}) {

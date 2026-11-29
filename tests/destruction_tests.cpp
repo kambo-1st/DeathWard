@@ -1,4 +1,6 @@
 #include "combat/Simulation.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/ShopCartGeometry.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace dw;
@@ -143,13 +145,16 @@ void layouts() {
         const int expected=a.profile.active()?a.profile.rocks+a.profile.seams+a.profile.barrels:4;
         check(ordinary==expected,"all retained profile destructibles fit"+tag);
         for(const auto &p:a.breakables) {
-            if(p.room==run.finalRoom())check(a.profile.active()&&p.kind==(a.profile.boss==BossKind::PowderForeman?BreakableKind::PowderBarrel:BreakableKind::CrackedRock)&&p.paid,"boss counterplay cover has no farmable payout");
+            if(p.room==run.finalRoom())check(a.profile.active()&&p.kind==BreakableKind::CrackedRock&&p.paid,"boss counterplay cover has no farmable payout");
             else check(p.room>0&&p.room<run.finalRoom()&&a.rooms[size_t(p.room)].story==StoryRoom::None,"ordinary demolition protects story and entrance");
         }
         for(auto &p:a.passages){p.locked=false;p.sealed={false,false};}a.rebuildWalls();
         for(const auto &r:a.rooms) {
-            check(!a.path(r.center,r.objective,.48f).empty(),"objective remains reachable without dynamite"+tag);
-            for(int link:r.passages)check(!a.path(r.center,a.doorApproach(link,a.passages[size_t(link)].rooms[0]==int(&r-a.rooms.data())?0:1),.48f).empty(),"mandatory door approach reachable"+tag);
+            const auto target=r.kind==RoomKind::Shop?shopCartGeometry::reviewStart(r.center):
+                r.kind==RoomKind::Power?pedestalGeometry::approach(r.objective,{0,0,1},.85f):r.objective;
+            const auto start=(r.kind==RoomKind::Shop||r.kind==RoomKind::Power)?r.entry:r.center;
+            check(!a.path(start,target,.48f).empty(),"objective approach remains reachable without dynamite"+tag);
+            for(int link:r.passages)check(!a.path(start,a.doorApproach(link,a.passages[size_t(link)].rooms[0]==int(&r-a.rooms.data())?0:1),.48f).empty(),"mandatory door approach reachable"+tag);
         }
         for(const auto &key:a.keys)check(!a.path(a.rooms[size_t(key.room)].center,key.position,.48f).empty(),"ordinary key remains free"+tag);
         ++total;

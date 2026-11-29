@@ -320,53 +320,12 @@ void cowboy(Vector3 p, Vector3 direction, Color coat, float scale, bool boss = f
     DrawCube(add({p.x, 1.15f * scale, p.z}, mul(direction, 0.29f * scale)), 0.16f * scale, 0.16f * scale,
              0.16f * scale, Gold);
 }
-void ridgebackModel(const Enemy &e,bool drawShadow) {
-    if(e.state==EnemyState::Buried)return;
-    const auto p=e.position;
-    if(drawShadow)shadow(p,1.35f);
-    const Color shell=e.flash>0?Paper:Color{111,100,85,255};
-    const Color plates=e.flash>0?Paper:Color{155,129,94,255};
-    rlPushMatrix();rlTranslatef(p.x,0,p.z);rlRotatef(std::atan2(e.facing.x,e.facing.z)*180/Pi,0,1,0);
-    DrawSphereEx({0,.8f,0},1.12f,6,8,shell);
-    for(float z:{-.65f,0.f,.65f}) {
-        DrawCube({0,1.48f,z},1.5f,.24f,.42f,plates);
-        DrawCylinder({0,1.7f,z},0,.24f,.55f,5,plates);
-    }
-    DrawSphereEx({0,.72f,1.05f},.55f,5,6,shell);
-    for(float x:{-.72f,.72f})for(float z:{-.65f,.65f})
-        DrawCube({x,.25f,z},.5f,.5f,.55f,plates);
-    for(float x:{-.28f,.28f})DrawSphereEx({x,.95f,1.5f},.09f,4,5,e.phase?Rust:Gold);
-    rlPopMatrix();
-}
-void frontierBossModel(const Enemy &e,bool drawShadow) {
-    const bool foreman=e.bossKind==BossKind::PowderForeman;
-    const auto p=e.position;const Color coat=e.flash>0?Paper:foreman?Color{117,74,43,255}:Color{56,79,88,255};
-    if(drawShadow)shadow(p,1.2f);
-    cowboy(p,e.facing,coat,1.35f,true);
-    rlPushMatrix();rlTranslatef(p.x,0,p.z);rlRotatef(std::atan2(e.facing.x,e.facing.z)*180/Pi,0,1,0);
-    if(foreman) {
-        DrawCylinder({0,1.15f,-.48f},.48f,.48f,1.2f,8,Color{74,51,34,255});
-        DrawCube({0,1.1f,.42f},.83f,1.15f,.12f,coat);
-        DrawCylinder({0,2.45f,0},.51f,.51f,.12f,8,Gold);
-        DrawSphereEx({0,2.53f,.46f},.15f,5,6,Paper);
-        for(float x:{-.29f,.29f})DrawCube({x,1.72f,.47f},.1f,.7f,.08f,Gold);
-        const float y=e.state==EnemyState::Windup&&e.bossAttack==0?2.2f:1.25f;
-        DrawCylinderEx({.7f,y,.25f},{.7f,y,.85f},.16f,.16f,6,Rust);
-    } else {
-        DrawCylinder({0,1.15f,0},.6f,.85f,1.05f,5,coat);
-        DrawCylinder({0,2.46f,0},.82f,.82f,.09f,8,Ink);
-        DrawCube({0,1.74f,.64f},.22f,.22f,.06f,Gold);
-        for(float x:{-.57f,.57f})DrawCylinderEx({x,1.38f,.4f},{x,1.38f,1.05f},.09f,.09f,6,Paper);
-    }
-    rlPopMatrix();
-}
 void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawShadow = true, bool drawBody = true) {
     if(enemy.monster==monsterId(227)||enemy.monster==monsterId(277)){drawBonyModel(enemy,drawShadow);return;}
     if(const auto *rules=content.environmentActor(enemy.monster)){drawEnvironmentActorModel(enemy,*rules,drawShadow);return;}
     if(enemy.duke){if(drawBody)drawDukeModel(enemy,drawShadow);return;}
     if(enemy.monstro){if(drawBody)drawMonstroModel(enemy,drawShadow);return;}
-    if(enemy.bossKind==BossKind::Ridgeback){ridgebackModel(enemy,drawShadow);return;}
-    if(enemy.bossKind==BossKind::PowderForeman||enemy.bossKind==BossKind::StormMarshal){frontierBossModel(enemy,drawShadow);return;}
+    if(retiredCustomBoss(enemy.bossKind))return;
     if(enemy.segmentedEncounter){drawSegmentedBossModel(enemy,drawShadow);return;}
     if(content.hornfel(enemy.monster)||content.hornfelDecoy(enemy.monster)){drawHornfelModel(enemy,drawShadow);return;}
     if(content.loki(enemy.monster)){drawLokiModel(enemy,drawShadow);return;}
@@ -475,7 +434,7 @@ void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawSh
             }
         }
     } else {
-        cowboy(p, facing, coat, enemy.kind == EnemyKind::Boss ? 1.7f : 1, enemy.kind == EnemyKind::Boss,
+        cowboy(p, facing, coat, 1, false,
                drawShadow);
         if (enemy.kind == EnemyKind::Shotgun || enemy.kind == EnemyKind::Sharpshooter) {
             Vector3 barrel = add({p.x, 1.05f, p.z}, mul(facing, 0.5f));
@@ -523,57 +482,6 @@ void enemyWarning(const Enemy &enemy, const Simulation &run) {
             const float radius=enemy.bossAttack==0?(p?p->creepRadius:b?b->creepRadius:enemy.radius+.5f):enemy.radius+.5f;
             DrawCircle3D(at,radius,{1,0,0},90,Gold);
             if(enemy.bossAttack==2)DrawCircle3D(at,.35f,{1,0,0},90,Paper);
-        }
-        return;
-    }
-    if(enemy.bossKind==BossKind::PowderForeman||enemy.bossKind==BossKind::StormMarshal) {
-        auto p=enemy.position;p.y=.09f;
-        auto lane=[&](float angle,Color color,float width) {
-            const auto direction=rotateY(enemy.facing,angle);auto end=enemy.position;
-            for(float d=.4f;d<=18;d+=.4f) {
-                const auto next=add(enemy.position,mul(direction,d));
-                if(!run.arena.clear(end,next,.1f))break;
-                end=next;
-            }
-            end.y=.09f;DrawCylinderEx(p,end,width,width,4,color);
-        };
-        if(enemy.state==EnemyState::Windup||enemy.state==EnemyState::Charging) {
-            if(enemy.bossKind==BossKind::PowderForeman&&enemy.bossAttack==0) {
-                for(int i=0;i<enemy.bossTargetCount;++i) {
-                    auto at=enemy.bossTargets[size_t(i)];at.y=.1f;
-                    DrawCircle3D(at,2.6f,{1,0,0},90,Rust);
-                    DrawCircle3D(at,.35f,{1,0,0},90,Paper);
-                }
-            } else if(enemy.bossKind==BossKind::StormMarshal&&enemy.bossAttack==1) {
-                for(float angle:{-1.08f,-.72f,-.36f,.36f,.72f,1.08f})lane(angle,Gold,.035f);
-                lane(-.32f,Teal,.065f);lane(.32f,Teal,.065f);
-                lane(0,Teal,.03f);
-            } else for(float angle:{-.2f,0.f,.2f})lane(angle,Gold,.045f);
-        } else if(enemy.state==EnemyState::Stunned)DrawCircle3D(p,enemy.radius+.3f,{1,0,0},90,Teal);
-        return;
-    }
-    if(enemy.bossKind==BossKind::Ridgeback) {
-        auto p=enemy.position;p.y=.1f;
-        if(enemy.state==EnemyState::Buried) {
-            auto at=enemy.target;at.y=.11f;
-            DrawCircle3D(at,2.7f,{1,0,0},90,Gold);
-            DrawCircle3D(at,.7f+std::max(0.f,enemy.stateTime)*1.5f,{1,0,0},90,Paper);
-        } else if(enemy.state==EnemyState::Windup||enemy.state==EnemyState::Charging) {
-            auto end=enemy.position;
-            const float span=distance(enemy.position,enemy.target);
-            for(float d=.25f;d<=span;d+=.25f) {
-                const auto next=add(enemy.position,mul(enemy.facing,d));
-                if(!run.arena.clear(end,next,enemy.radius))break;
-                end=next;
-            }
-            end.y=.1f;
-            const Vector3 side{-enemy.facing.z*1.45f,0,enemy.facing.x*1.45f};
-            for(float sign:{-1.f,1.f})DrawCylinderEx(add(p,mul(side,sign)),add(end,mul(side,sign)),.055f,.055f,4,Gold);
-            DrawLine3D(p,end,Paper);
-            DrawTriangle3D(add(end,mul(enemy.facing,.8f)),sub(end,side),add(end,side),Gold);
-        } else if(enemy.state==EnemyState::Stunned) {
-            DrawCircle3D(p,enemy.radius+.3f,{1,0,0},90,Teal);
-            DrawSphereWires(add(enemy.position,{0,1.6f,0}),.35f,4,6,Teal);
         }
         return;
     }
@@ -3309,11 +3217,13 @@ Action Renderer::balancePanel(const Game &game) {
         if(button(Action::SelectSeededBosses,"SEEDED",205,220,130,36,draft.seededBosses))return Action::SelectSeededBosses;
         if(button(Action::ToggleMonstro,"MONSTRO",350,220,155,36,!draft.seededBosses&&draft.monstro.enabled&&!draft.duke.enabled))return Action::ToggleMonstro;
         if(button(Action::ToggleDuke,"DUKE OF FLIES",520,220,190,36,!draft.seededBosses&&draft.duke.enabled))return Action::ToggleDuke;
-        if(button(Action::SelectLegacyBoss,"LEGACY",725,220,130,36,!draft.seededBosses&&!draft.monstro.enabled&&!draft.duke.enabled))return Action::SelectLegacyBoss;
+        if(button(Action::SelectLegacyBoss,"FLOOR POOL",725,220,130,36,!draft.seededBosses&&!draft.monstro.enabled&&!draft.duke.enabled))return Action::SelectLegacyBoss;
         if(button(Action::ApplyMapChanges,"APPLY MAP CHANGES",870,220,205,36))return Action::ApplyMapChanges;
         if(game.run&&game.balancePreset.seededBosses) {
             const auto type=seededOpeningBossType(game.run->expedition.floorSeed(0));
             text(type==67?"THIS SEED: DUKE OF FLIES / OPENING FLOOR":"THIS SEED: MONSTRO / OPENING FLOOR",205,260,12,Teal);
+        } else if(!draft.seededBosses&&!draft.monstro.enabled&&!draft.duke.enabled) {
+            text("SUPPORTED FLOOR BOSSES / MONSTRO FALLBACK",205,260,12,Teal);
         }
         const char *labels[]={"HEALTH","MOVEMENT",duke?"FLY SPEED":"SHOT SPEED"};const float values[]={duke?d.health:t.health,duke?d.movement:t.movement,duke?d.flySpeed:t.shotSpeed};
         for(int i=0;i<3;++i) {

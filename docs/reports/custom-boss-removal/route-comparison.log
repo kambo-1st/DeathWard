@@ -1,0 +1,5 @@
+before 0 boss=5 source=19.2 center=-40,90 objective=-27,91 blocked=0,0 path=0 entry_objective=0
+heights=0,0
+
+after 0 boss=5 source=19.2 center=-40,90 objective=-27,91 blocked=0,0 path=0 entry_objective=0
+heights=0,0

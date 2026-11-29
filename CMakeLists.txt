@@ -160,7 +160,6 @@ add_library(deathward_core
     src/world/FloorDressing.cpp
     src/combat/FloorEncounters.cpp
     src/combat/CanyonBoss.cpp
-    src/combat/FrontierBoss.cpp
     src/world/CanyonTerrain.cpp
     src/world/CanyonAppearance.cpp
     src/world/CliffWallTopology.cpp

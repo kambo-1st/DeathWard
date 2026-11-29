@@ -200,6 +200,11 @@ const BoomFlyDefinition *MechanicsLibrary::boomFly(MonsterId id) const {
 }
 FloorProfile MechanicsLibrary::configureFloor(FloorProfile profile,uint64_t seed) const {
     if(!profile.active())return profile;
+    // Keep the existing pool's draw partition: previously selected source bosses
+    // retain their seeds, while the legacy boss_native slot now means Monstro.
+    // This is a supported fallback, not a claim of native floor-pool parity.
+    profile.boss=BossKind::Isaac;profile.bossMonster=monsterId(20);profile.bossForm=BossForm::Normal;
+    profile.doubleBossRoom=false;profile.bossRails.reset();
     profile.sourceStage=sourceStages_.at(size_t(profile.band)).at(size_t(std::clamp(profile.stageStep,0,1)));
     const auto &variants=floorVariants_.at(size_t(profile.band));
     int total=0;for(const auto &[variant,weight]:variants)total+=weight;

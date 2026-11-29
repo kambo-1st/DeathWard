@@ -1,0 +1,36 @@
+{
+  "status": "custom DeathWard bosses removed",
+  "retired": [
+    "Ridgeback",
+    "Powder Foreman",
+    "Storm Marshal",
+    "Hollow Sheriff"
+  ],
+  "fallback": "ordinary supported Monstro 20.0.0; existing source selections retain seeded draw partition",
+  "native_build": "pass",
+  "ctest": "seven of nine selected suites pass; two existing failures reproduced against parent code",
+  "actual_game": "120 rendered/undrawn steps, later-floor descent, staged resize, retry, current/fresh-process resume",
+  "protected_inputs": 91,
+  "snapshot_fields": "unchanged; two header hashes regenerated",
+  "retired_cli_scenes": [
+    "ridgeback",
+    "ridgeback-late",
+    "ridgeback-fight",
+    "foreman",
+    "foreman-late",
+    "foreman-fight",
+    "marshal",
+    "marshal-late",
+    "marshal-fight"
+  ],
+  "human_acceptance": "scoped handoff accepted; see human-acceptance.json",
+  "commit": "included in accepted checkpoint",
+  "limitations": [
+    "existing Tuff route failure: seed22/internal floor2/room10, same before and after",
+    "existing Peep starting-kit bot times out at150s, hp3, kills0 before and after",
+    "not full native boss-pool probabilities or later-floor parity",
+    "human balance/full-floor acceptance remains separate",
+    "cross-build save migration remains unsupported"
+  ],
+  "optimization": "deferred"
+}

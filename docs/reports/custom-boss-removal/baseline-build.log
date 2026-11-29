@@ -1,0 +1,17 @@
+/tmp/deathward-custom-boss-removal/baseline/peep-baseline.cpp:147:6: warning: ‘void {anonymous}::externalBossPools()’ defined but not used [-Wunused-function]
+  147 | void externalBossPools() {
+      |      ^~~~~~~~~~~~~~~~~
+/tmp/deathward-custom-boss-removal/baseline/peep-baseline.cpp:111:6: warning: ‘void {anonymous}::stageAndCompletion()’ defined but not used [-Wunused-function]
+  111 | void stageAndCompletion() {
+      |      ^~~~~~~~~~~~~~~~~~
+/tmp/deathward-custom-boss-removal/baseline/peep-baseline.cpp:88:6: warning: ‘void {anonymous}::eyeMotionAndBlocking()’ defined but not used [-Wunused-function]
+   88 | void eyeMotionAndBlocking() {
+      |      ^~~~~~~~~~~~~~~~~~~~
+/tmp/deathward-custom-boss-removal/baseline/peep-baseline.cpp:54:6: warning: ‘void {anonymous}::patternsAndJump()’ defined but not used [-Wunused-function]
+   54 | void patternsAndJump() {
+      |      ^~~~~~~~~~~~~~~
+/tmp/deathward-custom-boss-removal/baseline/peep-baseline.cpp:34:6: warning: ‘void {anonymous}::phaseAndLifetime()’ defined but not used [-Wunused-function]
+   34 | void phaseAndLifetime() {
+      |      ^~~~~~~~~~~~~~~~
+Parent Peep starting-kit result: 1 PEEP_STARTING_KIT form=0 seconds=150 hp=3 kills=0
+unmodified 6 half-heart units / 24-damage kit defeats each form without bombs or invulnerability

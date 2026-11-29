@@ -1,0 +1,4 @@
+#include "combat/Simulation.hpp"
+#include <iostream>
+using namespace dw;
+int main(){Simulation s(22,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,2);auto&a=s.arena;for(auto&p:a.passages){p.locked=false;p.sealed={false,false};}a.rebuildWalls();const auto&r=a.rooms.at(10);std::cout<<"boss="<<int(a.profile.boss)<<" source="<<monsterIdText(a.profile.bossMonster)<<" center="<<r.center.x<<','<<r.center.z<<" objective="<<r.objective.x<<','<<r.objective.z<<" blocked="<<a.blocked(r.center,.48f)<<','<<a.blocked(r.objective,.48f)<<" path="<<a.path(r.center,r.objective,.48f).size()<<" entry_objective="<<a.path(r.entry,r.objective,.48f).size()<<'\n';for(auto&b:a.breakables)if(sphereBox(r.center,.48f,b.bounds)||sphereBox(r.objective,.48f,b.bounds))std::cout<<"breakable="<<int(b.kind)<<'\n';if(a.canyon)std::cout<<"heights="<<a.canyon->height(r.center.x,r.center.z)<<','<<a.canyon->height(r.objective.x,r.objective.z)<<'\n';}

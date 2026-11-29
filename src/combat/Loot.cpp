@@ -58,7 +58,7 @@ void Simulation::dropMoney(const Enemy &enemy) {
     const auto &layout=arena.rooms[size_t(room)];
     if(coinClearRewards&&floor==0&&!surveyTutorial&&arena.profile.active()&&arena.theme==MissionTheme::Canyon&&
        layout.kind==RoomKind::Combat&&layout.story==StoryRoom::None&&!debugScenario) return; // Source ordinary kills have no generic money roll.
-    if(canyonBoss(enemy.bossKind))return; // Dedicated, once-only boss payout.
+    if(canyonBoss(enemy.bossKind)&&arena.profile.active())return; // Dedicated Canyon payout; legacy Mine retains ordinary drops.
     const auto *definition = content->monster(enemy.monster);
     // Summoned offspring and permanent hazards must not become an infinite farm.
     if (enemy.friendly || enemy.generation > 0 || (definition && definition->roomHazard))

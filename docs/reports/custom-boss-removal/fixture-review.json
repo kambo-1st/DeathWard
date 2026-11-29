@@ -1,0 +1,14 @@
+{
+  "unchanged_production_inputs": {
+    "src/world/Dungeon.cpp": true,
+    "src/world/PedestalGeometry.hpp": true,
+    "src/world/ShopCartGeometry.hpp": true,
+    "src/combat/MonsterBoss.cpp": true,
+    "src/combat/PlayerShooting.hpp": true
+  },
+  "route_fixtures": "Shop and power-room centers are solid. Test the existing counter/pedestal approach from the entry, then connectivity to every door.",
+  "peep_fixture": "Original fixture and combat bot retained. Temporary room-role cleanup did not resolve timeout and was reverted. Targeted parent-code run reproduces the same150s/hp3/kills0 result.",
+  "reward_fix": "Actual Monstro fallback on final Dry Creek floors had center reward only 2 units from exit. Use existing separated reward placement if center fails original clearance tests.",
+  "resume_fixture": "Retry writes campaign state. Preserve a separate pre-retry campaign for exact fresh-process comparison.",
+  "remaining_route": "Seed22/internal floor2/room10 Tuff19.2 fails objective path identically against parent code and current code; remains open."
+}

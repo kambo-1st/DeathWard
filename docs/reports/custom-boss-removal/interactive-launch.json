@@ -1,0 +1,29 @@
+{
+  "date_utc": "20261129T211301Z",
+  "pid": 3654420,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "42",
+    "--review-room",
+    "9",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/custom-boss-removal/20261129T211301Z/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/custom-boss-removal/20261129T211301Z/campaign.save",
+  "binary_sha256": "898cafc03579a1d601f92385c6d4ce69faed8155fc6b6e1b73bc5be0945080b1",
+  "seed": 42,
+  "displayed_floor": 1,
+  "displayed_room": 9,
+  "boss": "Monstro (owned boar)",
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "vegetation": 250,
+  "helpers": false,
+  "paused": true,
+  "retry": "same seed, same opening boss room",
+  "human_acceptance": "pending"
+}

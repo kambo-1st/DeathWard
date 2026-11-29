@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/kambo/workspace/DeathWard/docs/reports/custom-boss-removal/run-review.py", line 12, in <module>
+    with (r/'game-resume.log').open('w') as log:subprocess.run([str(exe),'--resume',(r/'review-save-path.txt').read_text().strip()],cwd=root,stdout=log,stderr=subprocess.STDOUT,check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/deathward-custom-boss-removal/review', '--resume', '/tmp/deathward-custom-boss-removal/game-901915842513940/campaign.save']' returned non-zero exit status 1.

@@ -11,10 +11,14 @@ const char *expeditionPacingName(ExpeditionPacing pacing);
 ExpeditionPacing nextExpeditionPacing(ExpeditionPacing pacing);
 enum class EncounterPattern { Pursuit, Crossfire, ChargeLane, SupplyGuard };
 enum class FloorVariant { Standard, Scorched, Flooded, Dank, Scarred };
+// Retired custom identities retain their numeric values for snapshot validation.
 enum class BossKind { None, Sheriff, Ridgeback, PowderForeman, StormMarshal, Isaac };
 enum class BossForm { Normal, Cyan, Yellow, Green };
 constexpr bool canyonBoss(BossKind kind) {
-    return kind==BossKind::Ridgeback||kind==BossKind::PowderForeman||kind==BossKind::StormMarshal||kind==BossKind::Isaac;
+    return kind==BossKind::Isaac;
+}
+constexpr bool retiredCustomBoss(BossKind kind) {
+    return kind==BossKind::Sheriff||kind==BossKind::Ridgeback||kind==BossKind::PowderForeman||kind==BossKind::StormMarshal;
 }
 struct FloorProfile {
     int band = -1; // Disabled for the tutorial and Classic comparison.
@@ -24,7 +28,7 @@ struct FloorProfile {
     float areaPerThreat = 95, cooldownScale = 1;
     int rocks = 2, seams = 1, barrels = 1, outcrops = 3;
     float dust = 1;
-    BossKind boss = BossKind::Ridgeback;
+    BossKind boss = BossKind::None;
     int floor = 0; // Zero-based expedition floor; service unlocks use this, not the difficulty band.
     FloorVariant variant = FloorVariant::Standard;
     MonsterId bossMonster{};

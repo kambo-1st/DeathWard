@@ -83,10 +83,6 @@ float Simulation::enemyDamage(const Enemy &enemy, const Event &event) const {
     if(content->monsterBoss(enemy.monster)&&enemy.hop.active)return 0;
     if(content->loki(enemy.monster)&&enemy.state==EnemyState::Teleporting)return 0;
     if(content->hornfel(enemy.monster)&&enemy.state==EnemyState::Teleporting)return 0;
-    if(enemy.bossKind==BossKind::Ridgeback) {
-        if(enemy.state==EnemyState::Buried)return 0;
-        if(enemy.state==EnemyState::Stunned)return event.damage*1.25f;
-    }
     if (enemy.kind == EnemyKind::Monster) {
         const auto *d = content->monster(enemy.monster);
         const int type = enemy.monster.type, variant = enemy.monster.variant;
@@ -433,6 +429,7 @@ void Simulation::updateEnemies(float dt) {
         }
         if(enemy.segmentedEncounter)continue; // The ordered chain advances exactly once.
         if(enemy.faceless&&!content->faceless(enemy.monster)&&flushFacelessShots(enemy))enemy.faceless.reset();
+        if(retiredCustomBoss(enemy.bossKind))throw std::runtime_error("Retired custom boss state cannot run");
         if(canyonBoss(enemy.bossKind)){updateCanyonBoss(enemy,dt);continue;}
         if (enemy.kind == EnemyKind::Monster) {
             updateMonsterStatuses(enemy, dt);
@@ -532,22 +529,7 @@ void Simulation::updateEnemies(float dt) {
             enemy.facing = direction;
 
         if (enemy.kind == EnemyKind::Boss) {
-            enemy.phase = enemy.hp > enemy.maxHp * 0.66f ? 0 : enemy.hp > enemy.maxHp * 0.33f ? 1 : 2;
-            movement = mul(direction, enemy.phase == 2 ? 2.7f : 1.0f);
-            if (dist < 1.9f && sight)
-                hurtPlayer(18);
-            if (enemy.cooldown <= 0) {
-                const int count = enemy.phase == 0 ? 5 : enemy.phase == 1 ? 12 : 18;
-                for (int i = 0; i < count; ++i) {
-                    float angle = enemy.phase == 0 ? (float(i) - 2) * 0.14f
-                                                   : 2 * Pi * float(i) / float(count) + enemy.age * 0.18f;
-                    Vector3 aim = enemy.phase == 0 ? rotateY(direction, angle)
-                                                   : Vector3{std::cos(angle), 0, std::sin(angle)};
-                    shootEnemy(enemy, aim, 14, enemy.phase == 2 ? 12 : 8);
-                }
-                enemy.cooldown = enemy.phase == 0 ? 1.5f : enemy.phase == 1 ? 1.7f : 1.0f;
-                effectVisual(enemy.position, 2.0f + float(enemy.phase), 4, 0.45f);
-            }
+            throw std::runtime_error("Boss body has no supported controller");
         } else {
             const bool melee = enemy.kind == EnemyKind::Rusher || enemy.kind == EnemyKind::Ironhide ||
                                enemy.kind == EnemyKind::PowderHusk;

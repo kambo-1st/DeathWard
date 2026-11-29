@@ -369,7 +369,7 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
         w.law = std::min(100, w.law + 5);
         w.npcs[0].relationship++;
         w.flags.insert("hollow_sheriff_dead");
-        note("The Hollow Sheriff falls. Law +5; Cole trusts you.");
+        note("The mine guardian falls. Law +5; Cole trusts you.");
     }
     if (reason == EndReason::Victory) {
         ++w.completed;

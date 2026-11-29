@@ -60,19 +60,7 @@ FloorDimensions ExpeditionPlan::dimensionsOnFloor(int floor) const {
 BossKind ExpeditionPlan::bossOnFloor(int floor) const {
     if(floor<0||floor>=floorCount)throw std::out_of_range("Invalid expedition floor");
     if(floorCount==1||pacing==ExpeditionPacing::Classic)return BossKind::None;
-    static constexpr int weights[4][3]={{6,3,1},{3,6,2},{2,6,4},{2,3,7}};
-    const std::array<BossKind,3> kinds{BossKind::Ridgeback,BossKind::PowderForeman,BossKind::StormMarshal};
-    int previous=-1;
-    for(int at=0;at<=floor;++at) {
-        const int band=std::min(3,at*4/floorCount);
-        int total=0;for(int k=0;k<3;++k)if(k!=previous)total+=weights[band][k];
-        Random rng(floorSeed(at)^0x424f5353504f4f4cULL);
-        int roll=int(rng.bounded(uint32_t(total)));
-        for(int k=0;k<3;++k)if(k!=previous) {
-            roll-=weights[band][k];if(roll<0){previous=k;break;}
-        }
-    }
-    return kinds[size_t(previous)];
+    return BossKind::Isaac;
 }
 FloorProfile ExpeditionPlan::profileOnFloor(int floor) const {
     if(floor<0||floor>=floorCount)throw std::out_of_range("Invalid expedition floor");
@@ -88,6 +76,7 @@ FloorProfile ExpeditionPlan::profileOnFloor(int floor) const {
     result.floor=floor;
     result.stageStep=floor>0&&std::min(3,(floor-1)*4/floorCount)==band?1:0;
     result.boss=bossOnFloor(floor);
+    result.bossMonster=monsterId(20); // Supported Monstro replaces the retired custom-boss slot.
     return result;
 }
 const char *encounterPatternName(EncounterPattern pattern) {

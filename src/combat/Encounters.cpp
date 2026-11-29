@@ -24,13 +24,14 @@ const EnemyDefinition &enemyDefinition(EnemyKind kind) {
         {"Lantern Wraith", 64, 0.6f, 1.6f, 0.75f, 2.0f},
         {"Powder Husk", 48, 0.7f, 1.9f, 0.65f, 1.3f},
         {"Chainbound Outlaw", 68, 0.6f, 1.7f, 0.65f, 2.2f},
-        {"Hollow Sheriff", 1100, 1.2f, 1, 0, 1.5f},
+        {"Boss", 0, 1, 0, 0, 0}, // Boss bodies always come from the supported monster factory.
         {"Monster", 72, 0.6f, 2, .6f, 2.5f},
     }};
     return definitions.at(size_t(kind));
 }
 
 EntityId Simulation::spawn(EnemyKind kind, Vector3 position) {
+    if(kind==EnemyKind::Boss)return spawnMonster(monsterId(20),position);
     if (livingEnemies() >= limits.enemies) {
         suppress({}, "enemy capacity");
         return 0;
@@ -39,7 +40,6 @@ EntityId Simulation::spawn(EnemyKind kind, Vector3 position) {
     Enemy enemy;
     enemy.id = nextEntity_++;
     enemy.kind = kind;
-    if(kind==EnemyKind::Boss)enemy.bossKind=BossKind::Sheriff;
     enemy.position = position;
     enemy.position.y = 0.85f;
     enemy.hp = enemy.maxHp = definition.hp;

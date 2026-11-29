@@ -1,4 +1,6 @@
 #include "combat/Simulation.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/ShopCartGeometry.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace dw;
@@ -234,10 +236,15 @@ void floors() {
                         }
                     }
                 }
-                check(!run.arena.path(r.center,r.objective,.48f).empty(),"objective reachable without bombs");
+                const auto target=r.kind==RoomKind::Shop?shopCartGeometry::reviewStart(r.center):
+                    r.kind==RoomKind::Power?pedestalGeometry::approach(r.objective,{0,0,1},.85f):r.objective;
+                const auto start=(r.kind==RoomKind::Shop||r.kind==RoomKind::Power)?r.entry:r.center;
+                check(!run.arena.path(start,target,.48f).empty(),"objective approach reachable without bombs: seed="+
+                    std::to_string(seed)+" floor="+std::to_string(floor)+" room="+std::to_string(room)+
+                    " kind="+std::to_string(int(r.kind)));
                 for(int link:r.passages) {
                     const int side=run.arena.passages[size_t(link)].rooms[0]==room?0:1;
-                    check(!run.arena.path(r.center,run.arena.doorApproach(link,side),.48f).empty(),"all mandatory door routes survive dressing");
+                    check(!run.arena.path(start,run.arena.doorApproach(link,side),.48f).empty(),"all mandatory door routes survive dressing");
                 }
             }
             for(const auto &prop:run.arena.floorProps) {
@@ -278,7 +285,11 @@ void floors() {
                 for(size_t i=1;i<bossResidents.size();++i)check(bossResidents[i].componentOwner==bossResidents[0].id&&
                     run.content->monster(bossResidents[i].monster)->roomHazard,"additional boss residents are non-gating owned components");
             }
-            if(profile.boss==BossKind::Isaac&&!run.content->segmentedBoss(profile.bossMonster)&&!run.content->loki(profile.bossMonster)&&!run.content->hornfel(profile.bossMonster)) {
+            if(run.content->monstro(profile.bossMonster)) {
+                check(bossResidents.size()==1&&bossResidents[0].monstro&&profile.bossForm==BossForm::Normal&&
+                      bossResidents[0].hp==run.content->monsterHealth(profile.bossMonster,profile.sourceStage),
+                      "former custom slots use one ordinary Monstro with its existing source health");
+            } else if(profile.boss==BossKind::Isaac&&!run.content->segmentedBoss(profile.bossMonster)&&!run.content->loki(profile.bossMonster)&&!run.content->hornfel(profile.bossMonster)) {
                 const bool peep=bossResidents[0].monster==monsterId(68);
                 check(peep?band==1:((band==2||band==3)&&bossResidents[0].monster==monsterId(68,1)),"source bosses stay in their reviewed stage bands");
                 check(bossResidents.size()==(!peep||profile.bossForm==BossForm::Cyan?3u:1u),"dedicated boss forms have correct initial owned eyes");
@@ -375,74 +386,18 @@ void determinism() {
     check(!repeat.bossKilled&&repeat.boss(),"a previous expedition's victory does not defeat the new floor's guardian");
 }
 void bossRules() {
-    Simulation run(1866,1,{},MissionTheme::Canyon);run.startBoss(BossKind::Ridgeback);run.godMode=true;
+    Simulation run(1866,1,{},MissionTheme::Canyon);run.startBoss();run.godMode=true;
     auto *boss=run.findEnemy(run.boss()->id);const auto id=boss->id;
-    const auto center=run.arena.rooms.back().center;
-    run.player.position=add(center,{0,0,8});
-    bool burrow=false,windup=false,charge=false,recovery=false;Vector3 target{};
-    for(int i=0;i<600;++i) {
-        run.step({});boss=run.findEnemy(id);
-        if(boss->state==EnemyState::Buried){burrow=true;check(distance(boss->target,run.player.position)>=2.7f,"safe burrow landing");}
-        if(boss->state==EnemyState::Windup) {
-            if(!windup){target=boss->target;run.player.position=add(center,{7,0,0});}
-            windup=true;
-            if(!charge)check(distance(boss->target,target)<.01f,"charge aim locks during warning");
-        }
-        charge=charge||boss->state==EnemyState::Charging;recovery=recovery||boss->state==EnemyState::Stunned;
-        if(burrow&&windup&&charge&&recovery)break;
-    }
-    check(burrow&&windup&&charge&&recovery,"complete windup/attack/recovery state machine");
-    boss->hp=boss->maxHp*.49f;boss->state=EnemyState::Exposed;boss->stateTime=.01f;
-    run.step({});check(boss->phase==1&&boss->bossCombo==1&&boss->state==EnemyState::Windup,"phase two schedules a second separately warned charge");
+    check(boss->bossKind==BossKind::Isaac&&boss->monstro,"retired Ridgeback slot uses supported Monstro");
     const auto before=*boss;run.rewardOpen=true;for(int i=0;i<30;++i)run.step({});run.rewardOpen=false;
-    check(boss->stateTime==before.stateTime&&boss->age==before.age,"modal pause freezes boss");
-    boss->position=center;run.player.position=add(center,{0,0,5});boss->state=EnemyState::Exposed;boss->stateTime=.01f;
-    int winds=0,charges=0;auto previous=boss->state;
-    for(int i=0;i<700;++i) {
-        run.step({});
-        if(boss->state!=previous) {
-            winds+=boss->state==EnemyState::Windup;charges+=boss->state==EnemyState::Charging;
-            if(charges==2&&boss->state==EnemyState::Stunned)break;
-        }
-        previous=boss->state;
-    }
-    check(winds==2&&charges==2,"phase two executes two charges with separate readable windups");
-    // Aim a real charge at one fragile rock; do not invoke destruction directly.
-    auto rock=std::find_if(run.arena.breakables.begin(),run.arena.breakables.end(),[&](const auto &p){return p.room==run.finalRoom()&&p.kind==BreakableKind::CrackedRock;});
-    check(rock!=run.arena.breakables.end(),"arena has fragile counterplay cover");
-    const auto at=mul(add(rock->bounds.min,rock->bounds.max),.5f);
-    boss->position={at.x-3,.85f,at.z};boss->target={at.x+3,.85f,at.z};boss->facing={1,0,0};boss->state=EnemyState::Charging;boss->stateTime=1;
-    for(int i=0;i<30&&boss->state==EnemyState::Charging;++i)run.step({});
-    check(rock->destroyed&&boss->state==EnemyState::Stunned&&boss->stateTime>1.5f&&boss->bossCombo==0,"fragile cover cancels combo and creates long recovery");
-    boss->state=EnemyState::Buried;Event hit;hit.type=EventType::Damage;hit.target=id;hit.damage=24;
-    const auto hp=boss->hp;run.queueRoot(hit);run.drainEvents();check(boss->hp==hp,"buried state has explicit immunity");
-    boss->state=EnemyState::Stunned;run.queueRoot(hit);run.drainEvents();check(boss->hp==hp-30,"recovery rewards ordinary bullets");
-    run.dynamite=0;hit.execution=true;hit.damage=10000;run.queueRoot(hit);run.drainEvents();run.step({});
-    check(run.roomClear&&run.bossKilled&&run.dynamite==1&&run.rooms.back().bossPaid,"death cleans fight, pays supply and opens exit");
-    const auto loot=run.moneyPickups.size();run.queueRoot(hit);run.drainEvents();check(run.moneyPickups.size()==loot&&run.dynamite==1,"boss payout once only");
-}
-void weakBuildWins() {
-    for(uint64_t seed:{7ULL,1866ULL,42ULL})for(int late:{0,1}) {
-        ExpeditionPlan plan(seed);const int floor=late?plan.floorCount-1:0;
-        Simulation run(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,floor);
-        run.startBoss(BossKind::Ridgeback);run.godMode=false;run.dynamite=0;run.items.clear();
-        const auto center=run.arena.rooms.back().center;
-        for(int i=0;i<7200&&!run.roomClear&&!run.dead;++i) {
-            const auto *boss=run.boss();check(boss,"living encounter retains boss");
-            auto delta=sub(run.player.position,center);delta.y=0;const float d=length(delta);
-            const auto radial=unit(delta);const Vector3 tangent{-radial.z,0,radial.x};
-            Input in;in.fire=true;in.aim=boss->position;
-            in.movement=unit(add(tangent,mul(radial,std::clamp((9.7f-d)*.7f,-2.f,2.f))));
-            if(boss->state==EnemyState::Charging&&distance(boss->position,run.player.position)<5)in.dodge=true;
-            run.step(in);
-        }
-        std::cout<<"Ridgeback seed="<<seed<<" floor="<<floor<<" time="<<run.stats.duration<<" hp="<<run.player.hp<<'\n';
-        check(run.roomClear&&!run.dead&&run.player.hp>0,"starting revolver defeats boss without bombs/items/invulnerability");
-        check(run.stats.duration<120&&run.stats.explosions==0,"bounded weak-build duration without explosives");
-    }
+    check(boss->age==before.age&&boss->stateTime==before.stateTime,"modal pause freezes supported boss");
+    run.dynamite=0;run.killAll();run.step({});
+    check(run.roomClear&&run.bossKilled&&run.dynamite==1&&run.rooms.back().bossPaid&&run.canUseFloorExit(),"death cleans fight, pays existing supply and opens exit");
+    const auto loot=run.moneyPickups.size();Event hit;hit.type=EventType::Damage;hit.target=id;hit.execution=true;hit.damage=10000;
+    run.queueRoot(hit);run.drainEvents();check(run.moneyPickups.size()==loot&&run.dynamite==1,"boss payout once only");
 }
 }
 int main(int argc,char **argv){try{
     if(argc==4&&std::string(argv[1])=="--scan-placement") {scanPlacement(std::stoull(argv[2]),std::stoull(argv[3]));return 0;}
-    plans();determinism();bossRules();weakBuildWins();floors();std::cout<<"PASS floor identities, threat grammar, safe geometry and complete canyon boss\n";
+    plans();determinism();bossRules();floors();std::cout<<"PASS floor identities, threat grammar, safe geometry and supported boss lifecycle\n";
 }catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

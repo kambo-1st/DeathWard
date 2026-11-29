@@ -146,7 +146,7 @@ Evidence: [floor encounter selection](../src/combat/FloorEncounters.cpp), [encou
 
 ## First-stage bosses — blocking difference
 
-Band 0 currently keeps DeathWard's boss selection. The first-floor weights are Ridgeback/Powder Foreman/Storm Marshal = **6:3:1**. Their starting HP at band 0 is **620 / 500 / 540**, with different attacks and encounter rules. No Isaac native-boss pool is configured for this opening band.
+The original audit recorded Ridgeback/Powder Foreman/Storm Marshal with weights **6:3:1** and starting HP **620 / 500 / 540**. These custom bosses are now retired. Accepted opening modes use Monstro/Duke; former custom slots in the existing floor pool now use Monstro. See the [removal record](reports/custom-boss-removal/README.md). Full native pool eligibility and probabilities remain unfinished.
 
 The preserved Basement pool instead lists candidates including Monstro, Gemini, Larry Jr., Dingle/Dangle, Gurglings/Turdlings, Steven, Duke of Flies, Little Horn and Baby Plum. Cellar/Burning Basement have different pool entries. XML pool weights alone do not establish first-floor probabilities: unlocks, exclusions, special selections and room context still need native verification.
 
