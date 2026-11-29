@@ -1,0 +1,13 @@
+{
+  "capture_source": "shared weather-cut capture with --vegetation 350",
+  "source_hashes": {
+    "trailer/weather-cut/capture.cpp": "06044c09cecbd939d28f0a11b9f92f50c30d71e3f79cbe0f087f31a8a44dd276",
+    "trailer/weather-cut/build_capture.py": "9b302746d7fba9d46a4f11e2b52d06d4258054e036616e9f27ac9a7dcf500d2e",
+    "trailer/weather-cut/rooms.json": "3e0945cabbe0553adc87d35f0ed1b82ea16231e4bbefdf2afb21cb64999e3201",
+    "trailer/weather-cut/scenes.json": "bf9da314734c6013ddc98c3a0af929b9ddb16ccd14ca0d068d3d597a76672e3a",
+    "/tmp/roughshod-weather-trailer/capture": "48c072c26783048f9abcca368d90e565255b27b08ad847e9e30e08b2cbd94831",
+    "/tmp/roughshod-weather-trailer/RendererCapture.cpp": "f63f34b45b2b61225ac87a99c9b1b7707f8e284ff7962b6ab0f9527edb052556"
+  },
+  "hub_footage": "reused unchanged; authored plants",
+  "production_changes": false
+}

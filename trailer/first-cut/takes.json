@@ -1,0 +1,11 @@
+{
+  "resolution": [1920,1080],
+  "fps": 30,
+  "takes": [
+    {"name":"gunfight","seed":2,"room":1,"mode":"combat","seconds":10,"zoom":215},
+    {"name":"dynamite","seed":0,"room":3,"mode":"bomb","seconds":8,"zoom":215},
+    {"name":"treasure","seed":2,"room":7,"mode":"loot","seconds":5,"zoom":260},
+    {"name":"red-bees","seed":2,"room":3,"mode":"dodge","seconds":9,"zoom":215},
+    {"name":"boss","seed":2,"room":8,"mode":"dodge","seconds":12,"zoom":190}
+  ]
+}

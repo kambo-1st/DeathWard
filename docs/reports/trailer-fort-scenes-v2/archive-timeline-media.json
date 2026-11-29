@@ -1,0 +1,23 @@
+{
+  "frames": 900,
+  "media_files": [
+    "docs/artifacts/roughshod-steam-banner-2026-11-19/roughshod-banner.png",
+    "trailer/fort-scenes-v2/source-media/audio/effects.wav",
+    "trailer/fort-scenes-v2/source-media/audio/master.wav",
+    "trailer/fort-scenes-v2/source-media/audio/music.wav",
+    "trailer/fort-scenes-v2/source-media/boar/video.mp4",
+    "trailer/fort-scenes-v2/source-media/burrows/video.mp4",
+    "trailer/fort-scenes-v2/source-media/camp/video.mp4",
+    "trailer/fort-scenes-v2/source-media/crossfire/video.mp4",
+    "trailer/fort-scenes-v2/source-media/demolition/video.mp4",
+    "trailer/fort-scenes-v2/source-media/fort-merchant/video.mp4",
+    "trailer/fort-scenes-v2/source-media/red-bees/video.mp4",
+    "trailer/fort-scenes-v2/source-media/sentries/video.mp4",
+    "trailer/fort-scenes-v2/source-media/spiders/video.mp4",
+    "trailer/fort-scenes-v2/source-media/stampede/video.mp4",
+    "trailer/fort-scenes-v2/source-media/swarm/video.mp4",
+    "trailer/fort-scenes-v2/source-media/train/video.mp4",
+    "trailer/fort-scenes-v2/source-media/treasure/video.mp4"
+  ],
+  "ignored_or_external_media_dependencies": false
+}

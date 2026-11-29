@@ -1,0 +1,146 @@
+{
+  "music": "trailer/southern-grit_short-03.wav",
+  "music_in_seconds": 3.65,
+  "tempo_bpm": 132,
+  "autocorrelation_bpm": 132.1678321678293,
+  "fps": 30,
+  "duration_seconds": 30,
+  "cuts": [
+    {
+      "beat": 0,
+      "source_seconds": 3.6517006802721093,
+      "timeline_seconds": 0,
+      "frame": 0,
+      "confidence": "measured transient",
+      "quantization_ms": 0.0
+    },
+    {
+      "beat": 4,
+      "source_seconds": 5.472562358276644,
+      "timeline_seconds": 1.822562358276644,
+      "frame": 55,
+      "confidence": "measured transient",
+      "quantization_ms": 10.770975056689336
+    },
+    {
+      "beat": 8,
+      "source_seconds": 7.2884353741496595,
+      "timeline_seconds": 3.6384353741496596,
+      "frame": 109,
+      "confidence": "measured transient",
+      "quantization_ms": -5.102040816326259
+    },
+    {
+      "beat": 12,
+      "source_seconds": 9.104308390022677,
+      "timeline_seconds": 5.4543083900226765,
+      "frame": 164,
+      "confidence": "measured transient",
+      "quantization_ms": 12.358276643990251
+    },
+    {
+      "beat": 16,
+      "source_seconds": 10.93514739229025,
+      "timeline_seconds": 7.28514739229025,
+      "frame": 219,
+      "confidence": "measured transient",
+      "quantization_ms": 14.852607709749499
+    },
+    {
+      "beat": 18,
+      "source_seconds": 11.858049886621316,
+      "timeline_seconds": 8.208049886621316,
+      "frame": 246,
+      "confidence": "measured transient",
+      "quantization_ms": -8.04988662131656
+    },
+    {
+      "beat": 20,
+      "source_seconds": 12.736054421768708,
+      "timeline_seconds": 9.086054421768708,
+      "frame": 273,
+      "confidence": "measured transient",
+      "quantization_ms": 13.945578231291833
+    },
+    {
+      "beat": 24,
+      "source_seconds": 14.546938775510204,
+      "timeline_seconds": 10.896938775510204,
+      "frame": 327,
+      "confidence": "measured transient",
+      "quantization_ms": 3.061224489796288
+    },
+    {
+      "beat": 28,
+      "source_seconds": 16.352834467120182,
+      "timeline_seconds": 12.702834467120182,
+      "frame": 381,
+      "confidence": "measured transient",
+      "quantization_ms": -2.8344671201825378
+    },
+    {
+      "beat": 32,
+      "source_seconds": 18.178684807256236,
+      "timeline_seconds": 14.528684807256235,
+      "frame": 436,
+      "confidence": "measured transient",
+      "quantization_ms": 4.64852607709787
+    },
+    {
+      "beat": 36,
+      "source_seconds": 20.039455782312928,
+      "timeline_seconds": 16.38945578231293,
+      "frame": 492,
+      "confidence": "measured transient",
+      "quantization_ms": 10.54421768706959
+    },
+    {
+      "beat": 40,
+      "source_seconds": 21.85532879818594,
+      "timeline_seconds": 18.205328798185942,
+      "frame": 546,
+      "confidence": "measured transient",
+      "quantization_ms": -5.328798185942674
+    },
+    {
+      "beat": 44,
+      "source_seconds": 23.671201814058957,
+      "timeline_seconds": 20.02120181405896,
+      "frame": 601,
+      "confidence": "measured transient",
+      "quantization_ms": 12.131519274376501
+    },
+    {
+      "beat": 48,
+      "source_seconds": 25.467120181405896,
+      "timeline_seconds": 21.817120181405897,
+      "frame": 655,
+      "confidence": "measured transient",
+      "quantization_ms": 16.213151927434666
+    },
+    {
+      "beat": 50,
+      "source_seconds": 26.38503401360544,
+      "timeline_seconds": 22.735034013605443,
+      "frame": 682,
+      "confidence": "measured transient",
+      "quantization_ms": -1.7006802721084568
+    },
+    {
+      "beat": 54,
+      "source_seconds": 28.19092970521542,
+      "timeline_seconds": 24.540929705215422,
+      "frame": 736,
+      "confidence": "measured transient",
+      "quantization_ms": -7.596371882087283
+    },
+    {
+      "beat": 58,
+      "source_seconds": 30.001814058956917,
+      "timeline_seconds": 26.35181405895692,
+      "frame": 791,
+      "confidence": "measured transient",
+      "quantization_ms": 14.85260770974861
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "status": "technical checks passed; human pacing and listening review pending",
+  "frames": 900,
+  "duration_seconds": 30.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30.0,
+  "picture_shots": 17,
+  "music_tempo_bpm": 132,
+  "max_cut_rounding_ms": 16.213151927434666,
+  "integrated_lufs": -16.04,
+  "true_peak_db": -2.93,
+  "video_sha256": "e364b6671e4337848d06bde6f9e80d572df34e88d75e672d0c567691084caeb7",
+  "video_bytes": 24077860,
+  "production_binary_sha256": "21c653e40c48811dfaf65589ee0869d55b93013e21c6f40b8584ecd3af7ae439",
+  "normal_generation_changed": false,
+  "render_state_checks": "Every captured frame compared encodeExpedition before and after Renderer::drawWorld",
+  "takes": [
+    {
+      "take": "demolition",
+      "stage": "powder-yard",
+      "frames": 240,
+      "final_hp": 1,
+      "kills": 6,
+      "charge_frames": 0,
+      "boss_airborne_frames": 0,
+      "actors": [
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "0",
+          "z": "0",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "2",
+          "z": "-1",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "0",
+          "x": "-0.5",
+          "z": "-3.5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug_02"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "0",
+          "x": "3",
+          "z": "-3",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug_02"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "4",
+          "z": "-0.5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "0",
+          "z": "-5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "12",
+          "variant": "0",
+          "x": "-5",
+          "z": "-6",
+          "hp": "32",
+          "radius": "0.65",
+          "model": "mounted_gun"
+        },
+        {
+          "kind": "enemy",
+          "type": "12",
+          "variant": "0",
+          "x": "5",
+          "z": "-6",
+          "hp": "32",
+          "radius": "0.65",
+          "model": "mounted_gun"
+        }
+      ]
+    },
+    {
+      "take": "crossfire",
+      "stage": "powder-yard",
+      "frames": 300,
+      "final_hp": 3,
+      "kills": 3,
+      "charge_frames": 0,
+      "boss_airborne_frames": 0,
+      "actors": [
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "0",
+          "z": "0",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "2",
+          "z": "-1",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "0",
+          "x": "-0.5",
+          "z": "-3.5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug_02"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "0",
+          "x": "3",
+          "z": "-3",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug_02"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "4",
+          "z": "-0.5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "0",
+          "z": "-5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "12",
+          "variant": "0",
+          "x": "-5",
+          "z": "-6",
+          "hp": "32",
+          "radius": "0.65",
+          "model": "mounted_gun"
+        },
+        {
+          "kind": "enemy",
+          "type": "12",
+          "variant": "0",
+          "x": "5",
+          "z": "-6",
+          "hp": "32",
+          "radius": "0.65",
+          "model": "mounted_gun"
+        }
+      ]
+    },
+    {
+      "take": "stampede",
+      "stage": "stampede",
+      "frames": 300,
+      "final_hp": 3,
+      "kills": 1,
+      "charge_frames": 119,
+      "boss_airborne_frames": 0,
+      "actors": [
+        {
+          "kind": "enemy",
+          "type": "23",
+          "variant": "0",
+          "x": "1",
+          "z": "0",
+          "hp": "64",
+          "radius": "0.6",
+          "model": "buffalo"
+        },
+        {
+          "kind": "enemy",
+          "type": "23",
+          "variant": "0",
+          "x": "4",
+          "z": "-4",
+          "hp": "64",
+          "radius": "0.6",
+          "model": "buffalo"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "-1",
+          "z": "-5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "0",
+          "x": "2",
+          "z": "5",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug_02"
+        },
+        {
+          "kind": "enemy",
+          "type": "10",
+          "variant": "1",
+          "x": "5",
+          "z": "2",
+          "hp": "32",
+          "radius": "0.6",
+          "model": "thug"
+        },
+        {
+          "kind": "enemy",
+          "type": "14",
+          "variant": "0",
+          "x": "-3",
+          "z": "5",
+          "hp": "25.6",
+          "radius": "0.45",
+          "model": "bumblebee"
+        },
+        {
+          "kind": "enemy",
+          "type": "14",
+          "variant": "0",
+          "x": "2",
+          "z": "-6",
+          "hp": "25.6",
+          "radius": "0.45",
+          "model": "bumblebee"
+        }
+      ]
+    },
+    {
+      "take": "boar",
+      "stage": "boar-pit",
+      "frames": 540,
+      "final_hp": 5,
+      "kills": 4,
+      "charge_frames": 0,
+      "boss_airborne_frames": 98,
+      "actors": [
+        {
+          "kind": "enemy",
+          "type": "20",
+          "variant": "0",
+          "x": "2",
+          "z": "-2",
+          "hp": "800",
+          "radius": "1.84615",
+          "model": "boar"
+        },
+        {
+          "kind": "enemy",
+          "type": "244",
+          "variant": "0",
+          "x": "-4",
+          "z": "-5",
+          "hp": "32",
+          "radius": "0.39",
+          "model": "meerkat"
+        },
+        {
+          "kind": "enemy",
+          "type": "244",
+          "variant": "0",
+          "x": "6",
+          "z": "2",
+          "hp": "32",
+          "radius": "0.39",
+          "model": "meerkat"
+        },
+        {
+          "kind": "enemy",
+          "type": "13",
+          "variant": "0",
+          "x": "-1",
+          "z": "-5",
+          "hp": "9.6",
+          "radius": "0.45",
+          "model": "honeybee"
+        },
+        {
+          "kind": "enemy",
+          "type": "13",
+          "variant": "0",
+          "x": "5",
+          "z": "-1",
+          "hp": "9.6",
+          "radius": "0.45",
+          "model": "honeybee"
+        },
+        {
+          "kind": "enemy",
+          "type": "13",
+          "variant": "0",
+          "x": "0",
+          "z": "6",
+          "hp": "9.6",
+          "radius": "0.45",
+          "model": "honeybee"
+        }
+      ]
+    }
+  ],
+  "selected_ranges": [
+    {
+      "name": "Chain reaction",
+      "start": 0.0,
+      "end": 1.8333333333333333,
+      "take": "demolition",
+      "source_in": 2.2666666666666666,
+      "source_out": 4.1
+    },
+    {
+      "name": "Buffalo rush / dodge",
+      "start": 1.8333333333333333,
+      "end": 3.6333333333333333,
+      "take": "stampede",
+      "source_in": 1.2,
+      "source_out": 3.0
+    },
+    {
+      "name": "Gunmen and mounted guns",
+      "start": 3.6333333333333333,
+      "end": 5.466666666666667,
+      "take": "crossfire",
+      "source_in": 0.0,
+      "source_out": 1.8333333333333333
+    },
+    {
+      "name": "Boar jump",
+      "start": 5.466666666666667,
+      "end": 7.3,
+      "take": "boar",
+      "source_in": 2.2,
+      "source_out": 4.033333333333333
+    },
+    {
+      "name": "Light the fuse and roll",
+      "start": 7.3,
+      "end": 8.2,
+      "take": "demolition",
+      "source_in": 1.2,
+      "source_out": 2.1
+    },
+    {
+      "name": "Take the upgrade",
+      "start": 8.2,
+      "end": 9.1,
+      "take": "treasure",
+      "source_in": 0.8,
+      "source_out": 1.7
+    },
+    {
+      "name": "Crossfire dodge",
+      "start": 9.1,
+      "end": 10.9,
+      "take": "crossfire",
+      "source_in": 2.0,
+      "source_out": 3.8
+    },
+    {
+      "name": "Second buffalo rush",
+      "start": 10.9,
+      "end": 12.7,
+      "take": "stampede",
+      "source_in": 4.4,
+      "source_out": 6.2
+    },
+    {
+      "name": "Boar volley",
+      "start": 12.7,
+      "end": 14.533333333333333,
+      "take": "boar",
+      "source_in": 5.7,
+      "source_out": 7.533333333333333
+    },
+    {
+      "name": "Surrounded",
+      "start": 14.533333333333333,
+      "end": 16.4,
+      "take": "crossfire",
+      "source_in": 5.1,
+      "source_out": 6.966666666666667
+    },
+    {
+      "name": "Escape the boar",
+      "start": 16.4,
+      "end": 18.2,
+      "take": "boar",
+      "source_in": 10.0,
+      "source_out": 11.8
+    },
+    {
+      "name": "After the blast",
+      "start": 18.2,
+      "end": 20.033333333333335,
+      "take": "demolition",
+      "source_in": 5.1,
+      "source_out": 6.933333333333334
+    },
+    {
+      "name": "Incoming bullets",
+      "start": 20.033333333333335,
+      "end": 21.833333333333332,
+      "take": "boar",
+      "source_in": 15.2,
+      "source_out": 17.0
+    },
+    {
+      "name": "Close buffalo pass",
+      "start": 21.833333333333332,
+      "end": 22.733333333333334,
+      "take": "stampede",
+      "source_in": 7.1,
+      "source_out": 8.0
+    },
+    {
+      "name": "Keep moving",
+      "start": 22.733333333333334,
+      "end": 24.533333333333335,
+      "take": "crossfire",
+      "source_in": 8.0,
+      "source_out": 9.8
+    },
+    {
+      "name": "Boss pressure",
+      "start": 24.533333333333335,
+      "end": 26.366666666666667,
+      "take": "boar",
+      "source_in": 13.0,
+      "source_out": 14.833333333333334
+    }
+  ]
+}

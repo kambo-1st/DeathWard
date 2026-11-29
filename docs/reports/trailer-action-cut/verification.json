@@ -1,0 +1,87 @@
+{
+  "status": "technical checks passed; human pacing and listening review pending",
+  "seconds": 30.0,
+  "frames": 900,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30.0,
+  "picture_shots": 28,
+  "boar_appearances": 1,
+  "boar_seconds": 1.3666666666666667,
+  "distinct_combat_encounters": [
+    "boar",
+    "burrows",
+    "powder-yard",
+    "red-bees",
+    "sentries",
+    "spiders",
+    "stampede",
+    "swarm"
+  ],
+  "new_captures": [
+    {
+      "take": "spiders",
+      "frames": 240,
+      "models": [
+        "spider_red"
+      ],
+      "final_hp": 6,
+      "kills": 2
+    },
+    {
+      "take": "burrows",
+      "frames": 240,
+      "models": [
+        "meerkat"
+      ],
+      "final_hp": 6,
+      "kills": 1
+    },
+    {
+      "take": "swarm",
+      "frames": 240,
+      "models": [
+        "bumblebee",
+        "honeybee"
+      ],
+      "final_hp": 6,
+      "kills": 6
+    },
+    {
+      "take": "sentries",
+      "frames": 240,
+      "models": [
+        "bumblebee",
+        "mounted_gun"
+      ],
+      "final_hp": 4,
+      "kills": 5
+    },
+    {
+      "take": "red-bees",
+      "frames": 180,
+      "models": [],
+      "final_hp": 6,
+      "kills": 1
+    }
+  ],
+  "scene_takes": [
+    "train",
+    "fort-merchant",
+    "camp"
+  ],
+  "fort_establishing_shots": 0,
+  "live_shot_duration_range": [
+    0.8666666666666667,
+    1.4
+  ],
+  "action_anchors": 24,
+  "aligned_focus_sounds": 23,
+  "integrated_lufs": -16.03,
+  "true_peak_db": -2.69,
+  "protected_inputs_verified": 12,
+  "earlier_movies_unchanged": true,
+  "video_sha256": "dff8ce3cec2a4c18551ed1eda620beede48d6f44593379f2a84f5b831f0ee580"
+}

@@ -1,0 +1,14 @@
+{
+  "build/deathward": "21c653e40c48811dfaf65589ee0869d55b93013e21c6f40b8584ecd3af7ae439",
+  "src/render/Renderer.cpp": "589a4f610cdffe745caa6973d2258b050cd9fa06d1de64031bf3e1aa1a9096f3",
+  "/home/kambo/.local/share/deathward/visual.cfg": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d",
+  "assets/redstone/README.md": "9d55b7533c3e95f90a1ceeea887577bb13a49d624851b523d9e8deda8b9466fa",
+  "assets/redstone/town.glb": "94d14287d3b22774d820449fbb5b2649104112585892b661f638de45979cdb37",
+  "assets/redstone/town.labels": "37372b08275a6f5e3eb8ae5f8c23bd0bd020b05675f86afadc7f133a6510ec3d",
+  "assets/redstone/town.manifest.json": "3e3f2aa730ba831c3d4ea30a6bce1e58438cd8e4a7fa273ed0030dd60637aa5a",
+  "assets/redstone/town.nav": "a87d909b49b25049a606082cdbb3c6e16ecb9e890a3f495129bc0998807efd06",
+  "assets/redstone/town.nav.bak": "892000f2bcd30c5ced7715bc83e1bc326dcc3ec9e9c776a60cd50d119a39e72a",
+  "assets/redstone/town.scene": "2b719d8cc2b37eac58598cf951f06cb81e75f862e80827b236ae83f2d299b7de",
+  "assets/redstone/town.scene.bak": "aef53b71ddf18326db73f051430c57db5f39d2e88c90cfb419f2fada1e3861d0",
+  "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604"
+}

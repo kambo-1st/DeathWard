@@ -1,0 +1,151 @@
+{
+  "seconds": 30,
+  "picture_shots": 28,
+  "scene_shots": 3,
+  "live_shot_duration_min": 0.8666666666666667,
+  "live_shot_duration_max": 1.4,
+  "action_anchors": 24,
+  "exact_sound_anchors": 23,
+  "cuts": [
+    {
+      "name": "Chain reaction",
+      "beat": 0,
+      "frame": 0
+    },
+    {
+      "name": "Spider rush",
+      "beat": 3,
+      "frame": 41
+    },
+    {
+      "name": "Railway workers",
+      "beat": 5,
+      "frame": 68
+    },
+    {
+      "name": "Dodge the buffalo",
+      "beat": 7,
+      "frame": 96
+    },
+    {
+      "name": "Mounted-gun crossfire",
+      "beat": 9,
+      "frame": 122
+    },
+    {
+      "name": "Burrow ambush",
+      "beat": 12,
+      "frame": 164
+    },
+    {
+      "name": "Claim the upgrade",
+      "beat": 14,
+      "frame": 191
+    },
+    {
+      "name": "Into the swarm",
+      "beat": 16,
+      "frame": 219
+    },
+    {
+      "name": "Merchant and cargo",
+      "beat": 19,
+      "frame": 259
+    },
+    {
+      "name": "Spiders at close range",
+      "beat": 21,
+      "frame": 286
+    },
+    {
+      "name": "Explosive crossfire",
+      "beat": 23,
+      "frame": 313
+    },
+    {
+      "name": "Meerkat volley",
+      "beat": 25,
+      "frame": 341
+    },
+    {
+      "name": "Settler camp",
+      "beat": 28,
+      "frame": 381
+    },
+    {
+      "name": "Red-bee skirmish",
+      "beat": 30,
+      "frame": 409
+    },
+    {
+      "name": "Destroy the gun emplacement",
+      "beat": 32,
+      "frame": 436
+    },
+    {
+      "name": "Close-range buffalo fight",
+      "beat": 35,
+      "frame": 477
+    },
+    {
+      "name": "Cut through the spiders",
+      "beat": 37,
+      "frame": 504
+    },
+    {
+      "name": "Thin the swarm",
+      "beat": 39,
+      "frame": 531
+    },
+    {
+      "name": "Flying crossfire",
+      "beat": 41,
+      "frame": 559
+    },
+    {
+      "name": "Charge escape",
+      "beat": 43,
+      "frame": 587
+    },
+    {
+      "name": "Gunman falls",
+      "beat": 45,
+      "frame": 614
+    },
+    {
+      "name": "Burrowers return",
+      "beat": 47,
+      "frame": 641
+    },
+    {
+      "name": "Boar landing \u2014 sole appearance",
+      "beat": 49,
+      "frame": 668
+    },
+    {
+      "name": "Finish the sentries",
+      "beat": 52,
+      "frame": 709
+    },
+    {
+      "name": "Under the queen bee",
+      "beat": 54,
+      "frame": 736
+    },
+    {
+      "name": "Red-bee escape",
+      "beat": 56,
+      "frame": 764
+    },
+    {
+      "name": "Last gunfight dodge",
+      "beat": 58,
+      "frame": 791
+    },
+    {
+      "name": "ROUGHSHOD",
+      "beat": 60,
+      "frame": 819
+    }
+  ]
+}

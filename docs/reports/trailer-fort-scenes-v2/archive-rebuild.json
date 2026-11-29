@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "portable_rebuild_matches_accepted_movie": true,
+  "sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "source_media": "committed trailer/fort-scenes-v2/source-media",
+  "no_native_game_build_required": true
+}

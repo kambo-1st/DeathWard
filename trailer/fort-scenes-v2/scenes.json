@@ -1,0 +1,101 @@
+{
+  "hub": "Fort Mercy surrounding scene; no fort establishing shots",
+  "fps": 30,
+  "seconds": 3,
+  "width": 1920,
+  "height": 1080,
+  "shots": {
+    "train": {
+      "description": "Pass the steaming locomotive with the engine fully framed",
+      "start": [
+        -20,
+        22
+      ],
+      "goal": [
+        -28,
+        22
+      ],
+      "focus": [
+        -22,
+        1.8,
+        19
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "fort-merchant": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        19,
+        5
+      ],
+      "goal": [
+        18,
+        9
+      ],
+      "focus": [
+        12,
+        -2,
+        7
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "camp": {
+      "description": "Cross the wagon camp beside its lit cookfire",
+      "start": [
+        -19,
+        -48
+      ],
+      "goal": [
+        -25,
+        -50
+      ],
+      "focus": [
+        -27,
+        1.6,
+        -50
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    }
+  },
+  "camera_reference": {
+    "gameplay_take": "red-bees",
+    "zoom_percent": 255,
+    "yaw_offset_radians": 0,
+    "fov_degrees": 45,
+    "post_crop_zoom": 1.04,
+    "camera_motion": "fixed offset and focus; no dolly"
+  }
+}

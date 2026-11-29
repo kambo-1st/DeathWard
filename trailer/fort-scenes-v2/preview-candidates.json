@@ -1,0 +1,297 @@
+{
+  "hub": "Fort Mercy surrounding scene; no fort establishing shots",
+  "fps": 30,
+  "seconds": 3,
+  "width": 1920,
+  "height": 1080,
+  "shots": {
+    "train": {
+      "description": "Pass the steaming locomotive with the engine fully framed",
+      "start": [
+        -20,
+        22
+      ],
+      "goal": [
+        -28,
+        22
+      ],
+      "focus": [
+        -22,
+        1.8,
+        19
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "fort-merchant": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        18,
+        14
+      ],
+      "goal": [
+        12,
+        14
+      ],
+      "focus": [
+        17.5,
+        1.3,
+        9.5
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "camp": {
+      "description": "Cross the wagon camp beside its lit cookfire",
+      "start": [
+        -19,
+        -48
+      ],
+      "goal": [
+        -25,
+        -50
+      ],
+      "focus": [
+        -23,
+        1.6,
+        -49
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "cookfire": {
+      "description": "Approach the cook and fire between the tents",
+      "start": [
+        -19,
+        -22
+      ],
+      "goal": [
+        -23,
+        -17
+      ],
+      "focus": [
+        -22,
+        1.3,
+        -19
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "merchant-front": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        21,
+        9
+      ],
+      "goal": [
+        17,
+        12.5
+      ],
+      "focus": [
+        15,
+        1.3,
+        5
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "merchant-side": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        21,
+        9
+      ],
+      "goal": [
+        17,
+        12.5
+      ],
+      "focus": [
+        19,
+        1.3,
+        6
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "merchant-court": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        21,
+        9
+      ],
+      "goal": [
+        17,
+        12.5
+      ],
+      "focus": [
+        19,
+        1.3,
+        10
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "camp-west": {
+      "description": "Cross the wagon camp beside its lit cookfire",
+      "start": [
+        -19,
+        -48
+      ],
+      "goal": [
+        -25,
+        -50
+      ],
+      "focus": [
+        -27,
+        1.6,
+        -50
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "merchant-centered": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        21,
+        9
+      ],
+      "goal": [
+        17,
+        12.5
+      ],
+      "focus": [
+        12,
+        1.3,
+        9
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    },
+    "merchant-ground": {
+      "description": "Walk across the clear front of the trading wagon",
+      "start": [
+        21,
+        9
+      ],
+      "goal": [
+        17,
+        12.5
+      ],
+      "focus": [
+        13,
+        0,
+        7
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0,
+      "preroll": 4.2
+    }
+  },
+  "camera_reference": {
+    "gameplay_take": "red-bees",
+    "zoom_percent": 255,
+    "yaw_offset_radians": 0,
+    "fov_degrees": 45,
+    "post_crop_zoom": 1.04,
+    "camera_motion": "fixed offset and focus; no dolly"
+  }
+}

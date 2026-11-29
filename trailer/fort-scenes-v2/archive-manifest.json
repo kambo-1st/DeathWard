@@ -1,0 +1,622 @@
+{
+  "format": 1,
+  "accepted_date": "2026-11-29",
+  "video_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "files": [
+    {
+      "path": "assets/audio/clear.wav",
+      "bytes": 92654,
+      "sha256": "a87596590246e9d4120cfacaf03ba53dad2a433b2974116fcfe3be6fae9aea3b"
+    },
+    {
+      "path": "assets/audio/dodge.wav",
+      "bytes": 44144,
+      "sha256": "e95c68d81cbe8de8def37d2ce92a588dbd0fa0f32b5cfd677321fa32d6264fac"
+    },
+    {
+      "path": "assets/audio/enemy_death.wav",
+      "bytes": 44144,
+      "sha256": "589b8ea9ce2d92a7f568cfeefcc547b9d5b113147523215325070b7802f5506e"
+    },
+    {
+      "path": "assets/audio/explosion.wav",
+      "bytes": 75014,
+      "sha256": "932a447489e9565ff83a21d6506b9551a57587240c3ef73f2fc5e3dd49b5d71d"
+    },
+    {
+      "path": "assets/audio/flesh_0.wav",
+      "bytes": 22094,
+      "sha256": "53188067c03922a378c160262df186c5ee6c848382f0f2bee1f2f8dbc70b746e"
+    },
+    {
+      "path": "assets/audio/flesh_1.wav",
+      "bytes": 22094,
+      "sha256": "d807f97c38b50dcd2f08554d28f332747bcaa3da06fa282ccd6bd6775a182148"
+    },
+    {
+      "path": "assets/audio/flesh_2.wav",
+      "bytes": 22094,
+      "sha256": "993d2b0fc54fda31894a0b5d87223079533eefba2cf12b1a426f13fcff4ff1af"
+    },
+    {
+      "path": "assets/audio/hurt.wav",
+      "bytes": 44144,
+      "sha256": "d3da1f9a0d1f0ecbc3afa33580abafd4c081c2dc3e45926b47fe130bc06fc718"
+    },
+    {
+      "path": "assets/audio/monster_attack.wav",
+      "bytes": 44144,
+      "sha256": "b34dbba98965c2927e59b32a29165a1ee72bc1d1386bee2d21bff19789e58c2e"
+    },
+    {
+      "path": "assets/audio/pickup.wav",
+      "bytes": 92654,
+      "sha256": "013807504ee9d6241b202b03dcd68f4ee41248fa65261e3fb0f6dba7628fba08"
+    },
+    {
+      "path": "assets/audio/revolver.wav",
+      "bytes": 109510,
+      "sha256": "927b6d1eee14f35889e400b7c8a29916e17a513aaf4f10e65dd9c9dd98a24e6b"
+    },
+    {
+      "path": "assets/audio/stone_0.wav",
+      "bytes": 22094,
+      "sha256": "9457560b72830abe78d1226044c3c0c98fe3cc3f29d5a66acb5dc263326d0f66"
+    },
+    {
+      "path": "assets/audio/stone_1.wav",
+      "bytes": 22094,
+      "sha256": "873b61e99a87b514b090c33e1fec2339e5f266b0456dce7f29f804b171c7951e"
+    },
+    {
+      "path": "assets/audio/stone_2.wav",
+      "bytes": 22094,
+      "sha256": "73ab876e89c8dc7ec2ad81d277982406eb88ce55f5f97e3192ea8eadd6551083"
+    },
+    {
+      "path": "assets/audio/warning.wav",
+      "bytes": 26504,
+      "sha256": "77289f2e30d75190189ff7348a8a9c67d5599a2949b51056dd6427e6db782d54"
+    },
+    {
+      "path": "docs/artifacts/roughshod-steam-banner-2026-11-19/roughshod-banner.png",
+      "bytes": 3971704,
+      "sha256": "7b5fb557e69f47eeef3d1f604a9f6858e725ce9f7a4ae5bd7ca83451d8539bb9"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/build_capture.py",
+      "bytes": 1451,
+      "sha256": "6340bd9accfff1a5bdb29a5fbad2d5736dea2298d293e0e95dfee09ec93b4523"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/build_timeline.py",
+      "bytes": 5720,
+      "sha256": "b74bfa7c38fa3f2a5bf4f6f8f3f52a2492fe014c0a19c2a27fe3b33e1ca65989"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/capture_hub.py",
+      "bytes": 1991,
+      "sha256": "28eca87ddeec94ce6e4c693e834a18aab127b178a0a8c8730d93d7870203e84d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/edit.json",
+      "bytes": 20221,
+      "sha256": "a6d70dcdcd1c87671b5d1ad0c9ad2cb244231d61abf2d9d96fef0f74d748ec82"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/edit.portable.json",
+      "bytes": 20320,
+      "sha256": "c7ac8d096f33ca149b0e426f2a79076234ab826bc3dcfb5cc86954bd0c6bbdd6"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/hub_capture.cpp",
+      "bytes": 5892,
+      "sha256": "5927e0414f2370f539fd1f7f2658f68fa9f8d632e49ad62e0bc2f4677e1cda0d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/media-origins.json",
+      "bytes": 13378,
+      "sha256": "9e6689f2778a7945d29bf707b45b409e2f29819282d69375ea25be22891a7fe0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/package_timeline.py",
+      "bytes": 1934,
+      "sha256": "a364ab727256c1d5a47ac16777b17de67a35c95a6da9a99d998d457d8306ebd3"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/preview-candidates.json",
+      "bytes": 5048,
+      "sha256": "938a610f8dbf2aaf5b6b06ea284e8b9b30b5697d898989023c4ec51053158d5f"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/render.py",
+      "bytes": 8855,
+      "sha256": "369622c8924b3802805de1db14c0d469a2efef67c9e63951c444a7572a5542fc"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/review_comparison.py",
+      "bytes": 1571,
+      "sha256": "a86cffcaca032b5b4ec9059fef018303c1895f1ac1446d1fac39fbdb7771436e"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/review_frames.py",
+      "bytes": 1143,
+      "sha256": "0186ac603d687686f62e3fb8d6b541c40d6f3fe3e5f36cdc7a529841d68b15d3"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+      "bytes": 24712914,
+      "sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/roughshod-fort-scenes-v2-edit.blend",
+      "bytes": 448464,
+      "sha256": "d1dc1e7fef9cf453f3cf54f3257dddbaf473f42abb59ad3c8e758f5e90ff1a36"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/scenes.json",
+      "bytes": 1770,
+      "sha256": "2402a4e64470ce0c05963a89368e8eb777f27164daae0768c40db725fd290259"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/audio/effects.wav",
+      "bytes": 5760044,
+      "sha256": "43e936499e5a85ea139def7ea6fbb72932da37dbc403932fd1df2548bfb9da6e"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/audio/master.wav",
+      "bytes": 5760078,
+      "sha256": "adf509f93af33c0f8ef3c6fff606e2a6e0bfc192b303fbd5ff7072ee4c539984"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/audio/music.wav",
+      "bytes": 5760044,
+      "sha256": "49ffd1d50f1f9595ba43ed105ddf799c93aadbf7518ec773b2952e2e585f3d1f"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/actions.csv",
+      "bytes": 334,
+      "sha256": "b237ee61cffa06cab4b3cbf6b392ac5527b7e543ba2cdf9b5bc6de09b07ca438"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/capture.json",
+      "bytes": 1049,
+      "sha256": "59da4a2e1402bfb89db642c4a48b54e0090599725bda6a5af33e56503716aa14"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/events.csv",
+      "bytes": 15323,
+      "sha256": "f657d44a0029966a928d67dd953fb01acf17b805ed72bab6479807ecdbe88558"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/room.txt",
+      "bytes": 171,
+      "sha256": "e8fcd2f92f43cc2a820d4c590be135b85d3a34b8cc1829ccc6db381cf358eb17"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/trace.csv",
+      "bytes": 33027,
+      "sha256": "8e2792b88b82303d92d49c05cc00f088db63350e7a19ba96f63d5d91c5b88be4"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/video.mp4",
+      "bytes": 13125574,
+      "sha256": "8598fa2a29be6e6d45b8b3a8f7fa54c28a897a0bbcf27cac31a00f6939c95cb6"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/boar/visual.csv",
+      "bytes": 22114,
+      "sha256": "1c7536a4f72048cd760bc0353cc61a46d3946b63735d0ff031c598e1c6f1a766"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/capture.json",
+      "bytes": 1065,
+      "sha256": "9cda742c813082d757a47fbd43d1d6e0026b59b3398c316d32c55dfcd934ab54"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/events.csv",
+      "bytes": 3706,
+      "sha256": "2c55140c77da7edb9023b654401e47960f22d477b7cc95d9059cd46ff68d67de"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/room.txt",
+      "bytes": 124,
+      "sha256": "9c68553c6fbb2ed5789ca8a0c1dd30cd83401435fa2f47810851350b447c1286"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/trace.csv",
+      "bytes": 14048,
+      "sha256": "4952dc45da00c2c5805a3309d6090bd9b06dc0fac8725d43b74da78ef76b0529"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/video.mp4",
+      "bytes": 5403101,
+      "sha256": "1ce36a8c92169ced0778429a0e3f66aa4fde97584360589cd6985f935fe51c4e"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/burrows/visual.csv",
+      "bytes": 9814,
+      "sha256": "7be43570a091782001a4fce69daab82921a595e9949209d4c8fc73164b24a7ca"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/capture.json",
+      "bytes": 856,
+      "sha256": "c345cd6e0c34436c2c5592cacc72f03e91b140324cbd85fc976a2c5e6382db11"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/events.csv",
+      "bytes": 72,
+      "sha256": "b45d4b60c4cf3c436f8c402d2c47afc2476957dcea1208d0c4267a096b3669b1"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/shot.txt",
+      "bytes": 139,
+      "sha256": "3c0a65e29f3a9e53df949a0925d0299e87e04d7aa5fe2ec22d72666e00abc445"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/trace.csv",
+      "bytes": 3560,
+      "sha256": "e7d86f4c3782464bb9f196c09da17581ce134fe0f6ee32a2e7b0884129e54543"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/video.mp4",
+      "bytes": 355011,
+      "sha256": "981f514ce5b941961d564996c51181d9fa94dbd7a185f7ad6e0b6aa7ed90e039"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/camp/visual.csv",
+      "bytes": 2087,
+      "sha256": "ea7ab1aa516486e58cf5123ce7822d2e2f6e5b70ba12e47fb648ce2ea5a470a0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/capture.json",
+      "bytes": 1134,
+      "sha256": "1779497085ad69f9abd794f8bd319cb9d28bce8d0d241e02af899f045567119b"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/events.csv",
+      "bytes": 6812,
+      "sha256": "542cc86af52ac52cce109d387ac3dcaa8f622222ea74851c0186cee6978c0052"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/room.txt",
+      "bytes": 242,
+      "sha256": "df0bc7b5853ae06a0acca53cfea4d64fbbbee5d4d94991393ecd6d8ccbad5d6d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/trace.csv",
+      "bytes": 17281,
+      "sha256": "85951907bfc0ce1e123c51086e1055e6fa9ef208ccf43274c5d731981045fb2f"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/video.mp4",
+      "bytes": 7983276,
+      "sha256": "133af99c5982af7f482f7cd791c1c21e44714a6af6743ca9f6597e0b55a29c56"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/crossfire/visual.csv",
+      "bytes": 12460,
+      "sha256": "0e36865c61c85534a35ef6a2903a95a1259a25dc66599ea56cc16f87900e7210"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/capture.json",
+      "bytes": 1065,
+      "sha256": "990cc5991491724fdc2a814ef4b567c0706ef93a5893cd6265aed3ac6fa99984"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/events.csv",
+      "bytes": 6262,
+      "sha256": "6a50894ad012d5de102584da48ba47babe5b0d1cb8d97897a1bb2b88a3e8f9a2"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/room.txt",
+      "bytes": 242,
+      "sha256": "df0bc7b5853ae06a0acca53cfea4d64fbbbee5d4d94991393ecd6d8ccbad5d6d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/trace.csv",
+      "bytes": 14597,
+      "sha256": "b1becfcc50beffd0bdacb123dcdad32ea74277f8cbad2db8538d05cebda613a2"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/video.mp4",
+      "bytes": 6129217,
+      "sha256": "96e06a1ba815648fbe9daa3a32403d6c57390348f47da9259f73123406f1536e"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/demolition/visual.csv",
+      "bytes": 9574,
+      "sha256": "21aeb94c8c5c24a5f9426da59463118b377e86b0d36d34ce6ee9d2d84de325dd"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/capture.json",
+      "bytes": 868,
+      "sha256": "49ca71a25850f3711f1ab22f5fb66bd4bfac693a0938d78745a2644060646f34"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/events.csv",
+      "bytes": 72,
+      "sha256": "b45d4b60c4cf3c436f8c402d2c47afc2476957dcea1208d0c4267a096b3669b1"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/shot.txt",
+      "bytes": 129,
+      "sha256": "66926513c083f94a4d33c3c0c188455fcabe186e65b0d12ae87098a62d138bc0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/trace.csv",
+      "bytes": 3274,
+      "sha256": "ac68f5c2bd98c9fc0f8293ce3f917f1b8ffbdafdbad9ccf0d3ce7f1a3c22fd1f"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/video.mp4",
+      "bytes": 266519,
+      "sha256": "956a1ed8e998f685b06194f626b56da2bf8497299aa4ea4639cf1fc1863d89e8"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/fort-merchant/visual.csv",
+      "bytes": 2087,
+      "sha256": "ea7ab1aa516486e58cf5123ce7822d2e2f6e5b70ba12e47fb648ce2ea5a470a0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/capture.json",
+      "bytes": 919,
+      "sha256": "4f6987559a5e79ac0dc53cf369f77404094c8d68fdb582e8e61a5bba6ff5d9d5"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/events.csv",
+      "bytes": 1660,
+      "sha256": "52a1577d51a7af5ade85586300e0dea178d6618ee6bd4e8b311a275d63a2c7e5"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/trace.csv",
+      "bytes": 10665,
+      "sha256": "2afa66df91795e0faad8f8aca2acc03508061b6eb9432f7dd2b65f17038eef01"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/video.mp4",
+      "bytes": 4345045,
+      "sha256": "00fe4d3953998a7adfee40a5c0f56ad2e8aa7ab89ab849766c6a037fbe7b579b"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/red-bees/visual.csv",
+      "bytes": 7534,
+      "sha256": "75db06f631bc4843ddf888a11ef3a9b02ce5a742734e2b0fdb14faca6adefe51"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/capture.json",
+      "bytes": 1064,
+      "sha256": "413a68063d0d87cfa08a9dab61f671c15851e63334a5621d4130a8ac63b82c30"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/events.csv",
+      "bytes": 2751,
+      "sha256": "6fb09bf82d36d90843a4125d641aa8d58772067ad4a85fa1bd22a386b576b7c7"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/room.txt",
+      "bytes": 171,
+      "sha256": "496e312a9a8524909ceca6853e847c5a28ffb847083bc5f4c6ceec556d9b8f35"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/trace.csv",
+      "bytes": 14161,
+      "sha256": "75f86a6f261563067a9c7cc294987b7fe3fdbcfc6e92f1a278c11880898b5352"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/video.mp4",
+      "bytes": 4664226,
+      "sha256": "c3fa1bdd31833eea5803938a30320b11db157e3bf9969028737016a0eb13d4c0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/sentries/visual.csv",
+      "bytes": 10294,
+      "sha256": "d35b1c94fc0e071e5a6ab3cd36996965ba098cc8afc90ca0e68b153ef61f6f00"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/capture.json",
+      "bytes": 1130,
+      "sha256": "8180c315984c338b84a4ca964af5ca5c6e8eb8535f15a254bb7c905c28ec7f64"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/events.csv",
+      "bytes": 2067,
+      "sha256": "68f11d565befdc7a275d6afab697076872b1b64237cc440d4c258c1879d6a478"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/room.txt",
+      "bytes": 169,
+      "sha256": "3d1b61b0355a32e47db858c40dc955b21ee2f2c54f2f8ae99eff4d9014099b68"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/trace.csv",
+      "bytes": 12397,
+      "sha256": "85d713739ee74e0b39731ff127de1e3ff7d80f8e2ba9460574c6e34b894c685d"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/video.mp4",
+      "bytes": 6814843,
+      "sha256": "88c54dced92a57e93980dec4aabf11dccbbc7aca5154015b9b174e74c1cdb1bb"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/spiders/visual.csv",
+      "bytes": 10222,
+      "sha256": "98ae8a00df4602e3ac699dfc87089411b9846e3ae4620aecc300aa937b52e3f5"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/actions.csv",
+      "bytes": 229,
+      "sha256": "46d02cfb2bbda9dede001990aee06b9d70d4d55755505c2eeeea985305367807"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/capture.json",
+      "bytes": 1071,
+      "sha256": "6f0f1436a2df8ccda822dffba90b5ceb41055c075292554af9d5dc1a14ce248f"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/events.csv",
+      "bytes": 3132,
+      "sha256": "b3eeb206b1b41866824f10ea0fbf32d604486b7593ffdd4b959d5f9c1887f7ee"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/room.txt",
+      "bytes": 182,
+      "sha256": "9551405a2d9ff2bb7287b4e04c8b4a3ab17654b78836b905b477c3b182b33c60"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/trace.csv",
+      "bytes": 16833,
+      "sha256": "fc94275de6a4b46cfb368c3be939a5ea8c207c17d1ae24ae7d700bcd36fb529a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/video.mp4",
+      "bytes": 8361173,
+      "sha256": "c4a59c3cd935317f05ffbb81e2150cf7e7c9bfb67e57f01a62bc47ac69939b98"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/stampede/visual.csv",
+      "bytes": 11558,
+      "sha256": "0330383778d4cf522f7253e5ec9e9498ef6cb392abfae735bf9d2edb50609d07"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/capture.json",
+      "bytes": 1053,
+      "sha256": "8355711114d885dad7b7223f5548abf3f59d2baeb62858ed482fb3daca40b99a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/events.csv",
+      "bytes": 2815,
+      "sha256": "4f03a90c9b7ec20b5ee01e3fc67d0216d3d13fe2219002c627243c183e577e7a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/room.txt",
+      "bytes": 122,
+      "sha256": "024b14168b19bd90f491d75c640688cc88624ccfd6f3c0f426a22d09d095cc70"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/trace.csv",
+      "bytes": 14282,
+      "sha256": "f26e61019742e6cd1edaed9f3e21b647bdbff42053c105bef6becb02e6485a40"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/video.mp4",
+      "bytes": 6833460,
+      "sha256": "cf7fb71a579c4248decc1a2ec8520794c351d3edc208d6c8d6087b6dc850bc9b"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/swarm/visual.csv",
+      "bytes": 8614,
+      "sha256": "c59f8ce291cfcd6b1150a2edd066d6d3aa07e349c66e0c27ca3ad4fec29fbea8"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/capture.json",
+      "bytes": 868,
+      "sha256": "591a6f4bedf39c7e6fbae174972ba7a64f6350556dbd8a26a7d60f092532eecc"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/events.csv",
+      "bytes": 72,
+      "sha256": "b45d4b60c4cf3c436f8c402d2c47afc2476957dcea1208d0c4267a096b3669b1"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/shot.txt",
+      "bytes": 136,
+      "sha256": "3b9af25df18c717441fe87678b2298b40514f15afdf8111c33a35dd5f29d31d3"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/trace.csv",
+      "bytes": 3900,
+      "sha256": "048ae856213898730dbd12a68c6a542becf0bcddd8c0e07f84453c43f85e6d0c"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/video.mp4",
+      "bytes": 302500,
+      "sha256": "df7c8ebfdab0dcfc0cfb7d918d99549564042827f6ac595dbc87fe3393766099"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/train/visual.csv",
+      "bytes": 2087,
+      "sha256": "ea7ab1aa516486e58cf5123ce7822d2e2f6e5b70ba12e47fb648ce2ea5a470a0"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/actions.csv",
+      "bytes": 21,
+      "sha256": "894d4b892d3617f28486239ed4d75721c5382d64db71a2a2f6202d464892440a"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/capture.json",
+      "bytes": 918,
+      "sha256": "8236fd55e5fe415e1979811e70600e0f2973bfe129648a4083ea62d53a457dbf"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/events.csv",
+      "bytes": 158,
+      "sha256": "985f61d041b2fe44b5ae6851e08424684c7bf7f56e5b31067ecc1ee3328017bd"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/trace.csv",
+      "bytes": 7643,
+      "sha256": "d1c02fb2873cb627f8a619e0214d733c13684e377aa43f9ebeab4d92863f3da4"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/video.mp4",
+      "bytes": 2466265,
+      "sha256": "ec1a54756733a53bec10dc7153c056809fa0dd9b8f90dff6d2b9fd346ba73d09"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/source-media/treasure/visual.csv",
+      "bytes": 6274,
+      "sha256": "277b8cdbeb2171da1f983d61ca76e8d9b1fd64872631ad8a9018507f522c1e9e"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/verify.py",
+      "bytes": 5442,
+      "sha256": "a39579e3c3d6cd6f0665762883a2a046e0c94c77a4065a320d42d5af32824786"
+    },
+    {
+      "path": "trailer/fort-scenes-v2/verify_archive.py",
+      "bytes": 1343,
+      "sha256": "b44f52f55d6cc0ef50b47becfbe0e4cbe8c285a8010ed348836b297ca16e27a7"
+    },
+    {
+      "path": "trailer/southern-grit_short-03.wav",
+      "bytes": 11065132,
+      "sha256": "a8a00cf6788735d38461d61ec89d2270829fd867297a695819882a96abc0b5e1"
+    }
+  ]
+}

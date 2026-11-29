@@ -1,0 +1,8 @@
+player -4 2
+prop rock -4 -4
+prop rock 4 4
+prop tnt 4 -3
+enemy 244 0 -1 -2
+enemy 244 0 2 -1
+enemy 244 0 2 2
+enemy 244 0 -1 3

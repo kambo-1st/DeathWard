@@ -1,0 +1,28 @@
+{
+  "status": "technical checks passed; human pacing and listening review pending",
+  "seconds": 30.0,
+  "frames": 900,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30.0,
+  "picture_shots": 28,
+  "scene_takes": [
+    "train",
+    "fort-merchant",
+    "camp"
+  ],
+  "fort_establishing_shots": 0,
+  "live_shot_duration_range": [
+    0.8666666666666667,
+    1.4
+  ],
+  "action_anchors": 24,
+  "aligned_focus_sounds": 21,
+  "integrated_lufs": -16.03,
+  "true_peak_db": -1.87,
+  "protected_inputs_verified": 12,
+  "earlier_movies_unchanged": true,
+  "video_sha256": "b46cb543dc2202f6e81188fe7b076a01f08d4ecfdf3634f4fb43ef72b96b2126"
+}

@@ -1,0 +1,63 @@
+{
+  "hub": "Fort Mercy surrounding scene; no fort establishing shots",
+  "fps": 30,
+  "seconds": 3,
+  "width": 1920,
+  "height": 1080,
+  "shots": {
+    "train": {
+      "description": "Railway workers and luggage beside the passenger train",
+      "start": [
+        -31,
+        10
+      ],
+      "goal": [
+        -29,
+        13
+      ],
+      "focus": [
+        -31,
+        1.5,
+        16
+      ],
+      "offset": [
+        10,
+        8,
+        -12
+      ],
+      "travel": [
+        -0.5,
+        -0.3,
+        1
+      ],
+      "wait": 0
+    },
+    "camp": {
+      "description": "Settler camp and residents beyond the fort walls",
+      "start": [
+        -26,
+        -30
+      ],
+      "goal": [
+        -28,
+        -35
+      ],
+      "focus": [
+        -28.5,
+        1.4,
+        -34
+      ],
+      "offset": [
+        9,
+        7,
+        10
+      ],
+      "travel": [
+        -0.5,
+        -0.3,
+        -1
+      ],
+      "wait": 0
+    }
+  }
+}

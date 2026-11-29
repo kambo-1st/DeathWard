@@ -1,0 +1,167 @@
+{
+  "title": "Roughshod \u2014 dynamic trailer cut with authored rooms",
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "output": "trailer/dynamic-cut/roughshod-dynamic-cut.mp4",
+  "music": {
+    "file": "trailer/southern-grit_short-03.wav",
+    "in_seconds": 3.65,
+    "gain": 0.42,
+    "end_card_gain": 0.46,
+    "fade_in_seconds": 0.008,
+    "fade_out_seconds": 1.1,
+    "duck_on_gunshot": 0.1,
+    "duck_on_explosion": 0.2
+  },
+  "effects": {
+    "gain": 0.85,
+    "random_seed": 291126,
+    "tail_seconds": 0.12
+  },
+  "master": {
+    "integrated_lufs": -16,
+    "true_peak_db": -1.5,
+    "loudness_range": 11
+  },
+  "shots": [
+    {
+      "name": "Chain reaction",
+      "take": "demolition",
+      "in_frame": 68,
+      "frames": 55,
+      "crop_zoom": 1.0,
+      "beat": 0
+    },
+    {
+      "name": "Buffalo rush / dodge",
+      "take": "stampede",
+      "in_frame": 36,
+      "frames": 54,
+      "crop_zoom": 1.0,
+      "beat": 4
+    },
+    {
+      "name": "Gunmen and mounted guns",
+      "take": "crossfire",
+      "in_frame": 0,
+      "frames": 55,
+      "crop_zoom": 1.0,
+      "beat": 8
+    },
+    {
+      "name": "Boar jump",
+      "take": "boar",
+      "in_frame": 66,
+      "frames": 55,
+      "crop_zoom": 1.0,
+      "beat": 12
+    },
+    {
+      "name": "Light the fuse and roll",
+      "take": "demolition",
+      "in_frame": 36,
+      "frames": 27,
+      "crop_zoom": 1.1,
+      "beat": 16
+    },
+    {
+      "name": "Take the upgrade",
+      "take": "treasure",
+      "in_frame": 24,
+      "frames": 27,
+      "crop_zoom": 1.12,
+      "beat": 18
+    },
+    {
+      "name": "Crossfire dodge",
+      "take": "crossfire",
+      "in_frame": 60,
+      "frames": 54,
+      "crop_zoom": 1.1,
+      "beat": 20
+    },
+    {
+      "name": "Second buffalo rush",
+      "take": "stampede",
+      "in_frame": 132,
+      "frames": 54,
+      "crop_zoom": 1.0,
+      "beat": 24
+    },
+    {
+      "name": "Boar volley",
+      "take": "boar",
+      "in_frame": 171,
+      "frames": 55,
+      "crop_zoom": 1.0,
+      "beat": 28
+    },
+    {
+      "name": "Surrounded",
+      "take": "crossfire",
+      "in_frame": 153,
+      "frames": 56,
+      "crop_zoom": 1.0,
+      "beat": 32
+    },
+    {
+      "name": "Escape the boar",
+      "take": "boar",
+      "in_frame": 300,
+      "frames": 54,
+      "crop_zoom": 1.0,
+      "beat": 36
+    },
+    {
+      "name": "After the blast",
+      "take": "demolition",
+      "in_frame": 153,
+      "frames": 55,
+      "crop_zoom": 1.05,
+      "beat": 40
+    },
+    {
+      "name": "Incoming bullets",
+      "take": "boar",
+      "in_frame": 456,
+      "frames": 54,
+      "crop_zoom": 1.0,
+      "beat": 44
+    },
+    {
+      "name": "Close buffalo pass",
+      "take": "stampede",
+      "in_frame": 213,
+      "frames": 27,
+      "crop_zoom": 1.08,
+      "beat": 48
+    },
+    {
+      "name": "Keep moving",
+      "take": "crossfire",
+      "in_frame": 240,
+      "frames": 54,
+      "crop_zoom": 1.08,
+      "beat": 50
+    },
+    {
+      "name": "Boss pressure",
+      "take": "boar",
+      "in_frame": 390,
+      "frames": 55,
+      "crop_zoom": 1.0,
+      "beat": 54
+    },
+    {
+      "name": "ROUGHSHOD",
+      "image": "docs/artifacts/roughshod-steam-banner-2026-11-19/roughshod-banner.png",
+      "frames": 109,
+      "zoom_end": 1.035,
+      "fade_out_frames": 8,
+      "beat": 58
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "seconds": 30,
+  "picture_shots": 28,
+  "scene_shots": 3,
+  "live_shot_duration_min": 0.8666666666666667,
+  "live_shot_duration_max": 1.4,
+  "action_anchors": 24,
+  "exact_sound_anchors": 21,
+  "cuts": [
+    {
+      "name": "Chain reaction",
+      "beat": 0,
+      "frame": 0
+    },
+    {
+      "name": "Dodge the buffalo",
+      "beat": 3,
+      "frame": 41
+    },
+    {
+      "name": "Railway workers",
+      "beat": 5,
+      "frame": 68
+    },
+    {
+      "name": "Revolver report",
+      "beat": 7,
+      "frame": 96
+    },
+    {
+      "name": "Boar touches down",
+      "beat": 9,
+      "frame": 122
+    },
+    {
+      "name": "Dodge the fuse",
+      "beat": 12,
+      "frame": 164
+    },
+    {
+      "name": "Claim the upgrade",
+      "beat": 14,
+      "frame": 191
+    },
+    {
+      "name": "Explosive crossfire",
+      "beat": 16,
+      "frame": 219
+    },
+    {
+      "name": "Merchant and cargo",
+      "beat": 19,
+      "frame": 259
+    },
+    {
+      "name": "Charge escape",
+      "beat": 21,
+      "frame": 286
+    },
+    {
+      "name": "Shoot the boar",
+      "beat": 23,
+      "frame": 313
+    },
+    {
+      "name": "Dodge the gunmen",
+      "beat": 25,
+      "frame": 341
+    },
+    {
+      "name": "Settler camp",
+      "beat": 28,
+      "frame": 381
+    },
+    {
+      "name": "Through the aftermath",
+      "beat": 30,
+      "frame": 409
+    },
+    {
+      "name": "Boss landing",
+      "beat": 32,
+      "frame": 436
+    },
+    {
+      "name": "Close-range hit",
+      "beat": 35,
+      "frame": 477
+    },
+    {
+      "name": "Last gunfight",
+      "beat": 37,
+      "frame": 504
+    },
+    {
+      "name": "Clear the blast site",
+      "beat": 39,
+      "frame": 531
+    },
+    {
+      "name": "Dodge the boss",
+      "beat": 41,
+      "frame": 559
+    },
+    {
+      "name": "Buffalo pursuit",
+      "beat": 43,
+      "frame": 587
+    },
+    {
+      "name": "Gunman falls",
+      "beat": 45,
+      "frame": 614
+    },
+    {
+      "name": "Revolver flash",
+      "beat": 47,
+      "frame": 641
+    },
+    {
+      "name": "Heavy landing",
+      "beat": 49,
+      "frame": 668
+    },
+    {
+      "name": "Turn and fire",
+      "beat": 52,
+      "frame": 709
+    },
+    {
+      "name": "Boss pressure",
+      "beat": 54,
+      "frame": 736
+    },
+    {
+      "name": "Last dodge",
+      "beat": 56,
+      "frame": 764
+    },
+    {
+      "name": "Final shot",
+      "beat": 58,
+      "frame": 791
+    },
+    {
+      "name": "ROUGHSHOD",
+      "beat": 60,
+      "frame": 819
+    }
+  ]
+}

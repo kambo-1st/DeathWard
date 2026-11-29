@@ -1,0 +1,718 @@
+{
+  "title": "Roughshod \u2014 revised Fort scenes / 350% vegetation",
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "output": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+  "music": {
+    "file": "trailer/southern-grit_short-03.wav",
+    "in_seconds": 3.65,
+    "gain": 0.48,
+    "end_card_gain": 0.51,
+    "fade_in_seconds": 0.008,
+    "fade_out_seconds": 1.1,
+    "duck_on_gunshot": 0.035,
+    "duck_on_explosion": 0.08
+  },
+  "effects": {
+    "gain": 0.8,
+    "random_seed": 291126,
+    "tail_seconds": 0.12,
+    "focus_gain": 1.15,
+    "background_gain": 0.55,
+    "background_gun_gain": 0.36
+  },
+  "master": {
+    "integrated_lufs": -16,
+    "true_peak_db": -1.5,
+    "loudness_range": 11
+  },
+  "shots": [
+    {
+      "name": "Chain reaction",
+      "take": "demolition",
+      "frames": 41,
+      "crop_zoom": 1,
+      "beat": 0,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 68,
+      "action_anchor": {
+        "name": "Chain reaction",
+        "take": "demolition",
+        "kind": 8,
+        "source_event_seconds": 2.26667,
+        "source_event_frame": 68,
+        "source_in_frame": 68,
+        "cut_frame": 0,
+        "target_beat": 0,
+        "musical_accent_seconds": 0.001700680272109345,
+        "visible_action_seconds": 0.0,
+        "visual_error_ms": -1.700680272109345
+      },
+      "focus_event": {
+        "kind": 8,
+        "source_time": 2.26667,
+        "nudge_seconds": 0.0016973469387759899
+      }
+    },
+    {
+      "name": "Spider rush",
+      "take": "spiders",
+      "frames": 27,
+      "crop_zoom": 1.03,
+      "beat": 3,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 79,
+      "action_anchor": {
+        "name": "Spider rush",
+        "take": "spiders",
+        "kind": 5,
+        "source_event_seconds": 3.11667,
+        "source_event_frame": 93,
+        "source_in_frame": 79,
+        "cut_frame": 41,
+        "target_beat": 4,
+        "musical_accent_seconds": 1.822562358276644,
+        "visible_action_seconds": 1.8333333333333333,
+        "visual_error_ms": 10.770975056689336
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 3.11667,
+        "nudge_seconds": -0.027440975056689076
+      },
+      "dust_storm": 0.85
+    },
+    {
+      "name": "Beside the steaming locomotive",
+      "take": "train",
+      "frames": 28,
+      "crop_zoom": 1.04,
+      "beat": 5,
+      "source_root": "artifacts/trailer-fort-scenes-v2",
+      "in_frame": 8,
+      "scene": "Fort Mercy surrounding scene; no fort establishing shot"
+    },
+    {
+      "name": "Dodge the buffalo",
+      "take": "stampede",
+      "frames": 26,
+      "crop_zoom": 1.04,
+      "beat": 7,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 27,
+      "action_anchor": {
+        "name": "Dodge the buffalo",
+        "take": "stampede",
+        "kind": 4,
+        "source_event_seconds": 1.35,
+        "source_event_frame": 40,
+        "source_in_frame": 27,
+        "cut_frame": 96,
+        "target_beat": 8,
+        "musical_accent_seconds": 3.6384353741496596,
+        "visible_action_seconds": 3.6333333333333333,
+        "visual_error_ms": -5.102040816326259
+      },
+      "focus_event": {
+        "kind": 4,
+        "source_time": 1.35,
+        "nudge_seconds": -0.011564625850341237
+      }
+    },
+    {
+      "name": "Mounted-gun crossfire",
+      "take": "sentries",
+      "frames": 42,
+      "crop_zoom": 1.02,
+      "beat": 9,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 12,
+      "action_anchor": {
+        "name": "Mounted-gun crossfire",
+        "take": "sentries",
+        "kind": 18,
+        "source_event_seconds": 0.883333,
+        "source_event_frame": 26,
+        "source_in_frame": 12,
+        "cut_frame": 122,
+        "target_beat": 10,
+        "musical_accent_seconds": 4.541383219954648,
+        "visible_action_seconds": 4.533333333333333,
+        "visual_error_ms": -8.049886621314783
+      },
+      "focus_event": {
+        "kind": 18,
+        "source_time": 0.883333,
+        "nudge_seconds": -0.008616446712018444
+      }
+    },
+    {
+      "name": "Burrow ambush",
+      "take": "burrows",
+      "frames": 27,
+      "crop_zoom": 1.03,
+      "beat": 12,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 42,
+      "action_anchor": {
+        "name": "Burrow ambush",
+        "take": "burrows",
+        "kind": 18,
+        "source_event_seconds": 1.85,
+        "source_event_frame": 55,
+        "source_in_frame": 42,
+        "cut_frame": 164,
+        "target_beat": 13,
+        "musical_accent_seconds": 5.90328798185941,
+        "visible_action_seconds": 5.9,
+        "visual_error_ms": -3.2879818594100385
+      },
+      "focus_event": {
+        "kind": 18,
+        "source_time": 1.85,
+        "nudge_seconds": -0.01337868480725568
+      }
+    },
+    {
+      "name": "Claim the upgrade",
+      "take": "treasure",
+      "frames": 28,
+      "crop_zoom": 1.12,
+      "beat": 14,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 16,
+      "action_anchor": {
+        "name": "Claim the upgrade",
+        "take": "treasure",
+        "kind": 9,
+        "source_event_seconds": 1.01667,
+        "source_event_frame": 30,
+        "source_in_frame": 16,
+        "cut_frame": 191,
+        "target_beat": 15,
+        "musical_accent_seconds": 6.821201814058957,
+        "visible_action_seconds": 6.833333333333333,
+        "visual_error_ms": 12.131519274375613
+      },
+      "focus_event": {
+        "kind": 9,
+        "source_time": 1.01667,
+        "nudge_seconds": -0.02880151927437602
+      }
+    },
+    {
+      "name": "Into the swarm",
+      "take": "swarm",
+      "frames": 40,
+      "crop_zoom": 1,
+      "beat": 16,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 51,
+      "action_anchor": {
+        "name": "Into the swarm",
+        "take": "swarm",
+        "kind": 18,
+        "source_event_seconds": 2.15,
+        "source_event_frame": 64,
+        "source_in_frame": 51,
+        "cut_frame": 219,
+        "target_beat": 17,
+        "musical_accent_seconds": 7.734126984126984,
+        "visible_action_seconds": 7.733333333333333,
+        "visual_error_ms": -0.7936507936507908
+      },
+      "focus_event": {
+        "kind": 18,
+        "source_time": 2.15,
+        "nudge_seconds": -0.01587301587301493
+      }
+    },
+    {
+      "name": "Approach the trading wagon",
+      "take": "fort-merchant",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 19,
+      "source_root": "artifacts/trailer-fort-scenes-v2",
+      "in_frame": 1,
+      "scene": "Fort Mercy surrounding scene; no fort establishing shot"
+    },
+    {
+      "name": "Spiders at close range",
+      "take": "spiders",
+      "frames": 27,
+      "crop_zoom": 1.05,
+      "beat": 21,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 16,
+      "action_anchor": {
+        "name": "Spiders at close range",
+        "take": "spiders",
+        "kind": 0,
+        "source_event_seconds": 1.05,
+        "source_event_frame": 31,
+        "source_in_frame": 16,
+        "cut_frame": 286,
+        "target_beat": 22,
+        "musical_accent_seconds": 10.02891156462585,
+        "visible_action_seconds": 10.033333333333333,
+        "visual_error_ms": 4.421768707482343
+      },
+      "focus_event": {
+        "kind": 0,
+        "source_time": 1.05,
+        "nudge_seconds": -0.02108843537414984
+      }
+    },
+    {
+      "name": "Explosive crossfire",
+      "take": "crossfire",
+      "frames": 28,
+      "crop_zoom": 1.1,
+      "beat": 23,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 122,
+      "action_anchor": {
+        "name": "Explosive crossfire",
+        "take": "crossfire",
+        "kind": 8,
+        "source_event_seconds": 4.55,
+        "source_event_frame": 136,
+        "source_in_frame": 122,
+        "cut_frame": 313,
+        "target_beat": 24,
+        "musical_accent_seconds": 10.896938775510204,
+        "visible_action_seconds": 10.9,
+        "visual_error_ms": 3.061224489796288
+      },
+      "focus_event": {
+        "kind": 8,
+        "source_time": 4.55,
+        "nudge_seconds": -0.019727891156463784
+      }
+    },
+    {
+      "name": "Meerkat volley",
+      "take": "burrows",
+      "frames": 40,
+      "crop_zoom": 1.04,
+      "beat": 25,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 124,
+      "action_anchor": {
+        "name": "Meerkat volley",
+        "take": "burrows",
+        "kind": 18,
+        "source_event_seconds": 4.58333,
+        "source_event_frame": 137,
+        "source_in_frame": 124,
+        "cut_frame": 341,
+        "target_beat": 26,
+        "musical_accent_seconds": 11.789909297052155,
+        "visible_action_seconds": 11.8,
+        "visual_error_ms": 10.090702947845642
+      },
+      "focus_event": {
+        "kind": 18,
+        "source_time": 4.58333,
+        "nudge_seconds": -0.02675403628117934
+      }
+    },
+    {
+      "name": "Between wagons and cookfires",
+      "take": "camp",
+      "frames": 28,
+      "crop_zoom": 1.04,
+      "beat": 28,
+      "source_root": "artifacts/trailer-fort-scenes-v2",
+      "in_frame": 5,
+      "scene": "Fort Mercy surrounding scene; no fort establishing shot"
+    },
+    {
+      "name": "Red-bee skirmish",
+      "take": "red-bees",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 30,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 65,
+      "action_anchor": {
+        "name": "Red-bee skirmish",
+        "take": "red-bees",
+        "kind": 0,
+        "source_event_seconds": 2.6,
+        "source_event_frame": 78,
+        "source_in_frame": 65,
+        "cut_frame": 409,
+        "target_beat": 31,
+        "musical_accent_seconds": 14.074716553287983,
+        "visible_action_seconds": 14.066666666666666,
+        "visual_error_ms": -8.04988662131656
+      },
+      "focus_event": {
+        "kind": 0,
+        "source_time": 2.6,
+        "nudge_seconds": 0.008049886621314783
+      }
+    },
+    {
+      "name": "Destroy the gun emplacement",
+      "take": "sentries",
+      "frames": 41,
+      "crop_zoom": 1.03,
+      "beat": 32,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 43,
+      "action_anchor": {
+        "name": "Destroy the gun emplacement",
+        "take": "sentries",
+        "kind": 8,
+        "source_event_seconds": 1.91667,
+        "source_event_frame": 57,
+        "source_in_frame": 43,
+        "cut_frame": 436,
+        "target_beat": 33,
+        "musical_accent_seconds": 14.997619047619049,
+        "visible_action_seconds": 15.0,
+        "visual_error_ms": 2.3809523809514843
+      },
+      "focus_event": {
+        "kind": 8,
+        "source_time": 1.91667,
+        "nudge_seconds": -0.01905095238095278
+      }
+    },
+    {
+      "name": "Close-range buffalo fight",
+      "take": "stampede",
+      "frames": 27,
+      "crop_zoom": 1.08,
+      "beat": 35,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 224,
+      "action_anchor": {
+        "name": "Close-range buffalo fight",
+        "take": "stampede",
+        "kind": 5,
+        "source_event_seconds": 7.96667,
+        "source_event_frame": 239,
+        "source_in_frame": 224,
+        "cut_frame": 477,
+        "target_beat": 36,
+        "musical_accent_seconds": 16.38945578231293,
+        "visible_action_seconds": 16.4,
+        "visual_error_ms": 10.54421768706959
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 7.96667,
+        "nudge_seconds": -0.010547551020401613
+      }
+    },
+    {
+      "name": "Cut through the spiders",
+      "take": "spiders",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 37,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 202,
+      "action_anchor": {
+        "name": "Cut through the spiders",
+        "take": "spiders",
+        "kind": 5,
+        "source_event_seconds": 7.2,
+        "source_event_frame": 216,
+        "source_in_frame": 202,
+        "cut_frame": 504,
+        "target_beat": 38,
+        "musical_accent_seconds": 17.26746031746032,
+        "visible_action_seconds": 17.266666666666666,
+        "visual_error_ms": -0.7936507936534554
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 7.2,
+        "nudge_seconds": 0.0007936507936534554
+      }
+    },
+    {
+      "name": "Thin the swarm",
+      "take": "swarm",
+      "frames": 28,
+      "crop_zoom": 1.03,
+      "beat": 39,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 145,
+      "action_anchor": {
+        "name": "Thin the swarm",
+        "take": "swarm",
+        "kind": 5,
+        "source_event_seconds": 5.33333,
+        "source_event_frame": 160,
+        "source_in_frame": 145,
+        "cut_frame": 531,
+        "target_beat": 40,
+        "musical_accent_seconds": 18.205328798185942,
+        "visible_action_seconds": 18.2,
+        "visual_error_ms": -5.328798185942674
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 5.33333,
+        "nudge_seconds": 0.0053321315192746965
+      }
+    },
+    {
+      "name": "Flying crossfire",
+      "take": "red-bees",
+      "frames": 28,
+      "crop_zoom": 1.04,
+      "beat": 41,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 126,
+      "action_anchor": {
+        "name": "Flying crossfire",
+        "take": "red-bees",
+        "kind": 0,
+        "source_event_seconds": 4.68333,
+        "source_event_frame": 140,
+        "source_in_frame": 126,
+        "cut_frame": 559,
+        "target_beat": 42,
+        "musical_accent_seconds": 19.103287981859413,
+        "visible_action_seconds": 19.1,
+        "visual_error_ms": -3.287981859411815
+      },
+      "focus_event": {
+        "kind": 0,
+        "source_time": 4.68333,
+        "nudge_seconds": -0.013375351473918329
+      }
+    },
+    {
+      "name": "Charge escape",
+      "take": "stampede",
+      "frames": 27,
+      "crop_zoom": 1.08,
+      "beat": 43,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 129,
+      "action_anchor": {
+        "name": "Charge escape",
+        "take": "stampede",
+        "kind": 4,
+        "source_event_seconds": 4.78333,
+        "source_event_frame": 143,
+        "source_in_frame": 129,
+        "cut_frame": 587,
+        "target_beat": 44,
+        "musical_accent_seconds": 20.02120181405896,
+        "visible_action_seconds": 20.033333333333335,
+        "visual_error_ms": 12.131519274376501
+      },
+      "focus_event": {
+        "kind": 4,
+        "source_time": 4.78333,
+        "nudge_seconds": -0.028794852607706645
+      },
+      "dust_storm": 0.85
+    },
+    {
+      "name": "Gunman falls",
+      "take": "crossfire",
+      "frames": 27,
+      "crop_zoom": 1.1,
+      "beat": 45,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 66,
+      "action_anchor": {
+        "name": "Gunman falls",
+        "take": "crossfire",
+        "kind": 5,
+        "source_event_seconds": 2.65,
+        "source_event_frame": 79,
+        "source_in_frame": 66,
+        "cut_frame": 614,
+        "target_beat": 46,
+        "musical_accent_seconds": 20.899206349206352,
+        "visible_action_seconds": 20.9,
+        "visual_error_ms": 0.7936507936463499
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 2.65,
+        "nudge_seconds": -0.01746031746031207
+      }
+    },
+    {
+      "name": "Burrowers return",
+      "take": "burrows",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 47,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 200,
+      "action_anchor": {
+        "name": "Burrowers return",
+        "take": "burrows",
+        "kind": 18,
+        "source_event_seconds": 7.15,
+        "source_event_frame": 214,
+        "source_in_frame": 200,
+        "cut_frame": 641,
+        "target_beat": 48,
+        "musical_accent_seconds": 21.817120181405897,
+        "visible_action_seconds": 21.833333333333332,
+        "visual_error_ms": 16.213151927434666
+      },
+      "focus_event": {
+        "kind": 18,
+        "source_time": 7.15,
+        "nudge_seconds": -0.032879818594100385
+      }
+    },
+    {
+      "name": "Boar landing \u2014 sole appearance",
+      "take": "boar",
+      "frames": 41,
+      "crop_zoom": 1.04,
+      "beat": 49,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 463,
+      "action_anchor": {
+        "name": "Boar landing \u2014 sole appearance",
+        "take": "boar",
+        "kind": "boss_landing",
+        "source_event_seconds": 15.9167,
+        "source_event_frame": 477,
+        "source_in_frame": 463,
+        "cut_frame": 668,
+        "target_beat": 50,
+        "musical_accent_seconds": 22.735034013605443,
+        "visible_action_seconds": 22.733333333333334,
+        "visual_error_ms": -1.7006802721084568
+      }
+    },
+    {
+      "name": "Finish the sentries",
+      "take": "sentries",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 52,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 107,
+      "action_anchor": {
+        "name": "Finish the sentries",
+        "take": "sentries",
+        "kind": 5,
+        "source_event_seconds": 4.0,
+        "source_event_frame": 120,
+        "source_in_frame": 107,
+        "cut_frame": 709,
+        "target_beat": 53,
+        "musical_accent_seconds": 24.08197278911565,
+        "visible_action_seconds": 24.066666666666666,
+        "visual_error_ms": -15.306122448983217
+      },
+      "focus_event": {
+        "kind": 5,
+        "source_time": 4.0,
+        "nudge_seconds": 0.015306122448983217
+      }
+    },
+    {
+      "name": "Under the queen bee",
+      "take": "swarm",
+      "frames": 28,
+      "crop_zoom": 1.04,
+      "beat": 54,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 188,
+      "action_anchor": {
+        "name": "Under the queen bee",
+        "take": "swarm",
+        "kind": 0,
+        "source_event_seconds": 6.75,
+        "source_event_frame": 202,
+        "source_in_frame": 188,
+        "cut_frame": 736,
+        "target_beat": 55,
+        "musical_accent_seconds": 24.989909297052158,
+        "visible_action_seconds": 25.0,
+        "visual_error_ms": 10.09070294784209
+      },
+      "focus_event": {
+        "kind": 0,
+        "source_time": 6.75,
+        "nudge_seconds": -0.02675736961451136
+      }
+    },
+    {
+      "name": "Red-bee escape",
+      "take": "red-bees",
+      "frames": 27,
+      "crop_zoom": 1.04,
+      "beat": 56,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 22,
+      "action_anchor": {
+        "name": "Red-bee escape",
+        "take": "red-bees",
+        "kind": 4,
+        "source_event_seconds": 1.16667,
+        "source_event_frame": 35,
+        "source_in_frame": 22,
+        "cut_frame": 764,
+        "target_beat": 57,
+        "musical_accent_seconds": 25.902834467120183,
+        "visible_action_seconds": 25.9,
+        "visual_error_ms": -2.834467120184314
+      },
+      "focus_event": {
+        "kind": 4,
+        "source_time": 1.16667,
+        "nudge_seconds": 0.0028311337868522912
+      }
+    },
+    {
+      "name": "Last gunfight dodge",
+      "take": "crossfire",
+      "frames": 28,
+      "crop_zoom": 1.08,
+      "beat": 58,
+      "source_root": "artifacts/trailer-vegetation-350",
+      "in_frame": 250,
+      "action_anchor": {
+        "name": "Last gunfight dodge",
+        "take": "crossfire",
+        "kind": 4,
+        "source_event_seconds": 8.76667,
+        "source_event_frame": 263,
+        "source_in_frame": 250,
+        "cut_frame": 791,
+        "target_beat": 59,
+        "musical_accent_seconds": 26.81077097505669,
+        "visible_action_seconds": 26.8,
+        "visual_error_ms": -10.770975056690446
+      },
+      "focus_event": {
+        "kind": 4,
+        "source_time": 8.76667,
+        "nudge_seconds": 0.010767641723361976
+      },
+      "dust_storm": 0.85
+    },
+    {
+      "name": "ROUGHSHOD",
+      "image": "docs/artifacts/roughshod-steam-banner-2026-11-19/roughshod-banner.png",
+      "frames": 81,
+      "zoom_end": 1.035,
+      "fade_out_frames": 8,
+      "beat": 60
+    }
+  ]
+}

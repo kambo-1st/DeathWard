@@ -1,0 +1,98 @@
+{
+  "hub": "Fort Mercy surrounding scene; no fort establishing shots",
+  "fps": 30,
+  "seconds": 3,
+  "width": 1920,
+  "height": 1080,
+  "shots": {
+    "train": {
+      "description": "Railway workers and luggage beside the passenger train",
+      "start": [
+        -31,
+        10
+      ],
+      "goal": [
+        -29,
+        13
+      ],
+      "focus": [
+        -31,
+        1.5,
+        16
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0
+    },
+    "camp": {
+      "description": "Settler camp and residents beyond the fort walls",
+      "start": [
+        -26,
+        -30
+      ],
+      "goal": [
+        -28,
+        -35
+      ],
+      "focus": [
+        -28.5,
+        1.4,
+        -34
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0
+    },
+    "fort-merchant": {
+      "description": "Walk toward the merchant wagon among fort residents and cargo",
+      "start": [
+        9,
+        7
+      ],
+      "goal": [
+        13,
+        9
+      ],
+      "focus": [
+        14,
+        1.3,
+        10.5
+      ],
+      "offset": [
+        9.019607843137255,
+        11.764705882352942,
+        9.019607843137255
+      ],
+      "travel": [
+        0,
+        0,
+        0
+      ],
+      "wait": 0
+    }
+  },
+  "camera_reference": {
+    "gameplay_take": "red-bees",
+    "zoom_percent": 255,
+    "yaw_offset_radians": 0,
+    "fov_degrees": 45,
+    "post_crop_zoom": 1.04,
+    "camera_motion": "fixed offset and focus; no dolly"
+  }
+}

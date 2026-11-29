@@ -1,0 +1,48 @@
+{
+  "status": "technical checks passed; human visual acceptance pending",
+  "frames": 900,
+  "seconds": 30.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "revised_hub_shots": [
+    {
+      "take": "train",
+      "selected_frames": 28,
+      "player_travel_metres": 5.4,
+      "player_in_frame": true,
+      "walkable_and_draw_state_unchanged": true,
+      "camera_offset_fov_preserved": true,
+      "source_video_sha256": "df7c8ebfdab0dcfc0cfb7d918d99549564042827f6ac595dbc87fe3393766099"
+    },
+    {
+      "take": "fort-merchant",
+      "selected_frames": 27,
+      "player_travel_metres": 3.723,
+      "player_in_frame": true,
+      "walkable_and_draw_state_unchanged": true,
+      "camera_offset_fov_preserved": true,
+      "source_video_sha256": "956a1ed8e998f685b06194f626b56da2bf8497299aa4ea4639cf1fc1863d89e8"
+    },
+    {
+      "take": "camp",
+      "selected_frames": 28,
+      "player_travel_metres": 5.357,
+      "player_in_frame": true,
+      "walkable_and_draw_state_unchanged": true,
+      "camera_offset_fov_preserved": true,
+      "source_video_sha256": "981f514ce5b941961d564996c51181d9fa94dbd7a185f7ad6e0b6aa7ed90e039"
+    }
+  ],
+  "unchanged_encoded_other_clips": 25,
+  "vegetation_percent": 350,
+  "dust_storm_shots": 3,
+  "boar_appearances": 1,
+  "audio_and_cut_timing_unchanged": true,
+  "protected_files_verified": 12,
+  "previous_movie_unchanged": true,
+  "integrated_lufs": -16.03,
+  "true_peak_db": -2.69,
+  "video_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d"
+}

@@ -1,0 +1,120 @@
+{
+  "status": "technical checks passed; human review pending",
+  "seconds": 30.0,
+  "frames": 900,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "vegetation_percent": 300,
+  "gameplay_captures": [
+    {
+      "take": "spiders",
+      "frames": 240,
+      "vegetation_percent": 300,
+      "vegetation_instances": 929,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "burrows",
+      "frames": 240,
+      "vegetation_percent": 300,
+      "vegetation_instances": 759,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "swarm",
+      "frames": 240,
+      "vegetation_percent": 300,
+      "vegetation_instances": 797,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "sentries",
+      "frames": 240,
+      "vegetation_percent": 300,
+      "vegetation_instances": 873,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "red-bees",
+      "frames": 180,
+      "vegetation_percent": 300,
+      "vegetation_instances": 925,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "demolition",
+      "frames": 240,
+      "vegetation_percent": 300,
+      "vegetation_instances": 808,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "crossfire",
+      "frames": 300,
+      "vegetation_percent": 300,
+      "vegetation_instances": 808,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "stampede",
+      "frames": 300,
+      "vegetation_percent": 300,
+      "vegetation_instances": 832,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "boar",
+      "frames": 540,
+      "vegetation_percent": 300,
+      "vegetation_instances": 777,
+      "gameplay_and_sound_timing_unchanged": true
+    },
+    {
+      "take": "treasure",
+      "frames": 150,
+      "vegetation_percent": 300,
+      "vegetation_instances": 925,
+      "gameplay_and_sound_timing_unchanged": true
+    }
+  ],
+  "storm_shots": [
+    {
+      "name": "Spider rush",
+      "start": 1.3666666666666667,
+      "seconds": 0.9,
+      "strength": 0.85
+    },
+    {
+      "name": "Charge escape",
+      "start": 19.566666666666666,
+      "seconds": 0.9,
+      "strength": 0.85
+    },
+    {
+      "name": "Last gunfight dodge",
+      "start": 26.366666666666667,
+      "seconds": 0.9333333333333333,
+      "strength": 0.85
+    }
+  ],
+  "hub_camera": {
+    "gameplay_take": "red-bees",
+    "zoom_percent": 255,
+    "yaw_offset_radians": 0,
+    "fov_degrees": 45,
+    "post_crop_zoom": 1.04,
+    "camera_motion": "fixed offset and focus; no dolly"
+  },
+  "authored_hub_plants": "Original authored placements; the procedural vegetation density control applies to canyon scenery.",
+  "boar_appearances": 1,
+  "picture_shots": 28,
+  "action_timing_unchanged": true,
+  "aligned_focus_sounds": 23,
+  "protected_files_verified": 12,
+  "previous_movie_unchanged": true,
+  "integrated_lufs": -16.03,
+  "true_peak_db": -2.69,
+  "video_sha256": "f4d8b55651ddb9c77dbab4e42921b3e5f86483c278f750479c14e82f22b9173f"
+}

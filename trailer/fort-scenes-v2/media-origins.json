@@ -1,0 +1,358 @@
+[
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/boar/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/boar/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/boar/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/boar/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/boar/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/boar/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/boar/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/boar/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/burrows/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/burrows/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/burrows/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/burrows/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/burrows/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/burrows/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/burrows/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/burrows/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/video.mp4",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/events.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/trace.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/visual.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/capture.json",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/camp/shot.txt",
+    "origin": "artifacts/trailer-fort-scenes-v2/camp/shot.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/crossfire/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/crossfire/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/demolition/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/demolition/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/demolition/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/demolition/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/demolition/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/demolition/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/demolition/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/demolition/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/video.mp4",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/events.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/trace.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/visual.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/capture.json",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/fort-merchant/shot.txt",
+    "origin": "artifacts/trailer-fort-scenes-v2/fort-merchant/shot.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/red-bees/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/red-bees/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/sentries/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/sentries/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/sentries/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/sentries/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/sentries/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/sentries/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/sentries/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/sentries/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/spiders/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/spiders/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/spiders/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/spiders/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/spiders/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/spiders/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/spiders/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/spiders/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/stampede/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/stampede/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/stampede/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/stampede/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/stampede/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/stampede/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/stampede/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/stampede/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/swarm/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/swarm/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/swarm/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/swarm/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/swarm/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/swarm/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/swarm/room.txt",
+    "origin": "artifacts/trailer-vegetation-350/swarm/room.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/video.mp4",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/events.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/trace.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/visual.csv",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/capture.json",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/train/shot.txt",
+    "origin": "artifacts/trailer-fort-scenes-v2/train/shot.txt"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/video.mp4",
+    "origin": "artifacts/trailer-vegetation-350/treasure/video.mp4"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/events.csv",
+    "origin": "artifacts/trailer-vegetation-350/treasure/events.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/trace.csv",
+    "origin": "artifacts/trailer-vegetation-350/treasure/trace.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/visual.csv",
+    "origin": "artifacts/trailer-vegetation-350/treasure/visual.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/actions.csv",
+    "origin": "artifacts/trailer-vegetation-350/treasure/actions.csv"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/treasure/capture.json",
+    "origin": "artifacts/trailer-vegetation-350/treasure/capture.json"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/audio/music.wav",
+    "origin": "artifacts/trailer-fort-scenes-v2/edit/music.wav"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/audio/effects.wav",
+    "origin": "artifacts/trailer-fort-scenes-v2/edit/effects.wav"
+  },
+  {
+    "archive": "trailer/fort-scenes-v2/source-media/audio/master.wav",
+    "origin": "artifacts/trailer-fort-scenes-v2/edit/master.wav"
+  }
+]

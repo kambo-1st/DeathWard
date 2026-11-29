@@ -1,0 +1,143 @@
+{
+  "status": "technical checks passed; human review pending",
+  "seconds": 30.0,
+  "frames": 900,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "vegetation_percent": 350,
+  "gameplay_captures": [
+    {
+      "take": "spiders",
+      "frames": 240,
+      "vegetation_percent": 350,
+      "previous_instances": 929,
+      "vegetation_instances": 1016,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "burrows",
+      "frames": 240,
+      "vegetation_percent": 350,
+      "previous_instances": 759,
+      "vegetation_instances": 854,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "swarm",
+      "frames": 240,
+      "vegetation_percent": 350,
+      "previous_instances": 797,
+      "vegetation_instances": 902,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "sentries",
+      "frames": 240,
+      "vegetation_percent": 350,
+      "previous_instances": 873,
+      "vegetation_instances": 968,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "red-bees",
+      "frames": 180,
+      "vegetation_percent": 350,
+      "previous_instances": 925,
+      "vegetation_instances": 1008,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "demolition",
+      "frames": 240,
+      "vegetation_percent": 350,
+      "previous_instances": 808,
+      "vegetation_instances": 909,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "crossfire",
+      "frames": 300,
+      "vegetation_percent": 350,
+      "previous_instances": 808,
+      "vegetation_instances": 909,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "stampede",
+      "frames": 300,
+      "vegetation_percent": 350,
+      "previous_instances": 832,
+      "vegetation_instances": 935,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "boar",
+      "frames": 540,
+      "vegetation_percent": 350,
+      "previous_instances": 777,
+      "vegetation_instances": 863,
+      "gameplay_events_camera_weather_unchanged": true
+    },
+    {
+      "take": "treasure",
+      "frames": 150,
+      "vegetation_percent": 350,
+      "previous_instances": 925,
+      "vegetation_instances": 1008,
+      "gameplay_events_camera_weather_unchanged": true
+    }
+  ],
+  "storm_shots": [
+    {
+      "name": "Spider rush",
+      "start": 1.3666666666666667,
+      "seconds": 0.9,
+      "strength": 0.85
+    },
+    {
+      "name": "Charge escape",
+      "start": 19.566666666666666,
+      "seconds": 0.9,
+      "strength": 0.85
+    },
+    {
+      "name": "Last gunfight dodge",
+      "start": 26.366666666666667,
+      "seconds": 0.9333333333333333,
+      "strength": 0.85
+    }
+  ],
+  "reused_hub_sources": [
+    {
+      "take": "train",
+      "source_video_sha256": "22872062af55126f8fb66bbe787eaed1dc1fac5186861445f3bd183843d4e6a2"
+    },
+    {
+      "take": "fort-merchant",
+      "source_video_sha256": "1ae30fc03d26653e750c1505d85a26ea04917e23d23277b6b795e3acf0953d8a"
+    },
+    {
+      "take": "camp",
+      "source_video_sha256": "4878ba45de86a7460a52d08d47b75987eaeaae5272b8c3379ee51ba9e89f4cd9"
+    }
+  ],
+  "hub_camera": {
+    "gameplay_take": "red-bees",
+    "zoom_percent": 255,
+    "yaw_offset_radians": 0,
+    "fov_degrees": 45,
+    "post_crop_zoom": 1.04,
+    "camera_motion": "fixed offset and focus; no dolly"
+  },
+  "authored_hub_plants": "Original authored placements; the procedural vegetation density control applies to canyon scenery.",
+  "boar_appearances": 1,
+  "picture_shots": 28,
+  "edit_and_audio_unchanged": true,
+  "protected_files_verified": 12,
+  "previous_movie_unchanged": true,
+  "integrated_lufs": -16.03,
+  "true_peak_db": -2.69,
+  "video_sha256": "7a88d90f0e306dd753418847532fc7e10f491c2030de95047745e180a090d50c"
+}

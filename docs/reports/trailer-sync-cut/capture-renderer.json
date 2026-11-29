@@ -1,0 +1,10 @@
+{
+  "production_renderer_sha256": "589a4f610cdffe745caa6973d2258b050cd9fa06d1de64031bf3e1aa1a9096f3",
+  "capture_renderer_sha256": "09b1c703f42a015a22d95e031fbccceff2ee7cdc76b332385dc0bd26a0e39790",
+  "changes": [
+    "Skip enemyWarning draw call (includes boar windup ring and mounted-gun aim rays)",
+    "Suppress circle and wire-sphere primitives in capture Renderer.cpp",
+    "Keep real projectiles, trails, sparks, meshes, shadows and physical effects"
+  ],
+  "production_source_modified": false
+}

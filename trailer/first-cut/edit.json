@@ -1,0 +1,26 @@
+{
+  "title": "Roughshod — 30 second gameplay teaser, first cut",
+  "fps": 30,
+  "resolution": [1920,1080],
+  "output": "trailer/first-cut/roughshod-first-cut.mp4",
+  "music": {
+    "file": "trailer/southern-grit_short-03.wav",
+    "in_seconds": 0,
+    "gain": 0.32,
+    "end_card_gain": 0.40,
+    "fade_in_seconds": 0.08,
+    "fade_out_seconds": 1.15,
+    "duck_on_gunshot": 0.16,
+    "duck_on_explosion": 0.28
+  },
+  "effects": {"gain": 0.85, "random_seed": 291126, "tail_seconds": 0.18},
+  "master": {"integrated_lufs": -16, "true_peak_db": -1.5, "loudness_range": 11},
+  "shots": [
+    {"name":"Gunfight and dodge", "take":"gunfight", "in_frame":60, "frames":165},
+    {"name":"Dynamite against a crowd", "take":"dynamite", "in_frame":20, "frames":165},
+    {"name":"Collect a treasure upgrade", "take":"treasure", "in_frame":0, "frames":110},
+    {"name":"Red bees", "take":"red-bees", "in_frame":60, "frames":164},
+    {"name":"Boss encounter", "take":"boss", "in_frame":60, "frames":200},
+    {"name":"Roughshod end card", "image":"docs/artifacts/roughshod-steam-banner-2026-11-19/roughshod-banner.png", "frames":96, "zoom_end":1.025, "fade_out_frames":8}
+  ]
+}

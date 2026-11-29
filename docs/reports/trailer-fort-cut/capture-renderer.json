@@ -1,0 +1,12 @@
+{
+  "production_renderer_sha256": "589a4f610cdffe745caa6973d2258b050cd9fa06d1de64031bf3e1aa1a9096f3",
+  "capture_renderer_sha256": "f63f34b45b2b61225ac87a99c9b1b7707f8e284ff7962b6ab0f9527edb052556",
+  "changes": [
+    "Skip enemyWarning draw call (includes boar windup ring and mounted-gun aim rays)",
+    "Suppress circle and wire-sphere primitives in capture Renderer.cpp",
+    "Keep real projectiles, trails, sparks, meshes, shadows and physical effects",
+    "Omit hub HUD and shared overlays while keeping original scene and actor passes",
+    "Use the existing story morning lighting rig for fort views"
+  ],
+  "production_source_modified": false
+}

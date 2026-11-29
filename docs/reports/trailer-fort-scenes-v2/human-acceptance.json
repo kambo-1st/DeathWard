@@ -1,0 +1,9 @@
+{
+  "accepted_date": "2026-11-29",
+  "user_message": "ok, commit, keepr it, add instruction for furtther changes...",
+  "scope": "Preserve the current 30-second Fort scenes v2 trailer and editable sources; commit the trailer work and document further changes.",
+  "video": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+  "video_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "production_game_changed": false,
+  "published_or_pushed": false
+}

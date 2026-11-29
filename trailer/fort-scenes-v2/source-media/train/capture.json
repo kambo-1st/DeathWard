@@ -1,0 +1,47 @@
+{
+  "shot": {
+    "description": "Pass the steaming locomotive with the engine fully framed",
+    "start": [
+      -20,
+      22
+    ],
+    "goal": [
+      -28,
+      22
+    ],
+    "focus": [
+      -22,
+      1.8,
+      19
+    ],
+    "offset": [
+      9.019607843137255,
+      11.764705882352942,
+      9.019607843137255
+    ],
+    "travel": [
+      0,
+      0,
+      0
+    ],
+    "wait": 0,
+    "preroll": 4.2
+  },
+  "command": [
+    "/tmp/roughshod-fort-scenes-v2/hub_capture",
+    "--spec",
+    "/home/kambo/workspace/DeathWard/artifacts/trailer-fort-scenes-v2/train/shot.txt",
+    "--out",
+    "/home/kambo/workspace/DeathWard/artifacts/trailer-fort-scenes-v2/train",
+    "--frames",
+    "60",
+    "--width",
+    "1920",
+    "--height",
+    "1080"
+  ],
+  "frames": 60,
+  "capture_returncode": 0,
+  "encoder_returncode": 0,
+  "elapsed_seconds": 7.223233958007768
+}

@@ -1,0 +1,9 @@
+{
+ "resolution":[1920,1080],"fps":30,
+ "takes":[
+  {"name":"demolition","stage":"powder-yard","seed":0,"room":0,"mode":"bomb","seconds":8,"zoom":235,"yaw":0},
+  {"name":"crossfire","stage":"powder-yard","seed":0,"room":0,"mode":"combat","seconds":10,"zoom":255,"yaw":0.18},
+  {"name":"stampede","stage":"stampede","seed":4,"room":0,"mode":"bait","seconds":10,"zoom":240,"yaw":-0.3},
+  {"name":"boar","stage":"boar-pit","seed":9,"room":0,"mode":"dodge","seconds":18,"zoom":215,"yaw":0.25}
+ ]
+}

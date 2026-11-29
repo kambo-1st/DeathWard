@@ -1,0 +1,47 @@
+{
+  "shot": {
+    "description": "Walk across the clear front of the trading wagon",
+    "start": [
+      19,
+      5
+    ],
+    "goal": [
+      18,
+      9
+    ],
+    "focus": [
+      12,
+      -2,
+      7
+    ],
+    "offset": [
+      9.019607843137255,
+      11.764705882352942,
+      9.019607843137255
+    ],
+    "travel": [
+      0,
+      0,
+      0
+    ],
+    "wait": 0,
+    "preroll": 4.2
+  },
+  "command": [
+    "/tmp/roughshod-fort-scenes-v2/hub_capture",
+    "--spec",
+    "/home/kambo/workspace/DeathWard/artifacts/trailer-fort-scenes-v2/fort-merchant/shot.txt",
+    "--out",
+    "/home/kambo/workspace/DeathWard/artifacts/trailer-fort-scenes-v2/fort-merchant",
+    "--frames",
+    "60",
+    "--width",
+    "1920",
+    "--height",
+    "1080"
+  ],
+  "frames": 60,
+  "capture_returncode": 0,
+  "encoder_returncode": 0,
+  "elapsed_seconds": 9.267205327982083
+}

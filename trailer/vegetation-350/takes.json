@@ -1,0 +1,124 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "takes": [
+    {
+      "name": "spiders",
+      "stage": "spider-gully",
+      "seed": 2,
+      "room": 1,
+      "mode": "combat",
+      "seconds": 8,
+      "zoom": 265,
+      "yaw": -0.7,
+      "vegetation": 350,
+      "storm": 0.85,
+      "storm-start": 2.3833333333333333,
+      "storm-end": 3.783333333333333
+    },
+    {
+      "name": "burrows",
+      "stage": "burrow-crossing",
+      "seed": 3,
+      "room": 0,
+      "mode": "dodge",
+      "seconds": 8,
+      "zoom": 270,
+      "yaw": 0.65,
+      "vegetation": 350
+    },
+    {
+      "name": "swarm",
+      "stage": "swarm-nest",
+      "seed": 0,
+      "room": 8,
+      "mode": "dodge",
+      "seconds": 8,
+      "zoom": 250,
+      "yaw": -0.5,
+      "vegetation": 350
+    },
+    {
+      "name": "sentries",
+      "stage": "sentry-pass",
+      "seed": 5,
+      "room": 0,
+      "mode": "barrel",
+      "seconds": 8,
+      "zoom": 270,
+      "yaw": 0.8,
+      "vegetation": 350
+    },
+    {
+      "name": "red-bees",
+      "seed": 2,
+      "room": 3,
+      "mode": "dodge",
+      "seconds": 6,
+      "zoom": 255,
+      "vegetation": 350
+    },
+    {
+      "name": "demolition",
+      "stage": "powder-yard",
+      "seed": 0,
+      "room": 0,
+      "mode": "bomb",
+      "seconds": 8,
+      "zoom": 235,
+      "yaw": 0,
+      "vegetation": 350
+    },
+    {
+      "name": "crossfire",
+      "stage": "powder-yard",
+      "seed": 0,
+      "room": 0,
+      "mode": "combat",
+      "seconds": 10,
+      "zoom": 255,
+      "yaw": 0.18,
+      "vegetation": 350,
+      "storm": 0.85,
+      "storm-start": 8.083333333333334,
+      "storm-end": 9.516666666666667
+    },
+    {
+      "name": "stampede",
+      "stage": "stampede",
+      "seed": 4,
+      "room": 0,
+      "mode": "bait",
+      "seconds": 10,
+      "zoom": 240,
+      "yaw": -0.3,
+      "vegetation": 350,
+      "storm": 0.85,
+      "storm-start": 4.05,
+      "storm-end": 5.45
+    },
+    {
+      "name": "boar",
+      "stage": "boar-pit",
+      "seed": 9,
+      "room": 0,
+      "mode": "dodge",
+      "seconds": 18,
+      "zoom": 215,
+      "yaw": 0.25,
+      "vegetation": 350
+    },
+    {
+      "name": "treasure",
+      "seed": 2,
+      "room": 7,
+      "mode": "loot",
+      "seconds": 5,
+      "zoom": 260,
+      "vegetation": 350
+    }
+  ]
+}
