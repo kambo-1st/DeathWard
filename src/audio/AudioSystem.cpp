@@ -10,7 +10,7 @@ struct Clip {
     int variants;
     float gain, cooldown;
 };
-constexpr std::array<Clip, size_t(AudioCueKind::Count)> Clips{{{"shot", 3, .8f, .045f},
+constexpr std::array<Clip, size_t(AudioCueKind::Count)> Clips{{{"revolver", 1, .8f, .045f},
                                                                {"stone", 3, .38f, .035f},
                                                                {"flesh", 3, .4f, .035f},
                                                                {"hurt", 1, .85f, .12f},
@@ -27,7 +27,7 @@ constexpr std::array<Clip, size_t(AudioCueKind::Count)> Clips{{{"shot", 3, .8f, 
                                                                {"step_gravel", 3, .5f, .16f},
                                                                {"step_wood", 3, .45f, .16f},
                                                                {"step_mine", 3, .5f, .16f},
-                                                               {"shot", 3, .45f, .07f},
+                                                               {"revolver", 1, .45f, .07f},
                                                                {"monster_attack", 1, .45f, .07f}}};
 constexpr std::array<const char *, 4> AmbienceNames{"town", "frontier", "canyon", "mine"};
 float volume(float value) {
@@ -87,7 +87,7 @@ bool saveAudioSettings(const std::filesystem::path &file, const AudioSettings &s
 }
 std::filesystem::path AudioSystem::assetDirectory() {
     const auto packaged = std::filesystem::path(GetApplicationDirectory()) / "assets/audio";
-    if (std::filesystem::exists(packaged / "shot_0.wav"))
+    if (std::filesystem::exists(packaged / "revolver.wav"))
         return packaged;
 #ifdef DEATHWARD_ASSET_DIR
     return sourceAssetDirectory() / "audio";
@@ -193,7 +193,8 @@ void AudioSystem::play(AudioCue cue, bool positional, const AudioFrame &frame,
     SetSoundPan(voice->alias, spatial.pan);
     const bool tune = cue.kind == AudioCueKind::Pickup || cue.kind == AudioCueKind::RoomClear ||
                       cue.kind == AudioCueKind::Test;
-    SetSoundPitch(voice->alias, tune ? 1.f : random_.real(.94f, 1.06f));
+    const bool gunshot = cue.kind == AudioCueKind::Shot || cue.kind == AudioCueKind::EnemyShot;
+    SetSoundPitch(voice->alias, tune ? 1.f : gunshot ? random_.real(.98f, 1.02f) : random_.real(.94f, 1.06f));
     PlaySound(voice->alias);
     nextCue_[index] = time_ + clip.cooldown;
     ++played_;

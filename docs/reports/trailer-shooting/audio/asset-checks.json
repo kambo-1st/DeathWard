@@ -1,0 +1,10 @@
+{
+  "runtime_sha256": "927b6d1eee14f35889e400b7c8a29916e17a513aaf4f10e65dd9c9dd98a24e6b",
+  "source_sha256": "d2718eafa978ff28a53d2f070d3232fead0afe2116da56dc076d6a1cf9f98c2e",
+  "staged_hash": "match",
+  "duration": 1.241111111111111,
+  "attack_over_01_seconds": 0.003945578231292517,
+  "peak": 0.8499755859375,
+  "protected_gameplay_settings_inputs": 233,
+  "raw_sources_unchanged": true
+}

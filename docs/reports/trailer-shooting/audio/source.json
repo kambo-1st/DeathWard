@@ -1,0 +1,10 @@
+{
+  "source_archive": "/mnt/e/Downloads/revolver-gun-shot-2026-11-24-03-39-25-utc.zip",
+  "archive_sha256": "1ed4ec10bc65c3dec8c94825309474168deb13f0969f6cc05a5eae74149e6fca",
+  "mp3_path": "trailer/Revolver Gun Shot.mp3",
+  "mp3_sha256": "3412e4fc13e4d16c241f48dbcdad99292b59fa5baedeeeb3c02c69dfde64b15d",
+  "wav_path": "trailer/Revolver Gun Shot.wav",
+  "wav_sha256": "d2718eafa978ff28a53d2f070d3232fead0afe2116da56dc076d6a1cf9f98c2e",
+  "mp3_matches_archive": true,
+  "wav": "Original PCM from the same supplied download; no MP3 re-encoding"
+}

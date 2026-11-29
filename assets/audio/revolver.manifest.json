@@ -1,0 +1,33 @@
+{
+  "source": "trailer/Revolver Gun Shot.wav",
+  "source_sha256": "d2718eafa978ff28a53d2f070d3232fead0afe2116da56dc076d6a1cf9f98c2e",
+  "source_channels": 2,
+  "source_frames": 125409,
+  "source_duration": 2.8437414965986396,
+  "file": "revolver.wav",
+  "sha256": "927b6d1eee14f35889e400b7c8a29916e17a513aaf4f10e65dd9c9dd98a24e6b",
+  "sample_rate": 44100,
+  "channels": 1,
+  "frames": 54733,
+  "duration": 1.241111111111111,
+  "source_start_frame": 10094,
+  "source_end_frame": 64827,
+  "trim_leading_seconds": 0.2288888888888889,
+  "trim_trailing_seconds": 1.3737414965986394,
+  "gain": 0.8787481070166582,
+  "output_peak": 0.8499755859375,
+  "output_rms": 0.08134210845534676,
+  "processing": [
+    "stereo average to positional mono",
+    "leading silence trimmed with2ms preroll",
+    "tail below -60dBFS RMS trimmed with50ms padding",
+    "constant peak gain; no compression",
+    "0.5ms quiet-preroll fade and20ms quiet-tail fade"
+  ],
+  "takes": 1,
+  "runtime_pitch_range": [
+    0.98,
+    1.02
+  ],
+  "rights": "User-supplied recording; original asset rights apply. No license inferred."
+}

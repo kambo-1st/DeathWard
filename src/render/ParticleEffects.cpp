@@ -270,10 +270,11 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
             const auto index = size_t(e-library_.emitters.begin());
             // Keep the very short flash on the animated revolver's actual muzzle.
             const auto origin = name == "muzzle" && burst.kind == ParticleEffect::PlayerMuzzle ? muzzle : burst.position;
+            const float scale = burst.scale * (burst.kind == ParticleEffect::PlayerMuzzle ? .7f : 1.f);
             for (const auto &p : ParticleLibrary::burst(*e,burst.age,burst.seed ^ uint32_t(index*97),burst.direction)) {
-                const auto position = add(origin,mul(p.position,burst.scale));
+                const auto position = add(origin,mul(p.position,scale));
                 if (position.y < .035f) continue;
-                append(index,p,position,burst.scale,view,burst.direction);
+                append(index,p,position,scale,view,burst.direction);
             }
         }
     }

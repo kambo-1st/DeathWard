@@ -1,0 +1,21 @@
+{
+  "date_utc": "2026-11-29T13:45:53.895040+00:00",
+  "pid": 2612799,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/trailer-shooting/audio-20261129T134552Z/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/trailer-shooting/audio-20261129T134552Z/campaign.save",
+  "binary_sha256": "21c653e40c48811dfaf65589ee0869d55b93013e21c6f40b8584ecd3af7ae439",
+  "paused": true,
+  "zoom": 165,
+  "health_half_hearts": 6,
+  "visual_preferences": "DEATHWARD_VISUAL 5\n250\n1\n0\n0\n35\n",
+  "audio": "enabled; supplied revolver and existing Western score",
+  "human_acceptance": "pending",
+  "last_observed_status": "closed after successful startup; clean audio/window cleanup recorded"
+}

@@ -35,6 +35,7 @@ class Renderer {
     Action draw(const Game &game);
     bool artPoc = false;
     VisualStyle visualStyle = VisualStyle::Original;
+    int shotSize = 35;
     void setSandstormStrength(float strength) { sandstormStrength_=std::clamp(strength,0.f,1.f); }
     bool keyModelReady() const { return keyModel_.ready(); }
     bool mainFontReady() const { return mainFont_.ready(); }

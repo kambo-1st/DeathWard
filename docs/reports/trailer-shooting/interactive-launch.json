@@ -1,0 +1,21 @@
+{
+  "date_utc": "2026-11-29T13:14:29.251033+00:00",
+  "pid": 2444758,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/trailer-shooting/ready-20261129T131346Z/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/trailer-shooting/ready-20261129T131346Z/campaign.save",
+  "binary_sha256": "ab6f7c1150b97098d8920aa3fc4fb60ee167e174e6dc9a12084d0dbaee8a0b42",
+  "paused": true,
+  "zoom": 165,
+  "health_half_hearts": 6,
+  "shot_size": 35,
+  "sound": "muted; recorded pack replacement pending source path",
+  "human_acceptance": "pending"
+}

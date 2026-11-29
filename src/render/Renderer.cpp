@@ -1940,7 +1940,19 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if (p.kind == ProjectileKind::DarkBone) color={92,86,70,255};
         if(p.tint.a)color=p.tint;
         if(!p.hostile&&p.attack.capDamage>0&&!p.capSpent)color={248,166,75,255};
-        if(!p.hostile&&p.attack.rail)projectileMesh(drawPosition,p.radius,color,unit(p.velocity),3.5f);
+        if(!p.hostile&&p.kind==ProjectileKind::Bullet) {
+            // A slim directional tracer, independent of its gameplay collider.
+            // Keep item tint/size cues and the existing logical flight intact.
+            const auto axis=unit(p.velocity);
+            const float radius=visualRadius*std::clamp(shotSize,15,100)*.01f;
+            const float stretch=p.attack.rail?3.5f:2.4f;
+            projectileMesh(drawPosition,radius,color,axis,stretch);
+            const Color tip{static_cast<unsigned char>((int(color.r)+255)/2),
+                            static_cast<unsigned char>((int(color.g)+249)/2),
+                            static_cast<unsigned char>((int(color.b)+224)/2),color.a};
+            projectileMesh(add(drawPosition,mul(axis,radius*stretch*.45f)),radius*.5f,tip,axis,1.7f);
+        }
+        else if(!p.hostile&&p.attack.rail)projectileMesh(drawPosition,p.radius,color,unit(p.velocity),3.5f);
         else if(p.kind==ProjectileKind::Bone||p.kind==ProjectileKind::DarkBone)projectileMesh(drawPosition,p.radius,color,unit(p.velocity),2.8f);
         else projectileMesh(drawPosition, visualRadius, color);
     }
@@ -1964,7 +1976,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         auto drawPosition=p.position;
         if(p.playerFlight)drawPosition.y=reviewTearVisualY(*p.playerFlight,p.position.y);
         if(p.pooterFlight)drawPosition.y=std::max(p.radius,p.position.y+(-p.pooterFlight->height-23)*.03f);
-        Vector3 tail = sub(drawPosition, mul(unit(p.velocity), p.hostile ? 0.35f : p.attack.rail?1.f:0.6f));
+        const float trailScale=!p.hostile&&p.kind==ProjectileKind::Bullet?std::clamp(shotSize,15,100)*.01f:1.f;
+        Vector3 tail = sub(drawPosition, mul(unit(p.velocity), (p.hostile ? 0.35f : p.attack.rail?1.f:0.6f)*trailScale));
         DrawLine3D(tail, drawPosition, color);
         if (p.kind == ProjectileKind::Hook) {
             DrawLine3D(p.origin, p.position, Gold);
@@ -3735,6 +3748,7 @@ Action Renderer::balancePanel(const Game &game) {
 Action Renderer::draw(const Game &game) {
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
+    shotSize = game.visualSettings.shotSize;
     if (game.screen == Screen::Hub || game.screen == Screen::Expedition) {
         const float step = std::clamp(GetFrameTime(), 0.f, .1f) * .65f;
         sandstormStrength_ += std::clamp((game.sandstorm ? 1.f : 0.f) - sandstormStrength_, -step, step);
@@ -3795,7 +3809,9 @@ Action Renderer::draw(const Game &game) {
             action = Action::VegetationMore;
         panel(344, 24, 592, 94, Panel);
         text("VISUAL STYLE", 365, 46, 20, Gold);
-        text("Cycle / this session", 365, 90, 12, Muted);
+        text("SHOT SIZE "+std::to_string(game.visualSettings.shotSize)+"%",365,87,16,Paper);
+        if(button(Action::ShotSizeLess,"LESS",554,82,175,28))action=Action::ShotSizeLess;
+        if(button(Action::ShotSizeMore,"MORE",744,82,168,28))action=Action::ShotSizeMore;
         if (button(Action::CycleVisualStyle, visualStyleName(game.visualStyle), 554, 38, 358, 38))
             action = Action::CycleVisualStyle;
         if (game.screen == Screen::Expedition) {
