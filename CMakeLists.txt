@@ -442,6 +442,8 @@ if(EMSCRIPTEN)
         assets/props/hazard-models/plate-iron.glb assets/props/hazard-models/plate-iron-spent.glb
         assets/props/scene-models/pedestal-stump.glb assets/props/scene-models/bomb-bundle.glb
         assets/props/scene-models/lantern-post.glb
+        assets/props/scene-models/survey-case.glb assets/props/scene-models/story-map.glb
+        assets/props/scene-models/evidence-revolver.glb assets/props/scene-models/mission-board.glb
         assets/props/scene-models/bomb-bundle-super.glb assets/props/scene-models/bomb-bundle-hot.glb
         assets/props/scene-models/bomb-bundle-sad.glb assets/props/scene-models/bomb-bundle-brimstone.glb)
     file(GLOB mechanics_assets CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/mechanics/*.mechanics")

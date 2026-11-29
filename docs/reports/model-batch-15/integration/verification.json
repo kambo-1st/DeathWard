@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "production_mapping_enabled": true,
+  "source_settings_inputs_unchanged": 14,
+  "candidate_runtime_staging_hashes": 4,
+  "board_mount": "existing owned fence post,14th protected input; no replacement of source frame",
+  "actual_game_scenes": 8,
+  "rendered_undrawn_steps": 120,
+  "record_clicks_and_revisit": "pass",
+  "hub_mission_interaction": "Black Creek/Frontier pass; Fort Mercy quest gating retained",
+  "final_board_views_and_button": "pass",
+  "retry_and_staged_apply": "pass",
+  "same_build_record_resume": "pass",
+  "final_build_fresh_process_resume": "pass",
+  "focused_suites_passed": [
+    "arrival_quest",
+    "imported_town_navigation"
+  ],
+  "open_failure": {
+    "suite": "expedition",
+    "section": "saveCompatibility",
+    "message": "Invalid save collection size",
+    "test_and_persistence_code": "unchanged",
+    "preceding_sections_completed": [
+      "plans",
+      "layouts",
+      "journey",
+      "witnesses"
+    ]
+  },
+  "original_preset_zoom": 165,
+  "vegetation": 250,
+  "visual_helpers": false,
+  "review_health_half_hearts": 6,
+  "review_context": "cleared generated encounters; no extra currency/items granted; normal debug-clear drops may remain",
+  "browser": "preload entries only; build not run",
+  "cross_build_migration": "not established",
+  "optimization": "deferred",
+  "previous_executable": "preserved and hash checked",
+  "build_fingerprint": "feb9d41f1f05100d8e6383c1786a5f420dc50455890977327704e89ce2a97e4a",
+  "binary_sha256": "40faebef5cdaf2d4b0b2b2d1676658036e3d1d470609e007588657d0a6f0a245",
+  "human_acceptance": "scoped human appearance accepted",
+  "acceptance_record": "../human-acceptance.json",
+  "commit": "included in requested batch15 commit; see repository history"
+}

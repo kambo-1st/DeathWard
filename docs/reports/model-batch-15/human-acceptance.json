@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "user_quote": "nice, commit, whats next?",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "scope": "combined main-game appearance handoff: survey suitcase/map, existing story evidence and mission boards in the three supported hubs",
+  "status": "scoped human appearance accepted",
+  "independent_manual_interaction_coverage": "not inferred; automated interaction coverage is recorded separately",
+  "native_parity_acceptance": false,
+  "cross_build_migration_acceptance": false,
+  "open_regression": "expedition/saveCompatibility: Invalid save collection size",
+  "checkpoint": "included in requested batch15 commit; see repository history",
+  "next_proposal": {
+    "roles": [
+      "surgeon",
+      "treatment counter",
+      "medical kit"
+    ],
+    "scope": "existing later-floor service visuals",
+    "workflow": "owned-pack candidates before model selection and integration",
+    "selected": false
+  }
+}

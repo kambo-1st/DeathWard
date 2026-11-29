@@ -217,7 +217,8 @@ void Game::launch(bool freeMission) {
     // starting another run requires the explicit Retreat/death/retry workflow.
     if(run){seedText=std::to_string(run->expedition.seed);return;}
 
-    if(!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
+    const bool storyReview=reviewStoryModel>=0&&reviewStoryModel<5;
+    if(!storyReview&&!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
         requestQuestAction();return;
     }
     uint64_t seed = 0;
@@ -226,12 +227,17 @@ void Game::launch(bool freeMission) {
         error = "Enter a whole-number seed (up to 20 digits).";
         return;
     }
-    const bool search=!freeMission&&arrivalActive()&&ArrivalQuest::tutorialReady(campaign.data().world);
-    const bool account=!freeMission&&arrivalActive()&&ArrivalQuest::testimonyReady(campaign.data().world);
+    const bool search=storyReview?reviewStoryModel==0:!freeMission&&arrivalActive()&&ArrivalQuest::tutorialReady(campaign.data().world);
+    const bool account=storyReview?reviewStoryModel>0:!freeMission&&arrivalActive()&&ArrivalQuest::testimonyReady(campaign.data().world);
+    int firstFloor=0;
+    if(storyReview&&account){
+        const ExpeditionPlan plan(seed,false,WitnessAccount::Rourke,expeditionPacing);
+        for(int i=0;i<plan.floorCount;++i)if(int(plan.storyAt(i))==reviewStoryModel){firstFloor=i;break;}
+    }
     const auto theme = search||account?MissionTheme::Canyon:resolveTheme(themeChoice, seed);
     auto candidate = std::make_unique<Simulation>(seed, campaign.data().nextRunId, campaign.data().world,
                                                   theme, visualSettings.canyonRiver,search,
-                                                  account?WitnessAccount::Rourke:WitnessAccount::None,0,expeditionPacing,defaultMechanics(),
+                                                  account?WitnessAccount::Rourke:WitnessAccount::None,firstFloor,expeditionPacing,defaultMechanics(),
                                                   nextBalancePreset?nextBalancePreset->roomSizeScale:1,
                                                   nextBalancePreset?nextBalancePreset->roomMinHalfTiles:0,
                                                   nextBalancePreset?nextBalancePreset->roomMaxHalfTiles:0,
@@ -310,6 +316,9 @@ void Game::perform(Action action) {
         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
         if(journalVisible()&&action!=Action::CloseJournal&&action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
         switch (action) {
+        case Action::NextStoryModelReview:
+            if(reviewStoryModel>=0)showStoryModelReview((reviewStoryModel+1)%8);
+            break;
         case Action::OpenBalance:
             if(!run||(!run->dead&&!run->finished)) {
                 balanceOpen=true;balancePathEditing=false;resetPointerInput();accumulator=0;
@@ -1301,6 +1310,7 @@ bool Game::pointerOverControls() const {
     const Vector2 mouse = GetMousePosition();
     const float x = mouse.x * 1280.0f / float(GetScreenWidth());
     const float y = mouse.y * 800.0f / float(GetScreenHeight());
+    if(reviewStoryModel>=0&&x>=420&&x<=860&&y>=82&&y<=155)return true;
     if (screen == Screen::Expedition && run && run->shopOpen)
         return true;
     if (x >= 1040 && x <= 1256 && y >= 2 && y <= 20)

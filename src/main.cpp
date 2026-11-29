@@ -63,6 +63,7 @@ int main(int argc, char **argv) {
     bool reviewSceneModels=false,reviewMedicineModels=false,reviewPickupModels=false,reviewBreakableModels=false,reviewSacrifice=false,reviewModelBatch=false,reviewSupportModels=false,reviewCollectibleModels=false,reviewFlyModels=false,reviewSupplyModels=false,reviewProvisionModels=false,reviewFinalModels=false;
     bool reviewGoldenChest=false,reviewWoodenChests=false,reviewWireCoatHanger=false,reviewChestPool=false,reviewSqueezy=false,reviewLatchKey=false,reviewSecretRoom=false,reviewSuperSecretRoom=false,reviewCoinBeggar=false,reviewBeggarExplosions=false;
     bool reviewSupportDetails=false;
+    bool reviewStoryModels=false;
     bool reviewActives=false,reviewTrinkets=false,reviewPowerups=false,reviewShopPurchase=false,reviewShopKeyPurchase=false,reviewShopStock=false,reviewShopBattery=false,reviewShopGrabBag=false,reviewGoldenKey=false;
     std::optional<float> cinematicTime;
     std::string screenshot, scene = "combat";
@@ -115,6 +116,7 @@ int main(int argc, char **argv) {
         else if(arg=="--review-sacrifice")reviewSacrifice=true;
         else if(arg=="--review-model-batch")reviewModelBatch=true;
         else if(arg=="--review-support-details")reviewSupportDetails=true;
+        else if(arg=="--review-story-models")reviewStoryModels=true;
         else if(arg=="--review-scene-models")reviewSceneModels=true;
         else if(arg=="--review-medicine-models")reviewMedicineModels=true;
         else if(arg=="--review-pickup-models")reviewPickupModels=true;
@@ -377,6 +379,7 @@ int main(int argc, char **argv) {
                          " --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n"
                          " --review-model-batch      Three-model visual fixture with 20 test coins\n"
                          " --review-support-details  Shop and test miner; cup, dropped hat and debris review\n"
+                         " --review-story-models    Interactive case, evidence and town-board review\n"
                          " --review-scene-models      Natural stump pedestal and two test carry/throw bombs\n"
                          " --review-medicine-models   Three pill flasks and Temperance; normal health\n"
                          " --review-pickup-models     Full/half hearts, 1/5/10 coins, single/double TNT; test injury\n"
@@ -614,10 +617,14 @@ int main(int argc, char **argv) {
                     throw std::runtime_error("Could not reload the upgraded town navigation.");
                 game.updateCamera(1);
             }
-        if(startExpedition&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
+        if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
             game.launch(true);
             if(!game.run)throw std::runtime_error(game.error);
             if(practiceBatch){game.run->startPractice(practiceBatch);game.updateCamera(1);}
+        }
+        if(reviewStoryModels){
+            if(game.run)game.reviewStoryModel=game.run->surveyTutorial?0:int(game.run->expedition.storyAt(game.run->floor));
+            else game.showStoryModelReview(0);
         }
         dw::Renderer renderer;
         const dw::Game::SceneryPicker pickScenery = [&](const auto &run, const auto &camera, Ray ray) {

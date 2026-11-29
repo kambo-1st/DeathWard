@@ -907,6 +907,17 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
     const auto &lighting = westernScene_.lighting();
+    if(run.surveyTutorial)storyPropModels_.prepareSurvey();
+    for(const auto &site:run.arena.rooms)if(site.story!=StoryRoom::None&&distance(run.player.position,site.objective)<60)
+        storyPropModels_.prepareEvidence(site.story);
+    const auto drawStoryProps=[&](Shader shader,Texture2D shadowMap){
+        if(run.surveyTutorial&&storyPropModels_.surveyReady()&&distance(run.player.position,run.surveyPosition())<60){
+            const auto p=run.surveyPosition();storyPropModels_.survey({p.x,0,p.z},shader,shadowMap);
+        }
+        for(const auto &site:run.arena.rooms)if(site.story!=StoryRoom::None&&storyPropModels_.evidenceReady(site.story)&&distance(run.player.position,site.objective)<60){
+            const auto p=site.objective;storyPropModels_.evidence({p.x,0,p.z},site.story,shader,shadowMap);
+        }
+    };
     auto visible = [&](Box box) {
         Vector3 nearest{std::clamp(run.player.position.x, box.min.x, box.max.x), run.player.position.y,
                         std::clamp(run.player.position.z, box.min.z, box.max.z)};
@@ -1134,7 +1145,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             lanternPost(run.arena.entrance);
             lanternPost(run.arena.exit);
         }
-        if(run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
+        if(run.surveyTutorial&&!storyPropModels_.surveyReady()&&distance(run.player.position,run.surveyPosition())<60) {
             const auto p=run.surveyPosition();
             // A low leather case with folded survey sheets, in both light and depth passes.
             DrawCube({p.x,.22f,p.z},1.4f,.44f,.9f,{91,55,32,255});
@@ -1145,6 +1156,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &site:run.arena.rooms) {
             if(site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
             const auto p=site.objective;
+            if(storyPropModels_.evidenceReady(site.story)){
+                storyPropModels_.evidenceCues({p.x,0,p.z},site.story);continue;
+            }
             // Low evidence displays stay walkable; substantial dressing uses the
             // same generated collision boxes as the imported scenery models.
             DrawCube({p.x,.13f,p.z},1.25f,.26f,.85f,{91,55,32,255});
@@ -1353,6 +1367,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawFloorHazards(meshDepth,{});
         drawPedestalsAndBombs(meshDepth,{});
         drawLanternPosts(meshDepth,{});
+        drawStoryProps(meshDepth,{});
         drawPickupModels(meshDepth,{});
         drawPillModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
@@ -1428,6 +1443,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawFloorHazards(lighting.actorShader(),lighting.texture());
     drawPedestalsAndBombs(lighting.actorShader(),lighting.texture());
     drawLanternPosts(lighting.actorShader(),lighting.texture());
+    drawStoryProps(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
@@ -2060,12 +2076,14 @@ Action Renderer::hub(const Game &game) {
     animalModels_.prepare(game.animals);
     characterModels_.prepare(game.characters);
     characterModels_.prepare(game.questCharacters);
+    storyPropModels_.prepareBoard();
     townScene_.setPlayerOcclusion(game.camera, town.player.position);
     townScene_.prepareLighting(game.camera, [&](Shader depth) {
         playerModel_.draw(town.player, false, depth);
         animalModels_.draw(game.animals, depth);
         characterModels_.draw(game.characters, depth);
         characterModels_.draw(game.questCharacters, depth);
+        if(storyPropModels_.boardReady())storyPropModels_.board(town.mission,depth);
     });
     townScene_.prepareSandstorm(game.camera, sandstormStrength_, [&](Vector3 p) { return town.height(p); });
     postProcess_.begin(game.arrivalActive()&&!ArrivalQuest::morning(world)?Color{158,127,115,255}:WorldSky,
@@ -2079,9 +2097,12 @@ Action Renderer::hub(const Game &game) {
     if(const auto marker=game.questMarker();game.visualSettings.visualHelpers&&marker&&!game.questDialogueOpen())
         DrawCircle3D(add(marker->approach,{0,.08f,0}),.85f,{1,0,0},90,Gold);
     const auto board = town.mission;
+    if(storyPropModels_.boardReady())storyPropModels_.board(board,townScene_.actorShader(),townScene_.shadowTexture());
+    else {
     DrawCylinder({board.x, board.y, board.z}, .09f, .12f, 1.8f, 6, Color{62, 42, 30, 255});
     DrawCube({board.x, board.y + 1.6f, board.z}, 1.5f, .95f, .12f, Color{91, 62, 39, 255});
     DrawCube({board.x, board.y + 1.6f, board.z + .075f}, 1.05f, .65f, .025f, Paper);
+    }
     if(game.visualSettings.visualHelpers) DrawCircle3D({board.x, board.y + .06f, board.z}, 1.2f, {1, 0, 0}, 90, Gold);
     if (playerModel_.loaded())
         playerModel_.draw(town.player, false, townScene_.actorShader(), townScene_.shadowTexture());
@@ -3747,6 +3768,11 @@ Action Renderer::draw(const Game &game) {
                 action = Action::Hub;
         }
         break;
+    }
+    if(game.reviewStoryModel>=0&&!game.journalVisible()&&!game.letterVisible()&&!game.balanceOpen&&!game.buildOpen&&!game.controlsOpen&&!game.questDialogueOpen()){
+        panel(420,82,440,73,Panel);
+        text(game.storyModelReviewLabel(),435,92,16,Gold);
+        if(button(Action::NextStoryModelReview,"NEXT SCENE",530,118,220,30))action=Action::NextStoryModelReview;
     }
     if (game.paused && (game.screen == Screen::Hub || game.screen == Screen::Expedition)) {
         if(game.run&&button(Action::InspectBuild,"BUILD",915,124,150,34))action=Action::InspectBuild;

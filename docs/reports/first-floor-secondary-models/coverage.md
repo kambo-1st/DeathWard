@@ -1,5 +1,9 @@
 # Opening-floor model coverage
 
+**Batch15 accepted checkpoint, 2026-11-29:** [selected tutorial case, story evidence and three hub boards](../model-batch-15/integration/README.md) now use owned meshes; scene interactions and scoped saves pass. The original frame uses an existing owned support post on uneven hub sites. The combined appearance handoff is [human-accepted](../model-batch-15/human-acceptance.json) and included in this requested checkpoint. The expedition suite retains an open historical save-compatibility fixture failure; the arrival and hub-navigation suites pass. This remains outside the bounded ordinary opening-floor pass. Next proposed candidates are the existing later-floor surgeon, treatment counter and medical kit; no next-batch selection or implementation is enabled.
+
+**Checkpoint and next scope, 2026-11-29:** batch14 support details and the helper toggle are committed as `8e057cf6`. [Batch15 candidates](../model-batch-15/README.md) cover the existing tutorial case, story evidence and town board; no new mapping is enabled. These props are outside the bounded ordinary opening-floor pass. Selection/integration and combined human acceptance remain pending.
+
 **Batch14 scoped acceptance, 2026-11-29:** the user accepted the combined support-details review. Cup/token, original hat and low planks are included in the continuation checkpoint alongside the separately verified helper toggle. The bounded opening-floor pass retains its explicit exceptions. Tutorial/story/hub candidates are the next separate visual scope.
 
 **Batch14 integrated, 2026-11-29:** selected A/A/A support details now use four owned-source meshes for the cup/token, dropped miner hat and destroyed shop planks. [Integration and scoped verification](../first-floor-model-batch-14/integration/README.md) pass; human acceptance and commit remain pending. The accepted15-combat/23-item counts and prior explicit retentions are unchanged.

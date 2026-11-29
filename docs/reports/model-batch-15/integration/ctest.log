@@ -1,0 +1,17 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  11: expedition
+1/3 Test  #11: expedition .......................***Failed   30.57 sec
+FAIL Invalid save collection size
+
+    Start  16: arrival_quest
+2/3 Test  #16: arrival_quest ....................   Passed    2.24 sec
+    Start 148: imported_town_navigation
+3/3 Test #148: imported_town_navigation .........   Passed    0.12 sec
+
+67% tests passed, 1 tests failed out of 3
+
+Total Test time (real) =  32.94 sec
+
+The following tests FAILED:
+	 11 - expedition (Failed)
+Errors while running CTest

@@ -1,0 +1,11 @@
+Consolidate compiler generated dependencies of target deathward_core
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_expedition_tests
+[100%] Building CXX object CMakeFiles/deathward_expedition_tests.dir/tests/expedition_tests.cpp.o
+[100%] Linking CXX executable deathward_expedition_tests
+[100%] Built target deathward_expedition_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_arrival_quest_tests
+[100%] Building CXX object CMakeFiles/deathward_arrival_quest_tests.dir/tests/arrival_quest_tests.cpp.o
+[100%] Linking CXX executable deathward_arrival_quest_tests
+[100%] Built target deathward_arrival_quest_tests

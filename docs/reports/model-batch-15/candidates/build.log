@@ -1,0 +1,7 @@
+/home/kambo/workspace/DeathWard/docs/reports/model-batch-15/candidates/render.cpp: In function ‘int main()’:
+/home/kambo/workspace/DeathWard/docs/reports/model-batch-15/candidates/render.cpp:64:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   64 |  for(auto &model:models)model.unload();font.unload();CloseWindow();
+      |  ^~~
+/home/kambo/workspace/DeathWard/docs/reports/model-batch-15/candidates/render.cpp:64:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   64 |  for(auto &model:models)model.unload();font.unload();CloseWindow();
+      |                                        ^~~~

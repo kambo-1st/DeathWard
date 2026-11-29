@@ -1,0 +1,367 @@
+{
+  "selection": "A/A/A",
+  "candidate_meshes_byte_identical": true,
+  "outputs": [
+    {
+      "name": "suitcase-01",
+      "output": "/tmp/deathward-model-batch-15/suitcase-01.glb",
+      "sha256": "fd107c0b821e1109150ff84c6c10216f2011f4b10ebb281606554c1970a004c8",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0100",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.340953826904297,
+            0.0,
+            1.0,
+            0.0,
+            0.9958476424217224,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.886035919189453,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1502948385925920",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01_Lid"
+        },
+        {
+          "asset": "part_0101",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.584000110626221,
+            0.0,
+            1.0,
+            0.0,
+            0.8050000071525574,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.640999794006348,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1493000582585652",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01 (1)"
+        }
+      ],
+      "source_faces": 366,
+      "original_bounds_z_up": [
+        [
+          -0.4102659821510315,
+          -0.7003769278526306,
+          -0.19084753096103668
+        ],
+        [
+          0.4102672040462494,
+          0.010119467973709106,
+          0.08996924012899399
+        ]
+      ],
+      "faces": 366,
+      "min_z_up": [
+        -0.5196928977966309,
+        -0.4500000476837158,
+        0.0
+      ],
+      "max_z_up": [
+        0.5196928977966309,
+        0.45000001788139343,
+        0.3557162284851074
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (1.4, 0.38, 0.9) width/height/depth; laid flat for ground displays where needed",
+        "Candidate only; shared presentation, collision and interaction integration await choice"
+      ],
+      "runtime_path": "assets/props/scene-models/survey-case.glb"
+    },
+    {
+      "name": "map",
+      "output": "/tmp/deathward-model-batch-15/map.glb",
+      "sha256": "1ef8ca774d0c5e9744a0692181ca2a847f82461a9848b3ea2f62b9a87e0455cd",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+      "parts": [
+        {
+          "asset": "part_0260",
+          "transform": [
+            0.6198217272758484,
+            0.0,
+            0.7847426533699036,
+            -12.41100025177002,
+            0.0,
+            1.0,
+            0.0,
+            1.253000020980835,
+            -0.7847426533699036,
+            0.0,
+            0.6198217272758484,
+            -10.07800006866455,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "1004722934:1241307816769658",
+          "prefab": "Prefabs/Props/SM_Prop_Map_02.prefab",
+          "name": "SM_Prop_Map_02"
+        }
+      ],
+      "source_faces": 160,
+      "original_bounds_z_up": [
+        [
+          -0.18988037109375,
+          -0.21813908219337463,
+          -1.4816890825386508e-08
+        ],
+        [
+          0.18988037109375,
+          0.21814021468162537,
+          0.12751387059688568
+        ]
+      ],
+      "faces": 160,
+      "min_z_up": [
+        -0.4135776162147522,
+        -0.35999998450279236,
+        0.0
+      ],
+      "max_z_up": [
+        0.4135776162147522,
+        0.35999998450279236,
+        0.24175745248794556
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (1.08, 0.26, 0.72) width/height/depth; laid flat for ground displays where needed",
+        "Candidate only; shared presentation, collision and interaction integration await choice"
+      ],
+      "runtime_path": "assets/props/scene-models/story-map.glb"
+    },
+    {
+      "name": "message-board",
+      "output": "/tmp/deathward-model-batch-15/message-board.glb",
+      "sha256": "e7683bce93afab96aa66b9afdad656e9a2d17cf958a290025f10148be73b163e",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_MessageBoard.prefab",
+      "parts": [
+        {
+          "asset": "part_0104",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -8.0,
+            0.0,
+            1.0,
+            0.0,
+            1.5299999713897705,
+            0.0,
+            0.0,
+            1.0,
+            -33.91400146484375,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "251602375:1537741515616754",
+          "prefab": "Prefabs/Props/SM_Prop_MessageBoard.prefab",
+          "name": "SM_Prop_MessageBoard (2)"
+        }
+      ],
+      "source_faces": 381,
+      "original_bounds_z_up": [
+        [
+          -0.63507080078125,
+          -0.05773532763123512,
+          -0.8121262192726135
+        ],
+        [
+          0.63507080078125,
+          0.05773555859923363,
+          0.812126100063324
+        ]
+      ],
+      "faces": 381,
+      "min_z_up": [
+        -0.75,
+        -0.06818386167287827,
+        0.0
+      ],
+      "max_z_up": [
+        0.75,
+        0.06818386912345886,
+        1.91819429397583
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (1.5, 2.075, 0.8) width/height/depth; laid flat for ground displays where needed",
+        "Candidate only; shared presentation, collision and interaction integration await choice"
+      ],
+      "runtime_path": "assets/props/scene-models/mission-board.glb"
+    },
+    {
+      "name": "evidence-revolver",
+      "output": "/tmp/deathward-model-batch-15/evidence-revolver.glb",
+      "sha256": "09c7484c57d4906aafe2c375efd8c2c7bed8359316badc1a0522cf5bf72e7cc1",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0142",
+          "transform": [
+            0.0355960875749588,
+            0.5996770262718201,
+            0.7994500398635864,
+            -12.65999984741211,
+            -0.9857098460197449,
+            0.15286274254322052,
+            -0.07077471911907196,
+            1.1540000438690186,
+            -0.16464810073375702,
+            -0.7855064868927002,
+            0.596548855304718,
+            -28.731000900268555,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "417696034:1908759806999368",
+          "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+          "name": "SM_Wep_Revolver_01"
+        },
+        {
+          "asset": "part_0143",
+          "transform": [
+            0.0355960875749588,
+            0.5996770262718201,
+            0.7994500398635864,
+            -12.56915283203125,
+            -0.9857098460197449,
+            0.15286274254322052,
+            -0.07077471911907196,
+            1.1552809476852417,
+            -0.16464810073375702,
+            -0.7855064868927002,
+            0.596548855304718,
+            -28.71902847290039,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "417696034:1341075599876416",
+          "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+          "name": "SM_Wep_Revolver_01_Cylander"
+        },
+        {
+          "asset": "part_0144",
+          "transform": [
+            0.0355960875749588,
+            0.5996770262718201,
+            0.7994500398635864,
+            -12.628250122070312,
+            -0.9857098460197449,
+            0.15286274254322052,
+            -0.07077471911907196,
+            1.1552503108978271,
+            -0.16464810073375702,
+            -0.7855064868927002,
+            0.596548855304718,
+            -28.73162078857422,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "417696034:1048292740257584",
+          "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+          "name": "SM_Wep_Revolver_01_Hammer"
+        },
+        {
+          "asset": "part_0145",
+          "transform": [
+            0.0355960875749588,
+            0.5996770262718201,
+            0.7994500398635864,
+            -12.618978500366211,
+            -0.9857098460197449,
+            0.15286274254322052,
+            -0.07077471911907196,
+            1.1510648727416992,
+            -0.16464810073375702,
+            -0.7855064868927002,
+            0.596548855304718,
+            -28.704559326171875,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "417696034:1717746114769032",
+          "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+          "name": "SM_Wep_Revolver_01_Trigger"
+        }
+      ],
+      "source_faces": 1313,
+      "original_bounds_z_up": [
+        [
+          -0.02478913962841034,
+          -0.3329828977584839,
+          -0.07849893718957901
+        ],
+        [
+          0.024789221584796906,
+          0.06711316108703613,
+          0.08157475292682648
+        ]
+      ],
+      "faces": 1313,
+      "min_z_up": [
+        -0.3799999952316284,
+        -0.1520334631204605,
+        0.0
+      ],
+      "max_z_up": [
+        0.3799999952316284,
+        0.1520334780216217,
+        0.0941762700676918
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (0.76, 0.18, 0.48) width/height/depth; laid flat for ground displays where needed",
+        "Candidate only; shared presentation, collision and interaction integration await choice"
+      ],
+      "runtime_path": "assets/props/scene-models/evidence-revolver.glb"
+    }
+  ],
+  "shared_runtime_dependency": {
+    "path": "assets/props/scene-models/lantern-post.glb",
+    "sha256": "0277d8ceadbc007ceea83ff588d9101f7505def045e108b5df4de3e7f9f22d8b",
+    "role": "complete owned central mounting post, fitted to1.25m height/.24m footprint"
+  }
+}

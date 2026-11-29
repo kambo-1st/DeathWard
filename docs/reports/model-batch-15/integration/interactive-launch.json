@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-11-29T12:25:31.110766+00:00",
+  "pid": 2253962,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--review-story-models",
+    "--seed",
+    "42",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/model-batch-15/ready/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/model-batch-15/ready/campaign.save",
+  "binary_sha256": "40faebef5cdaf2d4b0b2b2d1676658036e3d1d470609e007588657d0a6f0a245",
+  "paused": true,
+  "review_scene": "survey case; NEXT SCENE cycles eight locations",
+  "health_half_hearts": 6,
+  "zoom": 165,
+  "vegetation": 250,
+  "helpers": false,
+  "human_acceptance": "pending"
+}

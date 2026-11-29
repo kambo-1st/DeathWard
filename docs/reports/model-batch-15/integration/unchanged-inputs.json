@@ -1,0 +1,16 @@
+{
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/combat/Simulation.cpp": "0f376b6dec9bba6d9f0b688d24a70a1dd53095028a317bf2de9a091fda57ad74",
+  "src/combat/Navigation.cpp": "e0ce83f68b38510912e7c56d31ec863112b44c522dac2ece6a4d1254c6332d6a",
+  "src/world/Expedition.cpp": "870857599d815c30fcce78ccdc256d94dc53d574db4982199a4e16f0027cf50a",
+  "src/core/VisualSettings.hpp": "f6a94f6a8c4e23f626399cb43179b08bfda1b2b92343e80cffee14b0e3ac04b5",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/town/town.nav": "b1e79499810813bd15f7fe2939aaf985c6d229ce6e1168c59ad1d89473055d55",
+  "assets/frontier/town.nav": "1206544dc5edc1b4b4a2f9ffde568f51f6292687d77f11ff7d079cfb1e02ae0e",
+  "assets/redstone/town.nav": "a87d909b49b25049a606082cdbb3c6e16ecb9e890a3f495129bc0998807efd06",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604",
+  "/home/kambo/.local/share/deathward/visual.cfg": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d",
+  "assets/props/scene-models/lantern-post.glb": "0277d8ceadbc007ceea83ff588d9101f7505def045e108b5df4de3e7f9f22d8b"
+}

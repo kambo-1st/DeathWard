@@ -665,7 +665,7 @@
   },
   "remaining_detail_audit": "remaining-after-batch13.md",
   "model_batch_14": {
-    "status": "A/A/A integrated and scoped human-accepted; included in continuation checkpoint",
+    "status": "A/A/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-14/integration/README.md",
     "selected": [
       "1A",
@@ -680,6 +680,40 @@
     "production_enabled": true,
     "runtime_meshes": 4,
     "gameplay_changes": false,
-    "human_acceptance": "../first-floor-model-batch-14/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-14/human-acceptance.json",
+    "checkpoint": "8e057cf6"
+  },
+  "model_batch_15": {
+    "status": "A/A/A integrated and scoped human-accepted; included in requested checkpoint",
+    "scope": "existing tutorial/story/hub props beyond ordinary opening-floor pass",
+    "report": "../model-batch-15/integration/README.md",
+    "recommended": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "production_enabled": true,
+    "selection": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "new_runtime_meshes": 4,
+    "shared_mount": "existing owned lantern/fence post",
+    "review_scenes": 8,
+    "open_regression": "expedition/saveCompatibility: Invalid save collection size",
+    "human_acceptance": "../model-batch-15/human-acceptance.json",
+    "human_appearance_acceptance": true,
+    "checkpoint": "included in requested batch15 commit; see repository history",
+    "next_proposal": {
+      "roles": [
+        "surgeon",
+        "treatment counter",
+        "medical kit"
+      ],
+      "scope": "existing later-floor service visuals",
+      "workflow": "owned-pack candidates before model selection and integration",
+      "selected": false
+    }
   }
 }

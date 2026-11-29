@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-29",
+  "status": "integrated-scoped-human-accepted",
+  "scope": "existing tutorial, story-room and hub props; outside the ordinary opening-floor audit",
+  "production_mapping_enabled": true,
+  "recommendation": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "choices": [
+    {
+      "role": "survey records case",
+      "A": "owned Suitcase01 laid flat with owned Map02",
+      "B": "owned Suitcase02 laid flat with the same map"
+    },
+    {
+      "role": "story evidence display",
+      "A": "owned Map02 and grounded Revolver01 for Dry Creek; retain distinct existing shell and survey cues for other story types",
+      "B": "retain current low box, paper and procedural evidence cues"
+    },
+    {
+      "role": "town mission board",
+      "A": "complete owned MessageBoard with original textures and notices",
+      "B": "retain the current single post and blank panel"
+    }
+  ],
+  "integration_pending": [],
+  "prior_batch14_acceptance": "../first-floor-model-batch-14/human-acceptance.json",
+  "board_mount": "Existing owned fence post supports the intact selected board at the original marker; no new collision",
+  "human_acceptance": "human-acceptance.json",
+  "checkpoint": "included in requested batch15 commit; see repository history"
+}

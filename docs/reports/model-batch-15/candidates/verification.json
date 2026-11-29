@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-29",
+  "status": "candidate-only",
+  "unchanged_inputs": 18,
+  "source_and_output_hashes": "pass",
+  "complete_source_face_counts": "pass",
+  "runtime_bounds_and_ground": "pass in native preview",
+  "lit_views": 12,
+  "production_mapping_enabled": false,
+  "choices_pending": true,
+  "scene_placement_and_gameplay_integration": "pending selection",
+  "human_acceptance": false
+}

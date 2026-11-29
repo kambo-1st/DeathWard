@@ -10,6 +10,7 @@
 #include "render/PedestalModel.hpp"
 #include "render/BombModels.hpp"
 #include "render/StaticPropModel.hpp"
+#include "render/StoryPropModels.hpp"
 #include "render/PickupModels.hpp"
 #include "render/PillModels.hpp"
 #include "render/FlyHelperModels.hpp"
@@ -77,6 +78,7 @@ class Renderer {
         pedestalModel_.unload();
         lanternPostModel_.unload();
         shopDebrisModel_.unload();
+        storyPropModels_.unload();
         bombModels_.unload();
         pickupModels_.unload();
         pillModels_.unload();
@@ -114,6 +116,7 @@ class Renderer {
     PedestalModel pedestalModel_;
     StaticPropModel lanternPostModel_;
     StaticPropModel shopDebrisModel_;
+    StoryPropModels storyPropModels_;
     BombModels bombModels_;
     PickupModels pickupModels_;
     PillModels pillModels_;

@@ -553,6 +553,21 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
             const float score=planarDistance(at,middle);if(score<best){best=score;candidate->player.position=at;}}
         candidate->announce("WOODEN LOOT REVIEW / 5 TEST CHESTS / 2 TEST KEYS",10);
     }
+    if(reviewStoryModel>=0&&reviewStoryModel<5){
+        const int site=candidate->surveyTutorial?candidate->finalRoom():candidate->storyRoomIndex();
+        if(site>=0){
+            candidate->jumpDebug(site);candidate->clearRoomDebug();
+            const auto target=candidate->arena.rooms[size_t(site)].objective;
+            auto start=candidate->player.position;float best=1e20f;
+            for(auto [x,z]:candidate->arena.floorCells){
+                Vector3 p{(x+.5f)*FloorTile,.85f,(z+.5f)*FloorTile};
+                if(candidate->arena.roomAt(p)!=site||candidate->arena.blocked(p,.6f)||planarDistance(p,target)<3.f||candidate->arena.path(start,p,.48f).empty())continue;
+                const float score=planarDistance(p,add(target,{0,0,3.5f}));
+                if(score<best){best=score;candidate->player.position=p;}
+            }
+            candidate->announce("MODEL REVIEW / Encounter cleared for inspection. Walk to the records and interact. NEXT SCENE visits the next prop.",25);
+        }
+    }
     const RetrySetup setup{candidate->expedition.seed,candidate->arena.theme,visualSettings.canyonRiver,
                            candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing};
     campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);
@@ -612,8 +627,38 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
 bool Game::canRetryExpedition() const {
     return retrySetup_&&((run&&run->dead)||(screen==Screen::Summary&&lastSummary.reason==EndReason::Death));
 }
+std::string Game::storyModelReviewLabel() const {
+    static constexpr const char *names[]{"SURVEY CASE","SURVEY CAMP","SPLIT ROCK","RAILWAY EVIDENCE","DRY CREEK EVIDENCE","BLACK CREEK BOARD","FRONTIER BOARD","FORT MERCY BOARD"};
+    if(reviewStoryModel<0||reviewStoryModel>=8)return {};
+    return std::to_string(reviewStoryModel+1)+" / 8  "+names[reviewStoryModel];
+}
+void Game::showStoryModelReview(int index) {
+    if(index<0||index>=8)return;
+    const auto seed=seedText;
+    if(run)finish(run->dead?EndReason::Death:EndReason::Retreat);
+    seedText=seed;reviewStoryModel=index;
+    journalOpen=readingLetter=controlsOpen=buildOpen=balanceOpen=missionMenu=false;
+    resetPointerInput();
+    if(index<5){launch(true);}
+    else {
+        screen=Screen::Hub;
+        if(!selectHub(Hubs[size_t(index-5)]))return;
+        screen=Screen::Hub;town.stop();walkingToMission=walkingToQuest_=false;
+        const auto at=town.mission;
+        bool found=false;
+        for(float radius:{2.5f,3.5f,4.5f})for(int i=0;i<16&&!found;++i){
+            const float angle=Pi/2+float(i)*Pi/8;
+            auto p=add(at,{radius*std::sin(angle),0,radius*std::cos(angle)});
+            if(!town.walkable(p)||!town.findRoute(town.spawn,p))continue;
+            p.y=town.height(p)+.85f;town.player.position=p;town.player.facing=unit(horizontal(sub(at,p)));found=true;
+        }
+        useDefaultZoom();
+    }
+    paused=true;accumulator=0;snapCamera();
+}
 void Game::retryExpedition() {
     if(!canRetryExpedition())return;
+    if(reviewStoryModel>=0&&reviewStoryModel<5){nextBalancePreset=balancePreset;showStoryModelReview(reviewStoryModel);return;}
     const auto setup=*retrySetup_;
     if(run)finish(EndReason::Death); // Resolve consequences once; never reset the campaign.
     auto candidate=std::make_unique<Simulation>(setup.seed,campaign.data().nextRunId,campaign.data().world,
