@@ -5,6 +5,7 @@
 #include "render/Renderer.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "core/BreakableModelReview.hpp"
+#include "core/MedicineModelReview.hpp"
 #include "items/Items.hpp"
 #include "combat/PlayerShooting.hpp"
 #include "render/MonsterVisuals.hpp"
@@ -993,6 +994,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     PickupModels::visit(run,[&](const PickupModels::Instance &i){pickupModels_.prepare(i.slot);});
     const auto drawPickupModels=[&](Shader shader,Texture2D shadowMap){PickupModels::visit(run,[&](const PickupModels::Instance &i){pickupModels_.draw(i,shader,shadowMap);});};
+    PillModels::visit(run,[&](const PillModels::Instance &i){pillModels_.prepare(i.color);});
+    const auto drawPillModels=[&](Shader shader,Texture2D shadowMap){PillModels::visit(run,[&](const PillModels::Instance &i){pillModels_.draw(i,shader,shadowMap);});};
     auto solids = [&](bool depthOnly) {
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
@@ -1317,6 +1320,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         EndShaderMode();
         drawBreakableModels(meshDepth,{},true);
         drawPickupModels(meshDepth,{});
+        drawPillModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
         drawCoinBeggars(meshDepth, {});
         drawSupportModels(meshDepth,{});
@@ -1388,6 +1392,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     lighting.endPrimitives();
     drawBreakableModels(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
+    drawPillModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
     drawCoinBeggars(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
@@ -1545,6 +1550,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(pickup.timing.phase==PillTiming::Phase::Appear)p.y+=1.2f*(1-std::min(1.f,float(pickup.timing.frame)/PillTiming::DropFrame));
         if(pickup.timing.phase==PillTiming::Phase::Collect){scale=std::max(0.f,1-float(pickup.timing.frame)/(pickup.timing.card?16:PillTiming::CollectFrames));p.y+=1-scale;}
         shadow(p,.45f*scale);
+        if(pillModels_.ready(pickup.color))continue;
         if(pickup.color==TemperanceCard){
             p.y+=.32f*scale;DrawCube(p,.52f*scale,.75f*scale,.08f*scale,ColorAlpha(Paper,scale));
             DrawCubeWires(p,.52f*scale,.75f*scale,.08f*scale,ColorAlpha(Gold,scale));
@@ -2385,6 +2391,12 @@ Action Renderer::expedition(const Game &game) {
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
+        if(game.reviewMedicineModels&&run.room==0)for(const auto &p:run.pillPickups) {
+            if(p.room!=0||!p.timing.collectible()||p.seed<MedicineModelReviewSeed||p.seed>=MedicineModelReviewSeed+4)continue;
+            const auto at=GetWorldToScreen({p.position.x,0,p.position.z},game.camera);const float x=at.x/sx_-95,y=at.y/sy_+12;
+            const std::string name=p.color==TemperanceCard?"XIV / TEMPERANCE":run.pills.known(p.color)?pillEffectName(run.resolvedPillEffect(p.color)):"UNKNOWN PILL / "+std::to_string(p.color);
+            panel(x,y,190,23,Panel);text(name,x+5,y+5,12,Paper);
+        }
         if(game.reviewPickupModels&&run.room==0) {
             const auto label=[&](Vector3 p,const std::string &name){const auto at=GetWorldToScreen({p.x,0,p.z},game.camera);const float x=at.x/sx_-61,y=at.y/sy_+12;panel(x,y,122,23,Panel);text(name,x+5,y+5,12,Paper);};
             for(const auto &p:run.heartPickups)if(p.room==0&&p.timing.collectible())label(p.position,p.amount==1?"HALF HEART +1":"FULL HEART +2");

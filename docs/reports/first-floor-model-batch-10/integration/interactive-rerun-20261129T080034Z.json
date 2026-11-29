@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-medicine-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-10/campaign.save"
+  ],
+  "pid": 1380640,
+  "started": "20261129T080034Z",
+  "binary_sha256": "e612e2e94e565d40295ef2423fbff65eabd6862403c109cec992d5bb5696a440",
+  "log": "/home/kambo/workspace/DeathWard/docs/reports/first-floor-model-batch-10/integration/interactive-rerun-20261129T080034Z.log",
+  "save_mode": "resume existing campaign; no overwrite or reset"
+}

@@ -1,6 +1,8 @@
 # Opening-floor model coverage
 
-**Batch08 and batch09 A/A/A accepted:** [pots/TNT/powder barrels](../first-floor-model-batch-08/integration/README.md) have scoped human acceptance. [Batch09 health/money/ordinary dynamite](../first-floor-model-batch-09/integration/README.md) now uses six meshes with preserved amounts, timing and settings. Build, nine focused suites, actual Game/Renderer and fresh-process checks pass; the combined visual handoff is now scoped human-accepted ("NIce awesome"). Both batches are included in this requested checkpoint. The hearts are explicitly authored; token/TNT bodies use owned pack geometry. These pickup/prop families are separate from the accepted15-combat/23-item counts.
+**Batch10 selected A/A/keep-existing, 2026-11-24:** [medicine flasks and pale Temperance](../first-floor-model-batch-10/integration/README.md) are integrated, with all13 saved colour/spot identities. Existing poop, damaged states and crumbs are deliberately retained unchanged. Native build, two focused suites and actual Game/Renderer/save checks pass; human appearance acceptance was recorded on 2026-11-29; the accepted batch is included in the requested checkpoint. Gameplay, controls and the full165% preset remain unchanged. These are separate pickup families; the15-combat/23-item counts do not change.
+
+**Batch08 and batch09 A/A/A accepted:** [pots/TNT/powder barrels](../first-floor-model-batch-08/integration/README.md) have scoped human acceptance. [Batch09 health/money/ordinary dynamite](../first-floor-model-batch-09/integration/README.md) now uses six meshes with preserved amounts, timing and settings. Build, nine focused suites, actual Game/Renderer and fresh-process checks pass; the combined visual handoff is now scoped human-accepted ("NIce awesome"). Both batches are committed as `4046e367`. The hearts are explicitly authored; token/TNT bodies use owned pack geometry. These pickup/prop families are separate from the accepted15-combat/23-item counts.
 
 **2026-11-23 code audit:** not every visible object has been replaced with an asset-pack model. The accepted model scope is the 15 combat identities and 23 item displays described below, plus the named support actors/props. Some remaining pickups, destructible props and hazards still use procedural rendering; batch08/09 updates are recorded above. The table below records concrete examples; it is not an exhaustive inventory of every game mode or visual effect. Optimization is deferred by the user. The current gameplay completion ledger is in [the delivery plan](../../isaac_first_floor_delivery_plan.md#current-first-floor-status--2026-11-23).
 
@@ -38,16 +40,15 @@ Accepted human visual checks do not certify native actor behavior or full first-
 
 ## Visuals outside the completed replacement scope
 
-These are active procedural render paths, not merely asset-load fallbacks. Some are deliberately authored frontier geometry and may be retained; later choices beyond batch09 require selection.
+These are active procedural render paths, not merely asset-load fallbacks. Some are deliberately authored frontier geometry and may be retained; unselected families still require a retention/replacement decision. Batch10’s retained poop is an explicit decision.
 
 | Visible family | Current rendering | Code evidence |
 | --- | --- | --- |
 | Enemy/boss/supplied bomb variants | Existing procedural charge bodies; ordinary player dynamite is now batch09 | `Renderer.cpp`, `drawHazard` and supplied-bomb loop |
-| Pills and Temperance card | Capsule primitives and flat card geometry | `Renderer.cpp`, `run.pillPickups` |
-| Poop and its remnants | Layered cylinders and small crumbs | `Renderer.cpp`, `breakableModel`, `BreakableKind::Dung` |
+| Poop and its remnants | Layered cylinders and small crumbs; explicitly retained by the user in batch10 | `Renderer.cpp`, `breakableModel`, `BreakableKind::Dung` |
 | Destructible rocks and other unselected breakables | Procedural rock faces and boxes, including remnant states. Pots/TNT/powder-barrel bodies and debris are now replaced by batch08; their fuse/damage cues stay procedural. | `Renderer.cpp`, `fracturedRock` / `breakableModel`; `BreakableModels.hpp` |
 | Sacrifice spikes, yellow plates and webs | Timber/iron primitives, plate boxes and web strands | `Renderer.cpp`, sacrifice-site loop |
 | Pedestals, exit markers, HUD glyphs and effects | Procedural presentation | `Renderer.cpp` and associated rendering helpers |
 | Other enemies/variants and legacy/custom item paths outside the audit | Existing procedural or generic visuals remain | `EnemyModels::selection` returns no mapping for unselected identities; `enemyModel` / `MonsterVisuals.hpp` retain those paths |
 
-The earlier procedural bodies also remain as fallbacks if selected model loading fails. Their presence alone does not mean an accepted model is normally missing. A complete asset-pack-only visual pass has not been performed. Next selected work: prepare choices for pills, the Temperance card and poop/remnants. Production integration waits for the user’s model selections. Preserve accepted gameplay, collision, readable cues and current settings.
+The earlier procedural bodies also remain as fallbacks if selected model loading fails. Their presence alone does not mean an accepted model is normally missing. A complete asset-pack-only visual pass has not been performed. [Batch10](../first-floor-model-batch-10/integration/README.md) enables the selected flask and card, while retaining existing poop. The prior capsule/card primitives are now load-failure fallbacks. Its combined human appearance review was accepted on 2026-11-29; the accepted batch is included in the requested checkpoint. Preserve accepted gameplay, collision, readable cues and current settings.

@@ -7,6 +7,7 @@
 #include "render/CollectibleModels.hpp"
 #include "render/BreakableModels.hpp"
 #include "render/PickupModels.hpp"
+#include "render/PillModels.hpp"
 #include "render/FlyHelperModels.hpp"
 #include "render/TownActorModels.hpp"
 #include "render/PlayerModel.hpp"
@@ -69,6 +70,7 @@ class Renderer {
         collectibleModels_.unload();
         breakableModels_.unload();
         pickupModels_.unload();
+        pillModels_.unload();
         flyHelperModels_.unload();
         coffinKeeperModel_.unload();bloodPumpModel_.unload();eagleFamiliarModel_.unload();
         characterModels_.unload();
@@ -100,6 +102,7 @@ class Renderer {
     CollectibleModels collectibleModels_;
     BreakableModels breakableModels_;
     PickupModels pickupModels_;
+    PillModels pillModels_;
     FlyHelperModels flyHelperModels_;
     CoffinKeeperModel coffinKeeperModel_;
     BloodPumpModel bloodPumpModel_;

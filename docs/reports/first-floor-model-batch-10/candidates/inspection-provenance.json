@@ -1,0 +1,646 @@
+[
+  {
+    "name": "bottle-01",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0161",
+        "transform": [
+          0.3189593553543091,
+          0.0,
+          0.9477683901786804,
+          -6.866000175476074,
+          0.0,
+          1.0,
+          0.0,
+          -0.03700000047683716,
+          -0.9477683901786804,
+          0.0,
+          0.3189593553543091,
+          -43.97200012207031,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "539006320:1120658469607168",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_01.prefab",
+        "name": "SM_Prop_Bottle_01 (8)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-01.glb",
+    "sha256": "e974bfcf5059cc1d467acde3583dd8db88f31d9f06e3aaba9584a5fb9840b79e",
+    "faces": 160,
+    "min_z_up": [
+      -0.06983113288879395,
+      -0.04937601462006569,
+      -4.5190523545457495e-10
+    ],
+    "max_z_up": [
+      0.06983637809753418,
+      0.04937504231929779,
+      0.3590869903564453
+    ]
+  },
+  {
+    "name": "bottle-02",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0007",
+        "transform": [
+          0.6247106790542603,
+          0.0,
+          -0.7808563113212585,
+          -12.354000091552734,
+          0.0,
+          1.0,
+          0.0,
+          1.1349999904632568,
+          0.7808563113212585,
+          0.0,
+          0.6247106790542603,
+          -29.465999603271484,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "14432214:1764847289020834",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_02.prefab",
+        "name": "SM_Prop_Bottle_02 (12)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-02.glb",
+    "sha256": "1491c09bdcec7973578c2bcbebfccade54c1ad963e0d76ccd52a7e3b54de5256",
+    "faces": 160,
+    "min_z_up": [
+      -0.05176877975463867,
+      -0.051768217235803604,
+      5.381662049330771e-08
+    ],
+    "max_z_up": [
+      0.05176973342895508,
+      0.05176837742328644,
+      0.4038071036338806
+    ]
+  },
+  {
+    "name": "bottle-03",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0094",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -10.531999588012695,
+          0.0,
+          1.0,
+          0.0,
+          1.2589999437332153,
+          0.0,
+          0.0,
+          1.0,
+          -12.847999572753906,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "206682124:1511784397513214",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_03.prefab",
+        "name": "SM_Prop_Bottle_03 (6)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-03.glb",
+    "sha256": "52c242b58e633135235c732ca3bb1610e2c3ab897d4011a2b22a9cb2210724f9",
+    "faces": 160,
+    "min_z_up": [
+      -0.04590606689453125,
+      -0.045906923711299896,
+      -1.6322701412718743e-08
+    ],
+    "max_z_up": [
+      0.04590606689453125,
+      0.04590710625052452,
+      0.35808655619621277
+    ]
+  },
+  {
+    "name": "bottle-04",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_04.prefab",
+    "parts": [
+      {
+        "asset": "part_0172",
+        "transform": [
+          0.774853527545929,
+          0.0,
+          -0.6321408748626709,
+          -9.57800006866455,
+          0.0,
+          1.0,
+          0.0,
+          1.4780000448226929,
+          0.6321408748626709,
+          0.0,
+          0.774853527545929,
+          -15.253999710083008,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "603499280:1339504309711656",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_04.prefab",
+        "name": "SM_Prop_Bottle_04 (4)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-04.glb",
+    "sha256": "377a2965216d7fbc2795dc335799992575dd08b2cf004c43838a7747dad717f9",
+    "faces": 160,
+    "min_z_up": [
+      -0.05475139245390892,
+      -0.05474985018372536,
+      4.159406330472848e-08
+    ],
+    "max_z_up": [
+      0.05474948510527611,
+      0.05474816635251045,
+      0.3850637674331665
+    ]
+  },
+  {
+    "name": "bottle-05",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+    "parts": [
+      {
+        "asset": "part_0023",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.024999618530273,
+          0.0,
+          1.0,
+          0.0,
+          1.4919999837875366,
+          0.0,
+          0.0,
+          1.0,
+          -17.160999298095703,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "55196941:1102153083266412",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+        "name": "SM_Prop_Bottle_05"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-05.glb",
+    "sha256": "2a760cbe13375ce8a2d376370b7de6cd50eb3612e12fc4a0bc56e53b43bdcb57",
+    "faces": 160,
+    "min_z_up": [
+      -0.07344818115234375,
+      -0.07344711571931839,
+      1.5682758203183766e-08
+    ],
+    "max_z_up": [
+      0.07344818115234375,
+      0.0734473243355751,
+      0.28624987602233887
+    ]
+  },
+  {
+    "name": "bottle-06",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+    "parts": [
+      {
+        "asset": "part_0128",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.133999824523926,
+          0.0,
+          1.0,
+          0.0,
+          2.0399999618530273,
+          0.0,
+          0.0,
+          1.0,
+          -17.174999237060547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "344814637:1740934192802220",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+        "name": "SM_Prop_Bottle_06 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-06.glb",
+    "sha256": "fa39dd25f6d66077b15dace179df1056ca35a6ae5a6be28a22a6dff0fc1bc50e",
+    "faces": 160,
+    "min_z_up": [
+      -0.07579421997070312,
+      -0.07579310983419418,
+      -1.0458347787789535e-07
+    ],
+    "max_z_up": [
+      0.07579421997070312,
+      0.07579340785741806,
+      0.33954596519470215
+    ]
+  },
+  {
+    "name": "bottle-07",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_07.prefab",
+    "parts": [
+      {
+        "asset": "part_0159",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -10.043999671936035,
+          0.0,
+          1.0,
+          0.0,
+          1.4780000448226929,
+          0.0,
+          0.0,
+          1.0,
+          -15.194999694824219,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "517298850:1560056042452912",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_07.prefab",
+        "name": "SM_Prop_Bottle_07 (2)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/bottle-07.glb",
+    "sha256": "c9650d4b078345f35e9353d1705a5f4a236117b3e00a166d36ff802004e399d1",
+    "faces": 160,
+    "min_z_up": [
+      -0.05271148681640625,
+      -0.0527123287320137,
+      4.4902321860718075e-08
+    ],
+    "max_z_up": [
+      0.052715301513671875,
+      0.05271255970001221,
+      0.420946329832077
+    ]
+  },
+  {
+    "name": "card-01",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Card_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0013",
+        "transform": [
+          0.7452719807624817,
+          0.0,
+          0.6667606234550476,
+          -14.992021560668945,
+          0.0,
+          1.0,
+          0.0,
+          1.2670999765396118,
+          -0.6667606234550476,
+          0.0,
+          0.7452719807624817,
+          -12.84935474395752,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "21631958:1694701895523654",
+        "prefab": "Prefabs/Props/SM_Prop_Card_01.prefab",
+        "name": "SM_Prop_Card_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/card-01.glb",
+    "sha256": "6ff8181dc9f2956d4f05c3cc6d8775d27095b267da0a5a28575a826aa77d3415",
+    "faces": 28,
+    "min_z_up": [
+      -0.054552316665649414,
+      -0.08367528766393661,
+      -4.715997192761279e-08
+    ],
+    "max_z_up": [
+      0.05455183982849121,
+      0.08367738872766495,
+      0.009765577502548695
+    ]
+  },
+  {
+    "name": "card-02",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0305",
+        "transform": [
+          -0.9960340261459351,
+          0.0,
+          -0.08897322416305542,
+          -14.666778564453125,
+          0.0,
+          -1.0,
+          0.0,
+          1.277899980545044,
+          -0.08897322416305542,
+          0.0,
+          0.9960340261459351,
+          -12.088369369506836,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1312077305:1167754925680192",
+        "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+        "name": "SM_Prop_Card_02 (1)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/card-02.glb",
+    "sha256": "5d585f05b7d332739259a33fc63e75396a6739bd6ccacd40aad1266cc84a8f04",
+    "faces": 28,
+    "min_z_up": [
+      -0.054552435874938965,
+      -0.08367631584405899,
+      2.3959060513334407e-08
+    ],
+    "max_z_up": [
+      0.05455172061920166,
+      0.08367636054754257,
+      0.009765708819031715
+    ]
+  },
+  {
+    "name": "card-03",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Card_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0022",
+        "transform": [
+          0.6314136385917664,
+          0.0,
+          0.7754461765289307,
+          -14.720586776733398,
+          0.0,
+          1.0,
+          0.0,
+          1.2670999765396118,
+          -0.7754461765289307,
+          0.0,
+          0.6314136385917664,
+          -13.069384574890137,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "49561895:1566726887136910",
+        "prefab": "Prefabs/Props/SM_Prop_Card_03.prefab",
+        "name": "SM_Prop_Card_03"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/card-03.glb",
+    "sha256": "2930b84c767b2a2c2e8f098a32409b04d1504c54a1ca9b1a61b938922f0e60bc",
+    "faces": 28,
+    "min_z_up": [
+      -0.0545540452003479,
+      -0.08367528766393661,
+      -1.7353107750750496e-07
+    ],
+    "max_z_up": [
+      0.05455392599105835,
+      0.08367738872766495,
+      0.009765511378645897
+    ]
+  },
+  {
+    "name": "pile-01",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0079",
+        "transform": [
+          3.4989075660705566,
+          0.0,
+          0.0,
+          -45.380001068115234,
+          0.0,
+          1.6932451725006104,
+          0.0,
+          -8.75,
+          0.0,
+          0.0,
+          3.498905897140503,
+          117.72000122070312,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "166524680:1323459357106084",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+        "name": "SM_Env_DustPile_Small_01"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/pile-01.glb",
+    "sha256": "a6f30990d6da47184a3e2fc116717c74c7f944b6cfaf19afa3334601fa6a014e",
+    "faces": 97,
+    "min_z_up": [
+      -1.2891697883605957,
+      -1.420982837677002,
+      -0.19851179420948029
+    ],
+    "max_z_up": [
+      1.2891700267791748,
+      1.4209802150726318,
+      0.5420947670936584
+    ]
+  },
+  {
+    "name": "pile-02",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0196",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          22.200000762939453,
+          0.0,
+          0.5,
+          0.0,
+          -0.3240000009536743,
+          0.0,
+          0.0,
+          1.0,
+          -21.34000015258789,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "700146574:1113599261896646",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_02.prefab",
+        "name": "SM_Env_DustPile_Small_02"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/pile-02.glb",
+    "sha256": "d9c2cc4e4afa3457e75682e4865795cb4884008335ab55ada4f0106cd159accb",
+    "faces": 97,
+    "min_z_up": [
+      -1.3455121517181396,
+      -1.4114456176757812,
+      -0.19851194322109222
+    ],
+    "max_z_up": [
+      1.3455123901367188,
+      1.4114474058151245,
+      0.816161572933197
+    ]
+  },
+  {
+    "name": "pile-03",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_03.prefab",
+    "parts": [
+      {
+        "asset": "part_0074",
+        "transform": [
+          2.0,
+          0.0,
+          0.0,
+          5.77400016784668,
+          0.0,
+          1.0,
+          0.0,
+          -0.3700000047683716,
+          0.0,
+          0.0,
+          2.0,
+          -38.097999572753906,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "150739881:1044860746762504",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_03.prefab",
+        "name": "SM_Env_DustPile_Small_03 (8)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/pile-03.glb",
+    "sha256": "3f496219d33d11246ea42db2988f94cf124309271d7b24f532a6a1638f49e1a2",
+    "faces": 24,
+    "min_z_up": [
+      -0.37139803171157837,
+      -0.45063909888267517,
+      -7.648054634046275e-09
+    ],
+    "max_z_up": [
+      0.37139812111854553,
+      0.45063909888267517,
+      0.5874243974685669
+    ]
+  },
+  {
+    "name": "pile-04",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_04.prefab",
+    "parts": [
+      {
+        "asset": "part_0065",
+        "transform": [
+          0.602314293384552,
+          0.0,
+          -1.4398785829544067,
+          -8.592000007629395,
+          0.0,
+          1.5607795715332031,
+          0.0,
+          -0.37599998712539673,
+          1.4398785829544067,
+          0.0,
+          0.602314293384552,
+          -32.95500183105469,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "122526162:1398905750729830",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_04.prefab",
+        "name": "SM_Env_DustPile_Small_04 (3)"
+      }
+    ],
+    "output": "/tmp/deathward-model-batch-10-research/pile-04.glb",
+    "sha256": "bda41c23acd663a1ffebbd7156314904ba78379f9226be9515172a74804ec4a2",
+    "faces": 24,
+    "min_z_up": [
+      -0.3713985085487366,
+      -0.45063886046409607,
+      3.6466758501774166e-08
+    ],
+    "max_z_up": [
+      0.37139764428138733,
+      0.4506393373012543,
+      0.2235303819179535
+    ]
+  }
+]

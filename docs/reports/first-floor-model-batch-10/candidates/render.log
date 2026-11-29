@@ -1,0 +1,13 @@
+1A  MEDICINE FLASK view=0 scale=1 height=0.72 span=0.356436
+1A  MEDICINE FLASK view=1 scale=1 height=0.72 span=0.356436
+1B  SLIM MEDICINE VIAL view=0 scale=1 height=0.72 span=0.215322
+1B  SLIM MEDICINE VIAL view=1 scale=1 height=0.72 span=0.215322
+2A  TWO-CUP TEMPERANCE view=0 scale=1 height=0.82 span=0.534592
+2A  TWO-CUP TEMPERANCE view=1 scale=1 height=0.82 span=0.534592
+2B  BLOOD-DROP TEMPERANCE view=0 scale=1 height=0.82 span=0.534592
+2B  BLOOD-DROP TEMPERANCE view=1 scale=1 height=0.82 span=0.534592
+3A  OWNED MANURE MOUND view=0 scale=1 height=1.155 span=1.28938
+3A  OWNED MANURE MOUND view=1 scale=1 height=1.155 span=1.28938
+3B  CUSTOM COILED POOP view=0 scale=1 height=1.155 span=1.28938
+3B  CUSTOM COILED POOP view=1 scale=1 height=1.155 span=1.28938
+PASS six visual choices, twelve lit views and two remnant meshes; custom poop option explicit; no production mappings

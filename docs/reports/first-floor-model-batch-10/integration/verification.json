@@ -1,0 +1,128 @@
+{
+  "selection": [
+    "1A",
+    "2A",
+    "keep existing poop/remnants"
+  ],
+  "native_build": "pass",
+  "focused_suites": [
+    "coin_purse_pill_delivery",
+    "temperance_delivery"
+  ],
+  "actual_game_renderer": "pass; see game-review.log",
+  "fresh_process_resume": "pass",
+  "paused_handoff": "pass",
+  "assets": [
+    {
+      "path": "assets/props/medicine-models/pill-1.glb",
+      "sha256": "bc75fe1923fb15c099a9329de930e19d0d9f940ac1bb1937f136387debd03f06",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-2.glb",
+      "sha256": "9a38d67e0dc76db1011060ba4d47bc16c31524771e55abd33267d54d6b65db23",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-3.glb",
+      "sha256": "0a4c4285da1e808253429cd3324a2189ba4659b4ed7a6792a0fc424057aa64ca",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-4.glb",
+      "sha256": "b3d2b5baab5021b3cf4d3f532924dbd65f0c4d1ca3c0f2a63cb82ba1c74fd966",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-5.glb",
+      "sha256": "85f86af9b2269e241a76e3a1a9ec5b69f274c576d47127dcb06f9ba448bdde81",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-6.glb",
+      "sha256": "71c1cb959d5fedf625c8d739f29de68b85e8abbe0f72c5304c47eea4c29be6e5",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-7.glb",
+      "sha256": "3d3c91c072ab60a47a79916e3faea2d84331acfabf60f9f3b1ec01e995ca2914",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-8.glb",
+      "sha256": "8d6cce3dffab1aa4cebd718aa96d2a2fa32ae761f0938e49b3a30180ecaf8abb",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-9.glb",
+      "sha256": "421c74b7fc7f9d939baf676679d2ab663f4b7f6fe412ff959586d32c5312e90a",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-10.glb",
+      "sha256": "40d301a496149bd3946c7541636b7dc44ff5b04a01ea84950ba423d92c470f06",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-11.glb",
+      "sha256": "632bd3fc12b7eb958a6985ce018f5712acea9c67d4787a021a8be339c55a3968",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-12.glb",
+      "sha256": "668b06526d1633e725cc62b1426bec6bfd1b985756a8f7acbc2b2326b9a75226",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/pill-13.glb",
+      "sha256": "391b68fb24b28366f7bbca749fe0919ef3bbb5af80ebeb79dad719bb6c8dc811",
+      "staged_matches": true
+    },
+    {
+      "path": "assets/props/medicine-models/temperance-cups.glb",
+      "sha256": "89cf0c5074f7ac25bd5858d236895b223449e9c8674f8bf81eb3b41439fe2cd7",
+      "staged_matches": true
+    }
+  ],
+  "retained_inputs": {
+    "src/render/PickupModels.hpp": {
+      "before": "0a8b29be6c00674be4d8d02bb977fc62e2bba1dd04b9750f58d77c51e23008b0",
+      "after": "0a8b29be6c00674be4d8d02bb977fc62e2bba1dd04b9750f58d77c51e23008b0"
+    },
+    "src/render/BreakableModels.hpp": {
+      "before": "57d7c172ed726cd1291f932babc9ab7b63540a27ea761ed2f85d12c2611a2684",
+      "after": "57d7c172ed726cd1291f932babc9ab7b63540a27ea761ed2f85d12c2611a2684"
+    },
+    "src/world/DungGeometry.hpp": {
+      "before": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa",
+      "after": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa"
+    },
+    "src/combat/Simulation.hpp": {
+      "before": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+      "after": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be"
+    },
+    "assets/town/town.glb": {
+      "before": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "after": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8"
+    },
+    "assets/frontier/town.glb": {
+      "before": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "after": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19"
+    },
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": {
+      "before": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+      "after": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+    }
+  },
+  "retained_breakable_function_sha256": "139f66df003806d3a52ded11a71a3fecbceb1763abc2f4e64e524b3be93c8f8b",
+  "previous_executable": {
+    "path": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-10/previous-build/deathward-before-batch10",
+    "sha256": "490f5f047bff9342db5a6bf00c00ab0f97bde5e6a37c25db4ea20ea8f02b037d"
+  },
+  "current_executable_sha256": "e612e2e94e565d40295ef2423fbff65eabd6862403c109cec992d5bb5696a440",
+  "human_acceptance": "scoped appearance accepted; see ../human-acceptance.json",
+  "browser": "not run",
+  "optimization": "deferred",
+  "full_native_parity": "unfinished",
+  "cross_build_saves": "not tested; use preserved executable for old live saves"
+}

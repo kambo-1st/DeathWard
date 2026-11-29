@@ -505,7 +505,7 @@
   "render_profile": {
     "report": "../first-floor-render-profile/README.md",
     "status": "profiling complete; optimization deferred by user on 2026-11-23; not implemented",
-    "checkpoint": "pending",
+    "checkpoint": "4046e367",
     "next_proposed": "deferred: bounded per-actor animation cache across rendering passes"
   },
   "prop_batch_08": {
@@ -519,15 +519,15 @@
       "SourceTnt",
       "PowderBarrel"
     ],
-    "status": "scoped human-accepted; included in this accepted checkpoint",
+    "status": "scoped human-accepted and committed",
     "production_enabled": true,
     "report": "../first-floor-model-batch-08/integration/README.md",
     "combat_and_collectible_counts_unchanged": true,
     "human_acceptance": "../first-floor-model-batch-08/human-acceptance.json",
-    "checkpoint": "this accepted batches08\u201309 checkpoint"
+    "checkpoint": "4046e367"
   },
   "pickup_batch_09": {
-    "status": "A/A/A integrated; developer checks pass; scoped human-accepted; included in this accepted checkpoint",
+    "status": "scoped human-accepted and committed",
     "report": "../first-floor-model-batch-09/integration/README.md",
     "recommended": [
       "1A",
@@ -544,6 +544,27 @@
     "mesh_variants": 6,
     "combat_and_collectible_counts_unchanged": true,
     "human_acceptance": "../first-floor-model-batch-09/human-acceptance.json",
-    "checkpoint": "this accepted batches08\u201309 checkpoint"
+    "checkpoint": "4046e367"
+  },
+  "model_batch_10": {
+    "status": "integrated and scoped human-accepted; included in requested checkpoint",
+    "report": "../first-floor-model-batch-10/README.md",
+    "production_enabled": true,
+    "explicit_custom_option": "3B coiled poop and small crumbs; no pack poop claimed",
+    "initial_recommendation": [
+      "1A",
+      "2A",
+      "3B"
+    ],
+    "selected": [
+      "1A",
+      "2A",
+      "keep existing poop/remnants"
+    ],
+    "integration_report": "../first-floor-model-batch-10/integration/README.md",
+    "mesh_variants": 14,
+    "poop": "existing intact/damaged/remnant code unchanged by explicit user selection",
+    "combat_and_collectible_counts_unchanged": true,
+    "human_acceptance": "../first-floor-model-batch-10/human-acceptance.json"
   }
 }

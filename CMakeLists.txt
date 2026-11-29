@@ -311,6 +311,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/support-models" "$<TARGET_FILE_DIR:deathward>/assets/props/support-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/breakable-models" "$<TARGET_FILE_DIR:deathward>/assets/props/breakable-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/pickup-models" "$<TARGET_FILE_DIR:deathward>/assets/props/pickup-models"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/medicine-models" "$<TARGET_FILE_DIR:deathward>/assets/props/medicine-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/npcs/coin-beggar" "$<TARGET_FILE_DIR:deathward>/assets/npcs/coin-beggar"
         VERBATIM)
     set(cowgirl_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/cowgirl/cowgirl.glb")
@@ -416,7 +417,21 @@ if(EMSCRIPTEN)
         assets/props/breakable-models/powder-barrel.glb assets/props/breakable-models/powder-barrel-broken.glb
         assets/props/pickup-models/heart-faceted.glb assets/props/pickup-models/heart-faceted-half.glb
         assets/props/pickup-models/coin-1.glb assets/props/pickup-models/coin-5.glb assets/props/pickup-models/coin-10.glb
-        assets/props/pickup-models/dynamite-stick.glb)
+        assets/props/pickup-models/dynamite-stick.glb
+        assets/props/medicine-models/pill-1.glb
+        assets/props/medicine-models/pill-2.glb
+        assets/props/medicine-models/pill-3.glb
+        assets/props/medicine-models/pill-4.glb
+        assets/props/medicine-models/pill-5.glb
+        assets/props/medicine-models/pill-6.glb
+        assets/props/medicine-models/pill-7.glb
+        assets/props/medicine-models/pill-8.glb
+        assets/props/medicine-models/pill-9.glb
+        assets/props/medicine-models/pill-10.glb
+        assets/props/medicine-models/pill-11.glb
+        assets/props/medicine-models/pill-12.glb
+        assets/props/medicine-models/pill-13.glb
+        assets/props/medicine-models/temperance-cups.glb)
     file(GLOB mechanics_assets CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/mechanics/*.mechanics")
     list(APPEND web_assets ${mechanics_assets} assets/visual/canyon.cfg assets/visual/canyon-legacy.cfg)
     file(GLOB web_particles CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"

@@ -1,0 +1,907 @@
+{
+  "recipe": "scripts/export_medicine_models.py",
+  "selection": [
+    "1A",
+    "2A",
+    "keep existing poop"
+  ],
+  "models": [
+    {
+      "name": "pill-1",
+      "output": "assets/props/medicine-models/pill-1.glb",
+      "sha256": "bc75fe1923fb15c099a9329de930e19d0d9f940ac1bb1937f136387debd03f06",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 1,
+      "palette": [
+        [
+          68,
+          116,
+          182
+        ],
+        [
+          68,
+          116,
+          182
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-2",
+      "output": "assets/props/medicine-models/pill-2.glb",
+      "sha256": "9a38d67e0dc76db1011060ba4d47bc16c31524771e55abd33267d54d6b65db23",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 2,
+      "palette": [
+        [
+          228,
+          226,
+          211
+        ],
+        [
+          68,
+          116,
+          182
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-3",
+      "output": "assets/props/medicine-models/pill-3.glb",
+      "sha256": "0a4c4285da1e808253429cd3324a2189ba4659b4ed7a6792a0fc424057aa64ca",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 3,
+      "palette": [
+        [
+          216,
+          124,
+          43
+        ],
+        [
+          216,
+          124,
+          43
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-4",
+      "output": "assets/props/medicine-models/pill-4.glb",
+      "sha256": "b3d2b5baab5021b3cf4d3f532924dbd65f0c4d1ca3c0f2a63cb82ba1c74fd966",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 4,
+      "palette": [
+        [
+          228,
+          226,
+          211
+        ],
+        [
+          228,
+          226,
+          211
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-5",
+      "output": "assets/props/medicine-models/pill-5.glb",
+      "sha256": "85f86af9b2269e241a76e3a1a9ec5b69f274c576d47127dcb06f9ba448bdde81",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.18871794641017914,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.18871794641017914,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 5,
+      "palette": [
+        [
+          177,
+          49,
+          44
+        ],
+        [
+          177,
+          49,
+          44
+        ]
+      ],
+      "spotted": true,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-6",
+      "output": "assets/props/medicine-models/pill-6.glb",
+      "sha256": "71c1cb959d5fedf625c8d739f29de68b85e8abbe0f72c5304c47eea4c29be6e5",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 6,
+      "palette": [
+        [
+          220,
+          126,
+          163
+        ],
+        [
+          177,
+          49,
+          44
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-7",
+      "output": "assets/props/medicine-models/pill-7.glb",
+      "sha256": "3d3c91c072ab60a47a79916e3faea2d84331acfabf60f9f3b1ec01e995ca2914",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 7,
+      "palette": [
+        [
+          68,
+          116,
+          182
+        ],
+        [
+          210,
+          176,
+          55
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-8",
+      "output": "assets/props/medicine-models/pill-8.glb",
+      "sha256": "8d6cce3dffab1aa4cebd718aa96d2a2fa32ae761f0938e49b3a30180ecaf8abb",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 8,
+      "palette": [
+        [
+          210,
+          176,
+          55
+        ],
+        [
+          216,
+          124,
+          43
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-9",
+      "output": "assets/props/medicine-models/pill-9.glb",
+      "sha256": "421c74b7fc7f9d939baf676679d2ab663f4b7f6fe412ff959586d32c5312e90a",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 9,
+      "palette": [
+        [
+          228,
+          226,
+          211
+        ],
+        [
+          210,
+          176,
+          55
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-10",
+      "output": "assets/props/medicine-models/pill-10.glb",
+      "sha256": "40d301a496149bd3946c7541636b7dc44ff5b04a01ea84950ba423d92c470f06",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.18871794641017914,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.18871794641017914,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 10,
+      "palette": [
+        [
+          228,
+          226,
+          211
+        ],
+        [
+          228,
+          226,
+          211
+        ]
+      ],
+      "spotted": true,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-11",
+      "output": "assets/props/medicine-models/pill-11.glb",
+      "sha256": "632bd3fc12b7eb958a6985ce018f5712acea9c67d4787a021a8be339c55a3968",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 11,
+      "palette": [
+        [
+          166,
+          166,
+          162
+        ],
+        [
+          166,
+          166,
+          162
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-12",
+      "output": "assets/props/medicine-models/pill-12.glb",
+      "sha256": "668b06526d1633e725cc62b1426bec6bfd1b985756a8f7acbc2b2326b9a75226",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 12,
+      "palette": [
+        [
+          67,
+          139,
+          83
+        ],
+        [
+          67,
+          139,
+          83
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "pill-13",
+      "output": "assets/props/medicine-models/pill-13.glb",
+      "sha256": "391b68fb24b28366f7bbca749fe0919ef3bbb5af80ebeb79dad719bb6c8dc811",
+      "min_z_up": [
+        -0.16071999073028564,
+        -0.17971794307231903,
+        0.0
+      ],
+      "max_z_up": [
+        0.16071999073028564,
+        0.17971794307231903,
+        0.7200000286102295
+      ],
+      "source_body_faces": 160,
+      "pill_color": 13,
+      "palette": [
+        [
+          210,
+          176,
+          55
+        ],
+        [
+          210,
+          176,
+          55
+        ]
+      ],
+      "spotted": false,
+      "adaptations": [
+        "Uniform size",
+        "Two-sided identification labels using the existing thirteen colours and spots"
+      ],
+      "meaning": "held pill; effect stays unknown until used; no health upgrade",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+      "parts": [
+        {
+          "asset": "part_0128",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.133999824523926,
+            0.0,
+            1.0,
+            0.0,
+            2.0399999618530273,
+            0.0,
+            0.0,
+            1.0,
+            -17.174999237060547,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "344814637:1740934192802220",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+          "name": "SM_Prop_Bottle_06 (1)"
+        }
+      ]
+    },
+    {
+      "name": "temperance-cups",
+      "output": "assets/props/medicine-models/temperance-cups.glb",
+      "sha256": "89cf0c5074f7ac25bd5858d236895b223449e9c8674f8bf81eb3b41439fe2cd7",
+      "min_z_up": [
+        -0.2672959864139557,
+        -0.0599251389503479,
+        0.0
+      ],
+      "max_z_up": [
+        0.2672960162162781,
+        0.0599251389503479,
+        0.8199999332427979
+      ],
+      "adaptations": [
+        "Uniform fit; upright orientation",
+        "Explicit replacement paper palette",
+        "Authored XIV, frame and two-cup face on both sides",
+        "Game font converted to editable mesh"
+      ],
+      "meaning": "existing single-use Temperance card",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+      "parts": [
+        {
+          "asset": "part_0305",
+          "transform": [
+            -0.9960340261459351,
+            0.0,
+            -0.08897322416305542,
+            -14.666778564453125,
+            0.0,
+            -1.0,
+            0.0,
+            1.277899980545044,
+            -0.08897322416305542,
+            0.0,
+            0.9960340261459351,
+            -12.088369369506836,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "1312077305:1167754925680192",
+          "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+          "name": "SM_Prop_Card_02 (1)"
+        }
+      ]
+    }
+  ]
+}

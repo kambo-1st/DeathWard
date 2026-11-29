@@ -10,6 +10,7 @@
 #include "core/FinalModelReview.hpp"
 #include "core/BreakableModelReview.hpp"
 #include "core/PickupModelReview.hpp"
+#include "core/MedicineModelReview.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include <iostream>
 
@@ -183,7 +184,7 @@ void Game::applyMapChanges() {
     if(!hasPendingMapChanges()){balanceNotice="Map settings are already applied.";return;}
     auto preset=balanceDraft;preset.playerSpeed=balancePreset.playerSpeed;applyBalance(std::move(preset),true);
     balanceDraft=balancePreset;
-    balanceNotice=run?((reviewModelBatch||reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels||reviewProvisionModels||reviewFinalModels||reviewBreakableModels||reviewPickupModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
+    balanceNotice=run?((reviewModelBatch||reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels||reviewProvisionModels||reviewFinalModels||reviewBreakableModels||reviewPickupModels||reviewMedicineModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
                       "Map settings saved for generation of the next expedition.";
 }
 void Game::resetBalance() {
@@ -233,6 +234,7 @@ RunSummary Game::configuredSummary() const {
     if(reviewPowerups&&summary.startingContext.find("PW-C01")==std::string::npos)summary.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";
     if(reviewActives)summary.startingContext+=" / PW-A02 ACTIVE REVIEW: two staged test offerings";
     if(reviewTrinkets)summary.startingContext+=" / PW-T02 TRINKET REVIEW: two staged test pickups";
+    if(reviewMedicineModels)summary.startingContext+=" / MODEL BATCH10 REVIEW: three unknown pill colours and Temperance";
     if(reviewPickupModels)summary.startingContext+=" / MODEL BATCH09 REVIEW: seven loose pickups; test injury 3/6";
     if(reviewBreakableModels)summary.startingContext+=" / MODEL BATCH08 REVIEW: three test destructible props";
     if(reviewFinalModels)summary.startingContext+=" / MODEL BATCH07 REVIEW: six stat and protection test pickups";
@@ -384,6 +386,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewFinalModels)prepareFinalModelReview(*candidate);
     if(reviewBreakableModels)prepareBreakableModelReview(*candidate);
     if(reviewPickupModels)preparePickupModelReview(*candidate);
+    if(reviewMedicineModels)prepareMedicineModelReview(*candidate);
     if(reviewSacrifice) {
         const int target=candidate->arena.sacrificeRoom;
         if(target<0){if(!retry)throw std::runtime_error("No compatible sacrifice site. Use the supplied review seed and SOURCE layouts.");}
@@ -561,6 +564,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewModelBatch)std::cout<<"MODEL_BATCH_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" money="<<run->money()<<" god="<<run->godMode<<'\n';
+    if(reviewMedicineModels)std::cout<<"MEDICINE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" held="<<run->pills.held<<" god="<<run->godMode<<'\n';
     if(reviewPickupModels)std::cout<<"PICKUP_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" dynamite="<<run->dynamite<<" god="<<run->godMode<<'\n';
     if(reviewBreakableModels)std::cout<<"BREAKABLE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" dynamite="<<run->dynamite<<" god="<<run->godMode<<'\n';
     if(reviewFinalModels)std::cout<<"FINAL_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" items="<<run->machineCollectibles.size()<<" trinkets="<<run->trinketPickups.size()<<" god="<<run->godMode<<'\n';

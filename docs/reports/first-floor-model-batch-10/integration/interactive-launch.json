@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-medicine-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-10/campaign.save"
+  ],
+  "pid": 2930546,
+  "started": "2026-11-24T07:56:07.552907+00:00",
+  "binary_sha256": "e612e2e94e565d40295ef2423fbff65eabd6862403c109cec992d5bb5696a440",
+  "human_appearance_acceptance": "pending"
+}

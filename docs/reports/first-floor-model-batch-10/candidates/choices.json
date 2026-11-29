@@ -1,0 +1,42 @@
+{
+  "batch": "10",
+  "status": "1A/2A integrated and scoped human-accepted; existing poop retained; included in requested checkpoint",
+  "previous_checkpoint": "4046e367",
+  "choices": [
+    {
+      "number": 1,
+      "role": "held pill",
+      "A": "medicine-flask",
+      "B": "medicine-vial",
+      "source": "owned Bottle06/Bottle07 with authored colour bands"
+    },
+    {
+      "number": 2,
+      "role": "Temperance card",
+      "A": "temperance-cups",
+      "B": "temperance-drop",
+      "source": "owned Card02 body; authored faces/game font"
+    },
+    {
+      "number": 3,
+      "role": "poop/remnants",
+      "A": "manure-mound",
+      "B": "poop-coil",
+      "A_source": "three owned DustPileSmall01 copies recoloured and fitted",
+      "B_source": "explicit authored mesh, not a pack asset"
+    }
+  ],
+  "production_enabled": true,
+  "selected": [
+    "1A",
+    "2A",
+    "keep existing poop/remnants"
+  ],
+  "selection_record": "../selection.json",
+  "initial_recommendation": [
+    "1A",
+    "2A",
+    "3B"
+  ],
+  "human_acceptance": "../human-acceptance.json"
+}

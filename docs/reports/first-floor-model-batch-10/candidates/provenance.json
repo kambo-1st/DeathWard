@@ -1,0 +1,334 @@
+[
+  {
+    "name": "medicine-flask",
+    "output": "/tmp/deathward-model-batch-10/medicine-flask.glb",
+    "sha256": "2af8626cd068a98e1a50f9bf4ecdde12ef0bc2c5cdb06a9e6761ec048b662e21",
+    "min_z_up": [
+      -0.16071997582912445,
+      -0.17971792817115784,
+      0.0
+    ],
+    "max_z_up": [
+      0.16071997582912445,
+      0.17671792209148407,
+      0.7199999690055847
+    ],
+    "adaptations": [
+      "Uniform size",
+      "Authored two-colour identification bands; sample is existing blue/white colour2"
+    ],
+    "meaning": "held pill; effect unknown until used; does not grant a health upgrade",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+    "parts": [
+      {
+        "asset": "part_0128",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.133999824523926,
+          0.0,
+          1.0,
+          0.0,
+          2.0399999618530273,
+          0.0,
+          0.0,
+          1.0,
+          -17.174999237060547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "344814637:1740934192802220",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_06.prefab",
+        "name": "SM_Prop_Bottle_06 (1)"
+      }
+    ]
+  },
+  {
+    "name": "medicine-vial",
+    "output": "/tmp/deathward-model-batch-10/medicine-vial.glb",
+    "sha256": "fb712a16b24de72055ae3c9155dc8663318ea40531641e1b24d0a0747c3fb8a1",
+    "min_z_up": [
+      -0.09016267955303192,
+      -0.10916105657815933,
+      0.0
+    ],
+    "max_z_up": [
+      0.09016267955303192,
+      0.10616105794906616,
+      0.7199999690055847
+    ],
+    "adaptations": [
+      "Uniform size",
+      "Authored two-colour identification bands; sample is existing blue/white colour2"
+    ],
+    "meaning": "held pill; effect unknown until used; does not grant a health upgrade",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_07.prefab",
+    "parts": [
+      {
+        "asset": "part_0159",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -10.043999671936035,
+          0.0,
+          1.0,
+          0.0,
+          1.4780000448226929,
+          0.0,
+          0.0,
+          1.0,
+          -15.194999694824219,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "517298850:1560056042452912",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_07.prefab",
+        "name": "SM_Prop_Bottle_07 (2)"
+      }
+    ]
+  },
+  {
+    "name": "temperance-cups",
+    "output": "/tmp/deathward-model-batch-10/temperance-cups.glb",
+    "sha256": "bbf29de40d296f796241b81b362854279580170f7bca8f78052ad9810d717b58",
+    "min_z_up": [
+      -0.2672960162162781,
+      -0.0599251389503479,
+      0.0
+    ],
+    "max_z_up": [
+      0.2672960162162781,
+      0.0599251389503479,
+      0.8199999332427979
+    ],
+    "adaptations": [
+      "Uniform fit; upright orientation",
+      "Explicit replacement paper palette",
+      "Authored XIV, frame and two-cup/blood-drop face on both sides",
+      "Game font converted to editable mesh"
+    ],
+    "meaning": "existing single-use Temperance card",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0305",
+        "transform": [
+          -0.9960340261459351,
+          0.0,
+          -0.08897322416305542,
+          -14.666778564453125,
+          0.0,
+          -1.0,
+          0.0,
+          1.277899980545044,
+          -0.08897322416305542,
+          0.0,
+          0.9960340261459351,
+          -12.088369369506836,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1312077305:1167754925680192",
+        "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+        "name": "SM_Prop_Card_02 (1)"
+      }
+    ]
+  },
+  {
+    "name": "temperance-drop",
+    "output": "/tmp/deathward-model-batch-10/temperance-drop.glb",
+    "sha256": "65b8f84238dc14947b19a491e96499896a78330623399c970ca382d194c09b24",
+    "min_z_up": [
+      -0.2672960162162781,
+      -0.07592514157295227,
+      0.0
+    ],
+    "max_z_up": [
+      0.2672960162162781,
+      0.07592514157295227,
+      0.8199999332427979
+    ],
+    "adaptations": [
+      "Uniform fit; upright orientation",
+      "Explicit replacement paper palette",
+      "Authored XIV, frame and two-cup/blood-drop face on both sides",
+      "Game font converted to editable mesh"
+    ],
+    "meaning": "existing single-use Temperance card",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0305",
+        "transform": [
+          -0.9960340261459351,
+          0.0,
+          -0.08897322416305542,
+          -14.666778564453125,
+          0.0,
+          -1.0,
+          0.0,
+          1.277899980545044,
+          -0.08897322416305542,
+          0.0,
+          0.9960340261459351,
+          -12.088369369506836,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "1312077305:1167754925680192",
+        "prefab": "Prefabs/Props/SM_Prop_Card_02.prefab",
+        "name": "SM_Prop_Card_02 (1)"
+      }
+    ]
+  },
+  {
+    "name": "manure-mound",
+    "output": "/tmp/deathward-model-batch-10/manure-mound.glb",
+    "sha256": "30c3f86d26c97662ef7e08b30931b9f4d0d57705403297588db25d83674e8260",
+    "min_z_up": [
+      -0.6446899771690369,
+      -0.6446900367736816,
+      0.0
+    ],
+    "max_z_up": [
+      0.6446899771690369,
+      0.6446899771690369,
+      1.15500009059906
+    ],
+    "adaptations": [
+      "Three overlapping complete owned mound copies",
+      "Explicit brown material adaptation",
+      "Fit to accepted source414 sample1.28938 footprint/1.155 height; physics unchanged"
+    ],
+    "meaning": "visual proposal for existing shootable dung",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0079",
+        "transform": [
+          3.4989075660705566,
+          0.0,
+          0.0,
+          -45.380001068115234,
+          0.0,
+          1.6932451725006104,
+          0.0,
+          -8.75,
+          0.0,
+          0.0,
+          3.498905897140503,
+          117.72000122070312,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "166524680:1323459357106084",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+        "name": "SM_Env_DustPile_Small_01"
+      }
+    ]
+  },
+  {
+    "name": "manure-mound-broken",
+    "output": "/tmp/deathward-model-batch-10/manure-mound-broken.glb",
+    "sha256": "6f211569e8598267482d76488fa79e1b784f5580bc15b77894fe86169c26c56d",
+    "min_z_up": [
+      -0.2028624564409256,
+      -0.13151675462722778,
+      0.012000000104308128
+    ],
+    "max_z_up": [
+      0.24756094813346863,
+      0.15816394984722137,
+      0.056010834872722626
+    ],
+    "adaptations": [
+      "Five separated low original-mesh crumbs; accepted remnant scale"
+    ],
+    "meaning": "nonblocking destroyed dung presentation",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0079",
+        "transform": [
+          3.4989075660705566,
+          0.0,
+          0.0,
+          -45.380001068115234,
+          0.0,
+          1.6932451725006104,
+          0.0,
+          -8.75,
+          0.0,
+          0.0,
+          3.498905897140503,
+          117.72000122070312,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "166524680:1323459357106084",
+        "prefab": "Prefabs/Environments/SM_Env_DustPile_Small_01.prefab",
+        "name": "SM_Env_DustPile_Small_01"
+      }
+    ]
+  },
+  {
+    "name": "poop-coil",
+    "output": "/tmp/deathward-model-batch-10/poop-coil.glb",
+    "sha256": "06f6c459ed228b3289d309ff7d023149af6cb89a31883af9f06a426a6fbc3b39",
+    "min_z_up": [
+      -0.6446900367736816,
+      -0.6446899771690369,
+      0.0
+    ],
+    "max_z_up": [
+      0.6446900367736816,
+      0.6446899771690369,
+      1.1549999713897705
+    ],
+    "kind": "explicit authored mesh; no pack poop source",
+    "meaning": "same accepted wide dung bounds and behaviour"
+  },
+  {
+    "name": "poop-coil-broken",
+    "output": "/tmp/deathward-model-batch-10/poop-coil-broken.glb",
+    "sha256": "888bef53ffb3bdce4288a84c0647ad0f8951955c3f45b634d7e36234b08f3669",
+    "min_z_up": [
+      -0.19886942207813263,
+      -0.12727995216846466,
+      0.012000000104308128
+    ],
+    "max_z_up": [
+      0.24320492148399353,
+      0.15508264303207397,
+      0.056010834872722626
+    ],
+    "kind": "explicit authored separated crumbs",
+    "meaning": "nonblocking destroyed dung presentation"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-23",
+  "previous_checkpoint": "4046e367",
+  "original_prefabs_inspected": 14,
+  "candidate_meshes": 8,
+  "choices": 6,
+  "lit_front_side_views": 12,
+  "remnant_variants": 2,
+  "ground_bounds_check": "pass",
+  "poop_sample_dimensions": [
+    1.28938,
+    1.28938,
+    1.155
+  ],
+  "production_inputs_unchanged": {
+    "src/render/Renderer.cpp": "d910a88e653ce0eaf7d36e1dbdcd54f26123c77919724d24dd2f02ff16d77fc3",
+    "src/render/PickupModels.hpp": "0a8b29be6c00674be4d8d02bb977fc62e2bba1dd04b9750f58d77c51e23008b0",
+    "src/render/BreakableModels.hpp": "57d7c172ed726cd1291f932babc9ab7b63540a27ea761ed2f85d12c2611a2684",
+    "src/world/DungGeometry.hpp": "64a090541c382500212c59c83a6955c1ff275ea73a47ea697822745ad936a0fa",
+    "src/core/Game.hpp": "cedd78289abbc43fba6c57ba953b539f952ee6889c9b748499050d45a07bebd3",
+    "src/core/GameTuning.cpp": "eccac8b9c0c3aebeda3164e3b48d53b66f7896c6beb8405b514d42c40e80497c",
+    "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+    "build/deathward": "490f5f047bff9342db5a6bf00c00ab0f97bde5e6a37c25db4ea20ea8f02b037d",
+    "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+  },
+  "production_enabled": false,
+  "human_acceptance": "pending choices and integration",
+  "browser_test": "not run",
+  "optimization": "deferred"
+}

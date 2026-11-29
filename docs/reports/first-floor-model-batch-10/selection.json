@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-24",
+  "user_choice": "A/A/keep existing",
+  "selected": [
+    "1A",
+    "2A",
+    "keep existing poop/remnants"
+  ],
+  "pill": "owned Bottle06; 13 saved colour variants with authored labels",
+  "temperance": "owned Card02; authored pale two-cup faces and game font",
+  "poop": "existing intact/damaged/remnant rendering retained exactly; no candidate enabled",
+  "production_enabled": true,
+  "human_appearance_acceptance": "accepted 2026-11-29; see human-acceptance.json",
+  "commit": "included in the user-requested accepted batch10 checkpoint",
+  "integration_report": "integration/README.md"
+}
