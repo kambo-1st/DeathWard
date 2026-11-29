@@ -913,6 +913,9 @@ void Game::perform(Action action) {
         case Action::ToggleGroundDetail:
             visualSettings.groundDetail = !visualSettings.groundDetail;
             break;
+        case Action::ToggleVisualHelpers:
+            visualSettings.visualHelpers = !visualSettings.visualHelpers;
+            break;
         case Action::VegetationLess:
         case Action::VegetationMore:
             visualSettings.vegetation =
@@ -1471,7 +1474,8 @@ std::vector<Action> Game::menuActions() const {
         } else result.insert(result.end(),{Action::InspectBuild,Action::Retreat,Action::Quit});
         result.insert(result.end(),{Action::MasterDown,Action::MasterUp,Action::EffectsDown,Action::EffectsUp,
             Action::AmbienceDown,Action::AmbienceUp,Action::MusicDown,Action::MusicUp,Action::AudioMute,
-            Action::AudioTest,Action::VegetationLess,Action::VegetationMore,Action::CycleVisualStyle});
+            Action::AudioTest,Action::VegetationLess,Action::VegetationMore,Action::CycleVisualStyle,
+            Action::ToggleVisualHelpers});
         if(screen==Screen::Expedition) {
             result.push_back(Action::ToggleGroundDetail);
             if(debug&&run&&!run->dead)result.insert(result.end(),{Action::HealthDown,Action::HealthUp,

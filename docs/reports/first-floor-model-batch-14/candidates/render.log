@@ -1,0 +1,13 @@
+VIEW choice=0 side=0
+VIEW choice=1 side=0
+VIEW choice=2 side=0
+VIEW choice=3 side=0
+VIEW choice=4 side=0
+VIEW choice=5 side=0
+VIEW choice=0 side=1
+VIEW choice=1 side=1
+VIEW choice=2 side=1
+VIEW choice=3 side=1
+VIEW choice=4 side=1
+VIEW choice=5 side=1
+PASS six choices; twelve lit views; four loaded meshes within retained bounds; no production mapping

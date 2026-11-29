@@ -9,7 +9,7 @@ constexpr Color Ink{18, 24, 27, 255}, Paper{236, 225, 199, 255}, Gold{205, 158, 
 constexpr Rectangle Start{440, 610, 400, 58}, Settings{452, 698, 176, 44}, Exit{652, 698, 176, 44},
     Apply{662, 675, 294, 52}, Cancel{324, 675, 294, 52};
 Rectangle card(int i) { return {140.f + i * 340.f, 333, 320, 230}; }
-Rectangle settingRow(int i) { return {324, 242.f + i * 48, 632, 42}; }
+Rectangle settingRow(int i) { return {324, 242.f + i * 43, 632, 40}; }
 float scale() { return std::min(GetScreenWidth() / 1280.f, GetScreenHeight() / 800.f); }
 Vector2 offset() { const auto s = scale(); return {(GetScreenWidth()-1280*s)/2, (GetScreenHeight()-800*s)/2}; }
 Vector2 mouse() { const auto o=offset(); const auto s=scale(); return {(GetMouseX()-o.x)/s,(GetMouseY()-o.y)/s}; }
@@ -41,14 +41,14 @@ void FrontEnd::activate(int control) {
         } else if(control==4)openSettings();
         else if(control==5)quit=true;
     } else if(page==FrontPage::Settings) {
-        if(control==8) {
+        if(control==9) {
             const bool audioSaved=saveAudioSettings(audioFile_,audioSettings);
             const bool visualSaved=saveVisualSettings(visualFile_,visualSettings);
             if(!audioSaved||!visualSaved) {error_="Could not save settings. Check that the save folder is writable.";return;}
             page=FrontPage::Slots;focus_=4;error_.clear();
-        } else if(control==9) {
+        } else if(control==10) {
             audioSettings=beforeAudio_;visualSettings=beforeVisual_;page=FrontPage::Slots;focus_=4;error_.clear();
-        } else if(control==4||control==6||control==7)adjust(control,1);
+        } else if(control==4||control==6||control==7||control==8)adjust(control,1);
     }
 }
 void FrontEnd::adjust(int control,float amount) {
@@ -59,6 +59,7 @@ void FrontEnd::adjust(int control,float amount) {
     else if(control==5)visualSettings.vegetation=std::clamp(visualSettings.vegetation+int(amount)*10,0,VisualSettings::MaxVegetation);
     else if(control==6)visualSettings.groundDetail=!visualSettings.groundDetail;
     else if(control==7)visualSettings.canyonRiver=!visualSettings.canyonRiver;
+    else if(control==8)visualSettings.visualHelpers=!visualSettings.visualHelpers;
 }
 void FrontEnd::update(float dt) {
     dt=std::clamp(dt,0.f,.1f);elapsed_+=dt;time_+=dt;
@@ -70,14 +71,14 @@ void FrontEnd::update(float dt) {
         return;
     }
     if(page==FrontPage::Loading)return;
-    const int count=page==FrontPage::Settings?10:6;
+    const int count=page==FrontPage::Settings?11:6;
     if(IsKeyPressed(KEY_TAB))focus_=(focus_+(IsKeyDown(KEY_LEFT_SHIFT)||IsKeyDown(KEY_RIGHT_SHIFT)?count-1:1))%count;
     if(IsKeyPressed(KEY_DOWN))focus_=(focus_+1)%count;
     if(IsKeyPressed(KEY_UP))focus_=(focus_+count-1)%count;
-    if(IsKeyPressed(KEY_ESCAPE)) {if(page==FrontPage::Settings)activate(9);else focus_=5;return;}
+    if(IsKeyPressed(KEY_ESCAPE)) {if(page==FrontPage::Settings)activate(10);else focus_=5;return;}
     const int direction=int(IsKeyPressed(KEY_RIGHT))-int(IsKeyPressed(KEY_LEFT));
     if(direction) {
-        if(page==FrontPage::Settings&&focus_<8)adjust(focus_,float(direction));
+        if(page==FrontPage::Settings&&focus_<9)adjust(focus_,float(direction));
         else if(page==FrontPage::Slots&&focus_<3) {selected_=focus_=(focus_+direction+3)%3;error_.clear();}
     }
     if(IsKeyPressed(KEY_ENTER)||IsKeyPressed(KEY_SPACE)) {activate(focus_);return;}
@@ -88,14 +89,14 @@ void FrontEnd::update(float dt) {
             else if(hit(Settings)){focus_=4;activate(4);}
             else if(hit(Exit)){focus_=5;activate(5);}
         } else {
-            for(int i=0;i<8;++i)if(hit(settingRow(i))) {
+            for(int i=0;i<9;++i)if(hit(settingRow(i))) {
                 focus_=i;
                 if((i<4||i==5)&&mouse().x>=694&&mouse().x<=906)dragging_=i;
                 else if(i<4||i==5)adjust(i,mouse().x<694?-1.f:1.f);
                 else activate(i);
             }
-            if(hit(Apply))activate(8);
-            else if(hit(Cancel))activate(9);
+            if(hit(Apply))activate(9);
+            else if(hit(Cancel))activate(10);
         }
     }
     if(!IsMouseButtonDown(MOUSE_BUTTON_LEFT))dragging_=-1;
@@ -198,9 +199,9 @@ void FrontEnd::draw() const {
             text("Settings",640,101,42,Paper,true,true);
             text("Tune the frontier to your liking.",640,164,16,Muted,true);
             if(audioStatus_!=AudioStatus::Ready)text(audioStatus_==AudioStatus::Disabled?"Audio disabled for this launch":"Audio device unavailable",640,208,14,Gold,true);
-            const char *labels[]={"Master volume","Music","Effects","Ambience","Mute sound","Vegetation","Ground detail","Canyon rivers"};
+            const char *labels[]={"Master volume","Music","Effects","Ambience","Mute sound","Vegetation","Ground detail","Canyon rivers","Visual helpers"};
             const float values[]={audioSettings.master,audioSettings.music,audioSettings.effects,audioSettings.ambience,0,visualSettings.vegetation/float(VisualSettings::MaxVegetation)};
-            for(int i=0;i<8;++i) {
+            for(int i=0;i<9;++i) {
                 const auto r=settingRow(i);
                 if(focus_==i||hit(r)) {DrawRectangleRec(r,{38,45,44,255});DrawRectangleLinesEx(r,1,Border);}
                 text(labels[i],r.x+12,r.y+10,18,Paper);
@@ -210,12 +211,12 @@ void FrontEnd::draw() const {
                     DrawRectangleRec({702,r.y+20,196,3},Border);DrawRectangleRec({702,r.y+20,196*values[i],3},Gold);
                     DrawCircleV({702+196*values[i],r.y+21},5,Paper);
                 } else {
-                    const bool on=i==4?audioSettings.muted:i==6?visualSettings.groundDetail:visualSettings.canyonRiver;
+                    const bool on=i==4?audioSettings.muted:i==6?visualSettings.groundDetail:i==7?visualSettings.canyonRiver:visualSettings.visualHelpers;
                     text(on?"ON":"OFF",802,r.y+10,18,on?Gold:Muted,true);
                 }
             }
             text(error_.empty()?"Changes are previewed. Apply to keep them.":error_,640,644,14,error_.empty()?Muted:Gold,true);
-            button(Apply,"APPLY & BACK",focus_==8);button(Cancel,"CANCEL",focus_==9);
+            button(Apply,"APPLY & BACK",focus_==9);button(Cancel,"CANCEL",focus_==10);
         }
     }
     if(page==FrontPage::Studio||page==FrontPage::Title)text("Click or press Enter to continue",640,747,14,Muted,true);

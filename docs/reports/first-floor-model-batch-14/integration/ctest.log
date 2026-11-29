@@ -1,0 +1,11 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 195: shopkeeper_delivery
+1/3 Test #195: shopkeeper_delivery ..............   Passed   14.57 sec
+    Start 199: beggar_explosion_delivery
+2/3 Test #199: beggar_explosion_delivery ........   Passed    8.62 sec
+    Start 200: coin_beggar_delivery
+3/3 Test #200: coin_beggar_delivery .............   Passed    7.82 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  31.03 sec

@@ -413,6 +413,8 @@ if(EMSCRIPTEN)
         assets/pickups/collectible-models/bogo-tnt-box.glb assets/pickups/collectible-models/breakfast-tonic.glb assets/pickups/collectible-models/sale-register.glb
         assets/pickups/collectible-models/medicine-case.glb assets/pickups/collectible-models/whip-rope.glb assets/pickups/collectible-models/cricket-relic.glb
         assets/props/support-models/coffin.glb assets/props/support-models/coffin-broken.glb
+        assets/props/support-models/beggar-cup.glb assets/props/support-models/beggar-cue-token.glb
+        assets/props/support-models/miner-hat.glb assets/props/support-models/shop-debris.glb
         assets/props/support-models/blood-pump.glb assets/props/support-models/blood-reservoir.glb assets/props/support-models/blood-pump-broken.glb
         assets/props/breakable-models/clay-pot.glb assets/props/breakable-models/clay-pot-broken.glb
         assets/props/breakable-models/tnt-box.glb assets/props/breakable-models/tnt-box-broken.glb

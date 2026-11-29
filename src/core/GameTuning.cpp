@@ -12,6 +12,7 @@
 #include "core/PickupModelReview.hpp"
 #include "core/MedicineModelReview.hpp"
 #include "core/SceneModelReview.hpp"
+#include "core/SupportDetailReview.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include <iostream>
 
@@ -185,7 +186,7 @@ void Game::applyMapChanges() {
     if(!hasPendingMapChanges()){balanceNotice="Map settings are already applied.";return;}
     auto preset=balanceDraft;preset.playerSpeed=balancePreset.playerSpeed;applyBalance(std::move(preset),true);
     balanceDraft=balancePreset;
-    balanceNotice=run?((reviewModelBatch||reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels||reviewProvisionModels||reviewFinalModels||reviewBreakableModels||reviewPickupModels||reviewMedicineModels||reviewSceneModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
+    balanceNotice=run?((reviewSupportDetails||reviewModelBatch||reviewSupportModels||reviewCollectibleModels||reviewFlyModels||reviewSupplyModels||reviewProvisionModels||reviewFinalModels||reviewBreakableModels||reviewPickupModels||reviewMedicineModels||reviewSceneModels)?"Map applied. Model review fixture ended; player and build retained. Retry restarts the review.":reviewPowerups?"Map applied. Review offerings ended; owned build retained. Retry restarts the review.":"Map applied. Floor encounters/pickups reset; player, build and Speed retained."):
                       "Map settings saved for generation of the next expedition.";
 }
 void Game::resetBalance() {
@@ -390,6 +391,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewPickupModels)preparePickupModelReview(*candidate);
     if(reviewMedicineModels)prepareMedicineModelReview(*candidate);
     if(reviewSceneModels)prepareSceneModelReview(*candidate);
+    if(reviewSupportDetails)prepareSupportDetailReview(*candidate);
     if(reviewSacrifice) {
         const int target=candidate->arena.sacrificeRoom;
         if(target<0){if(!retry)throw std::runtime_error("No compatible sacrifice site. Use the supplied review seed and SOURCE layouts.");}
@@ -567,6 +569,7 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
     if(reviewPowerups)std::cout<<"CATEGORY_REVIEW room="<<run->room+1<<" staged_offerings=1,4,8,45 trinket=39 owned="<<run->items.size()<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewRoomIndex)std::cout<<"ROOM_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" god="<<run->godMode<<'\n';
     if(reviewModelBatch)std::cout<<"MODEL_BATCH_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" money="<<run->money()<<" god="<<run->godMode<<'\n';
+    if(reviewSupportDetails)std::cout<<"SUPPORT_DETAIL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" test_coins="<<run->money()<<" beggars="<<run->coinBeggars.size()<<" god="<<run->godMode<<'\n';
     if(reviewMedicineModels)std::cout<<"MEDICINE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" held="<<run->pills.held<<" god="<<run->godMode<<'\n';
     if(reviewSceneModels)std::cout<<"SCENE_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" supplied_test_bombs="<<run->suppliedBombs.size()<<" god="<<run->godMode<<'\n';
     if(reviewPickupModels)std::cout<<"PICKUP_MODEL_REVIEW room="<<run->room+1<<" hp="<<run->player.hp<<" dynamite="<<run->dynamite<<" god="<<run->godMode<<'\n';

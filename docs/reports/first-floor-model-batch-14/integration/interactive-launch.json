@@ -1,0 +1,26 @@
+{
+  "launched_utc": "2026-11-29T11:30:42.924328+00:00",
+  "pid": 2234664,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--review-support-details",
+    "--seed",
+    "6",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-14/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-14/campaign.save",
+  "binary_sha256": "f158bdf5f00ea23eb3f9f0e0261a2ca47890b4390a2bf92ee58ee87bc91d7731",
+  "seed": 6,
+  "displayed_room": 7,
+  "paused": true,
+  "test_coins": 20,
+  "health_half_hearts": 6,
+  "dynamite": 3,
+  "zoom": 165,
+  "vegetation": 250,
+  "visual_helpers": false,
+  "human_acceptance": "pending"
+}

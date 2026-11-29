@@ -11,6 +11,7 @@ struct VisualSettings {
     int vegetation = 250;
     bool groundDetail = true;
     bool canyonRiver = true;
+    bool visualHelpers = false;
     bool operator==(const VisualSettings &) const = default;
 };
 inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
@@ -19,7 +20,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 3) || settings.vegetation < 0 ||
+        (version < 1 || version > 4) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -34,6 +35,12 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
             return {};
         settings.canyonRiver = river != 0;
     }
+    if (version >= 4) {
+        int helpers = 0;
+        if (!(file >> helpers) || (helpers != 0 && helpers != 1))
+            return {};
+        settings.visualHelpers = helpers != 0;
+    }
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
@@ -45,10 +52,11 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     if (error)
         return false;
     std::ofstream file(path);
-    file << "DEATHWARD_VISUAL 3\n"
+    file << "DEATHWARD_VISUAL 4\n"
          << std::clamp(settings.vegetation, 0, VisualSettings::MaxVegetation) << '\n'
          << int(settings.groundDetail) << '\n'
-         << int(settings.canyonRiver) << '\n';
+         << int(settings.canyonRiver) << '\n'
+         << int(settings.visualHelpers) << '\n';
     file.close();
     if (!file)
         return false;

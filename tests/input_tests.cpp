@@ -3068,6 +3068,18 @@ void vegetationInputCheck(const std::filesystem::path &directory) {
     };
     frame();
     const auto duration = game.run->stats.duration;
+    check(!game.visualSettings.visualHelpers, "visual helpers start disabled");
+    frame(172, 195, true);frame(172, 195);frame();
+    check(game.visualSettings.visualHelpers && game.paused && game.run->stats.duration==duration,
+          "pause helper button changes visuals without advancing gameplay");
+    check(saveVisualSettings(directory/"helpers.cfg",game.visualSettings) &&
+          loadVisualSettings(directory/"helpers.cfg").visualHelpers,
+          "enabled helper preference survives reload");
+    frame(172, 195, true);frame(172, 195);frame();
+    check(!game.visualSettings.visualHelpers, "helper button also disables guides live");
+    check(saveVisualSettings(directory/"helpers.cfg",game.visualSettings) &&
+          !loadVisualSettings(directory/"helpers.cfg").visualHelpers,
+          "disabled helper preference survives reload");
     const auto plants = renderer.missionVegetationCount();
     check(game.visualSettings.groundDetail, "ground surface detail starts enabled");
     frame(1075, 650, true);
@@ -3119,6 +3131,17 @@ void vegetationInputCheck(const std::filesystem::path &directory) {
     check(loadVisualSettings(preferences).vegetation == 175 &&
               !loadVisualSettings(preferences).groundDetail && loadVisualSettings(preferences).canyonRiver,
           "version two preserves floor settings and enables the river trial");
+    {
+        std::ofstream legacy(preferences);
+        legacy << "DEATHWARD_VISUAL 3\n250\n1\n0\n";
+    }
+    const auto migrated=loadVisualSettings(preferences);
+    check(migrated.vegetation==250 && migrated.groundDetail && !migrated.canyonRiver && !migrated.visualHelpers,
+          "version three keeps existing preferences and disables helpers");
+    for(const char *tail:{"", "2\n"}) {
+        {std::ofstream bad(preferences);bad<<"DEATHWARD_VISUAL 4\n175\n0\n0\n"<<tail;}
+        check(loadVisualSettings(preferences)==VisualSettings{}, "malformed helper flag rejects the file");
+    }
     {
         std::ofstream bad(preferences);
         bad << "DEATHWARD_VISUAL 1\n-25\n";

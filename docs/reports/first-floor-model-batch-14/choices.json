@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "status": "integrated-scoped-human-accepted",
+  "production_mapping_enabled": true,
+  "recommendation": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "choices": [
+    {
+      "role": "beggar cup and token cue",
+      "A": "complete owned cup with opaque tin finish and existing gold token",
+      "B": "retain current procedural cup and gold sphere"
+    },
+    {
+      "role": "beggar destruction hat",
+      "A": "complete hat component from accepted Miner01",
+      "B": "retain current procedural hat"
+    },
+    {
+      "role": "destroyed shop remnants",
+      "A": "complete owned plank assembly fitted low",
+      "B": "retain current three procedural blocks"
+    }
+  ],
+  "next": "Accepted checkpoint, then candidate-only tutorial/story/hub batch15."
+}

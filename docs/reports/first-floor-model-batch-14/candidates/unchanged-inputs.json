@@ -1,0 +1,20 @@
+{
+  "src/render/Renderer.cpp": "8cd83c6a0ff73f9fee33a8afa8e0d8d0b2027e5c629343e3328dbba825e8fe89",
+  "src/render/CoinBeggarModel.hpp": "71277b820ee8238f4ec7d1aac73a533880f19df143c85435862691002da37a06",
+  "src/render/ShopCartModel.hpp": "e9f8f3f336ae0c9303eb242c125ffc4d19d12b7402fe3668ced68f7973721c9c",
+  "src/core/VisualSettings.hpp": "f6a94f6a8c4e23f626399cb43179b08bfda1b2b92343e80cffee14b0e3ac04b5",
+  "src/core/Game.cpp": "94b6be2934e56473f5e2e6203dfab34c67626f387f8567fbbf35666c8f0e357a",
+  "src/main.cpp": "d45caa772605aedba5141014f1286460f5d3824f9151d0183948637ed4a97f62",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/frontier/town.manifest.json": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+  "assets/npcs/coin-beggar/miner_01.glb": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548",
+  "assets/props/pickup-models/coin-1.glb": "aa718ce1b9e7ac8314778ee96404c9ed45612948d9ac1988cb4f31b236be3223",
+  "assets/props/shop-cart/shop-cart.glb": "fdc33bfe8e65417cf7f77192f9c66a287f6e61d676f11fcf66411251cc459f08",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "build/deathward": "a907ee54d7951f0429b8959d0ff7b867723e91b1142060236cf381a151714ce9",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604",
+  "/home/kambo/.local/share/deathward/visual.cfg": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d"
+}

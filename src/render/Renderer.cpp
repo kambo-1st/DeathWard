@@ -702,7 +702,7 @@ void dynamiteTransform(const Hazard &hazard) {
     if(hazard.secondary)rlScalef(.7f,.7f,.7f);
     rlRotatef(hazard.settled?25:hazard.age*210,0,1,0);
 }
-void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr) {
+void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr,bool visualHelpers=false) {
     if(hazard.kind==HazardKind::FireWave) {
         const float span=planarDistance(hazard.origin,hazard.position);
         const int count=std::clamp(int(std::ceil(span/.55f)),1,80);
@@ -746,11 +746,11 @@ void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr) {
     if (hazard.kind == HazardKind::PlayerDynamite || hazard.kind == HazardKind::BossCharge) {
         const auto p = hazard.position;
         const float fuse = std::clamp(hazard.age / hazard.delay, 0.f, 1.f);
-        DrawCircle3D({p.x, .07f, p.z}, hazard.radius, {1, 0, 0}, 90, Rust);
-        DrawCircle3D({p.x, .08f, p.z}, hazard.radius * fuse, {1, 0, 0}, 90, hazard.kicked?Teal:Gold);
+        if(visualHelpers) DrawCircle3D({p.x, .07f, p.z}, hazard.radius, {1, 0, 0}, 90, Rust);
+        if(visualHelpers) DrawCircle3D({p.x, .08f, p.z}, hazard.radius * fuse, {1, 0, 0}, 90, hazard.kicked?Teal:Gold);
         if(hazard.kind==HazardKind::BossCharge) {
-            DrawCircle3D({p.x,.09f,p.z},hazard.radius+.12f,{1,0,0},90,Paper);
-            if(hazard.age<.7f)DrawCircle3D({hazard.origin.x,.1f,hazard.origin.z},hazard.radius,{1,0,0},90,Gold);
+            if(visualHelpers) DrawCircle3D({p.x,.09f,p.z},hazard.radius+.12f,{1,0,0},90,Paper);
+            if(visualHelpers&&hazard.age<.7f)DrawCircle3D({hazard.origin.x,.1f,hazard.origin.z},hazard.radius,{1,0,0},90,Gold);
         }
         shadow(p, .45f);
         rlPushMatrix();
@@ -894,7 +894,8 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
     return best;
 }
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
-                         EntityId hoveredEnemy, float deathTime, float sandstorm) {
+                         EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers) {
+    collisions = collisions && visualHelpers;
     playerModel_.artPoc = false;
     playerModel_.update(run, deathTime);
     if (!particlesAttempted_) { particlesAttempted_ = true; missionEffects_.load(); }
@@ -947,8 +948,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
     };
     if(std::any_of(run.coinBeggars.begin(),run.coinBeggars.end(),[&](const auto &m){return m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone;}))coinBeggarModel_.prepare();
-    const auto drawCoinBeggars=[&](Shader shader,Texture2D shadowMap){
-        for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.draw(m,shader,shadowMap);
+    const auto drawCoinBeggars=[&](Shader shader,Texture2D shadowMap,bool outline=false){
+        for(const auto &m:run.coinBeggars)if(m.room==run.room&&(!outline||m.phase!=CoinBeggar::Phase::Gone))coinBeggarModel_.draw(m,shader,shadowMap);
     };
     if(std::any_of(run.arena.rooms.begin(),run.arena.rooms.end(),[&](const auto &r){return r.sourceSecretTemplate==8&&visible(r.bounds);}))coffinKeeperModel_.prepare();
     if(std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room;}))bloodPumpModel_.prepare();
@@ -1017,7 +1018,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             lanternPostModel_.draw(MatrixTranslate(p.x,0,p.z),shader,shadowMap);
     };
     auto solids = [&](bool depthOnly) {
-        for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
+        for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cupFallback(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
         for(const auto &hazard:run.hazards)if(hazard.kind==HazardKind::PlayerDynamite&&hazard.alive&&!pickupModels_.ready(PickupModels::Dynamite)) {
@@ -1261,6 +1262,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(run.hasSourceShop(run.room))for(const auto &offer:run.upgradedShop)if(offer.category==8&&!offer.sold)drawStockCollectible(offer.position,offer.item);
     };
     if(run.arena.shopRoom>=0)shopCartModel_.prepare();
+    if(std::any_of(run.arena.rooms.begin(),run.arena.rooms.end(),[&](const auto &site){return site.kind==RoomKind::Shop&&site.keeper.destroyed&&distance(run.player.position,site.center)<60;}))
+        shopDebrisModel_.prepare("props/support-models/shop-debris.glb");
     const auto drawShopCarts=[&](Shader shader,Texture2D shadowMap) {
         for(const auto &portal:run.arena.passages)if(portal.secret&&portal.discovered&&portal.portalReady) {
             const int side=portal.rooms[0]==run.room?0:portal.rooms[1]==run.room?1:-1;
@@ -1268,6 +1271,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         for(const auto &site:run.arena.rooms)if(site.kind==RoomKind::Shop&&!site.keeper.destroyed&&distance(run.player.position,site.center)<60)
             shopCartModel_.draw(site.center,shader,shadowMap);
+        for(const auto &site:run.arena.rooms)if(site.kind==RoomKind::Shop&&site.keeper.destroyed&&distance(run.player.position,site.center)<60)
+            shopDebrisModel_.draw(MatrixTranslate(site.center.x,0,site.center.z+.35f),shader,shadowMap);
     };
     const auto drawBatteries=[&](Shader shader,Texture2D shadowMap){
         for(const auto &p:run.grabBags)if(p.room==run.room&&p.timing.phase!=TrinketTiming::Phase::Gone){
@@ -1465,7 +1470,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 for (float offset = -3.5f; offset <= 3.5f; offset += 0.7f) {
                     Vector3 bar = add(at, mul(side, offset));
                     bar.y = 1.5f;
-                    if (canyon)
+                    if (visualHelpers && canyon)
                         DrawSphere({bar.x, .12f, bar.z}, .09f, color);
                 }
                 if (collisions)
@@ -1491,6 +1496,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
     }
     for(const auto &m:run.coinBeggars)if(m.room==run.room&&m.blastDestroyed) {
+        if(coinBeggarModel_.remnantReady())continue;
         auto p=m.position;p.y=0;shadow(p,.38f);
         DrawCylinderEx(add(p,{0,.04f,0}),add(p,{0,.10f,0}),.38f,.38f,8,Color{74,49,33,255});
         DrawCylinderEx(add(p,{0,.10f,0}),add(p,{0,.25f,0}),.22f,.19f,7,Color{74,49,33,255});
@@ -1536,6 +1542,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         DrawSphereEx(add(p,{.53f,1.5f+lever,.15f}),.1f,5,8,Rust);
     }
     for(const auto &site:run.arena.rooms)if(site.kind==RoomKind::Shop&&site.keeper.destroyed&&distance(run.player.position,site.center)<60) {
+        if(shopDebrisModel_.ready())continue;
         for(int i=0;i<3;++i)DrawCube(add(site.center,{float(i-1)*.6f,.06f,float(i%2)*.7f}),1.8f,.12f,.2f,Color{69,44,33,255});
     }
     for(const auto &item:run.machineCollectibles)if(item.room==run.room) {
@@ -1684,7 +1691,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         const float bounce = coin.dropped && coin.age < .45f
                                  ? std::abs(std::sin(coin.age / .45f * 2 * Pi)) * (1 - coin.age / .45f) * 1.1f
                                  : 0;
-        DrawCircle3D({coin.position.x, .07f, coin.position.z}, .45f, {1, 0, 0}, 90, Color{234, 187, 75, 150});
+        if (visualHelpers) DrawCircle3D({coin.position.x, .07f, coin.position.z}, .45f, {1, 0, 0}, 90, Color{234, 187, 75, 150});
         if(pickupModels_.ready(coin.sourceSubtype==2?PickupModels::Nickel:coin.sourceSubtype==3?PickupModels::Dime:PickupModels::Penny))continue;
         const bool collecting=coin.sourceSubtype&&coin.timing.phase==CoinTiming::Phase::Collect;
         const float alpha=collecting?std::max(0.f,1-coin.timing.frame/CoinTiming::CollectFrames):1;
@@ -1699,27 +1706,27 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
     }
     for (int i = 0; i < run.arena.roomCount(); ++i) {
-        if (!run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&distance(run.player.position,run.rewardPosition(i))<60) {
+        if (visualHelpers&&!run.hasSourceTreasure(i)&&run.rewardAvailable(i)&&distance(run.player.position,run.rewardPosition(i))<60) {
             const auto p=run.rewardPosition(i);
             DrawSphere({p.x, 1.3f, p.z}, .45f, Teal);
             DrawSphereWires({p.x, 1.3f, p.z}, .7f, 6, 8, Gold);
         }
     }
     lantern(run.arena.entrance, Gold, westernScene_.loaded());
-    if(run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
+    if(visualHelpers&&run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
         const auto p=run.surveyPosition();
         DrawCircle3D({p.x,.07f,p.z},1.5f,{1,0,0},90,run.surveyRecovered?Teal:Gold);
     }
     for(size_t i=0;i<run.arena.rooms.size();++i) {
         const auto &site=run.arena.rooms[i];
-        if(site.story!=StoryRoom::None&&run.rooms[i].cleared&&distance(run.player.position,site.objective)<60) {
+        if(visualHelpers&&site.story!=StoryRoom::None&&run.rooms[i].cleared&&distance(run.player.position,site.objective)<60) {
             const auto p=site.objective;
             DrawCircle3D({p.x,.07f,p.z},1.4f,{1,0,0},90,run.storySeen()?Teal:Gold);
         }
     }
     lantern(run.arena.exit, run.canUseFloorExit() ? Teal : Gold,
             westernScene_.loaded());
-    if (run.canUseFloorExit()) {
+    if (visualHelpers && run.canUseFloorExit()) {
         const auto p=run.arena.exit;
         const float pulse=.5f+.5f*std::sin(float(run.stats.duration)*2.5f);
         for(float radius:{1.8f,2.1f,2.5f+.3f*pulse})
@@ -1742,8 +1749,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if (!e.alive)
                 continue;
             drawnEnemies.push_back(&e);
-            if(e.friendly)DrawCircle3D({e.position.x,.07f,e.position.z},e.radius+.1f,{1,0,0},90,Teal);
-            if (e.id == hoveredEnemy && !(e.adultLeech&&e.adultLeech->intangible))
+            if(visualHelpers&&e.friendly)DrawCircle3D({e.position.x,.07f,e.position.z},e.radius+.1f,{1,0,0},90,Teal);
+            if (visualHelpers && e.id == hoveredEnemy && !(e.adultLeech&&e.adultLeech->intangible))
                 DrawCircle3D({e.position.x, 0.08f, e.position.z}, e.radius + 0.25f, {1, 0, 0}, 90, Rust);
             if (room == run.room&&!e.friendly)
                 enemyWarning(e, run);
@@ -1769,7 +1776,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         return h.kind==HazardKind::Creep||h.kind==HazardKind::Tar||h.kind==HazardKind::Gas;
     };
     for (const auto &hazard : run.hazards)
-        if(!groundPool(hazard))drawHazard(hazard,&bombModels_);
+        if(!groundPool(hazard))drawHazard(hazard,&bombModels_,visualHelpers);
     if(std::any_of(run.hazards.begin(),run.hazards.end(),groundPool)) {
         // Coplanar translucent trails must blend without writing over each
         // other's depth. Keep terrain depth testing, and flush once per pass.
@@ -1814,9 +1821,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(lit) {
             DrawSphereEx(mapped?BombModels::fuse(model):add(p,{.12f,.44f,0}),.07f+.025f*std::sin(bomb.charge.age*50),4,6,Gold);
             const float remaining=std::clamp(1-bomb.charge.age/bomb.charge.delay,0.f,1.f);
-            DrawCircle3D({p.x,.09f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
-            DrawCircle3D({p.x,.1f,p.z},.3f+.45f*remaining,{1,0,0},90,Gold);
-        } else DrawCircle3D({p.x,.06f,p.z},.55f,{1,0,0},90,Teal);
+            if(visualHelpers) DrawCircle3D({p.x,.09f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
+            if(visualHelpers) DrawCircle3D({p.x,.1f,p.z},.3f+.45f*remaining,{1,0,0},90,Gold);
+        } else if(visualHelpers) DrawCircle3D({p.x,.06f,p.z},.55f,{1,0,0},90,Teal);
     }
     for(const auto &bomb:run.enemyBombs) {
         if(bomb.room!=run.room)continue;
@@ -1864,9 +1871,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(!mapped)DrawCylinderEx(add(p,{0,.18f,0}),add(p,{.09f,.37f,0}),.025f,.02f,5,Paper);
         DrawSphereEx(mapped?BombModels::fuse(model):add(p,{.09f,.37f,0}),.06f+.015f*std::sin(bomb.charge.age*55),4,6,Gold);
         const float ground=run.arena.canyon?run.arena.canyon->height(p.x,p.z):0;
-        DrawCircle3D({p.x,ground+.055f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
+        if(visualHelpers) DrawCircle3D({p.x,ground+.055f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
         const float remaining=std::clamp(1-bomb.charge.age/bomb.charge.delay,0.f,1.f);
-        DrawCircle3D({p.x,ground+.065f,p.z},.25f+.35f*remaining,{1,0,0},90,Gold);
+        if(visualHelpers) DrawCircle3D({p.x,ground+.065f,p.z},.25f+.35f*remaining,{1,0,0},90,Gold);
     }
     for(const auto &f:run.familiars) {
         auto at=f.position;at.y=.045f;
@@ -1883,7 +1890,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     if (playerModel_.loaded()) {
         if (!lighting.ready())
             shadow(run.player.position, 0.65f);
-        if (!run.dead)
+        if (visualHelpers && !run.dead)
             DrawCircle3D({run.player.position.x, 0.06f, run.player.position.z}, 0.65f, {1, 0, 0}, 90, Teal);
         playerModel_.draw(run.player, run.dead, lighting.actorShader(), lighting.texture());
     } else {
@@ -1892,7 +1899,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                1, false, !lighting.ready());
         lighting.endPrimitives();
     }
-    if (run.player.dodge > 0)
+    if (visualHelpers && run.player.dodge > 0)
         DrawSphereWires(run.player.position, 0.9f, 5, 8, Teal);
     for (const auto &projectile : run.projectiles) {
         const auto &p=projectile;
@@ -1974,8 +1981,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         } else
             projectileMesh(effect.position, effect.radius * (1 - t), color);
     }
-    DrawCircle3D({run.player.aim.x, 0.06f, run.player.aim.z}, 0.32f, {1, 0, 0}, 90, Gold);
-    if (const auto goal = run.moveDestination()) {
+    if (visualHelpers) DrawCircle3D({run.player.aim.x, 0.06f, run.player.aim.z}, 0.32f, {1, 0, 0}, 90, Gold);
+    if (const auto goal = run.moveDestination(); visualHelpers && goal) {
         DrawCircle3D({goal->x, 0.08f, goal->z}, 0.48f, {1, 0, 0}, 90, Teal);
         DrawLine3D({goal->x - 0.22f, 0.08f, goal->z}, {goal->x + 0.22f, 0.08f, goal->z}, Teal);
         DrawLine3D({goal->x, 0.08f, goal->z - 0.22f}, {goal->x, 0.08f, goal->z + 0.22f}, Teal);
@@ -2003,14 +2010,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     auto outlineEligible = [](const Enemy &e) {
         return e.alive && !e.friendly && e.state != EnemyState::Buried && e.state != EnemyState::Teleporting;
     };
-    if (std::any_of(drawnEnemies.begin(), drawnEnemies.end(),
+    if (visualHelpers && (std::any_of(drawnEnemies.begin(), drawnEnemies.end(),
                     [&](const Enemy *e) { return outlineEligible(*e); }) ||
         (coinBeggarModel_.ready()&&std::any_of(run.coinBeggars.begin(),run.coinBeggars.end(),[&](const auto &m){return m.room==run.room&&m.phase!=CoinBeggar::Phase::Gone;}))||
         (coffinKeeperModel_.ready()&&run.arena.rooms[size_t(run.room)].sourceSecretTemplate==8&&!run.arena.rooms[size_t(run.room)].keeper.destroyed)||
         (bloodPumpModel_.ready()&&std::any_of(run.bloodMachines.begin(),run.bloodMachines.end(),[&](const auto &m){return m.room==run.room&&m.phase!=BloodMachine::Phase::Broken;}))||
         (eagleFamiliarModel_.ready()&&!run.brotherBobbies.empty())||
         (flyHelperModels_.ready(false)&&!run.haloFlies.empty())||
-        (flyHelperModels_.ready(true)&&!run.blueFlies.empty()))
+        (flyHelperModels_.ready(true)&&!run.blueFlies.empty())))
         postProcess_.outlineOccluded(camera, [&] {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && !enemyModels_.ready(*e))
@@ -2018,7 +2025,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }, [&](Shader shader) {
             for (const auto *e : drawnEnemies)
                 if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
-            drawCoinBeggars(shader,{});
+            drawCoinBeggars(shader,{},true);
             drawSupportModels(shader,{},true);
             drawFlyHelpers(shader,{});
         });
@@ -2069,20 +2076,20 @@ Action Renderer::hub(const Game &game) {
     animalModels_.draw(game.animals, townScene_.actorShader(), townScene_.shadowTexture());
     characterModels_.draw(game.characters, townScene_.actorShader(), townScene_.shadowTexture());
     characterModels_.draw(game.questCharacters, townScene_.actorShader(), townScene_.shadowTexture());
-    if(const auto marker=game.questMarker();marker&&!game.questDialogueOpen())
+    if(const auto marker=game.questMarker();game.visualSettings.visualHelpers&&marker&&!game.questDialogueOpen())
         DrawCircle3D(add(marker->approach,{0,.08f,0}),.85f,{1,0,0},90,Gold);
     const auto board = town.mission;
     DrawCylinder({board.x, board.y, board.z}, .09f, .12f, 1.8f, 6, Color{62, 42, 30, 255});
     DrawCube({board.x, board.y + 1.6f, board.z}, 1.5f, .95f, .12f, Color{91, 62, 39, 255});
     DrawCube({board.x, board.y + 1.6f, board.z + .075f}, 1.05f, .65f, .025f, Paper);
-    DrawCircle3D({board.x, board.y + .06f, board.z}, 1.2f, {1, 0, 0}, 90, Gold);
+    if(game.visualSettings.visualHelpers) DrawCircle3D({board.x, board.y + .06f, board.z}, 1.2f, {1, 0, 0}, 90, Gold);
     if (playerModel_.loaded())
         playerModel_.draw(town.player, false, townScene_.actorShader(), townScene_.shadowTexture());
     else
         cowboy(town.player.position, town.player.facing, Teal, 1);
-    if (auto target = town.destination())
+    if (auto target = town.destination(); game.visualSettings.visualHelpers && target)
         DrawCircle3D(add(*target, {0, .06f, 0}), .4f, {1, 0, 0}, 90, Teal);
-    if (game.collisionDebug)
+    if (game.visualSettings.visualHelpers && game.collisionDebug)
         for (auto p : town.route())
             DrawCube(add(p, {0, .07f, 0}), .16f, .1f, .16f, Teal);
     townScene_.drawEffects(game.camera);
@@ -2347,6 +2354,7 @@ void Renderer::floorExitMarker(const Game &game) {
     } else {
         text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the ? story site first",x-103,y+10,12,Paper);
     }
+    if(!game.visualSettings.visualHelpers)return; // Keep the visible exit button usable.
     // A screen-space arrow remains readable through rock and at the view edge.
     const auto target=GetWorldToScreen(add(run.arena.exit,{0,.2f,0}),game.camera);
     const Vector2 delta{target.x/sx_-x,target.y/sy_-y};
@@ -2430,7 +2438,7 @@ Action Renderer::buildDetails(const Game &game) {
 Action Renderer::expedition(const Game &game) {
     const auto &run = *game.run;
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
-              sandstormStrength_);
+              sandstormStrength_, game.visualSettings.visualHelpers);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
         if(game.reviewSceneModels)for(const auto &b:run.suppliedBombs)if(b.room==run.room&&b.state==SuppliedBombState::Pickup){
             const auto at=GetWorldToScreen(b.charge.position,game.camera);const float x=at.x/sx_-85,y=at.y/sy_+12;
@@ -3744,6 +3752,10 @@ Action Renderer::draw(const Game &game) {
         if(game.run&&button(Action::InspectBuild,"BUILD",915,124,150,34))action=Action::InspectBuild;
         if(button(Action::OpenBalance,"TUNING",game.run?1080.f:915.f,124,game.run?156.f:321.f,34))action=Action::OpenBalance;
         if(button(Action::Controls,"KEYBOARD CONTROLS [H]",915,170,321,42))action=Action::Controls;
+        panel(24, 124, 296, 104, Panel);
+        text("VISUAL HELPERS", 43, 142, 20, Gold);
+        if(button(Action::ToggleVisualHelpers, game.visualSettings.visualHelpers ? "HELPERS ON" : "HELPERS OFF", 43, 178, 258, 34))
+            action = Action::ToggleVisualHelpers;
         const auto audioAction = audioPanel(game);
         if (audioAction != Action::None)
             action = audioAction;

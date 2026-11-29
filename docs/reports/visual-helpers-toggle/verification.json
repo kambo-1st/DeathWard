@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "default": "OFF",
+  "persistence": "visual.cfg version4; v1/v2/v3 preserve existing values and default helpers OFF",
+  "native_build": "pass: game and input tests",
+  "existing_input_suite": "pass: mouse toggle on/off; no gameplay advancement; on/off reload; legacy3 migration; malformed flag rejection; existing vegetation/river controls",
+  "actual_Game_Renderer": "pass: projectiles/dynamite remain;120 exact rendered/undrawn movement steps with toggling;same-build save",
+  "front_settings": "pass: mouse,keyboard,Apply on/off,Cancel and Escape",
+  "visual_inspection": "OFF/ON/debug requested while OFF,pause and front settings captured and inspected",
+  "unchanged_inputs": {
+    "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+    "assets/props/scene-models/lantern-post.glb": "0277d8ceadbc007ceea83ff588d9101f7505def045e108b5df4de3e7f9f22d8b",
+    "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+  },
+  "browser": "not run",
+  "human_appearance_acceptance": "pending",
+  "accepted_previous_batch_commit": "6a70a5ea",
+  "interactive_review": {
+    "pid": 2193949,
+    "initially_paused": true,
+    "helpers": false,
+    "vegetation": 250,
+    "zoom": 165,
+    "fresh_normal_save": "/home/kambo/.local/share/deathward/reviews/visual-helpers/campaign.save"
+  }
+}

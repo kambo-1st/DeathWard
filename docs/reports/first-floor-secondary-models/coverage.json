@@ -633,7 +633,7 @@
     "checkpoint": "de811ab6"
   },
   "model_batch_13": {
-    "status": "A/A integrated and scoped human-accepted; included in requested checkpoint",
+    "status": "A/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-13/README.md",
     "recommended": [
       "1A",
@@ -660,6 +660,26 @@
     "runtime_meshes": 1,
     "human_appearance_acceptance": true,
     "correction": "restore existing lantern bodies at the two canyon endpoints; cosmetic, no ground-picking change",
-    "human_acceptance": "../first-floor-model-batch-13/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-13/human-acceptance.json",
+    "checkpoint": "6a70a5ea"
+  },
+  "remaining_detail_audit": "remaining-after-batch13.md",
+  "model_batch_14": {
+    "status": "A/A/A integrated and scoped human-accepted; included in continuation checkpoint",
+    "report": "../first-floor-model-batch-14/integration/README.md",
+    "selected": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "roles": [
+      "beggar cup and token cue",
+      "destroyed miner hat",
+      "destroyed shop planks"
+    ],
+    "production_enabled": true,
+    "runtime_meshes": 4,
+    "gameplay_changes": false,
+    "human_acceptance": "../first-floor-model-batch-14/human-acceptance.json"
   }
 }

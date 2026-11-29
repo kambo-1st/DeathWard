@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-29",
+  "selection": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "production_mapping_enabled": true,
+  "unchanged_source_settings_inputs": 11,
+  "candidate_runtime_staging_hashes": 4,
+  "focused_ctests": 3,
+  "actual_game_renderer": "pass",
+  "rendered_undrawn_movement_steps": 120,
+  "normal_donation_payout_departure": "pass",
+  "real_inventory_dynamite_destruction": "pass",
+  "revisit_retry_staged_apply": "pass",
+  "same_build_and_fresh_process_resume": "pass",
+  "review_test_coins": 20,
+  "review_health": 6,
+  "review_god_mode": false,
+  "preset_zoom": 165,
+  "vegetation": 250,
+  "visual_helpers": false,
+  "previous_executable_backup": "hash verified",
+  "human_acceptance": "scoped appearance accepted; see ../human-acceptance.json",
+  "commit": "see repository history",
+  "browser_build": "not run; preload list updated",
+  "cross_build_save_migration": "not established"
+}

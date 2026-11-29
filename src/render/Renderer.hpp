@@ -62,7 +62,7 @@ class Renderer {
         loadedHub_.reset();
     }
     void drawWorld(const Simulation &run, const Camera3D &camera, bool collisions, EntityId hoveredEnemy = 0,
-                   float deathTime = 0, float sandstorm = 0);
+                   float deathTime = 0, float sandstorm = 0, bool visualHelpers = false);
     void unload() {
         mainFont_.unload();
         grabBagModel_.unload();batteryModel_.unload();keyModel_.unload();donationModel_.unload();
@@ -76,6 +76,7 @@ class Renderer {
         floorHazardModels_.unload();
         pedestalModel_.unload();
         lanternPostModel_.unload();
+        shopDebrisModel_.unload();
         bombModels_.unload();
         pickupModels_.unload();
         pillModels_.unload();
@@ -112,6 +113,7 @@ class Renderer {
     FloorHazardModels floorHazardModels_;
     PedestalModel pedestalModel_;
     StaticPropModel lanternPostModel_;
+    StaticPropModel shopDebrisModel_;
     BombModels bombModels_;
     PickupModels pickupModels_;
     PillModels pillModels_;

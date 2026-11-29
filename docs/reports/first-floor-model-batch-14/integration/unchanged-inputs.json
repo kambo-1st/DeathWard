@@ -1,0 +1,13 @@
+{
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/combat/CoinBeggar.hpp": "ea07b309903bb98411d0d61e2d4c2a53d359891a28f3358d1d62fd3473246cb6",
+  "src/core/VisualSettings.hpp": "f6a94f6a8c4e23f626399cb43179b08bfda1b2b92343e80cffee14b0e3ac04b5",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/npcs/coin-beggar/miner_01.glb": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548",
+  "assets/props/shop-cart/shop-cart.glb": "fdc33bfe8e65417cf7f77192f9c66a287f6e61d676f11fcf66411251cc459f08",
+  "assets/props/pickup-models/coin-1.glb": "aa718ce1b9e7ac8314778ee96404c9ed45612948d9ac1988cb4f31b236be3223",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604",
+  "/home/kambo/.local/share/deathward/visual.cfg": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d"
+}

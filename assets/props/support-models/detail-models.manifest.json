@@ -1,0 +1,158 @@
+{
+  "selection": "A/A/A",
+  "candidate_meshes_byte_identical": true,
+  "outputs": [
+    {
+      "name": "cup",
+      "output": "/tmp/deathward-model-batch-14/cup.glb",
+      "sha256": "d0d4e7e4039b5eda19f361f9924f75971f9ac0561a3255213a03089c2acb4f3b",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0014",
+          "transform": [
+            0.8584267497062683,
+            0.0,
+            -0.5129361748695374,
+            -15.574999809265137,
+            0.0,
+            1.0,
+            0.0,
+            1.4830000400543213,
+            0.5129361748695374,
+            0.0,
+            0.8584267497062683,
+            -15.178000450134277,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "25545888:1992941925808308",
+          "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+          "name": "SM_Prop_Cup_01 (7)"
+        }
+      ],
+      "source_faces": 64,
+      "faces": 64,
+      "min_z_up": [
+        -0.06689085811376572,
+        -0.0668918788433075,
+        0.0
+      ],
+      "max_z_up": [
+        0.06689086556434631,
+        0.0668918788433075,
+        0.16499999165534973
+      ],
+      "adaptations": [
+        "Complete owned cup with UV/material retained; uniform fit within current cup envelope",
+        "Preview applies an explicit opaque tin tint instead of the source glass material",
+        "Final hand-joint placement, fade and timing remain integration work"
+      ],
+      "runtime_path": "assets/props/support-models/beggar-cup.glb"
+    },
+    {
+      "name": "cue-token",
+      "output": "/tmp/deathward-model-batch-14/cue-token.glb",
+      "sha256": "a298a8a5cd85884794e9db951d107a2aca6112105bc33f338c2bf264196d7733",
+      "source": "assets/props/pickup-models/coin-1.glb",
+      "source_sha256": "aa718ce1b9e7ac8314778ee96404c9ed45612948d9ac1988cb4f31b236be3223",
+      "faces": 256,
+      "min_z_up": [
+        -0.06499999761581421,
+        -0.06499826163053513,
+        0.0
+      ],
+      "max_z_up": [
+        0.06499999761581421,
+        0.06499826163053513,
+        0.03382144868373871
+      ],
+      "adaptations": [
+        "Existing accepted owned pickup token, uniformly reduced for the existing brief cue; no pickup actor"
+      ],
+      "runtime_path": "assets/props/support-models/beggar-cue-token.glb"
+    },
+    {
+      "name": "miner-hat",
+      "output": "/tmp/deathward-model-batch-14/miner-hat.glb",
+      "sha256": "8f4456ae9e54dfdc46ecd233d5f4ad108303f0c1a68be2d321e9c10cdfd88b4e",
+      "source": "assets/npcs/coin-beggar/miner_01.glb",
+      "source_sha256": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548",
+      "selected_component_vertices": 97,
+      "selected_component_faces": 190,
+      "faces": 190,
+      "min_z_up": [
+        -0.27959170937538147,
+        -0.29580897092819214,
+        0.0
+      ],
+      "max_z_up": [
+        0.27959170937538147,
+        0.29580897092819214,
+        0.25
+      ],
+      "adaptations": [
+        "Complete disconnected hat component from the accepted Miner01; original UV/material retained",
+        "Static remnant only; uniformly fitted inside current .76 by .76 by .25 envelope"
+      ],
+      "runtime_path": "assets/props/support-models/miner-hat.glb"
+    },
+    {
+      "name": "shop-debris",
+      "output": "/tmp/deathward-model-batch-14/shop-debris.glb",
+      "sha256": "521e655dea45e6a26cc7c764107eeddb45e3a00f3bd2a50c7bcc5a4ddec6e2d0",
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+      "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+      "parts": [
+        {
+          "asset": "part_0254",
+          "transform": [
+            2.722787030506879e-06,
+            -8.620240521395317e-08,
+            -1.0,
+            78.91999816894531,
+            -0.5120043158531189,
+            0.8589828610420227,
+            -1.4681251059300848e-06,
+            8.189000129699707,
+            0.8589828610420227,
+            0.5120043158531189,
+            2.2946912849874934e-06,
+            53.612998962402344,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "942829729:1495804700239948",
+          "prefab": "Prefabs/Props/SM_Prop_Quarry_Planks_03.prefab",
+          "name": "SM_Prop_Quarry_Planks_03"
+        }
+      ],
+      "source_faces": 186,
+      "faces": 186,
+      "min_z_up": [
+        -1.5,
+        -0.44999998807907104,
+        0.0
+      ],
+      "max_z_up": [
+        1.5,
+        0.44999998807907104,
+        0.12000000476837158
+      ],
+      "adaptations": [
+        "Complete owned plank assembly with UV/material retained",
+        "Explicit nonuniform low fit to the current 3.0 by .90 by .12 remnant envelope; no new collision"
+      ],
+      "runtime_path": "assets/props/support-models/shop-debris.glb"
+    }
+  ]
+}

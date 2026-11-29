@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/visual-helpers/campaign.save"
+  ],
+  "pid": 2193949,
+  "started": "2026-11-29T10:20:03.899575+00:00",
+  "binary_sha256": "a907ee54d7951f0429b8959d0ff7b867723e91b1142060236cf381a151714ce9",
+  "visual_helpers": false,
+  "vegetation": 250,
+  "zoom": 165,
+  "normal_health": 6,
+  "supplied_test_actors": 0,
+  "initially_paused": true
+}
