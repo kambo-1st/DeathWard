@@ -8,7 +8,7 @@
 namespace dw {
 struct VisualSettings {
     static constexpr int MaxVegetation = 500;
-    int vegetation = 100;
+    int vegetation = 250;
     bool groundDetail = true;
     bool canyonRiver = true;
     bool operator==(const VisualSettings &) const = default;

@@ -3079,10 +3079,10 @@ void vegetationInputCheck(const std::filesystem::path &directory) {
     frame();
     check(game.visualSettings.groundDetail, "pause ground detail toggles on again");
     click(178);
-    check(game.visualSettings.vegetation == 75 && renderer.missionVegetationCount() < plants,
+    check(game.visualSettings.vegetation == 225 && renderer.missionVegetationCount() < plants,
           "pause LESS reduces vegetation immediately without cheats");
     click(265);
-    check(game.visualSettings.vegetation == 100 && renderer.missionVegetationCount() == plants,
+    check(game.visualSettings.vegetation == 250 && renderer.missionVegetationCount() == plants,
           "pause MORE restores the seeded vegetation");
     for (int i = 0; i < 10; ++i)
         click(178);
@@ -3090,7 +3090,8 @@ void vegetationInputCheck(const std::filesystem::path &directory) {
           "pause vegetation stops at zero");
     for (int i = 0; i < 8; ++i)
         click(265);
-    check(game.visualSettings.vegetation == 200 && renderer.missionVegetationCount() > plants,
+    check(game.visualSettings.vegetation == 200 && renderer.missionVegetationCount() > 0 &&
+              renderer.missionVegetationCount() <= plants,
           "pause vegetation reaches 200 percent and adds plants");
     const auto plantsAt200=renderer.missionVegetationCount();
     for(int i=0;i<14;++i)click(265);

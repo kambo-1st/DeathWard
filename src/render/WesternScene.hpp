@@ -129,7 +129,7 @@ class WesternScene {
     std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches_;
     std::vector<WesternPlacement> placements_;
     std::vector<WesternPlacement> allPlacements_;
-    int vegetationDensity_ = 100;
+    int vegetationDensity_ = VisualSettings{}.vegetation;
     std::vector<const WesternPlacement *> occluders_;
     const Arena *lastArena_ = nullptr;
     uint64_t lastSeed_ = 0, lastLayoutSignature_ = 0;
