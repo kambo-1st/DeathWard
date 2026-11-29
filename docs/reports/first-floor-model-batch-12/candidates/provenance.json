@@ -1,0 +1,910 @@
+[
+  {
+    "name": "web-rope",
+    "output": "/tmp/deathward-model-batch-12/web-rope.glb",
+    "sha256": "0ae4d19091198000ed2427f303149e80704294b847ca27335e41e07d6c458b6e",
+    "sources": [
+      {
+        "name": "rope-01",
+        "source": "assets/town/town.glb",
+        "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+        "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+        "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0008",
+            "transform": [
+              1.0,
+              0.0,
+              0.0,
+              -6.644999980926514,
+              0.0,
+              1.0,
+              0.0,
+              -0.027000000700354576,
+              0.0,
+              0.0,
+              1.0,
+              -40.645999908447266,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "15004142:1872122206584950",
+            "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+            "name": "SM_Prop_Rope_01 (2)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/rope-01.glb",
+        "sha256": "1eaa197f50588477d9127fc0e951d955c1ee28dea15e798bd13637ac724aca38",
+        "faces": 296,
+        "min_z_up": [
+          -0.8580856323242188,
+          -0.9354324340820312,
+          -0.0008117044344544411
+        ],
+        "max_z_up": [
+          0.8580856323242188,
+          0.9354324340820312,
+          0.09737777709960938
+        ]
+      },
+      {
+        "name": "rope-01",
+        "source": "assets/town/town.glb",
+        "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+        "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+        "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0008",
+            "transform": [
+              1.0,
+              0.0,
+              0.0,
+              -6.644999980926514,
+              0.0,
+              1.0,
+              0.0,
+              -0.027000000700354576,
+              0.0,
+              0.0,
+              1.0,
+              -40.645999908447266,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "15004142:1872122206584950",
+            "prefab": "Prefabs/Props/SM_Prop_Rope_01.prefab",
+            "name": "SM_Prop_Rope_01 (2)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/rope-01.glb",
+        "sha256": "1eaa197f50588477d9127fc0e951d955c1ee28dea15e798bd13637ac724aca38",
+        "faces": 296,
+        "min_z_up": [
+          -0.8580856323242188,
+          -0.9354324340820312,
+          -0.0008117044344544411
+        ],
+        "max_z_up": [
+          0.8580856323242188,
+          0.9354324340820312,
+          0.09737777709960938
+        ]
+      }
+    ],
+    "adaptations": [
+      "Two complete296-face owned rope coils, overlapped and flattened",
+      "Rope-snare substitution, not a discovered spiderweb model",
+      "Nonblocking slowing tile; disappears on destruction like the current web"
+    ],
+    "faces": 592,
+    "min_z_up": [
+      -0.7999999523162842,
+      -0.800000011920929,
+      0.0
+    ],
+    "max_z_up": [
+      0.800000011920929,
+      0.800000011920929,
+      0.0650000050663948
+    ]
+  },
+  {
+    "name": "pedestal-stump",
+    "output": "/tmp/deathward-model-batch-12/pedestal-stump.glb",
+    "sha256": "6bf202128fe062029aa8f30ab37bb2d41db2620cd09faf1ed3bbae799746839b",
+    "sources": [
+      {
+        "name": "stump-01",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Environments/SM_Env_TreeStump_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0035",
+            "transform": [
+              -0.7076648473739624,
+              0.02519528567790985,
+              0.3722582459449768,
+              -3.2389984130859375,
+              -8.894443515039541e-10,
+              0.7981738448143005,
+              -0.05402226001024246,
+              0.2996480464935303,
+              -0.37310999631881714,
+              -0.047787029296159744,
+              -0.706049382686615,
+              74.0679931640625,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "62585680:1975194557411868",
+            "prefab": "Prefabs/Environments/SM_Env_TreeStump_01.prefab",
+            "name": "SM_Env_TreeStump_01 (23)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/stump-01.glb",
+        "sha256": "0d660c509ef6ab7cdc4552c8d841c547446aae6fab1c60942c43ecfb5c9f5d55",
+        "faces": 74,
+        "min_z_up": [
+          -0.3908616006374359,
+          -0.33430030941963196,
+          -0.1372898519039154
+        ],
+        "max_z_up": [
+          0.3811706304550171,
+          0.3732222616672516,
+          0.4870759844779968
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned body; horizontal fit within unchanged radius1 octagonal footprint",
+      "Height fitted to existing.7 pedestal geometry; item sample is renderer-only"
+    ],
+    "faces": 74,
+    "min_z_up": [
+      -0.8477314114570618,
+      -0.7768964171409607,
+      0.0
+    ],
+    "max_z_up": [
+      0.8477314114570618,
+      0.7768964171409607,
+      0.699999988079071
+    ],
+    "pedestal_planes_checked": true
+  },
+  {
+    "name": "pedestal-stone",
+    "output": "/tmp/deathward-model-batch-12/pedestal-stone.glb",
+    "sha256": "22ebc585952fd46017dd0041a936055c3616904729e239aab029bec878d89d5f",
+    "sources": [
+      {
+        "name": "rock-flat",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Environments/SM_Env_RockFlat_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0031",
+            "transform": [
+              0.6834036111831665,
+              0.0,
+              -0.4150063097476959,
+              31.503000259399414,
+              0.0,
+              0.799544095993042,
+              0.0,
+              0.8109999895095825,
+              0.4150063097476959,
+              0.0,
+              0.6834036111831665,
+              46.08700180053711,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "54599107:1870136172415270",
+            "prefab": "Prefabs/Environments/SM_Env_RockFlat_01.prefab",
+            "name": "SM_Env_RockFlat_01 (24)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/rock-flat.glb",
+        "sha256": "dca701dafb45a4d0e0e4a13449e7b668dc8552333fc2610f313576868e49bb50",
+        "faces": 78,
+        "min_z_up": [
+          -1.2486464977264404,
+          -1.2237738370895386,
+          -0.8490080833435059
+        ],
+        "max_z_up": [
+          1.1929206848144531,
+          0.8110100030899048,
+          0.3564888834953308
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned body; horizontal fit within unchanged radius1 octagonal footprint",
+      "Height fitted to existing.7 pedestal geometry; item sample is renderer-only"
+    ],
+    "faces": 78,
+    "min_z_up": [
+      -0.8337369561195374,
+      -0.6948301196098328,
+      0.0
+    ],
+    "max_z_up": [
+      0.8337369561195374,
+      0.6948301196098328,
+      0.699999988079071
+    ],
+    "pedestal_planes_checked": true
+  },
+  {
+    "name": "bomb-bundle",
+    "output": "/tmp/deathward-model-batch-12/bomb-bundle.glb",
+    "sha256": "775a8a4b402dec0b119f1ef1a7991f585104975615e05320e183c8b77b4ad79e",
+    "sources": [
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      }
+    ],
+    "adaptations": [
+      "Owned TNT component assembly",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 272,
+    "min_z_up": [
+      -0.3499999940395355,
+      -0.23800000548362732,
+      0.0
+    ],
+    "max_z_up": [
+      0.47943374514579773,
+      0.23755407333374023,
+      0.5353298187255859
+    ],
+    "variant": "ordinary",
+    "fuse_tip": [
+      0.47,
+      0,
+      0.52
+    ]
+  },
+  {
+    "name": "bomb-bundle-super",
+    "output": "/tmp/deathward-model-batch-12/bomb-bundle-super.glb",
+    "sha256": "3875f44efcceee7b54cc9928a67f3d3e5428243193d2fc804569a4b144c46ee5",
+    "sources": [
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      }
+    ],
+    "adaptations": [
+      "Owned TNT component assembly",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 272,
+    "min_z_up": [
+      -0.3499999940395355,
+      -0.23800000548362732,
+      0.0
+    ],
+    "max_z_up": [
+      0.47943374514579773,
+      0.23755407333374023,
+      0.5353298187255859
+    ],
+    "variant": "super",
+    "fuse_tip": [
+      0.47,
+      0,
+      0.52
+    ]
+  },
+  {
+    "name": "bomb-bundle-hot",
+    "output": "/tmp/deathward-model-batch-12/bomb-bundle-hot.glb",
+    "sha256": "01a9691165f96aa170e92f1db931bdf62dd6ba49f6ffdd6f8d861c5cbe10a937",
+    "sources": [
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      }
+    ],
+    "adaptations": [
+      "Owned TNT component assembly",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 279,
+    "min_z_up": [
+      -0.3499999940395355,
+      -0.23800000548362732,
+      0.0
+    ],
+    "max_z_up": [
+      0.47943374514579773,
+      0.23755407333374023,
+      0.6700000166893005
+    ],
+    "variant": "hot",
+    "fuse_tip": [
+      0.47,
+      0,
+      0.52
+    ]
+  },
+  {
+    "name": "bomb-bundle-sad",
+    "output": "/tmp/deathward-model-batch-12/bomb-bundle-sad.glb",
+    "sha256": "68b2a2c4ccd615abe5c72d83f983af750d28f0d7cbad23badd51e764fd105c04",
+    "sources": [
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      }
+    ],
+    "adaptations": [
+      "Owned TNT component assembly",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 336,
+    "min_z_up": [
+      -0.3499999940395355,
+      -0.23999999463558197,
+      0.0
+    ],
+    "max_z_up": [
+      0.47943374514579773,
+      0.23755407333374023,
+      0.5353298187255859
+    ],
+    "variant": "sad",
+    "fuse_tip": [
+      0.47,
+      0,
+      0.52
+    ]
+  },
+  {
+    "name": "bomb-bundle-brimstone",
+    "output": "/tmp/deathward-model-batch-12/bomb-bundle-brimstone.glb",
+    "sha256": "73e4825569f445aaf04ef6d637647fb869ec5bce9575855cc72664b268cbee15",
+    "sources": [
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      },
+      {
+        "source": "assets/props/pickup-models/dynamite-stick.glb",
+        "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+        "component_faces": 72,
+        "original_pack_source": "assets/frontier/town.glb",
+        "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+        "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+      }
+    ],
+    "adaptations": [
+      "Owned TNT component assembly",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 280,
+    "min_z_up": [
+      -0.3400000035762787,
+      -0.30000001192092896,
+      0.0
+    ],
+    "max_z_up": [
+      0.3400000035762787,
+      0.30000001192092896,
+      0.41405564546585083
+    ],
+    "variant": "brimstone",
+    "fuse_tip": [
+      0.28,
+      0,
+      0.4
+    ]
+  },
+  {
+    "name": "bomb-keg",
+    "output": "/tmp/deathward-model-batch-12/bomb-keg.glb",
+    "sha256": "c29f2a484b3929daa0844e0e0c6f55949e0d9d61604df0f9585dd85ef8460e74",
+    "sources": [
+      {
+        "name": "tnt-barrel",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              0.8823733329772949,
+              0.0,
+              -0.4705500304698944,
+              92.35282135009766,
+              0.0,
+              1.0,
+              0.0,
+              1.2139999866485596,
+              0.4705500304698944,
+              0.0,
+              0.8823733329772949,
+              64.44586944580078,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "585514583:1996911910993298",
+            "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+            "name": "SM_Prop_Tnt_Barrel_01 (7)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/tnt-barrel.glb",
+        "sha256": "142def70e2d48a1d035a1426e0646d1b5938ff380d51fc912c23d098c33e7732",
+        "faces": 784,
+        "min_z_up": [
+          -0.2870262861251831,
+          -0.29690277576446533,
+          5.865399543836247e-08
+        ],
+        "max_z_up": [
+          0.28575897216796875,
+          0.28670281171798706,
+          0.6998644471168518
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned TNT barrel; dark hoop paint",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 792,
+    "min_z_up": [
+      -0.2800000011920929,
+      -0.2800000011920929,
+      0.0
+    ],
+    "max_z_up": [
+      0.2800000011920929,
+      0.2800000011920929,
+      0.7845572233200073
+    ],
+    "variant": "ordinary",
+    "fuse_tip": [
+      0.18,
+      0,
+      0.77
+    ]
+  },
+  {
+    "name": "bomb-keg-super",
+    "output": "/tmp/deathward-model-batch-12/bomb-keg-super.glb",
+    "sha256": "4db152f1c7be3f93c7e4c084b42153a4a46265ebce502ba202cfcb099d216e8a",
+    "sources": [
+      {
+        "name": "tnt-barrel",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              0.8823733329772949,
+              0.0,
+              -0.4705500304698944,
+              92.35282135009766,
+              0.0,
+              1.0,
+              0.0,
+              1.2139999866485596,
+              0.4705500304698944,
+              0.0,
+              0.8823733329772949,
+              64.44586944580078,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "585514583:1996911910993298",
+            "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+            "name": "SM_Prop_Tnt_Barrel_01 (7)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/tnt-barrel.glb",
+        "sha256": "142def70e2d48a1d035a1426e0646d1b5938ff380d51fc912c23d098c33e7732",
+        "faces": 784,
+        "min_z_up": [
+          -0.2870262861251831,
+          -0.29690277576446533,
+          5.865399543836247e-08
+        ],
+        "max_z_up": [
+          0.28575897216796875,
+          0.28670281171798706,
+          0.6998644471168518
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned TNT barrel; dark hoop paint",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 792,
+    "min_z_up": [
+      -0.2800000011920929,
+      -0.2800000011920929,
+      0.0
+    ],
+    "max_z_up": [
+      0.2800000011920929,
+      0.2800000011920929,
+      0.7845572233200073
+    ],
+    "variant": "super",
+    "fuse_tip": [
+      0.18,
+      0,
+      0.77
+    ]
+  },
+  {
+    "name": "bomb-keg-hot",
+    "output": "/tmp/deathward-model-batch-12/bomb-keg-hot.glb",
+    "sha256": "7f3d2216ce9bef672edcd244c03745826e363fffa36bbf222f226bfc6e8cd26a",
+    "sources": [
+      {
+        "name": "tnt-barrel",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              0.8823733329772949,
+              0.0,
+              -0.4705500304698944,
+              92.35282135009766,
+              0.0,
+              1.0,
+              0.0,
+              1.2139999866485596,
+              0.4705500304698944,
+              0.0,
+              0.8823733329772949,
+              64.44586944580078,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "585514583:1996911910993298",
+            "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+            "name": "SM_Prop_Tnt_Barrel_01 (7)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/tnt-barrel.glb",
+        "sha256": "142def70e2d48a1d035a1426e0646d1b5938ff380d51fc912c23d098c33e7732",
+        "faces": 784,
+        "min_z_up": [
+          -0.2870262861251831,
+          -0.29690277576446533,
+          5.865399543836247e-08
+        ],
+        "max_z_up": [
+          0.28575897216796875,
+          0.28670281171798706,
+          0.6998644471168518
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned TNT barrel; dark hoop paint",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 799,
+    "min_z_up": [
+      -0.2800000011920929,
+      -0.2800000011920929,
+      0.0
+    ],
+    "max_z_up": [
+      0.2800000011920929,
+      0.2800000011920929,
+      0.8199999928474426
+    ],
+    "variant": "hot",
+    "fuse_tip": [
+      0.18,
+      0,
+      0.77
+    ]
+  },
+  {
+    "name": "bomb-keg-sad",
+    "output": "/tmp/deathward-model-batch-12/bomb-keg-sad.glb",
+    "sha256": "00ab6dcf799d074e3a79e2057f9ec7165a5f7f9db79f9541302f54dc9bbb541f",
+    "sources": [
+      {
+        "name": "tnt-barrel",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              0.8823733329772949,
+              0.0,
+              -0.4705500304698944,
+              92.35282135009766,
+              0.0,
+              1.0,
+              0.0,
+              1.2139999866485596,
+              0.4705500304698944,
+              0.0,
+              0.8823733329772949,
+              64.44586944580078,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "585514583:1996911910993298",
+            "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+            "name": "SM_Prop_Tnt_Barrel_01 (7)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/tnt-barrel.glb",
+        "sha256": "142def70e2d48a1d035a1426e0646d1b5938ff380d51fc912c23d098c33e7732",
+        "faces": 784,
+        "min_z_up": [
+          -0.2870262861251831,
+          -0.29690277576446533,
+          5.865399543836247e-08
+        ],
+        "max_z_up": [
+          0.28575897216796875,
+          0.28670281171798706,
+          0.6998644471168518
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned TNT barrel; dark hoop paint",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 856,
+    "min_z_up": [
+      -0.2800000011920929,
+      -0.3199999928474426,
+      0.0
+    ],
+    "max_z_up": [
+      0.2800000011920929,
+      0.2800000011920929,
+      0.7845572233200073
+    ],
+    "variant": "sad",
+    "fuse_tip": [
+      0.18,
+      0,
+      0.77
+    ]
+  },
+  {
+    "name": "bomb-keg-brimstone",
+    "output": "/tmp/deathward-model-batch-12/bomb-keg-brimstone.glb",
+    "sha256": "e4bbd8c2a4a92513085c659c1061b109e7a37d3436cc07e4625a29f7d0b1ea20",
+    "sources": [
+      {
+        "name": "tnt-barrel",
+        "source": "assets/frontier/town.glb",
+        "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+        "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+        "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+        "parts": [
+          {
+            "asset": "part_0204",
+            "transform": [
+              0.8823733329772949,
+              0.0,
+              -0.4705500304698944,
+              92.35282135009766,
+              0.0,
+              1.0,
+              0.0,
+              1.2139999866485596,
+              0.4705500304698944,
+              0.0,
+              0.8823733329772949,
+              64.44586944580078,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "object": "585514583:1996911910993298",
+            "prefab": "Prefabs/Props/SM_Prop_Tnt_Barrel_01.prefab",
+            "name": "SM_Prop_Tnt_Barrel_01 (7)"
+          }
+        ],
+        "output": "/tmp/deathward-model-batch-12-research/tnt-barrel.glb",
+        "sha256": "142def70e2d48a1d035a1426e0646d1b5938ff380d51fc912c23d098c33e7732",
+        "faces": 784,
+        "min_z_up": [
+          -0.2870262861251831,
+          -0.29690277576446533,
+          5.865399543836247e-08
+        ],
+        "max_z_up": [
+          0.28575897216796875,
+          0.28670281171798706,
+          0.6998644471168518
+        ]
+      }
+    ],
+    "adaptations": [
+      "Complete owned TNT barrel; dark hoop paint",
+      "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+      "Brimstone variant keeps low crossed silhouette; hot cue here is static preview only"
+    ],
+    "faces": 800,
+    "min_z_up": [
+      -0.3400000035762787,
+      -0.29999998211860657,
+      0.0
+    ],
+    "max_z_up": [
+      0.3400000035762787,
+      0.29999998211860657,
+      0.41405564546585083
+    ],
+    "variant": "brimstone",
+    "fuse_tip": [
+      0.28,
+      0,
+      0.4
+    ]
+  }
+]

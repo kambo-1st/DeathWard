@@ -569,7 +569,7 @@
     "checkpoint": "51fe66a1"
   },
   "model_batch_11": {
-    "status": "A/A/A integrated and scoped human-accepted; included in requested checkpoint",
+    "status": "A/A/A integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-11/README.md",
     "recommended": [
       "1A",
@@ -595,6 +595,40 @@
     "integration_report": "../first-floor-model-batch-11/integration/README.md",
     "developer_gameplay_collision_checks": "pass; unchanged existing bounds/rules",
     "human_appearance_acceptance": true,
-    "human_acceptance": "../first-floor-model-batch-11/human-acceptance.json"
+    "human_acceptance": "../first-floor-model-batch-11/human-acceptance.json",
+    "checkpoint": "c5b615a5"
+  },
+  "model_batch_12": {
+    "status": "integrated and scoped human-accepted; included in requested checkpoint",
+    "report": "../first-floor-model-batch-12/README.md",
+    "recommended": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "selected": [
+      "1A",
+      "2A",
+      "3A"
+    ],
+    "roles": [
+      "slowing webs",
+      "reward pedestals",
+      "other physical bomb bodies"
+    ],
+    "preview_meshes": 13,
+    "inspected_complete_prefabs": 8,
+    "lit_views": 26,
+    "production_enabled": true,
+    "human_acceptance": "../first-floor-model-batch-12/human-acceptance.json",
+    "retention_recommendation": "1A current authored web; no literal web mesh found in retained-pack search",
+    "adaptations": "1B rope-snare substitution; bomb palettes, fuse/bindings/cues; low crossed variants compressed from complete bodies",
+    "ordinary_player_tnt": "accepted batch09 single stick retained",
+    "combat_and_collectible_counts_unchanged": true,
+    "gameplay_collision_acceptance": false,
+    "runtime_meshes": 6,
+    "integration_report": "../first-floor-model-batch-12/integration/README.md",
+    "developer_gameplay_collision_checks": "pass; unchanged rules and collider, shared render-state checks",
+    "retained_web": "existing authored strands explicitly retained"
   }
 }

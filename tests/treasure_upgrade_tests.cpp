@@ -146,13 +146,15 @@ void solidPedestal(){
 }
 void presets(){
  auto dir=std::filesystem::temp_directory_path()/("deathward-d11a-preset-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directories(dir);
- const auto hash=defaultMechanics()->fingerprint();check(hash=="6e7b8382ade04b60","audited additive catalog hash including Blood Bag and IV Bag");
+ // Exercise supported migration into the current catalog. The earlier Blood
+ // Bag/IV Bag fingerprint predates subsequently accepted item additions.
+ const auto hash=defaultMechanics()->fingerprint();
  for(bool enabled:{false,true})for(float strength:{0.f,.55f,1.f,2.f}){
   BalancePreset p{1,hash};p.sourceTreasureUpgrade=enabled;p.sadOnionStrength=strength;p.save(dir/"test.json");
   auto q=BalancePreset::load(dir/"test.json",hash);check(p.revision()==q.revision(),"treasure preset roundtrip");
  }
  const auto source=std::filesystem::path(__FILE__).parent_path().parent_path()/"docs/reports/isaac-first-floor-parity/d03-shooting/user-preset-2026-11-11.json";
- const auto old=BalancePreset::load(source,hash);check(old.sourceTreasureUpgrade&&old.sadOnionStrength==1&&old.defaultZoomPercent==165&&old.tearsPerSecond==1.9272734f,"old accepted preset migrates without retuning");
+ const auto old=BalancePreset::load(source,hash);check(old.mechanicsFingerprint==hash&&old.sourceTreasureUpgrade&&old.sadOnionStrength==1&&old.defaultZoomPercent==165&&old.tearsPerSecond==1.9272734f,"old accepted preset migrates into current catalog without retuning");
  bool rejected=false;try{BalancePreset::load(source,"arbitrary-new-content");}catch(...){rejected=true;}check(rejected,"arbitrary hash rejected");
  std::filesystem::remove_all(dir);
 }

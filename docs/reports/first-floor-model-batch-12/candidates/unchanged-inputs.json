@@ -1,0 +1,20 @@
+{
+  "src/render/Renderer.cpp": "7be5680933e4ba5b5c5a77a0c2dada18c952e249eacf73b4e0604f0a8ea2395c",
+  "src/render/PickupModels.hpp": "0a8b29be6c00674be4d8d02bb977fc62e2bba1dd04b9750f58d77c51e23008b0",
+  "src/render/FloorHazardModels.hpp": "9b93d91aded4e6160388bb334486f64c79f97f9494ee27f7d17b0a93f0d2223e",
+  "src/world/PedestalGeometry.hpp": "5621c0f3f7f8ed0674f09cef08774bf72000d7194e39757a97693e9dc184b5ee",
+  "src/world/SourceSecretRoom.hpp": "81f4c089bb098ee1f5984419d5fa649738e2a11f205d10d2103afbcde49e7034",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/combat/SuppliedBombs.cpp": "b1f52506bc75a3e0f345eb466e8589c06ba1102be1cb92a2656d0c88a03cc3c3",
+  "src/combat/BagBomb.hpp": "196c14a88cf9a0adad5a464fe54cefad38fc052022d46bdeac305aae4a921f3f",
+  "src/core/Game.hpp": "fa3b4d6d7fae52271e75bc89d9d3670b1fdf240cfb80b13bf0ed7734df7b97f4",
+  "src/core/GameTuning.cpp": "2dcba361f5014d8ff035296d996fee7b2c16ece05139193dc64f6bb23adfa05f",
+  "build/deathward": "c5f48eda096a7a32769085deaf78d7dc93715d5fc9eab62713691858f405cedb",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/frontier/town.manifest.json": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+  "assets/props/pickup-models/dynamite-stick.glb": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+  "assets/props/pickup-models/manifest.json": "5695e9dfbc3bda420c624d24d9bb19583913928d52b373309869d01255338b17",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

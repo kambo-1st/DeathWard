@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-29",
+  "status": "integrated and scoped human-accepted; included in requested checkpoint",
+  "previous_checkpoint": "c5b615a5",
+  "recommended": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "selected": [
+    "1A",
+    "2A",
+    "3A"
+  ],
+  "production_enabled": true,
+  "human_acceptance": "scoped human-accepted; see human-acceptance.json",
+  "choices": [
+    {
+      "role": "slowing web",
+      "A": "keep existing authored web",
+      "B": "two complete owned Town Rope01 coils; explicit rope-snare substitution",
+      "recommended": "A"
+    },
+    {
+      "role": "reward pedestal",
+      "A": "complete owned Frontier TreeStump01",
+      "B": "complete owned Frontier RockFlat01",
+      "recommended": "A"
+    },
+    {
+      "role": "other physical bomb bodies",
+      "A": "three owned TNT components plus authored bindings/fuse/cues",
+      "B": "complete owned TNT barrel plus authored fuse/paint/cues",
+      "recommended": "A"
+    }
+  ],
+  "retained": "accepted ordinary single TNT stick; existing mechanics, collision, controls and complete165% preset",
+  "next": [
+    "accepted checkpoint",
+    "audit remaining visual scope"
+  ],
+  "optimization": "deferred",
+  "selection_quote": "Sorry do A/A/A",
+  "integration_report": "integration/README.md"
+}

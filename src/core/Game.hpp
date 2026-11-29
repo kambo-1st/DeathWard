@@ -187,6 +187,7 @@ class Game {
     bool reviewModelBatch=false; // Explicit three-model main-game fixture.
     bool reviewProvisionModels=false; // Seven provision/medical test pickups.
     bool reviewMedicineModels=false; // Three unknown pill colours and Temperance, normal health.
+    bool reviewSceneModels=false; // Natural treasure pedestal and two supplied test bombs.
     bool reviewPickupModels=false; // Seven loose pickups and labelled test injury.
     bool reviewBreakableModels=false; // Three labelled destructible props; no granted resources.
     bool reviewFinalModels=false; // Six stat/protection models and held trinket.

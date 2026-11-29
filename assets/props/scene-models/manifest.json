@@ -1,0 +1,346 @@
+{
+  "selection": [
+    "1A retained web",
+    "2A stump",
+    "3A TNT bundle"
+  ],
+  "models": [
+    {
+      "name": "pedestal-stump",
+      "output": "assets/props/scene-models/pedestal-stump.glb",
+      "sha256": "55136627d76b9e1a1cd89cbdbcc64d5e8704b6c036202474d8bacff8b95de78e",
+      "sources": [
+        {
+          "name": "stump-01",
+          "source": "assets/frontier/town.glb",
+          "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+          "prefab": "Prefabs/Environments/SM_Env_TreeStump_01.prefab",
+          "parts": [
+            {
+              "asset": "part_0035",
+              "transform": [
+                -0.7076648473739624,
+                0.02519528567790985,
+                0.3722582459449768,
+                -3.2389984130859375,
+                -8.894443515039541e-10,
+                0.7981738448143005,
+                -0.05402226001024246,
+                0.2996480464935303,
+                -0.37310999631881714,
+                -0.047787029296159744,
+                -0.706049382686615,
+                74.0679931640625,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object": "62585680:1975194557411868",
+              "prefab": "Prefabs/Environments/SM_Env_TreeStump_01.prefab",
+              "name": "SM_Env_TreeStump_01 (23)"
+            }
+          ],
+          "faces": 74
+        }
+      ],
+      "adaptations": [
+        "Complete owned body; horizontal fit within unchanged radius1 octagonal footprint",
+        "Height fitted to existing.7 pedestal geometry; item sample is renderer-only"
+      ],
+      "faces": 74,
+      "min_z_up": [
+        -0.8477314114570618,
+        -0.7768964171409607,
+        0.0
+      ],
+      "max_z_up": [
+        0.8477314114570618,
+        0.7768964171409607,
+        0.699999988079071
+      ],
+      "pedestal_planes_checked": true
+    },
+    {
+      "name": "bomb-bundle",
+      "output": "assets/props/scene-models/bomb-bundle.glb",
+      "sha256": "775a8a4b402dec0b119f1ef1a7991f585104975615e05320e183c8b77b4ad79e",
+      "sources": [
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        }
+      ],
+      "adaptations": [
+        "Three complete owned TNT components; explicit bindings/fuse/payload palettes",
+        "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+        "Brimstone keeps low crossed silhouette; Hot flame remains in runtime effects"
+      ],
+      "faces": 272,
+      "min_z_up": [
+        -0.3499999940395355,
+        -0.23800000548362732,
+        0.0
+      ],
+      "max_z_up": [
+        0.47943374514579773,
+        0.23755407333374023,
+        0.5353298187255859
+      ],
+      "variant": "ordinary",
+      "fuse_tip": [
+        0.47,
+        0,
+        0.52
+      ]
+    },
+    {
+      "name": "bomb-bundle-super",
+      "output": "assets/props/scene-models/bomb-bundle-super.glb",
+      "sha256": "3875f44efcceee7b54cc9928a67f3d3e5428243193d2fc804569a4b144c46ee5",
+      "sources": [
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        }
+      ],
+      "adaptations": [
+        "Three complete owned TNT components; explicit bindings/fuse/payload palettes",
+        "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+        "Brimstone keeps low crossed silhouette; Hot flame remains in runtime effects"
+      ],
+      "faces": 272,
+      "min_z_up": [
+        -0.3499999940395355,
+        -0.23800000548362732,
+        0.0
+      ],
+      "max_z_up": [
+        0.47943374514579773,
+        0.23755407333374023,
+        0.5353298187255859
+      ],
+      "variant": "super",
+      "fuse_tip": [
+        0.47,
+        0,
+        0.52
+      ]
+    },
+    {
+      "name": "bomb-bundle-hot",
+      "output": "assets/props/scene-models/bomb-bundle-hot.glb",
+      "sha256": "2dc8d33e78bde98fdd97288ef27983670bbcf3b5c96c539e717769420b0f6ded",
+      "sources": [
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        }
+      ],
+      "adaptations": [
+        "Three complete owned TNT components; explicit bindings/fuse/payload palettes",
+        "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+        "Brimstone keeps low crossed silhouette; Hot flame remains in runtime effects"
+      ],
+      "faces": 272,
+      "min_z_up": [
+        -0.3499999940395355,
+        -0.23800000548362732,
+        0.0
+      ],
+      "max_z_up": [
+        0.47943374514579773,
+        0.23755407333374023,
+        0.5353298187255859
+      ],
+      "variant": "hot",
+      "fuse_tip": [
+        0.47,
+        0,
+        0.52
+      ]
+    },
+    {
+      "name": "bomb-bundle-sad",
+      "output": "assets/props/scene-models/bomb-bundle-sad.glb",
+      "sha256": "3d840f5d6b709d507b63af46d47ce94ae2190219050c2a60e29437f6cb4c5bea",
+      "sources": [
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        }
+      ],
+      "adaptations": [
+        "Three complete owned TNT components; explicit bindings/fuse/payload palettes",
+        "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+        "Brimstone keeps low crossed silhouette; Hot flame remains in runtime effects"
+      ],
+      "faces": 336,
+      "min_z_up": [
+        -0.3499999940395355,
+        -0.23999999463558197,
+        0.0
+      ],
+      "max_z_up": [
+        0.47943374514579773,
+        0.23755407333374023,
+        0.5353298187255859
+      ],
+      "variant": "sad",
+      "fuse_tip": [
+        0.47,
+        0,
+        0.52
+      ]
+    },
+    {
+      "name": "bomb-bundle-brimstone",
+      "output": "assets/props/scene-models/bomb-bundle-brimstone.glb",
+      "sha256": "73e4825569f445aaf04ef6d637647fb869ec5bce9575855cc72664b268cbee15",
+      "sources": [
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        },
+        {
+          "source": "assets/props/pickup-models/dynamite-stick.glb",
+          "sha256": "9a2da15f4095134621ccd8cdd659f9dba7b54249cf01e6929dc3364fc84d8567",
+          "component_faces": 72,
+          "original_pack_source": "assets/frontier/town.glb",
+          "original_source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+          "original_prefab": "Prefabs/Props/SM_Prop_Tnt_Box.prefab",
+          "geometry_uv_material_sha256": "7a95249a2ca380162c7bd451dede5b191794f3da7e75d585081322122adfd3c8"
+        }
+      ],
+      "adaptations": [
+        "Three complete owned TNT components; explicit bindings/fuse/payload palettes",
+        "Explicit payload palettes, bindings/fuse and existing-type identity cues",
+        "Brimstone keeps low crossed silhouette; Hot flame remains in runtime effects"
+      ],
+      "faces": 280,
+      "min_z_up": [
+        -0.3400000035762787,
+        -0.30000001192092896,
+        0.0
+      ],
+      "max_z_up": [
+        0.3400000035762787,
+        0.30000001192092896,
+        0.41405564546585083
+      ],
+      "variant": "brimstone",
+      "fuse_tip": [
+        0.28,
+        0,
+        0.4
+      ]
+    }
+  ]
+}

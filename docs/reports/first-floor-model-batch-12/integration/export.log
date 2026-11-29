@@ -1,0 +1,131 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 2.81s
+09:06:05 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:05 | INFO: Starting glTF 2.0 export
+09:06:05 | INFO: Extracting primitive: Mesh.001
+09:06:05 | INFO: Primitives created: 1
+09:06:06 | INFO: Finished glTF 2.0 export in 0.13547492027282715 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+09:06:06 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:06 | INFO: Starting glTF 2.0 export
+09:06:06 | INFO: Extracting primitive: Mesh.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.002
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.003
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored visible fuse
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Finished glTF 2.0 export in 0.020647287368774414 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+09:06:06 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:06 | INFO: Starting glTF 2.0 export
+09:06:06 | INFO: Extracting primitive: Mesh.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.002
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.003
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored visible fuse
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Finished glTF 2.0 export in 0.029622554779052734 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+09:06:06 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:06 | INFO: Starting glTF 2.0 export
+09:06:06 | INFO: Extracting primitive: Mesh.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.002
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.003
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored visible fuse
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Finished glTF 2.0 export in 0.021675586700439453 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+09:06:06 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:06 | INFO: Starting glTF 2.0 export
+09:06:06 | INFO: Extracting primitive: Mesh.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.002
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Mesh.003
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored binding.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Authored visible fuse
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Sphere
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Extracting primitive: Sphere.001
+09:06:06 | INFO: Primitives created: 1
+09:06:06 | INFO: Finished glTF 2.0 export in 0.03617215156555176 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.00s
+09:06:07 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:06:07 | INFO: Starting glTF 2.0 export
+09:06:07 | INFO: Extracting primitive: Mesh.001
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Mesh.002
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Mesh.003
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Authored binding
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Authored binding.001
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Existing crossed directional cue
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Existing crossed directional cue.001
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Extracting primitive: Authored visible fuse
+09:06:07 | INFO: Primitives created: 1
+09:06:07 | INFO: Finished glTF 2.0 export in 0.03218364715576172 s
+
+PASS six selected production meshes; full stump and three TNT components preserved
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

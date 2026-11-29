@@ -702,7 +702,7 @@ void dynamiteTransform(const Hazard &hazard) {
     if(hazard.secondary)rlScalef(.7f,.7f,.7f);
     rlRotatef(hazard.settled?25:hazard.age*210,0,1,0);
 }
-void drawHazard(const Hazard &hazard) {
+void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr) {
     if(hazard.kind==HazardKind::FireWave) {
         const float span=planarDistance(hazard.origin,hazard.position);
         const int count=std::clamp(int(std::ceil(span/.55f)),1,80);
@@ -755,21 +755,25 @@ void drawHazard(const Hazard &hazard) {
         shadow(p, .45f);
         rlPushMatrix();
         dynamiteTransform(hazard);
-        if(hazard.kind==HazardKind::BossCharge) {
+        const bool bundle=hazard.kind==HazardKind::BossCharge&&bombModels&&bombModels->ready(BombModels::Super);
+        if(hazard.kind==HazardKind::BossCharge&&!bundle) {
             for (float z : {-.12f, .12f})
                 DrawCylinderEx({-.4f, 0, z}, {.4f, 0, z}, .12f, .12f, 8, Rust);
             DrawCylinderEx({-.4f, .17f, 0}, {.4f, .17f, 0}, .12f, .12f, 8, Color{194, 63, 40, 255});
             DrawCube({0, .055f, 0}, .14f, .38f, .5f, Paper);
             DrawCylinderEx({.4f, .17f, 0}, {.58f, .3f, 0}, .025f, .02f, 4, Gold);
         } // Ordinary charge bodies use the shared pickup model in the scene color/shadow passes.
-        const auto tip=hazard.kind==HazardKind::BossCharge?Vector3{.58f,.3f,0}:DynamiteFuseTip;
+        // Selected body and spark share the same transformed fuse endpoint.
+        if(bundle)rlPopMatrix();
+        const auto tip=bundle?BombModels::fuse(BombModels::boss(hazard)):
+            hazard.kind==HazardKind::BossCharge?Vector3{.58f,.3f,0}:DynamiteFuseTip;
         DrawSphereEx(tip, .09f + .04f * std::sin(hazard.age * 65), 4, 6, Gold);
         for (int i = 0; i < 4; ++i) {
             const float phase = std::fmod(hazard.age * 4 + float(i) * .25f, 1.f);
             DrawLine3D(tip, add(tip,{phase * .2f,phase * .55f,(float(i) - 1.5f) * .1f}),
                        Gold);
         }
-        rlPopMatrix();
+        if(!bundle)rlPopMatrix();
         return;
     }
     if (hazard.kind == HazardKind::Beam) {
@@ -999,6 +1003,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto drawPillModels=[&](Shader shader,Texture2D shadowMap){PillModels::visit(run,[&](const PillModels::Instance &i){pillModels_.draw(i,shader,shadowMap);});};
     FloorHazardModels::visit(run,[&](const auto &i){if(visible(run.arena.rooms[size_t(i.room)].bounds))floorHazardModels_.prepare(i.slot);});
     const auto drawFloorHazards=[&](Shader shader,Texture2D shadowMap){FloorHazardModels::visit(run,[&](const auto &i){if(visible(run.arena.rooms[size_t(i.room)].bounds))floorHazardModels_.draw(i,shader,shadowMap);});};
+    PedestalModel::visit(run,[&](Vector3){pedestalModel_.prepare();});
+    BombModels::visit(run,[&](const auto &i){bombModels_.prepare(i.slot);});
+    const auto drawPedestalsAndBombs=[&](Shader shader,Texture2D shadowMap){
+        PedestalModel::visit(run,[&](Vector3 p){pedestalModel_.draw(p,shader,shadowMap);});
+        BombModels::visit(run,[&](const auto &i){bombModels_.draw(i,shader,shadowMap);});
+    };
     auto solids = [&](bool depthOnly) {
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
@@ -1163,7 +1173,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 continue;
             if(run.hasSourceBoss(i)&&!run.arena.bossRewardPedestal)continue;
             const auto p=run.rewardPosition(i);
-            DrawCylinder({p.x, 0, p.z},pedestalGeometry::TopRadius,pedestalGeometry::BaseRadius,
+            if(!pedestalModel_.ready())DrawCylinder({p.x, 0, p.z},pedestalGeometry::TopRadius,pedestalGeometry::BaseRadius,
                          pedestalGeometry::Height,pedestalGeometry::Sides,Border);
             if(run.hasSourceTreasure(i)&&run.rewardAvailable(i)) {
                 const float y=1.35f+.07f*std::sin(float(run.stats.duration)*2);
@@ -1327,6 +1337,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         EndShaderMode();
         drawBreakableModels(meshDepth,{},true);
         drawFloorHazards(meshDepth,{});
+        drawPedestalsAndBombs(meshDepth,{});
         drawPickupModels(meshDepth,{});
         drawPillModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
@@ -1400,6 +1411,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     lighting.endPrimitives();
     drawBreakableModels(lighting.actorShader(),lighting.texture());
     drawFloorHazards(lighting.actorShader(),lighting.texture());
+    drawPedestalsAndBombs(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
@@ -1746,7 +1758,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         return h.kind==HazardKind::Creep||h.kind==HazardKind::Tar||h.kind==HazardKind::Gas;
     };
     for (const auto &hazard : run.hazards)
-        if(!groundPool(hazard))drawHazard(hazard);
+        if(!groundPool(hazard))drawHazard(hazard,&bombModels_);
     if(std::any_of(run.hazards.begin(),run.hazards.end(),groundPool)) {
         // Coplanar translucent trails must blend without writing over each
         // other's depth. Keep terrain depth testing, and flush once per pass.
@@ -1777,15 +1789,19 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
     }
     for(const auto &bomb:run.suppliedBombs) {
+        if(bomb.room!=run.room||!bomb.charge.alive)continue;
         // Lift the carried prop clear of the protagonist's hat. Collision and
         // explosion origin remain at the gameplay charge position.
         const auto p=add(bomb.charge.position,{0,bomb.state==SuppliedBombState::Carried?.92f:.12f,0});
         const bool lit=bomb.state!=SuppliedBombState::Pickup;
+        const auto model=BombModels::supplied(bomb);const bool mapped=bombModels_.ready(model.slot);
+        if(!mapped) {
         DrawSphereEx(p,.3f,6,8,{55,50,43,255});
         DrawCylinderEx(add(p,{0,-.2f,0}),add(p,{0,.2f,0}),.315f,.315f,8,{102,87,65,255});
         DrawCylinderEx(add(p,{0,.25f,0}),add(p,{.12f,.44f,0}),.035f,.025f,5,Paper);
+        }
         if(lit) {
-            DrawSphereEx(add(p,{.12f,.44f,0}),.07f+.025f*std::sin(bomb.charge.age*50),4,6,Gold);
+            DrawSphereEx(mapped?BombModels::fuse(model):add(p,{.12f,.44f,0}),.07f+.025f*std::sin(bomb.charge.age*50),4,6,Gold);
             const float remaining=std::clamp(1-bomb.charge.age/bomb.charge.delay,0.f,1.f);
             DrawCircle3D({p.x,.09f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
             DrawCircle3D({p.x,.1f,p.z},.3f+.45f*remaining,{1,0,0},90,Gold);
@@ -1816,11 +1832,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             continue;
         }
         const auto payload=bomb.rules.payload;
-        if(bomb.configured&&payload==EnemyBombPayload::Brimstone) {
+        const auto model=BombModels::enemy(bomb);const bool mapped=bombModels_.ready(model.slot);
+        if(!mapped&&bomb.configured&&payload==EnemyBombPayload::Brimstone) {
             DrawCylinderEx(sub(p,{0,.12f,0}),add(p,{0,.08f,0}),.35f,.35f,8,{70,38,45,255});
             for(const auto axis:{Vector3{1,0,0},Vector3{0,0,1}})
                 DrawCylinderEx(sub(add(p,{0,.1f,0}),mul(axis,.27f)),add(add(p,{0,.1f,0}),mul(axis,.27f)),.035f,.035f,5,Rust);
-        } else {
+        } else if(!mapped) {
             const Color tint=bomb.configured&&payload==EnemyBombPayload::Hot?Color{184,75,34,255}:
                 bomb.configured&&payload==EnemyBombPayload::Sad?Color{79,116,142,255}:Color{48,43,49,255};
             DrawSphereEx(p,bomb.bagBomb?.38f:.25f,6,8,bomb.bagBomb&&bomb.bagBomb->motion.variant==4?Rust:tint);
@@ -1829,8 +1846,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if(bomb.configured&&payload==EnemyBombPayload::Sad)
                 for(float x:{-.1f,.1f})DrawSphereEx(add(p,{x,.08f,-.23f}),.055f,4,6,Ink);
         }
-        DrawCylinderEx(add(p,{0,.18f,0}),add(p,{.09f,.37f,0}),.025f,.02f,5,Paper);
-        DrawSphereEx(add(p,{.09f,.37f,0}),.06f+.015f*std::sin(bomb.charge.age*55),4,6,Gold);
+        if(mapped&&bomb.configured&&payload==EnemyBombPayload::Hot) {
+            const auto flame=Vector3Transform({0,.37f,0},model.transform);
+            DrawCylinderEx(flame,add(flame,{0,.55f,0}),.18f,0,5,Gold);
+        }
+        if(!mapped)DrawCylinderEx(add(p,{0,.18f,0}),add(p,{.09f,.37f,0}),.025f,.02f,5,Paper);
+        DrawSphereEx(mapped?BombModels::fuse(model):add(p,{.09f,.37f,0}),.06f+.015f*std::sin(bomb.charge.age*55),4,6,Gold);
         const float ground=run.arena.canyon?run.arena.canyon->height(p.x,p.z):0;
         DrawCircle3D({p.x,ground+.055f,p.z},bomb.charge.radius,{1,0,0},90,Rust);
         const float remaining=std::clamp(1-bomb.charge.age/bomb.charge.delay,0.f,1.f);
@@ -2400,6 +2421,10 @@ Action Renderer::expedition(const Game &game) {
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
+        if(game.reviewSceneModels)for(const auto &b:run.suppliedBombs)if(b.room==run.room&&b.state==SuppliedBombState::Pickup){
+            const auto at=GetWorldToScreen(b.charge.position,game.camera);const float x=at.x/sx_-85,y=at.y/sy_+12;
+            panel(x,y,170,23,Panel);text("TEST CARRY/THROW BOMB",x+5,y+5,11,Paper);
+        }
         if(game.reviewMedicineModels&&run.room==0)for(const auto &p:run.pillPickups) {
             if(p.room!=0||!p.timing.collectible()||p.seed<MedicineModelReviewSeed||p.seed>=MedicineModelReviewSeed+4)continue;
             const auto at=GetWorldToScreen({p.position.x,0,p.position.z},game.camera);const float x=at.x/sx_-95,y=at.y/sy_+12;

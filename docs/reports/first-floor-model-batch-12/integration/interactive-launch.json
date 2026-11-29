@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-scene-models",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-12/campaign.save"
+  ],
+  "pid": 2037754,
+  "started": "2026-11-29T09:18:52.203154+00:00",
+  "binary_sha256": "d1e127ab60e4ac1ff62385f7696d6eebe629fb5c57af6211f577a509560d129e",
+  "normal_health": 6,
+  "zoom": 165,
+  "displayed_room": 8,
+  "test_actors": "two unlit supplied bombs; normal generated treasure pedestal",
+  "human_appearance_acceptance": "pending"
+}

@@ -1,0 +1,27 @@
+1A  KEEP CURRENT WEB side=0 offering=1 variant=
+1A  KEEP CURRENT WEB side=1 offering=1 variant=
+1B  TANGLED ROPE side=0 offering=1 variant=
+1B  TANGLED ROPE side=1 offering=1 variant=
+2A  CUT-STUMP PEDESTAL side=0 offering=1 variant=
+2A  CUT-STUMP PEDESTAL side=1 offering=1 variant=
+2B  STONE PEDESTAL side=0 offering=1 variant=
+2B  STONE PEDESTAL side=1 offering=1 variant=
+3A  DYNAMITE BUNDLE side=0 offering=1 variant=
+3A  DYNAMITE BUNDLE side=1 offering=1 variant=
+3B  COMPACT POWDER KEG side=0 offering=1 variant=
+3B  COMPACT POWDER KEG side=1 offering=1 variant=
+2A  CUT-STUMP PEDESTAL side=0 offering=0 variant=
+2A  CUT-STUMP PEDESTAL side=1 offering=0 variant=
+2B  STONE PEDESTAL side=0 offering=0 variant=
+2B  STONE PEDESTAL side=1 offering=0 variant=
+3A  DYNAMITE BUNDLE side=0 offering=0 variant=
+3A  DYNAMITE BUNDLE side=0 offering=0 variant=-super
+3A  DYNAMITE BUNDLE side=0 offering=0 variant=-hot
+3A  DYNAMITE BUNDLE side=0 offering=0 variant=-sad
+3A  DYNAMITE BUNDLE side=0 offering=0 variant=-brimstone
+3B  COMPACT POWDER KEG side=0 offering=0 variant=
+3B  COMPACT POWDER KEG side=0 offering=0 variant=-super
+3B  COMPACT POWDER KEG side=0 offering=0 variant=-hot
+3B  COMPACT POWDER KEG side=0 offering=0 variant=-sad
+3B  COMPACT POWDER KEG side=0 offering=0 variant=-brimstone
+PASS six choices,13 candidate meshes,26 lit views; retained web shown directly; grounded/pedestal bounds; no production mapping

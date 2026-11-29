@@ -1,8 +1,12 @@
 # Opening-floor model coverage
 
-**Batch11 A/A/A scoped human-accepted:** [rocks, sacrifice spikes and yellow plates](../first-floor-model-batch-11/integration/README.md) now use the selected meshes, including dark/gold crack cues, low debris and raised/spent states. Five focused suites and actual Game/Renderer/save checks pass. The natural-room appearance review was accepted on2026-11-29 ("coool, commit!"); this batch is included in the requested checkpoint. Gameplay, controls and the complete165% preset remain unchanged.
+**Batch12 A/A/A scoped human-accepted, 2026-11-29:** [the retained web, cut-stump pedestal and TNT bundles](../first-floor-model-batch-12/integration/README.md) now have passing native build/five-suite/actual Game and save evidence. Six meshes cover the selected pedestal and physical bomb styles; ordinary player TNT stays unchanged. The interactive natural-treasure/two-test-bundle review is launched at normal health and165% zoom. The combined handoff is scoped human-accepted ("Nice it works! commit and contionue") and included in the requested checkpoint. This does not enable unsupported bomb producers or complete native/browser/cross-build parity; optimization remains deferred.
 
-**Batch10 committed; batch11 candidates ready:** accepted medicine flasks/Temperance and retained poop are committed as `51fe66a1`. [Batch11](../first-floor-model-batch-11/README.md) offers destructible rock, sacrifice spike and yellow plate A/B choices; recommend A/A/A. Complete rocks and openly labelled panel/board/fence-tip adaptations have twelve meshes and24 checked lit state/views. No batch11 production mapping is enabled; choices and integration remain pending.
+**Historical batch12 candidate stage (superseded by integration above):** [webs, reward pedestals and other physical bombs](../first-floor-model-batch-12/README.md) now have six choices,13 preview meshes and26 checked lit renders. Recommend1A retain the current web,2A cut stump,3A TNT bundle. The alternative web is explicitly a rope snare. No choices or production mapping are enabled; ordinary player TNT and all recorded production/preset inputs remain unchanged. Selection, integration and combined human review remain pending.
+
+**Batch11 A/A/A scoped human-accepted:** [rocks, sacrifice spikes and yellow plates](../first-floor-model-batch-11/integration/README.md) now use the selected meshes, including dark/gold crack cues, low debris and raised/spent states. Five focused suites and actual Game/Renderer/save checks pass. The natural-room appearance review was accepted on2026-11-29 ("coool, commit!"); this batch is committed as `c5b615a5`. Gameplay, controls and the complete165% preset remain unchanged.
+
+**Historical batch11 candidate stage (superseded by acceptance above):** accepted medicine flasks/Temperance and retained poop are committed as `51fe66a1`. [Batch11](../first-floor-model-batch-11/README.md) offers destructible rock, sacrifice spike and yellow plate A/B choices; recommend A/A/A. Complete rocks and openly labelled panel/board/fence-tip adaptations have twelve meshes and24 checked lit state/views. No batch11 production mapping is enabled; choices and integration remain pending.
 
 **Batch10 selected A/A/keep-existing, 2026-11-24:** [medicine flasks and pale Temperance](../first-floor-model-batch-10/integration/README.md) are integrated, with all13 saved colour/spot identities. Existing poop, damaged states and crumbs are deliberately retained unchanged. Native build, two focused suites and actual Game/Renderer/save checks pass; human appearance acceptance was recorded on 2026-11-29; the accepted batch is committed as `51fe66a1`. Gameplay, controls and the full165% preset remain unchanged. These are separate pickup families; the15-combat/23-item counts do not change.
 
@@ -44,17 +48,17 @@ Accepted human visual checks do not certify native actor behavior or full first-
 
 ## Visuals outside the completed replacement scope
 
-These are active procedural render paths, not merely asset-load fallbacks. Some are deliberately authored frontier geometry and may be retained; unselected families still require a retention/replacement decision. Batch10’s retained poop is an explicit decision.
+These are active procedural render paths, not merely asset-load fallbacks. Some are deliberately authored frontier geometry and may be retained; unselected families still require a retention/replacement decision. Batch10’s retained poop and batch12’s retained web are explicit decisions.
 
 | Visible family | Current rendering | Code evidence |
 | --- | --- | --- |
-| Enemy/boss/supplied bomb variants | Existing procedural charge bodies; ordinary player dynamite is now batch09 | `Renderer.cpp`, `drawHazard` and supplied-bomb loop |
+| Bomb warnings and detonated effects | Delayed markers, lingering Hot fire and Brimstone beams remain procedural effects. Physical charge bodies use batch12; ordinary player dynamite uses batch09. | `Renderer.cpp`, `drawHazard`; `BombModels.hpp` |
 | Poop and its remnants | Layered cylinders and small crumbs; explicitly retained by the user in batch10 | `Renderer.cpp`, `breakableModel`, `BreakableKind::Dung` |
 | Cache walls/gates and other unselected breakable paths | Existing procedural boxes/courses remain. CrackedRock/OreSeam bodies/debris now use batch11; pots/TNT/barrels use batch08. | `Renderer.cpp`, `breakableModel`; `BreakableModels.hpp` |
-| Sacrifice webs | Existing web strands remain; spikes and yellow plates now use batch11 models. | `Renderer.cpp`, sacrifice-site loop; `FloorHazardModels.hpp` |
-| Pedestals, exit markers, HUD glyphs and effects | Procedural presentation | `Renderer.cpp` and associated rendering helpers |
+| Sacrifice webs | Existing web strands explicitly retained by the user in batch12. Spikes and yellow plates use batch11 models. | `Renderer.cpp`, sacrifice-site loop; `FloorHazardModels.hpp` |
+| Exit markers, HUD glyphs and effects | Procedural presentation; reward pedestal bodies now use the batch12 stump | `Renderer.cpp` and associated rendering helpers |
 | Other enemies/variants and legacy/custom item paths outside the audit | Existing procedural or generic visuals remain | `EnemyModels::selection` returns no mapping for unselected identities; `enemyModel` / `MonsterVisuals.hpp` retain those paths |
 
 The earlier procedural bodies also remain as fallbacks if selected model loading fails. Their presence alone does not mean an accepted model is normally missing. A complete asset-pack-only visual pass has not been performed. [Batch10](../first-floor-model-batch-10/integration/README.md) enables the selected flask and card, while retaining existing poop. The prior capsule/card primitives are now load-failure fallbacks. Its combined human appearance review was accepted on 2026-11-29; the accepted batch is committed as `51fe66a1`. Preserve accepted gameplay, collision, readable cues and current settings.
 
-Batch11 now replaces the selected rock/spike/plate bodies with developer-verified integration and scoped human appearance acceptance. Webs, cache walls/gates, bomb variants, pedestals and other unselected families remain outside this candidate batch.
+Batch11 now replaces the selected rock/spike/plate bodies with developer-verified integration and scoped human appearance acceptance. Batch12 retains the selected web and integrates stump pedestals/physical TNT bundles; the combined handoff now has scoped human acceptance. Cache walls/gates and other unselected families remain outside these batches.

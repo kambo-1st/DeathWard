@@ -1,0 +1,23 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  40: treasure_upgrade
+1/5 Test  #40: treasure_upgrade .................***Failed   26.31 sec
+PASS 27 generated geometry/route collection cases
+PASS 16-direction keyboard/dodge/click routing, persistent collision, safe Apply and legacy offering
+FAIL: audited additive catalog hash including Blood Bag and IV Bag
+
+    Start  91: supplied_bombs
+2/5 Test  #91: supplied_bombs ...................   Passed    1.24 sec
+    Start  93: enemy_bomb_payloads
+3/5 Test  #93: enemy_bomb_payloads ..............   Passed    1.10 sec
+    Start 211: bag_bomb_delivery
+4/5 Test #211: bag_bomb_delivery ................   Passed    7.66 sec
+    Start 225: screw_boss_reward
+5/5 Test #225: screw_boss_reward ................   Passed    4.68 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  41.00 sec
+
+The following tests FAILED:
+	 40 - treasure_upgrade (Failed)
+Errors while running CTest
