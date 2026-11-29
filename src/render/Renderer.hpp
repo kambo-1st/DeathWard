@@ -9,6 +9,7 @@
 #include "render/FloorHazardModels.hpp"
 #include "render/PedestalModel.hpp"
 #include "render/BombModels.hpp"
+#include "render/StaticPropModel.hpp"
 #include "render/PickupModels.hpp"
 #include "render/PillModels.hpp"
 #include "render/FlyHelperModels.hpp"
@@ -74,6 +75,7 @@ class Renderer {
         breakableModels_.unload();
         floorHazardModels_.unload();
         pedestalModel_.unload();
+        lanternPostModel_.unload();
         bombModels_.unload();
         pickupModels_.unload();
         pillModels_.unload();
@@ -109,6 +111,7 @@ class Renderer {
     BreakableModels breakableModels_;
     FloorHazardModels floorHazardModels_;
     PedestalModel pedestalModel_;
+    StaticPropModel lanternPostModel_;
     BombModels bombModels_;
     PickupModels pickupModels_;
     PillModels pillModels_;

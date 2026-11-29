@@ -1,0 +1,22 @@
+Failed to open dir (No such file or directory): /mnt/wslg/runtime-dir/gvfs/
+Data are loaded, start creating Blender stuff
+glTF import finished in 5.61s
+09:40:54 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:40:54 | INFO: Starting glTF 2.0 export
+09:40:54 | INFO: Extracting primitive: Mesh.001
+09:40:54 | INFO: Primitives created: 1
+09:40:55 | INFO: Finished glTF 2.0 export in 0.1617879867553711 s
+
+Data are loaded, start creating Blender stuff
+glTF import finished in 1.19s
+09:40:56 | INFO: Draco mesh compression is available, use library at /tmp/deathward-blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+09:40:56 | INFO: Starting glTF 2.0 export
+09:40:56 | INFO: Extracting primitive: lantern
+09:40:56 | INFO: Primitives created: 2
+09:40:56 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+09:40:56 | INFO: Finished glTF 2.0 export in 0.2744889259338379 s
+
+PASS complete fence-post candidate and retained production lantern exported
+Blender 3.6.23 (hash e467db79ca8c built 2025-06-17 01:32:54)
+
+Blender quit

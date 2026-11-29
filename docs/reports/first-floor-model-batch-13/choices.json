@@ -1,0 +1,26 @@
+{
+  "status": "A/A integrated and scoped human-accepted; included in requested checkpoint",
+  "recommended": [
+    "1A",
+    "2A"
+  ],
+  "choices": [
+    {
+      "role": "Locked-door marker",
+      "A": "Retain current gold cube marker",
+      "B": "Fixed owned gold key symbol; semantic substitution, not a pack padlock"
+    },
+    {
+      "role": "Entrance/exit lantern support",
+      "A": "Complete owned Town fence post; retain existing lantern",
+      "B": "Retain current six-sided plain post and existing lantern"
+    }
+  ],
+  "production_enabled": true,
+  "selected": [
+    "1A",
+    "2A"
+  ],
+  "selection_quote": "ok, lets go!",
+  "selection_date": "2026-11-29"
+}

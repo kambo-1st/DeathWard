@@ -1009,6 +1009,13 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         PedestalModel::visit(run,[&](Vector3 p){pedestalModel_.draw(p,shader,shadowMap);});
         BombModels::visit(run,[&](const auto &i){bombModels_.draw(i,shader,shadowMap);});
     };
+    // Replace only the two existing endpoint supports. The lantern meshes,
+    // light cues and gameplay geometry retain their current placements.
+    lanternPostModel_.prepare("props/scene-models/lantern-post.glb");
+    const auto drawLanternPosts=[&](Shader shader,Texture2D shadowMap){
+        for(auto p:{run.arena.entrance,run.arena.exit})
+            lanternPostModel_.draw(MatrixTranslate(p.x,0,p.z),shader,shadowMap);
+    };
     auto solids = [&](bool depthOnly) {
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cup(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
@@ -1122,8 +1129,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 }
             }
         }
-        lanternPost(run.arena.entrance);
-        lanternPost(run.arena.exit);
+        if(!lanternPostModel_.ready()) {
+            lanternPost(run.arena.entrance);
+            lanternPost(run.arena.exit);
+        }
         if(run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
             const auto p=run.surveyPosition();
             // A low leather case with folded survey sheets, in both light and depth passes.
@@ -1338,6 +1347,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawBreakableModels(meshDepth,{},true);
         drawFloorHazards(meshDepth,{});
         drawPedestalsAndBombs(meshDepth,{});
+        drawLanternPosts(meshDepth,{});
         drawPickupModels(meshDepth,{});
         drawPillModels(meshDepth,{});
         drawAssetEnemies(meshDepth, {});
@@ -1412,6 +1422,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawBreakableModels(lighting.actorShader(),lighting.texture());
     drawFloorHazards(lighting.actorShader(),lighting.texture());
     drawPedestalsAndBombs(lighting.actorShader(),lighting.texture());
+    drawLanternPosts(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
     drawAssetEnemies(lighting.actorShader(), lighting.texture());

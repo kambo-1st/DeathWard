@@ -298,6 +298,11 @@ void WesternScene::generate(const Arena &arena) {
             placements_.push_back({asset,prop.bounds});
         }
         generateRoomDecorations(arena);
+        // Canyon generation returns before the mine dressing below. Keep the
+        // two endpoint lantern bodies present above their existing supports.
+        for(auto p:{arena.entrance,arena.exit})
+            placements_.push_back({WesternAsset::Lantern,
+                {{p.x-.22f,1.96f,p.z-.14f},{p.x+.22f,2.61f,p.z+.14f}}});
         return;
     }
     Random random(arena.visualSeed ^ 0x7765737465726e31ULL);
@@ -695,8 +700,9 @@ RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
             meshHit(chunk.mesh, MatrixIdentity());
     if (loaded())
         for (const auto &placement : placements_) {
-            if (placement.decorationRoom >= 0)
-                continue; // Cosmetic ground litter must never steal a movement/aim ray.
+            if (placement.decorationRoom >= 0 ||
+                (lastTheme_ == MissionTheme::Canyon && placement.asset == WesternAsset::Lantern))
+                continue; // Cosmetic detail and canyon endpoint lamps never steal a movement/aim ray.
             const auto &box = placement.bounds;
             const Vector3 closest{std::clamp(focus.x, box.min.x, box.max.x), focus.y,
                                   std::clamp(focus.z, box.min.z, box.max.z)};

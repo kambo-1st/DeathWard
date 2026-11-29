@@ -1,0 +1,11 @@
+{
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/core/VisualSettings.hpp": "426ddbcea9e3ee1ceba8dc4053dd43c8fcd6a90746684dd13ed2b3e5fccf93c7",
+  "src/world/Breakables.cpp": "73ad22d85cbd53e3025564d9f05ad46eead739abca94b47cd2ee05c12a3bcc05",
+  "src/world/FloorDressing.cpp": "7d86fc789cb77f4c4ca9317952a7e95458f15c1221415be92784b06e6ca26d90",
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/town/town.manifest.json": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+  "assets/western/western.glb": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37",
+  "assets/props/scene-models/manifest.json": "379f398e9b785d2c9a2564711f8032be916ca18a3bfb6e3db90fe30f9d10ecd3",
+  "docs/reports/isaac-first-floor-parity/d14a37-yellow-plate/baseline-export.json": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

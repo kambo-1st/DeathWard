@@ -599,7 +599,7 @@
     "checkpoint": "c5b615a5"
   },
   "model_batch_12": {
-    "status": "integrated and scoped human-accepted; included in requested checkpoint",
+    "status": "integrated, scoped human-accepted and committed",
     "report": "../first-floor-model-batch-12/README.md",
     "recommended": [
       "1A",
@@ -629,6 +629,37 @@
     "runtime_meshes": 6,
     "integration_report": "../first-floor-model-batch-12/integration/README.md",
     "developer_gameplay_collision_checks": "pass; unchanged rules and collider, shared render-state checks",
-    "retained_web": "existing authored strands explicitly retained"
+    "retained_web": "existing authored strands explicitly retained",
+    "checkpoint": "de811ab6"
+  },
+  "model_batch_13": {
+    "status": "A/A integrated and scoped human-accepted; included in requested checkpoint",
+    "report": "../first-floor-model-batch-13/README.md",
+    "recommended": [
+      "1A",
+      "2A"
+    ],
+    "roles": [
+      "locked-door marker",
+      "entrance/exit lantern support"
+    ],
+    "choices": 4,
+    "lit_views": 8,
+    "unchanged_inputs": 14,
+    "production_enabled": true,
+    "scope_exclusions": {
+      "cache_gates": "legacy renderer; no current prepareBreakables generation",
+      "surgeon": "allocated from floor3",
+      "other": "effects, other variants/modes and full native parity outside bounded prop audit"
+    },
+    "selected": [
+      "1A",
+      "2A"
+    ],
+    "integration_report": "../first-floor-model-batch-13/integration/README.md",
+    "runtime_meshes": 1,
+    "human_appearance_acceptance": true,
+    "correction": "restore existing lantern bodies at the two canyon endpoints; cosmetic, no ground-picking change",
+    "human_acceptance": "../first-floor-model-batch-13/human-acceptance.json"
   }
 }

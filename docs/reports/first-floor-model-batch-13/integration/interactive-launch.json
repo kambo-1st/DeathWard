@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-13/campaign.save"
+  ],
+  "pid": 2149264,
+  "started": "2026-11-29T09:58:36.479181+00:00",
+  "binary_sha256": "a35001caa00e7ba58558553b2dcd0ff4d1d35ddc427a0ff5864deb1385e04175",
+  "displayed_room": 1,
+  "normal_health": 6,
+  "zoom": 165,
+  "vegetation": 250,
+  "test_actors": "none",
+  "preparation": "ordinary movement three units away from entrance support, then paused",
+  "human_appearance_acceptance": "pending"
+}

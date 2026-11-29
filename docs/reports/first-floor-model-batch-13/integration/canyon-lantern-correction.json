@@ -1,0 +1,5 @@
+{
+  "before_sha256": "36ab5fdf46cedf0328ab176af4ef5a3372f2b30a1330e2f4bf63a72dfa210d3a",
+  "reason": "Canyon generation returns before mine endpoint lantern placement. Existing glow rendered with no lantern body.",
+  "change": "Add existing WesternAsset::Lantern at the two existing canyon endpoints with mine-equivalent bounds; do not add corridor lanterns or change gameplay geometry."
+}

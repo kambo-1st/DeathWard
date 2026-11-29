@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-29",
+  "selected": [
+    "1A",
+    "2A"
+  ],
+  "status": "implemented and scoped human-accepted; included in requested checkpoint",
+  "source_and_stage_hashes": "pass; selected candidate mesh equals runtime and staged copy",
+  "mesh_faces": 36,
+  "unchanged_recorded_inputs": 9,
+  "previous_executable_preserved": true,
+  "native_build": "pass",
+  "actual_Game_Renderer_checks": "pass: grounded bounds, shared lighting/shadows, exactly2 endpoint lamps, unchanged ground picking,120 rendered/undrawn movement steps,staged Apply75/100/150,retry,same-build save",
+  "full_balance_preset_sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c",
+  "vegetation_percent": 250,
+  "browser": "asset included in preload; runtime not tested",
+  "human_appearance_acceptance": true,
+  "commit": "pending",
+  "fresh_process_resume": "pass: exact complete saved state and rendered resume",
+  "interactive": {
+    "pid": 2149264,
+    "state": "running; initially paused",
+    "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-13/campaign.save",
+    "vegetation_log_confirmed": 250,
+    "zoom_confirmed_in_exact_prepared_save": 165
+  },
+  "visual_inspection": "entrance and exit close-ups inspected; complete post, grounded base and existing lamp visible",
+  "human_acceptance": "../human-acceptance.json"
+}

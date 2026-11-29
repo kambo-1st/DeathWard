@@ -1,0 +1,52 @@
+[
+  {
+    "name": "fence-post",
+    "output": "/tmp/deathward-model-batch-13/fence-post.glb",
+    "sha256": "0277d8ceadbc007ceea83ff588d9101f7505def045e108b5df4de3e7f9f22d8b",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "faces": 36,
+    "prefab": "Prefabs/Buildings/SM_Bld_FencePost_01.prefab",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "parts": [
+      {
+        "asset": "part_0137",
+        "transform": [
+          0.8878317475318909,
+          0.0,
+          0.0,
+          7.0980000495910645,
+          0.0,
+          1.6957142353057861,
+          0.0,
+          -0.4490000009536743,
+          0.0,
+          0.0,
+          0.7983551025390625,
+          3.6029999256134033,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "411292723:1042935260251988",
+        "prefab": "Prefabs/Buildings/SM_Bld_FencePost_01.prefab",
+        "name": "SM_Bld_FencePost_01"
+      }
+    ],
+    "adaptations": [
+      "Complete body, UVs and material retained; fitted to current .30 widest footprint and2.4 height"
+    ]
+  },
+  {
+    "name": "retained-lantern",
+    "output": "/tmp/deathward-model-batch-13/retained-lantern.glb",
+    "sha256": "8352085da9d55830794d78cbce4cae1720c446eb1aa562c7c0eee7a939285537",
+    "source": "assets/western/western.glb",
+    "source_sha256": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37",
+    "faces": 536,
+    "adaptations": [
+      "Existing production lantern mesh; context only, not a newly proposed replacement"
+    ]
+  }
+]

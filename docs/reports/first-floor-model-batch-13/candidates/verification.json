@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "status": "candidate-only",
+  "unchanged_inputs": 14,
+  "input_snapshot": "after separately requested vegetation default change",
+  "complete_post_faces": 36,
+  "retained_lantern_faces": 536,
+  "lit_views": 8,
+  "ground_and_bounds_checks": "pass in render.cpp",
+  "front_and_side_visual_inspection": "completed",
+  "production_mapping_enabled": false,
+  "choices_pending": true,
+  "gameplay_acceptance": false,
+  "preset_sha256": "c7deaca77865e094bf703ed94f924161acf4d6b5818863d66d9d40564eff0a3c"
+}

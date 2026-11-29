@@ -1,0 +1,9 @@
+VIEW choice=0 side=0
+VIEW choice=1 side=0
+VIEW choice=2 side=0
+VIEW choice=3 side=0
+VIEW choice=0 side=1
+VIEW choice=1 side=1
+VIEW choice=2 side=1
+VIEW choice=3 side=1
+PASS four choices, eight lit views, fitted complete post and fixed key; no production mapping
