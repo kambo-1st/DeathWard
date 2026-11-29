@@ -30,12 +30,12 @@ void pools() {
           itemPoolWeights(ItemPool::Boss)!=itemPoolWeights(ItemPool::Bargain),"destinations have distinct weights and membership");
 }
 void reachability() {
-    std::set<int> lengths;std::set<RoomService> services;int floors=0,surgeonsOnFourthFloor=0;
+    std::set<int> lengths;int floors=0;
     for(uint64_t seed=0;seed<16;++seed) {
         ExpeditionPlan plan(seed,false,WitnessAccount::Rourke);lengths.insert(plan.floorCount);
         for(int floor=0;floor<plan.floorCount;++floor) {
             Simulation run(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,floor);++floors;
-            check(run.arena.profile.floor==floor,"service unlocks retain the absolute floor number");
+            check(run.arena.profile.floor==floor,"profiles retain the absolute floor number");
             // Zero keys and zero dynamite, after every optional purchase: traverse
             // only the free graph, treating combat clearance as the progression gate.
             std::vector<bool> reached(run.rooms.size());std::queue<int> pending;pending.push(0);reached[0]=true;
@@ -60,17 +60,10 @@ void reachability() {
                     check((i==run.arena.shopRoom)==(r.kind==RoomKind::Shop),"shop and specialist roles never share a room");
                 }
                 if(r.vacantServiceSite) {
+                    ++count;
                     check(r.kind==RoomKind::Empty&&r.service==RoomService::None&&run.roomEnemies(i).empty(),"removed service leaves a quiet room without a trader");
                 }
-                if(r.kind==RoomKind::Service) {
-                    check(r.service==RoomService::Surgeon,"only retained services generate");
-                    ++count;services.insert(r.service);
-                    check(floor>=3||r.service!=RoomService::Surgeon,"no doctor on floors one through three");
-                    if(floor==3&&r.service==RoomService::Surgeon)++surgeonsOnFourthFloor;
-                    check(reached[size_t(i)]&&i!=0&&i!=2&&i!=3&&r.story==StoryRoom::None,"optional trade protects story/legacy sites");
-                    check(run.roomEnemies(i).empty(),"peaceful service room");
-                    check(!run.arena.path(r.center,r.objective,.48f).empty(),"trader physically approachable");
-                }
+                check(r.kind!=RoomKind::Service&&r.service==RoomService::None,"no surgeon or other retired service generates on any floor");
                 if(r.kind==RoomKind::Power)for(auto item:run.rooms[size_t(i)].offers)
                     check(itemPoolWeight(ItemPool::Armory,item)>0,"armory uses armory pool");
             }
@@ -81,8 +74,7 @@ void reachability() {
             check(!run.arena.blocked(pos,1.1f)&&distance(pos,run.arena.exit)>=4&&distance(pos,run.arena.rooms.back().objective)>=4,"boss reward separated from evidence/exit");
         }
     }
-    check(lengths.size()==5&&services.size()==1,"all run lengths and optional functions occur");
-    check(surgeonsOnFourthFloor>0,"doctors can first appear on floor four");
+    check(lengths.size()==5,"all run lengths remain covered without custom services");
     std::cout<<"Validated "<<floors<<" actual floors with zero-resource mandatory routes\n";
 }
 void enterService(Simulation &run,RoomService service) {
@@ -92,7 +84,7 @@ void enterService(Simulation &run,RoomService service) {
     }
     check(room>=0,"transaction fixture has a reachable service site");
     run.arena.rooms[size_t(room)].service=service;run.jumpDebug(room);
-    run.player.position=run.arena.rooms[size_t(room)].objective;run.openShop();check(run.shopOpen,"service opens through shop modal");
+    run.player.position=run.arena.rooms[size_t(room)].objective;run.openShop();check(!run.shopOpen,"retired service cannot open a modal");
 }
 void removedSite() {
     Simulation run(4,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,
@@ -109,21 +101,19 @@ void removedSite() {
 }
 void transactions() {
     WorldState world;world.money=100;
-    Simulation surgeon(6,1,world,MissionTheme::Canyon);enterService(surgeon,RoomService::Surgeon);
-    check(!surgeon.buyShop(0),"cannot pay for wasted healing at full HP");
-    surgeon.player.hp=1;check(surgeon.buyShop(0)&&surgeon.player.hp==6&&surgeon.money()==80,"explicit healing price and cap");
-    check(surgeon.buyShop(1)&&surgeon.player.maxHp==8&&surgeon.player.hp==8&&surgeon.money()==45,"finite expedition vitality improvement");
-    check(!surgeon.buyShop(1),"tonic not repeatable");
-    // A stale retired identity must not re-enable trading or spend health/items.
-    Simulation deal(6,1,world,MissionTheme::Canyon);enterService(deal,RoomService::Surgeon);
-    deal.closeShop();deal.arena.rooms[size_t(deal.room)].service=RoomService::Smuggler;
-    deal.openShop();check(!deal.shopOpen,"retired bargain cannot open a modal");
-    deal.shopOpen=true;
-    check(deal.serviceOffer(0).name.empty()&&deal.serviceOffer(1).name.empty(),"retired bargain exposes no offers");
-    const auto money=deal.money();
-    check(!deal.buyShop(0)&&!deal.buyShop(1)&&deal.player.maxHp==6&&deal.items.empty()&&deal.money()==money,
-        "retired bargain cannot trade even through a stale modal");
-    check(!deal.rooms[size_t(deal.room)].serviceSold[0]&&!deal.rooms[size_t(deal.room)].serviceSold[1],"rejected trade leaves state intact");
+    // Preserve old numeric identities without restoring any retired trade.
+    for(auto service:{RoomService::Surgeon,RoomService::Smuggler,static_cast<RoomService>(1),RoomService::None}) {
+        Simulation deal(6,1,world,MissionTheme::Canyon);enterService(deal,service);
+        deal.player.hp=1;deal.shopOpen=true;
+        check(deal.serviceOffer(0).name.empty()&&deal.serviceOffer(1).name.empty(),"retired service exposes no offers");
+        check(deal.shopUnavailable(0)=="TRADE CLOSED"&&deal.shopUnavailable(1)=="TRADE CLOSED","retired trade is unavailable");
+        const auto money=deal.money();
+        check(!deal.buyShop(0)&&!deal.buyShop(1)&&!deal.buyShop(-1)&&!deal.buyShop(2)&&
+              deal.player.hp==1&&deal.player.maxHp==6&&deal.items.empty()&&deal.money()==money,
+              "stale modal cannot heal, add a container, grant items or spend currency");
+        check(!deal.rooms[size_t(deal.room)].serviceSold[0]&&!deal.rooms[size_t(deal.room)].serviceSold[1],"rejected trade leaves state intact");
+        deal.openShop();check(!deal.shopOpen,"reopening rejects and closes a stale service modal");
+    }
     Simulation reward(1866,1,{},MissionTheme::Canyon);reward.startBoss();reward.killAll();reward.step({});
     check(reward.rewardAvailable(reward.room),"defeated boss opens optional item choice");
     reward.player.position=reward.rewardPosition(reward.room);reward.interact();check(reward.rewardOpen,"boss reward approachable");

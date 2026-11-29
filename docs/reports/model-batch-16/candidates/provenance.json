@@ -1,0 +1,440 @@
+[
+  {
+    "name": "counter-table",
+    "output": "/tmp/deathward-model-batch-16/counter-table.glb",
+    "sha256": "023c4d68764705c20c9eecd10215e19f14c06142cbf9fc232e1f03ae4e51ab56",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+    "prefab": "Prefabs/Props/SM_Prop_Table_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0233",
+        "transform": [
+          0.714678168296814,
+          0.0,
+          -0.3522140681743622,
+          -23.18199920654297,
+          0.0,
+          1.0,
+          0.0,
+          0.05199998617172241,
+          0.29411908984184265,
+          0.0,
+          0.8558427691459656,
+          92.9800033569336,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "809950549:1819642565574344",
+        "prefab": "Prefabs/Props/SM_Prop_Table_01.prefab",
+        "name": "SM_Prop_Table_01"
+      }
+    ],
+    "source_faces": 84,
+    "original_bounds_z_up": [
+      [
+        -0.5066890716552734,
+        -0.5876726508140564,
+        -3.4917215785412736e-09
+      ],
+      [
+        0.5798779726028442,
+        1.0386160612106323,
+        0.6244813799858093
+      ]
+    ],
+    "faces": 84,
+    "min_z_up": [
+      -1.0477054119110107,
+      -0.699999988079071,
+      0.0
+    ],
+    "max_z_up": [
+      1.0477054119110107,
+      0.699999988079071,
+      0.8046203255653381
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (2.4, 0.89, 1.4) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  },
+  {
+    "name": "counter-desk",
+    "output": "/tmp/deathward-model-batch-16/counter-desk.glb",
+    "sha256": "043d890dceed0320d620ebc9674e290f11d38ea08f6b65e5eef73d4b84a4047f",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Desk_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0203",
+        "transform": [
+          0.8547923564910889,
+          0.0,
+          0.0,
+          1.4889999628067017,
+          0.0,
+          0.8547923564910889,
+          0.0,
+          1.0850000381469727,
+          0.0,
+          0.0,
+          0.8547923564910889,
+          12.300000190734863,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "724203549:1585270781345762",
+        "prefab": "Prefabs/Props/SM_Prop_Desk_01.prefab",
+        "name": "SM_Prop_Desk_01 (4)"
+      }
+    ],
+    "source_faces": 358,
+    "original_bounds_z_up": [
+      [
+        -1.241361379623413,
+        -0.6341458559036255,
+        1.3490421224560123e-08
+      ],
+      [
+        1.241361379623413,
+        0.6341460943222046,
+        1.126051425933838
+      ]
+    ],
+    "faces": 358,
+    "min_z_up": [
+      -0.831951379776001,
+      -0.42500001192092896,
+      0.0
+    ],
+    "max_z_up": [
+      0.831951379776001,
+      0.42500001192092896,
+      0.7546714544296265
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (2.4, 0.89, 0.85) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  },
+  {
+    "name": "medical-case-01",
+    "output": "/tmp/deathward-model-batch-16/medical-case-01.glb",
+    "sha256": "088863438161f6e2b86998c616e18f217537bf85e6a720fb9d3cb4ace299c6e6",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0100",
+        "transform": [
+          -0.7099834680557251,
+          0.0,
+          -0.704218327999115,
+          -5.340953826904297,
+          0.0,
+          1.0,
+          0.0,
+          0.9958476424217224,
+          0.704218327999115,
+          0.0,
+          -0.7099834680557251,
+          14.886035919189453,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "246198172:1502948385925920",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+        "name": "SM_Prop_Suitcase_01_Lid"
+      },
+      {
+        "asset": "part_0101",
+        "transform": [
+          -0.7099834680557251,
+          0.0,
+          -0.704218327999115,
+          -5.584000110626221,
+          0.0,
+          1.0,
+          0.0,
+          0.8050000071525574,
+          0.704218327999115,
+          0.0,
+          -0.7099834680557251,
+          14.640999794006348,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "246198172:1493000582585652",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+        "name": "SM_Prop_Suitcase_01 (1)"
+      }
+    ],
+    "source_faces": 366,
+    "original_bounds_z_up": [
+      [
+        -0.4102659821510315,
+        -0.7003769278526306,
+        -0.19084753096103668
+      ],
+      [
+        0.4102672040462494,
+        0.010119467973709106,
+        0.08996924012899399
+      ]
+    ],
+    "faces": 366,
+    "min_z_up": [
+      -0.25984644889831543,
+      -0.2250000238418579,
+      0.0
+    ],
+    "max_z_up": [
+      0.25984644889831543,
+      0.22500000894069672,
+      0.1778581142425537
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (0.7, 0.45, 0.45) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  },
+  {
+    "name": "medical-case-02",
+    "output": "/tmp/deathward-model-batch-16/medical-case-02.glb",
+    "sha256": "bf6a39577b180883e50cf88787cbd6831751478f975f04ec96e84e9452bb3cf0",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+    "parts": [
+      {
+        "asset": "part_0017",
+        "transform": [
+          -0.5497152805328369,
+          0.0,
+          0.8353521227836609,
+          -9.116872787475586,
+          0.0,
+          1.0,
+          0.0,
+          1.0810145139694214,
+          -0.8353521227836609,
+          0.0,
+          -0.5497152805328369,
+          15.15243148803711,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "46802579:1042869313859010",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+        "name": "SM_Prop_Suitcase_02_Lid"
+      },
+      {
+        "asset": "part_0018",
+        "transform": [
+          -0.5497152805328369,
+          0.0,
+          0.8353521227836609,
+          -8.84000015258789,
+          0.0,
+          1.0,
+          0.0,
+          0.8199999928474426,
+          -0.8353521227836609,
+          0.0,
+          -0.5497152805328369,
+          14.970000267028809,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "46802579:1967322254841212",
+        "prefab": "Prefabs/Props/SM_Prop_Suitcase_02.prefab",
+        "name": "SM_Prop_Suitcase_02 (5)"
+      }
+    ],
+    "source_faces": 432,
+    "original_bounds_z_up": [
+      [
+        -0.5570241808891296,
+        -0.6631436944007874,
+        -0.2610146403312683
+      ],
+      [
+        0.5574106574058533,
+        3.5762786865234375e-07,
+        0.24322889745235443
+      ]
+    ],
+    "faces": 432,
+    "min_z_up": [
+      -0.3500000238418579,
+      -0.20826739072799683,
+      0.0
+    ],
+    "max_z_up": [
+      0.3499999940395355,
+      0.20826737582683563,
+      0.3167259991168976
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (0.7, 0.45, 0.45) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  },
+  {
+    "name": "bottle",
+    "output": "/tmp/deathward-model-batch-16/bottle.glb",
+    "sha256": "c1d6273b40bff59b61e5528a3f933b5e40b1e08be9cd5b81fb53eb55c56ab987",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+    "parts": [
+      {
+        "asset": "part_0023",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          -9.024999618530273,
+          0.0,
+          1.0,
+          0.0,
+          1.4919999837875366,
+          0.0,
+          0.0,
+          1.0,
+          -17.160999298095703,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "55196941:1102153083266412",
+        "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+        "name": "SM_Prop_Bottle_05"
+      }
+    ],
+    "source_faces": 160,
+    "original_bounds_z_up": [
+      [
+        -0.07344818115234375,
+        -0.07344711571931839,
+        1.5682758203183766e-08
+      ],
+      [
+        0.07344818115234375,
+        0.0734473243355751,
+        0.28624987602233887
+      ]
+    ],
+    "faces": 160,
+    "min_z_up": [
+      -0.05901516228914261,
+      -0.05901438742876053,
+      0.0
+    ],
+    "max_z_up": [
+      0.05901516228914261,
+      0.05901439115405083,
+      0.23000000417232513
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (0.13, 0.23, 0.13) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  },
+  {
+    "name": "cup",
+    "output": "/tmp/deathward-model-batch-16/cup.glb",
+    "sha256": "bf3585f165bafaf0ec0a16cafa338599b7b97d1a2068c569bc79cc32b9856704",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+    "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0014",
+        "transform": [
+          0.8584267497062683,
+          0.0,
+          -0.5129361748695374,
+          -15.574999809265137,
+          0.0,
+          1.0,
+          0.0,
+          1.4830000400543213,
+          0.5129361748695374,
+          0.0,
+          0.8584267497062683,
+          -15.178000450134277,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "25545888:1992941925808308",
+        "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+        "name": "SM_Prop_Cup_01 (7)"
+      }
+    ],
+    "source_faces": 64,
+    "original_bounds_z_up": [
+      [
+        -0.05854916572570801,
+        -0.05855042114853859,
+        9.631105513108196e-08
+      ],
+      [
+        0.058550119400024414,
+        0.0585506446659565,
+        0.14442476630210876
+      ]
+    ],
+    "faces": 64,
+    "min_z_up": [
+      -0.06080988049507141,
+      -0.06081080436706543,
+      0.0
+    ],
+    "max_z_up": [
+      0.06080988049507141,
+      0.06081080436706543,
+      0.15000000596046448
+    ],
+    "adaptations": [
+      "Complete owned prefab; original faces, UVs and materials retained",
+      "Uniform fit within (0.18, 0.15, 0.18) width/height/depth; grounded at zero",
+      "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+      "Candidate only; integration and final table placement await selection"
+    ]
+  }
+]

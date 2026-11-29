@@ -1,0 +1,75 @@
+{
+  "status": "surgeon removed; archived art retained",
+  "native_build": "pass",
+  "focused_services": "pass",
+  "economy_input": "pass",
+  "before_after_geometry": "room/passage records identical after Service-to-Empty normalization; prop relocations recorded separately",
+  "geometry_floors": 8,
+  "relocated_props": [
+    {
+      "floor": "FLOOR 6 3 15",
+      "props": 6,
+      "sizes": [
+        [
+          2.0,
+          1.35,
+          2.0
+        ],
+        [
+          1.2,
+          1.35,
+          1.2
+        ]
+      ]
+    },
+    {
+      "floor": "FLOOR 42 3 12",
+      "props": 8,
+      "sizes": [
+        [
+          2.0,
+          1.35,
+          2.0
+        ],
+        [
+          1.2,
+          1.35,
+          1.2
+        ],
+        [
+          1.8375,
+          1.155,
+          1.8375
+        ]
+      ]
+    },
+    {
+      "floor": "FLOOR 42 4 13",
+      "props": 7,
+      "sizes": [
+        [
+          2.0,
+          1.35,
+          2.0
+        ],
+        [
+          1.2,
+          1.35,
+          1.2
+        ]
+      ]
+    }
+  ],
+  "generation_floors": 98,
+  "protected_inputs": 16,
+  "retired_smoke": "rejected",
+  "archived_models": 5,
+  "legacy_ids": "reserved; no offers or purchases",
+  "commit": "included in requested checkpoint",
+  "remaining": [
+    "broader native parity",
+    "historical expedition legacy-save fixture",
+    "browser/cross-build coverage"
+  ],
+  "optimization": "deferred"
+}

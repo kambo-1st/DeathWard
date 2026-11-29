@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/kambo/workspace/DeathWard/docs/reports/model-batch-16/integration/run-review.py", line 9, in <module>
+    subprocess.run(['/usr/bin/c++',*vals['CXX_DEFINES'],*vals['CXX_INCLUDES'],*vals['CXX_FLAGS'],'-O0','-c',str(report/(name+'.cpp')),'-o',str(obj)],stdout=log,stderr=subprocess.STDOUT,check=True)
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/c++', '-DDEATHWARD_ASSET_DIR="/home/kambo/workspace/DeathWard/assets"', '-DGRAPHICS_API_OPENGL_33', '-DPLATFORM_DESKTOP', '-I/home/kambo/workspace/DeathWard/src', '-I/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/glfw/include', '-isystem', '/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src', '-O3', '-DNDEBUG', '-Wall', '-Wextra', '-Wpedantic', '-std=c++20', '-O0', '-c', '/home/kambo/workspace/DeathWard/docs/reports/model-batch-16/integration/game-review.cpp', '-o', '/tmp/deathward-surgeon-models-review/game-review.o']' returned non-zero exit status 1.

@@ -1,0 +1,62 @@
+[
+  {
+    "mesh": "Character_Salesman_Male_01",
+    "source_vertices": 1080,
+    "source_triangles": 2088,
+    "normalized_source_vertices": 27,
+    "pruned_to_four_influences": 24,
+    "maximum_discarded_weight_fraction": 0.027477731467597962,
+    "authored_full_height": 1.9538740084972233,
+    "neck_cut_z": null,
+    "clips": [
+      "Idle",
+      "Walk"
+    ],
+    "output": "/tmp/deathward-model-batch-16/surgeon-salesman.glb",
+    "output_sha256": "62d696dc023a29d7a67f532ec478558f99d1029e96d0b862f9bdfdac3967b777",
+    "name": "surgeon-salesman",
+    "source": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Models/Characters.fbx",
+    "source_sha256": "86dda1ace01ba7b1e7d53f5df9b9d00919eff0a4fe92f853c25a86674a9454c2",
+    "texture": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Textures/PolygonWesternFrontier_Texture_01_A.png",
+    "texture_sha256": "45216099e741cbb598daeef1c9b2f5bc261e99fc9b1efd5a966f785c66997547",
+    "prefab": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Prefabs/Characters/Character_Salesman_Male_01.prefab",
+    "prefab_sha256": "7a5710038ff93d604db35938bec1b28c67f4c63d70b925792792cab3b76d1a36",
+    "animation_source": "assets/bandit/bandit.glb",
+    "animation_sha256": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+    "adaptations": [
+      "Complete owned civilian mesh and original prefab atlas; no dedicated doctor found",
+      "Existing humanoid Idle/Walk rig; same named skin binding with normalized four-weight runtime influences",
+      "Surgeon role is a proposed themed adaptation, pending choice and service presentation"
+    ]
+  },
+  {
+    "mesh": "Character_Business_Man_01",
+    "source_vertices": 1038,
+    "source_triangles": 2042,
+    "normalized_source_vertices": 25,
+    "pruned_to_four_influences": 23,
+    "maximum_discarded_weight_fraction": 0.027477731467597962,
+    "authored_full_height": 1.8617849750980895,
+    "neck_cut_z": null,
+    "clips": [
+      "Idle",
+      "Walk"
+    ],
+    "output": "/tmp/deathward-model-batch-16/surgeon-businessman.glb",
+    "output_sha256": "bed1b26eef978d87b85f6049f67e0feeee4c2842f0167bad54cf6655d7ead4de",
+    "name": "surgeon-businessman",
+    "source": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Models/Characters.fbx",
+    "source_sha256": "b210f2c3d4f40960640d3a5b0a1116558473b30f5c4f42890565081d7f90b4b6",
+    "texture": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Textures/PolygonWestern_Texture_01_A.png",
+    "texture_sha256": "dee4b31bac06e9f67050abf8ab7ae343d265563d1714d4fc46bf0e87ad235b03",
+    "prefab": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Prefabs/Characters/Character_Business_Man_01.prefab",
+    "prefab_sha256": "e297fa2ed4c47729088256b4d45f4ded279bc9b9233280a0b90b83f6653511a3",
+    "animation_source": "assets/bandit/bandit.glb",
+    "animation_sha256": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+    "adaptations": [
+      "Complete owned civilian mesh and original prefab atlas; no dedicated doctor found",
+      "Existing humanoid Idle/Walk rig; same named skin binding with normalized four-weight runtime influences",
+      "Surgeon role is a proposed themed adaptation, pending choice and service presentation"
+    ]
+  }
+]

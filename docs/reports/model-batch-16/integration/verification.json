@@ -1,0 +1,32 @@
+{
+  "selection": "B/A/A",
+  "status": "integrated; human appearance acceptance pending",
+  "production_build": "pass",
+  "unchanged_protected_inputs": 27,
+  "installed_and_staged_models": 5,
+  "previous_executable": "preserved",
+  "generated_site": "fourth displayed floor; original service allocation",
+  "actual_game": [
+    "placement and generated scenery clearance",
+    "120 rendered/undrawn movement steps equal",
+    "click-to-walk service menu",
+    "20-coin healing and 35-coin capacity purchase",
+    "one purchase per offer",
+    "revisit and same-build save",
+    "fresh-process rendered resume",
+    "75% and 150% staged Apply",
+    "ordinary death retry returns to opening floor"
+  ],
+  "focused_suite": "expedition_services",
+  "interactive_fixture": {
+    "health_half_hearts": 3,
+    "capacity_half_hearts": 6,
+    "coins": 55,
+    "god_mode": false
+  },
+  "gameplay_changes": false,
+  "human_acceptance": false,
+  "cross_build_migration": "not tested",
+  "browser": "asset packaging included; build/runtime not tested",
+  "optimization": "deferred"
+}

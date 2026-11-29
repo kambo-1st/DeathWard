@@ -497,44 +497,6 @@ void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawSh
     }
     rlPopMatrix();
 }
-void shopkeeper(Vector3 p, float time, bool drawShadow = true) {
-    const Color timber{100, 63, 39, 255}, apron{66, 120, 110, 255}, skin{203, 166, 123, 255};
-    const float bob = .025f * std::sin(time * 2);
-    if (drawShadow)
-        shadow(p, .75f);
-    DrawCylinder({p.x, .03f, p.z}, 1.6f, 1.6f, .025f, 12, Color{135, 85, 48, 255});
-    for (float side : {-.2f, .2f}) {
-        DrawCube({p.x + side, .38f, p.z}, .26f, .76f, .34f, Ink);
-        DrawCube({p.x + side, .1f, p.z + .09f}, .3f, .2f, .52f, timber);
-        DrawCylinderEx({p.x + side * 2, 1.32f + bob, p.z}, {p.x + side * 2.2f, .92f + bob, p.z + .3f}, .12f,
-                       .12f, 6, skin);
-    }
-    DrawCube({p.x, 1.13f + bob, p.z}, .76f, .75f, .5f, Paper);
-    DrawCube({p.x, 1 + bob, p.z + .28f}, .6f, .85f, .05f, apron);
-    DrawSphereEx({p.x, 1.73f + bob, p.z}, .27f, 6, 8, skin);
-    DrawCylinder({p.x, 1.92f + bob, p.z}, .55f, .55f, .08f, 12, timber);
-    DrawCylinder({p.x, 1.97f + bob, p.z}, .31f, .35f, .25f, 8, timber);
-    DrawCube({p.x, .78f, p.z + 1.1f}, 2.4f, .22f, .85f, timber);
-    for (float side : {-.9f, .9f})
-        DrawCube({p.x + side, .38f, p.z + 1.1f}, .18f, .76f, .6f, timber);
-    DrawCube({p.x - .65f, 1.04f, p.z + 1.1f}, .42f, .34f, .35f, Paper);
-    DrawCube({p.x - .65f, 1.04f, p.z + 1.29f}, .09f, .23f, .02f, Rust);
-    DrawCube({p.x - .65f, 1.04f, p.z + 1.3f}, .25f, .07f, .02f, Rust);
-    DrawSphereEx({p.x + .6f, 1.12f, p.z + 1.1f}, .22f, 6, 8, Teal);
-    DrawCylinder({p.x + .1f, .93f, p.z + 1.1f}, .18f, .18f, .09f, 10, Gold);
-}
-void servicePerson(Vector3 p,RoomService service,float time,bool drawShadow) {
-    shopkeeper(p,time,drawShadow);
-    const auto at=add(p,{1.15f,.9f,.9f});
-    if(service==RoomService::Surgeon) {
-        DrawCube(at,.7f,.35f,.45f,Paper);
-        DrawCube(add(at,{0,0,-.24f}),.12f,.28f,.025f,Teal);
-        DrawCube(add(at,{0,0,-.24f}),.38f,.09f,.025f,Teal);
-    } else {
-        DrawCube(at,.7f,.3f,.4f,Color{66,43,75,255});
-        DrawSphereEx(add(at,{0,.32f,0}),.22f,5,6,Teal);
-    }
-}
 void enemyWarning(const Enemy &enemy, const Simulation &run) {
     if(enemy.mushroom)return; // Cap reveal telegraphs its fixed-axis cross; an aimed ray would misrepresent it.
     if(enemy.targetHop) {
@@ -1184,13 +1146,6 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if(visible(prop.bounds))DrawCubeV(mul(add(prop.bounds.min,prop.bounds.max),.5f),sub(prop.bounds.max,prop.bounds.min),theme.stone);
         if(!westernScene_.loaded())for(const auto &prop:run.arena.storyProps)
             if(visible(prop.bounds))DrawCubeV(mul(add(prop.bounds.min,prop.bounds.max),.5f),sub(prop.bounds.max,prop.bounds.min),theme.stone);
-        // One trader per room, whether it offers shop stock or a specialist service.
-        // Select the role once instead of drawing independent trader lists.
-        for(const auto &site:run.arena.rooms) {
-            if(distance(run.player.position,site.objective)>=60)continue;
-            if(site.kind==RoomKind::Service&&site.service==RoomService::Surgeon)
-                servicePerson(site.objective,site.service,float(run.stats.duration),!depthOnly&&!lighting.ready());
-        }
         for (int i = 0; i < run.arena.roomCount(); ++i) {
             const auto &room = run.arena.rooms[size_t(i)];
             if ((room.kind!=RoomKind::Power&&!run.rewardAvailable(i)&&!(run.hasSourceBoss(i)&&run.arena.bossRewardPedestal))||distance(run.player.position,run.rewardPosition(i))>60)
@@ -2344,10 +2299,10 @@ void Renderer::dungeonMap(const Game &game) {
             rectangle(box, i == run.room ? Gold : run.rooms[size_t(i)].cleared ? Teal : Border);
         auto at = point(run.arena.rooms[size_t(i)].center);
         const auto kind = run.arena.rooms[size_t(i)].kind;
-        std::string label = run.arena.rooms[size_t(i)].sacrifice?"^":kind==RoomKind::Service?(run.arena.rooms[size_t(i)].service==RoomService::Surgeon?"H":"D"):kind == RoomKind::Shop    ? "S"
+        std::string label = run.arena.rooms[size_t(i)].sacrifice?"^":kind == RoomKind::Shop    ? "S"
                             : kind == RoomKind::Power ? "P"
                             : kind == RoomKind::Boss  ? "B"
-                            : kind == RoomKind::Empty ? "E"
+                            : (kind == RoomKind::Empty || kind == RoomKind::Service) ? "E"
                                                       : std::to_string(i + 1);
         if(run.arena.rooms[size_t(i)].story!=StoryRoom::None||run.arena.rooms[size_t(i)].secret)label="?";
         for (const auto &key : run.arena.keys)
@@ -2753,21 +2708,6 @@ Action Renderer::expedition(const Game &game) {
         }
     }
     if(run.rewardOpen&&!game.paused&&button(Action::CloseShop,"LEAVE IT FOR NOW",430,628,420,40))return Action::CloseShop;
-    if(run.shopOpen&&!game.paused&&run.arena.rooms[size_t(run.room)].kind==RoomKind::Service) {
-        panel(0,0,1280,800,Color{9,15,18,210});panel(200,120,880,580,Panel);
-        text(roomServiceName(run.arena.rooms[size_t(run.room)].service),230,145,32,Paper);
-        text("COINS "+number(run.money())+" / KEYS "+std::to_string(run.keys)+(run.goldenKey?" + GOLD":"")+" / DYNAMITE "+std::to_string(run.dynamite),230,198,16,Gold);
-        text("Optional. Trades last for this expedition. Each offer is limited.",230,226,15,Muted);
-        for(int i=0;i<2;++i) {
-            const float x=230+float(i)*420;const auto offer=run.serviceOffer(i);const auto unavailable=run.shopUnavailable(i);
-            panel(x,268,390,338,Ink);wrap(offer.name,x+18,288,354,24,Paper);
-            wrap(offer.description,x+18,350,354,15,Muted);wrap(offer.cost,x+18,502,354,15,Gold);
-            if(unavailable.empty()) {
-                if(button(Action(int(Action::BuyShop0)+i), "ACCEPT",x+18,554,354,36,true))return Action(int(Action::BuyShop0)+i);
-            } else {panel(x+18,554,354,36,Border);text(unavailable,x+28,566,12,Muted);}
-        }
-        if(button(Action::CloseShop, "LEAVE",430,635,420,40))return Action::CloseShop;
-    }
     if (run.shopOpen && !game.paused && run.arena.rooms[size_t(run.room)].kind!=RoomKind::Service) {
         panel(0, 0, 1280, 800, Color{9, 15, 18, 210});
         panel(170, 155, 940, 495, Panel);

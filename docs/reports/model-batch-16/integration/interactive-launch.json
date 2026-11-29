@@ -1,0 +1,24 @@
+{
+  "date_utc": "2026-11-29T17:17:26.474558+00:00",
+  "pid": 3269507,
+  "args": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/model-batch-16/ready-20261129T171645Z/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/model-batch-16/ready-20261129T171645Z/campaign.save",
+  "binary_sha256": "a0de3b8be2dca4c7a9ac6d68a40f5ba2db6c166207a247ce68979ab405d52125",
+  "visual_settings_sha256": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d",
+  "paused": true,
+  "seed": 42,
+  "displayed_floor": 4,
+  "displayed_room": 8,
+  "health_half_hearts": 3,
+  "capacity_half_hearts": 6,
+  "test_coins": 55,
+  "zoom": 165,
+  "vegetation": 250,
+  "helpers": false,
+  "human_acceptance": "pending"
+}

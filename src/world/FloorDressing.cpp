@@ -1,12 +1,7 @@
 #include "world/Dungeon.hpp"
 
 namespace dw {
-const char *roomServiceName(RoomService service) {
-    switch(service) {
-    case RoomService::Surgeon:return "Field Surgeon";
-    default:return "Rest Stop";
-    }
-}
+const char *roomServiceName(RoomService) { return "Rest Stop"; }
 void Arena::allocateServices() {
     Random rng(visualSeed^0x5345525649434553ULL);
     std::vector<int> sites;
@@ -18,9 +13,9 @@ void Arena::allocateServices() {
     for(size_t i=0;i<sites.size();++i)std::swap(sites[i],sites[i+rng.bounded(uint32_t(sites.size()-i))]);
     // Prefer side branches, without moving any story site or adding graph nodes.
     std::stable_sort(sites.begin(),sites.end(),[&](int a,int b){return rooms[size_t(a)].passages.size()<rooms[size_t(b)].passages.size();});
-    // Keep the old shuffle slots/draw count so retained specialists keep their seeded sites.
+    // Preserve the historical shuffle/draw count and quiet-room sites; all custom services are retired.
     std::vector<RoomService> kinds{RoomService::None,RoomService::None};
-    if(profile.floor>=3)kinds.push_back(RoomService::Surgeon);
+    if(profile.floor>=3)kinds.push_back(RoomService::None);
     for(size_t i=0;i<kinds.size();++i)std::swap(kinds[i],kinds[i+rng.bounded(uint32_t(kinds.size()-i))]);
     int count=0;
     for(int index:sites) {

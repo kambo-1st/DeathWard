@@ -175,7 +175,7 @@ Evidence: [boss weights](../src/world/Expedition.cpp), [configured pool selectio
 | Trinkets | Pickup/drop/swap, multipliers, stacking and luck interactions | No corresponding active trinket content in this snapshot. |
 | Transformations and combinations | Preserve positive/negative interactions and state transitions | Custom priority-ordered builds implement some combinations; no full native first-stage interaction matrix. |
 | Shop | Source stock, prices, locks, discounts, restocking, unlocks and interactions | Fixed medicine 10, power 25, three dynamite 15; room must be clear and purchase requires proximity. Different stock/pricing rules. |
-| Services / bargains | First-floor source eligibility and exact resource/heart costs | Custom exchange/smuggler/surgeon systems have their own floor gates and float-health pricing. Their existence is not Isaac shop/devil/sacrifice parity. |
+| Services / bargains | First-floor source eligibility and exact resource/heart costs | Custom exchange, smuggler and surgeon services are retired; former sites remain quiet rooms. This does not establish native shop/devil/sacrifice eligibility or reward parity. |
 | Destructible props | Rocks, tinted variants, pots/dung/TNT, contents and item reactions | Physical breakables and some dung/fire reactions exist. Source loot and full variant/item interactions remain partial. |
 | Damage/status special cases | Every reachable source flag, immunity, proc and ownership rule | Some audited families exist, but source-specific resource payouts and status/item integration remain open. |
 

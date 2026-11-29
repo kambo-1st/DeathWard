@@ -1,0 +1,27 @@
+[  8%] Built target glfw
+[ 13%] Built target raylib
+Consolidate compiler generated dependencies of target deathward_core
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_cloth
+[ 86%] Built target deathward_skinning
+[ 86%] Built target deathward_particles
+[ 91%] Built target deathward_mission_lighting
+[ 91%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/render/Renderer.cpp.o
+In file included from /home/kambo/workspace/DeathWard/src/render/Renderer.hpp:27,
+                 from /home/kambo/workspace/DeathWard/src/render/Renderer.cpp:5:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+[ 91%] Linking CXX executable deathward
+[100%] Built target deathward
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_expedition_economy_tests
+[100%] Building CXX object CMakeFiles/deathward_expedition_economy_tests.dir/tests/expedition_economy_tests.cpp.o
+[100%] Linking CXX executable deathward_expedition_economy_tests
+[100%] Built target deathward_expedition_economy_tests

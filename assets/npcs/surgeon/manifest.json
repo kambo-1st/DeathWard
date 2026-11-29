@@ -1,0 +1,332 @@
+{
+  "selection": "B/A/A",
+  "candidate_meshes_byte_identical": true,
+  "role": "Existing later-floor Field Surgeon; visual adaptation of owned civilian and furniture",
+  "authored_cue": "Cream/teal medical badge drawn by SurgeonModel",
+  "outputs": [
+    {
+      "name": "counter-table",
+      "output": "/tmp/deathward-model-batch-16/counter-table.glb",
+      "sha256": "023c4d68764705c20c9eecd10215e19f14c06142cbf9fc232e1f03ae4e51ab56",
+      "source": "assets/frontier/town.glb",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "manifest_sha256": "d46f6c27b77eafa004ca69fd4090ad49c4159039e678e7adf3a95f867b42c5e7",
+      "prefab": "Prefabs/Props/SM_Prop_Table_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0233",
+          "transform": [
+            0.714678168296814,
+            0.0,
+            -0.3522140681743622,
+            -23.18199920654297,
+            0.0,
+            1.0,
+            0.0,
+            0.05199998617172241,
+            0.29411908984184265,
+            0.0,
+            0.8558427691459656,
+            92.9800033569336,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "809950549:1819642565574344",
+          "prefab": "Prefabs/Props/SM_Prop_Table_01.prefab",
+          "name": "SM_Prop_Table_01"
+        }
+      ],
+      "source_faces": 84,
+      "original_bounds_z_up": [
+        [
+          -0.5066890716552734,
+          -0.5876726508140564,
+          -3.4917215785412736e-09
+        ],
+        [
+          0.5798779726028442,
+          1.0386160612106323,
+          0.6244813799858093
+        ]
+      ],
+      "faces": 84,
+      "min_z_up": [
+        -1.0477054119110107,
+        -0.699999988079071,
+        0.0
+      ],
+      "max_z_up": [
+        1.0477054119110107,
+        0.699999988079071,
+        0.8046203255653381
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (2.4, 0.89, 1.4) width/height/depth; grounded at zero",
+        "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+        "Candidate only; integration and final table placement await selection"
+      ],
+      "runtime_path": "assets/npcs/surgeon/table.glb",
+      "runtime_sha256": "023c4d68764705c20c9eecd10215e19f14c06142cbf9fc232e1f03ae4e51ab56"
+    },
+    {
+      "name": "medical-case-01",
+      "output": "/tmp/deathward-model-batch-16/medical-case-01.glb",
+      "sha256": "088863438161f6e2b86998c616e18f217537bf85e6a720fb9d3cb4ace299c6e6",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0100",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.340953826904297,
+            0.0,
+            1.0,
+            0.0,
+            0.9958476424217224,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.886035919189453,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1502948385925920",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01_Lid"
+        },
+        {
+          "asset": "part_0101",
+          "transform": [
+            -0.7099834680557251,
+            0.0,
+            -0.704218327999115,
+            -5.584000110626221,
+            0.0,
+            1.0,
+            0.0,
+            0.8050000071525574,
+            0.704218327999115,
+            0.0,
+            -0.7099834680557251,
+            14.640999794006348,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "246198172:1493000582585652",
+          "prefab": "Prefabs/Props/SM_Prop_Suitcase_01.prefab",
+          "name": "SM_Prop_Suitcase_01 (1)"
+        }
+      ],
+      "source_faces": 366,
+      "original_bounds_z_up": [
+        [
+          -0.4102659821510315,
+          -0.7003769278526306,
+          -0.19084753096103668
+        ],
+        [
+          0.4102672040462494,
+          0.010119467973709106,
+          0.08996924012899399
+        ]
+      ],
+      "faces": 366,
+      "min_z_up": [
+        -0.25984644889831543,
+        -0.2250000238418579,
+        0.0
+      ],
+      "max_z_up": [
+        0.25984644889831543,
+        0.22500000894069672,
+        0.1778581142425537
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (0.7, 0.45, 0.45) width/height/depth; grounded at zero",
+        "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+        "Candidate only; integration and final table placement await selection"
+      ],
+      "runtime_path": "assets/npcs/surgeon/case.glb",
+      "runtime_sha256": "088863438161f6e2b86998c616e18f217537bf85e6a720fb9d3cb4ace299c6e6"
+    },
+    {
+      "name": "bottle",
+      "output": "/tmp/deathward-model-batch-16/bottle.glb",
+      "sha256": "c1d6273b40bff59b61e5528a3f933b5e40b1e08be9cd5b81fb53eb55c56ab987",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+      "parts": [
+        {
+          "asset": "part_0023",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            -9.024999618530273,
+            0.0,
+            1.0,
+            0.0,
+            1.4919999837875366,
+            0.0,
+            0.0,
+            1.0,
+            -17.160999298095703,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "55196941:1102153083266412",
+          "prefab": "Prefabs/Props/SM_Prop_Bottle_05.prefab",
+          "name": "SM_Prop_Bottle_05"
+        }
+      ],
+      "source_faces": 160,
+      "original_bounds_z_up": [
+        [
+          -0.07344818115234375,
+          -0.07344711571931839,
+          1.5682758203183766e-08
+        ],
+        [
+          0.07344818115234375,
+          0.0734473243355751,
+          0.28624987602233887
+        ]
+      ],
+      "faces": 160,
+      "min_z_up": [
+        -0.05901516228914261,
+        -0.05901438742876053,
+        0.0
+      ],
+      "max_z_up": [
+        0.05901516228914261,
+        0.05901439115405083,
+        0.23000000417232513
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (0.13, 0.23, 0.13) width/height/depth; grounded at zero",
+        "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+        "Candidate only; integration and final table placement await selection"
+      ],
+      "runtime_path": "assets/npcs/surgeon/bottle.glb",
+      "runtime_sha256": "c1d6273b40bff59b61e5528a3f933b5e40b1e08be9cd5b81fb53eb55c56ab987"
+    },
+    {
+      "name": "cup",
+      "output": "/tmp/deathward-model-batch-16/cup.glb",
+      "sha256": "bf3585f165bafaf0ec0a16cafa338599b7b97d1a2068c569bc79cc32b9856704",
+      "source": "assets/town/town.glb",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "manifest_sha256": "865ca915cb0ceb7fafddad8e2270742e2a724038e5a27b9c9d2af09fda05356a",
+      "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+      "parts": [
+        {
+          "asset": "part_0014",
+          "transform": [
+            0.8584267497062683,
+            0.0,
+            -0.5129361748695374,
+            -15.574999809265137,
+            0.0,
+            1.0,
+            0.0,
+            1.4830000400543213,
+            0.5129361748695374,
+            0.0,
+            0.8584267497062683,
+            -15.178000450134277,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "object": "25545888:1992941925808308",
+          "prefab": "Prefabs/Props/SM_Prop_Cup_01.prefab",
+          "name": "SM_Prop_Cup_01 (7)"
+        }
+      ],
+      "source_faces": 64,
+      "original_bounds_z_up": [
+        [
+          -0.05854916572570801,
+          -0.05855042114853859,
+          9.631105513108196e-08
+        ],
+        [
+          0.058550119400024414,
+          0.0585506446659565,
+          0.14442476630210876
+        ]
+      ],
+      "faces": 64,
+      "min_z_up": [
+        -0.06080988049507141,
+        -0.06081080436706543,
+        0.0
+      ],
+      "max_z_up": [
+        0.06080988049507141,
+        0.06081080436706543,
+        0.15000000596046448
+      ],
+      "adaptations": [
+        "Complete owned prefab; original faces, UVs and materials retained",
+        "Uniform fit within (0.18, 0.15, 0.18) width/height/depth; grounded at zero",
+        "Case medical crosses in the preview are explicitly authored role cues, not pack geometry",
+        "Candidate only; integration and final table placement await selection"
+      ],
+      "runtime_path": "assets/npcs/surgeon/cup.glb",
+      "runtime_sha256": "bf3585f165bafaf0ec0a16cafa338599b7b97d1a2068c569bc79cc32b9856704"
+    },
+    {
+      "mesh": "Character_Business_Man_01",
+      "source_vertices": 1038,
+      "source_triangles": 2042,
+      "normalized_source_vertices": 25,
+      "pruned_to_four_influences": 23,
+      "maximum_discarded_weight_fraction": 0.027477731467597962,
+      "authored_full_height": 1.8617849750980895,
+      "neck_cut_z": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "/tmp/deathward-model-batch-16/surgeon-businessman.glb",
+      "output_sha256": "bed1b26eef978d87b85f6049f67e0feeee4c2842f0167bad54cf6655d7ead4de",
+      "name": "surgeon-businessman",
+      "source": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Models/Characters.fbx",
+      "source_sha256": "b210f2c3d4f40960640d3a5b0a1116558473b30f5c4f42890565081d7f90b4b6",
+      "texture": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Textures/PolygonWestern_Texture_01_A.png",
+      "texture_sha256": "dee4b31bac06e9f67050abf8ab7ae343d265563d1714d4fc46bf0e87ad235b03",
+      "prefab": "/mnt/c/Users/bohus/My project/Assets/PolygonWestern/Prefabs/Characters/Character_Business_Man_01.prefab",
+      "prefab_sha256": "e297fa2ed4c47729088256b4d45f4ded279bc9b9233280a0b90b83f6653511a3",
+      "animation_source": "assets/bandit/bandit.glb",
+      "animation_sha256": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+      "adaptations": [
+        "Complete owned civilian mesh and original prefab atlas; no dedicated doctor found",
+        "Existing humanoid Idle/Walk rig; same named skin binding with normalized four-weight runtime influences",
+        "Surgeon role is a proposed themed adaptation, pending choice and service presentation"
+      ],
+      "runtime_path": "assets/npcs/surgeon/surgeon.glb",
+      "runtime_sha256": "bed1b26eef978d87b85f6049f67e0feeee4c2842f0167bad54cf6655d7ead4de"
+    }
+  ]
+}

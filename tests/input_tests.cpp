@@ -3201,33 +3201,25 @@ void economyInputCheck(const std::filesystem::path &directory) {
     if(site<0)for(int i=1;i<run.arena.roomCount()-1;++i)if(run.arena.rooms[size_t(i)].vacantServiceSite) {
         site=i;run.arena.rooms[size_t(i)].kind=RoomKind::Service;run.arena.rooms[size_t(i)].vacantServiceSite=false;break;
     }
-    check(site>=0,"surgeon input fixture uses an available quiet site");
-    for(auto service:{RoomService::Surgeon}) {
+    check(site>=0,"retired-service input fixture uses an available quiet site");
+    for(auto service:{RoomService::Surgeon,RoomService::Smuggler}) {
         run.arena.rooms[size_t(site)].service=service;run.rooms[size_t(site)].serviceSold={false,false};
-        run.rooms[size_t(site)].offers={ItemId::Judas,ItemId::Cap};
-        run.jumpDebug(site);run.keys=2;run.dynamite=3;run.moneyCollected=100;run.moneySpent=0;run.player.hp=2;
-        const auto target=run.arena.rooms[size_t(site)].objective;
-        bool placed=false;for(int n=0;n<16;++n) {
-            const auto p=add(target,rotateY({0,0,4},float(n)*Pi/8));
-            if(run.arena.blocked(p,.48f)||!run.arena.clear(p,target,.48f))continue;
-            run.player.position=p;placed=true;break;
-        }
-        check(placed,"a safe approach to the service person exists");game.updateCamera(10);frame();
-        const auto point=GetWorldToScreen(add(target,{0,.6f,0}),game.camera);click(point.x,point.y);
-        for(int i=0;i<200&&!run.shopOpen;++i)frame();
-        check(run.shopOpen,"clicking service person walks over and opens the rendered offer");
-        const auto frozen=run.stats.duration;key(KEY_UP);check(run.stats.duration==frozen,"trade modal pauses simulation and arrows");
-        key(KEY_ONE);
-        check(run.rooms[size_t(site)].serviceSold[0],"keyboard or mouse accepts displayed trade");
-        if(service==RoomService::Surgeon)check(run.player.hp==6&&run.money()==80,"native surgeon charges exact healing price");
-        key(KEY_ESCAPE);check(!run.shopOpen&&!game.paused,"Escape leaves service without opening pause");
+        run.jumpDebug(site);run.moneyCollected=100;run.moneySpent=0;run.player.hp=2;
+        run.player.position=run.arena.rooms[size_t(site)].objective;
+        game.updateCamera(10);frame();key(KEY_E);
+        check(!run.shopOpen,"E cannot open a retired surgeon or bargain");
+        run.shopOpen=true;key(KEY_ONE);key(KEY_TWO);
+        check(run.player.hp==2&&run.player.maxHp==6&&run.money()==100&&
+              !run.rooms[size_t(site)].serviceSold[0]&&!run.rooms[size_t(site)].serviceSold[1],
+              "keyboard purchases through a stale modal cannot heal or spend coins");
+        key(KEY_ESCAPE);check(!run.shopOpen&&!game.paused,"Escape closes stale service state");
     }
     run.startBoss();run.killAll();run.step({});run.player.position=run.rewardPosition(run.room);game.updateCamera(10);
     run.interact();check(run.rewardOpen,"native boss reward opens");
     key(KEY_ESCAPE);check(!run.rewardOpen&&!game.paused,"optional reward can be dismissed");
     run.interact();click(470,556);check(!run.rewardOpen&&run.items.size()==1,"mouse chooses one boss reward");
     check(run.stats.shots==0,"NPC, trade and reward clicks never fire");
-    game.close();std::cout<<"PASS native service walking, mouse/keyboard trades, modal guards, health preview and boss reward dismissal\n";
+    game.close();std::cout<<"PASS retired-service input guards, unchanged resources and ordinary boss reward dismissal\n";
 }
 void suppliedBombInputCheck(const std::filesystem::path &directory) {
     using namespace dw;

@@ -1,0 +1,41 @@
+BOUNDS counter-table 2.09541 0.80462 1.4 ground=0
+BOUNDS counter-desk 1.6639 0.754671 0.85 ground=0
+BOUNDS medical-case-01 0.519693 0.177858 0.45 ground=0
+BOUNDS medical-case-02 0.7 0.316726 0.416535 ground=0
+BOUNDS bottle 0.11803 0.23 0.118029 ground=0
+BOUNDS cup 0.12162 0.15 0.121622 ground=0
+POSE surgeon-salesman Walk 0 PASS
+POSE surgeon-salesman Walk 0.25 PASS
+POSE surgeon-salesman Walk 0.5 PASS
+POSE surgeon-salesman Walk 0.75 PASS
+POSE surgeon-salesman Walk 1 PASS
+POSE surgeon-salesman Idle 0 PASS
+POSE surgeon-salesman Idle 0.25 PASS
+POSE surgeon-salesman Idle 0.5 PASS
+POSE surgeon-salesman Idle 0.75 PASS
+POSE surgeon-salesman Idle 1 PASS
+HUMAN surgeon-salesman triangles=2088 height=2.2
+POSE surgeon-businessman Walk 0 PASS
+POSE surgeon-businessman Walk 0.25 PASS
+POSE surgeon-businessman Walk 0.5 PASS
+POSE surgeon-businessman Walk 0.75 PASS
+POSE surgeon-businessman Walk 1 PASS
+POSE surgeon-businessman Idle 0 PASS
+POSE surgeon-businessman Idle 0.25 PASS
+POSE surgeon-businessman Idle 0.5 PASS
+POSE surgeon-businessman Idle 0.75 PASS
+POSE surgeon-businessman Idle 1 PASS
+HUMAN surgeon-businessman triangles=2042 height=2.2
+VIEW choice=0 side=0
+VIEW choice=1 side=0
+VIEW choice=2 side=0
+VIEW choice=3 side=0
+VIEW choice=4 side=0
+VIEW choice=5 side=0
+VIEW choice=0 side=1
+VIEW choice=1 side=1
+VIEW choice=2 side=1
+VIEW choice=3 side=1
+VIEW choice=4 side=1
+VIEW choice=5 side=1
+PASS six choices; twelve lit views; six grounded fitted props; twenty animated samples; no production mapping

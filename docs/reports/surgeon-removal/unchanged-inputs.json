@@ -1,0 +1,18 @@
+{
+  "assets/town/town.glb": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "assets/frontier/town.glb": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "assets/bandit/bandit.glb": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+  "assets/audio/revolver.wav": "927b6d1eee14f35889e400b7c8a29916e17a513aaf4f10e65dd9c9dd98a24e6b",
+  "src/core/VisualSettings.hpp": "3d015b1be3d7d20698158deef25ca86a3d5c2381867ccdeb6d781e423cfda697",
+  "src/core/BalancePreset.cpp": "8a81e19ed06d88189d4883c8c35c487522dbe0cfc4dcd9f5fcce343a5a5af3a6",
+  "src/combat/Simulation.hpp": "5ad069b7ea6c08958bf52be595bb291f8be45f10a13b16a2c9f89ab26d93b2be",
+  "src/world/Dungeon.hpp": "d12d3bd5eda6386a1536ff19a6d6dd99a9fe38f7097a1aa6728eef68a3b85eb9",
+  "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604",
+  "/home/kambo/.local/share/deathward/visual.cfg": "c3e8af69bec3f1baa87a6999b9aa000304c2cce49c5591846c76e98d0673171d",
+  "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "assets/npcs/surgeon/cup.glb": "bf3585f165bafaf0ec0a16cafa338599b7b97d1a2068c569bc79cc32b9856704",
+  "assets/npcs/surgeon/surgeon.glb": "bed1b26eef978d87b85f6049f67e0feeee4c2842f0167bad54cf6655d7ead4de",
+  "assets/npcs/surgeon/case.glb": "088863438161f6e2b86998c616e18f217537bf85e6a720fb9d3cb4ace299c6e6",
+  "assets/npcs/surgeon/table.glb": "023c4d68764705c20c9eecd10215e19f14c06142cbf9fc232e1f03ae4e51ab56",
+  "assets/npcs/surgeon/bottle.glb": "c1d6273b40bff59b61e5528a3f933b5e40b1e08be9cd5b81fb53eb55c56ab987"
+}

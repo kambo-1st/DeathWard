@@ -1,0 +1,224 @@
+In file included from /home/kambo/workspace/DeathWard/src/render/Renderer.hpp:26,
+                 from /home/kambo/workspace/DeathWard/tests/input_tests.cpp:3:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shootingBalanceInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:262:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  262 |     for(int i=0;i<80&&run.stats.shots==shotCount;++i)frame();mouseEvent(KeyUp,KEY_RIGHT);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:262:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  262 |     for(int i=0;i<80&&run.stats.shots==shotCount;++i)frame();mouseEvent(KeyUp,KEY_RIGHT);frame();
+      |                                                              ^~~~~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::keyedDoorInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:561:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  561 |     for(int n=0;n<240;++n)frame(false);run.player.position=run.arena.doorApproach(index,side);run.player.position.y=.85f;game.updateCamera(10);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:561:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  561 |     for(int n=0;n<240;++n)frame(false);run.player.position=run.arena.doorApproach(index,side);run.player.position.y=.85f;game.updateCamera(10);frame();
+      |                                        ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:566:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  566 |     for(int n=0;n<240;++n)frame(false);run.player.position=run.arena.doorApproach(index,1-side);run.player.position.y=.85f;game.updateCamera(10);frame();key(KEY_E);
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:566:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  566 |     for(int n=0;n<240;++n)frame(false);run.player.position=run.arena.doorApproach(index,1-side);run.player.position.y=.85f;game.updateCamera(10);frame();key(KEY_E);
+      |                                        ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:569:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  569 |     for(int n=0;n<240;++n)frame(false);game.perform(dw::Action::OpenBalance);click(835,143);click(995,189);
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:569:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  569 |     for(int n=0;n<240;++n)frame(false);game.perform(dw::Action::OpenBalance);click(835,143);click(995,189);
+      |                                        ^~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::bombInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:656:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  656 |     if(!game.run||!game.error.empty())throw std::runtime_error("direct bomb room launch: "+game.error);auto &run=*game.run;const int owner=run.room;
+      |     ^~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:656:104: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  656 |     if(!game.run||!game.error.empty())throw std::runtime_error("direct bomb room launch: "+game.error);auto &run=*game.run;const int owner=run.room;
+      |                                                                                                        ^~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::treasureUpgradeInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:809:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  809 |     for(int n=0;n<180&&run.findEnemy(id)&&run.findEnemy(id)->hp==hp;++n)frame();mouseEvent(MouseUp,MOUSE_BUTTON_RIGHT);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:809:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  809 |     for(int n=0;n<180&&run.findEnemy(id)&&run.findEnemy(id)->hp==hp;++n)frame();mouseEvent(MouseUp,MOUSE_BUTTON_RIGHT);frame();
+      |                                                                                 ^~~~~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::whipWormInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:851:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  851 |     for(int n=0;n<60;++n)frame();check(run.heldTrinket==WhipWormKey,"No contact swap-back");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:851:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  851 |     for(int n=0;n<60;++n)frame();check(run.heldTrinket==WhipWormKey,"No contact swap-back");
+      |                                  ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::screwInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1000:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1000 |     for(int n=0;n<500&&run.floor==0;++n)frame();check(run.floor==1&&run.itemStacks({"isaac",ItemKind::Collectible,255})==1&&run.screw==ScrewTuning{.95f,1.05f},"mouse descent retains passive and strengths");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1000:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1000 |     for(int n=0;n<500&&run.floor==0;++n)frame();check(run.floor==1&&run.itemStacks({"isaac",ItemKind::Collectible,255})==1&&run.screw==ScrewTuning{.95f,1.05f},"mouse descent retains passive and strengths");
+      |                                                 ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::bookOfShadowsInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1108:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1108 |     for(int n=0;n<40;++n)frame();check(run.activeItem->item==BookOfShadowsKey,"Contact cannot immediately swap back");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1108:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1108 |     for(int n=0;n<40;++n)frame();check(run.activeItem->item==BookOfShadowsKey,"Contact cannot immediately swap back");
+      |                                  ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1119:5: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+ 1119 |     while(run.bookProtectionRemaining>1e-7)frame();check(run.takeHeartDamage(1)&&run.player.hp==5,"Damage returns after real Game timer expiry");
+      |     ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1119:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+ 1119 |     while(run.bookProtectionRemaining>1e-7)frame();check(run.takeHeartDamage(1)&&run.player.hp==5,"Damage returns after real Game timer expiry");
+      |                                                    ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::powerupCategoryInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1146:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1146 |         for(int n=0;n<300&&int(run.items.size())<count;++n)frame();check(int(run.items.size())==count,"Actual mouse pedestal pickup");
+      |         ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1146:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1146 |         for(int n=0;n<300&&int(run.items.size())<count;++n)frame();check(int(run.items.size())==count,"Actual mouse pedestal pickup");
+      |                                                                    ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1147:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1147 |         for(int n=0;n<30;++n)frame();check(int(run.items.size())==count,"No contact auto-chain");mouseWalk(game,frame,start,.25f);
+      |         ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1147:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1147 |         for(int n=0;n<30;++n)frame();check(int(run.items.size())==count,"No contact auto-chain");mouseWalk(game,frame,start,.25f);
+      |                                      ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::cancerInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1218:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1218 |     for(int i=0;i<90;++i)frame();check(!run.heldTrinket,"No instant recollection while standing on drop");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1218:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1218 |     for(int i=0;i<90;++i)frame();check(!run.heldTrinket,"No instant recollection while standing on drop");
+      |                                  ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::yumHeartInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1255:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1255 |     for(int n=0;n<600&&!run.activeItem;++n)frame();frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1255:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1255 |     for(int n=0;n<600&&!run.activeItem;++n)frame();frame();
+      |                                                    ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1276:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1276 |     for(int n=0;n<30;++n)frame();check(run.activeItem->charge==4&&run.itemStacks(YumHeartKey)==1,"No swap loop or duplicate ownership");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1276:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1276 |     for(int n=0;n<30;++n)frame();check(run.activeItem->charge==4&&run.itemStacks(YumHeartKey)==1,"No swap loop or duplicate ownership");
+      |                                  ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::haloOfFliesInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1298:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1298 |     for(int n=0;n<600&&!run.itemStacks(item);++n)frame();frame();check(run.itemStacks(item)==1&&run.haloFlies.size()==2,"real mouse collection produces two orbitals");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1298:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1298 |     for(int n=0;n<600&&!run.itemStacks(item);++n)frame();frame();check(run.itemStacks(item)==1&&run.haloFlies.size()==2,"real mouse collection produces two orbitals");
+      |                                                          ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::brotherBobbyInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1345:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1345 |     for(int n=0;n<600&&!run.itemStacks(item);++n)frame();frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1345:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1345 |     for(int n=0;n<600&&!run.itemStacks(item);++n)frame();frame();
+      |                                                          ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::cricketHeadInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1403:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1403 |     for(int n=0;n<180&&run.findEnemy(id)&&run.findEnemy(id)->hp==hp;++n)frame();mouseEvent(MouseUp,MOUSE_BUTTON_RIGHT);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1403:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1403 |     for(int n=0;n<180&&run.findEnemy(id)&&run.findEnemy(id)->hp==hp;++n)frame();mouseEvent(MouseUp,MOUSE_BUTTON_RIGHT);frame();
+      |                                                                                 ^~~~~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1410:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1410 |     for(int i=0;i<5;++i)click(865,270);click(380,460);check(run.treasureCollectiblePool==0&&run.treasureUpgradeItem(owner)==1,"Apply fixed Onion comparison");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1410:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1410 |     for(int i=0;i<5;++i)click(865,270);click(380,460);check(run.treasureCollectiblePool==0&&run.treasureUpgradeItem(owner)==1,"Apply fixed Onion comparison");
+      |                                        ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shopHeartInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1447:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1447 |     for(int n=0;n<35;++n)frame();capture("artifacts/shop-heart-sold.png");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1447:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1447 |     for(int n=0;n<35;++n)frame();capture("artifacts/shop-heart-sold.png");
+      |                                  ^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shopKeyInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1489:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1489 |     for(int n=0;n<35;++n)frame();capture("artifacts/shop-key-sold.png");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1489:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1489 |     for(int n=0;n<35;++n)frame();capture("artifacts/shop-key-sold.png");
+      |                                  ^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shopStockInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1537:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1537 |     for(int n=0;n<35;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1537:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1537 |     for(int n=0;n<35;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |                                  ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shopBombInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1580:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1580 |     for(int n=0;n<40;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1580:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1580 |     for(int n=0;n<40;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |                                  ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::shopSoulHeartInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1667:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1667 |     for(int n=0;n<40;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1667:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1667 |     for(int n=0;n<40;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();
+      |                                  ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::chestLayoutInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1760:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1760 |     for(int n=0;n<480;++n)frame();check(planarDistance(run.player.position,approach)<.15f,"mouse reaches demolition approach");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1760:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1760 |     for(int n=0;n<480;++n)frame();check(planarDistance(run.player.position,approach)<.15f,"mouse reaches demolition approach");
+      |                                   ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1769:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1769 |         if(nearDoor)continue;retreat=candidate;retreatFound=true;break;
+      |         ^~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1769:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1769 |         if(nearDoor)continue;retreat=candidate;retreatFound=true;break;
+      |                              ^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::combatRockRoomInputCheck(const std::filesystem::__cxx11::path&, int)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1896:123: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int’ [-Wsign-compare]
+ 1896 |     check(run.room==expectedRoom&&run.arena.rooms[size_t(expectedRoom)].sourceCombatTemplate==variant&&run.livingEnemies()==count&&!run.godMode&&run.player.hp==6,"review starts inside natural ordinary recorded Gaper fight");
+      |                                                                                                        ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1909:112: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int’ [-Wsign-compare]
+ 1909 |     run.finishDebug(false);game.retryExpedition();check(game.run->room==expectedRoom&&game.run->livingEnemies()==count&&!game.run->godMode&&game.run->player.hp==6,"retry returns to the ordinary source combat-room encounter");
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::heartRockRoomInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1939:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1939 |     for(int n=0;n<240;++n)frame();capture("artifacts/source-heart-rock-room-open.png");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1939:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1939 |     for(int n=0;n<240;++n)frame();capture("artifacts/source-heart-rock-room-open.png");
+      |                                   ^~~~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1944:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1944 |     for(int n=0;n<30;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();check(run.heartPickups.empty(),"collected hearts remain consumed after revisit");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1944:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1944 |     for(int n=0;n<30;++n)frame();run.jumpDebug(0);run.jumpDebug(owner);frame();check(run.heartPickups.empty(),"collected hearts remain consumed after revisit");
+      |                                  ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::roomHeartsInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1987:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1987 |     if(game.paused)key(KEY_ESCAPE);check(!game.paused&&!game.balanceOpen,"resume after rejected-preset recovery");
+      |     ^~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1987:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1987 |     if(game.paused)key(KEY_ESCAPE);check(!game.paused&&!game.balanceOpen,"resume after rejected-preset recovery");
+      |                                    ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1996:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 1996 |     for(int n=0;n<30&&game.keyboardFocus()!=Action::RoomHeartsOff;++n)key(KEY_TAB);check(game.keyboardFocus()==Action::RoomHeartsOff,"layout choice accessible by keyboard");key(KEY_ENTER);
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:1996:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1996 |     for(int n=0;n<30&&game.keyboardFocus()!=Action::RoomHeartsOff;++n)key(KEY_TAB);check(game.keyboardFocus()==Action::RoomHeartsOff,"layout choice accessible by keyboard");key(KEY_ENTER);
+      |                                                                                    ^~~~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp: In function ‘void {anonymous}::redHeartRewardsInputCheck(const std::filesystem::__cxx11::path&)’:
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:2040:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+ 2040 |     for(int n=0;n<70;++n)frame();capture("artifacts/d09a-timed-heart-idle.png");
+      |     ^~~
+/home/kambo/workspace/DeathWard/tests/input_tests.cpp:2040:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 2040 |     for(int n=0;n<70;++n)frame();capture("artifacts/d09a-timed-heart-idle.png");
+      |                                  ^~~~~~~

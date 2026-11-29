@@ -1045,7 +1045,7 @@ void Simulation::interact() {
         announce("Bell's survey records and Eleanor's letter recovered. Return to the commander.",6);
         return;
     }
-    if (room == arena.shopRoom || arena.rooms[size_t(room)].kind==RoomKind::Service) {
+    if (room == arena.shopRoom) {
         openShop();
         if (shopOpen)
             return;

@@ -89,9 +89,6 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
             nearest=hit.distance;result.objective=shop.center;result.door.reset();
         }
     }
-    for(const auto &site:run.arena.rooms)if(site.kind==RoomKind::Service&&hits(site.objective,.9f,2.8f)) {
-        result.objective=site.objective;result.door.reset();
-    }
     for (const auto &coin : run.moneyPickups)
         if (hits(coin.position, .65f, 1.1f)) {
             result.objective = coin.position;
