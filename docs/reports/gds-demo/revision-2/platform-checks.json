@@ -1,0 +1,21 @@
+{
+  "linux": {
+    "visitor_exit": 0,
+    "mechanics_exit": 0,
+    "walkable_approaches": 22
+  },
+  "windows": {
+    "build_exit": 0,
+    "visitor_exit": 0,
+    "mechanics_exit": 0,
+    "walkable_approaches": 22,
+    "staged_source_differences": []
+  },
+  "ordinary_enemies_before": 7,
+  "ordinary_enemies_after": 14,
+  "bosses": 1,
+  "fireplaces": 7,
+  "rooms": 9,
+  "resolved_demo_preset": "2eb73527e4fd1c8a",
+  "human_booth_acceptance": "pending"
+}

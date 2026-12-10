@@ -86,7 +86,85 @@ enum class EnemyState {
 };
 const char *bossName(BossKind kind);
 struct Enemy;
-struct Event;
+enum class ProjectileKind { Bullet, Hook, Homing, SplitShot, BurstShot, Tar, Flame, ReturningHead, Rock, Ember, Brown, Yellow, Ipecac, Bone, Green, DarkBone };
+// A projectile's birth specification survives hits and explosions. Secondary
+// effects never reinterpret blast damage as weapon damage or reapply stat taxes.
+struct AttackSpec {
+    Vector3 heading{0,0,-1};
+    float damage = RevolverDamage, speed = 26, life = 3.2f, radius = .14f;
+    float homingTurn = 0, returnRange = 0, capDamage = 0, capRadius = 0, capSelfDamage = 0;
+    int bounces = 0, pierce = 0;
+    bool scatter = false, rail = false;
+    bool canonicalFlight = false;
+    float maxDistance = 0;
+    Vector3 inheritedVelocity{};
+};
+enum class EventType {
+    Shot,
+    ProjectileHit,
+    ProjectileBounce,
+    Damage,
+    EnemyDamaged,
+    EnemyKilled,
+    Explosion,
+    PlayerDamaged,
+    RoomCleared,
+    Pickup,
+    CompanionDamaged,
+    CompanionKilled,
+    RoomHazardDestroyed
+};
+enum class Demolition { Soft, SpentDynamite, RockWave, SuppliedBomb, EnemyBomb, SourceTnt };
+struct Event {
+    EventType type = EventType::Shot;
+    Context context;
+    EntityId target = 0;
+    Vector3 position{}, direction{0, 0, -1}, origin{};
+    float damage = RevolverDamage, radius = 3.3f, speed = 26;
+    bool hostile = false, lastRound = false, ghost = false;
+    bool projectileHitsEnemies=false,projectileIgnoresPlayer=false;
+    float projectileNpcDamage=0;
+    bool projectileImpact=false;
+    bool noWallCollision=false;
+    bool repeatWallBounce=false; // Reflect lateral terrain hits until landing/lifetime, without a bounce budget.
+    bool armorPiercing = false, areaDamage = false, weakPointHit = false;
+    bool execution = false;
+    bool debugExecution=false,explosionDamage=false;
+    // Independent of piercing and explosion classification. IGNORE_ARMOR still
+    // enters source damage history; INVINCIBLE bypasses both history and scaling.
+    bool ignoreAdaptiveArmor=false,bypassAdaptiveHistory=false;
+    bool adaptiveResolved=false; // Internal damage-batch replay; accept() clears it.
+    bool leperResolved=false; // Internal source-frame replay; accept() clears it.
+    bool harmsCompanions = false; // Explicit neutral/special damage, not ordinary player fire.
+    DamageKind damageKind = DamageKind::Physical;
+    int bounces = 0;
+    ProjectileKind projectileKind = ProjectileKind::Bullet;
+    Color projectileTint{0,0,0,0};
+    float projectileLife = 0; // Explicit enemy shot lifetime; zero preserves the native attack default.
+    float projectileCurve = 0;
+    float projectileGravity=0,projectileBlastRadius=0,projectileBlastDamage=0;
+    float projectileFlightRetention=0,projectileRadius=0,projectileBlastPlayerDamage=-1;
+    float projectileTimeScale=1;
+    bool fullFlyDeathShot=false;
+    bool pooterFlight=false; // Native height lifetime; retained 3D aimed collision is independent of sprite height.
+    std::optional<ProjectileSplitDefinition> projectileSplit;
+    std::optional<ProjectileBurstDefinition> projectileBurst;
+    std::optional<HostileHomingDefinition> projectileHoming;
+    std::optional<SourcePlanarMotionDefinition> projectilePlanarMotion;
+    FireWaveDefinition fireWave;
+    Demolition demolition = Demolition::Soft;
+    float playerDamage = 0;
+    bool playerDamageHostile = false;
+    std::optional<AttackSpec> attack;
+    float remainingLife = 3.2f;
+    float remainingDistance = -1; // Canonical split descendants share the remaining outward budget.
+    int remainingBounces = 0, remainingPierce = 0;
+    bool returning = false, explosiveHit = false, compactBlast = false;
+    EntityId projectile = 0;
+    bool explosionLineCheck=true; // Source blasts may explicitly bypass cover.
+    bool ordinaryRockBlast=false; // D10b: ordinary rocks do not shield other ordinary rocks.
+    EntityId explosionIgnore=0; // Explicit producer immunity, distinct from ordnance attribution.
+};
 struct CreatureCycleRuntime {
     float clock=0,timer=0,phaseTime=0;
     int phase=0,frame=0;
@@ -699,19 +777,6 @@ struct Player {
     float totalHealth() const { return std::max(0.f,hp)+std::max(0,soulHearts)+std::max(0,boneHearts); }
     std::optional<PlayerLaunch> launch;
 };
-enum class ProjectileKind { Bullet, Hook, Homing, SplitShot, BurstShot, Tar, Flame, ReturningHead, Rock, Ember, Brown, Yellow, Ipecac, Bone, Green, DarkBone };
-// A projectile's birth specification survives hits and explosions. Secondary
-// effects never reinterpret blast damage as weapon damage or reapply stat taxes.
-struct AttackSpec {
-    Vector3 heading{0,0,-1};
-    float damage = RevolverDamage, speed = 26, life = 3.2f, radius = .14f;
-    float homingTurn = 0, returnRange = 0, capDamage = 0, capRadius = 0, capSelfDamage = 0;
-    int bounces = 0, pierce = 0;
-    bool scatter = false, rail = false;
-    bool canonicalFlight = false;
-    float maxDistance = 0;
-    Vector3 inheritedVelocity{};
-};
 struct PooterBulletFlight {
     float height=-23, fallingSpeed=-3, clock=0;
 };
@@ -756,72 +821,6 @@ struct Projectile {
     bool noWallCollision=false;
     bool repeatWallBounce=false; // Reflect lateral terrain hits until landing/lifetime, without a bounce budget.
     Color tint{0,0,0,0}; // Optional visual tint; does not change impact mechanics.
-};
-enum class EventType {
-    Shot,
-    ProjectileHit,
-    ProjectileBounce,
-    Damage,
-    EnemyDamaged,
-    EnemyKilled,
-    Explosion,
-    PlayerDamaged,
-    RoomCleared,
-    Pickup,
-    CompanionDamaged,
-    CompanionKilled,
-    RoomHazardDestroyed
-};
-enum class Demolition { Soft, SpentDynamite, RockWave, SuppliedBomb, EnemyBomb, SourceTnt };
-struct Event {
-    EventType type = EventType::Shot;
-    Context context;
-    EntityId target = 0;
-    Vector3 position{}, direction{0, 0, -1}, origin{};
-    float damage = RevolverDamage, radius = 3.3f, speed = 26;
-    bool hostile = false, lastRound = false, ghost = false;
-    bool projectileHitsEnemies=false,projectileIgnoresPlayer=false;
-    float projectileNpcDamage=0;
-    bool projectileImpact=false;
-    bool noWallCollision=false;
-    bool repeatWallBounce=false; // Reflect lateral terrain hits until landing/lifetime, without a bounce budget.
-    bool armorPiercing = false, areaDamage = false, weakPointHit = false;
-    bool execution = false;
-    bool debugExecution=false,explosionDamage=false;
-    // Independent of piercing and explosion classification. IGNORE_ARMOR still
-    // enters source damage history; INVINCIBLE bypasses both history and scaling.
-    bool ignoreAdaptiveArmor=false,bypassAdaptiveHistory=false;
-    bool adaptiveResolved=false; // Internal damage-batch replay; accept() clears it.
-    bool leperResolved=false; // Internal source-frame replay; accept() clears it.
-    bool harmsCompanions = false; // Explicit neutral/special damage, not ordinary player fire.
-    DamageKind damageKind = DamageKind::Physical;
-    int bounces = 0;
-    ProjectileKind projectileKind = ProjectileKind::Bullet;
-    Color projectileTint{0,0,0,0};
-    float projectileLife = 0; // Explicit enemy shot lifetime; zero preserves the native attack default.
-    float projectileCurve = 0;
-    float projectileGravity=0,projectileBlastRadius=0,projectileBlastDamage=0;
-    float projectileFlightRetention=0,projectileRadius=0,projectileBlastPlayerDamage=-1;
-    float projectileTimeScale=1;
-    bool fullFlyDeathShot=false;
-    bool pooterFlight=false; // Native height lifetime; retained 3D aimed collision is independent of sprite height.
-    std::optional<ProjectileSplitDefinition> projectileSplit;
-    std::optional<ProjectileBurstDefinition> projectileBurst;
-    std::optional<HostileHomingDefinition> projectileHoming;
-    std::optional<SourcePlanarMotionDefinition> projectilePlanarMotion;
-    FireWaveDefinition fireWave;
-    Demolition demolition = Demolition::Soft;
-    float playerDamage = 0;
-    bool playerDamageHostile = false;
-    std::optional<AttackSpec> attack;
-    float remainingLife = 3.2f;
-    float remainingDistance = -1; // Canonical split descendants share the remaining outward budget.
-    int remainingBounces = 0, remainingPierce = 0;
-    bool returning = false, explosiveHit = false, compactBlast = false;
-    EntityId projectile = 0;
-    bool explosionLineCheck=true; // Source blasts may explicitly bypass cover.
-    bool ordinaryRockBlast=false; // D10b: ordinary rocks do not shield other ordinary rocks.
-    EntityId explosionIgnore=0; // Explicit producer immunity, distinct from ordnance attribution.
 };
 enum class HazardKind {
     Dynamite,
@@ -1458,6 +1457,8 @@ class Simulation {
     EntityId spawnMonster(MonsterId id, Vector3 position, EntityId componentOwner=0, int componentSlot=-1,
                           BossForm form=BossForm::Normal);
     void spawnMonsterDebug(MonsterId id);
+    // Fresh exhibition setup only; ordinary generation and later births are unchanged.
+    void multiplyInitialRoomEnemies(int copies);
     bool makeChampion(EntityId id,int kind);
     bool championEligible(MonsterId id) const {
         return (id.type==10&&(id.variant==0||id.variant==1)&&id.subtype==0)||

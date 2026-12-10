@@ -79,6 +79,9 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
             try {
                 std::istringstream row(line);row>>std::ws;if(row.eof()||row.peek()=='#')continue;
                 const auto command=word(row);
+                // Bounded dispatch groups avoid MSVC's nested else-if limit.
+                // Every accepted command still reaches the shared trailing-data check.
+                bool handled=[&]() {
                 if(!header){require(command=="DEATHWARD_MECHANICS"&&integer(row,1,1)==1,"Expected DEATHWARD_MECHANICS 1");header=true;}
                 else if(command=="item") {
                     require(!item&&!rule&&!graph&&!death,"Unclosed definition");ItemDefinition next;next.id=parseItemKey(word(row));
@@ -547,7 +550,11 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
                         p.lookahead>0&&p.lookahead<=100&&p.obstacleTurnDegrees>0&&p.obstacleTurnDegrees<=180&&
                         p.alertRange>0&&p.alertRange<=1000&&p.contact>0&&p.contact<=100,"Invalid Small Maggot profile");
                     require(lib->smallMaggots_.emplace(id,p).second,"Duplicate Small Maggot profile");
-                } else if(command=="headless") {
+                } else return false;
+                return true;
+                }();
+                if(!handled)handled=[&]() {
+                if(command=="headless") {
                     require(!item&&!rule&&!graph&&!death,"headless inside definition");
                     const auto id=parseMonsterId(word(row));HeadlessDefinition p;
                     p.shooter=integer(row,0,1);p.scale=real(row);p.force=real(row);p.retention=real(row);
@@ -1067,7 +1074,11 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
                     require(p.radius>0&&p.radius<=8&&p.damage>0&&p.damage<=100&&p.fadeScale>0&&p.fadeScale<=1,
                         "Invalid landing creep footprint or damage");
                     require(lib->landingCreep_.emplace(id,p).second,"Duplicate landing creep");
-                } else if(command=="guts") {
+                } else return false;
+                return true;
+                }();
+                if(!handled)handled=[&]() {
+                if(command=="guts") {
                     require(!item&&!rule&&!graph&&!death,"guts inside definition");
                     const auto id=parseMonsterId(word(row));GutsDefinition p;
                     p.scale=real(row);p.force=real(row);p.retention=real(row);p.grid=real(row);
@@ -1557,7 +1568,11 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
                         p.creepRadius>=0&&p.creepRadius<=10&&p.creepDuration>=0&&p.creepDuration<=60&&p.creepDamage>=0&&p.creepDamage<=1000&&
                         ((p.creepRadius==0)==(p.creepDuration==0)),"Invalid death cross");
                     require(lib->deathCrosses_.emplace(id,p).second,"Duplicate death cross");
-                } else if(command=="rail_layout") {
+                } else return false;
+                return true;
+                }();
+                if(!handled)handled=[&]() {
+                if(command=="rail_layout") {
                     require(!item&&!rule&&!graph&&!death,"rail_layout inside definition");
                     RailLayout layout;layout.key=word(row);layout.width=integer(row,2,52);layout.height=integer(row,2,52);
                     require(!layout.key.empty()&&layout.key.size()<=64&&lib->railLayouts_.size()<64,"Invalid rail layout key or capacity");
@@ -1937,7 +1952,11 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
                     require(death&&!outcome,"outcome outside death rule or previous outcome unclosed");
                     require(death->outcomes.size()<64,"Too many death outcomes");
                     death->outcomes.push_back({integer(row,1,10000),{}});outcome=&death->outcomes.back();
-                } else if(command=="offspring") {
+                } else return false;
+                return true;
+                }();
+                if(!handled)handled=[&]() {
+                if(command=="offspring") {
                     require(outcome,"offspring outside death outcome");MonsterOffspring next;
                     next.monster=parseMonsterId(word(row));next.minimum=integer(row,0,64);next.maximum=integer(row,next.minimum,64);
                     next.healthScale=real(row);require(next.healthScale>0&&next.healthScale<=10,"Invalid offspring health scale");
@@ -2122,7 +2141,10 @@ std::shared_ptr<const MechanicsLibrary> MechanicsLibrary::load(const std::filesy
                     require(state->transitions.size()<32,"Too many transitions");state->transitions.push_back(t);
                 } else if(command=="endstate") {require(state,"endstate outside state");state=nullptr;}
                 else if(command=="end") {require(!state&&!outcome&&(item||rule||graph||death),"Unmatched end");item=nullptr;rule=nullptr;graph=nullptr;death=nullptr;}
-                else throw std::runtime_error("Unknown command '"+command+"'");
+                else return false;
+                return true;
+                }();
+                if(!handled)throw std::runtime_error("Unknown command '"+command+"'");
                 row>>std::ws;require(row.eof()||row.peek()=='#',"Unexpected trailing data");
             } catch(const std::exception &e) {throw std::runtime_error(path.string()+":"+std::to_string(lineNumber)+": "+e.what());}
         }

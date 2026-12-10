@@ -1,0 +1,22 @@
+ROUGHSHOD
+GDS PLAYABLE PREVIEW
+
+Explore the canyon. Find an upgrade. Defeat the boss.
+Collect the boss reward, then use the exit to finish the demo.
+
+W A S D          Move
+RIGHT MOUSE      Shoot toward the cursor
+SPACE           Dodge
+Q               Place dynamite
+E / ENTER       Interact / use the exit
+ESC             Pause
+
+Walk into pickups to collect them.
+TAB opens your collected items and their descriptions.
+Arrow keys also fire; combine two adjacent arrows for diagonal shots.
+Left-click ground to walk, or an enemy to shoot.
+Mouse wheel changes zoom.
+
+If you die, choose PLAY AGAIN. Every attempt starts fresh.
+
+Thanks for playing! Tell us what felt good and what confused you.

@@ -1,0 +1,17 @@
+{
+  "seed": 52,
+  "resolved_preset_revision": "8a27006ff0c8ab30",
+  "native_build": "pass",
+  "game_renderer_visitor_flow": "pass",
+  "geometry_approaches": 22,
+  "simulation_walks": 22,
+  "rooms": 9,
+  "protected_inputs": 85,
+  "changed_protected_inputs": [],
+  "preexisting_diff_preserved": true,
+  "windows_build": "blocked: incomplete Event/deque and mechanics parser nesting",
+  "portable_package": "not produced",
+  "human_seed52_acceptance": "pending",
+  "timed_human_playthrough": "pending",
+  "target_pc_rehearsal": "pending"
+}

@@ -1,0 +1,14 @@
+{
+  "linux": {
+    "zip_crc": "pass",
+    "manifest": "pass",
+    "files": 421,
+    "archive_bytes": 120965316
+  },
+  "windows": {
+    "zip_crc": "pass",
+    "manifest": "pass",
+    "files": 421,
+    "archive_bytes": 119536642
+  }
+}

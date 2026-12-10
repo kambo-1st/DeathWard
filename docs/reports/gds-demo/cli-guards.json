@@ -1,0 +1,36 @@
+[
+  {
+    "arguments": [
+      "--gds-demo",
+      "--save",
+      "/tmp/roughshod-must-not-be-written.save"
+    ],
+    "exit": 2,
+    "message": "--gds-demo cannot be combined with --save. Personal saves and review modes are kept separate."
+  },
+  {
+    "arguments": [
+      "--gds-demo",
+      "--editor"
+    ],
+    "exit": 2,
+    "message": "--gds-demo cannot be combined with --editor. Personal saves and review modes are kept separate."
+  },
+  {
+    "arguments": [
+      "--gds-demo",
+      "--seed",
+      "-1"
+    ],
+    "exit": 2,
+    "message": "--seed needs an unsigned whole number"
+  },
+  {
+    "arguments": [
+      "--gds-data-dir",
+      "/tmp/roughshod-unused"
+    ],
+    "exit": 2,
+    "message": "--gds-data-dir requires --gds-demo"
+  }
+]

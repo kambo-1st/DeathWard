@@ -173,6 +173,69 @@ bool Simulation::roomSpawnClear(Vector3 point, float radius) const {
     return true;
 }
 
+void Simulation::multiplyInitialRoomEnemies(int copies) {
+    if(copies<1||copies>4)throw std::runtime_error("Invalid exhibition enemy copies");
+    const int previousRoom=room;
+    const auto previousPosition=player.position;
+    const auto previousRng=encounterRng;
+    // Actors are born through the normal factories, with unique IDs and owned
+    // components. Never copy live actors or rerun room generation on revisit.
+    for(int index=0;index<arena.roomCount();++index) {
+        auto &layout=arena.rooms[size_t(index)];
+        if(index==0||layout.kind==RoomKind::Boss)continue;
+        // Keep the entrance safe. Other ordinary quiet rooms become fights
+        // in this exhibition only, using the normal guarded placement.
+        const bool quiet=layout.kind==RoomKind::Empty&&!layout.secret&&!layout.superSecret&&
+            !layout.sacrifice&&layout.story==StoryRoom::None;
+        struct Root { EnemyKind kind; MonsterId monster; int champion; };
+        std::vector<Root> roots;
+        for(const auto &e:roomEnemies(index)) {
+            const auto *d=content->monster(e.monster);
+            if(!e.alive||e.friendly||e.kind==EnemyKind::Boss||e.componentOwner||
+               (d&&(d->roomHazard||content->monsterBoss(e.monster)||content->environmentActor(e.monster))))continue;
+            roots.push_back({e.kind,e.monster,e.champion});
+        }
+        const bool seedQuiet=quiet&&roots.empty();
+        if(seedQuiet)roots.push_back({EnemyKind::Monster,monsterId(10),-1});
+        if(roots.empty())continue;
+        if(quiet) {
+            layout.kind=RoomKind::Combat;
+            auto &progress=rooms[size_t(index)];
+            if(progress.cleared&&progress.visited)--stats.rooms;
+            progress.cleared=false;
+        }
+        auto active=std::move(enemies);
+        auto pending=std::move(pendingMonsters_);
+        room=index;
+        enemies=index==previousRoom?std::move(active):std::move(rooms[size_t(index)].residents);
+        pendingMonsters_=index==previousRoom?std::move(pending):std::move(rooms[size_t(index)].pendingSpawns);
+        player.position=arena.rooms[size_t(index)].entry;
+        encounterRng=Random(seed_^uint64_t(index+1)*0xd6e8feb86659fd93ULL);
+        syncMovementBodies();
+        for(int copy=seedQuiet?0:1;copy<copies;++copy)for(const auto &root:roots) {
+            const auto first=enemies.size();
+            if(!placeEnemy(root.kind,encounterRng,true,root.monster))
+                throw std::runtime_error("Cannot safely place exhibition enemies in room "+std::to_string(index+1));
+            if(root.champion>=0&&!makeChampion(enemies[first].id,root.champion))
+                throw std::runtime_error("Cannot reproduce exhibition champion");
+        }
+        flushMonsterSpawns();
+        if(index!=previousRoom) {
+            rooms[size_t(index)].residents=std::move(enemies);
+            rooms[size_t(index)].pendingSpawns=std::move(pendingMonsters_);
+            enemies=std::move(active);pendingMonsters_=std::move(pending);
+        }
+        room=previousRoom;player.position=previousPosition;encounterRng=previousRng;
+        syncMovementBodies();
+    }
+    if(arena.rooms[size_t(room)].kind==RoomKind::Combat&&!rooms[size_t(room)].cleared) {
+        roomClear=false;
+        rooms[size_t(room)].activeChargeEligible=roomThreats()>0;
+        arena.sealRoom(room);
+    }
+    checkpointNeeded=true;
+}
+
 void Simulation::prepareRoomEnemies(int index) {
     std::erase_if(suppliedBombs,[&](const auto &bomb){return bomb.room==index&&bomb.state!=SuppliedBombState::Carried;});
     const int previousRoom = room;

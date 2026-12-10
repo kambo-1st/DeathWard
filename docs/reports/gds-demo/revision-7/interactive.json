@@ -1,0 +1,13 @@
+{
+  "pid": 1580644,
+  "executable": "/home/kambo/workspace/DeathWard/dist/roughshod-gds-linux-x64-20261210-r7/game/deathward",
+  "args": [
+    "--gds-demo"
+  ],
+  "audio_enabled": true,
+  "seed": 72,
+  "help_position": "top-right",
+  "dynamite_key": "Q",
+  "minimap": false,
+  "first_steps": "aligned columns"
+}

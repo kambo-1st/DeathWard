@@ -1,5 +1,6 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
+#include "core/ExhibitionConfig.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include "render/AnimalModels.hpp"
@@ -148,6 +149,41 @@ Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(sav
 }
 std::filesystem::path Game::hubDirectory() const {
     return TownScene::assetDirectory(activeHub);
+}
+void Game::enableExhibition() {
+    exhibition=Exhibition{nextBalancePreset.value_or(balancePreset),visualSettings,audioSettings,seedText,exhibitionConfig().enemyCopies};
+    exhibition->preset.sourceSacrificeRooms=false;
+    exhibition->preset.sacrifice.enabled=false;
+    restartExhibition(true);
+}
+void Game::restartExhibition(bool title) {
+    if(!exhibition)return;
+    const auto settings=*exhibition;
+    const auto context=audioContext+1;
+    const auto status=audioStatus;
+    // The CLI gives this mode a newly-created session directory. Reconstruct
+    // the whole Game so donations, history, input, camera and UI cannot leak
+    // from one visitor to the next. Never use ordinary campaign retry here.
+    campaign.reset();
+    Game fresh(campaign.path());
+    fresh.exhibition=settings;
+    fresh.exhibition->title=title;
+    fresh.exhibition->confirmRestart=false;
+    fresh.exhibition->inputReady=false;
+    fresh.seedText=settings.seed;
+    fresh.nextBalancePreset=settings.preset;
+    fresh.visualSettings=settings.visuals;
+    fresh.audioSettings=settings.audio;
+    fresh.audioStatus=status;
+    fresh.audioContext=context;
+    fresh.debug=false;
+    fresh.themeChoice=ThemeChoice::Canyon;
+    fresh.expeditionPacing=ExpeditionPacing::Compact;
+    fresh.launch(true);
+    if(!fresh.run)throw std::runtime_error("Could not start the exhibition: "+fresh.error);
+    fresh.run->multiplyInitialRoomEnemies(settings.enemyCopies);
+    fresh.run->announce("Explore the canyon. Find an upgrade. Defeat the boss.",8);
+    *this=std::move(fresh);
 }
 MusicScene Game::musicScene() const {
     if (screen == Screen::Expedition && run) {
@@ -302,6 +338,33 @@ void Game::close() {
 }
 void Game::perform(Action action) {
     try {
+        if(exhibition) {
+            // Public booth controls are an explicit allow-list. Hiding a tuning
+            // button must not leave the same action reachable by a shortcut.
+            switch(action) {
+            case Action::None: case Action::Quit: case Action::Pause: case Action::Resume:
+            case Action::Controls: case Action::CloseControls: case Action::InspectBuild: case Action::CloseBuild:
+            case Action::Dodge: case Action::Interact: case Action::Dynamite:
+            case Action::UseActiveItem: case Action::UsePill: case Action::DropPill: case Action::DropTrinket:
+            case Action::Reward0: case Action::Reward1: case Action::CloseShop:
+            case Action::BuyShop0: case Action::BuyShop1: case Action::BuyShop2: case Action::BuyShop3:
+            case Action::AudioMute: break;
+            case Action::ExhibitionPlay:
+                exhibition->title=false;exhibition->inputReady=false;paused=false;resetPointerInput();return;
+            case Action::ExhibitionNewVisitor:
+                exhibition->confirmRestart=true;resetPointerInput();return;
+            case Action::ExhibitionCancel:
+                exhibition->confirmRestart=false;return;
+            case Action::ExhibitionRestart: case Action::RetryExpedition:
+                restartExhibition(false);return;
+            case Action::ExhibitionTitle:
+                restartExhibition(true);return;
+            case Action::ExhibitionFullscreen:
+                ToggleBorderlessWindowed();return;
+            default:return;
+            }
+            if(action==Action::Resume||action==Action::CloseControls)exhibition->inputReady=false;
+        }
         if(balanceOpen&&action!=Action::None&&action!=Action::Quit&&
            (action<Action::CloseBalance||action>Action::EditBalancePath)&&
            (action<Action::BalanceDamageHealthTab||action>Action::ResetYumHeart)&&
@@ -1146,6 +1209,7 @@ const RunSummary *Game::inspectedHistory() const {
     return historyIndex >= 0 && size_t(historyIndex) < h.size() ? &h[size_t(historyIndex)] : nullptr;
 }
 void Game::debugInput() {
+    if(exhibition)return;
     if (IsKeyPressed(KEY_F1)) {
         debug = !debug;
         if (!debug) {
@@ -1264,7 +1328,7 @@ Vector3 Game::cameraFocus() const {
 }
 void Game::updateCameraInput(float dt) {
     const float step=std::clamp(dt,0.f,.1f);
-    const float orbit=float(IsKeyDown(KEY_R))-float(IsKeyDown(KEY_Q));
+    const float orbit=float(IsKeyDown(KEY_R))-float(!exhibition&&IsKeyDown(KEY_Q));
     const float tilt=float(IsKeyDown(KEY_INSERT))-float(IsKeyDown(KEY_DELETE));
     const float zoom=float(IsKeyDown(KEY_PAGE_UP))-float(IsKeyDown(KEY_PAGE_DOWN));
     cameraYaw_=std::remainder(cameraYaw_+orbit*1.5f*step,2*PI);
@@ -1325,11 +1389,12 @@ bool Game::pointerOverControls() const {
                (debug && debugPanelOpen && x >= 24 && x <= 480 && y >= 140 && y <= 245);
     const auto over=[&](Rectangle r){return CheckCollisionPointRec({x,y},r);};
     const bool live=run&&!paused&&!run->dead&&!run->rewardOpen&&!run->shopOpen;
-    return (run&&(run->surveyTutorial||run->testimony())&&x>=964&&x<=1256&&y>=22&&y<=153)||
+    return (!exhibition&&run&&(run->surveyTutorial||run->testimony())&&x>=964&&x<=1256&&y>=22&&y<=153)||
+           (exhibition&&run&&run->stats.duration<35&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (live&&(((reviewActives||reviewTrinkets)&&over(expeditionHud::categoryReview(reviewActives&&run->activeReviewCollected>=2&&run->roomClear)))||(run->powerupReview&&over(expeditionHud::categoryReview(run->roomClear&&run->powerupReview->collected==4)))||
                (run->pills.held&&(over(expeditionHud::PillUse)||over(expeditionHud::PillDrop)))||(run->heldTrinket&&over(expeditionHud::Trinket))||(run->activeItem&&over(expeditionHud::Active))||over(expeditionHud::Dodge)||
                (ownedItemTypes()>0&&over(expeditionHud::items(ownedItemTypes())))))||
-           (x >= 1040 && x <= 1256 && y >= 170 && y <= 362) ||
+           (!exhibition && x >= 1040 && x <= 1256 && y >= 170 && y <= 362) ||
            (debug && debugPanelOpen && x >= 24 && x <= 539 && y >= 133 && y <= 592);
 }
 int Game::ownedItemTypes() const {
@@ -1347,6 +1412,7 @@ std::string Game::expeditionNotice() const {
     return visible?run->message:run->demolitionHint();
 }
 Game::Menu Game::menuContext() const {
+    if(exhibition&&(exhibition->title||exhibition->confirmRestart))return Menu::Summary;
     if(balanceOpen)return Menu::Balance;
     if(run&&run->dead&&canRetryExpedition())return Menu::Death;
     if(controlsOpen)return Menu::Controls;
@@ -1365,6 +1431,13 @@ Game::Menu Game::menuContext() const {
     return Menu::None;
 }
 std::vector<Action> Game::menuActions() const {
+    if(exhibition) {
+        if(controlsOpen)return {Action::CloseControls};
+        if(exhibition->confirmRestart)return {Action::ExhibitionCancel,Action::ExhibitionTitle};
+        if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen};
+        if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle};
+        if(paused)return {Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor};
+    }
     const auto context=menuContext();
     if(context==Menu::Balance) {
         std::vector<Action> actions{Action::CloseBalance,Action::BalanceWorldTab,Action::BalanceShootingTab,Action::BalanceCombatTab,Action::BalanceEnemiesTab,Action::BalanceRewardsTab};
@@ -1686,6 +1759,27 @@ void Game::updateHub(float dt) {
 }
 void Game::update(float dt, const SceneryPicker &pickScenery) {
     try {
+        if(exhibition) {
+            if(IsKeyDown(KEY_LEFT_CONTROL)&&IsKeyDown(KEY_LEFT_SHIFT)&&IsKeyPressed(KEY_F12)) {
+                restartExhibition(true);return;
+            }
+            if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||
+               (run&&run->dead)||screen==Screen::Summary) {
+                resetPointerInput();accumulator=0;
+                if(updateMenuInput())return;
+                if(IsKeyPressed(KEY_ESCAPE)) {
+                    if(exhibition->confirmRestart)perform(Action::ExhibitionCancel);
+                    else if(paused)perform(Action::Resume);
+                }
+                return;
+            }
+            if(!exhibition->inputReady) {
+                bool held=IsMouseButtonDown(MOUSE_BUTTON_LEFT)||IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+                for(int key:{KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_E,KEY_Q})held=held||IsKeyDown(key);
+                exhibition->inputReady=!held;
+                resetPointerInput();accumulator=0;return;
+            }
+        }
         if(updateBalanceInput())return;
         if(updateMenuInput())return;
         if(journalVisible()) {
@@ -1825,7 +1919,7 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
         const bool leftDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
         const bool leftPressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
         const bool rightDown = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
-        const bool dynamiteKey = IsKeyPressed(KEY_B) &&
+        const bool dynamiteKey = IsKeyPressed(exhibition?KEY_Q:KEY_B) &&
                                  !(debug && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)));
         const bool dynamiteGesture = placeDynamiteQueued_ || dynamiteKey;
         if (dynamiteKey) {
@@ -1936,6 +2030,13 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
                 break;
         }
         checkpoint();
+        if(exhibition&&run->floorExitRequested) {
+            run->floorExitRequested=false;
+            if(run->canUseFloorExit()&&run->rooms[size_t(run->finalRoom())].rewardTaken) {
+                finish(EndReason::Victory);return;
+            }
+            run->announce("Collect the boss reward before finishing the demo.",4);
+        }
         if(run->floorExitRequested&&run->advanceFloor()) {
             ++audioContext;audioCues.clear();resetPointerInput();accumulator=0;snapCamera();checkpoint();
         }

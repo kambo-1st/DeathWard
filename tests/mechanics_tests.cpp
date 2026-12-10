@@ -57,6 +57,8 @@ void identities() {
 void validation() {
     Pack p;
     const auto before=defaultMechanics()->fingerprint();
+    rejects(p,"not_a_mechanics_command\n","Unknown command");
+    rejects(p,"item extra:collectible:8123 \"x\" \"COMMON\" \"x\" extra\nend\n","Unexpected trailing data");
     rejects(p,"item dw:collectible:0 \"duplicate\" \"COMMON\" \"bad\"\nend\n","z-test.mechanics:2:");
     rejects(p,"rule bad 0 dw:collectible:0 1 always\nmodify unknown set 1 0 once\nend\n","Unknown build stat");
     rejects(p,"rule bad 0 dw:collectible:0 1 always\nmodify damage multiply nan 0 once\nend\n","finite number");

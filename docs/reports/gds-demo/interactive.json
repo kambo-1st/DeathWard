@@ -1,0 +1,8 @@
+{
+  "pid": 928881,
+  "running": true,
+  "command": "./build/deathward --gds-demo",
+  "seed": 52,
+  "cwd": "/tmp",
+  "log": "docs/reports/gds-demo/interactive-seed52.log"
+}

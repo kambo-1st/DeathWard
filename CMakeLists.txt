@@ -257,6 +257,7 @@ function(deathward_assets target)
     add_custom_target(deathward_runtime_assets)
     add_dependencies(${target} deathward_runtime_assets)
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/gds" "$<TARGET_FILE_DIR:deathward>/assets/gds"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/mechanics" "$<TARGET_FILE_DIR:deathward>/assets/mechanics"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/visual" "$<TARGET_FILE_DIR:deathward>/assets/visual"
         VERBATIM)
@@ -1289,6 +1290,10 @@ if(BUILD_TESTING)
     add_executable(deathward_input_tests tests/input_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_input_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_input_tests)
+    add_executable(deathward_gds_tests tests/gds_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    target_link_libraries(deathward_gds_tests PRIVATE deathward_core raylib)
+    deathward_assets(deathward_gds_tests)
+    # Like deathward_input_tests, run explicitly on a graphics-capable desktop.
     add_executable(deathward_player_model_tests tests/player_model_tests.cpp src/render/PlayerModel.cpp)
     target_link_libraries(deathward_player_model_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_player_model_tests)

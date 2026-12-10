@@ -1,0 +1,10 @@
+{
+  "shader": "Composite",
+  "before_and_after_sha256": "a34e55bb817e9e5ca98eacc2be076633181a094b95b722762f0466fad03ba4f2",
+  "bytes": 23735,
+  "literal_sizes": [
+    11978,
+    11757
+  ],
+  "source_text_unchanged": true
+}

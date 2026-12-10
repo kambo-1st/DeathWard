@@ -57,8 +57,14 @@ try {
     if ($LASTEXITCODE) { throw "Windows configuration failed ($LASTEXITCODE)." }
     $build = @('--build', $cacheDirectory, '--config', 'Release', '--parallel', "$Jobs")
     if (!$RunTests) { $build += @('--target', 'deathward') }
-    & $CMake @build
-    if ($LASTEXITCODE) { throw "Windows build failed ($LASTEXITCODE)." }
+    # MSBuild --parallel schedules projects; /MP also parallelizes the many
+    # translation units inside deathward_core. Keep it bounded by -Jobs.
+    $previousCl = $env:CL
+    try {
+        $env:CL = "$previousCl /MP$Jobs"
+        & $CMake @build
+        if ($LASTEXITCODE) { throw "Windows build failed ($LASTEXITCODE)." }
+    } finally { $env:CL = $previousCl }
     if ($RunTests) {
         $ctest = Join-Path (Split-Path -Parent $CMake) 'ctest.exe'
         & $ctest --test-dir $cacheDirectory -C Release --output-on-failure --parallel $Jobs
@@ -77,7 +83,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $runtime 'deathward.exe') -Destination $bundle
         Copy-Item -LiteralPath (Join-Path $runtime 'assets') -Destination $bundle -Recurse
         Get-ChildItem -LiteralPath (Join-Path $bundle 'assets') -Recurse -File |
-            Where-Object { $_.Name -match '\.(bak|tmp|save)$|^(audio|visual)\.cfg$' } |
+            Where-Object { $_.Name -match '\.(bak|tmp|save)$' -or ($_.Name -match '^(audio|visual)\.cfg$' -and $_.DirectoryName -eq (Join-Path $bundle 'assets')) } |
             Remove-Item -Force
         $licenseCache = Get-Content -LiteralPath (Join-Path $cacheDirectory 'CMakeCache.txt') |
             Where-Object { $_ -match '^raylib_SOURCE_DIR:STATIC=' } | Select-Object -First 1

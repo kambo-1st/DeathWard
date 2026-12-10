@@ -1,10 +1,12 @@
 #include "audio/AudioSystem.hpp"
 #include "core/Game.hpp"
 #include "core/FrontEnd.hpp"
+#include "core/ExhibitionConfig.hpp"
 #include "editor/TownEditor.hpp"
 #include "editor/CinematicEditor.hpp"
 #include "platform/Browser.hpp"
 #include "render/Renderer.hpp"
+#include "platform/Assets.hpp"
 #include <algorithm>
 #include <charconv>
 #include <chrono>
@@ -50,6 +52,8 @@ int main(int argc, char **argv) {
     std::optional<dw::VisualStyle> styleChoice;
     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
     bool mute = false, explicitAudio = false, sandstorm = false;
+    bool gdsDemo = false, fullscreen = false;
+    std::filesystem::path gdsDataDirectory;
     std::optional<bool> canyonRiver;
     dw::ThemeChoice themeChoice = dw::ThemeChoice::Canyon;
     dw::ExpeditionPacing expeditionPacing = dw::ExpeditionPacing::Compact;
@@ -100,7 +104,10 @@ int main(int argc, char **argv) {
     int frames = 180;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
-        if (arg == "--save" && i + 1 < argc) {
+        if(arg=="--gds-demo")gdsDemo=true;
+        else if(arg=="--gds-data-dir"&&i+1<argc)gdsDataDirectory=argv[++i];
+        else if(arg=="--fullscreen")fullscreen=true;
+        else if (arg == "--save" && i + 1 < argc) {
             save = argv[++i]; explicitSave = true;
         }
         else if (arg == "--balance-preset" && i + 1 < argc)
@@ -371,6 +378,9 @@ int main(int argc, char **argv) {
                 return 2;
             }
         } else if (arg == "--help") {
+            std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
+                         "  --gds-data-dir DIR  Separate exhibition session directory (optional)\n"
+                         "  --fullscreen        Start borderless fullscreen\n";
             std::cout << "DeathWard\n  --practice-batch4     Play Bouncer/Quakey/Gas Dwarf/two Clacks\n  --practice-batch3     Play the five Charger-family enemies\n  --practice-batch2     Play Fly/Pooter/Attack Fly/Spider/Mulligan practice encounter\n  --expedition         Start directly in a playable expedition\n  --editor             Open the 3D town editor\n  --town DIRECTORY     "
                          "Town pack to edit (with --editor)\n  --save PATH          Separate campaign file\n "
                          " --balance-preset PATH  Load and remember player/enemy/view/map settings\n "
@@ -456,6 +466,16 @@ int main(int argc, char **argv) {
             return 2;
         }
     }
+    if(gdsDemo) {
+        for(int i=1;i<argc;++i) {
+            const std::string option=argv[i];
+            if(option=="--gds-demo"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
+            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"){++i;continue;}
+            std::cerr<<"--gds-demo cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
+        }
+    } else if(!gdsDataDirectory.empty()) {
+        std::cerr<<"--gds-data-dir requires --gds-demo\n";return 2;
+    }
     if(int(reviewSuperSecretRoom)+int(reviewSecretRoom)+int(bool(reviewSourceRoom))+int(bool(reviewRoom))+int(reviewShopPurchase)+int(reviewShopKeyPurchase)+int(reviewShopStock)+int(reviewShopBattery)+int(reviewShopGrabBag)+int(reviewPowerups)+int(reviewTrinkets)+int(reviewActives)>1){std::cerr<<"Choose one review room option\n";return 2;}
     if((reviewSuperSecretRoom||reviewSecretRoom||reviewSourceRoom||reviewRoom||reviewShopPurchase||reviewShopKeyPurchase||reviewShopStock||reviewShopBattery||reviewShopGrabBag||reviewPowerups||reviewTrinkets||reviewActives)&&(!startExpedition||fullExperience||startEditor||startCinematic||intro||benchmark||practiceBatch||smoke)) {
         std::cerr<<"Room review requires --expedition without other launch modes\n";return 2;
@@ -520,9 +540,17 @@ int main(int argc, char **argv) {
                     std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + ".save");
     }
     try {
+        if(gdsDemo) {
+            const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/"gds-demo":gdsDataDirectory;
+            std::filesystem::create_directories(root);
+            const auto session=root/("session-"+std::to_string(std::chrono::system_clock::now().time_since_epoch().count()));
+            if(!std::filesystem::create_directory(session))throw std::runtime_error("Could not create a fresh GDS session directory");
+            save=session/"campaign.save";
+            std::cout<<"GDS session: "<<session<<'\n';
+        }
         dw::prepareBrowserFiles();
         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
-        InitWindow(1440, 900, "DeathWard | The consequences remain");
+        InitWindow(1440, 900, gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
         if (!IsWindowReady())
             throw std::runtime_error("Cannot create a graphics window");
 #ifndef __EMSCRIPTEN__
@@ -531,6 +559,9 @@ int main(int argc, char **argv) {
         SetWindowMinSize(1024, 640);
 #endif
         SetExitKey(KEY_NULL);
+        if(fullscreen)ToggleBorderlessWindowed();
+        if(gdsDemo&&balancePresetPath.empty())balancePresetPath=dw::sourceAssetDirectory()/"gds"/"preset.json";
+        if(gdsDemo&&expeditionSeedText.empty())expeditionSeedText=dw::exhibitionSeed();
 #ifdef __EMSCRIPTEN__
         // The browser schedules frames. Never busy-wait or nanosleep on its UI thread.
         SetTargetFPS(0);
@@ -545,6 +576,7 @@ int main(int argc, char **argv) {
             smoke || benchmark || startEditor || startCinematic ? std::filesystem::path{} : preferencesDirectory / "visual.cfg";
         auto audioSettings = dw::loadAudioSettings(audioPreferences);
         auto visualSettings = dw::loadVisualSettings(visualPreferences);
+        if(gdsDemo)visualSettings=dw::loadVisualSettings(dw::sourceAssetDirectory()/"gds"/"visual.cfg");
         if (canyonRiver)
             visualSettings.canyonRiver = *canyonRiver;
         const auto audioStatus = audio.initialize(!mute && (!(smoke || benchmark) || explicitAudio));
@@ -612,6 +644,7 @@ int main(int argc, char **argv) {
                     throw std::runtime_error("Could not reload the upgraded town navigation.");
                 game.updateCamera(1);
             }
+        if(gdsDemo)game.enableExhibition();
         if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
             game.launch(true);
             if(!game.run)throw std::runtime_error(game.error);
@@ -933,6 +966,7 @@ int main(int argc, char **argv) {
                 SetWindowSize(browserWidth, browserHeight);
             }
 #else
+            if(gdsDemo&&!IsWindowFocused()&&game.exhibition&&!game.exhibition->title&&game.run&&!game.run->dead)game.paused=true;
             if (WindowShouldClose()) {
                 if (cinematic.active)
                     cinematic.requestClose(true);
@@ -1487,6 +1521,7 @@ int main(int argc, char **argv) {
             audioFrame.context = game.audioContext;
             audioFrame.music = editing || filming ? dw::MusicScene::Silent : game.musicScene();
             audioFrame.paused = editing || filming || game.paused || game.buildOpen || game.balanceOpen || game.letterVisible() || game.journalVisible() ||
+                                (game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen)) ||
                                 (game.screen != dw::Screen::Hub && game.screen != dw::Screen::Expedition);
             audioFrame.environment = game.activeHub == dw::HubKind::Redstone
                                          ? dw::AudioEnvironment::Canyon

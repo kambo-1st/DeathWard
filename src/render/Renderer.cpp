@@ -1,3 +1,4 @@
+#include "core/ExhibitionText.hpp"
 #include "world/DungGeometry.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/SourceSacrificeRoom.hpp"
@@ -456,7 +457,7 @@ void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawSh
     }
     rlPopMatrix();
 }
-void enemyWarning(const Enemy &enemy, const Simulation &run) {
+void enemyWarning(const Enemy &enemy, const Simulation &run, bool visualHelpers) {
     if(enemy.mushroom)return; // Cap reveal telegraphs its fixed-axis cross; an aimed ray would misrepresent it.
     if(enemy.targetHop) {
         if(enemy.leaper&&enemy.leaper->phase&&(enemy.leaper->phase==1||enemy.targetHop->airborne)) {
@@ -486,7 +487,7 @@ void enemyWarning(const Enemy &enemy, const Simulation &run) {
         return;
     }
     if (enemy.kind == EnemyKind::Monster) {
-        drawMonsterWarning(enemy, run);
+        drawMonsterWarning(enemy, run, visualHelpers);
         return;
     }
     auto circle = [](Vector3 at, float radius, Color color) {
@@ -703,12 +704,16 @@ void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr,bool v
         DrawCircle3D(add(ground, {0, 0.18f, 0}), radius, {1, 0, 0}, 90, Rust);
 }
 } // namespace
-void Renderer::text(const std::string &value, float x, float y, int size, Color color, float maxWidth) const {
+std::string Renderer::displayText(const std::string &value) const {
+    return exhibitionPresentation_?exhibitionText(value):value;
+}
+void Renderer::text(const std::string &source, float x, float y, int size, Color color, float maxWidth) const {
+    const auto value=displayText(source);
     while(maxWidth>0&&size>10&&mainFont_.width(value.c_str(),size*std::min(sx_,sy_))>maxWidth*sx_)--size;
     mainFont_.draw(value.c_str(), {x * sx_, y * sy_}, float(size) * std::min(sx_, sy_), color);
 }
 void Renderer::wrap(const std::string &value, float x, float y, float width, int size, Color color) const {
-    std::istringstream words(value);
+    std::istringstream words(displayText(value));
     std::string word, line;
     const float font = float(size) * std::min(sx_, sy_);
     while (words >> word) {
@@ -728,7 +733,8 @@ void Renderer::panel(float x, float y, float w, float h, Color color) const {
     DrawRectangleRec(rect, color);
     DrawRectangleLinesEx(rect, 1, Border);
 }
-bool Renderer::button(Action action, const std::string &title, float x, float y, float w, float h, bool primary) const {
+bool Renderer::button(Action action, const std::string &source, float x, float y, float w, float h, bool primary) const {
+    const auto title=displayText(source);
     Rectangle rect{x * sx_, y * sy_, w * sx_, h * sy_};
     bool hover = CheckCollisionPointRec(GetMousePosition(), rect);
     DrawRectangleRec(rect, primary ? (hover ? Paper : Gold) : (hover ? Color{49, 63, 63, 255} : Panel));
@@ -1632,7 +1638,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if (visualHelpers && e.id == hoveredEnemy && !(e.adultLeech&&e.adultLeech->intangible))
                 DrawCircle3D({e.position.x, 0.08f, e.position.z}, e.radius + 0.25f, {1, 0, 0}, 90, Rust);
             if (room == run.room&&!e.friendly)
-                enemyWarning(e, run);
+                enemyWarning(e, run, visualHelpers);
             const auto *partner = partnerOf(e);
             if (e.monster == monsterId(89) && e.partner) {
                 if (partner && distance(e.position, partner->position) < 2.5f &&
@@ -1926,7 +1932,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             const auto *environment=run.content->environmentActor(e.monster);
             if(environment&&environment->kind==EnvironmentActorKind::Fireplace)continue;
             Vector2 at = GetWorldToScreen(add(e.position, {0, 1.6f, 0}), camera);
-            if (e.id == hoveredEnemy && e.kind == EnemyKind::Monster) {
+            if (!exhibitionPresentation_ && e.id == hoveredEnemy && e.kind == EnemyKind::Monster) {
                 const auto &d = *run.content->monster(e.monster);
                 const std::string label = d.name;
                 text(label, at.x / sx_ - 60, at.y / sy_ - 25, 12, d.roomHazard ? Gold : Paper);
@@ -2239,7 +2245,7 @@ void Renderer::floorExitMarker(const Game &game) {
     const bool ready=run.canUseFloorExit();
     const auto color=ready?Teal:Gold;
     const float x=marker->x,y=marker->y;
-    const std::string label=!ready?"EXIT LOCKED":!run.lastFloor()?"NEXT FLOOR":
+    const std::string label=!ready?"EXIT LOCKED":game.exhibition?"FINISH DEMO":!run.lastFloor()?"NEXT FLOOR":
         run.surveyTutorial||run.testimony()?"RETURN TO FORT":"RETURN TO HUB";
     const auto rect=expeditionHud::exit(*marker);
     panel(rect.x,rect.y,rect.width,rect.height,Panel);
@@ -2462,34 +2468,37 @@ Action Renderer::expedition(const Game &game) {
         panel(24,22,292,34,Panel);
         text(run.roomName(),40,31,18,Paper,260);
     }
-    panel(964, 22, 292, 131, Panel);
-    if(run.surveyTutorial) {
-        text("THE LOST SURVEY",982,37,13,Gold);
-        wrap(run.surveyRecovered?"Records and letter recovered. Return to Fort Mercy.":"Recover Bell's records from the survey camp.",982,65,256,16,Paper);
-        if(run.surveyRecovered&&button(Action::ReadLetter,"READ LETTER",982,120,256,26))return Action::ReadLetter;
-        panel(330,568,620,88,Panel);
-        wrap(run.tutorialHint(),348,584,584,17,Paper);
-    } else if(run.testimony()) {
-        text(accountName(run.expedition.account),982,37,12,Gold);
-        const auto site=run.expedition.storyAt(run.floor);
-        wrap(site==StoryRoom::None?"Follow the trails to the next floor.":
-            std::string(run.storySeen()?"[+] Examined: ":"[?] Examine: ")+storyRoomName(site),982,65,256,16,Paper);
-        if(button(Action::ReadJournal, "FIELD JOURNAL",982,120,256,26))return Action::ReadJournal;
-    } else {
-        text("EXPEDITION INTO THE BADLANDS", 982, 37, 12, Gold);
-        text("Floor "+std::to_string(run.floor+1)+" / "+std::to_string(run.expedition.floorCount),982,65,15,Paper);
-        wrap(run.bossKilled?(run.lastFloor()?"Guardian defeated. Return home.":"Guardian defeated. Find the descent."):
-            "Find and defeat this floor's guardian.",982,91,256,15,run.bossKilled?Teal:Paper);
+    if(!game.exhibition) {
+        panel(964, 22, 292, 131, Panel);
+        if(run.surveyTutorial) {
+            text("THE LOST SURVEY",982,37,13,Gold);
+            wrap(run.surveyRecovered?"Records and letter recovered. Return to Fort Mercy.":"Recover Bell's records from the survey camp.",982,65,256,16,Paper);
+            if(run.surveyRecovered&&button(Action::ReadLetter,"READ LETTER",982,120,256,26))return Action::ReadLetter;
+            panel(330,568,620,88,Panel);
+            wrap(run.tutorialHint(),348,584,584,17,Paper);
+        } else if(run.testimony()) {
+            text(accountName(run.expedition.account),982,37,12,Gold);
+            const auto site=run.expedition.storyAt(run.floor);
+            wrap(site==StoryRoom::None?"Follow the trails to the next floor.":
+                std::string(run.storySeen()?"[+] Examined: ":"[?] Examine: ")+storyRoomName(site),982,65,256,16,Paper);
+            if(button(Action::ReadJournal, "FIELD JOURNAL",982,120,256,26))return Action::ReadJournal;
+        } else {
+            text("EXPEDITION INTO THE BADLANDS", 982, 37, 12, Gold);
+            text("Floor "+std::to_string(run.floor+1)+" / "+std::to_string(run.expedition.floorCount),982,65,15,Paper);
+            wrap(run.bossKilled?(run.lastFloor()?"Guardian defeated. Return home.":"Guardian defeated. Find the descent."):
+                "Find and defeat this floor's guardian.",982,91,256,15,run.bossKilled?Teal:Paper);
+        }
+        dungeonMap(game);
     }
-    dungeonMap(game);
     floorExitMarker(game);
     if (const auto *boss = run.boss()) {
-        panel(412, 24, 476, 70, Panel);
-        const auto bossLabel=boss->bossKind==BossKind::Isaac?run.content->monster(boss->monster)->name:std::string(bossName(boss->bossKind));
-        text(bossLabel+((boss->segmentedEncounter||boss->monstro||boss->duke)?"":" / PHASE " + std::to_string(boss->phase + 1)), 429, 37, 14, Paper,442);
-        if(canyonBoss(boss->bossKind))text(bossHint(*boss),429,53,10,Gold);
-        panel(429, 66, 442, 9, Ink);
-        DrawRectangle(int(429 * sx_), int(66 * sy_), int(442 * sx_ * run.bossHealthFraction(*boss)),
+        panel(412, 24, 476, game.exhibition?34:70, Panel);
+        const float barY=game.exhibition?37.f:66.f;
+        const auto bossLabel=game.exhibition?std::string("CANYON GUARDIAN"):boss->bossKind==BossKind::Isaac?run.content->monster(boss->monster)->name:std::string(bossName(boss->bossKind));
+        if(!game.exhibition)text(bossLabel+((boss->segmentedEncounter||boss->monstro||boss->duke)?"":" / PHASE " + std::to_string(boss->phase + 1)), 429, 37, 14, Paper,442);
+        if(!game.exhibition&&canyonBoss(boss->bossKind))text(bossHint(*boss),429,53,10,Gold);
+        panel(429, barY, 442, 9, Ink);
+        DrawRectangle(int(429 * sx_), int(barY * sy_), int(442 * sx_ * run.bossHealthFraction(*boss)),
                       int(9 * sy_), Rust);
     } else if(!run.roomClear) {
         text(number(run.roomThreats())+" HOSTILES",440,38,14,Paper);
@@ -2498,6 +2507,8 @@ Action Renderer::expedition(const Game &game) {
     }
     panel(24, 674, 344, 116, Panel);
     text("HEARTS",41,686,12,Muted);
+    if(game.exhibition)
+        text("COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+(run.goldenKey?" + GOLD":""),130,686,11,Gold,221);
     const auto &hp=run.player;
     const int redSlots=int(std::ceil(hp.maxHp/2));
     const int protectiveSlots=(hp.soulHearts+1)/2+hp.boneHearts;
@@ -2587,7 +2598,7 @@ Action Renderer::expedition(const Game &game) {
         if(const auto action=buildStrip(game);action!=Action::None)controls=action;
     }
     const auto warning=run.demolitionWarning();
-    const std::string notice=game.expeditionNotice();
+    const std::string notice=displayText(game.expeditionNotice());
     if(!notice.empty()&&!game.paused&&!game.buildOpen&&!run.rewardOpen&&!run.shopOpen) {
         const float font=14*std::min(sx_,sy_);
         const float width=std::clamp(mainFont_.width(notice.c_str(),font)/sx_+32,180.f,560.f);
@@ -3595,7 +3606,82 @@ Action Renderer::balancePanel(const Game &game) {
     if(button(Action::CloseBalance,"BACK [ESC]",790,718,285,34,true))return Action::CloseBalance;
     return Action::None;
 }
+Action Renderer::exhibitionPanel(const Game &game) {
+    if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false);
+    panel(0,0,1280,800,{12,15,19,220});
+    text("ROUGHSHOD",80,64,76,Paper);
+    text("GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
+    Action action=Action::None;
+    const auto soundLabel=game.audioStatus==AudioStatus::Disabled?"AUDIO DISABLED AT LAUNCH":
+        game.audioStatus==AudioStatus::Unavailable?"AUDIO DEVICE UNAVAILABLE":
+        game.audioSettings.muted?"SOUND OFF / TURN ON":"SOUND ON / MUTE";
+    const auto choose=[&](Action a,const char *label,float y,bool primary=false) {
+        if(button(a,label,84,y,470,52,primary))action=a;
+    };
+    const auto &demo=*game.exhibition;
+    if(game.controlsOpen) {
+        text("MAKE YOURSELF AT HOME",84,230,30,Paper);
+        const std::array<std::pair<const char *,const char *>,10> rows{{
+            {"W A S D","Move"},{"RIGHT MOUSE","Shoot toward the cursor"},
+            {"ARROW KEYS","Alternative firing / combine for diagonals"},
+            {"SPACE","Dodge"},{"Q","Place dynamite"},{"E / ENTER","Interact / use the exit"},
+            {"LEFT MOUSE","Click ground to walk / an enemy to shoot"},
+            {"TAB","Inspect your collected items"},{"MOUSE WHEEL","Zoom"},{"ESC","Pause / return"}
+        }};
+        float y=290;
+        for(const auto &[key,meaning]:rows){text(key,84,y,17,Gold);text(meaning,365,y,17,Paper);y+=32;}
+        choose(Action::CloseControls,"BACK",660,true);
+    } else if(demo.confirmRestart) {
+        text("START A NEW VISITOR?",84,245,34,Paper);
+        wrap("This ends the current attempt and restores the starting setup.",84,310,900,23,Muted);
+        choose(Action::ExhibitionCancel,"KEEP THIS RUN",425,true);
+        choose(Action::ExhibitionTitle,"RESET TO TITLE",495);
+    } else if(demo.title) {
+        text("ONE CANYON. ONE BOSS.",84,235,32,Paper);
+        wrap("Explore, find an upgrade and fight your way to the exit.",84,296,465,23,Muted);
+        choose(Action::ExhibitionPlay,"PLAY  [ENTER]",420,true);
+        choose(Action::Controls,"ALL CONTROLS",488);
+        choose(Action::AudioMute,soundLabel,556);
+        choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",624);
+        panel(650,230,550,450,Panel);
+        text("YOUR FIRST STEPS",680,260,26,Gold);
+        const std::array<std::pair<const char *,const char *>,4> steps{{
+            {"WASD","MOVE"},{"RIGHT MOUSE","SHOOT"},
+            {"SPACE","DODGE"},{"Q","PLACE DYNAMITE"}
+        }};
+        float y=320;
+        for(const auto &[key,meaning]:steps) {
+            text(key,680,y,20,Paper,240);
+            text(meaning,950,y,20,Muted,220);
+            y+=50;
+        }
+        DrawRectangleRec({680*sx_,513*sy_,490*sx_,sy_},Border);
+        wrap("Walk into pickups to collect them.",680,535,490,18,Paper);
+        wrap("Find an upgrade. Defeat the boss, collect its reward, then use the exit.",680,576,490,18,Paper);
+    } else if((game.run&&game.run->dead)||game.screen==Screen::Summary) {
+        const bool won=game.screen==Screen::Summary&&game.lastSummary.reason==EndReason::Victory;
+        text(won?"YOU MADE IT OUT.":"DUST YOURSELF OFF.",84,245,38,Paper);
+        wrap(won?"Thanks for playing Roughshod. Tell us what you thought!":"Try the canyon again. Dodge with Space when danger closes in.",84,320,950,24,Muted);
+        const auto &stats=game.run?game.run->stats:game.lastSummary.stats;
+        text("TIME "+timeLabel(stats.duration)+"  /  KILLS "+number(stats.kills),84,400,20,Gold);
+        choose(Action::ExhibitionRestart,"PLAY AGAIN  [ENTER]",480,true);
+        choose(Action::ExhibitionTitle,"NEXT VISITOR / TITLE",550);
+    } else {
+        text("TAKE A BREATH",84,235,34,Paper);
+        choose(Action::Resume,"KEEP GOING  [ESC]",320,true);
+        choose(Action::Controls,"CONTROLS",388);
+        choose(Action::AudioMute,soundLabel,456);
+        choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
+        choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
+    }
+    if(!game.error.empty()) {
+        panel(70,706,1140,48,{76,34,30,250});wrap(game.error,84,717,1100,14,Paper);
+    }
+    text("Tab / arrows select   Enter confirm",84,768,14,Muted);
+    return action;
+}
 Action Renderer::draw(const Game &game) {
+    exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
     shotSize = game.visualSettings.shotSize;
@@ -3609,6 +3695,8 @@ Action Renderer::draw(const Game &game) {
     sx_ = float(GetScreenWidth()) / 1280;
     sy_ = float(GetScreenHeight()) / 800;
     ClearBackground(Ink);
+    if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
+        game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
     Action action = Action::None;
     switch (game.screen) {
     case Screen::Hub:
@@ -3685,8 +3773,17 @@ Action Renderer::draw(const Game &game) {
         panel(1040, 2, 116, 18, Panel);
         text("ZOOM " + std::to_string(int(std::lround(game.cameraZoomPercent()))) + "%", 1050, 5, 12, Teal);
     }
-    panel(1160, 2, 96, 18, Panel);
-    text(std::to_string(GetFPS()) + " FPS", 1170, 5, 12, Teal);
+    if(!game.exhibition) {
+        panel(1160, 2, 96, 18, Panel);
+        text(std::to_string(GetFPS()) + " FPS", 1170, 5, 12, Teal);
+    } else if(game.run&&!game.buildOpen&&game.run->stats.duration<35) {
+        panel(964,22,292,131,Panel);
+        text("CONTROLS",982,37,13,Gold);
+        text("WASD   Move",982,61,13,Paper);
+        text("Right mouse   Shoot",982,83,13,Paper);
+        text("Space   Dodge     Q   Dynamite",982,105,13,Paper,256);
+        text("E   Interact     Esc   Pause",982,127,13,Paper,256);
+    }
     if(keyboardFocus_!=Action::None&&!game.controlsOpen&&!game.buildOpen) {
         panel(380,778,520,20,Panel);
         text("Tab / arrows select    Enter confirm    Esc back",394,783,12,Teal);

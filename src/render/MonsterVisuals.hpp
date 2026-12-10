@@ -1401,7 +1401,10 @@ inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool dr
                          .8f + std::sin(time * 11) * .2f, 5, {227, 143, 47, 255});
     }
 }
-inline void drawMonsterWarning(const Enemy &e, const Simulation &run) {
+inline void drawMonsterWarning(const Enemy &e, const Simulation &run, bool visualHelpers=false) {
+    // The shooting bees' aimed ray/marker is a guide. Their animated attack
+    // pose and actual projectiles already communicate firing in the clean view.
+    if(!visualHelpers&&(e.monster==monsterId(14)||e.monster==monsterId(249)))return;
     if(e.adultLeech)return; // Body pose, falling silhouette and audio signal its attacks.
     if(e.slide)return; // Squirt body squash telegraphs its committed slide.
     if(e.memBrain)return; // Body hop and recovery telegraph the radial packet.

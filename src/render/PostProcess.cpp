@@ -346,7 +346,8 @@ vec3 newStyle(vec2 uv) {
         // Gentle photographic shoulder, sun-bleached color and fine stable grain.
         c += (dustHash(paper)-.5)*.012;
         c *= 1.-smoothstep(.32,.82,length(uv-.5))*.13;
-        return distanceWash(c,uv,vec3(.68,.66,.58),.18);
+)GLSL"
+R"GLSL(        return distanceWash(c,uv,vec3(.68,.66,.58),.18);
     }
     if (visualStyle == 13) {
         float block = max(1.,floor(1./texel.y/360.));

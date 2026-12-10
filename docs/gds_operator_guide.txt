@@ -1,0 +1,69 @@
+ROUGHSHOD - GDS PLAYABLE PREVIEW
+
+Extract the ENTIRE ZIP to a writable local folder. Keep the game folder intact.
+Linux is the main booth build; Windows is the backup.
+Run Play Roughshod.sh on Linux, or double-click Play Roughshod.cmd on Windows.
+The launcher opens the demo fullscreen. The title/pause menu can toggle it.
+Neither package requires network, Steam login or the source checkout.
+
+The candidate seed is recorded in game/assets/gds/demo.cfg and BUILD.json.
+It uses a bundled copy of the accepted 165% preset.
+It preserves the current player speed, eight-direction firing, universal dodge,
+shot size/audio and 250% vegetation/helpers OFF. No test health, money or items
+are supplied. One opening floor ends at the exit AFTER the boss reward is taken.
+Seed72 uses four times the original ordinary enemies (double the prior demo).
+The entrance alone is a quiet ordinary room; five combat rooms hold 32 enemies.
+There is still one boss. Bee aiming guides are hidden with visual helpers OFF. Fireplaces
+and other hazards are not multiplied. Enemy names are hidden; health bars remain.
+Collectibles use Roughshod names. Sacrifice rooms and their payments are disabled.
+The objective box and minimap are hidden; coin/key counts sit beside the hearts.
+The first35 seconds show controls in the upper-right corner. Q places dynamite
+and does not rotate the camera in this demo.
+This is a work-in-progress preview.
+
+BETWEEN VISITORS
+- Death or completion: Play Again begins a fresh attempt; Next Visitor returns
+  to the title.
+- Mid-run: Escape -> New Visitor -> Reset to Title. Cancel retains the run.
+- Operator shortcut: LEFT CTRL + LEFT SHIFT + F12 resets directly to title.
+- Close with the window close button / Alt+F4. Relaunch always starts fresh.
+- Losing window focus pauses play. Refocus and choose Keep Going.
+- F1 and other developer shortcuts cannot enable cheats in exhibition mode.
+- Sound can be muted from the title/pause menu. Launch with --mute to skip audio
+  device initialization entirely; in-game unmute cannot enable an absent device.
+
+Every process creates a separate gds-demo/session-* folder under the normal
+application data directory; it never loads personal campaigns. Each new visitor
+resets the demo campaign, inventory, donations, camera and baseline preferences.
+No previous visitor's progress is resumed after relaunch.
+
+WINDOWS REQUIREMENTS
+64-bit Windows 10/11 with an OpenGL 3.3-capable graphics driver.
+The native Windows package does not need WSL or a separate C++ runtime install.
+LINUX REQUIREMENTS
+64-bit x86 Linux with glibc 2.35 or newer, libstdc++ from GCC 11 or newer,
+OpenGL 3.3, X11/XWayland and a working ALSA/PulseAudio output.
+The package includes the game, raylib and assets; system graphics/audio drivers
+remain necessary. Check the actual booth machine before relying on the package.
+
+BEFORE THE FAIR
+1. Run this exact package on the exhibition PC, including with Wi-Fi off.
+2. Try move, shoot, dodge, pickups, treasure, shop, boss reward and exit.
+3. Check death/retry, win/retry, abandon/reset, fullscreen and focus loss.
+4. Have two unfamiliar people try it without coaching. Time their runs.
+5. Run repeated sessions for an hour. Inspect the busiest encounter for stutter.
+6. Put the tested ZIP on a backup USB and keep that package unchanged.
+
+Native automated checks do not replace these hardware and human checks.
+The proposed 5-10 minute length remains a playtest target until timed by a person.
+Later-floor navigation and broader parity work remain outside this single-floor
+preview. Do not reopen balancing or add new features during booth preparation.
+
+Present the existing trailer/banner/screenshots separately. No Steam/project QR
+is included until the actual destination is provided and verified.
+
+BUILD.json identifies the source inputs. SHA256SUMS.txt lists packaged files.
+game/assets/gds/demo.cfg: ROUGHSHOD_GDS 2 SEED ENEMY_COPIES (1-4).
+game/assets/gds/presentation.txt contains editable public names/descriptions.
+Changes apply on the next launch. Keep the preset export beside these files.
+Changing the seed, copies or preset creates an unreviewed route; recheck it.

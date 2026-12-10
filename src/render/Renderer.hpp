@@ -95,6 +95,8 @@ class Renderer {
     }
 
   private:
+    bool exhibitionPresentation_=false;
+    std::string displayText(const std::string &value) const;
     MainFont mainFont_;
     float sx_ = 1, sy_ = 1;
     float sandstormStrength_ = 0;
@@ -143,6 +145,7 @@ class Renderer {
     Action hub(const Game &game);
     Action questUI(const Game &game);
     Action expedition(const Game &game);
+    Action exhibitionPanel(const Game &game);
     Action summary(const Game &game, const RunSummary &summary, bool history);
     void debugPanel(const Game &game);
     void dungeonMap(const Game &game);

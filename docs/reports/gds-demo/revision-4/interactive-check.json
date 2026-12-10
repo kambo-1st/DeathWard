@@ -1,0 +1,9 @@
+{
+  "running": true,
+  "audio_initialized": true,
+  "startup_errors": false,
+  "lines": [
+    "GDS session: \"/home/kambo/.local/share/deathward/gds-demo/session-1796921845865004638\"",
+    "INFO: AUDIO: Device initialized successfully"
+  ]
+}

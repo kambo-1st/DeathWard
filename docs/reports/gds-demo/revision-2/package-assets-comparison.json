@@ -1,0 +1,20 @@
+{
+  "linux_only": [
+    "enemies/western/frontier_bandit.glb",
+    "enemies/western/miner.glb",
+    "npcs/surgeon/README.md",
+    "npcs/surgeon/bottle.glb",
+    "npcs/surgeon/case.glb",
+    "npcs/surgeon/cup.glb",
+    "npcs/surgeon/manifest.json",
+    "npcs/surgeon/surgeon.glb",
+    "npcs/surgeon/table.glb",
+    "props/actor-models/README.md",
+    "props/actor-models/manifest.json",
+    "props/actor-models/revolver-manifest.json",
+    "props/actor-models/revolver.glb",
+    "props/actor-models/skull.glb"
+  ],
+  "windows_only": [],
+  "different": []
+}
