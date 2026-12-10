@@ -1,0 +1,14 @@
+{
+  "window_title": "Roughshod | GDS playable preview",
+  "audio_initialized": true,
+  "executable": "C:\\Users\\bohus\\AppData\\Local\\Roughshod\\gds-packages\\roughshod-gds-windows-x64-20261210-final\\game\\deathward.exe",
+  "trailer_started": false,
+  "alive": true,
+  "working_directory": "C:\\Users\\bohus\\AppData\\Local\\Temp",
+  "exit_code": null,
+  "close_requested": true,
+  "pid": 62028,
+  "idle_reset": false,
+  "responding": true,
+  "closed": true
+}

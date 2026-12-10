@@ -1,0 +1,36 @@
+{
+  "linux": {
+    "archive": "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-packages/roughshod-gds-linux-x64-20261210-final.zip",
+    "bytes": 152473244,
+    "sha256": "9187b02b2964f957afefa7842d0ae7823ec126cb1b19fddf94a42ef9ffdb9f67",
+    "source_commit": "68beafcb3fb63c654246abf64f133cd3dd082bca",
+    "source_clean": true,
+    "files": 427,
+    "crc": "pass",
+    "manifest_and_zip_contents": "pass",
+    "packaged_executable_matches_checked_runtime": true,
+    "assets_unchanged_from_r9": true,
+    "executable_sha256": "13eb5b3037798125e14cb4fc7e067a505134a8626ba4ac58fba36cdc67d7d9a0"
+  },
+  "windows": {
+    "archive": "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-packages/roughshod-gds-windows-x64-20261210-final.zip",
+    "bytes": 151020256,
+    "sha256": "7020894bf57f0dac8ed3ef944a9838f126c157c87324e781c6753a3ada9d9bc7",
+    "source_commit": "68beafcb3fb63c654246abf64f133cd3dd082bca",
+    "source_clean": true,
+    "files": 427,
+    "crc": "pass",
+    "manifest_and_zip_contents": "pass",
+    "packaged_executable_matches_checked_runtime": true,
+    "assets_unchanged_from_r9": true,
+    "executable_sha256": "f3dd7f52f14fecee2714edf232529cbf5bcf74569fee98455267170582fe2f62"
+  },
+  "asset_parity": {
+    "identical": true,
+    "files": 418
+  },
+  "protected_inputs": {
+    "checked": 85,
+    "changed": []
+  }
+}

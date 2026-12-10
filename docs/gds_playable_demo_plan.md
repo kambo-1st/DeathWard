@@ -24,7 +24,7 @@ Updated 2026-12-10 after the user selected preparation. The native exhibition mo
   in `assets/gds/README.md`; configuration changes apply on the next launch.
 - Both platform builds, visitor/content checks, package integrity and local
   launches pass. Download paths and evidence are in
-  [revision9](reports/gds-demo/revision-9/README.md).
+  [final packages](reports/gds-demo/final-20261210/README.md).
 - Human difficulty/duration review, target-PC checks, two unfamiliar players and
   the one-hour booth rehearsal remain open.
 
@@ -73,11 +73,13 @@ Teach one primary scheme first, retaining all accepted controls: **WASD** move, 
 - Use a QR code only after the actual Steam/project URL is supplied and verified. The [official Indie Expo page](https://gdsprague.com/index.php?action=indieexpo) describes a Steam event for participating games with active Steam pages; inclusion for Roughshod has not been confirmed.
 - Observe whether visitors discover firing/dodge, find their route, obtain an upgrade and understand why they die. Ask what confused them and whether they want another run. Record brief feedback without collecting personal details by default.
 
+The final packages preserve revision9 runtime assets and record committed source `68beafcb`. The booth laptops are ThinkPad T14 Gen 2 and T470; their performance remains unmeasured. See [laptop check and optional fallback](reports/gds-demo/final-20261210/laptop-check.md).
+
 ## Final preparation for 11 December
 
 These are outstanding checks, not completed acceptance:
 
-- [ ] Run the exact revision9 package on the booth PC offline, from a normal user account. Check fullscreen, audio and focus loss; complete a normal-health run through boss reward and exit, then death/retry and New Visitor.
+- [ ] Run the exact final package on the booth PC offline, from a normal user account. Check fullscreen, audio and focus loss; complete a normal-health run through boss reward and exit, then death/retry and New Visitor.
 - [ ] Check automatic trailer start/wake and manual PLAY TRAILER/return. Leave repeated sessions running for an hour, including the busiest fight, and watch for stutter or resource growth.
 - [ ] Ask two unfamiliar players to try it without coaching. With the map hidden, specifically watch route finding and whether the denser fights allow a satisfying first attempt. Record actual session length.
 - [ ] Copy the tested Linux ZIP and Windows backup ZIP to USB. Extract and launch the backup; freeze those exact packages. The repo's Windows dist paths are symlinks to C: artifacts: copy the ZIP contents, not a Linux symlink.
@@ -90,4 +92,4 @@ No additional gameplay feature is proposed before this rehearsal. Fix a reproduc
 
 No additional Isaac parity, new enemy families, boss redesign, controller port, broad performance rewrite or unrelated asset cleanup is part of this proposal. Production gameplay, personal saves and accepted marketing masters remain protected.
 
-**Next: complete the checklist above on the booth PC, then freeze revision9.** GDS01/GDS02 have the native implementation and prior scoped checks; the density/naming/platform checks pass and are recorded separately. GDS03 has Linux and Windows packages; booth hardware acceptance remains pending. GDS04 remains unfinished. The preceding demo checkpoint is `a30d4018`; the user requested the idle/manual trailer checkpoint on 10 December. No push or publication is selected.
+**Next: complete the checklist above on the booth PC, then freeze the final packages.** GDS01/GDS02 have the native implementation and prior scoped checks; the density/naming/platform checks pass and are recorded separately. GDS03 has Linux and Windows packages; booth hardware acceptance remains pending. GDS04 remains unfinished. The preceding demo checkpoint is `a30d4018`; the user requested the idle/manual trailer checkpoint on 10 December. No push or publication is selected.

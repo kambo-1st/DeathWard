@@ -1,3 +1,5 @@
+> Final packages: [10 December release and verification](final-20261210/README.md).
+
 > Latest: [manual Play Trailer buttons](revision-9/README.md).
 
 > Previous: [idle trailer mode](revision-8/README.md).

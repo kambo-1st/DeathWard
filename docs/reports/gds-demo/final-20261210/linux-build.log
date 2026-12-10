@@ -1,0 +1,61 @@
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Built target deathward_video
+[ 80%] Built target deathward_core
+[ 84%] Built target deathward_skinning
+[ 88%] Built target deathward_cloth
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_runtime_assets
+[100%] Built target deathward
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Built target deathward_video
+[ 80%] Built target deathward_core
+[ 84%] Built target deathward_skinning
+[ 88%] Built target deathward_cloth
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_runtime_assets
+[100%] Built target deathward_gds_tests
+[  8%] Built target glfw
+[ 13%] Built target raylib
+[ 13%] Built target deathward_video
+[ 86%] Built target deathward_core
+[ 95%] Built target deathward_skinning
+[ 95%] Built target deathward_cloth
+[ 95%] Built target deathward_particles
+[100%] Built target deathward_mission_lighting
+[100%] Built target deathward_runtime_assets
+[100%] Linking CXX executable deathward_trailer_tests
+[100%] Built target deathward_trailer_tests
+[ 10%] Built target glfw
+[ 15%] Built target raylib
+[100%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_segmented_boss_tests.dir/tests/segmented_boss_tests.cpp.o
+[100%] Linking CXX executable deathward_segmented_boss_tests
+[100%] Built target deathward_segmented_boss_tests
+[ 10%] Built target glfw
+[ 15%] Built target raylib
+[100%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_loki_tests.dir/tests/loki_tests.cpp.o
+[100%] Linking CXX executable deathward_loki_tests
+[100%] Built target deathward_loki_tests
+[ 10%] Built target glfw
+[ 15%] Built target raylib
+[100%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_hornfel_tests.dir/tests/hornfel_tests.cpp.o
+[100%] Linking CXX executable deathward_hornfel_tests
+[100%] Built target deathward_hornfel_tests
+[ 10%] Built target glfw
+[ 15%] Built target raylib
+[100%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_monster_boss_tests.dir/tests/monster_boss_tests.cpp.o
+[100%] Linking CXX executable deathward_monster_boss_tests
+[100%] Built target deathward_monster_boss_tests
+[ 10%] Built target glfw
+[ 15%] Built target raylib
+[100%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_canyon_boss_tests.dir/tests/canyon_boss_tests.cpp.o
+[100%] Linking CXX executable deathward_canyon_boss_tests
+[100%] Built target deathward_canyon_boss_tests

@@ -1,0 +1,15 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start   5: canyon_bosses
+    Start  96: loki_bosses
+1/5 Test  #96: loki_bosses ......................   Passed    1.19 sec
+    Start  97: hornfel_boss
+2/5 Test  #97: hornfel_boss .....................   Passed    5.06 sec
+    Start 145: segmented_bosses
+3/5 Test #145: segmented_bosses .................   Passed    3.39 sec
+    Start  77: monster_boss_components
+4/5 Test  #77: monster_boss_components ..........   Passed    1.58 sec
+5/5 Test   #5: canyon_bosses ....................   Passed   13.35 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  13.36 sec

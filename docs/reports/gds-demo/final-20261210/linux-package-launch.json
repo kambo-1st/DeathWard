@@ -1,0 +1,11 @@
+{
+  "pid": 1594333,
+  "alive": true,
+  "unrelated_cwd": "/tmp",
+  "seconds_until_observation": 10.01,
+  "idle_reset": false,
+  "trailer_started": false,
+  "audio_initialized": true,
+  "close_requested": true,
+  "exit_code": 0
+}
