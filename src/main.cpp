@@ -1540,7 +1540,8 @@ int main(int argc, char **argv) {
                 audioFrame.footsteps = game.run->player.dodge <= 0 && game.run->player.pullTime <= 0;
             }
             auto gameAudioSettings=game.audioSettings;
-            if(filming) gameAudioSettings.effects=gameAudioSettings.ambience=gameAudioSettings.music=0;
+            if(filming||(game.exhibition&&game.exhibition->attract))
+                gameAudioSettings.effects=gameAudioSettings.ambience=gameAudioSettings.music=0;
             audio.update(audioFrame, gameAudioSettings,
                          game.run ? game.run->audioCues.cues() : std::span<const dw::AudioCue>{},
                          game.audioCues.cues());

@@ -20,7 +20,8 @@ executable = "deathward.exe" if args.platform == "windows" else "deathward"
 cache = runtime.parent / "CMakeCache.txt" if args.platform == "windows" else runtime / "CMakeCache.txt"
 if "DEATHWARD_PACKAGED_ASSETS:BOOL=ON" not in cache.read_text():
     raise SystemExit("Refusing a build that can load assets from the developer checkout.")
-for path in (runtime / executable, runtime / "assets/gds/preset.json", runtime / "assets/gds/visual.cfg", runtime / "assets/gds/demo.cfg", runtime / "assets/gds/presentation.txt"):
+for path in (runtime / executable, runtime / "assets/gds/preset.json", runtime / "assets/gds/visual.cfg", runtime / "assets/gds/demo.cfg", runtime / "assets/gds/presentation.txt",
+             runtime / "assets/gds/attract.cfg", runtime / "assets/gds/attract/trailer.mpg", runtime / "assets/gds/attract/trailer.ogg"):
     if not path.is_file():
         raise SystemExit(f"Missing runtime input: {path}")
 archive = output.with_suffix(".zip")
@@ -49,6 +50,7 @@ else:
     launcher.chmod(0o755)
 shutil.copy2(root / "docs/gds_operator_guide.txt", output / "READ ME.txt")
 shutil.copy2(root / "docs/gds_controls.txt", output / "CONTROLS.txt")
+shutil.copy2(root / "src/third_party/pl_mpeg-LICENSE.txt", output / "pl_mpeg-LICENSE.txt")
 raylib = next((line.split("=", 1)[1] for line in cache.read_text().splitlines() if line.startswith("raylib_SOURCE_DIR:STATIC=")), "")
 if args.platform == "windows" and raylib:
     raylib = subprocess.check_output(["wslpath", "-u", raylib], text=True).strip()

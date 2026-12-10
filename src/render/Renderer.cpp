@@ -3643,6 +3643,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
         choose(Action::Controls,"ALL CONTROLS",488);
         choose(Action::AudioMute,soundLabel,556);
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",624);
+        choose(Action::ExhibitionTrailer,"PLAY TRAILER",692);
         panel(650,230,550,450,Panel);
         text("YOUR FIRST STEPS",680,260,26,Gold);
         const std::array<std::pair<const char *,const char *>,4> steps{{
@@ -3666,6 +3667,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
         text("TIME "+timeLabel(stats.duration)+"  /  KILLS "+number(stats.kills),84,400,20,Gold);
         choose(Action::ExhibitionRestart,"PLAY AGAIN  [ENTER]",480,true);
         choose(Action::ExhibitionTitle,"NEXT VISITOR / TITLE",550);
+        choose(Action::ExhibitionTrailer,"PLAY TRAILER",620);
     } else {
         text("TAKE A BREATH",84,235,34,Paper);
         choose(Action::Resume,"KEEP GOING  [ESC]",320,true);
@@ -3673,6 +3675,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
         choose(Action::AudioMute,soundLabel,456);
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
         choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
+        choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
     }
     if(!game.error.empty()) {
         panel(70,706,1140,48,{76,34,30,250});wrap(game.error,84,717,1100,14,Paper);
@@ -3695,6 +3698,19 @@ Action Renderer::draw(const Game &game) {
     sx_ = float(GetScreenWidth()) / 1280;
     sy_ = float(GetScreenHeight()) / 800;
     ClearBackground(Ink);
+    if(game.exhibition&&game.exhibition->attract) {
+        ClearBackground(BLACK);
+        if(!trailer_.start(sourceAssetDirectory()/"gds/attract")) {
+            exhibitionPanel(game);
+            return Action::ExhibitionTrailer;
+        }
+        trailer_.update(GetFrameTime(),game.audioSettings.muted?0:game.audioSettings.master*game.audioSettings.music);
+        trailer_.draw({0,0,float(GetScreenWidth()),float(GetScreenHeight())});
+        panel(360,736,560,42,{16,22,23,225});
+        text(game.exhibition->title?"PRESS ANY KEY OR CLICK TO START":"PRESS ANY KEY OR CLICK TO RETURN",382,749,18,Paper,516);
+        return Action::None;
+    }
+    trailer_.stop();
     if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
         game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
     Action action = Action::None;

@@ -1,0 +1,3 @@
+WARNING: GDS: Trailer unavailable; retaining the start screen
+PASS silent full decode, loop, letterbox, stop and missing media
+PASS 31.5-second real audio-clock playback and synchronized loop

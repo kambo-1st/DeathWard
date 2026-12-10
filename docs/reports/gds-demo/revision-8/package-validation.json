@@ -1,0 +1,12 @@
+{
+  "linux": {
+    "crc": "pass",
+    "manifest": "pass",
+    "files": 426
+  },
+  "windows": {
+    "crc": "pass",
+    "manifest": "pass",
+    "files": 426
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "observed_at": 1796924985.496521,
+  "idle_seconds": 60,
+  "real_idle_reset_seen": true,
+  "trailer_started": true,
+  "audio_initialized": true,
+  "was_running_at_check": false
+}

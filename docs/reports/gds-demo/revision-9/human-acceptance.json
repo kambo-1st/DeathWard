@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-10",
+  "user_message": "ok, commit.. Do you think that we missed anythiong for tomorrow?",
+  "scope": "Keep and commit the idle/manual trailer handoff.",
+  "not_established": [
+    "Separate manual coverage of every menu return path",
+    "Normal-health complete-floor booth acceptance",
+    "Target-PC offline and sustained-session rehearsal",
+    "Unfamiliar-player timing and wayfinding"
+  ]
+}

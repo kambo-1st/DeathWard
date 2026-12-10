@@ -152,6 +152,7 @@ std::filesystem::path Game::hubDirectory() const {
 }
 void Game::enableExhibition() {
     exhibition=Exhibition{nextBalancePreset.value_or(balancePreset),visualSettings,audioSettings,seedText,exhibitionConfig().enemyCopies};
+    exhibition->attractAfter=exhibitionAttractDelay();
     exhibition->preset.sourceSacrificeRooms=false;
     exhibition->preset.sacrifice.enabled=false;
     restartExhibition(true);
@@ -170,6 +171,10 @@ void Game::restartExhibition(bool title) {
     fresh.exhibition->title=title;
     fresh.exhibition->confirmRestart=false;
     fresh.exhibition->inputReady=false;
+    fresh.exhibition->idleSeconds=0;
+    fresh.exhibition->attract=false;
+    fresh.exhibition->wakeInputBlocked=false;
+    fresh.exhibition->lastPointer=GetMousePosition();
     fresh.seedText=settings.seed;
     fresh.nextBalancePreset=settings.preset;
     fresh.visualSettings=settings.visuals;
@@ -339,6 +344,8 @@ void Game::close() {
 void Game::perform(Action action) {
     try {
         if(exhibition) {
+            if(exhibition->wakeInputBlocked&&action!=Action::Quit)return;
+            if(exhibition->attract&&action!=Action::Quit&&action!=Action::ExhibitionTitle&&action!=Action::ExhibitionTrailer)return;
             // Public booth controls are an explicit allow-list. Hiding a tuning
             // button must not leave the same action reachable by a shortcut.
             switch(action) {
@@ -351,6 +358,15 @@ void Game::perform(Action action) {
             case Action::AudioMute: break;
             case Action::ExhibitionPlay:
                 exhibition->title=false;exhibition->inputReady=false;paused=false;resetPointerInput();return;
+            case Action::ExhibitionTrailer:
+                if(exhibition->attract) {
+                    exhibition->attract=false;
+                } else {
+                    if(!exhibition->title&&!paused&&!(run&&run->dead)&&screen!=Screen::Summary)return;
+                    exhibition->attract=true;
+                }
+                exhibition->idleSeconds=0;exhibition->wakeInputBlocked=true;
+                resetPointerInput();accumulator=0;++audioContext;return;
             case Action::ExhibitionNewVisitor:
                 exhibition->confirmRestart=true;resetPointerInput();return;
             case Action::ExhibitionCancel:
@@ -1434,9 +1450,9 @@ std::vector<Action> Game::menuActions() const {
     if(exhibition) {
         if(controlsOpen)return {Action::CloseControls};
         if(exhibition->confirmRestart)return {Action::ExhibitionCancel,Action::ExhibitionTitle};
-        if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen};
-        if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle};
-        if(paused)return {Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor};
+        if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionTrailer};
+        if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
+        if(paused)return {Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
     }
     const auto context=menuContext();
     if(context==Menu::Balance) {
@@ -1762,6 +1778,38 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
         if(exhibition) {
             if(IsKeyDown(KEY_LEFT_CONTROL)&&IsKeyDown(KEY_LEFT_SHIFT)&&IsKeyPressed(KEY_F12)) {
                 restartExhibition(true);return;
+            }
+            const auto mouse=GetMousePosition();
+            const auto previous=exhibition->lastPointer;
+            bool activity=std::hypot(mouse.x-previous.x,mouse.y-previous.y)>.5f||GetMouseWheelMove()!=0;
+            exhibition->lastPointer=mouse;
+            for(int key=KEY_SPACE;key<=KEY_KB_MENU;++key)
+                activity=activity||IsKeyDown(key)||IsKeyPressed(key)||IsKeyReleased(key);
+            for(int button=0;button<=MOUSE_BUTTON_BACK;++button)
+                activity=activity||IsMouseButtonDown(button)||IsMouseButtonPressed(button)||IsMouseButtonReleased(button);
+            if(exhibition->attract) {
+                if(exhibition->wakeInputBlocked) {
+                    exhibition->wakeInputBlocked=activity;
+                } else if(activity) {
+                    exhibition->attract=false;exhibition->wakeInputBlocked=true;
+                    exhibition->idleSeconds=0;++audioContext;
+                    TraceLog(LOG_INFO,"GDS: Trailer dismissed; returning to menu");
+                }
+                resetPointerInput();accumulator=0;return;
+            }
+            if(exhibition->wakeInputBlocked) {
+                exhibition->wakeInputBlocked=activity;
+                exhibition->idleSeconds=0;
+                resetPointerInput();accumulator=0;return;
+            }
+            exhibition->idleSeconds=activity?0:exhibition->idleSeconds+std::clamp(dt,0.f,.25f);
+            if(exhibition->attractAfter>0&&exhibition->idleSeconds>=exhibition->attractAfter) {
+                const auto operatorAudio=audioSettings;
+                restartExhibition(true);
+                audioSettings=operatorAudio;
+                exhibition->attract=true;
+                TraceLog(LOG_INFO,"GDS: Idle visitor reset; entering attract mode");
+                return;
             }
             if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||
                (run&&run->dead)||screen==Screen::Summary) {

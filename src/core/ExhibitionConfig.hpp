@@ -22,4 +22,14 @@ inline ExhibitionConfig exhibitionConfig() {
     return {seed,copies};
 }
 inline std::string exhibitionSeed() { return exhibitionConfig().seed; }
+inline float exhibitionAttractDelay() {
+    std::ifstream file(sourceAssetDirectory()/"gds/attract.cfg");
+    if(!file)return 60;
+    std::string magic;int version=0,seconds=0;
+    if(!(file>>magic>>version>>seconds)||magic!="ROUGHSHOD_ATTRACT"||version!=1||seconds<0||seconds>3600)
+        throw std::runtime_error("Invalid GDS attract configuration (0 disables; 1-3600 seconds)");
+    file>>std::ws;
+    if(!file.eof())throw std::runtime_error("Unexpected GDS attract configuration data");
+    return float(seconds);
+}
 }

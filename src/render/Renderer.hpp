@@ -28,6 +28,7 @@
 #include "render/GrabBagModel.hpp"
 #include "render/DonationModel.hpp"
 #include "render/MainFont.hpp"
+#include "render/TrailerPlayer.hpp"
 
 namespace dw {
 class Renderer {
@@ -39,6 +40,7 @@ class Renderer {
     void setSandstormStrength(float strength) { sandstormStrength_=std::clamp(strength,0.f,1.f); }
     bool keyModelReady() const { return keyModel_.ready(); }
     bool mainFontReady() const { return mainFont_.ready(); }
+    bool attractVideoPlaying() const { return trailer_.playing(); }
     bool minePortalModelReady() const { return minePortalModel_.ready(); }
     bool shopCartModelReady() const { return shopCartModel_.ready(); }
     bool campfireModelReady() const { return campfireModel_.ready(); }
@@ -66,6 +68,7 @@ class Renderer {
     void drawWorld(const Simulation &run, const Camera3D &camera, bool collisions, EntityId hoveredEnemy = 0,
                    float deathTime = 0, float sandstorm = 0, bool visualHelpers = false);
     void unload() {
+        trailer_.stop();
         mainFont_.unload();
         grabBagModel_.unload();batteryModel_.unload();keyModel_.unload();donationModel_.unload();
         campfireModel_.unload();chestModel_.unload();shopCartModel_.unload();minePortalModel_.unload();
@@ -98,6 +101,7 @@ class Renderer {
     bool exhibitionPresentation_=false;
     std::string displayText(const std::string &value) const;
     MainFont mainFont_;
+    TrailerPlayer trailer_;
     float sx_ = 1, sy_ = 1;
     float sandstormStrength_ = 0;
     Action keyboardFocus_ = Action::None;

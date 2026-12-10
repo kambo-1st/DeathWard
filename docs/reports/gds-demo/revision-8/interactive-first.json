@@ -1,0 +1,11 @@
+{
+  "pid": 1584545,
+  "executable": "/home/kambo/workspace/DeathWard/dist/roughshod-gds-linux-x64-20261210-r8/game/deathward",
+  "args": [
+    "--gds-demo"
+  ],
+  "audio_enabled": true,
+  "idle_seconds": 60,
+  "trailer": "accepted 30-second Fort scenes v2",
+  "launched_at": 1796924478.6447272
+}

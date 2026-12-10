@@ -1,0 +1,256 @@
+-- Selecting Windows SDK version 10.0.22000.0 to target Windows 10.0.26300.
+CMake Warning (dev) at C:/Program Files/CMake/share/cmake-4.0/Modules/FetchContent.cmake:1373 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:28 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Deprecation Warning at C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Testing if -Werror=pointer-arith can be used -- Failed
+-- Testing if -Werror=implicit-function-declaration can be used -- Failed
+-- Testing if -fno-strict-aliasing can be used -- Failed
+-- Using raylib's GLFW
+-- Including Win32 support
+-- Audio Backend: miniaudio
+-- Building raylib static library
+-- SUPPORT_MODULE_RSHAPES=ON
+-- SUPPORT_MODULE_RTEXTURES=ON
+-- SUPPORT_MODULE_RTEXT=ON
+-- SUPPORT_MODULE_RMODELS=ON
+-- SUPPORT_MODULE_RAUDIO=ON
+-- SUPPORT_CAMERA_SYSTEM=ON
+-- SUPPORT_GESTURES_SYSTEM=ON
+-- SUPPORT_RPRAND_GENERATOR=ON
+-- SUPPORT_MOUSE_GESTURES=ON
+-- SUPPORT_SSH_KEYBOARD_RPI=ON
+-- SUPPORT_WINMM_HIGHRES_TIMER=ON
+-- SUPPORT_PARTIALBUSY_WAIT_LOOP=ON
+-- SUPPORT_SCREEN_CAPTURE=ON
+-- SUPPORT_GIF_RECORDING=ON
+-- SUPPORT_COMPRESSION_API=ON
+-- SUPPORT_AUTOMATION_EVENTS=ON
+-- RL_SUPPORT_MESH_GPU_SKINNING=ON
+-- SUPPORT_QUADS_DRAW_MODE=ON
+-- SUPPORT_FILEFORMAT_PNG=ON
+-- SUPPORT_FILEFORMAT_GIF=ON
+-- SUPPORT_FILEFORMAT_QOI=ON
+-- SUPPORT_FILEFORMAT_DDS=ON
+-- SUPPORT_IMAGE_EXPORT=ON
+-- SUPPORT_IMAGE_GENERATION=ON
+-- SUPPORT_IMAGE_MANIPULATION=ON
+-- SUPPORT_DEFAULT_FONT=ON
+-- SUPPORT_FILEFORMAT_TTF=ON
+-- SUPPORT_FILEFORMAT_FNT=ON
+-- SUPPORT_TEXT_MANIPULATION=ON
+-- SUPPORT_FONT_ATLAS_WHITE_REC=ON
+-- SUPPORT_FILEFORMAT_OBJ=ON
+-- SUPPORT_FILEFORMAT_MTL=ON
+-- SUPPORT_FILEFORMAT_IQM=ON
+-- SUPPORT_FILEFORMAT_GLTF=ON
+-- SUPPORT_FILEFORMAT_VOX=ON
+-- SUPPORT_FILEFORMAT_M3D=ON
+-- SUPPORT_MESH_GENERATION=ON
+-- SUPPORT_FILEFORMAT_WAV=ON
+-- SUPPORT_FILEFORMAT_OGG=ON
+-- SUPPORT_FILEFORMAT_MP3=ON
+-- SUPPORT_FILEFORMAT_QOA=ON
+-- SUPPORT_FILEFORMAT_XM=ON
+-- SUPPORT_FILEFORMAT_MOD=ON
+-- SUPPORT_STANDARD_FILEIO=ON
+-- SUPPORT_TRACELOG=ON
+-- SUPPORT_CLIPBOARD_IMAGE=ON
+-- SUPPORT_FILEFORMAT_PNG=ON
+-- SUPPORT_MODULE_RTEXTURES=ON
+-- Generated config types: Debug;Release;MinSizeRel;RelWithDebInfo
+-- Compiling with the flags:
+--   PLATFORM=PLATFORM_DESKTOP
+--   GRAPHICS=GRAPHICS_API_OPENGL_33
+-- Configuring done (3.9s)
+-- Generating done (4.9s)
+-- Build files have been written to: C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake
+MSBuild version 17.11.9+a69bbaaf5 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/external/glfw/src/CMakeLists.txt
+  glfw.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\external\glfw\src\glfw.dir\Release\glfw.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/CMakeLists.txt
+  raylib.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\Release\raylib.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  TrailerPlayer.cpp
+  ExpeditionSave.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+
+  deathward_video.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_video.lib
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(621,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(574,14):
+      see declaration of 'dw::Enemy::id'
+
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75): warning C4244:         with [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75): warning C4244:         [ [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75): warning C4244:             _Ty=int [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75): warning C4244:         ] [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(389,75):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\ExpeditionSave.cpp(37,40):
+          see reference to function template instantiation 'void dw::snapshot::Reader::operator ()<_Ty>(_Ty &)' being compiled
+          with
+          [
+              _Ty=dw::Simulation
+          ]
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\SnapshotArchive.hpp(46,54):
+          see reference to function template instantiation 'void dw::snapshot::Reader::value<_Ty>(T &)' being compiled
+          with
+          [
+              _Ty=dw::Simulation,
+              T=dw::Simulation
+          ]
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\SnapshotArchive.hpp(55,30):
+          see reference to function template instantiation 'void dw::SnapshotAccess::fields<dw::snapshot::Reader>(A &,dw::Simulation &)' being compiled
+          with
+          [
+              A=dw::snapshot::Reader
+          ]
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\SnapshotFields.hpp(1659,9):
+          see reference to function template instantiation 'void dw::snapshot::Reader::operator ()<bool,bool,std::optional<dw::native_motion::PlayerAdapter>,bool,bool,std::optional<float>>(bool &,bool &,std::optional<dw::native_motion::PlayerAdapter> &,bool &,bool &,std::optional<float> &)' being compiled
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\SnapshotArchive.hpp(46,54):
+          see reference to function template instantiation 'void dw::snapshot::Reader::value<dw::native_motion::PlayerAdapter>(std::optional<dw::native_motion::PlayerAdapter> &)' being compiled
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\persistence\SnapshotArchive.hpp(65,173):
+          see reference to function template instantiation '_Ty &std::optional<_Ty>::emplace<int>(int &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=dw::native_motion::PlayerAdapter
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\optional(336,22):
+          see reference to function template instantiation '_Ty &std::_Optional_construct_base<_Ty>::_Construct<int>(int &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=dw::native_motion::PlayerAdapter
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\optional(146,14):
+          see reference to function template instantiation 'void std::_Construct_in_place<dw::native_motion::PlayerAdapter,_Ty>(dw::native_motion::PlayerAdapter &,_Ty &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=int
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(399,14):
+          see reference to function template instantiation '_Ty *std::construct_at<_Ty,int>(_Ty *const ,int &&) noexcept(<expr>)' being compiled
+          with
+          [
+              _Ty=dw::native_motion::PlayerAdapter
+          ]
+
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(403,82): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(403,82): warning C4244:         with [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(403,82): warning C4244:         [ [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(403,82): warning C4244:             _Ty=int [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(403,82): warning C4244:         ] [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90): warning C4244: 'argument': conversion from '_Ty' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90): warning C4244:         with [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90): warning C4244:         [ [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90): warning C4244:             _Ty=int [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90): warning C4244:         ] [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(390,90):
+      the template instantiation context (the oldest one first) is
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\optional(146,14):
+          see reference to function template instantiation 'void std::_Construct_in_place<dw::native_motion::PlayerAdapter,_Ty>(dw::native_motion::PlayerAdapter &,_Ty &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=int
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\xutility(399,14):
+          see reference to function template instantiation '_Ty *std::construct_at<_Ty,int>(_Ty *const ,int &&) noexcept(false)' being compiled
+          with
+          [
+              _Ty=dw::native_motion::PlayerAdapter
+          ]
+
+  deathward_core.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_core.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  deathward_skinning.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_skinning.lib
+  deathward_mission_lighting.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_mission_lighting.lib
+  deathward_cloth.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_cloth.lib
+  deathward_particles.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_particles.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Game.cpp
+  main.cpp
+  Renderer.cpp
+  deathward.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward.exe
+MSBuild version 17.11.9+a69bbaaf5 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/external/glfw/src/CMakeLists.txt
+  glfw.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\external\glfw\src\glfw.dir\Release\glfw.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/CMakeLists.txt
+  raylib.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\Release\raylib.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  deathward_video.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_video.lib
+  deathward_core.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_core.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  deathward_skinning.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_skinning.lib
+  deathward_particles.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_particles.lib
+  deathward_cloth.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_cloth.lib
+  deathward_mission_lighting.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_mission_lighting.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Game.cpp
+  Renderer.cpp
+  gds_tests.cpp
+  deathward_gds_tests.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_gds_tests.exe
+MSBuild version 17.11.9+a69bbaaf5 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/external/glfw/src/CMakeLists.txt
+  glfw.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\external\glfw\src\glfw.dir\Release\glfw.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/CMakeLists.txt
+  raylib.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\Release\raylib.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  deathward_video.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_video.lib
+  deathward_core.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_core.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  deathward_skinning.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_skinning.lib
+  deathward_particles.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_particles.lib
+  deathward_cloth.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_cloth.lib
+  deathward_mission_lighting.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_mission_lighting.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  trailer_player_tests.cpp
+  deathward_trailer_tests.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\Release\deathward_trailer_tests.exe

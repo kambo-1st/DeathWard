@@ -1,4 +1,8 @@
-> Latest: [aligned first-steps card](revision-7/README.md).
+> Latest: [manual Play Trailer buttons](revision-9/README.md).
+
+> Previous: [idle trailer mode](revision-8/README.md).
+
+> Previous: [aligned first-steps card](revision-7/README.md).
 
 > Previous: [top-right help and Q dynamite](revision-6/README.md).
 

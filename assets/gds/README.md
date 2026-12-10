@@ -34,4 +34,23 @@ camera; ordinary mode retains B placement and Q rotation. Restart after editing 
 Use `--balance-preset PATH` to try another exported preset. Every process creates
 a separate session directory. A changed seed, copies or preset needs another
 route/playtest check before exhibition. Linux is primary; Windows is the backup.
-See `docs/reports/gds-demo/revision-7/README.md` in the source checkout for checks.
+See `docs/reports/gds-demo/revision-9/README.md` in the source checkout for checks.
+
+`attract.cfg`: `ROUGHSHOD_ATTRACT 1 60` enables the trailer after60 idle seconds
+on any demo screen. Use0 to disable or1–3600 to change the delay on next launch.
+An abandoned run resets before the film starts; gameplay freezes while it loops.
+Any keyboard/mouse input returns to the title, with release protection preventing
+that same gesture from starting gameplay. Current operator mute/volume is retained.
+
+`attract/trailer.mpg` and `trailer.ogg` are playback copies of the unchanged accepted
+30-second movie, at1280×720/30fps with its soundtrack. The player fits the whole
+picture to the window and uses the audio clock to keep playback synchronized.
+It works without audio as well. `scripts/prepare-gds-attract.py` recreates the files;
+`attract/provenance.json` records their hashes and the source. Playback needs no
+external program. Missing video returns to the ordinary title instead of blocking
+the visitor. Decoder code/license provenance is in `src/third_party/pl_mpeg.md`.
+
+PLAY TRAILER is also available on the start, pause and end screens. Manual
+playback freezes and preserves the current attempt, then returns to the same
+menu. Release the activation key/click before a later input dismisses the film.
+Automatic inactivity playback still resets an abandoned attempt first.

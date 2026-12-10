@@ -21,6 +21,19 @@ The first35 seconds show controls in the upper-right corner. Q places dynamite
 and does not rotate the camera in this demo.
 This is a work-in-progress preview.
 
+IDLE TRAILER
+PLAY TRAILER starts the movie immediately from the start, pause or end menu.
+Manual playback returns to that menu and preserves a paused attempt. Release
+the activating key/click before using a later input to return.
+After60 seconds without keyboard/mouse activity, the demo clears the abandoned
+attempt and loops the accepted30-second Roughshod trailer. Keys, mouse buttons,
+movement or wheel input return to a fresh title. Release the wake input before
+choosing Play. The waking key/click cannot fire, place dynamite or start a run.
+The trailer respects the current mute/volume settings; --mute works without an
+audio device. There is no separate player or network requirement.
+Edit game/assets/gds/attract.cfg before launch to change the timeout:
+ROUGHSHOD_ATTRACT 1 60 (seconds;0 disables, maximum3600).
+
 BETWEEN VISITORS
 - Death or completion: Play Again begins a fresh attempt; Next Visitor returns
   to the title.

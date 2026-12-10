@@ -165,7 +165,7 @@ int main(int argc,char **argv) {
         }
         check(snapshot(game)==beforeWarnings,"bee warning rendering never mutates combat");
         Renderer renderer;
-        auto frame=[&]{game.update(Tick);BeginDrawing();auto action=renderer.draw(game);EndDrawing();game.perform(action);};
+        auto frame=[&](float dt=Tick){game.update(dt);BeginDrawing();auto action=renderer.draw(game);EndDrawing();game.perform(action);};
         auto key=[&](int k){event(2,k);frame();event(1,k);frame();};
         auto click=[&](int x,int y){event(7,x,y);frame();event(6,MOUSE_BUTTON_LEFT);frame();event(5,MOUSE_BUTTON_LEFT);frame();};
         auto capture=[&](const char *name) {
@@ -278,6 +278,49 @@ int main(int argc,char **argv) {
         event(2,KEY_B);ordinary.update(Tick);event(1,KEY_B);ordinary.update(Tick);
         check(ordinary.run->dynamite==ordinaryCharges-1,"ordinary B still places dynamite");
         std::cout<<"PASS demo Q placement/held-key/camera and ordinary Q/B controls\n";
+        // A visitor walking away must leave a fresh, frozen run behind the movie.
+        BeginDrawing();EndDrawing(); // Drain the ordinary B-release event.
+        game.perform(Action::ExhibitionTitle);frame();
+        check(game.exhibition->attractAfter==60,"default attract delay is 60 seconds");
+        game.exhibition->idleSeconds=59.9f;
+        event(2,KEY_W);frame(.25f);event(1,KEY_W);frame();
+        check(!game.exhibition->attract&&game.exhibition->idleSeconds==0,"held visitor input prevents idle takeover");
+        game.perform(Action::ExhibitionPlay);frame();
+        game.run->player.hp=2;game.paused=true;game.audioSettings.muted=true;
+        game.exhibition->idleSeconds=59.9f;frame(.25f);
+        check(game.exhibition->attract&&game.exhibition->title&&snapshot(game)==original,"idle paused attempt resets exactly before trailer");
+        check(game.audioSettings.muted&&renderer.attractVideoPlaying(),"trailer preserves operator mute and starts real video");
+        for(int i=0;i<5;++i)frame();
+        check(snapshot(game)==original,"simulation freezes during trailer");capture("10-attract.png");
+        click(200,445); // Wake directly over PLAY: releasing the same click must not start a run.
+        check(!game.exhibition->attract&&game.exhibition->title&&!renderer.attractVideoPlaying(),"wake click stops movie and cannot leak into PLAY");
+        frame();key(KEY_ENTER);frame();
+        check(!game.exhibition->title&&game.run->dynamite==3&&game.run->stats.shots==0,"fresh explicit Play works after wake release");
+        game.exhibition->idleSeconds=59.9f;frame(.25f);
+        check(game.exhibition->attract,"abandoned live attempt also enters trailer");
+        key(KEY_Q);frame();check(game.exhibition->title&&game.run->dynamite==3,"wake Q cannot place dynamite");
+        game.exhibition->attractAfter=0;game.exhibition->idleSeconds=3600;frame(.25f);
+        check(!game.exhibition->attract,"operator can disable attract timeout");
+        std::cout<<"PASS attract idle/active-input/fresh-reset/freeze/mute/click-and-Q wake/disable\n";
+        // The manual menu option must preserve an existing attempt, including
+        // its injury/inventory. Activation and wake gestures are both consumed.
+        game.perform(Action::ExhibitionTitle);frame();
+        for(int i=0;i<4;++i)key(KEY_DOWN);
+        check(game.keyboardFocus()==Action::ExhibitionTrailer,"title keyboard navigation reaches Play Trailer");
+        event(2,KEY_ENTER);frame();for(int i=0;i<5;++i)frame();
+        check(game.exhibition->attract&&renderer.attractVideoPlaying(),"held activation Enter does not dismiss manual trailer");
+        event(1,KEY_ENTER);frame();frame();key(KEY_SPACE);frame();
+        check(game.exhibition->title&&!game.exhibition->attract,"manual title trailer returns safely to title");
+        click(200,715);frame();check(game.exhibition->attract,"title Play Trailer mouse button");
+        key(KEY_ESCAPE);frame();
+        click(200,445);frame();game.run->player.hp=2;key(KEY_ESCAPE);
+        const auto manualPaused=snapshot(game);check(game.paused,"manual review begins paused");
+        click(200,685);frame();check(game.exhibition->attract,"pause Play Trailer mouse button");
+        for(int i=0;i<5;++i)frame();
+        key(KEY_Q);frame();
+        check(game.paused&&!game.exhibition->title&&!game.exhibition->attract&&snapshot(game)==manualPaused,"manual trailer returns to same paused run; wake Q cannot spend a bomb");
+        capture("11-manual-return.png");
+        std::cout<<"PASS title/pause Play Trailer, keyboard activation, held-key guard and exact paused-run return\n";
         renderer.unload();CloseWindow();std::filesystem::remove_all(directory);
         std::cout<<"PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression\n";
         return 0;

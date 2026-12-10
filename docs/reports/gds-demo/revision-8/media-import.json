@@ -1,0 +1,14 @@
+{
+  "source": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+  "source_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "duration_seconds": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "files": {
+    "trailer.mpg": "2f5763c0a76e261704452309955e30ba33875f5bae4b846fe588055d5369a98b",
+    "trailer.ogg": "83d708273dcc6badf0db4c3fff53308509a25f80867454b3c0d54f98e397fce8"
+  }
+}
