@@ -321,6 +321,26 @@ int main(int argc,char **argv) {
         check(game.paused&&!game.exhibition->title&&!game.exhibition->attract&&snapshot(game)==manualPaused,"manual trailer returns to same paused run; wake Q cannot spend a bomb");
         capture("11-manual-return.png");
         std::cout<<"PASS title/pause Play Trailer, keyboard activation, held-key guard and exact paused-run return\n";
+#if defined(__linux__) && !defined(__EMSCRIPTEN__)
+        const int windowedWidth=GetScreenWidth(),windowedHeight=GetScreenHeight();
+        const auto beforeFullscreen=snapshot(game);
+        for(int repeat=0;repeat<2;++repeat) {
+            // The desktop may place a restored window on another monitor.
+            const int monitor=GetCurrentMonitor();
+            const int desktopWidth=GetMonitorWidth(monitor),desktopHeight=GetMonitorHeight(monitor);
+            game.perform(Action::ExhibitionFullscreen);
+            for(int i=0;i<4;++i)frame();
+            std::cout<<"FULLSCREEN repeat="<<repeat<<" monitor="<<monitor<<" expected="<<desktopWidth<<'x'<<desktopHeight
+                     <<" actual="<<GetScreenWidth()<<'x'<<GetScreenHeight()<<'\n';
+            check(IsWindowFullscreen()&&!IsWindowState(FLAG_BORDERLESS_WINDOWED_MODE),"Linux requests real fullscreen, not an undecorated window");
+            check(GetScreenWidth()==desktopWidth&&GetScreenHeight()==desktopHeight,"fullscreen uses current monitor resolution");
+            check(snapshot(game)==beforeFullscreen&&game.paused,"fullscreen preserves paused attempt");
+            game.perform(Action::ExhibitionFullscreen);
+            for(int i=0;i<4;++i)frame();
+            check(!IsWindowFullscreen()&&GetScreenWidth()==windowedWidth&&GetScreenHeight()==windowedHeight,"leaving fullscreen restores windowed dimensions");
+        }
+        std::cout<<"PASS Linux fullscreen/native resolution/window restoration and paused state\n";
+#endif
         renderer.unload();CloseWindow();std::filesystem::remove_all(directory);
         std::cout<<"PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression\n";
         return 0;

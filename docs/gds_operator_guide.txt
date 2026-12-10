@@ -4,6 +4,8 @@ Extract the ENTIRE ZIP to a writable local folder. Keep the game folder intact.
 Linux is the main booth build; Windows is the backup.
 Run Play Roughshod.sh on Linux, or double-click Play Roughshod.cmd on Windows.
 The launcher opens the demo fullscreen. The title/pause menu can toggle it.
+Linux uses native fullscreen so Ubuntu's top panel and dock can be hidden;
+Windows retains borderless fullscreen. Toggling back restores the window size.
 Neither package requires network, Steam login or the source checkout.
 
 The candidate seed is recorded in game/assets/gds/demo.cfg and BUILD.json.

@@ -7,6 +7,7 @@
 #include "platform/Browser.hpp"
 #include "render/Renderer.hpp"
 #include "platform/Assets.hpp"
+#include "platform/WindowMode.hpp"
 #include <algorithm>
 #include <charconv>
 #include <chrono>
@@ -380,7 +381,7 @@ int main(int argc, char **argv) {
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --gds-data-dir DIR  Separate exhibition session directory (optional)\n"
-                         "  --fullscreen        Start borderless fullscreen\n";
+                         "  --fullscreen        Start fullscreen (native on Linux, borderless on Windows)\n";
             std::cout << "DeathWard\n  --practice-batch4     Play Bouncer/Quakey/Gas Dwarf/two Clacks\n  --practice-batch3     Play the five Charger-family enemies\n  --practice-batch2     Play Fly/Pooter/Attack Fly/Spider/Mulligan practice encounter\n  --expedition         Start directly in a playable expedition\n  --editor             Open the 3D town editor\n  --town DIRECTORY     "
                          "Town pack to edit (with --editor)\n  --save PATH          Separate campaign file\n "
                          " --balance-preset PATH  Load and remember player/enemy/view/map settings\n "
@@ -559,7 +560,7 @@ int main(int argc, char **argv) {
         SetWindowMinSize(1024, 640);
 #endif
         SetExitKey(KEY_NULL);
-        if(fullscreen)ToggleBorderlessWindowed();
+        if(fullscreen)dw::toggleDesktopFullscreen();
         if(gdsDemo&&balancePresetPath.empty())balancePresetPath=dw::sourceAssetDirectory()/"gds"/"preset.json";
         if(gdsDemo&&expeditionSeedText.empty())expeditionSeedText=dw::exhibitionSeed();
 #ifdef __EMSCRIPTEN__

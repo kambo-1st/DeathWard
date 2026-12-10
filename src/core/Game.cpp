@@ -1,6 +1,7 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
 #include "core/ExhibitionConfig.hpp"
+#include "platform/WindowMode.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "world/ShopCartGeometry.hpp"
 #include "render/AnimalModels.hpp"
@@ -376,7 +377,7 @@ void Game::perform(Action action) {
             case Action::ExhibitionTitle:
                 restartExhibition(true);return;
             case Action::ExhibitionFullscreen:
-                ToggleBorderlessWindowed();return;
+                toggleDesktopFullscreen();return;
             default:return;
             }
             if(action==Action::Resume||action==Action::CloseControls)exhibition->inputReady=false;
