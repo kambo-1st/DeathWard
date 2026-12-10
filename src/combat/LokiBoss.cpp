@@ -34,9 +34,9 @@ EntityId Simulation::spawnLoki(MonsterId id,Vector3 center) {
     }
     EntityId group=0;
     for(int body=0;body<p.bodies;++body) {
-        const auto entity=spawn(EnemyKind::Boss,positions[size_t(body)]);
+        const auto entity=spawn(EnemyKind::Monster,positions[size_t(body)]);
         auto &e=enemies.back();if(!group)group=entity;
-        e.monster=id;e.bossKind=BossKind::Isaac;e.bossGroup=group;e.bossHalf=body;
+        e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;e.bossGroup=group;e.bossHalf=body;
         e.hp=e.maxHp=d.hp;e.radius=d.radius;e.position=positions[size_t(body)];e.home=e.position;
         e.facing={0,0,1};e.cooldown=p.initialDelay+float(body)*p.volleyInterval;
     }

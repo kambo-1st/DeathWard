@@ -1,0 +1,107 @@
+{
+  "audited_at": "2026-11-13T17:55:07.590664+00:00",
+  "action": "inspection only; no artifacts deleted",
+  "artifact_root": "/home/kambo/workspace/DeathWard/artifacts",
+  "authorized_tmp_cleanup": "/home/kambo/workspace/DeathWard/docs/reports/maintenance/tmp-cleanup-2026-11-13/cleanup-result.json",
+  "candidates": [
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07",
+      "allocated_bytes": 5941313536
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/review.git",
+      "allocated_bytes": 3982721024
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/dependency-source",
+      "allocated_bytes": 78442496
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/build",
+      "allocated_bytes": 234496000
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/dependency-source",
+      "allocated_bytes": 78442496
+    }
+  ],
+  "candidate_count": 20,
+  "estimated_reclaimable_bytes": 12740481024,
+  "preserve": [
+    "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07.tar.zst",
+    "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07.tar.zst.sha256",
+    "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07.tar.zst.verification.json",
+    "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle",
+    "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle.sha256",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-01"
+  ],
+  "preserve_additionally": "All push-repair records/scripts, all reproducibility run logs/manifests and top-level reports, current review presets/captures, unique art exports and remaining research.",
+  "in_use_references_detected_before_audit": false,
+  "remaining": "Reviewed candidate cleanup complete. Retained archives/reports/presets and smaller unique art/research/recovery material remain; further deletion requires separate selection and preservation checks.",
+  "execution": {
+    "status": "complete",
+    "record": "cleanup-result.json",
+    "deleted_directories": 20,
+    "reclaimed_bytes": 12740464640
+  }
+}

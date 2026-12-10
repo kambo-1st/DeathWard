@@ -1,0 +1,12 @@
+{
+  "status": "selected_A_refinement_enabled",
+  "triangles_in_isolated_wall": 200,
+  "quad_faces": 41,
+  "larger_polygon_faces": 11,
+  "localized_chips": 4,
+  "remaining": [
+    "Original terrace bands and some constrained narrow faces remain",
+    "Visual review against target still needed; no exact-match claim",
+    "No controlled frame-time benchmark or WASM check"
+  ]
+}

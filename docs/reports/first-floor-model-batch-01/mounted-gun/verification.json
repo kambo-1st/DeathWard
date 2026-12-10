@@ -1,0 +1,47 @@
+{
+  "selected": "A mounted Frontier chain gun; human visual acceptance pending",
+  "native_build": "pass",
+  "focused_ctests": {
+    "horf_stationary_shooting": "pass",
+    "yellow_plate_delivery": "pass",
+    "coin_beggar_delivery": "pass",
+    "beggar_explosion_delivery": "pass"
+  },
+  "actual_game_renderer": "pass",
+  "rendered_undrawn_state_comparison_ticks": 900,
+  "existing_horf_shot_and_wolf_charge": "pass",
+  "aim_frame_samples": 28,
+  "original_candidate_assembly_difference_pixels": 3,
+  "assembly_comparison_size": [
+    1280,
+    800
+  ],
+  "assembly_pixel_rgb_delta_threshold": 5,
+  "barrel_axis_height": 0.69,
+  "carriage_fixed_under_aim_fire": true,
+  "real_shot_kills": "pass",
+  "statuses_flash_three_outlines": "pass",
+  "beggar_pose_samples": 20,
+  "natural_beggar_donation_prize_departure": "pass",
+  "beggar_inventory_bomb_revisit": "pass",
+  "same_build_save_retry_apply": "pass",
+  "unchanged_accepted_preset": true,
+  "combat_world_mechanics_diff_from_checkpoint": [],
+  "staged_assets_match": true,
+  "review_normal_half_hearts": 6,
+  "review_test_coins": 20,
+  "zoom_percent": 165,
+  "inspected_captures": [
+    "entry.png",
+    "gun-detail-0.png",
+    "gun-detail-1.png",
+    "gun-detail-2.png",
+    "gun-detail-3.png"
+  ],
+  "remaining": [
+    "Human gun/wolf/Miner01 visual acceptance and batch commit",
+    "Previously recorded Princess23.3 starting-kit bot and canyon-shadow regressions",
+    "Other art, broad performance/native parity and cross-build save migration",
+    "Web build/playtest not performed"
+  ]
+}

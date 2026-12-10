@@ -1,0 +1,18 @@
+{
+  "parent": "fc6a3930",
+  "replaced_objects": [
+    "SegmentedBoss",
+    "LokiBoss",
+    "HornfelBoss"
+  ],
+  "results": {
+    "seed153-parent": {
+      "exit": 0,
+      "source_sha256": "a2c87f8424c8bf43df5b942a6863b0963aca6cdfb4a0ae12f0c499ebb5fa1374"
+    },
+    "tuff-parent": {
+      "exit": 1,
+      "source_sha256": "5bbee522e270daa23e28bf423cf17b67edaf55e12fb6036b33c0189b86006ac2"
+    }
+  }
+}

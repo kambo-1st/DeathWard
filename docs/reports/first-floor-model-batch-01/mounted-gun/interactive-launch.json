@@ -1,0 +1,22 @@
+{
+  "pid": 2397023,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-model-batch",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/mounted-gun/campaign.save"
+  ],
+  "review": "Selected A: mounted gun Horf; unchanged wolf Charger and Miner01",
+  "seed": 2,
+  "displayed_room": 1,
+  "normal_red_half_hearts": 6,
+  "god_mode": false,
+  "test_coins": 20,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true,
+  "binary_sha256": "a4c8e0e12f2fd0169e69ae5ea6e29a8d0d9a591daa7cad4c76edbf0bcd17b622"
+}

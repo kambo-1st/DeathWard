@@ -1,0 +1,58 @@
+{
+  "request": "Is there a bison? I think it will be better then a wolf?",
+  "asset_identity": "Cape buffalo, per source selection/texture names; no American bison found locally",
+  "production_change": false,
+  "selection_pending": false,
+  "assets": [
+    {
+      "asset": "assets/animals/buffalo.glb",
+      "sha256": "fb6c93dbc366afc265ae2be041a40dd685bf959acf5953a626be8be50eddddb5",
+      "clips": [
+        "Attack",
+        "AttackV2",
+        "Death",
+        "DeathV2",
+        "Idle",
+        "IdleLeft",
+        "IdleLeftV2",
+        "IdleRight",
+        "IdleRightV2",
+        "IdleToRun",
+        "IdletoRun",
+        "IdleToWalk",
+        "IdletoWalk",
+        "IdleV2",
+        "Run",
+        "RuntoIdle",
+        "RunToIdle",
+        "RunV2",
+        "Walk",
+        "WalkToIdle",
+        "WalktoIdle",
+        "WalkV2"
+      ]
+    },
+    {
+      "asset": "assets/animals/wolf.glb",
+      "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+      "clips": [
+        "Attack",
+        "Death",
+        "Howl",
+        "Idle",
+        "Run",
+        "Walk"
+      ]
+    }
+  ],
+  "sampled_clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack"
+  ],
+  "preview_count": 4,
+  "visual_acceptance": "pending",
+  "subsequent_selection": "yes use a Cape buffalo",
+  "current_report": "../buffalo-integration/README.md"
+}

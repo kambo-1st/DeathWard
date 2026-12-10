@@ -1,0 +1,2137 @@
+MSBuild version 17.11.9+a69bbaaf5 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/external/glfw/src/CMakeLists.txt
+  glfw.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\external\glfw\src\glfw.dir\Release\glfw.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/_deps/raylib-src/src/CMakeLists.txt
+  raylib.vcxproj -> C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\_deps\raylib-build\raylib\Release\raylib.lib
+  Building Custom Rule C:/Users/bohus/AppData/Local/Roughshod/gds-build/source/CMakeLists.txt
+  ExpeditionSave.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/persistence/ExpeditionSave.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  BalancePreset.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/core/BalancePreset.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\BalancePreset.cpp(471,55): warning C4244: 'argument': conversion from 'const int' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  ContentId.cpp
+  Mechanics.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/content/Mechanics.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\content\Mechanics.cpp(1406,24): error C1061: compiler limit: blocks nested too deeply [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  EncounterVariants.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/content/EncounterVariants.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\content\EncounterVariants.cpp(227,54): warning C4456: declaration of 'choice' hides previous local declaration [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\content\EncounterVariants.cpp(220,52):
+      see declaration of 'choice'
+  
+  Monstro.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Monstro.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Monstro.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Monstro.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Duke.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Duke.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Duke.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Duke.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  MonsterBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MonsterBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MonsterBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MonsterBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  LokiBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LokiBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LokiBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LokiBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  HornfelBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  HornfelDecoys.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelDecoys.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelDecoys.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelDecoys.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  HornfelEscorts.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelEscorts.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelEscorts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HornfelEscorts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  RailTraffic.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RailTraffic.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RailTraffic.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RailTraffic.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  RoomProps.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoomProps.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoomProps.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoomProps.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  EnvironmentActors.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnvironmentActors.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnvironmentActors.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnvironmentActors.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  SegmentedBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SegmentedBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SegmentedBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SegmentedBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  ShellBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ShellBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ShellBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ShellBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  BoomFlies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BoomFlies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BoomFlies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BoomFlies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  BloatBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BloatBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BloatBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BloatBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Charging.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charging.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charging.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charging.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Generating Code...
+  Compiling...
+  Companions.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Companions.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Companions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Companions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Companions.cpp(7,48): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  Statues.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Statues.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Statues.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Statues.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  OwnedComponents.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/OwnedComponents.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/OwnedComponents.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/OwnedComponents.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Behavior.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Behavior.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Behavior.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Behavior.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  FireReactions.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireReactions.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireReactions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireReactions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Mortality.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mortality.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mortality.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mortality.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  LobWalkers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LobWalkers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LobWalkers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LobWalkers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  HeadShooters.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HeadShooters.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HeadShooters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/HeadShooters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  MawFamily.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MawFamily.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MawFamily.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MawFamily.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Spitties.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spitties.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spitties.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spitties.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  CardinalWalkers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CardinalWalkers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CardinalWalkers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CardinalWalkers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Brains.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Brains.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Brains.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Brains.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  LinkedHeads.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LinkedHeads.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LinkedHeads.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LinkedHeads.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Babies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Babies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Babies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Babies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Vis.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Vis.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Vis.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Vis.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Guts.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Guts.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Guts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Guts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Mirrors.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mirrors.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mirrors.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mirrors.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Leeches.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leeches.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leeches.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leeches.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Lumps.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lumps.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lumps.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lumps.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  RoundWorm.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoundWorm.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoundWorm.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RoundWorm.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Generating Code...
+  Compiling...
+  AdultLeeches.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdultLeeches.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdultLeeches.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdultLeeches.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Dips.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dips.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dips.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dips.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  MemBrains.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MemBrains.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MemBrains.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MemBrains.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  MasksAndRemnants.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MasksAndRemnants.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MasksAndRemnants.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/MasksAndRemnants.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  ReturningBodies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ReturningBodies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ReturningBodies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/ReturningBodies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Hosts.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hosts.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hosts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hosts.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Mushrooms.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mushrooms.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mushrooms.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Mushrooms.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  TargetHops.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/TargetHops.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/TargetHops.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/TargetHops.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Leapers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leapers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Leapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  AdaptiveArmor.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdaptiveArmor.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdaptiveArmor.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/AdaptiveArmor.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Eggies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Eggies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Eggies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Eggies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  BuzzFlies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BuzzFlies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BuzzFlies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BuzzFlies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Evaders.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Evaders.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Evaders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Evaders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Swimmers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Swimmers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Swimmers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Swimmers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Spiders.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spiders.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spiders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Spiders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Hardies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hardies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hardies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hardies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Dannies.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dannies.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dannies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Dannies.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Faceless.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Faceless.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Faceless.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Faceless.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Gapers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Gapers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Gapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Gapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  GroundPursuit.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/GroundPursuit.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/GroundPursuit.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/GroundPursuit.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Generating Code...
+  Compiling...
+  EnemyStatuses.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnemyStatuses.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnemyStatuses.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/EnemyStatuses.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  CreatureCycles.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CreatureCycles.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CreatureCycles.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CreatureCycles.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Champions.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Champions.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Champions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Champions.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Champions.cpp(6,22): warning C4244: '=': conversion from 'int' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Champions.cpp(90,60): warning C4244: '=': conversion from 'int' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  Charm.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charm.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charm.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Charm.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  BlackGlobin.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BlackGlobin.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BlackGlobin.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/BlackGlobin.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  LeperFlesh.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LeperFlesh.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LeperFlesh.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LeperFlesh.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Lepers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lepers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lepers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Lepers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  RottenGapers.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RottenGapers.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RottenGapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RottenGapers.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  SmallMaggots.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SmallMaggots.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SmallMaggots.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SmallMaggots.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Headless.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Headless.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Headless.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Headless.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  RockSpiders.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RockSpiders.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RockSpiders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/RockSpiders.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  SpiderVariants.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SpiderVariants.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SpiderVariants.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/SpiderVariants.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  LongLegs.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LongLegs.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LongLegs.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/LongLegs.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Boils.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Boils.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Boils.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Boils.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Willos.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Willos.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Willos.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Willos.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  FireWaves.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireWaves.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireWaves.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FireWaves.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Hopping.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hopping.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hopping.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/Hopping.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Hopping.cpp(104,21): warning C4456: declaration of 'target' hides previous local declaration [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Hopping.cpp(57,10):
+      see declaration of 'target'
+  
+  Cinematic.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/cinematic/Cinematic.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\cinematic\Cinematic.cpp(280,21): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  TownDocument.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownDocument.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\TownDocument.cpp(177,17): warning C4458: declaration of 'ownsAnimals' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\TownDocument.hpp(72,10):
+      see declaration of 'dw::TownDocument::ownsAnimals'
+  
+  TownWalkArea.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownWalkArea.cpp')
+  
+  Generating Code...
+  Compiling...
+  Particles.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Particles.cpp')
+  
+  ObjectAnimation.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/ObjectAnimation.cpp')
+  
+  TownNavigation.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownNavigation.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownNavigation.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownNavigation.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  HubWorld.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/HubWorld.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/HubWorld.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/HubWorld.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  Animals.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Animals.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Animals.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Animals.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  TownCharacters.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownCharacters.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownCharacters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/TownCharacters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  ArrivalQuest.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/ArrivalQuest.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/ArrivalQuest.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/ArrivalQuest.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  SaveSlots.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/SaveSlots.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/SaveSlots.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/SaveSlots.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  FlagCloth.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/FlagCloth.cpp')
+  
+  Campaign.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Campaign.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Campaign.cpp(434,35): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Campaign.cpp(437,33): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  Expedition.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Expedition.cpp')
+  
+  Dungeon.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Dungeon.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(216,26): warning C4456: declaration of 'cell' hides previous local declaration [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(155,20):
+      see declaration of 'cell'
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(337,21): warning C4456: declaration of 'axis' hides previous local declaration [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(138,10):
+      see declaration of 'axis'
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(512,24): warning C4457: declaration of 'seed' hides function parameter [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(92,23):
+      see declaration of 'seed'
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         with [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         [ [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:             _Ty=int [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         ] [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         and [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         [ [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:             _Ty2=float [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54): warning C4244:         ] [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Dungeon.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\utility(247,54):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(240,43):
+          see reference to function template instantiation 'std::pair<const int,float>::pair<int,int,0>(_Other1 &&,_Other2 &&) noexcept' being compiled
+          with
+          [
+              _Other1=int,
+              _Other2=int
+          ]
+              C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.cpp(240,42):
+              see the first reference to 'std::pair<const int,float>::pair' in 'dw::Arena::{ctor}::<lambda_3>::operator ()'
+  
+  SecretRoom.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/SecretRoom.cpp')
+  
+  RailNetwork.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/RailNetwork.cpp')
+  
+  RailArena.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/RailArena.cpp')
+  
+  FlightNavigation.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/FlightNavigation.cpp')
+  
+  Breakables.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/Breakables.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Breakables.cpp(82,21): warning C4458: declaration of 'bounds' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\Dungeon.hpp(146,9):
+      see declaration of 'dw::Arena::bounds'
+  
+  SourceFloorContents.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/SourceFloorContents.cpp')
+  
+  RoomHeartLayouts.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/RoomHeartLayouts.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\RoomHeartLayouts.cpp(115,32): warning C4457: declaration of 'seed' hides function parameter [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\RoomHeartLayouts.cpp(24,46):
+      see declaration of 'seed'
+  
+  FloorDressing.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/FloorDressing.cpp')
+  
+  Generating Code...
+  Compiling...
+  FloorEncounters.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FloorEncounters.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FloorEncounters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/FloorEncounters.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  CanyonBoss.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CanyonBoss.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CanyonBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(89,8):
+      see declaration of 'dw::Event'
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38):
+      the template instantiation context (the oldest one first) is
+          C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(95,23):
+          see reference to class template instantiation 'std::deque<dw::Event,std::allocator<dw::Event>>' being compiled
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(610,58):
+          see reference to class template instantiation 'std::_Deque_val<std::_Deque_simple_types<_Ty>>' being compiled
+          with
+          [
+              _Ty=dw::Event
+          ]
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(543,29): warning C4458: declaration of 'id' hides class member [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/combat/CanyonBoss.cpp')
+      C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\combat\Simulation.hpp(496,14):
+      see declaration of 'dw::Enemy::id'
+  
+  CanyonTerrain.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CanyonTerrain.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\CanyonTerrain.cpp(146,44): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\CanyonTerrain.cpp(146,34): warning C4244: 'initializing': conversion from 'double' to 'const float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  CanyonAppearance.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CanyonAppearance.cpp')
+  
+  CliffWallTopology.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CliffWallTopology.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\CliffWallTopology.cpp(76,17): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\CliffWallTopology.cpp(76,55): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  CliffFacetRefinement.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CliffFacetRefinement.cpp')
+  
+  CanyonRiver.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CanyonRiver.cpp')
+  
+  CanyonRoad.cpp
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\core\Types.hpp(70,36): warning C4146: unary minus operator applied to unsigned type, result still unsigned [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  (compiling source file '../source/src/world/CanyonRoad.cpp')
+  
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\world\CanyonRoad.cpp(205,67): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+  RoomGraph.cpp

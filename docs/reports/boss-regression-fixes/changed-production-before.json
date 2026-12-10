@@ -1,0 +1,5 @@
+{
+  "src/combat/SegmentedBoss.cpp": "00784b7ee4805c1c83d26fee588685a24748d41cdf493549b6384c26e7662fe4",
+  "src/combat/LokiBoss.cpp": "d0f2d4257d613d428e332d810155ff70b55b3014f12f8f9368494d2a5d4470e6",
+  "src/combat/HornfelBoss.cpp": "8962f13e50e7e74474b18c18fd67e3d9f0c88287d4b9a03079b9354ca90731e5"
+}

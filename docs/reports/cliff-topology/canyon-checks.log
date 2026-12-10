@@ -1,0 +1,30 @@
+CONFIG validated_parameters=12 default_loaded=1
+FOOTPRINT exact_triangle_clip=PASS narrow_ledge=PASS vertical_riser=PASS flat_ground=PASS
+SPATIAL displaced_height=PASS displaced_ray=PASS displaced_support=PASS
+TOPOLOGY patches=4686 unchanged_corners=21186 triangles=573222 budget=703624
+SURFACES seed=0 river=0 caps=108264 walls=42628.3 bevels=19063.7
+TOPOLOGY patches=4700 unchanged_corners=21185 triangles=572754 budget=703624
+SURFACES seed=0 river=1 caps=108065 walls=42574.9 bevels=18953.8
+TOPOLOGY patches=4206 unchanged_corners=19473 triangles=527185 budget=654840
+SURFACES seed=1 river=0 caps=101199 walls=38761 bevels=17502
+TOPOLOGY patches=4720 unchanged_corners=20404 triangles=602342 budget=819192
+SURFACES seed=1 river=1 caps=126602 walls=43000.9 bevels=19155.2
+TOPOLOGY patches=3629 unchanged_corners=16823 triangles=464162 budget=606752
+SURFACES seed=2 river=0 caps=93237.3 walls=34241 bevels=14986.7
+TOPOLOGY patches=4033 unchanged_corners=16919 triangles=522004 budget=751648
+SURFACES seed=2 river=1 caps=115604 walls=36872.6 bevels=16411.9
+TOPOLOGY patches=4007 unchanged_corners=16492 triangles=470747 budget=599040
+SURFACES seed=3 river=0 caps=91683 walls=35398.8 bevels=15346.9
+TOPOLOGY patches=4358 unchanged_corners=17386 triangles=531762 budget=732160
+SURFACES seed=3 river=1 caps=112087 walls=38762 bevels=16769.5
+TOPOLOGY patches=2991 unchanged_corners=12182 triangles=382912 budget=549360
+SURFACES seed=42 river=0 caps=84677.1 walls=27017.8 bevels=12245.8
+TOPOLOGY patches=3004 unchanged_corners=12172 triangles=382458 budget=549360
+SURFACES seed=42 river=1 caps=84562.5 walls=27006.9 bevels=12107.3
+TOPOLOGY patches=3334 unchanged_corners=15998 triangles=437691 budget=563872
+SURFACES seed=1866 river=0 caps=85718.2 walls=31930.7 bevels=14435.3
+FACE_SCOPE floors_caps=unchanged elevations=unchanged decorations=unchanged
+TOPOLOGY patches=3657 unchanged_corners=16711 triangles=499267 budget=701088
+SURFACES seed=1866 river=1 caps=106545 walls=35278.5 bevels=15883
+GEOMETRY maps=12 categories=4 asset_roles=5 candidates=21268 collision_room_checks=180 original_highland_median=7.55781 visual_highland_median=3.56685 original_max=10.7415 visual_max=6.8 appearance_mean_ms=2012.57
+PASS canyon visual determinism, collision invariance, support, water/road clearance and reversible config

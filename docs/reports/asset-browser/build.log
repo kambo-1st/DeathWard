@@ -1,0 +1,12 @@
+[  0%] Building C object CMakeFiles/deathward_asset_browser_fbx.dir/tools/asset_browser/third_party/ufbx.c.o
+Consolidate compiler generated dependencies of target glfw
+[ 66%] Built target glfw
+Consolidate compiler generated dependencies of target raylib
+[ 83%] Built target raylib
+[100%] Linking C static library libdeathward_asset_browser_fbx.a
+[100%] Built target deathward_asset_browser_fbx
+[100%] Building CXX object CMakeFiles/deathward_asset_browser.dir/tools/asset_browser/main.cpp.o
+[100%] Building CXX object CMakeFiles/deathward_asset_browser.dir/tools/asset_browser/AssetInventory.cpp.o
+[100%] Building CXX object CMakeFiles/deathward_asset_browser.dir/tools/asset_browser/FbxPreview.cpp.o
+[100%] Linking CXX executable deathward_asset_browser
+[100%] Built target deathward_asset_browser

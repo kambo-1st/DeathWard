@@ -1,0 +1,30 @@
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Built target deathward_video
+[ 80%] Built target deathward_core
+[ 84%] Built target deathward_skinning
+[ 88%] Built target deathward_cloth
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_runtime_assets
+[100%] Built target deathward
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Built target deathward_video
+[ 80%] Built target deathward_core
+[ 88%] Built target deathward_cloth
+[ 88%] Built target deathward_skinning
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_runtime_assets
+[100%] Built target deathward_gds_tests
+[  8%] Built target glfw
+[ 13%] Built target raylib
+[ 13%] Built target deathward_video
+[ 86%] Built target deathward_core
+[ 91%] Built target deathward_cloth
+[ 95%] Built target deathward_skinning
+[ 95%] Built target deathward_particles
+[100%] Built target deathward_mission_lighting
+[100%] Built target deathward_runtime_assets
+[100%] Built target deathward_trailer_tests

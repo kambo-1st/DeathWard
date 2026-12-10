@@ -1,0 +1,17 @@
+{
+  "pid": 2905390,
+  "args": [
+    "build/deathward",
+    "--expedition",
+    "--seed",
+    "1",
+    "--review-actives",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/pw-a02-book-of-shadows/campaign.save",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json"
+  ],
+  "started": "2026-11-17T09:12:28.004873+01:00",
+  "human_acceptance": "pending"
+}

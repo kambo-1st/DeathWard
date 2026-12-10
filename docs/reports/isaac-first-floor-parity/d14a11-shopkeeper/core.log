@@ -1,0 +1,18 @@
+PASS 4120 native keeper outcome and RNG comparisons
+PASS size=0.75 outcome=0 shots/blast/drops/revisit/Apply
+PASS size=0.75 outcome=1 shots/blast/drops/revisit/Apply
+PASS size=0.75 outcome=2 shots/blast/drops/revisit/Apply
+PASS size=0.75 outcome=3 shots/blast/drops/revisit/Apply
+PASS size=0.75 outcome=4 shots/blast/drops/revisit/Apply
+PASS size=1 outcome=0 shots/blast/drops/revisit/Apply
+PASS size=1 outcome=1 shots/blast/drops/revisit/Apply
+PASS size=1 outcome=2 shots/blast/drops/revisit/Apply
+PASS size=1 outcome=3 shots/blast/drops/revisit/Apply
+PASS size=1 outcome=4 shots/blast/drops/revisit/Apply
+PASS size=1.5 outcome=0 shots/blast/drops/revisit/Apply
+PASS size=1.5 outcome=1 shots/blast/drops/revisit/Apply
+PASS size=1.5 outcome=2 shots/blast/drops/revisit/Apply
+PASS size=1.5 outcome=3 shots/blast/drops/revisit/Apply
+PASS size=1.5 outcome=4 shots/blast/drops/revisit/Apply
+PASS natural seed68 coins and next-floor configuration/state boundaries
+PASS keeper damage/availability/capacity and schema56 boundaries

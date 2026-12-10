@@ -1,0 +1,20 @@
+{
+  "source": "assets/western/western.glb",
+  "source_sha256": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37",
+  "meshes": [
+    {
+      "source_node": "skull",
+      "output": "skull.glb",
+      "sha256": "0791d9043932110a5a36e98cfef57deb9a5cc711723931c5bc102a23a6016c02",
+      "vertices": 786,
+      "polygons": 272
+    },
+    {
+      "source_node": "crate",
+      "output": "crate.glb",
+      "sha256": "f30301c6c0cd325096e822b5f58ae5207f292e0724d7dff57a3fbbfd33aeaf80",
+      "vertices": 1022,
+      "polygons": 560
+    }
+  ]
+}

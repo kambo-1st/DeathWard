@@ -1,0 +1,21 @@
+{
+  "pid": 2201246,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-model-batch",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/campaign.save"
+  ],
+  "seed": 2,
+  "displayed_room": 1,
+  "review": "Combined skull Horf, rat Charger and Miner01 beggar; explicit visual test fixture",
+  "normal_red_half_hearts": 6,
+  "god_mode": false,
+  "test_coins": 20,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true
+}

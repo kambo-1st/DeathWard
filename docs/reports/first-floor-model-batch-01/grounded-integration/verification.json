@@ -1,0 +1,46 @@
+{
+  "stage": "Horf bandit rejected; stationary replacement choice pending",
+  "commit_pending": true,
+  "base_checkpoint": "645c9889",
+  "build": "pass",
+  "actual_game_renderer": "pass",
+  "drawn_undrawn_ticks": 900,
+  "ordinary_HP_radius_unchanged": true,
+  "full_preset_unchanged": true,
+  "muzzle_samples": 7,
+  "held_muzzle_relative": [
+    -0.18,
+    0.69,
+    0.5117
+  ],
+  "recoil_frame4_muzzle_relative": [
+    -0.18,
+    0.7735,
+    0.435661
+  ],
+  "checks": [
+    "unchanged Horf firing and ordinary Charger rush",
+    "real player projectile kills",
+    "Freeze pose hold",
+    "half shrink",
+    "per-draw hit flash reset",
+    "all three occluded silhouettes",
+    "20 beggar phase poses",
+    "natural contact donation/prize/departure",
+    "real bomb destruction",
+    "exact same-build save/resume/retry",
+    "staged Apply boundary",
+    "pristine paused normal-health handoff"
+  ],
+  "focused_core_suites_passed": 4,
+  "known_unchanged_failure": "Princess23.3 synthetic starting-kit bot, recorded in parent charger-regression-scope.json; not part of ordinary wolf mapping",
+  "runtime_assets": "runtime-assets.json",
+  "human_acceptance": false,
+  "miner": "unchanged; separate acceptance pending",
+  "web_playtest": false,
+  "broad_performance": false,
+  "full_native_parity": false,
+  "cross_build_save_migration": false,
+  "interactive": "interactive-launch.json",
+  "feedback": "../stationary-candidates/human-feedback.json"
+}

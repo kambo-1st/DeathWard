@@ -1,0 +1,30 @@
+{
+  "accepted_insect_commit": "2a61a029",
+  "candidate": "A \u2014 Thug02",
+  "pid": 2057394,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-source-room",
+    "51",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-gaper-models/thug02/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-gaper-models/thug02/campaign.save",
+  "binary_sha256": "80deb0017dac7986f432028b683e7b70eca4006b60e94bad26b6399ecbee5e92",
+  "prepared_paused": true,
+  "normal_health_half_hearts": 6,
+  "zoom_percent": 165,
+  "human_in_game_acceptance": "pending",
+  "animal_animation_check": "animal-animation-check.md",
+  "remaining": [
+    "Headless Gusher form",
+    "Round Worm",
+    "Bosses and other identities",
+    "Temporary props/pickups",
+    "Broader visual/performance acceptance"
+  ]
+}

@@ -1,0 +1,17 @@
+[ 11%] Built target glfw
+[ 15%] Built target raylib
+[ 15%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BuzzFlies.cpp.o
+[ 15%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RoomHeartLayouts.cpp.o
+[ 15%] Built target deathward_runtime_assets
+[ 15%] Linking CXX static library libdeathward_core.a
+[ 80%] Built target deathward_core
+[ 84%] Built target deathward_cloth
+[ 84%] Built target deathward_mission_lighting
+[ 88%] Built target deathward_skinning
+[ 92%] Built target deathward_particles
+[ 92%] Linking CXX executable deathward
+[100%] Built target deathward
+Consolidate compiler generated dependencies of target deathward_core
+[ 94%] Built target deathward_core
+[ 94%] Linking CXX executable deathward_room_props_tests
+[100%] Built target deathward_room_props_tests

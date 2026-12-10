@@ -1,0 +1,5 @@
+PASS 63 native force cases / 567 actual Simulation states across tuning and frame partitions
+PASS independent movement, cadence/partitions, contact/dodge and floor transition
+PASS schema51 round trip, migration and invalid-value rejection
+PASS source414 seed=11 room=5 size=1.1 range=7-9 fitted_cell=1.02168 complete contents, real kills/poop/revisit and unrestricted Apply
+FAIL complete414 exists at compatible size

@@ -1,0 +1,448 @@
+{
+  "observed_at": "2026-11-30T22:24:39+01:00",
+  "basis": "Regular-file mtime and ctime; ctime is local inode change, not creation or reliable last use. Access times are not used to assert inactivity. Bundled browser mtimes can predate installation.",
+  "deleted": false,
+  "caches": [
+    {
+      "path": "/home/kambo/.cache/pip",
+      "regular_files": 641,
+      "allocated_bytes": 2282758144,
+      "oldest_modified": "2023-03-05T21:49:12+01:00",
+      "newest_modified": "2026-11-29T11:56:46+01:00",
+      "oldest_local_change": "2023-03-05T21:49:12+01:00",
+      "newest_local_change": "2026-11-29T11:56:46+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 1967996928,
+        "30-90d": 181817344,
+        "7-30d": 27955200,
+        "<7d": 63700992,
+        "90-180d": 41287680
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 1967996928,
+        "30-90d": 181817344,
+        "7-30d": 27955200,
+        "<7d": 63700992,
+        "90-180d": 41287680
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 2290761728
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright",
+      "regular_files": 2416,
+      "allocated_bytes": 3860938752,
+      "oldest_modified": "2025-10-05T14:21:58+02:00",
+      "newest_modified": "2026-11-13T20:30:35+01:00",
+      "oldest_local_change": "2025-10-05T14:21:58+02:00",
+      "newest_local_change": "2026-11-13T20:30:35+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 2200899584,
+        "7-30d": 684703744,
+        "90-180d": 975331328,
+        "30-90d": 4096
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 2200899584,
+        "7-30d": 684703744,
+        "90-180d": 975331328,
+        "30-90d": 4096
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 3861467136
+    },
+    {
+      "path": "/home/kambo/.cache/puppeteer",
+      "regular_files": 262,
+      "allocated_bytes": 604213248,
+      "oldest_modified": "2025-10-23T23:46:15+02:00",
+      "newest_modified": "2025-10-23T23:46:28+02:00",
+      "oldest_local_change": "2025-10-23T23:46:15+02:00",
+      "newest_local_change": "2025-10-23T23:46:28+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 604213248
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 604213248
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 604295168
+    },
+    {
+      "path": "/home/kambo/.cache/yarn",
+      "regular_files": 35203,
+      "allocated_bytes": 439988224,
+      "oldest_modified": "2022-12-25T10:18:04+01:00",
+      "newest_modified": "2022-12-25T20:30:07+01:00",
+      "oldest_local_change": "2022-12-25T10:18:04+01:00",
+      "newest_local_change": "2022-12-25T20:30:07+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 439988224
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 439988224
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 473726976
+    },
+    {
+      "path": "/home/kambo/.cache/node-gyp",
+      "regular_files": 5191,
+      "allocated_bytes": 116064256,
+      "oldest_modified": "2021-10-14T07:50:34+02:00",
+      "newest_modified": "2025-10-23T20:11:41+02:00",
+      "oldest_local_change": "2023-03-29T21:50:25+02:00",
+      "newest_local_change": "2025-10-23T20:11:41+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 116064256
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 116064256
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 122236928
+    },
+    {
+      "path": "/home/kambo/.cache/composer",
+      "regular_files": 274,
+      "allocated_bytes": 77733888,
+      "oldest_modified": "2026-06-21T23:07:40+02:00",
+      "newest_modified": "2026-11-13T20:59:36+01:00",
+      "oldest_local_change": "2026-06-21T23:07:40+02:00",
+      "newest_local_change": "2026-11-14T18:04:44+01:00",
+      "bytes_by_local_change_age": {
+        "90-180d": 38776832,
+        "7-30d": 38957056
+      },
+      "bytes_by_modified_age": {
+        "90-180d": 39202816,
+        "7-30d": 38531072
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 78176256
+    },
+    {
+      "path": "/home/kambo/.cache/uv",
+      "regular_files": 4906,
+      "allocated_bytes": 277110784,
+      "oldest_modified": "2026-11-27T20:04:15+01:00",
+      "newest_modified": "2026-11-30T22:23:28+01:00",
+      "oldest_local_change": "2026-11-27T20:04:15+01:00",
+      "newest_local_change": "2026-11-30T22:23:28+01:00",
+      "bytes_by_local_change_age": {
+        "<7d": 277110784
+      },
+      "bytes_by_modified_age": {
+        "<7d": 277110784
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 279928832
+    },
+    {
+      "path": "/home/kambo/.cache/electron",
+      "regular_files": 3,
+      "allocated_bytes": 394633216,
+      "oldest_modified": "2025-11-24T08:11:54+01:00",
+      "newest_modified": "2026-09-24T17:39:13+02:00",
+      "oldest_local_change": "2025-11-24T08:11:54+01:00",
+      "newest_local_change": "2026-09-24T17:39:13+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 113438720,
+        "30-90d": 281194496
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 113438720,
+        "30-90d": 281194496
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 394645504
+    },
+    {
+      "path": "/home/kambo/.cache/rubocop_cache",
+      "regular_files": 28243,
+      "allocated_bytes": 607547392,
+      "oldest_modified": "2026-05-17T20:13:57+02:00",
+      "newest_modified": "2026-11-06T17:11:09+01:00",
+      "oldest_local_change": "2026-05-17T20:13:57+02:00",
+      "newest_local_change": "2026-11-06T17:11:09+01:00",
+      "bytes_by_local_change_age": {
+        "30-90d": 533200896,
+        ">=180d": 74338304,
+        "7-30d": 8192
+      },
+      "bytes_by_modified_age": {
+        "30-90d": 533200896,
+        ">=180d": 74338304,
+        "7-30d": 8192
+      },
+      "errors": [],
+      "total_tree_allocated_bytes": 609603584
+    }
+  ],
+  "browser_subdirectories": [
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium-1194",
+      "regular_files": 468,
+      "allocated_bytes": 625709056,
+      "oldest_modified": "2025-10-11T14:57:17+02:00",
+      "newest_modified": "2025-10-11T14:57:44+02:00",
+      "oldest_local_change": "2025-10-11T14:57:17+02:00",
+      "newest_local_change": "2025-10-11T14:57:44+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 625709056
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 625709056
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium-1223",
+      "regular_files": 305,
+      "allocated_bytes": 394391552,
+      "oldest_modified": "2026-05-25T12:05:05+02:00",
+      "newest_modified": "2026-05-25T12:05:35+02:00",
+      "oldest_local_change": "2026-05-25T12:05:05+02:00",
+      "newest_local_change": "2026-05-25T12:05:35+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 394391552
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 394391552
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium-1228",
+      "regular_files": 305,
+      "allocated_bytes": 397324288,
+      "oldest_modified": "2026-06-28T07:12:28+02:00",
+      "newest_modified": "2026-06-28T07:12:54+02:00",
+      "oldest_local_change": "2026-06-28T07:12:28+02:00",
+      "newest_local_change": "2026-06-28T07:12:54+02:00",
+      "bytes_by_local_change_age": {
+        "90-180d": 397324288
+      },
+      "bytes_by_modified_age": {
+        "90-180d": 397324288
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium-1243",
+      "regular_files": 305,
+      "allocated_bytes": 411230208,
+      "oldest_modified": "2026-11-13T20:30:08+01:00",
+      "newest_modified": "2026-11-13T20:30:35+01:00",
+      "oldest_local_change": "2026-11-13T20:30:08+01:00",
+      "newest_local_change": "2026-11-13T20:30:35+01:00",
+      "bytes_by_local_change_age": {
+        "7-30d": 411230208
+      },
+      "bytes_by_modified_age": {
+        "7-30d": 411230208
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium_headless_shell-1194",
+      "regular_files": 13,
+      "allocated_bytes": 337940480,
+      "oldest_modified": "2025-10-11T14:57:40+02:00",
+      "newest_modified": "2026-06-06T21:09:19+02:00",
+      "oldest_local_change": "2025-10-11T14:57:40+02:00",
+      "newest_local_change": "2026-06-06T21:09:19+02:00",
+      "bytes_by_local_change_age": {
+        "90-180d": 0,
+        ">=180d": 337940480
+      },
+      "bytes_by_modified_age": {
+        "90-180d": 0,
+        ">=180d": 337940480
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium_headless_shell-1223",
+      "regular_files": 289,
+      "allocated_bytes": 271872000,
+      "oldest_modified": "2026-05-25T12:05:33+02:00",
+      "newest_modified": "2026-05-25T12:05:35+02:00",
+      "oldest_local_change": "2026-05-25T12:05:33+02:00",
+      "newest_local_change": "2026-05-25T12:05:35+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 271872000
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 271872000
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium_headless_shell-1228",
+      "regular_files": 289,
+      "allocated_bytes": 273928192,
+      "oldest_modified": "2026-06-28T07:12:52+02:00",
+      "newest_modified": "2026-10-10T18:46:57+02:00",
+      "oldest_local_change": "2026-06-28T07:12:52+02:00",
+      "newest_local_change": "2026-10-10T18:46:57+02:00",
+      "bytes_by_local_change_age": {
+        "30-90d": 0,
+        "90-180d": 273928192
+      },
+      "bytes_by_modified_age": {
+        "30-90d": 0,
+        "90-180d": 273928192
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/chromium_headless_shell-1243",
+      "regular_files": 289,
+      "allocated_bytes": 273469440,
+      "oldest_modified": "2026-11-13T20:30:32+01:00",
+      "newest_modified": "2026-11-13T20:30:35+01:00",
+      "oldest_local_change": "2026-11-13T20:30:32+01:00",
+      "newest_local_change": "2026-11-13T20:30:35+01:00",
+      "bytes_by_local_change_age": {
+        "7-30d": 273469440
+      },
+      "bytes_by_modified_age": {
+        "7-30d": 273469440
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/ffmpeg-1011",
+      "regular_files": 4,
+      "allocated_bytes": 5132288,
+      "oldest_modified": "2025-10-05T14:21:58+02:00",
+      "newest_modified": "2026-11-13T20:30:35+01:00",
+      "oldest_local_change": "2025-10-05T14:21:58+02:00",
+      "newest_local_change": "2026-11-13T20:30:35+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 5132288,
+        "7-30d": 0
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 5132288,
+        "7-30d": 0
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/firefox-1495",
+      "regular_files": 50,
+      "allocated_bytes": 279547904,
+      "oldest_modified": "2025-11-02T14:57:06+01:00",
+      "newest_modified": "2026-06-22T18:45:56+02:00",
+      "oldest_local_change": "2025-11-02T14:57:06+01:00",
+      "newest_local_change": "2026-06-22T18:45:56+02:00",
+      "bytes_by_local_change_age": {
+        "90-180d": 0,
+        ">=180d": 279547904
+      },
+      "bytes_by_modified_age": {
+        "90-180d": 0,
+        ">=180d": 279547904
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/firefox-1522",
+      "regular_files": 51,
+      "allocated_bytes": 304070656,
+      "oldest_modified": "2026-06-13T09:08:27+02:00",
+      "newest_modified": "2026-06-13T10:03:57+02:00",
+      "oldest_local_change": "2026-06-13T09:08:27+02:00",
+      "newest_local_change": "2026-06-13T10:03:57+02:00",
+      "bytes_by_local_change_age": {
+        "90-180d": 304070656
+      },
+      "bytes_by_modified_age": {
+        "90-180d": 304070656
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/ms-playwright/webkit-2215",
+      "regular_files": 41,
+      "allocated_bytes": 286294016,
+      "oldest_modified": "2025-11-02T14:57:23+01:00",
+      "newest_modified": "2025-11-02T14:57:26+01:00",
+      "oldest_local_change": "2025-11-02T14:57:23+01:00",
+      "newest_local_change": "2025-11-02T14:57:26+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 286294016
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 286294016
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/puppeteer/chrome",
+      "regular_files": 140,
+      "allocated_bytes": 352055296,
+      "oldest_modified": "2025-10-23T23:46:23+02:00",
+      "newest_modified": "2025-10-23T23:46:28+02:00",
+      "oldest_local_change": "2025-10-23T23:46:23+02:00",
+      "newest_local_change": "2025-10-23T23:46:28+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 352055296
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 352055296
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/puppeteer/chrome-headless-shell",
+      "regular_files": 122,
+      "allocated_bytes": 252157952,
+      "oldest_modified": "2025-10-23T23:46:15+02:00",
+      "newest_modified": "2025-10-23T23:46:21+02:00",
+      "oldest_local_change": "2025-10-23T23:46:15+02:00",
+      "newest_local_change": "2025-10-23T23:46:21+02:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 252157952
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 252157952
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/electron/a2d4c86832dd338efd4051ba4a006b7e1f6934dfbde8e284a226106a4a1aaed5",
+      "regular_files": 1,
+      "allocated_bytes": 113438720,
+      "oldest_modified": "2025-11-24T08:11:54+01:00",
+      "newest_modified": "2025-11-24T08:11:54+01:00",
+      "oldest_local_change": "2025-11-24T08:11:54+01:00",
+      "newest_local_change": "2025-11-24T08:11:54+01:00",
+      "bytes_by_local_change_age": {
+        ">=180d": 113438720
+      },
+      "bytes_by_modified_age": {
+        ">=180d": 113438720
+      },
+      "errors": []
+    },
+    {
+      "path": "/home/kambo/.cache/electron/bfa62fe1b54e5e709b522b5f731c7644136b8ab3a8123f8d2facc4ecf2b925fe",
+      "regular_files": 2,
+      "allocated_bytes": 281194496,
+      "oldest_modified": "2026-09-24T17:37:41+02:00",
+      "newest_modified": "2026-09-24T17:39:13+02:00",
+      "oldest_local_change": "2026-09-24T17:37:41+02:00",
+      "newest_local_change": "2026-09-24T17:39:13+02:00",
+      "bytes_by_local_change_age": {
+        "30-90d": 281194496
+      },
+      "bytes_by_modified_age": {
+        "30-90d": 281194496
+      },
+      "errors": []
+    }
+  ]
+}

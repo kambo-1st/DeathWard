@@ -21,8 +21,8 @@ EntityId Simulation::spawnHornfel(MonsterId id,Vector3 center) {
         arena.profile.bossRails=std::make_shared<RailLayout>(*content->railLayout(p.layouts.front().first));
         arena.prepareRailArena(room);
     }
-    HornfelRuntime h;h.owner=spawn(EnemyKind::Boss,center);if(!h.owner)return 0;
-    auto &e=enemies.back();e.monster=id;e.bossKind=BossKind::Isaac;
+    HornfelRuntime h;h.owner=spawn(EnemyKind::Monster,center);if(!h.owner)return 0;
+    auto &e=enemies.back();e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;
     e.hp=e.maxHp=d.hp;e.radius=d.radius;e.state=EnemyState::Teleporting;
     h.cart.id=nextEntity_++;h.cart.rider=e.id;
     for(auto point:arena.rails->doors)h.doors.push_back({nextEntity_++,monsterId(967),point,0,false});

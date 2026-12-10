@@ -1,0 +1,20 @@
+{
+  "pid": 3172026,
+  "command": [
+    "build/deathward",
+    "--expedition",
+    "--seed",
+    "69",
+    "--review-room",
+    "9",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d13a/campaign.save"
+  ],
+  "log": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d13a-monstro-loop/interactive-20261117-101005.log",
+  "running": true,
+  "ready": true,
+  "exit_code": null
+}

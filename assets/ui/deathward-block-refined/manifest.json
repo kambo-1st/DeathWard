@@ -1,0 +1,1332 @@
+{
+  "family": "DeathWard Block Refined",
+  "output": "DeathWardBlockRefined-Regular.otf",
+  "output_sha256": "62df0919a96524f555decb7bb4cf71bf6971f2fc8a65ef73e37d1ce245b2af6b",
+  "base": "../deathward-block/DeathWardBlock-Regular.otf",
+  "base_commit": "149fea6b",
+  "base_sha256": "7e9e9cfd2cc96f10edb59958d586aeaa03edb3d6bdbb919815386bf5d200d7d5",
+  "rejected_direction": "DeathWard Cut \u2014 changed too much",
+  "scope": "Keep the preferred Block style extremely close; change only localized details and edge wear.",
+  "retained": [
+    "all advance widths",
+    "overall proportions",
+    "stepped S and G",
+    "bracketed B and D",
+    "upright three-stem W",
+    "slashed zero",
+    "all-caps alternate lowercase"
+  ],
+  "glyphs_edited": 62,
+  "unicode_mappings": 978,
+  "glyph_count": 1326,
+  "minimum_silhouette_iou": 0.9711447390794282,
+  "maximum_silhouette_iou": 0.9860447514511382,
+  "metric_note": "Shape overlap is a regression bound for the requested small visual change, not an originality or legal claim.",
+  "validation": "CFF reload; all tables decompile; cmap/order preserved; all 978 mapped characters rasterize; all 62 edited glyphs render at 16/24/48/96/220 px; counters and advance widths preserved.",
+  "human_visual_acceptance": false,
+  "game_integrated": false,
+  "glyphs": [
+    {
+      "character": "A",
+      "glyph": "A",
+      "advance_preserved": 1207,
+      "silhouette_iou": 0.9776521342192575,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.23,
+          0,
+          24
+        ],
+        [
+          0.48,
+          0.57,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "B",
+      "glyph": "B",
+      "advance_preserved": 1295,
+      "silhouette_iou": 0.9803178406170969,
+      "counters_preserved": 2,
+      "local_edits": [
+        [
+          0.88,
+          0.49,
+          -20,
+          15
+        ],
+        [
+          0.5,
+          0.77,
+          8,
+          -12
+        ]
+      ]
+    },
+    {
+      "character": "C",
+      "glyph": "C",
+      "advance_preserved": 1191,
+      "silhouette_iou": 0.9731552612048711,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.7,
+          0.86,
+          0,
+          -18
+        ],
+        [
+          0.76,
+          0.12,
+          -10,
+          12
+        ]
+      ]
+    },
+    {
+      "character": "D",
+      "glyph": "D",
+      "advance_preserved": 1167,
+      "silhouette_iou": 0.9802945198071398,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.89,
+          0.88,
+          -16,
+          18
+        ],
+        [
+          0.86,
+          0.12,
+          10,
+          -10
+        ]
+      ]
+    },
+    {
+      "character": "E",
+      "glyph": "E",
+      "advance_preserved": 1080,
+      "silhouette_iou": 0.9788293463385952,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.65,
+          0.52,
+          -12,
+          20
+        ],
+        [
+          0.9,
+          0.95,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "F",
+      "glyph": "F",
+      "advance_preserved": 1096,
+      "silhouette_iou": 0.9756782908380479,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.68,
+          0.52,
+          -12,
+          -18
+        ],
+        [
+          0.88,
+          0.95,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "G",
+      "glyph": "G",
+      "advance_preserved": 1502,
+      "silhouette_iou": 0.9771714822029237,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.64,
+          0.5,
+          0,
+          22
+        ],
+        [
+          0.98,
+          0.44,
+          -16,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "H",
+      "glyph": "H",
+      "advance_preserved": 1374,
+      "silhouette_iou": 0.9767812860457479,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.51,
+          0,
+          20
+        ],
+        [
+          0.83,
+          0.23,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "I",
+      "glyph": "I",
+      "advance_preserved": 865,
+      "silhouette_iou": 0.9775171348300342,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.1,
+          0.95,
+          13,
+          0
+        ],
+        [
+          0.9,
+          0.06,
+          -14,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "J",
+      "glyph": "J",
+      "advance_preserved": 1239,
+      "silhouette_iou": 0.9753694217944378,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.38,
+          0.15,
+          0,
+          18
+        ],
+        [
+          0.95,
+          0.55,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "K",
+      "glyph": "K",
+      "advance_preserved": 1470,
+      "silhouette_iou": 0.9748312586437949,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.43,
+          0.5,
+          15,
+          -14
+        ],
+        [
+          0.87,
+          0.89,
+          -10,
+          -16
+        ]
+      ]
+    },
+    {
+      "character": "L",
+      "glyph": "L",
+      "advance_preserved": 1175,
+      "silhouette_iou": 0.9723106211222095,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.92,
+          0.12,
+          -18,
+          8
+        ],
+        [
+          0.1,
+          0.1,
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "M",
+      "glyph": "M",
+      "advance_preserved": 1414,
+      "silhouette_iou": 0.982888716475608,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.68,
+          0,
+          -22
+        ],
+        [
+          0.75,
+          0.91,
+          -10,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "N",
+      "glyph": "N",
+      "advance_preserved": 1255,
+      "silhouette_iou": 0.9859253763807527,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          15,
+          -8
+        ],
+        [
+          0.2,
+          0.85,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "O",
+      "glyph": "O",
+      "advance_preserved": 1136,
+      "silhouette_iou": 0.9809912787823442,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.51,
+          0.74,
+          13,
+          0
+        ],
+        [
+          0.49,
+          0.25,
+          -8,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "P",
+      "glyph": "P",
+      "advance_preserved": 1191,
+      "silhouette_iou": 0.9752573406972513,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.51,
+          0.77,
+          -8,
+          -16
+        ],
+        [
+          0.94,
+          0.81,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "Q",
+      "glyph": "Q",
+      "advance_preserved": 1327,
+      "silhouette_iou": 0.9839663888404303,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.35,
+          9,
+          0
+        ],
+        [
+          0.82,
+          0.08,
+          -12,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "R",
+      "glyph": "R",
+      "advance_preserved": 1175,
+      "silhouette_iou": 0.9782365773769957,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.54,
+          0.48,
+          -16,
+          18
+        ],
+        [
+          0.86,
+          0.08,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "S",
+      "glyph": "S",
+      "advance_preserved": 1199,
+      "silhouette_iou": 0.9788063077313843,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.55,
+          0.82,
+          0,
+          16
+        ],
+        [
+          0.52,
+          0.48,
+          0,
+          -20
+        ]
+      ]
+    },
+    {
+      "character": "T",
+      "glyph": "T",
+      "advance_preserved": 1303,
+      "silhouette_iou": 0.9782590385399035,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.78,
+          10,
+          -12
+        ],
+        [
+          0.5,
+          0.17,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "U",
+      "glyph": "U",
+      "advance_preserved": 1144,
+      "silhouette_iou": 0.9822596281721162,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.19,
+          0,
+          18
+        ],
+        [
+          0.87,
+          0.93,
+          0,
+          -8
+        ]
+      ]
+    },
+    {
+      "character": "V",
+      "glyph": "V",
+      "advance_preserved": 1319,
+      "silhouette_iou": 0.9828870380345419,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.08,
+          15,
+          0
+        ],
+        [
+          0.66,
+          0.55,
+          -8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "W",
+      "glyph": "W",
+      "advance_preserved": 1749,
+      "silhouette_iou": 0.9790303394145108,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.6,
+          -14,
+          0
+        ],
+        [
+          0.23,
+          0.13,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "character": "X",
+      "glyph": "X",
+      "advance_preserved": 1582,
+      "silhouette_iou": 0.9822496047475067,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          10,
+          -12
+        ],
+        [
+          0.85,
+          0.9,
+          -9,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "Y",
+      "glyph": "Y",
+      "advance_preserved": 1582,
+      "silhouette_iou": 0.9746803672897775,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.63,
+          0,
+          22
+        ],
+        [
+          0.5,
+          0.2,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "Z",
+      "glyph": "Z",
+      "advance_preserved": 1167,
+      "silhouette_iou": 0.9784767024423217,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          16,
+          0
+        ],
+        [
+          0.88,
+          0.91,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "a",
+      "glyph": "a",
+      "advance_preserved": 1218,
+      "silhouette_iou": 0.9775421587871018,
+      "counters_preserved": 2,
+      "local_edits": [
+        [
+          0.5,
+          0.23,
+          0,
+          24
+        ],
+        [
+          0.48,
+          0.57,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "b",
+      "glyph": "b",
+      "advance_preserved": 1289,
+      "silhouette_iou": 0.9795225291491858,
+      "counters_preserved": 2,
+      "local_edits": [
+        [
+          0.88,
+          0.49,
+          -20,
+          15
+        ],
+        [
+          0.5,
+          0.77,
+          8,
+          -12
+        ]
+      ]
+    },
+    {
+      "character": "c",
+      "glyph": "c",
+      "advance_preserved": 1170,
+      "silhouette_iou": 0.975288402920981,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.7,
+          0.86,
+          0,
+          -18
+        ],
+        [
+          0.76,
+          0.12,
+          -10,
+          12
+        ]
+      ]
+    },
+    {
+      "character": "d",
+      "glyph": "d",
+      "advance_preserved": 1210,
+      "silhouette_iou": 0.9828406556344628,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.89,
+          0.88,
+          -16,
+          18
+        ],
+        [
+          0.86,
+          0.12,
+          10,
+          -10
+        ]
+      ]
+    },
+    {
+      "character": "e",
+      "glyph": "e",
+      "advance_preserved": 1090,
+      "silhouette_iou": 0.9734634775249994,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.65,
+          0.52,
+          -12,
+          20
+        ],
+        [
+          0.9,
+          0.95,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "f",
+      "glyph": "f",
+      "advance_preserved": 1122,
+      "silhouette_iou": 0.9739500911684162,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.68,
+          0.52,
+          -12,
+          -18
+        ],
+        [
+          0.88,
+          0.95,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "g",
+      "glyph": "g",
+      "advance_preserved": 1497,
+      "silhouette_iou": 0.9729735522492856,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.64,
+          0.5,
+          0,
+          22
+        ],
+        [
+          0.98,
+          0.44,
+          -16,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "h",
+      "glyph": "h",
+      "advance_preserved": 1377,
+      "silhouette_iou": 0.9784651154295789,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.51,
+          0,
+          20
+        ],
+        [
+          0.83,
+          0.23,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "i",
+      "glyph": "i",
+      "advance_preserved": 882,
+      "silhouette_iou": 0.9789922211802249,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.1,
+          0.95,
+          13,
+          0
+        ],
+        [
+          0.9,
+          0.06,
+          -14,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "j",
+      "glyph": "j",
+      "advance_preserved": 1234,
+      "silhouette_iou": 0.9751523196852994,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.38,
+          0.15,
+          0,
+          18
+        ],
+        [
+          0.95,
+          0.55,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "k",
+      "glyph": "k",
+      "advance_preserved": 1481,
+      "silhouette_iou": 0.9755265188698957,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.43,
+          0.5,
+          15,
+          -14
+        ],
+        [
+          0.87,
+          0.89,
+          -10,
+          -16
+        ]
+      ]
+    },
+    {
+      "character": "l",
+      "glyph": "l",
+      "advance_preserved": 1178,
+      "silhouette_iou": 0.9730243914429283,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.92,
+          0.12,
+          -18,
+          8
+        ],
+        [
+          0.1,
+          0.1,
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "m",
+      "glyph": "m",
+      "advance_preserved": 1409,
+      "silhouette_iou": 0.9853169975992301,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.68,
+          0,
+          -22
+        ],
+        [
+          0.75,
+          0.91,
+          -10,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "n",
+      "glyph": "n",
+      "advance_preserved": 1257,
+      "silhouette_iou": 0.9847992239900174,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          15,
+          -8
+        ],
+        [
+          0.2,
+          0.85,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "o",
+      "glyph": "o",
+      "advance_preserved": 1136,
+      "silhouette_iou": 0.9821543343035335,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.51,
+          0.74,
+          13,
+          0
+        ],
+        [
+          0.49,
+          0.25,
+          -8,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "p",
+      "glyph": "p",
+      "advance_preserved": 1199,
+      "silhouette_iou": 0.9771875412627881,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.51,
+          0.77,
+          -8,
+          -16
+        ],
+        [
+          0.94,
+          0.81,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "q",
+      "glyph": "q",
+      "advance_preserved": 1351,
+      "silhouette_iou": 0.9829513744261325,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.35,
+          9,
+          0
+        ],
+        [
+          0.82,
+          0.08,
+          -12,
+          9
+        ]
+      ]
+    },
+    {
+      "character": "r",
+      "glyph": "r",
+      "advance_preserved": 1175,
+      "silhouette_iou": 0.9771014852751301,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.54,
+          0.48,
+          -16,
+          18
+        ],
+        [
+          0.86,
+          0.08,
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "s",
+      "glyph": "s",
+      "advance_preserved": 1175,
+      "silhouette_iou": 0.9774500159058079,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.55,
+          0.82,
+          0,
+          16
+        ],
+        [
+          0.52,
+          0.48,
+          0,
+          -20
+        ]
+      ]
+    },
+    {
+      "character": "t",
+      "glyph": "t",
+      "advance_preserved": 1327,
+      "silhouette_iou": 0.9767287793692392,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.78,
+          10,
+          -12
+        ],
+        [
+          0.5,
+          0.17,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "u",
+      "glyph": "u",
+      "advance_preserved": 1151,
+      "silhouette_iou": 0.9795985939482864,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.19,
+          0,
+          18
+        ],
+        [
+          0.87,
+          0.93,
+          0,
+          -8
+        ]
+      ]
+    },
+    {
+      "character": "v",
+      "glyph": "v",
+      "advance_preserved": 1319,
+      "silhouette_iou": 0.9827513569458886,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.08,
+          15,
+          0
+        ],
+        [
+          0.66,
+          0.55,
+          -8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "w",
+      "glyph": "w",
+      "advance_preserved": 1741,
+      "silhouette_iou": 0.978430286599387,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.6,
+          -14,
+          0
+        ],
+        [
+          0.23,
+          0.13,
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "character": "x",
+      "glyph": "x",
+      "advance_preserved": 1605,
+      "silhouette_iou": 0.980216939470079,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          10,
+          -12
+        ],
+        [
+          0.85,
+          0.9,
+          -9,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "y",
+      "glyph": "y",
+      "advance_preserved": 1589,
+      "silhouette_iou": 0.9746790964697337,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.63,
+          0,
+          22
+        ],
+        [
+          0.5,
+          0.2,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "z",
+      "glyph": "z",
+      "advance_preserved": 1191,
+      "silhouette_iou": 0.978529816157883,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          16,
+          0
+        ],
+        [
+          0.88,
+          0.91,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "0",
+      "glyph": "zero",
+      "advance_preserved": 1263,
+      "silhouette_iou": 0.9860447514511382,
+      "counters_preserved": 2,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          14,
+          -10
+        ],
+        [
+          0.5,
+          0.84,
+          -8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "1",
+      "glyph": "one",
+      "advance_preserved": 849,
+      "silhouette_iou": 0.9804425772798538,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.24,
+          0.91,
+          -12,
+          15
+        ],
+        [
+          0.8,
+          0.08,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "2",
+      "glyph": "two",
+      "advance_preserved": 1231,
+      "silhouette_iou": 0.9775797651287199,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.89,
+          0.9,
+          -16,
+          -8
+        ],
+        [
+          0.5,
+          0.51,
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "3",
+      "glyph": "three",
+      "advance_preserved": 1159,
+      "silhouette_iou": 0.9798413435836242,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.94,
+          0.53,
+          -15,
+          18
+        ],
+        [
+          0.37,
+          0.75,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "4",
+      "glyph": "four",
+      "advance_preserved": 1335,
+      "silhouette_iou": 0.977526017041062,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.55,
+          0.43,
+          0,
+          20
+        ],
+        [
+          0.82,
+          0.12,
+          -9,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "5",
+      "glyph": "five",
+      "advance_preserved": 1215,
+      "silhouette_iou": 0.979009363632224,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.55,
+          0.9,
+          0,
+          -16
+        ],
+        [
+          0.13,
+          0.6,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "character": "6",
+      "glyph": "six",
+      "advance_preserved": 1351,
+      "silhouette_iou": 0.978139784186889,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.42,
+          0,
+          21
+        ],
+        [
+          0.89,
+          0.85,
+          -10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "7",
+      "glyph": "seven",
+      "advance_preserved": 1207,
+      "silhouette_iou": 0.9711447390794282,
+      "counters_preserved": 0,
+      "local_edits": [
+        [
+          0.91,
+          0.88,
+          -18,
+          -10
+        ],
+        [
+          0.5,
+          0.32,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "8",
+      "glyph": "eight",
+      "advance_preserved": 1295,
+      "silhouette_iou": 0.9796491572269734,
+      "counters_preserved": 2,
+      "local_edits": [
+        [
+          0.5,
+          0.54,
+          0,
+          20
+        ],
+        [
+          0.5,
+          0.8,
+          -11,
+          0
+        ]
+      ]
+    },
+    {
+      "character": "9",
+      "glyph": "nine",
+      "advance_preserved": 1390,
+      "silhouette_iou": 0.9793224818532357,
+      "counters_preserved": 1,
+      "local_edits": [
+        [
+          0.5,
+          0.5,
+          0,
+          -18
+        ],
+        [
+          0.55,
+          0.12,
+          0,
+          10
+        ]
+      ]
+    }
+  ]
+}

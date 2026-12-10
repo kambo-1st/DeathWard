@@ -1,0 +1,13 @@
+POSE H-A  FRONTIER BANDIT Idle scale=1.0832 minY=0.025 height=2
+POSE H-A  FRONTIER BANDIT Idle scale=1.0832 minY=0.025 height=2.00172
+POSE H-B  VULTURE Idle scale=2.60974 minY=0.025 height=1.42288
+POSE H-B  VULTURE Attack scale=2.60974 minY=0.025 height=1.26227
+POSE H-C  YELLOW SNAKE Idle scale=0.642663 minY=0.025 height=0.259849
+POSE H-C  YELLOW SNAKE Attack scale=0.642663 minY=0.025 height=0.322999
+POSE C-A  WOLF Idle scale=1.13302 minY=0.025 height=1.02723
+POSE C-A  WOLF Run scale=1.13302 minY=0.025 height=1.01303
+POSE C-B  BOAR Idle scale=14.8857 minY=0.025 height=1.11374
+POSE C-B  BOAR Run scale=14.8857 minY=0.025 height=1.16926
+POSE C-C  GOAT Idle scale=0.713316 minY=0.025 height=1.35369
+POSE C-C  GOAT Run scale=0.713316 minY=0.025 height=1.27305
+PASS six candidates / 46 clips / 230 bounded samples; preview only

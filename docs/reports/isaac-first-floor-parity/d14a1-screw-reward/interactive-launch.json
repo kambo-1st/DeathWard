@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-17T16:07:56.097321",
+  "pid": 3586221,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "1",
+    "--review-room",
+    "9",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d14a1-screw-reward/screw-preset.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a1/campaign.save"
+  ],
+  "seed": 1,
+  "boss": "Duke of Flies",
+  "reward": "Screw255",
+  "room": 9,
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "human_acceptance": "pending"
+}

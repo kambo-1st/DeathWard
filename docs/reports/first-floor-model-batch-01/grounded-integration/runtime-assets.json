@@ -1,0 +1,27 @@
+[
+  {
+    "path": "assets/enemies/western/frontier_bandit.glb",
+    "sha256": "f793fb11d626fd34eb4e5a6f4e30af408c955b96f9b02b09cc63ac19cd67b79e",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/animals/wolf.glb",
+    "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/props/actor-models/revolver.glb",
+    "sha256": "ea67f65cc089a7c010597b0659adb42182baf3c680f7409b57d0ae2b08e4a68f",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/npcs/coin-beggar/miner_01.glb",
+    "sha256": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/props/actor-models/crate.glb",
+    "sha256": "f30301c6c0cd325096e822b5f58ae5207f292e0724d7dff57a3fbbfd33aeaf80",
+    "runtime_staging_matches": true
+  }
+]

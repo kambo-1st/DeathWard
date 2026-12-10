@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :/home/kambo/workspace/DeathWard/build/DartConfiguration.tcl
+Parse Config file:/home/kambo/workspace/DeathWard/build/DartConfiguration.tcl
+Test project /home/kambo/workspace/DeathWard/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 145
+    Start 145: segmented_bosses
+
+145: Test command: /home/kambo/workspace/DeathWard/build/deathward_segmented_boss_tests
+145: Working Directory: /home/kambo/workspace/DeathWard/build
+145: Test timeout computed to be: 1500
+145: TUFF_ROUTE seed=22 floor=2 scale=0.75 suppliers=2 objective=1 descent=1
+145: TUFF_ROUTE seed=22 floor=2 scale=1 suppliers=2 objective=1 descent=1
+145: TUFF_ROUTE seed=22 floor=2 scale=1.5 suppliers=2 objective=1 descent=1
+145: TUFF_MOVEMENT paired_six=1 suppliers=2 cardinal_roaming=1 path_following=1 bounded_trail=1 atomic_spawn=1
+145: TUFF_ARMOR separate_hp=1 bullets_blocked=1 real_explosion=1 near_25=1 far_14=1 no_spillover_policy=1
+145: TUFF_TOPOLOGY head_promotion=1 rear_split=1 short_fragment_policy=1 aggregate_reward_once=1 inactive_persistence=1
+145: TUFF_ATTACKS armored_ink=1 exposed_sucker=1 body_spray=1 cardinal_ordinal_deaths=1 slowing_black_creep=1
+145: TUFF_SUPPLY actual_pickup_fuse_explosion=1 inventory_unchanged=1 shared_child_cap=1 burst_overshoot=1
+145: TUFF_STAGE seed=1 floor=2 room=10 stock_reachable=1 complete=1
+145: TUFF_STAGE seed=14 floor=2 room=10 stock_reachable=1 complete=1
+145: TUFF_STAGE seed=18 floor=2 room=10 stock_reachable=1 complete=1
+145: TUFF_EXTERNAL immutable_snapshot=1 armor_speed=1 variant_filter=1
+145: PASS segmented Tuff encounter, armor, topology, movement, children and aggregate reward
+1/1 Test #145: segmented_bosses .................   Passed    6.49 sec
+
+The following tests passed:
+	segmented_bosses
+
+100% tests passed out of 1
+
+Total Test time (real) =   6.50 sec

@@ -1,0 +1,15 @@
+{
+  "source": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+  "source_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "stills": [
+    {"file": "01-canyon-firefight.png", "title": "Canyon firefight", "frame": 101, "reason": "Suggested lead: clear player silhouette, mixed gunmen/buffalo/bee encounter and a broad view of the canyon."},
+    {"file": "02-queen-bee.png", "title": "Queen bee encounter", "frame": 750, "reason": "Distinctive large enemy and smaller swarm members, with the player visibly firing."},
+    {"file": "03-chain-reaction.png", "title": "Explosive chain reaction", "frame": 8, "reason": "Visible explosions, intact gunmen and destructible props communicate combat and environmental interaction."},
+    {"file": "04-boar-encounter.png", "title": "Boar encounter", "frame": 676, "reason": "The airborne boar and its separated ground shadow give the action a clear silhouette without a damage flash."},
+    {"file": "05-fort-locomotive.png", "title": "Fort Mercy locomotive", "frame": 73, "reason": "Full locomotive body and a separately readable player establish the Western setting."},
+    {"file": "06-wagon-camp.png", "title": "Wagons and cookfires", "frame": 394, "reason": "A coherent camp scene with wagons, tents and cookfires balances the action images."}
+  ]
+}

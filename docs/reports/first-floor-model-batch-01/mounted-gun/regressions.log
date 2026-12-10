@@ -1,0 +1,107 @@
+Start testing: Nov 22 13:44 CET
+----------------------------------------------------------
+105/228 Testing: horf_stationary_shooting
+105/228 Test: horf_stationary_shooting
+Command: "/home/kambo/workspace/DeathWard/build/deathward_horf_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"horf_stationary_shooting" start time: Nov 22 13:44 CET
+Output:
+----------------------------------------------------------
+FLIGHT native_recurrence=12 standing_hits=3 passive_partitions=3 physical_cover=1
+NATURAL_HORF seed=0 floor=0 room=4 hp=32
+PASS Horf: source cast/cadence/current aim, strict range/cover, pressure, health, flight/passive motion, config and natural stage
+<end of output>
+Test time =   0.44 sec
+----------------------------------------------------------
+Test Passed.
+"horf_stationary_shooting" end time: Nov 22 13:44 CET
+"horf_stationary_shooting" time elapsed: 00:00:00
+----------------------------------------------------------
+
+196/228 Testing: yellow_plate_delivery
+196/228 Test: yellow_plate_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_yellow_plate_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"yellow_plate_delivery" start time: Nov 22 13:44 CET
+Output:
+----------------------------------------------------------
+PASS8902 native spawn requests /4096 choices
+EVENT 18.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 222.0 delivered4/4 phase4 origin-12,-6 cell2
+EVENT 12.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 23.0 delivered2/2 phase4 origin-12,-6 cell2
+EVENT 85.0 delivered4/4 phase4 origin-12,-6 cell2
+EVENT 5.10 delivered2/2 phase5 origin-12,-6 cell2
+EVENT 5.20 delivered3/3 phase5 origin-12,-6 cell2
+EVENT 5.40 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 5.50 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 5.60 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 6.8 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 4.3 delivered1/1 phase5 origin-12,-6 cell2
+EVENT 14.0 delivered1/1 phase5 origin-12,-6 cell2
+PASS13 supported event families;8 unsupported branches preserved
+PASS contact/timing partitions/capacity/exact-save/reentry/completion
+WITNESS seed2 size0.75 room5 plateSeed1131121642 type6 variant8 enabled1
+WITNESS seed2 size1 room5 plateSeed1131121642 type6 variant8 enabled1
+WITNESS seed2 size1.5 room5 plateSeed1131121642 type6 variant8 enabled1
+WAVE seed32 size0.75 type222 count3
+WAVE seed32 size1 type222 count3
+WAVE seed32 size1.5 type222 count3
+PASS75/100/150percent generated placement/access/actual movement
+<end of output>
+Test time =  14.03 sec
+----------------------------------------------------------
+Test Passed.
+"yellow_plate_delivery" end time: Nov 22 13:45 CET
+"yellow_plate_delivery" time elapsed: 00:00:14
+----------------------------------------------------------
+
+199/228 Testing: beggar_explosion_delivery
+199/228 Test: beggar_explosion_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_beggar_explosion_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"beggar_explosion_delivery" start time: Nov 22 13:45 CET
+Output:
+----------------------------------------------------------
+PASS 4102 native drop/RNG comparisons, 90 gates, 8 floor flags
+PASS all phases/zero damage/once-only/collision/cover/toggles/resolved donation
+PASS all drop categories/collection/capacity and placement retry identity
+WITNESS seed=159 drops=2 variants=10,30,
+PASS real canyon dynamite/revisit/Apply/floor scale=1
+WITNESS seed=48 drops=2 variants=20,40,
+PASS real canyon dynamite/revisit/Apply/floor scale=0.75
+WITNESS seed=163 drops=3 variants=10,20,20,
+PASS real canyon dynamite/revisit/Apply/floor scale=1.5
+PASS schema72 migration/schema73 roundtrip/invalid atomic export
+PASS beggar explosion delivery
+<end of output>
+Test time =   2.96 sec
+----------------------------------------------------------
+Test Passed.
+"beggar_explosion_delivery" end time: Nov 22 13:45 CET
+"beggar_explosion_delivery" time elapsed: 00:00:02
+----------------------------------------------------------
+
+200/228 Testing: coin_beggar_delivery
+200/228 Test: coin_beggar_delivery
+Command: "/home/kambo/workspace/DeathWard/build/deathward_coin_beggar_tests"
+Directory: /home/kambo/workspace/DeathWard/build
+"coin_beggar_delivery" start time: Nov 22 13:45 CET
+Output:
+----------------------------------------------------------
+PASS 3619 native donations / 517 rewards / 414 supported pool kernels
+PASS contact/once-only payment/cycle snapshots/all payout categories/food/departure collision
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=1
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=0.75
+PASS source slots / generated contact / inactive / revisit / Apply / next floor scale=1.5
+PASS preset migration/roundtrip/invalid rejection
+PASS coin beggar delivery
+<end of output>
+Test time =   2.69 sec
+----------------------------------------------------------
+Test Passed.
+"coin_beggar_delivery" end time: Nov 22 13:45 CET
+"coin_beggar_delivery" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Nov 22 13:45 CET

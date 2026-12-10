@@ -424,3 +424,25 @@ INFO: FILEIO: [/home/kambo/workspace/DeathWard/build/assets/ui/deathward-display
 INFO: TEXTURE: [ID 35] Texture loaded successfully (2048x2048 | GRAY_ALPHA | 1 mipmaps)
 INFO: FONT: Data loaded successfully (64 pixel size | 978 glyphs)
 INFO: TEXTURE: [ID 35] Mipmaps generated automatically, total: 12
+INFO: FBO: [ID 3] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 4] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 5] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 6] Unloaded framebuffer from VRAM (GPU)
+INFO: SHADER: [ID 32] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 34] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 36] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 38] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 39] Fragment shader compiled successfully
+INFO: SHADER: [ID 40] Program shader loaded successfully
+INFO: SHADER: [ID 41] Fragment shader compiled successfully
+INFO: SHADER: [ID 42] Program shader loaded successfully
+INFO: TEXTURE: [ID 36] Texture loaded successfully (1908x999 | R16G16B16A16 | 1 mipmaps)
+INFO: TEXTURE: Depth texture loaded successfully
+INFO: TEXTURE: [ID 38] Texture loaded successfully (477x249 | R16G16B16A16 | 1 mipmaps)
+INFO: TEXTURE: [ID 39] Texture loaded successfully (477x249 | R16G16B16A16 | 1 mipmaps)
+INFO: SHADER: [ID 43] Fragment shader compiled successfully
+INFO: SHADER: [ID 44] Program shader loaded successfully
+INFO: SHADER: [ID 45] Fragment shader compiled successfully
+INFO: SHADER: [ID 46] Program shader loaded successfully
+INFO: TEXTURE: [ID 40] Texture loaded successfully (1908x999 | R16G16B16A16 | 1 mipmaps)
+INFO: TEXTURE: Depth texture loaded successfully

@@ -1,0 +1,12 @@
+[  8%] Built target glfw
+[ 13%] Built target raylib
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_cloth
+[ 91%] Built target deathward_skinning
+[ 91%] Built target deathward_particles
+[ 91%] Built target deathward_mission_lighting
+[ 91%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/core/Game.cpp.o
+[ 95%] Linking CXX executable deathward
+[100%] Built target deathward

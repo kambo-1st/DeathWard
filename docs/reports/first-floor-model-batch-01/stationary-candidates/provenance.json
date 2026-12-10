@@ -1,0 +1,120 @@
+[
+  {
+    "name": "mounted_gun",
+    "source": "assets/frontier/town.glb",
+    "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+    "prefab": "Prefabs/Weapons/SM_Wep_ChainGun_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0225",
+        "transform": [
+          -0.8246647715568542,
+          0.0,
+          -0.5656217932701111,
+          -20.202455520629883,
+          0.0,
+          1.0,
+          0.0,
+          1.1450629234313965,
+          0.5656217932701111,
+          0.0,
+          -0.8246647715568542,
+          84.91024780273438,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "736007598:1191220170984490",
+        "prefab": "Prefabs/Weapons/SM_Wep_ChainGun_01.prefab",
+        "name": "SM_Wep_ChainGun_Mag_01"
+      },
+      {
+        "asset": "part_0226",
+        "transform": [
+          -0.8246647715568542,
+          0.0,
+          -0.5656217932701111,
+          -19.989999771118164,
+          0.0,
+          1.0,
+          0.0,
+          0.006000000052154064,
+          0.5656217932701111,
+          0.0,
+          -0.8246647715568542,
+          85.22000122070312,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "736007598:1114823810069428",
+        "prefab": "Prefabs/Weapons/SM_Wep_ChainGun_01.prefab",
+        "name": "SM_Wep_ChainGun_01"
+      },
+      {
+        "asset": "part_0227",
+        "transform": [
+          -0.8246647715568542,
+          0.0,
+          -0.5656217932701111,
+          -20.379823684692383,
+          0.0,
+          1.0,
+          0.0,
+          1.1308517456054688,
+          0.5656217932701111,
+          0.0,
+          -0.8246647715568542,
+          84.65164947509766,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "736007598:1837292027977912",
+        "prefab": "Prefabs/Weapons/SM_Wep_ChainGun_01.prefab",
+        "name": "SM_Wep_ChainGun_Barrel_01"
+      }
+    ],
+    "output": "/tmp/deathward-stationary-horf/mounted_gun.glb",
+    "sha256": "f99fb2d3fc69b10de914f79bad0508730c19da0264b6bd6f90c4cd62be90e549",
+    "animations": []
+  },
+  {
+    "name": "cactus",
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Environments/SM_Env_Cactus_09.prefab",
+    "parts": [
+      {
+        "asset": "part_0130",
+        "transform": [
+          0.699999988079071,
+          0.0,
+          0.0,
+          -6.4039998054504395,
+          0.0,
+          0.699999988079071,
+          0.0,
+          -0.3799999952316284,
+          0.0,
+          0.0,
+          0.699999988079071,
+          -33.64400100708008,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "469352604:1888538174412404",
+        "prefab": "Prefabs/Environments/SM_Env_Cactus_09.prefab",
+        "name": "SM_Env_Cactus_09"
+      }
+    ],
+    "output": "/tmp/deathward-stationary-horf/cactus.glb",
+    "sha256": "fe59f7d21630f0706cfb357b5371890b0031b18351bc85f8d15ef60dc30824e6",
+    "animations": []
+  }
+]

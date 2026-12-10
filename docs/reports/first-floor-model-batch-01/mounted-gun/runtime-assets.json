@@ -1,0 +1,32 @@
+[
+  {
+    "path": "assets/enemies/mounted-gun/carriage.glb",
+    "sha256": "44d9e7bae682b29e294318b07d1b22fdf6f51ffaa887003717ea903d9092b662",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/enemies/mounted-gun/receiver.glb",
+    "sha256": "eb02bd9cc3487689a00c3b10e7326b557f7655e3bf9ec7d0a367e83e7a41a107",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/enemies/mounted-gun/barrel.glb",
+    "sha256": "7929be704333f80e5a75a0e58d7ef2857becba5917f05bd9a9db309970cb95e0",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/animals/wolf.glb",
+    "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/npcs/coin-beggar/miner_01.glb",
+    "sha256": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548",
+    "runtime_staging_matches": true
+  },
+  {
+    "path": "assets/props/actor-models/crate.glb",
+    "sha256": "f30301c6c0cd325096e822b5f58ae5207f292e0724d7dff57a3fbbfd33aeaf80",
+    "runtime_staging_matches": true
+  }
+]

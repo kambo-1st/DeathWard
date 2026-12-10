@@ -1,0 +1,22 @@
+{
+  "pid": 3184985,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "69",
+    "--review-room",
+    "9",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d13b-duke-loop/duke-preset.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d13b/campaign.save"
+  ],
+  "ready": true,
+  "room": 9,
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom_percent": 165,
+  "human_acceptance_pending": true
+}

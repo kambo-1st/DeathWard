@@ -1,0 +1,12 @@
+PASS 82 native force/recoil/burst cases
+PASS runtime motion/contact/three hits/six shots/capacity/expiry/HP controls
+WITNESS seed=0 room=6 scale=0.75
+WITNESS seed=0 room=5 scale=1.5
+WITNESS seed=1 room=2 scale=0.75
+WITNESS seed=1 room=2 scale=1.1
+WITNESS seed=7 room=2 scale=0.75
+WITNESS seed=7 room=2 scale=1.1
+WITNESS seed=7 room=6 scale=1.5
+WITNESS seed=69 room=5 scale=1.5
+PASS preset migration/export/load/validation
+PASS Full Fly delivery checks

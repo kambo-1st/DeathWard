@@ -1,0 +1,21 @@
+{
+  "checkpoint": "1ff5dde5",
+  "renderer": "existing Retro 3D composite shader",
+  "checks": [
+    {
+      "style": "original",
+      "exit_code": 0,
+      "screenshot": "original.png"
+    },
+    {
+      "style": "retro",
+      "exit_code": 0,
+      "screenshot": "retro.png"
+    }
+  ],
+  "preset_sha256": "22e143a736697ccc780ab31bde3c3a1f7ac0d88392e9bf7aa45055ccd3895604",
+  "gameplay_changes": false,
+  "default_style_changed": false,
+  "interactive_running_verified": true,
+  "human_visual_preference": "pending"
+}

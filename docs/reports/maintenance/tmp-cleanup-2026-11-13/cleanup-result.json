@@ -1,0 +1,3407 @@
+{
+  "started_at": "2026-11-13T17:50:20.760450+00:00",
+  "authorization": "User: remove these, then look for our artifacts folder",
+  "free_bytes_before": 875528192,
+  "main": [
+    {
+      "path": "/tmp/stoneframe-artist-test-target",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blender/blender.tar.xz",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-raylib-5.5.tar.gz",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-manifold-3.3.2.tar.gz",
+      "status": "deleted"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/tmp/deathward-flight-river-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-restored-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch2-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-service-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-render-web.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dople-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-tests-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-live-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-baseline-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-revert-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-bouncer-clearance-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-speeds-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resources-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-all-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-input-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-rebuild.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-speeds-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-zoom-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch2-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leech-test-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-health-v3-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-integrated-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-check-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-typed-health-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-input-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-selected-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-styles-post-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-arrows-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-animations-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-floors-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-testbuild6.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-gameplay-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-ordered-heart-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-fixture-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-arrows-only.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-tracker-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-health-validation-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-elevation-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-config-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-integration.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-gameplay.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-enemy-status-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-input-shop.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-reference-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-health-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-recheck.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-baseline-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-contrast-web.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-all-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-build-full.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-ui-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-reference-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-input-hearts.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-asset-format-install.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fixed-reach-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-carry-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-motion-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leper-test-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-capture-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m6-input-economy.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-live-hud.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-impact-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m5-arrival-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-walk-area-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-whole-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-canyon-regression-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-build-2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-body-native-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-speeds-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-formations-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-selected-tests-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-gaper-input-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-diff.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-body-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-map-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fixed-reach-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-final-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch2-integration-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-maw-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-classic-river-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-replacement-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-hud-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resource-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-lines-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-final-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-browser-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-render-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-focused-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-native-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-targeted-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-configure-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-enemy-regression-fixes.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-browser-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-attributes-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-fixture-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-crt-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-small-maggot-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-baseline-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-motion-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-input-economy.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-creature-configure2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-lines-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-native-health.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-reference-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-native-blue-fly.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hud-trim-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-desktop-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-native-midas.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-impact-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-baseline-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-final-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-body-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-fixture-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-d02-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mortality-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leper-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-current-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-checklist.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-adult-search.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-zoom-presets.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-lump-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-focused-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-regression-fix-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-gameplay-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-horf-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-content-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-native-fire-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-browser-full.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-first-floor-status-release-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-reliability-wall.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v23-all-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-corrections.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-final-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-independent-shooting-relaunch.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-tests-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch2-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-build-verified.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-live-remembered.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-after-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-final-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-d08-ui-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-targeted-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-subhorf-health.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-final-content-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-movement.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-producer-coin-animations-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-browser-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formations-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-canyon-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-canyon-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-river-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-shooting-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-combat-rock-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-render-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-linux-cloggy.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-animations.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-relaunch.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-encounter-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-control-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoys-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-low-speeds-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-ui.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-spider-review.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-ui-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-cover.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-integrated-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resource-test-rebuild.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-river-final-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-input-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-verified-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch2-shared-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-lob-build-placement.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-annotated-rollback-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-final-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-floor-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-before-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-d08-template-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-cancel-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-native-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-grid-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-intro-live-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoy-checklist.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-wasm-visual.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-source.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-browser-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-low-speeds-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-pooter-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-animal-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoys-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-final-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-body-all-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gate-navigation-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-horf-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-horf-fixture-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-recheck-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-map-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pooter-boundary-confound.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-test-second.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-native-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-current.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-lob-web-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-final-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-sequence-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-diff-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-hud-only.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-contrast-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-regression-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leper-check-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-core-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-twin-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dung-shot-probe.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-input-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-final-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-faceless-source.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canyon-prototype.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-five-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-cover.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-focused-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-headless-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-30hz.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-plateau-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-core-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-initial-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-buzz-rerun.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-test-initial.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-complete-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-brain-witness.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-placement-fixed.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-pooter-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-targeted-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-live-follow-v17-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-spider-ui.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-regression-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-native-collider-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-verify.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-input-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-main-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-initial-contact-confound.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-gaper-ui.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m2-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leech-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m5-pool-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-browser-diagnostic.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producer-v15-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-keyboard-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-black-globin-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-legacy-comparison.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-crackle-native-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-retry-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pacing-1866.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-reliability-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-buildings-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-enemy-final2-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-elevation-fix-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-lab-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-bouncer-source-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-complete-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-ordered-pickup-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-focused-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-input-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-native-flight.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-shooting-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-small-maggot-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-control-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-combat-fixtures-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-creature-final-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-projectiles.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-checklist-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-attributes-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-ui-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-motion-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-health-lifecycle-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-shop-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-motion-results.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-maw-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-subhorf-mechanics.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-midas-final-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-retry-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-tests-2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m6-input-arrival.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-native-motion.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-award-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-gdb.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-browser-targeted.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-tool-rebuild.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch3-final-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-targeted-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-reference-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-rock-probe.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-targeted-tests2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-focused-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoy-cap-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-input-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-native-inheritance.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-edge-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-interactive-relaunch.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-health-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-cel-display-retry.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-black-globin-configure-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-verified-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-input-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-build-verified.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-impact-cohort.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-floors-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-input-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v23-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-behavior.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m5-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-subhorf-champions-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-after.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-native-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-cliffs-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-death-v17-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fixed-reach-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-testbuild3.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-independent-shooting-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-creature-perf.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-placement-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-award-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-canyon-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-bouncer-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-status-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-focused-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-full-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-placement-scan.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-web-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-first-floor-status-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-capture-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-natural.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-impact-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-integrated-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-native-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-whole-tear-probe.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leper-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-native-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-fixture-initial.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-repaired-fixtures.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m3-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-live-fresh.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-menu-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-animation-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-native-birth-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-live-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-verified-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-enemy-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-browser-full.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-rebuild.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-shooting-attributes-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-brain-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-fix-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-keyboard-only.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-brain-river-filter.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-zoom-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-starting-hearts-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mortality-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-attributes-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-native-refill.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-fresh-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-diff-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-legacy.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-native-capture-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-focused-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-first-floor-status-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-five-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-review-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-river-placement-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-motion-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-kernel-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-native-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-16-styles-post-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-native-hurt.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-current-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-crt-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-motion-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-browser-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-witnesses.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-walking.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-door-gameplay.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fixed-reach-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-preview-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mortality-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-slower-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resource-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-health-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fixed-reach-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-native-recheck.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-midas-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-d08-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-combat-rock-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-live-walking-analysis.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-refill-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-web-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-health-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v23-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch3-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-integration-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-hp-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-integrated-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-revert-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-phase4-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-population.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-lump-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-input-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-render-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-keyboard-arrival.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-speed-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-awards-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-contracts.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-all-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-web-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-initial-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-ordered-pickup-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-wasm-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-rock-after.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-champion-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-preview-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-witnesses.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d04-edge-rebuild.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-arrows.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-render-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-membrain-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-kernel-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-retry-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bomb-animations-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-120hz.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-speeds-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-all-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-interactive-relaunch.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v23-desktop-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-final-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-layout-ui-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-body-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-integrated-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-quest-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-map-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-native-recheck.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-gaper-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-final-comparison.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-selected-build-complete.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gate-composition-audit.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v20-desktop-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-revert-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-browser-full.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-midas-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-small-maggot-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-natural-witnesses.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-creature-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-contacts-after-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leech-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-map-hud.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-parent-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resource-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-browser-targeted.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producers-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-tests-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-rock-before.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-five-test-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pattern-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-review-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-clear-ui-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-native-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-native-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoys-retest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-desktop-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-health-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-enemy-port-stage-reachability.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-capture-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-shooting-ui.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-combat-rock-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-game-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-final-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-tests-1.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-combat-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-wasm-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-low-speeds-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-strict-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-native-v5-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-phase-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-final-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-selected-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-combat-rock-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-targets-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-shooting-input-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-reference-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-reward-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-source-room-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-enemy-port-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-fresh-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hud-arrival.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-final-input-hearts.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mechanics-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-speed-attribute-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-leech-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m2-arrival.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d07-spider-balance-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flags-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-source-fire-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-config-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-canyon-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producers-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-matte-post-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-d01-build-main.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-troll-bombs-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-game.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-cel-post-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-attributes-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-15-styles-post-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-final-corrections.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-input-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-placement-build2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h02-combat-fixtures-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-testbuild-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-native-recheck.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-canyon-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-combat-rock-heart-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-awards-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-animation-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-testbuild7.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-first-floor-status-release-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-movement.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-final-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-arrival-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-rock-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-native-motion-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-targets-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-maw-build-2.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-keyboard.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-damage-health-contracts.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-collision-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-canyon-rollback-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-selection-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v23-selected-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-final-targeted.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-room-award-verified-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-room-hearts-reference-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-formation-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-baseline-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-organic-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rotten-refill-v5-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-final-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-brain-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fly-web-placement-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-final-targeted.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-resource-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-dinga-wasm-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-grid-capture.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producers-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-reference-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-regression-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-h01-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-crt-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-revert-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-projectile-speeds-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-map-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-producer-coin-animations.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-floors-browser.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d02-restored-input.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-regression.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-cel-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-test-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-death-rules-final-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-regression-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-ui-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-m4-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-ui-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producers-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-seven-styles-post-test.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-first-floor-status-build-fixed.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-inventory.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-midas-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-bombs-before-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d06-input-tests-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d03-flight-verification.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-placement-detail.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-milestone1-arrival.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-duke-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-player-hurt-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v22-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-burst-wander-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-grid-final-integration.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-regressions.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-current-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-subhorf-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d05-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s07-targets-checks.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-redstone-config.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-hardy-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-monstro-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-contract-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-frowning-navigation.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-movement-frozen-verify.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v18-contact-final-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-charm-test-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-bomb-producers-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blast-v16-final-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mirror-integration-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coin-producers-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v19-legacy-item-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-pooter-review.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-mortality-web-build-final.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoy-cap-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-before.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-contact-order-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-strict-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-attributes-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/d09-timing-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-blue-fly-native-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-rock-new-seed.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-small-maggot-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-health-configure.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gate-render.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-coins-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-rock-visual-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-decoy-contact-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-crackle-web-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-v21-native-placement-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-s04-interactive.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-canonical-integration-shooting.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-d08-ui.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-grid-ctest.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-batch3-final-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-adult-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-flight-native-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-health-tests.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-vis-wasm-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-gaper-grid-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-build-verified.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-heart-pickups-native.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-lump-regression-build.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/dw-danny-wasm.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-fire-reference-check.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-typed-health-smoke.log",
+      "status": "deleted"
+    },
+    {
+      "path": "/tmp/deathward-hop-web.log",
+      "status": "deleted"
+    }
+  ],
+  "finished_at": "2026-11-13T17:50:21.877187+00:00",
+  "free_bytes_after": 6445043712
+}

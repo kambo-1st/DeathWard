@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  33: whip_worm_trinket
+1/5 Test  #33: whip_worm_trinket ................   Passed    6.90 sec
+    Start  39: treasure_upgrade
+2/5 Test  #39: treasure_upgrade .................   Passed   10.16 sec
+    Start 150: balance_preset_contract
+3/5 Test #150: balance_preset_contract ..........   Passed    0.14 sec
+    Start 189: full_fly_delivery
+4/5 Test #189: full_fly_delivery ................   Passed    3.03 sec
+    Start 190: ordinary_room_props
+5/5 Test #190: ordinary_room_props ..............   Passed    3.42 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  23.66 sec

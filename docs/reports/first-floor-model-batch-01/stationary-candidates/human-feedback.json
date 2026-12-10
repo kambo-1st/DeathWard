@@ -1,0 +1,17 @@
+{
+  "user_messages": [
+    "Hmmmm... horf is static anemy...",
+    "aka we will need to use a diffrent model",
+    "A"
+  ],
+  "decision": "Frontier bandit presentation rejected for stationary Horf; model should make remaining in one place look intentional.",
+  "candidate_options": {
+    "A": "Owned mounted chain gun, interpreted as fixed gun trap",
+    "B": "Owned rooted barrel cactus, with future thorn-shot cue"
+  },
+  "selected": "A",
+  "runtime_mapping": "Mounted gun replaces rejected bandit for ordinary Horf12.0.0; main-game human appearance check pending.",
+  "wolf": "Unchanged; no acceptance inferred from Horf feedback.",
+  "miner": "Unchanged; separate review remains pending.",
+  "integration_report": "../mounted-gun/README.md"
+}

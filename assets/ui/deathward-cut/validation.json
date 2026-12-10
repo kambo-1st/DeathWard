@@ -1,0 +1,30 @@
+{
+  "font": "DeathWardCut-Regular.otf",
+  "sha256": "fefd1342b120da4e5d04d8f42877d7dbb988d12c1b0cb84f68ccaaf6d551b970",
+  "previous_candidate_commit": "149fea6b",
+  "source_and_previous_candidates_unchanged": true,
+  "format": "OpenType CFF / OTTO",
+  "independently_drawn_structures": 36,
+  "new_glyph_variants": 62,
+  "all_new_glyphs_differ_from_archived_trace": true,
+  "source_image_used_in_glyph_generation": false,
+  "freetype_mapped_characters_rendered": 978,
+  "new_glyph_sizes_checked": [
+    16,
+    24,
+    48,
+    96,
+    220
+  ],
+  "bundled_stb_printable_ascii_glyphs_rendered": 94,
+  "specimen_visually_inspected": true,
+  "comparison_visually_inspected": true,
+  "human_visual_acceptance": false,
+  "committed": false,
+  "game_integrated": false,
+  "remaining": [
+    "Superseded by a subtle refinement of DeathWard Block."
+  ],
+  "rejected": true,
+  "feedback": "The user rejected the large redesign: preserve the previous Block style extremely closely, with only small differences."
+}

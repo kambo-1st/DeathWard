@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 105: horf_stationary_shooting
+1/4 Test #105: horf_stationary_shooting .........   Passed    0.46 sec
+    Start 196: yellow_plate_delivery
+2/4 Test #196: yellow_plate_delivery ............   Passed   15.36 sec
+    Start 199: beggar_explosion_delivery
+3/4 Test #199: beggar_explosion_delivery ........   Passed    3.26 sec
+    Start 200: coin_beggar_delivery
+4/4 Test #200: coin_beggar_delivery .............   Passed    2.99 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  22.08 sec

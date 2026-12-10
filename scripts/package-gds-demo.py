@@ -69,11 +69,14 @@ def sha(path):
     return digest.hexdigest()
 inputs = {str(p.relative_to(root)): sha(p) for p in sorted((root / "src").rglob("*")) if p.is_file()}
 inputs["CMakeLists.txt"] = sha(root / "CMakeLists.txt")
+source_changes = subprocess.check_output(
+    ["git", "status", "--porcelain", "--untracked-files=normal", "--",
+     "src", "assets", "CMakeLists.txt", "scripts/package-gds-demo.py"], cwd=root, text=True)
 build = {"name": "Roughshod GDS preview", "platform": args.platform, "seed": int((game / "assets/gds/demo.cfg").read_text().split()[2]),
          "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
          "enemy_copies": int((game / "assets/gds/demo.cfg").read_text().split()[3]),
          "sacrifice_enabled": False, "enemy_names_visible": False,
-         "working_tree_build": True, "human_booth_acceptance": "pending",
+         "working_tree_build": bool(source_changes.strip()), "human_booth_acceptance": "pending",
          "source_sha256": inputs, "preset_sha256": sha(game / "assets/gds/preset.json")}
 (output / "BUILD.json").write_text(json.dumps(build, indent=2) + "\n")
 files = {p.relative_to(output).as_posix(): sha(p) for p in sorted(output.rglob("*")) if p.is_file()}

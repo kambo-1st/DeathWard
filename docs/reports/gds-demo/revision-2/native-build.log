@@ -1,0 +1,451 @@
+[  0%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/context.c.o
+[  0%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/init.c.o
+[  0%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/input.c.o
+[  0%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/monitor.c.o
+[  0%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/platform.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/vulkan.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/window.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/egl_context.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_init.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_window.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.o
+[  4%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/posix_module.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/posix_time.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/posix_thread.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/x11_init.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/x11_monitor.c.o
+[  8%] Built target deathward_runtime_assets
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/x11_window.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/xkb_unicode.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/glx_context.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/linux_joystick.c.o
+[  8%] Building C object _deps/raylib-build/raylib/external/glfw/src/CMakeFiles/glfw.dir/posix_poll.c.o
+[  8%] Built target glfw
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/raudio.c.o
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rcore.c.o
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rmodels.c.o
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/rcore.c:528:17: note: ‘#pragma message: Warning: Getting image from the clipboard might not work without SUPPORT_FILEFORMAT_PNG or SUPPORT_FILEFORMAT_JPG’
+  528 |         #pragma message ("Warning: Getting image from the clipboard might not work without SUPPORT_FILEFORMAT_PNG or SUPPORT_FILEFORMAT_JPG")
+      |                 ^~~~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/rcore.c: In function ‘LoadAutomationEventList’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/rcore.c:2909:13: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2909 |             fgets(buffer, 256, raeFile);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/rcore.c:2926:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2926 |                 fgets(buffer, 256, raeFile);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/raudio.c:180:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/miniaudio.h: In function ‘ma_device_stop__alsa’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/miniaudio.h:28086:9: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+28086 |         read(((struct pollfd*)pDevice->alsa.pPollDescriptorsCapture)[0].fd, &t, sizeof(t));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/miniaudio.h:28107:9: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+28107 |         read(((struct pollfd*)pDevice->alsa.pPollDescriptorsPlayback)[0].fd, &t, sizeof(t));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/raudio.c:282:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h: In function ‘jar_mod_load_file’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:1541:13: warning: ignoring return value of ‘fread’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1541 |             fread(modctx->modfile, fsize, 1, f);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘memcopy’,
+    inlined from ‘jar_mod_load’ at /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:1133:13:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:370:13: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  370 |         d[i]=s[i];
+      |         ~~~~^~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h: In function ‘jar_mod_load’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:125:13: note: at offset 1080 into destination object ‘title’ of size 20
+  125 |     muchar  title[20];
+      |             ^~~~~
+In function ‘memcopy’,
+    inlined from ‘jar_mod_load’ at /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:1133:13:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:370:13: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  370 |         d[i]=s[i];
+      |         ~~~~^~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h: In function ‘jar_mod_load’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:125:13: note: at offset 1081 into destination object ‘title’ of size 20
+  125 |     muchar  title[20];
+      |             ^~~~~
+In function ‘memcopy’,
+    inlined from ‘jar_mod_load’ at /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:1133:13:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:370:13: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  370 |         d[i]=s[i];
+      |         ~~~~^~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h: In function ‘jar_mod_load’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:125:13: note: at offset 1082 into destination object ‘title’ of size 20
+  125 |     muchar  title[20];
+      |             ^~~~~
+In function ‘memcopy’,
+    inlined from ‘jar_mod_load’ at /home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:1133:13:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:370:13: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  370 |         d[i]=s[i];
+      |         ~~~~^~~~~
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h: In function ‘jar_mod_load’:
+/home/kambo/workspace/DeathWard/build/_deps/raylib-src/src/external/jar_mod.h:125:13: note: at offset 1083 into destination object ‘title’ of size 20
+  125 |     muchar  title[20];
+      |             ^~~~~
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rshapes.c.o
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtext.c.o
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtextures.c.o
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+[ 12%] Building C object _deps/raylib-build/raylib/CMakeFiles/raylib.dir/utils.c.o
+<command-line>: warning: "MAX_MESH_VERTEX_BUFFERS" redefined
+<command-line>: note: this is the location of the previous definition
+[ 12%] Linking C static library libraylib.a
+[ 12%] Built target raylib
+[ 12%] Building CXX object CMakeFiles/deathward_core.dir/src/core/BalancePreset.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/persistence/ExpeditionSave.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/content/ContentId.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/content/Mechanics.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/content/EncounterVariants.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Monstro.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Duke.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/MonsterBoss.cpp.o
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/LokiBoss.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/HornfelBoss.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/HornfelDecoys.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/HornfelEscorts.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RailTraffic.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RoomProps.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/EnvironmentActors.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/SegmentedBoss.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/ShellBoss.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BoomFlies.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BloatBoss.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Charging.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Companions.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Statues.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/OwnedComponents.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Behavior.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/FireReactions.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Mortality.cpp.o
+[ 25%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/LobWalkers.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/HeadShooters.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/MawFamily.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Spitties.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CardinalWalkers.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Brains.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/LinkedHeads.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Babies.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Vis.cpp.o
+[ 29%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Guts.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Mirrors.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Leeches.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Lumps.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RoundWorm.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/AdultLeeches.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Dips.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/MemBrains.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/MasksAndRemnants.cpp.o
+[ 33%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/ReturningBodies.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Hosts.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Mushrooms.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/TargetHops.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Leapers.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/AdaptiveArmor.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Eggies.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BuzzFlies.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Evaders.cpp.o
+[ 37%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Swimmers.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Spiders.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Hardies.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Dannies.cpp.o
+/home/kambo/workspace/DeathWard/src/combat/Hardies.cpp: In member function ‘void dw::Simulation::updateHardy(dw::Enemy&, float)’:
+/home/kambo/workspace/DeathWard/src/combat/Hardies.cpp:95:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   95 |                 if(r.blocked)++r.collisions;r.blocked=false;
+      |                 ^~
+/home/kambo/workspace/DeathWard/src/combat/Hardies.cpp:95:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   95 |                 if(r.blocked)++r.collisions;r.blocked=false;
+      |                                             ^
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Faceless.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Gapers.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/GroundPursuit.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/EnemyStatuses.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CreatureCycles.cpp.o
+[ 41%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Champions.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Charm.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BlackGlobin.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/LeperFlesh.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Lepers.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RottenGapers.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/SmallMaggots.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Headless.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RockSpiders.cpp.o
+[ 45%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/SpiderVariants.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/LongLegs.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Boils.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Willos.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/FireWaves.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Hopping.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/cinematic/Cinematic.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/world/TownDocument.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/world/TownWalkArea.cpp.o
+[ 50%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Particles.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/ObjectAnimation.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/TownNavigation.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/HubWorld.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Animals.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/TownCharacters.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/ArrivalQuest.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/SaveSlots.cpp.o
+[ 54%] Building CXX object CMakeFiles/deathward_core.dir/src/world/FlagCloth.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Campaign.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Expedition.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Dungeon.cpp.o
+/home/kambo/workspace/DeathWard/src/world/Expedition.cpp: In member function ‘dw::FloorProfile dw::ExpeditionPlan::profileOnFloor(int) const’:
+/home/kambo/workspace/DeathWard/src/world/Expedition.cpp:74:6: warning: missing initializer for member ‘dw::FloorProfile::bossRails’ [-Wmissing-field-initializers]
+   74 |     }};
+      |      ^
+/home/kambo/workspace/DeathWard/src/world/Expedition.cpp:74:6: warning: missing initializer for member ‘dw::FloorProfile::bossRails’ [-Wmissing-field-initializers]
+/home/kambo/workspace/DeathWard/src/world/Expedition.cpp:74:6: warning: missing initializer for member ‘dw::FloorProfile::bossRails’ [-Wmissing-field-initializers]
+/home/kambo/workspace/DeathWard/src/world/Expedition.cpp:74:6: warning: missing initializer for member ‘dw::FloorProfile::bossRails’ [-Wmissing-field-initializers]
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/SecretRoom.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RailNetwork.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RailArena.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/FlightNavigation.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/Breakables.cpp.o
+[ 58%] Building CXX object CMakeFiles/deathward_core.dir/src/world/SourceFloorContents.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RoomHeartLayouts.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/FloorDressing.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/FloorEncounters.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CanyonBoss.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CanyonTerrain.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CanyonAppearance.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CliffWallTopology.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CliffFacetRefinement.cpp.o
+[ 62%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CanyonRiver.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CanyonRoad.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RoomGraph.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/PowerupReview.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CoinDonation.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Temperance.cpp.o
+/home/kambo/workspace/DeathWard/src/combat/PowerupReview.cpp: In member function ‘bool dw::Simulation::beginTrinketReview()’:
+/home/kambo/workspace/DeathWard/src/combat/PowerupReview.cpp:45:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |         if(!best)return false;points.push_back(*best);
+      |         ^~
+/home/kambo/workspace/DeathWard/src/combat/PowerupReview.cpp:45:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |         if(!best)return false;points.push_back(*best);
+      |                               ^~~~~~
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/CoinBeggar.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Sacrifice.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/YellowPlate.cpp.o
+[ 66%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BloodMachineExplosions.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/ShopKeeper.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Pills.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Trinkets.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Keys.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Bombs.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Chests.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RedHeartRewards.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/RoomHearts.cpp.o
+[ 70%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/PlayerHealth.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Simulation.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Loot.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/ShopProgress.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/GrabBags.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Batteries.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Shop.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Services.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Dynamite.cpp.o
+[ 75%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/SuppliedBombs.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/FlyBombs.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/EnemyBombs.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Destruction.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/ProjectileMotion.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Enemies.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Encounters.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Monsters.cpp.o
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/MonsterMovement.cpp.o
+/home/kambo/workspace/DeathWard/src/combat/Monsters.cpp: In member function ‘void dw::Simulation::queueMonster(dw::MonsterId, Vector3, dw::EntityId, int, bool, float, int, dw::EntityId, dw::EntityId, int, std::optional<dw::ItemKey>, bool, std::optional<dw::ThrownOffspringRuntime>, Vector3)’:
+/home/kambo/workspace/DeathWard/src/combat/Monsters.cpp:159:31: warning: missing initializer for member ‘dw::MonsterSpawn::dukeChild’ [-Wmissing-field-initializers]
+  159 |     pendingMonsters_.push_back({id, at, partner, generation, collapsed, healthScale, regrowthSplits, summoner,componentOwner,componentSlot,sourceItem,retained,0,thrown,impulse,{},{},{}});
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 79%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Formations.cpp.o
+[ 83%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Navigation.cpp.o
+[ 83%] Building CXX object CMakeFiles/deathward_core.dir/src/items/Items.cpp.o
+[ 83%] Building CXX object CMakeFiles/deathward_core.dir/src/items/ItemPools.cpp.o
+[ 83%] Linking CXX static library libdeathward_core.a
+[ 83%] Built target deathward_core
+[ 83%] Building CXX object CMakeFiles/deathward_cloth.dir/src/render/FlagCloth.cpp.o
+[ 83%] Building CXX object CMakeFiles/deathward_skinning.dir/src/render/SkinnedModel.cpp.o
+[ 83%] Building CXX object CMakeFiles/deathward_particles.dir/src/render/ParticleEffects.cpp.o
+[ 87%] Linking CXX static library libdeathward_cloth.a
+[ 87%] Built target deathward_cloth
+[ 87%] Building CXX object CMakeFiles/deathward_particles.dir/src/render/RedstoneArt.cpp.o
+[ 87%] Building CXX object CMakeFiles/deathward_skinning.dir/src/render/ArtWardrobe.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward_mission_lighting.dir/src/render/MissionLighting.cpp.o
+[ 91%] Linking CXX static library libdeathward_skinning.a
+[ 91%] Built target deathward_skinning
+[ 91%] Building CXX object CMakeFiles/deathward_mission_lighting.dir/src/render/GroundSurface.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward_mission_lighting.dir/src/render/CanyonWater.cpp.o
+[ 91%] Linking CXX static library libdeathward_mission_lighting.a
+[ 91%] Built target deathward_mission_lighting
+[ 91%] Linking CXX static library libdeathward_particles.a
+[ 91%] Built target deathward_particles
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/main.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/core/FrontEnd.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/audio/AudioSystem.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/audio/MusicDirector.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/cinematic/CinematicAudio.cpp.o
+In file included from /home/kambo/workspace/DeathWard/src/render/Renderer.hpp:26,
+                 from /home/kambo/workspace/DeathWard/src/main.cpp:8:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/editor/CinematicEditor.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/render/PostProcess.cpp.o
+[ 91%] Building CXX object CMakeFiles/deathward.dir/src/editor/TownEditor.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/editor/TownEditorAnimals.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/editor/TownEditorNavigation.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/Renderer.cpp.o
+In file included from /home/kambo/workspace/DeathWard/src/render/Renderer.hpp:26,
+                 from /home/kambo/workspace/DeathWard/src/render/Renderer.cpp:6:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/PlayerModel.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/AnimalModels.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/WesternScene.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/CanyonScene.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/render/TownScene.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward.dir/src/core/Game.cpp.o
+[100%] Building CXX object CMakeFiles/deathward.dir/src/core/GameTuning.cpp.o
+[100%] Building CXX object CMakeFiles/deathward.dir/src/core/GameQuest.cpp.o
+[100%] Linking CXX executable deathward
+[100%] Built target deathward
+CMake Warning (author) at /home/kambo/.local/lib/python3.10/site-packages/cmake/data/share/cmake-4.4/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:28 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (deprecated) at build/_deps/raylib-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Testing if -Werror=pointer-arith can be used -- compiles
+-- Testing if -Werror=implicit-function-declaration can be used -- compiles
+-- Testing if -fno-strict-aliasing can be used -- compiles
+-- Using raylib's GLFW
+-- Including X11 support
+-- Audio Backend: miniaudio
+-- Building raylib static library
+-- SUPPORT_MODULE_RSHAPES=ON
+-- SUPPORT_MODULE_RTEXTURES=ON
+-- SUPPORT_MODULE_RTEXT=ON
+-- SUPPORT_MODULE_RMODELS=ON
+-- SUPPORT_MODULE_RAUDIO=ON
+-- SUPPORT_CAMERA_SYSTEM=ON
+-- SUPPORT_GESTURES_SYSTEM=ON
+-- SUPPORT_RPRAND_GENERATOR=ON
+-- SUPPORT_MOUSE_GESTURES=ON
+-- SUPPORT_SSH_KEYBOARD_RPI=ON
+-- SUPPORT_WINMM_HIGHRES_TIMER=ON
+-- SUPPORT_PARTIALBUSY_WAIT_LOOP=ON
+-- SUPPORT_SCREEN_CAPTURE=ON
+-- SUPPORT_GIF_RECORDING=ON
+-- SUPPORT_COMPRESSION_API=ON
+-- SUPPORT_AUTOMATION_EVENTS=ON
+-- RL_SUPPORT_MESH_GPU_SKINNING=ON
+-- SUPPORT_QUADS_DRAW_MODE=ON
+-- SUPPORT_FILEFORMAT_PNG=ON
+-- SUPPORT_FILEFORMAT_GIF=ON
+-- SUPPORT_FILEFORMAT_QOI=ON
+-- SUPPORT_FILEFORMAT_DDS=ON
+-- SUPPORT_IMAGE_EXPORT=ON
+-- SUPPORT_IMAGE_GENERATION=ON
+-- SUPPORT_IMAGE_MANIPULATION=ON
+-- SUPPORT_DEFAULT_FONT=ON
+-- SUPPORT_FILEFORMAT_TTF=ON
+-- SUPPORT_FILEFORMAT_FNT=ON
+-- SUPPORT_TEXT_MANIPULATION=ON
+-- SUPPORT_FONT_ATLAS_WHITE_REC=ON
+-- SUPPORT_FILEFORMAT_OBJ=ON
+-- SUPPORT_FILEFORMAT_MTL=ON
+-- SUPPORT_FILEFORMAT_IQM=ON
+-- SUPPORT_FILEFORMAT_GLTF=ON
+-- SUPPORT_FILEFORMAT_VOX=ON
+-- SUPPORT_FILEFORMAT_M3D=ON
+-- SUPPORT_MESH_GENERATION=ON
+-- SUPPORT_FILEFORMAT_WAV=ON
+-- SUPPORT_FILEFORMAT_OGG=ON
+-- SUPPORT_FILEFORMAT_MP3=ON
+-- SUPPORT_FILEFORMAT_QOA=ON
+-- SUPPORT_FILEFORMAT_XM=ON
+-- SUPPORT_FILEFORMAT_MOD=ON
+-- SUPPORT_STANDARD_FILEIO=ON
+-- SUPPORT_TRACELOG=ON
+-- SUPPORT_CLIPBOARD_IMAGE=ON
+-- SUPPORT_FILEFORMAT_PNG=ON
+-- SUPPORT_MODULE_RTEXTURES=ON
+-- Generated build type: Release
+-- Compiling with the flags:
+--   PLATFORM=PLATFORM_DESKTOP
+--   GRAPHICS=GRAPHICS_API_OPENGL_33
+CMake Warning (policy) at CMakeLists.txt:632 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Configuring done (17.6s)
+-- Generating done (0.9s)
+-- Build files have been written to: /home/kambo/workspace/DeathWard/build
+[  8%] Built target glfw
+[ 13%] Built target raylib
+[ 17%] Building CXX object CMakeFiles/deathward_core.dir/src/persistence/ExpeditionSave.cpp.o
+[ 17%] Built target deathward_runtime_assets
+[ 17%] Linking CXX static library libdeathward_core.a
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_particles
+[ 91%] Built target deathward_cloth
+[ 91%] Built target deathward_skinning
+[ 95%] Built target deathward_mission_lighting
+[ 95%] Building CXX object CMakeFiles/deathward_gds_tests.dir/src/render/PostProcess.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_gds_tests.dir/src/core/Game.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_gds_tests.dir/tests/gds_tests.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_gds_tests.dir/src/core/GameTuning.cpp.o
+/home/kambo/workspace/DeathWard/tests/gds_tests.cpp: In function ‘int main(int, char**)’:
+/home/kambo/workspace/DeathWard/tests/gds_tests.cpp:119:79: error: ‘Sacrifice’ is not a member of ‘dw::RoomKind’
+  119 |         for(const auto &room:game.run->arena.rooms)check(room.kind!=RoomKind::Sacrifice,"no sacrifice rooms");
+      |                                                                               ^~~~~~~~~
+gmake[3]: *** [CMakeFiles/deathward_gds_tests.dir/build.make:79: CMakeFiles/deathward_gds_tests.dir/tests/gds_tests.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/Makefile2:9431: CMakeFiles/deathward_gds_tests.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:9438: CMakeFiles/deathward_gds_tests.dir/rule] Error 2
+gmake: *** [Makefile:3424: deathward_gds_tests] Error 2

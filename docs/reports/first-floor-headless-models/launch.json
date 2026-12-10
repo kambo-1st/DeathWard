@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "pid": 2077493,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "4",
+    "--review-source-room",
+    "51",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-headless-models/campaign.save"
+  ],
+  "binary_sha256": "def813ade157a31b0eea44ba5ff277e7b9ae1a9609fc23014ef582f104f7f873",
+  "normal_health": 6,
+  "zoom": 165,
+  "seed": 4,
+  "source_room": 51,
+  "displayed_room": 3,
+  "save_prepared_paused": true
+}

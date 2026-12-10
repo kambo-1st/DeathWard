@@ -1,0 +1,44 @@
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_tests
+[100%] Building CXX object CMakeFiles/deathward_tests.dir/tests/tests.cpp.o
+[100%] Linking CXX executable deathward_tests
+[100%] Built target deathward_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_expedition_economy_tests
+[100%] Building CXX object CMakeFiles/deathward_expedition_economy_tests.dir/tests/expedition_economy_tests.cpp.o
+[100%] Linking CXX executable deathward_expedition_economy_tests
+[100%] Built target deathward_expedition_economy_tests
+[  9%] Built target glfw
+[ 14%] Built target raylib
+[ 95%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_mechanics_tests
+[ 95%] Building CXX object CMakeFiles/deathward_mechanics_tests.dir/tests/mechanics_tests.cpp.o
+[100%] Linking CXX executable deathward_mechanics_tests
+[100%] Built target deathward_mechanics_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_companion_tests
+[100%] Building CXX object CMakeFiles/deathward_companion_tests.dir/tests/companion_tests.cpp.o
+[100%] Linking CXX executable deathward_companion_tests
+[100%] Built target deathward_companion_tests
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 83%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_mission_lighting
+Consolidate compiler generated dependencies of target deathward_particles
+[ 83%] Built target deathward_cloth
+[ 87%] Built target deathward_skinning
+[ 95%] Built target deathward_particles
+[ 95%] Built target deathward_mission_lighting
+[ 95%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_input_tests
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/core/Game.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/core/GameTuning.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/core/GameQuest.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/tests/input_tests.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/render/Renderer.cpp.o
+[ 95%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/render/PlayerModel.cpp.o
+[100%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/render/AnimalModels.cpp.o
+[100%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/render/WesternScene.cpp.o
+[100%] Building CXX object CMakeFiles/deathward_input_tests.dir/src/render/CanyonScene.cpp.o
+[100%] Linking CXX executable deathward_input_tests
+[100%] Built target deathward_input_tests

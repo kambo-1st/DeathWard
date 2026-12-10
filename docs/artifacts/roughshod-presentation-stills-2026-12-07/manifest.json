@@ -1,0 +1,59 @@
+{
+  "source": "trailer/fort-scenes-v2/roughshod-30s-fort-scenes-v2.mp4",
+  "source_sha256": "ed5881cb6f7309fcb5a36e2febcf1eeb8908894bb771e5f0db2dfd799d024d6d",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "exact_decoded_frame_match": true,
+  "images": [
+    {
+      "file": "01-canyon-firefight.png",
+      "frame": 101,
+      "seconds": 3.3666666666666667,
+      "sha256": "f85ee6bcb56bb4fb7b4dfe2cbff6ee8aa8e6ba843f858a82033995fa065187bd",
+      "decoded_rgb_sha256": "2c5930470f04246698f54be6799793016e81256112d5270b59a18cb31c7f85d8",
+      "bytes": 1477381
+    },
+    {
+      "file": "02-queen-bee.png",
+      "frame": 750,
+      "seconds": 25.0,
+      "sha256": "a9d0f2cb7610a6e4e45928b5c4fb080900b69837551d1e21ded654fadf99093b",
+      "decoded_rgb_sha256": "e82bfbeb01127e490c6c6a55a65ce06894f7d9042a5f23dc84f54ebf899bd24e",
+      "bytes": 1478391
+    },
+    {
+      "file": "03-chain-reaction.png",
+      "frame": 8,
+      "seconds": 0.26666666666666666,
+      "sha256": "0c71036565140501b04b10bc192a4eb6492a79ce7402a4876d46710ed7e03ace",
+      "decoded_rgb_sha256": "ffe1e72a0445bb3a4ca8a70caf05118f45127a81113444cbfcf9fc755d46c2e7",
+      "bytes": 1599579
+    },
+    {
+      "file": "04-boar-encounter.png",
+      "frame": 676,
+      "seconds": 22.533333333333335,
+      "sha256": "b824018e9b54f764c09fc1ffc91a29434fdd392cbe84bffbf0be3d174030f4b8",
+      "decoded_rgb_sha256": "38b291b4b0e63d411d72cf1f28288879433cc32f9ec5d346f8d37bee9a46af87",
+      "bytes": 1578638
+    },
+    {
+      "file": "05-fort-locomotive.png",
+      "frame": 73,
+      "seconds": 2.433333333333333,
+      "sha256": "e8180d236cae191949451b9e8d38ef66dde39931773e399685985064adef165e",
+      "decoded_rgb_sha256": "a0c156749b362fecf1007c8399f993501a35ed3999ebb4dede7587b30d1ad6f0",
+      "bytes": 1042922
+    },
+    {
+      "file": "06-wagon-camp.png",
+      "frame": 394,
+      "seconds": 13.133333333333333,
+      "sha256": "44855833328af50e08f30e911cc2f08d0f960906628c6f08ec37227e741665d6",
+      "decoded_rgb_sha256": "ba03aecf6acd02f4752d9f679188f795ded922ae9918f61ec3b6c2b906b88c76",
+      "bytes": 1239492
+    }
+  ]
+}

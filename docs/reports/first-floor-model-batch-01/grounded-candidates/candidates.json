@@ -1,0 +1,125 @@
+{
+  "scope": "Grounded replacement candidates only, requested after skull rejection and rat question",
+  "recommendation": [
+    "H-A",
+    "C-A"
+  ],
+  "selected": {
+    "Horf": "H-A",
+    "Charger": "C-A",
+    "context": "User continued the immediately recommended pair; appearance acceptance remains pending."
+  },
+  "production_changes_this_revision": false,
+  "candidates": [
+    {
+      "choice": "H-A",
+      "role": "Horf",
+      "name": "Frontier bandit",
+      "path": "/tmp/deathward-gaper-candidates/frontier_bandit.glb",
+      "sha256": "f793fb11d626fd34eb4e5a6f4e30af408c955b96f9b02b09cc63ac19cd67b79e",
+      "clips": [
+        "Walk",
+        "Idle"
+      ],
+      "limitation": "Human sentry; weapon/aim pose needs fitting."
+    },
+    {
+      "choice": "H-B",
+      "role": "Horf",
+      "name": "Vulture",
+      "path": "assets/animals/vulture.glb",
+      "sha256": "eaf56ca83d7c016a86c9a76bd79a37bed9e099b8a3925be6fcc746fab0638d61",
+      "clips": [
+        "Attack",
+        "Death",
+        "Fly",
+        "Idle",
+        "Walk"
+      ],
+      "limitation": "Grounded bird; Attack clip, no authored spit."
+    },
+    {
+      "choice": "H-C",
+      "role": "Horf",
+      "name": "Yellow snake",
+      "path": "assets/animals/snake_yellow.glb",
+      "sha256": "932fb962fba33cb7f58b1fb584a8493276a7d60c8b3e41460235b6085e6ba631",
+      "clips": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Slither"
+      ],
+      "limitation": "Existing strike; no spit or coiled idle clip."
+    },
+    {
+      "choice": "C-A",
+      "role": "Charger",
+      "name": "Wolf",
+      "path": "assets/animals/wolf.glb",
+      "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+      "clips": [
+        "Attack",
+        "Death",
+        "Howl",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "limitation": "Predator silhouette with existing Run/Attack."
+    },
+    {
+      "choice": "C-B",
+      "role": "Charger",
+      "name": "Boar",
+      "path": "assets/animals/boar.glb",
+      "sha256": "cba8a6ec1afee7cf27198fcaba90d83ba532a1585aea3cdaf4b8ad4f68ed32dc",
+      "clips": [
+        "Attack",
+        "AttackV2",
+        "Death",
+        "DeathV2",
+        "Idle",
+        "IdleLeftRight",
+        "IdleLeftRightV2",
+        "IdletoRun",
+        "IdleToRun",
+        "IdleToWalk",
+        "IdletoWalk",
+        "IdleV2",
+        "Run",
+        "RunToIdle",
+        "RuntoIdle",
+        "RunV2",
+        "Walk",
+        "WalkToIdle",
+        "WalktoIdle",
+        "WalkV2"
+      ],
+      "limitation": "Strong rush silhouette; also used by Monstro."
+    },
+    {
+      "choice": "C-C",
+      "role": "Charger",
+      "name": "Goat",
+      "path": "assets/animals/goat.glb",
+      "sha256": "4c31fc83e1412c509710fdb4f23530e8dca7d4d4835a89b1cf22de9f5a3fbd54",
+      "clips": [
+        "Attack",
+        "Death",
+        "Eat",
+        "Idle",
+        "Run",
+        "Scream",
+        "Sleep",
+        "SleepStand",
+        "Walk"
+      ],
+      "limitation": "Grounded head-first threat; Run/Attack clips."
+    }
+  ],
+  "frontier_bandit_source_mesh": "Character_Bandit_Male_01",
+  "frontier_bandit_exporter": "docs/reports/first-floor-gaper-models/candidates/export_candidates.py",
+  "miner": "Separate; unchanged and awaiting review",
+  "integration_report": "../grounded-integration/README.md"
+}

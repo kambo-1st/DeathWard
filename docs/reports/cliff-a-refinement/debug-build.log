@@ -1,0 +1,12 @@
+[ 13%] Built target glfw
+[ 16%] Built target raylib
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_skinning
+[ 86%] Built target deathward_cloth
+[ 86%] Built target deathward_particles
+[ 90%] Built target deathward_mission_lighting
+[ 90%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_cliff_alternatives
+[ 90%] Building CXX object CMakeFiles/deathward_cliff_alternatives.dir/tools/cliff_experiments/CliffExperiments.cpp.o
+[ 90%] Linking CXX executable deathward_cliff_alternatives
+[100%] Built target deathward_cliff_alternatives

@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start 105: buzzing_flies
+    Start 189: screw_boss_reward
+    Start  97: rail_passengers
+1/5 Test  #97: rail_passengers ..................   Passed    0.58 sec
+    Start 150: balance_preset_contract
+2/5 Test #150: balance_preset_contract ..........   Passed    0.17 sec
+    Start 188: ordinary_room_props
+3/5 Test #189: screw_boss_reward ................   Passed    2.73 sec
+4/5 Test #188: ordinary_room_props ..............   Passed    4.17 sec
+5/5 Test #105: buzzing_flies ....................   Passed   43.21 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  43.21 sec

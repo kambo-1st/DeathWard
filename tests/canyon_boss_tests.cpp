@@ -30,7 +30,10 @@ void generatedEncounters() {
         const auto chosen=run.arena.profile.bossMonster;run.startBoss();
         check(run.boss()&&run.boss()->bossKind==BossKind::Isaac&&run.boss()->monster==chosen,"normal generation spawns configured supported encounter");
         check(!run.roomClear&&!run.canUseFloorExit(),"live encounter seals exit");
-        for(const auto &e:run.enemies)check(!retiredCustomBoss(e.bossKind),"no custom body in generated encounter");
+        for(const auto &e:run.enemies) {
+            check(!retiredCustomBoss(e.bossKind),"no custom body in generated encounter");
+            if(e.monster!=monsterId(20))check(!e.monstro,"supported boss does not inherit the fallback controller");
+        }
         run.godMode=true;for(int i=0;i<12;++i)run.step({});
         run.killAll();run.step({});
         check(run.roomClear&&run.bossKilled&&run.canUseFloorExit()&&run.rooms.back().bossPaid,"boss clearance unlocks existing reward and exit");

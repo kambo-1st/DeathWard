@@ -1,0 +1,59 @@
+{
+  "source": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Models/Characters.fbx",
+  "source_sha256": "86dda1ace01ba7b1e7d53f5df9b9d00919eff0a4fe92f853c25a86674a9454c2",
+  "texture": "/mnt/c/Users/bohus/My project/Assets/PolygonWesternFrontier/Textures/PolygonWesternFrontier_Texture_01_A.png",
+  "texture_sha256": "45216099e741cbb598daeef1c9b2f5bc261e99fc9b1efd5a966f785c66997547",
+  "animation_source": "assets/bandit/bandit.glb",
+  "animation_sha256": "05065568f5740dc741debb916162915d9151a4ec8b93ea00fbf5f8515bcc1ea8",
+  "output_directory": "/tmp/deathward-model-batch-01",
+  "characters": [
+    {
+      "mesh": "Character_GoldMiner_Male_01",
+      "source_vertices": 1421,
+      "source_triangles": 2764,
+      "normalized_source_vertices": 69,
+      "pruned_to_four_influences": 60,
+      "maximum_discarded_weight_fraction": 0.05360348098267344,
+      "authored_full_height": 1.8866454039234668,
+      "neck_cut_z": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "miner_01.glb",
+      "output_sha256": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548"
+    },
+    {
+      "mesh": "Character_Hunter_Male_01",
+      "source_vertices": 1537,
+      "source_triangles": 2966,
+      "normalized_source_vertices": 49,
+      "pruned_to_four_influences": 43,
+      "maximum_discarded_weight_fraction": 0.013732039011551912,
+      "authored_full_height": 1.9256936477031559,
+      "neck_cut_z": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "hunter.glb",
+      "output_sha256": "be07f5db6960e4a62607e44f3a5f7ec1afe175cacd9456bb39f0301f9c94254c"
+    },
+    {
+      "mesh": "Character_GoldMiner_Male_02",
+      "source_vertices": 1201,
+      "source_triangles": 2342,
+      "normalized_source_vertices": 24,
+      "pruned_to_four_influences": 21,
+      "maximum_discarded_weight_fraction": 0.0042997517115961345,
+      "authored_full_height": 1.8678862021770328,
+      "neck_cut_z": null,
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "output": "miner_02.glb",
+      "output_sha256": "1399164f0902b25591e4fd190243fd48013b242830b75bf134d6abab85dd03bb"
+    }
+  ]
+}

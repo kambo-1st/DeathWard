@@ -1,0 +1,42 @@
+[ 13%] Built target glfw
+[ 16%] Built target raylib
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CanyonAppearance.cpp.o
+[ 20%] Building CXX object CMakeFiles/deathward_core.dir/src/world/CliffFacetRefinement.cpp.o
+[ 20%] Built target deathward_runtime_assets
+[ 20%] Linking CXX static library libdeathward_core.a
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_particles
+[ 86%] Built target deathward_skinning
+[ 86%] Built target deathward_cloth
+[ 90%] Built target deathward_mission_lighting
+[ 90%] Linking CXX executable deathward
+[100%] Built target deathward
+[ 13%] Built target glfw
+[ 16%] Built target raylib
+Consolidate compiler generated dependencies of target deathward_core
+[ 86%] Built target deathward_core
+[ 86%] Built target deathward_particles
+[ 86%] Built target deathward_cloth
+[ 86%] Built target deathward_skinning
+[ 90%] Built target deathward_mission_lighting
+[ 90%] Built target deathward_runtime_assets
+[ 90%] Building CXX object CMakeFiles/deathward_cliff_alternatives.dir/tools/cliff_experiments/CliffExperiments.cpp.o
+[ 90%] Linking CXX executable deathward_cliff_alternatives
+[100%] Built target deathward_cliff_alternatives
+[ 95%] Built target deathward_core
+[ 95%] Linking CXX executable deathward_cliff_facet_refinement_tests
+[100%] Built target deathward_cliff_facet_refinement_tests
+[ 95%] Built target deathward_core
+[ 95%] Linking CXX executable deathward_canyon_appearance_tests
+[100%] Built target deathward_canyon_appearance_tests
+[ 14%] Built target glfw
+[ 17%] Built target raylib
+[ 92%] Built target deathward_core
+[ 92%] Built target deathward_skinning
+[ 92%] Built target deathward_cloth
+[ 92%] Built target deathward_particles
+[ 96%] Built target deathward_mission_lighting
+[ 96%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_western_assets_tests
+[ 96%] Linking CXX executable deathward_western_assets_tests
+[100%] Built target deathward_western_assets_tests

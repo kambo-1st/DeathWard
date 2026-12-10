@@ -1,0 +1,24 @@
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_full_fly_tests
+[ 94%] Linking CXX executable deathward_full_fly_tests
+[100%] Built target deathward_full_fly_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_room_coverage_tests
+[100%] Linking CXX executable deathward_room_coverage_tests
+[100%] Built target deathward_room_coverage_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_balance_preset_tests
+[100%] Linking CXX executable deathward_balance_preset_tests
+[100%] Built target deathward_balance_preset_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_room_props_tests
+[100%] Linking CXX executable deathward_room_props_tests
+[100%] Built target deathward_room_props_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_whip_worm_tests
+[100%] Linking CXX executable deathward_whip_worm_tests
+[100%] Built target deathward_whip_worm_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_treasure_upgrade_tests
+[100%] Linking CXX executable deathward_treasure_upgrade_tests
+[100%] Built target deathward_treasure_upgrade_tests

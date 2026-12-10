@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "pid": 2084669,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "47",
+    "--review-source-room",
+    "505",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-round-worm-models/campaign.save"
+  ],
+  "binary_sha256": "125b20abe404e2ff281635f80b79e48fe9bb34ad3f61e47e97054d1f4d8ca26b",
+  "normal_health": 6,
+  "zoom": 165,
+  "seed": 47,
+  "source_room": 505,
+  "displayed_room": 4,
+  "save_prepared_paused": true
+}

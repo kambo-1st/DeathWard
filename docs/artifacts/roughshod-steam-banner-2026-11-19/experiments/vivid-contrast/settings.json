@@ -1,0 +1,9 @@
+{
+  "base_revision": 8,
+  "base_commit": "780de3cb",
+  "look": "High Contrast",
+  "exposure": 0.45,
+  "saturation": 1.08,
+  "preview_samples": 24,
+  "final_samples": 64
+}

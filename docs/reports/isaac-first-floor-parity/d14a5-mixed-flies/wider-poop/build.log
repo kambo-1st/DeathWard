@@ -1,0 +1,47 @@
+Consolidate compiler generated dependencies of target glfw
+[  8%] Built target glfw
+Consolidate compiler generated dependencies of target raylib
+[ 12%] Built target raylib
+[ 12%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/BuzzFlies.cpp.o
+[ 12%] Building CXX object CMakeFiles/deathward_core.dir/src/world/RoomHeartLayouts.cpp.o
+[ 12%] Built target deathward_runtime_assets
+[ 12%] Linking CXX static library libdeathward_core.a
+[ 80%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_cloth
+Consolidate compiler generated dependencies of target deathward_skinning
+Consolidate compiler generated dependencies of target deathward_particles
+Consolidate compiler generated dependencies of target deathward_mission_lighting
+[ 80%] Built target deathward_cloth
+[ 84%] Built target deathward_skinning
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+Consolidate compiler generated dependencies of target deathward
+[ 92%] Building CXX object CMakeFiles/deathward.dir/src/render/Renderer.cpp.o
+In file included from /home/kambo/workspace/DeathWard/src/render/Renderer.hpp:12,
+                 from /home/kambo/workspace/DeathWard/src/render/Renderer.cpp:2:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp: In member function ‘bool dw::KeyModel::prepare()’:
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   31 |         if(attempted_)return ready();attempted_=true;
+      |         ^~
+/home/kambo/workspace/DeathWard/src/render/KeyModel.hpp:31:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   31 |         if(attempted_)return ready();attempted_=true;
+      |                                      ^~~~~~~~~~
+[ 92%] Linking CXX executable deathward
+[100%] Built target deathward
+Consolidate compiler generated dependencies of target deathward_core
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_mixed_fly_room_tests
+[100%] Linking CXX executable deathward_mixed_fly_room_tests
+[100%] Built target deathward_mixed_fly_room_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_room_props_tests
+[ 94%] Linking CXX executable deathward_room_props_tests
+[100%] Built target deathward_room_props_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_frowning_room_tests
+[100%] Linking CXX executable deathward_frowning_room_tests
+[100%] Built target deathward_frowning_room_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_buzz_fly_tests
+[100%] Linking CXX executable deathward_buzz_fly_tests
+[100%] Built target deathward_buzz_fly_tests

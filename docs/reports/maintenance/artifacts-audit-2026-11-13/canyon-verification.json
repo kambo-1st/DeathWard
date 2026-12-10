@@ -1,0 +1,14 @@
+{
+  "archive": "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07.tar.zst",
+  "expanded": "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07",
+  "sha256": "238e7c1c0e4d7caae36063f9503ec5c93d63ff63be15f3634fe40069eacf9249",
+  "archive_checksum_matches_committed_record": true,
+  "regular_files_checked": 11501,
+  "symlinks_checked": 1,
+  "regular_bytes_checked": 5642475486,
+  "mismatches": [],
+  "extra_files_outside_rebuild": [],
+  "rebuild_excluded_by_original_archive_design": true,
+  "eligible_for_removing_expanded_copy": true,
+  "archive_must_be_retained": true
+}

@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-11-13T17:57:18.931791+00:00",
+  "authorization": "User: ok, reclaim \u2014 the 20 reviewed artifact candidate directories only",
+  "free_bytes_before": 6447476736,
+  "preflight": {
+    "canyon_archive": {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07.tar.zst",
+      "bytes": 1293249421,
+      "sha256": "238e7c1c0e4d7caae36063f9503ec5c93d63ff63be15f3634fe40069eacf9249",
+      "verified": true
+    },
+    "history_bundle": {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle",
+      "bytes": 3981390810,
+      "sha256": "7b743c5542c50f0be20bd6ea3238712f8baadd575d5f61ff0eb44e47d0b43cfb",
+      "verified": true
+    },
+    "bundle_verify": "The bundle contains these 5 refs:\n07c89a396021ad346e7298aca2e52683bd26fe08 refs/heads/main\na568e9abcf33f623d44a1060de7c7484998d321d refs/heads/poc/redstone-art-direction\n1288b4741f43766219865ee6947351253451f93e refs/remotes/origin/main\na568e9abcf33f623d44a1060de7c7484998d321d refs/remotes/origin/poc/redstone-art-direction\n07c89a396021ad346e7298aca2e52683bd26fe08 HEAD\nThe bundle records a complete history.\n/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle is okay\n",
+    "no_candidate_changes_since_audit": true,
+    "no_detected_process_references": true,
+    "retained_run01_unchanged": true,
+    "git_head": "cf466e903c9024279011059e2bb6822c0857fcb3",
+    "index_sha256": "c0dca5b6b11dacb90a221f404b64872cb529ab89af922dcea8e471089b8785b0",
+    "tracked_diff_sha256": "54f2c3ca9e74d0b6648c1ce367517b9ff8fea7afd56dc9695ab59ec1034cae08"
+  },
+  "directories": [
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/canyon-prototype-2026-11-07",
+      "reviewed_allocated_bytes": 5941313536,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/review.git",
+      "reviewed_allocated_bytes": 3982721024,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/build",
+      "reviewed_allocated_bytes": 234496000,
+      "status": "deleted"
+    },
+    {
+      "path": "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/dependency-source",
+      "reviewed_allocated_bytes": 78442496,
+      "status": "deleted"
+    }
+  ],
+  "status": "complete",
+  "finished_at": "2026-11-13T17:57:27.066629+00:00",
+  "free_bytes_after": 19187941376,
+  "reclaimed_bytes": 12740464640,
+  "main_git_head_index_and_tracked_diff_unchanged": true,
+  "preserved_paths_exist": true,
+  "followup_documentation": [
+    "docs/canyon_prototype_archive.md",
+    "docs/artifacts/canyon-prototype-2026-11-07/README.md",
+    "docs/reports/maintenance/artifacts-audit-2026-11-13/README.md",
+    "docs/reports/maintenance/artifacts-audit-2026-11-13/candidates.json",
+    "docs/reports/maintenance/tmp-cleanup-2026-11-13/README.md"
+  ]
+}

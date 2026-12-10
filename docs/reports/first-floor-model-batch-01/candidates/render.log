@@ -1,0 +1,27 @@
+POSE skull Idle scale=1.39172 height=0.581821
+POSE skull Static mesh scale=1.39172 height=0.581821
+CLIPS snake 4 PASS five clamped samples per clip
+POSE snake Idle scale=0.642663 height=0.259849
+POSE snake Attack scale=0.642663 height=0.322999
+CLIPS vulture 5 PASS five clamped samples per clip
+POSE vulture Idle scale=2.60974 height=1.42288
+POSE vulture Attack scale=2.60974 height=1.26227
+CLIPS rat 6 PASS five clamped samples per clip
+POSE rat Idle scale=4.88644 height=1.13045
+POSE rat Run scale=4.88644 height=0.712229
+CLIPS fox 9 PASS five clamped samples per clip
+POSE fox Idle scale=0.882205 height=0.884301
+POSE fox Run scale=0.882205 height=0.987629
+CLIPS wolf 6 PASS five clamped samples per clip
+POSE wolf Idle scale=1.13302 height=1.02723
+POSE wolf Run scale=1.13302 height=1.01303
+CLIPS miner_01 2 PASS five clamped samples per clip
+POSE miner_01 Seated scale=1.05615 height=1.51447
+POSE miner_01 Walk scale=1.05615 height=1.95453
+CLIPS hunter 2 PASS five clamped samples per clip
+POSE hunter Seated scale=1.04796 height=1.55297
+POSE hunter Walk scale=1.04796 height=1.97948
+CLIPS miner_02 2 PASS five clamped samples per clip
+POSE miner_02 Seated scale=1.08138 height=1.54681
+POSE miner_02 Walk scale=1.08138 height=1.98475
+PASS nine actual pack candidates; 36 clips / 180 clamped samples; no production model or gameplay edits

@@ -1,0 +1,21 @@
+{
+  "bundle": "/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle",
+  "bundle_sha256": "7b743c5542c50f0be20bd6ea3238712f8baadd575d5f61ff0eb44e47d0b43cfb",
+  "bundle_checksum_matches": true,
+  "bundle_verify": "The bundle contains these 5 refs:\n07c89a396021ad346e7298aca2e52683bd26fe08 refs/heads/main\na568e9abcf33f623d44a1060de7c7484998d321d refs/heads/poc/redstone-art-direction\n1288b4741f43766219865ee6947351253451f93e refs/remotes/origin/main\na568e9abcf33f623d44a1060de7c7484998d321d refs/remotes/origin/poc/redstone-art-direction\n07c89a396021ad346e7298aca2e52683bd26fe08 HEAD\nThe bundle records a complete history.\n/home/kambo/workspace/DeathWard/artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle is okay\n",
+  "review_refs": [
+    "07c89a396021ad346e7298aca2e52683bd26fe08 refs/heads/backup/original-main",
+    "07c89a396021ad346e7298aca2e52683bd26fe08 refs/heads/main",
+    "a568e9abcf33f623d44a1060de7c7484998d321d refs/heads/poc/redstone-art-direction",
+    "28023a49dbd8712820ba6953219cfdb7866bdcb6 refs/heads/review/split-main"
+  ],
+  "reachable_review_objects": 17976,
+  "objects_missing_from_main_repository": [],
+  "split_tip_ancestor_of_current_head": true,
+  "review_alternates": null,
+  "main_alternates": null,
+  "eligible_for_removing_review_clone": true,
+  "keep": "original-history.bundle, checksum, publication records and recovery scripts",
+  "all_review_objects_checked": 17976,
+  "all_objects_missing_from_main_repository": []
+}

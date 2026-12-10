@@ -1,0 +1,10 @@
+PASS 61 original-code shot/lead/relocation comparisons
+PARTITION 30 shots=4 burrows=4 phase=2 frame=45
+PARTITION 60 shots=4 burrows=4 phase=2 frame=45
+PARTITION 120 shots=4 burrows=4 phase=2 frame=45
+PASS phases, hidden immunity, stationary surface, contact, three hits, deferred attack and frame partitions
+WITNESS seed=445 room=2 size=0.75 range=5-5
+WITNESS seed=445 room=2 size=1.1 range=7-9
+WITNESS seed=445 room=2 size=1.5 range=10-10
+PASS preset migration/export/load/validation
+PASS Round Worm delivery checks

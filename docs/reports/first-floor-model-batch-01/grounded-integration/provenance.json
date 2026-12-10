@@ -1,0 +1,131 @@
+{
+  "selection": {
+    "Horf": "H-A Frontier bandit",
+    "Charger": "C-A Wolf",
+    "user_message": "ok, lets go!",
+    "context": "Continues the named recommended H-A+C-A pair in the immediately preceding grounded-candidate handoff; visual acceptance still pending."
+  },
+  "bandit": {
+    "path": "assets/enemies/western/frontier_bandit.glb",
+    "sha256": "f793fb11d626fd34eb4e5a6f4e30af408c955b96f9b02b09cc63ac19cd67b79e",
+    "candidate_byte_identical": true,
+    "source_mesh": "Character_Bandit_Male_01",
+    "exporter": "docs/reports/first-floor-gaper-models/candidates/export_candidates.py",
+    "clips": [
+      "Idle",
+      "Walk"
+    ]
+  },
+  "wolf": {
+    "path": "assets/animals/wolf.glb",
+    "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+    "bytes_changed": false
+  },
+  "revolver": {
+    "source": "assets/town/town.glb",
+    "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+    "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+    "parts": [
+      {
+        "asset": "part_0142",
+        "transform": [
+          0.0355960875749588,
+          0.5996770262718201,
+          0.7994500398635864,
+          -12.65999984741211,
+          -0.9857098460197449,
+          0.15286274254322052,
+          -0.07077471911907196,
+          1.1540000438690186,
+          -0.16464810073375702,
+          -0.7855064868927002,
+          0.596548855304718,
+          -28.731000900268555,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "417696034:1908759806999368",
+        "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+        "name": "SM_Wep_Revolver_01"
+      },
+      {
+        "asset": "part_0143",
+        "transform": [
+          0.0355960875749588,
+          0.5996770262718201,
+          0.7994500398635864,
+          -12.56915283203125,
+          -0.9857098460197449,
+          0.15286274254322052,
+          -0.07077471911907196,
+          1.1552809476852417,
+          -0.16464810073375702,
+          -0.7855064868927002,
+          0.596548855304718,
+          -28.71902847290039,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "417696034:1341075599876416",
+        "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+        "name": "SM_Wep_Revolver_01_Cylander"
+      },
+      {
+        "asset": "part_0144",
+        "transform": [
+          0.0355960875749588,
+          0.5996770262718201,
+          0.7994500398635864,
+          -12.628250122070312,
+          -0.9857098460197449,
+          0.15286274254322052,
+          -0.07077471911907196,
+          1.1552503108978271,
+          -0.16464810073375702,
+          -0.7855064868927002,
+          0.596548855304718,
+          -28.73162078857422,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "417696034:1048292740257584",
+        "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+        "name": "SM_Wep_Revolver_01_Hammer"
+      },
+      {
+        "asset": "part_0145",
+        "transform": [
+          0.0355960875749588,
+          0.5996770262718201,
+          0.7994500398635864,
+          -12.618978500366211,
+          -0.9857098460197449,
+          0.15286274254322052,
+          -0.07077471911907196,
+          1.1510648727416992,
+          -0.16464810073375702,
+          -0.7855064868927002,
+          0.596548855304718,
+          -28.704559326171875,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "417696034:1717746114769032",
+        "prefab": "Prefabs/Weapons/SM_Wep_Revolver_01.prefab",
+        "name": "SM_Wep_Revolver_01_Trigger"
+      }
+    ],
+    "output": "revolver.glb",
+    "sha256": "ea67f65cc089a7c010597b0659adb42182baf3c680f7409b57d0ae2b08e4a68f",
+    "axes": "Y up; barrel +Z. Original scale, geometry and atlas; body/cylinder/hammer/trigger retained."
+  },
+  "pose": "Existing Idle plus a render-only bent-leg stance and two-bone right-arm grip placement. Recoil/flash consume existing HeadShooterRuntime frames; no new gameplay clock or authored firing clip."
+}

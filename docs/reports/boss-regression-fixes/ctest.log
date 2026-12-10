@@ -1,0 +1,82 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start   6: floor_progression
+      Start  77: monster_boss_components
+ 1/12 Test  #77: monster_boss_components ..........   Passed    1.40 sec
+      Start   4: expedition_services
+ 2/12 Test   #4: expedition_services ..............   Passed   29.66 sec
+      Start   5: canyon_bosses
+ 3/12 Test   #5: canyon_bosses ....................   Passed   14.44 sec
+      Start 226: seeded_opening_bosses
+ 4/12 Test #226: seeded_opening_bosses ............   Passed    6.11 sec
+      Start  14: expedition_save_resume
+ 5/12 Test  #14: expedition_save_resume ...........   Passed   11.75 sec
+      Start 145: segmented_bosses
+ 6/12 Test #145: segmented_bosses .................***Failed    0.19 sec
+actual walking can collect evidence after Tuff clearance
+
+      Start  96: loki_bosses
+ 7/12 Test  #96: loki_bosses ......................***Failed    0.27 sec
+LOKI_VOLLEYS ordered=4,4,4 axes=cardinal,diagonal,cardinal ring=8 independent_halves=1
+LOKI_TELEPORT absent_immunity=1 grounded_vulnerability=1 landing_revalidation=1 inactive_pause=1 contact=25
+one group payout; living flies still gate clear
+
+      Start   9: expedition_destruction
+ 8/12 Test   #9: expedition_destruction ...........   Passed   51.19 sec
+      Start 228: monstro_boss_loop
+ 9/12 Test #228: monstro_boss_loop ................   Passed    1.91 sec
+      Start 227: duke_boss_loop
+10/12 Test #227: duke_boss_loop ...................   Passed    2.46 sec
+      Start  97: hornfel_boss
+11/12 Test  #97: hornfel_boss .....................***Failed    1.53 sec
+chain 0 depth 0 effect -1: enemy bomb capacity
+HORNFEL_CONFIG rejects=18 snapshots=2
+HORNFEL_ESCORTS combined_cap=3 distance_gate=1 atomic_pair=1 physical_entry=1 exit_hp=1 owner_lifecycle=1 death_bomb=1 inactive_pause=1
+HORNFEL_DECOYS reservations=2 lifecycle=2 hit_rules=4 projectile_hit=1 contact_death=1 atomic_payload=1 retained_death_cap=1 cover_bypass=1
+HORNFEL_THROWS single=1 double=2 small_mines=3 large_mines=4 frames=17,27,34 separate_cart_doors=1 inactive_pause=1
+HORNFEL_CHARGE layout=hornfel_special_5220 repeats=6 passes=7 bombs=8 shoot_frame=46 fire_wave=1 exit_recovery=1 longer_than_animation=0
+HORNFEL_CHARGE layout=hornfel_special_5228 repeats=6 passes=7 bombs=10 shoot_frame=46 fire_wave=1 exit_recovery=1 longer_than_animation=1
+FIRE_WAVES cardinal=4 atomic_capacity=1 player_damage=1 wall_stop=1 pit_stop=1 reactions=1 ally_damage=1 clear_survival=1 inactive_pause=1 expiry=1
+Hornfel test failed: kill and successful escape both resolve encounter
+
+12/12 Test   #6: floor_progression ................***Failed  301.86 sec
+NATURAL_CHARGER id=23.1 seed=0 floor=2 room=5 variant=0
+NATURAL_CHARGER id=23.3 seed=0 floor=2 room=7 variant=0
+NATURAL_STATUE id=235.0 seed=0 floor=3 room=7
+NATURAL_STATUE id=202.10 seed=0 floor=3 room=8
+NATURAL_STATUE id=42.0 seed=0 floor=5 room=1
+NATURAL_STATUE id=203.0 seed=0 floor=5 room=2
+NATURAL_STATUE id=201.0 seed=0 floor=5 room=7
+NATURAL_STATUE id=202.0 seed=0 floor=5 room=8
+NATURAL_STATUE id=202.10.1 seed=0 floor=5 room=10
+NATURAL_REPLACEMENT seed=1 floor=0 room=2 source=10.0 target=10.2
+NATURAL_REPLACEMENT seed=1 floor=0 room=2 source=10.0 target=10.2
+NATURAL_REPLACEMENT seed=2 floor=2 room=4 source=85.0 target=814.0
+NATURAL_REPLACEMENT seed=2 floor=2 room=4 source=85.0 target=814.0
+NATURAL_STATUE id=42.1 seed=2 floor=3 room=2
+NATURAL_STATUE id=236.0 seed=3 floor=1 room=6
+NATURAL_STATUE id=42.2 seed=3 floor=1 room=7
+NATURAL_CHARGER id=23.2 seed=3 floor=2 room=2 variant=0
+NATURAL_STATUE id=804.0 seed=4 floor=2 room=2
+NATURAL_STATUE id=804.0.3 seed=9 floor=2 room=7
+NATURAL_REPLACEMENT seed=12 floor=2 room=7 source=23.0 target=23.1
+NATURAL_CHARGER id=855.0 seed=16 floor=3 room=7 variant=0
+NATURAL_STATUE id=804.0.2 seed=17 floor=1 room=7
+NATURAL_GRILLED seed=21 floor=0 room=5
+NATURAL_REPLACEMENT seed=31 floor=0 room=4 source=29.0 target=54.0
+NATURAL_STATUE id=804.0.1 seed=31 floor=2 room=3
+NATURAL_REPLACEMENT seed=39 floor=0 room=2 source=12.0 target=812.0
+NATURAL_REPLACEMENT seed=110 floor=0 room=2 source=16.0 target=16.1
+NATURAL_REPLACEMENT seed=144 floor=3 room=1 source=15.1 target=15.2
+FAIL objective approach reachable without bombs: seed=153 floor=2 room=8 kind=4
+
+
+67% tests passed, 4 tests failed out of 12
+
+Total Test time (real) = 301.87 sec
+
+The following tests FAILED:
+	  6 - floor_progression (Failed)
+	 96 - loki_bosses (Failed)
+	 97 - hornfel_boss (Failed)
+	145 - segmented_bosses (Failed)
+Errors while running CTest

@@ -1,0 +1,241 @@
+diff --git a/src/combat/HornfelBoss.cpp b/src/combat/HornfelBoss.cpp
+index 8f35ddda..f4761b51 100644
+--- a/src/combat/HornfelBoss.cpp
++++ b/src/combat/HornfelBoss.cpp
+@@ -21,8 +21,8 @@ EntityId Simulation::spawnHornfel(MonsterId id,Vector3 center) {
+         arena.profile.bossRails=std::make_shared<RailLayout>(*content->railLayout(p.layouts.front().first));
+         arena.prepareRailArena(room);
+     }
+-    HornfelRuntime h;h.owner=spawn(EnemyKind::Boss,center);if(!h.owner)return 0;
+-    auto &e=enemies.back();e.monster=id;e.bossKind=BossKind::Isaac;
++    HornfelRuntime h;h.owner=spawn(EnemyKind::Monster,center);if(!h.owner)return 0;
++    auto &e=enemies.back();e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;
+     e.hp=e.maxHp=d.hp;e.radius=d.radius;e.state=EnemyState::Teleporting;
+     h.cart.id=nextEntity_++;h.cart.rider=e.id;
+     for(auto point:arena.rails->doors)h.doors.push_back({nextEntity_++,monsterId(967),point,0,false});
+diff --git a/src/combat/LokiBoss.cpp b/src/combat/LokiBoss.cpp
+index 52f65b24..ad1e91f1 100644
+--- a/src/combat/LokiBoss.cpp
++++ b/src/combat/LokiBoss.cpp
+@@ -34,9 +34,9 @@ EntityId Simulation::spawnLoki(MonsterId id,Vector3 center) {
+     }
+     EntityId group=0;
+     for(int body=0;body<p.bodies;++body) {
+-        const auto entity=spawn(EnemyKind::Boss,positions[size_t(body)]);
++        const auto entity=spawn(EnemyKind::Monster,positions[size_t(body)]);
+         auto &e=enemies.back();if(!group)group=entity;
+-        e.monster=id;e.bossKind=BossKind::Isaac;e.bossGroup=group;e.bossHalf=body;
++        e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;e.bossGroup=group;e.bossHalf=body;
+         e.hp=e.maxHp=d.hp;e.radius=d.radius;e.position=positions[size_t(body)];e.home=e.position;
+         e.facing={0,0,1};e.cooldown=p.initialDelay+float(body)*p.volleyInterval;
+     }
+diff --git a/src/combat/SegmentedBoss.cpp b/src/combat/SegmentedBoss.cpp
+index 905ef26e..cd521f8e 100644
+--- a/src/combat/SegmentedBoss.cpp
++++ b/src/combat/SegmentedBoss.cpp
+@@ -33,6 +33,11 @@ EntityId Simulation::spawnSegmentedBoss(MonsterId id,Vector3 center) {
+     }
+     std::vector<Vector3> suppliers;
+     const float supplierRadius=content->monster(p->supplier)->radius;
++    const auto &layout=arena.rooms[size_t(room)];
++    std::vector<Vector3> approaches{layout.entry,layout.exit,layout.objective,layout.reward};
++    for(int link:layout.passages)
++        approaches.push_back(arena.doorApproach(link,arena.passages[size_t(link)].rooms[0]==room?0:1));
++    const auto originalBodies=arena.movementBodies.size();
+     for(int attempt=0;attempt<128&&int(suppliers.size())<p->suppliers;++attempt) {
+         const int spoke=(attempt%32)/2+(attempt%2)*16;
+         const float angle=float(spoke)*2*Pi/32;
+@@ -40,16 +45,28 @@ EntityId Simulation::spawnSegmentedBoss(MonsterId id,Vector3 center) {
+         if(arena.roomAt(at)!=room||arena.blocked(at,supplierRadius)||!roomSpawnClear(at,supplierRadius)||
+             arena.path(center,at,.48f).empty())continue;
+         if(std::any_of(suppliers.begin(),suppliers.end(),[&](Vector3 v){return planarDistance(v,at)<6;}))continue;
++        // Suppliers are solid statues. Reserve their actual movement bodies
++        // together before accepting the encounter, including swept corner clearance.
++        const float half=supplierRadius*.85f;
++        arena.movementBodies.push_back({{at.x-half,-1,at.z-half},{at.x+half,8,at.z+half}});
++        const bool connected=std::all_of(approaches.begin(),approaches.end(),[&](Vector3 point) {
++            point.y=center.y;
++            return arena.clear(point,point,.48f)&&!arena.path(center,point,.48f).empty();
++        });
++        if(!connected){arena.movementBodies.pop_back();continue;}
+         suppliers.push_back(at);
+     }
++    arena.movementBodies.resize(originalBodies);
+     if(int(suppliers.size())!=p->suppliers)return 0; // Atomic: never leave a half-built mandatory encounter.
+     SegmentedEncounterRuntime group;group.id=nextEntity_++;group.monster=id;
+     group.maximumHealth=d->hp*float(p->chains*(p->segments-(shell?1:0)));EntityId first=0;
+     for(size_t n=0;n<positions.size();++n) {
+         BossChainRuntime chain;chain.id=nextEntity_++;chain.turnTime=p->turnMin;
+         for(size_t part=0;part<positions[n].size();++part) {
+-            const auto actor=spawn(EnemyKind::Boss,positions[n][part]);auto &e=*findEnemy(actor);
+-            e.monster=id;e.bossKind=BossKind::Isaac;e.hp=e.maxHp=d->hp;e.radius=d->radius;
++            // The generic Boss factory creates Monstro; multipart bodies must
++            // begin without another boss's runtime component.
++            const auto actor=spawn(EnemyKind::Monster,positions[n][part]);auto &e=*findEnemy(actor);
++            e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;e.hp=e.maxHp=d->hp;e.radius=d->radius;
+             e.segmentedEncounter=group.id;e.segmentArmor=p->armor;e.segmentHead=part==0;
+             e.facing={n%2?-1.f:1.f,0,0};e.home=e.position;e.cooldown=p->headInterval+float(n)*.6f;e.auxiliary=p->bodyInterval;
+             if(shell) {e.facing=unit(Vector3{e.facing.x,0,n%2?1.f:-1.f});e.position.y=arena.flightHeight(e.position,e.radius);}
+diff --git a/tests/canyon_boss_tests.cpp b/tests/canyon_boss_tests.cpp
+index 928bf43d..d49be43a 100644
+--- a/tests/canyon_boss_tests.cpp
++++ b/tests/canyon_boss_tests.cpp
+@@ -30,7 +30,10 @@ void generatedEncounters() {
+         const auto chosen=run.arena.profile.bossMonster;run.startBoss();
+         check(run.boss()&&run.boss()->bossKind==BossKind::Isaac&&run.boss()->monster==chosen,"normal generation spawns configured supported encounter");
+         check(!run.roomClear&&!run.canUseFloorExit(),"live encounter seals exit");
+-        for(const auto &e:run.enemies)check(!retiredCustomBoss(e.bossKind),"no custom body in generated encounter");
++        for(const auto &e:run.enemies) {
++            check(!retiredCustomBoss(e.bossKind),"no custom body in generated encounter");
++            if(e.monster!=monsterId(20))check(!e.monstro,"supported boss does not inherit the fallback controller");
++        }
+         run.godMode=true;for(int i=0;i<12;++i)run.step({});
+         run.killAll();run.step({});
+         check(run.roomClear&&run.bossKilled&&run.canUseFloorExit()&&run.rooms.back().bossPaid,"boss clearance unlocks existing reward and exit");
+diff --git a/tests/hornfel_tests.cpp b/tests/hornfel_tests.cpp
+index a7c29d14..c3537e53 100644
+--- a/tests/hornfel_tests.cpp
++++ b/tests/hornfel_tests.cpp
+@@ -54,6 +54,7 @@ struct Pack {
+ Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics(),std::string layout="hornfel_special_5220") {
+     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,lib);
+     s.arena=Arena{};s.arena.bounds={{-40,-1,-40},{180,6,80}};s.arena.rooms.resize(2);
++    s.arena.profile.band=1; // Completion tests exercise active expedition rewards.
+     s.arena.profile.bossRails=std::make_shared<RailLayout>(*lib->railLayout(layout));
+     const auto &r=*s.arena.profile.bossRails;
+     for(int i=0;i<2;++i) {
+@@ -63,7 +64,9 @@ Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics(
+     }
+     s.rooms.assign(2,{});s.room=0;s.enemies.clear();s.hazards.clear();s.projectiles.clear();s.enemyBombs.clear();s.pendingEnemyBombs.clear();s.stats={};
+     s.player.position={0,.85f,0};s.godMode=true;s.debugScenario=true;s.roomClear=false;s.bossKilled=false;
+-    s.arena.prepareRailArena(0);check(s.spawnMonster(monsterId(906),{0,.85f,0})!=0,"Hornfel root creates cart and doors");return s;
++    s.arena.prepareRailArena(0);check(s.spawnMonster(monsterId(906),{0,.85f,0})!=0,"Hornfel root creates cart and doors");
++    check(s.enemies.back().kind==EnemyKind::Boss&&!s.enemies.back().monstro&&!s.enemies.back().duke,
++          "Hornfel root does not inherit another boss controller");return s;
+ }
+ void tick(Simulation &s,int n=1){for(int i=0;i<n;++i)s.step({});}
+ void hit(Simulation &s,EntityId id,float damage,bool debug=false) {Event e;e.type=EventType::Damage;e.target=id;e.damage=damage;e.debugExecution=e.execution=debug;s.queueRoot(e);s.drainEvents();}
+diff --git a/tests/loki_tests.cpp b/tests/loki_tests.cpp
+index 99690ba0..cfd1895b 100644
+--- a/tests/loki_tests.cpp
++++ b/tests/loki_tests.cpp
+@@ -24,6 +24,7 @@ struct Pack {
+ Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics()) {
+     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,lib);
+     s.arena=Arena{};s.enemies.clear();s.projectiles.clear();s.hazards.clear();s.stats={};s.room=0;
++    s.arena.profile.band=2; // Group rewards use the active expedition payout policy.
+     s.arena.bounds={{-25,-1,-25},{25,8,25}};
+     for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,0,0};r.kind=RoomKind::Combat;r.floors={{{-25,-.4f,-25},{25,0,25}}};}
+     s.rooms.assign(s.arena.roomCount(),{});s.godMode=true;s.debugScenario=true;s.roomClear=false;s.bossKilled=false;
+@@ -34,7 +35,9 @@ void hit(Simulation &s,EntityId id,float damage,bool execute=false){Event e;e.ty
+ void volleys() {
+     for(int variant=0;variant<2;++variant)for(int action=0;action<2;++action) {
+         Pack pack;auto s=fixture(pack.action(action));const auto id=s.spawnMonster(monsterId(69,variant),{0,.85f,0});
+-        check(id!=0,"Loki encounter spawns");for(auto &e:s.enemies)e.cooldown=1000;s.findEnemy(id)->cooldown=0;
++        check(id!=0,"Loki encounter spawns");
++        for(auto &e:s.enemies){check(e.kind==EnemyKind::Boss&&!e.monstro&&!e.duke,"Loki bodies have only their own controller");e.cooldown=1000;}
++        s.findEnemy(id)->cooldown=0;
+         tick(s);check(s.findEnemy(id)->state==EnemyState::Windup&&s.findEnemy(id)->bossAttack==action,"configured action starts");
+         int emitted=0;std::set<EntityId> observed;
+         for(int frame=0;frame<160&&s.findEnemy(id)->bossCycles==0;++frame) {
+diff --git a/tests/monster_boss_tests.cpp b/tests/monster_boss_tests.cpp
+index d8829729..5c462b5d 100644
+--- a/tests/monster_boss_tests.cpp
++++ b/tests/monster_boss_tests.cpp
+@@ -177,13 +177,21 @@ void startingKit() {
+         auto s=fixture();s.godMode=false;s.dynamite=0;const auto id=peep(s,form);s.player.position={0,.85f,10};
+         for(int n=0;n<9000&&!s.dead&&s.findEnemy(id);++n) {
+             const auto *b=s.findEnemy(id);if(!b->alive)break;
+-            const auto radial=unit(horizontal(s.player.position));const float distance=planarDistance(s.player.position,{0,0,0});
+-            Input in;in.fire=true;in.aim=b->position;in.movement=unit(add(Vector3{-radial.z,0,radial.x},mul(radial,std::clamp((10-distance)*.8f,-2.f,2.f))));
+-            if((b->hop.active&&planarDistance(s.player.position,b->hop.end)<3)||
+-                std::any_of(s.projectiles.begin(),s.projectiles.end(),[&](const auto &p){return p.hostile&&dw::distance(p.position,s.player.position)<2;}))in.dodge=true;
++            // Follow the moving boss, then stop to fire inside the accepted
++            // range. Constant orbiting deflects shots through velocity inheritance.
++            const auto away=unit(horizontal(sub(s.player.position,b->position)));
++            const float span=planarDistance(s.player.position,b->position);
++            Input in;in.fire=true;in.aim=b->position;
++            if(span>7.5f)in.movement=mul(away,-1.f);
++            else if(span<4.f)in.movement=away;
++            // Avoid actual landing targets, projectiles, creep and detached eyes.
++            if(b->hop.active&&planarDistance(s.player.position,b->hop.end)<4){in.movement=unit(horizontal(sub(s.player.position,b->hop.end)));in.dodge=true;}
++            for(const auto &p:s.projectiles)if(p.hostile&&distance(p.position,s.player.position)<2.5f){in.movement=unit(Vector3{-p.velocity.z,0,p.velocity.x});in.dodge=true;break;}
++            for(const auto &h:s.hazards)if(h.alive&&h.kind==HazardKind::Creep&&planarDistance(h.position,s.player.position)<h.radius+1.f){in.movement=unit(horizontal(sub(s.player.position,h.position)));in.dodge=true;break;}
++            for(const auto &e:s.enemies)if(e.alive&&e.componentOwner==id&&planarDistance(e.position,s.player.position)<e.radius+1.5f){in.movement=unit(horizontal(sub(s.player.position,e.position)));in.dodge=true;break;}
+             s.step(in);
+         }
+-        std::cout<<"PEEP_STARTING_KIT form="<<int(form)<<" seconds="<<s.stats.duration<<" hp="<<s.player.hp<<" kills="<<s.stats.kills<<'\n';
++        std::cout<<"PEEP_STARTING_KIT form="<<int(form)<<" seconds="<<s.stats.duration<<" hp="<<s.player.hp<<" damage="<<s.stats.damageDealt<<" boss_hp="<<(s.findEnemy(id)?s.findEnemy(id)->hp:0)<<" kills="<<s.stats.kills<<'\n';
+         check(!s.dead&&!s.findEnemy(id)&&s.player.hp>0&&s.stats.duration<150,"unmodified 6 half-heart units / 24-damage kit defeats each form without bombs or invulnerability");
+     }
+ }
+diff --git a/tests/segmented_boss_tests.cpp b/tests/segmented_boss_tests.cpp
+index a60b70a9..c33cd1b3 100644
+--- a/tests/segmented_boss_tests.cpp
++++ b/tests/segmented_boss_tests.cpp
+@@ -10,6 +10,7 @@ void check(bool value,const char *message){if(!value)throw std::runtime_error(me
+ Simulation fixture(std::shared_ptr<const MechanicsLibrary> rules=defaultMechanics()) {
+     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Classic,std::move(rules));
+     s.arena=Arena{};s.arena.bounds={{-25,-1,-25},{25,12,25}};
++    s.arena.profile.band=1; // This fixture checks the active expedition boss payout.
+     for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,.85f,0};r.kind=RoomKind::Combat;}
+     for(auto &r:s.rooms){r.residents.clear();r.cleared=false;r.segmented.clear();r.plates.clear();}
+     s.enemies.clear();s.hazards.clear();s.projectiles.clear();s.suppliedBombs.clear();s.moneyPickups.clear();s.stats={};
+@@ -25,11 +26,48 @@ void blast(Simulation &s,Vector3 at,float damage,float radius=1) {
+     Event e;e.type=EventType::Explosion;e.position=e.origin=at;e.damage=damage;e.radius=radius;
+     e.demolition=Demolition::SuppliedBomb;s.queueRoot(e);s.drainEvents();
+ }
++void generatedSupplierRoutes() {
++    for(float scale:{.75f,1.f,1.5f}) {
++        Simulation s(22,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,2,
++                     ExpeditionPacing::Compact,defaultMechanics(),scale);
++        // The witness's story evidence belongs to a different room. Record that
++        // earlier prerequisite so this case isolates walking through the boss room.
++        const auto story=s.expedition.storyAt(s.floor);
++        if(story!=StoryRoom::None)s.evidence.push_back({story,s.expedition.account,s.floor,s.expedition.floorSeed(s.floor)});
++        s.jumpDebug(s.finalRoom());
++        const auto &room=s.arena.rooms.back();
++        check(s.boss()&&s.boss()->monster==monsterId(19,2),"recorded Tuff route witness remains selected");
++        check(std::count_if(s.enemies.begin(),s.enemies.end(),[](const auto&e){return e.monster==monsterId(809);})==2,
++              "route protection retains both bomb suppliers");
++        for(auto target:{room.entry,room.objective,room.exit,room.reward}) {
++            const auto route=s.arena.path(room.center,target,.48f);
++            check(!route.empty()&&planarDistance(route.back(),target)<.001f,"supplier bodies preserve exact mandatory approaches");
++            auto previous=room.center;
++            for(auto at:route){check(s.arena.clear(previous,at,.48f),"every route segment retains collision clearance");previous=at;}
++        }
++        s.godMode=true; // Navigation/lifecycle fixture; supplied explosives are not a balance test.
++        s.killAll();s.step({});
++        check(s.roomClear&&s.bossKilled,"recorded encounter clears normally");
++        Input walk;walk.moveTarget=room.objective;
++        // A click beside a supplied bomb first approaches that pickup. Once
++        // collected, repeat the ground click to finish the exact route check.
++        for(int tick=0;tick<1800&&planarDistance(s.player.position,room.objective)>.1f;++tick)
++            s.step(s.moveDestination()?Input{}:walk);
++        check(planarDistance(s.player.position,room.objective)<.1f&&s.canUseFloorExit(),"actual walking reaches the protected objective after Tuff clearance");
++        walk.moveTarget=s.arena.exit;s.step(walk);
++        for(int tick=0;tick<1800&&!s.floorExitRequested;++tick)s.step({});
++        check(s.floorExitRequested&&s.advanceFloor(),"actual walking reaches exit and supports descent");
++        std::cout<<"TUFF_ROUTE seed=22 floor=2 scale="<<scale<<" suppliers=2 objective=1 descent=1\n";
++    }
++}
+ void compositionAndMovement() {
+     auto a=fixture(),b=fixture();const auto first=spawn(a);spawn(b);b.player.position={-20,.85f,-20};
+     check(a.enemies.size()==14&&a.roomThreats()==12&&a.rooms[0].segmented.size()==1,"Two six-part worms and two non-gating suppliers");
+     check(a.rooms[0].segmented[0].chains.size()==2&&std::count_if(a.enemies.begin(),a.enemies.end(),[](auto &e){return e.segmentHead;})==2,"Each independent chain starts with one head");
+-    for(auto &e:a.enemies)if(e.segmentedEncounter)check(e.hp==112&&e.segmentArmor==15,"Body HP and armor are separate source-based values");
++    for(auto &e:a.enemies)if(e.segmentedEncounter) {
++        check(e.hp==112&&e.segmentArmor==15,"Body HP and armor are separate source-based values");
++        check(e.kind==EnemyKind::Boss&&!e.monstro&&!e.duke,"Segment bodies do not inherit another boss controller");
++    }
+     ticks(a,60);ticks(b,60);
+     for(size_t i=0;i<12;++i)check(planarDistance(a.enemies[i].position,b.enemies[i].position)<.001f,"Worm roaming does not steer toward player");
+     check(a.findEnemy(first)->position.x>5&&a.suppliedBombs.size()==2,"Head moves cardinally and suppliers really produce stock");
+@@ -203,6 +241,6 @@ void startingKitProbe() {
+ }
+ }
+ int main(int argc,char **argv){try{if(argc==2&&std::string(argv[1])=="--balance-probe"){startingKitProbe();return 0;}
+- compositionAndMovement();armorAndDamage();topologyAndCompletion();childrenAndDeathCrosses();suppliedBombAndCap();externalAndStage();
++ generatedSupplierRoutes();compositionAndMovement();armorAndDamage();topologyAndCompletion();childrenAndDeathCrosses();suppliedBombAndCap();externalAndStage();
+  std::cout<<"PASS segmented Tuff encounter, armor, topology, movement, children and aggregate reward\n";return 0;
+ }catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}

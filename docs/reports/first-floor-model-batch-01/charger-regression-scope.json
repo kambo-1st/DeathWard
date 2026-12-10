@@ -1,0 +1,14 @@
+{
+  "suite": "charger_variants",
+  "result": "failure in 23.3 synthetic-room starting-kit bot; ordinary 23.0, 23.1 and 23.2 bot checks passed",
+  "unchanged_committed_inputs": [
+    "src/combat",
+    "src/world",
+    "src/core/Types.hpp",
+    "assets/mechanics",
+    "tests/charger_variant_tests.cpp"
+  ],
+  "changed_files": [],
+  "link": "/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/deathward_charger_tests.dir/tests/charger_variant_tests.cpp.o -o deathward_charger_tests  libdeathward_core.a",
+  "scope": "Suite links only unchanged deathward_core, not EnemyModels, Renderer, Game or the new visual review. No claim of a separate historical-binary run. Leave variant behavior unchanged in this visual batch."
+}

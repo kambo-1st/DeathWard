@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-17T17:37:58.045003",
+  "pid": 3616061,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "69",
+    "--review-source-room",
+    "1000000",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/ordinary-room-props/review-preset.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-room-props/campaign.save"
+  ],
+  "seed": 69,
+  "room": 6,
+  "test_layout": true,
+  "fires": 2,
+  "poops": 3,
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "human_acceptance": "pending",
+  "model": "Black Creek SM_Env_CampFire_01",
+  "particles": "shared town flame/ember/smoke attachments",
+  "poop_remains": "scattered low crumbs; no polygon base"
+}

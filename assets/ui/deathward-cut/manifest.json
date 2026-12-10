@@ -1,0 +1,468 @@
+{
+  "family": "DeathWard Cut",
+  "output": "DeathWardCut-Regular.otf",
+  "output_sha256": "fefd1342b120da4e5d04d8f42877d7dbb988d12c1b0cb84f68ccaaf6d551b970",
+  "base": "../deathward-rough/DeathWardRough-Regular.otf",
+  "base_sha256": "78d1c51e780d237f6847f8a0fd3b103169c1911ce8788b61209493acddae75f7",
+  "previous_candidate_commit": "149fea6b",
+  "newly_drawn_base_shapes": 36,
+  "replaced_glyphs": 62,
+  "format": "OpenType CFF / OTTO",
+  "unicode_mappings": 978,
+  "glyph_count": 1326,
+  "reference_tracing": false,
+  "generation": "Hand-defined polygonal letter structures plus independently seeded vector edge wear. No reference image or traced glyphs are used to generate outlines.",
+  "distinctive_changes": [
+    "new A aperture and crossbar",
+    "asymmetric B bowls without bracket feet",
+    "broad chamfered D/O",
+    "open G with short inset bar",
+    "new P/R counters and R leg",
+    "sloping S spine",
+    "diagonal W instead of upright three-stem shape",
+    "dotted zero",
+    "diagonal four",
+    "crossed seven"
+  ],
+  "lowercase": "All-caps display variants, with independently generated edge wear",
+  "other_glyphs": "Retained from Anton-derived Rough; not redesigned in this iteration",
+  "validation": "All tables decompile, cmap/order retained, all 978 mapped characters rasterized, all 62 new glyphs rendered at 16/24/48/96/220 px",
+  "human_visual_acceptance": false,
+  "game_integrated": false,
+  "glyphs": [
+    {
+      "character": "A",
+      "glyph": "A",
+      "advance": 1258,
+      "points": 96,
+      "counters": 1
+    },
+    {
+      "character": "B",
+      "glyph": "B",
+      "advance": 1238,
+      "points": 103,
+      "counters": 2
+    },
+    {
+      "character": "C",
+      "glyph": "C",
+      "advance": 1225,
+      "points": 89,
+      "counters": 0
+    },
+    {
+      "character": "D",
+      "glyph": "D",
+      "advance": 1255,
+      "points": 103,
+      "counters": 1
+    },
+    {
+      "character": "E",
+      "glyph": "E",
+      "advance": 1226,
+      "points": 104,
+      "counters": 0
+    },
+    {
+      "character": "F",
+      "glyph": "F",
+      "advance": 1191,
+      "points": 84,
+      "counters": 0
+    },
+    {
+      "character": "G",
+      "glyph": "G",
+      "advance": 1288,
+      "points": 112,
+      "counters": 0
+    },
+    {
+      "character": "H",
+      "glyph": "H",
+      "advance": 1335,
+      "points": 113,
+      "counters": 0
+    },
+    {
+      "character": "I",
+      "glyph": "I",
+      "advance": 872,
+      "points": 81,
+      "counters": 0
+    },
+    {
+      "character": "J",
+      "glyph": "J",
+      "advance": 1181,
+      "points": 87,
+      "counters": 0
+    },
+    {
+      "character": "K",
+      "glyph": "K",
+      "advance": 1378,
+      "points": 92,
+      "counters": 0
+    },
+    {
+      "character": "L",
+      "glyph": "L",
+      "advance": 1103,
+      "points": 71,
+      "counters": 0
+    },
+    {
+      "character": "M",
+      "glyph": "M",
+      "advance": 1465,
+      "points": 129,
+      "counters": 0
+    },
+    {
+      "character": "N",
+      "glyph": "N",
+      "advance": 1338,
+      "points": 150,
+      "counters": 0
+    },
+    {
+      "character": "O",
+      "glyph": "O",
+      "advance": 1272,
+      "points": 107,
+      "counters": 1
+    },
+    {
+      "character": "P",
+      "glyph": "P",
+      "advance": 1218,
+      "points": 90,
+      "counters": 1
+    },
+    {
+      "character": "Q",
+      "glyph": "Q",
+      "advance": 1382,
+      "points": 105,
+      "counters": 1
+    },
+    {
+      "character": "R",
+      "glyph": "R",
+      "advance": 1366,
+      "points": 105,
+      "counters": 1
+    },
+    {
+      "character": "S",
+      "glyph": "S",
+      "advance": 1296,
+      "points": 100,
+      "counters": 0
+    },
+    {
+      "character": "T",
+      "glyph": "T",
+      "advance": 1418,
+      "points": 76,
+      "counters": 0
+    },
+    {
+      "character": "U",
+      "glyph": "U",
+      "advance": 1333,
+      "points": 99,
+      "counters": 0
+    },
+    {
+      "character": "V",
+      "glyph": "V",
+      "advance": 1366,
+      "points": 90,
+      "counters": 0
+    },
+    {
+      "character": "W",
+      "glyph": "W",
+      "advance": 1815,
+      "points": 141,
+      "counters": 0
+    },
+    {
+      "character": "X",
+      "glyph": "X",
+      "advance": 1356,
+      "points": 97,
+      "counters": 0
+    },
+    {
+      "character": "Y",
+      "glyph": "Y",
+      "advance": 1459,
+      "points": 81,
+      "counters": 0
+    },
+    {
+      "character": "Z",
+      "glyph": "Z",
+      "advance": 1279,
+      "points": 81,
+      "counters": 0
+    },
+    {
+      "character": "a",
+      "glyph": "a",
+      "advance": 1251,
+      "points": 95,
+      "counters": 1
+    },
+    {
+      "character": "b",
+      "glyph": "b",
+      "advance": 1257,
+      "points": 101,
+      "counters": 2
+    },
+    {
+      "character": "c",
+      "glyph": "c",
+      "advance": 1217,
+      "points": 86,
+      "counters": 0
+    },
+    {
+      "character": "d",
+      "glyph": "d",
+      "advance": 1249,
+      "points": 105,
+      "counters": 1
+    },
+    {
+      "character": "e",
+      "glyph": "e",
+      "advance": 1216,
+      "points": 93,
+      "counters": 0
+    },
+    {
+      "character": "f",
+      "glyph": "f",
+      "advance": 1190,
+      "points": 82,
+      "counters": 0
+    },
+    {
+      "character": "g",
+      "glyph": "g",
+      "advance": 1291,
+      "points": 104,
+      "counters": 0
+    },
+    {
+      "character": "h",
+      "glyph": "h",
+      "advance": 1319,
+      "points": 119,
+      "counters": 0
+    },
+    {
+      "character": "i",
+      "glyph": "i",
+      "advance": 875,
+      "points": 78,
+      "counters": 0
+    },
+    {
+      "character": "j",
+      "glyph": "j",
+      "advance": 1180,
+      "points": 84,
+      "counters": 0
+    },
+    {
+      "character": "k",
+      "glyph": "k",
+      "advance": 1376,
+      "points": 99,
+      "counters": 0
+    },
+    {
+      "character": "l",
+      "glyph": "l",
+      "advance": 1094,
+      "points": 77,
+      "counters": 0
+    },
+    {
+      "character": "m",
+      "glyph": "m",
+      "advance": 1469,
+      "points": 121,
+      "counters": 0
+    },
+    {
+      "character": "n",
+      "glyph": "n",
+      "advance": 1345,
+      "points": 131,
+      "counters": 0
+    },
+    {
+      "character": "o",
+      "glyph": "o",
+      "advance": 1262,
+      "points": 93,
+      "counters": 1
+    },
+    {
+      "character": "p",
+      "glyph": "p",
+      "advance": 1220,
+      "points": 90,
+      "counters": 1
+    },
+    {
+      "character": "q",
+      "glyph": "q",
+      "advance": 1400,
+      "points": 99,
+      "counters": 1
+    },
+    {
+      "character": "r",
+      "glyph": "r",
+      "advance": 1373,
+      "points": 113,
+      "counters": 1
+    },
+    {
+      "character": "s",
+      "glyph": "s",
+      "advance": 1306,
+      "points": 99,
+      "counters": 0
+    },
+    {
+      "character": "t",
+      "glyph": "t",
+      "advance": 1410,
+      "points": 81,
+      "counters": 0
+    },
+    {
+      "character": "u",
+      "glyph": "u",
+      "advance": 1340,
+      "points": 105,
+      "counters": 0
+    },
+    {
+      "character": "v",
+      "glyph": "v",
+      "advance": 1361,
+      "points": 94,
+      "counters": 0
+    },
+    {
+      "character": "w",
+      "glyph": "w",
+      "advance": 1845,
+      "points": 141,
+      "counters": 0
+    },
+    {
+      "character": "x",
+      "glyph": "x",
+      "advance": 1353,
+      "points": 87,
+      "counters": 0
+    },
+    {
+      "character": "y",
+      "glyph": "y",
+      "advance": 1441,
+      "points": 78,
+      "counters": 0
+    },
+    {
+      "character": "z",
+      "glyph": "z",
+      "advance": 1283,
+      "points": 83,
+      "counters": 0
+    },
+    {
+      "character": "0",
+      "glyph": "zero",
+      "advance": 1241,
+      "points": 111,
+      "counters": 1
+    },
+    {
+      "character": "1",
+      "glyph": "one",
+      "advance": 1071,
+      "points": 77,
+      "counters": 0
+    },
+    {
+      "character": "2",
+      "glyph": "two",
+      "advance": 1304,
+      "points": 86,
+      "counters": 0
+    },
+    {
+      "character": "3",
+      "glyph": "three",
+      "advance": 1304,
+      "points": 102,
+      "counters": 0
+    },
+    {
+      "character": "4",
+      "glyph": "four",
+      "advance": 1344,
+      "points": 89,
+      "counters": 1
+    },
+    {
+      "character": "5",
+      "glyph": "five",
+      "advance": 1296,
+      "points": 100,
+      "counters": 0
+    },
+    {
+      "character": "6",
+      "glyph": "six",
+      "advance": 1298,
+      "points": 103,
+      "counters": 1
+    },
+    {
+      "character": "7",
+      "glyph": "seven",
+      "advance": 1329,
+      "points": 82,
+      "counters": 0
+    },
+    {
+      "character": "8",
+      "glyph": "eight",
+      "advance": 1339,
+      "points": 111,
+      "counters": 2
+    },
+    {
+      "character": "9",
+      "glyph": "nine",
+      "advance": 1302,
+      "points": 107,
+      "counters": 1
+    }
+  ]
+}

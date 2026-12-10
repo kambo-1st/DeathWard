@@ -1,0 +1,19 @@
+{
+  "pid": 2771163,
+  "args": [
+    "build/deathward",
+    "--expedition",
+    "--seed",
+    "38",
+    "--review-room",
+    "8",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/pw-f02-halo-of-flies/campaign.save",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json"
+  ],
+  "started": "2026-11-16T22:03:20.948126+01:00",
+  "purpose": "User-requested rerun of accepted Halo review",
+  "log": "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/pw-f02-halo-of-flies/interactive-rerun-20261116-220320.log"
+}

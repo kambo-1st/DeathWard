@@ -1,0 +1,14 @@
+{
+  "stage": "stationary candidates ready",
+  "selected": null,
+  "production_changes": false,
+  "owned_static_assets": 2,
+  "rendered_views": 4,
+  "build_and_render": "pass",
+  "ground_min_y": 0.025,
+  "gun_parts": 3,
+  "source_assets": "provenance.json",
+  "visual_inspection": true,
+  "gameplay_integration": false,
+  "human_acceptance": false
+}

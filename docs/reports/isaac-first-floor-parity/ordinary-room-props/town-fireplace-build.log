@@ -1,0 +1,36 @@
+[ 11%] Built target glfw
+[ 15%] Built target raylib
+[ 80%] Built target deathward_core
+[ 84%] Building CXX object CMakeFiles/deathward_particles.dir/src/render/ParticleEffects.cpp.o
+[ 84%] Built target deathward_skinning
+[ 84%] Built target deathward_cloth
+[ 88%] Built target deathward_mission_lighting
+[ 88%] Built target deathward_runtime_assets
+[ 92%] Linking CXX static library libdeathward_particles.a
+[ 92%] Built target deathward_particles
+Consolidate compiler generated dependencies of target deathward
+[ 92%] Linking CXX executable deathward
+[100%] Built target deathward
+[ 11%] Built target glfw
+[ 15%] Built target raylib
+[ 80%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_particles
+[ 80%] Built target deathward_cloth
+[ 84%] Built target deathward_skinning
+[ 88%] Built target deathward_particles
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_input_tests
+[ 92%] Linking CXX executable deathward_input_tests
+[100%] Built target deathward_input_tests
+[ 12%] Built target glfw
+[ 16%] Built target raylib
+[ 84%] Built target deathward_core
+[ 84%] Built target deathward_cloth
+[ 88%] Built target deathward_skinning
+[ 92%] Built target deathward_particles
+[ 96%] Built target deathward_mission_lighting
+[ 96%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_particle_render_tests
+[ 96%] Linking CXX executable deathward_particle_render_tests
+[100%] Built target deathward_particle_render_tests

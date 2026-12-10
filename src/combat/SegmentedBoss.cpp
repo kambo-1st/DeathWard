@@ -33,6 +33,11 @@ EntityId Simulation::spawnSegmentedBoss(MonsterId id,Vector3 center) {
     }
     std::vector<Vector3> suppliers;
     const float supplierRadius=content->monster(p->supplier)->radius;
+    const auto &layout=arena.rooms[size_t(room)];
+    std::vector<Vector3> approaches{layout.entry,layout.exit,layout.objective,layout.reward};
+    for(int link:layout.passages)
+        approaches.push_back(arena.doorApproach(link,arena.passages[size_t(link)].rooms[0]==room?0:1));
+    const auto originalBodies=arena.movementBodies.size();
     for(int attempt=0;attempt<128&&int(suppliers.size())<p->suppliers;++attempt) {
         const int spoke=(attempt%32)/2+(attempt%2)*16;
         const float angle=float(spoke)*2*Pi/32;
@@ -40,16 +45,28 @@ EntityId Simulation::spawnSegmentedBoss(MonsterId id,Vector3 center) {
         if(arena.roomAt(at)!=room||arena.blocked(at,supplierRadius)||!roomSpawnClear(at,supplierRadius)||
             arena.path(center,at,.48f).empty())continue;
         if(std::any_of(suppliers.begin(),suppliers.end(),[&](Vector3 v){return planarDistance(v,at)<6;}))continue;
+        // Suppliers are solid statues. Reserve their actual movement bodies
+        // together before accepting the encounter, including swept corner clearance.
+        const float half=supplierRadius*.85f;
+        arena.movementBodies.push_back({{at.x-half,-1,at.z-half},{at.x+half,8,at.z+half}});
+        const bool connected=std::all_of(approaches.begin(),approaches.end(),[&](Vector3 point) {
+            point.y=center.y;
+            return arena.clear(point,point,.48f)&&!arena.path(center,point,.48f).empty();
+        });
+        if(!connected){arena.movementBodies.pop_back();continue;}
         suppliers.push_back(at);
     }
+    arena.movementBodies.resize(originalBodies);
     if(int(suppliers.size())!=p->suppliers)return 0; // Atomic: never leave a half-built mandatory encounter.
     SegmentedEncounterRuntime group;group.id=nextEntity_++;group.monster=id;
     group.maximumHealth=d->hp*float(p->chains*(p->segments-(shell?1:0)));EntityId first=0;
     for(size_t n=0;n<positions.size();++n) {
         BossChainRuntime chain;chain.id=nextEntity_++;chain.turnTime=p->turnMin;
         for(size_t part=0;part<positions[n].size();++part) {
-            const auto actor=spawn(EnemyKind::Boss,positions[n][part]);auto &e=*findEnemy(actor);
-            e.monster=id;e.bossKind=BossKind::Isaac;e.hp=e.maxHp=d->hp;e.radius=d->radius;
+            // The generic Boss factory creates Monstro; multipart bodies must
+            // begin without another boss's runtime component.
+            const auto actor=spawn(EnemyKind::Monster,positions[n][part]);auto &e=*findEnemy(actor);
+            e.kind=EnemyKind::Boss;e.monster=id;e.bossKind=BossKind::Isaac;e.hp=e.maxHp=d->hp;e.radius=d->radius;
             e.segmentedEncounter=group.id;e.segmentArmor=p->armor;e.segmentHead=part==0;
             e.facing={n%2?-1.f:1.f,0,0};e.home=e.position;e.cooldown=p->headInterval+float(n)*.6f;e.auxiliary=p->bodyInterval;
             if(shell) {e.facing=unit(Vector3{e.facing.x,0,n%2?1.f:-1.f});e.position.y=arena.flightHeight(e.position,e.radius);}

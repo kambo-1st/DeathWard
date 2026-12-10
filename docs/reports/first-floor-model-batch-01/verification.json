@@ -1,0 +1,74 @@
+{
+  "stage": "superseded by grounded integration; see current report",
+  "accepted_base_commit": "645c9889",
+  "commit_pending": true,
+  "selected": {
+    "Horf": "A cattle skull",
+    "Charger": "A rat",
+    "Coin beggar": "A Miner01"
+  },
+  "production_visuals_enabled": true,
+  "ordinary_simulation_mechanics_controls_preset_changed": false,
+  "review_fixture": "Explicit CLI only;2 actors+1 NPC+20 test coins in entrance room; Apply ends fixture; Retry recreates it; too-small entrances omit safely",
+  "build": "pass",
+  "actual_game_renderer": "pass",
+  "drawn_undrawn_simulation_ticks": 900,
+  "enemy_checks": [
+    "existing Horf firing",
+    "existing aligned Charger dash",
+    "real projectile kills",
+    "HP/radius retained",
+    "Freeze held pose",
+    "half shrink once",
+    "per-draw hit flash reset"
+  ],
+  "npc_pose_samples": 20,
+  "npc_checks": [
+    "actual touch donations",
+    "natural prize and departure after2 donated coins",
+    "solid-body release",
+    "mid-payment exact same-build resume",
+    "real inventory-bomb destruction",
+    "revisit retains gone"
+  ],
+  "all_three_occlusion_silhouettes": "pass",
+  "retry": "pass; normal health, fixture and exact accepted preset",
+  "map_apply": "pass; staged edit, ordinary regeneration and retained health",
+  "focused_ctest_passes": 5,
+  "focused_ctest_failures": [
+    {
+      "test": "charger_variants",
+      "detail": "unchanged Princess23.3 starting-kit bot fails to kill at60s;23.0/23.1/23.2 pass",
+      "evidence": "charger-regression-scope.json"
+    }
+  ],
+  "post_process": "pass",
+  "candidate_stage": {
+    "animal_runtime_suites": 5,
+    "rigged_clips": 36,
+    "clamped_samples": 180
+  },
+  "runtime_asset_hashes": "runtime-assets.json",
+  "human_visual_acceptance": false,
+  "web_playtest": false,
+  "full_native_parity": false,
+  "broader_performance_validation": false,
+  "cross_build_save_migration": false,
+  "known_preexisting_limits": [
+    "Charger23.3 core/test failure in unchanged inputs",
+    "Previously recorded canyon-shadow regression"
+  ],
+  "interactive_launch": "interactive-launch.json",
+  "selection_status": "previous A/A/A inference superseded; explicit replacement choices pending",
+  "human_feedback": "human-feedback.json",
+  "grounded_candidates": {
+    "report": "grounded-candidates/README.md",
+    "models": 6,
+    "clips": 46,
+    "bounded_samples": 230,
+    "selected": null,
+    "production_changes_this_revision": false
+  },
+  "current_report": "grounded-integration/README.md",
+  "current_verification": "grounded-integration/verification.json"
+}

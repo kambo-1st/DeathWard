@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-17T21:01:33.942927",
+  "pid": 4046573,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "1",
+    "--review-source-room",
+    "704",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d14a2/campaign.save"
+  ],
+  "seed": 1,
+  "source_template": 704,
+  "displayed_room": 5,
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "full_fly_movement": 1,
+  "full_fly_shot_speed": 1,
+  "human_acceptance": "pending"
+}

@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  30: inventory_bomb_tuning
+1/5 Test  #30: inventory_bomb_tuning ............   Passed    0.42 sec
+    Start 150: balance_preset_contract
+2/5 Test #150: balance_preset_contract ..........   Passed    0.25 sec
+    Start 193: shopkeeper_delivery
+3/5 Test #193: shopkeeper_delivery ..............   Passed    7.71 sec
+    Start 194: recorded_shop_delivery
+4/5 Test #194: recorded_shop_delivery ...........   Passed    4.03 sec
+    Start 195: temperance_delivery
+5/5 Test #195: temperance_delivery ..............   Passed    2.67 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  15.09 sec

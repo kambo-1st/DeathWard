@@ -1,0 +1,42 @@
+{
+  "experiment": "vivid-contrast",
+  "base_commit": "780de3cb",
+  "files": {
+    "roughshod-vivid.png": {
+      "sha256": "00e6802820ef68428139e8f247ea3f30eefcd38b954af2eccc78caed99fb4946",
+      "bytes": 4133452
+    },
+    "roughshod-vivid.blend": {
+      "sha256": "221360a2e476493b1a60607b3c51b5ff460a3f0c62d44d64e884938bdfa25d27",
+      "bytes": 6732725
+    },
+    "roughshod-vivid-preview.png": {
+      "sha256": "b897100851c6e65fd26b1ee9d63d7d246c429fcd5bd702f5d07654e72cfb3f62",
+      "bytes": 1059789
+    },
+    "thumbnail-320x180.png": {
+      "sha256": "2246898923b04767db377626c32660d631c6194801ce30cbc6ef9330ae843ef4",
+      "bytes": 85036
+    },
+    "README.md": {
+      "sha256": "cf802b27a45449fe430ac7d492ade3f762b1d2ff3785df3d30e9e16fd0022b9a",
+      "bytes": 1748
+    },
+    "settings.json": {
+      "sha256": "10f2c709af7f8e693313cb310a3643f2c5cebf2308df681bc0db29584fd10088",
+      "bytes": 171
+    },
+    "build_variant.py": {
+      "sha256": "0ff4d1d959d645bf7c82630e1d69aab0150d15a3b936674ed0971df591787f62",
+      "bytes": 3147
+    },
+    "variant.json": {
+      "sha256": "aa909883fee28f0fed69380f11bb449e7f072c2a4bd8eb0214073e59013bf2bc",
+      "bytes": 588
+    },
+    "verification.json": {
+      "sha256": "7dd44742cb59c0977cdb338f9a139839fdc0ced3ee4c50b7a18d414594a6575c",
+      "bytes": 467
+    }
+  }
+}

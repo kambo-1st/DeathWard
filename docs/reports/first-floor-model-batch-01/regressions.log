@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /home/kambo/workspace/DeathWard/build
+Test project /home/kambo/workspace/DeathWard/build
+    Start  14: expedition_save_resume
+1/6 Test  #14: expedition_save_resume ...........   Passed   10.86 sec
+    Start  86: charger_variants
+2/6 Test  #86: charger_variants .................***Failed    0.29 sec
+DROWNED hp=70.4 immediate=1 diagonal_death_shots=4 execution_cleanup=1
+DANK fast_dash=1 swept_wall_reflection=1 stationary_recovery=1 slowing_nondamaging_trail=1
+PRINCESS diagonal=1 real_tail_projectile=1 head_piercing_blocked=1 spatial_explosions=1
+LEVEL2 hp=128 cardinal_start=1 steering=1 slower=1 contact_damage=25
+CHARGER_STARTING_KIT id=23.0 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.1 seconds=11.4 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.2 seconds=52.2833 post_death_seconds=1.5 hp=6 kills=1
+CHARGER_STARTING_KIT id=23.3 seconds=60 post_death_seconds=1.5 hp=6 kills=0
+FAIL synthetic-room starting-kit bot defeats each variant without items, bombs or god mode
+
+    Start 105: horf_stationary_shooting
+3/6 Test #105: horf_stationary_shooting .........   Passed    0.53 sec
+    Start 196: yellow_plate_delivery
+4/6 Test #196: yellow_plate_delivery ............   Passed   17.94 sec
+    Start 199: beggar_explosion_delivery
+5/6 Test #199: beggar_explosion_delivery ........   Passed    3.59 sec
+    Start 200: coin_beggar_delivery
+6/6 Test #200: coin_beggar_delivery .............   Passed    3.32 sec
+
+83% tests passed, 1 tests failed out of 6
+
+Total Test time (real) =  36.55 sec
+
+The following tests FAILED:
+	 86 - charger_variants (Failed)
+Errors while running CTest

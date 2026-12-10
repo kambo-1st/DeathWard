@@ -1,0 +1,81 @@
+{
+  "filesystem": {
+    "available_bytes": 4432130048,
+    "total_bytes": 366288646144
+  },
+  "phase1": {
+    "canyon_exact_untracked_duplicates": {
+      "manifest": "canyon-duplicates.json",
+      "files": 5219,
+      "allocated_bytes": 4484993024,
+      "completed": true
+    },
+    "pip_download_cache": {
+      "path": "/home/kambo/.cache/pip",
+      "allocated_bytes": 2290761728,
+      "effect": "Cached downloads/wheels will need downloading or rebuilding again; installed packages remain.",
+      "completed": false
+    }
+  },
+  "phase2": {
+    "obsolete_trailer_intermediates": [
+      {
+        "path": "artifacts/trailer-action-cut",
+        "allocated_bytes": 218775552
+      },
+      {
+        "path": "artifacts/trailer-dynamic-cut",
+        "allocated_bytes": 364937216
+      },
+      {
+        "path": "artifacts/trailer-first-cut",
+        "allocated_bytes": 381255680
+      },
+      {
+        "path": "artifacts/trailer-fort-cut",
+        "allocated_bytes": 121729024
+      },
+      {
+        "path": "artifacts/trailer-fort-scenes-v2",
+        "allocated_bytes": 123711488
+      },
+      {
+        "path": "artifacts/trailer-scene-cut",
+        "allocated_bytes": 86990848
+      },
+      {
+        "path": "artifacts/trailer-sync-cut",
+        "allocated_bytes": 251920384
+      },
+      {
+        "path": "artifacts/trailer-vegetation-350",
+        "allocated_bytes": 423501824
+      },
+      {
+        "path": "artifacts/trailer-weather-cut",
+        "allocated_bytes": 440070144
+      }
+    ],
+    "allocated_bytes": 2412892160,
+    "effect": "Accepted editable trailer is self-contained and verified; old raw captures/encode intermediates will be discarded, so historical comparison scripts may need recapture.",
+    "completed": true
+  },
+  "preserve": [
+    "artifacts/canyon-prototype-2026-11-07.tar.zst",
+    "artifacts/deathward-push-repair-20261107T182441Z/original-history.bundle",
+    "trailer/fort-scenes-v2/",
+    "docs/artifacts/roughshod-steam-banner-2026-11-19/",
+    "build/",
+    "src/",
+    "tests/",
+    "assets/",
+    ".git/",
+    "/home/kambo/.local/share/deathward/",
+    "/tmp/deathward-boss-regression-fixes/",
+    "/tmp/deathward-emsdk/",
+    "/tmp/deathward-blender/"
+  ],
+  "other_tmp_requires_individual_review": true,
+  "status": "Selected canyon and trailer scopes completed; caches and other scopes untouched",
+  "execution_record": "selected-cleanup-result.json"
+}

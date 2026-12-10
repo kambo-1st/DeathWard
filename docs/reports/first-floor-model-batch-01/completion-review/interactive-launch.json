@@ -1,0 +1,21 @@
+{
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/completion-20261122-185516/campaign.save",
+  "prepared_paused": true,
+  "normal_health": 6,
+  "zoom": 165,
+  "test_coins": 20,
+  "pid": 2783431,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-model-batch",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/completion-20261122-185516/campaign.save"
+  ],
+  "started_utc": "2026-11-22T17:55:56.100235+00:00",
+  "binary_sha256": "c812ccd8a0e6aa1728b712c9696c37db5d5b324fd889c0c69c9fd59a7fe443a6",
+  "last_observed": "process exited; interactive.log ends Window closed successfully; review save retained"
+}

@@ -1,0 +1,21 @@
+{
+  "pid": 2385383,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-model-batch",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-model-batch-01/grounded/campaign.save"
+  ],
+  "review": "H-A Frontier bandit, C-A wolf; Miner01 unchanged and separately pending",
+  "seed": 2,
+  "displayed_room": 1,
+  "normal_red_half_hearts": 6,
+  "god_mode": false,
+  "test_coins": 20,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17T13:14:07.215554",
+  "pid": 3524004,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "0",
+    "--review-room",
+    "9",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/workspace/DeathWard/docs/reports/isaac-first-floor-parity/d13c-seeded-bosses/seeded-preset.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d13c/campaign.save"
+  ],
+  "seed": 0,
+  "boss": "Monstro",
+  "room": 9,
+  "health_half_hearts": 6,
+  "god_mode": false,
+  "zoom": 165,
+  "human_acceptance": "pending"
+}

@@ -10,6 +10,7 @@ void check(bool value,const char *message){if(!value)throw std::runtime_error(me
 Simulation fixture(std::shared_ptr<const MechanicsLibrary> rules=defaultMechanics()) {
     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Classic,std::move(rules));
     s.arena=Arena{};s.arena.bounds={{-25,-1,-25},{25,12,25}};
+    s.arena.profile.band=1; // This fixture checks the active expedition boss payout.
     for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,.85f,0};r.kind=RoomKind::Combat;}
     for(auto &r:s.rooms){r.residents.clear();r.cleared=false;r.segmented.clear();r.plates.clear();}
     s.enemies.clear();s.hazards.clear();s.projectiles.clear();s.suppliedBombs.clear();s.moneyPickups.clear();s.stats={};
@@ -25,11 +26,48 @@ void blast(Simulation &s,Vector3 at,float damage,float radius=1) {
     Event e;e.type=EventType::Explosion;e.position=e.origin=at;e.damage=damage;e.radius=radius;
     e.demolition=Demolition::SuppliedBomb;s.queueRoot(e);s.drainEvents();
 }
+void generatedSupplierRoutes() {
+    for(float scale:{.75f,1.f,1.5f}) {
+        Simulation s(22,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,2,
+                     ExpeditionPacing::Compact,defaultMechanics(),scale);
+        // The witness's story evidence belongs to a different room. Record that
+        // earlier prerequisite so this case isolates walking through the boss room.
+        const auto story=s.expedition.storyAt(s.floor);
+        if(story!=StoryRoom::None)s.evidence.push_back({story,s.expedition.account,s.floor,s.expedition.floorSeed(s.floor)});
+        s.jumpDebug(s.finalRoom());
+        const auto &room=s.arena.rooms.back();
+        check(s.boss()&&s.boss()->monster==monsterId(19,2),"recorded Tuff route witness remains selected");
+        check(std::count_if(s.enemies.begin(),s.enemies.end(),[](const auto&e){return e.monster==monsterId(809);})==2,
+              "route protection retains both bomb suppliers");
+        for(auto target:{room.entry,room.objective,room.exit,room.reward}) {
+            const auto route=s.arena.path(room.center,target,.48f);
+            check(!route.empty()&&planarDistance(route.back(),target)<.001f,"supplier bodies preserve exact mandatory approaches");
+            auto previous=room.center;
+            for(auto at:route){check(s.arena.clear(previous,at,.48f),"every route segment retains collision clearance");previous=at;}
+        }
+        s.godMode=true; // Navigation/lifecycle fixture; supplied explosives are not a balance test.
+        s.killAll();s.step({});
+        check(s.roomClear&&s.bossKilled,"recorded encounter clears normally");
+        Input walk;walk.moveTarget=room.objective;
+        // A click beside a supplied bomb first approaches that pickup. Once
+        // collected, repeat the ground click to finish the exact route check.
+        for(int tick=0;tick<1800&&planarDistance(s.player.position,room.objective)>.1f;++tick)
+            s.step(s.moveDestination()?Input{}:walk);
+        check(planarDistance(s.player.position,room.objective)<.1f&&s.canUseFloorExit(),"actual walking reaches the protected objective after Tuff clearance");
+        walk.moveTarget=s.arena.exit;s.step(walk);
+        for(int tick=0;tick<1800&&!s.floorExitRequested;++tick)s.step({});
+        check(s.floorExitRequested&&s.advanceFloor(),"actual walking reaches exit and supports descent");
+        std::cout<<"TUFF_ROUTE seed=22 floor=2 scale="<<scale<<" suppliers=2 objective=1 descent=1\n";
+    }
+}
 void compositionAndMovement() {
     auto a=fixture(),b=fixture();const auto first=spawn(a);spawn(b);b.player.position={-20,.85f,-20};
     check(a.enemies.size()==14&&a.roomThreats()==12&&a.rooms[0].segmented.size()==1,"Two six-part worms and two non-gating suppliers");
     check(a.rooms[0].segmented[0].chains.size()==2&&std::count_if(a.enemies.begin(),a.enemies.end(),[](auto &e){return e.segmentHead;})==2,"Each independent chain starts with one head");
-    for(auto &e:a.enemies)if(e.segmentedEncounter)check(e.hp==112&&e.segmentArmor==15,"Body HP and armor are separate source-based values");
+    for(auto &e:a.enemies)if(e.segmentedEncounter) {
+        check(e.hp==112&&e.segmentArmor==15,"Body HP and armor are separate source-based values");
+        check(e.kind==EnemyKind::Boss&&!e.monstro&&!e.duke,"Segment bodies do not inherit another boss controller");
+    }
     ticks(a,60);ticks(b,60);
     for(size_t i=0;i<12;++i)check(planarDistance(a.enemies[i].position,b.enemies[i].position)<.001f,"Worm roaming does not steer toward player");
     check(a.findEnemy(first)->position.x>5&&a.suppliedBombs.size()==2,"Head moves cardinally and suppliers really produce stock");
@@ -203,6 +241,6 @@ void startingKitProbe() {
 }
 }
 int main(int argc,char **argv){try{if(argc==2&&std::string(argv[1])=="--balance-probe"){startingKitProbe();return 0;}
- compositionAndMovement();armorAndDamage();topologyAndCompletion();childrenAndDeathCrosses();suppliedBombAndCap();externalAndStage();
+ generatedSupplierRoutes();compositionAndMovement();armorAndDamage();topologyAndCompletion();childrenAndDeathCrosses();suppliedBombAndCap();externalAndStage();
  std::cout<<"PASS segmented Tuff encounter, armor, topology, movement, children and aggregate reward\n";return 0;
 }catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}

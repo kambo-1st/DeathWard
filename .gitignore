@@ -15,6 +15,11 @@ audio.cfg
 /assets/redstone/town.nav.bak
 __pycache__/
 
+# Regenerable duplicate exports and editor autosaves; source assets remain tracked.
+*.blend1
+*.blend2
+/docs/artifacts/roughshod-presentation-stills-2026-12-07/roughshod-presentation-stills.zip
+
 # Local Isaac research inputs; report, measurements and instructions remain versionable.
 /reference/isaac-repentance-1.7.9b/
 /reference/isaac-mechanics-study/

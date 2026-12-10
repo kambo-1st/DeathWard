@@ -1,0 +1,5 @@
+mounted_gun view=0 scale=0.571239 height=1.01399 grounded=0.025
+mounted_gun view=1 scale=0.571239 height=1.01399 grounded=0.025
+cactus view=0 scale=1.84112 height=1.26524 grounded=0.025
+cactus view=1 scale=1.84112 height=1.26524 grounded=0.025
+PASS two owned static candidates; four lit/grounded views; no production edits

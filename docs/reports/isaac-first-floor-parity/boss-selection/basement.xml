@@ -1,0 +1,15 @@
+<pool name="basement">
+		<boss id="1" weight="1" />		<!-- Monstro -->
+		<boss id="17" weight="1" />		<!-- Gemini -->
+		<boss id="2" weight="1" />		<!-- Larry Jr. -->
+		<boss id="44" weight="1" />		<!-- Dingle -->
+		<boss id="64" weight="0.25" />	<!-- Dangle -->
+		<boss id="56" weight="1" />		<!-- Gurglings -->
+		<boss id="65" weight="0.25" />	<!-- Turdlings -->
+		<boss id="20" weight="0.25" />	<!-- Steven -->
+		<boss id="13" weight="1" />		<!-- Duke of Flies -->
+		<boss id="60" weight="1" />		<!-- Little Horn -->
+<!-- REPENTANCE BEGIN -->
+		<boss id="84" weight="1" />		<!-- Baby Plum -->
+<!-- REPENTANCE END -->
+	</pool>

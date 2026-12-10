@@ -1,0 +1,63 @@
+{
+  "status": "visual_goal_not_yet_met",
+  "recommendation": "A is the strongest prototype; no rollout recommended yet",
+  "scope": "upper wall between trail posts only",
+  "seed": 1866,
+  "stats": {
+    "original": {
+      "triangles": 139,
+      "masses": 0,
+      "max_depth_m": null,
+      "subjective_scores_0_to_5": [
+        1,
+        1,
+        1,
+        2,
+        5
+      ],
+      "weighted_score": 31.0
+    },
+    "a": {
+      "triangles": 144,
+      "masses": 0,
+      "max_depth_m": 0.427963,
+      "build_median_ms": 1.73174,
+      "subjective_scores_0_to_5": [
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "weighted_score": 62.0
+    },
+    "b": {
+      "triangles": 384,
+      "masses": 13,
+      "max_depth_m": 0.577456,
+      "build_median_ms": 0.313365,
+      "subjective_scores_0_to_5": [
+        2,
+        3,
+        3,
+        2,
+        3
+      ],
+      "weighted_score": 50.0
+    },
+    "c": {
+      "triangles": 336,
+      "masses": 9,
+      "max_depth_m": 0.470521,
+      "build_median_ms": 0.262036,
+      "subjective_scores_0_to_5": [
+        2,
+        3,
+        3,
+        3,
+        3.5
+      ],
+      "weighted_score": 54.0
+    }
+  }
+}

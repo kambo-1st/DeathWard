@@ -1,0 +1,34 @@
+{
+  "font": "DeathWardBlockRefined-Regular.otf",
+  "sha256": "62df0919a96524f555decb7bb4cf71bf6971f2fc8a65ef73e37d1ce245b2af6b",
+  "base_commit": "149fea6b",
+  "base_unchanged": true,
+  "direction": "Subtle refinement of preferred Block; Cut redesign rejected",
+  "edited_glyphs": 62,
+  "all_edited_glyphs_differ": true,
+  "all_advance_widths_preserved": true,
+  "all_counters_preserved": true,
+  "silhouette_iou_range": [
+    0.9711447390794282,
+    0.9860447514511382
+  ],
+  "freetype_mapped_characters_rendered": 978,
+  "glyph_sizes_checked": [
+    16,
+    24,
+    48,
+    96,
+    220
+  ],
+  "bundled_stb_printable_ascii_glyphs_rendered": 94,
+  "specimen_visually_inspected": true,
+  "comparison_visually_inspected": true,
+  "human_visual_acceptance": false,
+  "human_verdict": "Rejected as visually unchanged; the user requests structural silhouette changes with the same Block style.",
+  "next_study": "../deathward-block-study/README.md",
+  "committed": false,
+  "game_integrated": false,
+  "remaining": [
+    "Structural six-letter study, then full-alphabet redesign and visual acceptance"
+  ]
+}

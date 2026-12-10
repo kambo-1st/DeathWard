@@ -1,0 +1,28 @@
+{
+  "accepted_insect_commit": "2a61a029",
+  "pid": 2055332,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-source-room",
+    "51",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-gaper-models/campaign.save"
+  ],
+  "save": "/home/kambo/.local/share/deathward/reviews/first-floor-gaper-models/campaign.save",
+  "binary_sha256": "acee6dda3ab54cdc9428324008488555b15b75b05a6932568009c33f5022e521",
+  "prepared_paused": true,
+  "normal_health_half_hearts": 6,
+  "zoom_percent": 165,
+  "human_art_acceptance": "pending",
+  "remaining": [
+    "Headless Gusher form",
+    "Round Worm",
+    "Bosses and other identities",
+    "Temporary props/pickups",
+    "Broader visual/performance acceptance"
+  ]
+}

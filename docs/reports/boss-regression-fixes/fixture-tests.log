@@ -1,0 +1,17 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 145: segmented_bosses
+    Start  96: loki_bosses
+1/3 Test #145: segmented_bosses .................***Failed    0.67 sec
+actual walking reaches the protected objective after Tuff clearance
+
+    Start  97: hornfel_boss
+2/3 Test  #96: loki_bosses ......................   Passed    2.31 sec
+3/3 Test  #97: hornfel_boss .....................   Passed   12.58 sec
+
+67% tests passed, 1 tests failed out of 3
+
+Total Test time (real) =  13.26 sec
+
+The following tests FAILED:
+	145 - segmented_bosses (Failed)
+Errors while running CTest

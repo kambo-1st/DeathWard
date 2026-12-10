@@ -1,0 +1,22 @@
+{
+  "pid": 2094186,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "2",
+    "--review-room",
+    "9",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-monstro-models/campaign.save"
+  ],
+  "seed": 2,
+  "displayed_room": 9,
+  "boss": "Monstro20.0.0 wild boar",
+  "starting_red_half_hearts": 6,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true,
+  "god_mode": false,
+  "dedicated_preset_difference": "duke.enabled=false; saved user Duke choice unchanged"
+}

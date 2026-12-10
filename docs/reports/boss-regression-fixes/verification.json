@@ -1,0 +1,96 @@
+{
+  "parent": "fc6a3930",
+  "native_build": "pass",
+  "suites": {
+    "monster_boss_components": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "expedition_services": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "canyon_bosses": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "seeded_opening_bosses": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "expedition_save_resume": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "segmented_bosses": {
+      "status": "pass",
+      "log": "segmented-final-test.log"
+    },
+    "loki_bosses": {
+      "status": "pass",
+      "log": "fixture-tests.log"
+    },
+    "expedition_destruction": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "monstro_boss_loop": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "duke_boss_loop": {
+      "status": "pass",
+      "log": "ctest.log"
+    },
+    "hornfel_boss": {
+      "status": "pass",
+      "log": "fixture-tests.log"
+    },
+    "floor_progression": {
+      "status": "fail",
+      "log": "ctest.log"
+    }
+  },
+  "passing_suites": 11,
+  "open_suites": 1,
+  "tuff_scales": [
+    0.75,
+    1,
+    1.5
+  ],
+  "peep_seconds": [
+    37.5833,
+    34.2333,
+    36.2
+  ],
+  "peep_final_half_hearts": [
+    3,
+    1,
+    1
+  ],
+  "peep_kit": "Historical direct Simulation: six half-hearts,24 internal damage,no bombs,no god mode; not main-game balance acceptance",
+  "protected_inputs_passed": 92,
+  "previous_binary_verified": true,
+  "parent_tuff_regression_fails": true,
+  "parent_shop_diagnostic_identical": true,
+  "changed_source_hashes": {
+    "src/combat/HornfelBoss.cpp": "9ab697852101e3c94b1919459d7e50e0e3354cbeed301fb7454b3c479b881817",
+    "src/combat/LokiBoss.cpp": "734d4101fe7a055bc8004aed1697ef7eca5af688ad7e81be8a8c4219b70f8096",
+    "src/combat/SegmentedBoss.cpp": "0fee54e4ec050ae595a9424b3479b85c1c73007470910d994b2219a945614da0",
+    "tests/canyon_boss_tests.cpp": "4e27d2085ae83d2485eae018fcf6cf527f05967024ced2cc931f6371ab83db68",
+    "tests/hornfel_tests.cpp": "c1b66c64456975a4de8ad5c447ecf5934dad8676ad4f26a1d5b3f29f68955ea3",
+    "tests/loki_tests.cpp": "4e7f2e1a652825d4cd5e205f5f62c3d6b0313caa729630296d79407df0bbce07",
+    "tests/monster_boss_tests.cpp": "a4f98339030cb145f9d3488a4757c46b71c6fcf8b225caf82ea7db1338eec316",
+    "tests/segmented_boss_tests.cpp": "5bbee522e270daa23e28bf423cf17b67edaf55e12fb6036b33c0189b86006ac2"
+  },
+  "snapshot_headers_or_fields_changed": false,
+  "human_acceptance": false,
+  "committed": false,
+  "remaining": [
+    "seed153 floor2 room8 shop navigation",
+    "broader native parity",
+    "full-floor human acceptance",
+    "cross-build saves"
+  ],
+  "optimization": "deferred"
+}

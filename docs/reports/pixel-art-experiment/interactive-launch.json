@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-11-17T22:23:11.462219",
+  "pid": 4057933,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "1",
+    "--style",
+    "retro",
+    "--mute",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/pixel-art-experiment/campaign.save"
+  ],
+  "style": "Retro 3D",
+  "scope": "session-only visual experiment; ordinary interactive expedition",
+  "checkpoint": "1ff5dde5"
+}

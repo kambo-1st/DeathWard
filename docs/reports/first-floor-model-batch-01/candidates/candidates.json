@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-22",
+  "selected_scope": "Earlier A/A/A inference superseded by feedback; explicit replacement choices pending",
+  "parent_checkpoint": "645c9889",
+  "recommended": {
+    "Horf": "A",
+    "Charger": "A",
+    "Coin beggar": "A"
+  },
+  "candidates": [
+    {
+      "role": "Horf",
+      "choice": "A",
+      "name": "Cattle skull",
+      "path": "assets/western/western.glb",
+      "poses": "skull catalogue mesh; static, no skeleton or authored clips",
+      "reason": "Recognizable Weird West silhouette, distinct from live animals.",
+      "remaining_integration": "Needs a render-only firing cue synchronized to the existing Horf event; shown hovering provisionally.",
+      "sha256": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37"
+    },
+    {
+      "role": "Horf",
+      "choice": "B",
+      "name": "Yellow snake",
+      "path": "assets/animals/snake_yellow.glb",
+      "poses": "Idle / Attack",
+      "reason": "Desert animal with an existing strike.",
+      "remaining_integration": "No spit or coiled idle clip; slender near the floor and less readable at game zoom.",
+      "sha256": "932fb962fba33cb7f58b1fb584a8493276a7d60c8b3e41460235b6085e6ba631"
+    },
+    {
+      "role": "Horf",
+      "choice": "C",
+      "name": "Vulture",
+      "path": "assets/animals/vulture.glb",
+      "poses": "Idle / Attack",
+      "reason": "Perched silhouette and visible beak attack.",
+      "remaining_integration": "No projectile-spit clip; align existing attack cue to shot without enabling flight.",
+      "sha256": "eaf56ca83d7c016a86c9a76bd79a37bed9e099b8a3925be6fcc746fab0638d61"
+    },
+    {
+      "role": "Charger",
+      "choice": "A",
+      "name": "Rat",
+      "path": "assets/animals/rat.glb",
+      "poses": "Idle / Run / Attack",
+      "reason": "Distinct vermin silhouette for the small rushing enemy.",
+      "remaining_integration": "Fit body and tail to unchanged collision radius; no movement retiming.",
+      "sha256": "3e3c30604822a199282a78f77b363cd0d0825fdcd41e193dc9809ab1d4b93d60"
+    },
+    {
+      "role": "Charger",
+      "choice": "B",
+      "name": "Fox",
+      "path": "assets/animals/fox.glb",
+      "poses": "Idle / Run / Attack",
+      "reason": "Warm readable frontier animal.",
+      "remaining_integration": "Fit gait to existing charge motion; no source speed changes.",
+      "sha256": "b4a80129e37c9e1080092bcc2bc971b837ffc8b5203785c65804e629786b0695"
+    },
+    {
+      "role": "Charger",
+      "choice": "C",
+      "name": "Wolf",
+      "path": "assets/animals/wolf.glb",
+      "poses": "Idle / Run / Attack",
+      "reason": "Broad dark predator silhouette.",
+      "remaining_integration": "Larger visual impression at the same preview footprint; no source speed changes.",
+      "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f"
+    },
+    {
+      "role": "Coin beggar",
+      "choice": "A",
+      "name": "Miner01",
+      "path": "/tmp/deathward-model-batch-01/miner_01.glb",
+      "poses": "Idle / Walk; seated via existing cinematic rig pose",
+      "reason": "Work clothes and broad hat distinguish a civilian from the accepted enemy coats.",
+      "remaining_integration": "No authored begging/payment/departure clips. Seated preview uses an owned crate; those cues need integration.",
+      "sha256": "10de2bea1e54c833aa0369b168aa6848cbda5af13d3d023fe61f3d17365ab548"
+    },
+    {
+      "role": "Coin beggar",
+      "choice": "B",
+      "name": "Hunter",
+      "path": "/tmp/deathward-model-batch-01/hunter.glb",
+      "poses": "Idle / Walk; seated via existing cinematic rig pose",
+      "reason": "Bearded frontiersman with a distinct fur cap.",
+      "remaining_integration": "No authored begging/payment/departure clips; seated pose is adapted.",
+      "sha256": "be07f5db6960e4a62607e44f3a5f7ec1afe175cacd9456bb39f0301f9c94254c"
+    },
+    {
+      "role": "Coin beggar",
+      "choice": "C",
+      "name": "Miner02",
+      "path": "/tmp/deathward-model-batch-01/miner_02.glb",
+      "poses": "Idle / Walk; seated via existing cinematic rig pose",
+      "reason": "Alternate miner with magenta shirt and smaller hat.",
+      "remaining_integration": "No authored begging/payment/departure clips; seated pose is adapted.",
+      "sha256": "1399164f0902b25591e4fd190243fd48013b242830b75bf134d6abab85dd03bb"
+    }
+  ],
+  "crate": {
+    "path": "assets/western/western.glb",
+    "catalogue_entry": "crate",
+    "use": "supports the adapted seated preview; not a new gameplay body"
+  },
+  "selected": {
+    "Horf": "A",
+    "Charger": "A",
+    "Coin beggar": "A",
+    "user_message": "lets go!",
+    "interpretation": "Proceed with the recommended set from the candidate handoff; visual acceptance remains pending."
+  },
+  "enabled_gameplay_changes": false,
+  "production_visuals_enabled": true,
+  "selection_feedback": {
+    "user_message": "wait, should be really rat a charger? Also flying scull is simply too much...",
+    "horf": "Floating cattle skull rejected: tone too supernatural. No replacement chosen.",
+    "charger": "Rat choice questioned; not accepted. No replacement chosen.",
+    "beggar": "Miner01 remains separate and awaiting visual acceptance.",
+    "action": "Pause this visual batch. Preserve the provisional implementation and evidence; do not commit or pick replacement models without explicit choice.",
+    "scope": "Technical checks do not establish visual acceptance. Earlier lets go was interpreted too broadly as approval of A/A/A."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "seed": 1866,
+  "scene": "profile-works",
+  "frames": 60,
+  "native_resolution": [
+    1440,
+    900
+  ],
+  "game_zoom_percent": 160,
+  "options": [
+    "original",
+    "a",
+    "b",
+    "c"
+  ],
+  "production_hashes": {
+    "src/world/CanyonAppearance.cpp": "d3b3ed23d73d2bc2bbc6c457788911ce4fcf477d5ca859bfdfd0eba3da4f4fe6",
+    "src/world/CanyonTerrain.cpp": "fe2ec8c3b6dfc3f8daa762ab5c757453fb6d9bee1589bb75feb20efe52b1464e",
+    "src/world/CliffWallTopology.cpp": "08199883f8005e8c30a737bac6099eb7e6abdff981abac3bb06bfcb02fb33cce",
+    "src/render/CanyonScene.cpp": "7fcdbe716fd9593567bdfdc4cb89e66a6008182705f9cfe19fe84aa71ddf89d5",
+    "src/core/Game.cpp": "9b139bde8d59505190717aa941edc53903893a8a1d9fd5aec7e43b14f889a26f",
+    "assets/visual/canyon.cfg": "69977fe769b279a2c21cde4632307d228d942bec99d228267057d474a2db7a9c"
+  }
+}

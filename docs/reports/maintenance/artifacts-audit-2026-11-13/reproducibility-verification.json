@@ -1,0 +1,97 @@
+{
+  "retain_complete_run": "run-01",
+  "retain_all_runs_logs_manifests_and_top_level_reports": true,
+  "cases": [
+    {
+      "run": 1,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 2,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 3,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 4,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 5,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 6,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 7,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 8,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 9,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    },
+    {
+      "run": 10,
+      "compiled_and_asset_files_checked": 277,
+      "dependency_files_checked": 1031,
+      "mismatches": [],
+      "build_executable_sha256": "86b4f7cb870b2b74a204b30f82ea802523a5445b17be6a2113845d7dcab291f9"
+    }
+  ],
+  "eligible_directories": [
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-02/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-03/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-04/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-05/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-06/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-07/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-08/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-09/dependency-source",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/build",
+    "/home/kambo/workspace/DeathWard/artifacts/linux-reproducibility-2026-10-03/run-10/dependency-source"
+  ],
+  "note": "Generated build metadata embeds different run paths; it is not asserted byte-identical. Retain per-run logs/manifests, and one complete historical build/dependency tree."
+}

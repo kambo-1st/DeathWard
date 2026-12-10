@@ -1,0 +1,20 @@
+{
+  "pid": 2096657,
+  "command": [
+    "/home/kambo/workspace/DeathWard/build/deathward",
+    "--expedition",
+    "--seed",
+    "10",
+    "--review-sacrifice",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-secondary-models/ring/campaign.save"
+  ],
+  "seed": 10,
+  "displayed_room": 2,
+  "review": "Three naturally selected Ring Flies, prepared after plate activation",
+  "normal_red_half_hearts": 6,
+  "god_mode": false,
+  "default_zoom_percent": 165,
+  "paused_on_resume": true
+}

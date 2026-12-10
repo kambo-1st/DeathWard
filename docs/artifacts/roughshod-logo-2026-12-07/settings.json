@@ -1,0 +1,10 @@
+{
+  "text": "ROUGHSHOD",
+  "font": "assets/ui/deathward-display/DeathWardDisplay-Regular.otf",
+  "font_sha256": "8a959b9e8bbaed9dbd02e3dc284389c303ae6ee358b0a5d9102b270a75be8ae9",
+  "face": "#E6DFC7",
+  "shadow": "#4B2D3C",
+  "shadow_offset": [70, 105],
+  "padding": 80,
+  "png_width": 2400
+}

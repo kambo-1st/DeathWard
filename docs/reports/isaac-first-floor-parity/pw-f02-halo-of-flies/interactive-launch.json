@@ -1,0 +1,18 @@
+{
+  "pid": 2767086,
+  "args": [
+    "build/deathward",
+    "--expedition",
+    "--seed",
+    "38",
+    "--review-room",
+    "8",
+    "--mute",
+    "--save",
+    "/home/kambo/.local/share/deathward/reviews/pw-f02-halo-of-flies/campaign.save",
+    "--balance-preset",
+    "/home/kambo/.local/share/deathward/reviews/first-floor-d02/campaign.save.balance/export.json"
+  ],
+  "started": "2026-11-16T20:23:02.063890+01:00",
+  "human_acceptance": "pending"
+}

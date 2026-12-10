@@ -54,6 +54,7 @@ struct Pack {
 Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics(),std::string layout="hornfel_special_5220") {
     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,lib);
     s.arena=Arena{};s.arena.bounds={{-40,-1,-40},{180,6,80}};s.arena.rooms.resize(2);
+    s.arena.profile.band=1; // Completion tests exercise active expedition rewards.
     s.arena.profile.bossRails=std::make_shared<RailLayout>(*lib->railLayout(layout));
     const auto &r=*s.arena.profile.bossRails;
     for(int i=0;i<2;++i) {
@@ -63,7 +64,9 @@ Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics(
     }
     s.rooms.assign(2,{});s.room=0;s.enemies.clear();s.hazards.clear();s.projectiles.clear();s.enemyBombs.clear();s.pendingEnemyBombs.clear();s.stats={};
     s.player.position={0,.85f,0};s.godMode=true;s.debugScenario=true;s.roomClear=false;s.bossKilled=false;
-    s.arena.prepareRailArena(0);check(s.spawnMonster(monsterId(906),{0,.85f,0})!=0,"Hornfel root creates cart and doors");return s;
+    s.arena.prepareRailArena(0);check(s.spawnMonster(monsterId(906),{0,.85f,0})!=0,"Hornfel root creates cart and doors");
+    check(s.enemies.back().kind==EnemyKind::Boss&&!s.enemies.back().monstro&&!s.enemies.back().duke,
+          "Hornfel root does not inherit another boss controller");return s;
 }
 void tick(Simulation &s,int n=1){for(int i=0;i<n;++i)s.step({});}
 void hit(Simulation &s,EntityId id,float damage,bool debug=false) {Event e;e.type=EventType::Damage;e.target=id;e.damage=damage;e.debugExecution=e.execution=debug;s.queueRoot(e);s.drainEvents();}

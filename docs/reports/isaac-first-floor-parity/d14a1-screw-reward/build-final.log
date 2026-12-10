@@ -1,0 +1,66 @@
+Consolidate compiler generated dependencies of target glfw
+[ 12%] Built target glfw
+Consolidate compiler generated dependencies of target raylib
+[ 16%] Built target raylib
+Consolidate compiler generated dependencies of target deathward_core
+[ 16%] Building CXX object CMakeFiles/deathward_core.dir/src/combat/Simulation.cpp.o
+[ 16%] Built target deathward_runtime_assets
+[ 16%] Linking CXX static library libdeathward_core.a
+[ 80%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_cloth
+Consolidate compiler generated dependencies of target deathward_skinning
+Consolidate compiler generated dependencies of target deathward_mission_lighting
+Consolidate compiler generated dependencies of target deathward_particles
+[ 80%] Built target deathward_cloth
+[ 84%] Built target deathward_particles
+[ 88%] Built target deathward_skinning
+[ 92%] Built target deathward_mission_lighting
+Consolidate compiler generated dependencies of target deathward
+[ 92%] Linking CXX executable deathward
+[100%] Built target deathward
+[ 12%] Built target glfw
+[ 16%] Built target raylib
+Consolidate compiler generated dependencies of target deathward_core
+[ 83%] Built target deathward_core
+[ 87%] Built target deathward_cloth
+[ 87%] Built target deathward_skinning
+[ 91%] Built target deathward_particles
+[ 95%] Built target deathward_mission_lighting
+[ 95%] Built target deathward_runtime_assets
+Consolidate compiler generated dependencies of target deathward_input_tests
+[ 95%] Linking CXX executable deathward_input_tests
+[100%] Built target deathward_input_tests
+[ 94%] Built target deathward_core
+[100%] Building CXX object CMakeFiles/deathward_screw_reward_tests.dir/tests/screw_reward_tests.cpp.o
+[100%] Linking CXX executable deathward_screw_reward_tests
+[100%] Built target deathward_screw_reward_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_balance_preset_tests
+[100%] Building CXX object CMakeFiles/deathward_balance_preset_tests.dir/tests/balance_preset_tests.cpp.o
+[100%] Linking CXX executable deathward_balance_preset_tests
+[100%] Built target deathward_balance_preset_tests
+[ 94%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_treasure_upgrade_tests
+[100%] Building CXX object CMakeFiles/deathward_treasure_upgrade_tests.dir/tests/treasure_upgrade_tests.cpp.o
+[100%] Linking CXX executable deathward_treasure_upgrade_tests
+[100%] Built target deathward_treasure_upgrade_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_duke_loop_tests
+[100%] Building CXX object CMakeFiles/deathward_duke_loop_tests.dir/tests/duke_loop_tests.cpp.o
+[100%] Linking CXX executable deathward_duke_loop_tests
+[100%] Built target deathward_duke_loop_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_monstro_loop_tests
+[100%] Building CXX object CMakeFiles/deathward_monstro_loop_tests.dir/tests/monstro_loop_tests.cpp.o
+[100%] Linking CXX executable deathward_monstro_loop_tests
+[100%] Built target deathward_monstro_loop_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_seeded_boss_tests
+[100%] Building CXX object CMakeFiles/deathward_seeded_boss_tests.dir/tests/seeded_boss_tests.cpp.o
+[100%] Linking CXX executable deathward_seeded_boss_tests
+[100%] Built target deathward_seeded_boss_tests
+[100%] Built target deathward_core
+Consolidate compiler generated dependencies of target deathward_whip_worm_tests
+[100%] Building CXX object CMakeFiles/deathward_whip_worm_tests.dir/tests/whip_worm_tests.cpp.o
+[100%] Linking CXX executable deathward_whip_worm_tests
+[100%] Built target deathward_whip_worm_tests

@@ -24,6 +24,7 @@ struct Pack {
 Simulation fixture(std::shared_ptr<const MechanicsLibrary> lib=defaultMechanics()) {
     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,lib);
     s.arena=Arena{};s.enemies.clear();s.projectiles.clear();s.hazards.clear();s.stats={};s.room=0;
+    s.arena.profile.band=2; // Group rewards use the active expedition payout policy.
     s.arena.bounds={{-25,-1,-25},{25,8,25}};
     for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,0,0};r.kind=RoomKind::Combat;r.floors={{{-25,-.4f,-25},{25,0,25}}};}
     s.rooms.assign(s.arena.roomCount(),{});s.godMode=true;s.debugScenario=true;s.roomClear=false;s.bossKilled=false;
@@ -34,7 +35,9 @@ void hit(Simulation &s,EntityId id,float damage,bool execute=false){Event e;e.ty
 void volleys() {
     for(int variant=0;variant<2;++variant)for(int action=0;action<2;++action) {
         Pack pack;auto s=fixture(pack.action(action));const auto id=s.spawnMonster(monsterId(69,variant),{0,.85f,0});
-        check(id!=0,"Loki encounter spawns");for(auto &e:s.enemies)e.cooldown=1000;s.findEnemy(id)->cooldown=0;
+        check(id!=0,"Loki encounter spawns");
+        for(auto &e:s.enemies){check(e.kind==EnemyKind::Boss&&!e.monstro&&!e.duke,"Loki bodies have only their own controller");e.cooldown=1000;}
+        s.findEnemy(id)->cooldown=0;
         tick(s);check(s.findEnemy(id)->state==EnemyState::Windup&&s.findEnemy(id)->bossAttack==action,"configured action starts");
         int emitted=0;std::set<EntityId> observed;
         for(int frame=0;frame<160&&s.findEnemy(id)->bossCycles==0;++frame) {

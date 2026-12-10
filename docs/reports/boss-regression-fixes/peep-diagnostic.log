@@ -1,0 +1,12 @@
+TRACE n=0 damage=0 shots=1 hp=6 player=-0.08,10 boss_hp=1440 boss=0,0 dist=10.0003
+TRACE n=900 damage=24 shots=41 hp=5 player=-9.9922,0.506 boss_hp=1416 boss=5.99711,-0.186294 dist=16.0043
+TRACE n=1800 damage=24 shots=82 hp=5 player=8.51004,-5.75722 boss_hp=1416 boss=3.43461,0.2982 dist=7.90115
+TRACE n=2700 damage=48 shots=123 hp=5 player=5.07249,8.62404 boss_hp=1392 boss=3.67431,-2.20927 dist=10.9232
+TRACE n=3600 damage=48 shots=164 hp=5 player=-8.31169,5.5692 boss_hp=1392 boss=1.33006,-3.39908 dist=13.1679
+TRACE n=4500 damage=48 shots=205 hp=5 player=-3.42673,-9.40207 boss_hp=1392 boss=-1.55943,1.85933 dist=11.4152
+TRACE n=5400 damage=48 shots=246 hp=5 player=9.18303,-3.97138 boss_hp=1392 boss=4.48435,-7.16978 dist=5.68396
+TRACE n=6300 damage=144 shots=287 hp=5 player=4.50285,8.93446 boss_hp=1296 boss=7.64154,1.90755 dist=7.69603
+TRACE n=7200 damage=168 shots=328 hp=3 player=-9.28115,-3.73633 boss_hp=1272 boss=4.46809,-1.68777 dist=13.901
+TRACE n=8100 damage=168 shots=369 hp=3 player=5.84267,-8.12177 boss_hp=1272 boss=1.25004,4.68454 dist=13.6049
+PEEP_STARTING_KIT form=0 seconds=150 hp=3 kills=0
+unmodified 6 half-heart units / 24-damage kit defeats each form without bombs or invulnerability

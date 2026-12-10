@@ -1,0 +1,67 @@
+[
+  {
+    "name": "snake_yellow",
+    "path": "assets/animals/snake_yellow.glb",
+    "sha256": "932fb962fba33cb7f58b1fb584a8493276a7d60c8b3e41460235b6085e6ba631",
+    "animations": [
+      "Attack",
+      "Death",
+      "Idle",
+      "Slither"
+    ]
+  },
+  {
+    "name": "vulture",
+    "path": "assets/animals/vulture.glb",
+    "sha256": "eaf56ca83d7c016a86c9a76bd79a37bed9e099b8a3925be6fcc746fab0638d61",
+    "animations": [
+      "Attack",
+      "Death",
+      "Fly",
+      "Idle",
+      "Walk"
+    ]
+  },
+  {
+    "name": "rat",
+    "path": "assets/animals/rat.glb",
+    "sha256": "3e3c30604822a199282a78f77b363cd0d0825fdcd41e193dc9809ab1d4b93d60",
+    "animations": [
+      "Attack",
+      "Death",
+      "Idle",
+      "Idle2",
+      "Run",
+      "Walk"
+    ]
+  },
+  {
+    "name": "fox",
+    "path": "assets/animals/fox.glb",
+    "sha256": "b4a80129e37c9e1080092bcc2bc971b837ffc8b5203785c65804e629786b0695",
+    "animations": [
+      "Attack",
+      "Death",
+      "Idle",
+      "IdleToRun",
+      "IdleToWalk",
+      "Run",
+      "RunToIdle",
+      "Walk",
+      "WalkToIdle"
+    ]
+  },
+  {
+    "name": "wolf",
+    "path": "assets/animals/wolf.glb",
+    "sha256": "33e9e14bd52bb35081f3f39d9cb06b590b8571405eafd184c597c4f71f52684f",
+    "animations": [
+      "Attack",
+      "Death",
+      "Howl",
+      "Idle",
+      "Run",
+      "Walk"
+    ]
+  }
+]

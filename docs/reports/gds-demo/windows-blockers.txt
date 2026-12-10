@@ -1,0 +1,2 @@
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include\deque(547,38): error C2027: use of undefined type 'dw::Event' [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]
+C:\Users\bohus\AppData\Local\Roughshod\gds-build\source\src\content\Mechanics.cpp(1406,24): error C1061: compiler limit: blocks nested too deeply [C:\Users\bohus\AppData\Local\Roughshod\gds-build\cmake\deathward_core.vcxproj]

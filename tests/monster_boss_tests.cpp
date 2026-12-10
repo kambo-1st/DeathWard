@@ -177,13 +177,21 @@ void startingKit() {
         auto s=fixture();s.godMode=false;s.dynamite=0;const auto id=peep(s,form);s.player.position={0,.85f,10};
         for(int n=0;n<9000&&!s.dead&&s.findEnemy(id);++n) {
             const auto *b=s.findEnemy(id);if(!b->alive)break;
-            const auto radial=unit(horizontal(s.player.position));const float distance=planarDistance(s.player.position,{0,0,0});
-            Input in;in.fire=true;in.aim=b->position;in.movement=unit(add(Vector3{-radial.z,0,radial.x},mul(radial,std::clamp((10-distance)*.8f,-2.f,2.f))));
-            if((b->hop.active&&planarDistance(s.player.position,b->hop.end)<3)||
-                std::any_of(s.projectiles.begin(),s.projectiles.end(),[&](const auto &p){return p.hostile&&dw::distance(p.position,s.player.position)<2;}))in.dodge=true;
+            // Follow the moving boss, then stop to fire inside the accepted
+            // range. Constant orbiting deflects shots through velocity inheritance.
+            const auto away=unit(horizontal(sub(s.player.position,b->position)));
+            const float span=planarDistance(s.player.position,b->position);
+            Input in;in.fire=true;in.aim=b->position;
+            if(span>7.5f)in.movement=mul(away,-1.f);
+            else if(span<4.f)in.movement=away;
+            // Avoid actual landing targets, projectiles, creep and detached eyes.
+            if(b->hop.active&&planarDistance(s.player.position,b->hop.end)<4){in.movement=unit(horizontal(sub(s.player.position,b->hop.end)));in.dodge=true;}
+            for(const auto &p:s.projectiles)if(p.hostile&&distance(p.position,s.player.position)<2.5f){in.movement=unit(Vector3{-p.velocity.z,0,p.velocity.x});in.dodge=true;break;}
+            for(const auto &h:s.hazards)if(h.alive&&h.kind==HazardKind::Creep&&planarDistance(h.position,s.player.position)<h.radius+1.f){in.movement=unit(horizontal(sub(s.player.position,h.position)));in.dodge=true;break;}
+            for(const auto &e:s.enemies)if(e.alive&&e.componentOwner==id&&planarDistance(e.position,s.player.position)<e.radius+1.5f){in.movement=unit(horizontal(sub(s.player.position,e.position)));in.dodge=true;break;}
             s.step(in);
         }
-        std::cout<<"PEEP_STARTING_KIT form="<<int(form)<<" seconds="<<s.stats.duration<<" hp="<<s.player.hp<<" kills="<<s.stats.kills<<'\n';
+        std::cout<<"PEEP_STARTING_KIT form="<<int(form)<<" seconds="<<s.stats.duration<<" hp="<<s.player.hp<<" damage="<<s.stats.damageDealt<<" boss_hp="<<(s.findEnemy(id)?s.findEnemy(id)->hp:0)<<" kills="<<s.stats.kills<<'\n';
         check(!s.dead&&!s.findEnemy(id)&&s.player.hp>0&&s.stats.duration<150,"unmodified 6 half-heart units / 24-damage kit defeats each form without bombs or invulnerability");
     }
 }

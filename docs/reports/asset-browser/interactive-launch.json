@@ -1,0 +1,11 @@
+{
+  "pid": 3996697,
+  "argv": [
+    "/home/kambo/workspace/DeathWard/build/deathward_asset_browser",
+    "--select",
+    "bandit/Breathing Idle.fbx"
+  ],
+  "cwd": "/home/kambo/workspace/DeathWard",
+  "display": ":0",
+  "log": "/home/kambo/workspace/DeathWard/docs/reports/asset-browser/interactive.log"
+}
