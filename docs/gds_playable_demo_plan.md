@@ -4,6 +4,8 @@ Updated 2026-12-10 after the user selected preparation. The native exhibition mo
 
 ## Current handoff
 
+Ubuntu fullscreen correction: use the [updated Linux package or small update](reports/gds-demo/linux-fullscreen/README.md); the existing final Windows package remains unchanged.
+
 - Linux is the primary booth platform; native Windows is the backup.
 - Run `./scripts/run-gds-demo.sh`; add `--fullscreen` for the booth display.
 - Seed72 uses the complete accepted165% preset,250% vegetation/helpers OFF,

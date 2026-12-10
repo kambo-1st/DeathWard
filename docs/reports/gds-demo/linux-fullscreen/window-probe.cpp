@@ -1,0 +1,4 @@
+#include "platform/WindowMode.hpp"
+#include <cstdio>
+void record(const char *label) {int m=GetCurrentMonitor();std::printf("%s: screen=%dx%d monitor=%d mode=%dx%d full=%d borderless=%d\n",label,GetScreenWidth(),GetScreenHeight(),m,GetMonitorWidth(m),GetMonitorHeight(m),IsWindowFullscreen(),IsWindowState(FLAG_BORDERLESS_WINDOWED_MODE));std::fflush(stdout);}
+int main(int argc,char **){SetTraceLogLevel(LOG_WARNING);SetConfigFlags(argc>1?FLAG_WINDOW_HIDDEN:FLAG_WINDOW_RESIZABLE);InitWindow(1280,800,"Roughshod fullscreen check");SetTargetFPS(60);record("before");dw::toggleDesktopFullscreen();record("requested");for(int i=0;i<8;++i){BeginDrawing();ClearBackground(BLACK);EndDrawing();record("frame");}dw::toggleDesktopFullscreen();record("restored");for(int i=0;i<8;++i){BeginDrawing();ClearBackground(BLACK);EndDrawing();}record("after frames");CloseWindow();}

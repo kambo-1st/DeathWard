@@ -1,0 +1,12 @@
+before: screen=1280x800 monitor=0 mode=1920x1080 full=0 borderless=0
+requested: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+frame: screen=1920x1080 monitor=0 mode=1920x1080 full=1 borderless=0
+restored: screen=1280x800 monitor=1 mode=1920x1200 full=0 borderless=0
+after frames: screen=1280x800 monitor=1 mode=1920x1200 full=0 borderless=0

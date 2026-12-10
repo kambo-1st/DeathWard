@@ -1,0 +1,26 @@
+{
+  "package": {
+    "package": "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-packages/roughshod-gds-linux-x64-20261210-fullscreen-fix",
+    "archive": "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-packages/roughshod-gds-linux-x64-20261210-fullscreen-fix.zip",
+    "bytes": 152481816,
+    "sha256": "051fdcf9c01a46e8988ed7f3c1e77059e22bb806927f2e7d5c02b2cf0d8e06a6"
+  },
+  "source_commit": "6ab58f7a6b3548e17c8e5be463b2f7e83abbfaa5",
+  "source_clean": true,
+  "crc_and_manifests": "pass",
+  "runtime_assets_unchanged": 418,
+  "protected_inputs_unchanged": 85,
+  "windows_final_unchanged": true,
+  "patch": {
+    "archive": "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-packages/roughshod-linux-fullscreen-update-20261210.zip",
+    "bytes": 4463268,
+    "sha256": "a81087b7fc207d9ad2717842fcd2da26e1904a6667920f30b95ab83cca402558",
+    "files": [
+      "BUILD.json",
+      "READ ME.txt",
+      "game/deathward",
+      "SHA256SUMS.txt"
+    ],
+    "overlay_on_previous_final": "pass"
+  }
+}

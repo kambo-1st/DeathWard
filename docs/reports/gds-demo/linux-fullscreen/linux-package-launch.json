@@ -1,0 +1,12 @@
+{
+  "pid": 1597758,
+  "alive": true,
+  "unrelated_cwd": "/tmp",
+  "seconds_until_observation": 10.01,
+  "idle_reset": false,
+  "trailer_started": false,
+  "audio_initialized": true,
+  "window_manager_fullscreen": true,
+  "close_requested": true,
+  "exit_code": 0
+}

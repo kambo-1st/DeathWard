@@ -1,0 +1,12 @@
+[  8%] Built target glfw
+[ 12%] Built target raylib
+[ 12%] Built target deathward_video
+[ 80%] Built target deathward_core
+[ 84%] Built target deathward_cloth
+[ 88%] Built target deathward_skinning
+[ 92%] Built target deathward_mission_lighting
+[ 92%] Built target deathward_particles
+[ 92%] Built target deathward_runtime_assets
+[ 96%] Building CXX object CMakeFiles/deathward_gds_tests.dir/tests/gds_tests.cpp.o
+[ 96%] Linking CXX executable deathward_gds_tests
+[100%] Built target deathward_gds_tests
