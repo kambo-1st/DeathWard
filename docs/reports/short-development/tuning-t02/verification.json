@@ -1,0 +1,52 @@
+{
+  "protected_inputs": 229,
+  "protected_mismatches": [],
+  "windows_source_mismatches": [],
+  "linux_build": "pass",
+  "windows_build": "pass",
+  "linux_override_suite": "pass",
+  "windows_override_suite": "pass",
+  "linux_gds_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_actual_window": "pass: typed mixed map/reward draft, live-only then rebuild, exact saved values, CLI reload, group reset, Automatic and read-only status",
+  "windows_actual_window": "pass: cross-platform CLI, typed map/reward draft, live-only then rebuild, default Save file verified, native Open/Apply, group reset, Automatic/read-only status, independent close",
+  "schema": {
+    "experiment": 2,
+    "snapshot_records": 236,
+    "snapshot_fields": 2457
+  },
+  "human_acceptance": "pending",
+  "commit": false,
+  "push": false,
+  "linux_binary_sha256": "24c5ce7024f38ef7eee8bb0f7ec063e41eace6cdbfb3eb9d5d41a92808993866",
+  "windows_binary_sha256": "7412685dfb42775f26717af210f7dcdae12730fd3e89d04d6ab69780c049e3fc",
+  "linux_ui_file": {
+    "room_percent": 111,
+    "route_percent": 27,
+    "nominal_tiles": [
+      12,
+      16
+    ],
+    "coin_clear_rewards": false,
+    "golden_chest_cost": 2
+  },
+  "windows_ui_file": {
+    "room_percent": 112,
+    "route_percent": 28,
+    "nominal_tiles": [
+      14,
+      18
+    ],
+    "coin_clear_rewards": true,
+    "golden_chest_cost": 3
+  },
+  "human_handoff": {
+    "platform": "Windows",
+    "pid": 50428,
+    "paused": true,
+    "editor_open": true,
+    "tab": "Rooms / Size and routes",
+    "defaults": "accepted GDS, no experiment loaded",
+    "audio": "WASAPI initialized"
+  }
+}

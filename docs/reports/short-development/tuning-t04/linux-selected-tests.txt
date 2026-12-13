@@ -1,0 +1,21 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  35: yum_heart
+1/8 Test  #35: yum_heart ........................   Passed    3.76 sec
+    Start 200: coin_beggar_delivery
+2/8 Test #200: coin_beggar_delivery .............   Passed    3.62 sec
+    Start 212: shop_grab_bag_delivery
+3/8 Test #212: shop_grab_bag_delivery ...........   Passed    2.22 sec
+    Start 213: shop_battery_delivery
+4/8 Test #213: shop_battery_delivery ............   Passed    2.21 sec
+    Start 215: coin_donation_delivery
+5/8 Test #215: coin_donation_delivery ...........   Passed    1.94 sec
+    Start 218: temperance_delivery
+6/8 Test #218: temperance_delivery ..............   Passed    2.29 sec
+    Start 220: moms_eye_treasure_delivery
+7/8 Test #220: moms_eye_treasure_delivery .......   Passed    2.96 sec
+    Start 229: development_overrides
+8/8 Test #229: development_overrides ............   Passed   14.91 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =  33.94 sec

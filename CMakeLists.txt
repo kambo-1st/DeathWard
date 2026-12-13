@@ -29,6 +29,30 @@ FetchContent_Declare(raylib
     URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz
     URL_HASH SHA256=aea98ecf5bc5c5e0b789a76de0083a21a70457050ea4cc2aec7566935f5e258e
 )
+
+set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(nlohmann_json
+    URL https://codeload.github.com/nlohmann/json/tar.gz/refs/tags/v3.11.3
+    URL_HASH SHA256=0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406)
+FetchContent_MakeAvailable(nlohmann_json)
+if(NOT EMSCRIPTEN)
+    if(MSVC AND CMAKE_MSVC_RUNTIME_LIBRARY AND NOT CMAKE_MSVC_RUNTIME_LIBRARY MATCHES "DLL")
+        set(FLTK_MSVC_RUNTIME_DLL OFF CACHE BOOL "" FORCE)
+    endif()
+    set(FLTK_BUILD_TEST OFF CACHE BOOL "" FORCE)
+    set(FLTK_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(FLTK_BUILD_FLUID OFF CACHE BOOL "" FORCE)
+    set(FLTK_BUILD_FLTK_OPTIONS OFF CACHE BOOL "" FORCE)
+    set(FLTK_BUILD_FORMS OFF CACHE BOOL "" FORCE)
+    set(FLTK_BUILD_GL OFF CACHE BOOL "" FORCE)
+    set(FLTK_BACKEND_WAYLAND OFF CACHE BOOL "" FORCE)
+    set(FLTK_USE_PANGO OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(fltk
+        URL https://codeload.github.com/fltk/fltk/tar.gz/refs/tags/release-1.4.4
+        URL_HASH SHA256=cbf5f7846af596206e8e4489e14c9981f98d7b37168110a00dcd26d8d479a669)
+    FetchContent_MakeAvailable(fltk)
+endif()
+# FLTK owns its uninstall target; raylib detects and reuses an existing target.
 FetchContent_MakeAvailable(raylib)
 # A missing output must fail initialization instead of succeeding with a silent null device.
 target_compile_definitions(raylib PRIVATE MA_NO_NULL)
@@ -58,6 +82,10 @@ file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/ExpeditionBuild.hpp"
     "#pragma once\ninline constexpr char ExpeditionBuild[]=\"${EXPEDITION_BUILD}\";\n")
 
 add_library(deathward_core
+    src/overrides/OverrideProfile.cpp
+    src/core/GameOverrides.cpp
+    src/editor/OverridesEditor.cpp
+    src/combat/DevelopmentOverrides.cpp
     src/persistence/ExpeditionSave.cpp
     src/core/BalancePreset.cpp
     src/content/ContentId.cpp
@@ -206,6 +234,10 @@ add_library(deathward_core
     src/items/ItemPools.cpp
 )
 target_include_directories(deathward_core PUBLIC src PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(deathward_core PRIVATE nlohmann_json::nlohmann_json)
+if(NOT EMSCRIPTEN)
+    target_link_libraries(deathward_core PRIVATE fltk::fltk)
+endif()
 target_include_directories(deathward_core SYSTEM PUBLIC ${raylib_SOURCE_DIR}/src)
 if(DEATHWARD_PACKAGED_ASSETS)
     # sourceAssetDirectory uses raylib's executable-directory lookup in portable builds.
@@ -258,6 +290,9 @@ function(deathward_assets target)
     # per-executable copies race on Windows file locks (especially streamed audio).
     add_custom_target(deathward_runtime_assets)
     add_dependencies(${target} deathward_runtime_assets)
+    add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/licenses" "$<TARGET_FILE_DIR:deathward>/assets/licenses"
+        VERBATIM)
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/gds" "$<TARGET_FILE_DIR:deathward>/assets/gds"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/mechanics" "$<TARGET_FILE_DIR:deathward>/assets/mechanics"
@@ -1469,4 +1504,12 @@ add_test(NAME shopkeeper_delivery COMMAND deathward_shopkeeper_tests)
     target_link_libraries(deathward_monstro_loop_tests PRIVATE deathward_core)
     target_compile_definitions(deathward_monstro_loop_tests PRIVATE DEATHWARD_TEST_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME monstro_boss_loop COMMAND deathward_monstro_loop_tests)
+endif()
+
+if(BUILD_TESTING AND NOT EMSCRIPTEN)
+    add_executable(deathward_override_tests EXCLUDE_FROM_ALL tests/override_tests.cpp
+        src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/TownScene.cpp src/render/AnimalModels.cpp)
+    target_link_libraries(deathward_override_tests PRIVATE deathward_core raylib nlohmann_json::nlohmann_json)
+    deathward_assets(deathward_override_tests)
+    add_test(NAME development_overrides COMMAND deathward_override_tests)
 endif()

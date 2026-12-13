@@ -1,223 +1,188 @@
-# Short-development overrides proposal
+# Short-development override editor
 
-Status: design proposal, updated 2026-12-13. The user selected adding optional
-dynamite to the GDS testing map, then requested a simpler settings interface and
-reusable overrides. Their latest requirements are direct text entry for values,
-a completely different classic Windows-style appearance, and the ability to open
-the editor in a separate desktop window. This document specifies that interface
-and persistence contract; the editor and dynamite override are not implemented.
+Updated 2026-12-13. The first delivery is implemented and checked on Linux and
+Windows; human review remains pending. See the [verification report](reports/short-development/overrides/README.md). The user corrected two earlier design assumptions:
+this is **one application with a separate window opened on request**, and the
+first feature is **extra random dynamite after room clears**, not a fixed supply
+in the entrance.
+
+## Purpose: real gameplay experiments
+
+The user explicitly clarified that overrides are for experimenting with actual
+rules in ordinary gameplay. Integrate each setting into its normal production
+consumer: reward selection, enemy controller, weapon behavior or generation.
+A forced inventory refill or an isolated review fixture is not a substitute for
+a selected gameplay-rule override. Baseline defaults stay intact; the applied
+profile records intentional differences that can later become reviewed defaults.
 
 ## First playable delivery
 
-Add a short-development Overrides editor with one supported addition:
-starting-room dynamite, entered directly as a number. Recommend 2 for the first
-test; 0 disables the addition. Provide optional small-step spinner arrows, with
-clear integer/range validation. Direct entry is required, not just fixed presets.
-Use the existing ordinary dynamite pickup assets, collection and inventory rules.
-An amount of 3 is a +2 bundle and a +1 stick, not a new pickup subtype. The final
-supported amount range must be shown beside the field and validated against
-placement/capacity limits; do not silently clamp or discard requested supply.
+Pause short-dev and choose **Open Overrides Editor**. A separate movable,
+resizable desktop window opens in the game process. It stays closed until
+requested, can be placed beside the game or on another monitor, and closing it
+leaves the game running. Linux and Windows are supported.
 
-Keep seed 72 and the accepted GDS baseline. Ordinary GDS exhibition launches
-remain unchanged unless a future request explicitly selects these overrides.
+Use a classic Windows 95/2000 utility appearance: grey panels, square bevelled
+borders, white text fields, regular readable UI text and blue selections. The
+normal game keeps its existing artwork and HUD. The first implementation uses
+FLTK's classic desktop controls; it adds no companion executable or IPC service.
 
-The first delivery includes a separate desktop window, direct numeric entry,
-Apply, named Save/Load, CLI loading, and a visible list of active changes. It does
-not require migrating every historical tuning control before dynamite is testable.
-
-## Interface
-
-Replace the short-dev entry point with **Open Overrides Editor**. Open a real
-desktop window with its own title bar and normal minimize/maximize/close controls,
-independent movement and resizing, and support for placement on another monitor.
-Reopening focuses the existing editor for that game session. Closing the editor
-does not close the game. Support both Linux and Windows.
-
-Show the connected game session, selected baseline, seed and override profile at
-the top. Provide named saved profiles and ordinary Open/Save As file dialogs,
-rather than requiring users to type session-directory paths.
-
-Proposed first screen:
+The first setting is **Extra dynamite chance**, entered as a percentage from
+0 to 100, including decimals. Optional +/- controls change it in one-point steps.
+Search accepts keywords such as dynamite, bomb, probability or room clear.
 
 ```text
 Roughshod Overrides                              _  []  X
-File   Edit   View
-Connected: Short-dev     Base: GDS     Seed: 72
-Profile: Dynamite testing
+File   Edit
+Short development | Seed: 72 | Paused          Resume game
+Profile: Dynamite testing                  Search: dynamite
 
-ROOMS & PICKUPS
-Setting                     Value        Base     Reset
-Starting-room dynamite       [ 2      ]   0        [Reset]
-Placed once per fresh floor at an accessible starting-room location.
+Rooms & pickups    Extra dynamite chance     [25.5] %
+                   Base: 0                   Reset
+                   Extra roll after first ordinary room clears.
 
-YOUR CHANGES
-Starting-room dynamite       0 -> 2
+YOUR OVERRIDES
+Extra dynamite chance: 0 -> 25.5
+Already cleared rooms are never rerolled.
 
-1 unapplied change
-                  [Discard] [Apply changes] [Save overrides]
+Pending changes                Discard  Apply changes  Save overrides
 ```
 
-Use a completely distinct classic Windows 95/2000 utility style: light grey
-panels, square bevelled borders, white inset text fields, dark standard UI text,
-compact menu bars, and blue selection/focus highlights. Use a readable regular UI
-font, not the game's decorative Western lettering. Preserve crisp alignment and
-legible scaling on modern displays. No parchment, game HUD cards or Western art.
+Typing, copy/paste, Ctrl+A, Tab navigation and Escape cancellation are required.
+Enter validates a field without applying the whole draft. Invalid values remain
+visible with an explanation and cannot be applied. Name and save profiles with
+ordinary file dialogs in a persistent overrides folder outside session saves.
 
-Every numeric setting supports typing a full value, selecting/replacing text,
-copy/paste, decimals where appropriate, and Tab navigation. Optional small-step
-spinners are supplementary. Enter validates the current field but never applies
-the whole draft; Escape cancels the current field edit. Invalid fields show an
-adjacent explanation and prevent Apply without losing the user's text. Use
-checkboxes for booleans and labelled lists for enumerated choices. Display units
-beside values and use aligned Setting / Value / Base / Reset columns.
+## Probability semantics
 
-Hide implementation identifiers and source parity notes under Advanced details.
+- 0% retains existing drops. It does not disable normal dynamite rewards.
+- At each eligible first clear of an ordinary first-floor combat room, the
+  configured percentage gives a separate chance of one extra ordinary dynamite
+  pickup. Normal rewards still resolve unchanged.
+- If the normal clear award already selects collectible dynamite, do not add a
+  redundant bonus. At 100%, an eligible clear therefore supplies dynamite through
+  either its normal award or this bonus; it does not guarantee two drops.
+- Exclude the entrance, bosses, shops, treasure rooms, special-room objectives,
+  tutorials and debug scenarios, using the existing ordinary-clear eligibility.
+- Use a separate deterministic seed derived from floor seed, room identity and a
+  fixed policy tag. Never advance generation, ordinary loot or enemy RNG.
+- Snapshot the chance, roll, pickup seed and delivery status at that first clear.
+  Revisits, repeated Apply and save restoration cannot reroll or duplicate it.
+- Apply affects future clears. Earlier completed rooms do not gain retroactive
+  rewards, even if the setting changes from 0% to 100%.
+- Placement/capacity failures retain the original pending outcome and retry
+  delivery without rerolling. Changing the setting does not cancel an earned
+  pending reward. Use ordinary pickup appearance, collection and item effects.
+- Fresh attempts repeat the same room-local roll for the same seed. A higher
+  percentage admits more of those fixed rolls, independently of discovery order.
 
-As existing controls migrate, use these task groups:
+Other triggers, such as breakables, chests and preplaced room pickups, are future
+extensions. This first setting does not change all dynamite sources globally.
 
-- Player & shooting
-- Enemies
-- Rooms & pickups
-- View & performance
+## Editing and persistence
 
-Add search and a Changed only filter as the list grows. The summary of changes
-and each setting's Reset-to-baseline action should be visible from the outset.
-Legacy controls remain reachable through the game's Advanced tuning during
-migration; do not claim that they already participate in the new override
-workflow. The normal game artwork and HUD retain their existing style.
+Edit a draft, then Apply. Saving writes the applied configuration; pending changes
+must be applied or discarded first. Load validates a file and previews it as a
+new draft. A loaded file never applies silently. Show Pending, Applied unsaved,
+and Saved clearly, together with the actual saved path.
 
-## Separate-window connection
-
-Implement the editor as a desktop companion connected locally to one running
-short-dev session. Keep the existing raylib game renderer and its window intact.
-The specific desktop UI library is an implementation choice, to be checked for
-Linux/Windows packaging before selection; this proposal adds no dependency yet.
-
-The game supplies supported setting metadata, baseline values, current applied
-values and a configuration revision. The editor holds its draft and sends a
-validated Apply request. The game validates again and applies changes at a safe
-simulation boundary, returning the actual accepted values or a specific error.
-Bind the local connection to the launched session; never accidentally edit another
-running game instance. No network service or account is required.
-
-Opening or focusing the editor must not silently change the game's pause state.
-Include an explicit Pause/Resume control and visible state so testing can continue
-beside the editor. Text entry and shortcuts must not reach gameplay; clear held
-movement/firing input when game focus is lost. Disconnects must be visible and
-must not leave partially applied changes. Detect stale drafts if the game
-configuration changed elsewhere before Apply.
-
-## One editing workflow
-
-1. Edit a draft. Nothing changes in the running game while a value is edited.
-2. **Apply changes** updates supported live settings/additions. If a changed
-   setting requires floor regeneration, the button instead says
-   **Apply & rebuild floor**, with an explanation that encounters/pickups reset.
-3. **Save overrides** writes the applied changes to a named file and updates
-   its saved status. With unapplied changes, clearly ask the user to Apply or
-   Discard those changes first; never silently save a different configuration.
-4. **Load** previews a profile and its changes; Apply activates it.
-
-Show Pending changes, Applied but unsaved, or Saved explicitly. Saving never
-rebuilds the floor. Loading must not apply anything before validation succeeds.
-The dynamite-only change must not call the existing full map regeneration path.
-
-Keep an explicit reset-to-baseline action separate from resetting run progress.
-The seed remains a run choice, visible beside the baseline, rather than an
-unexplained side effect of loading a gameplay override.
-
-## Reusable override files
-
-Use a separate versioned JSON format containing only explicit changes against a
-named baseline. Existing complete balance presets remain supported and unchanged.
-Their current `overrides` field is relative to reference values; it must not be
-mistaken for this proposed patch against the accepted GDS baseline.
-
-Illustrative format (proposed, not an existing loadable file):
+Saving a named override stores only explicit changes against the selected,
+versioned baseline. Existing complete balance presets remain separate and
+supported. Their historical overrides field is relative to reference values,
+not this new patch against the accepted GDS setup.
 
 ```json
 {
+  "format": "roughshod.overrides",
   "schema_version": 1,
   "name": "Dynamite testing",
-  "base": {
-    "profile": "gds",
-    "revision": "<baseline-revision>"
-  },
-  "settings": {},
-  "room_additions": [
-    {
-      "id": "entrance-dynamite",
-      "room": "entrance",
-      "placement": "safe_floor",
-      "pickup": "dynamite",
-      "amount": 2
-    }
-  ]
+  "base": {"profile": "gds", "revision": "<baseline-revision>"},
+  "settings": {"room_clear.extra_dynamite_chance": 25.5},
+  "room_additions": []
 }
 ```
 
-Use a semantic entrance selector and room-relative placement rather than room
-array indices, raw world coordinates or references to a temporary save. Include
-the seed and resolved baseline identity in diagnostic run metadata for reproduction.
-
-Save profiles outside ephemeral session folders in the platform's persistent
-user-data directory, e.g. `deathward/overrides/dynamite-testing.json`. Show the
-resolved path and allow copying/exporting it. Proposed launch option:
+Usage:
 
 ```sh
 ./build/deathward --short-dev --overrides /path/to/dynamite-testing.json
 ```
 
-For the first version, support one override file per run, with explicit precedence:
-game defaults -> selected baseline/preset -> override file. A base mismatch or
-unknown field produces a clear error before changing the game, rather than
-silently ignoring changes. Validate compatibility with existing preset and CLI
-options; do not introduce implicit layering of several saved profiles.
+Loading overrides does not open the editor. The default saved-file directory is
+`deathward/overrides` under the platform's persistent user-data directory.
+Use one override file per run: game defaults -> selected baseline/preset ->
+overrides. Reject unsupported fields, invalid values and mismatched baselines
+before changing live state. Preserve previous files on failed saves.
 
-Keep runtime actions such as Heal now, Refill inventory and Kill enemies in a
-separate Debug actions area. Do not export them as recurring game rules.
+The editor reads authoritative values from the game and sends an explicit Apply
+request on the same thread at a normal update boundary. Reject stale drafts if
+another control changed the game configuration. Opening/focusing the window does
+not change pause state; expose Pause/Resume explicitly. Clear held gameplay input
+on focus loss so typing cannot cause movement, firing or dynamite placement.
 
-## Seed and collection contract
+Keep immediate debug commands such as Heal now or Kill enemies distinct from
+exported gameplay rules. For future map settings, clearly label the action
+**Apply & rebuild floor** when encounters and pickups will be regenerated.
 
-- Generate the original map using its existing random sequences and settings.
-- Add the requested pickups afterward, without consuming generation or loot RNG.
-- Use a deterministic accessible placement search, avoiding bodies and passages.
-  Report an unavailable placement; do not silently move it to another room.
-- Track addition identity and delivered/collected state in the run save.
-- Reapplying an unchanged override, revisiting or restoring a save does not refill
-  a collected addition. Removing and re-enabling the same ID must not bypass this.
-- A fresh run/floor reset starts a new delivery cycle. Edited amounts after
-  collection take effect on a fresh floor; the UI states this explicitly.
-- Preserve baseline map, enemy, existing pickup, shop and clear-reward choices.
+## Extension contract
 
-## Moving an accepted experiment into the game
+The user explicitly expects this editor to grow. Build the first dynamite probability feature
+through the same extension points that later settings will use; keep the first
+release small without hardcoding the entire editor around dynamite.
 
-The override is explicit reusable data. Once accepted, its values or room-addition
-rule can be reviewed and moved into a versioned game baseline/content profile.
-Remove the now-redundant override as part of that change. Saving a test profile
-alone does not alter shipped defaults or authorize applying it to every floor.
+- Define settings in a shared registry with stable IDs, category, readable label,
+  type, units, validation constraints, baseline/current values, help text and
+  application policy. The game owns their meaning and authoritative validation.
+- Generate ordinary numeric fields, checkboxes and choice lists from that
+  metadata. New ordinary settings should not require copying UI, Apply or
+  persistence code. Allow dedicated editors for richer data such as room layouts
+  through an explicit extension point when that need actually arises.
+- Give game-side settings handlers a common validation/application interface.
+  Declare whether a change affects future actions, updates existing state or
+  requires rebuilding the floor; expose that distinction consistently in the UI.
+- Reuse the changed-values summary, per-setting reset, search/filter, dirty-state
+  tracking and file operations across all categories. Keep future room additions as
+  structured entries with stable IDs and once-only delivery metadata.
+- Version override documents and expose the game's supported settings through
+  the shared registry; reject unsupported or incompatible
+  changes explicitly rather than ignoring them. Add migrations for intentional
+  format changes so saved experiments remain usable.
+- Keep rendering/UI, game application interface, override data and gameplay handlers
+  separate. Test ordinary validation/serialization without needing the desktop
+  window; verify application through the actual game.
 
-Before promotion, distinguish an entrance-specific rule from a general generation
-rule. This proposal establishes an entrance refill experiment, not a universal
-dynamite frequency policy.
+Future categories can cover player/shooting, enemies, rooms/pickups and
+view/performance. This is provision for growth, not authorization to migrate all
+controls now or build a plugin framework. Deliver the dynamite path end to end
+before extending its scope.
 
-## Checks for the first delivery
+## Promotion into game defaults
 
-- Same seed/preset without overrides reproduces the original GDS floor exactly.
-- With the override, the only initial gameplay differences are the declared
-  pickups and their delivery metadata; existing RNG states and choices match.
-- Actual pickup collection grants the configured amount, once.
-- Repeat Apply, revisit, save/load, retry and new run follow the collection contract.
-- UI Save/Load and fresh-process CLI loading reproduce the same configuration.
-- Separate-window open/focus/close, movement across monitors, resizing and display
-  scaling work on Linux and Windows. Closing it leaves the game running.
-- Typing, decimals, clipboard, keyboard navigation and invalid-value feedback work;
-  editor input does not trigger game movement, shooting or dynamite placement.
-- Apply targets the connected session, rejects stale/invalid edits atomically,
-  and preserves explicit pause state across focus changes and reconnects.
-- Malformed/incompatible files leave both live state and existing files intact.
-- Hidden helpers, accepted assets, combat balance and frozen GDS packages remain.
+An accepted override can be reviewed and moved into a versioned default game
+profile. Saving a test does not change shipped defaults. The rule and its
+percentage remain explicit, so adoption can be reviewed independently of the
+GDS seed or a particular run save.
 
-Next: implement the separate classic-style editor, the dynamite override and
-persistent Save/Load, then review them beside the main game before migrating
-the remaining tuning controls.
+## Required checks
+
+- Same seed/preset without overrides reproduces the accepted GDS floor.
+- Enabled overrides preserve all original generated state, normal reward choices
+  and shared RNG state, apart from declared bonus decisions/pickups.
+- Check 0%, 100%, intermediate/decimal percentages, room-order independence and
+  normal-dynamite suppression, plus ordinary appearance and collection.
+- Repeat Apply, revisit, snapshot restore, changed probabilities, pending delivery
+  and fresh retry obey the first-clear contract.
+- Save/Load and fresh-process CLI loading reproduce the same configuration.
+- The window opens only on request, belongs to the game process, resizes and closes
+  independently, and accepts actual keyboard/clipboard input on Linux and Windows.
+- Invalid/stale edits preserve live state; invalid saves preserve prior files.
+- Frozen GDS packages, accepted models and existing combat values remain intact.
+
+Next: review this first rule in the main game, then extend the same editor to
+other manually selected rules.
+
+Follow-up, 2026-12-13: the user requested a clear, tabbed design for moving
+Advanced Tuning / Presets into this window, with proper information for every
+control. The [migration design](override_editor_tuning_migration.md) and
+[complete setting catalogue](override_editor_setting_catalogue.md) describe that
+next stage. This follow-up is design work; the wider migration is not implemented.

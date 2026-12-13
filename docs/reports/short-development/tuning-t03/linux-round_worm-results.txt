@@ -1,0 +1,7 @@
+PASS 61 original-code shot/lead/relocation comparisons
+PARTITION 30 shots=4 burrows=4 phase=2 frame=45
+PARTITION 60 shots=4 burrows=4 phase=2 frame=45
+PARTITION 120 shots=4 burrows=4 phase=2 frame=45
+PASS phases, hidden immunity, stationary surface, contact, three hits, deferred attack and frame partitions
+PASS preset migration/export/load/validation
+PASS Round Worm delivery checks

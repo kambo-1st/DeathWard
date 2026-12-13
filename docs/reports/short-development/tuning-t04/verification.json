@@ -1,0 +1,56 @@
+{
+  "delivery": "T04",
+  "balance_leaves": 141,
+  "new_controls": 79,
+  "linux_build": "pass",
+  "windows_build": "pass",
+  "linux_selected_suites": "8/8 pass",
+  "linux_gds_suite": "pass",
+  "windows_override_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_actual_window": "pass: list/search, typed cross-tab draft, half-heart validation, choices, Apply, exact Save, Reset, stock review, disabled offerings, final CLI load",
+  "windows_actual_window": "pass: cross-platform CLI, Items list/search, typed half-hearts/percent/price, medicine keys, named service/stock, live-only/full rebuild, native Save/Open, exact original settings restoration",
+  "snapshot": {
+    "records": 236,
+    "file_sha256": "7292a1b4739cc42cc7cb4d99f157af1080a47c40623ad6820d60fe1abf593fdd",
+    "schema": "5777a2d179d2ad3748a6e56f2a3ecacc7b42c3672f31a726c6b4543a58e5201f",
+    "format_change": false,
+    "serialized_field_visits": 2452,
+    "generator_fields": 2457,
+    "generator_check": "pass"
+  },
+  "protected_inputs": 229,
+  "protected_mismatches": [],
+  "human_acceptance": "pending",
+  "commit": false,
+  "push": false,
+  "linux_binary_sha256": "ada239cda166a7009df995b1a302b97cee77ae3eb3ef06dcc0a6dae9b33093ca",
+  "windows_binary_sha256": "3d9896f94addad6880d1118e625738f0d7597462f594393cfec9457956b4be6d",
+  "cross_platform_cli_save": "exact JSON equality",
+  "human_handoff": {
+    "platform": "Windows",
+    "pid": 42768,
+    "paused": true,
+    "editor_open": true,
+    "tab": "Items / Frontier Relic",
+    "audio": "enabled",
+    "original_experiment_restored_exactly": true,
+    "previous_user_sessions": "untouched",
+    "final_spacing_check": "pass"
+  },
+  "windows_ui_values": {
+    "cricket_head_strength": 1.5,
+    "yum_heart/healing": 4,
+    "coin_donation/outcome": 2,
+    "shop_key_price": 11,
+    "shop_level_override": 0,
+    "pills/binding": 1
+  },
+  "windows_source_mismatches": [],
+  "ui_corrections": [
+    "shorter item labels",
+    "read-only offering spinner disabled",
+    "medicine choices avoid FLTK slash submenus",
+    "timing text clears item dropdowns"
+  ]
+}

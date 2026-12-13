@@ -1,0 +1,7 @@
+ROOM 2 bonus_roll=82.4022 percent
+ROOM 3 bonus_roll=99.508 percent
+ROOM 4 bonus_roll=71.1146 percent
+ROOM 5 bonus_roll=42.354 percent
+ROOM 6 bonus_roll=85.9637 percent
+PASS T01 independent player/shooting/view consumers, immutable baseline, pure drafts, old imports, v2 one-file/retry, map import, stale/patch validation
+PASS exact seeded state/RNG and ordinary rewards, chance thresholds, order independence, collection, no retroactive reroll, snapshots, retries, deferred delivery, file validation, booth isolation

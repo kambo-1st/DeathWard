@@ -1,0 +1,3 @@
+PASS T02 typed units/choices and restrictions, pure mixed draft, exact live-only state, post-exploration rebuild, mixed reward ordering, retry/files, real chest birth/opening and forced-choice review
+PASS T01 independent player/shooting/view consumers, immutable baseline, pure drafts, old imports, v2 one-file/retry, map import, stale/patch validation
+PASS exact seeded state/RNG and ordinary rewards, chance thresholds, order independence, collection, no retroactive reroll, snapshots, retries, deferred delivery, file validation, booth isolation

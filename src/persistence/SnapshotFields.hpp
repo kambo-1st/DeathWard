@@ -648,6 +648,12 @@ struct SnapshotAccess {
     template<class A> static void fields(A &a,const dw::ExpeditionPlan &v) {
         a(v.seed,v.account,v.floorCount,v.pacing);
     }
+    template<class A> static void fields(A &a,dw::ExtraDynamiteAward &v) {
+        a(v.chance,v.roll,v.pickupSeed,v.pending,v.delivered,v.normalBomb);
+    }
+    template<class A> static void fields(A &a,const dw::ExtraDynamiteAward &v) {
+        a(v.chance,v.roll,v.pickupSeed,v.pending,v.delivered,v.normalBomb);
+    }
     template<class A> static void fields(A &a,dw::FacelessRuntime &v) {
         a(v.clock,v.recentDamage,v.incomingDamage,v.frame,v.attacks,v.initialized);
         a(v.aggressive,v.fired,v.frameReady,v.targetReady,v.blocked,v.momentum);
@@ -1168,11 +1174,11 @@ struct SnapshotAccess {
     }
     template<class A> static void fields(A &a,dw::OrdinaryBombPickup &v) {
         a(v.position,v.room,v.sourceSubtype,v.seed,v.timing,v.placedInLayout);
-        a(v.shopStock,v.upgradedShopSlot);
+        a(v.shopStock,v.upgradedShopSlot,v.developmentAddition);
     }
     template<class A> static void fields(A &a,const dw::OrdinaryBombPickup &v) {
         a(v.position,v.room,v.sourceSubtype,v.seed,v.timing,v.placedInLayout);
-        a(v.shopStock,v.upgradedShopSlot);
+        a(v.shopStock,v.upgradedShopSlot,v.developmentAddition);
     }
     template<class A> static void fields(A &a,dw::OrdinaryKeyPickup &v) {
         a(v.position,v.room,v.sourceSubtype,v.seed,v.timing,v.placedInLayout);
@@ -1536,17 +1542,17 @@ struct SnapshotAccess {
     }
     template<class A> static void fields(A &a,dw::RoomProgress &v) {
         a(v.roomCoinBeggarDelivered,v.roomBloodMachineDelivered,v.activeChargeEligible,v.activePickupContact,v.droppedActive,v.visited);
-        a(v.cleared,v.rewardTaken,v.bossPaid,v.redHeartAward,v.roomHeartsDelivered,v.roomChestsDelivered);
-        a(v.roomCoinsDelivered,v.roomKeysDelivered,v.roomBombsDelivered,v.offers,v.serviceSold,v.residents);
-        a(v.pendingSpawns,v.adaptiveChains,v.formations,v.segmented,v.hornfel,v.plates);
-        a(v.plateObjective,v.trapOnly);
+        a(v.cleared,v.rewardTaken,v.bossPaid,v.redHeartAward,v.extraDynamiteAward,v.roomHeartsDelivered);
+        a(v.roomChestsDelivered,v.roomCoinsDelivered,v.roomKeysDelivered,v.roomBombsDelivered,v.offers,v.serviceSold);
+        a(v.residents,v.pendingSpawns,v.adaptiveChains,v.formations,v.segmented,v.hornfel);
+        a(v.plates,v.plateObjective,v.trapOnly);
     }
     template<class A> static void fields(A &a,const dw::RoomProgress &v) {
         a(v.roomCoinBeggarDelivered,v.roomBloodMachineDelivered,v.activeChargeEligible,v.activePickupContact,v.droppedActive,v.visited);
-        a(v.cleared,v.rewardTaken,v.bossPaid,v.redHeartAward,v.roomHeartsDelivered,v.roomChestsDelivered);
-        a(v.roomCoinsDelivered,v.roomKeysDelivered,v.roomBombsDelivered,v.offers,v.serviceSold,v.residents);
-        a(v.pendingSpawns,v.adaptiveChains,v.formations,v.segmented,v.hornfel,v.plates);
-        a(v.plateObjective,v.trapOnly);
+        a(v.cleared,v.rewardTaken,v.bossPaid,v.redHeartAward,v.extraDynamiteAward,v.roomHeartsDelivered);
+        a(v.roomChestsDelivered,v.roomCoinsDelivered,v.roomKeysDelivered,v.roomBombsDelivered,v.offers,v.serviceSold);
+        a(v.residents,v.pendingSpawns,v.adaptiveChains,v.formations,v.segmented,v.hornfel);
+        a(v.plates,v.plateObjective,v.trapOnly);
     }
     template<class A> static void fields(A &a,dw::RoomPropsTuning &v) {
         a(v.layouts,v.fireDamageHalfHearts,v.rewards);
@@ -1653,21 +1659,21 @@ struct SnapshotAccess {
         a(v.bombPickups,v.chestClearRewards,v.goldenChests,v.sourceWoodenChestLoot,v.wireCoatHanger,v.latchKey);
         a(v.pendingLatchKeys,v.squeezy,v.pendingSqueezyHearts,v.sourceChestPoolHistory,v.chestCollectiblePool,v.moneyCollected);
         a(v.moneySpent,v.shopOffers,v.shopOpen,v.audioEpoch,v.items,v.offers);
-        a(v.rooms,v.keys,v.powerUpsTaken,v.goldenKey,v.dynamite,v.dynamiteCooldown);
-        a(v.logs,v.chains,v.godMode,v.rewardOpen,v.roomClear,v.finished);
-        a(v.dead,v.rescued,v.altarDestroyed,v.bossKilled,v.checkpointNeeded,v.followup);
-        a(v.debugScenario,v.canonicalShooting,v.nativePlayerMovement,v.nativeBurstWanderReview,v.nativeGaperPursuit,v.gaperMovementMultiplier);
-        a(v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning,v.inventoryBombTuning,v.keyedDoorCost);
-        a(v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards,v.redHeartClearRewards,v.surveyTutorial);
-        a(v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen,v.evidence,v.room);
-        a(v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind,v.message,v.heartPickups);
-        a(v.blueFlies,v.brotherBobbies,v.haloFlies,v.playerStepStart_,v.seed_,v.runId_);
-        a(v.nextEntity_,v.nextChain_,v.nextParticle_,v.canyonRiver_,v.debugVictory_,v.startingWorld_);
-        a(v.queue_,v.movePath_,v.waypoint_,v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_);
-        a(v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_,v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_);
-        a(v.ivBagAvailable_,v.purseRng_,v.squeezyRng_,v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_);
-        a(v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_,v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_);
-        a(v.pendingHealthEvents_);
+        a(v.rooms,v.keys,v.powerUpsTaken,v.goldenKey,v.dynamite,v.extraDynamiteChance);
+        a(v.developmentOverrideProfile,v.dynamiteCooldown,v.logs,v.chains,v.godMode,v.rewardOpen);
+        a(v.roomClear,v.finished,v.dead,v.rescued,v.altarDestroyed,v.bossKilled);
+        a(v.checkpointNeeded,v.followup,v.debugScenario,v.canonicalShooting,v.nativePlayerMovement,v.nativeBurstWanderReview);
+        a(v.nativeGaperPursuit,v.gaperMovementMultiplier,v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning);
+        a(v.inventoryBombTuning,v.keyedDoorCost,v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards);
+        a(v.redHeartClearRewards,v.surveyTutorial,v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen);
+        a(v.evidence,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind);
+        a(v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies,v.playerStepStart_);
+        a(v.seed_,v.runId_,v.nextEntity_,v.nextChain_,v.nextParticle_,v.canyonRiver_);
+        a(v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_,v.waypoint_,v.interactOnArrival_);
+        a(v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_,v.haloPhase_);
+        a(v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_,v.squeezyRng_,v.latchKeyRng_);
+        a(v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_,v.blueFlyClock_);
+        a(v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
     }
     template<class A> static void fields(A &a,const dw::Simulation &v) {
         a(v.expedition,v.floor,v.roomSizeScale,v.routeLengthScale,v.sourceRoomLocks,v.sourceTreasureUpgrade);
@@ -1692,21 +1698,21 @@ struct SnapshotAccess {
         a(v.bombPickups,v.chestClearRewards,v.goldenChests,v.sourceWoodenChestLoot,v.wireCoatHanger,v.latchKey);
         a(v.pendingLatchKeys,v.squeezy,v.pendingSqueezyHearts,v.sourceChestPoolHistory,v.chestCollectiblePool,v.moneyCollected);
         a(v.moneySpent,v.shopOffers,v.shopOpen,v.audioEpoch,v.items,v.offers);
-        a(v.rooms,v.keys,v.powerUpsTaken,v.goldenKey,v.dynamite,v.dynamiteCooldown);
-        a(v.logs,v.chains,v.godMode,v.rewardOpen,v.roomClear,v.finished);
-        a(v.dead,v.rescued,v.altarDestroyed,v.bossKilled,v.checkpointNeeded,v.followup);
-        a(v.debugScenario,v.canonicalShooting,v.nativePlayerMovement,v.nativeBurstWanderReview,v.nativeGaperPursuit,v.gaperMovementMultiplier);
-        a(v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning,v.inventoryBombTuning,v.keyedDoorCost);
-        a(v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards,v.redHeartClearRewards,v.surveyTutorial);
-        a(v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen,v.evidence,v.room);
-        a(v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind,v.message,v.heartPickups);
-        a(v.blueFlies,v.brotherBobbies,v.haloFlies,v.playerStepStart_,v.seed_,v.runId_);
-        a(v.nextEntity_,v.nextChain_,v.nextParticle_,v.canyonRiver_,v.debugVictory_,v.startingWorld_);
-        a(v.queue_,v.movePath_,v.waypoint_,v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_);
-        a(v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_,v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_);
-        a(v.ivBagAvailable_,v.purseRng_,v.squeezyRng_,v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_);
-        a(v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_,v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_);
-        a(v.pendingHealthEvents_);
+        a(v.rooms,v.keys,v.powerUpsTaken,v.goldenKey,v.dynamite,v.extraDynamiteChance);
+        a(v.developmentOverrideProfile,v.dynamiteCooldown,v.logs,v.chains,v.godMode,v.rewardOpen);
+        a(v.roomClear,v.finished,v.dead,v.rescued,v.altarDestroyed,v.bossKilled);
+        a(v.checkpointNeeded,v.followup,v.debugScenario,v.canonicalShooting,v.nativePlayerMovement,v.nativeBurstWanderReview);
+        a(v.nativeGaperPursuit,v.gaperMovementMultiplier,v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning);
+        a(v.inventoryBombTuning,v.keyedDoorCost,v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards);
+        a(v.redHeartClearRewards,v.surveyTutorial,v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen);
+        a(v.evidence,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind);
+        a(v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies,v.playerStepStart_);
+        a(v.seed_,v.runId_,v.nextEntity_,v.nextChain_,v.nextParticle_,v.canyonRiver_);
+        a(v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_,v.waypoint_,v.interactOnArrival_);
+        a(v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_,v.haloPhase_);
+        a(v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_,v.squeezyRng_,v.latchKeyRng_);
+        a(v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_,v.blueFlyClock_);
+        a(v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
     }
     template<class A> static void fields(A &a,dw::SlideRuntime &v) {
         a(v.momentum,v.clock,v.animation,v.phase,v.frame,v.slideFrames);
@@ -1971,5 +1977,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="971765b50ff3e50c2e3c50b473ef0006f2892fb08a4d3f45bbb88ae9c432c730";
+inline constexpr char SnapshotSchema[]="5777a2d179d2ad3748a6e56f2a3ecacc7b42c3672f31a726c6b4543a58e5201f";
 } // namespace dw

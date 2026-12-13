@@ -1,0 +1,47 @@
+{
+  "protected_inputs": 229,
+  "protected_mismatches": [],
+  "windows_source_mismatches": [],
+  "linux_build": "pass",
+  "windows_build": "pass",
+  "linux_override_suite": "pass",
+  "windows_override_suite": "pass",
+  "linux_gds_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_selected_suites": {
+    "gds": 0,
+    "inventory_bomb_tuning": 0,
+    "pooter_gameplay": 0,
+    "round_worm": 0,
+    "full_fly": 0
+  },
+  "linux_actual_window": "pass: role selector/search, typed enemy/dynamite values, Auto/override, help/review, Apply, exact saved export, group Reset, staged boss choice",
+  "windows_actual_window": "pass: cross-platform CLI, typed enemy values, native Save/Open, explicit boar selection, manual/Automatic injury, saved value checks, exact original experiment restoration; initial missed controls retained as historical evidence",
+  "schema": {
+    "experiment": 2,
+    "snapshot_records": 236,
+    "snapshot_fields": 2457
+  },
+  "human_acceptance": "pending",
+  "commit": false,
+  "push": false,
+  "linux_binary_sha256": "9be636af2b64c82a22be17ec6666a1a18921d4f5dc3c8b3ecbbc4c9ef701f65f",
+  "windows_binary_sha256": "406fa95cf7e70dca88f8876a9c7b2c2a2b72e886ad87b5223ab05ed2bbd86113",
+  "linux_final_cli": "pass: saved enemy and dynamite values, selected baseline and no pending changes visually confirmed",
+  "human_handoff": {
+    "platform": "Windows",
+    "pid": 50332,
+    "paused": true,
+    "editor_open": true,
+    "tab": "Enemies / Common health",
+    "configuration": "exact original experiment restored",
+    "audio": "enabled"
+  },
+  "windows_final_ui_values": {
+    "boar_health_percent": 175,
+    "blast_damage": 80,
+    "manual_hearts": 1.5,
+    "automatic_half_heart_sentinel": -1,
+    "original_experiment_restored_exactly": true
+  }
+}

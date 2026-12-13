@@ -1,0 +1,46 @@
+[
+  {
+    "args": [
+      "--gds-demo",
+      "--style",
+      "cel"
+    ],
+    "exit": 2,
+    "message": "--gds-demo cannot be combined with --style. Personal saves and review modes are kept separate."
+  },
+  {
+    "args": [
+      "--gds-demo",
+      "--sandstorm"
+    ],
+    "exit": 2,
+    "message": "--gds-demo cannot be combined with --sandstorm. Personal saves and review modes are kept separate."
+  },
+  {
+    "args": [
+      "--gds-demo",
+      "--fps-cap",
+      "uncapped"
+    ],
+    "exit": 2,
+    "message": "--fps-cap requires --short-dev"
+  },
+  {
+    "args": [
+      "--short-dev",
+      "--fps-cap",
+      "1001"
+    ],
+    "exit": 2,
+    "message": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000"
+  },
+  {
+    "args": [
+      "--short-dev",
+      "--style",
+      "unknown"
+    ],
+    "exit": 2,
+    "message": "--style must be original, cel, comic, painted, poster, noir, retro, woodcut, watercolor, pencil, ink, diorama, cinema, crt, spectral, sumi (alias: okami) or matte"
+  }
+]

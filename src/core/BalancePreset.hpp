@@ -118,5 +118,8 @@ struct BalancePreset {
     std::string revision() const;
     void save(const std::filesystem::path &path) const;
     static BalancePreset load(const std::filesystem::path &path, const std::string &mechanicsFingerprint);
+    static BalancePreset parse(const std::string &bytes, const std::string &mechanicsFingerprint);
+    bool sameFloorSettings(const BalancePreset &other) const;
+    void copyFloorSettings(const BalancePreset &other);
 };
 } // namespace dw

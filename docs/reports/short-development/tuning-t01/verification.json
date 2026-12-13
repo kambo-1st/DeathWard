@@ -1,0 +1,44 @@
+{
+  "linux_build": "pass",
+  "windows_build": "pass",
+  "linux_override_suite": "pass",
+  "windows_override_suite": "pass",
+  "linux_gds_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_actual_window": "typed values, search/tab draft retention, invalid hidden value, Review/Apply, Save/Open, Changed filter, final CLI load pass",
+  "windows_actual_window": "cross-platform CLI, typed values, baseline Reset, search/tab retention, invalid range, Changed filter, Review/Apply, Save/Open, independent close pass",
+  "linux_ui_file": {
+    "speed": 0.85,
+    "tears_per_second": 2.25,
+    "zoom_percent": 175,
+    "extra_dynamite_percent": 35.5
+  },
+  "windows_ui_file": {
+    "speed": 0.95,
+    "tears_per_second": 1.75,
+    "zoom_percent": 190,
+    "extra_dynamite_percent": 42.5
+  },
+  "schema": {
+    "experiment": 2,
+    "snapshot_records": 236,
+    "snapshot_fields": 2457
+  },
+  "protected_inputs": 229,
+  "protected_inputs_changed": 0,
+  "human_acceptance": "pending",
+  "commit": false,
+  "push": false,
+  "linux_binary_sha256": "b340a2e938cb12503a5b2e70897488aec3505dd32bd273102eb228be0d04614e",
+  "windows_binary_sha256": "9d7fc38b1d30226cdcfccb591c75dbdae01335c360f3b508cfacdd5006ab302a",
+  "windows_source_mismatches": [],
+  "human_handoff": {
+    "platform": "Linux",
+    "pid": 55608,
+    "paused": true,
+    "editor_open": true,
+    "speed": 1.1,
+    "zoom_percent": 165,
+    "extra_dynamite_percent": 0
+  }
+}

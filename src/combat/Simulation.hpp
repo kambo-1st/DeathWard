@@ -1097,6 +1097,11 @@ struct RedHeartClearAward {
     int variant=0,subtype=0;
     bool pending=false,delivered=false;
 };
+struct ExtraDynamiteAward {
+    double chance=0,roll=0;
+    uint32_t pickupSeed=0;
+    bool pending=false,delivered=false,normalBomb=false;
+};
 struct RoomProgress {
     bool roomCoinBeggarDelivered=false;
     bool roomBloodMachineDelivered=false;
@@ -1104,6 +1109,7 @@ struct RoomProgress {
     std::optional<ActiveItemState> droppedActive;
     bool visited = false, cleared = false, rewardTaken = false, bossPaid = false;
     std::optional<RedHeartClearAward> redHeartAward;
+    std::optional<ExtraDynamiteAward> extraDynamiteAward;
     std::vector<bool> roomHeartsDelivered;
     std::vector<bool> roomChestsDelivered;
     std::vector<bool> roomCoinsDelivered;
@@ -1149,6 +1155,7 @@ struct OrdinaryKeyPickup {
 struct OrdinaryBombPickup {
     Vector3 position{};int room=-1,sourceSubtype=1;uint32_t seed=0;
     BombTiming timing{};bool placedInLayout=false,shopStock=false;int upgradedShopSlot=-1;
+    bool developmentAddition=false;
 };
 struct MoneyPickup {
     Vector3 position{};
@@ -1379,6 +1386,13 @@ class Simulation {
     int keys = 0, powerUpsTaken = 0;
     bool goldenKey=false; // Floor-local resource, independent of the finite key counter.
     int dynamite = StartingDynamite;
+    // Independent seeded bonus policy; ordinary generation and loot RNG stay intact.
+    double extraDynamiteChance=0;
+    std::string developmentOverrideProfile;
+    void setExtraDynamiteChance(double percent);
+    void stopClickMovement(){cancelMove();}
+    void resolveExtraDynamiteAward();
+    void deliverExtraDynamiteAward();
     const SuppliedBomb *carriedBomb() const;
     EntityId spawnBombFlyHost(MonsterId child,Vector3 position,EntityId producer=0);
     float dynamiteCooldown = 0;

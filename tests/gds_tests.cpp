@@ -390,7 +390,9 @@ int main(int argc,char **argv) {
         check(snapshot(game)==beforeFps&&game.paused,"changing FPS preserves exact paused gameplay state");
         std::cout<<"PASS short-dev FPS buttons/custom presets/invalid guard/exact state; six empty frames at 30="<<cappedElapsed<<"s uncapped="<<uncappedElapsed<<"s\n";
         capture("14-short-dev-pause.png");
-        click(900,350);check(game.balanceOpen&&game.paused,"pause exposes tuning through actual mouse input");
+        click(900,376);check(!game.balanceOpen&&!game.overridesEditorVisible(),"old advanced row has no active action");
+        click(925,335);check(game.overridesEditorVisible()&&!game.balanceOpen&&game.paused,"pause opens Game Tuning through actual mouse input");game.overridesEditor.reset();
+        game.perform(Action::OpenBalance);check(game.overridesEditorVisible()&&!game.balanceOpen,"legacy short-dev open action redirects to new editor");game.overridesEditor.reset();
         const auto initialSpeed=game.balancePreset.playerSpeed;
         game.perform(Action::SpeedUp);
         check(game.balancePreset.playerSpeed>initialSpeed&&game.error.empty(),"development tuning action applies live");
@@ -432,10 +434,6 @@ int main(int argc,char **argv) {
         }
         std::cout<<"SHORT_DEV resized ordinary enemies="<<resizedThreats<<" entrance threats="<<game.run->roomThreats()<<" clear="<<game.run->roomClear<<'\n';
         check(game.run->roomThreats()==0&&game.run->roomClear&&game.run->arena.rooms.front().kind==RoomKind::Empty,"map Apply retains open safe entrance");
-        const auto fileBeforeEdit=game.balanceFile;
-        game.perform(Action::EditBalancePath);key(KEY_BACKSPACE);
-        check(game.balancePathEditing&&game.balanceFile.size()+1==fileBeforeEdit.size(),"tuning path accepts actual keyboard editing");
-        key(KEY_ESCAPE);check(!game.balancePathEditing&&game.balanceOpen&&game.balanceFile==fileBeforeEdit,"first Escape cancels path edit only");
         game.balanceFile=(directory/"short-dev-export.json").string();
         game.perform(Action::ExportBalance);
         const auto exported=BalancePreset::load(game.balanceFile,game.balancePreset.mechanicsFingerprint);
@@ -443,7 +441,7 @@ int main(int argc,char **argv) {
         game.perform(Action::RememberBalance);
         check(game.exhibition->preset.revision()==exported.revision(),"remember selects development reset baseline");
         capture("15-short-dev-tuning.png");
-        key(KEY_ESCAPE);check(!game.balanceOpen&&game.paused,"Escape returns tuning to pause");
+        check(!game.balanceOpen&&game.paused,"new editor leaves game paused with legacy panel closed");
         const auto devPaused=snapshot(game);
         game.exhibition->idleSeconds=3600;frame(.25f);
         check(!game.exhibition->attract&&snapshot(game)==devPaused,"idle development pause never resets edited run");
@@ -461,6 +459,24 @@ int main(int argc,char **argv) {
         reloaded.seedText=exhibitionSeed();reloaded.enableExhibition(true);
         check(reloaded.balancePreset.revision()==exported.revision(),"export can initialize a fresh development session");
         std::cout<<"PASS short-dev exact baseline, tools/input, no idle reset, tuning/staged map/population, export/load, remembered reset and manual trailer\n";
+        // View reaches the actual renderer without advancing simulation.
+        game=Game(directory/"t05-render.save");configure(game,std::nullopt,true);
+        game.perform(Action::ExhibitionPlay);game.paused=true;game.run->jumpDebug(2);
+        const auto viewState=snapshot(game);
+        auto view=game.currentOverrides();view.setValue("view.vegetation_percent",0);view.setValue("view.ground_detail",0);view.setValue("view.shot_size_percent",22);view.setValue("view.style",7);
+        game.applyOverrides(view,game.overrideEditRevision());
+        BeginDrawing();renderer.draw(game);EndDrawing();
+        check(renderer.missionVegetationCount()==0&&renderer.shotSize==22&&renderer.visualStyle==VisualStyle(7),"View reaches actual scene vegetation, shot and style consumers");
+        capture("16-view-no-vegetation.png");
+        view.setValue("view.vegetation_percent",350);view.setValue("view.ground_detail",1);view.setValue("view.visual_helpers",1);view.setValue("view.style",0);view.setValue("view.sandstorm",1);
+        game.applyOverrides(view,game.overrideEditRevision());
+        BeginDrawing();renderer.draw(game);EndDrawing();
+        check(renderer.missionVegetationCount()>0&&renderer.visualStyle==VisualStyle::Original,"live vegetation Apply rebuilds decoration cache and restores original style");
+        capture("17-view-vegetation.png");
+        auto viewActual=decodeExpedition(snapshot(game),game.run->summary());auto viewExpected=decodeExpedition(viewState,game.run->summary());
+        viewActual.run->developmentOverrideProfile=viewExpected.run->developmentOverrideProfile;
+        check(encodeExpedition(*viewActual.run,viewExpected.applied,viewExpected.draft,viewExpected.next,viewExpected.hub)==viewState,"View Apply and actual rendering preserve exact simulation");
+        std::cout<<"PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants="<<renderer.missionVegetationCount()<<'\n';
         renderer.unload();CloseWindow();std::filesystem::remove_all(directory);
         std::cout<<"PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression\n";
         return 0;

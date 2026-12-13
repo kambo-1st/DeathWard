@@ -1,6 +1,7 @@
 #pragma once
 #include "combat/Simulation.hpp"
 #include "core/BalancePreset.hpp"
+#include "overrides/OverrideProfile.hpp"
 #include "core/VisualSettings.hpp"
 #include "core/VisualStyle.hpp"
 #include "world/Animals.hpp"
@@ -12,6 +13,7 @@
 #include <memory>
 
 namespace dw {
+class OverridesEditor;
 enum class Screen { Hub, Expedition, Summary, History };
 enum class Action {
     None,
@@ -142,7 +144,8 @@ enum class Action {
     BalanceDoorsTab, DoorKeyCostDown, DoorKeyCostUp, ResetKeyedDoors, ToggleSourceRoomLocks, BalanceTreasureTab, ToggleTreasureUpgrade, SadOnionDown, SadOnionUp, ResetSadOnion, BalanceShopTab, ToggleShopHeart, ShopHeartPriceDown, ShopHeartPriceUp, ResetShopHeartPrice, BalanceShopHeartTab, BalanceShopKeyTab, ToggleShopKey, ShopKeyPriceDown, ShopKeyPriceUp, ResetShopKeyPrice, BalanceShopStockTab, ToggleShopVariation, ToggleSteamSaleDiscounts, ShopUpgradePriceDown, ShopUpgradePriceUp, ResetShopUpgradePrice, BalanceShopBombTab, ShopBombPriceDown, ShopBombPriceUp, ResetShopBombPrice, BalanceShopRedHeartTab, BalanceShopSoulHeartTab, ShopSoulHeartPriceDown, ShopSoulHeartPriceUp, ResetShopSoulHeartPrice, CycleShopCollectiblePool, CycleTreasureCollectiblePool, CricketHeadDown, CricketHeadUp, ResetCricketHead, BalanceMomsEyeTab, MomsEyeChanceDown, MomsEyeChanceUp, ResetMomsEye, BalanceFamiliarTab, BobbyMovementDown, BobbyMovementUp, BobbyIntervalDown, BobbyIntervalUp, BobbyDamageDown, BobbyDamageUp, BobbyShotDown, BobbyShotUp, ResetBrotherBobby, BalanceActiveTab, YumHealingDown, YumHealingUp, YumRechargeDown, YumRechargeUp, CycleActiveBinding, ResetYumHeart, UseActiveItem, BalanceTrinketTab, CancerDown, CancerUp, ToggleTrinketRewards, CycleTrinketBinding, ResetTrinkets, DropTrinket, ReviewPowerupFight, ReviewPowerupBoss, WhipDown, WhipUp, BalanceHaloTab, HaloSpeedDown, HaloSpeedUp, HaloRadiusDown, HaloRadiusUp, HaloContactDown, HaloContactUp, ResetHalo, BalanceBookTab, BookDurationDown, BookDurationUp, BookRechargeDown, BookRechargeUp, ResetBook, BalanceMonstroTab, ToggleMonstro, MonstroHealthDown, MonstroHealthUp, MonstroMovementDown, MonstroMovementUp, MonstroShotDown, MonstroShotUp, ResetMonstro, ToggleDuke, SelectLegacyBoss, SelectSeededBosses, CycleBossTuning, BalanceBossRewardTab, SelectBreakfastReward, SelectScrewReward, ScrewTearsDown, ScrewTearsUp, ScrewShotDown, ScrewShotUp, ResetScrew, BalancePropsTab, PropsOff, PropsSource, PropsTest, FireDamageDown, FireDamageUp, TogglePropRewards, BalancePillsTab, PurseCountDown, PurseCountUp, PillStrengthDown, PillStrengthUp, CyclePillBinding, ResetPills, UsePill, DropPill, BalanceTemperanceTab, BalanceBloodRewardsTab, CardPriceDown, CardPriceUp, BloodCostDown, BloodCostUp, BloodCycleDown, BloodCycleUp, BloodBreakDown, BloodBreakUp, BloodPayoutDown, BloodPayoutUp, BloodBagDown, BloodBagUp, IvCooldownDown, IvCooldownUp, CycleBloodOutcome, ResetTemperance, BalanceKeeperTab, ToggleKeeperDestruction, ToggleKeeperRewards, CycleKeeperOutcome, ResetKeeper, BalanceBloodExplosionsTab, ToggleBloodDestruction, ToggleBloodExplosionRewards, CycleBloodExplosionOutcome, ResetBloodExplosions, BalanceCoinDonationTab, ToggleCoinDonation, ToggleDonationDestruction, DonationCycleDown, DonationCycleUp, DonationJamDown, DonationJamUp, CycleDonationOutcome, ResetCoinDonation, BalanceShopProgressTab, ShopLevelDown, ShopLevelUp, ShopLevelEarned, BalanceBatteryTab, ToggleBatteries, BatteryChargeDown, BatteryChargeUp, BatteryPriceDown, BatteryPriceUp, ResetBatteries, BalanceGrabBagTab, ToggleGrabBags, GrabBagPriceDown, GrabBagPriceUp, ResetGrabBags, BagBombFuseDown, BagBombFuseUp, BagBombMovementDown, BagBombMovementUp, ToggleBagGoldenKeys, BalanceGoldenChestsTab, ToggleGoldenChests, GoldenChestCostDown, GoldenChestCostUp, ResetGoldenChests, ToggleWoodenChestLoot, BalanceHangerTab, ToggleHangerAvailable, HangerDown, HangerUp, ResetHanger, BalanceChestPoolTab, ToggleChestPoolHistory, BalanceSqueezyTab, ToggleSqueezyAvailable, SqueezyDown, SqueezyUp, SqueezyHeartsDown, SqueezyHeartsUp, ResetSqueezy, BalanceLatchKeyTab, ToggleLatchKeyAvailable, LatchLuckDown, LatchLuckUp, LatchKeysDown, LatchKeysUp, LatchSoulDown, LatchSoulUp, ResetLatchKey, ToggleSecretRooms, ToggleSuperSecretRooms, BalanceBeggarTab, ToggleCoinBeggar, BeggarCostDown, BeggarCostUp, BeggarCycleDown, BeggarCycleUp, CycleBeggarOutcome, ResetCoinBeggar, BalanceBeggarExplosionsTab, ToggleBeggarDestruction, ToggleBeggarBlastRewards, CycleBeggarBlastOutcome, ResetBeggarExplosions, BalanceSacrificeTab, ToggleSacrificeRooms, ToggleSacrifice, SacrificeCostDown, SacrificeCostUp, ResetSacrifice, ToggleSourceFloorContents,
     ToggleVisualHelpers, NextStoryModelReview, ShotSizeLess, ShotSizeMore, // Append to preserve existing action IDs.
     ExhibitionPlay, ExhibitionNewVisitor, ExhibitionRestart, ExhibitionCancel, ExhibitionTitle, ExhibitionFullscreen,
-    ExhibitionTrailer, DevelopmentFpsDown, DevelopmentFpsUp, DevelopmentFpsUncapped
+    ExhibitionTrailer, DevelopmentFpsDown, DevelopmentFpsUp, DevelopmentFpsUncapped,
+    OpenOverridesEditor
 };
 class Game {
   public:
@@ -158,12 +161,33 @@ class Game {
         Vector2 lastPointer{};
         bool development=false;
         int frameCap=60; // Rendering only; zero means uncapped.
+        std::optional<OverrideProfile> overrides;
+        std::optional<BalancePreset> overrideBaseline;
+        std::optional<OverrideView> overrideViewBaseline;
+        OverrideView viewDefaults;
+        uint64_t overrideEpoch=0;
     };
     std::optional<Exhibition> exhibition;
     void enableExhibition(bool development=false,int frameCap=60);
     bool shortDevelopment() const { return exhibition && exhibition->development; }
     void setDevelopmentFrameCap(int cap);
     void restartExhibition(bool title);
+    std::shared_ptr<OverridesEditor> overridesEditor;
+    OverrideView currentOverrideView() const;
+    void applyOverrideView(const OverrideView &view);
+    std::string overrideSettingContext(const std::string &id) const;
+    std::string overrideBaseRevision() const;
+    std::string overrideEditRevision() const;
+    OverrideProfile currentOverrides() const;
+    OverrideProfile prepareOverrides(OverrideProfile profile) const;
+    bool overridesNeedRebuild(const OverrideProfile &profile) const;
+    OverrideProfile liveOverrides(const OverrideProfile &profile) const;
+    void applyOverrides(const OverrideProfile &profile,const std::string &expectedRevision,bool liveOnly=false);
+    void loadOverrides(const std::filesystem::path &path);
+    void openOverridesEditor();
+    void pollOverridesEditor();
+    bool overridesEditorVisible() const;
+    void advanceRun(float dt,Input input);
     using SceneryPicker =
         std::function<std::optional<RayCollision>(const Simulation &, const Camera3D &, Ray)>;
     explicit Game(const std::filesystem::path &save, HubKind initialHub = HubKind::BlackCreek);
@@ -362,7 +386,7 @@ class Game {
     std::optional<RetrySetup> retrySetup_;
     std::string balanceRestoreError_, balancePathBeforeEdit_;
     void initializeBalance();
-    void applyBalance(BalancePreset preset,bool refreshShop=false);
+    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true);
     void useDefaultZoom();
     void archiveBalance(const BalancePreset &preset) const;
     void startExpedition(std::unique_ptr<Simulation> candidate, bool retry = false);

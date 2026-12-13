@@ -3696,7 +3696,8 @@ Action Renderer::exhibitionPanel(const Game &game) {
         if(game.shortDevelopment()) {
             panel(650,252,550,450,Panel);
             text("DEVELOPER TOOLS",680,275,24,Gold);
-            if(button(Action::OpenBalance,"TUNING / EXPORT PRESET",680,325,490,48))action=Action::OpenBalance;
+            if(button(Action::OpenOverridesEditor,"GAME TUNING",680,315,490,40))action=Action::OpenOverridesEditor;
+            text("View settings and saved experiments",680,368,15,Muted);
             const auto cap=game.exhibition->frameCap;
             text("FPS LIMIT  "+(cap?std::to_string(cap):std::string("UNCAPPED")),680,409,17,Paper,210);
             if(button(Action::DevelopmentFpsDown,"-",900,395,50,42))action=Action::DevelopmentFpsDown;
@@ -3752,7 +3753,6 @@ Action Renderer::drawContent(const Game &game) {
         return Action::None;
     }
     trailer_.stop();
-    if(game.shortDevelopment()&&game.balanceOpen)return balancePanel(game);
     if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
         game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
     Action action = Action::None;

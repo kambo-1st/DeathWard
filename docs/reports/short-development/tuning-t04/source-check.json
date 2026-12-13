@@ -1,0 +1,9 @@
+{
+  "CMakeLists.txt": "9dbd193880485dc29ad9fba4a9117176782908bf4166a1fb0ac7a53938ee27d7",
+  "src/core/Game.hpp": "dc2e497fa038179b1b61a123cc1613f3027f0d2c74768db8d58f09fedf91da02",
+  "src/core/GameOverrides.cpp": "b985988e649a3c54a9cef34c34d6de228e70df2c7945dfe80a68d7a2fa6e4005",
+  "src/core/GameTuning.cpp": "72639e98ff0753bf9c35a6f72d3b9c40bfbc2c6ddda41e2639e7c1c714826cd0",
+  "src/overrides/OverrideProfile.cpp": "013b1164f6f6aa1810d2d340dfaca3d4de1d2de3a11307d10203f1889fe33092",
+  "src/editor/OverridesEditor.cpp": "71b71c5ee47f5f2ff8a370a007bce4063eaf06a40e68b27b33f73958c89b2b2e",
+  "tests/override_tests.cpp": "282090c6f5a0208843117363da555a6663714993699c0bc6f1c1e81ba1c18a46"
+}

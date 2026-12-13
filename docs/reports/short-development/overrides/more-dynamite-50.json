@@ -1,0 +1,13 @@
+{
+  "base": {
+    "profile": "gds",
+    "revision": "gds-2eb73527e4fd1c8a-copies4"
+  },
+  "format": "roughshod.overrides",
+  "name": "Dynamite testing",
+  "room_additions": [],
+  "schema_version": 1,
+  "settings": {
+    "room_clear.extra_dynamite_chance": 50.0
+  }
+}

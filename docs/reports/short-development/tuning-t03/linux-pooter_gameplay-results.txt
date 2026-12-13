@@ -1,0 +1,9 @@
+PASS native wandering states=144 hz=30 max_position_error=4.62925e-06
+PASS native wandering states=144 hz=60 max_position_error=1.19442e-05
+PASS native wandering states=144 hz=120 max_position_error=2.07739e-05
+PASS source gates=490 cooldown cases=36 shot vectors=4 windup/recovery and safe live boundaries
+PASS emitted flight states=31 hz=30
+PASS emitted flight states=31 hz=60
+PASS emitted flight states=31 hz=120
+PASS terrain, incoming damage/contact, capacity, suppressor and unselected identities
+PASS D06 Pooter main-game consumer

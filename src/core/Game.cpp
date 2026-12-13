@@ -155,6 +155,7 @@ void Game::enableExhibition(bool development,int frameCap) {
     if(development&&(frameCap<0||frameCap>1000))throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
     exhibition=Exhibition{nextBalancePreset.value_or(balancePreset),visualSettings,audioSettings,seedText,exhibitionConfig().enemyCopies};
     exhibition->development=development;
+    if(development){exhibition->viewDefaults=currentOverrideView();exhibition->viewDefaults.frameCap=frameCap;}
     exhibition->attractAfter=development?0:exhibitionAttractDelay();
     exhibition->preset.sourceSacrificeRooms=false;
     exhibition->preset.sacrifice.enabled=false;
@@ -164,7 +165,7 @@ void Game::enableExhibition(bool development,int frameCap) {
 void Game::setDevelopmentFrameCap(int cap) {
     if(!shortDevelopment())return;
     if(cap<0||cap>1000)throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
-    exhibition->frameCap=cap;
+    exhibition->frameCap=cap;exhibition->viewDefaults.frameCap=cap;
     SetTargetFPS(cap);
 }
 void Game::restartExhibition(bool title) {
@@ -178,6 +179,8 @@ void Game::restartExhibition(bool title) {
     campaign.reset();
     Game fresh(campaign.path());
     fresh.exhibition=settings;
+    fresh.overridesEditor=overridesEditor;
+    ++fresh.exhibition->overrideEpoch;
     fresh.exhibition->title=title;
     fresh.exhibition->confirmRestart=false;
     fresh.exhibition->inputReady=false;
@@ -188,6 +191,7 @@ void Game::restartExhibition(bool title) {
     fresh.seedText=settings.seed;
     fresh.nextBalancePreset=settings.preset;
     fresh.visualSettings=settings.visuals;
+    if(settings.development)fresh.applyOverrideView(settings.viewDefaults);
     fresh.audioSettings=settings.audio;
     fresh.audioStatus=status;
     fresh.audioContext=context;
@@ -197,6 +201,13 @@ void Game::restartExhibition(bool title) {
     fresh.launch(true);
     if(!fresh.run)throw std::runtime_error("Could not start the exhibition: "+fresh.error);
     fresh.run->multiplyInitialRoomEnemies(settings.enemyCopies);
+    if(!fresh.exhibition->overrideBaseline)fresh.exhibition->overrideBaseline=fresh.balancePreset;
+    if(settings.development&&!fresh.exhibition->overrideViewBaseline)fresh.exhibition->overrideViewBaseline=fresh.currentOverrideView();
+    if(settings.overrides) {
+        auto active=*settings.overrides;active.balance=fresh.balancePreset;
+        if(active.view)active.view->frameCap=settings.frameCap;
+        fresh.applyOverrides(active,fresh.overrideEditRevision());
+    }
     fresh.run->announce("Explore the canyon. Find an upgrade. Defeat the boss.",8);
     *this=std::move(fresh);
 }
@@ -415,10 +426,13 @@ void Game::perform(Action action) {
                 setDevelopmentFrameCap(next);
             }
             break;
+        case Action::OpenOverridesEditor:
+            openOverridesEditor();break;
         case Action::NextStoryModelReview:
             if(reviewStoryModel>=0)showStoryModelReview((reviewStoryModel+1)%8);
             break;
         case Action::OpenBalance:
+            if(shortDevelopment()){openOverridesEditor();break;}
             if(!run||(!run->dead&&!run->finished)) {
                 balanceOpen=true;balancePathEditing=false;resetPointerInput();accumulator=0;
             }
@@ -1477,7 +1491,7 @@ std::vector<Action> Game::menuActions() const {
         if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
         if(paused) {
             std::vector<Action> actions{Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
-            if(shortDevelopment())actions.insert(actions.end(),{Action::OpenBalance,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped});
+            if(shortDevelopment())actions.insert(actions.end(),{Action::OpenOverridesEditor,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped});
             return actions;
         }
     }
@@ -1802,6 +1816,16 @@ void Game::updateHub(float dt) {
 }
 void Game::update(float dt, const SceneryPicker &pickScenery) {
     try {
+        pollOverridesEditor();
+        if(shortDevelopment()&&overridesEditorVisible()&&!IsWindowFocused()) {
+            resetPointerInput();
+            if(run)run->stopClickMovement();
+            if(run&&!paused&&!exhibition->title&&!exhibition->attract&&!exhibition->confirmRestart&&
+               !controlsOpen&&!balanceOpen&&!run->dead&&!run->finished&&!run->shopOpen&&!run->rewardOpen&&
+               !run->letterOpen&&run->storyOpen==StoryRoom::None)advanceRun(dt,{});
+            else accumulator=0;
+            return;
+        }
         if(exhibition) {
             if(IsKeyDown(KEY_LEFT_CONTROL)&&IsKeyDown(KEY_LEFT_SHIFT)&&IsKeyPressed(KEY_F12)) {
                 restartExhibition(true);return;
@@ -2087,6 +2111,13 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
         pillDropQueued_=pillDropQueued_||IsKeyPressed(balancePreset.pills.binding?KEY_COMMA:KEY_H);
         input.usePill=pillUseQueued_;input.dropPill=pillDropQueued_;
         input.placeDynamite = placeDynamiteQueued_;
+        advanceRun(dt,input);
+    } catch (const std::exception &e) {
+        error = e.what();
+        paused = true;
+    }
+}
+void Game::advanceRun(float dt,Input input) {
         accumulator += std::min(dt, 0.1f) * (slow ? 0.2f : 1.0f);
         while (accumulator >= Tick) {
             run->step(input);
@@ -2122,9 +2153,5 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
         if (run->finished && !run->dead)
             finish(EndReason::Victory);
         updateCamera(dt);
-    } catch (const std::exception &e) {
-        error = e.what();
-        paused = true;
-    }
 }
 } // namespace dw

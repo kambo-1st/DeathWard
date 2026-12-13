@@ -170,5 +170,6 @@ void Simulation::updateHeartPickups(float dt) {
     deliverRoomHearts(room);
     deliverShopHeart();
     deliverRedHeartClearAward();
+    deliverExtraDynamiteAward();
 }
 } // namespace dw

@@ -1,0 +1,4 @@
+PASS 82 native force/recoil/burst cases
+PASS runtime motion/contact/three hits/six shots/capacity/expiry/HP controls
+PASS preset migration/export/load/validation
+PASS Full Fly delivery checks

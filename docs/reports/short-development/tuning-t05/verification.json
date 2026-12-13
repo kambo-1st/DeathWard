@@ -1,0 +1,62 @@
+{
+  "delivery": "T05",
+  "balance_leaves": 141,
+  "extra_rule_leaves": 1,
+  "new_view_leaves": 7,
+  "new_view_controls": 8,
+  "linux_build": "pass",
+  "windows_build": "pass after invalidating stale GameTuning/GameQuest objects",
+  "linux_override_suite": "pass",
+  "linux_gds_suite": "pass",
+  "windows_override_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_window": "pass",
+  "linux_fresh_cli": "pass; exact document equality except explicit FPS/style overrides",
+  "windows_window": "pass: typed View, validation, named style/Uncapped, Review, Apply, Save/Open, old v2 retains View, Reset",
+  "snapshot": {
+    "records": 236,
+    "generator_fields": 2457,
+    "serialized_field_visits": 2452,
+    "schema": "5777a2d179d2ad3748a6e56f2a3ecacc7b42c3672f31a726c6b4543a58e5201f",
+    "generator_check": "pass with existing local clang14 tools",
+    "file_sha256": "7292a1b4739cc42cc7cb4d99f157af1080a47c40623ad6820d60fe1abf593fdd"
+  },
+  "protected_inputs": {
+    "checked": 229,
+    "mismatches": []
+  },
+  "human_acceptance": "accepted",
+  "commit": true,
+  "push": false,
+  "binary_sha256": {
+    "build/deathward": "947e7db4f3232177ba7d808d87fb83e95252428b42e062ac3fec01e1c9cad7da",
+    "/mnt/c/Users/bohus/AppData/Local/Roughshod/tuning-t05/bin/Release/deathward.exe": "ebaa963092e3544baa2c01febebbe54f38afcf5c6d88dce477ce694bcb61e950"
+  },
+  "raw_evidence": "/mnt/c/Users/bohus/AppData/Local/Roughshod/tuning-t05",
+  "windows_fresh_cli": "pass: exact Linux v3 export except explicit FPS 91/style cel",
+  "accepted_restoration": "exact T04 document after removing new View sections; all seven View defaults restored",
+  "human_handoff": {
+    "pid": 40496,
+    "binary": "/mnt/c/Users/bohus/AppData/Local/Roughshod/tuning-t05/bin/Release/deathward.exe",
+    "state": "paused; View/Scenery; no pending changes",
+    "audio": "WASAPI initialized",
+    "baseline_file": "/mnt/c/Users/bohus/AppData/Local/Roughshod/tuning-t05/windows-restored-original.json",
+    "prior_t04_pid": 42768,
+    "prior_t04_running_at_final_check": false,
+    "prior_t04_binary_unchanged": true
+  },
+  "raw_log_sha256": {
+    "linux-build.log": "40ceba034437658c0e5e37731cd65f265e182a76112fe8ba612faccf8ea62e7d",
+    "linux-overrides.log": "500f3d7b92676da7813134a9fcfd7375f967b0ce6a25dd15095153d1c700018a",
+    "linux-gds.log": "af8ebd5f57b11222ccb04c7d18303924f69e1b135c0c844118e6f2aeaab56d26",
+    "linux-cli-build.log": "da54d1fc58a20e443a243f941afff1dbd20906cbdb1b70bd2e43ddaa738c73bd",
+    "windows-final-build.log": "f24a47f9e26778a373c0df72040f21105a2a616942c7ee343e3df0c8dccc4998",
+    "windows-verified-override.log": "40291065c272ec0d86e99183cd80a6c737efeb60da0180fa3144e8405943cbb7",
+    "windows-verified-gds.log": "35af8899cd4706f0ddaf2fd5df558d1d7441c0e47d758b27defa507daa69c449",
+    "windows-ui-call.log": "46d009065f664f6e5dddec1611f7ac964d5400a3be06fca9c2d6ffe6ee0aeb63",
+    "windows-cli-export.json": "9e87b3d356474887abb56fa73ef43e87285999034d52c7564322714235667919",
+    "windows-restored-original.json": "76d09be27aace30ab8a67e9a62323e9008374db02b283c78f4ef1136a150d97f"
+  },
+  "human_acceptance_message": "ok, nice done!",
+  "commit_scope": "Accepted T01\u2013T05 editor migration, initial dynamite override, supporting code, licenses and verification reports"
+}

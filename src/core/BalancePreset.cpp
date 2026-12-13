@@ -513,11 +513,43 @@ void BalancePreset::save(const std::filesystem::path &path) const {
         persistBrowserFiles();
     } catch(...) {std::error_code ignored;std::filesystem::remove(temporary,ignored);throw;}
 }
+bool BalancePreset::sameFloorSettings(const BalancePreset &o) const {
+    return shopLevelOverride==o.shopLevelOverride&&roomSizeScale==o.roomSizeScale&&roomMinHalfTiles==o.roomMinHalfTiles&&roomMaxHalfTiles==o.roomMaxHalfTiles&&sourceFloorContents==o.sourceFloorContents&&sourceSacrificeRooms==o.sourceSacrificeRooms&&sourceSuperSecretRooms==o.sourceSuperSecretRooms&&sourceSecretRooms==o.sourceSecretRooms&&roomProps.layouts==o.roomProps.layouts&&bossRewardItem==o.bossRewardItem&&seededBosses==o.seededBosses&&duke.enabled==o.duke.enabled&&monstro.enabled==o.monstro.enabled&&routeLengthScale==o.routeLengthScale&&sourceCombatRoom==o.sourceCombatRoom&&roomHeartLayouts==o.roomHeartLayouts&&sourceRoomLocks==o.sourceRoomLocks&&sourceTreasureUpgrade==o.sourceTreasureUpgrade&&sourceShopHeart==o.sourceShopHeart&&sourceShopKey==o.sourceShopKey&&sourceShopVariation==o.sourceShopVariation&&shopCollectiblePool==o.shopCollectiblePool&&treasureCollectiblePool==o.treasureCollectiblePool;
+}
+void BalancePreset::copyFloorSettings(const BalancePreset &o) {
+    shopLevelOverride=o.shopLevelOverride;
+    roomSizeScale=o.roomSizeScale;
+    roomMinHalfTiles=o.roomMinHalfTiles;
+    roomMaxHalfTiles=o.roomMaxHalfTiles;
+    sourceFloorContents=o.sourceFloorContents;
+    sourceSacrificeRooms=o.sourceSacrificeRooms;
+    sourceSuperSecretRooms=o.sourceSuperSecretRooms;
+    sourceSecretRooms=o.sourceSecretRooms;
+    roomProps.layouts=o.roomProps.layouts;
+    bossRewardItem=o.bossRewardItem;
+    seededBosses=o.seededBosses;
+    duke.enabled=o.duke.enabled;
+    monstro.enabled=o.monstro.enabled;
+    routeLengthScale=o.routeLengthScale;
+    sourceCombatRoom=o.sourceCombatRoom;
+    roomHeartLayouts=o.roomHeartLayouts;
+    sourceRoomLocks=o.sourceRoomLocks;
+    sourceTreasureUpgrade=o.sourceTreasureUpgrade;
+    sourceShopHeart=o.sourceShopHeart;
+    sourceShopKey=o.sourceShopKey;
+    sourceShopVariation=o.sourceShopVariation;
+    shopCollectiblePool=o.shopCollectiblePool;
+    treasureCollectiblePool=o.treasureCollectiblePool;
+}
 BalancePreset BalancePreset::load(const std::filesystem::path &path,const std::string &fingerprint) {
     std::ifstream in(path,std::ios::binary);
     if(!in)throw std::runtime_error("Could not open preset: "+path.string());
     std::string bytes(65537,'\0');in.read(bytes.data(),std::streamsize(bytes.size()));bytes.resize(size_t(in.gcount()));
     if(bytes.size()>65536||in.bad())throw std::runtime_error("Preset unreadable or larger than 64 KiB");
+    return parse(bytes,fingerprint);
+}
+BalancePreset BalancePreset::parse(const std::string &bytes,const std::string &fingerprint) {
+    if(bytes.size()>65536)throw std::runtime_error("Preset larger than 64 KiB");
     auto root=Parser(std::move(bytes)).parse();
     root.keys({"format","schema_version","compatibility","reference","resolved","overrides","exceptions"});
     root.at("format").equal("deathward.balance");

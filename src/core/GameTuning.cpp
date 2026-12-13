@@ -41,11 +41,28 @@ void Game::archiveBalance(const BalancePreset &preset) const {
             throw std::runtime_error("Saved balance revision does not match its contents");
     } else preset.save(path);
 }
-void Game::applyBalance(BalancePreset preset,bool refreshShop) {
+void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoint) {
     preset.validate();archiveBalance(preset); // No partial runtime update on validation/write failure.
     const bool zoomChanged=preset.defaultZoomPercent!=balancePreset.defaultZoomPercent;
     const bool resize=run&&(preset.sourceFloorContents!=run->sourceFloorContents||preset.sourceSacrificeRooms!=run->sourceSacrificeRooms||preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
-    if(resize)run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents); // Constructs first; an invalid/unsafe edit leaves the expedition intact.
+    if(resize) {
+        // Creation-time reward policies must match a mixed live/map Apply. The
+        // resize constructs separately; restore these inputs if construction fails.
+        const auto oldCoins=run->coinClearRewards,oldWood=run->sourceWoodenChestLoot,oldHistory=run->sourceChestPoolHistory;
+        const auto oldAppearance=run->redHeartAppearanceSpeed;
+        const auto oldHanger=run->wireCoatHanger;const auto oldSqueezy=run->squeezy;const auto oldLatch=run->latchKey;
+        run->coinClearRewards=preset.coinClearRewards;run->sourceWoodenChestLoot=preset.sourceWoodenChestLoot;
+        run->sourceChestPoolHistory=preset.sourceChestPoolHistory;run->redHeartAppearanceSpeed=preset.redHeartAppearanceSpeed;
+        run->wireCoatHanger=preset.wireCoatHanger;run->squeezy=preset.squeezy;run->latchKey=preset.latchKey;
+        try {
+        run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents);
+        } catch(...) {
+            run->coinClearRewards=oldCoins;run->sourceWoodenChestLoot=oldWood;
+            run->sourceChestPoolHistory=oldHistory;run->redHeartAppearanceSpeed=oldAppearance;
+            run->wireCoatHanger=oldHanger;run->squeezy=oldSqueezy;run->latchKey=oldLatch;
+            throw;
+        }
+    }
     if(resize&&shortDevelopment())run->multiplyInitialRoomEnemies(exhibition->enemyCopies);
     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
@@ -99,7 +116,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop) {
         run->attackFlyMovementMultiplier=balancePreset.attackFlyMovementMultiplier;
         run->spiderMovementMultiplier=balancePreset.spiderMovementMultiplier;
         run->pooterTuning=PooterTuning{balancePreset.pooterMovementMultiplier,balancePreset.pooterShotSpeedMultiplier,balancePreset.pooterAttackIntervalMultiplier};
-        run->checkpointNeeded=true;checkpoint();
+        run->checkpointNeeded=true;if(saveCheckpoint)checkpoint();
     }
     error.clear();balanceNotice="Applied. Walking uses this Speed on the next movement step.";
 }

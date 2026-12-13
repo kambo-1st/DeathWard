@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
     std::filesystem::path editorDirectory;
     std::filesystem::path sequenceFile;
     std::filesystem::path slotsDirectory;
-    std::filesystem::path balancePresetPath;
+    std::filesystem::path balancePresetPath, overridesPath;
     std::string expeditionSeedText;
     std::optional<int> reviewSourceRoom,reviewRoom;
     bool reviewSceneModels=false,reviewMedicineModels=false,reviewPickupModels=false,reviewBreakableModels=false,reviewSacrifice=false,reviewModelBatch=false,reviewSupportModels=false,reviewCollectibleModels=false,reviewFlyModels=false,reviewSupplyModels=false,reviewProvisionModels=false,reviewFinalModels=false;
@@ -108,6 +108,7 @@ int main(int argc, char **argv) {
         std::string arg = argv[i];
         if(arg=="--gds-demo")gdsDemo=true;
         else if(arg=="--short-dev")shortDev=true;
+        else if(arg=="--overrides"&&i+1<argc)overridesPath=argv[++i];
         else if(arg=="--fps-cap"&&i+1<argc) {
             const std::string value=argv[++i];int cap=0;
             if(value!="uncapped") {
@@ -393,6 +394,7 @@ int main(int argc, char **argv) {
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
+                         "  --overrides FILE    Short-dev experiment (baseline + applied settings)\n"
                          "  --fps-cap N         Short-dev render limit: 1-1000, or uncapped / 0 (default 60)\n"
                          "  --gds-data-dir DIR  Override GDS/short-dev session directory (optional)\n"
                          "  --fullscreen        Start fullscreen (native on Linux, borderless on Windows)\n";
@@ -482,13 +484,16 @@ int main(int argc, char **argv) {
         }
     }
     if(gdsDemo&&shortDev){std::cerr<<"Choose --gds-demo or --short-dev, not both\n";return 2;}
+    if(!overridesPath.empty()&&!shortDev){std::cerr<<"--overrides requires --short-dev\n";return 2;}
     if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
     gdsDemo=gdsDemo||shortDev;
     if(gdsDemo) {
         for(int i=1;i<argc;++i) {
             const std::string option=argv[i];
             if(option=="--gds-demo"||option=="--short-dev"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
-            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"){++i;continue;}
+            if(shortDev&&(option=="--sandstorm"||option=="--cel-shading"))continue;
+            if(shortDev&&option=="--style"){++i;continue;}
+            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"||option=="--overrides"){++i;continue;}
             std::cerr<<(shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
         }
     } else if(!gdsDataDirectory.empty()) {
@@ -663,6 +668,14 @@ int main(int argc, char **argv) {
                 game.updateCamera(1);
             }
         if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60));
+        if(!overridesPath.empty())game.loadOverrides(overridesPath);
+        if(shortDev&&!overridesPath.empty()&&(developmentFrameCap||styleChoice||sandstorm)) {
+            auto selected=game.currentOverrides();
+            if(developmentFrameCap)selected.view->frameCap=*developmentFrameCap;
+            if(styleChoice)selected.view->style=*styleChoice;
+            if(sandstorm)selected.view->sandstorm=true;
+            game.applyOverrides(selected,game.overrideEditRevision());
+        }
         if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
             game.launch(true);
             if(!game.run)throw std::runtime_error(game.error);

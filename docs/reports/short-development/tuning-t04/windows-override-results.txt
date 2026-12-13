@@ -1,0 +1,8 @@
+PASS T02 typed units/choices and restrictions, pure mixed draft, exact live-only state, post-exploration rebuild, mixed reward ordering, retry/files, real chest birth/opening and forced-choice review
+PASS T03 independent enemy consumers, proportional active/resident HP, exact AI/queued/lit/player/RNG state, actual new charge, derived help, validation, files/retry, staged boss rebuild and legacy flags
+PASS T04 141-leaf coverage, 79 typed controls, validation/files, readable reviews, pure drafts, exact live-state preservation, effective owned stats, context, active use/recharge, battery and retry
+PASS T04 staged shop pool/level, live price, real owned discount and once-only purchase
+PASS T04 paid service snapshot, disable gate, next-cycle forced outcome and no Apply payment
+PASS T04 mixed generation and live settings retain deterministic state
+PASS T01 independent player/shooting/view consumers, immutable baseline, pure drafts, old imports, v2 one-file/retry, map import, stale/patch validation
+PASS exact seeded state/RNG and ordinary rewards, chance thresholds, order independence, collection, no retroactive reroll, snapshots, retries, deferred delivery, file validation, booth isolation

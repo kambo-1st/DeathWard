@@ -252,6 +252,8 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.keyedDoorCost=keyedDoorCost;
     next.bombClearRewards=bombClearRewards;next.keyClearRewards=keyClearRewards;next.chestClearRewards=chestClearRewards;next.coinClearRewards=coinClearRewards;next.redHeartClearRewards=redHeartClearRewards;next.redHeartAppearanceSpeed=redHeartAppearanceSpeed;
     next.audioEpoch=audioEpoch+1;next.checkpointNeeded=true;
+    next.developmentOverrideProfile=developmentOverrideProfile;
+    next.extraDynamiteChance=extraDynamiteChance;
     *this=std::move(next); // Same expedition ID, seed, timer and player; no campaign restart/consequences.
 }
 bool Simulation::advanceFloor() {
@@ -730,6 +732,7 @@ void Simulation::clearRoom() {
     event.type = EventType::RoomCleared;
     queueRoot(event);
     resolveRedHeartClearAward();
+    resolveExtraDynamiteAward();
 
 }
 void Simulation::collectKeys() {

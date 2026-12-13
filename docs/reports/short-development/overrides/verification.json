@@ -1,0 +1,24 @@
+{
+  "linux_rule_suite": "pass",
+  "windows_rule_suite": "pass",
+  "linux_gds_suite": "pass",
+  "windows_gds_suite": "pass",
+  "linux_os_editor": "typed/clipboard/invalid/Apply/Save/Load/close pass",
+  "windows_os_editor": "typed/clipboard/invalid/Apply/Save/Load/close pass",
+  "linux_ui_export_cli_load": 25.5,
+  "windows_cli_load": 50,
+  "default_extra_chance": 0,
+  "protected_inputs": 229,
+  "protected_inputs_changed": 0,
+  "human_review": "pending",
+  "commit": false,
+  "linux_binary_sha256": "67eb46b9318ce523e484f06bb71982bc85118e139697464a62d19f1adfbe8bc8",
+  "windows_binary_sha256": "e0ebf1dafe792f57125d07eb7ef4a49649864c9a3011b9fcef2794cae64dd086",
+  "human_handoff": {
+    "platform": "Linux",
+    "paused": true,
+    "editor_open": true,
+    "extra_chance": 0
+  },
+  "runtime_license_texts_match": true
+}
