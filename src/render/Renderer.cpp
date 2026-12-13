@@ -4,6 +4,7 @@
 #include "world/SourceSacrificeRoom.hpp"
 #include "world/MinePortalGeometry.hpp"
 #include "render/Renderer.hpp"
+#include "render/ActorVisibility.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "core/BreakableModelReview.hpp"
 #include "core/MedicineModelReview.hpp"
@@ -772,6 +773,7 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers) {
     auto enemyPoseFrame=enemyModels_.beginPoseFrame();
+    enemyVisibilityStats_={};
     collisions = collisions && visualHelpers;
     playerModel_.artPoc = false;
     playerModel_.update(run, deathTime);
@@ -811,11 +813,25 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap);
     };
     std::vector<const Enemy *> assetEnemies;
+    std::vector<const Enemy *> skippedAssetEnemies;
+    const ActorVisibility actorVisibility(camera,GetRenderWidth(),GetRenderHeight());
     for (int room = 0; room < run.arena.roomCount(); ++room) {
         if (room != run.room && !visible(run.arena.rooms[size_t(room)].bounds)) continue;
         for (const auto &e : run.roomEnemies(room))
-            if (e.alive && enemyModels_.prepare(e)) assetEnemies.push_back(&e);
+            if (e.alive && enemyModels_.prepare(e)) {
+                ++enemyVisibilityStats_.considered;
+                const auto bound=enemyVisibilityEnabled_?enemyModels_.conservativeBounds(e):std::nullopt;
+                const bool onCamera=!bound||actorVisibility.camera(*bound);
+                const bool onShadow=!bound||actorVisibility.shadow(*bound,MissionLighting::sun());
+                if(onCamera||onShadow) {
+                    assetEnemies.push_back(&e);++enemyVisibilityStats_.retained;
+                    if(!onCamera)++enemyVisibilityStats_.shadowOnly;
+                } else {skippedAssetEnemies.push_back(&e);++enemyVisibilityStats_.skipped;}
+            }
     }
+    const auto contributes=[&](const Enemy &e) {
+        return std::find(skippedAssetEnemies.begin(),skippedAssetEnemies.end(),&e)==skippedAssetEnemies.end();
+    };
     const auto drawAssetEnemies = [&](Shader shader, Texture2D shadowMap) {
         for (const auto *e : assetEnemies) enemyModels_.draw(*e, shader, shadowMap);
     };
@@ -831,7 +847,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     continue;
                 if(!enemy.railCarrier&&enemy.monster==monsterId(33)&&enemy.environment&&campfireModel_.ready())continue;
                 enemyModel(enemy, *run.content, !depthOnly && !lighting.ready(), !enemyModels_.ready(enemy));
-                enemyModels_.drawEffects(enemy);
+                if(contributes(enemy))enemyModels_.drawEffects(enemy);
             }
         }
     };
@@ -1923,7 +1939,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                     enemyModel(*e, *run.content, false);
         }, [&](Shader shader) {
             for (const auto *e : drawnEnemies)
-                if (outlineEligible(*e) && enemyModels_.ready(*e)) enemyModels_.draw(*e, shader);
+                if (outlineEligible(*e) && enemyModels_.ready(*e) && contributes(*e)) enemyModels_.draw(*e, shader);
             drawCoinBeggars(shader,{},true);
             drawSupportModels(shader,{},true);
             drawFlyHelpers(shader,{});

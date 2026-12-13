@@ -13,6 +13,10 @@ actual rendered frames; Uncapped can still be limited by hardware or driver sett
 Current source reuses deformed enemy poses across rendering passes by default.
 The [Windows cache measurements](reports/short-development/pose-cache/README.md)
 record the improvement and exact-image checks; the default FPS cap is unchanged.
+It also skips animated models that cannot contribute to the camera or its
+shadows. [Visibility measurements](reports/short-development/visibility/README.md)
+show a large entrance gain and much smaller combat benefit, without changing
+simulation or graphic quality.
 
 The default is the accepted seed 72: a safe entrance, 32 ordinary enemies across
 five combat rooms, shop, treasure and one boss. The accepted 165% zoom preset,

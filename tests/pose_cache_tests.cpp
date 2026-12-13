@@ -1,5 +1,6 @@
 #include "render/Renderer.hpp"
 #include "render/MissionLighting.hpp"
+#include "render/ActorVisibility.hpp"
 #include "core/ExhibitionConfig.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "platform/Assets.hpp"
@@ -87,6 +88,17 @@ void enemyPasses(const std::filesystem::path &out){
         const auto stats=models.poseCacheStats();check(stats.deformations==list.size()&&stats.hits>0&&stats.deformations<originalCalls,"one deformation per actor across passes");
         std::vector<Box> reference;models.setPoseCacheEnabled(false);
         for(auto &e:list){auto b=models.bounds(e);check(b.has_value(),"actor picking bounds");reference.push_back(*b);}
+        for(size_t i=0;i<list.size();++i) {
+            const auto broad=models.conservativeBounds(list[i]);check(broad.has_value(),"motion envelope available");
+            const auto &b=reference[i];
+            if(!(broad->min.x<=b.min.x&&broad->min.y<=b.min.y&&broad->min.z<=b.min.z&&
+                  broad->max.x>=b.max.x&&broad->max.y>=b.max.y&&broad->max.z>=b.max.z))
+                std::cerr<<"ENVELOPE type="<<list[i].monster.type<<" variant="<<list[i].monster.variant<<" actor="<<i
+                    <<" actual="<<b.min.x<<','<<b.min.y<<','<<b.min.z<<" / "<<b.max.x<<','<<b.max.y<<','<<b.max.z
+                    <<" broad="<<broad->min.x<<','<<broad->min.y<<','<<broad->min.z<<" / "<<broad->max.x<<','<<broad->max.y<<','<<broad->max.z<<'\n';
+            check(broad->min.x<=b.min.x&&broad->min.y<=b.min.y&&broad->min.z<=b.min.z&&
+                  broad->max.x>=b.max.x&&broad->max.y>=b.max.y&&broad->max.z>=b.max.z,"motion envelope contains actual pose");
+        }
         models.setPoseCacheEnabled(true);
         {auto scope=models.beginPoseFrame();for(int pass=0;pass<3;++pass)for(size_t i=0;i<list.size();++i)
             check(same(*models.bounds(list[i]),reference[i]),"exact cached picking bounds after shared-model overwrite");}
@@ -105,6 +117,35 @@ void enemyPasses(const std::filesystem::path &out){
     {auto scope=models.beginPoseFrame();check(models.bounds(list.front()).has_value(),"reloaded actor bounds");}
     check(models.poseCacheStats().deformations==1,"reload computes fresh pose");
     models.unload();light.unload();std::cout<<"PASS 28 actors/11 slots: exact lit pixels, shadow and colour poses, joints, picking, next-frame changes, duplicate IDs and overflow\n";
+}
+void shadowWitness(const std::filesystem::path &out){
+    EnemyModels models;MissionLighting light;Enemy e;e.id=1;e.kind=EnemyKind::Monster;e.monster=monsterId(85);e.radius=1;
+    const auto sun=MissionLighting::sun();e.lift=50;e.position={50*sun.x/sun.y,.85f,50*sun.z/sun.y};
+    check(models.prepare(e),"shadow witness model");
+    const Camera3D camera{{0,16,20},{0,0,0},{0,1,0},14,CAMERA_ORTHOGRAPHIC};
+    const ActorVisibility visibility(camera,GetRenderWidth(),GetRenderHeight());
+    const auto b=models.conservativeBounds(e);check(b.has_value(),"shadow witness envelope");
+    check(!visibility.camera(*b)&&visibility.shadow(*b,sun),"offscreen caster can cast into camera view");
+    auto ground=GenMeshPlane(60,60,1,1);auto material=LoadMaterialDefault();const auto defaultShader=material.shader;
+    auto draw=[&](bool filter,bool remove,const char *name){
+        const auto bounds=models.conservativeBounds(e);
+        const bool include=!remove&&(!filter||visibility.camera(*bounds)||visibility.shadow(*bounds,sun));
+        BeginDrawing();ClearBackground(BLACK);
+        {auto frame=models.beginPoseFrame();
+            light.prepare(camera,[](Shader,Shader){},[&](Shader shader,Shader){if(include)models.draw(e,shader);});
+            BeginMode3D(camera);material.shader=light.actorShader();material.maps[MATERIAL_MAP_METALNESS].texture=light.texture();
+            DrawMesh(ground,material,MatrixIdentity());if(include)models.draw(e,light.actorShader(),light.texture());EndMode3D();
+        }
+        const auto image=pixels(out/name);EndDrawing();return image;
+    };
+    const auto control=draw(false,false,"shadow-control.png");equalPixels(control,draw(true,false,"shadow-filtered.png"));
+    const auto absent=draw(false,true,"shadow-absent.png");
+    check(std::memcmp(control.data(),absent.data(),control.size()*sizeof(Color))!=0,"offscreen caster has a visible shadow");
+    e.position.x+=200;equalPixels(draw(false,false,"outside-control.png"),draw(true,false,"outside-filtered.png"));
+    // Evaluate explicitly after the filtered draw (argument evaluation order is unspecified).
+    draw(true,false,"outside-filtered.png");check(models.poseCacheStats().deformations==0,"irrelevant offscreen actor is not animated");
+    material.shader=defaultShader;material.maps[MATERIAL_MAP_METALNESS].texture={};UnloadMaterial(material);UnloadMesh(ground);
+    models.unload();light.unload();std::cout<<"PASS offscreen visible-shadow witness retained; irrelevant actor skipped without pixel changes\n";
 }
 void gameplay(const std::filesystem::path &out){
     const auto temporary=std::filesystem::temp_directory_path()/("roughshod-cache-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
@@ -131,11 +172,37 @@ void gameplay(const std::filesystem::path &out){
         check(state()==before,"animated renders preserve simulation exactly");
     }
     std::cout<<"PASS 120 simulation steps with 12 exact moving-frame comparisons\n";
+    size_t skipped=0,shadowOnly=0;
+    const auto initialCamera=game.camera;
+    for(int room:{0,2,game.run->finalRoom()})for(int variant=0;variant<8;++variant) {
+        game.run->jumpDebug(room);game.camera=initialCamera;game.updateCamera(10);
+        const float zoom=variant&1?.65f:1.6f;
+        const float angle=variant&2?Pi*.5f:0;
+        game.camera.position=add(game.camera.target,mul(rotateY(sub(game.camera.position,game.camera.target),angle),zoom));
+        game.visualSettings.visualHelpers=variant&4;
+        renderer.setEnemyVisibilityEnabled(false);draw(true,"visibility-warm.png");draw(true,"visibility-warm.png");
+        const auto before=state();const auto reference=draw(true,"visibility-control.png");
+        renderer.setEnemyVisibilityEnabled(true);equalPixels(reference,draw(true,"visibility-filtered.png"));
+        check(state()==before,"visibility filtering preserves exact gameplay");
+        const auto stats=renderer.enemyVisibilityStats();skipped+=stats.skipped;shadowOnly+=stats.shadowOnly;
+        std::cout<<"VIS room="<<room+1<<" variant="<<variant<<" retained="<<stats.retained<<"/"<<stats.considered<<" shadow_only="<<stats.shadowOnly<<'\n';
+    }
+    check(skipped>0,"camera sweep actually skips actors");
+    std::cout<<"PASS 24 full-scene camera/zoom/helper comparisons; skipped="<<skipped<<" shadow_only="<<shadowOnly<<" exact pixels/state\n";
+    game.run->jumpDebug(2);game.camera=initialCamera;game.updateCamera(10);
+    for(const Vector2 size:std::array<Vector2,3>{{{960,600},{900,1100},{1920,1080}}}) {
+        SetWindowSize(int(size.x),int(size.y));
+        renderer.setEnemyVisibilityEnabled(false);for(int warm=0;warm<3;++warm)draw(true,"resize-warm.png");
+        const auto before=state();const auto reference=draw(true,"resize-control.png");
+        renderer.setEnemyVisibilityEnabled(true);equalPixels(reference,draw(true,"resize-filtered.png"));
+        check(state()==before,"window resize/filtering preserves gameplay");
+        std::cout<<"PASS visibility resize="<<GetRenderWidth()<<'x'<<GetRenderHeight()<<" exact pixels/state\n";
+    }
     renderer.unload();std::filesystem::remove_all(temporary);
 }
 }
 int main(int argc,char **argv){try{
     const std::filesystem::path out=argc>1?argv[1]:"artifacts/pose-cache";std::filesystem::create_directories(out);
     SetTraceLogLevel(LOG_WARNING);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Pose cache equivalence");SetTargetFPS(0);
-    check(IsWindowReady(),"graphics available");snapshots();enemyPasses(out);gameplay(out);CloseWindow();return 0;
+    check(IsWindowReady(),"graphics available");snapshots();enemyPasses(out);shadowWitness(out);gameplay(out);CloseWindow();return 0;
 }catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';CloseWindow();return 1;}}

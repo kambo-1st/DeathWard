@@ -29,6 +29,10 @@ class SkinnedModel {
     void draw(Vector3 position, Vector3 facing, float scale, Shader shader = {}, Texture2D shadowMap = {},
               int costume = 0, Color tint = WHITE, bool solidTint = false, std::optional<float> clipFloor = {});
     Box bounds(Vector3 position, Vector3 facing, float scale) const;
+    // Conservative envelope over clip interpolation and joint rotations; no
+    // animation sampling, vertex deformation or GPU upload is required.
+    std::optional<Box> animationBounds(Vector3 position, Vector3 facing, float scale,
+                                       bool locomotionOnly = false) const;
     std::optional<Vector3> jointPosition(const char *name, Vector3 offset, Vector3 position, Vector3 facing, float scale) const;
     const Model &model() const { return asset_.model; }
     const std::vector<Transform> &bonePose() const { return asset_.world; }
@@ -57,9 +61,11 @@ class SkinnedModel {
         std::array<int, 3> slots{-1, -1, -1};
         std::vector<Transform> world;
         float floor = 0;
+        float motionRadius = -1, locomotionRadius = -1;
         bool attempted = false;
     } asset_;
     void unload(Asset &asset);
     Transform sample(const Clip &clip, double seconds, size_t bone) const;
+    float motionRadius(bool locomotionOnly) const;
 };
 }

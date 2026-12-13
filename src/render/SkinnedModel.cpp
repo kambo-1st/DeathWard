@@ -183,12 +183,72 @@ bool SkinnedModel::load(const std::filesystem::path &path, bool alternateIdle) {
     }
     a.floor = .015f - GetModelBoundingBox(a.model).min.y;
     a.world.resize(size_t(a.model.boneCount));
+    a.motionRadius = motionRadius(false);
+    a.locomotionRadius = motionRadius(true);
     for (int n = 0; n < a.model.materialCount; ++n) {
         const auto texture = a.model.materials[n].maps[MATERIAL_MAP_ALBEDO].texture;
         if (texture.id != rlGetTextureIdDefault())
             SetTextureFilter(texture, TEXTURE_FILTER_BILINEAR);
     }
     return true;
+}
+float SkinnedModel::motionRadius(bool locomotionOnly) const {
+    const auto &a=asset_;
+    const auto count=size_t(a.model.boneCount);
+    std::vector<float> translation(count),scale(count),reach(count),worldScale(count),influence(count);
+    // Norms and max component scales bound all interpolated translations,
+    // scales and rotations. Chain lengths also cover the pursuer's joint tilts.
+    for(size_t c=0;c<a.clips.size();++c) {
+        if(locomotionOnly&&int(c)!=a.slots[0]&&int(c)!=a.slots[1])continue;
+        for(const auto &frame:a.clips[c].frames)for(size_t b=0;b<count;++b) {
+            translation[b]=std::max(translation[b],length(frame[b].translation));
+            const auto s=frame[b].scale;
+            scale[b]=std::max({scale[b],std::abs(s.x),std::abs(s.y),std::abs(s.z)});
+        }
+    }
+    std::vector<Matrix> inverse(count);
+    for(size_t b=0;b<count;++b) {
+        inverse[b]=MatrixInvert(matrix(a.model.bindPose[b]));
+        const auto parent=a.model.bones[b].parent;
+        reach[b]=translation[b]*(parent<0?1:worldScale[size_t(parent)])+(parent<0?0:reach[size_t(parent)]);
+        worldScale[b]=scale[b]*(parent<0?1:worldScale[size_t(parent)]);
+    }
+    float weightSum=1;
+    for(int m=0;m<a.model.meshCount;++m) {
+        const auto &mesh=a.model.meshes[m];
+        for(int v=0;v<mesh.vertexCount;++v) {
+            const Vector3 p{mesh.vertices[v*3],mesh.vertices[v*3+1],mesh.vertices[v*3+2]};
+            float sum=0;
+            for(int i=0;i<4;++i) {
+                const float weight=mesh.boneWeights[v*4+i];
+                if(!std::isfinite(weight)||weight<0)return -1;
+                if(weight==0)continue;
+                const auto b=size_t(mesh.boneIds[v*4+i]);if(b>=count)return -1;
+                influence[b]=std::max(influence[b],length(Vector3Transform(p,inverse[b])));sum+=weight;
+            }
+            weightSum=std::max(weightSum,sum);
+        }
+    }
+    float radius=0;
+    for(size_t b=0;b<count;++b)radius=std::max(radius,reach[b]+worldScale[b]*influence[b]);
+    // Include joint positions as well as mesh vertices, and allow for floating
+    // point matrix composition. Unsupported/nonfinite envelopes fail open.
+    radius=(radius*weightSum+.01f)*1.01f;
+    return std::isfinite(radius)?radius:-1;
+}
+std::optional<Box> SkinnedModel::animationBounds(Vector3 position,Vector3 facing,float scale,bool locomotionOnly) const {
+    const float r=locomotionOnly?asset_.locomotionRadius:asset_.motionRadius;
+    if(!loaded()||r<0||!std::isfinite(scale))return {};
+    const auto p=add(position,{0,asset_.floor*scale,0});
+    const auto transform=MatrixMultiply(asset_.model.transform,
+        MatrixMultiply(MatrixMultiply(MatrixScale(scale,scale,scale),
+            MatrixRotateY(std::atan2(facing.x,facing.z))),MatrixTranslate(p.x,p.y,p.z)));
+    Box result{{1e9f,1e9f,1e9f},{-1e9f,-1e9f,-1e9f}};
+    for(float x:{-r,r})for(float y:{-r,r})for(float z:{-r,r}) {
+        const auto v=Vector3Transform({x,y,z},transform);
+        result.min=Vector3Min(result.min,v);result.max=Vector3Max(result.max,v);
+    }
+    return result;
 }
 Transform SkinnedModel::sample(const Clip &c, double seconds, size_t bone) const {
     const float frame = float(std::fmod(std::max(0., seconds), double(c.duration))) / SampleSeconds;

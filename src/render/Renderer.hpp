@@ -44,6 +44,9 @@ class Renderer {
     // Diagnostic A/B switch; does not change gameplay or saved preferences.
     void setEnemyPoseCacheEnabled(bool enabled) { enemyModels_.setPoseCacheEnabled(enabled); }
     const EnemyModels::PoseCacheStats &enemyPoseCacheStats() const { return enemyModels_.poseCacheStats(); }
+    struct EnemyVisibilityStats {size_t considered=0,retained=0,skipped=0,shadowOnly=0;};
+    void setEnemyVisibilityEnabled(bool enabled){enemyVisibilityEnabled_=enabled;}
+    const EnemyVisibilityStats &enemyVisibilityStats() const{return enemyVisibilityStats_;}
     bool minePortalModelReady() const { return minePortalModel_.ready(); }
     bool shopCartModelReady() const { return shopCartModel_.ready(); }
     bool campfireModelReady() const { return campfireModel_.ready(); }
@@ -120,6 +123,8 @@ class Renderer {
     PlayerModel playerModel_;
     AnimalModels animalModels_;
     EnemyModels enemyModels_;
+    bool enemyVisibilityEnabled_=true;
+    EnemyVisibilityStats enemyVisibilityStats_;
     CoinBeggarModel coinBeggarModel_;
     CollectibleModels collectibleModels_;
     BreakableModels breakableModels_;

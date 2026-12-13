@@ -1,0 +1,273 @@
+--- src/render/Renderer.cpp
++++ profile-only/Renderer.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "core/ExhibitionText.hpp"
+ #include "world/DungGeometry.hpp"
+ #include "world/SourceSecretRoom.hpp"
+@@ -772,13 +773,14 @@
+ }
+ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
+                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers) {
++    perf::Scope profile(perf::World);
+     auto enemyPoseFrame=enemyModels_.beginPoseFrame();
+     enemyVisibilityStats_={};
+     collisions = collisions && visualHelpers;
+     playerModel_.artPoc = false;
+-    playerModel_.update(run, deathTime);
++    perf::measure(perf::Player, [&]{return playerModel_.update(run, deathTime);});
+     if (!particlesAttempted_) { particlesAttempted_ = true; missionEffects_.load(); }
+-    missionEffects_.prepareMission(run,camera,playerModel_.muzzlePosition(run.player),sandstorm);
++    perf::measure(perf::Particles, [&]{return missionEffects_.prepareMission(run,camera,playerModel_.muzzlePosition(run.player),sandstorm);});
+     westernScene_.prepare(run.arena);
+     westernScene_.setPlayerOcclusion(camera, run.player.position);
+     westernScene_.setVisualStyle(visualStyle);
+@@ -818,7 +820,7 @@
+     for (int room = 0; room < run.arena.roomCount(); ++room) {
+         if (room != run.room && !visible(run.arena.rooms[size_t(room)].bounds)) continue;
+         for (const auto &e : run.roomEnemies(room))
+-            if (e.alive && enemyModels_.prepare(e)) {
++            if (e.alive && perf::measure(perf::EnemyPrepare, [&]{return enemyModels_.prepare(e);})) {
+                 ++enemyVisibilityStats_.considered;
+                 const auto bound=enemyVisibilityEnabled_?enemyModels_.conservativeBounds(e):std::nullopt;
+                 const bool onCamera=!bound||actorVisibility.camera(*bound);
+@@ -832,6 +834,7 @@
+     const auto contributes=[&](const Enemy &e) {
+         return std::find(skippedAssetEnemies.begin(),skippedAssetEnemies.end(),&e)==skippedAssetEnemies.end();
+     };
++    perf::current.assets=int(assetEnemies.size());
+     const auto drawAssetEnemies = [&](Shader shader, Texture2D shadowMap) {
+         for (const auto *e : assetEnemies) enemyModels_.draw(*e, shader, shadowMap);
+     };
+@@ -1332,7 +1335,7 @@
+     drawStoryProps(lighting.actorShader(),lighting.texture());
+     drawPickupModels(lighting.actorShader(),lighting.texture());
+     drawPillModels(lighting.actorShader(),lighting.texture());
+-    drawAssetEnemies(lighting.actorShader(), lighting.texture());
++    perf::measure(perf::EnemyColor, [&]{return drawAssetEnemies(lighting.actorShader(), lighting.texture());});
+     drawCoinBeggars(lighting.actorShader(), lighting.texture());
+     drawSupportModels(lighting.actorShader(),lighting.texture());
+     drawCollectibleModels(lighting.actorShader(),lighting.texture());
+@@ -1918,7 +1921,7 @@
+     rlDisableDepthMask();
+     drawBreakableModels(lighting.actorShader(),lighting.texture(),false,true);
+     rlEnableDepthMask();
+-    westernScene_.drawOccluders();
++    perf::measure(perf::SceneTransparent, [&]{return westernScene_.drawOccluders();});
+     westernScene_.drawGlass();
+     EndMode3D();
+     postProcess_.end();
+--- src/render/WesternScene.cpp
++++ profile-only/WesternScene.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "render/WesternScene.hpp"
+ #include "platform/Assets.hpp"
+ #include "raymath.h"
+@@ -220,6 +221,7 @@
+     return MatrixMultiply(transform, MatrixTranslate(position.x, position.y, position.z));
+ }
+ void WesternScene::prepare(const Arena &arena) {
++    perf::Scope profile(perf::ScenePrepare);
+     if (!attempted_)
+         load();
+     if (!loaded() && !arena.canyon)
+@@ -674,6 +676,7 @@
+     }
+ }
+ void WesternScene::draw(Vector3 focus) {
++    perf::Scope profile(perf::SceneColor);
+     updateDrawState(focus);
+     drawTerrain(focus);
+     water_.draw(focus, lighting_);
+--- src/render/CanyonScene.cpp
++++ profile-only/CanyonScene.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "raylib.h"
+ #include "world/PitGeometry.hpp"
+ #include "raymath.h"
+@@ -476,6 +477,7 @@
+     }
+ }
+ void WesternScene::updateTerrainOcclusion() {
++    perf::Scope profile(perf::Occlusion);
+     if (terrain_.empty())
+         return;
+     for (auto &section : terrain_)
+--- src/render/MissionLighting.cpp
++++ profile-only/MissionLighting.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "render/MissionLighting.hpp"
+ #include "raymath.h"
+ #include "render/ShaderPlatform.hpp"
+@@ -219,6 +220,8 @@
+ }
+ void MissionLighting::prepare(const Camera3D &camera, const std::function<void(Shader, Shader)> &scenery,
+                               const std::function<void(Shader, Shader)> &actors) {
++    perf::Scope profile(perf::Shadows);
++    perf::GpuScope gpuProfile(perf::GpuShadow);
+     if (!load())
+         return;
+     const float span =
+@@ -247,7 +250,7 @@
+         BeginMode3D(light);
+         rlSetMatrixProjection(projection);
+         rlDisableBackfaceCulling();
+-        scenery(instanceDepth_, meshDepth_);
++        perf::measure(perf::StaticShadow, [&]{return scenery(instanceDepth_, meshDepth_);});
+         rlDrawRenderBatchActive();
+         rlEnableBackfaceCulling();
+         EndMode3D();
+@@ -263,7 +266,7 @@
+     rlSetMatrixProjection(projection);
+     rlDisableBackfaceCulling();
+     if (actors)
+-        actors(meshDepth_, primitiveDepth_);
++        perf::measure(perf::DynamicShadow, [&]{return actors(meshDepth_, primitiveDepth_);});
+     rlDrawRenderBatchActive();
+     rlEnableBackfaceCulling();
+     EndMode3D();
+--- src/render/PostProcess.cpp
++++ profile-only/PostProcess.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "render/PostProcess.hpp"
+ #include "render/ShaderPlatform.hpp"
+ #include "raymath.h"
+@@ -688,6 +689,8 @@
+     EndTextureMode();
+ }
+ void PostProcess::end() {
++    perf::Scope profile(perf::PostComposite);
++    perf::GpuScope gpuProfile(perf::GpuPost);
+     if (!active_)
+         return;
+     EndTextureMode();
+@@ -722,6 +725,7 @@
+ }
+ void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels,
+                                  const std::function<void(Shader)> &drawMeshes) {
++    perf::Scope profile(perf::Outline);
+     if (active_ || !ready())
+         return;
+     if (!outlineAttempted_) {
+--- src/render/SkinnedModel.cpp
++++ profile-only/SkinnedModel.cpp
+@@ -1,3 +1,4 @@
++#include "Profile.hpp"
+ #include "render/SkinnedModel.hpp"
+ #include "raymath.h"
+ #include "rlgl.h"
+@@ -51,6 +52,8 @@
+     }
+ }
+ void SkinnedModel::applyPose(Model model, const Transform *pose) {
++    perf::Scope profile(perf::Pose);
++    perf::Scope bones(perf::PoseBones);
+     std::vector<Matrix> transforms(size_t(model.boneCount)), normals(size_t(model.boneCount));
+     for (int bone = 0; bone < model.boneCount; ++bone) {
+         auto &transform = transforms[size_t(bone)];
+@@ -59,8 +62,11 @@
+         normal = MatrixTranspose(MatrixInvert(transform));
+         normal.m12 = normal.m13 = normal.m14 = 0;
+     }
++    bones.end();
+     for (int m = 0; m < model.meshCount; ++m) {
+         auto &mesh = model.meshes[m];
++        perf::current.vertices+=mesh.vertexCount;
++        perf::Scope vertices(perf::PoseVertices);
+         for (int v = 0; v < mesh.vertexCount; ++v) {
+             const Vector3 original{mesh.vertices[3*v], mesh.vertices[3*v+1], mesh.vertices[3*v+2]};
+             const Vector3 normal = mesh.normals
+@@ -82,6 +88,9 @@
+                 std::copy(normalXYZ.begin(), normalXYZ.end(), mesh.animNormals + 3*v);
+             }
+         }
++        vertices.end();
++        perf::Scope uploads(perf::PoseUpload);
++        perf::current.bytes+=mesh.vertexCount*3*sizeof(float)*(mesh.animNormals?2:1);
+         rlUpdateVertexBuffer(mesh.vboId[0], mesh.animVertices, mesh.vertexCount*3*sizeof(float), 0);
+         if (mesh.animNormals)
+             rlUpdateVertexBuffer(mesh.vboId[2], mesh.animNormals, mesh.vertexCount*3*sizeof(float), 0);
+@@ -265,6 +274,7 @@
+     return bytes;
+ }
+ bool SkinnedModel::capturePose(PoseSnapshot &snapshot) const {
++    perf::Scope profile(perf::CacheCapture);
+     if(!loaded())return false;
+     // Release retained storage when a pool entry changes model or generation.
+     if(snapshot.owner!=this||snapshot.generation!=generation_)snapshot={};
+@@ -280,6 +290,7 @@
+     return true;
+ }
+ bool SkinnedModel::restorePose(const PoseSnapshot &snapshot) {
++    perf::Scope profile(perf::CacheRestore);
+     if(!loaded()||snapshot.owner!=this||snapshot.generation!=generation_||
+        snapshot.bones.size()!=asset_.world.size()||snapshot.meshes.size()!=size_t(asset_.model.meshCount))return false;
+     // Validate the entire snapshot before changing any model state.
+@@ -288,6 +299,7 @@
+         const auto count=size_t(mesh.vertexCount)*3;
+         if(data.positions.size()!=count||data.normals.size()!=(mesh.animNormals?count:0))return false;
+     }
++    perf::current.bytes+=poseByteSize()-asset_.world.size()*sizeof(Transform);
+     asset_.world=snapshot.bones;
+     for(int i=0;i<asset_.model.meshCount;++i) {
+         const auto &mesh=asset_.model.meshes[i];const auto &data=snapshot.meshes[size_t(i)];
+@@ -301,6 +313,7 @@
+     return true;
+ }
+ bool SkinnedModel::pose(double phase, float walking, float alternate) {
++    perf::Scope profile(perf::PoseSampling);
+     auto &a = asset_;
+     if (!loaded()) return false;
+     for (size_t bone = 0; bone < a.world.size(); ++bone) {
+@@ -319,6 +332,7 @@
+     return at == asset_.names.end() ? 0 : asset_.clips[size_t(at - asset_.names.begin())].duration;
+ }
+ bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walking, float alert) {
++    perf::Scope profile(perf::PoseSampling);
+     auto &a = asset_;
+     if (!loaded()) return false;
+     const auto &walk = a.clips[size_t(a.slots[1])];
+@@ -356,6 +370,7 @@
+     return true;
+ }
+ bool SkinnedModel::poseCinematic(double seconds, bool seated, bool walking, bool talking, float seatAmount) {
++    perf::Scope profile(perf::PoseSampling);
+     if(!pose(seconds,walking?1.f:0.f)) return false;
+     auto &a=asset_;
+     auto rotate=[&](const char *name,Vector3 axis,float angle) {
+@@ -389,6 +404,7 @@
+ }
+ bool SkinnedModel::poseBlend(const char *first, float firstPhase, const char *second, float secondPhase, float blend,
+                              const char *anchoredRoot) {
++    perf::Scope profile(perf::PoseSampling);
+     auto &a = asset_;
+     if (!loaded()) return false;
+     const auto one = std::find(a.names.begin(), a.names.end(), first);
+@@ -414,6 +430,7 @@
+     return true;
+ }
+ bool SkinnedModel::poseSequence(double seconds, const std::vector<std::string> &names, float speed) {
++    perf::Scope profile(perf::PoseSampling);
+     auto &a = asset_;
+     if (!loaded()) return false;
+     if (names.empty()) return pose(seconds * speed, 0);
+@@ -462,6 +479,7 @@
+     return {};
+ }
+ Box SkinnedModel::bounds(Vector3 position, Vector3 facing, float scale) const {
++    perf::Scope profile(perf::ModelBounds);
+     const auto p = add(position, {0, asset_.floor * scale, 0});
+     const auto transform = MatrixMultiply(asset_.model.transform,
+         MatrixMultiply(MatrixMultiply(MatrixScale(scale, scale, scale),
+@@ -480,6 +498,7 @@
+ }
+ void SkinnedModel::draw(Vector3 position, Vector3 facing, float scale, Shader shader, Texture2D shadowMap,
+                         int costume, Color tint, bool solidTint, std::optional<float> clipFloor) {
++    perf::Scope profile(perf::ModelDraw);
+     if (!loaded()) return;
+     const auto &a = asset_;
+     const int clipLocation = shader.id ? GetShaderLocation(shader,"actorClipFloor") : -1;

@@ -108,6 +108,42 @@ class EnemyModels {
         const auto choice = selection(e);
         return choice && (choice->sentry ? sentry_.ready() : assets_[size_t(choice->slot)].model.loaded());
     }
+    std::optional<Box> conservativeBounds(const Enemy &e) const {
+        const auto choice=selection(e);
+        if(!choice||choice->sentry||!ready(e))return {};
+        const auto &asset=assets_[size_t(choice->slot)];
+        const float radius=e.statuses&&e.statuses->unshrunkRadius>0?e.statuses->unshrunkRadius:e.radius;
+        const float shrink=e.statuses?e.statuses->visualScale:1;
+        const float scale=choice->span*radius*e.championVisual*shrink/asset.span;
+        const bool locomotion=!(choice->charger||choice->hoppingBoss||choice->swarmBoss||choice->burrower);
+        auto bound=asset.model.animationBounds({},e.facing,scale,locomotion);
+        if(!bound||scale<0||shrink<0)return {};
+        auto b=*bound;auto at=add(e.position,{0,-.85f,0});
+        if(choice->hoppingBoss) {
+            // Actual placement recentres each posed box and grounds its bottom.
+            const auto span=sub(b.max,b.min);
+            b={{-span.x*.5f,0,-span.z*.5f},{span.x*.5f,span.y,span.z*.5f}};
+            at.y+=(e.lift+.025f)*shrink;
+        } else if(choice->swarmBoss) {
+            // Both the geometry and the anchoring Root_M joint lie in b.
+            const auto span=sub(b.max,b.min);b={mul(span,-1),span};
+            at.y+=(radius*e.championVisual*1.6f+e.lift)*shrink;
+        } else {
+            if(choice->flying)at.y+=(1.1f+e.lift+.08f*std::sin(e.animationTime()*6+float(e.id)))*shrink-asset.centerY*scale;
+            else at.y+=e.lift*shrink;
+            if(choice->charger)at.y+=.025f*(radius/.6f)*e.championVisual*shrink-asset.groundY*scale;
+            if(choice->burrower&&e.roundWorm)b.min.y-=(1-e.roundWorm->visibility())*std::max(0.f,b.max.y);
+        }
+        b.min=add(b.min,at);b.max=add(b.max,at);
+        if(e.headless) {
+            const float pad=2*radius*e.championVisual*shrink+.1f*scale;
+            b.min=sub(b.min,{pad,pad,pad});b.max=add(b.max,{pad,pad,pad});
+        }
+        // Grounding/recentring and draw matrices round in a different order.
+        const float epsilon=.01f+1e-5f*std::max(length(b.min),length(b.max));
+        b.min=sub(b.min,{epsilon,epsilon,epsilon});b.max=add(b.max,{epsilon,epsilon,epsilon});
+        return b;
+    }
     bool draw(const Enemy &e, Shader shader = {}, Texture2D shadow = {}) {
         if (!prepare(e)) return false;
         if (!visible(e)) return true;
