@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "src/core/Game.cpp": "3cc7f0f1e29e22ade2fd5e115712f773ac59b09a7036a87cfa499ac4a4f5b3bf",
+    "src/core/Game.hpp": "5538a7fd63884974704a5cd574f7387135ebf887c413fe9c59e87a2cba3642be",
+    "src/main.cpp": "5fded360657e99145f259270f1dcb5fbda817fa56ad59632a55172aa8531779f",
+    "src/render/Renderer.cpp": "9462468fc316b3b7d53da9ede65b515f606abc8432f630050fd3db571b15916c",
+    "tests/gds_tests.cpp": "0d47d93b3901c8731f43366c1b27b83913d2f060cb2f1bf7a3e0abac23494580",
+    "build/deathward": "2d14b27766a3dc499d0d485fcbcc391ec5a6638ab6944f95b65e9beb22bb6a74",
+    "build/deathward_gds_tests": "f7926985950b64223ee9858e9de106272678240eacbeee66edcdd45f87ba8454",
+    "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/Release/deathward.exe": "8bea35b7f1ca1746304f27e2c97b9355890f488029c42a1dca7e34c7d1246e75",
+    "/mnt/c/Users/bohus/AppData/Local/Roughshod/gds-build/cmake/Release/deathward_gds_tests.exe": "85ab66522747e6c25203f70aa60ccbb0404e8798a8be103868418bd8fe8fa0fd"
+  },
+  "windows_handoff": {
+    "title": "Roughshod | Short development",
+    "pid": 34956,
+    "arguments": "--short-dev --fps-cap uncapped",
+    "responding": true,
+    "executable": "C:\\Users\\bohus\\AppData\\Local\\Roughshod\\gds-build\\cmake\\Release\\deathward.exe"
+  }
+}

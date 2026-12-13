@@ -151,12 +151,21 @@ Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(sav
 std::filesystem::path Game::hubDirectory() const {
     return TownScene::assetDirectory(activeHub);
 }
-void Game::enableExhibition() {
+void Game::enableExhibition(bool development,int frameCap) {
+    if(development&&(frameCap<0||frameCap>1000))throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
     exhibition=Exhibition{nextBalancePreset.value_or(balancePreset),visualSettings,audioSettings,seedText,exhibitionConfig().enemyCopies};
-    exhibition->attractAfter=exhibitionAttractDelay();
+    exhibition->development=development;
+    exhibition->attractAfter=development?0:exhibitionAttractDelay();
     exhibition->preset.sourceSacrificeRooms=false;
     exhibition->preset.sacrifice.enabled=false;
     restartExhibition(true);
+    if(development)setDevelopmentFrameCap(frameCap);
+}
+void Game::setDevelopmentFrameCap(int cap) {
+    if(!shortDevelopment())return;
+    if(cap<0||cap>1000)throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
+    exhibition->frameCap=cap;
+    SetTargetFPS(cap);
 }
 void Game::restartExhibition(bool title) {
     if(!exhibition)return;
@@ -182,7 +191,7 @@ void Game::restartExhibition(bool title) {
     fresh.audioSettings=settings.audio;
     fresh.audioStatus=status;
     fresh.audioContext=context;
-    fresh.debug=false;
+    fresh.debug=settings.development;
     fresh.themeChoice=ThemeChoice::Canyon;
     fresh.expeditionPacing=ExpeditionPacing::Compact;
     fresh.launch(true);
@@ -378,7 +387,7 @@ void Game::perform(Action action) {
                 restartExhibition(true);return;
             case Action::ExhibitionFullscreen:
                 toggleDesktopFullscreen();return;
-            default:return;
+            default:if(!shortDevelopment())return;break;
             }
             if(action==Action::Resume||action==Action::CloseControls)exhibition->inputReady=false;
         }
@@ -393,6 +402,19 @@ void Game::perform(Action action) {
         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
         if(journalVisible()&&action!=Action::CloseJournal&&action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
         switch (action) {
+        case Action::DevelopmentFpsDown:case Action::DevelopmentFpsUp:case Action::DevelopmentFpsUncapped:
+            if(shortDevelopment()) {
+                constexpr int caps[]{30,60,90,120,144,165,240,360};
+                const int current=exhibition->frameCap;
+                int next=0;
+                if(action==Action::DevelopmentFpsUp) {
+                    for(int cap:caps)if(cap>current){next=cap;break;}
+                } else if(action==Action::DevelopmentFpsDown) {
+                    for(int cap:caps)if(current==0||cap<current)next=cap;
+                }
+                setDevelopmentFrameCap(next);
+            }
+            break;
         case Action::NextStoryModelReview:
             if(reviewStoryModel>=0)showStoryModelReview((reviewStoryModel+1)%8);
             break;
@@ -1226,7 +1248,7 @@ const RunSummary *Game::inspectedHistory() const {
     return historyIndex >= 0 && size_t(historyIndex) < h.size() ? &h[size_t(historyIndex)] : nullptr;
 }
 void Game::debugInput() {
-    if(exhibition)return;
+    if(exhibition&&!shortDevelopment())return;
     if (IsKeyPressed(KEY_F1)) {
         debug = !debug;
         if (!debug) {
@@ -1448,12 +1470,16 @@ Game::Menu Game::menuContext() const {
     return Menu::None;
 }
 std::vector<Action> Game::menuActions() const {
-    if(exhibition) {
+    if(exhibition&&!balanceOpen) {
         if(controlsOpen)return {Action::CloseControls};
         if(exhibition->confirmRestart)return {Action::ExhibitionCancel,Action::ExhibitionTitle};
         if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionTrailer};
         if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
-        if(paused)return {Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
+        if(paused) {
+            std::vector<Action> actions{Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
+            if(shortDevelopment())actions.insert(actions.end(),{Action::OpenBalance,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped});
+            return actions;
+        }
     }
     const auto context=menuContext();
     if(context==Menu::Balance) {
@@ -1810,6 +1836,10 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
                 audioSettings=operatorAudio;
                 exhibition->attract=true;
                 TraceLog(LOG_INFO,"GDS: Idle visitor reset; entering attract mode");
+                return;
+            }
+            if(shortDevelopment()&&balanceOpen) {
+                if(!updateBalanceInput())updateMenuInput();
                 return;
             }
             if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||

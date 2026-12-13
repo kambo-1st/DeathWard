@@ -41,6 +41,9 @@ class Renderer {
     bool keyModelReady() const { return keyModel_.ready(); }
     bool mainFontReady() const { return mainFont_.ready(); }
     bool attractVideoPlaying() const { return trailer_.playing(); }
+    // Diagnostic A/B switch; does not change gameplay or saved preferences.
+    void setEnemyPoseCacheEnabled(bool enabled) { enemyModels_.setPoseCacheEnabled(enabled); }
+    const EnemyModels::PoseCacheStats &enemyPoseCacheStats() const { return enemyModels_.poseCacheStats(); }
     bool minePortalModelReady() const { return minePortalModel_.ready(); }
     bool shopCartModelReady() const { return shopCartModel_.ready(); }
     bool campfireModelReady() const { return campfireModel_.ready(); }
@@ -98,6 +101,7 @@ class Renderer {
     }
 
   private:
+    Action drawContent(const Game &game);
     bool exhibitionPresentation_=false;
     std::string displayText(const std::string &value) const;
     MainFont mainFont_;

@@ -21,11 +21,11 @@ void event(unsigned type,int first,int second=0) {PlayAutomationEvent({0,type,{f
 std::string snapshot(const Game &game) {
     return encodeExpedition(*game.run,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
 }
-void configure(Game &game,std::optional<uint64_t> seed=std::nullopt) {
+void configure(Game &game,std::optional<uint64_t> seed=std::nullopt,bool development=false) {
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game.rememberBalancePreset(); // Same staged-map boundary as the actual CLI.
     game.visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-    game.seedText=seed?std::to_string(*seed):exhibitionSeed();game.enableExhibition();
+    game.seedText=seed?std::to_string(*seed):exhibitionSeed();game.enableExhibition(development);
     check(game.run&&game.error.empty(),"demo starts an ordinary expedition: "+game.error);
 }
 void catalog(const std::filesystem::path &directory,uint64_t first=2,uint64_t last=2) {
@@ -204,8 +204,9 @@ int main(int argc,char **argv) {
         for(int k:{KEY_F1,KEY_F2,KEY_F4,KEY_F7,KEY_GRAVE})key(k);
         check(!game.debug&&!game.run->godMode&&!game.editorRequested&&!game.balanceOpen,"developer shortcuts disabled");
         const auto protectedState=snapshot(game);
-        for(Action a:{Action::OpenBalance,Action::Reset,Action::EditTown,Action::HealthUp,Action::DamageUp,Action::ApplyMapChanges,Action::Hub,Action::Retreat,Action::ToggleVisualHelpers})game.perform(a);
+        for(Action a:{Action::OpenBalance,Action::Reset,Action::EditTown,Action::HealthUp,Action::DamageUp,Action::ApplyMapChanges,Action::Hub,Action::Retreat,Action::ToggleVisualHelpers,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped})game.perform(a);
         check(snapshot(game)==protectedState&&!game.balanceOpen&&game.screen==Screen::Expedition,"hidden actions cannot bypass exhibition boundary");
+        check(game.exhibition->frameCap==60,"booth frame limit cannot be changed through developer actions");
         key(KEY_ESCAPE);check(game.paused,"Escape pauses");capture("04-pause.png");
         const auto pauseState=snapshot(game);key(KEY_W);check(snapshot(game)==pauseState,"pause freezes simulation");
         click(200,615);check(game.exhibition->confirmRestart,"new visitor requires confirmation");capture("05-reset.png");
@@ -341,6 +342,125 @@ int main(int argc,char **argv) {
         }
         std::cout<<"PASS Linux fullscreen/native resolution/window restoration and paused state\n";
 #endif
+        // The development profile shares the exact booth run but deliberately
+        // enables the ordinary tools, without enabling cheats automatically.
+        game=Game(directory/"short-dev.save");configure(game,std::nullopt,true);
+        check(game.shortDevelopment()&&game.debug&&!game.run->godMode,"short development enables tools, not invincibility");
+        check(snapshot(game)==original,"short development starts with exact GDS gameplay/preset/population");
+        check(game.exhibition->attractAfter==0,"short development disables idle takeover");
+        frame();capture("12-short-dev-title.png");
+        game.exhibition->idleSeconds=3600;frame(.25f);
+        check(!game.exhibition->attract&&snapshot(game)==original,"idle development title preserves the run");
+        game.perform(Action::ExhibitionPlay);frame();frame();
+        key(KEY_F2);check(game.run->godMode,"development F2 enables invincibility");
+        key(KEY_F1);check(!game.debug&&!game.run->godMode,"F1 disables shortcuts and active invincibility");
+        key(KEY_F2);check(!game.run->godMode,"disabled shortcuts cannot enable cheats");
+        key(KEY_F1);key(KEY_GRAVE);check(game.debug&&game.debugPanelOpen,"F1 and backtick expose existing cheat panel");
+        capture("13-short-dev-tools.png");
+        key(KEY_F12);check(game.run->room==1,"development next-room shortcut works");
+        game.perform(Action::ExhibitionRestart);frame();frame();
+        check(game.debug&&!game.debugPanelOpen&&!game.run->godMode&&game.run->room==0,"development retry retains profile but resets cheats and room");
+        key(KEY_ESCAPE);check(game.paused,"development Escape pauses");
+        const auto beforeFps=snapshot(game);
+        check(game.exhibition->frameCap==60,"short development defaults to 60 FPS");
+        click(985,415);check(game.exhibition->frameCap==90,"FPS plus mouse button applies immediately");
+        click(925,415);click(925,415);check(game.exhibition->frameCap==30,"FPS minus mouse button reaches 30");
+        // Empty rendering isolates the requested delay from scene cost. Do not
+        // assert an uncapped FPS minimum: driver/desktop/hardware can limit it.
+        double cappedElapsed=GetTime();
+        for(int i=0;i<6;++i){BeginDrawing();ClearBackground(BLACK);EndDrawing();}
+        cappedElapsed=GetTime()-cappedElapsed;
+        check(cappedElapsed>=5.0/30*.95,"30 FPS actually throttles raylib rendering");
+        click(1090,415);check(game.exhibition->frameCap==0,"Uncapped mouse button removes the configured limit");
+        double uncappedElapsed=GetTime();
+        for(int i=0;i<6;++i){BeginDrawing();ClearBackground(BLACK);EndDrawing();}
+        uncappedElapsed=GetTime()-uncappedElapsed;
+        for(int expected:{30,60,90,120,144,165,240,360,0}) {
+            game.perform(Action::DevelopmentFpsUp);check(game.exhibition->frameCap==expected,"FPS presets cycle upward");
+        }
+        game.perform(Action::DevelopmentFpsDown);check(game.exhibition->frameCap==360,"uncapped steps down to highest preset");
+        game.setDevelopmentFrameCap(75);game.perform(Action::DevelopmentFpsUp);
+        check(game.exhibition->frameCap==90,"custom cap steps to next higher preset");
+        game.setDevelopmentFrameCap(75);game.perform(Action::DevelopmentFpsDown);
+        check(game.exhibition->frameCap==60,"custom cap steps to next lower preset");
+        bool invalidCapRejected=false;
+        try{game.setDevelopmentFrameCap(-1);}catch(const std::invalid_argument &){invalidCapRejected=true;}
+        check(invalidCapRejected&&game.exhibition->frameCap==60,"invalid cap leaves the previous setting intact");
+        game.perform(Action::DevelopmentFpsUncapped);
+        check(snapshot(game)==beforeFps&&game.paused,"changing FPS preserves exact paused gameplay state");
+        std::cout<<"PASS short-dev FPS buttons/custom presets/invalid guard/exact state; six empty frames at 30="<<cappedElapsed<<"s uncapped="<<uncappedElapsed<<"s\n";
+        capture("14-short-dev-pause.png");
+        click(900,350);check(game.balanceOpen&&game.paused,"pause exposes tuning through actual mouse input");
+        const auto initialSpeed=game.balancePreset.playerSpeed;
+        game.perform(Action::SpeedUp);
+        check(game.balancePreset.playerSpeed>initialSpeed&&game.error.empty(),"development tuning action applies live");
+        const auto resizedFrom=game.run->roomSizeScale;
+        game.perform(Action::RoomSizeUp);
+        check(game.hasPendingMapChanges()&&game.run->roomSizeScale==resizedFrom,"map edit remains staged");
+        game.perform(Action::ApplyMapChanges);
+        check(!game.hasPendingMapChanges()&&game.run->roomSizeScale>resizedFrom&&game.error.empty(),"development map Apply works");
+        int resizedThreats=0;
+        for(int i=1;i<game.run->arena.roomCount();++i)for(const auto &e:game.run->roomEnemies(i)) {
+            const auto *d=game.run->content->monster(e.monster);
+            if(e.alive&&!e.friendly&&e.kind!=EnemyKind::Boss&&!e.componentOwner&&
+               !(d&&(d->roomHazard||game.run->content->monsterBoss(e.monster)||game.run->content->environmentActor(e.monster))))++resizedThreats;
+        }
+        // A new room size may select different fitting native layouts. Compare
+        // with ordinary generation at that size, not the old floor's total.
+        Game resizeControl(directory/"resize-control.save");
+        resizeControl.nextBalancePreset=game.balancePreset;
+        resizeControl.visualSettings=game.visualSettings;
+        resizeControl.themeChoice=ThemeChoice::Canyon;
+        resizeControl.expeditionPacing=ExpeditionPacing::Compact;
+        resizeControl.seedText=exhibitionSeed();resizeControl.launch(true);
+        check(resizeControl.run&&resizeControl.error.empty(),"ordinary resize control starts");
+        auto threats=[](const Simulation &run,int room) {
+            int count=0;
+            for(const auto &e:run.roomEnemies(room)) {
+                const auto *d=run.content->monster(e.monster);
+                if(e.alive&&!e.friendly&&e.kind!=EnemyKind::Boss&&!e.componentOwner&&
+                   !(d&&(d->roomHazard||run.content->monsterBoss(e.monster)||run.content->environmentActor(e.monster))))++count;
+            }
+            return count;
+        };
+        for(int i=1;i<game.run->arena.roomCount();++i) {
+            const auto &site=resizeControl.run->arena.rooms[size_t(i)];
+            if(site.kind==RoomKind::Boss)continue;
+            int base=threats(*resizeControl.run,i);
+            if(site.kind==RoomKind::Empty&&!site.secret&&!site.superSecret&&!site.sacrifice&&site.story==StoryRoom::None&&base==0)base=1;
+            check(threats(*game.run,i)==base*exhibitionConfig().enemyCopies,"resized room retains exhibition population multiplier: room "+std::to_string(i+1));
+        }
+        std::cout<<"SHORT_DEV resized ordinary enemies="<<resizedThreats<<" entrance threats="<<game.run->roomThreats()<<" clear="<<game.run->roomClear<<'\n';
+        check(game.run->roomThreats()==0&&game.run->roomClear&&game.run->arena.rooms.front().kind==RoomKind::Empty,"map Apply retains open safe entrance");
+        const auto fileBeforeEdit=game.balanceFile;
+        game.perform(Action::EditBalancePath);key(KEY_BACKSPACE);
+        check(game.balancePathEditing&&game.balanceFile.size()+1==fileBeforeEdit.size(),"tuning path accepts actual keyboard editing");
+        key(KEY_ESCAPE);check(!game.balancePathEditing&&game.balanceOpen&&game.balanceFile==fileBeforeEdit,"first Escape cancels path edit only");
+        game.balanceFile=(directory/"short-dev-export.json").string();
+        game.perform(Action::ExportBalance);
+        const auto exported=BalancePreset::load(game.balanceFile,game.balancePreset.mechanicsFingerprint);
+        check(exported.revision()==game.balanceDraft.revision(),"development export round-trips complete edited preset");
+        game.perform(Action::RememberBalance);
+        check(game.exhibition->preset.revision()==exported.revision(),"remember selects development reset baseline");
+        capture("15-short-dev-tuning.png");
+        key(KEY_ESCAPE);check(!game.balanceOpen&&game.paused,"Escape returns tuning to pause");
+        const auto devPaused=snapshot(game);
+        game.exhibition->idleSeconds=3600;frame(.25f);
+        check(!game.exhibition->attract&&snapshot(game)==devPaused,"idle development pause never resets edited run");
+        game.perform(Action::ExhibitionTrailer);frame();frame();
+        check(renderer.attractVideoPlaying(),"development manual trailer remains available");
+        key(KEY_Q);frame();
+        check(!game.exhibition->attract&&game.paused&&snapshot(game)==devPaused,"development trailer returns to same paused run");
+        check(game.exhibition->frameCap==0,"manual trailer preserves Uncapped");
+        game.perform(Action::ExhibitionTitle);
+        check(game.exhibition->frameCap==0,"New Visitor preserves the selected FPS cap");
+        check(game.shortDevelopment()&&game.debug&&game.exhibition->title&&game.balancePreset.revision()==exported.revision(),"New Visitor keeps development and remembered preset");
+        check(!game.run->godMode&&game.run->player.hp==6&&game.run->room==0,"New Visitor clears cheats and progress");
+        Game reloaded(directory/"short-dev-reload.save");
+        reloaded.loadBalancePreset(directory/"short-dev-export.json");reloaded.rememberBalancePreset();
+        reloaded.seedText=exhibitionSeed();reloaded.enableExhibition(true);
+        check(reloaded.balancePreset.revision()==exported.revision(),"export can initialize a fresh development session");
+        std::cout<<"PASS short-dev exact baseline, tools/input, no idle reset, tuning/staged map/population, export/load, remembered reset and manual trailer\n";
         renderer.unload();CloseWindow();std::filesystem::remove_all(directory);
         std::cout<<"PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression\n";
         return 0;

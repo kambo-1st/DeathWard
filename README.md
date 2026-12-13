@@ -4,6 +4,13 @@ A playable C++20 / raylib 3D Weird West prototype. Borrow a broken build from Re
 
 **The build is gone. The consequences remain.**
 
+For development using the accepted GDS setup, launch `./build/deathward --short-dev`.
+It enables FPS, developer shortcuts and pause-menu tuning, with no idle reset.
+Use `--short-dev --fps-cap uncapped` for performance testing, or adjust the FPS
+limit in the pause menu.
+See [short-development mode](docs/short_development_mode.md) for Windows launch,
+controls and preset export/loading.
+
 ## Build and run on Linux
 
 To build without launching the game (also works in WSL2):

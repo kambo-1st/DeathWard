@@ -4,12 +4,28 @@
 #include "render/SkinnedModel.hpp"
 #include "render/MountedGunModel.hpp"
 #include "rlgl.h"
+#include <stdexcept>
 
 namespace dw {
 // Presentation only: source identities, collision radii and actor clocks remain
 // owned by Simulation. Reuse the shipped pack meshes and embedded clips.
 class EnemyModels {
   public:
+    static constexpr size_t MaxCachedActors=128, MaxCachedPoseBytes=32*1024*1024;
+    struct PoseCacheStats {size_t requests=0,hits=0,deformations=0,bytes=0,entries=0;};
+    // Actors must remain immutable for this scope. No cached pose is valid
+    // beyond it: simulation steps, ID reuse and camera/room changes are fresh.
+    class PoseFrame {
+      public:
+        explicit PoseFrame(EnemyModels &owner):owner_(owner){owner_.startPoseFrame();}
+        ~PoseFrame(){owner_.finishPoseFrame();}
+        PoseFrame(const PoseFrame &)=delete;
+        PoseFrame &operator=(const PoseFrame &)=delete;
+      private: EnemyModels &owner_;
+    };
+    PoseFrame beginPoseFrame(){return PoseFrame(*this);}
+    void setPoseCacheEnabled(bool enabled){cacheEnabled_=enabled;}
+    const PoseCacheStats &poseCacheStats() const{return cacheStats_;}
     struct Selection {
         const char *asset; int slot; bool flying; float span; Color tint;
         const char *directory = "animals";
@@ -48,7 +64,7 @@ class EnemyModels {
         }
         return {};
     }
-    void unload() { sentry_.unload(); for (auto &asset : assets_) { asset.model.unload(); asset.span = 1; asset.centerY = asset.groundY = 0; } }
+    void unload() { poseCache_.clear();cacheUsed_=0;installedPose_.fill(NoPose);sentry_.unload(); for (auto &asset : assets_) { asset.model.unload(); asset.span = 1; asset.centerY = asset.groundY = 0; } }
     bool prepare(const Enemy &e) {
         const auto choice = selection(e);
         if (!choice) return false;
@@ -115,7 +131,7 @@ class EnemyModels {
         rlDrawRenderBatchActive();
         if (choice.sentry) {sentry_.draw(e,shader,shadow,tint,e.flash>0||midas);return true;}
         auto &asset = assets_[size_t(choice.slot)];
-        pose(asset,e,choice);
+        poseActor(asset,e,choice);
         const auto [position,scale]=placement(asset,e,choice);
         asset.model.draw(position, e.facing, scale, shader, shadow, 0, tint, e.flash > 0 || midas,
                          choice.burrower ? std::optional<float>{e.position.y-.85f} : std::nullopt);
@@ -126,7 +142,7 @@ class EnemyModels {
         const auto choice = *selection(e);
         if(choice.sentry)return sentry_.bounds(e);
         auto &asset = assets_[size_t(choice.slot)];
-        pose(asset, e, choice);
+        poseActor(asset, e, choice);
         const auto [position, scale] = placement(asset, e, choice);
         auto box = asset.model.bounds(position, e.facing, scale);
         if (choice.burrower) {
@@ -140,7 +156,7 @@ class EnemyModels {
         if (!visible(e) || !e.headless || e.monster != monsterId(11) || !ready(e)) return;
         const auto choice = *selection(e);
         auto &asset = assets_[size_t(choice.slot)];
-        pose(asset, e, choice);
+        poseActor(asset, e, choice);
         const auto [position, scale] = placement(asset, e, choice);
         const auto neck = asset.model.jointPosition("Neck", {0,.04f,0}, position, e.facing, scale);
         if (!neck) return;
@@ -158,6 +174,47 @@ class EnemyModels {
     struct Asset { SkinnedModel model; float span = 1, centerY = 0, groundY = 0; };
     std::array<Asset, 11> assets_;
     MountedGunModel sentry_;
+    struct CachedPose {
+        const Enemy *actor=nullptr;
+        EntityId id=0;
+        int slot=-1;
+        SkinnedModel::PoseSnapshot pose;
+    };
+    static constexpr size_t NoPose=size_t(-1);
+    std::vector<CachedPose> poseCache_;
+    std::array<size_t,11> installedPose_{};
+    size_t cacheUsed_=0;
+    bool cacheEnabled_=true,frameActive_=false;
+    PoseCacheStats cacheStats_;
+    void startPoseFrame() {
+        if(frameActive_)throw std::logic_error("Nested enemy pose frame");
+        frameActive_=true;cacheUsed_=0;cacheStats_={};installedPose_.fill(NoPose);
+    }
+    void finishPoseFrame() {
+        frameActive_=false;poseCache_.resize(cacheUsed_);installedPose_.fill(NoPose);
+        cacheStats_.entries=cacheUsed_;
+    }
+    void poseActor(Asset &asset,const Enemy &e,const Selection &choice) {
+        ++cacheStats_.requests;
+        const auto slot=size_t(choice.slot);
+        if(frameActive_&&cacheEnabled_)for(size_t i=0;i<cacheUsed_;++i) {
+            const auto &entry=poseCache_[i];
+            if(entry.actor!=&e||entry.id!=e.id||entry.slot!=choice.slot)continue;
+            if(installedPose_[slot]==i||asset.model.restorePose(entry.pose)) {
+                installedPose_[slot]=i;++cacheStats_.hits;return;
+            }
+            break;
+        }
+        installedPose_[slot]=NoPose;pose(asset,e,choice);++cacheStats_.deformations;
+        if(!frameActive_||!cacheEnabled_)return;
+        const auto bytes=asset.model.poseByteSize();
+        if(cacheUsed_>=MaxCachedActors||bytes>MaxCachedPoseBytes-cacheStats_.bytes)return;
+        if(cacheUsed_==poseCache_.size())poseCache_.emplace_back();
+        auto &entry=poseCache_[cacheUsed_];
+        if(!asset.model.capturePose(entry.pose))return;
+        entry.actor=&e;entry.id=e.id;entry.slot=choice.slot;
+        installedPose_[slot]=cacheUsed_++;cacheStats_.bytes+=bytes;
+    }
     static bool visible(const Enemy &e) {
         return e.alive && e.state != EnemyState::Buried && e.state != EnemyState::Teleporting
             && (!e.roundWorm || e.roundWorm->phase != RoundWormPhase::Hidden);

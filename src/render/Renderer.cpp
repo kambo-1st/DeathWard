@@ -771,6 +771,7 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
 }
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers) {
+    auto enemyPoseFrame=enemyModels_.beginPoseFrame();
     collisions = collisions && visualHelpers;
     playerModel_.artPoc = false;
     playerModel_.update(run, deathTime);
@@ -3610,7 +3611,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
     if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false);
     panel(0,0,1280,800,{12,15,19,220});
     text("ROUGHSHOD",80,64,76,Paper);
-    text("GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
+    text(game.shortDevelopment()?"SHORT DEVELOPMENT / GDS BASE":"GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
     Action action=Action::None;
     const auto soundLabel=game.audioStatus==AudioStatus::Disabled?"AUDIO DISABLED AT LAUNCH":
         game.audioStatus==AudioStatus::Unavailable?"AUDIO DEVICE UNAVAILABLE":
@@ -3676,6 +3677,22 @@ Action Renderer::exhibitionPanel(const Game &game) {
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
         choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
         choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
+        if(game.shortDevelopment()) {
+            panel(650,252,550,450,Panel);
+            text("DEVELOPER TOOLS",680,275,24,Gold);
+            if(button(Action::OpenBalance,"TUNING / EXPORT PRESET",680,325,490,48))action=Action::OpenBalance;
+            const auto cap=game.exhibition->frameCap;
+            text("FPS LIMIT  "+(cap?std::to_string(cap):std::string("UNCAPPED")),680,409,17,Paper,210);
+            if(button(Action::DevelopmentFpsDown,"-",900,395,50,42))action=Action::DevelopmentFpsDown;
+            if(button(Action::DevelopmentFpsUp,"+",960,395,50,42))action=Action::DevelopmentFpsUp;
+            if(button(Action::DevelopmentFpsUncapped,"UNCAPPED",1020,395,150,42))action=Action::DevelopmentFpsUncapped;
+            text("F1   Enable / disable developer shortcuts",680,469,17,Paper);
+            text("`    Show / hide cheat panel",680,504,17,Paper);
+            text("F2   Invincibility    F3   Clear enemies",680,539,17,Paper);
+            text("F12  Next room    Shift+F12  Restart room",680,574,17,Paper);
+            text("No automatic idle reset",680,625,15,Muted);
+            text("Next launch: --fps-cap "+(cap?std::to_string(cap):std::string("uncapped")),680,658,14,Teal);
+        }
     }
     if(!game.error.empty()) {
         panel(70,706,1140,48,{76,34,30,250});wrap(game.error,84,717,1100,14,Paper);
@@ -3684,6 +3701,14 @@ Action Renderer::exhibitionPanel(const Game &game) {
     return action;
 }
 Action Renderer::draw(const Game &game) {
+    const auto action=drawContent(game);
+    if(game.shortDevelopment()) {
+        panel(1160,2,96,18,Panel);
+        text(std::to_string(GetFPS())+" FPS",1170,5,12,Teal);
+    }
+    return action;
+}
+Action Renderer::drawContent(const Game &game) {
     exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
@@ -3711,6 +3736,7 @@ Action Renderer::draw(const Game &game) {
         return Action::None;
     }
     trailer_.stop();
+    if(game.shortDevelopment()&&game.balanceOpen)return balancePanel(game);
     if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
         game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
     Action action = Action::None;

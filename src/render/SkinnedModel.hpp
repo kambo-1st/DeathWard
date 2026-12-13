@@ -34,7 +34,20 @@ class SkinnedModel {
     const std::vector<Transform> &bonePose() const { return asset_.world; }
     static void applyPose(Model model, const Transform *pose);
     static void correctAnimationScale(ModelAnimation &animation);
+    // Exact CPU pose snapshots for render-pass reuse. Mesh buffers are shared
+    // by this model, so restoring a different actor also restores GPU buffers.
+    struct PoseSnapshot {
+        struct MeshData { std::vector<float> positions, normals; };
+        std::vector<Transform> bones;
+        std::vector<MeshData> meshes;
+        const SkinnedModel *owner = nullptr;
+        uint64_t generation = 0;
+    };
+    size_t poseByteSize() const;
+    bool capturePose(PoseSnapshot &snapshot) const;
+    bool restorePose(const PoseSnapshot &snapshot);
   private:
+    uint64_t generation_ = 0;
     std::array<ArtWardrobe, 4> wardrobe_;
     struct Clip { std::vector<std::vector<Transform>> frames; float duration = 0; };
     struct Asset {

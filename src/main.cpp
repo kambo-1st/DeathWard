@@ -53,7 +53,8 @@ int main(int argc, char **argv) {
     std::optional<dw::VisualStyle> styleChoice;
     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
     bool mute = false, explicitAudio = false, sandstorm = false;
-    bool gdsDemo = false, fullscreen = false;
+    bool gdsDemo = false, shortDev = false, fullscreen = false;
+    std::optional<int> developmentFrameCap;
     std::filesystem::path gdsDataDirectory;
     std::optional<bool> canyonRiver;
     dw::ThemeChoice themeChoice = dw::ThemeChoice::Canyon;
@@ -106,6 +107,17 @@ int main(int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if(arg=="--gds-demo")gdsDemo=true;
+        else if(arg=="--short-dev")shortDev=true;
+        else if(arg=="--fps-cap"&&i+1<argc) {
+            const std::string value=argv[++i];int cap=0;
+            if(value!="uncapped") {
+                const auto parsed=std::from_chars(value.data(),value.data()+value.size(),cap);
+                if(parsed.ec!=std::errc{}||parsed.ptr!=value.data()+value.size()||cap<0||cap>1000) {
+                    std::cerr<<"--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n";return 2;
+                }
+            }
+            developmentFrameCap=cap;
+        }
         else if(arg=="--gds-data-dir"&&i+1<argc)gdsDataDirectory=argv[++i];
         else if(arg=="--fullscreen")fullscreen=true;
         else if (arg == "--save" && i + 1 < argc) {
@@ -380,7 +392,9 @@ int main(int argc, char **argv) {
             }
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
-                         "  --gds-data-dir DIR  Separate exhibition session directory (optional)\n"
+                         "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
+                         "  --fps-cap N         Short-dev render limit: 1-1000, or uncapped / 0 (default 60)\n"
+                         "  --gds-data-dir DIR  Override GDS/short-dev session directory (optional)\n"
                          "  --fullscreen        Start fullscreen (native on Linux, borderless on Windows)\n";
             std::cout << "DeathWard\n  --practice-batch4     Play Bouncer/Quakey/Gas Dwarf/two Clacks\n  --practice-batch3     Play the five Charger-family enemies\n  --practice-batch2     Play Fly/Pooter/Attack Fly/Spider/Mulligan practice encounter\n  --expedition         Start directly in a playable expedition\n  --editor             Open the 3D town editor\n  --town DIRECTORY     "
                          "Town pack to edit (with --editor)\n  --save PATH          Separate campaign file\n "
@@ -467,15 +481,18 @@ int main(int argc, char **argv) {
             return 2;
         }
     }
+    if(gdsDemo&&shortDev){std::cerr<<"Choose --gds-demo or --short-dev, not both\n";return 2;}
+    if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
+    gdsDemo=gdsDemo||shortDev;
     if(gdsDemo) {
         for(int i=1;i<argc;++i) {
             const std::string option=argv[i];
-            if(option=="--gds-demo"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
-            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"){++i;continue;}
-            std::cerr<<"--gds-demo cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
+            if(option=="--gds-demo"||option=="--short-dev"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
+            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"){++i;continue;}
+            std::cerr<<(shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
         }
     } else if(!gdsDataDirectory.empty()) {
-        std::cerr<<"--gds-data-dir requires --gds-demo\n";return 2;
+        std::cerr<<"--gds-data-dir requires --gds-demo or --short-dev\n";return 2;
     }
     if(int(reviewSuperSecretRoom)+int(reviewSecretRoom)+int(bool(reviewSourceRoom))+int(bool(reviewRoom))+int(reviewShopPurchase)+int(reviewShopKeyPurchase)+int(reviewShopStock)+int(reviewShopBattery)+int(reviewShopGrabBag)+int(reviewPowerups)+int(reviewTrinkets)+int(reviewActives)>1){std::cerr<<"Choose one review room option\n";return 2;}
     if((reviewSuperSecretRoom||reviewSecretRoom||reviewSourceRoom||reviewRoom||reviewShopPurchase||reviewShopKeyPurchase||reviewShopStock||reviewShopBattery||reviewShopGrabBag||reviewPowerups||reviewTrinkets||reviewActives)&&(!startExpedition||fullExperience||startEditor||startCinematic||intro||benchmark||practiceBatch||smoke)) {
@@ -542,16 +559,16 @@ int main(int argc, char **argv) {
     }
     try {
         if(gdsDemo) {
-            const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/"gds-demo":gdsDataDirectory;
+            const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/(shortDev?"short-dev":"gds-demo"):gdsDataDirectory;
             std::filesystem::create_directories(root);
             const auto session=root/("session-"+std::to_string(std::chrono::system_clock::now().time_since_epoch().count()));
             if(!std::filesystem::create_directory(session))throw std::runtime_error("Could not create a fresh GDS session directory");
             save=session/"campaign.save";
-            std::cout<<"GDS session: "<<session<<'\n';
+            std::cout<<(shortDev?"Short development session: ":"GDS session: ")<<session<<'\n';
         }
         dw::prepareBrowserFiles();
         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
-        InitWindow(1440, 900, gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
+        InitWindow(1440, 900, shortDev?"Roughshod | Short development":gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
         if (!IsWindowReady())
             throw std::runtime_error("Cannot create a graphics window");
 #ifndef __EMSCRIPTEN__
@@ -645,7 +662,7 @@ int main(int argc, char **argv) {
                     throw std::runtime_error("Could not reload the upgraded town navigation.");
                 game.updateCamera(1);
             }
-        if(gdsDemo)game.enableExhibition();
+        if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60));
         if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
             game.launch(true);
             if(!game.run)throw std::runtime_error(game.error);

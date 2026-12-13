@@ -1,0 +1,321 @@
+diff --git a/src/core/Game.cpp b/src/core/Game.cpp
+index f6338943..5015921f 100644
+--- a/src/core/Game.cpp
++++ b/src/core/Game.cpp
+@@ -151,12 +151,21 @@ Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(sav
+ std::filesystem::path Game::hubDirectory() const {
+     return TownScene::assetDirectory(activeHub);
+ }
+-void Game::enableExhibition() {
++void Game::enableExhibition(bool development,int frameCap) {
++    if(development&&(frameCap<0||frameCap>1000))throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
+     exhibition=Exhibition{nextBalancePreset.value_or(balancePreset),visualSettings,audioSettings,seedText,exhibitionConfig().enemyCopies};
+-    exhibition->attractAfter=exhibitionAttractDelay();
++    exhibition->development=development;
++    exhibition->attractAfter=development?0:exhibitionAttractDelay();
+     exhibition->preset.sourceSacrificeRooms=false;
+     exhibition->preset.sacrifice.enabled=false;
+     restartExhibition(true);
++    if(development)setDevelopmentFrameCap(frameCap);
++}
++void Game::setDevelopmentFrameCap(int cap) {
++    if(!shortDevelopment())return;
++    if(cap<0||cap>1000)throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
++    exhibition->frameCap=cap;
++    SetTargetFPS(cap);
+ }
+ void Game::restartExhibition(bool title) {
+     if(!exhibition)return;
+@@ -182,7 +191,7 @@ void Game::restartExhibition(bool title) {
+     fresh.audioSettings=settings.audio;
+     fresh.audioStatus=status;
+     fresh.audioContext=context;
+-    fresh.debug=false;
++    fresh.debug=settings.development;
+     fresh.themeChoice=ThemeChoice::Canyon;
+     fresh.expeditionPacing=ExpeditionPacing::Compact;
+     fresh.launch(true);
+@@ -378,7 +387,7 @@ void Game::perform(Action action) {
+                 restartExhibition(true);return;
+             case Action::ExhibitionFullscreen:
+                 toggleDesktopFullscreen();return;
+-            default:return;
++            default:if(!shortDevelopment())return;break;
+             }
+             if(action==Action::Resume||action==Action::CloseControls)exhibition->inputReady=false;
+         }
+@@ -393,6 +402,19 @@ void Game::perform(Action action) {
+         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
+         if(journalVisible()&&action!=Action::CloseJournal&&action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
+         switch (action) {
++        case Action::DevelopmentFpsDown:case Action::DevelopmentFpsUp:case Action::DevelopmentFpsUncapped:
++            if(shortDevelopment()) {
++                constexpr int caps[]{30,60,90,120,144,165,240,360};
++                const int current=exhibition->frameCap;
++                int next=0;
++                if(action==Action::DevelopmentFpsUp) {
++                    for(int cap:caps)if(cap>current){next=cap;break;}
++                } else if(action==Action::DevelopmentFpsDown) {
++                    for(int cap:caps)if(current==0||cap<current)next=cap;
++                }
++                setDevelopmentFrameCap(next);
++            }
++            break;
+         case Action::NextStoryModelReview:
+             if(reviewStoryModel>=0)showStoryModelReview((reviewStoryModel+1)%8);
+             break;
+@@ -1226,7 +1248,7 @@ const RunSummary *Game::inspectedHistory() const {
+     return historyIndex >= 0 && size_t(historyIndex) < h.size() ? &h[size_t(historyIndex)] : nullptr;
+ }
+ void Game::debugInput() {
+-    if(exhibition)return;
++    if(exhibition&&!shortDevelopment())return;
+     if (IsKeyPressed(KEY_F1)) {
+         debug = !debug;
+         if (!debug) {
+@@ -1448,12 +1470,16 @@ Game::Menu Game::menuContext() const {
+     return Menu::None;
+ }
+ std::vector<Action> Game::menuActions() const {
+-    if(exhibition) {
++    if(exhibition&&!balanceOpen) {
+         if(controlsOpen)return {Action::CloseControls};
+         if(exhibition->confirmRestart)return {Action::ExhibitionCancel,Action::ExhibitionTitle};
+         if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionTrailer};
+         if((run&&run->dead)||screen==Screen::Summary)return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
+-        if(paused)return {Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
++        if(paused) {
++            std::vector<Action> actions{Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
++            if(shortDevelopment())actions.insert(actions.end(),{Action::OpenBalance,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped});
++            return actions;
++        }
+     }
+     const auto context=menuContext();
+     if(context==Menu::Balance) {
+@@ -1812,6 +1838,10 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
+                 TraceLog(LOG_INFO,"GDS: Idle visitor reset; entering attract mode");
+                 return;
+             }
++            if(shortDevelopment()&&balanceOpen) {
++                if(!updateBalanceInput())updateMenuInput();
++                return;
++            }
+             if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||
+                (run&&run->dead)||screen==Screen::Summary) {
+                 resetPointerInput();accumulator=0;
+diff --git a/src/core/Game.hpp b/src/core/Game.hpp
+index 780ba5ad..5f694551 100644
+--- a/src/core/Game.hpp
++++ b/src/core/Game.hpp
+@@ -142,7 +142,7 @@ enum class Action {
+     BalanceDoorsTab, DoorKeyCostDown, DoorKeyCostUp, ResetKeyedDoors, ToggleSourceRoomLocks, BalanceTreasureTab, ToggleTreasureUpgrade, SadOnionDown, SadOnionUp, ResetSadOnion, BalanceShopTab, ToggleShopHeart, ShopHeartPriceDown, ShopHeartPriceUp, ResetShopHeartPrice, BalanceShopHeartTab, BalanceShopKeyTab, ToggleShopKey, ShopKeyPriceDown, ShopKeyPriceUp, ResetShopKeyPrice, BalanceShopStockTab, ToggleShopVariation, ToggleSteamSaleDiscounts, ShopUpgradePriceDown, ShopUpgradePriceUp, ResetShopUpgradePrice, BalanceShopBombTab, ShopBombPriceDown, ShopBombPriceUp, ResetShopBombPrice, BalanceShopRedHeartTab, BalanceShopSoulHeartTab, ShopSoulHeartPriceDown, ShopSoulHeartPriceUp, ResetShopSoulHeartPrice, CycleShopCollectiblePool, CycleTreasureCollectiblePool, CricketHeadDown, CricketHeadUp, ResetCricketHead, BalanceMomsEyeTab, MomsEyeChanceDown, MomsEyeChanceUp, ResetMomsEye, BalanceFamiliarTab, BobbyMovementDown, BobbyMovementUp, BobbyIntervalDown, BobbyIntervalUp, BobbyDamageDown, BobbyDamageUp, BobbyShotDown, BobbyShotUp, ResetBrotherBobby, BalanceActiveTab, YumHealingDown, YumHealingUp, YumRechargeDown, YumRechargeUp, CycleActiveBinding, ResetYumHeart, UseActiveItem, BalanceTrinketTab, CancerDown, CancerUp, ToggleTrinketRewards, CycleTrinketBinding, ResetTrinkets, DropTrinket, ReviewPowerupFight, ReviewPowerupBoss, WhipDown, WhipUp, BalanceHaloTab, HaloSpeedDown, HaloSpeedUp, HaloRadiusDown, HaloRadiusUp, HaloContactDown, HaloContactUp, ResetHalo, BalanceBookTab, BookDurationDown, BookDurationUp, BookRechargeDown, BookRechargeUp, ResetBook, BalanceMonstroTab, ToggleMonstro, MonstroHealthDown, MonstroHealthUp, MonstroMovementDown, MonstroMovementUp, MonstroShotDown, MonstroShotUp, ResetMonstro, ToggleDuke, SelectLegacyBoss, SelectSeededBosses, CycleBossTuning, BalanceBossRewardTab, SelectBreakfastReward, SelectScrewReward, ScrewTearsDown, ScrewTearsUp, ScrewShotDown, ScrewShotUp, ResetScrew, BalancePropsTab, PropsOff, PropsSource, PropsTest, FireDamageDown, FireDamageUp, TogglePropRewards, BalancePillsTab, PurseCountDown, PurseCountUp, PillStrengthDown, PillStrengthUp, CyclePillBinding, ResetPills, UsePill, DropPill, BalanceTemperanceTab, BalanceBloodRewardsTab, CardPriceDown, CardPriceUp, BloodCostDown, BloodCostUp, BloodCycleDown, BloodCycleUp, BloodBreakDown, BloodBreakUp, BloodPayoutDown, BloodPayoutUp, BloodBagDown, BloodBagUp, IvCooldownDown, IvCooldownUp, CycleBloodOutcome, ResetTemperance, BalanceKeeperTab, ToggleKeeperDestruction, ToggleKeeperRewards, CycleKeeperOutcome, ResetKeeper, BalanceBloodExplosionsTab, ToggleBloodDestruction, ToggleBloodExplosionRewards, CycleBloodExplosionOutcome, ResetBloodExplosions, BalanceCoinDonationTab, ToggleCoinDonation, ToggleDonationDestruction, DonationCycleDown, DonationCycleUp, DonationJamDown, DonationJamUp, CycleDonationOutcome, ResetCoinDonation, BalanceShopProgressTab, ShopLevelDown, ShopLevelUp, ShopLevelEarned, BalanceBatteryTab, ToggleBatteries, BatteryChargeDown, BatteryChargeUp, BatteryPriceDown, BatteryPriceUp, ResetBatteries, BalanceGrabBagTab, ToggleGrabBags, GrabBagPriceDown, GrabBagPriceUp, ResetGrabBags, BagBombFuseDown, BagBombFuseUp, BagBombMovementDown, BagBombMovementUp, ToggleBagGoldenKeys, BalanceGoldenChestsTab, ToggleGoldenChests, GoldenChestCostDown, GoldenChestCostUp, ResetGoldenChests, ToggleWoodenChestLoot, BalanceHangerTab, ToggleHangerAvailable, HangerDown, HangerUp, ResetHanger, BalanceChestPoolTab, ToggleChestPoolHistory, BalanceSqueezyTab, ToggleSqueezyAvailable, SqueezyDown, SqueezyUp, SqueezyHeartsDown, SqueezyHeartsUp, ResetSqueezy, BalanceLatchKeyTab, ToggleLatchKeyAvailable, LatchLuckDown, LatchLuckUp, LatchKeysDown, LatchKeysUp, LatchSoulDown, LatchSoulUp, ResetLatchKey, ToggleSecretRooms, ToggleSuperSecretRooms, BalanceBeggarTab, ToggleCoinBeggar, BeggarCostDown, BeggarCostUp, BeggarCycleDown, BeggarCycleUp, CycleBeggarOutcome, ResetCoinBeggar, BalanceBeggarExplosionsTab, ToggleBeggarDestruction, ToggleBeggarBlastRewards, CycleBeggarBlastOutcome, ResetBeggarExplosions, BalanceSacrificeTab, ToggleSacrificeRooms, ToggleSacrifice, SacrificeCostDown, SacrificeCostUp, ResetSacrifice, ToggleSourceFloorContents,
+     ToggleVisualHelpers, NextStoryModelReview, ShotSizeLess, ShotSizeMore, // Append to preserve existing action IDs.
+     ExhibitionPlay, ExhibitionNewVisitor, ExhibitionRestart, ExhibitionCancel, ExhibitionTitle, ExhibitionFullscreen,
+-    ExhibitionTrailer
++    ExhibitionTrailer, DevelopmentFpsDown, DevelopmentFpsUp, DevelopmentFpsUncapped
+ };
+ class Game {
+   public:
+@@ -156,9 +156,13 @@ class Game {
+         float idleSeconds=0, attractAfter=60;
+         bool attract=false, wakeInputBlocked=false;
+         Vector2 lastPointer{};
++        bool development=false;
++        int frameCap=60; // Rendering only; zero means uncapped.
+     };
+     std::optional<Exhibition> exhibition;
+-    void enableExhibition();
++    void enableExhibition(bool development=false,int frameCap=60);
++    bool shortDevelopment() const { return exhibition && exhibition->development; }
++    void setDevelopmentFrameCap(int cap);
+     void restartExhibition(bool title);
+     using SceneryPicker =
+         std::function<std::optional<RayCollision>(const Simulation &, const Camera3D &, Ray)>;
+diff --git a/src/core/GameTuning.cpp b/src/core/GameTuning.cpp
+index 6f4ede90..a5f0903f 100644
+--- a/src/core/GameTuning.cpp
++++ b/src/core/GameTuning.cpp
+@@ -46,6 +46,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop) {
+     const bool zoomChanged=preset.defaultZoomPercent!=balancePreset.defaultZoomPercent;
+     const bool resize=run&&(preset.sourceFloorContents!=run->sourceFloorContents||preset.sourceSacrificeRooms!=run->sourceSacrificeRooms||preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
+     if(resize)run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents); // Constructs first; an invalid/unsafe edit leaves the expedition intact.
++    if(resize&&shortDevelopment())run->multiplyInitialRoomEnemies(exhibition->enemyCopies);
+     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
+     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
+     balanceDraft.tearsPerSecond=balancePreset.tearsPerSecond;balanceDraft.shotSpeed=balancePreset.shotSpeed;
+@@ -228,7 +229,9 @@ void Game::rememberBalancePreset() {
+     archiveBalance(balanceDraft);
+     balanceDraft.save(balanceDirectory/"next.json");
+     nextBalancePreset=balanceDraft;
++    if(shortDevelopment())exhibition->preset=balanceDraft;
+     balanceNotice=hasPendingMapChanges()?"Selected settings remembered for next expedition. Current map still awaits APPLY.":"Remembered for future expeditions and application restarts.";
++    if(shortDevelopment())balanceNotice=hasPendingMapChanges()?"Remembered for this session; map still awaits APPLY. Export for a later launch with --balance-preset.":"Remembered for this session. Export for a later launch with --balance-preset.";
+     error.clear();
+ }
+ RunSummary Game::configuredSummary() const {
+diff --git a/src/main.cpp b/src/main.cpp
+index 57ca08c7..117202f0 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -53,7 +53,8 @@ int main(int argc, char **argv) {
+     std::optional<dw::VisualStyle> styleChoice;
+     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
+     bool mute = false, explicitAudio = false, sandstorm = false;
+-    bool gdsDemo = false, fullscreen = false;
++    bool gdsDemo = false, shortDev = false, fullscreen = false;
++    std::optional<int> developmentFrameCap;
+     std::filesystem::path gdsDataDirectory;
+     std::optional<bool> canyonRiver;
+     dw::ThemeChoice themeChoice = dw::ThemeChoice::Canyon;
+@@ -106,6 +107,17 @@ int main(int argc, char **argv) {
+     for (int i = 1; i < argc; ++i) {
+         std::string arg = argv[i];
+         if(arg=="--gds-demo")gdsDemo=true;
++        else if(arg=="--short-dev")shortDev=true;
++        else if(arg=="--fps-cap"&&i+1<argc) {
++            const std::string value=argv[++i];int cap=0;
++            if(value!="uncapped") {
++                const auto parsed=std::from_chars(value.data(),value.data()+value.size(),cap);
++                if(parsed.ec!=std::errc{}||parsed.ptr!=value.data()+value.size()||cap<0||cap>1000) {
++                    std::cerr<<"--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n";return 2;
++                }
++            }
++            developmentFrameCap=cap;
++        }
+         else if(arg=="--gds-data-dir"&&i+1<argc)gdsDataDirectory=argv[++i];
+         else if(arg=="--fullscreen")fullscreen=true;
+         else if (arg == "--save" && i + 1 < argc) {
+@@ -380,7 +392,9 @@ int main(int argc, char **argv) {
+             }
+         } else if (arg == "--help") {
+             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
+-                         "  --gds-data-dir DIR  Separate exhibition session directory (optional)\n"
++                         "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
++                         "  --fps-cap N         Short-dev render limit: 1-1000, or uncapped / 0 (default 60)\n"
++                         "  --gds-data-dir DIR  Override GDS/short-dev session directory (optional)\n"
+                          "  --fullscreen        Start fullscreen (native on Linux, borderless on Windows)\n";
+             std::cout << "DeathWard\n  --practice-batch4     Play Bouncer/Quakey/Gas Dwarf/two Clacks\n  --practice-batch3     Play the five Charger-family enemies\n  --practice-batch2     Play Fly/Pooter/Attack Fly/Spider/Mulligan practice encounter\n  --expedition         Start directly in a playable expedition\n  --editor             Open the 3D town editor\n  --town DIRECTORY     "
+                          "Town pack to edit (with --editor)\n  --save PATH          Separate campaign file\n "
+@@ -467,15 +481,18 @@ int main(int argc, char **argv) {
+             return 2;
+         }
+     }
++    if(gdsDemo&&shortDev){std::cerr<<"Choose --gds-demo or --short-dev, not both\n";return 2;}
++    if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
++    gdsDemo=gdsDemo||shortDev;
+     if(gdsDemo) {
+         for(int i=1;i<argc;++i) {
+             const std::string option=argv[i];
+-            if(option=="--gds-demo"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
+-            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"){++i;continue;}
+-            std::cerr<<"--gds-demo cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
++            if(option=="--gds-demo"||option=="--short-dev"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
++            if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"){++i;continue;}
++            std::cerr<<(shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
+         }
+     } else if(!gdsDataDirectory.empty()) {
+-        std::cerr<<"--gds-data-dir requires --gds-demo\n";return 2;
++        std::cerr<<"--gds-data-dir requires --gds-demo or --short-dev\n";return 2;
+     }
+     if(int(reviewSuperSecretRoom)+int(reviewSecretRoom)+int(bool(reviewSourceRoom))+int(bool(reviewRoom))+int(reviewShopPurchase)+int(reviewShopKeyPurchase)+int(reviewShopStock)+int(reviewShopBattery)+int(reviewShopGrabBag)+int(reviewPowerups)+int(reviewTrinkets)+int(reviewActives)>1){std::cerr<<"Choose one review room option\n";return 2;}
+     if((reviewSuperSecretRoom||reviewSecretRoom||reviewSourceRoom||reviewRoom||reviewShopPurchase||reviewShopKeyPurchase||reviewShopStock||reviewShopBattery||reviewShopGrabBag||reviewPowerups||reviewTrinkets||reviewActives)&&(!startExpedition||fullExperience||startEditor||startCinematic||intro||benchmark||practiceBatch||smoke)) {
+@@ -542,16 +559,16 @@ int main(int argc, char **argv) {
+     }
+     try {
+         if(gdsDemo) {
+-            const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/"gds-demo":gdsDataDirectory;
++            const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/(shortDev?"short-dev":"gds-demo"):gdsDataDirectory;
+             std::filesystem::create_directories(root);
+             const auto session=root/("session-"+std::to_string(std::chrono::system_clock::now().time_since_epoch().count()));
+             if(!std::filesystem::create_directory(session))throw std::runtime_error("Could not create a fresh GDS session directory");
+             save=session/"campaign.save";
+-            std::cout<<"GDS session: "<<session<<'\n';
++            std::cout<<(shortDev?"Short development session: ":"GDS session: ")<<session<<'\n';
+         }
+         dw::prepareBrowserFiles();
+         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
+-        InitWindow(1440, 900, gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
++        InitWindow(1440, 900, shortDev?"Roughshod | Short development":gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
+         if (!IsWindowReady())
+             throw std::runtime_error("Cannot create a graphics window");
+ #ifndef __EMSCRIPTEN__
+@@ -645,7 +662,7 @@ int main(int argc, char **argv) {
+                     throw std::runtime_error("Could not reload the upgraded town navigation.");
+                 game.updateCamera(1);
+             }
+-        if(gdsDemo)game.enableExhibition();
++        if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60));
+         if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
+             game.launch(true);
+             if(!game.run)throw std::runtime_error(game.error);
+diff --git a/src/render/Renderer.cpp b/src/render/Renderer.cpp
+index 42b93562..f28bc349 100644
+--- a/src/render/Renderer.cpp
++++ b/src/render/Renderer.cpp
+@@ -3610,7 +3610,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
+     if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false);
+     panel(0,0,1280,800,{12,15,19,220});
+     text("ROUGHSHOD",80,64,76,Paper);
+-    text("GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
++    text(game.shortDevelopment()?"SHORT DEVELOPMENT / GDS BASE":"GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
+     Action action=Action::None;
+     const auto soundLabel=game.audioStatus==AudioStatus::Disabled?"AUDIO DISABLED AT LAUNCH":
+         game.audioStatus==AudioStatus::Unavailable?"AUDIO DEVICE UNAVAILABLE":
+@@ -3676,6 +3676,22 @@ Action Renderer::exhibitionPanel(const Game &game) {
+         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
+         choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
+         choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
++        if(game.shortDevelopment()) {
++            panel(650,252,550,450,Panel);
++            text("DEVELOPER TOOLS",680,275,24,Gold);
++            if(button(Action::OpenBalance,"TUNING / EXPORT PRESET",680,325,490,48))action=Action::OpenBalance;
++            const auto cap=game.exhibition->frameCap;
++            text("FPS LIMIT  "+(cap?std::to_string(cap):std::string("UNCAPPED")),680,409,17,Paper,210);
++            if(button(Action::DevelopmentFpsDown,"-",900,395,50,42))action=Action::DevelopmentFpsDown;
++            if(button(Action::DevelopmentFpsUp,"+",960,395,50,42))action=Action::DevelopmentFpsUp;
++            if(button(Action::DevelopmentFpsUncapped,"UNCAPPED",1020,395,150,42))action=Action::DevelopmentFpsUncapped;
++            text("F1   Enable / disable developer shortcuts",680,469,17,Paper);
++            text("`    Show / hide cheat panel",680,504,17,Paper);
++            text("F2   Invincibility    F3   Clear enemies",680,539,17,Paper);
++            text("F12  Next room    Shift+F12  Restart room",680,574,17,Paper);
++            text("No automatic idle reset",680,625,15,Muted);
++            text("Next launch: --fps-cap "+(cap?std::to_string(cap):std::string("uncapped")),680,658,14,Teal);
++        }
+     }
+     if(!game.error.empty()) {
+         panel(70,706,1140,48,{76,34,30,250});wrap(game.error,84,717,1100,14,Paper);
+@@ -3684,6 +3700,14 @@ Action Renderer::exhibitionPanel(const Game &game) {
+     return action;
+ }
+ Action Renderer::draw(const Game &game) {
++    const auto action=drawContent(game);
++    if(game.shortDevelopment()) {
++        panel(1160,2,96,18,Panel);
++        text(std::to_string(GetFPS())+" FPS",1170,5,12,Teal);
++    }
++    return action;
++}
++Action Renderer::drawContent(const Game &game) {
+     exhibitionPresentation_=game.exhibition.has_value();
+     keyboardFocus_=game.keyboardFocus();
+     visualStyle = game.visualStyle;
+@@ -3711,6 +3735,7 @@ Action Renderer::draw(const Game &game) {
+         return Action::None;
+     }
+     trailer_.stop();
++    if(game.shortDevelopment()&&game.balanceOpen)return balancePanel(game);
+     if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
+         game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
+     Action action = Action::None;
+diff --git a/src/render/Renderer.hpp b/src/render/Renderer.hpp
+index e9389daa..c013a674 100644
+--- a/src/render/Renderer.hpp
++++ b/src/render/Renderer.hpp
+@@ -98,6 +98,7 @@ class Renderer {
+     }
+ 
+   private:
++    Action drawContent(const Game &game);
+     bool exhibitionPresentation_=false;
+     std::string displayText(const std::string &value) const;
+     MainFont mainFont_;

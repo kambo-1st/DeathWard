@@ -1,0 +1,38 @@
+[
+  {
+    "arguments": [
+      "--help"
+    ],
+    "exit": 0,
+    "expected": 0,
+    "output": "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n  --short-dev         GDS-based development: FPS, tools, no idle reset\n  --gds-data-dir DIR  Override GDS/short-dev session directory (optional)\n  --fullscreen        Start fullscreen (native on Linux, borderless on Windows)\nDeathWard\n  --practice-batch4     Play Bouncer/Quakey/Gas Dwarf/two Clacks\n  --practice-batch3     Play the five Charger-family enemies\n  --practice-batch2     Play Fly/Pooter/Attack Fly/Spider/Mulligan practice encounter\n  --expedition         Start directly in a playable expedition\n  --editor             Open the 3D town editor\n  --town DIRECTORY     Town pack to edit (with --editor)\n  --save PATH          Separate campaign file\n  --balance-preset PATH  Load and remember player/enemy/view/map settings\n  --seed NUMBER        Repeatable expedition seed\n  --review-shop-stock     Shop stock review: 20 test coins, four red half-hearts\n --review-shop-grab-bag  Natural grab bag stock + 20 test coins (seed5)\n --review-model-batch      Three-model visual fixture with 20 test coins\n --review-support-details  Shop and test miner; cup, dropped hat and debris review\n --review-story-models    Interactive case, evidence and town-board review\n --review-scene-models      Natural stump pedestal and two test carry/throw bombs\n --review-medicine-models   Three pill flasks and Temperance; normal health\n --review-pickup-models     Full/half hearts, 1/5/10 coins, single/double TNT; test injury\n --review-breakable-models  Three test props: clay pot, TNT box, powder barrel\n --review-final-models  Six final stat/protection pickup models\n --review-provision-models  Seven provision and medical pickup models\n --review-supply-models  TNT box, tonic and sale register pickup review\n --review-fly-models  Eye lamp, defensive bees and attack helper review\n --review-collectible-models  Case, rope and skull test pickup review\n --review-support-models   Coffin, blood pump and test eagle review\n --review-sacrifice        Start beside a generated sacrifice spike plate\n --review-beggar-explosions  Hidden mine / ordinary beggar bombing review\n --review-coin-beggar        Hidden mine review with 20 labeled test coins\n --review-super-secret-room   Start outside a generated super-secret entrance\n --review-secret-room   Start outside a generated secret entrance\n --review-latch-key     Golden-chest Latch Key example / one test key\n --review-squeezy       Golden-chest Squeezy example / one test key\n --review-chest-pool    Four golden-chest examples / four test keys\n --review-wire-coat-hanger  Two labelled golden chest examples / two test keys\n --review-golden-chest  Source87 chest + labelled ordinary/gold test keys\n --review-golden-key    Natural gold-key bag + labelled test exit lock\n --review-shop-battery   Natural battery stock + test Yum Heart/20 coins (seed15)\n --review-shop-key       Key + heart shop test: 2 red hearts, zero keys, at least 8 coins\n --review-shop-purchase  Shop test start: 2 red hearts and at least 3 coins; repeats on retry\n --review-actives        Labelled Yum Heart / Book of Shadows swap review\n --review-trinkets       Labelled Cancer / Whip Worm pickup and swap review\n --review-powerups       Labelled four-category pickup/combat review in the main game\n --review-room N         Enter displayed generated room N on launch/retry\n --review-source-room N  Enter an existing generated source room on expedition launch/retry\n  --theme NAME         seeded, mine or canyon (default)\n  --hub NAME           black-creek, frontier or redstone\n  --smoke              Render a scripted scene, then exit\n  --scene NAME         combat, health, hub, key, power, reward, empty, cheats, boss, summary, demolition, demolition-open, demolition-run,\n                      build-bank, build-shrapnel, build-return, build-braid,\n                      profile-quarry, profile-works, profile-storm,\n                      boss-reward,\n                      enemy-TYPE.VARIANT.SUBTYPE (isolated enemy capture; with --smoke)\n  --benchmark          Render the 100-enemy / 600-shot stress scenario\n  --frames N           Scripted frame count (default 180)\n  --screenshot PATH    Save a PNG before scripted exit\n  --enemy-hit FRAME DAMAGE  Damage the isolated enemy on this frame; repeat for scripted phases\n  --enemy-status FRAME fear|confusion|freeze|slow|poison|burn|shrink|charm DURATION  Apply source-frame status; 0 removes (isolated smoke scene)\n  --enemy-partner-hit FRAME DAMAGE  Damage its current linked part (smoke capture only)\n  --enemy-terrain MODE  cover, river, hop-cover or dung; isolated collision capture\n  --enemy-camera-follow  Keep the captured enemy/death position in view (smoke only)\n  --enemy-flame-hit FRAME DAMAGE / --enemy-burn-hit FRAME DAMAGE  Typed damage probes\n  --enemy-fire FRAME  Place a real damaging flame at the isolated enemy\n  --enemy-player-attack FRAME X Z  Use the actual attack input toward a relative target\n  --enemy-item KEY  Grant an installed item in the isolated enemy test\n  --enemy-clear FRAME / --enemy-reenter FRAME  Exercise room lifecycle in an isolated enemy test\n  --enemy-flooded  Set the isolated room's flooded gameplay condition\n  --enemy-champion ID   Force ordinary champion modifier (0-25)\n  --enemy-count N       1..64 actors in an isolated enemy smoke scene\n  --art-poc           Redstone art experiment (F6 compares in hub/editor)\n  --style NAME        original, cel, comic, painted, poster, noir, retro,\n                      woodcut, watercolor, pencil, ink, diorama, cinema, crt, spectral, sumi (alias: okami), matte\n                      F6 cycles in hubs/editors; Pause selects in missions\n  --cel-shading       Alias for --style cel\n  --sandstorm         Start with the sandstorm on; K toggles in any map\n  --intro             Play the Westbound opening (combine with --cinematic to edit)\n  --full-experience   Logos, three save slots, settings and the story opening\n  --slots DIRECTORY   Store full-experience slots in a separate folder\n  --cinematic         Open the separate Cinematic Editor\n  --sequence PATH     Cinematic file to edit (default: arrival.cinematic in hub)\n  --cinematic-at SEC  Preview a specific timeline time\n  --expedition-pacing NAME  compact (default), growing, classic, corridors or rooms\n  --canyon-river MODE  on (default) or off; applies to new canyon missions\n  --mute              Skip audio initialization\n  --audio             Enable audio in scripted checks (silent by default)\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--gds-demo"
+    ],
+    "exit": 2,
+    "expected": 2,
+    "output": "Choose --gds-demo or --short-dev, not both\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--save",
+      "unused.save"
+    ],
+    "exit": 2,
+    "expected": 2,
+    "output": "--short-dev cannot be combined with --save. Personal saves and review modes are kept separate.\n"
+  },
+  {
+    "arguments": [
+      "--gds-data-dir",
+      "unused"
+    ],
+    "exit": 2,
+    "expected": 2,
+    "output": "--gds-data-dir requires --gds-demo or --short-dev\n"
+  }
+]

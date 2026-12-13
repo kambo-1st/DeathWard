@@ -91,6 +91,7 @@ SkinnedModel::~SkinnedModel() {
     unload();
 }
 void SkinnedModel::unload(Asset &a) {
+    ++generation_;
     std::set<unsigned> textures;
     for (int n = 0; n < a.model.materialCount; ++n)
         for (int map = 0; map <= MATERIAL_MAP_BRDF; ++map) {
@@ -194,6 +195,50 @@ Transform SkinnedModel::sample(const Clip &c, double seconds, size_t bone) const
     const size_t first = std::min(size_t(frame), c.frames.size() - 1),
                  next = std::min(first + 1, c.frames.size() - 1);
     return mix(c.frames[first][bone], c.frames[next][bone], frame - float(first));
+}
+size_t SkinnedModel::poseByteSize() const {
+    size_t bytes=asset_.world.size()*sizeof(Transform);
+    for(int i=0;i<asset_.model.meshCount;++i) {
+        const auto &mesh=asset_.model.meshes[i];
+        bytes+=size_t(mesh.vertexCount)*3*sizeof(float)*(mesh.animNormals?2:1);
+    }
+    return bytes;
+}
+bool SkinnedModel::capturePose(PoseSnapshot &snapshot) const {
+    if(!loaded())return false;
+    // Release retained storage when a pool entry changes model or generation.
+    if(snapshot.owner!=this||snapshot.generation!=generation_)snapshot={};
+    snapshot.owner=this;snapshot.generation=generation_;snapshot.bones=asset_.world;
+    snapshot.meshes.resize(size_t(asset_.model.meshCount));
+    for(int i=0;i<asset_.model.meshCount;++i) {
+        const auto &mesh=asset_.model.meshes[i];auto &data=snapshot.meshes[size_t(i)];
+        const auto count=size_t(mesh.vertexCount)*3;
+        data.positions.assign(mesh.animVertices,mesh.animVertices+count);
+        if(mesh.animNormals)data.normals.assign(mesh.animNormals,mesh.animNormals+count);
+        else data.normals.clear();
+    }
+    return true;
+}
+bool SkinnedModel::restorePose(const PoseSnapshot &snapshot) {
+    if(!loaded()||snapshot.owner!=this||snapshot.generation!=generation_||
+       snapshot.bones.size()!=asset_.world.size()||snapshot.meshes.size()!=size_t(asset_.model.meshCount))return false;
+    // Validate the entire snapshot before changing any model state.
+    for(int i=0;i<asset_.model.meshCount;++i) {
+        const auto &mesh=asset_.model.meshes[i];const auto &data=snapshot.meshes[size_t(i)];
+        const auto count=size_t(mesh.vertexCount)*3;
+        if(data.positions.size()!=count||data.normals.size()!=(mesh.animNormals?count:0))return false;
+    }
+    asset_.world=snapshot.bones;
+    for(int i=0;i<asset_.model.meshCount;++i) {
+        const auto &mesh=asset_.model.meshes[i];const auto &data=snapshot.meshes[size_t(i)];
+        std::copy(data.positions.begin(),data.positions.end(),mesh.animVertices);
+        rlUpdateVertexBuffer(mesh.vboId[0],mesh.animVertices,int(data.positions.size()*sizeof(float)),0);
+        if(mesh.animNormals) {
+            std::copy(data.normals.begin(),data.normals.end(),mesh.animNormals);
+            rlUpdateVertexBuffer(mesh.vboId[2],mesh.animNormals,int(data.normals.size()*sizeof(float)),0);
+        }
+    }
+    return true;
 }
 bool SkinnedModel::pose(double phase, float walking, float alternate) {
     auto &a = asset_;

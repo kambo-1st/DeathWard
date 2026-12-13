@@ -1,0 +1,88 @@
+[
+  {
+    "arguments": [
+      "--help"
+    ],
+    "exit": 0,
+    "output": "  --short-dev         GDS-based development: FPS, tools, no idle reset\n  --fps-cap N         Short-dev render limit: 1-1000, or uncapped / 0 (default 60)"
+  },
+  {
+    "arguments": [
+      "--fps-cap",
+      "120"
+    ],
+    "exit": 2,
+    "output": "--fps-cap requires --short-dev\n"
+  },
+  {
+    "arguments": [
+      "--gds-demo",
+      "--fps-cap",
+      "0"
+    ],
+    "exit": 2,
+    "output": "--fps-cap requires --short-dev\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap"
+    ],
+    "exit": 2,
+    "output": "Unknown or incomplete option: --fps-cap\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "-1"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "1001"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "120.5"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "60fps"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "nonsense"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  },
+  {
+    "arguments": [
+      "--short-dev",
+      "--fps-cap",
+      "99999999999999999999"
+    ],
+    "exit": 2,
+    "output": "--fps-cap expects uncapped, 0, or a whole number from 1 to 1000\n"
+  }
+]

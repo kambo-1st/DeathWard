@@ -46,6 +46,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop) {
     const bool zoomChanged=preset.defaultZoomPercent!=balancePreset.defaultZoomPercent;
     const bool resize=run&&(preset.sourceFloorContents!=run->sourceFloorContents||preset.sourceSacrificeRooms!=run->sourceSacrificeRooms||preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
     if(resize)run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents); // Constructs first; an invalid/unsafe edit leaves the expedition intact.
+    if(resize&&shortDevelopment())run->multiplyInitialRoomEnemies(exhibition->enemyCopies);
     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
     balanceDraft.tearsPerSecond=balancePreset.tearsPerSecond;balanceDraft.shotSpeed=balancePreset.shotSpeed;
@@ -228,7 +229,9 @@ void Game::rememberBalancePreset() {
     archiveBalance(balanceDraft);
     balanceDraft.save(balanceDirectory/"next.json");
     nextBalancePreset=balanceDraft;
+    if(shortDevelopment())exhibition->preset=balanceDraft;
     balanceNotice=hasPendingMapChanges()?"Selected settings remembered for next expedition. Current map still awaits APPLY.":"Remembered for future expeditions and application restarts.";
+    if(shortDevelopment())balanceNotice=hasPendingMapChanges()?"Remembered for this session; map still awaits APPLY. Export for a later launch with --balance-preset.":"Remembered for this session. Export for a later launch with --balance-preset.";
     error.clear();
 }
 RunSummary Game::configuredSummary() const {
