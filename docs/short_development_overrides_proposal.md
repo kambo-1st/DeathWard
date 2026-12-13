@@ -1,50 +1,77 @@
 # Short-development overrides proposal
 
-Status: design proposal, 2026-12-13. The user selected adding optional dynamite
-to the GDS testing map, then requested a simpler settings interface and reusable
-overrides. This document proposes that interface and persistence contract;
-it does not indicate that the feature is already implemented.
+Status: design proposal, updated 2026-12-13. The user selected adding optional
+dynamite to the GDS testing map, then requested a simpler settings interface and
+reusable overrides. Their latest requirements are direct text entry for values,
+a completely different classic Windows-style appearance, and the ability to open
+the editor in a separate desktop window. This document specifies that interface
+and persistence contract; the editor and dynamite override are not implemented.
 
 ## First playable delivery
 
-Add a short-development Overrides panel with one supported addition:
-starting-room dynamite, Off / +1 / +2 / +3. Recommend +2 for the first test.
+Add a short-development Overrides editor with one supported addition:
+starting-room dynamite, entered directly as a number. Recommend 2 for the first
+test; 0 disables the addition. Provide optional small-step spinner arrows, with
+clear integer/range validation. Direct entry is required, not just fixed presets.
 Use the existing ordinary dynamite pickup assets, collection and inventory rules.
-+3 is a +2 bundle and a +1 stick, not a new pickup subtype.
+An amount of 3 is a +2 bundle and a +1 stick, not a new pickup subtype. The final
+supported amount range must be shown beside the field and validated against
+placement/capacity limits; do not silently clamp or discard requested supply.
 
 Keep seed 72 and the accepted GDS baseline. Ordinary GDS exhibition launches
 remain unchanged unless a future request explicitly selects these overrides.
 
-The first delivery includes Apply, named Save/Load, CLI loading, and a visible
-list of active changes. It does not require migrating every historical tuning
-control before the dynamite can be tested.
+The first delivery includes a separate desktop window, direct numeric entry,
+Apply, named Save/Load, CLI loading, and a visible list of active changes. It does
+not require migrating every historical tuning control before dynamite is testable.
 
 ## Interface
 
-Replace the short-dev entry point with **Overrides**. Show the selected baseline,
-seed and override profile at the top. Provide a searchable list of named saved
-profiles, rather than requiring users to type session-directory paths.
+Replace the short-dev entry point with **Open Overrides Editor**. Open a real
+desktop window with its own title bar and normal minimize/maximize/close controls,
+independent movement and resizing, and support for placement on another monitor.
+Reopening focuses the existing editor for that game session. Closing the editor
+does not close the game. Support both Linux and Windows.
+
+Show the connected game session, selected baseline, seed and override profile at
+the top. Provide named saved profiles and ordinary Open/Save As file dialogs,
+rather than requiring users to type session-directory paths.
 
 Proposed first screen:
 
 ```text
-OVERRIDES                 Baseline: GDS       Seed: 72
-Profile: Dynamite testing                  Load...  Save as...
+Roughshod Overrides                              _  []  X
+File   Edit   View
+Connected: Short-dev     Base: GDS     Seed: 72
+Profile: Dynamite testing
 
 ROOMS & PICKUPS
-Starting-room dynamite              [ Off | +1 | +2 | +3 ]
+Setting                     Value        Base     Reset
+Starting-room dynamite       [ 2      ]   0        [Reset]
 Placed once per fresh floor at an accessible starting-room location.
 
 YOUR CHANGES
-Starting-room dynamite              Off -> +2        Reset
+Starting-room dynamite       0 -> 2
 
 1 unapplied change
-                                      Discard   Apply changes
+                  [Discard] [Apply changes] [Save overrides]
 ```
 
-Use the game's accepted visual style, with regular label/value columns, short
-explanations and readable spacing. Hide implementation identifiers and source
-parity notes under Advanced details.
+Use a completely distinct classic Windows 95/2000 utility style: light grey
+panels, square bevelled borders, white inset text fields, dark standard UI text,
+compact menu bars, and blue selection/focus highlights. Use a readable regular UI
+font, not the game's decorative Western lettering. Preserve crisp alignment and
+legible scaling on modern displays. No parchment, game HUD cards or Western art.
+
+Every numeric setting supports typing a full value, selecting/replacing text,
+copy/paste, decimals where appropriate, and Tab navigation. Optional small-step
+spinners are supplementary. Enter validates the current field but never applies
+the whole draft; Escape cancels the current field edit. Invalid fields show an
+adjacent explanation and prevent Apply without losing the user's text. Use
+checkboxes for booleans and labelled lists for enumerated choices. Display units
+beside values and use aligned Setting / Value / Base / Reset columns.
+
+Hide implementation identifiers and source parity notes under Advanced details.
 
 As existing controls migrate, use these task groups:
 
@@ -55,8 +82,30 @@ As existing controls migrate, use these task groups:
 
 Add search and a Changed only filter as the list grows. The summary of changes
 and each setting's Reset-to-baseline action should be visible from the outset.
-Legacy controls remain reachable through Advanced tuning during migration;
-do not claim that they already participate in the new override workflow.
+Legacy controls remain reachable through the game's Advanced tuning during
+migration; do not claim that they already participate in the new override
+workflow. The normal game artwork and HUD retain their existing style.
+
+## Separate-window connection
+
+Implement the editor as a desktop companion connected locally to one running
+short-dev session. Keep the existing raylib game renderer and its window intact.
+The specific desktop UI library is an implementation choice, to be checked for
+Linux/Windows packaging before selection; this proposal adds no dependency yet.
+
+The game supplies supported setting metadata, baseline values, current applied
+values and a configuration revision. The editor holds its draft and sends a
+validated Apply request. The game validates again and applies changes at a safe
+simulation boundary, returning the actual accepted values or a specific error.
+Bind the local connection to the launched session; never accidentally edit another
+running game instance. No network service or account is required.
+
+Opening or focusing the editor must not silently change the game's pause state.
+Include an explicit Pause/Resume control and visible state so testing can continue
+beside the editor. Text entry and shortcuts must not reach gameplay; clear held
+movement/firing input when game focus is lost. Disconnects must be visible and
+must not leave partially applied changes. Detect stale drafts if the game
+configuration changed elsewhere before Apply.
 
 ## One editing workflow
 
@@ -160,8 +209,15 @@ dynamite frequency policy.
 - Actual pickup collection grants the configured amount, once.
 - Repeat Apply, revisit, save/load, retry and new run follow the collection contract.
 - UI Save/Load and fresh-process CLI loading reproduce the same configuration.
+- Separate-window open/focus/close, movement across monitors, resizing and display
+  scaling work on Linux and Windows. Closing it leaves the game running.
+- Typing, decimals, clipboard, keyboard navigation and invalid-value feedback work;
+  editor input does not trigger game movement, shooting or dynamite placement.
+- Apply targets the connected session, rejects stale/invalid edits atomically,
+  and preserves explicit pause state across focus changes and reconnects.
 - Malformed/incompatible files leave both live state and existing files intact.
 - Hidden helpers, accepted assets, combat balance and frozen GDS packages remain.
 
-Next: implement this narrow panel and dynamite override, then review it in the
-main game before migrating the remaining tuning controls.
+Next: implement the separate classic-style editor, the dynamite override and
+persistent Save/Load, then review them beside the main game before migrating
+the remaining tuning controls.

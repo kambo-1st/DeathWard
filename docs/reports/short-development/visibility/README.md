@@ -9,8 +9,9 @@ combat, collisions, animation clocks and room activation remain unchanged.
 committed pose-cache binary to 180.7 FPS in both filtered repeats, about 56%.**
 The live combat view shows little consistent improvement: its preserved baseline
 is 132.7 FPS, versus 131.6/138.1 FPS with filtering. Linux and Windows image,
-shadow, resize, state and existing GDS regressions pass. The previous checkpoint
-is preserved; no new commit/push is selected.
+shadow, resize, state and existing GDS regressions pass. The user subsequently
+requested the current-work checkpoint: implementation, tests, evidence and the
+initial overrides proposal are committed as `eaf6ea36`. No push was requested.
 
 ## Measurements
 
@@ -40,8 +41,9 @@ and does not remove models merely because cliffs might obscure them.
 Detailed cached/filtered animation sampling plus deformation costs 0.943 ms at
 the entrance and 2.751 ms in room 3. Rendering submits in 4.403/6.481 ms in those
 detailed runs. Instrumented timings are attribution, not headline FPS controls.
-Remaining CPU skinning is the next substantial candidate, especially in combat;
-GPU skinning requires its own shader/normal/shadow/outline equivalence checks.
+Remaining CPU skinning accounts for substantial work, especially in combat.
+The user explicitly chose to retain CPU deformation after discussing GPU
+skinning. No GPU conversion is selected; keep the cache and visibility filtering.
 
 ## Geometry and shadow guarantees
 
@@ -112,7 +114,8 @@ profiling evidence and frozen GDS packages remain separate and preserved.
 Run the updated `deathward_pose_cache_tests` and `deathward_gds_tests` on a
 graphics-capable desktop. `build.py`, the emitted `build.cmd`, `batch.ps1` and
 `summarize.py` reproduce the Windows comparisons without modifying production
-source for instrumentation. No commit/push is selected by this task.
+source for instrumentation. The later requested checkpoint is recorded above;
+raw binaries and captures remain outside Git.
 
 `verification.json` confirms all 229 protected model/GDS inputs and 365 prior
 profiling artifacts remain exact, all 16 runs complete, and both paired-state
