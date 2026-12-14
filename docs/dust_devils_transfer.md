@@ -20,7 +20,10 @@
 ## Current playable review
 
 **15 December · [Small-room stair and river turn](reports/dust-devils/river-paths/README.md)**
+
 The wider navigation test found flooded stair approaches on compact boundary layouts and an early turn into deep water on seed 273. The first eight failing walks passed on the updated Linux build. The [matched seed 61 views](reports/dust-devils/river-paths/README.md) show the bank before and after the change. Wider checks remain in progress. In the separate normal-damage test of the earlier build the automated player finished 15 of 17 campaigns and died on seeds 2 and 15.
+
+A ninth case put a guaranteed key inside the waterfall pool. [Seed 123](reports/dust-devils/river-paths/key.txt) now reaches the exit on both desktop test builds. This additional fix is in source. The launchers below retain their matching saves and executables.
 
 **15 December · [Roughshod rivers and fire contact](reports/dust-devils/bend/README.md)**
 

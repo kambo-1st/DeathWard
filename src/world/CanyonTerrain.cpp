@@ -214,10 +214,16 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     for(const auto &path:field.trails)
         for(size_t i=1;i<path.size();++i)
             reserved.push_back({path[i-1],path[i],1.5f});
-    // A spillway has a rock back and a plunge pool. Keep both away
-    // from every trail, including elevated stair approaches.
-    auto clearance=[&](Vector3 p) {
+    // Guaranteed keys can be off the trail. Keep the route to each key
+    // clear of both the spillway's rock back and its plunge pool.
+    auto keyClearance=[&](Vector3 p) {
         float d=1000;
+        for(const auto &key:arena.keys)
+            d=std::min(d,lineDistance(p,arena.rooms[key.room].center,key.position));
+        return d;
+    };
+    auto clearance=[&](Vector3 p) {
+        float d=keyClearance(p);
         for(const auto &route:reserved)
             d=std::min(d,lineDistance(p,route.a,route.b));
         return d;
@@ -344,7 +350,9 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         const float z=std::abs(dot(offset,{-f.flow.z,0,f.flow.x}));
         if(z<4 && x>-2 && x<3) {
             const float weight=(1-smooth(1.6f,3.8f,z))*smooth(-2.f,0.f,x)*(1-smooth(.5f,3.f,x));
-            h=std::lerp(h,std::min(h,-.8f),weight);
+            // When all candidate sites are tight, preserve the native
+            // wading shelf below the key and blend it into the pool.
+            h=std::lerp(h,std::min(h,-.8f),weight*smooth(2.f,3.5f,keyClearance(p)));
         }
         // The fixed stair and chute can extend beyond a small perimeter
         // room. Follow the actual fork and its 2.35-wide survey cuts so

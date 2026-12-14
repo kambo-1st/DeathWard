@@ -1,0 +1,50 @@
+Linux diagnostic, before protecting the key
+KEY seed 15857969311440292840 kind 2 water 1 sweep 0 height -0.236716 survey 1 center -1.035684,0.850000,77.937050 falls 5.278828,0.000000,80.925301 deck -5.043018,0.000000,45.905071
+MISS seed 123 floor 4 scale 0.750000 key 4 -> 4 got 4 at 1.000000,0.850000,81.000000 from -3.250999,0.850000,69.099266 wanted 2.964315,0.850000,80.937050 steps 159 blocked 1 CHEAT / room cleared. All combat seals open.
+FAIL 123 75 physical walk
+
+Linux walk after repair
+WALK seed 123 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 123 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 123 floor 3 scale 0.750000 rooms 12 boss 906
+WALK seed 123 floor 4 scale 0.750000 rooms 14 boss 68
+WALK seed 123 floor 5 scale 0.750000 rooms 15 boss 20
+PASS 123 scale 0.75 floors 5 visited 61 crossings 118 locked 11 keys 13
+
+Windows x64 navigation checks after repair
+Test project E:/Roughshod/canyon-transfer/work/cmake
+    Start 207: canyon_river_turn
+    Start 206: canyon_river_stair
+1/3 Test #206: canyon_river_stair ...............   Passed    8.83 sec
+    Start 208: canyon_river_key
+2/3 Test #208: canyon_river_key .................   Passed    8.18 sec
+3/3 Test #207: canyon_river_turn ................   Passed   17.20 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =  17.35 sec
+WALK seed 123 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 123 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 123 floor 3 scale 0.750000 rooms 12 boss 906
+WALK seed 123 floor 4 scale 0.750000 rooms 14 boss 68
+WALK seed 123 floor 5 scale 0.750000 rooms 15 boss 20
+PASS 123 scale 0.75 floors 5 visited 61 crossings 118 locked 11 keys 13
+
+Linux navigation, fire, river and map checks
+Test project /home/kambo/workspace/DeathWard/build
+    Start 206: canyon_ford
+    Start 210: canyon_river_map
+    Start 208: canyon_river_turn
+1/6 Test #208: canyon_river_turn ................   Passed   12.31 sec
+    Start 207: canyon_river_stair
+2/6 Test #207: canyon_river_stair ...............   Passed    5.67 sec
+    Start 205: canyon_fire_walk
+3/6 Test #205: canyon_fire_walk .................   Passed    3.66 sec
+    Start 209: canyon_river_key
+4/6 Test #209: canyon_river_key .................   Passed    5.17 sec
+5/6 Test #210: canyon_river_map .................   Passed   32.65 sec
+6/6 Test #206: canyon_ford ......................   Passed   52.53 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  52.54 sec

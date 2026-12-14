@@ -1376,6 +1376,7 @@ if(BUILD_TESTING)
     # on the approach to a locked room. Both require real movement.
     add_test(NAME canyon_river_stair COMMAND deathward_canyon_travel_tests --walk 18 75 10)
     add_test(NAME canyon_river_turn COMMAND deathward_canyon_travel_tests --walk 273 110 14 18)
+    add_test(NAME canyon_river_key COMMAND deathward_canyon_travel_tests --walk 123 75 10)
     add_test(NAME canyon_river_map COMMAND deathward_gds_tests --canyon-ford)
     add_test(NAME canyon_atlas COMMAND deathward_gds_tests --canyon-atlas)
     add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)

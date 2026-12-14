@@ -22,13 +22,19 @@ The first [eight failing walks and reruns](walks.txt) cover seeds 18, 32, 45, 56
 
 The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gameplay. Fifteen completed both recording and replay. On seeds 2 and 15 the automated player died during recording, on floors six and eight respectively. Those results remain open. The larger route sweeps and the replay of the updated game are separate checks.
 
+## Waterfall and guaranteed key
+
+The subsequent [seed 123 check](key.txt) found a required key at ground height −0.236716 on floor four. The lowest walkable bed is −0.12. The waterfall had deepened the otherwise accessible shelf. Waterfall selection now accounts for the path from the room centre to the key. Even in a tight layout the additional pool depth tapers off before the key. Neither key placement nor the planner's random stream changes.
+
+After this fix, the Windows and Linux travel tests each walked all five floors at 75% with ten tiles, visited 61 public rooms, collected 13 keys, and paid 11 locks in 118 crossings. This last change is in source and the Linux main build. The Windows scene launchers retain the executables used to create their saves.
+
 ## Repeat
 
 Run these commands from the repository root with a display available. Use a fresh output directory for the playable save.
 
 ```sh
 cmake --build build --target deathward deathward_gds_tests deathward_canyon_travel_tests
-ctest --test-dir build -R '^canyon_(river_stair|river_turn|ford|fire_walk)$' --output-on-failure
+ctest --test-dir build -R '^canyon_(river_key|river_stair|river_turn|ford|river_map|fire_walk)$' --output-on-failure
 ./build/deathward_gds_tests --canyon-bank build/landing
 python3 scripts/canyon-review.py --root build --landing --short-dev
 ```
