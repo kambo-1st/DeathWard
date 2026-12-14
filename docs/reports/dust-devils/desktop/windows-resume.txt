@@ -1,0 +1,6 @@
+opening process 60712 Roughshod | Canyon expedition at 5.60375 seconds
+Exit 0
+resume process 35588 Roughshod | Canyon expedition at 5.6080395 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume BB4267B846C01964C454B63C4672D3B0B30AC4682D49DEF4B50A0851E6967A20

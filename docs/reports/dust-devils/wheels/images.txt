@@ -1,0 +1,27 @@
+build/iron-cast mask 77 views 0 files differ []
+build/iron-cast turn 77 views 0 files differ []
+PASS all 77 existing source sets including masks, turns and metadata unchanged
+floor-3-diagonal.png mean 0.173522 max 78 pixels 173212
+floor-3-axes.png mean 0.173078 max 88 pixels 178493
+floor-4-still.png mean 0.151676 max 78 pixels 132120
+floor-4-draw.png mean 0.159391 max 54 pixels 135030
+floor-6-arc.png mean 0.201244 max 121 pixels 165946
+floor-6-watch.png mean 0.152467 max 43 pixels 144432
+floor-3-quake.png mean 0.147092 max 39 pixels 156536
+floor-3-wave.png mean 0.156246 max 40 pixels 162113
+floor-3-fixed.png mean 0.209875 max 75 pixels 162696
+floor-3-spent.png mean 0.198651 max 80 pixels 152786
+floor-4-fan.png mean 0.153844 max 47 pixels 156658
+floor-7-ember.png mean 0.251035 max 74 pixels 194388
+floor-7-flare.png mean 0.288537 max 85 pixels 201736
+watch-roughshod.png mean 0.203527 max 167 pixels 150550
+arc-roughshod.png mean 0.203398 max 167 pixels 150552
+fan-roughshod.png mean 0.197559 max 166 pixels 150663
+sweep-roughshod.png mean 0.197429 max 166 pixels 150572
+fixed-roughshod.png mean 0.197443 max 166 pixels 150581
+axes-roughshod.png mean 0.197372 max 166 pixels 150577
+diagonal-roughshod.png mean 0.197462 max 166 pixels 150556
+ember-roughshod.png mean 0.195099 max 163 pixels 150717
+draw-roughshod.png mean 0.195113 max 163 pixels 150615
+quake-roughshod.png mean 0.194409 max 163 pixels 150459
+23 Linux and Windows RGB pairs, largest mean absolute error 0.28853743489583333

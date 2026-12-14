@@ -1,0 +1,27 @@
+Initial run on Linux
+51/57 Test  #25: particle_emission ................***Failed    0.11 sec
+Swept collision against a mine obstacle creates a wood impact without audio
+--
+	 25 - particle_emission (Failed)
+Errors while running CTest
+Initial run on Windows
+37/47 Test  #24: particle_emission ................***Failed    0.18 sec
+Swept collision against a mine obstacle creates a wood impact without audio
+--
+	 24 - particle_emission (Failed)
+Errors while running CTest
+Original particle test linked to the isolated pre-transfer core on Linux
+BASELINE e20c8aa9 deathward_particle_tests
+Swept collision against a mine obstacle creates a wood impact without audio
+EXIT 1
+Trace of the current player shot with the actual flight draw accounted for
+tick 2 shots 1 at 0 0.85 7.86667 effects 0 z=7.3 dir=-1
+tick 7 shots 1 at 0 0.85 7.2 effects 0 z=7.3 dir=-1
+tick 12 shots 1 at 0 0.85 6.53333 effects 0 z=7.3 dir=-1
+tick 17 shots 1 at 0 0.85 5.86667 effects 0 z=7.3 dir=-1
+tick 22 shots 1 at 0 0.85 5.2 effects 0 z=7.3 dir=-1
+tick 27 shots 1 at 0 0.85 4.53334 effects 0 z=7.3 dir=-1
+tick 32 shots 1 at 0 0.85 3.86667 effects 0 z=7.3 dir=-1
+tick 37 shots 1 at 0 0.85 3.2 effects 0 z=7.3 dir=-1
+tick 38 shots 0 at  effects 0 z=7.3 dir=-1 3 z=3.14 dir=1
+PASS imported curves, burst timing, collision materials, dynamite triggers, pause, isolated RNG and budgets

@@ -1,0 +1,7 @@
+DEVICE 48000 canyon=0
+DEVICE 48000 canyon=1
+TONE effects=1 peak_error=0 rms_error=0
+TONE effects=0.35 peak_error=0 rms_error=0
+PASS reference player cue, fixed pitch, decay, stereo, effects gain and 18 identical control cues
+PASS audio playback, mixing and lifecycle checks
+PASS bounded/prioritized audio cues, confirmed actions, cleanup and determinism

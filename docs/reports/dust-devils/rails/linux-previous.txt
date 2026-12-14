@@ -1,0 +1,182 @@
+RECORD 5 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 10999 dodges 0 items 2 hp 8 funds 4 snapshot 92408
+RECORD 5 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 19478 dodges 7 items 4 hp 7 funds 34 snapshot 85821
+RECORD 5 floor-3 hp 7 boss 68
+EXIT floor-3 fights 6 visits 12 commands 23883 dodges 6 items 7 hp 7 funds 40 snapshot 89966
+RECORD 5 floor-4 hp 7 boss 69
+EXIT floor-4 fights 8 visits 14 commands 22756 dodges 4 items 10 hp 7 funds 57 snapshot 106361
+RECORD 5 floor-5 hp 7 boss 20
+EXIT floor-5 fights 9 visits 15 commands 23725 dodges 3 items 13 hp 5 funds 95 snapshot 105607
+PASS record seed 5 floors 5 fights 36 visits 61
+REPLAY 5 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 10999 dodges 0 items 2 hp 8 funds 4 snapshot 92408
+REPLAY 5 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 19478 dodges 7 items 4 hp 7 funds 34 snapshot 85821
+REPLAY 5 floor-3 hp 7 boss 68
+ORBIT room 6 samples 875 room 7 samples 7238 over cover 1940 warning 1563
+EXIT floor-3 fights 6 visits 12 commands 23883 dodges 6 items 7 hp 7 funds 40 snapshot 89966
+REPLAY 5 floor-4 hp 7 boss 69
+BIRTH 524 room 2 tick 2083 x 16.1673 z 23.9801
+BIRTH 525 room 2 tick 2083 x 16.647 z 25.5004
+EXIT floor-4 fights 8 visits 14 commands 22756 dodges 4 items 10 hp 7 funds 57 snapshot 106361
+REPLAY 5 floor-5 hp 7 boss 20
+EXIT floor-5 fights 9 visits 15 commands 23725 dodges 3 items 13 hp 5 funds 95 snapshot 105607
+PASS replay seed 5 floors 5 fights 36 visits 61
+RECORD 10 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11538 dodges 0 items 2 hp 8 funds 0 snapshot 88888
+RECORD 10 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 20132 dodges 2 items 4 hp 8 funds 19 snapshot 76733
+RECORD 10 floor-3 hp 8 boss 906
+EXIT floor-3 fights 7 visits 11 commands 35654 dodges 9 items 6 hp 8 funds 67 snapshot 106493
+RECORD 10 floor-4 hp 8 boss 69
+EXIT floor-4 fights 7 visits 13 commands 18253 dodges 5 items 9 hp 8 funds 83 snapshot 104652
+RECORD 10 floor-5 hp 8 boss 20
+EXIT floor-5 fights 8 visits 14 commands 20998 dodges 6 items 12 hp 8 funds 114 snapshot 112497
+RECORD 10 floor-6 hp 8 boss 68
+EXIT floor-6 fights 9 visits 15 commands 19214 dodges 5 items 15 hp 3 funds 125 snapshot 108652
+PASS record seed 10 floors 6 fights 43 visits 72
+REPLAY 10 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11538 dodges 0 items 2 hp 8 funds 0 snapshot 88888
+REPLAY 10 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 20132 dodges 2 items 4 hp 8 funds 19 snapshot 76733
+REPLAY 10 floor-3 hp 8 boss 906
+YARD hornfel_special_5225 pits 12 open centres 4 samples 11940 in rock at entrances 57
+EXIT floor-3 fights 7 visits 11 commands 35654 dodges 9 items 6 hp 8 funds 67 snapshot 106493
+REPLAY 10 floor-4 hp 8 boss 69
+EXIT floor-4 fights 7 visits 13 commands 18253 dodges 5 items 9 hp 8 funds 83 snapshot 104652
+REPLAY 10 floor-5 hp 8 boss 20
+EXIT floor-5 fights 8 visits 14 commands 20998 dodges 6 items 12 hp 8 funds 114 snapshot 112497
+REPLAY 10 floor-6 hp 8 boss 68
+EXIT floor-6 fights 9 visits 15 commands 19214 dodges 5 items 15 hp 3 funds 125 snapshot 108652
+PASS replay seed 10 floors 6 fights 43 visits 72
+RECORD 42 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12435 dodges 0 items 2 hp 8 funds 8 snapshot 95411
+RECORD 42 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 13928 dodges 0 items 4 hp 8 funds 30 snapshot 77567
+RECORD 42 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 12658 dodges 7 items 6 hp 6 funds 47 snapshot 94424
+RECORD 42 floor-4 hp 6 boss 19
+EXIT floor-4 fights 6 visits 12 commands 21675 dodges 8 items 9 hp 6 funds 68 snapshot 104338
+RECORD 42 floor-5 hp 6 boss 69
+EXIT floor-5 fights 7 visits 13 commands 17777 dodges 4 items 12 hp 6 funds 86 snapshot 103820
+RECORD 42 floor-6 hp 6 boss 20
+EXIT floor-6 fights 8 visits 14 commands 16808 dodges 5 items 15 hp 3 funds 109 snapshot 100246
+RECORD 42 floor-7 hp 3 boss 68
+EXIT floor-7 fights 9 visits 15 commands 19357 dodges 5 items 18 hp 1 funds 147 snapshot 160568
+PASS record seed 42 floors 7 fights 49 visits 84
+REPLAY 42 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12435 dodges 0 items 2 hp 8 funds 8 snapshot 95411
+REPLAY 42 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 13928 dodges 0 items 4 hp 8 funds 30 snapshot 77567
+REPLAY 42 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 12658 dodges 7 items 6 hp 6 funds 47 snapshot 94424
+REPLAY 42 floor-4 hp 6 boss 19
+EXIT floor-4 fights 6 visits 12 commands 21675 dodges 8 items 9 hp 6 funds 68 snapshot 104338
+REPLAY 42 floor-5 hp 6 boss 69
+EXIT floor-5 fights 7 visits 13 commands 17777 dodges 4 items 12 hp 6 funds 86 snapshot 103820
+REPLAY 42 floor-6 hp 6 boss 20
+EXIT floor-6 fights 8 visits 14 commands 16808 dodges 5 items 15 hp 3 funds 109 snapshot 100246
+REPLAY 42 floor-7 hp 3 boss 68
+EXIT floor-7 fights 9 visits 15 commands 19357 dodges 5 items 18 hp 1 funds 147 snapshot 160568
+PASS replay seed 42 floors 7 fights 49 visits 84
+RECORD 13 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12605 dodges 0 items 2 hp 8 funds 2 snapshot 79048
+RECORD 13 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 15221 dodges 0 items 4 hp 8 funds 18 snapshot 84100
+RECORD 13 floor-3 hp 8 boss 20
+EXIT floor-3 fights 6 visits 12 commands 16537 dodges 4 items 7 hp 8 funds 39 snapshot 94091
+RECORD 13 floor-4 hp 8 boss 68
+EXIT floor-4 fights 8 visits 14 commands 16815 dodges 6 items 10 hp 8 funds 50 snapshot 95496
+RECORD 13 floor-5 hp 8 boss 69
+EXIT floor-5 fights 9 visits 15 commands 18009 dodges 2 items 13 hp 8 funds 72 snapshot 136966
+PASS record seed 13 floors 5 fights 36 visits 61
+REPLAY 13 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12605 dodges 0 items 2 hp 8 funds 2 snapshot 79048
+REPLAY 13 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 15221 dodges 0 items 4 hp 8 funds 18 snapshot 84100
+REPLAY 13 floor-3 hp 8 boss 20
+EXIT floor-3 fights 6 visits 12 commands 16537 dodges 4 items 7 hp 8 funds 39 snapshot 94091
+REPLAY 13 floor-4 hp 8 boss 68
+EXIT floor-4 fights 8 visits 14 commands 16815 dodges 6 items 10 hp 8 funds 50 snapshot 95496
+REPLAY 13 floor-5 hp 8 boss 69
+EXIT floor-5 fights 9 visits 15 commands 18009 dodges 2 items 13 hp 8 funds 72 snapshot 136966
+PASS replay seed 13 floors 5 fights 36 visits 61
+RECORD 3 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 16257 dodges 1 items 2 hp 8 funds 3 snapshot 88243
+RECORD 3 floor-2 hp 8 boss 68
+EXIT floor-2 fights 7 visits 11 commands 25651 dodges 5 items 4 hp 7 funds 25 snapshot 93892
+RECORD 3 floor-3 hp 7 boss 20
+EXIT floor-3 fights 7 visits 13 commands 21944 dodges 5 items 7 hp 7 funds 62 snapshot 99402
+RECORD 3 floor-4 hp 7 boss 69
+EXIT floor-4 fights 9 visits 15 commands 30744 dodges 3 items 10 hp 6 funds 76 snapshot 117200
+PASS record seed 3 floors 4 fights 29 visits 48
+REPLAY 3 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 16257 dodges 1 items 2 hp 8 funds 3 snapshot 88243
+REPLAY 3 floor-2 hp 8 boss 68
+EXIT floor-2 fights 7 visits 11 commands 25651 dodges 5 items 4 hp 7 funds 25 snapshot 93892
+REPLAY 3 floor-3 hp 7 boss 20
+EXIT floor-3 fights 7 visits 13 commands 21944 dodges 5 items 7 hp 7 funds 62 snapshot 99402
+REPLAY 3 floor-4 hp 7 boss 69
+EXIT floor-4 fights 9 visits 15 commands 30744 dodges 3 items 10 hp 6 funds 76 snapshot 117200
+PASS replay seed 3 floors 4 fights 29 visits 48
+RECORD 2 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11865 dodges 1 items 2 hp 8 funds 2 snapshot 77755
+RECORD 2 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16897 dodges 2 items 4 hp 8 funds 13 snapshot 81229
+RECORD 2 floor-3 hp 8 boss 20
+EXIT floor-3 fights 7 visits 11 commands 17299 dodges 9 items 6 hp 8 funds 28 snapshot 90456
+RECORD 2 floor-4 hp 8 boss 69
+EXIT floor-4 fights 7 visits 13 commands 17566 dodges 7 items 9 hp 6 funds 59 snapshot 102526
+RECORD 2 floor-5 hp 6 boss 69
+EXIT floor-5 fights 8 visits 14 commands 19895 dodges 3 items 12 hp 5 funds 63 snapshot 102697
+RECORD 2 floor-6 hp 5 boss 20
+EXIT floor-6 fights 9 visits 15 commands 22336 dodges 6 items 15 hp 2 funds 100 snapshot 102740
+PASS record seed 2 floors 6 fights 43 visits 72
+REPLAY 2 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11865 dodges 1 items 2 hp 8 funds 2 snapshot 77755
+REPLAY 2 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16897 dodges 2 items 4 hp 8 funds 13 snapshot 81229
+REPLAY 2 floor-3 hp 8 boss 20
+EXIT floor-3 fights 7 visits 11 commands 17299 dodges 9 items 6 hp 8 funds 28 snapshot 90456
+REPLAY 2 floor-4 hp 8 boss 69
+EXIT floor-4 fights 7 visits 13 commands 17566 dodges 7 items 9 hp 6 funds 59 snapshot 102526
+REPLAY 2 floor-5 hp 6 boss 69
+EXIT floor-5 fights 8 visits 14 commands 19895 dodges 3 items 12 hp 5 funds 63 snapshot 102697
+REPLAY 2 floor-6 hp 5 boss 20
+EXIT floor-6 fights 9 visits 15 commands 22336 dodges 6 items 15 hp 2 funds 100 snapshot 102740
+PASS replay seed 2 floors 6 fights 43 visits 72
+RECORD 879 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11732 dodges 1 items 2 hp 8 funds 1 snapshot 79299
+RECORD 879 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16891 dodges 1 items 4 hp 8 funds 30 snapshot 80381
+RECORD 879 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 16685 dodges 4 items 6 hp 7 funds 52 snapshot 90264
+RECORD 879 floor-4 hp 7 boss 68
+EXIT floor-4 fights 6 visits 12 commands 16607 dodges 3 items 9 hp 7 funds 84 snapshot 97386
+RECORD 879 floor-5 hp 7 boss 68
+EXIT floor-5 fights 7 visits 13 commands 16370 dodges 1 items 12 hp 6 funds 107 snapshot 96496
+RECORD 879 floor-6 hp 6 boss 20
+EXIT floor-6 fights 8 visits 14 commands 15857 dodges 3 items 15 hp 6 funds 137 snapshot 118098
+RECORD 879 floor-7 hp 6 boss 68
+EXIT floor-7 fights 9 visits 15 commands 17994 dodges 6 items 18 hp 4 funds 165 snapshot 101136
+RECORD 879 floor-8 hp 4 boss 20
+EXIT floor-8 fights 9 visits 15 commands 18154 dodges 5 items 21 hp 4 funds 192 snapshot 303103
+PASS record seed 879 floors 8 fights 58 visits 99
+REPLAY 879 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 11732 dodges 1 items 2 hp 8 funds 1 snapshot 79299
+REPLAY 879 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16891 dodges 1 items 4 hp 8 funds 30 snapshot 80381
+REPLAY 879 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 16685 dodges 4 items 6 hp 7 funds 52 snapshot 90264
+REPLAY 879 floor-4 hp 7 boss 68
+EXIT floor-4 fights 6 visits 12 commands 16607 dodges 3 items 9 hp 7 funds 84 snapshot 97386
+REPLAY 879 floor-5 hp 7 boss 68
+EXIT floor-5 fights 7 visits 13 commands 16370 dodges 1 items 12 hp 6 funds 107 snapshot 96496
+REPLAY 879 floor-6 hp 6 boss 20
+EXIT floor-6 fights 8 visits 14 commands 15857 dodges 3 items 15 hp 6 funds 137 snapshot 118098
+REPLAY 879 floor-7 hp 6 boss 68
+EXIT floor-7 fights 9 visits 15 commands 17994 dodges 6 items 18 hp 4 funds 165 snapshot 101136
+REPLAY 879 floor-8 hp 4 boss 20
+EXIT floor-8 fights 9 visits 15 commands 18154 dodges 5 items 21 hp 4 funds 192 snapshot 303103
+PASS replay seed 879 floors 8 fights 58 visits 99

@@ -1,0 +1,11 @@
+60 Hz 291 wraps
+30 Hz 580 wraps
+144 Hz 125 wraps
+uneven 353 wraps
+Compared 6882960 float values, changed 0 maximum error 0
+Captured start RGBA16F samples 4
+Captured breeze RGBA16F samples 4
+Captured wrap RGBA16F samples 4
+Captured shift RGBA16F samples 4
+Captured sun
+Captured road

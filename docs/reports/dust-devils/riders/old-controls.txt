@@ -1,0 +1,8 @@
+after 0 frames 2400 dead 0 threats 1 distance 15.9831 ehp 56 player 40.984 0.0462916
+STARTING_KIT id=38.0.0 seconds=40 hp=6 shots=110
+after 1 frames 2400 dead 0 threats 1 distance 18.9805 ehp 56 player -0.169081 40.5529
+STARTING_KIT id=38.1.0 seconds=40 hp=6 shots=110
+after 1 frames 271 dead 0 threats 0 distance 0 ehp 0 player -5.00366 13.8249
+STARTING_KIT id=38.1.1 seconds=4.51667 hp=6 shots=13
+after 3 frames 2400 dead 0 threats 1 distance 9.83071 ehp 8 player -64.3766 62.2256
+STARTING_KIT id=38.3.0 seconds=40 hp=6 shots=110

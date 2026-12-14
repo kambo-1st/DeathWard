@@ -1,0 +1,41 @@
+--- Linux
++++ Windows
+@@ -2122 +2121,0 @@
+-15	8	4	36	13	11.1.0	thug_headless	Pacer
+@@ -2130,11 +2129,9 @@
+-15	8	8	50	523	85.0.0	spider_red	Spider
+-15	8	8	86	536	85.0.0	spider_red	Spider
+-15	8	8	96	28	310.0.2	thug	Leper
+-15	8	8	97	553	310.1.0	rock-ore	Leper Flesh
+-15	8	8	104	28	310.0.3	thug	Leper
+-15	8	8	105	28	11.0.0	thug_headless	Gusher
+-15	8	8	105	582	310.1.0	rock-ore	Leper Flesh
+-15	8	8	105	583	310.1.0	rock-ore	Leper Flesh
+-15	8	8	145	654	85.0.0	spider_red	Spider
+-15	8	8	145	655	280.0.0	thug_02_headless	Black Globin's Body
+-15	8	8	145	656	279.0.0	spider_green	Black Globin's Head
++15	8	8	52	675	85.0.0	spider_red	Spider
++15	8	8	82	28	310.0.3	thug	Leper
++15	8	8	82	727	85.0.0	spider_red	Spider
++15	8	8	83	730	310.1.0	rock-ore	Leper Flesh
++15	8	8	83	731	310.1.0	rock-ore	Leper Flesh
++15	8	8	106	756	85.0.0	spider_red	Spider
++15	8	8	106	757	280.0.0	thug_02_headless	Black Globin's Body
++15	8	8	106	758	279.0.0	spider_green	Black Globin's Head
++15	8	8	117	768	310.1.0	rock-ore	Leper Flesh
+@@ -2143 +2139,0 @@
+-15	8	11	93	36	11.1.0	thug_headless	Pacer
+@@ -2146 +2141,0 @@
+-15	8	9	185	32	11.1.0	thug_headless	Pacer
+@@ -2149 +2144 @@
+-15	8	10	71	34	11.1.0	thug_headless	Pacer
++15	8	10	71	34	11.0.0	thug_headless	Gusher
+@@ -2153,4 +2148,4 @@
+-15	8	15	271	1693	23.0.0	buffalo	Charger
+-15	8	15	271	1694	23.0.0	buffalo	Charger
+-15	8	15	409	1796	23.0.0	buffalo	Charger
+-15	8	15	409	1797	23.0.0	buffalo	Charger
++15	8	15	241	1417	23.0.0	buffalo	Charger
++15	8	15	241	1418	23.0.0	buffalo	Charger
++15	8	15	567	1963	23.0.0	buffalo	Charger
++15	8	15	567	1964	23.0.0	buffalo	Charger

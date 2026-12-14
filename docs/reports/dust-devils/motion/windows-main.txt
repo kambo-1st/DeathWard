@@ -1,0 +1,14 @@
+opening process 63524 Roughshod | Canyon expedition at 5.106314 seconds
+Exit 0
+resume process 62436 Roughshod | Canyon expedition at 5.1241374 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 7B7E72A45E3931F12C2CB5F080F131C6D0D35623CBABEE140E16B0AFC5E15F73
+DEVICE 48000 canyon=0
+DEVICE 48000 canyon=1
+TONE effects=1 peak_error=0 rms_error=0
+TONE effects=0.35 peak_error=0 rms_error=0
+PASS reference player cue, fixed pitch, decay, stereo, effects gain and 18 identical control cues
+Mixed peak=0.353431 callback frames=2134560
+PASS audio playback, mixing and lifecycle checks
+PASS bounded/prioritized audio cues, confirmed actions, cleanup and determinism

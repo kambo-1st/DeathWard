@@ -1,0 +1,7 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+    Start 196: canyon_actors
+1/1 Test #196: canyon_actors ....................   Passed   11.96 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  11.98 sec

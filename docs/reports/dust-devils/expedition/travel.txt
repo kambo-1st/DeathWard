@@ -1,0 +1,15 @@
+PASS 3 scale 1.1 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 3 scale 0.75 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 3 scale 1.5 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 13 scale 1.1 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 13 scale 0.75 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 13 scale 1.5 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 2 scale 1.1 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 2 scale 0.75 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 2 scale 1.5 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 42 scale 1.1 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 42 scale 0.75 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 42 scale 1.5 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 879 scale 1.1 floors 8 visited 99 crossings 187 locked 19 keys 21
+PASS 879 scale 0.75 floors 8 visited 99 crossings 187 locked 19 keys 21
+PASS 879 scale 1.5 floors 8 visited 99 crossings 187 locked 19 keys 21

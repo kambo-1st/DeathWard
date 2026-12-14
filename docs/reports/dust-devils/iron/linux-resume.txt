@@ -1,0 +1,29 @@
+70 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 3
+crest-helper-swoop 377605 4194311 0 157177
+PASS swoop independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+crest-helper-rust 377642 4194311 0 182101
+PASS rust independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+crest-helper-runner 377672 4194311 0 173222
+PASS runner independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+crest-helper-hinge 377737 4194311 0 181870
+PASS hinge independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+crest-helper-escort 377761 4194311 0 167496
+PASS escort independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+crest-helper-satellite 377833 4194311 0 290957
+PASS satellite independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+crest-helper-guard 377873 4194311 0 125103
+PASS guard independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+crest-helper-pair 377900 4194311 0 138184
+PASS pair independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+crest-helper-adult 377911 4194311 0 161180
+PASS adult independent save and starting snapshot preserved

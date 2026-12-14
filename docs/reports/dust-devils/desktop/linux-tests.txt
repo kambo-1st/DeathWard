@@ -1,0 +1,25 @@
+ 1/21 Test #196: canyon_expedition ................   Passed   68.41 sec
+ 2/21 Test #200: canyon_floor_sweep ...............   Passed   84.82 sec
+ 3/21 Test #197: canyon_travel ....................   Passed   86.18 sec
+ 4/21 Test #241: development_overrides ............   Passed   28.18 sec
+ 5/21 Test #195: canyon_mines .....................   Passed   15.12 sec
+ 6/21 Test #199: canyon_floor .....................   Passed   13.80 sec
+ 7/21 Test #198: canyon_atlas .....................   Passed   13.42 sec
+ 8/21 Test #201: canyon_resize ....................   Passed   16.56 sec
+ 9/21 Test #190: canyon_junction ..................   Passed   26.03 sec
+10/21 Test #193: canyon_camera ....................   Passed   19.52 sec
+11/21 Test #192: canyon_encounter .................   Passed   11.47 sec
+12/21 Test #213: super_secret_delivery ............   Passed   10.74 sec
+13/21 Test #215: secret_access_delivery ...........   Passed    7.56 sec
+14/21 Test #216: latch_key_delivery ...............   Passed    2.69 sec
+15/21 Test #191: canyon_crossing ..................   Passed    1.23 sec
+16/21 Test  #57: source_projectile_motion .........   Passed    0.47 sec
+17/21 Test #117: gaper_family .....................   Passed    0.63 sec
+18/21 Test #105: horf_stationary_shooting .........   Passed    0.69 sec
+19/21 Test #214: secret_contents_delivery .........   Passed   10.00 sec
+20/21 Test  #20: canyon_visual_geometry ...........   Passed   85.02 sec
+21/21 Test #194: canyon_actors ....................   Passed   21.07 sec
+100% tests passed out of 21
+1/2 Test #14: expedition_save_resume ...........   Passed   25.58 sec
+2/2 Test  #4: expedition_services ..............   Passed   60.78 sec
+100% tests passed out of 2

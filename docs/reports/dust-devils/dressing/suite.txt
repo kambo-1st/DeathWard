@@ -1,0 +1,198 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 193: canyon_floor_sweep
+    Start 234: development_overrides
+1/7 Test #234: development_overrides ............   Passed   19.66 sec
+    Start  20: canyon_visual_geometry
+2/7 Test #193: canyon_floor_sweep ...............   Passed   25.54 sec
+    Start 194: canyon_resize
+3/7 Test #194: canyon_resize ....................   Passed   10.38 sec
+    Start 192: canyon_floor
+4/7 Test #192: canyon_floor .....................   Passed   13.51 sec
+    Start 190: canyon_junction
+5/7 Test #190: canyon_junction ..................   Passed    8.26 sec
+    Start 191: canyon_crossing
+6/7 Test #191: canyon_crossing ..................   Passed    1.22 sec
+7/7 Test  #20: canyon_visual_geometry ...........   Passed   54.87 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =  74.53 sec
+Snapshot schema: 236 records, 2457 fields
+
+Original Western asset failure, followed by the failure after setting a 100% baseline
+FAIL: 200 percent adds plants unless the preserved original scenery budget is already full
+FAIL: canyon decorations contain no cube cover, straight walls or repeated cliff cards
+Updated Western fixture
+PASS Western textures, materials, meters, collision-fitting cover, clear routes and seeded scenery (22305 placements across five seeds in both themes, including terrain mesh rays)
+
+GDS and short development
+PASS bee=14 helpers=0 warning_pixels=0
+PASS bee=14 helpers=1 warning_pixels=124
+PASS bee=249 helpers=0 warning_pixels=0
+PASS bee=249 helpers=1 warning_pixels=104
+PASS geometry approaches=20 actual_walks=20 rooms=9
+PASS enemies 7 -> 32, bosses=1, environment actors=7
+PASS demo Q placement/held-key/camera and ordinary Q/B controls
+PASS attract idle/active-input/fresh-reset/freeze/mute/click-and-Q wake/disable
+PASS title/pause Play Trailer, keyboard activation, held-key guard and exact paused-run return
+PASS Linux fullscreen/native resolution/window restoration and paused state
+PASS short-dev FPS buttons/custom presets/invalid guard/exact state; six empty frames at 30=0.20001s uncapped=0.0240507s
+PASS short-dev exact baseline, tools/input, no idle reset, tuning/staged map/population, export/load, remembered reset and manual trailer
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+
+Ground anchor and renderer validation
+PASS mouth-110-native.txt 778 Synty roots
+PASS mouth-75-native.txt 464 Synty roots
+PASS mouth-111-native.txt 831 Synty roots
+PASS mouth-150-native.txt 1375 Synty roots
+PASS west-110-native.txt 613 Synty roots
+PASS west-75-native.txt 397 Synty roots
+PASS west-111-native.txt 570 Synty roots
+PASS west-150-native.txt 1038 Synty roots
+PASS west-110-seed72-native.txt 589 Synty roots
+PASS west-110-seed255-native.txt 589 Synty roots
+PASS ridge-110-floor-native.txt 3998 Synty roots
+PASS 11 surveys, 13079 anchors, 11242 native roots
+Worst x z span height yaw differences 7.618827680744289e-06 3.8164628790582356e-06 1.1872068572671424e-07 1.1664680554801521e-07 2.386488899830397e-07
+Total area ratio 1.0347 median occupied-cell IoU 0.87915
+
+First and final compact camp probes
+seed 73 cart 2 camp 0 entrance 33.0415,-15.1519 cart min 25.4615,-21.9019
+seed 76 cart 2 camp 0 entrance -35.2272,-45.1866 cart min -40.8072,-53.6366
+camp missing 2 of 20
+seed 73 cart 2 camp 1 entrance 33.0415,-15.1519 cart min 25.4615,-21.9019
+camp missing 0 of 20
+
+Generated floor review and sweep
+CAMP ring 3.93084,21.2981 wood 3.93084,22.7381
+PASS cleared room 4 shots 12
+PASS cleared room 2 shots 12
+PASS cleared room 3 shots 20
+PASS cleared room 1 shots 12
+PASS cleared room 5 shots 51
+PASS cleared room 8 shots 98
+CAMP ring 3.93084,15.6981 wood 3.93084,17.1381
+PASS size=75
+CAMP ring 3.93084,21.4581 wood 3.93084,22.8981
+PASS size=111
+CAMP ring 3.93084,27.6981 wood 3.93084,29.1381
+PASS size=150
+CAMP ring -7.6043,-28.1282 wood -7.6043,-29.5682
+PASS count=10
+CAMP ring -52.9745,21.2501 wood -52.9745,19.8101
+PASS count=11
+CAMP ring 51.0703,16.5568 wood 51.0703,15.1168
+PASS count=12
+CAMP ring 43.0703,16.5568 wood 43.0703,15.1168
+PASS count=13
+CAMP ring -7.49868,18.8608 wood -7.49868,17.4208
+PASS count=14
+CAMP ring -57.1397,21.3854 wood -57.1397,19.9454
+PASS count=15
+plants at 0%=0 per-room decorations 331 282 173 174 341 243 282 268 159 174 210 423 387 364 339
+plants at 500%=1517 per-room decorations 493 408 177 181 478 352 417 368 162 176 215 610 580 544 506
+plants at 250%=770 per-room decorations 414 346 177 181 406 294 350 317 162 176 215 514 490 457 421
+PASS cleared room 8 shots 34
+PASS cleared room 9 shots 15
+PASS cleared room 10 shots 24
+PASS two-key door, refused short payment, entered and returned
+PASS generated floor, presentation, passage checks and tuning
+SWEEP seed=1 rooms=9 scale=110 population=1
+CAMP ring 51.9804,-32.3143 wood 51.9804,-33.7543
+SWEEP seed=2 rooms=10 scale=110 population=1
+CAMP ring -7.70255,18.6452 wood -7.70255,17.2052
+SWEEP seed=7 rooms=11 scale=110 population=1
+CAMP ring -9.47635,26.0751 wood -9.47635,24.6351
+SWEEP seed=17 rooms=12 scale=110 population=1
+CAMP ring -7.02356,18.9887 wood -7.02356,17.5487
+SWEEP seed=42 rooms=13 scale=110 population=1
+CAMP ring 43.0703,16.5568 wood 43.0703,15.1168
+SWEEP seed=72 rooms=14 scale=110 population=1
+CAMP ring 5.71689,64.8951 wood 5.71689,63.4551
+SWEEP seed=153 rooms=15 scale=110 population=1
+CAMP ring -54.8086,18.2038 wood -54.8086,16.7638
+SWEEP seed=2 rooms=9 scale=75 population=2
+CAMP ring 28.9803,-9.2796 wood 30.9003,-9.2796
+SWEEP seed=3 rooms=10 scale=75 population=2
+CAMP ring -4.99058,10.3703 wood -4.99058,8.93029
+SWEEP seed=8 rooms=11 scale=75 population=2
+CAMP ring 0.153706,-21.7434 wood 0.153706,-23.1834
+SWEEP seed=18 rooms=12 scale=75 population=2
+CAMP ring -30.3213,-21.8429 wood -30.3213,-23.2829
+SWEEP seed=43 rooms=13 scale=75 population=2
+CAMP ring -6.7368,-52.9467 wood -6.7368,-51.5067
+SWEEP seed=73 rooms=14 scale=75 population=2
+CAMP ring 27.7213,-19.0596 wood 25.8213,-19.0596
+SWEEP seed=154 rooms=15 scale=75 population=2
+CAMP ring -7.08558,46.3482 wood -7.08558,47.7882
+SWEEP seed=3 rooms=9 scale=111 population=3
+CAMP ring 50.811,18.0764 wood 52.731,18.0764
+SWEEP seed=4 rooms=10 scale=111 population=3
+CAMP ring -8.34799,18.2446 wood -8.34799,16.8046
+SWEEP seed=9 rooms=11 scale=111 population=3
+CAMP ring 39.5109,-31.1261 wood 39.5109,-32.5661
+SWEEP seed=19 rooms=12 scale=111 population=3
+CAMP ring -7.51734,18.8233 wood -7.51734,17.3833
+SWEEP seed=44 rooms=13 scale=111 population=3
+CAMP ring -9.61406,18.2649 wood -9.61406,16.8249
+SWEEP seed=74 rooms=14 scale=111 population=3
+CAMP ring -7.79424,-31.8997 wood -7.79424,-33.3397
+SWEEP seed=155 rooms=15 scale=111 population=3
+CAMP ring -56.2378,19.5307 wood -56.2378,18.0907
+SWEEP seed=4 rooms=9 scale=150 population=4
+CAMP ring -8.0098,33.2053 wood -8.0098,31.7653
+SWEEP seed=5 rooms=10 scale=150 population=4
+CAMP ring -7.36985,-41.7657 wood -7.36985,-43.2057
+SWEEP seed=10 rooms=11 scale=150 population=4
+CAMP ring 67.2006,29.7114 wood 67.2006,28.2714
+SWEEP seed=20 rooms=12 scale=150 population=4
+CAMP ring 142.354,29.383 wood 142.354,27.943
+SWEEP seed=45 rooms=13 scale=150 population=4
+CAMP ring -9.09502,-40.5674 wood -9.09502,-42.0074
+SWEEP seed=75 rooms=14 scale=150 population=4
+CAMP ring -7.74511,-42.2058 wood -7.74511,-43.6458
+SWEEP seed=156 rooms=15 scale=150 population=4
+CAMP ring -9.46578,32.6917 wood -9.46578,31.2517
+PASS 28 generated floors
+
+Isolated sandstone repeat
+| View | Rock pixels (union) | Unmatched | IoU | Mean RGB error | 99th percentile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mouth-110 | 489169 | 25 | 99.994889% | 0.386 | 7.0 |
+| shelves-110 | 520119 | 21 | 99.995962% | 0.432 | 7.0 |
+| mouth-75 | 532803 | 24 | 99.995496% | 0.406 | 7.0 |
+| mouth-111 | 487565 | 28 | 99.994257% | 0.381 | 6.0 |
+| mouth-150 | 452600 | 30 | 99.993372% | 0.333 | 5.0 |
+| west-110 | 662437 | 24 | 99.996377% | 0.307 | 5.0 |
+| east-110 | 739967 | 26 | 99.996486% | 0.292 | 5.0 |
+| west-75 | 739193 | 30 | 99.995942% | 0.315 | 5.0 |
+| west-111 | 660700 | 18 | 99.997276% | 0.309 | 5.0 |
+| west-150 | 605683 | 24 | 99.996038% | 0.316 | 5.0 |
+| west-110-seed72 | 660517 | 27 | 99.995912% | 0.316 | 5.0 |
+| east-110-seed72 | 737202 | 22 | 99.997016% | 0.298 | 5.0 |
+| west-110-seed255 | 660308 | 21 | 99.996820% | 0.314 | 5.0 |
+| east-110-seed255 | 738063 | 24 | 99.996748% | 0.308 | 5.0 |
+| ridge-110-floor | 939250 | 7 | 99.999255% | 0.364 | 6.0 |
+| perch-110-floor | 940955 | 11 | 99.998831% | 0.341 | 5.0 |
+| temple-110-floor | 945603 | 18 | 99.998096% | 0.342 | 5.0 |
+| bend-110-floor | 381672 | 36 | 99.990568% | 0.303 | 4.0 |
+
+| Survey | Dust Devils vertices | Roughshod vertices | Max distance in either direction |
+| --- | ---: | ---: | ---: |
+| mouth-110 | 315275 | 315629 | 0.00000239 |
+| mouth-75 | 258236 | 258498 | 0.00000238 |
+| mouth-111 | 315119 | 315489 | 0.00000219 |
+| mouth-150 | 364272 | 364759 | 0.00000384 |
+| west-110 | 336554 | 337228 | 0.00000381 |
+| west-75 | 307812 | 308411 | 0.00001073 |
+| west-111 | 336520 | 337194 | 0.00000274 |
+| west-150 | 372225 | 373014 | 0.00000381 |
+| west-110-seed72 | 330928 | 331593 | 0.00000429 |
+| west-110-seed255 | 343518 | 344176 | 0.00000381 |
+| ridge-110-floor | 1244884 | 1247944 | 0.00001666 |
+
+| Plateau | Rocks | Cacti | Max X/Z error | Max height error | Max yaw error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| West | 173 | 4 | 0.00000125 | 0.00000037 | 0.00000024 |
+| East | 174 | 7 | 0.00000113 | 0.00000026 | 0.00000024 |

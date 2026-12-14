@@ -1,0 +1,25 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  5: canyon_bosses
+    Start 22: canyon_rivers
+    Start 21: canyon_roads
+1/3 Test #21: canyon_roads .....................***Failed    2.84 sec
+PASS road seed 0 river 2: 134m, rooms 6 11 2
+PASS road seed 1 river 1: 128m, rooms 12 1 11
+PASS road seed 2 river 1: 121m, rooms 1 10 3
+PASS road seed 3 river 1: 117m, rooms 2 1 9
+FAIL sampled layouts provide one continuous road through three connected rooms
+
+2/3 Test #22: canyon_rivers ....................***Failed    3.24 sec
+PASS river seed 0: interior, 205 deep samples
+FAIL each opened riverbank connects to its room
+
+3/3 Test  #5: canyon_bosses ....................   Passed   11.58 sec
+
+33% tests passed, 2 tests failed out of 3
+
+Total Test time (real) =  11.59 sec
+
+The following tests FAILED:
+	 21 - canyon_roads (Failed)
+	 22 - canyon_rivers (Failed)
+Errors while running CTest

@@ -1,0 +1,150 @@
+## shell-extra-15
+RECORD 15 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 17293 dodges 0 items 2 hp 8 funds 1 snapshot 84411
+RECORD 15 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 20850 dodges 2 items 4 hp 8 funds 25 snapshot 80872
+RECORD 15 floor-3 hp 8 boss 20
+EXIT floor-3 fights 7 visits 11 commands 30744 dodges 9 items 6 hp 7 funds 64 snapshot 89288
+RECORD 15 floor-4 hp 7 boss 20
+EXIT floor-4 fights 6 visits 12 commands 31319 dodges 11 items 9 hp 5 funds 84 snapshot 98686
+RECORD 15 floor-5 hp 5 boss 20
+EXIT floor-5 fights 7 visits 13 commands 19624 dodges 3 items 12 hp 5 funds 105 snapshot 95886
+RECORD 15 floor-6 hp 5 boss 69
+EXIT floor-6 fights 8 visits 14 commands 19874 dodges 4 items 15 hp 5 funds 117 snapshot 115974
+RECORD 15 floor-7 hp 5 boss 20
+FAIL Canyon junction: combat in room 2 hp 5.000000 remaining 1
+
+## shell-extra-38
+RECORD 38 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 15832 dodges 0 items 2 hp 8 funds 1 snapshot 80512
+RECORD 38 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 28466 dodges 4 items 4 hp 7 funds 29 snapshot 86896
+RECORD 38 floor-3 hp 7 boss 906
+FAIL Canyon junction: combat in room 12 hp 5.000000 remaining 1
+
+## shell-extended-38
+RECORD 38 floor-1 hp 6 boss 20
+BOSS 1 tick 0 hp 800 player 6 dist 14.9669 sight 1
+EXIT floor-1 fights 6 visits 9 commands 15832 dodges 0 items 2 hp 8 funds 1 snapshot 80512
+RECORD 38 floor-2 hp 8 boss 20
+BOSS 2 tick 0 hp 800 player 7 dist 19.0872 sight 1
+BOSS 2 tick 4200 hp 116.24 player 7 dist 4.38699 sight 1
+EXIT floor-2 fights 7 visits 11 commands 28466 dodges 4 items 4 hp 7 funds 29 snapshot 86896
+RECORD 38 floor-3 hp 7 boss 906
+BOSS 3 tick 0 hp 768 player 7 dist 18.9581 sight 1
+BOSS 3 tick 4200 hp 546.239 player 7 dist 9.52147 sight 1
+BOSS 3 tick 8400 hp 230.01 player 5 dist 7.42755 sight 1
+PREFIX record 38 at floor 3 cleared 1 room 12 commands 35665
+REPLAY 38 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 15832 dodges 0 items 2 hp 8 funds 1 snapshot 80512
+REPLAY 38 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 28466 dodges 4 items 4 hp 7 funds 29 snapshot 86896
+REPLAY 38 floor-3 hp 7 boss 906
+FAIL Canyon junction: rail buried outside an entrance
+
+## shell-traceed-38
+RECORD 38 floor-1 hp 6 boss 20
+BOSS 1 tick 0 hp 800 player 6 dist 14.9669 sight 1
+EXIT floor-1 fights 6 visits 9 commands 15832 dodges 0 items 2 hp 8 funds 1 snapshot 80512
+RECORD 38 floor-2 hp 8 boss 20
+BOSS 2 tick 0 hp 800 player 7 dist 19.0872 sight 1
+BOSS 2 tick 4200 hp 116.24 player 7 dist 4.38699 sight 1
+EXIT floor-2 fights 7 visits 11 commands 28466 dodges 4 items 4 hp 7 funds 29 snapshot 86896
+RECORD 38 floor-3 hp 7 boss 906
+BOSS 3 tick 0 hp 768 player 7 dist 18.9581 sight 1
+BOSS 3 tick 4200 hp 546.239 player 7 dist 9.52147 sight 1
+BOSS 3 tick 8400 hp 230.01 player 5 dist 7.42755 sight 1
+PREFIX record 38 at floor 3 cleared 1 room 12 commands 35665
+REPLAY 38 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 15832 dodges 0 items 2 hp 8 funds 1 snapshot 80512
+REPLAY 38 floor-2 hp 8 boss 20
+EXIT floor-2 fights 7 visits 11 commands 28466 dodges 4 items 4 hp 7 funds 29 snapshot 86896
+REPLAY 38 floor-3 hp 7 boss 906
+PREFIX replay 38 at floor 3 cleared 1 room 12 commands 35665
+
+## shell-deeper-15
+RECORD 15 floor-1 hp 6 boss 20
+BOSS 1 tick 0 hp 800 player 6 dist 14.9017 sight 1
+EXIT floor-1 fights 6 visits 9 commands 17293 dodges 0 items 2 hp 8 funds 1 snapshot 84411
+RECORD 15 floor-2 hp 8 boss 20
+BOSS 2 tick 0 hp 800 player 8 dist 15.2593 sight 1
+BOSS 2 tick 4200 hp 79.2802 player 8 dist 5.10142 sight 1
+EXIT floor-2 fights 6 visits 10 commands 20850 dodges 2 items 4 hp 8 funds 25 snapshot 80872
+RECORD 15 floor-3 hp 8 boss 20
+BOSS 3 tick 0 hp 800 player 7 dist 17.0541 sight 1
+EXIT floor-3 fights 7 visits 11 commands 30744 dodges 9 items 6 hp 7 funds 64 snapshot 89288
+RECORD 15 floor-4 hp 7 boss 20
+BOSS 4 tick 0 hp 800 player 5 dist 18.9371 sight 1
+EXIT floor-4 fights 6 visits 12 commands 31319 dodges 11 items 9 hp 5 funds 84 snapshot 98686
+RECORD 15 floor-5 hp 5 boss 20
+BOSS 5 tick 0 hp 800 player 5 dist 15.0637 sight 1
+EXIT floor-5 fights 7 visits 13 commands 19624 dodges 3 items 12 hp 5 funds 105 snapshot 95886
+RECORD 15 floor-6 hp 5 boss 69
+BOSS 6 tick 0 hp 1120 player 5 dist 14.9454 sight 1
+EXIT floor-6 fights 8 visits 14 commands 19874 dodges 4 items 15 hp 5 funds 117 snapshot 115974
+RECORD 15 floor-7 hp 5 boss 20
+LAST 0 207.0 hp 122.88 player 5 dist 21.1488 sight 1 player 14.2789,-25.0185 actor -6.79289,-26.8219
+LAST 0 57.1 hp 198.4 player 5 dist 7.85716 sight 1 player 14.2789,-25.0185 actor 6.75166,-27.2713
+LAST 0 27.0 hp 44.8 player 5 dist 19.2257 sight 1 player 14.2789,-25.0185 actor -4.91425,-26.1359
+LAST 0 227.0 hp 61.44 player 5 dist 5.88063 sight 1 player 14.2789,-25.0185 actor 8.6303,-26.654
+LAST 0 853.0 hp 32 player 5 dist 21.0538 sight 1 player 14.2789,-25.0185 actor -6.66025,-22.8241
+LAST 0 11.1 hp 32 player 5 dist 7.59773 sight 1 player 14.2789,-25.0185 actor 6.88429,-23.2735
+LAST 0 201.0 hp 3.2 player 5 dist 10.8539 sight 1 player 14.2789,-25.0185 actor 4.25565,-29.1828
+LAST 700 27.0 hp 44.8 player 5 dist 12.6194 sight 1 player 7.6086,-27.6938 actor -4.91425,-26.1359
+LAST 700 201.0 hp 3.2 player 5 dist 3.66869 sight 1 player 7.6086,-27.6938 actor 4.25565,-29.1828
+LAST 1400 27.0 hp 44.8 player 5 dist 5.12624 sight 1 player -9.66464,-24.2092 actor -4.91425,-26.1359
+LAST 1400 201.0 hp 3.2 player 5 dist 14.7821 sight 1 player -9.66464,-24.2092 actor 4.25565,-29.1828
+LAST 2100 27.0 hp 44.8 player 5 dist 5.12624 sight 1 player -9.66464,-24.2092 actor -4.91425,-26.1359
+LAST 2100 201.0 hp 3.2 player 5 dist 14.7821 sight 1 player -9.66464,-24.2092 actor 4.25565,-29.1828
+LAST 2800 27.0 hp 44.8 player 5 dist 5.00181 sight 1 player -9.66464,-24.57 actor -4.91425,-26.1359
+LAST 2800 201.0 hp 3.2 player 5 dist 14.6647 sight 1 player -9.66464,-24.57 actor 4.25565,-29.1828
+LAST 3500 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 3500 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 4200 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 4200 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 4900 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 4900 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 5600 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 5600 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 6300 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 6300 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 7000 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 7000 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 7700 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 7700 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 8400 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 8400 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 9100 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 9100 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 9800 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 9800 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 10500 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 10500 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 11200 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 11200 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 11900 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 11900 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 12600 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 12600 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 13300 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 13300 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 14000 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 14000 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+LAST 14700 27.0 hp 44.8 player 5 dist 5.40788 sight 1 player -6.60993,-31.271 actor -4.91425,-26.1359
+LAST 14700 201.0 hp 3.2 player 5 dist 11.0644 sight 0 player -6.60993,-31.271 actor 4.25565,-29.1828
+INCOMPLETE Canyon junction: combat in room 2 hp 5.000000 remaining 1
+PREFIX record 15 at floor 7 cleared 0 room 2 commands 15397
+REPLAY 15 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 17293 dodges 0 items 2 hp 8 funds 1 snapshot 84411
+REPLAY 15 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 20850 dodges 2 items 4 hp 8 funds 25 snapshot 80872
+REPLAY 15 floor-3 hp 8 boss 20
+EXIT floor-3 fights 7 visits 11 commands 30744 dodges 9 items 6 hp 7 funds 64 snapshot 89288
+REPLAY 15 floor-4 hp 7 boss 20
+EXIT floor-4 fights 6 visits 12 commands 31319 dodges 11 items 9 hp 5 funds 84 snapshot 98686
+REPLAY 15 floor-5 hp 5 boss 20
+EXIT floor-5 fights 7 visits 13 commands 19624 dodges 3 items 12 hp 5 funds 105 snapshot 95886
+REPLAY 15 floor-6 hp 5 boss 69
+EXIT floor-6 fights 8 visits 14 commands 19874 dodges 4 items 15 hp 5 funds 117 snapshot 115974
+REPLAY 15 floor-7 hp 5 boss 20
+PREFIX replay 15 at floor 7 cleared 0 room 2 commands 15397

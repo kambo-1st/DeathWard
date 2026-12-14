@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Grass, scrub & sandstone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,40px);max-width:1280px;background:#171c20;color:#fff4db;font:16px/1.5 system-ui,sans-serif}
+header,nav,.labels,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.labels,.options{justify-content:space-between}
+h1{font:600 clamp(28px,4vw,48px)/1.15 Georgia,serif;margin:4px 0 16px}
+small{font-size:.77rem;letter-spacing:.14em;color:#e5af7a}
+p{color:#d8d1c5;max-width:88ch}
+a{color:#ffd090}
+button{color:inherit;background:#253034;border:1px solid #53605f;font:inherit;cursor:pointer;padding:7px 14px;border-radius:4px}
+button:hover,button:focus-visible{border-color:#ffcf77}
+button[aria-pressed=true]{color:#241b0e;background:#ffc26f;border-color:#ffc26f}
+.labels button{font-size:.9rem}
+#crop{position:relative;overflow:hidden;aspect-ratio:8/5;margin:8px 0;background:#000;isolation:isolate;touch-action:pan-y}
+img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;transform-origin:var(--x,50%) var(--y,50%)}
+#layer{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#crop::after{content:"";position:absolute;left:var(--cut);top:0;bottom:0;width:1px;background:#ffca74}
+.close img{transform:scale(6);image-rendering:pixelated}
+.close{cursor:crosshair}
+input{accent-color:#ffc26f}
+#split{width:100%;margin:0 0 12px}
+.options label{display:flex;align-items:center;gap:5px}
+:focus-visible{outline:2px solid #ffeea4;outline-offset:3px}
+.pair{display:flex;gap:12px;flex-wrap:wrap}
+nav+nav{margin-top:8px}
+[hidden]{display:none!important}
+#desc{min-height:3em}
+#sizes{margin-top:8px}
+.pair a{flex:1 0 280px;min-width:0}
+.pair img{position:static;height:auto}
+</style>
+<header><div><small>ROUGHSHOD &nbsp; / &nbsp; CANYON EXPEDITION</small><h1>Grass, scrub & sandstone</h1></div>
+<a href="README.md">Play the review</a></header>
+<nav aria-label="Comparison" id="modes"></nav>
+<nav aria-label="View" id="shots"></nav>
+<p id="desc" aria-live="polite"></p>
+<div class="labels"><button id="left"></button><button id="right">Roughshod now</button></div>
+<div id="crop" style="--cut:50%"><img id="native" alt="Roughshod now"><div id="layer"><img id="source" alt=""></div></div>
+<input type="range" min="0" max="100" step="0.5" value="50" id="split" aria-label="Left image share">
+<div class="options">
+<label><input type="checkbox" id="zoom"> Magnify 6× and follow pointer</label>
+<label id="showMask" hidden><input type="checkbox" id="mask"> Plants only</label>
+<a href="coverage.csv">View measurements ↗</a></div>
+<p>Drag the slider or choose a label for a full frame. The first two comparisons show gameplay. The last uses the same resized clearing and plant proposals in both renderers, with the bridge, wagon, fire and characters hidden. The original game uses its own room sizes.</p>
+<h2>How much space does the wagon leave?</h2>
+<p>Seed 42 after applying room sizes in Game Tuning. The player walked into the fire ring each time. Open a frame for the full view.</p>
+<div class="pair" id="sizes"></div>
+<script>
+const $=id=>document.getElementById(id);
+const modes=[
+ ['Before & after','Previous Roughshod',[
+  ['wagon','At the wagon','Generated floor at 110%. Look at the rocks and shrubs between the fire and the cliff. The cart, wheel tracks and fire stay in place.'],
+  ['entrance','From the start','The player has just entered the nine-room floor. Check the sandy space on either side of the tracks.'],
+  ['near','By the fire','Fixed crossing. There were no plants within seven units of the ring. Now three clumps of grass grow beside it.'],
+  ['south','Heading north','From the entrance side, look for the new shrubs just before the bridge.'],
+  ['north','Coming back','Returning to the camp. Compare the two ends of the bridge and the open space along the tracks.']
+ ]],
+ ['Original scene','Dust Devils',[
+  ['near','By the fire','Each camera centres on the fire. The original plants one clump of grass and two shrubs near the fire. The wider Roughshod clearing has three grass clumps.'],
+  ['south','Heading north','Both cameras look down the passage. The two games differ in room size, ground, foliage models and the ordering of cosmetic random draws.'],
+  ['north','Coming back','Seed 42 has nine plant roots around the underpass in each scene. Compare their actual positions and silhouettes.']
+ ]],
+ ['Same terrain','Resized Dust Devils',[
+  ...['75','110','150','110-floor'].flatMap(size=>['camp','pass'].map(loc=>{
+    const floor=size.endsWith('floor');
+    const which=loc==='camp'?'Camp':'Pass';
+    const name=which+' '+(floor?'· floor':size+'%');
+    const scope=floor?'Nine-room floor, 110%.':'Fixed crossing, '+size+'%.';
+    const detail=floor && loc==='pass'?'The wagon tracks exclude three shrubs in the passage. The visible plant area falls to 79.7% of the source render.':'Switch to Plants only to compare gaps and silhouettes at the same camera angle.';
+    return ['edge-'+loc+'-'+size,name,scope+' '+detail];
+  }))
+ ]]
+];
+let mode=0,shot=0;
+function choose(group,index){
+ Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+function images(){
+ const [key,name,detail]=modes[mode][2][shot];
+ const mask=mode===2 && $('mask').checked?'-mask':'';
+ const left=mode===2?key+'-dust-devils'+mask:'../camp/'+key+(mode===1?'-source':'-roughshod');
+ $('source').src=left+'.png';
+ $('native').src=key+'-roughshod'+mask+'.png';
+ $('source').alt=modes[mode][1]+' · '+name;
+ $('native').alt='Roughshod now · '+name;
+ $('left').textContent=modes[mode][1];
+ $('desc').textContent=detail;
+ $('showMask').hidden=mode!==2;
+}
+function buttons(group,arr,select){
+ $(group).replaceChildren();
+ arr.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=v;
+  b.onclick=()=>{choose(group,i);select(i)};
+  $(group).append(b);
+ });
+ $(group).firstChild.click();
+}
+function split(v){$('split').value=v;$('crop').style.setProperty('--cut',v+'%')}
+function options(){
+ $('crop').classList.toggle('close',$('zoom').checked);
+}
+$('zoom').onchange=options;
+$('split').oninput=e=>split(e.target.value);
+$('left').onclick=()=>split(100);
+$('right').onclick=()=>split(0);
+$('crop').onpointermove=e=>{
+ const b=e.currentTarget.getBoundingClientRect();
+ $('crop').style.setProperty('--x',(e.clientX-b.left)/b.width*100+'%');
+ $('crop').style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%');
+};
+
+$('mask').onchange=images;
+buttons('modes',modes.map(m=>m[0]),i=>{
+ mode=i;
+ buttons('shots',modes[i][2].map(v=>v[1]),j=>{shot=j;images();split(50)});
+});
+for(const size of [75,110,150]){
+ const link=document.createElement('a'),img=new Image();
+ link.href=img.src='resize-'+size+'-roughshod.png';
+ img.alt='Generated entrance at '+size+'%';
+ link.append(img,size+'%');
+ $('sizes').append(link);
+}
+</script>
+</html>

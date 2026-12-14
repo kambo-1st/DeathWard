@@ -1,0 +1,7 @@
+Crossing 1280 1280 inset(0px 50% 0px 0px) none
+Underpass 1280 1280 inset(0px 50% 0px 0px) none
+First frame 1280 1280 inset(0px 50% 0px 0px) brightness(6)
+After 64 frames 1280 1280 inset(0px 50% 0px 0px) brightness(6)
+After 2,000 frames 1280 1280 inset(0px 50% 0px 0px) brightness(6)
+After 4,096 frames 1280 1280 inset(0px 50% 0px 0px) brightness(6)
+PASS desktop controls and narrow layout

@@ -1,0 +1,32 @@
+REWARD floor 1 room 8 items 1
+SURVIVAL floor 1 room 5 shots 24 hp 6 left 0 pos 2.2209,-11.3325
+SURVIVAL floor 1 room 3 shots 10 hp 5 left 0 pos -14.5276,-3.62295
+SURVIVAL floor 1 room 4 shots 18 hp 5 left 0 pos 14.4981,0.630335
+SURVIVAL floor 1 room 2 shots 81 hp 5 left 0 pos -51.032,19.1033
+SURVIVAL floor 1 room 6 shots 98 hp 4 left 0 pos -44.9905,-20.1826
+SURVIVAL floor 1 room 9 shots 94 hp 4 left 0 pos -45.5344,-55.3122
+REWARD floor 1 room 9 items 2
+PASS survival, native reward and descent to floor 2 with 8 half-hearts
+SURVIVAL floor 2 room 5 shots 196 hp 8 left 0 pos -0.871697,34.2776
+SURVIVAL floor 2 room 6 shots 55 hp 8 left 0 pos 47.928,19.5308
+SURVIVAL floor 2 room 7 shots 55 hp 8 left 0 pos -48.2589,17.5293
+SURVIVAL floor 2 room 3 shots 10 hp 6 left 0 pos -14.3388,-4.16157
+SURVIVAL floor 2 room 4 shots 21 hp 4 left 0 pos 13.8421,-3.22808
+REWARD floor 2 room 9 items 3
+SURVIVAL floor 2 room 10 shots 50 hp 4 left 0 pos 82.3131,29.435
+REWARD floor 2 room 10 items 4
+PASS survival, native reward and descent to floor 3 with 4 half-hearts
+PASS reload purchase floor 1 bytes 141463 exact vertices 925350
+PASS reload plateau floor 1 bytes 141781 exact vertices 925350
+FLOOR 1/7 rooms 9 seed 42 shop 6 boss 20 gold 33
+FLOOR 2/7 rooms 10 seed 13679457532755275413 shop 7 boss 20 gold 38
+PASS later shop price 15 initial 38 remaining 23
+PASS reload third floor 3 bytes 165734 exact vertices 866748
+FLOOR 3/7 rooms 11 seed 2949826092126892291 shop 8 boss 19 gold 29
+FLOOR 4/7 rooms 12 seed 5139283748462763858 shop 8 boss 19 gold 42
+FLOOR 5/7 rooms 13 seed 6349198060258255764 shop 9 boss 69 gold 42
+FLOOR 6/7 rooms 14 seed 701532786141963250 shop 10 boss 20 gold 42
+PASS reload last floor 7 bytes 177994 exact vertices 1236534
+FLOOR 7/7 rooms 15 seed 16015981125662989062 shop 11 boss 68 gold 52
+PASS victory and bank 52 spent 22
+PASS saved growth policy, fixed-count descent, two enemy copies and death retry

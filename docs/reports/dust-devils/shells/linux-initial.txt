@@ -1,0 +1,95 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 203: canyon_travel
+      Start 197: canyon_actors
+      Start 199: canyon_expedition
+      Start  64: chubber_family
+      Start 206: canyon_floor_sweep
+ 1/42 Test #203: canyon_travel ....................   Passed   65.22 sec
+      Start 131: rock_spider_family
+ 2/42 Test #206: canyon_floor_sweep ...............   Passed   68.54 sec
+      Start  20: canyon_visual_geometry
+ 3/42 Test #199: canyon_expedition ................   Passed   75.18 sec
+      Start 196: canyon_camp
+ 4/42 Test  #64: chubber_family ...................   Passed   95.93 sec
+      Start 247: development_overrides
+ 5/42 Test #196: canyon_camp ......................   Passed   25.93 sec
+      Start 198: canyon_mines
+ 6/42 Test #197: canyon_actors ....................   Passed  109.30 sec
+      Start  21: canyon_plant_windows
+ 7/42 Test #198: canyon_mines .....................   Passed   23.96 sec
+      Start 204: canyon_atlas
+ 8/42 Test  #21: canyon_plant_windows .............   Passed   18.03 sec
+      Start 205: canyon_floor
+ 9/42 Test #247: development_overrides ............   Passed   33.02 sec
+      Start 207: canyon_resize
+10/42 Test #204: canyon_atlas .....................   Passed   14.80 sec
+      Start  14: expedition_save_resume
+11/42 Test #207: canyon_resize ....................   Passed   12.81 sec
+      Start 191: canyon_junction
+12/42 Test #205: canyon_floor .....................   Passed   15.60 sec
+      Start 195: canyon_dust
+13/42 Test #195: canyon_dust ......................   Passed    8.02 sec
+      Start 194: canyon_camera
+14/42 Test #191: canyon_junction ..................   Passed   15.77 sec
+      Start 193: canyon_encounter
+15/42 Test  #14: expedition_save_resume ...........   Passed   18.70 sec
+      Start 107: buzzing_flies
+16/42 Test #131: rock_spider_family ...............   Passed   96.72 sec
+      Start  67: leech_behavior
+17/42 Test #194: canyon_camera ....................   Passed   11.43 sec
+      Start 143: boil_family
+18/42 Test #193: canyon_encounter .................   Passed    9.22 sec
+      Start 111: black_globin_family
+19/42 Test  #20: canyon_visual_geometry ...........   Passed  100.23 sec
+      Start 133: long_legs_and_sack
+20/42 Test  #67: leech_behavior ...................   Passed   15.83 sec
+      Start 134: maw_family
+21/42 Test #111: black_globin_family ..............   Passed   14.57 sec
+      Start 136: hard_host
+22/42 Test #133: long_legs_and_sack ...............   Passed   16.19 sec
+      Start  70: dip_variants
+23/42 Test #143: boil_family ......................   Passed   23.37 sec
+      Start 132: spider_variants
+24/42 Test  #70: dip_variants .....................   Passed    5.43 sec
+      Start  66: knight_lifecycle
+25/42 Test #132: spider_variants ..................   Passed    4.86 sec
+      Start  59: spitty_family
+26/42 Test  #66: knight_lifecycle .................   Passed    6.84 sec
+      Start 135: hosts
+27/42 Test #135: hosts ............................***Failed    0.32 sec
+FAIL same-frame pellets aggregate before source rounding
+
+      Start  71: dinga_family
+28/42 Test  #71: dinga_family .....................   Passed    2.63 sec
+      Start 192: canyon_crossing
+29/42 Test #136: hard_host ........................   Passed   20.59 sec
+      Start  68: lump_behavior
+30/42 Test #192: canyon_crossing ..................   Passed    2.17 sec
+      Start  90: maw_attraction
+31/42 Test  #90: maw_attraction ...................   Passed    1.75 sec
+      Start  69: adult_leech
+32/42 Test #134: maw_family .......................   Passed   27.41 sec
+      Start  91: quake_waves
+33/42 Test  #69: adult_leech ......................   Passed    1.99 sec
+      Start 115: spider_family
+34/42 Test  #68: lump_behavior ....................   Passed    4.46 sec
+      Start  63: vis_family
+35/42 Test  #91: quake_waves ......................   Passed    1.48 sec
+      Start  57: monster_patterns
+36/42 Test  #63: vis_family .......................   Passed    0.94 sec
+      Start  89: room_statues
+37/42 Test  #57: monster_patterns .................   Passed    0.77 sec
+      Start  26: particle_emission
+38/42 Test  #26: particle_emission ................   Passed    0.06 sec
+39/42 Test  #89: room_statues .....................   Passed    1.13 sec
+40/42 Test #115: spider_family ....................   Passed    2.79 sec
+41/42 Test #107: buzzing_flies ....................   Passed   80.59 sec
+42/42 Test  #59: spitty_family ....................   Passed   50.52 sec
+
+98% tests passed, 1 tests failed out of 42
+
+Total Test time (real) = 241.13 sec
+
+The following tests FAILED:
+	135 - hosts (Failed)
+Errors while running CTest

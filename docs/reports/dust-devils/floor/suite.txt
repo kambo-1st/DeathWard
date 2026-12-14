@@ -1,0 +1,6 @@
+1/5 Test #232: development_overrides ............   Passed   19.33 sec
+2/5 Test #190: canyon_junction ..................   Passed    7.55 sec
+3/5 Test #192: canyon_floor .....................   Passed   10.01 sec
+4/5 Test #191: canyon_crossing ..................   Passed    1.24 sec
+5/5 Test  #20: canyon_visual_geometry ...........   Passed   50.79 sec
+100% tests passed out of 5

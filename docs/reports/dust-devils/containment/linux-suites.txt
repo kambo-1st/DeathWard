@@ -1,0 +1,115 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 200: canyon_travel
+      Start   4: expedition_services
+      Start 198: canyon_rail_completion
+      Start 197: canyon_completion
+      Start 196: canyon_expedition
+ 1/45 Test #196: canyon_expedition ................   Passed   34.43 sec
+      Start 203: canyon_floor_sweep
+ 2/45 Test #200: canyon_travel ....................   Passed   44.09 sec
+      Start 194: canyon_actors
+ 3/45 Test #197: canyon_completion ................   Passed   46.53 sec
+      Start  20: canyon_visual_geometry
+ 4/45 Test #198: canyon_rail_completion ...........   Passed   55.23 sec
+      Start 244: development_overrides
+ 5/45 Test   #4: expedition_services ..............   Passed   55.48 sec
+      Start 195: canyon_mines
+ 6/45 Test #203: canyon_floor_sweep ...............   Passed   44.24 sec
+      Start 201: canyon_atlas
+ 7/45 Test #194: canyon_actors ....................   Passed   43.39 sec
+      Start 202: canyon_floor
+ 8/45 Test #195: canyon_mines .....................   Passed   32.56 sec
+      Start 204: canyon_resize
+ 9/45 Test #244: development_overrides ............   Passed   42.43 sec
+      Start 190: canyon_junction
+10/45 Test #204: canyon_resize ....................   Passed   19.13 sec
+      Start 193: canyon_camera
+11/45 Test #201: canyon_atlas .....................   Passed   36.79 sec
+      Start  14: expedition_save_resume
+12/45 Test #202: canyon_floor .....................   Passed   39.71 sec
+      Start 217: secret_contents_delivery
+13/45 Test #190: canyon_junction ..................   Passed   35.91 sec
+      Start 192: canyon_encounter
+14/45 Test #193: canyon_camera ....................   Passed   27.24 sec
+      Start 216: super_secret_delivery
+15/45 Test #192: canyon_encounter .................   Passed   11.55 sec
+      Start 218: secret_access_delivery
+16/45 Test #217: secret_contents_delivery .........   Passed   20.28 sec
+      Start 219: latch_key_delivery
+17/45 Test  #14: expedition_save_resume ...........   Passed   32.12 sec
+      Start 146: shell_boss
+18/45 Test #216: super_secret_delivery ............   Passed   14.65 sec
+      Start 132: long_legs_and_sack
+19/45 Test #219: latch_key_delivery ...............   Passed    5.24 sec
+      Start 142: boil_family
+20/45 Test #146: shell_boss .......................   Passed    5.37 sec
+      Start 110: black_globin_family
+21/45 Test #218: secret_access_delivery ...........   Passed   18.23 sec
+      Start 131: spider_variants
+22/45 Test #132: long_legs_and_sack ...............   Passed   20.24 sec
+      Start 191: canyon_crossing
+23/45 Test #110: black_globin_family ..............   Passed   19.55 sec
+      Start  96: loki_bosses
+24/45 Test  #20: canyon_visual_geometry ...........   Passed  126.04 sec
+      Start 155: spider_pooter_movement_30hz
+25/45 Test #155: spider_pooter_movement_30hz ......   Passed    1.49 sec
+      Start 156: spider_pooter_movement_120hz
+26/45 Test #131: spider_variants ..................   Passed   11.93 sec
+      Start 154: spider_pooter_movement
+27/45 Test #156: spider_pooter_movement_120hz .....   Passed    2.31 sec
+      Start  97: hornfel_boss
+28/45 Test  #96: loki_bosses ......................   Passed    4.91 sec
+      Start 143: willo_and_mullighoul
+29/45 Test #154: spider_pooter_movement ...........   Passed    3.14 sec
+      Start 145: segmented_bosses
+30/45 Test #191: canyon_crossing ..................   Passed    9.58 sec
+      Start  70: dinga_family
+31/45 Test  #70: dinga_family .....................***Failed    4.10 sec
+DIP random_dash=1 friction=1 rest=1 push=1 stage_HP=1 contact12.5=1
+SQUIRT stage_HP=1 telegraph36=1 launch60=1 aim_at_release=1 committed=1 recovery=1
+DINGA FPS45=1 live_Dips=2 ring8=1 cap6=1 cap8=1 push_existing=1 retained_ring=1
+LIFECYCLE two_Squirts_four_Dips=1 completion=1 capacity=1 execution=1 debug_clear=1 frame_partition=1
+CONFIG reload=1 invalid_profiles=7
+natural witness still contains exact identity
+
+      Start  57: source_projectile_motion
+32/45 Test  #57: source_projectile_motion .........   Passed    2.37 sec
+      Start 117: gaper_family
+33/45 Test #142: boil_family ......................   Passed   34.76 sec
+      Start  69: dip_variants
+34/45 Test #145: segmented_bosses .................   Passed    9.51 sec
+      Start 105: horf_stationary_shooting
+35/45 Test #117: gaper_family .....................   Passed    3.38 sec
+      Start  77: monster_boss_components
+36/45 Test #105: horf_stationary_shooting .........   Passed    2.32 sec
+      Start 114: spider_family
+37/45 Test  #69: dip_variants .....................***Failed    3.97 sec
+CORN impulse=2 Brownie_ordinary=1 HP=1 BigCorn_predictive_death=1 capacity=1 clear=1 debug=1
+DRIP distinct_impulse=1 aimed_and_random=1 chain_frame10=1
+SPLURT launch36=1 second8=1 retarget=1 two_charges=1 two_Drips=1 capacity=1 partition=1
+DANK trail_after_launch=1 source_life60=1 slow_only=1 retained=1 two_Clots=1
+WATER wet_pits=1 dry_pits_block=1 walls_block=1 child_placement=1
+CONFIG immutable=1 invalid_profiles=6
+natural variant exists
+
+      Start  78: bloat_boss_and_chargers
+38/45 Test #114: spider_family ....................   Passed    5.10 sec
+      Start  98: rail_passengers
+39/45 Test  #77: monster_boss_components ..........   Passed    6.73 sec
+      Start  94: authored_rails
+40/45 Test  #94: authored_rails ...................   Passed    0.14 sec
+      Start 199: canyon_orbit_completion
+41/45 Test  #98: rail_passengers ..................   Passed    3.12 sec
+42/45 Test  #97: hornfel_boss .....................   Passed   24.42 sec
+43/45 Test  #78: bloat_boss_and_chargers ..........   Passed   10.75 sec
+44/45 Test #143: willo_and_mullighoul .............   Passed   34.78 sec
+45/45 Test #199: canyon_orbit_completion ..........   Passed   96.76 sec
+
+96% tests passed, 2 tests failed out of 45
+
+Total Test time (real) = 292.48 sec
+
+The following tests FAILED:
+	 69 - dip_variants (Failed)
+	 70 - dinga_family (Failed)
+Errors while running CTest

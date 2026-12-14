@@ -1,0 +1,75 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start  63: chubber_family
+      Start  19: canyon_visual_geometry
+      Start 202: canyon_travel
+ 1/32 Test #202: canyon_travel ....................   Passed   81.66 sec
+      Start 205: canyon_floor_sweep
+ 2/32 Test #205: canyon_floor_sweep ...............   Passed   66.01 sec
+      Start 246: development_overrides
+ 3/32 Test  #19: canyon_visual_geometry ...........   Passed  178.70 sec
+      Start 198: canyon_expedition
+ 4/32 Test  #63: chubber_family ...................   Passed  193.51 sec
+      Start 206: canyon_resize
+ 5/32 Test #198: canyon_expedition ................   Passed   30.49 sec
+      Start 204: canyon_floor
+ 6/32 Test #246: development_overrides ............   Passed   64.47 sec
+      Start 196: canyon_actors
+ 7/32 Test #206: canyon_resize ....................   Passed   29.08 sec
+      Start  20: canyon_plant_windows
+ 8/32 Test #204: canyon_floor .....................   Passed   20.02 sec
+      Start 190: canyon_junction
+ 9/32 Test #196: canyon_actors ....................   Passed   28.04 sec
+      Start 197: canyon_mines
+10/32 Test  #20: canyon_plant_windows .............   Passed   21.58 sec
+      Start  13: expedition_save_resume
+11/32 Test #190: canyon_junction ..................   Passed   17.02 sec
+      Start  69: dip_variants
+12/32 Test #130: rock_spider_family ...............   Passed  253.69 sec
+      Start 131: spider_variants
+13/32 Test #197: canyon_mines .....................   Passed   16.01 sec
+      Start 203: canyon_atlas
+14/32 Test  #69: dip_variants .....................   Passed   11.03 sec
+      Start 192: canyon_encounter
+15/32 Test  #13: expedition_save_resume ...........   Passed   16.31 sec
+      Start 114: spider_family
+16/32 Test #131: spider_variants ..................   Passed    9.75 sec
+      Start 195: canyon_camp
+17/32 Test #192: canyon_encounter .................   Passed    6.10 sec
+      Start  70: dinga_family
+18/32 Test #203: canyon_atlas .....................   Passed    8.43 sec
+      Start  62: vis_family
+19/32 Test #114: spider_family ....................   Passed    5.32 sec
+      Start 193: canyon_camera
+20/32 Test  #62: vis_family .......................   Passed    1.35 sec
+      Start 194: canyon_dust
+21/32 Test  #70: dinga_family .....................   Passed    4.77 sec
+      Start 191: canyon_crossing
+22/32 Test #194: canyon_dust ......................   Passed    3.48 sec
+      Start  56: monster_patterns
+23/32 Test #193: canyon_camera ....................   Passed    4.21 sec
+      Start  25: particle_emission
+24/32 Test  #25: particle_emission ................   Passed    0.19 sec
+      Start  65: knight_lifecycle
+25/32 Test #191: canyon_crossing ..................   Passed    2.23 sec
+      Start  66: leech_behavior
+26/32 Test  #56: monster_patterns .................   Passed    0.91 sec
+      Start  68: adult_leech
+27/32 Test #195: canyon_camp ......................   Passed    7.94 sec
+      Start 106: buzzing_flies
+28/32 Test  #68: adult_leech ......................   Passed    3.07 sec
+      Start 133: maw_family
+29/32 Test #133: maw_family .......................***Failed    0.92 sec
+FAIL remove_all: unknown error: "C:\Users\bohus\AppData\Local\Temp\dw-maw-267884451947800"
+
+30/32 Test  #65: knight_lifecycle .................   Passed   10.71 sec
+31/32 Test  #66: leech_behavior ...................   Passed   24.50 sec
+32/32 Test #106: buzzing_flies ....................   Passed  151.28 sec
+
+97% tests passed, 1 tests failed out of 32
+
+Total Test time (real) = 422.77 sec
+
+The following tests FAILED:
+	133 - maw_family (Failed)
+Errors while running CTest

@@ -1,0 +1,17 @@
+near mean RGB error 0.163109 max 43
+north mean RGB error 0.205815 max 42
+south mean RGB error 0.200183 max 42
+wagon mean RGB error 0.174876 max 43
+entrance mean RGB error 0.152205 max 43
+resize-75 mean RGB error 0.20883 max 75
+resize-110 mean RGB error 0.160823 max 90
+resize-150 mean RGB error 0.111049 max 101
+edge-camp-75 mean RGB error 0.15423 max 44
+edge-camp-110 mean RGB error 0.114742 max 42
+edge-camp-150 mean RGB error 0.098916 max 38
+edge-camp-110-floor mean RGB error 0.139076 max 43
+edge-pass-75 mean RGB error 0.132912 max 44
+edge-pass-110 mean RGB error 0.104957 max 44
+edge-pass-150 mean RGB error 0.122942 max 44
+edge-pass-110-floor mean RGB error 0.125476 max 45
+16 Linux-Windows images, FPS strip ignored in gameplay views

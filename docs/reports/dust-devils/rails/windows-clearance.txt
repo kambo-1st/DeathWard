@@ -1,0 +1,7 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+    Start 201: canyon_rail_clearance
+1/1 Test #201: canyon_rail_clearance ............   Passed   16.26 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  16.30 sec

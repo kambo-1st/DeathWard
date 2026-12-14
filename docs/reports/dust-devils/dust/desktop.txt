@@ -1,0 +1,8 @@
+Windows and Linux motion traces are byte-identical
+behind max channel change 0 mean RGB error 0.0 changed pixels 0
+start max channel change 0 mean RGB error 0.0 changed pixels 0
+breeze max channel change 0 mean RGB error 0.0 changed pixels 0
+wrap max channel change 0 mean RGB error 0.0 changed pixels 0
+shift max channel change 0 mean RGB error 0.0 changed pixels 0
+sun max channel change 165 mean RGB error 0.2125586 changed pixels 148455
+road max channel change 167 mean RGB error 0.1869349 changed pixels 132241

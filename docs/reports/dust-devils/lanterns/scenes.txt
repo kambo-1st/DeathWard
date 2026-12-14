@@ -1,0 +1,12 @@
+SCENE -pitch floor 3 room 6 tick 452 actor 7 type 15.1 separation 8.96828
+SCENE -stride floor 3 room 8 tick 33 actor 23 type 814.0 separation 8.70536
+SCENE -shale floor 3 room 8 tick 100 actor 19 type 818.0 separation 8.93773
+SCENE -spurs floor 3 room 8 tick 1010 actor 17 type 15.0 separation 8.89373
+SCENE -husk floor 4 room 2 tick 81 actor 2 type 220.0 separation 8.99272
+SCENE -lamp floor 4 room 8 tick 550 actor 17 type 39.0 separation 8.98084
+SCENE -beam floor 4 room 8 tick 553 actor 17 type 39.0 separation 8.74461
+SCENE -tar floor 4 room 5 tick 93 actor 13 type 220.1 separation 8.80855
+SCENE -hatch floor 4 room 5 tick 910 actor 311 type 15.1 separation 5.66587
+SCENE -return floor 5 room 6 tick 117 actor 2345 type 39.22 separation 4.08214
+SCENE -outbound floor 5 room 6 tick 583 actor 2473 type 39.22 separation 8.68718
+SCENE -signal floor 5 room 6 tick 1651 actor 11 type 39.2 separation 4.95153

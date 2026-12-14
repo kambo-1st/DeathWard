@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Old mines</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Seed 13</small><h1>Old mines</h1></div>
+<a href="mines.json" download>Download the room preset</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose either caption to see that whole frame. Both views come from the main game.</p>
+</main>
+<footer><a href="README.md">How to play this route</a><a href="../atlas/compare.html">Compare the map with Dust Devils ↗</a></footer>
+<script>
+const views=[
+  ['Cliff opening','mine-before','Sealed cliff','mine-opened','After dynamite','The first entrance is on the lower edge of clearing 2. Check the timber frame against the sandstone. The near wall partly hides this doorway at the starting camera angle.'],
+  ['Second entrance','deep-before','Sealed cliff','deep-opened','After dynamite','The second doorway opens in clearing 6. Both mines use walk-in entry and return.'],
+  ['Quick map','hidden','Ordinary key','owned','Prospector’s Key','Look at the upper-right minimap. Two small arches appear when the player takes the collectible from a golden chest. Unexplored trails stay hidden.'],
+  ['Full map','marked','Map after pickup','selected','First entrance selected','The map shows the location of each entrance in the fog. Selecting a sealed mine gives a hint. It cannot start a walk or open the entrance.'],
+  ['Inside','mine-pit','First mine','deep-inside','Second mine','Compare the interiors using the captions. The first room has four pits and three coins. The player has picked up one here. The other room has a beggar and a blood machine.'],
+  ['Return routes','mine-inside-map','Inside the first mine','deep-inside-map','Inside the second mine','A gold arch marks the current entrance. The teal arch is the mine already opened. The map shows where you will come out and keeps both underground rooms off the surface.']
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(title==='Quick map'?0:title==='Inside'?100:50);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

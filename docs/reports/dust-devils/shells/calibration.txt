@@ -1,0 +1,105 @@
+Round 1
+BODY mask-coat height 2.19061 sole 0.000286424
+BODY bare-coat height 1.6595 sole 0.000286424
+BODY mask-spider height 1.13876 sole 0
+BODY iron-hatch height 1.22665 sole 5.96046e-08
+BODY copper-pot height 1.45579 sole 5.96046e-08
+BODY stamp height 1.70812 sole 5.96046e-08
+BODY rolling-hatch height 1.33127 sole 0
+BODY rolling-pot height 1.64466 sole 0
+BODY floating-hatch height 1.22665 sole 0.359697
+mask-coat (31, 66) 1180 vs (32, 68) 959 luma 34.17 vs 54.51 ratio 0.83 factor 1.097648
+bare-coat (31, 66) 1180 vs (24, 53) 760 luma 34.17 vs 62.97 ratio 0.6551 factor 1.235552
+mask-spider (31, 66) 1180 vs (108, 81) 2229 luma 34.17 vs 40.8 ratio 1.9526 factor 0.715644
+iron-hatch (39, 76) 1610 vs (70, 71) 3037 luma 59.31 vs 49.11 ratio 1.7351 factor 0.75917
+copper-pot (39, 76) 1610 vs (65, 75) 3028 luma 59.31 vs 59.58 ratio 1.7035 factor 0.766183
+stamp (39, 76) 1610 vs (62, 72) 2684 luma 59.31 vs 63.23 ratio 1.544 factor 0.804775
+rolling-hatch (39, 76) 1610 vs (63, 66) 2558 luma 59.31 vs 49.01 ratio 1.4541 factor 0.829281
+rolling-pot (39, 76) 1610 vs (63, 74) 2971 luma 59.31 vs 56.59 ratio 1.6742 factor 0.772857
+floating-hatch (39, 76) 1610 vs (70, 71) 3039 luma 59.31 vs 52.51 ratio 1.7397 factor 0.758169
+Round 2
+BODY mask-coat height 2.01201 sole 0.000286424
+BODY bare-coat height 1.6595 sole 0.000286424
+BODY mask-spider height 0.808034 sole 0
+BODY iron-hatch height 0.93131 sole 2.98023e-08
+BODY copper-pot height 1.19983 sole 2.98023e-08
+BODY stamp height 1.37467 sole 2.98023e-08
+BODY rolling-hatch height 1.10395 sole 0
+BODY rolling-pot height 1.35469 sole 0
+BODY floating-hatch height 0.930602 sole 0.359697
+mask-coat (31, 66) 1180 vs (29, 62) 871 luma 34.17 vs 39.19 ratio 0.7554 factor 1.15057
+bare-coat (31, 66) 1180 vs (24, 53) 760 luma 34.17 vs 46.18 ratio 0.6551 factor 1.235552
+mask-spider (31, 66) 1180 vs (77, 58) 1149 luma 34.17 vs 26.15 ratio 1.0372 factor 0.981883
+iron-hatch (39, 76) 1610 vs (54, 54) 1761 luma 59.31 vs 54.13 ratio 0.9986 factor 1.000714
+copper-pot (39, 76) 1610 vs (50, 60) 1854 luma 59.31 vs 56.57 ratio 1.041 factor 0.980105
+stamp (39, 76) 1610 vs (50, 58) 1741 luma 59.31 vs 61.96 ratio 1.0 factor 1.0
+rolling-hatch (39, 76) 1610 vs (52, 55) 1749 luma 59.31 vs 53.1 ratio 1.0033 factor 0.998352
+rolling-pot (39, 76) 1610 vs (49, 59) 1850 luma 59.31 vs 56.55 ratio 1.0439 factor 0.978729
+floating-hatch (39, 76) 1610 vs (54, 54) 1760 luma 59.31 vs 55.02 ratio 0.9941 factor 1.00298
+Round 3
+BODY mask-coat height 2.01293 sole 0.000286424
+BODY bare-coat height 1.6595 sole 0.000286424
+BODY mask-spider height 0.793496 sole 0
+BODY iron-hatch height 0.93131 sole 2.98023e-08
+BODY copper-pot height 1.176 sole 2.98023e-08
+BODY stamp height 1.37467 sole 2.98023e-08
+BODY rolling-hatch height 1.10395 sole 0
+BODY rolling-pot height 1.32604 sole 0
+BODY floating-hatch height 0.930602 sole 0.359697
+mask-coat (31, 66) 1180 vs (29, 62) 872 luma 34.17 vs 35.08 ratio 0.7555 factor 1.150486
+bare-coat (31, 66) 1180 vs (24, 53) 760 luma 34.17 vs 36.85 ratio 0.6551 factor 1.235552
+mask-spider (31, 66) 1180 vs (75, 58) 1118 luma 34.17 vs 32.03 ratio 0.9996 factor 1.000219
+iron-hatch (39, 76) 1610 vs (54, 54) 1761 luma 59.31 vs 56.88 ratio 0.9986 factor 1.000714
+copper-pot (39, 76) 1610 vs (49, 58) 1782 luma 59.31 vs 58.51 ratio 1.003 factor 0.998501
+stamp (39, 76) 1610 vs (50, 58) 1741 luma 59.31 vs 61.32 ratio 1.0 factor 1.0
+rolling-hatch (39, 76) 1610 vs (52, 55) 1749 luma 59.31 vs 55.62 ratio 1.0033 factor 0.998352
+rolling-pot (39, 76) 1610 vs (48, 58) 1775 luma 59.31 vs 57.36 ratio 0.9977 factor 1.001166
+floating-hatch (39, 76) 1610 vs (54, 54) 1760 luma 59.31 vs 57.15 ratio 0.9941 factor 1.00298
+Round 5
+BODY mask-coat height 2.01293 sole 0.000286424
+BODY bare-coat height 1.6595 sole 0.000286424
+BODY mask-spider height 0.793496 sole 0
+BODY iron-hatch height 0.93131 sole 2.98023e-08
+BODY copper-pot height 1.176 sole 2.98023e-08
+BODY stamp height 1.37467 sole 2.98023e-08
+BODY rolling-hatch height 1.10395 sole 0
+BODY rolling-pot height 1.32604 sole 0
+BODY floating-hatch height 0.930602 sole 0.359697
+mask-coat (31, 66) 1180 vs (29, 62) 872 luma 34.17 vs 34.18 ratio 0.7555 factor 1.150486
+bare-coat (31, 66) 1180 vs (24, 53) 760 luma 34.17 vs 34.21 ratio 0.6551 factor 1.235552
+mask-spider (31, 66) 1180 vs (75, 58) 1118 luma 34.17 vs 33.98 ratio 0.9996 factor 1.000219
+iron-hatch (39, 76) 1610 vs (54, 54) 1761 luma 59.31 vs 58.73 ratio 0.9986 factor 1.000714
+copper-pot (39, 76) 1610 vs (49, 58) 1782 luma 59.31 vs 58.96 ratio 1.003 factor 0.998501
+stamp (39, 76) 1610 vs (50, 58) 1741 luma 59.31 vs 60.4 ratio 1.0 factor 1.0
+rolling-hatch (39, 76) 1610 vs (52, 55) 1749 luma 59.31 vs 58.38 ratio 1.0033 factor 0.998352
+rolling-pot (39, 76) 1610 vs (48, 58) 1775 luma 59.31 vs 58.65 ratio 0.9977 factor 1.001166
+floating-hatch (39, 76) 1610 vs (54, 54) 1760 luma 59.31 vs 58.83 ratio 0.9941 factor 1.00298
+Round 6
+BODY mask-coat height 2.01293 sole 0.000286424
+BODY bare-coat height 1.6595 sole 0.000286424
+BODY mask-spider height 0.793496 sole 0
+BODY iron-hatch height 1.04619 sole 2.98023e-08
+BODY copper-pot height 1.28079 sole 2.98023e-08
+BODY stamp height 1.54196 sole 2.98023e-08
+BODY rolling-hatch height 1.21615 sole 0
+BODY rolling-pot height 1.4284 sole 0
+BODY floating-hatch height 1.04539 sole 0.359697
+mask-coat (31, 66) 1180 vs (29, 62) 872 luma 34.17 vs 34.18 ratio 0.7555 factor 1.150486
+bare-coat (31, 66) 1180 vs (24, 53) 760 luma 34.17 vs 34.21 ratio 0.6551 factor 1.235552
+mask-spider (31, 66) 1180 vs (75, 58) 1118 luma 34.17 vs 33.98 ratio 0.9996 factor 1.000219
+iron-hatch (39, 76) 1610 vs (54, 54) 1761 luma 59.31 vs 58.47 ratio 0.9948 factor 1.002601
+copper-pot (39, 76) 1610 vs (49, 58) 1782 luma 59.31 vs 60.04 ratio 1.001 factor 0.999512
+stamp (39, 76) 1610 vs (50, 58) 1746 luma 59.31 vs 59.04 ratio 1.0029 factor 0.998539
+rolling-hatch (39, 76) 1610 vs (52, 55) 1749 luma 59.31 vs 57.29 ratio 1.0008 factor 0.999625
+rolling-pot (39, 76) 1610 vs (48, 58) 1775 luma 59.31 vs 58.89 ratio 0.9949 factor 1.002564
+floating-hatch (39, 76) 1610 vs (54, 54) 1760 luma 59.31 vs 57.67 ratio 0.9905 factor 1.004804
+Final Linux build after adjusting the two wheeled and floating appearances
+| mask-coat | 2.01293 | 2.01293 | 1180 | 872 | 34.2 | 34.2 | 75.55% | 1.150486 |
+| bare-coat | 2.01293 | 1.65950 | 1180 | 760 | 34.2 | 34.2 | 65.51% | 1.235552 |
+| mask-spider | 2.01293 | 0.79350 | 1180 | 1118 | 34.2 | 34.0 | 99.96% | 1.000219 |
+| iron-hatch | 2.31468 | 1.04619 | 1610 | 1761 | 59.3 | 58.5 | 99.48% | 1.002601 |
+| copper-pot | 2.31468 | 1.28079 | 1610 | 1782 | 59.3 | 60.0 | 100.10% | 0.999512 |
+| stamp | 2.31468 | 1.54196 | 1610 | 1746 | 59.3 | 59.0 | 100.29% | 0.998539 |
+| rolling-hatch | 2.31468 | 1.21615 | 1610 | 1749 | 59.3 | 58.5 | 100.08% | 0.999625 |
+| rolling-pot | 2.31468 | 1.42840 | 1610 | 1775 | 59.3 | 58.9 | 99.49% | 1.002564 |
+| floating-hatch | 2.31468 | 1.05029 | 1610 | 1771 | 59.3 | 58.6 | 100.96% | 0.995227 |

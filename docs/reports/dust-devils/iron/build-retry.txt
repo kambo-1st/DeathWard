@@ -1,0 +1,15 @@
+First Linux capture and Windows build shell were interrupted with exit code 143.
+The first Windows build continued independently. Re-link during the running replay reported
+    26>LINK : fatal error LNK1104: cannot open file 'C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\cmake\Release\deathward_gds_tests.exe' [C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\cmake\deathward_gds_tests.vcxproj]
+Retry after replay closed
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:40.40
+Same Windows sources and build identifier, executables before and after the re-link
+89f9e583c7b773ec40fe4025e103553553a027677232ba2bc207da427e12ecdc  deathward_gds_tests.exe
+4d2c3e887343ae27c11a5bcaf9762da8ef4611a7f9d6f74c898e8b4b2f183359  deathward.exe
+69d78d23a6ff561e5a5241da319f5154248e9560df41698ffbbe372e24594a81  deathward_gds_tests.exe
+f4af850674acb5fda05a1beab76e3ae9f1fc20debaa3ec5dd5f427ce85628004  deathward.exe

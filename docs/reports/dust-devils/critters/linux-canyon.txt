@@ -1,0 +1,57 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 199: canyon_orbit_completion
+      Start 200: canyon_travel
+      Start 198: canyon_rail_completion
+      Start 197: canyon_completion
+      Start 196: canyon_expedition
+ 1/19 Test #196: canyon_expedition ................   Passed   45.48 sec
+      Start 203: canyon_floor_sweep
+ 2/19 Test #199: canyon_orbit_completion ..........   Passed   63.85 sec
+      Start 194: canyon_actors
+ 3/19 Test #200: canyon_travel ....................   Passed   64.00 sec
+      Start  20: canyon_visual_geometry
+ 4/19 Test #197: canyon_completion ................   Passed   73.35 sec
+      Start 195: canyon_mines
+ 5/19 Test #198: canyon_rail_completion ...........   Passed   91.54 sec
+      Start 201: canyon_atlas
+ 6/19 Test #195: canyon_mines .....................   Passed   24.67 sec
+      Start 202: canyon_floor
+ 7/19 Test #203: canyon_floor_sweep ...............   Passed   57.25 sec
+      Start 204: canyon_resize
+ 8/19 Test #194: canyon_actors ....................   Passed   44.47 sec
+      Start 190: canyon_junction
+ 9/19 Test #201: canyon_atlas .....................   Passed   19.93 sec
+      Start 193: canyon_camera
+10/19 Test #202: canyon_floor .....................   Passed   19.88 sec
+      Start 192: canyon_encounter
+11/19 Test #204: canyon_resize ....................   Passed   17.69 sec
+      Start   5: canyon_bosses
+12/19 Test #193: canyon_camera ....................   Passed   11.65 sec
+      Start 191: canyon_crossing
+13/19 Test #191: canyon_crossing ..................   Passed    2.45 sec
+      Start  22: canyon_rivers
+14/19 Test #190: canyon_junction ..................   Passed   18.29 sec
+      Start  21: canyon_roads
+15/19 Test #192: canyon_encounter .................   Passed   10.18 sec
+16/19 Test  #22: canyon_rivers ....................***Failed    5.24 sec
+PASS river seed 0: interior, 205 deep samples
+FAIL each opened riverbank connects to its room
+
+17/19 Test  #21: canyon_roads .....................***Failed    4.37 sec
+PASS road seed 0 river 2: 134m, rooms 6 11 2
+PASS road seed 1 river 1: 128m, rooms 12 1 11
+PASS road seed 2 river 1: 121m, rooms 1 10 3
+PASS road seed 3 river 1: 117m, rooms 2 1 9
+FAIL sampled layouts provide one continuous road through three connected rooms
+
+18/19 Test   #5: canyon_bosses ....................   Passed   18.88 sec
+19/19 Test  #20: canyon_visual_geometry ...........   Passed   87.56 sec
+
+89% tests passed, 2 tests failed out of 19
+
+Total Test time (real) = 151.58 sec
+
+The following tests FAILED:
+	 21 - canyon_roads (Failed)
+	 22 - canyon_rivers (Failed)
+Errors while running CTest

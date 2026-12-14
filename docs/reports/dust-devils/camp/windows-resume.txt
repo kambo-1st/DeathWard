@@ -1,0 +1,17 @@
+C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\resume-a03d4dfd
+resume-42-1-camp process 47644 Roughshod | Canyon expedition at 10.3057081 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume F7D36E5D9DC3CF259E6F386CE70AD10F25B7A51D5693632EF3E4D21E804382FD
+resume-42-1-drift process 59724 Roughshod | Canyon expedition at 6.1359933 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume F93F3F81AB25C431C28F2F917D802C6D1856340370B6DB1D8CDA581C5FE70A10
+resume-5-2-blaze process 25420 Roughshod | Canyon expedition at 6.6415547 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 6D75523F5AB5467480FCD916AEE706412996EAE4ACE01D8F2B865C318F2A20FE
+resume-42-3-boss process 62292 Roughshod | Canyon expedition at 5.0932254 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 7478C1809E15CDA6C26E2EFA493775033897CA366E2EB3F43CDD5511AC0AF1CD

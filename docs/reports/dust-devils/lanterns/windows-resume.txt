@@ -1,0 +1,28 @@
+resume-5-4-lamp process 25772 Roughshod | Canyon expedition at 7.2496244 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 1626B0AF978DB41B2332980ED5652DBDEA6476D5ACA2BC04E81D842A71C5E2F7
+resume-5-4-husk process 61416 Roughshod | Canyon expedition at 6.1337901 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 8CDE9900DEB93A60E7C3C5AA47EFC42C86F963B5F2C58B865A2A6FD20BF49D32
+resume-5-3-pitch process 61872 Roughshod | Canyon expedition at 7.1909345 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 49C9D4634B75B718487017394083F832FEB656CB077DE304B0C1F5882575B070
+resume-10-5-return process 32368 Roughshod | Canyon expedition at 7.168077 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 5. Seed and preset arguments apply to new runs only.
+PASS resume DBAB88F3D76A9E68B09A79B97DF2EA2133049B9D94C7CBF0860ADBC5BFFD7C7C
+resume-10-4-hatch process 66036 Roughshod | Canyon expedition at 7.6697347 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 6C4AB7C8D687267433F274937A688AD3AF3C9582848A66F7587FCDB0A05D7A79
+resume-5-2-blaze process 64236 Roughshod | Canyon expedition at 5.6015686 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume A901D948D4CDDBE7B8994D96777FF21BD1BB0C9CD8AE1F1EBFCFF5F570118EA3
+resume-42-3-boss process 64896 Roughshod | Canyon expedition at 4.5809169 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 5D5057DD062BFE962DDC8E750FDD662756B7F4E904338B85B5E8777A1D7F2B15

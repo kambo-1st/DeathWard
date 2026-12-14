@@ -1,0 +1,7 @@
+status-actor=0
+status-play=0
+start-soar-camp
+status-soar-camp=0
+start-guards
+status-pose=0
+status-assets=0

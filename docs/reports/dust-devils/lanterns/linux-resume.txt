@@ -1,0 +1,23 @@
+61 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 4
+lamp-helper-lamp 372699 4194311 0 137794
+PASS lamp independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+lamp-helper-pitch 372725 4194311 0 144002
+PASS pitch independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+lamp-helper-husk 372833 4194311 0 167199
+PASS husk independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+lamp-helper-return 372891 4194311 0 134050
+PASS return independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+lamp-helper-hatch 372956 4194311 0 159244
+PASS hatch independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+lamp-helper-blaze 372982 4194311 0 132903
+PASS blaze independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+lamp-helper-42-3-boss 373022 4194311 0 112130
+PASS 42-3-boss independent save and starting snapshot preserved

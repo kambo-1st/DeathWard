@@ -1,0 +1,30 @@
+sun height=2.39905 sole=0.000314594 floor=0 faded=0
+road height=2.39905 sole=0.000314022 floor=0 faded=1
+stairs height=2.39905 sole=0.247766 floor=1.82574 faded=0
+deck height=2.39905 sole=0.000314022 floor=3.21541 faded=0
+west height=2.39905 sole=0.000314022 floor=3.78189 faded=0
+shade height=2.39905 sole=0.000314022 floor=0 faded=1
+scrub height=2.39905 sole=0.000314022 floor=0 faded=0
+chute height=2.39905 sole=0.0856425 floor=1.58776 faded=0
+storm=0 motes=140 gusts=0
+storm=1 motes=140 gusts=47
+storm=0 motes=140 gusts=0
+42 bridge probes=3005 seams=0 gaps=0 min=-0.00750041 max=0.0724301
+42 stairs probes=1455 seams=50 gaps=0 min=-0.00499988 max=0.220533
+42 chute probes=1455 seams=0 gaps=0 min=0 max=0.0729929
+42 SIGNAL RIDGE probes=1505 seams=20 gaps=0 min=-6.55651e-07 max=0.2375
+42 SMUGGLER'S PERCH probes=1505 seams=20 gaps=0 min=-4.76837e-07 max=0.21875
+42 SUN TEMPLE probes=1505 seams=20 gaps=0 min=-3.57628e-07 max=0.19375
+72 bridge probes=3005 seams=0 gaps=0 min=-0.00750065 max=0.0753288
+72 stairs probes=1455 seams=50 gaps=0 min=-0.0049994 max=0.217022
+72 chute probes=1455 seams=0 gaps=0 min=0 max=0.0726573
+72 SIGNAL RIDGE probes=1505 seams=20 gaps=0 min=-1.78814e-07 max=0.2375
+72 SMUGGLER'S PERCH probes=1505 seams=20 gaps=0 min=0 max=0.21875
+72 SUN TEMPLE probes=1505 seams=20 gaps=0 min=-3.57628e-07 max=0.193751
+255 bridge probes=3005 seams=0 gaps=0 min=-0.00750089 max=0.0749304
+255 stairs probes=1455 seams=50 gaps=0 min=-0.00499988 max=0.212589
+255 chute probes=1455 seams=0 gaps=0 min=0 max=0.0725693
+255 SIGNAL RIDGE probes=1505 seams=20 gaps=0 min=-1.78814e-07 max=0.2375
+255 SMUGGLER'S PERCH probes=1505 seams=20 gaps=0 min=-4.76837e-07 max=0.21875
+255 SUN TEMPLE probes=1505 seams=20 gaps=0 min=-3.57628e-07 max=0.193749
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces

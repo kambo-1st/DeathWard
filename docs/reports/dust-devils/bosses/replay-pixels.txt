@@ -1,0 +1,6 @@
+42 floor-3-boss max 1.0 pixels changed 3 pixels >1 0 bounds -
+42 floor-3-exposed max 0.0 pixels changed 0 pixels >1 0 bounds -
+42 floor-5-boss max 1.0 pixels changed 1 pixels >1 0 bounds -
+42 floor-7-boss max 0.0 pixels changed 0 pixels >1 0 bounds -
+10 floor-3-riding max 0.0 pixels changed 0 pixels >1 0 bounds -
+10 floor-3-fleeing max 0.0 pixels changed 0 pixels >1 0 bounds -

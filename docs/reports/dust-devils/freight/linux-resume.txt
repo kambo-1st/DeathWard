@@ -1,0 +1,20 @@
+197 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 4
+freight-play-helper-crosswind 418898 4194311 0 135443
+PASS crosswind independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+freight-play-helper-doused 419214 4194311 0 138428
+PASS doused independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+freight-play-helper-bend 419250 4194311 0 127249
+PASS bend independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+freight-play-helper-firecart 419273 4194311 0 143582
+PASS firecart independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+freight-play-helper-cinderfall 419435 4194311 0 121817
+PASS cinderfall independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+freight-play-helper-smolder 419503 4194311 0 110856
+PASS smolder independent save and starting snapshot preserved

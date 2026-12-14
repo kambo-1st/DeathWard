@@ -1,0 +1,13 @@
+PASS fire, textured combat/debris, depth, pause, seeded canyon dust, train trails, reset and editor attachments
+PASS exact pose/bounds/effect joints; malformed/foreign/unloaded/reloaded rejection
+PASS 28 actors/11 slots: exact lit pixels, shadow and colour poses, joints, picking, next-frame changes, duplicate IDs and overflow
+PASS offscreen visible-shadow witness retained; irrelevant actor skipped without pixel changes
+PASS room=1 helpers=0 deformations=22 -> 11 hits=11 cache_bytes=709848 exact pixels/state
+PASS room=1 helpers=1 deformations=33 -> 11 hits=22 cache_bytes=709848 exact pixels/state
+PASS room=3 helpers=0 deformations=44 -> 22 hits=22 cache_bytes=1936368 exact pixels/state
+PASS room=3 helpers=1 deformations=66 -> 22 hits=44 cache_bytes=1936368 exact pixels/state
+PASS 120 simulation steps with 12 exact moving-frame comparisons
+PASS 24 full-scene camera/zoom/helper comparisons; skipped=274 shadow_only=58 exact pixels/state
+PASS visibility resize=960x600 exact pixels/state
+PASS visibility resize=900x1100 exact pixels/state
+PASS visibility resize=1920x1080 exact pixels/state

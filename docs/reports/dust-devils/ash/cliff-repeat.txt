@@ -1,0 +1,2 @@
+east-110-seed255-roughshod.png nonzero 1 mean 2.44140625e-07 max 1
+49 files inspected

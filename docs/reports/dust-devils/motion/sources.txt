@@ -1,0 +1,4 @@
+Snapshot schema: 236 records, 2457 fields
+rate 44100 frames 4851 peak 0.03201061859726906 max absolute error 0 SHA256 369003ad86775d1a88e2001014c0839cf8b1adc1127d16844a12894734d2a9d8
+rate 48000 frames 5280 peak 0.032727647572755814 max absolute error 0 SHA256 9329905b21091af1638b8ebd103fe39ba8bd53f55c42055790c4efa41832a578
+PASS 259 seeds 4403 authored positions, max world coordinate error 0.0000076293900015400595

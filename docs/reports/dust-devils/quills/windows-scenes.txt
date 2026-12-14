@@ -1,0 +1,15 @@
+QUILL -haul floor 3 room 5 tick 73 actor 17 type 31.0 frame 5 fired 0 phase 0 aim 0,100
+QUILL -drop floor 3 room 5 tick 85 actor 17 type 31.0 frame 11 fired 1 phase 0 aim 0,100
+QUILL -violet floor 3 room 5 tick 410 actor 16 type 26.2 frame 3 fired 0 phase 0 aim -99,17
+QUILL -curve floor 3 room 5 tick 421 actor 16 type 26.2 frame 9 fired 1 phase 0 aim -94,34
+QUILL -scarlet floor 7 room 8 tick 166 actor 21 type 26.1 frame -1 fired 0 phase 0 aim -2,-100
+QUILL -glide floor 4 room 6 tick 397 actor 20 type 26.0 frame -1 fired 0 phase 0 aim -100,7
+QUILL -talon floor 4 room 6 tick 415 actor 20 type 26.0 frame 3 fired 0 phase 0 aim -98,18
+QUILL -soar floor 4 room 6 tick 427 actor 20 type 26.0 frame 9 fired 1 phase 0 aim -92,40
+QUILL -double floor 5 room 5 tick 153 actor 6 type 243.0 frame 5 fired 0 phase 0 aim 0,-100
+QUILL -splitshot floor 5 room 5 tick 165 actor 6 type 243.0 frame 11 fired 1 phase 0 aim 0,-100
+QUILL -rise floor 8 room 2 tick 658 actor 1 type 56.0 frame 12 fired 1 phase 4 aim -93,37
+QUILL -puff floor 8 room 2 tick 677 actor 1 type 56.0 frame 3 fired 0 phase 1 aim -99,15
+QUILL -trio floor 8 room 2 tick 691 actor 1 type 56.0 frame 10 fired 1 phase 1 aim -99,16
+QUILL -dive floor 8 room 2 tick 727 actor 1 type 56.0 frame 8 fired 1 phase 2 aim -100,5
+QUILL -below floor 8 room 2 tick 743 actor 1 type 56.0 frame 0 fired 1 phase 3 aim -100,5

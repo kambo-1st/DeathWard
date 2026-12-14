@@ -1,0 +1,33 @@
+First run before the boundary slide. Seed 5, third floor, ordinary health.
+ORBIT floor 3 room 6 site -0.702294,0.85,-22.089 bounds -16.1023,-37.489..14.6977,-6.68903 samples 9995 outside 4249 other 0 blocked 4513 solid 2189 occluded 3816 open 4148 outofrange 3574 range 11 speed 8.4 min 1.26953 max 16.8099 near 0.133245
+RESULT room 6 shots 306 hp 7 left 1 pos 1.84376,-11.6452
+LEFT 808 at -2.63768,-2.25562 health 19.2 radius 0.5
+FAIL combat
+
+Second run with the orbit fix and original births. Seed 5, fourth floor, second room.
+SITE -0.755886,0.85,26.1737 bounds -18.3559,6.37374..16.8441,45.9737
+GATE 4 side 0 near 1 closed 0 30.8387,20.8194..31.2587,33.2194
+GATE 4 side 1 near 2 closed 1 17.8173,20.6665..18.2373,33.0666
+ROOM 4 2 t 2082 e 524 type 217.0 owner 2 previous -1 actor 16.1673,23.9801 player 9.33791,26.2922 home 16.1673,23.9801
+ROOM 4 2 t 2082 e 525 type 217.0 owner 0 previous -1 actor 18.733,23.4144 player 9.33791,26.2922 home 18.733,23.4144
+ROOM 4 2 t 2479 e 525 type 217.0 owner 1 previous 0 actor 31.6762,26.2538 player 16.4308,27.0529 home 18.733,23.4144
+ROOM 4 2 t 2743 e 525 type 217.0 owner 1 previous 0 actor 31.8678,24.8196 player 16.4308,24.6769 home 18.733,23.4144
+ROOM 4 2 t 4042 e 525 type 217.0 owner 5 previous 0 actor 44.9621,-6.67284 player 15.124,18.4422 home 18.733,23.4144
+ROOM 4 2 t 4445 e 525 type 217.0 owner 5 previous 0 actor 32.7129,-20.0717 player 16.4208,13.2852 home 18.733,23.4144
+ROOM 4 2 t 5194 e 525 type 217.0 owner 1 previous 0 actor 41.7395,5.25781 player 16.4208,13.2852 home 18.733,23.4144
+ROOM 4 2 t 5469 e 525 type 217.0 owner 1 previous 0 actor 43.4644,5.23937 player 16.4208,13.2852 home 18.733,23.4144
+ROOM 4 2 t 5752 e 525 type 217.0 owner 5 previous 0 actor 41.7037,-6.67757 player 15.8048,13.2852 home 18.733,23.4144
+ROOM 4 2 t 5793 e 525 type 217.0 owner 5 previous 0 actor 41.3938,-6.66531 player 15.8048,13.2852 home 18.733,23.4144
+ROOM 4 2 t 7555 e 525 type 217.0 owner 5 previous 0 actor 32.7355,-21.4414 player 17.2483,12.4839 home 18.733,23.4144
+ROOM 4 2 t 7960 e 525 type 217.0 owner 5 previous 0 actor 42.5668,-6.79204 player 17.2483,12.4839 home 18.733,23.4144
+LEFT 217 at 53.3994,-32.1499 health 22.4 radius 0.4
+FAIL combat
+
+Same diagnostic after the orbit and birth changes.
+ORBIT floor 3 room 6 site -0.702294,0.85,-22.089 bounds -16.1023,-37.489..14.6977,-6.68903 samples 873 outside 0 other 0 blocked 0 solid 0 occluded 103 open 542 outofrange 266 range 11 speed 8.4 min 0.169768 max 17.5065 near 0.133245
+ORBIT floor 3 room 7 site -47.3105,0.85,-23.0578 bounds -62.7105,-38.4578..-31.9105,-7.65777 samples 7236 outside 0 other 0 blocked 0 solid 0 occluded 838 open 5001 outofrange 1481 range 11 speed 8.4 min 0.0505917 max 16.9124 near 0.189965
+PASS floor 3 cumulative fights 19 visits 32
+ROOM 4 2 t 2082 e 524 type 217.0 owner 2 previous -1 actor 16.1673,23.9801 player 9.33791,26.2922 home 16.1673,23.9801
+ROOM 4 2 t 2082 e 525 type 217.0 owner 2 previous -1 actor 16.647,25.5004 player 9.33791,26.2922 home 16.647,25.5004
+PASS floor 4 cumulative fights 27 visits 46
+PASS floor 5 cumulative fights 36 visits 61

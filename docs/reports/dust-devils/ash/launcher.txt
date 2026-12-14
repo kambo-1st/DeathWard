@@ -1,0 +1,8 @@
+47 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 2
+ash-helper-blaze 341812 4194311 0 132897
+PASS blaze independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+ash-helper-42-3-boss 341872 4194311 0 112123
+PASS 42-3-boss independent save and starting snapshot preserved

@@ -1,0 +1,20 @@
+PASS unchanged crop lamp-miner-source.png
+PASS unchanged crop lamp-miner-roughshod.png
+PASS unchanged crop bandit-source.png
+PASS unchanged crop bandit-roughshod.png
+PASS unchanged crop partner-source.png
+PASS unchanged crop partner-roughshod.png
+PASS unchanged crop rail-miner-source.png
+PASS unchanged crop rail-miner-roughshod.png
+PASS Ore train
+PASS Exposed cart
+PASS Bandit
+PASS Miner
+PASS Rail yard
+PASS On foot
+PASS Miner scale
+PASS Bandit scale
+PASS Partner scale
+PASS Rider scale
+PASS width 360
+PASS width 1280

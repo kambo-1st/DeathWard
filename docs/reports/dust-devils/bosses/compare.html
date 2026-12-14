@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Quarry bosses</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Quarry bosses</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose either caption to see that whole frame. The ore train, bandit and miner comparisons show the same moment in each fight. The scale comparisons use the running Dust Devils and Roughshod renderers.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../actors/compare.html">Earlier cast comparisons ↗</a></footer>
+<script>
+const views=[
+  [
+    "Ore train",
+    "../completion/floor-3-boss",
+    "Earlier body",
+    "floor-3-boss",
+    "Loaded carts",
+    "Seed 42 · Floor 3. Check the locomotive at the front of the chain, the loaded carts behind it and the supply box beside the player."
+  ],
+  [
+    "Exposed cart",
+    "floor-3-boss",
+    "Armoured train",
+    "floor-3-exposed",
+    "After losing ore",
+    "Seed 42 · Floor 3 at two different moments. The emptied car stays on its wheels. A red tint shows the opening in the armour."
+  ],
+  [
+    "Bandit",
+    "../completion/floor-5-boss",
+    "Earlier body",
+    "floor-5-boss",
+    "Frontier bandit",
+    "Seed 42 · Floor 5. The bandit uses the existing teleport and attack timing. Look above and to the left of the player."
+  ],
+  [
+    "Miner",
+    "../completion/floor-7-boss",
+    "Earlier body",
+    "floor-7-boss",
+    "Miner and two lamps",
+    "Seed 42 · Floor 7. Both lamps have already left the miner’s hands. They move independently and carry the green tint of this variant."
+  ],
+  [
+    "Rail yard",
+    "yard-before",
+    "Before the floor fix",
+    "riding",
+    "After the floor fix",
+    "Seed 10 · Floor 3. Check the open pits at the edges, the timber gates and the rails behind the player. This comparison uses the early cart model in both views."
+  ],
+  [
+    "On foot",
+    "riding",
+    "On the cart",
+    "fleeing",
+    "After dismounting",
+    "Seed 10 · Floor 3 at two different moments. After the cart breaks, follow the operator on foot. The combat controller decides when he escapes."
+  ],
+  [
+    "Miner scale",
+    "lamp-miner-source",
+    "Dust Devils",
+    "lamp-miner-roughshod",
+    "Roughshod",
+    "Matched 320 × 240 crops at the same camera and foot position. The character uses the boss role height. Compare the upright silhouette and contrast against the sand."
+  ],
+  [
+    "Bandit scale",
+    "bandit-source",
+    "Dust Devils",
+    "bandit-roughshod",
+    "Roughshod",
+    "Matched 320 × 240 crops at the same camera and foot position. The character uses the boss role height. Compare the upright silhouette and contrast against the sand."
+  ],
+  [
+    "Partner scale",
+    "partner-source",
+    "Dust Devils",
+    "partner-roughshod",
+    "Roughshod",
+    "Matched 320 × 240 crops at the same camera and foot position. The character uses the boss role height. Compare the upright silhouette and contrast against the sand."
+  ],
+  [
+    "Rider scale",
+    "rail-miner-source",
+    "Dust Devils",
+    "rail-miner-roughshod",
+    "Roughshod",
+    "Matched 320 × 240 crops at the same camera and foot position. The operator on foot uses the ranged role height to fit the cart. Compare the upright silhouette and contrast against the sand."
+  ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').style.maxWidth=title.endsWith(' scale')?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

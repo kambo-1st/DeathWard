@@ -1,0 +1,43 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 203: canyon_travel
+      Start 199: canyon_expedition
+      Start 197: canyon_actors
+      Start 206: canyon_floor_sweep
+      Start  20: canyon_visual_geometry
+ 1/19 Test #199: canyon_expedition ................   Passed   28.07 sec
+      Start 247: development_overrides
+ 2/19 Test #197: canyon_actors ....................   Passed   36.42 sec
+      Start 198: canyon_mines
+ 3/19 Test #206: canyon_floor_sweep ...............   Passed   38.86 sec
+      Start 204: canyon_atlas
+ 4/19 Test #203: canyon_travel ....................   Passed   47.05 sec
+      Start 196: canyon_camp
+ 5/19 Test #198: canyon_mines .....................   Passed   24.66 sec
+      Start 205: canyon_floor
+ 6/19 Test #204: canyon_atlas .....................   Passed   23.69 sec
+      Start 207: canyon_resize
+ 7/19 Test #247: development_overrides ............   Passed   34.49 sec
+      Start 191: canyon_junction
+ 8/19 Test #196: canyon_camp ......................   Passed   15.73 sec
+      Start  14: expedition_save_resume
+ 9/19 Test #207: canyon_resize ....................   Passed   20.60 sec
+      Start 195: canyon_dust
+10/19 Test #191: canyon_junction ..................   Passed   21.10 sec
+      Start 194: canyon_camera
+11/19 Test #205: canyon_floor .....................   Passed   23.38 sec
+      Start 193: canyon_encounter
+12/19 Test  #14: expedition_save_resume ...........   Passed   23.82 sec
+      Start 192: canyon_crossing
+13/19 Test #192: canyon_crossing ..................   Passed    2.29 sec
+      Start  26: particle_emission
+14/19 Test  #26: particle_emission ................   Passed    0.08 sec
+      Start  21: canyon_plant_windows
+15/19 Test #193: canyon_encounter .................   Passed   10.19 sec
+16/19 Test #195: canyon_dust ......................   Passed   11.55 sec
+17/19 Test #194: canyon_camera ....................   Passed   12.04 sec
+18/19 Test  #20: canyon_visual_geometry ...........   Passed   98.71 sec
+19/19 Test  #21: canyon_plant_windows .............   Passed   15.70 sec
+
+100% tests passed out of 19
+
+Total Test time (real) = 104.68 sec

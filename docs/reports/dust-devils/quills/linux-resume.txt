@@ -1,0 +1,47 @@
+129 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-rise 392641 4194311 0 178941
+PASS rise independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+canyon-play-helper-puff 392680 4194311 0 178584
+PASS puff independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+canyon-play-helper-trio 392706 4194311 0 171505
+PASS trio independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+canyon-play-helper-dive 392877 4194311 0 153029
+PASS dive independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-below 392924 4194311 0 152153
+PASS below independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-glide 392987 4194311 0 141866
+PASS glide independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-talon 393033 4194311 0 140857
+PASS talon independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+canyon-play-helper-soar 393064 4194311 0 141600
+PASS soar independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-scarlet 393083 4194311 0 196082
+PASS scarlet independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-violet 393131 4194311 0 176484
+PASS violet independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+canyon-play-helper-curve 393196 4194311 0 177045
+PASS curve independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+canyon-play-helper-haul 393234 4194311 0 183737
+PASS haul independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+canyon-play-helper-drop 393250 4194311 0 184720
+PASS drop independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-double 393293 4194311 0 135316
+PASS double independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-splitshot 393350 4194311 0 137181
+PASS splitshot independent save and starting snapshot preserved

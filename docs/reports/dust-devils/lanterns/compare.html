@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Lanterns and stone spiders</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Lanterns and stone spiders</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../ash/compare.html">Fire and bone ↗</a></footer>
+<script>
+const views=[
+  [
+    "Lamp",
+    "lamp-before",
+    "Before",
+    "lamp",
+    "Roughshod",
+    "Seed 5 · Floor 4 · Room 8 · Tick 550. Just above and to the right of the player, a bright stone marks the direction of the incoming beam. Resume to see it fire."
+  ],
+  [
+    "Beam",
+    "beam-before",
+    "Before",
+    "beam",
+    "Roughshod",
+    "Seed 5 · Floor 4 · Room 8 · Tick 553. The same caller three ticks later. The warning stone has disappeared. The red beam can hurt the player."
+  ],
+  [
+    "Signal",
+    "signal-before",
+    "Before",
+    "signal",
+    "Roughshod",
+    "Seed 10 · Floor 5 · Room 6 · Tick 1651. The amber caller, above the player, is about to send out its cart. Look for the flash as it commits to one direction."
+  ],
+  [
+    "Outbound",
+    "outbound-before",
+    "Before",
+    "outbound",
+    "Roughshod",
+    "Seed 10 · Floor 5 · Room 6 · Tick 583. The cart crossing the tracks on the left is five frames into a throw. Compare it with the closer view of another throw on its way back."
+  ],
+  [
+    "Return",
+    "return-before",
+    "Before",
+    "return",
+    "Roughshod",
+    "Seed 10 · Floor 5 · Room 6 · Tick 117. The cart below and to the left of the player is returning to its owner. This is a different throw from Outbound."
+  ],
+  [
+    "Husk",
+    "husk-before",
+    "Before",
+    "husk",
+    "Roughshod",
+    "Seed 5 · Floor 4 · Room 2 · Tick 81. A parent carrying two clay pots moves in from the left. The pots stay with the insect until it splits."
+  ],
+  [
+    "Tar",
+    "tar-before",
+    "Before",
+    "tar",
+    "Roughshod",
+    "Seed 10 · Floor 4 · Room 5 · Tick 93. Look to the left of the player. The purple parent leaves a trail and the player is flashing from damage."
+  ],
+  [
+    "Hatch",
+    "hatch-before",
+    "Before",
+    "hatch",
+    "Roughshod",
+    "Seed 10 · Floor 4 · Room 5 · Tick 910. The smaller shooter near the bridge is flashing white. Watch for its diagonal volley and the dark patches on the ground."
+  ],
+  [
+    "Pitch",
+    "pitch-before",
+    "Before",
+    "pitch",
+    "Roughshod",
+    "Seed 5 · Floor 3 · Room 6 · Tick 452. A diagonal shooter above the player lights the stones on its back. The ground guides are optional."
+  ],
+  [
+    "Spurs",
+    "spurs-before",
+    "Before",
+    "spurs",
+    "Roughshod",
+    "Seed 5 · Floor 3 · Room 8 · Tick 1010. Watch the red spider on the lower right. Four bright stones show the firing axes as it moves."
+  ],
+  [
+    "Stride",
+    "stride-before",
+    "Before",
+    "stride",
+    "Roughshod",
+    "Seed 5 · Floor 3 · Room 8 · Tick 33. The green spider on the left floats over its shadow. The existing controller keeps its body above the ground."
+  ],
+  [
+    "Shale",
+    "shale-before",
+    "Before",
+    "shale",
+    "Roughshod",
+    "Seed 5 · Floor 3 · Room 8 · Tick 100. The pale stone disguises the red spider on the upper left. It has already emerged in this view."
+  ],
+  [
+    "Husk scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "husk-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Tar scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "tar-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Blue husk scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "blue-husk-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Brook scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "brook-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Signal scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "signal-roughshod",
+    "Roughshod",
+    "Compare standing height. The cart has the same height target but a much wider silhouette."
+  ],
+  [
+    "Lamp scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "lamp-roughshod",
+    "Roughshod",
+    "Compare standing height. The cart has the same height target but a much wider silhouette."
+  ],
+  [
+    "Double scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "double-roughshod",
+    "Roughshod",
+    "Compare standing height. The cart has the same height target but a much wider silhouette."
+  ],
+  [
+    "Cross scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "cross-roughshod",
+    "Roughshod",
+    "Compare standing height. The cart has the same height target but a much wider silhouette."
+  ],
+  [
+    "Return scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "return-roughshod",
+    "Roughshod",
+    "Compare standing height. The cart has the same height target but a much wider silhouette."
+  ],
+  [
+    "Spurs scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "spurs-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Pitch scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "pitch-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Ring scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "ring-roughshod",
+    "Roughshod",
+    "The eight-shot variant retains the larger collision radius. Its area target is 117.36% of the reference."
+  ],
+  [
+    "Cinder scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "cinder-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Ochre scale",
+    "lamp-source",
+    "Dust Devils · ranged",
+    "ochre-roughshod",
+    "Roughshod",
+    "The stones show the initial directions of the four shots. The projectiles curve in flight."
+  ],
+  [
+    "Stride scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "stride-roughshod",
+    "Roughshod",
+    "The controller holds the body 0.8 units above its footing. Judge the shadow as well as the silhouette."
+  ],
+  [
+    "Wide scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "wide-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Shale scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "shale-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ],
+  [
+    "Coal scale",
+    "husk-source",
+    "Dust Devils · pursuer",
+    "coal-roughshod",
+    "Roughshod",
+    "Compare size over eight headings. A single angle can make either model look larger."
+  ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

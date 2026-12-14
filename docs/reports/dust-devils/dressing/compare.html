@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod | Plant coverage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1280px,96%);font:16px/1.5 system-ui,sans-serif;background:#191615;color:#fff4db}
+header,footer{display:flex;align-items:center;gap:1em;justify-content:space-between;flex-wrap:wrap;margin:1em 0}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:.2em 0}
+small{font-weight:bold;letter-spacing:.13em;color:#edb879}
+button{color:inherit;background:#322c29;border:1px solid #66503e;font:inherit;padding:.45em .9em;cursor:pointer}
+[aria-pressed=true]{color:#241b14;background:#f4b864}
+figure{margin:0;position:relative;--split:50%;aspect-ratio:8/5;overflow:hidden}
+img{display:block;width:100%;position:absolute}
+#reference{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure::after{position:absolute;content:"";inset:0 auto 0 var(--split);width:2px;background:#fff2da;box-shadow:0 0 6px #633a26}
+input{cursor:ew-resize;accent-color:#ffc070;width:100%;margin:12px 0}
+footer{margin-top:0;font-weight:600}
+p{color:#d7c6ba}
+input[type=checkbox]{width:auto;margin:0 .4em 0 0;cursor:pointer}label{cursor:pointer}footer{align-items:center}figure{background:#000}</style>
+
+<header>
+<div><small>ROUGHSHOD &nbsp; / &nbsp; 250% VEGETATION</small>
+<h1>Compare the canyon edges</h1></div>
+<nav aria-label="View">
+<button aria-pressed="true" data-view="mouth-110">Passage</button>
+<button aria-pressed="false" data-view="edge-lower-110">Rim</button>
+<button aria-pressed="false" data-view="west-110-seed255">Seed 255</button>
+<button aria-pressed="false" data-view="ridge-110-floor">15 rooms</button>
+<button aria-pressed="false" data-view="edge-upper-110-floor">15 rooms · north</button>
+</nav>
+</header>
+<figure>
+<img id="native" alt="Roughshod canyon with Synty vegetation and tracks" src="mouth-110-roughshod.png">
+<img id="reference" alt="Dust Devils vegetation on the same terrain" src="mouth-110-dust-devils.png">
+</figure>
+<input id="split" type="range" min="0" max="100" step="0.1" value="50" aria-label="Width of the Dust Devils side">
+<footer><span>Dust Devils</span><label><input id="mask" type="checkbox">Plant silhouettes</label><span>Roughshod</span></footer>
+<p>Drag the slider or use the arrow keys to inspect a gap. In silhouette mode white pixels show the visible part of each plant, with rock and terrain still blocking the view. The camera, room envelopes and seed match within each pair. The comparison hides actors, cargo and elevated-room decorations.</p>
+<script>
+const slider=document.querySelector('#split'), figure=document.querySelector('figure');
+slider.oninput=()=>figure.style.setProperty('--split',slider.value+'%');
+const tabs=document.querySelectorAll('button'), mask=document.querySelector('#mask');
+function refresh(){
+  const view=document.querySelector('[aria-pressed=true]').dataset.view;
+  const suffix=mask.checked?'-mask.png':'.png';
+  document.querySelector('#reference').src=view+'-dust-devils'+suffix;
+  document.querySelector('#native').src=view+'-roughshod'+suffix;
+}
+mask.onchange=refresh;
+for(const tab of tabs) tab.onclick=()=>{
+  for(const other of tabs) other.setAttribute('aria-pressed',String(tab===other));
+  refresh();
+};
+</script>
+</html>

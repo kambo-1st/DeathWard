@@ -1,0 +1,71 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 197: canyon_actors
+      Start 204: canyon_travel
+      Start 199: canyon_expedition
+      Start 207: canyon_floor_sweep
+ 1/33 Test #207: canyon_floor_sweep ...............   Passed   67.48 sec
+      Start  20: canyon_visual_geometry
+ 2/33 Test #199: canyon_expedition ................   Passed   70.46 sec
+      Start 248: development_overrides
+ 3/33 Test #204: canyon_travel ....................   Passed   70.83 sec
+      Start 196: canyon_camp
+ 4/33 Test #196: canyon_camp ......................   Passed   17.15 sec
+      Start 198: canyon_mines
+ 5/33 Test #197: canyon_actors ....................   Passed   92.98 sec
+      Start  21: canyon_plant_windows
+ 6/33 Test #248: development_overrides ............   Passed   27.86 sec
+      Start 205: canyon_atlas
+ 7/33 Test #198: canyon_mines .....................   Passed   16.89 sec
+      Start 206: canyon_floor
+ 8/33 Test  #21: canyon_plant_windows .............   Passed   13.55 sec
+      Start 208: canyon_resize
+ 9/33 Test #205: canyon_atlas .....................   Passed   22.24 sec
+      Start  14: expedition_save_resume
+10/33 Test #208: canyon_resize ....................   Passed   31.98 sec
+      Start 191: canyon_junction
+11/33 Test #206: canyon_floor .....................   Passed   37.12 sec
+      Start 195: canyon_dust
+12/33 Test  #14: expedition_save_resume ...........   Passed   33.56 sec
+      Start 194: canyon_camera
+13/33 Test #195: canyon_dust ......................   Passed   22.88 sec
+      Start  86: creature_cycles
+14/33 Test #191: canyon_junction ..................   Passed   32.05 sec
+      Start  59: spitty_family
+15/33 Test #194: canyon_camera ....................   Passed   19.38 sec
+      Start 193: canyon_encounter
+16/33 Test #193: canyon_encounter .................   Passed   21.00 sec
+      Start 143: boil_family
+17/33 Test  #20: canyon_visual_geometry ...........   Passed  145.75 sec
+      Start 136: hard_host
+18/33 Test  #86: creature_cycles ..................   Passed   57.63 sec
+      Start 202: canyon_rail_clearance
+19/33 Test #143: boil_family ......................   Passed   35.13 sec
+      Start 135: hosts
+20/33 Test #202: canyon_rail_clearance ............   Passed   30.79 sec
+      Start 142: leapers
+21/33 Test #136: hard_host ........................   Passed   56.02 sec
+      Start  87: charger_variants
+22/33 Test  #59: spitty_family ....................   Passed   99.82 sec
+      Start 192: canyon_crossing
+23/33 Test #135: hosts ............................   Passed   42.37 sec
+      Start  98: hornfel_boss
+24/33 Test #142: leapers ..........................   Passed   21.02 sec
+      Start 138: trite
+25/33 Test #192: canyon_crossing ..................   Passed    4.13 sec
+      Start 103: gurgle_splasher_physical_lobs
+26/33 Test #138: trite ............................   Passed    1.67 sec
+      Start 130: hardy_family
+27/33 Test #130: hardy_family .....................   Passed    1.75 sec
+      Start  99: rail_passengers
+28/33 Test  #99: rail_passengers ..................   Passed    1.49 sec
+      Start 116: danny_family
+29/33 Test #116: danny_family .....................   Passed    1.04 sec
+      Start  95: authored_rails
+30/33 Test  #95: authored_rails ...................   Passed    0.16 sec
+31/33 Test #103: gurgle_splasher_physical_lobs ....   Passed    9.60 sec
+32/33 Test  #98: hornfel_boss .....................   Passed   13.19 sec
+33/33 Test  #87: charger_variants .................   Passed   85.79 sec
+
+100% tests passed out of 33
+
+Total Test time (real) = 355.06 sec

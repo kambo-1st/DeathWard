@@ -1,0 +1,7 @@
+PASS 782336 values, changed 0 max difference 0
+Captured south
+Captured north
+Captured near
+Captured kindle
+Captured spark
+Captured distant

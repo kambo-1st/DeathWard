@@ -1,0 +1,25 @@
+CAST pursuer size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST outlaw size 0.784728,2.01293,0.67407 sole 0.000286424
+CAST stairs size 0.757771,2.01293,0.741719 sole 0.204297
+CAST deck size 0.784728,2.01293,0.674069 sole 0.000286579
+CAST sentry size 1.29015,1.56806,2.31965 sole 0.0373561
+CAST spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST buffalo size 0.652233,1.05745,1.86168 sole 0.0247247
+CAST meerkat size 0.853565,2.31468,1.39643 sole 0.000286428
+CAST honeybee size 1.69313,1.62121,1.79384 sole 0.25707
+CAST bumblebee size 1.84285,2.04035,1.76131 sole 0.127677
+CAST boar size 1.34357,2.71344,4.37832 sole 0.025
+CAST queen size 3.64987,4.04105,3.48837 sole 0.7843
+CAST lamp-miner size 1.77943,4.22329,1.68838 sole 0.000506979
+CAST bandit size 1.61667,4.22329,1.64966 sole 0.000506979
+CAST partner size 1.61837,4.22329,1.68691 sole 0.000506988
+CAST rail-miner size 0.86735,2.31468,0.925361 sole 0.000286425
+PASS quarry armor, lamps, teleport, rider, decoy and bounds
+PASS 840 exact actor poses and conservative camera/shadow bounds
+SUPPORT 0 player -0.106313 / 0.0668606 enemy -0.106345 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.097178 / 0.0453444 enemy -0.0571649 / 0.0108318 largest lift change 0 / 0
+SUPPORT 2 player -0.102834 / 0.0327729 enemy -0.106358 / 0.105392 largest lift change 0.0771233 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -0.11646 / 0.071682 enemy -0.119108 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -0.106709 / 0.0632293 enemy -0.109568 / 0.0964534 largest lift change 0.0411243 / 0.0685312
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918

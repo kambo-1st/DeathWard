@@ -1,0 +1,7 @@
+Beside the fire 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+From the south 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+From the north 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+Flames 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+Embers 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+At play scale 1280 1280 1280 1280 inset(0px 50% 0px 0px) none
+PASS desktop controls and narrow layout

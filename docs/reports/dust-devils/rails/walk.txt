@@ -1,0 +1,23 @@
+Initial Windows failure
+RECORD 15 floor-7 hp 5 boss 20
+EXIT floor-7 fights 9 visits 15 commands 22240 dodges 2 items 18 hp 4 funds 143 snapshot 101671
+RECORD 15 floor-8 hp 4 boss 68
+FAIL Canyon junction: physical click route
+Saved floor, original inputs
+WALK 6 tick 18726 from -14.0234,0.85,-24.0658 target -30.1763,0.85,-24.2158 must 1
+END 8 tick 18912 at -30.1763,0.85,-24.2158 delta 0 blocked 0 hp 1 clear 1 move 0
+WALK 8 tick 18912 from -30.1763,0.85,-24.2158 target -62.7561,0.85,-27.5467 must 1
+END 8 tick 19059 at -42.9577,0.85,-25.5226 delta 19.9016 blocked 0 hp 0 clear 1 move 1
+DIAGNOSTIC Canyon junction: physical click route
+Short waits up to 60 ticks, first predicted collision
+NEAR 143 1355 delta 1.04603 p -43.4286,-26.2415 v 0,8
+NEAR 144 1355 delta 0.883996 p -43.4286,-26.1081 v 0,8
+NEAR 145 1355 delta 0.724245 p -43.4286,-25.9748 v 0,8
+DIAGNOSTIC Canyon junction: died while walking through room 8
+Using dodge during the walk
+WALK 8 tick 18912 from -30.1763,0.85,-24.2158 target -62.7561,0.85,-27.5467 must 1
+EVADE floor 8 room 8 tick 140
+WALK 8 tick 19246 from -62.7505,0.85,-27.5462 target -78.9121,0.85,-26.2966 must 1
+WALK 15 tick 20225 from -100.539,0.85,-34.369 target -91.4188,0.85,-25.5258 must 0
+WALK 15 tick 20373 from -91.4412,0.85,-25.5475 target -95.5763,0.85,-28.8037 must 1
+OK 20435

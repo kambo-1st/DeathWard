@@ -1,0 +1,120 @@
+Exploratory normal-damage attempts. No grants, warps or restarts.
+ARRIVE 42 floor 1 of 7 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 24 hp 6 left 0 pos 2.2209,-11.3325
+RESULT room 3 shots 10 hp 5 left 0 pos -14.5276,-3.62295
+RESULT room 4 shots 18 hp 5 left 0 pos 14.4981,0.630335
+RESULT room 2 shots 81 hp 5 left 0 pos -51.032,19.1033
+RESULT room 6 shots 98 hp 4 left 0 pos -44.9905,-20.1826
+RESULT room 9 shots 94 hp 4 left 0 pos -45.5344,-55.3122
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 42 floor 2 of 7 rooms 10 hp 8 keys 2 funds 8 items 2 boss 20
+RESULT room 5 shots 196 hp 8 left 0 pos -0.871697,34.2776
+RESULT room 6 shots 55 hp 8 left 0 pos 47.928,19.5308
+RESULT room 7 shots 55 hp 8 left 0 pos -48.2589,17.5293
+RESULT room 3 shots 10 hp 6 left 0 pos -14.3388,-4.16157
+RESULT room 4 shots 21 hp 4 left 0 pos 13.8421,-3.22808
+RESULT room 10 shots 50 hp 4 left 0 pos 82.3131,29.435
+PASS floor 2 cumulative fights 12 visits 19
+ARRIVE 42 floor 3 of 7 rooms 11 hp 4 keys 2 funds 33 items 4 boss 19
+RESULT room 5 shots 11 hp 0 left 5 pos 0.0843786,-11.4465
+FAIL combat
+ARRIVE 3 floor 1 of 4 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 2 shots 58 hp 6 left 0 pos 39.3473,-15.5931
+RESULT room 6 shots 62 hp 6 left 0 pos 1.96278,-28.8507
+RESULT room 5 shots 56 hp 6 left 0 pos 4.5509,12.7171
+RESULT room 3 shots 7 hp 5 left 0 pos -14.9548,-5.24227
+RESULT room 4 shots 18 hp 3 left 0 pos 9.89449,-3.04798
+RESULT room 9 shots 96 hp 4 left 0 pos 4.80191,-60.8207
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 3 floor 2 of 4 rooms 11 hp 8 keys 2 funds 0 items 2 boss 68
+RESULT room 6 shots 250 hp 4 left 4 pos -0.531947,18.0594
+FAIL combat
+ARRIVE 13 floor 1 of 5 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 12 hp 6 left 0 pos -8.27908,14.748
+RESULT room 6 shots 61 hp 6 left 0 pos 53.0733,14.403
+RESULT room 2 shots 40 hp 6 left 0 pos 35.6193,-24.1329
+RESULT room 3 shots 7 hp 5 left 0 pos -15.0138,-5.26713
+RESULT room 4 shots 8 hp 4 left 0 pos 14.0261,-1.80271
+RESULT room 9 shots 48 hp 3 left 0 pos 39.1455,54.7504
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 13 floor 2 of 5 rooms 11 hp 7 keys 2 funds 2 items 2 boss 20
+RESULT room 2 shots 55 hp 7 left 0 pos 10.2432,-28.2954
+RESULT room 3 shots 6 hp 6 left 0 pos -14.3395,-4.40216
+RESULT room 4 shots 11 hp 6 left 0 pos 13.6962,-0.744874
+RESULT room 5 shots 38 hp 6 left 0 pos -57.1182,22.1682
+RESULT room 7 shots 49 hp 6 left 0 pos -99.6855,13.8691
+RESULT room 6 shots 49 hp 6 left 0 pos -53.0864,-23.8698
+RESULT room 11 shots 33 hp 6 left 0 pos -40.6552,-59.6197
+PASS floor 2 cumulative fights 13 visits 20
+ARRIVE 13 floor 3 of 5 rooms 12 hp 6 keys 2 funds 26 items 4 boss 20
+RESULT room 5 shots 7 hp 2 left 0 pos -0.66784,-16.3487
+RESULT room 3 shots 10 hp 2 left 0 pos -21.3241,0.393409
+RESULT room 4 shots 3 hp 2 left 0 pos 12.2606,0.420479
+RESULT room 2 shots 8 hp 0 left 8 pos -34.1617,22.8039
+FAIL combat
+ARRIVE 2 floor 1 of 6 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 2 shots 20 hp 6 left 0 pos 53.4715,13.9277
+RESULT room 6 shots 5 hp 6 left 0 pos 5.4057,25.7647
+RESULT room 5 shots 84 hp 6 left 0 pos 1.44203,-14.2448
+RESULT room 3 shots 7 hp 5 left 0 pos -14.1786,-3.27326
+RESULT room 4 shots 33 hp 3 left 0 pos 13.1741,-1.31741
+RESULT room 9 shots 97 hp 4 left 0 pos -52.199,9.13292
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 2 floor 2 of 6 rooms 10 hp 8 keys 3 funds 2 items 2 boss 20
+RESULT room 6 shots 74 hp 8 left 0 pos -4.95601,-14.9807
+RESULT room 3 shots 28 hp 7 left 0 pos -15.6897,-4.10171
+RESULT room 4 shots 10 hp 6 left 0 pos 14.8064,-0.448929
+RESULT room 2 shots 41 hp 3 left 0 pos 38.6083,24.9237
+RESULT room 7 shots 73 hp 2 left 0 pos 44.9111,-12.8228
+RESULT room 10 shots 59 hp 1 left 0 pos 101.858,-9.49015
+PASS floor 2 cumulative fights 12 visits 19
+ARRIVE 2 floor 3 of 6 rooms 11 hp 1 keys 3 funds 20 items 4 boss 20
+RESULT room 6 shots 11 hp 0 left 3 pos 1.39567,-20.1013
+FAIL combat
+ARRIVE 879 floor 1 of 8 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 5 hp 6 left 0 pos 1.26981,-18.3709
+RESULT room 3 shots 16 hp 5 left 0 pos -11.8932,-2.43962
+RESULT room 4 shots 22 hp 4 left 0 pos 14.1125,-2.85299
+RESULT room 2 shots 24 hp 3 left 0 pos 34.0214,24.2811
+RESULT room 6 shots 70 hp 1 left 0 pos 45.3729,-16.3737
+RESULT room 9 shots 49 hp 1 left 0 pos 32.4463,-62.9656
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 879 floor 2 of 8 rooms 10 hp 5 keys 2 funds 1 items 2 boss 20
+RESULT room 5 shots 39 hp 4 left 0 pos 3.61584,-34.6934
+RESULT room 3 shots 13 hp 3 left 0 pos -16.8907,-1.18078
+RESULT room 4 shots 10 hp 3 left 0 pos 13.6723,-1.49158
+RESULT room 7 shots 161 hp 3 left 4 pos -50.6388,-12.735
+FAIL combat
+
+Second attempts on the two timeouts. Target type 22 first within sight at less than 15 units. Limit increased from 5000 to 12000 ticks per fight.
+ARRIVE 3 floor 1 of 4 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 2 shots 58 hp 6 left 0 pos 39.3473,-15.5931
+RESULT room 6 shots 62 hp 6 left 0 pos 1.96278,-28.8507
+RESULT room 5 shots 56 hp 6 left 0 pos 4.5509,12.7171
+RESULT room 3 shots 7 hp 5 left 0 pos -14.9548,-5.24227
+RESULT room 4 shots 18 hp 3 left 0 pos 9.89449,-3.04798
+RESULT room 9 shots 96 hp 4 left 0 pos 4.80191,-60.8207
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 3 floor 2 of 4 rooms 11 hp 8 keys 2 funds 0 items 2 boss 68
+RESULT room 6 shots 182 hp 3 left 0 pos -8.50135,28.0331
+RESULT room 7 shots 15 hp 0 left 6 pos -30.8555,16.336
+FAIL combat
+ARRIVE 879 floor 1 of 8 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 5 hp 6 left 0 pos 1.26981,-18.3709
+RESULT room 3 shots 16 hp 5 left 0 pos -11.8932,-2.43962
+RESULT room 4 shots 22 hp 4 left 0 pos 14.1125,-2.85299
+RESULT room 2 shots 24 hp 3 left 0 pos 34.0214,24.2811
+RESULT room 6 shots 70 hp 1 left 0 pos 45.3729,-16.3737
+RESULT room 9 shots 49 hp 1 left 0 pos 32.4463,-62.9656
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 879 floor 2 of 8 rooms 10 hp 5 keys 2 funds 1 items 2 boss 20
+RESULT room 5 shots 39 hp 4 left 0 pos 3.61584,-34.6934
+RESULT room 3 shots 13 hp 3 left 0 pos -16.8907,-1.18078
+RESULT room 4 shots 10 hp 3 left 0 pos 13.6723,-1.49158
+RESULT room 7 shots 116 hp 3 left 0 pos -51.2009,-18.7844
+RESULT room 6 shots 35 hp 3 left 0 pos 3.36171,-71.4816
+RESULT room 10 shots 31 hp 2 left 0 pos 38.7838,-77.5524
+PASS floor 2 cumulative fights 12 visits 19
+ARRIVE 879 floor 3 of 8 rooms 11 hp 2 keys 2 funds 27 items 4 boss 19
+RESULT room 2 shots 49 hp 0 left 0 pos 4.47836,-31.2593
+FAIL combat

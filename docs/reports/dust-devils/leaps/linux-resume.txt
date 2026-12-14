@@ -1,0 +1,20 @@
+179 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-bound 414517 4194311 0 163333
+PASS bound independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-hoist 414538 4194311 0 160154
+PASS hoist independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-thunder 414551 4194311 0 164251
+PASS thunder independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-pounce 414576 4194311 0 153681
+PASS pounce independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-skyward 414596 4194311 0 169633
+PASS skyward independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+loft-play-helper-flask 414618 4194311 0 112856
+PASS flask independent save and starting snapshot preserved

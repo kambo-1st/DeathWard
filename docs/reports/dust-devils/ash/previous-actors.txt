@@ -1,0 +1,2 @@
+build {('colour', 0): 31, ('-mask', 0): 31, ('-turn', 0): 31}
+/mnt/c/Users/bohus/AppData/Local/Roughshod/canyon-transfer {('colour', 0): 31, ('-mask', 0): 31, ('-turn', 0): 31}

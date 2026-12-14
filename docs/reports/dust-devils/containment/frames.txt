@@ -1,0 +1,9 @@
+route-5/floor-3-orbit.png RGB mean absolute error 0.214595 largest channel difference 42 pixels with any delta > 10 4503
+route-5/floor-3-orbit-west.png RGB mean absolute error 0.157324 largest channel difference 93 pixels with any delta > 10 3016
+route-5/floor-4-gate.png RGB mean absolute error 0.156117 largest channel difference 42 pixels with any delta > 10 3079
+route-5/floor-4-split.png RGB mean absolute error 0.197585 largest channel difference 144 pixels with any delta > 10 5687
+route-5/victory.png RGB mean absolute error 0.000000 largest channel difference 0 pixels with any delta > 10 0
+route-42/floor-3-boss.png RGB mean absolute error 0.167066 largest channel difference 41 pixels with any delta > 10 2682
+route-42/floor-5-boss.png RGB mean absolute error 0.157225 largest channel difference 52 pixels with any delta > 10 2833
+route-42/floor-7-boss.png RGB mean absolute error 0.126375 largest channel difference 44 pixels with any delta > 10 2173
+route-10/floor-3-boss.png RGB mean absolute error 0.216858 largest channel difference 89 pixels with any delta > 10 2290

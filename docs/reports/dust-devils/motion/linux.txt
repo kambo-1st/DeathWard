@@ -1,0 +1,20 @@
+road 112 maximum displacement error 0
+stair 64 maximum displacement error 1.7522328477070914e-7
+return 64 maximum displacement error 1.7522328477070914e-7
+deck 43 maximum displacement error 3.374401509326219e-7
+railing 66 maximum displacement error 3.5614008098150407e-7
+slide 22 maximum displacement error 3.063043871875948e-7
+reverse 22 maximum displacement error 0
+stair-edge 45 maximum displacement error 1.7522328477070914e-7
+basin 62 maximum displacement error 0.000001357440720921693
+up0 60 maximum displacement error 3.496805831559868e-7
+cover0 53 maximum displacement error 0.00003353511665813758
+up1 60 maximum displacement error 1.9868214939933182e-7
+cover1 53 maximum displacement error 0.00003431290853260264
+up2 60 maximum displacement error 3.1789143895011307e-7
+cover2 53 maximum displacement error 0.000018909641689184774
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+first 276328 16777223 0 117462
+second 276359 10485767 0 117462
+['Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.']
+MATCH True

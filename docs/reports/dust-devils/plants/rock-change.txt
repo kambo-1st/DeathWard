@@ -1,0 +1,20 @@
+18 masks, 11 vertex streams and one mesa table unchanged. Repeat geometry, masks and measured rows unchanged.
+Changed pixels on common rock after eroding 0, 3, 5, 8, 12 pixels
+mouth-110 262 16 11 9 7 repeat RGB max 0
+shelves-110 511 97 79 53 20 repeat RGB max 0
+mouth-75 218 11 9 5 2 repeat RGB max 0
+mouth-111 264 25 17 14 9 repeat RGB max 0
+mouth-150 273 23 21 13 4 repeat RGB max 0
+west-110 325 29 22 12 5 repeat RGB max 0
+east-110 198 0 0 0 0 repeat RGB max 0
+west-75 283 21 19 10 6 repeat RGB max 0
+west-111 290 15 11 9 4 repeat RGB max 0
+west-150 338 15 12 7 5 repeat RGB max 0
+west-110-seed72 338 36 28 21 8 repeat RGB max 0
+east-110-seed72 89 0 0 0 0 repeat RGB max 0
+west-110-seed255 252 14 14 10 2 repeat RGB max 0
+east-110-seed255 133 2 2 2 1 repeat RGB max 0
+ridge-110-floor 123 8 6 6 0 repeat RGB max 0
+perch-110-floor 36 0 0 0 0 repeat RGB max 0
+temple-110-floor 9 4 4 4 4 repeat RGB max 1
+bend-110-floor 297 3 3 3 0 repeat RGB max 0

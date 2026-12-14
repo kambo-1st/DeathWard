@@ -1,0 +1,26 @@
+build/stone-cast mask 87 views 0 files differ []
+build/stone-cast turn 87 views 0 files differ []
+PASS all 87 existing source sets including masks, turns and metadata unchanged
+floor-3-scuttle.png mean 0.167006 max 44 pixels 152409
+floor-3-swell.png mean 0.206859 max 66 pixels 163142
+floor-3-lob.png mean 0.166829 max 44 pixels 152655
+floor-4-bud.png mean 0.18842 max 84 pixels 161363
+floor-4-bloom.png mean 0.189962 max 55 pixels 158960
+floor-4-scatter.png mean 0.190448 max 99 pixels 160246
+floor-4-wilt.png mean 0.199531 max 43 pixels 165060
+floor-2-acid.png mean 0.154731 max 95 pixels 122704
+floor-2-spray.png mean 0.159604 max 90 pixels 124290
+floor-2-rattle.png mean 0.1552 max 58 pixels 151148
+floor-2-nest.png mean 0.154549 max 44 pixels 149270
+floor-2-shrink.png mean 0.149159 max 43 pixels 154269
+floor-2-open.png mean 0.163963 max 44 pixels 152112
+floor-2-launch.png mean 0.171107 max 44 pixels 153881
+floor-2-airborne.png mean 0.168936 max 44 pixels 153334
+floor-2-land.png mean 0.17881 max 44 pixels 156217
+barrel-roughshod.png mean 0.17595 max 147 pixels 150461
+flower-roughshod.png mean 0.176107 max 147 pixels 150348
+nest-roughshod.png mean 0.176239 max 147 pixels 150525
+prickle-roughshod.png mean 0.17691 max 147 pixels 150557
+scuttle-roughshod.png mean 0.177181 max 147 pixels 150627
+skitter-roughshod.png mean 0.177025 max 147 pixels 150650
+22 Linux and Windows RGB pairs, largest mean absolute error 0.206859375

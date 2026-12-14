@@ -1,0 +1,18 @@
+PASS replay seed 10 floors 6 fights 43 visits 72
+PASS replay seed 42 floors 7 fights 49 visits 84
+resume-42-3 process 43920 Roughshod | Canyon expedition at 5.1049854 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume E16DB8FF69491AF922E54649D1530A2BC1E13F0BC4C3DFBE4B35DFEAFA8F38B9
+resume-42-5 process 62912 Roughshod | Canyon expedition at 4.5731172 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 5. Seed and preset arguments apply to new runs only.
+PASS resume 81224059888970D1251768F4A9410DE87C0920A8D53BE174FD7B7172B51A32E4
+resume-42-7 process 61520 Roughshod | Canyon expedition at 4.5837709 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 7. Seed and preset arguments apply to new runs only.
+PASS resume A42A0A191E0463769AD9A4BB09977FF70C29D7FA71CF0CECE3AB7AA4908E9E24
+resume-10-3 process 58836 Roughshod | Canyon expedition at 4.5705073 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume F2F4A8647767DB0E1E150F05F03EC4C41B0431F28130135EF05593BC4AEA7100

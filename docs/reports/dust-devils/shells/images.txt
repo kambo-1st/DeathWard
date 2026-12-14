@@ -1,0 +1,38 @@
+build/quill-cast mask 100 views 0 files differ []
+build/quill-cast turn 100 views 0 files differ []
+PASS all 100 existing source sets including masks, turns and metadata unchanged
+floor-6-mask.png mean 0.158728 max 94 pixels 148888
+floor-6-sunder.png mean 0.160158 max 98 pixels 156719
+floor-6-parting.png mean 0.180099 max 113 pixels 163568
+floor-6-chase.png mean 0.164913 max 83 pixels 163083
+floor-6-cloak.png mean 0.206324 max 79 pixels 171511
+floor-6-twins.png mean 0.297226 max 111 pixels 201642
+floor-5-skitter.png mean 0.208508 max 91 pixels 181966
+floor-3-shut.png mean 0.169071 max 47 pixels 134370
+floor-3-crank.png mean 0.156605 max 45 pixels 132148
+floor-3-expose.png mean 0.166013 max 76 pixels 132337
+floor-3-salvo.png mean 0.168658 max 79 pixels 134938
+floor-3-latch.png mean 0.167765 max 79 pixels 133520
+floor-8-copper.png mean 0.165504 max 62 pixels 147417
+floor-5-roll.png mean 0.246977 max 97 pixels 191579
+floor-5-five.png mean 0.239147 max 143 pixels 191204
+floor-5-fanout.png mean 0.215038 max 56 pixels 188311
+floor-4-hover.png mean 0.193204 max 59 pixels 147747
+floor-4-levitate.png mean 0.187096 max 109 pixels 140846
+floor-4-midair.png mean 0.194305 max 83 pixels 147513
+floor-3-violet.png mean 0.22457 max 72 pixels 166699
+mask-coat-roughshod.png mean 0.176331 max 149 pixels 150654
+bare-coat-roughshod.png mean 0.176057 max 149 pixels 150489
+mask-spider-roughshod.png mean 0.17792 max 149 pixels 151228
+iron-hatch-roughshod.png mean 0.175158 max 149 pixels 150381
+copper-pot-roughshod.png mean 0.175393 max 149 pixels 150406
+stamp-roughshod.png mean 0.175456 max 149 pixels 150429
+rolling-hatch-roughshod.png mean 0.175354 max 149 pixels 150400
+rolling-pot-roughshod.png mean 0.175767 max 149 pixels 150547
+floating-hatch-roughshod.png mean 0.181857 max 161 pixels 150282
+29 Linux and Windows RGB pairs, largest mean absolute error 0.2972259114583333
+violet 630 changed pixels, bounds 687 397 730 443
+Before and after mean RGB [186.36 149.45 114.51] [167.55 115.3  123.03]
+Differences above seven channel levels 170 pixels, bounds 701 414 717 429
+PASS violet stone retains colour. Large differences are confined to the stone.
+PASS curve no changed pixels at tick 421 after the attack

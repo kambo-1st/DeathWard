@@ -1,0 +1,41 @@
+88 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 4
+mill-helper-diagonal 382817 4194311 0 127106
+PASS diagonal independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 5
+mill-helper-axes 382866 4194311 0 128873
+PASS axes independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+mill-helper-still 382935 4194311 0 124727
+PASS still independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+mill-helper-draw 382994 4194311 0 128133
+PASS draw independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+mill-helper-arc 383056 4194311 0 248946
+PASS arc independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+mill-helper-watch 383092 4194311 0 152470
+PASS watch independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+mill-helper-quake 383136 4194311 0 108557
+PASS quake independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+mill-helper-wave 383170 4194311 0 108149
+PASS wave independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+mill-helper-fixed 383205 4194311 0 158073
+PASS fixed independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+mill-helper-spent 383226 4194311 0 157494
+PASS spent independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+mill-helper-fan 383261 4194311 0 112263
+PASS fan independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+mill-helper-ember 383271 4194311 0 160294
+PASS ember independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+mill-helper-flare 383320 4194311 0 196977
+PASS flare independent save and starting snapshot preserved

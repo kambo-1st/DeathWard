@@ -1,0 +1,62 @@
+148 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-mask 399545 4194311 0 140368
+PASS mask independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-sunder 399581 4194311 0 204748
+PASS sunder independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-parting 399646 4194311 0 195531
+PASS parting independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-chase 399780 4194311 0 198778
+PASS chase independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-cloak 399814 4194311 0 222674
+PASS cloak independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-twins 399839 4194311 0 426344
+PASS twins independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-skitter 399872 4194311 0 205626
+PASS skitter independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-shut 399929 4194311 0 135956
+PASS shut independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-crank 399961 4194311 0 140699
+PASS crank independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-expose 399983 4194311 0 145527
+PASS expose independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-salvo 399993 4194311 0 143414
+PASS salvo independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-latch 400004 4194311 0 139679
+PASS latch independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-copper 400030 4194311 0 172518
+PASS copper independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-roll 400154 4194311 0 200430
+PASS roll independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-five 400191 4194311 0 207224
+PASS five independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-fanout 400247 4194311 0 233862
+PASS fanout independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-hover 400257 4194311 0 146803
+PASS hover independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-levitate 400286 4194311 0 143513
+PASS levitate independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-midair 400328 4194311 0 145943
+PASS midair independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-violet 400339 4194311 0 176485
+PASS violet independent save and starting snapshot preserved

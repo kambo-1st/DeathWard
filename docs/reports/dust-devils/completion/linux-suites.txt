@@ -1,0 +1,67 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 198: canyon_travel
+      Start   4: expedition_services
+      Start 196: canyon_expedition
+      Start 201: canyon_floor_sweep
+ 1/31 Test #196: canyon_expedition ................   Passed   36.23 sec
+      Start 194: canyon_actors
+ 2/31 Test #201: canyon_floor_sweep ...............   Passed   45.61 sec
+      Start  20: canyon_visual_geometry
+ 3/31 Test #198: canyon_travel ....................   Passed   51.78 sec
+      Start 242: development_overrides
+ 4/31 Test   #4: expedition_services ..............   Passed   71.98 sec
+      Start 195: canyon_mines
+ 5/31 Test #194: canyon_actors ....................   Passed   37.04 sec
+      Start 200: canyon_floor
+ 6/31 Test #242: development_overrides ............   Passed   31.07 sec
+      Start 199: canyon_atlas
+ 7/31 Test #195: canyon_mines .....................   Passed   17.31 sec
+      Start 202: canyon_resize
+ 8/31 Test #200: canyon_floor .....................   Passed   16.19 sec
+      Start 190: canyon_junction
+ 9/31 Test #199: canyon_atlas .....................   Passed   21.37 sec
+      Start 193: canyon_camera
+10/31 Test #190: canyon_junction ..................   Passed   21.45 sec
+      Start  14: expedition_save_resume
+11/31 Test #202: canyon_resize ....................   Passed   26.07 sec
+      Start 192: canyon_encounter
+12/31 Test #193: canyon_camera ....................   Passed   15.12 sec
+      Start 214: super_secret_delivery
+13/31 Test #192: canyon_encounter .................   Passed    9.99 sec
+      Start 215: secret_contents_delivery
+14/31 Test #214: super_secret_delivery ............   Passed   14.46 sec
+      Start 216: secret_access_delivery
+15/31 Test  #14: expedition_save_resume ...........   Passed   25.29 sec
+      Start 217: latch_key_delivery
+16/31 Test #217: latch_key_delivery ...............   Passed    5.28 sec
+      Start 191: canyon_crossing
+17/31 Test #191: canyon_crossing ..................   Passed    1.81 sec
+      Start 110: black_globin_family
+18/31 Test #215: secret_contents_delivery .........   Passed   19.03 sec
+      Start 132: long_legs_and_sack
+19/31 Test #216: secret_access_delivery ...........   Passed   12.11 sec
+      Start 155: spider_pooter_movement_30hz
+20/31 Test #155: spider_pooter_movement_30hz ......   Passed    1.13 sec
+      Start 154: spider_pooter_movement
+21/31 Test #154: spider_pooter_movement ...........   Passed    0.97 sec
+      Start 156: spider_pooter_movement_120hz
+22/31 Test #156: spider_pooter_movement_120hz .....   Passed    1.06 sec
+      Start 142: boil_family
+23/31 Test  #20: canyon_visual_geometry ...........   Passed  108.59 sec
+      Start  57: source_projectile_motion
+24/31 Test  #57: source_projectile_motion .........   Passed    0.72 sec
+      Start 117: gaper_family
+25/31 Test #117: gaper_family .....................   Passed    0.90 sec
+      Start 145: segmented_bosses
+26/31 Test #110: black_globin_family ..............   Passed   13.11 sec
+      Start 105: horf_stationary_shooting
+27/31 Test #105: horf_stationary_shooting .........   Passed    0.79 sec
+      Start 197: canyon_completion
+28/31 Test #132: long_legs_and_sack ...............   Passed   13.58 sec
+29/31 Test #145: segmented_bosses .................   Passed    4.51 sec
+30/31 Test #142: boil_family ......................   Passed   15.82 sec
+31/31 Test #197: canyon_completion ................   Passed   26.66 sec
+
+100% tests passed out of 31
+
+Total Test time (real) = 183.87 sec

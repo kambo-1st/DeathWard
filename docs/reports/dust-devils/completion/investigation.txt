@@ -1,0 +1,24 @@
+Before the flight boundary change, diagnostic run with 12 ticks per decision
+ARRIVE 42 floor 1 of 7 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 19 hp 6 left 0 pos 6.87971,-11.3586
+ARRIVE 42 floor 2 of 7 rooms 10 hp 8 keys 2 funds 3 items 2 boss 20
+RESULT room 5 shots 310 hp 8 left 0 pos 13.1721,16.9149
+CONTEXT tick 372.2 message FLOOR 2 / 7   Outer Washes queued 0 plate 0 plates 0 projectiles 0 roomCleared 0 paused 0000000 down 0 blocked 0
+INSPECT 1 env 0 yellow 0 origin 0.0685966,23.0245 budget 256
+BIRTH 85.0 pos 0.918235,0.85,33.5111 partner 0 parent 166 thrown 1 retained 1 room 4 blocked 0 launch 4.92257,38.3799 bounds -15.3314,7.6245..15.4686,38.4245 enclosure 4 blocked 0 inside 1 flight 1 trace 0 clear 1
+RETRY flight 0 target 1 vertical 1
+FAIL combat
+After the change with the same controller. The player later died in combat.
+ARRIVE 42 floor 1 of 7 rooms 9 hp 6 keys 0 funds 0 items 0 boss 20
+RESULT room 5 shots 19 hp 6 left 0 pos 6.87971,-11.3586
+PASS floor 1 cumulative fights 6 visits 9
+ARRIVE 42 floor 2 of 7 rooms 10 hp 8 keys 2 funds 3 items 2 boss 20
+RESULT room 5 shots 302 hp 8 left 0 pos 12.1911,17.1711
+RESULT room 7 shots 83 hp 8 left 0 pos -44.1842,25.7643
+PASS floor 2 cumulative fights 12 visits 19
+ARRIVE 42 floor 3 of 7 rooms 11 hp 8 keys 2 funds 30 items 4 boss 19
+RESULT room 5 shots 68 hp 4 left 0 pos 11.8819,-19.5659
+RESULT room 7 shots 10 hp 0 left 5 pos 46.6426,-13.6556
+FAIL combat
+Quick build snapshot check
+DeathWard: Expedition was saved by an incompatible game build. Save preserved; use its original build to continue.

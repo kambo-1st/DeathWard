@@ -1,0 +1,89 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 134: hosts
+      Start 135: hard_host
+      Start 130: rock_spider_family
+      Start 106: buzzing_flies
+ 1/42 Test #135: hard_host ........................   Passed   48.92 sec
+      Start  63: chubber_family
+ 2/42 Test #134: hosts ............................   Passed   67.67 sec
+      Start  19: canyon_visual_geometry
+ 3/42 Test  #19: canyon_visual_geometry ...........   Passed  131.71 sec
+      Start  58: spitty_family
+ 4/42 Test  #63: chubber_family ...................   Passed  156.93 sec
+      Start 202: canyon_travel
+ 5/42 Test #106: buzzing_flies ....................   Passed  211.05 sec
+      Start 133: maw_family
+ 6/42 Test #130: rock_spider_family ...............   Passed  212.84 sec
+      Start 205: canyon_floor_sweep
+ 7/42 Test #202: canyon_travel ....................   Passed   55.42 sec
+      Start 246: development_overrides
+ 8/42 Test #205: canyon_floor_sweep ...............   Passed   48.89 sec
+      Start 142: boil_family
+ 9/42 Test #133: maw_family .......................   Passed   54.29 sec
+      Start 132: long_legs_and_sack
+10/42 Test #132: long_legs_and_sack ...............   Passed   30.88 sec
+      Start 110: black_globin_family
+11/42 Test #142: boil_family ......................   Passed   43.57 sec
+      Start  66: leech_behavior
+12/42 Test #246: development_overrides ............   Passed   49.61 sec
+      Start 198: canyon_expedition
+13/42 Test #110: black_globin_family ..............   Passed   22.29 sec
+      Start 206: canyon_resize
+14/42 Test #198: canyon_expedition ................   Passed   18.46 sec
+      Start  20: canyon_plant_windows
+15/42 Test  #66: leech_behavior ...................   Passed   23.99 sec
+      Start 196: canyon_actors
+16/42 Test  #58: spitty_family ....................   Passed  133.21 sec
+      Start 204: canyon_floor
+17/42 Test #206: canyon_resize ....................   Passed   17.86 sec
+      Start 190: canyon_junction
+18/42 Test  #20: canyon_plant_windows .............   Passed   14.10 sec
+      Start  13: expedition_save_resume
+19/42 Test #204: canyon_floor .....................   Passed   12.61 sec
+      Start 197: canyon_mines
+20/42 Test #190: canyon_junction ..................   Passed   11.61 sec
+      Start  65: knight_lifecycle
+21/42 Test #196: canyon_actors ....................   Passed   20.70 sec
+      Start  69: dip_variants
+22/42 Test  #13: expedition_save_resume ...........   Passed   12.56 sec
+      Start 131: spider_variants
+23/42 Test #197: canyon_mines .....................   Passed   11.47 sec
+      Start 203: canyon_atlas
+24/42 Test  #65: knight_lifecycle .................   Passed   10.35 sec
+      Start  67: lump_behavior
+25/42 Test  #69: dip_variants .....................   Passed    8.57 sec
+      Start 195: canyon_camp
+26/42 Test #203: canyon_atlas .....................   Passed    7.49 sec
+      Start 192: canyon_encounter
+27/42 Test  #67: lump_behavior ....................   Passed    6.35 sec
+      Start 114: spider_family
+28/42 Test #131: spider_variants ..................   Passed    9.15 sec
+      Start  70: dinga_family
+29/42 Test #195: canyon_camp ......................   Passed    6.50 sec
+      Start 193: canyon_camera
+30/42 Test #193: canyon_camera ....................   Passed    3.20 sec
+      Start  68: adult_leech
+31/42 Test  #70: dinga_family .....................   Passed    4.01 sec
+      Start 194: canyon_dust
+32/42 Test #192: canyon_encounter .................   Passed    5.41 sec
+      Start 191: canyon_crossing
+33/42 Test #114: spider_family ....................   Passed    4.75 sec
+      Start  89: maw_attraction
+34/42 Test  #68: adult_leech ......................   Passed    2.72 sec
+      Start  62: vis_family
+35/42 Test #191: canyon_crossing ..................   Passed    1.76 sec
+      Start  90: quake_waves
+36/42 Test  #89: maw_attraction ...................   Passed    1.69 sec
+      Start  88: room_statues
+37/42 Test #194: canyon_dust ......................   Passed    2.94 sec
+      Start  56: monster_patterns
+38/42 Test  #88: room_statues .....................   Passed    1.20 sec
+      Start  25: particle_emission
+39/42 Test  #25: particle_emission ................   Passed    0.15 sec
+40/42 Test  #56: monster_patterns .................   Passed    0.73 sec
+41/42 Test  #62: vis_family .......................   Passed    1.88 sec
+42/42 Test  #90: quake_waves ......................   Passed    1.93 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) = 373.32 sec

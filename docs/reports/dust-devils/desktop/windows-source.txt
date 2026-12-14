@@ -1,0 +1,9 @@
+PASS 259 seeds 1295 formations 23051 rim points, max float error 4.767673082994861e-7 max lateral error 0
+PASS 259 seeds 4403 authored positions, max world coordinate error 0.0000076293900015400595
+PASS 9 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 10 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 11 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 12 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 13 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 14 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 15 rooms, 401 seeds at 110%, 111%, minimum and maximum size

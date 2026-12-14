@@ -1,0 +1,27 @@
+Initial pose fit, showing first-frame wing and guard clearance
+BODY guard height 2.06924 sole 0.000286424
+BODY runner height 2.01293 sole 0.000286425
+BODY hinge height 2.06924 sole 0.000286424
+BODY empty height 1.91524 sole 0.000286424
+BODY mirror height 2.21704 sole 0.000306882
+BODY spring height 0.933537 sole 0.015
+BODY swoop height 3.29384 sole 0.127677
+BODY rust height 3.29384 sole 0.127677
+BODY escort height 3.29384 sole 0.127677
+BODY adult height 6.28825 sole 0.127677
+BODY satellite height 1.47968 sole 0.327837
+BODY twins height 2.26706 sole 0.127677
+The first animated pass sampled 200 poses per body before correcting wing clearance. The adult was already clipped at the ground.
+FLIGHT swoop bottom -0.654255 high 2.08167 missed 0
+FLIGHT rust bottom -0.654255 high 2.08167 missed 0
+FLIGHT escort bottom -0.654255 high 2.08167 missed 0
+FLIGHT adult bottom 0 high 3.70489 missed 0
+FLIGHT twins bottom -0.0195909 high 2.39891 missed 0
+Final clearance over the same flight and attack poses after sampling the full downstroke
+FLIGHT swoop bottom 0.0715165 high 2.80744 missed 0
+FLIGHT rust bottom 0.0715165 high 2.80744 missed 0
+FLIGHT escort bottom 0.0715165 high 2.80744 missed 0
+FLIGHT adult bottom 0.0638033 high 5.14863 missed 0
+FLIGHT twins bottom 0.130409 high 2.54891 missed 0
+The diagnostic sampled the animation clock at k/60, yaw at k*pi/24 and the paired attack frame k%35 for k from 0 to 199.
+For ongoing checks see tests/canyon_actor_checks.hpp and the platform actor logs.

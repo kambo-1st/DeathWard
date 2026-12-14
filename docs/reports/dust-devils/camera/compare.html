@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod | Crossing camera</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1280px,96%);font:16px/1.5 system-ui,sans-serif;background:#191615;color:#fff4db}
+header,footer{display:flex;align-items:center;gap:1em;justify-content:space-between;flex-wrap:wrap;margin:1em 0}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:.2em 0}
+small{font-weight:bold;letter-spacing:.13em;color:#edb879}
+button{color:inherit;background:#322c29;border:1px solid #66503e;font:inherit;padding:.45em .9em;cursor:pointer}
+[aria-pressed=true]{color:#241b14;background:#f4b864}
+figure{margin:0;position:relative;--split:50%;aspect-ratio:8/5;overflow:hidden}
+img{display:block;width:100%;position:absolute}
+#reference{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure::after{position:absolute;content:"";inset:0 auto 0 var(--split);width:2px;background:#fff2da;box-shadow:0 0 6px #633a26}
+input{cursor:ew-resize;accent-color:#ffc070;width:100%;margin:12px 0}
+footer{margin-top:0;font-weight:600}
+p{color:#d7c6ba}
+input[type=checkbox]{width:auto;margin:0 .4em 0 0;cursor:pointer}label{cursor:pointer}footer{align-items:center}figure{background:#000}nav{display:flex;flex-wrap:wrap;gap:.3em} button{padding:.37em .65em}
+a{color:#ffc579} [hidden]{display:none}
+@media(max-width:700px){body{font-size:14px}footer{gap:6px}label{max-width:45%}}
+</style>
+
+<header>
+<div><small>ROUGHSHOD &nbsp; / &nbsp; SEED 42 &nbsp; / &nbsp; 165% ZOOM</small>
+<h1>Crossing the canyon</h1></div>
+<nav aria-label="View">
+<button aria-pressed="true" data-view="sun">Approach</button>
+<button aria-pressed="false" data-view="road">Underpass</button>
+<button aria-pressed="false" data-view="stairs">Stairs</button>
+<button aria-pressed="false" data-view="deck">Deck</button>
+<button aria-pressed="false" data-view="west">West rim</button>
+<button aria-pressed="false" data-view="shade">Far side</button>
+<button aria-pressed="false" data-view="scrub">Scrub</button>
+<button aria-pressed="false" data-view="chute">Chute</button>
+</nav>
+</header>
+<figure>
+<img id="native" alt="Roughshod in the main game" src="sun-roughshod.png">
+<img id="reference" alt="Dust Devils at the same local position" src="sun-source.png">
+</figure>
+<input id="split" type="range" min="0" max="100" step="0.1" value="50" aria-label="Width of the Dust Devils side">
+<footer><span>Dust Devils</span><label><input id="mask" type="checkbox">Isolate player</label><span>Roughshod</span></footer>
+<p id="bridge" hidden><label><input id="enter" type="checkbox">Show Dust Devils after first rendering the approach</label>. The source draws the deck differently depending on which side the player starts on. Both captures report 19% opacity. Roughshod keeps the cowboy visible.</p>
+<p>Drag the divider across the cowboy or use the arrow keys. Both cameras share a lens, an angle and a position relative to the crossing. The isolated white silhouette shows the character model without foreground objects. Roughshod keeps its own character proportions, ground, wagon tracks and room dimensions.</p>
+<p><a href="storm.png">See the underpass in a sandstorm</a> · <a href="README.md">Measurements and limits</a></p>
+<script>
+const slider=document.querySelector('#split'), figure=document.querySelector('figure');
+slider.oninput=()=>figure.style.setProperty('--split',slider.value+'%');
+const tabs=document.querySelectorAll('button'), mask=document.querySelector('#mask');
+const bridge=document.querySelector('#bridge'), enter=document.querySelector('#enter');
+function refresh(){
+  const view=document.querySelector('[aria-pressed=true]').dataset.view;
+  const under=view==='road'||view==='shade';
+  bridge.hidden=!under||mask.checked;
+  const suffix=mask.checked?'-mask.png':'.png';
+  document.querySelector('#reference').src=view+'-source'+(under&&!enter.checked&&!mask.checked?'-under':'')+suffix;
+  document.querySelector('#native').src=view+'-roughshod'+suffix;
+}
+mask.onchange=enter.onchange=refresh;
+for(const tab of tabs) tab.onclick=()=>{
+  for(const other of tabs) other.setAttribute('aria-pressed',String(tab===other));
+  refresh();
+};
+</script>
+</html>

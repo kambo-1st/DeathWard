@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Burrowers, eagles and ore carts</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Burrowers, eagles and ore carts</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../growths/compare.html">Cacti and spider nests ↗</a></footer>
+<script>
+const views=[
+ [
+  "Rise",
+  "rise-before",
+  "Before",
+  "rise",
+  "Roughshod",
+  "Seed 879, floor 8. Look to the lower right of the player. A meerkat rises from the sand by the cliff."
+ ],
+ [
+  "Windup",
+  "puff-before",
+  "Before",
+  "puff",
+  "Roughshod",
+  "Three small gold stones sit by the meerkat’s muzzle. This is the last controller frame before it spits."
+ ],
+ [
+  "Three shots",
+  "trio-before",
+  "Before",
+  "trio",
+  "Roughshod",
+  "The three shots have left the meerkat. Look for their shadows and check that the bright stones are gone."
+ ],
+ [
+  "Dive",
+  "dive-before",
+  "Before",
+  "dive",
+  "Roughshod",
+  "The same meerkat slips below ground. Its movement into the ground uses the live controller's visibility fraction."
+ ],
+ [
+  "Underground",
+  "below-before",
+  "Before",
+  "below",
+  "Roughshod",
+  "At this tick the actor is still alive and completely hidden. Check that the body and its shadow have disappeared together."
+ ],
+ [
+  "Glide",
+  "glide-before",
+  "Before",
+  "glide",
+  "Roughshod",
+  "Seed 879, floor 4. The approaching eagle is gliding. Look for its wing silhouette against the trail."
+ ],
+ [
+  "Windup in flight",
+  "talon-before",
+  "Before",
+  "talon",
+  "Roughshod",
+  "One frame before release, look for a bright stone by the beak. The old targeting line is now optional."
+ ],
+ [
+  "Release",
+  "soar-before",
+  "Before",
+  "soar",
+  "Roughshod",
+  "The eagle resumes flying after the shot. Its warning has ended even though the attack animation continues."
+ ],
+ [
+  "Red pursuer",
+  "scarlet-before",
+  "Before",
+  "scarlet",
+  "Roughshod",
+  "Seed 42, floor 7. The red eagle pursues the player at close range. Its four shots only occur on defeat."
+ ],
+ [
+  "Hit flash",
+  "violet-before",
+  "Before",
+  "violet",
+  "Roughshod",
+  "Seed 42, floor 3. Just to the right of the player, a hit flash makes the violet eagle and its cue look white. There is one controller frame left before its homing shot."
+ ],
+ [
+  "Recovery",
+  "curve-before",
+  "Before",
+  "curve",
+  "Roughshod",
+  "At the same spot eleven simulation ticks later, the flash has faded and the eagle is violet again. Its shot has been released."
+ ],
+ [
+  "Loaded end",
+  "haul-before",
+  "Before",
+  "haul",
+  "Roughshod",
+  "Seed 42, floor 3. The bright load marks the cart's committed direction, which can differ from the direction to the player."
+ ],
+ [
+  "Single shot",
+  "drop-before",
+  "Before",
+  "drop",
+  "Roughshod",
+  "The cart has fired. Its ore settles while the projectile travels along the original heading."
+ ],
+ [
+  "Both ends",
+  "double-before",
+  "Before",
+  "double",
+  "Roughshod",
+  "Seed 879, floor 5. Find the ore cart below and to the right of the player. Two bright tips indicate two opposing directions."
+ ],
+ [
+  "Split shot",
+  "splitshot-before",
+  "Before",
+  "splitshot",
+  "Roughshod",
+  "Follow the red shots and their ground shadows on either side of the cart. The blue tips are dim again."
+ ],
+ [
+  "Burrower scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "sentinel-roughshod",
+  "Roughshod",
+  "The fully raised meerkat uses the reference ranged actor's standing height and sole clearance. Its silhouette is narrower."
+ ],
+ [
+  "Eagle scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "eagle-roughshod",
+  "Roughshod",
+  "Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ],
+ [
+  "Red eagle scale",
+  "scarlet-source",
+  "Dust Devils · pursuer",
+  "scarlet-roughshod",
+  "Roughshod",
+  "Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ],
+ [
+  "Violet eagle scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "indigo-roughshod",
+  "Roughshod",
+  "Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ],
+ [
+  "Ore cart scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "hopper-cart-roughshod",
+  "Roughshod",
+  "Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ],
+ [
+  "Stream cart scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "violet-cart-roughshod",
+  "Roughshod",
+  "This variant has controlled views only. Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ],
+ [
+  "Twin cart scale",
+  "sentinel-source",
+  "Dust Devils · ranged",
+  "twin-cart-roughshod",
+  "Roughshod",
+  "Compare silhouettes at the same camera and world position. Scale uses the combined projected area over eight directions. Heights differ."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

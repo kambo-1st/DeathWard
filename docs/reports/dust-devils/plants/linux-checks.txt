@@ -1,0 +1,25 @@
+PASS 4096 frames, 782336 flame, ember, halo and light values
+FIXED ring -3.54646 16.25 offset -4 -5.7
+WALK 0 6 room 0
+VIEW south active 0 intensity 15 span 21.6
+WALK -0.453544 -21.95 room 1
+VIEW  active 1 intensity 0 span 21.6
+WALK -5.82077e-11 6 room 1
+VIEW north active 1 intensity 0 span 21.6
+WALK 0.452736 21.9216 room 0
+WALK -3.54646 16.25 room 0
+VIEW near active 0 intensity 11.3219 span 21.6
+PASS two directions, no damage at ring, pause and map clock
+ISOLATED kindle lit pixels 13406
+ISOLATED spark lit pixels 15811
+ISOLATED distant lit pixels 1913
+GENERATED ring -3.15916 18.9081 offset -4 -5.7
+VIEW entrance active 0 intensity 15 span 21.6
+VIEW wagon active 0 intensity 15 span 21.6
+PASS generated expedition and gameplay state
+RESIZE 75 cart distance 14.4163 wood distance 1.44
+VIEW resize-75 active 0 intensity 15 span 21.6
+RESIZE 150 cart distance 8 wood distance 1.44
+VIEW resize-150 active 0 intensity 15 span 21.6
+RESIZE 110 cart distance 8 wood distance 1.44
+VIEW resize-110 active 0 intensity 15 span 21.6

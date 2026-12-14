@@ -1,0 +1,14 @@
+[
+{"name":"pursuer","role":1,"x":3,"z":7,"playerX":-1,"playerZ":9,"deck":false,"floor":0,"height":2,"sole":0.01852127723,"feet":[797.1348877,458.7460632]},
+{"name":"outlaw","role":1,"x":3,"z":-4,"playerX":-1,"playerZ":-3,"deck":false,"floor":0,"height":1.965915322,"sole":0.01917424798,"feet":[770.9456787,476.6070251]},
+{"name":"stairs","role":1,"x":-15,"z":-8.199999809,"playerX":-15,"playerZ":-11.19999981,"deck":false,"floor":2.347380161,"height":2,"sole":0.0185213089,"feet":[561.4325562,423.6204224]},
+{"name":"deck","role":1,"x":2.099999905,"z":0,"playerX":-2.099999905,"playerZ":0,"deck":true,"floor":3.176296711,"height":1.965915442,"sole":0.01917433739,"feet":[749.9944458,502.7136841]},
+{"name":"sentry","role":2,"x":-11,"z":-2,"playerX":-15,"playerZ":-3,"deck":false,"floor":3.781889915,"height":1.04940176,"sole":0.02500009537,"feet":[718.5674438,512.3289185]},
+{"name":"spider","role":1,"x":3,"z":8,"playerX":0,"playerZ":11,"deck":false,"floor":0,"height":0.5115180612,"sole":0.005704462528,"feet":[797.1347656,423.0241394]},
+{"name":"buffalo","role":1,"x":1,"z":12,"playerX":-2,"playerZ":15,"deck":false,"floor":0,"height":1.019411206,"sole":0.02473460324,"feet":[797.1347656,423.0241394]},
+{"name":"meerkat","role":2,"x":2,"z":10,"playerX":-1,"playerZ":12,"deck":false,"floor":0,"height":1.12196207,"sole":0.0358204022,"feet":[770.9456787,440.8851013]},
+{"name":"honeybee","role":1,"x":-1,"z":13,"playerX":-4,"playerZ":16,"deck":false,"floor":0,"height":1.138749123,"sole":0.4983024001,"feet":[797.1348877,423.0241394]},
+{"name":"bumblebee","role":2,"x":-2,"z":9,"playerX":-5,"playerZ":12,"deck":false,"floor":0,"height":1.395035625,"sole":0.3701592386,"feet":[797.1347656,423.0241699]},
+{"name":"boar","role":3,"x":3,"z":12,"playerX":-1,"playerZ":16,"deck":false,"floor":0,"height":2.366095781,"sole":0.02499999478,"feet":[849.5130615,423.0241394]},
+{"name":"queen","role":3,"x":2,"z":11,"playerX":-2,"playerZ":15,"deck":false,"floor":0,"height":4.703806877,"sole":0.4890343845,"feet":[849.5130615,423.0241699]}
+]

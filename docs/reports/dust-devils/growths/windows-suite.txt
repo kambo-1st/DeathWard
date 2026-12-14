@@ -1,0 +1,79 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start  63: chubber_family
+      Start 106: buzzing_flies
+      Start  19: canyon_visual_geometry
+ 1/37 Test  #19: canyon_visual_geometry ...........   Passed  229.14 sec
+      Start 133: maw_family
+ 2/37 Test  #63: chubber_family ...................   Passed  245.96 sec
+      Start 202: canyon_travel
+ 3/37 Test #133: maw_family .......................   Passed   51.02 sec
+      Start 205: canyon_floor_sweep
+ 4/37 Test #130: rock_spider_family ...............   Passed  283.70 sec
+      Start 246: development_overrides
+ 5/37 Test #106: buzzing_flies ....................   Passed  283.76 sec
+      Start 142: boil_family
+ 6/37 Test #202: canyon_travel ....................   Passed   46.15 sec
+      Start 132: long_legs_and_sack
+ 7/37 Test #205: canyon_floor_sweep ...............   Passed   33.36 sec
+      Start  66: leech_behavior
+ 8/37 Test #132: long_legs_and_sack ...............   Passed   24.18 sec
+      Start 198: canyon_expedition
+ 9/37 Test #142: boil_family ......................   Passed   35.83 sec
+      Start 206: canyon_resize
+10/37 Test #246: development_overrides ............   Passed   40.73 sec
+      Start  20: canyon_plant_windows
+11/37 Test #198: canyon_expedition ................   Passed   17.03 sec
+      Start 204: canyon_floor
+12/37 Test #206: canyon_resize ....................   Passed   16.10 sec
+      Start 196: canyon_actors
+13/37 Test  #20: canyon_plant_windows .............   Passed   12.02 sec
+      Start 190: canyon_junction
+14/37 Test  #66: leech_behavior ...................   Passed   22.89 sec
+      Start  13: expedition_save_resume
+15/37 Test #204: canyon_floor .....................   Passed   10.90 sec
+      Start 197: canyon_mines
+16/37 Test #190: canyon_junction ..................   Passed   10.16 sec
+      Start  69: dip_variants
+17/37 Test  #13: expedition_save_resume ...........   Passed   11.84 sec
+      Start 131: spider_variants
+18/37 Test #196: canyon_actors ....................   Passed   15.79 sec
+      Start  65: knight_lifecycle
+19/37 Test #197: canyon_mines .....................   Passed   10.01 sec
+      Start 203: canyon_atlas
+20/37 Test  #69: dip_variants .....................   Passed    8.06 sec
+      Start 192: canyon_encounter
+21/37 Test #131: spider_variants ..................   Passed    8.19 sec
+      Start 195: canyon_camp
+22/37 Test #192: canyon_encounter .................   Passed    4.87 sec
+      Start 114: spider_family
+23/37 Test #203: canyon_atlas .....................   Passed    6.61 sec
+      Start  70: dinga_family
+24/37 Test  #65: knight_lifecycle .................   Passed    9.62 sec
+      Start 193: canyon_camera
+25/37 Test #195: canyon_camp ......................   Passed    6.06 sec
+      Start 194: canyon_dust
+26/37 Test #114: spider_family ....................   Passed    4.54 sec
+      Start  68: adult_leech
+27/37 Test #193: canyon_camera ....................   Passed    3.09 sec
+      Start  62: vis_family
+28/37 Test  #70: dinga_family .....................   Passed    3.77 sec
+      Start 191: canyon_crossing
+29/37 Test #194: canyon_dust ......................   Passed    2.58 sec
+      Start  89: maw_attraction
+30/37 Test  #62: vis_family .......................   Passed    1.11 sec
+      Start  90: quake_waves
+31/37 Test #191: canyon_crossing ..................   Passed    1.65 sec
+      Start  88: room_statues
+32/37 Test  #68: adult_leech ......................   Passed    2.63 sec
+      Start  56: monster_patterns
+33/37 Test  #90: quake_waves ......................   Passed    1.35 sec
+      Start  25: particle_emission
+34/37 Test  #89: maw_attraction ...................   Passed    1.56 sec
+35/37 Test  #25: particle_emission ................   Passed    0.15 sec
+36/37 Test  #56: monster_patterns .................   Passed    0.67 sec
+37/37 Test  #88: room_statues .....................   Passed    1.08 sec
+
+100% tests passed, 0 tests failed out of 37
+
+Total Test time (real) = 367.55 sec

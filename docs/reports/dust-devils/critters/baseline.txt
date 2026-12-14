@@ -1,0 +1,11 @@
+BASELINE e20c8aa9 deathward_road_tests
+PASS road seed 0 river 2: 134m, rooms 6 11 2
+PASS road seed 1 river 1: 128m, rooms 12 1 11
+PASS road seed 2 river 1: 121m, rooms 1 10 3
+PASS road seed 3 river 1: 117m, rooms 2 1 9
+FAIL sampled layouts provide one continuous road through three connected rooms
+EXIT 1
+BASELINE e20c8aa9 deathward_river_tests
+PASS river seed 0: interior, 205 deep samples
+FAIL each opened riverbank connects to its room
+EXIT 1

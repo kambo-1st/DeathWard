@@ -1,0 +1,6 @@
+build/win-shot-verified.log:TONE effects=1 peak_error=8.13358e-05 rms_error=9.92195e-07
+build/win-shot-verified.log:FAIL source oscillator or mixer mismatch
+build/win-tone.log:TONE effects=1 peak_error=8.13358e-05 rms_error=9.92195e-07
+build/win-tone.log:FAIL source oscillator or mixer mismatch
+build/shot-time.log:TONE effects=1 peak_error=8.08387e-05 rms_error=1.02881e-06
+build/shot-time.log:FAIL source oscillator or mixer mismatch

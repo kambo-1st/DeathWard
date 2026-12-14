@@ -1,0 +1,3 @@
+55M	docs/reports/dust-devils/leaps
+PASS 1280 x 800 25 pairs ["1280x800"] both buttons and no horizontal overflow
+PASS 390 x 844 25 pairs ["1280x800"] both buttons and no horizontal overflow

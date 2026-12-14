@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · What the canyon enemies carry</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-126%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>What the canyon enemies carry</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. The scale pairs use the original Dust Devils scene and the same view in Roughshod.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../critters/compare.html">Ground enemies ↗</a></footer>
+<script>
+const views=[
+  [
+    "Powder & volley",
+    "powder-before",
+    "Previous body",
+    "powder",
+    "Roughshod now",
+    "Seed 5 · Floor 4, room 6. The upper red bee fires a volley. The lower bee carries a powder crate. Watch how the crate moves with its body as it turns."
+  ],
+  [
+    "Flying bundle",
+    "bundle-before",
+    "Previous body",
+    "bundle",
+    "Roughshod now",
+    "Seed 10 · Floor 3, room 2. Look near the lower right for the bumblebee with a small bundle. This one follows the player."
+  ],
+  [
+    "Weak spot",
+    "flank-before",
+    "Previous body",
+    "flank",
+    "Roughshod now",
+    "Seed 10 · Floor 3, room 5. The rose patch on the buffalo in the upper left marks the actual vulnerable area at the rear."
+  ],
+  [
+    "Bridge edge",
+    "herd-before",
+    "Previous body",
+    "herd",
+    "Roughshod now",
+    "Seed 10 · Floor 4, room 5. A blue buffalo enters at the very bottom left. Its silhouette is partly cut off here. Use the Flood view to see a full one."
+  ],
+  [
+    "Flood",
+    "flood-before",
+    "Previous body",
+    "flood",
+    "Roughshod now",
+    "Seed 10 · Floor 4, room 7. The loaded bee and the blue buffalo share a colour family. Compare the bee’s silhouette with the powder bee near the bridge."
+  ],
+  [
+    "Ore carrier",
+    "carrier-before",
+    "Previous body",
+    "carrier",
+    "Roughshod now",
+    "Seed 879 · Floor 8, room 2. Two carriers with rose ore on their backs move towards the player. The next view is 54 simulation steps later."
+  ],
+  [
+    "Loose ore",
+    "shed-before",
+    "Previous body",
+    "shed",
+    "Roughshod now",
+    "Seed 879 · Floor 8, room 2. Look to the right of the player. As carriers lose pieces, the loose ore moves independently and casts its own shadow."
+  ],
+  [
+    "Powder scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "powder-bee-roughshod",
+    "Roughshod",
+    "Seed 42 · The crate is included in the size check."
+  ],
+  [
+    "Volley scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "volley-bee-roughshod",
+    "Roughshod",
+    "Seed 42 · The red volley variant carries no cargo."
+  ],
+  [
+    "Flood bee scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "flood-bee-roughshod",
+    "Roughshod",
+    "Seed 42 · The blue bee carries the same crate as the powder bee."
+  ],
+  [
+    "Bundle scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "bundle-bee-roughshod",
+    "Roughshod",
+    "Seed 42 · The bumblebee carries a smaller bundle on its animated back."
+  ],
+  [
+    "Carrier scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "carrier-roughshod",
+    "Roughshod",
+    "Seed 42 · The upright carrier matches the standing height. The ore adds area behind it."
+  ],
+  [
+    "Ore scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "ore-roughshod",
+    "Roughshod",
+    "Seed 42 · This is a full-size detached piece at one point in its pulse."
+  ],
+  [
+    "Blue buffalo scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "flood-buffalo-roughshod",
+    "Roughshod",
+    "Seed 42 · Compare the outline and contrast of the blue charger."
+  ],
+  [
+    "Tar buffalo scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "tar-buffalo-roughshod",
+    "Roughshod",
+    "Seed 42 · This variant has a wider body. Its area target is 117.36% of the standard role."
+  ],
+  [
+    "Rear patch scale",
+    "../critters/rat-source",
+    "Dust Devils role",
+    "flank-buffalo-roughshod",
+    "Roughshod",
+    "Seed 42 · The rose patch marks the vulnerable tail. The larger body and patch together target 136.11% of the standard area."
+  ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',title.endsWith(' scale'));
+    el('frame').style.maxWidth=title.endsWith(' scale')?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

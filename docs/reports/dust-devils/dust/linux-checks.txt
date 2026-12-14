@@ -1,0 +1,8 @@
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+MASK behind pixels 0 samples 2
+MASK start pixels 1037 samples 2
+MASK breeze pixels 1036 samples 2
+MASK wrap pixels 1056 samples 2
+MASK shift pixels 1136 samples 2
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing

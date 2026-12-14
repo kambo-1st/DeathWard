@@ -1,0 +1,14 @@
+161 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-38-3-boss 406160 4194311 0 120588
+PASS 38-3-boss independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-15-7-boss 406171 4194311 0 105361
+PASS 15-7-boss independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-10-3-boss 406194 4194311 0 110214
+PASS 10-3-boss independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-2-6-mask 406204 4194311 0 140368
+PASS 2-6-mask independent save and starting snapshot preserved

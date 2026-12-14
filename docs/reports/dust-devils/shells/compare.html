@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · The mask and the iron hatches</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>The mask and the iron hatches</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../quills/compare.html">Burrowers, eagles and ore carts ↗</a></footer>
+<script>
+const views=[
+ [
+  "The mask",
+  "mask-before",
+  "Before",
+  "mask",
+  "Roughshod",
+  "Look for the turquoise horns on the pursuing coat. The mask is attached at the animated collar. Seed 2, floor 6, room 7, tick 80."
+ ],
+ [
+  "Separation",
+  "sunder-before",
+  "Before",
+  "sunder",
+  "Roughshod",
+  "The spider takes the mask and the coat loses it on this tick. Both children now have their own position and health. Seed 2, floor 6, room 7, tick 236."
+ ],
+ [
+  "Parting",
+  "parting-before",
+  "Before",
+  "parting",
+  "Roughshod",
+  "Watch the empty coat move away while the masked spider pursues the player. Seed 2, floor 6, room 7, tick 256."
+ ],
+ [
+  "Trail",
+  "chase-before",
+  "Before",
+  "chase",
+  "Roughshod",
+  "Follow the dark ground trail to the spider. The coat is now much farther away. Seed 2, floor 6, room 7, tick 288."
+ ],
+ [
+  "Second approach",
+  "cloak-before",
+  "Before",
+  "cloak",
+  "Roughshod",
+  "Check the mask against a different patch of canyon floor on seed 10. Seed 10, floor 6, room 2, tick 64."
+ ],
+ [
+  "Two targets",
+  "twins-before",
+  "Before",
+  "twins",
+  "Roughshod",
+  "Six ticks after the split, both children are still alive. Seed 10, floor 6, room 2, tick 144."
+ ],
+ [
+  "Pursuit",
+  "skitter-before",
+  "Before",
+  "skitter",
+  "Roughshod",
+  "The coat is gone in this room. The spider still pursues the player. Seed 13, floor 5, room 6, tick 96."
+ ],
+ [
+  "Closed",
+  "shut-before",
+  "Before",
+  "shut",
+  "Roughshod",
+  "The blue stone means the iron lid is down. Ordinary shots cannot damage the body. Seed 42, floor 3, room 8, tick 980."
+ ],
+ [
+  "Opening",
+  "crank-before",
+  "Before",
+  "crank",
+  "Roughshod",
+  "The ports are lit. The stone is still blue, one controller frame before the shield opens. Seed 42, floor 3, room 8, tick 844."
+ ],
+ [
+  "Three ports",
+  "expose-before",
+  "Before",
+  "expose",
+  "Roughshod",
+  "The red stone on top means ordinary shots now deal damage. Three stones glow on the lid, two controller frames before the volley. Seed 42, floor 3, room 8, tick 872."
+ ],
+ [
+  "After fire",
+  "salvo-before",
+  "Before",
+  "salvo",
+  "Roughshod",
+  "The stones have gone out. The red stone remains visible after the shots leave. Seed 42, floor 3, room 8, tick 884."
+ ],
+ [
+  "Relocked",
+  "latch-before",
+  "Before",
+  "latch",
+  "Roughshod",
+  "The blue stone is back. The lid has closed before the attack cycle ends. Seed 42, floor 3, room 8, tick 944."
+ ],
+ [
+  "Copper",
+  "copper-before",
+  "Before",
+  "copper",
+  "Roughshod",
+  "The copper version stays vulnerable even when idle. Its five ports light up for a wider volley. Seed 879, floor 8, room 7, tick 720."
+ ],
+ [
+  "Rolling",
+  "roll-before",
+  "Before",
+  "roll",
+  "Roughshod",
+  "Watch the wheels beneath the copper lid. This roaming version takes damage at rest. Seed 10, floor 5, room 5, tick 420."
+ ],
+ [
+  "Five ports",
+  "five-before",
+  "Before",
+  "five",
+  "Roughshod",
+  "Five stones light up as the wheeled version prepares to fire. Seed 10, floor 5, room 5, tick 490."
+ ],
+ [
+  "Hit",
+  "fanout-before",
+  "Before",
+  "fanout",
+  "Roughshod",
+  "Watch the red stone during the white damage flash after the volley. Seed 10, floor 5, room 5, tick 506."
+ ],
+ [
+  "Hover",
+  "hover-before",
+  "Before",
+  "hover",
+  "Roughshod",
+  "The blue stone follows the suspended body. Look for the gap between the crate and its shadow. Seed 3, floor 4, room 7, tick 560."
+ ],
+ [
+  "Air volley",
+  "levitate-before",
+  "Before",
+  "levitate",
+  "Roughshod",
+  "The blue-green lid rises and the stone turns red. The airborne body still moves. Seed 3, floor 4, room 7, tick 1236."
+ ],
+ [
+  "Recovery",
+  "midair-before",
+  "Before",
+  "midair",
+  "Roughshod",
+  "The ports go dark after firing. Follow the moving body and the three outgoing shots. Seed 3, floor 4, room 7, tick 1248."
+ ],
+ [
+  "Violet flash",
+  "violet-before",
+  "Before",
+  "violet",
+  "Roughshod",
+  "The eagle still flashes white from damage. Its small violet stone now keeps its colour as it prepares a homing shot. Seed 42, floor 3, room 5, tick 410."
+ ],
+ [
+  "Masked coat scale",
+  "mask-coat-source",
+  "Dust Devils · pursuer",
+  "mask-coat-roughshod",
+  "Roughshod",
+  "The coat with its cattle mask matches the standing height and sole of the source pursuer."
+ ],
+ [
+  "Empty coat scale",
+  "mask-coat-source",
+  "Dust Devils · pursuer",
+  "bare-coat-roughshod",
+  "Roughshod",
+  "Removing the mask leaves the same coat and skeleton at their original size. The headless figure is shorter."
+ ],
+ [
+  "Spider scale",
+  "mask-coat-source",
+  "Dust Devils · pursuer",
+  "mask-spider-roughshod",
+  "Roughshod",
+  "Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Armored scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "iron-hatch-roughshod",
+  "Roughshod",
+  "Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Copper scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "copper-pot-roughshod",
+  "Roughshod",
+  "Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Stamp scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "stamp-roughshod",
+  "Roughshod",
+  "This variant was absent from the seven recorded runs. Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Wheels scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "rolling-hatch-roughshod",
+  "Roughshod",
+  "This variant was absent from the seven recorded runs. Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Copper wheels scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "rolling-pot-roughshod",
+  "Roughshod",
+  "Scale uses the combined silhouette area over eight directions. Heights differ."
+ ],
+ [
+  "Hover scale",
+  "iron-hatch-source",
+  "Dust Devils · ranged",
+  "floating-hatch-roughshod",
+  "Roughshod",
+  "Scale uses the combined silhouette area over eight directions. Heights differ."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

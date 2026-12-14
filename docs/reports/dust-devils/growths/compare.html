@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Cactus blooms and spider nests</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Cactus blooms and spider nests</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The first twelve pairs compare the same inputs at the same instant. Hatching, Arc and Landing show time passing in the new game. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../wheels/compare.html">Stone wheels and traps ↗</a></footer>
+<script>
+const views=[
+ [
+  "Carrier",
+  "scuttle-before",
+  "Before",
+  "scuttle",
+  "Roughshod",
+  "Seed 2, floor 3. The walking cactus below the player rides on an animated insect. Watch the feet and the base where it joins the back."
+ ],
+ [
+  "Windup",
+  "swell-before",
+  "Before",
+  "swell",
+  "Roughshod",
+  "The walker has slowed almost to a stop. Its green fruit is bright one controller frame before release."
+ ],
+ [
+  "Lob",
+  "lob-before",
+  "Before",
+  "lob",
+  "Roughshod",
+  "The same walker after release. Follow the green projectile and its shadow."
+ ],
+ [
+  "At rest",
+  "bud-before",
+  "Before",
+  "bud",
+  "Roughshod",
+  "Seed 2, floor 4. A squat cactus with red buds sits to the right of the player."
+ ],
+ [
+  "In bloom",
+  "bloom-before",
+  "Before",
+  "bloom",
+  "Roughshod",
+  "The four buds brighten as the cactus swells. They signal an attack. The controller chooses the shot count and directions at release."
+ ],
+ [
+  "Scatter",
+  "scatter-before",
+  "Before",
+  "scatter",
+  "Roughshod",
+  "Fifteen simulation steps later the projectile burst has left the cactus and it has settled."
+ ],
+ [
+  "Damaged",
+  "wilt-before",
+  "Before",
+  "wilt",
+  "Roughshod",
+  "At 39% health the anchored cactus is smaller. It will grow back if left alone."
+ ],
+ [
+  "Green fruit",
+  "acid-before",
+  "Before",
+  "acid",
+  "Roughshod",
+  "Seed 3, floor 2. A tall stationary cactus waits on the left of the crossroads. Its single fruit is bright before the throw."
+ ],
+ [
+  "In flight",
+  "spray-before",
+  "Before",
+  "spray",
+  "Roughshod",
+  "The green shot has left the plant. Look for its separate shadow on the ground."
+ ],
+ [
+  "Shake",
+  "rattle-before",
+  "Before",
+  "rattle",
+  "Roughshod",
+  "Seed 10, floor 2. The sack near the middle of the image shakes but does not brighten. No spider emerges from this motion."
+ ],
+ [
+  "Still",
+  "nest-before",
+  "Before",
+  "nest",
+  "Roughshod",
+  "The same sack at rest. The extra hatching sequence starts from this exact save."
+ ],
+ [
+  "Wounded",
+  "shrink-before",
+  "Before",
+  "shrink",
+  "Roughshod",
+  "The player has hit the sack. It is at 56% health and has contracted around its base."
+ ],
+ [
+  "Hatching",
+  "open",
+  "Windup",
+  "launch",
+  "Release",
+  "Alternate route on seed 10. Compare two moments from the current game. This time the eggs brighten and the sack releases a spider."
+ ],
+ [
+  "Arc",
+  "launch",
+  "Release",
+  "airborne",
+  "In the air",
+  "Follow the spider into the air. It was the eighth threat at release. A ninth threat has appeared by this point."
+ ],
+ [
+  "Landing",
+  "airborne",
+  "In the air",
+  "land",
+  "Landed",
+  "The spider lands on the ground and begins its normal movement cycle."
+ ],
+ [
+  "Barrel scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "barrel-roughshod",
+  "Roughshod",
+  "Compare the full-grown stationary model with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ],
+ [
+  "Flower scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "flower-roughshod",
+  "Roughshod",
+  "Compare the full-grown stationary model with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ],
+ [
+  "Nest scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "nest-roughshod",
+  "Roughshod",
+  "Compare the full-grown stationary model with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ],
+ [
+  "Walking barrel scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "prickle-roughshod",
+  "Roughshod",
+  "Controlled view only. Compare the full-grown carrier and its cargo with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ],
+ [
+  "Walking flower scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "scuttle-roughshod",
+  "Roughshod",
+  "Compare the full-grown carrier and its cargo with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ],
+ [
+  "Walking nest scale",
+  "barrel-source",
+  "Dust Devils · ranged",
+  "skitter-roughshod",
+  "Roughshod",
+  "Controlled view only. Compare the full-grown carrier and its cargo with the Dust Devils ranged actor at the same camera and floor position. Scale uses the combined silhouette area across eight headings."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

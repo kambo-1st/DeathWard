@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake/DartConfiguration.tcl
+Parse Config file:C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake/DartConfiguration.tcl
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 58
+    Start 58: spitty_family
+
+58: Test command: C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\cmake\Release\deathward_spitty_tests.exe
+58: Working Directory: C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+58: Test timeout computed to be: 1500
+58: PRIMARY 31.0 count=1 source_frames=16 shoot=6
+58: PRIMARY 243.0 count=2 source_frames=16 shoot=6
+58: PRIMARY 31.1 count=10 source_frames=16 shoot=6
+58: WALK burst_event=1 no_pursuit=1 stun=1 room_suspend=1
+58: CAPACITY packet_atomicity=1 death_retention=1 owner_lifetime=1 completion=1
+58: GEOMETRY cover=1 CONFIG immutable_reload=1 invalid_profiles=5
+58: STARTING_KIT 31.0 seconds=1.31667 health=6
+58: STARTING_KIT 243.0 seconds=2.68333 health=6
+58: STARTING_KIT 31.1 seconds=24.2 health=3
+58: NATURAL_SPITTY id=31.0.0 seed=0 floor=3 room=3 band=2
+58: NATURAL_SPITTY id=243.0.0 seed=9 floor=4 room=8 band=2
+58: NATURAL_SPITTY id=31.1.0 seed=19 floor=4 room=10 band=3
+58: PASS Spitty family
+1/1 Test #58: spitty_family ....................   Passed  112.67 sec
+
+The following tests passed:
+	spitty_family
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) = 112.81 sec

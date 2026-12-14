@@ -1,0 +1,41 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 202: canyon_travel
+      Start 198: canyon_expedition
+      Start 196: canyon_actors
+      Start 205: canyon_floor_sweep
+      Start  20: canyon_visual_geometry
+ 1/18 Test #198: canyon_expedition ................   Passed   53.33 sec
+      Start 246: development_overrides
+ 2/18 Test #196: canyon_actors ....................   Passed   62.03 sec
+      Start 197: canyon_mines
+ 3/18 Test #205: canyon_floor_sweep ...............   Passed   62.42 sec
+      Start 203: canyon_atlas
+ 4/18 Test #202: canyon_travel ....................   Passed   69.40 sec
+      Start 204: canyon_floor
+ 5/18 Test #203: canyon_atlas .....................   Passed   28.14 sec
+      Start 206: canyon_resize
+ 6/18 Test #197: canyon_mines .....................   Passed   34.46 sec
+      Start 190: canyon_junction
+ 7/18 Test #204: canyon_floor .....................   Passed   28.95 sec
+      Start  14: expedition_save_resume
+ 8/18 Test #246: development_overrides ............   Passed   60.87 sec
+      Start 193: canyon_camera
+ 9/18 Test #190: canyon_junction ..................   Passed   34.01 sec
+      Start 192: canyon_encounter
+10/18 Test  #14: expedition_save_resume ...........   Passed   32.83 sec
+      Start 194: canyon_dust
+11/18 Test #193: canyon_camera ....................   Passed   18.95 sec
+      Start 191: canyon_crossing
+12/18 Test #206: canyon_resize ....................   Passed   45.53 sec
+      Start  25: particle_emission
+13/18 Test  #25: particle_emission ................   Passed    0.07 sec
+      Start 195: canyon_camp
+14/18 Test #191: canyon_crossing ..................   Passed    3.84 sec
+15/18 Test  #20: canyon_visual_geometry ...........   Passed  142.33 sec
+16/18 Test #192: canyon_encounter .................   Passed   13.03 sec
+17/18 Test #194: canyon_dust ......................   Passed   15.52 sec
+18/18 Test #195: canyon_camp ......................   Passed   16.32 sec
+
+100% tests passed out of 18
+
+Total Test time (real) = 152.52 sec

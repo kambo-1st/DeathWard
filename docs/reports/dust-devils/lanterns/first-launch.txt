@@ -1,0 +1,3 @@
+INFO: BANDIT: Ready, 48 bones and 9 animation clips
+INFO: SHADER: [ID -1315637280] Unloaded shader program data from VRAM (GPU)
+Application closed too early (-1073740940)

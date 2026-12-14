@@ -1,0 +1,79 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 197: canyon_actors
+      Start 203: canyon_travel
+      Start 199: canyon_expedition
+      Start 206: canyon_floor_sweep
+      Start  64: chubber_family
+ 1/37 Test #206: canyon_floor_sweep ...............   Passed   62.60 sec
+      Start  20: canyon_visual_geometry
+ 2/37 Test #199: canyon_expedition ................   Passed   65.11 sec
+      Start 131: rock_spider_family
+ 3/37 Test #203: canyon_travel ....................   Passed   76.90 sec
+      Start 247: development_overrides
+ 4/37 Test  #64: chubber_family ...................   Passed   82.24 sec
+      Start 196: canyon_camp
+ 5/37 Test #197: canyon_actors ....................   Passed   92.75 sec
+      Start 198: canyon_mines
+ 6/37 Test #196: canyon_camp ......................   Passed   45.37 sec
+      Start 204: canyon_atlas
+ 7/37 Test #198: canyon_mines .....................   Passed   42.33 sec
+      Start  21: canyon_plant_windows
+ 8/37 Test #204: canyon_atlas .....................   Passed   33.05 sec
+      Start 205: canyon_floor
+ 9/37 Test #247: development_overrides ............   Passed   84.10 sec
+      Start 207: canyon_resize
+10/37 Test  #21: canyon_plant_windows .............   Passed   41.12 sec
+      Start  14: expedition_save_resume
+11/37 Test  #20: canyon_visual_geometry ...........   Passed  135.52 sec
+      Start 191: canyon_junction
+12/37 Test #205: canyon_floor .....................   Passed   39.27 sec
+      Start 195: canyon_dust
+13/37 Test #131: rock_spider_family ...............   Passed  135.11 sec
+      Start 194: canyon_camera
+14/37 Test  #14: expedition_save_resume ...........   Passed   30.45 sec
+      Start 193: canyon_encounter
+15/37 Test #207: canyon_resize ....................   Passed   46.03 sec
+      Start  67: leech_behavior
+16/37 Test #195: canyon_dust ......................   Passed   22.93 sec
+      Start 143: boil_family
+17/37 Test #194: canyon_camera ....................   Passed   23.56 sec
+      Start 133: long_legs_and_sack
+18/37 Test #193: canyon_encounter .................   Passed   21.22 sec
+      Start 107: buzzing_flies
+19/37 Test  #67: leech_behavior ...................   Passed   22.49 sec
+      Start  70: dip_variants
+20/37 Test #191: canyon_junction ..................   Passed   40.34 sec
+      Start 132: spider_variants
+21/37 Test  #70: dip_variants .....................   Passed   10.21 sec
+      Start 134: maw_family
+22/37 Test #133: long_legs_and_sack ...............   Passed   23.46 sec
+      Start  71: dinga_family
+23/37 Test  #71: dinga_family .....................   Passed    4.18 sec
+      Start 192: canyon_crossing
+24/37 Test #132: spider_variants ..................   Passed   15.72 sec
+      Start  66: knight_lifecycle
+25/37 Test #143: boil_family ......................   Passed   33.71 sec
+      Start  90: maw_attraction
+26/37 Test #192: canyon_crossing ..................   Passed    6.86 sec
+      Start  91: quake_waves
+27/37 Test  #90: maw_attraction ...................   Passed    2.40 sec
+      Start 115: spider_family
+28/37 Test  #91: quake_waves ......................   Passed    2.09 sec
+      Start  69: adult_leech
+29/37 Test  #69: adult_leech ......................   Passed    2.59 sec
+      Start  63: vis_family
+30/37 Test #115: spider_family ....................   Passed    4.26 sec
+      Start  57: monster_patterns
+31/37 Test  #57: monster_patterns .................   Passed    0.76 sec
+      Start  89: room_statues
+32/37 Test  #63: vis_family .......................   Passed    1.22 sec
+      Start  26: particle_emission
+33/37 Test  #26: particle_emission ................   Passed    0.13 sec
+34/37 Test  #89: room_statues .....................   Passed    1.50 sec
+35/37 Test  #66: knight_lifecycle .................   Passed   16.47 sec
+36/37 Test #134: maw_family .......................   Passed   47.24 sec
+37/37 Test #107: buzzing_flies ....................   Passed   95.93 sec
+
+100% tests passed out of 37
+
+Total Test time (real) = 323.81 sec

@@ -1,0 +1,11 @@
+Both native traces are byte-identical
+9712dca30f37c2cc7049a1289a3d7816d9eefc5bde36b9e68c4c745277b57d1e  build/camp-final/camp.f32
+9712dca30f37c2cc7049a1289a3d7816d9eefc5bde36b9e68c4c745277b57d1e  build/camp-windows/camp.f32
+kindle max channel change 50 mean RGB error 0.0023607 changed pixels 1663
+spark max channel change 60 mean RGB error 0.002639 changed pixels 1883
+distant max channel change 47 mean RGB error 0.0009652 changed pixels 552
+near max channel change 147 mean RGB error 0.1640876 changed pixels 149392
+south max channel change 42 mean RGB error 0.1887819 changed pixels 149667
+north max channel change 42 mean RGB error 0.1951803 changed pixels 154246
+entrance max channel change 147 mean RGB error 0.1465658 changed pixels 109948
+wagon max channel change 43 mean RGB error 0.1576309 changed pixels 137549

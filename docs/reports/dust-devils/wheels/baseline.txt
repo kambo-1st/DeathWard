@@ -1,0 +1,24 @@
+BASELINE e20c8aa9 deathward_statue_tests
+STATUE_AIMED single=1 triple=3 ballistic=1 ordinary_immune=1 cleared_body_retained=1
+STATUE_LIFETIME last_enemy_clear=1 inactive_reentry=1 exceptional_respawn=1 eye_removal=1
+STATUE_PLATES persistent_combat_fire=1 all_plates=1 immediate_beam_stop=1 saved_plate_state=1 plate_objective=1
+STATUE_CROSS alternating_axes=1 subtype_phase=1 always_on=1 objective_free_trap=1
+STATUE_PHYSICS walking=1 flight=1 swept_dodge=1 mouse_path=1 ray_aim=1 exceptional_collider_removal=1
+PASS configurable Grimace attacks, completion, plate state, re-entry and collision
+EXIT 0
+BASELINE e20c8aa9 deathward_quake_tests
+chain 0 depth 0 effect -1: hazard capacity
+QUAKE_AXES left_up_right_down=1 anchored_hop=1 first_landing_3s=1 period_3s=1 real_wave_speed=10
+QUAKE_CONTACT base_player_damage=10 multiplied_at_impact=1 one_front_hit=1 vertical_clearance=1 wall_cover=1 corridor_stop=1
+QUAKE_DEMOLITION first_surface_only=1 cache_analogue=1 no_spent_bomb=1 no_kill_credit=1 persistent_loot_once=1 protected_ore=1
+QUAKE_LIFETIME combat_persistence=1 plate=1 emitted_wave_finishes=1 reentry=1 bounded_hazards=1
+QUAKE_CONFIG actual_speed=1 immutable_snapshot=1
+PASS Quake directions, landing cadence, swept waves, cover, cache adaptation, plates and external rules
+EXIT 0
+BASELINE e20c8aa9 deathward_maw_tests
+MAW_INPUT normal_z=6.61054 broken_z=5.1026 keyboard=1 dodge=1 mouse=1 stationary=1 no_shots=1
+MAW_LIFECYCLE four_seconds=1 inactive_phase=1 active_resume=1 clear_persistence=1 plate=1 exceptional_respawn=1
+MAW_PROJECTILES both_teams=1 current_velocity=1 height=1 gravity=1 terrain=1 corridor=1 opposing_fields=1 aggregate_limit=1
+MAW_CONFIG actual_force=1 snapshot_isolation=1
+PASS Maw suction, alternating cycle, both projectile teams, collision and configured snapshots
+EXIT 0

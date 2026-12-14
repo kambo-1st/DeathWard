@@ -1,0 +1,64 @@
+resume-2-3-scuttle process 60896 Roughshod | Canyon expedition at 4.6133062 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 1CBCF61B6198F582B5DA103459BCB5E2122178734B41A0435882E1FBA96EBC6A
+resume-2-3-swell process 62864 Roughshod | Canyon expedition at 5.100223 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume BB15407D2026BB0FA3AF557AFAC6F2399E1E4511F2EBEB1529F60F35B8642749
+resume-2-3-lob process 29276 Roughshod | Canyon expedition at 5.1018418 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume F1A94D2488C8DACBFF12452D53112A08228647F485E1B7197F358CF53EFACCE3
+resume-2-4-bud process 65224 Roughshod | Canyon expedition at 7.1678551 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 63473B0C95884EEE81A0C446638A28F264B7D388FD856DA4BDD549A60B24E426
+resume-2-4-bloom process 52236 Roughshod | Canyon expedition at 7.1572079 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 8770090E12F7AD81FE12BAAA5FD3349B963C0A7DD140CE6BC4368DCE89048F35
+resume-2-4-scatter process 63216 Roughshod | Canyon expedition at 6.1232069 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 81F1ABD933C39084B4517958ACA345F25DF263D6EF263FBB534F8D1391A50C9D
+resume-2-4-wilt process 58696 Roughshod | Canyon expedition at 5.6032638 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 09D77539FF8D2FE0548D8A9E53468575A38A5620DA1EFC52860E1C3616C69B64
+resume-3-2-acid process 61588 Roughshod | Canyon expedition at 5.0957681 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 7A4E55357ADA6B504A7C9787192E497534907BBC175EBDC85EFB9D76CCF96567
+resume-3-2-spray process 64840 Roughshod | Canyon expedition at 5.0701206 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 3071C9BE4A99E7134F46F56F225C0614C9729670AB5EC497281E76813E2C27EE
+resume-10-2-rattle process 63552 Roughshod | Canyon expedition at 5.0789542 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume ECDF617D4FDFE119C873D33E0E6F1DCAFE67AEC1B790AA442E2B7AA8B904242E
+resume-10-2-nest process 63288 Roughshod | Canyon expedition at 5.0970463 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume DBA6B53912AA1B260A9B148DC10B675BE0CC211E6AAB2A78A4CFDC7E90B9B2BD
+resume-10-2-shrink process 65156 Roughshod | Canyon expedition at 5.0801511 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 7746C470756DAB8F611B988099B8F2F39D66DFF81B0735F440F78B32C66EB939
+resume-10-2-open process 24548 Roughshod | Canyon expedition at 5.0910662 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 37417A321F3A916945AD16704E0E34A71ADEAC6291666CDF25AEB2496BB19F47
+resume-10-2-launch process 65024 Roughshod | Canyon expedition at 5.0963663 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume CCA857191D80B92C5DBED81DA1E4626CD96165D97E6C936AA9A043A8441BAA22
+resume-10-2-airborne process 46500 Roughshod | Canyon expedition at 5.0852981 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 492698310CE2F7E90C9D7A4460D65F271D3D847935C82B985BA16AE172A1FAF7
+resume-10-2-land process 64912 Roughshod | Canyon expedition at 4.5889874 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume E210AB00B18A43540737376922E412C91CBCA4FE56A04104E428B11B175204BA

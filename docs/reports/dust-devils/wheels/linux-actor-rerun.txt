@@ -1,0 +1,7 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 197: canyon_actors
+1/1 Test #197: canyon_actors ....................   Passed   81.60 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =  81.61 sec

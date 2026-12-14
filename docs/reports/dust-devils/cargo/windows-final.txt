@@ -1,0 +1,45 @@
+Windows x64 Release. Results extracted from CTest Testing/Temporary/LastTest.log
+Start testing: Dec 14 00:57 W. Europe Standard Time
+canyon_travel                             85.81 sec    Test Passed.
+canyon_orbit_completion                  120.35 sec    Test Passed.
+canyon_completion                        128.64 sec    Test Passed.
+canyon_rail_completion                   148.49 sec    Test Passed.
+canyon_floor_sweep                        67.73 sec    Test Passed.
+boil_family                               62.19 sec    Test Passed.
+willo_and_mullighoul                      55.03 sec    Test Passed.
+black_globin_family                       36.48 sec    Test Passed.
+long_legs_and_sack                        44.23 sec    Test Passed.
+canyon_resize                             33.45 sec    Test Passed.
+canyon_floor                              21.45 sec    Test Passed.
+canyon_expedition                         36.35 sec    Test Passed.
+hornfel_boss                              42.57 sec    Test Passed.
+dip_variants                              12.22 sec    Test Passed.
+canyon_mines                              16.19 sec    Test Passed.
+canyon_junction                           17.13 sec    Test Passed.
+canyon_actors                             17.64 sec    Test Passed.
+canyon_atlas                               9.74 sec    Test Passed.
+segmented_bosses                          13.45 sec    Test Passed.
+spider_variants                           10.95 sec    Test Passed.
+shell_boss                                 7.38 sec    Test Passed.
+monster_boss_components                    7.57 sec    Test Passed.
+bloat_boss_and_chargers                   11.62 sec    Test Passed.
+cardinal_walkers                           9.54 sec    Test Passed.
+rail_passengers                            5.71 sec    Test Passed.
+dinga_family                               5.09 sec    Test Passed.
+loki_bosses                                7.88 sec    Test Passed.
+spider_family                              7.59 sec    Test Passed.
+canyon_crossing                            2.60 sec    Test Passed.
+small_maggot_family                        6.33 sec    Test Passed.
+spider_pooter_movement_120hz               1.53 sec    Test Passed.
+canyon_camera                              4.72 sec    Test Passed.
+canyon_encounter                           8.10 sec    Test Passed.
+authored_rails                             0.46 sec    Test Passed.
+spider_pooter_movement_30hz                1.48 sec    Test Passed.
+spider_pooter_movement                     1.48 sec    Test Passed.
+leper_flesh                                7.79 sec    Test Passed.
+leper_family                               9.36 sec    Test Passed.
+fly_bombs                                 41.62 sec    Test Passed.
+charger_variants                          86.10 sec    Test Passed.
+boom_flies                               150.99 sec    Test Passed.
+All 41 selected tests passed.
+End testing: Dec 14 01:04 W. Europe Standard Time

@@ -1,0 +1,18 @@
+Running exp-parent-e20c8aa9/deathward_expedition_economy_tests
+FAIL all supported items obtainable across pools
+EXIT 1
+Running ./deathward_expedition_economy_tests
+FAIL all supported items obtainable across pools
+EXIT 1
+Running exp-parent-e20c8aa9/deathward_pacing_tests
+FAIL seed 0: room center remains walkable
+EXIT 1
+Running ./deathward_pacing_tests
+FAIL seed 0: room center remains walkable
+EXIT 1
+Running exp-parent-e20c8aa9/deathward_expedition_tests
+FAIL Invalid save collection size
+EXIT 1
+Running ./deathward_expedition_tests
+FAIL Invalid save collection size
+EXIT 1

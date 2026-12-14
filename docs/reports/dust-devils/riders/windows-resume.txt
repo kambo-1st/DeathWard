@@ -1,0 +1,32 @@
+resume-10-2-wildfire process 30280 Roughshod | Canyon expedition at 4.6006339 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 010B1966E3B4B07F0B18FF442409E012FC95432875EB0C6FB7069E54014CBF7D
+resume-3-2-spout process 68876 Roughshod | Canyon expedition at 5.0951298 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume CC463D5A279DC611D9204ECAD5B23A3D77DD38189C48D1A5D34AECD8EE42A3E8
+resume-15-7-motherlode process 69784 Roughshod | Canyon expedition at 5.0917783 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 7. Seed and preset arguments apply to new runs only.
+PASS resume 53A2DC9F2DC29EC2919E66862F0D31F8781B0EAF66E01937817A820ACBCD8DAC
+resume-15-7-pebbles process 71332 Roughshod | Canyon expedition at 5.0916761 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 7. Seed and preset arguments apply to new runs only.
+PASS resume 31C243B875CCB977C1C571644DAD7EC6DDAF8336625B7BEC44F5CAF7E019A0A0
+resume-13-5-watchlight process 68568 Roughshod | Canyon expedition at 4.5709167 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 5. Seed and preset arguments apply to new runs only.
+PASS resume 9FA7B452EBB8A0D243534E28BE254D28D78AD4DD2C2D14826EBA61D36DCBBDF8
+resume-15-3-unfurl process 71592 Roughshod | Canyon expedition at 5.0938572 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 3028410A3BEBCF73BF24C0BEB4DEBE482E84693AC62EB0DD2819127FB174431E
+resume-15-8-diveview process 71264 Roughshod | Canyon expedition at 5.1057207 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 8. Seed and preset arguments apply to new runs only.
+PASS resume 354B843BC3593C16060A619DF16FD2DA32554FD6C99ABFDE7E68AC5AA9A52331
+resume-15-8-countershot process 70140 Roughshod | Canyon expedition at 4.5725358 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 8. Seed and preset arguments apply to new runs only.
+PASS resume 567CC9BE6ED525B363AEF1C1A2DE4EA6B71F4016FD2E94E8CEB9E27005100E5E

@@ -1,0 +1,2 @@
+AssertionError: ('watchlamp', 0.683190626408292)
+AssertionError: ('snow-swift', 62.81062813471243, 59.31303154791084)

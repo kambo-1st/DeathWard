@@ -1,0 +1,4 @@
+PASS wheel export and manifest match, both desktop runtime files identical
+7ae9ac44e39b8068b755102419319c197dcc953c52f43a8bf1544b6856af9194  assets/props/actor-models/wheel.glb
+PASS lantern export and manifest match, both desktop runtime files identical
+eb3ee89ff9d4dedcbca2b967f6e0325b2fadd1bd1838b07fcfda24dd45b07c11  assets/props/actor-models/lantern.glb

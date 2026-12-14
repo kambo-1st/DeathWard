@@ -1,0 +1,14 @@
+PLAYED underpass scale=1.1 distance=14.0313
+PLAYED underpass scale=0.75 distance=14.0391
+PASS size=75
+PLAYED underpass scale=1.11 distance=14.031
+PASS size=111
+PLAYED underpass scale=1.5 distance=14.0262
+PASS size=150
+PASS count=10
+PASS count=11
+PASS count=12
+PASS count=13
+PASS count=14
+PASS count=15
+PASS two-key door, refused short payment, entered and returned

@@ -1,0 +1,18 @@
+Diagnostic build/railpilot-5.log
+RESULT room 6 shots 104 hp 7 left 0 pos -81.4383,23.9803
+RESULT room 7 shots 52 hp 7 left 0 pos -48.7891,-27.0004
+RESULT room 11 shots 87 hp 7 left 0 pos -96.0874,63.008
+ARRIVE 5 floor 3 of 5 rooms 12 hp 7 keys 2 funds 34 items 4 boss 68
+RESULT room 6 shots 306 hp 7 left 1 pos 1.84376,-11.6452
+CONTEXT tick 673.15 message Key found queued 0 plate 0 plates 0 projectiles 3 roomCleared 0 paused 0000000 down 0 blocked 0
+LEFT 808 at -2.63768,-2.25562 health 19.2 radius 0.5
+FAIL combat
+Diagnostic build/orbitpilot.log
+ARRIVE 5 floor 3 of 5 rooms 12 hp 7 keys 2 funds 34 items 4 boss 68
+RESULT room 6 shots 70 hp 7 left 0 pos -3.52695,-20.9377
+RESULT room 3 shots 12 hp 7 left 0 pos -13.4402,-4.17619
+RESULT room 4 shots 12 hp 7 left 0 pos 14.1362,-1.05158
+RESULT room 7 shots 306 hp 7 left 1 pos -52.2076,-25.5554
+CONTEXT tick 751.35 message Key found queued 0 plate 0 plates 0 projectiles 2 roomCleared 0 paused 0000000 down 0 blocked 0
+LEFT 808 at -54.7797,-15.6826 health 8 radius 0.5
+FAIL combat

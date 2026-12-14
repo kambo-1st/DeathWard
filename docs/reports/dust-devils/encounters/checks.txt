@@ -1,0 +1,17 @@
+PASS 24 click routes around eight solid lookout props
+PASS 17 original positions and 23 native extra bodies across five upper encounters
+PASS walked under bridge, ground encounter hp 6
+retreat -14.997 1.30331 -11.1048
+PASS arrival, sealed retreat, pursuit, dodge, no auto-fire and dormant neighbour
+PASS active slope save, reload and 20 further ticks
+uphill direction speed=8.4 range=11 dealt=11.2 received=1
+uphill RMB speed=8.4 range=11 dealt=11.2 received=1
+downhill direction speed=8.4 range=11 dealt=11.2 received=1
+downhill RMB speed=8.4 range=11 dealt=11.2 received=1
+PASS solid lip blocks sight and incoming and outgoing damage
+Signal Ridge [ [ 8.399999999999999, -3 ], [ 1, -5 ], [ -4, 1 ] ]
+Smuggler’s Perch [ [ 6, 8 ], [ -2, 4 ], [ -3, -5 ], [ 1, 2 ] ]
+Sun Temple [ [ -4, -2 ], [ 0, -9 ], [ 4, 2 ] ]
+Outlaw Heights [ [ 4, -2 ], [ -3, -3 ], [ -3, 2.5 ], [ 3, 3 ] ]
+Bandit Bluff [ [ -4, -2 ], [ 3, -3 ], [ 3, 2.5 ] ]
+PASS 259 seeds 4403 authored positions, max world coordinate error 0.0000076293900015400595

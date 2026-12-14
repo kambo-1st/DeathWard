@@ -1,0 +1,57 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start  19: canyon_visual_geometry
+      Start 134: hosts
+      Start 203: canyon_travel
+ 1/26 Test #134: hosts ............................   Passed  172.79 sec
+      Start 135: hard_host
+ 2/26 Test #203: canyon_travel ....................   Passed  179.22 sec
+      Start 206: canyon_floor_sweep
+ 3/26 Test #135: hard_host ........................   Passed  101.14 sec
+      Start 247: development_overrides
+ 4/26 Test #206: canyon_floor_sweep ...............   Passed  130.49 sec
+      Start  97: hornfel_boss
+ 5/26 Test  #19: canyon_visual_geometry ...........   Passed  332.36 sec
+      Start 198: canyon_expedition
+ 6/26 Test #247: development_overrides ............   Passed   95.42 sec
+      Start 201: canyon_rail_clearance
+ 7/26 Test #198: canyon_expedition ................   Passed   40.46 sec
+      Start 207: canyon_resize
+ 8/26 Test  #97: hornfel_boss .....................   Passed   70.12 sec
+      Start 196: canyon_actors
+ 9/26 Test #201: canyon_rail_clearance ............   Passed   28.53 sec
+      Start  20: canyon_plant_windows
+10/26 Test #207: canyon_resize ....................   Passed   29.91 sec
+      Start 205: canyon_floor
+11/26 Test #196: canyon_actors ....................   Passed   37.31 sec
+      Start  13: expedition_save_resume
+12/26 Test #130: rock_spider_family ...............   Passed  419.51 sec
+      Start 190: canyon_junction
+13/26 Test  #20: canyon_plant_windows .............   Passed   23.61 sec
+      Start 197: canyon_mines
+14/26 Test #205: canyon_floor .....................   Passed   21.74 sec
+      Start 204: canyon_atlas
+15/26 Test #204: canyon_atlas .....................   Passed   12.27 sec
+      Start 195: canyon_camp
+16/26 Test  #13: expedition_save_resume ...........   Passed   20.87 sec
+      Start  98: rail_passengers
+17/26 Test #190: canyon_junction ..................   Passed   19.63 sec
+      Start 192: canyon_encounter
+18/26 Test #197: canyon_mines .....................   Passed   18.62 sec
+      Start 193: canyon_camera
+19/26 Test  #98: rail_passengers ..................   Passed    6.34 sec
+      Start 194: canyon_dust
+20/26 Test #193: canyon_camera ....................   Passed    4.92 sec
+      Start 191: canyon_crossing
+21/26 Test #195: canyon_camp ......................   Passed    9.82 sec
+      Start  94: authored_rails
+22/26 Test #192: canyon_encounter .................   Passed    8.02 sec
+      Start  25: particle_emission
+23/26 Test  #94: authored_rails ...................   Passed    0.55 sec
+24/26 Test  #25: particle_emission ................   Passed    0.19 sec
+25/26 Test #191: canyon_crossing ..................   Passed    2.31 sec
+26/26 Test #194: canyon_dust ......................   Passed    3.59 sec
+
+100% tests passed, 0 tests failed out of 26
+
+Total Test time (real) = 448.47 sec

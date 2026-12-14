@@ -1,0 +1,13 @@
+Verified Prefabs/Vehicles/SM_Veh_Train_01.prefab
+Matched engine.glb Linux + Windows
+Verified Prefabs/Props/SM_Prop_Cart_01.prefab
+Matched cart.glb Linux + Windows
+Matched ore.glb Linux + Windows
+Matched enemies/western/miner.glb Linux + Windows
+Matched enemies/western/frontier_bandit.glb Linux + Windows
+Matched enemies/western/thug_02.glb Linux + Windows
+Matched npcs/coin-beggar/miner_01.glb Linux + Windows
+Matched props/actor-models/crate.glb Linux + Windows
+Matched props/scene-models/bomb-bundle.glb Linux + Windows
+Matched pickups/collectible-models/eye-lamp.glb Linux + Windows
+Matched props/mine-portal/mine-portal.glb Linux + Windows

@@ -1,0 +1,16 @@
+seed 0 west height 3.9490325769735497
+seed 0 east height 3.242256156490184
+seed 42 west height 3.7818897839821872
+seed 42 east height 3.2889290151512247
+seed 72 west height 3.7230127628706393
+seed 72 east height 3.0867533653788266
+seed 255 west height 3.648677094662562
+seed 255 east height 3.0321124202385543
+PASS 259 seeds 1295 formations 23051 rim points, max float error 4.767673082994861e-7 max lateral error 0
+PASS 9 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 10 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 11 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 12 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 13 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 14 rooms, 400 seeds at 110%, 111%, minimum and maximum size
+PASS 15 rooms, 400 seeds at 110%, 111%, minimum and maximum size

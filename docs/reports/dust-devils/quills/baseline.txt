@@ -1,0 +1,13 @@
+BASELINE e20c8aa9 deathward_spitty_tests
+PRIMARY 31.0 count=1 source_frames=16 shoot=6
+PRIMARY 243.0 count=2 source_frames=16 shoot=6
+PRIMARY 31.1 count=10 source_frames=16 shoot=6
+WALK burst_event=1 no_pursuit=1 stun=1 room_suspend=1
+CAPACITY packet_atomicity=1 death_retention=1 owner_lifetime=1 completion=1
+GEOMETRY cover=1 CONFIG immutable_reload=1 invalid_profiles=5
+STARTING_KIT 31.0 seconds=17.6167 health=6
+STARTING_KIT 243.0 seconds=20.2667 health=3
+STARTING_KIT 31.1 seconds=40 health=2
+REMAINING hp=70.2175 dead=0
+default revolver defeats isolated source variant
+EXIT 1

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Wheels, wings and carriers</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;margin-top:.8rem}
+select{font:inherit;width:100%;border:1px solid #927952;border-radius:4px;padding:.4rem;background:#1a3033;color:#fff4d8}
+summary{cursor:pointer;color:#ffcb54;margin-top:.7rem;font-size:.95rem}
+@media(max-width:500px){.pick button{font-size:.87rem;padding:.4rem}.pick select{padding:.15rem}}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Wheels, wings and carriers</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<div class="pick">
+<button id="prev" aria-label="Previous pair">←</button>
+<select aria-label="Comparison" id="pair"><optgroup label="Combat · Roughshod" id="combat"></optgroup><optgroup label="Scale · Dust Devils and Roughshod" id="scale"></optgroup></select>
+<button id="next" aria-label="Next pair">→</button></div>
+<details><summary>Browse all 48 pairs</summary><nav aria-label="View"></nav></details>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../freight/compare.html">Mine carts and hot coals ↗</a></footer>
+<script>
+const views=[
+ [
+  "Fire in flight",
+  "wildfire-before",
+  "Before",
+  "wildfire",
+  "Roughshod",
+  "Seed 10 · Floor 2 · Room 6 · Tick 843. Look for the red hare. The flame follows its chest near the top of the jump."
+ ],
+ [
+  "Landing",
+  "scorch-before",
+  "Before",
+  "scorch",
+  "Roughshod",
+  "Seed 10 · Floor 2 · Room 6 · Tick 925. Watch the feet as the same hare returns to the ground."
+ ],
+ [
+  "Closed flower",
+  "closed-before",
+  "Before",
+  "closed",
+  "Roughshod",
+  "Seed 15 · Floor 3 · Room 6 · Tick 3115. Above the airborne insect, the cap is shut. It is partly obscured here. Compare Cactus scale for a clear view."
+ ],
+ [
+  "Opening",
+  "unfurl-before",
+  "Before",
+  "unfurl",
+  "Roughshod",
+  "Seed 15 · Floor 3 · Room 6 · Tick 3171. The cap has risen a third of the way. The petals show the four lanes."
+ ],
+ [
+  "Exposed",
+  "crown-before",
+  "Before",
+  "crown",
+  "Roughshod",
+  "Seed 15 · Floor 3 · Room 6 · Tick 3186. The cap is fully raised. Compare the height and colour with Closed flower."
+ ],
+ [
+  "Fire bee",
+  "dragonwing-before",
+  "Before",
+  "dragonwing",
+  "Roughshod",
+  "Seed 15 · Floor 3 · Room 6 · Tick 4096. Four hot stones around the abdomen point along the burst axes."
+ ],
+ [
+  "Rising ore",
+  "motherlode-before",
+  "Before",
+  "motherlode",
+  "Roughshod",
+  "Seed 15 · Floor 7 · Room 2 · Tick 398. The parent lifts both wheels and its load together."
+ ],
+ [
+  "Recovery",
+  "scattershot-before",
+  "Before",
+  "scattershot",
+  "Roughshod",
+  "Seed 15 · Floor 7 · Room 2 · Tick 427. The same carrier after the volley. Look for the ore settling back."
+ ],
+ [
+  "Before the split",
+  "boulder-before",
+  "Before",
+  "boulder",
+  "Roughshod",
+  "Seed 15 · Floor 7 · Room 2 · Tick 614. The last frame with the parent still alive."
+ ],
+ [
+  "Split",
+  "pebbles-before",
+  "Before",
+  "pebbles",
+  "Roughshod",
+  "Seed 15 · Floor 7 · Room 2 · Tick 615. One tick later. The parent has broken into two independent rollers."
+ ],
+ [
+  "Rolling away",
+  "rolling-before",
+  "Before",
+  "rolling",
+  "Roughshod",
+  "Seed 15 · Floor 7 · Room 2 · Tick 625. Ten ticks later the two wheels have started to separate."
+ ],
+ [
+  "Charged axle",
+  "rockwind-before",
+  "Before",
+  "rockwind",
+  "Roughshod",
+  "Seed 5 · Floor 4 · Room 2 · Tick 297. Look at the glowing front and the hubs just before the rush."
+ ],
+ [
+  "Rolling charge",
+  "rockrush-before",
+  "Before",
+  "rockrush",
+  "Roughshod",
+  "Seed 5 · Floor 4 · Room 2 · Tick 3197. The same wheel pair on a later rush."
+ ],
+ [
+  "Runner",
+  "fugitive-before",
+  "Before",
+  "fugitive",
+  "Roughshod",
+  "Seed 10 · Floor 2 · Room 7 · Tick 1918. A brown bag swings from the right hand as the runner flees."
+ ],
+ [
+  "Honey carrier",
+  "beekeeper-before",
+  "Before",
+  "beekeeper",
+  "Roughshod",
+  "Seed 879 · Floor 2 · Room 7 · Tick 2377. Watch the amber carrier after releasing its passenger."
+ ],
+ [
+  "Retreat",
+  "runaway-before",
+  "Before",
+  "runaway",
+  "Roughshod",
+  "Seed 879 · Floor 2 · Room 7 · Tick 2389. The same carrier drops its arm and moves off."
+ ],
+ [
+  "Blue carrier",
+  "spout-before",
+  "Before",
+  "spout",
+  "Roughshod",
+  "Seed 3 · Floor 2 · Room 6 · Tick 2487. Look for the blue bag at the release frame."
+ ],
+ [
+  "Blue retreat",
+  "porter-before",
+  "Before",
+  "porter",
+  "Roughshod",
+  "Seed 3 · Floor 2 · Room 6 · Tick 3169. The same carrier at rest between attacks."
+ ],
+ [
+  "Blue wings",
+  "kestrel-before",
+  "Before",
+  "kestrel",
+  "Roughshod",
+  "Seed 13 · Floor 5 · Room 8 · Tick 12. Find the blue bird above the small crate left of the player."
+ ],
+ [
+  "Downstroke",
+  "stoop-before",
+  "Before",
+  "stoop",
+  "Roughshod",
+  "Seed 13 · Floor 5 · Room 8 · Tick 24. Compare the wing position at the release frame."
+ ],
+ [
+  "Beam warning",
+  "watchlight-before",
+  "Before",
+  "watchlight",
+  "Roughshod",
+  "Seed 13 · Floor 5 · Room 8 · Tick 354. The shutters and the lens mark the firing side."
+ ],
+ [
+  "Cold lens",
+  "lookout-before",
+  "Before",
+  "lookout",
+  "Roughshod",
+  "Seed 13 · Floor 5 · Room 8 · Tick 430. The lamp has returned to its resting colour."
+ ],
+ [
+  "Mirror",
+  "shadowcoat-before",
+  "Before",
+  "shadowcoat",
+  "Roughshod",
+  "Seed 15 · Floor 8 · Room 2 · Tick 476. The dark coat follows the mirrored movement."
+ ],
+ [
+  "Return fire",
+  "countershot-before",
+  "Before",
+  "countershot",
+  "Roughshod",
+  "Seed 15 · Floor 8 · Room 2 · Tick 501. A glow at the palm marks the copied shot."
+ ],
+ [
+  "Rust wings",
+  "rustwing-before",
+  "Before",
+  "rustwing",
+  "Roughshod",
+  "Seed 15 · Floor 8 · Room 6 · Tick 28. At the top edge only the bird’s shadow and the edge of its wings are in view. Resume or choose Windup to see it move in."
+ ],
+ [
+  "Windup",
+  "diveview-before",
+  "Before",
+  "diveview",
+  "Roughshod",
+  "Seed 15 · Floor 8 · Room 6 · Tick 79. The copper bird has entered the frame below the player. The light at its beak grows with the attack."
+ ],
+ [
+  "Lamp scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "watchlamp-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Cactus scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "stonebud-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Coal wheel scale",
+  "roller-source",
+  "Dust Devils",
+  "roller-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Copper wheel scale",
+  "roller-source",
+  "Dust Devils",
+  "copper-roller-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Rush wheel scale",
+  "roller-source",
+  "Dust Devils",
+  "rush-roller-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Turquoise ore scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "seam-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Amber ore scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "lode-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Rust ore scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "rust-lode-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Runner scale",
+  "roller-source",
+  "Dust Devils",
+  "fleeing-roughshod",
+  "Roughshod",
+  "Standing height and sole clearance use the Dust Devils pursuer. The coat, rig and equipment belong to Roughshod."
+ ],
+ [
+  "Honey carrier scale",
+  "roller-source",
+  "Dust Devils",
+  "keeper-roughshod",
+  "Roughshod",
+  "Standing height and sole clearance use the Dust Devils pursuer. The coat, rig and equipment belong to Roughshod."
+ ],
+ [
+  "Canal carrier scale",
+  "roller-source",
+  "Dust Devils",
+  "canal-roughshod",
+  "Roughshod",
+  "Standing height and sole clearance use the Dust Devils pursuer. The coat, rig and equipment belong to Roughshod."
+ ],
+ [
+  "Red coat scale",
+  "roller-source",
+  "Dust Devils",
+  "double-red-roughshod",
+  "Roughshod",
+  "Standing height and sole clearance use the Dust Devils pursuer. The coat, rig and equipment belong to Roughshod."
+ ],
+ [
+  "Dark coat scale",
+  "roller-source",
+  "Dust Devils",
+  "double-black-roughshod",
+  "Roughshod",
+  "Standing height and sole clearance use the Dust Devils pursuer. The coat, rig and equipment belong to Roughshod."
+ ],
+ [
+  "Hare scale",
+  "roller-source",
+  "Dust Devils",
+  "ash-hare-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Orange bee scale",
+  "roller-source",
+  "Dust Devils",
+  "drake-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Gold bee scale",
+  "roller-source",
+  "Dust Devils",
+  "drake-cross-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Bone bee scale",
+  "roller-source",
+  "Dust Devils",
+  "ivory-bee-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Green bee scale",
+  "roller-source",
+  "Dust Devils",
+  "swamp-bee-roughshod",
+  "Roughshod",
+  "Compare the projected area at the pursuer position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Blue bird scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "swift-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "White bird scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "snow-swift-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ],
+ [
+  "Small bird scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "swift-chick-roughshod",
+  "Roughshod",
+  "The chick uses the adult fit with the smaller controller radius."
+ ],
+ [
+  "Rust bird scale",
+  "watchlamp-source",
+  "Dust Devils",
+  "rust-swift-roughshod",
+  "Roughshod",
+  "Compare the projected area at the ranged position. The measurement combines eight yaws. The two bodies have different proportions."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  if(title==='Lamp scale'){
+    const sub=document.createElement('strong');
+    sub.style.cssText='flex-basis:100%;margin-top:.65rem;color:#5ce8d4';
+    sub.textContent='Reference size · Dust Devils and Roughshod';
+    document.querySelector('nav').append(sub);
+  }
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  const index=document.querySelectorAll('nav button').length-1;
+  el(title.endsWith(' scale')?'scale':'combat').append(new Option((index+1)+' / '+views.length+' · '+title,index));
+  button.onclick=()=>{
+    el('pair').value=index;
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+const show=index=>document.querySelectorAll('nav button')[(index+views.length)%views.length].click();
+el('pair').onchange=()=>show(+el('pair').value);
+el('prev').onclick=()=>show(+el('pair').value-1);
+el('next').onclick=()=>show(+el('pair').value+1);
+show(0);
+</script>
+</html>

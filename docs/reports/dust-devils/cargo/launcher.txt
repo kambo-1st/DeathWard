@@ -1,0 +1,8 @@
+40 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 0
+pack-helper-carrier 335254 4194311 0 184316
+PASS carrier independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+pack-helper-42-3-boss 335264 4194311 0 112123
+PASS 42-3-boss independent save and starting snapshot preserved

@@ -1,6 +1,6 @@
 # Dust Devils → Roughshod decisions
 
-**All ten design decisions are agreed.** This document records the intended result. Implementation and playtesting are still ahead. Where an earlier recommendation in the [technical handoff](../../test-isaac/ROUGHSHOD-TRANSFER.md) at `694e14e` differs, follow the decisions here.
+**All ten design decisions are agreed.** This document records the intended result. The first generated floor and two fixed comparisons have separate playable reviews. Where an earlier recommendation in the [technical handoff](../../test-isaac/ROUGHSHOD-TRANSFER.md) at `694e14e` differs, follow the decisions here.
 
 **Project-wide asset rule.** Use the existing Synty assets wherever possible throughout the transfer. Model choice and placement are separate decisions. For example, a Synty cactus can be placed using Dust Devils' spacing and grouping rules.
 
@@ -17,9 +17,104 @@
 | 9. Map, exploration and navigation | Dust Devils quick minimap, full-screen terrain map, discovery, route selection and walking. Roughshod combat restrictions, locks and secret rooms. |
 | 10. HUD and interface | Dust Devils layout, minimap, dodge meter and boss bar. Roughshod hearts, inventory, item charge, typography and developer tools. Hide enemy names and default visual helpers to off. |
 
+## Current playable review
+
+**Wheels, wings and carriers, 14 December.** Start `python3 scripts/canyon-review.py motherlode --short-dev` and press **Esc**. Look left of the player for a load of ore rising above its shadow. Try `boulder` just before the split and `pebbles` one frame later. [Compare 26 combat pairs and 22 scale checks](reports/dust-devils/riders/compare.html) or open the [evidence and limitations](reports/dust-devils/riders/README.md).
+
+**Campaign checks.** All nine [recordings and replays](reports/dust-devils/freight/campaigns.txt) cover 54 floors, 657 public room visits and 388 fights per platform. The earlier [seed 15 difference](reports/dust-devils/rails/actor-differences.txt) traced back to the order in which the compilers drew two random values for a projectile. With explicit draw order, the Linux and Windows summaries and all 2,155 actor records agree. [Seed 15 evidence](reports/dust-devils/leaps/README.md#seed-15). The two older [road and river failures](reports/dust-devils/critters/baseline.txt) remain separate.
+
+**Character coverage.** The [cast audit](reports/dust-devils/riders/README.md#coverage) now finds loaded models for all 2,155 actor observations in those nine campaigns, up from 2,136. Separate initial placement surveys covered **22,873 actors across 775 floors**. Seeds 1–64 still had 49 procedural placements, down from 176. Seeds 65–128 added 45, including five previously unseen identities. The [26 remaining identities](reports/dust-devils/riders/remaining.tsv) cover these samples only. Other seeds and later transformations can add more.
+
+**Play the full expedition** with `./build/deathward --canyon-expedition --seed 42 --short-dev`. Use **Game Tuning** from pause to change and export settings. [Launch and save instructions](short_development_mode.md#persistent-canyon-expedition) · [Cliff comparison](reports/dust-devils/cliffs/compare.html) · [Map and HUD comparison](reports/dust-devils/atlas/compare.html)
+
+<details>
+<summary>Earlier playable milestones and comparison galleries</summary>
+
+**Mine carts and hot coals, 14 December.** Start `python3 scripts/canyon-review.py brazier --short-dev` and press **Esc**. Look left of the player for the moving fire. Use `doused` to see the same cart after the flame goes out, `bend` for the loaded cart entering a turn or `spark` for a coal landing. [Slide between 18 combat pairs](reports/dust-devils/freight/compare.html) or open the [measurements and limitations](reports/dust-devils/freight/README.md).
+
+**Leaps, throws and charges, 14 December.** Start `python3 scripts/canyon-review.py pitcher --short-dev` and press **Esc**. Look left of the player for the green coat and watch for the rabbit approaching from below. Try `skyward` for the high jump, `pounce` for the spider and `thunder` for the heavier buffalo. [Compare 18 fight frames and seven scale views](reports/dust-devils/leaps/compare.html) or read the [measurements and remaining checks](reports/dust-devils/leaps/README.md). Check whether the throwing arm and landing are clear with helpers off.
+
+**Rail yards, 14 December.** Start `python3 scripts/canyon-review.py 38-3-boss --short-dev` and press **Esc**. [Compare the four repairs](reports/dust-devils/rails/compare.html) or open the [measurements and remaining checks](reports/dust-devils/rails/README.md). The earlier survey found 3,830 raised track samples outside the openings. The repeat found zero in 73,962 measurements. The original cliffs remain intact. Human review is open for gate placement and fight pace on the shorter paths.
+
+**The mask and the iron hatches, 14 December.** Start `python3 scripts/canyon-review.py mask --short-dev` and press **Esc**. Look left of the player. Follow the turquoise horns as the pursuer splits. Use `parting` to see the two targets immediately or `crank` to watch a shield change. [Compare the split and armored bodies](reports/dust-devils/shells/compare.html).
+
+**Burrowers, eagles and ore carts, 14 December.** Start `python3 scripts/canyon-review.py rise --short-dev` and press **Esc**. Look by the cliff below and to the right of the player. Watch the meerkat rise, fire three shots and disappear underground. Try `talon` to see an eagle attack or `double` for the two-ended cart. [Compare 15 combat moments and seven scale references](reports/dust-devils/quills/compare.html) or [choose a starting save](reports/dust-devils/quills/README.md#play-a-fight). Human approval remains open, especially for the small attack cues and the hit flash in `violet`.
+
+**Cacti and spider nests, 14 December.** Start `python3 scripts/canyon-review.py open --short-dev` and press **Esc**. Look just above the player for a violet sack. Watch the eggs brighten, then follow the spider as it lands. Try `scuttle` for the walking cactus or `bud` for the red buds beside the wagon tracks. [Compare 12 combat moments before and after, three steps of a hatch and six scale references](reports/dust-devils/growths/compare.html) or [choose a save](reports/dust-devils/growths/README.md#play-a-fight). The [checks](reports/dust-devils/growths/README.md#checks-and-limits) cover both desktop builds. Visual review remains open.
+
+**Stone wheels and traps, 14 December.** Start `python3 scripts/canyon-review.py axes --short-dev` and press **Esc**. Look just below and to the right. The orange tips rotate toward the next volley while the last shots move away. Try `draw` for suction or `ember` for the beam. [Compare 13 combat moments and ten Dust Devils scale views](reports/dust-devils/wheels/compare.html) or [select a checkpoint](reports/dust-devils/wheels/README.md#play-a-fight). Both desktops exercised 16 mechanisms in 512 states and reopened all 13 saves. The [first helper check and corrected reruns](reports/dust-devils/wheels/README.md#checks-and-limitations) are recorded. The [18 cliff comparisons](reports/dust-devils/wheels/cliffs.txt) retained the previous measurements. Human review remains open.
+
+**Iron guards and scavengers, 14 December.** Run `python3 scripts/canyon-review.py guard --short-dev` and press **Esc**. Circle the guard to see which side is protected. Try `pair` for the split or `rust` for the red diving bird. [Compare nine fights and twelve size references](reports/dust-devils/iron/compare.html) or [read the measurements and limits](reports/dust-devils/iron/README.md).
+
+**Lanterns and stone spiders, 14 December.** Start with `python3 scripts/canyon-review.py lamp --short-dev`. Press **Esc** to see the beam fire. Try `return` for the moving cart or `spurs` for the four-way attack. [Compare 12 combat moments and 18 size references](reports/dust-devils/lanterns/compare.html) or [choose a starting save](reports/dust-devils/lanterns/README.md#play-a-fight). Check whether the attack is readable before the shot and whether the cart stands out against the ground. The launcher offers 59 combat checkpoints, the entrance fire and the dust crossing. All 27 [focused checks](reports/dust-devils/lanterns/README.md#regression-checks) passed on both desktops. The [cliff measurements](reports/dust-devils/lanterns/cliffs.txt) matched the previous review. Human approval remains open.
+
+**Plants around the fire and underpass, 14 December.** [Open the image comparison](reports/dust-devils/plants/compare.html) or [play the entrance](reports/dust-devils/plants/README.md#play-the-review) with `python3 scripts/canyon-review.py camp --short-dev`. Press **Esc** and follow the wheel tracks to the bridge. After resizing, 29 of 32 large starts had grass near the fire, up from two. All 96 sampled underpasses had vegetation. The source and Roughshod still differ in the mix of plants and in how much space the paths leave clear.
+
+**Entrance fire, 14 December.** [Play beside the wagon](reports/dust-devils/camp/README.md#play-the-review) with `python3 scripts/canyon-review.py camp --short-dev`. Press **Esc**. Walk through the ring and return from the road. [Compare the two directions and three isolated flame views](reports/dust-devils/camp/compare.html). This milestone included the camp, the airborne dust and 47 encounter checkpoints. Windows and Linux passed the 18 focused checks and seven campaign replays. Visual approval remains open.
+
+**Wind at the crossing, 14 December.** Run `python3 scripts/canyon-review.py drift --short-dev` on Linux. Look over the cliff for the faint gold particles, then press **Esc**. Open the map with **M**. [Play the expedition](reports/dust-devils/dust/README.md#play-the-review) or [compare the two scenes and four particle views](reports/dust-devils/dust/compare.html). The source and native position traces match on both desktops. The antialiased edges differ and visual approval remains open. The old review binaries and saves are preserved locally. The dust review shows the earlier crossing before the entrance fire was added.
+
+**Canyon expedition, 14 December.** Start with `python3 scripts/canyon-review.py blaze` and press **Esc**. Look for the two pursuers on the right. Their flames follow them and go out when they lose their heads. Use `burst` to see the masked thrower wind up by the bridge and `ink` for the violet swarm. [Play the seven encounters](reports/dust-devils/ash/README.md#play-a-fight) or [compare the two versions and inspect the poses](reports/dust-devils/ash/compare.html). The [cliff rerun](reports/dust-devils/ash/cliffs.txt) retained at least 99.990568% overlap across 18 views. Visual acceptance remains open.
+
+**Cargo and weak spots.** On Linux, run `python3 scripts/canyon-review.py carrier` and press **Esc**. [Resume the ore carriers on floor 8](reports/dust-devils/cargo/README.md#play-a-fight) or [compare seven encounters and nine scale checks](reports/dust-devils/cargo/compare.html). Watch the ore come off each carrier and move on its own. Seed 5 has bees with powder crates at the bridge. Seed 10 has a buffalo whose rose patch follows its vulnerable spot.
+
+**Seed 5, ground enemies.** [Play three encounters](reports/dust-devils/critters/README.md#play-a-fight) or [compare the two versions](reports/dust-devils/critters/compare.html). In the canyon expedition, a cockroach now scurries out of the split at the gate. Rats wander across the road in room 7 on floor 3, and a smaller rat pursues the player by the bridge on floor 5. These are review choices using the existing Polyperfect rigs. The adult rat's tail extends beyond its contact radius. The art and readability still need human approval.
+
+**Seed 5, sealed encounters.** [Start directly in room 6 or at the split near the gate](reports/dust-devils/containment/README.md#play-a-specific-fight) or [compare the two fights and three scale references](reports/dust-devils/containment/compare.html). Floor 3's orbiting enemies can fly over props and slide along the canyon edge. Floor 4's split now places both children on the active side. Attacks that pass through props stop at cliffs and closed gates. The bee and spider rigs replace six procedural variants. Their attack guides follow the helpers setting. The player still needs to judge clarity, movement and difficulty.
+
+**Later bosses.** [Play a fight immediately](reports/dust-devils/bosses/README.md#play-a-specific-fight) or [compare the previous bodies with the new ones](reports/dust-devils/bosses/compare.html). Seed 42 now uses the Synty ore train, Frontier bandit and miner on floors 3, 5 and 7. Seed 10 has a riding and walking encounter on floor 3. Its earlier save could finish uninterrupted but failed to reopen. The generated grid now survives rail setup. The [report](reports/dust-devils/bosses/README.md) records the two rejected pit renders, the restored cliff check and the contrast differences. Human review remains open.
+
+**Full expeditions.** The [first five runs](reports/dust-devils/completion/README.md), [rail yard](reports/dust-devils/bosses/README.md) and [seed 5](reports/dust-devils/containment/README.md) cover 41 floors, 497 public room visits and 294 fights on each desktop. The test player won four through eight floors with normal health, damage and rewards. A second game replayed each input without the planner and matched every exit snapshot within each build. Human difficulty review remains open.
+
+**Movement and survival.** [Play the crossing or follow the two-floor route](reports/dust-devils/motion/README.md). The source and native player positions differed by at most 0.000035 world units across 839 inputs. Seed 42 now clears the first 19 rooms and 12 fights, including both bosses, with normal damage in the automated check. The test enters floor three with four half-hearts. The first test player died in the next fight. The later full-run check uses a different controller with the same game rules.
+
+**Desktop review, 13 December 2026.** [Play on Linux or Windows and compare the same cliff](reports/dust-devils/desktop/README.md). Both main executables passed all 12 canyon tests. On Windows we repeated the source comparisons for 18 cliff views, eight camera views, 12 character views, the minimap, atlas and HUD. The smallest measured cliff overlap was 99.990568% on both platforms. Each executable resumed a seed 13 expedition with exported settings in a fresh process. Visual approval, listening and human play on the later floors remain open.
+
+**Enemy scale and footing.** [Compare 12 sets of three views](reports/dust-devils/actors/compare.html) or [read the measurements](reports/dust-devils/actors/README.md). Upright characters use the original Dust Devils role heights. Seven differently shaped models use average projected area over eight directions, an adaptation for the retained Roughshod model proportions. The stair check covers both directions, the bridge, the slide and all three lookouts. Local poses match across 840 samples. Boots still cross some steps by up to 0.1192 world units in the sample. Visual approval remains open.
+
+**Persistent expedition, Linux, 13 December 2026.** Run `./build/deathward --canyon-expedition --seed 42` to play seven floors. Add `--short-dev` for live tuning. [Launch, resume and resize](short_development_mode.md#persistent-canyon-expedition) or [inspect the gameplay evidence](reports/dust-devils/expedition/README.md). The opening route passed with three starting hearts, normal damage, all six fights and the boss reward. A separate assisted run tested every descent, both shop types and the final campaign payment. The new mode has its own save. The original hub and GDS routes remain available. Full-run difficulty and human visual approval remain open.
+
+**Generated floor, Linux, 13 December 2026.** Run `./build/deathward --short-dev --canyon-floor` for the [nine-room route](short_development_mode.md#generated-canyon-floor). The [floor report](reports/dust-devils/floor/README.md) records gameplay, room and population controls, and outstanding differences. Use the [seed 42 map](reports/dust-devils/atlas/legend.png) to find the shop, treasure, bridge and boss. The automated player walked to all nine rooms, cleared all six encounters including the boss with ordinary attacks and test invulnerability, collected the reward and finished the floor. The broader transfer and human acceptance remain open.
+
+**Map and HUD.** [Compare 26 paired views](reports/dust-devils/atlas/compare.html) or open the [map measurements](reports/dust-devils/atlas/README.md). The minimap uses the original SVG projection, colours, bridge and dashes. The full map uses the source camera, reveal mask and directed route with native objectives. The [playable review](short_development_mode.md#canyon-map-and-hud) includes the dodge meter, active item, heart row and unnamed boss bar. The native strokes and masks differ slightly at the edges. Human approval remains open.
+
+**Hidden mines.** [Play seed 13](short_development_mode.md#hidden-mines) or [compare six pairs of gameplay frames](reports/dust-devils/mines/compare.html). The existing Prospector’s Key now supplies the revealing ability on generated floors. This choice is adjustable in Game Tuning. Both maps show the two surface entrances only while the artifact is owned and its map effect is enabled. Dynamite, walking through the door, collecting the hidden coins, saving inside and walking back passed in the main game. The [mine report](reports/dust-devils/mines/README.md) records the first failed cases, the fixes and the expanded 40-floor check. Human review of the item choice and entrance visibility remains open.
+
+**Five elevated encounters.** The [15-room seed 42 review](short_development_mode.md#five-elevated-fights) adds Signal Ridge, Smuggler’s Perch and Sun Temple. The [lookout report](reports/dust-devils/lookouts/README.md) includes the route, the Synty scenes, live encounter tests and design choices. All 259 sampled seeds match the source heights, offsets and single-precision outline points. The graph and edge-gap check now covers 11,228 layout generations across 401 seeds. Human review remains open.
+
+**Player audio.** [The source and mixer checks](reports/dust-devils/sound/README.md) measured the original Dust Devils oscillator in Chromium at 44.1 and 48 kHz. The new native cue matched after the existing limiter on Linux and Windows at two volume settings. All 18 other cue comparisons passed. Other device rates use resampling. Human listening is open.
+
+**Stair combat, option C.** [The two-way firing check](reports/dust-devils/encounters/README.md) covers a manual exchange up and down the same incline, the solid lip and the neighbouring encounter. The 17 positions on the five upper rooms matched `main.js` at each of 259 seeds. The [playable route](short_development_mode.md#shooting-on-the-stairs) starts in the main game. Sight lines, difficulty and silhouettes still need human review.
+
+**Camera and character review.** [Compare eight pairs at the crossing](reports/dust-devils/camera/compare.html) or open the [measurements and limitations](reports/dust-devils/camera/README.md). The standing player now measures 2.399046 world units at the reference zoom. The projection of the floor under the actor differs by less than 0.00014 pixels at the sampled positions. The rendered body now follows the wood under the shoes on sloping approaches. The bridge fades to 19% below the deck, including when returning from sunlight. Synty wood pieces now follow the source tread and rail spacing. The sandstorm once again produces gusts in the crossing. The narrower player silhouette, contrast against the west railing and the separate enemy models still need review.
+
+**Cliff audit.** [Compare the two engines interactively](reports/dust-devils/cliffs/compare.html) or open the [expanded measurements](reports/dust-devils/lookouts/metrics.md). Eighteen views and eleven surveys passed the [original comparison thresholds](reports/dust-devils/cliffs/README.md). Rock-mask overlap was at least 99.9905% in the sampled views. These now include the three generated lookouts and a road bend. The expanded floor check passed 5,664 wall-to-cap edge checks over 40 floors. The comparison isolates sandstone and the lens. Asset fit, ground dressing and complete-scene appearance still require review.
+
+For isolated comparisons, run `./build/deathward --short-dev --canyon-crossing` for the [elevated crossing](short_development_mode.md#elevated-crossing) or use `--canyon-junction` for the [two-room junction](short_development_mode.md#two-room-canyon-review). All three run in the main game. The existing short-development and booth floors remain available.
+
+</details>
+
+### Implementation status
+
+| Area | Available in the reviews | Still to check or build |
+| --- | --- | --- |
+| 1–3 | Continuous cliff mesh, 9–15 rooms, stable branches and loops across resizes, winding roads with Roughshod tracks. Source plant and rock sampling, Synty foliage, a wagon and a lit campsite. Sampled closed routes and two-key payment passed. | Review [plant spacing and the compact camp](reports/dust-devils/plants/compare.html), small scenes and angled approaches by hand. Check additional seeds and the final ground detail at gameplay zoom. |
+| 4 | Seeded variable mesas, stairs, underpass, sagging deck and one-way descent. The 13–15 room layouts have one to three additional stair approaches and independent encounters. | Review landing edges, visibility, model fit and decoration near the stone arch. |
+| 5–6 | Matched camera, upright heights, floor projection, motion lead and bridge fade. Tested 138 matched views, including [four later characters](reports/dust-devils/bosses/README.md), [the orbiting bee and spiders](reports/dust-devils/containment/README.md), [six ground variants](reports/dust-devils/critters/README.md), [twelve variants of flying enemies, carriers and chargers](reports/dust-devils/cargo/README.md), [sixteen views of throwers, pursuers and summons](reports/dust-devils/ash/README.md), [18 views of lanterns, insects and spiders](reports/dust-devils/lanterns/README.md), [12 views of guards and airborne enemies](reports/dust-devils/iron/README.md), [ten views of stone hazards](reports/dust-devils/wheels/README.md), [six views of cacti and nests](reports/dust-devils/growths/README.md), [seven views of burrowers, eagles and carts](reports/dust-devils/quills/README.md), [nine views of the split pursuer and armored enemies](reports/dust-devils/shells/README.md) and [seven jumping, throwing and charging enemies](reports/dust-devils/leaps/README.md). [Wheels, wings and carriers](reports/dust-devils/riders/README.md) add 22 scale checks. [Carts and hot coals](reports/dust-devils/freight/README.md) have separate combat comparisons. Retained native animation, zoom, rotation, shadows and weather. | Review movement, stair contact, silhouettes, gates and lighting in play. Animal scale uses an area comparison. The operator uses the ranged height. Contrast and the edges of the dust sprites differ. The [dust trajectories](reports/dust-devils/dust/README.md#source-and-timing) matched at four frame schedules. Check rigid wheels on bends, cargo and weak spots while turning, the throwing gesture and whether the five coat colours are distinct enough. [Several later enemies](reports/dust-devils/riders/remaining.tsv) still use procedural bodies. |
+| 7 | The player follows the Dust Devils survey edge, circular lookout cover and diagonal-first slide. Manual arrow-key and mouse shots reach an active target in either direction on an open stair. Native damage, shot speed, range and dodge remain. A solid lip stops shots. The only audio change is the player firing cue rendered from the source oscillator. | Review the firing cue, stair sight lines and movement in play. |
+| 8 | Seeded four-to-eight-floor expeditions, configurable room growth, two shop types, native rewards, inventory carry, retry and disk resume. Normal-damage replays cover [all five expedition lengths](reports/dust-devils/completion/README.md), [the rail yard](reports/dust-devils/bosses/README.md#combat-and-saves) and [two sealed fights](reports/dust-devils/containment/README.md). [90 floors walked](reports/dust-devils/expedition/travel.txt) with fights skipped for the routing test. | Review [rail gate placement and timing](reports/dust-devils/rails/README.md) in the fitted yards. Check the difficulty with a human player, including the final three floors. The separate hub story still uses its existing layout. |
+| 9 | Twenty minimap comparisons, five terrain map states, temporary reveal, a 175-point ascent, walking, six control sizes, clean and numbered PNG exports. Fog overlap at least 99.846%. The Prospector’s Key maps hidden mine entrances. Both mine trips, save, return and retry passed. | Review readability, shadows, fog, travel and entrance visibility by hand. |
+| 10 | Compact hearts, counters, held item, dodge and unnamed boss bar. Half-heart damage, supply collection, item use and boss defeat passed. Meter fills match the source within one pixel. Ordinary GDS checks passed. | Review readability on the target display, especially 12 hearts and charged items. |
+
+**Ground dressing.** [Slide between the two renderers](reports/dust-devils/plants/compare.html) or read the [placement and coverage audit](reports/dust-devils/plants/README.md). The default 250% setting represents one Dust Devils pass. All 13,806 proposals matched the adapted source order, room, kind, zone and position within 0.000008 world units on 11 controlled layouts. Native clearance checks retained 11,847. Plant coverage ranged from 79.7% to 106.2% of the reference in 22 matched frames. Synty silhouettes and partially buried props differ. Human approval remains open. The [first comparison](reports/dust-devils/dressing/README.md) predates the resize correction.
+
+The canyon lens now uses the reference contact shading, glow, sixteen shadow samples for haze, and tone curve. The renderer retains Roughshod’s native shadow buffer, ground and tracks. The original seed 42 passage provides the bend and edge gap. Other seeds vary cliff noise and encounters within that same pair of clearings.
+
+The crossing now replays the original survey to generate each seed’s rims, heights and deck profile. Roughshod’s room dimensions determine the ground approaches. The [seed 42 placement check](reports/dust-devils/cliffs/README.md#plateau-rocks-and-cacti) matches 347 rock and 11 cactus anchors with repeatable cosmetic draws. [See the west landing](reports/dust-devils/cliffs/west.png). Each upper fight pairs a native pursuer and stationary shooter at the selected population multiplier. Additional copies use the remaining source positions before the native placement fallback. The fixed four-room layout has no floor exit.
+
 ## 1. Canyon terrain and cliff formations
 
-**Selected for planning.** Use Dust Devils at `ffc1a9f` as the reference for the continuous canyon contours, irregular ledges, sandstone bands, cliff profiles, plateau caps and the way walls meet the ground and follow a passage into a clearing. Reproduce the formation rules and appearance at the chosen room dimensions. Roughshod supplies the dimensions only. Seed 42 is a visual reference, with no assumption that the two generators place identical rooms for the same seed.
+Use Dust Devils at `ffc1a9f` as the reference for the continuous canyon contours, irregular ledges, sandstone bands, cliff profiles, plateau caps and the way walls meet the ground and follow a passage into a clearing. Reproduce the formation rules and appearance at the chosen room dimensions. Roughshod supplies the dimensions only. Seed 42 is a visual reference, with no assumption that the two generators place identical rooms for the same seed.
 
 References include the [canyon pass](../../test-isaac/Canyon-pass.png), [plateau close-up](../../test-isaac/Plateau-Rooms.png), [terrain survey](../../test-isaac/Dust-Devils-42-Terrain.png), `trail.js` (`survey`, `field`, `rimDistance`) and `canyon.js` (`basin`, `mesa`).
 
@@ -29,7 +124,7 @@ References include the [canyon pass](../../test-isaac/Canyon-pass.png), [plateau
 - Apply the existing 75–150% room scale in one percentage point steps after choosing nominal dimensions. Preserve fractional canyon dimensions, the minimum span and separate boss sizing rules. The current [GDS preset](../assets/gds/preset.json) selects 14–18 nominal tiles and 110% scale.
 - Keep typed edits pending until **Apply & rebuild floor**. Rebuild in the running game and retain the settings through retry, Save/Open and `--overrides`.
 
-### Proposed first visual check
+### First visual check · automated checks passed, visual review open
 
 Use two connected rooms of unequal size. Fit the Dust Devils clearings to the chosen dimensions and generate the surrounding cliffs as one continuous surface. Keep the rock layer proportions consistent as the rooms change size. Build each plateau wall and cap from the same rim so the two surfaces share their edge.
 
@@ -50,6 +145,10 @@ This decision covers the terrain at a passage mouth. Decision 3 covers the route
 Group related objects around a small event that players can read at a glance. For example, place a tipped crate beside a stopped wagon and scatter its cargo near the opening. At a campsite, arrange firewood and a lantern around the fire. Use Dust Devils' `landmark` and `campsite` scenes as composition references. Collision, destructible cover, shop interactions and rewards are separate gameplay decisions.
 
 For visual comparison, use the [Dust Devils canyon pass](../../test-isaac/Canyon-pass.png) and [Roughshod ground and tracks](reports/trailer-shooting/zoom-100.png). Compare how much space the plants occupy and where the gaps fall. Different model sizes can make the same number of plants look much denser.
+
+**Entrance camp, 14 December.** The [source scene](reports/dust-devils/camp/README.md#source-and-placement) and both seed 42 entrances use the same local offset. The ring and woodpile remain Synty assets. Smaller or obstructed sites can use the existing placement search. The fire is cosmetic and casts light only while the entrance is active. The [game tests](reports/dust-devils/camp/README.md#gameplay-checks) walked both directions under the bridge and through the ring. Room roles, damage, gameplay fireplaces and collisions remain unchanged.
+
+**Vegetation and room sizes, 14 December.** [The population study](reports/dust-devils/plants/README.md#coverage) compares 16 original Dust Devils starts with the fixed crossing and nine-room floor at three sizes. The source sampling window now stays around the start as the clearing grows. Larger rooms extend the sampling area separately. The [22 controlled views](reports/dust-devils/plants/coverage.csv) include camps and underpasses, with matched camera, terrain and random draws. On the nine-room floor the tracks exclude three shrubs in the passage. Its vegetation covers 79.7% of the reference area. [The small room](reports/dust-devils/plants/resize-75-roughshod.png) leaves the cart across the road, partly outside the frame when standing at the fire. The player reached the fire at all three sizes. The Synty silhouettes, distribution near the ring and smaller composition still need visual approval.
 
 ## 3. Room shapes, layout and connections
 
@@ -82,7 +181,7 @@ Movement through an open connection should feel continuous. Keep Roughshod's rul
 | Bridge and staircase models | Existing Synty assets wherever possible |
 | Combat and rewards on elevated platforms | Roughshod |
 
-### Proposed crossing check
+### Crossing check · tested on both desktop builds, visual review open
 
 Use the [Dust Devils seed 42 crossing](../../test-isaac/Plateau-Rooms.png) as the reference. The numbers below are labels on that map.
 
@@ -108,7 +207,11 @@ Use the [Dust Devils seed 42 crossing](../../test-isaac/Plateau-Rooms.png) as th
 
 Use the [Dust Devils canyon pass](../../test-isaac/Canyon-pass.png) for the visual comparison. The camera defaults and follow behaviour are in `main.js` at `ffc1a9f`. The chosen lighting and grading apply over Roughshod's ground texture and base colour from decision 2.
 
-### Proposed camera check
+### Camera check · eight matched views, visual review open
+
+**Firelight check, 14 December.** [Source and native measurements](reports/dust-devils/camp/README.md#image-checks) matched all 782,336 transform, halo and light values. Isolated bright-pixel overlap measured 96.94–99.09% across both desktops. Halo edges and the response of Roughshod’s materials still differ. The full views retain the configured room dimensions and ground.
+
+**Atmosphere check, 14 December.** The [source loop](../scripts/canyon-dust-reference.mjs) and [native implementation](../src/core/CanyonDust.hpp) agreed on 6,882,960 coordinates per desktop, including 1,349 wraps. Both use the new horizontal coordinate in the sine step, then reset past the boundary. The 140 particles move while paused and freeze in the atlas. A dedicated random stream supplies repeatable initial draws. Clouds are carried in canyon saves, independently of simulation and presets. In the [matched images](reports/dust-devils/dust/README.md#image-comparison) visible centres differ by at most 0.334 pixels and total brightness by less than 1%. Chromium resolved four samples and both native builds resolved two. This leaves edge differences. Check the effect in play with the separate Roughshod storm on and off.
 
 Walk up the stairs, cross the deck and follow the road underneath. Check that the player stays visible and keeps the same apparent size at a fixed zoom. Rotate and zoom at both heights, then verify that mouse targeting still selects the intended surface. Compare ambient dust with a separately enabled Roughshod sandstorm.
 
@@ -127,11 +230,29 @@ Walk up the stairs, cross the deck and follow the road underneath. Check that th
 | Character size relative to surroundings | Dust Devils |
 | Character visibility and contrast | Dust Devils |
 
+**Pack attribution.** The human characters and Western scenery use Synty. Roughshod’s [existing animated animal catalog](../assets/animals/README.md) comes from Polyperfect. This includes the bees, spiders, boar and buffalo. Use Synty first. The Western, Town and Frontier sources here have no matching rigged animals for these roles. The animal choices are a disclosed adaptation for review.
+
 Keep Roughshod's skeletal animation and blending, including the upper-body firing pose while moving. Use the [Dust Devils canyon pass](../../test-isaac/Canyon-pass.png) to judge character height relative to crates, rocks and paths. Keep each model's proportions intact when adjusting its visual scale. Gameplay collision and hit detection are separate decisions.
 
-### Proposed character check
+### Character check · player, enemy and stair samples measured, visual review open
+
+In [Wheels, wings and carriers](reports/dust-devils/riders/compare.html), compare the ore load with the smaller wheels after it breaks. Check that the wing motion in `diveview` and the opening stones in `unfurl` remain visible during a fight.
+
+In the [leap and throw gallery](reports/dust-devils/leaps/compare.html), compare the raised arm and the empty hand after release. Follow the two rabbits from the high leap to landing. Check the longer legs of the spider and whether the russet buffalo reads as the heavier charger. The orange coat and pale rabbit have controlled views only. Visual acceptance remains open.
+
+For the [split and armor comparison](reports/dust-devils/shells/compare.html), try `mask`, `parting` and `crank`. Keep helpers off and turn the camera to check whether the lid color stays readable. The coat and mask together match the source pursuer’s standing height. The empty coat keeps the original character scale. The spider and six armored variants use area over eight directions. The gallery uses controlled views for the heavy stamp and rolling iron hatch. Additional games captured the [stamp](reports/dust-devils/shells/stamp.png) and [rolling hatch](reports/dust-devils/shells/wheels.png) in combat. [Measurements and limitations](reports/dust-devils/shells/README.md#visual-checks) include the white flash and violet eagle correction.
+
+In the [ranged enemy comparison](reports/dust-devils/quills/compare.html), follow `rise` through `below` to check the ground and shadow when the meerkat dives. Compare both cart ends in `double`. Check the eagle over the bones with helpers off first. The upright meerkat matches the reference standing height. The eagles and carts use area over eight directions. [Measurements and limitations](reports/dust-devils/quills/README.md#visual-checks) include the white damage flash before a homing shot.
+
+For the [cacti and nests](reports/dust-devils/growths/compare.html), compare `rattle` with `open` while helpers are off. Only one leads to a birth. Check the idle cactus against the dark trail and watch where the walking cactus meets the insect's back. All six models use the ranged reference's average projected area over eight directions. Their heights and shapes differ.
+
+For the [stone hazards](reports/dust-devils/wheels/README.md), check the three close tips in `fan`, the change of direction in `axes` and the jump against the distant sandstone in `quake`. Use helpers off first. Compare the same warnings with the guides on. The source supplies a ranged actor for measuring size and contrast. The gameplay and models are Roughshod’s.
+
+For the guards, compare the plate and exposed ore while turning. At the split, look for the separate hopping stone and the armoured coat left behind. The [nine new fights](reports/dust-devils/iron/README.md#play-a-fight) include both events and three bird colours. The reflecting guard and the paired shooter have controlled views only in that gallery.
 
 At the default camera angle and zoom, compare the player's silhouette against sunlit sand, a shaded cliff and dense vegetation. Check that the player and enemies remain easy to distinguish while moving and firing. Watch the feet on stairs and the bridge deck for floating or sinking.
+
+**Signal callers, returning carts and stone spiders.** The [new gallery](reports/dust-devils/lanterns/compare.html) compares the model changes in motion at recorded combat ticks. The [measurements](reports/dust-devils/lanterns/README.md#size-and-readability) use the Dust Devils ranged or pursuer role. The callers and cart match the ranged height but have different projected widths. For the animals, the reference is the average silhouette area at eight directions. Test the cart in shadow, the floating spider and the five new windups with helpers off. A bouncing rock now receives a projectile at its rendered elevation again, subject to the existing high-bounce immunity.
 
 ## 7. Movement, shooting and combat
 
@@ -153,7 +274,9 @@ At the default camera angle and zoom, compare the player's silhouette against su
 | Dynamite mechanics | Roughshod |
 | Combat lockdown | Roughshod |
 
-### Proposed encounter check
+### Encounter check · movement, slope exchange and reference audio tested, human review open
+
+At the west stair and deck, move diagonally into the edge and then follow it. Try clicking next to a barrel on an upper lookout, then turn and walk away from a collected upgrade. The [movement check](reports/dust-devils/motion/README.md) includes the old floor-two pedestal snag, a Sun Temple destination beside cover and the original source slide around the three lookouts.
 
 Within one active encounter, check that the player and enemies can exchange shots up and down an unobstructed slope. Solid terrain still blocks shots. Keep Roughshod's manual eight-direction aim and existing range and damage rules.
 
@@ -181,7 +304,9 @@ Compare the player firing cue with `main.js` in Dust Devils at `ffc1a9f`. Keep R
 
 Use Dust Devils as the reference for where enemies stand on upper terrain. Roughshod determines which enemies appear, how many spawn and how they fight. Each upper room follows the same encounter and reward rules as its ground-level counterpart.
 
-### Proposed encounter check
+### Expedition check · all five lengths tested with normal damage
+
+[Seed 42](reports/dust-devils/expedition/README.md) uses the normal Roughshod expedition plan and the new terrain on every floor. The [stair combat review](reports/dust-devils/encounters/README.md) and [hidden mine review](reports/dust-devils/mines/README.md) cover the encounter boundaries and the artifact. The [record and replay test](reports/dust-devils/completion/README.md) covers all 84 public rooms and 49 encounters of this seed through the final campaign payment. Follow this route for manual acceptance.
 
 Walk under an occupied bridge, then enter one upper room by the stairs. Verify that only its enemies engage and that they stay within the encounter. Clear the room and check the normal Roughshod reward rules. Revisit after a save and reload to check that no second reward or perk selection appears.
 
@@ -216,7 +341,7 @@ Use circles for ground rooms and triangles for elevated rooms. Highlight the cur
 
 Apply Roughshod's secret-room visibility rules to both maps. Hide concealed connections too, so a stray trail cannot give away a hidden mine. Keep the exhibition HUD and frozen GDS builds unchanged.
 
-### Proposed navigation check
+### Navigation check · automated checks passed, visual review open
 
 Compare the minimap side by side with Dust Devils at the same viewport size, first near the entrance and again after exploring the crossing. Check the footprint, trail curves and dashes, marker shapes, colour and readability against bright sand and dark cliffs.
 
@@ -243,7 +368,7 @@ Click the minimap and press M separately. Verify that neither action fires, move
 
 Use the [Dust Devils gameplay view](../../test-isaac/Canyon-pass.png) and the HUD styles in `index.html` at `ffc1a9f` for placement. Keep Roughshod's hearts at the upper left with the slim gold dodge meter below. Leave the upper right clear for the floating minimap. Centre the red boss bar near the bottom during a boss fight and omit the name. The display reads Roughshod's current values, including changes made through Game Tuning.
 
-### Proposed HUD check
+### HUD check · automated checks passed, visual review open
 
 In short development, compare the HUD against Dust Devils at the same window size. Check that the FPS display and help text leave the minimap visible and clickable. Resize the window and check again with a full row of hearts, inventory counters and a charged item.
 

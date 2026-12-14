@@ -1,0 +1,17 @@
+BASELINE e20c8aa9 deathward_dinga_tests
+DIP random_dash=1 friction=1 rest=1 push=1 stage_HP=1 contact12.5=1
+SQUIRT stage_HP=1 telegraph36=1 launch60=1 aim_at_release=1 committed=1 recovery=1
+DINGA FPS45=1 live_Dips=2 ring8=1 cap6=1 cap8=1 push_existing=1 retained_ring=1
+LIFECYCLE two_Squirts_four_Dips=1 completion=1 capacity=1 execution=1 debug_clear=1 frame_partition=1
+CONFIG reload=1 invalid_profiles=7
+natural witness still contains exact identity
+EXIT 1
+BASELINE e20c8aa9 deathward_dip_variant_tests
+CORN impulse=2 Brownie_ordinary=1 HP=1 BigCorn_predictive_death=1 capacity=1 clear=1 debug=1
+DRIP distinct_impulse=1 aimed_and_random=1 chain_frame10=1
+SPLURT launch36=1 second8=1 retarget=1 two_charges=1 two_Drips=1 capacity=1 partition=1
+DANK trail_after_launch=1 source_life60=1 slow_only=1 retained=1 two_Clots=1
+WATER wet_pits=1 dry_pits_block=1 walls_block=1 child_placement=1
+CONFIG immutable=1 invalid_profiles=6
+natural variant exists
+EXIT 1

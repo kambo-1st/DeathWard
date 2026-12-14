@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Canyon character review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:1220px;font:16px/1.45 system-ui;background:#1a1716;color:#ffefcf}
+h1{font:600 clamp(24px,4vw,36px) Georgia,serif;margin:0}
+header{margin-bottom:20px}p{max-width:74ch;color:#ddcbb7}button,select{font:inherit;background:#382b26;color:inherit;padding:8px 14px;border:1px solid #796250;border-radius:4px;cursor:pointer}
+button:hover,select:hover{background:#65452e}nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+small{color:#eaba71}#index{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+figure{margin:0;min-width:0}img{width:100%;display:block;background:#2c2422;aspect-ratio:4/3}
+figcaption{padding:10px 0;font-weight:600}a{color:#f9c47d}
+@media(min-width:1050px){body.raw .grid{max-width:980px}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}figure{max-width:390px}body{padding:12px}}
+</style>
+<body class="raw"><header>
+<small>ROUGHSHOD &nbsp; / &nbsp; CANYON REVIEW &nbsp; / &nbsp; 06</small>
+<h1>Characters at gameplay zoom</h1>
+<p>Seed 42. Each view shows the same 320 × 240 area from a 1280 × 800 frame. Compare the boots on the stairs, the outline against sand and the apparent size of each opponent.</p>
+<nav><button id="prev" aria-label="Previous view">←</button><select aria-label="Opponent or location"></select><button id="next" aria-label="Next view">→</button><button id="size">Enlarge</button><small id="index"></small></nav>
+</header>
+<div class="grid">
+<figure><figcaption>Dust Devils</figcaption><img alt="Dust Devils reference"></figure>
+<figure><figcaption>Roughshod before</figcaption><img alt="Original Roughshod scale"></figure>
+<figure><figcaption>Roughshod now</figcaption><img alt="Revised Roughshod scale"></figure>
+</div>
+<p id="caption" aria-live="polite"></p>
+<p>The source actor represents the same encounter role. Roughshod keeps each Roughshod model’s shape and animation. Upright actors use the source standing height. The other seven comparisons use the average area of the silhouette over eight directions.</p>
+<script>
+const views=[
+ ['stairs','West stairs','The sole now follows the step centres as the leg rolls from heel to toe. A rigid foot still overlaps individual steps.'],
+ ['pursuer','Pursuer','The reference and both Roughshod pursuers stand 2.013 units tall. The Synty characters have narrower shoulders.'],
+ ['outlaw','Outlaw','Check the hat and coat against shadow.'],
+ ['deck','Bridge deck','Look for clear separation between the character and the boards.'],
+ ['meerkat','Meerkat','The standing sentry was hard to distinguish from sand. Look at the raised head and the shaded fur.'],
+ ['sentry','Stationary sentry','The stationary model keeps its original proportions.'],
+ ['spider','Spider','Compare its footprint with the width of the trail.'],
+ ['buffalo','Cape buffalo','The change is small for the charger.'],
+ ['honeybee','Honeybee','Watch the outline of the wings and the gap under the body.'],
+ ['bumblebee','Bumblebee','Compare the ranged enemy with the reference at the same distance.'],
+ ['boar','Boar','The boss retains its length and low stance.'],
+ ['queen','Queen','The airborne boss now occupies less of the screen.']
+];
+const menu=document.querySelector('select'),pics=document.querySelectorAll('img');
+for(const [id,label] of views)menu.add(new Option(label,id));
+function show(i){
+  menu.selectedIndex=(i+views.length)%views.length;
+  const [id,,note]=views[menu.selectedIndex];
+  ['source','before','after'].forEach((s,j)=>pics[j].src=id+'-'+s+'.png');
+  document.querySelector('#caption').textContent=note;
+  document.querySelector('#index').textContent=(menu.selectedIndex+1)+' / '+views.length;
+  location.hash=id;
+}
+menu.onchange=()=>show(menu.selectedIndex);
+document.querySelector('#prev').onclick=()=>show(menu.selectedIndex-1);
+document.querySelector('#next').onclick=()=>show(menu.selectedIndex+1);
+document.querySelector('#size').onclick=e=>e.target.textContent=document.body.classList.toggle('raw')?'Enlarge':'Actual size';
+document.onkeydown=e=>{
+  if(e.target===menu)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(menu.selectedIndex+(e.key==='ArrowLeft'?-1:1))}
+};
+show(Math.max(0,views.findIndex(([id])=>id===location.hash.slice(1))));
+</script></body></html>

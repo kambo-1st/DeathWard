@@ -1,0 +1,26 @@
+PASS 252 bee and spider animation bounds, attack clips and guide toggle
+PASS 720 ground animal poses and visibility bounds, max sole error 4.76837e-07
+PASS 30 canyon actors, 1440 poses, attachments, lanes and bounds
+PASS 16 stone hazards, 512 poses, lanes, pull, shutdown, hop and visibility
+GUIDE 87.0 helpers 0 pixels 0
+GUIDE 87.0 helpers 1 pixels 307
+GUIDE 87.1 helpers 0 pixels 0
+GUIDE 87.1 helpers 1 pixels 307
+GUIDE 34.0 helpers 0 pixels 0
+GUIDE 34.0 helpers 1 pixels 96
+GUIDE 34.0 helpers 0 pixels 0
+GUIDE 34.0 helpers 1 pixels 160
+GUIDE 34.1 helpers 0 pixels 0
+GUIDE 34.1 helpers 1 pixels 104
+GUIDE 34.1 helpers 0 pixels 0
+GUIDE 34.1 helpers 1 pixels 167
+GUIDE 29.1 helpers 0 pixels 0
+GUIDE 29.1 helpers 1 pixels 84
+PASS 7 jumping, throwing and charging actors, 448 states, joints, release, arcs and bounds
+PASS 9 split and hatch actors, 576 states, armour, queue holds, split attachments and bounds
+PASS 6 growths, 384 poses, health, carry, shake, charge, release and visibility
+PASS 7 ranged actors, 672 states, elevation, burial, shot capacity, cargo and bounds
+PASS 864 carrier poses, cargo counts, released pieces, max tail error 1.06624e-06
+PASS 912 poses, throw, release, summons, fire and transformations
+PASS quarry armor, lamps, teleport, rider, decoy and bounds
+PASS 840 exact actor poses and conservative camera/shadow bounds

@@ -1,0 +1,12 @@
+critters-5/floor-3-walker.png RGB mean absolute error 0.148402 largest channel difference 43 pixels with any delta > 10 2853
+critters-5/floor-3-dash.png RGB mean absolute error 0.200643 largest channel difference 79 pixels with any delta > 10 4123
+critters-5/floor-5-brood.png RGB mean absolute error 0.212961 largest channel difference 139 pixels with any delta > 10 4036
+critters-5/floor-3-orbit.png RGB mean absolute error 0.214595 largest channel difference 42 pixels with any delta > 10 4503
+critters-5/floor-3-orbit-west.png RGB mean absolute error 0.157399 largest channel difference 93 pixels with any delta > 10 3008
+critters-5/floor-4-gate.png RGB mean absolute error 0.156118 largest channel difference 42 pixels with any delta > 10 3079
+critters-5/floor-4-split.png RGB mean absolute error 0.199201 largest channel difference 144 pixels with any delta > 10 5717
+critters-5/victory.png RGB mean absolute error 0.000000 largest channel difference 0 pixels with any delta > 10 0
+critters-42/floor-3-boss.png RGB mean absolute error 0.167066 largest channel difference 41 pixels with any delta > 10 2682
+critters-42/floor-5-boss.png RGB mean absolute error 0.157225 largest channel difference 52 pixels with any delta > 10 2833
+critters-42/floor-7-boss.png RGB mean absolute error 0.126375 largest channel difference 44 pixels with any delta > 10 2173
+critters-10/floor-3-boss.png RGB mean absolute error 0.216858 largest channel difference 89 pixels with any delta > 10 2290

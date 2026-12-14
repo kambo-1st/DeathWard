@@ -1,0 +1,39 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 201: canyon_travel
+      Start 197: canyon_expedition
+      Start 195: canyon_actors
+      Start 204: canyon_floor_sweep
+ 1/17 Test #197: canyon_expedition ................   Passed   43.06 sec
+      Start  20: canyon_visual_geometry
+ 2/17 Test #195: canyon_actors ....................   Passed   55.07 sec
+      Start 245: development_overrides
+ 3/17 Test #204: canyon_floor_sweep ...............   Passed   56.09 sec
+      Start 196: canyon_mines
+ 4/17 Test #201: canyon_travel ....................   Passed   60.96 sec
+      Start 202: canyon_atlas
+ 5/17 Test #196: canyon_mines .....................   Passed   16.16 sec
+      Start 203: canyon_floor
+ 6/17 Test #202: canyon_atlas .....................   Passed   12.62 sec
+      Start 205: canyon_resize
+ 7/17 Test #245: development_overrides ............   Passed   21.81 sec
+      Start 190: canyon_junction
+ 8/17 Test #203: canyon_floor .....................   Passed   13.45 sec
+      Start  14: expedition_save_resume
+ 9/17 Test #205: canyon_resize ....................   Passed   12.69 sec
+      Start 193: canyon_camera
+10/17 Test #190: canyon_junction ..................   Passed   13.36 sec
+      Start 192: canyon_encounter
+11/17 Test #193: canyon_camera ....................   Passed    9.38 sec
+      Start 191: canyon_crossing
+12/17 Test #191: canyon_crossing ..................   Passed    2.10 sec
+      Start  25: particle_emission
+13/17 Test  #25: particle_emission ................   Passed    0.06 sec
+      Start 194: canyon_dust
+14/17 Test #192: canyon_encounter .................   Passed    8.15 sec
+15/17 Test  #14: expedition_save_resume ...........   Passed   19.88 sec
+16/17 Test #194: canyon_dust ......................   Passed    8.72 sec
+17/17 Test  #20: canyon_visual_geometry ...........   Passed   79.39 sec
+
+100% tests passed out of 17
+
+Total Test time (real) = 122.47 sec

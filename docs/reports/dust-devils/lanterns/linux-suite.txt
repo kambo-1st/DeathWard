@@ -1,0 +1,59 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 203: canyon_travel
+      Start 197: canyon_actors
+      Start 199: canyon_expedition
+      Start 206: canyon_floor_sweep
+      Start  20: canyon_visual_geometry
+ 1/27 Test #203: canyon_travel ....................   Passed   74.70 sec
+      Start 247: development_overrides
+ 2/27 Test #199: canyon_expedition ................   Passed   82.44 sec
+      Start 198: canyon_mines
+ 3/27 Test #206: canyon_floor_sweep ...............   Passed   91.69 sec
+      Start 204: canyon_atlas
+ 4/27 Test #197: canyon_actors ....................   Passed   94.45 sec
+      Start  21: canyon_plant_windows
+ 5/27 Test  #21: canyon_plant_windows .............   Passed   24.51 sec
+      Start  64: chubber_family
+ 6/27 Test #204: canyon_atlas .....................   Passed   34.85 sec
+      Start 196: canyon_camp
+ 7/27 Test #198: canyon_mines .....................   Passed   46.73 sec
+      Start 205: canyon_floor
+ 8/27 Test #247: development_overrides ............   Passed   74.09 sec
+      Start 207: canyon_resize
+ 9/27 Test  #20: canyon_visual_geometry ...........   Passed  150.37 sec
+      Start 191: canyon_junction
+10/27 Test #205: canyon_floor .....................   Passed   31.70 sec
+      Start  14: expedition_save_resume
+11/27 Test #196: canyon_camp ......................   Passed   39.07 sec
+      Start 131: rock_spider_family
+12/27 Test #207: canyon_resize ....................   Passed   24.67 sec
+      Start 194: canyon_camera
+13/27 Test #191: canyon_junction ..................   Passed   30.65 sec
+      Start 195: canyon_dust
+14/27 Test #194: canyon_camera ....................   Passed   19.10 sec
+      Start 193: canyon_encounter
+15/27 Test #195: canyon_dust ......................   Passed   13.95 sec
+      Start 132: spider_variants
+16/27 Test #132: spider_variants ..................   Passed    6.40 sec
+      Start  70: dip_variants
+17/27 Test #193: canyon_encounter .................   Passed   12.44 sec
+      Start 192: canyon_crossing
+18/27 Test  #70: dip_variants .....................   Passed    6.59 sec
+      Start  71: dinga_family
+19/27 Test #192: canyon_crossing ..................   Passed    3.66 sec
+      Start 115: spider_family
+20/27 Test  #14: expedition_save_resume ...........   Passed   48.59 sec
+      Start  63: vis_family
+21/27 Test  #63: vis_family .......................   Passed    1.07 sec
+      Start  57: monster_patterns
+22/27 Test  #57: monster_patterns .................   Passed    1.01 sec
+      Start  26: particle_emission
+23/27 Test  #26: particle_emission ................   Passed    0.06 sec
+24/27 Test  #64: chubber_family ...................   Passed   93.05 sec
+25/27 Test #115: spider_family ....................   Passed    3.63 sec
+26/27 Test  #71: dinga_family .....................   Passed    4.67 sec
+27/27 Test #131: rock_spider_family ...............   Passed   98.32 sec
+
+100% tests passed out of 27
+
+Total Test time (real) = 263.96 sec

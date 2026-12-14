@@ -1,0 +1,50 @@
+114 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-scuttle 388153 4194311 0 137267
+PASS scuttle independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-swell 388169 4194311 0 136479
+PASS swell independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-lob 388184 4194311 0 139227
+PASS lob independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+canyon-play-helper-bud 388200 4194311 0 126467
+PASS bud independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-bloom 388345 4194311 0 127885
+PASS bloom independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-scatter 388398 4194311 0 129154
+PASS scatter independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-wilt 388432 4194311 0 125890
+PASS wilt independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-acid 388513 4194311 0 111013
+PASS acid independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-spray 388535 4194311 0 111889
+PASS spray independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-rattle 388559 4194311 0 98093
+PASS rattle independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-nest 388579 4194311 0 96675
+PASS nest independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-shrink 388599 4194311 0 95317
+PASS shrink independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-open 388609 4194311 0 100101
+PASS open independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-launch 388619 4194311 0 101796
+PASS launch independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-airborne 388630 4194311 0 103702
+PASS airborne independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+canyon-play-helper-land 388640 4194311 0 103545
+PASS land independent save and starting snapshot preserved

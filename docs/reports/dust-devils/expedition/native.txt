@@ -1,0 +1,16 @@
+first 225959 4194311 0 117367
+second 226139 4194311 0 117367
+['Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.']
+MATCH True
+second 226174 4194311 0 142943
+['Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.']
+MATCH True
+second 226217 4194311 0 143286
+['Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.']
+MATCH True
+second 226295 4194311 0 167367
+['Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.']
+MATCH True
+second 226320 4194311 0 179652
+['Resumed saved canyon and tuning on floor 7. Seed and preset arguments apply to new runs only.']
+MATCH True

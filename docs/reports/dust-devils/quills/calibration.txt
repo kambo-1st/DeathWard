@@ -1,0 +1,60 @@
+Pass 1
+BODY sentinel height 2.31839 sole 0.000286425
+BODY eagle height 0.841813 sole 0.774628
+BODY scarlet height 0.841813 sole 0.774628
+BODY indigo height 0.841813 sole 0.774628
+BODY hopper-cart height 1.41688 sole 0
+BODY violet-cart height 1.42942 sole 0
+BODY twin-cart height 1.39912 sole 0
+sentinel (39, 76) 1610 vs (50, 75) 1265 luma 59.31 vs 52.44 ratio 0.8006 factor 1.117625
+eagle (39, 76) 1610 vs (62, 52) 592 luma 59.31 vs 23.26 ratio 0.5262 factor 1.378539
+scarlet (31, 66) 1180 vs (62, 52) 592 luma 34.17 vs 33.37 ratio 0.7674 factor 1.141502
+indigo (39, 76) 1610 vs (62, 52) 592 luma 59.31 vs 19.52 ratio 0.5262 factor 1.378539
+hopper-cart (39, 76) 1610 vs (68, 76) 3466 luma 59.31 vs 31.44 ratio 1.9837 factor 0.710006
+violet-cart (39, 76) 1610 vs (69, 76) 3528 luma 59.31 vs 44.47 ratio 2.0081 factor 0.705677
+twin-cart (39, 76) 1610 vs (68, 75) 3405 luma 59.31 vs 23.54 ratio 1.9352 factor 0.718852
+Pass 2
+BODY sentinel height 2.31468 sole 0.00028642
+BODY eagle height 1.16046 sole 0.794582
+BODY scarlet height 0.960924 sole 0.733163
+BODY indigo height 1.16046 sole 0.794582
+BODY hopper-cart height 1.00599 sole 0
+BODY violet-cart height 1.00871 sole 0
+BODY twin-cart height 1.00574 sole 0
+sentinel (39, 76) 1610 vs (51, 74) 1240 luma 59.31 vs 56.61 ratio 0.7957 factor 1.121048
+eagle (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 51.88 ratio 1.0014 factor 0.999287
+scarlet (31, 66) 1180 vs (69, 59) 770 luma 34.17 vs 32.02 ratio 0.9957 factor 1.002143
+indigo (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 53.19 ratio 1.0014 factor 0.999287
+hopper-cart (39, 76) 1610 vs (48, 54) 1752 luma 59.31 vs 50.46 ratio 0.998 factor 1.000978
+violet-cart (39, 76) 1610 vs (48, 54) 1758 luma 59.31 vs 52.1 ratio 1.0026 factor 0.998726
+twin-cart (39, 76) 1610 vs (48, 54) 1763 luma 59.31 vs 48.99 ratio 1.0018 factor 0.9991
+Pass 3
+BODY sentinel height 2.31468 sole 0.00028642
+BODY eagle height 1.16046 sole 0.794582
+BODY scarlet height 0.960924 sole 0.733163
+BODY indigo height 1.16046 sole 0.794582
+BODY hopper-cart height 1.00599 sole 0
+BODY violet-cart height 1.00871 sole 0
+BODY twin-cart height 1.00574 sole 0
+sentinel (39, 76) 1610 vs (51, 74) 1240 luma 59.31 vs 58.29 ratio 0.7957 factor 1.121048
+eagle (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 56.86 ratio 1.0014 factor 0.999287
+scarlet (31, 66) 1180 vs (69, 59) 770 luma 34.17 vs 33.59 ratio 0.9957 factor 1.002143
+indigo (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 57.32 ratio 1.0014 factor 0.999287
+hopper-cart (39, 76) 1610 vs (48, 54) 1752 luma 59.31 vs 54.73 ratio 0.998 factor 1.000978
+violet-cart (39, 76) 1610 vs (48, 54) 1758 luma 59.31 vs 55.31 ratio 1.0026 factor 0.998726
+twin-cart (39, 76) 1610 vs (48, 54) 1763 luma 59.31 vs 54.23 ratio 1.0018 factor 0.9991
+Pass 4
+BODY sentinel height 2.31468 sole 0.00028642
+BODY eagle height 1.16046 sole 0.794582
+BODY scarlet height 0.960924 sole 0.733163
+BODY indigo height 1.16046 sole 0.794582
+BODY hopper-cart height 1.00599 sole 0
+BODY violet-cart height 1.00871 sole 0
+BODY twin-cart height 1.00574 sole 0
+sentinel (39, 76) 1610 vs (51, 74) 1240 luma 59.31 vs 59.04 ratio 0.7957 factor 1.121048
+eagle (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 58.86 ratio 1.0014 factor 0.999287
+scarlet (31, 66) 1180 vs (69, 59) 770 luma 34.17 vs 34.11 ratio 0.9957 factor 1.002143
+indigo (39, 76) 1610 vs (85, 72) 1125 luma 59.31 vs 58.93 ratio 1.0014 factor 0.999287
+hopper-cart (39, 76) 1610 vs (48, 54) 1752 luma 59.31 vs 58.38 ratio 0.998 factor 1.000978
+violet-cart (39, 76) 1610 vs (48, 54) 1758 luma 59.31 vs 58.09 ratio 1.0026 factor 0.998726
+twin-cart (39, 76) 1610 vs (48, 54) 1763 luma 59.31 vs 57.92 ratio 1.0018 factor 0.9991

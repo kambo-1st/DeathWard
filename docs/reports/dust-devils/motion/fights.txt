@@ -1,0 +1,14 @@
+PASS cleared room 4 shots 12
+PASS cleared room 2 shots 12
+PASS cleared room 3 shots 7
+PASS cleared room 1 shots 15
+PASS cleared room 5 shots 51
+PASS cleared room 8 shots 89
+STAIRS SIGNAL RIDGE climb from 6 to 8
+PASS cleared room 8 shots 17
+STAIRS SMUGGLER'S PERCH climb from 1 to 9
+PASS cleared room 9 shots 31
+STAIRS SUN TEMPLE climb from 7 to 10
+PASS cleared room 10 shots 24
+PASS two-key door, refused short payment, entered and returned
+PASS generated floor, presentation, passage checks and tuning

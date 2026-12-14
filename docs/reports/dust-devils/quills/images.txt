@@ -1,0 +1,26 @@
+build/bloom-cast mask 93 views 0 files differ []
+build/bloom-cast turn 93 views 0 files differ []
+PASS all 93 existing source sets including masks, turns and metadata unchanged
+floor-8-rise.png mean 0.151633 max 43 pixels 161879
+floor-8-puff.png mean 0.154519 max 57 pixels 164575
+floor-8-trio.png mean 0.151828 max 60 pixels 160336
+floor-8-dive.png mean 0.148857 max 42 pixels 162534
+floor-8-below.png mean 0.146102 max 42 pixels 161691
+floor-4-glide.png mean 0.143253 max 42 pixels 163811
+floor-4-talon.png mean 0.148168 max 43 pixels 162903
+floor-4-soar.png mean 0.141613 max 42 pixels 161155
+floor-7-scarlet.png mean 0.158876 max 63 pixels 144491
+floor-3-violet.png mean 0.224581 max 72 pixels 166703
+floor-3-curve.png mean 0.226574 max 68 pixels 169193
+floor-3-haul.png mean 0.244162 max 74 pixels 171682
+floor-3-drop.png mean 0.246442 max 119 pixels 174023
+floor-5-double.png mean 0.166783 max 40 pixels 172579
+floor-5-splitshot.png mean 0.171206 max 40 pixels 175223
+sentinel-roughshod.png mean 0.170928 max 43 pixels 150283
+eagle-roughshod.png mean 0.175347 max 43 pixels 151020
+scarlet-roughshod.png mean 0.174701 max 43 pixels 150851
+indigo-roughshod.png mean 0.175515 max 43 pixels 151076
+hopper-cart-roughshod.png mean 0.169888 max 43 pixels 150046
+violet-cart-roughshod.png mean 0.169904 max 43 pixels 150068
+twin-cart-roughshod.png mean 0.169928 max 43 pixels 149965
+22 Linux and Windows RGB pairs, largest mean absolute error 0.2464423828125

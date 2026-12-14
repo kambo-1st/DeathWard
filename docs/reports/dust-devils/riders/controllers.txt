@@ -1,0 +1,23 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  65: guts_family
+    Start 109: hive_evaders
+1/9 Test  #65: guts_family ......................   Passed   57.78 sec
+    Start  96: boom_flies
+2/9 Test #109: hive_evaders .....................   Passed  111.99 sec
+    Start  73: mirror_behavior
+3/9 Test  #73: mirror_behavior ..................   Passed   30.26 sec
+    Start 114: mulligan_family
+4/9 Test  #96: boom_flies .......................   Passed   98.32 sec
+    Start 137: mushroom
+5/9 Test #137: mushroom .........................   Passed    2.44 sec
+    Start  72: membrain_family
+6/9 Test  #72: membrain_family ..................   Passed    3.94 sec
+    Start  62: baby_family
+7/9 Test  #62: baby_family ......................   Passed    1.34 sec
+    Start  76: monster_hopping
+8/9 Test  #76: monster_hopping ..................   Passed    6.65 sec
+9/9 Test #114: mulligan_family ..................   Passed   52.64 sec
+
+100% tests passed out of 9
+
+Total Test time (real) = 194.91 sec

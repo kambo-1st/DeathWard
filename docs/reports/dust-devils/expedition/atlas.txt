@@ -1,0 +1,14 @@
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+HUD hit dash 140.796875 141 boss 0 0
+HUD use dash 0 0 boss 0 0
+HUD cooldown dash 70.390625 71 boss 0 0
+HUD full-640 dash 85 85 boss 0 0
+HUD full-1920 dash 170 170 boss 0 0
+HUD full-1280 dash 140.796875 141 boss 0 0
+HUD boss dash 140.796875 141 boss 636 636
+HUD damaged dash 140.796875 141 boss 493.53125 494
+HUD defeated dash 140.796875 141 boss 0 0
+max viewport error 0.016235400000027767 projection 8.630158113181266e-05
+active ink MAE avg 2.9943383514881132 max 6.347383499145508 min IoU 0.9247854618879354 whole crop MAE 0.39407461136579514
+max alpha MAE 0.013473487459123135 min IoU 0.9984612425466436 max board MAE 1.7330437898635864

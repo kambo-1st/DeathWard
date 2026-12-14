@@ -1,0 +1,109 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 199: canyon_orbit_completion
+      Start 198: canyon_rail_completion
+      Start 200: canyon_travel
+      Start   4: expedition_services
+      Start 197: canyon_completion
+ 1/52 Test #199: canyon_orbit_completion ..........   Passed   63.53 sec
+      Start 196: canyon_expedition
+ 2/52 Test #197: canyon_completion ................   Passed   78.94 sec
+      Start 203: canyon_floor_sweep
+ 3/52 Test #200: canyon_travel ....................   Passed   84.49 sec
+      Start 194: canyon_actors
+ 4/52 Test   #4: expedition_services ..............   Passed   93.58 sec
+      Start  20: canyon_visual_geometry
+ 5/52 Test #198: canyon_rail_completion ...........   Passed  103.96 sec
+      Start 244: development_overrides
+ 6/52 Test #196: canyon_expedition ................   Passed   59.35 sec
+      Start 195: canyon_mines
+ 7/52 Test #194: canyon_actors ....................   Passed   53.74 sec
+      Start 201: canyon_atlas
+ 8/52 Test #203: canyon_floor_sweep ...............   Passed   64.94 sec
+      Start 202: canyon_floor
+ 9/52 Test #195: canyon_mines .....................   Passed   21.89 sec
+      Start 204: canyon_resize
+10/52 Test #244: development_overrides ............   Passed   42.05 sec
+      Start 190: canyon_junction
+11/52 Test #201: canyon_atlas .....................   Passed   17.55 sec
+      Start 193: canyon_camera
+12/52 Test #190: canyon_junction ..................   Passed   14.26 sec
+      Start  14: expedition_save_resume
+13/52 Test #204: canyon_resize ....................   Passed   15.66 sec
+      Start 217: secret_contents_delivery
+14/52 Test #202: canyon_floor .....................   Passed   17.28 sec
+      Start 192: canyon_encounter
+15/52 Test #193: canyon_camera ....................   Passed    8.52 sec
+      Start 216: super_secret_delivery
+16/52 Test #192: canyon_encounter .................   Passed    7.97 sec
+      Start 218: secret_access_delivery
+17/52 Test #216: super_secret_delivery ............   Passed   12.07 sec
+      Start 110: black_globin_family
+18/52 Test #217: secret_contents_delivery .........   Passed   16.40 sec
+      Start  95: boom_flies
+19/52 Test  #14: expedition_save_resume ...........   Passed   19.18 sec
+      Start 142: boil_family
+20/52 Test #218: secret_access_delivery ...........   Passed   11.52 sec
+      Start 219: latch_key_delivery
+21/52 Test #219: latch_key_delivery ...............   Passed    4.17 sec
+      Start 132: long_legs_and_sack
+22/52 Test #110: black_globin_family ..............   Passed   11.32 sec
+      Start 146: shell_boss
+23/52 Test #146: shell_boss .......................   Passed    3.52 sec
+      Start 143: willo_and_mullighoul
+24/52 Test  #20: canyon_visual_geometry ...........   Passed   98.97 sec
+      Start 131: spider_variants
+25/52 Test #132: long_legs_and_sack ...............   Passed   11.00 sec
+      Start 191: canyon_crossing
+26/52 Test #131: spider_variants ..................   Passed    3.80 sec
+      Start  96: loki_bosses
+27/52 Test #142: boil_family ......................   Passed   17.02 sec
+      Start  69: dip_variants
+28/52 Test #191: canyon_crossing ..................   Passed    1.43 sec
+      Start  97: hornfel_boss
+29/52 Test  #96: loki_bosses ......................   Passed    1.74 sec
+      Start  70: dinga_family
+30/52 Test  #70: dinga_family .....................   Passed    1.78 sec
+      Start 154: spider_pooter_movement
+31/52 Test  #69: dip_variants .....................   Passed    3.75 sec
+      Start 111: leper_flesh
+32/52 Test #154: spider_pooter_movement ...........   Passed    0.67 sec
+      Start 156: spider_pooter_movement_120hz
+33/52 Test #156: spider_pooter_movement_120hz .....   Passed    0.67 sec
+      Start 155: spider_pooter_movement_30hz
+34/52 Test #155: spider_pooter_movement_30hz ......   Passed    0.68 sec
+      Start 112: leper_family
+35/52 Test #111: leper_flesh ......................   Passed    3.30 sec
+      Start 119: small_maggot_family
+36/52 Test  #97: hornfel_boss .....................   Passed    6.44 sec
+      Start 145: segmented_bosses
+37/52 Test #143: willo_and_mullighoul .............   Passed   14.02 sec
+      Start  59: cardinal_walkers
+38/52 Test #112: leper_family .....................   Passed    4.04 sec
+      Start  57: source_projectile_motion
+39/52 Test #119: small_maggot_family ..............   Passed    2.88 sec
+      Start  86: charger_variants
+40/52 Test  #57: source_projectile_motion .........   Passed    0.52 sec
+      Start 114: spider_family
+41/52 Test  #59: cardinal_walkers .................   Passed    2.89 sec
+      Start  92: fly_bombs
+42/52 Test #145: segmented_bosses .................   Passed    4.46 sec
+      Start 117: gaper_family
+43/52 Test #114: spider_family ....................   Passed    1.82 sec
+      Start  78: bloat_boss_and_chargers
+44/52 Test #117: gaper_family .....................   Passed    0.67 sec
+      Start 105: horf_stationary_shooting
+45/52 Test #105: horf_stationary_shooting .........   Passed    0.72 sec
+      Start  77: monster_boss_components
+46/52 Test  #78: bloat_boss_and_chargers ..........   Passed    3.35 sec
+      Start  98: rail_passengers
+47/52 Test  #77: monster_boss_components ..........   Passed    2.21 sec
+      Start  94: authored_rails
+48/52 Test  #94: authored_rails ...................   Passed    0.05 sec
+49/52 Test  #98: rail_passengers ..................   Passed    0.69 sec
+50/52 Test  #92: fly_bombs ........................   Passed   13.48 sec
+51/52 Test  #86: charger_variants .................   Passed   31.16 sec
+52/52 Test  #95: boom_flies .......................   Passed   63.11 sec
+
+100% tests passed out of 52
+
+Total Test time (real) = 239.95 sec

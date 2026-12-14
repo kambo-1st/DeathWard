@@ -1,0 +1,53 @@
+PLAYED underpass scale=1.1 distance=14.0313
+walk to 0 (14.8921,26.1114) -> 0 (14.8921,26.1114) threats 0
+walk to 7 (34.8738,25.6692) -> 7 (34.8632,25.6694) threats 0
+walk to 7 (34.8738,25.6692) -> 7 (34.8632,25.6694) threats 0
+walk to 0 (14.8921,26.1114) -> 0 (14.8921,26.1114) threats 0
+walk to 0 (-2.3458,40.793) -> 0 (-2.32558,40.7758) threats 0
+walk to 6 (-2.21256,53.5472) -> 6 (-2.21266,53.5354) threats 0
+walk to 6 (-2.21256,53.5472) -> 6 (-2.21266,53.5354) threats 0
+walk to 0 (-2.3458,40.793) -> 0 (-2.3458,40.793) threats 0
+walk to 0 (0.869321,8.33571) -> 0 (0.869321,8.33571) threats 0
+walk to 4 (0.0954301,-8.36941) -> 4 (0.103715,-8.19058) threats 2
+PASS cleared room 4 shots 12
+walk to 4 (-13.5168,-13.1417) -> 4 (-13.5168,-13.1417) threats 0
+walk to 2 (-15,-4) -> 2 (-14.997,-4.85679) threats 2
+PASS cleared room 2 shots 12
+walk to 2 (-8,0) -> 2 (-8,0) threats 0
+walk to 3 (8,0) -> 3 (7.13599,0) threats 2
+PASS cleared room 3 shots 20
+walk to 3 (15,4) -> 3 (15,4) threats 0
+walk to 0 (13.5168,13.1417) -> 0 (13.5462,13.129) threats 0
+walk to 3 (15,4) -> 3 (15,4) threats 0
+walk to 0 (13.5168,13.1417) -> 0 (13.5462,13.129) threats 0
+walk to 0 (-13.1763,22.9343) -> 0 (-13.1763,22.9343) threats 0
+walk to 1 (-30.7337,22.6813) -> 1 (-30.5986,22.6832) threats 2
+PASS cleared room 1 shots 12
+walk to 1 (-42.3671,6.63544) -> 1 (-42.3671,6.63544) threats 0
+walk to 5 (-43.8235,-8.18543) -> 5 (-43.8043,-7.9901) threats 20
+PASS cleared room 5 shots 51
+walk to 5 (-30.6515,-25.4527) -> 5 (-30.6884,-25.4403) threats 0
+walk to 4 (-14.9028,-25.8534) -> 4 (-14.9417,-25.8524) threats 0
+walk to 4 (0.0954301,-8.36941) -> 4 (0.0934255,-8.37219) threats 0
+walk to 0 (0.869321,8.33571) -> 0 (0.869047,8.32981) threats 0
+walk to 5 (-49.4966,-40.9156) -> 5 (-49.4958,-40.915) threats 0
+walk to 8 (-48.3436,-52.4621) -> 8 (-48.3774,-52.1235) threats 1
+PASS cleared room 8 shots 98
+walk to 8 (-43.2983,-71.0172) -> 8 (-43.2983,-71.0172) threats 0
+walk to 8 (-44.8612,-76.0172) -> 8 (-44.8612,-76.0172) threats 0
+PLAYED underpass scale=0.75 distance=14.0391
+PASS size=75
+PLAYED underpass scale=1.11 distance=14.031
+PASS size=111
+PLAYED underpass scale=1.5 distance=14.0262
+PASS size=150
+PASS count=10
+PASS count=11
+PASS count=12
+PASS count=13
+PASS count=14
+PASS count=15
+plants at 0%=0 per-room decorations 351 315 173 174 297 396 218 300 215 315 387 386 298 389 254
+plants at 500%=3595 per-room decorations 602 539 177 181 576 717 440 576 470 596 701 731 544 686 527
+plants at 250%=1781 per-room decorations 483 421 177 181 427 568 322 452 344 444 532 552 419 542 385
+PASS generated floor, presentation, passage checks and tuning

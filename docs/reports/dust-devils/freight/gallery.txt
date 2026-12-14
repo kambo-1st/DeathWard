@@ -1,0 +1,3 @@
+40M	docs/reports/dust-devils/freight
+PASS 1280 x 800 18 pairs ["1280x800"] both buttons and no horizontal overflow
+PASS 390 x 844 18 pairs ["1280x800"] both buttons and no horizontal overflow

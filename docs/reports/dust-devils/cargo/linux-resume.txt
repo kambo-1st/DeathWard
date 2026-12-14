@@ -1,0 +1,45 @@
+seed 5 floor 4-powder
+FRAME 1440 900 many colours True attempt 4
+second 333770 4194311 0 153740
+['Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 10 floor 3-bundle
+FRAME 1440 900 many colours True attempt 1
+second 333883 4194311 0 174101
+['Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 10 floor 3-flank
+FRAME 1440 900 many colours True attempt 2
+second 333936 4194311 0 139376
+['Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 10 floor 4-herd
+FRAME 1440 900 many colours True attempt 2
+second 333985 4194311 0 160725
+['Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 10 floor 4-flood
+FRAME 1440 900 many colours True attempt 1
+second 334030 4194311 0 131404
+['Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 879 floor 8-carrier
+FRAME 1440 900 many colours True attempt 2
+second 334107 4194311 0 184316
+['Resumed saved canyon and tuning on floor 8. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 879 floor 8-shed
+FRAME 1440 900 many colours True attempt 3
+second 334174 4194311 0 325627
+['Resumed saved canyon and tuning on floor 8. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 5 floor 3-walker
+FRAME 1440 900 many colours True attempt 1
+second 334211 4194311 0 124049
+['Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.']
+MATCH True
+seed 42 floor 3-boss
+FRAME 1440 900 many colours True attempt 2
+second 334303 4194311 0 112123
+['Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.']
+MATCH True

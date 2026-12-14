@@ -1,0 +1,32 @@
+road 112 maximum displacement error 0
+stair 64 maximum displacement error 1.7522328477070914e-7
+return 64 maximum displacement error 1.7522328477070914e-7
+deck 43 maximum displacement error 3.374401509326219e-7
+railing 66 maximum displacement error 3.5614008098150407e-7
+slide 22 maximum displacement error 3.063043871875948e-7
+reverse 22 maximum displacement error 0
+stair-edge 45 maximum displacement error 1.7522328477070914e-7
+basin 62 maximum displacement error 0.000001357440720921693
+up0 60 maximum displacement error 3.496805831559868e-7
+cover0 53 maximum displacement error 0.00003353511665813758
+up1 60 maximum displacement error 1.9868214939933182e-7
+cover1 53 maximum displacement error 0.00003431290853260264
+up2 60 maximum displacement error 3.1789143895011307e-7
+cover2 53 maximum displacement error 0.000018909641689184774
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+ 1/12 Test #199: canyon_floor_sweep ...............   Passed   28.88 sec
+ 2/12 Test #196: canyon_travel ....................   Passed   35.27 sec
+ 3/12 Test #200: canyon_resize ....................   Passed   13.80 sec
+ 4/12 Test #195: canyon_expedition ................   Passed   14.18 sec
+ 5/12 Test #198: canyon_floor .....................   Passed    8.84 sec
+ 6/12 Test #197: canyon_atlas .....................   Passed    5.45 sec
+ 7/12 Test #189: canyon_junction ..................   Passed    8.15 sec
+ 8/12 Test #193: canyon_actors ....................   Passed    6.75 sec
+ 9/12 Test #194: canyon_mines .....................   Passed    8.40 sec
+10/12 Test #191: canyon_encounter .................   Passed    3.68 sec
+11/12 Test #192: canyon_camera ....................   Passed    2.59 sec
+12/12 Test #190: canyon_crossing ..................   Passed    1.37 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =  69.44 sec

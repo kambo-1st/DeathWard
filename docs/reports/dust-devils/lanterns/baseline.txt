@@ -1,0 +1,29 @@
+BASELINE e20c8aa9 deathward_vis_tests
+BODY variants3 hp80/80/70.4 force.7 retention.8 Shoot28/30/30 attack79/82/82 locked=1 cover_acquire=1
+BEAM two_frame_damage=1 player12.5 monster35.2 same_type_immune=1 follows_owner=1 cover=1 frames32+19 owner_cleanup=1
+LIFECYCLE capacity_atomic=1 room_suspend=1 stun=1 clear=1
+CONFIG immutable=1 invalid_profiles7
+default kit defeats each Vis beam body
+EXIT 1
+BASELINE e20c8aa9 deathward_chubber_tests
+TRAJECTORY Shoot18 attack69 vertical48 horizontal67.2 reversal21 last_active_counter42 remove_on_counter43 moving_parent=1 cover_pass=1
+COLLISION swept_crossing=1 spectral_block=1 piercing_pass=1 spent_return_block=1 contact25=1 invulnerable=1 execution_no_loot=1 partition=1
+LIFECYCLE owner_validation=1 capacity_retry=1 parent_death=1 room_exit=1 room_clear=1 orphan=1
+CONFIG immutable=1 invalid_profiles8
+starting revolver can defeat Chubber
+EXIT 1
+BASELINE e20c8aa9 deathward_rock_spider_tests
+MOTION reveal20=1 native_force=1 committed_heading=1 cycle48=1 partition=1 chase_wander=1
+DEATH four_subtypes=1 same_entity=1 no_extra_reward=1 overkill=1 fire_morph=1 burning=1 debug=1
+COAL retained_birth=1 matching_shape=1 bounce=1 per_hit_wear=1 explosive=1 flame=1 timed_decay=1 clear=1
+FAIL real projectile respects high intangible and lower rendered-height hull
+EXIT 1
+BASELINE e20c8aa9 deathward_pattern_tests
+PATTERN id=15.0 count=4 axes_repeat=1 windup_moving=1
+PATTERN id=15.1 count=4 axes_repeat=1 windup_moving=1
+PATTERN id=15.2 count=8 axes_repeat=1 windup_moving=1
+PATTERN id=15.3 count=4 axes_repeat=1 windup_moving=1
+CURVE alternating=1 stun_parity=1 reentry_parity=1 survives_owner=1
+SURFACES tar_slow_only=1 ember_no_fire_patch=1 curved_cover_collision=1
+default revolver can defeat isolated patterned enemy
+EXIT 1

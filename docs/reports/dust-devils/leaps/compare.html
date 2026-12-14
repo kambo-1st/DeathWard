@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Leaps, throws and charges</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Leaps, throws and charges</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../shells/compare.html">Masks and iron hatches ↗</a></footer>
+<script>
+const views=[
+ [
+  "Raised arm",
+  "hoist-before",
+  "Before",
+  "hoist",
+  "Roughshod",
+  "Look left of the player. The raised hand still holds the pot just before release. Seed 38, floor 4, room 2, tick 196."
+ ],
+ [
+  "Throw",
+  "toss-before",
+  "Before",
+  "toss",
+  "Roughshod",
+  "The hand is empty. Follow the green projectile above the shooter. Seed 38, floor 4, room 2, tick 208."
+ ],
+ [
+  "Pot",
+  "pitcher-before",
+  "Before",
+  "pitcher",
+  "Roughshod",
+  "The green coat carries a clay pot. A rabbit passes just in front of it. Seed 38, floor 4, room 2, tick 181."
+ ],
+ [
+  "Second throw",
+  "returning-before",
+  "Before",
+  "returning",
+  "Roughshod",
+  "The shooter starts another volley while the player moves to the right. Seed 38, floor 4, room 2, tick 262."
+ ],
+ [
+  "Point blank",
+  "lastcast-before",
+  "Before",
+  "lastcast",
+  "Roughshod",
+  "A close throw in another room. Watch how the green coat reads against the sand. Seed 15, floor 4, room 8, tick 926."
+ ],
+ [
+  "Cactus",
+  "flask-before",
+  "Before",
+  "flask",
+  "Roughshod",
+  "Find the small blue barrel cactus carried by the headless walker. Its silhouette keeps the original cropped coat. Seed 15, floor 4, room 8, tick 1239."
+ ],
+ [
+  "On the move",
+  "sluice-before",
+  "Before",
+  "sluice",
+  "Roughshod",
+  "The headless walker fires as it moves. Its controller gives no advance warning, so the cactus stays in hand. Seed 15, floor 4, room 8, tick 1254."
+ ],
+ [
+  "Crouch",
+  "crouch-before",
+  "Before",
+  "crouch",
+  "Roughshod",
+  "Find the rabbit just below the player’s boots before it springs. Seed 38, floor 4, room 2, tick 114."
+ ],
+ [
+  "Bound",
+  "bound-before",
+  "Before",
+  "bound",
+  "Roughshod",
+  "The rabbit jumps across the player’s path. Watch the space between the animal and its shadow. Seed 38, floor 4, room 2, tick 137."
+ ],
+ [
+  "High leap",
+  "skyward-before",
+  "Before",
+  "skyward",
+  "Roughshod",
+  "Two brown hares cross the same fight. Follow the airborne one back down. Seed 15, floor 6, room 2, tick 286."
+ ],
+ [
+  "Descent",
+  "touchdown-before",
+  "Before",
+  "touchdown",
+  "Roughshod",
+  "The high leap is almost over. Check the feet as the rabbit approaches the landing point. Seed 15, floor 6, room 2, tick 316."
+ ],
+ [
+  "Landing",
+  "landed-before",
+  "Before",
+  "landed",
+  "Roughshod",
+  "The rabbit has landed. The rabbit and the projectile burst share the recorded landing position. Seed 15, floor 6, room 2, tick 322."
+ ],
+ [
+  "On the rim",
+  "web-before",
+  "Before",
+  "web",
+  "Roughshod",
+  "Find the long-legged spider by the cliff before it jumps. Seed 42, floor 5, room 6, tick 193."
+ ],
+ [
+  "Pounce",
+  "pounce-before",
+  "Before",
+  "pounce",
+  "Roughshod",
+  "The spider clears the rock beside the player. Its feet follow the original attack arc. Seed 42, floor 5, room 6, tick 220."
+ ],
+ [
+  "Across",
+  "scuttleback-before",
+  "Before",
+  "scuttleback",
+  "Roughshod",
+  "The same spider lands on the far side of the player. Seed 42, floor 5, room 6, tick 251."
+ ],
+ [
+  "Charge",
+  "stampede-before",
+  "Before",
+  "stampede",
+  "Roughshod",
+  "Look below the player for the russet buffalo accelerating across the tracks. Seed 42, floor 7, room 7, tick 219."
+ ],
+ [
+  "Close pass",
+  "thunder-before",
+  "Before",
+  "thunder",
+  "Roughshod",
+  "The buffalo has passed the gunslinger. The charge follows the original cardinal direction. Seed 42, floor 7, room 7, tick 242."
+ ],
+ [
+  "Turn",
+  "graze-before",
+  "Before",
+  "graze",
+  "Roughshod",
+  "The same buffalo slows and turns away. Seed 42, floor 7, room 7, tick 285."
+ ],
+ [
+  "Pot scale",
+  "pot-carrier-source",
+  "Dust Devils",
+  "pot-carrier-roughshod",
+  "Roughshod",
+  "Both upright figures use the ranged role’s height and foot position."
+ ],
+ [
+  "Lantern scale",
+  "pot-carrier-source",
+  "Dust Devils",
+  "lamp-carrier-roughshod",
+  "Roughshod",
+  "Controlled view of the orange coat and its lantern. This variant did not appear in the nine recorded campaigns."
+ ],
+ [
+  "Cactus scale",
+  "pot-carrier-source",
+  "Dust Devils",
+  "cask-carrier-roughshod",
+  "Roughshod",
+  "The headless model keeps the original proportions and the ranged role’s boot position."
+ ],
+ [
+  "Hare scale",
+  "hare-source",
+  "Dust Devils",
+  "hare-roughshod",
+  "Roughshod",
+  "The animal’s screen area is measured over eight directions against the reference pursuer."
+ ],
+ [
+  "Snow hare scale",
+  "hare-source",
+  "Dust Devils",
+  "snow-hare-roughshod",
+  "Roughshod",
+  "Controlled view of the larger, pale variant. It keeps the original ratio of collision radii."
+ ],
+ [
+  "Spider scale",
+  "hare-source",
+  "Dust Devils",
+  "spring-spider-roughshod",
+  "Roughshod",
+  "The open space between the legs does not count towards the projected area."
+ ],
+ [
+  "Buffalo scale",
+  "hare-source",
+  "Dust Devils",
+  "red-bull-roughshod",
+  "Roughshod",
+  "The russet buffalo keeps the larger charging enemy’s radius relative to the ordinary buffalo."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

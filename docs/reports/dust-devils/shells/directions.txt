@@ -1,0 +1,12 @@
+iron-hatch idle blue 82 76 85 79 83 76 87 77
+iron-hatch raised red 93 90 94 87 98 86 100 86
+copper-pot idle red 204 245 293 212 221 243 296 211
+copper-pot raised red 171 162 200 181 213 241 293 194
+stamp idle blue 88 91 93 81 84 76 91 81
+stamp raised red 102 103 104 90 95 88 100 93
+rolling-hatch idle blue 81 82 83 78 80 75 82 76
+rolling-hatch raised red 86 86 93 83 88 84 93 77
+rolling-pot idle red 110 87 83 78 108 86 95 83
+rolling-pot raised red 93 87 83 89 107 99 96 93
+floating-hatch idle blue 86 79 89 79 86 79 89 80
+floating-hatch raised red 92 93 95 85 95 88 96 85

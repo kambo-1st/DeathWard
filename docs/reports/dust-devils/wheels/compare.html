@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Stone wheels and traps</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Stone wheels and traps</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../iron/compare.html">Iron guards and scavengers ↗</a></footer>
+<script>
+const views=[
+ [
+  "Three shots",
+  "fan-before",
+  "Before",
+  "fan",
+  "Roughshod",
+  "Seed 879, floor 4. Just above the player, three tips mark the spread. The centre tip reaches further forward. Look closely during the short charge."
+ ],
+ [
+  "Diagonal",
+  "diagonal-before",
+  "Before",
+  "diagonal",
+  "Roughshod",
+  "Seed 10, floor 3. Below and right of the player, the four lights indicate the next volley. The previous shots are still moving."
+ ],
+ [
+  "Straight",
+  "axes-before",
+  "Before",
+  "axes",
+  "Roughshod",
+  "Fifteen steps later the tips have turned by 45 degrees. The same stone alternates between the two patterns."
+ ],
+ [
+  "Quiet",
+  "still-before",
+  "Before",
+  "still",
+  "Roughshod",
+  "Seed 10, floor 4. Look left of the player. There are no moving fragments during the pause between pulls."
+ ],
+ [
+  "Pull",
+  "draw-before",
+  "Before",
+  "draw",
+  "Roughshod",
+  "Two seconds later. Four blue chips spiral in while the wheel turns. The pressure plate can still stop it."
+ ],
+ [
+  "Lob",
+  "arc-before",
+  "Before",
+  "arc",
+  "Roughshod",
+  "Seed 10, floor 6. The wheel at the upper left is about to lob a shot. The light changes from green to cream during the windup."
+ ],
+ [
+  "Aim",
+  "watch-before",
+  "Before",
+  "watch",
+  "Roughshod",
+  "Seed 42, floor 6. The wheel on the right faces the player. Its amber signal brightens during the windup."
+ ],
+ [
+  "Jump",
+  "quake-before",
+  "Before",
+  "quake",
+  "Roughshod",
+  "Seed 13, floor 3. The wheel has left the ground near the top edge of the clearing. Its dark shadow separates from the base. Contrast is lower against the sandstone here."
+ ],
+ [
+  "Landing",
+  "wave-before",
+  "Before",
+  "wave",
+  "Roughshod",
+  "Thirty steps later. The mechanism is grounded again. The shock wave travels separately from the wheel."
+ ],
+ [
+  "Fixed",
+  "fixed-before",
+  "Before",
+  "fixed",
+  "Roughshod",
+  "Seed 879, floor 3. The shooter beside the cliff keeps firing along the same line."
+ ],
+ [
+  "Stopped",
+  "spent-before",
+  "Before",
+  "spent",
+  "Roughshod",
+  "After the plate is pressed, the wheel remains in place and the signal is gone."
+ ],
+ [
+  "Beam warning",
+  "ember-before",
+  "Before",
+  "ember",
+  "Roughshod",
+  "Seed 879, floor 7. Look at the left wall below the player. The tip flares pale before the red beam appears."
+ ],
+ [
+  "Beam active",
+  "flare-before",
+  "Before",
+  "flare",
+  "Roughshod",
+  "Nine simulation steps later the beam crosses the clearing. It remains visible when helpers are off."
+ ],
+ [
+  "Aimed shot scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "watch-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Lob scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "arc-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Three shots scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "fan-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Sweep scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "sweep-roughshod",
+  "Roughshod",
+  "The rotating beam has a smaller collision radius. Its area target uses the squared radius ratio. This variant has a controlled view only."
+ ],
+ [
+  "Fixed scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "fixed-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Straight scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "axes-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Diagonal scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "diagonal-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Beam scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "ember-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Pull scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "draw-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ],
+ [
+  "Quake scale",
+  "watch-source",
+  "Dust Devils · ranged",
+  "quake-roughshod",
+  "Roughshod",
+  "Compare size and contrast at the same spot on the seed 42 crossing. The target uses silhouette area averaged over eight directions. The designs and body heights differ."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

@@ -1,0 +1,9 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 135: hosts
+    Start 136: hard_host
+1/2 Test #136: hard_host ........................   Passed   13.18 sec
+2/2 Test #135: hosts ............................   Passed   18.05 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =  18.05 sec

@@ -1,0 +1,8 @@
+BASELINE e20c8aa9 deathward_host_tests
+FAIL same-frame pellets aggregate before source rounding
+EXIT 1
+TRACE id=55 sourceTick=0 delay=0 blocked=0 adjustment=1 phase=6
+TRACE id=55 sourceTick=0 delay=0 blocked=1 adjustment=1 phase=6
+TRACE id=55 sourceTick=0 delay=0 blocked=2 adjustment=1 phase=6
+TRACE id=55 sourceTick=1 delay=0 blocked=0 adjustment=1 phase=0
+TRACE id=55 sourceTick=2 delay=1 blocked=0 adjustment=1 phase=1

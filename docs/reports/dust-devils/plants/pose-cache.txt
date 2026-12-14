@@ -1,0 +1,36 @@
+PASS exact pose/bounds/effect joints; malformed/foreign/unloaded/reloaded rejection
+PASS 28 actors/11 slots: exact lit pixels, shadow and colour poses, joints, picking, next-frame changes, duplicate IDs and overflow
+PASS offscreen visible-shadow witness retained; irrelevant actor skipped without pixel changes
+PASS room=1 helpers=0 deformations=22 -> 11 hits=11 cache_bytes=709848 exact pixels/state
+PASS room=1 helpers=1 deformations=33 -> 11 hits=22 cache_bytes=709848 exact pixels/state
+PASS room=3 helpers=0 deformations=44 -> 22 hits=22 cache_bytes=1936368 exact pixels/state
+PASS room=3 helpers=1 deformations=66 -> 22 hits=44 cache_bytes=1936368 exact pixels/state
+PASS 120 simulation steps with 12 exact moving-frame comparisons
+VIS room=1 variant=0 retained=12/28 shadow_only=0
+VIS room=1 variant=1 retained=10/28 shadow_only=3
+VIS room=1 variant=2 retained=5/28 shadow_only=1
+VIS room=1 variant=3 retained=4/28 shadow_only=2
+VIS room=1 variant=4 retained=12/28 shadow_only=0
+VIS room=1 variant=5 retained=10/28 shadow_only=3
+VIS room=1 variant=6 retained=5/28 shadow_only=1
+VIS room=1 variant=7 retained=4/28 shadow_only=2
+VIS room=3 variant=0 retained=24/25 shadow_only=6
+VIS room=3 variant=1 retained=21/25 shadow_only=10
+VIS room=3 variant=2 retained=16/25 shadow_only=0
+VIS room=3 variant=3 retained=11/25 shadow_only=3
+VIS room=3 variant=4 retained=24/25 shadow_only=6
+VIS room=3 variant=5 retained=21/25 shadow_only=10
+VIS room=3 variant=6 retained=16/25 shadow_only=0
+VIS room=3 variant=7 retained=11/25 shadow_only=3
+VIS room=9 variant=0 retained=17/17 shadow_only=0
+VIS room=9 variant=1 retained=11/17 shadow_only=2
+VIS room=9 variant=2 retained=9/17 shadow_only=0
+VIS room=9 variant=3 retained=3/17 shadow_only=2
+VIS room=9 variant=4 retained=17/17 shadow_only=0
+VIS room=9 variant=5 retained=11/17 shadow_only=2
+VIS room=9 variant=6 retained=9/17 shadow_only=0
+VIS room=9 variant=7 retained=3/17 shadow_only=2
+PASS 24 full-scene camera/zoom/helper comparisons; skipped=274 shadow_only=58 exact pixels/state
+PASS visibility resize=960x600 exact pixels/state
+PASS visibility resize=900x1100 exact pixels/state
+PASS visibility resize=1920x1080 exact pixels/state

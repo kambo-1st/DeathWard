@@ -1,0 +1,57 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 197: canyon_actors
+      Start 204: canyon_travel
+      Start 199: canyon_expedition
+      Start 207: canyon_floor_sweep
+ 1/26 Test #204: canyon_travel ....................   Passed   85.47 sec
+      Start 131: rock_spider_family
+ 2/26 Test #207: canyon_floor_sweep ...............   Passed  113.53 sec
+      Start  20: canyon_visual_geometry
+ 3/26 Test #199: canyon_expedition ................   Passed  131.34 sec
+      Start 248: development_overrides
+ 4/26 Test #248: development_overrides ............   Passed   73.10 sec
+      Start 196: canyon_camp
+ 5/26 Test #197: canyon_actors ....................   Passed  208.80 sec
+      Start 198: canyon_mines
+ 6/26 Test #131: rock_spider_family ...............   Passed  150.94 sec
+      Start  21: canyon_plant_windows
+ 7/26 Test #196: canyon_camp ......................   Passed   43.95 sec
+      Start 205: canyon_atlas
+ 8/26 Test #198: canyon_mines .....................   Passed   42.46 sec
+      Start 206: canyon_floor
+ 9/26 Test  #20: canyon_visual_geometry ...........   Passed  150.98 sec
+      Start 202: canyon_rail_clearance
+10/26 Test  #21: canyon_plant_windows .............   Passed   30.84 sec
+      Start 208: canyon_resize
+11/26 Test #202: canyon_rail_clearance ............   Passed   27.55 sec
+      Start  14: expedition_save_resume
+12/26 Test #205: canyon_atlas .....................   Passed   44.96 sec
+      Start 191: canyon_junction
+13/26 Test #206: canyon_floor .....................   Passed   42.28 sec
+      Start 195: canyon_dust
+14/26 Test #208: canyon_resize ....................   Passed   30.85 sec
+      Start 194: canyon_camera
+15/26 Test #195: canyon_dust ......................   Passed   21.37 sec
+      Start 193: canyon_encounter
+16/26 Test #194: canyon_camera ....................   Passed   22.88 sec
+      Start 136: hard_host
+17/26 Test  #14: expedition_save_resume ...........   Passed   32.90 sec
+      Start 135: hosts
+18/26 Test #191: canyon_junction ..................   Passed   36.80 sec
+      Start 192: canyon_crossing
+19/26 Test #192: canyon_crossing ..................   Passed    2.64 sec
+      Start  98: hornfel_boss
+20/26 Test #193: canyon_encounter .................   Passed   18.46 sec
+      Start  99: rail_passengers
+21/26 Test  #99: rail_passengers ..................   Passed    1.46 sec
+      Start  95: authored_rails
+22/26 Test  #95: authored_rails ...................   Passed    0.11 sec
+      Start  26: particle_emission
+23/26 Test  #26: particle_emission ................   Passed    0.07 sec
+24/26 Test  #98: hornfel_boss .....................   Passed   11.46 sec
+25/26 Test #136: hard_host ........................   Passed   24.12 sec
+26/26 Test #135: hosts ............................   Passed   31.32 sec
+
+100% tests passed out of 26
+
+Total Test time (real) = 356.35 sec

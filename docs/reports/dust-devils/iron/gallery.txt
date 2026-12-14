@@ -1,0 +1,3 @@
+65M	docs/reports/dust-devils/iron
+PASS 1280 x 800 21 pairs ["1280x800"] both buttons and no horizontal overflow
+PASS 390 x 844 21 pairs ["1280x800"] both buttons and no horizontal overflow

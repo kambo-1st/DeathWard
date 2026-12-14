@@ -1,0 +1,6 @@
+assets/enemies/quarry/cart.glb 3c96f3e77369b04813e6c3c99a704509a8f5fb7b494c12298f7c849bf1fd0eb5
+axle -0.288387  tread -0.368664 to -0.340436  centre after scaling -0.5500000  error 0.00000001
+axle -0.288387  tread 0.340436 to 0.368664  centre after scaling 0.5500000  error 0.00000001
+axle 0.288636  tread -0.368664 to -0.340436  centre after scaling -0.5500000  error 0.00000001
+axle 0.288636  tread 0.340436 to 0.368664  centre after scaling 0.5500000  error 0.00000001
+PASS all four straight-track contacts

@@ -1,0 +1,12 @@
+10 Linux before to after changed_pixels 1 max 1 MAE 3e-07 SHA256_RGB f346fecabaff8776a9adb2ccc5147c3646f8222a96b42a0824016c7c9092313e
+10 Linux to Windows changed_pixels 305160 max 44 MAE 0.2871504 SHA256_RGB d600e2a0624db2ac8c99c6f861818636aa52b5c94832403fdab19954b97b61db
+19 Linux before to after changed_pixels 281334 max 191 MAE 7.3137308 SHA256_RGB c5c7c2638698f42bd6cf67f13bdf8e0760b47d8407aebdbdd4a5b550eedea20f
+19 Linux to Windows changed_pixels 337029 max 45 MAE 0.330139 SHA256_RGB 53614a0817cc8d062e6b282e5e4620070df87b783e41d63564e0f5e853ebded5
+38 Linux before to after changed_pixels 287088 max 211 MAE 7.5920361 SHA256_RGB 1626b88db682e2f1b05fdca7cadf7f284db7d15a728d7557609fcb28364f3120
+38 Linux to Windows changed_pixels 350363 max 44 MAE 0.342499 SHA256_RGB c3057d1d238ce696ebe6e416d1eecd86b31ba57ff9e6e25c79cb9c65fd0b0c98
+44 Linux before to after changed_pixels 0 max 0 MAE 0.0 SHA256_RGB 38c1c4069163148cbe764a9995fd1959e3648f9d6a0ea06983e2c188bd3c9a91
+44 Linux to Windows changed_pixels 307629 max 39 MAE 0.2733034 SHA256_RGB bbbe30a2918a6daff68ee8e5eb56299c0c048b5785d7ca7bc3914cc29d91d44f
+57 Linux before to after changed_pixels 280510 max 198 MAE 7.7466764 SHA256_RGB 844de2765d763d4c0105aacf4669a9e62227a118c570d766cbbeda391fea683e
+57 Linux to Windows changed_pixels 343615 max 43 MAE 0.3264626 SHA256_RGB c702070ca21a50e618975de5305ba1b80a26d7806b00cdb47752c3b20fc698c7
+58 Linux before to after changed_pixels 290822 max 204 MAE 7.8860742 SHA256_RGB 08567487d74ce4c6d97a92d719ce9ba7468a14216d38d80f2853a05a5ff91adb
+58 Linux to Windows changed_pixels 328036 max 44 MAE 0.3182373 SHA256_RGB 60794fa826276d31b1d1b74e25cdd28ff3f7345da85bc2d46960904bd828b250

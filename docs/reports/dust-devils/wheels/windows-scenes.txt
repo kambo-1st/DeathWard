@@ -1,0 +1,13 @@
+STONE -diagonal floor 3 room 7 tick 4641 actor 36 type 202.10 volley 127 disabled 0 windup 0 pull 0 lifted 0
+STONE -axes floor 3 room 7 tick 4656 actor 36 type 202.10 volley 128 disabled 0 windup 0 pull 0 lifted 0
+STONE -still floor 4 room 7 tick 363 actor 22 type 236.0 volley 0 disabled 0 windup 0 pull 0 lifted 0
+STONE -draw floor 4 room 7 tick 483 actor 22 type 236.0 volley 0 disabled 0 windup 0 pull 1 lifted 0
+STONE -arc floor 6 room 7 tick 333 actor 28 type 42.1 volley 1 disabled 0 windup 1 pull 0 lifted 0
+STONE -watch floor 6 room 5 tick 651 actor 18 type 42.0 volley 3 disabled 0 windup 1 pull 0 lifted 0
+STONE -quake floor 3 room 6 tick 705 actor 28 type 804.0.2 volley 3 disabled 0 windup 1 pull 0 lifted 1
+STONE -wave floor 3 room 6 tick 735 actor 28 type 804.0.2 volley 4 disabled 0 windup 0 pull 0 lifted 0
+STONE -fixed floor 3 room 8 tick 309 actor 36 type 202.0 volley 15 disabled 0 windup 0 pull 0 lifted 0
+STONE -spent floor 3 room 8 tick 612 actor 36 type 202.0 volley 33 disabled 1 windup 0 pull 0 lifted 0
+STONE -fan floor 4 room 5 tick 795 actor 17 type 42.2 volley 3 disabled 0 windup 1 pull 0 lifted 0
+STONE -ember floor 7 room 7 tick 249 actor 16 type 203.0 volley 1 disabled 0 windup 1 pull 0 lifted 0
+STONE -flare floor 7 room 7 tick 258 actor 16 type 203.0 volley 2 disabled 0 windup 0 pull 0 lifted 0

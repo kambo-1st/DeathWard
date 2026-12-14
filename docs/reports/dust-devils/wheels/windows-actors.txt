@@ -1,0 +1,160 @@
+CAST pursuer size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST outlaw size 0.784728,2.01293,0.67407 sole 0.000286424
+CAST stairs size 0.757771,2.01293,0.741719 sole 0.204297
+CAST deck size 0.784728,2.01293,0.674069 sole 0.000286579
+CAST sentry size 1.29015,1.56806,2.31965 sole 0.0373561
+CAST spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST buffalo size 0.652233,1.05745,1.86168 sole 0.0247247
+CAST meerkat size 0.853565,2.31468,1.39643 sole 0.000286428
+CAST honeybee size 1.69313,1.62121,1.79384 sole 0.25707
+CAST bumblebee size 1.84285,2.04035,1.7613 sole 0.127677
+CAST boar size 1.34357,2.71344,4.37832 sole 0.025
+CAST queen size 3.64988,4.04105,3.48837 sole 0.7843
+CAST lamp-miner size 1.77943,4.22329,1.68838 sole 0.000506979
+CAST bandit size 1.61667,4.22329,1.64966 sole 0.000506979
+CAST partner size 1.61837,4.22329,1.68691 sole 0.000506988
+CAST rail-miner size 0.86735,2.31468,0.925361 sole 0.000286425
+CAST orbit-bee size 1.84285,2.04035,1.7613 sole 0.127677
+CAST green-spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST yellow-spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST cockroach size 1.21431,0.741288,1.8754 sole 1.86265e-09
+CAST rat size 0.675002,0.911617,2.8065 sole -2.79397e-09
+CAST small-rat size 0.337501,0.455809,1.40325 sole -1.39698e-09
+CAST powder-bee size 1.41094,1.35101,1.49486 sole 0.392171
+CAST volley-bee size 1.52401,1.68734,1.45657 sole 0.224008
+CAST flood-bee size 1.41094,1.35101,1.49486 sole 0.392171
+CAST bundle-bee size 1.44064,1.59504,1.37689 sole 0.270159
+CAST carrier size 1.14732,2.01293,1.13529 sole 0.000286425
+CAST ore size 1.01085,0.684323,1.0116 sole 0.507838
+CAST flood-buffalo size 0.652233,1.05745,1.86168 sole 0.0247247
+CAST tar-buffalo size 0.706586,1.14557,2.01682 sole 0.0267851
+CAST flank-buffalo size 0.727964,1.18023,2.32698 sole 0.0288594
+CAST bone size 1.17,2.31469,0.644604 sole 0.00031197
+CAST burst size 1.17,2.31468,0.631125 sole 0.000296672
+CAST summon size 1.52547,1.68896,1.45797 sole 0.223198
+CAST ink size 1.52547,1.68896,1.45797 sole 0.223198
+CAST burning size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST olive size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST slate size 0.784728,2.01293,0.674069 sole 0.000286424
+CAST brood size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST sage size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST rose size 0.784728,2.01293,0.674069 sole 0.000286424
+CAST spit size 1.52547,1.68896,1.45797 sole 0.223198
+CAST soul size 1.52547,1.68896,1.45797 sole 0.223198
+CAST mother size 1.98311,2.19564,1.89536 sole 0.127677
+CAST bulb size 1.37292,1.52006,1.31217 sole 0.307646
+CAST blood size 1.52547,1.68896,1.45797 sole 0.223198
+CAST tainted size 1.83057,2.02675,1.74956 sole 0.127677
+CAST husk size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST tar size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST blue-husk size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST brook size 1.21431,0.741288,1.8754 sole 1.86265e-09
+CAST signal size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST lamp size 0.832336,2.31469,0.489569 sole 0.0003038
+CAST double size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST cross size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST return size 1.42092,2.31468,1.92029 sole 0.0002864
+CAST spurs size 2.41445,0.857662,1.82204 sole 0
+CAST pitch size 2.41445,0.857662,1.82204 sole 0
+CAST ring size 2.58593,0.918575,1.95145 sole 0
+CAST cinder size 2.41445,0.857662,1.82204 sole 0
+CAST ochre size 2.41445,0.857662,1.82204 sole 0
+CAST stride size 2.30562,0.819005,1.73992 sole 0.8
+CAST wide size 2.30562,0.819005,1.73992 sole 0
+CAST shale size 2.0105,0.714172,1.51721 sole 0
+CAST coal size 2.00128,0.710896,1.51025 sole 0
+CAST guard size 0.868,2.01293,1.03977 sole 0.000286424
+CAST runner size 0.868,2.01293,1.19451 sole 0.000286425
+CAST hinge size 0.868,2.01293,1.12027 sole 0.000286424
+CAST empty size 0.868,1.67374,0.812795 sole 0.000286424
+CAST mirror size 0.93,2.15671,1.11404 sole 0.000306882
+CAST spring size 1.01451,0.686799,1.01526 sole 0.015
+CAST swoop size 1.51871,1.81906,1.17082 sole 0.88392
+CAST rust size 1.51871,1.81906,1.17082 sole 0.88392
+CAST escort size 1.51871,1.81906,1.17082 sole 0.88392
+CAST adult size 2.89936,3.47275,2.23521 sole 1.57141
+CAST satellite size 1.69109,1.61926,1.79167 sole 0.258048
+CAST twins size 1.84183,2.03922,1.76033 sole 0.277677
+CAST watch size 1.1005,1.04096,1.13756 sole 0
+CAST arc size 1.08702,1.10353,1.12362 sole 0
+CAST fan size 1.10379,1.04407,1.14331 sole 0
+CAST sweep size 0.94188,1.11483,0.973596 sole 0
+CAST fixed size 1.1005,1.04096,1.13756 sole 0
+CAST axes size 1.09508,1.03582,1.09427 sole 0
+CAST diagonal size 1.39711,1.03582,1.39711 sole 0
+CAST ember size 1.09886,1.30064,1.13586 sole 0
+CAST draw size 1.10873,1.20776,1.19324 sole 0
+CAST quake size 1.08504,1.12159,1.12158 sole 0
+GUIDE 808.0 helpers 0 pixels 0
+GUIDE 808.0 helpers 1 pixels 349
+GUIDE 206.0 helpers 0 pixels 0
+GUIDE 206.0 helpers 1 pixels 349
+GUIDE 206.1 helpers 0 pixels 0
+GUIDE 206.1 helpers 1 pixels 349
+GUIDE 207.0 helpers 0 pixels 0
+GUIDE 207.0 helpers 1 pixels 2657
+GUIDE 207.1 helpers 0 pixels 0
+GUIDE 207.1 helpers 1 pixels 2657
+GUIDE 884.0 helpers 0 pixels 0
+GUIDE 884.0 helpers 1 pixels 126
+PASS 252 bee and spider animation bounds, attack clips and guide toggle
+PASS 720 ground animal poses and visibility bounds, max sole error 4.76837e-07
+GUIDE 15.0 helpers 0 pixels 0
+GUIDE 15.0 helpers 1 pixels 1067
+GUIDE 15.1 helpers 0 pixels 0
+GUIDE 15.1 helpers 1 pixels 1279
+GUIDE 15.2 helpers 0 pixels 0
+GUIDE 15.2 helpers 1 pixels 2319
+GUIDE 15.3 helpers 0 pixels 0
+GUIDE 15.3 helpers 1 pixels 996
+GUIDE 872.0 helpers 0 pixels 0
+GUIDE 872.0 helpers 1 pixels 1067
+GUIDE 14.1 helpers 0 pixels 0
+GUIDE 14.1 helpers 1 pixels 156
+PASS 30 canyon actors, 1440 poses, attachments, lanes and bounds
+GUIDE 42.0 helpers 0 pixels 0
+GUIDE 42.0 helpers 1 pixels 448
+GUIDE 42.1 helpers 0 pixels 0
+GUIDE 42.1 helpers 1 pixels 308
+GUIDE 42.2 helpers 0 pixels 0
+GUIDE 42.2 helpers 1 pixels 1339
+GUIDE 203.0 helpers 0 pixels 0
+GUIDE 203.0 helpers 1 pixels 448
+GUIDE 804.0 helpers 0 pixels 0
+GUIDE 804.0 helpers 1 pixels 56
+GUIDE 804.0 helpers 0 pixels 0
+GUIDE 804.0 helpers 1 pixels 56
+GUIDE 804.0 helpers 0 pixels 0
+GUIDE 804.0 helpers 1 pixels 58
+GUIDE 804.0 helpers 0 pixels 0
+GUIDE 804.0 helpers 1 pixels 58
+PASS 16 stone hazards, 512 poses, lanes, pull, shutdown, hop and visibility
+PASS 864 carrier poses, cargo counts, released pieces, max tail error 1.06624e-06
+GUIDE 227.0 helpers 0 pixels 0
+GUIDE 227.0 helpers 1 pixels 349
+GUIDE 277.0 helpers 0 pixels 0
+GUIDE 277.0 helpers 1 pixels 349
+PASS 912 poses, throw, release, summons, fire and transformations
+PASS quarry armor, lamps, teleport, rider, decoy and bounds
+POSE 10.0 thug_02 min/max bottom -0.0274177 / 0.0133073
+POSE 10.1 thug min/max bottom -0.0261881 / 0.0110333
+POSE 11.0 thug_headless min/max bottom -0.0255053 / 0.0118177
+POSE 11.1 thug_02_headless min/max bottom -0.0266957 / 0.0138559
+POSE 13.0 honeybee min/max bottom 0.103758 / 0.504455
+POSE 14.0 bumblebee min/max bottom 0.0257795 / 0.214367
+POSE 18.0 honeybee min/max bottom 0.0318079 / 0.357599
+POSE 23.0 buffalo min/max bottom -0.00933933 / 0.0275283
+POSE 85.0 spider_red min/max bottom -0.0875261 / 0.0425231
+POSE 222.0 honeybee min/max bottom 0.0703945 / 0.448977
+POSE 244.0 meerkat min/max bottom 0 / 0.00039196
+POSE 249.0 bumblebee min/max bottom 0.0249977 / 0.213035
+POSE 20.0 boar min/max bottom 0.0125 / 1.025
+POSE 67.0 bumblebee min/max bottom 0.442228 / 1.0718
+PASS 840 exact actor poses and conservative camera/shadow bounds
+SUPPORT 0 player -0.106313 / 0.0668606 enemy -0.106345 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.097178 / 0.0453441 enemy -0.0571649 / 0.0108318 largest lift change 0 / 0
+SUPPORT 2 player -0.102834 / 0.0327729 enemy -0.106358 / 0.105392 largest lift change 0.0771233 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -0.11646 / 0.071682 enemy -0.119108 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -0.106709 / 0.0632293 enemy -0.109568 / 0.0964534 largest lift change 0.0411243 / 0.0685312
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918

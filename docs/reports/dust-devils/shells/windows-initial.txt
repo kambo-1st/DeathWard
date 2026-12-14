@@ -1,0 +1,98 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start 106: buzzing_flies
+      Start  63: chubber_family
+      Start  19: canyon_visual_geometry
+ 1/42 Test  #19: canyon_visual_geometry ...........   Passed  215.88 sec
+      Start  58: spitty_family
+ 2/42 Test  #63: chubber_family ...................   Passed  229.76 sec
+      Start 202: canyon_travel
+ 3/42 Test #106: buzzing_flies ....................   Passed  271.96 sec
+      Start 133: maw_family
+ 4/42 Test #130: rock_spider_family ...............   Passed  277.01 sec
+      Start 205: canyon_floor_sweep
+ 5/42 Test #202: canyon_travel ....................   Passed   49.65 sec
+      Start 246: development_overrides
+ 6/42 Test #205: canyon_floor_sweep ...............   Passed   43.42 sec
+      Start 142: boil_family
+ 7/42 Test #133: maw_family .......................   Passed   50.56 sec
+      Start 132: long_legs_and_sack
+ 8/42 Test #246: development_overrides ............   Passed   53.01 sec
+      Start 110: black_globin_family
+ 9/42 Test  #58: spitty_family ....................   Passed  139.00 sec
+      Start  66: leech_behavior
+10/42 Test #132: long_legs_and_sack ...............   Passed   39.19 sec
+      Start 198: canyon_expedition
+11/42 Test #110: black_globin_family ..............   Passed   35.88 sec
+      Start 206: canyon_resize
+12/42 Test #142: boil_family ......................   Passed   58.05 sec
+      Start  20: canyon_plant_windows
+13/42 Test  #66: leech_behavior ...................   Passed   41.82 sec
+      Start 196: canyon_actors
+14/42 Test #206: canyon_resize ....................   Passed   35.09 sec
+      Start 204: canyon_floor
+15/42 Test  #20: canyon_plant_windows .............   Passed   26.06 sec
+      Start 190: canyon_junction
+16/42 Test #198: canyon_expedition ................   Passed   43.79 sec
+      Start  13: expedition_save_resume
+17/42 Test #190: canyon_junction ..................   Passed   20.89 sec
+      Start 197: canyon_mines
+18/42 Test #204: canyon_floor .....................   Passed   24.46 sec
+      Start  69: dip_variants
+19/42 Test  #13: expedition_save_resume ...........   Passed   23.57 sec
+      Start  65: knight_lifecycle
+20/42 Test #196: canyon_actors ....................   Passed   41.45 sec
+      Start 131: spider_variants
+21/42 Test  #69: dip_variants .....................   Passed   13.68 sec
+      Start 203: canyon_atlas
+22/42 Test  #65: knight_lifecycle .................   Passed   16.25 sec
+      Start  67: lump_behavior
+23/42 Test #197: canyon_mines .....................   Passed   21.47 sec
+      Start 195: canyon_camp
+24/42 Test #131: spider_variants ..................   Passed   14.99 sec
+      Start 192: canyon_encounter
+25/42 Test #203: canyon_atlas .....................   Passed   13.43 sec
+      Start 114: spider_family
+26/42 Test  #67: lump_behavior ....................   Passed    9.94 sec
+      Start  70: dinga_family
+27/42 Test #195: canyon_camp ......................   Passed   10.61 sec
+      Start 193: canyon_camera
+28/42 Test  #70: dinga_family .....................   Passed    6.05 sec
+      Start 194: canyon_dust
+29/42 Test #114: spider_family ....................   Passed    7.12 sec
+      Start  68: adult_leech
+30/42 Test #192: canyon_encounter .................   Passed    9.08 sec
+      Start 191: canyon_crossing
+31/42 Test #193: canyon_camera ....................   Passed    5.95 sec
+      Start  62: vis_family
+32/42 Test  #62: vis_family .......................   Passed    1.99 sec
+      Start  89: maw_attraction
+33/42 Test #191: canyon_crossing ..................   Passed    3.36 sec
+      Start  90: quake_waves
+34/42 Test #194: canyon_dust ......................   Passed    4.89 sec
+      Start  88: room_statues
+35/42 Test  #68: adult_leech ......................   Passed    4.40 sec
+      Start  56: monster_patterns
+36/42 Test  #56: monster_patterns .................   Passed    1.15 sec
+      Start  25: particle_emission
+37/42 Test  #89: maw_attraction ...................   Passed    2.72 sec
+      Start 134: hosts
+38/42 Test  #88: room_statues .....................   Passed    1.95 sec
+39/42 Test  #25: particle_emission ................   Passed    0.34 sec
+      Start 135: hard_host
+40/42 Test  #90: quake_waves ......................   Passed    2.27 sec
+41/42 Test #134: hosts ............................***Failed    0.48 sec
+FAIL same-frame pellets aggregate before source rounding
+
+42/42 Test #135: hard_host ........................***Failed    1.37 sec
+FAIL remove_all: unknown error: "C:\Users\bohus\AppData\Local\Temp\dw-hard-host-273698257146800"
+
+
+95% tests passed, 2 tests failed out of 42
+
+Total Test time (real) = 469.83 sec
+
+The following tests FAILED:
+	134 - hosts (Failed)
+	135 - hard_host (Failed)
+Errors while running CTest

@@ -1,0 +1,67 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start   3: expedition_economy
+      Start  11: expedition
+      Start  12: expedition_pacing
+      Start 198: canyon_floor
+ 1/25 Test   #3: expedition_economy ...............***Failed    0.07 sec
+FAIL all supported items obtainable across pools
+
+      Start   4: expedition_services
+ 2/25 Test  #12: expedition_pacing ................***Failed    0.16 sec
+FAIL seed 0: room center remains walkable
+
+      Start 196: canyon_travel
+ 3/25 Test #198: canyon_floor .....................   Passed   30.72 sec
+      Start 199: canyon_floor_sweep
+ 4/25 Test  #11: expedition .......................***Failed   34.90 sec
+FAIL Invalid save collection size
+
+      Start 195: canyon_expedition
+ 5/25 Test #196: canyon_travel ....................   Passed   76.90 sec
+      Start 240: development_overrides
+ 6/25 Test #195: canyon_expedition ................   Passed   42.58 sec
+      Start  20: canyon_visual_geometry
+ 7/25 Test   #4: expedition_services ..............   Passed   79.82 sec
+      Start 194: canyon_mines
+ 8/25 Test #199: canyon_floor_sweep ...............   Passed   62.70 sec
+      Start 200: canyon_resize
+ 9/25 Test #194: canyon_mines .....................   Passed   21.70 sec
+      Start 197: canyon_atlas
+10/25 Test #240: development_overrides ............   Passed   27.46 sec
+      Start 190: canyon_junction
+11/25 Test #200: canyon_resize ....................   Passed   13.30 sec
+      Start 193: canyon_camera
+12/25 Test #193: canyon_camera ....................   Passed    7.47 sec
+      Start 192: canyon_encounter
+13/25 Test #197: canyon_atlas .....................   Passed   14.38 sec
+      Start  14: expedition_save_resume
+14/25 Test #190: canyon_junction ..................   Passed   13.07 sec
+      Start 212: super_secret_delivery
+15/25 Test #192: canyon_encounter .................   Passed    6.40 sec
+      Start 214: secret_access_delivery
+16/25 Test #212: super_secret_delivery ............   Passed    8.93 sec
+      Start 215: latch_key_delivery
+17/25 Test #214: secret_access_delivery ...........   Passed    8.29 sec
+      Start 213: secret_contents_delivery
+18/25 Test #215: latch_key_delivery ...............   Passed    3.61 sec
+      Start 191: canyon_crossing
+19/25 Test  #14: expedition_save_resume ...........   Passed   15.86 sec
+      Start  57: source_projectile_motion
+20/25 Test #191: canyon_crossing ..................   Passed    1.78 sec
+      Start 117: gaper_family
+21/25 Test  #57: source_projectile_motion .........   Passed    0.54 sec
+      Start 105: horf_stationary_shooting
+22/25 Test #117: gaper_family .....................   Passed    0.69 sec
+23/25 Test #105: horf_stationary_shooting .........   Passed    0.65 sec
+24/25 Test #213: secret_contents_delivery .........   Passed   11.61 sec
+25/25 Test  #20: canyon_visual_geometry ...........   Passed   72.77 sec
+
+88% tests passed, 3 tests failed out of 25
+
+Total Test time (real) = 150.26 sec
+
+The following tests FAILED:
+	  3 - expedition_economy (Failed)
+	 11 - expedition (Failed)
+	 12 - expedition_pacing (Failed)
+Errors while running CTest

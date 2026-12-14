@@ -1,0 +1,27 @@
+UpdateCTestConfiguration  from :C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake/DartConfiguration.tcl
+Parse Config file:C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake/DartConfiguration.tcl
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 133
+    Start 133: maw_family
+
+133: Test command: C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\cmake\Release\deathward_maw_family_tests.exe
+133: Working Directory: C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+133: Test timeout computed to be: 1500
+133: NATURAL_MAW variant=0 seed=6 floor=1 room=2
+133: NATURAL_MAW variant=2 seed=10 floor=2 room=2
+133: NATURAL_MAW variant=1 seed=45 floor=2 room=3
+133: PASS Maw family: movement, timing, homing, linked orbit/release/regen, queue pressure, external config and seeded rooms
+1/1 Test #133: maw_family .......................   Passed   41.29 sec
+
+The following tests passed:
+	maw_family
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  41.39 sec

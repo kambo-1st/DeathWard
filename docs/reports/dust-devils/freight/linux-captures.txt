@@ -1,0 +1,10 @@
+status-actor=0
+status-play=0
+start-freight-camp
+status-freight-camp=0
+start-freight-suite
+status-freight-suite=0
+start-freight-guard
+status-freight-guard=0
+status-poses=0
+status-particles=0

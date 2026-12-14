@@ -1,0 +1,79 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 199: canyon_travel
+      Start   4: expedition_services
+      Start 196: canyon_expedition
+      Start 202: canyon_floor_sweep
+      Start 194: canyon_actors
+      Start 197: canyon_completion
+ 1/37 Test #194: canyon_actors ....................   Passed   38.34 sec
+      Start  20: canyon_visual_geometry
+ 2/37 Test #196: canyon_expedition ................   Passed   40.51 sec
+      Start 243: development_overrides
+ 3/37 Test #199: canyon_travel ....................   Passed   57.56 sec
+      Start 195: canyon_mines
+ 4/37 Test #202: canyon_floor_sweep ...............   Passed   61.60 sec
+      Start 200: canyon_atlas
+ 5/37 Test #197: canyon_completion ................   Passed   72.40 sec
+      Start 201: canyon_floor
+ 6/37 Test   #4: expedition_services ..............   Passed   81.82 sec
+      Start 203: canyon_resize
+ 7/37 Test #243: development_overrides ............   Passed   43.02 sec
+      Start 190: canyon_junction
+ 8/37 Test #195: canyon_mines .....................   Passed   28.26 sec
+      Start 193: canyon_camera
+ 9/37 Test #200: canyon_atlas .....................   Passed   25.13 sec
+      Start  14: expedition_save_resume
+10/37 Test #201: canyon_floor .....................   Passed   24.70 sec
+      Start 192: canyon_encounter
+11/37 Test #193: canyon_camera ....................   Passed   13.02 sec
+      Start 216: secret_contents_delivery
+12/37 Test #203: canyon_resize ....................   Passed   21.10 sec
+      Start 215: super_secret_delivery
+13/37 Test #190: canyon_junction ..................   Passed   26.00 sec
+      Start 217: secret_access_delivery
+14/37 Test #192: canyon_encounter .................   Passed   12.93 sec
+      Start 218: latch_key_delivery
+15/37 Test  #14: expedition_save_resume ...........   Passed   24.41 sec
+      Start 132: long_legs_and_sack
+16/37 Test #215: super_secret_delivery ............   Passed   12.96 sec
+      Start  96: loki_bosses
+17/37 Test #218: latch_key_delivery ...............   Passed    5.94 sec
+      Start 191: canyon_crossing
+18/37 Test  #96: loki_bosses ......................   Passed    2.90 sec
+      Start 142: boil_family
+19/37 Test #191: canyon_crossing ..................   Passed    4.03 sec
+      Start 110: black_globin_family
+20/37 Test #217: secret_access_delivery ...........   Passed   15.42 sec
+      Start 155: spider_pooter_movement_30hz
+21/37 Test #155: spider_pooter_movement_30hz ......   Passed    1.00 sec
+      Start 156: spider_pooter_movement_120hz
+22/37 Test #156: spider_pooter_movement_120hz .....   Passed    1.04 sec
+      Start 154: spider_pooter_movement
+23/37 Test #154: spider_pooter_movement ...........   Passed    1.03 sec
+      Start  97: hornfel_boss
+24/37 Test #216: secret_contents_delivery .........   Passed   32.86 sec
+      Start  57: source_projectile_motion
+25/37 Test  #57: source_projectile_motion .........   Passed    0.71 sec
+      Start 145: segmented_bosses
+26/37 Test #110: black_globin_family ..............   Passed   12.82 sec
+      Start 117: gaper_family
+27/37 Test #117: gaper_family .....................   Passed    0.92 sec
+      Start 105: horf_stationary_shooting
+28/37 Test #105: horf_stationary_shooting .........   Passed    1.08 sec
+      Start  77: monster_boss_components
+29/37 Test #132: long_legs_and_sack ...............   Passed   24.35 sec
+      Start  98: rail_passengers
+30/37 Test  #98: rail_passengers ..................   Passed    1.32 sec
+      Start  94: authored_rails
+31/37 Test  #94: authored_rails ...................   Passed    0.13 sec
+      Start 198: canyon_rail_completion
+32/37 Test  #77: monster_boss_components ..........   Passed    3.27 sec
+33/37 Test  #97: hornfel_boss .....................   Passed   10.13 sec
+34/37 Test #145: segmented_bosses .................   Passed    7.72 sec
+35/37 Test #142: boil_family ......................   Passed   21.37 sec
+36/37 Test  #20: canyon_visual_geometry ...........   Passed  110.66 sec
+37/37 Test #198: canyon_rail_completion ...........   Passed   48.34 sec
+
+100% tests passed out of 37
+
+Total Test time (real) = 185.29 sec

@@ -1,0 +1,35 @@
+145: SHELL_ARMOR pair_5=1 head_invulnerability=1 body_hp=112 armor=15 full_explosive_damage=1 atomic_spawn=1
+145: SHELL_MOTION diagonal=1 reflection=1 flesh_slowdown=1 aimed_triple=1 tail_fly_bomb=1
+145: SHELL_SPLIT promotion=1 reversed_endpoint=1 short_armor_retirement=1 detached_group=1 stationary_single=1 simultaneous_masks=15
+145: SHELL_LIFECYCLE cover_landing=1 water_landing=1 aggregate_reward_once=1 children_gate_clear=1 inactive_persistence=1
+145: SHELL_STAGE_FIXTURE seed=33 floor=2 room=10 width=32 depth=72
+145: SHELL_STAGE_FIXTURE seed=42 floor=2 room=10 width=80 depth=40
+145: SHELL_STAGE_FIXTURE seed=53 floor=1 room=10 width=32 depth=64
+145: SHELL_STAGE seeded_profiles=7 band=1 standard_only=1 double_arena=1
+145: SHELL_EXTERNAL immutable_snapshot=1 armor_speed=1 invalid_duplicate_rejected=1
+145: PASS Shell armor, movement, topology, attacks, landing, lifecycle and route
+1/4 Test #145: shell_boss .......................   Passed    5.95 sec
+77: BLOAT_LASERS down_pair=1 side_pair=1 no_up=1 immediate=1 owner_cleanup=1 cover=1
+77: BLOAT_ATTACK form=0 action=0 shots=0 summons=0 peak=1.3
+77: BLOAT_ATTACK form=0 action=1 shots=8 summons=0 peak=1.99841
+77: BLOAT_ATTACK form=0 action=2 shots=8 summons=0 peak=5.0987
+77: BLOAT_ATTACK form=3 action=0 shots=0 summons=2 peak=1.3
+77: BLOAT_ATTACK form=3 action=1 shots=2 summons=0 peak=1.99841
+77: BLOAT_ATTACK form=3 action=2 shots=3 summons=0 peak=5.0987
+77: BLOAT_STAGE seed=0 floor=5 band=3 form=0 completion=1
+77: BLOAT_STAGE seed=1 floor=5 band=2 form=0 completion=1
+77: BLOAT_STAGE seed=4 floor=4 band=2 form=3 completion=1
+77: BLOAT_STAGE seed=6 floor=3 band=3 form=3 completion=1
+77: BLOAT_STARTING_KIT form=0 hp=6 seconds=25.8167 kills=1
+77: BLOAT_STARTING_KIT form=3 hp=6 seconds=41.7833 kills=10
+77: PASS Bloat forms, real lasers/ballistics, owned eyes and Chargers
+2/4 Test  #77: bloat_boss_and_chargers ..........   Passed    8.82 sec
+196: PASS record seed 42 floors 7 fights 49 visits 84
+197: PASS record seed 10 floors 6 fights 43 visits 72
+197: YARD hornfel_special_5225 pits 12 open centres 4 samples 11940 in rock at entrances 57
+196: PASS replay seed 42 floors 7 fights 49 visits 84
+3/4 Test #196: canyon_completion ................   Passed   52.94 sec
+197: PASS replay seed 10 floors 6 fights 43 visits 72
+4/4 Test #197: canyon_rail_completion ...........   Passed   64.45 sec
+100% tests passed, 0 tests failed out of 4
+Total Test time (real) =  64.60 sec

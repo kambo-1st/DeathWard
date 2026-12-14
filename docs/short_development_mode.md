@@ -72,6 +72,252 @@ campaign location (`~/.local/share/deathward` on Linux). An explicit
 Personal saves and existing booth sessions are not loaded or overwritten.
 The frozen GDS release packages do not contain this new development option.
 
+## Persistent canyon expedition
+
+To check movement, try the [short crossing, three lookouts and first two floors](reports/dust-devils/motion/README.md). The three routes share the same player controls and firing cue. The 15-room experiment doubles ordinary groups. The default expedition uses one copy.
+
+The [desktop report](reports/dust-devils/desktop/README.md) records the current Windows development build and launch path. From its Release directory, run `.\deathward.exe --canyon-expedition --seed 42` in PowerShell. Use a fresh save when changing development builds. On Linux, run the following command from the project directory.
+
+```sh
+./build/deathward --canyon-expedition --seed 42
+```
+
+This starts a run in the main game without the hub or the visitor reset. The [nine-room route](#generated-canyon-floor) is the first floor. Take the boss reward if you want it, then use **E** at **Next Floor**. The map starts unexplored on each new floor. Items, remaining health, coins, keys and dynamite travel with you. A golden key expires at the floor boundary. The last exit finishes the run.
+
+Roughshod chooses four to eight floors from the seed. Seed 42 starts with nine rooms and grows by one each floor, ending with fifteen on floor seven. The opening shop sells items by contact. On later floors, bring keys and use **E** at the trader to inspect prices. **M** opens the map. **Q** places dynamite and **Space** dodges.
+
+For a mid-run check of the pursuit boundaries, [load seed 5, floor 3 or 4](reports/dust-devils/containment/README.md#play-a-specific-fight). Watch the bees slide along the cliff or resume just as two enemies appear beside a closed gate. [Compare the screenshots](reports/dust-devils/containment/compare.html).
+
+To start at the moment the doors close on a boss, [copy a fight checkpoint](reports/dust-devils/bosses/README.md#play-a-specific-fight). Seed 10, floor 3 opens the rail yard. Seed 42, floors 3, 5 and 7 open the ore train, bandit and miner. The [comparison page](reports/dust-devils/bosses/compare.html) shows the fights and matched Dust Devils character scales.
+
+To start on floors 2–7 with earned health, money and upgrades, [copy one of the recorded seed 42 saves](reports/dust-devils/completion/README.md#play-a-later-floor). The replay test can regenerate them after a rebuild.
+
+**Esc → Save and Quit** saves the active expedition. Repeat the command to resume in pause. The Linux default is `~/.local/share/deathward/canyon-expedition/campaign.save` with the usual data-directory overrides. Use a distinct `--save PATH` for a second run. Keep the executable that created the file. The build compatibility check protects an unfinished run from being loaded into a different simulation. Seed, preset and experiment arguments only initialize new expeditions.
+
+### Changing the floor schedule
+
+```sh
+./build/deathward --canyon-expedition --short-dev --seed 42 --fps-cap 60 --save build/exp-play/campaign.save
+```
+
+1. Pause and open **Game Tuning → Rooms → Size and routes**. Set **Rooms per floor** to the starting count. Leave **Grow on later floors** on for Roughshod’s increments, capped at fifteen, or turn it off for a fixed count. The help panel shows the applied schedule with the active floor in brackets.
+2. Review and apply the draft. A change to the current layout or population rebuilds the floor. A change that only affects later floors keeps the current layout. Room dimensions and population have separate settings.
+3. Save the experiment to JSON. Use `--overrides FILE` with `--short-dev` and a fresh save path to start another expedition with those settings. A resumed run keeps the settings applied at its last checkpoint.
+
+Use [the expedition report](reports/dust-devils/expedition/README.md) to compare the two shops, the plateau restore and the final exit. The single-floor review below remains available for faster retries.
+
+## Generated canyon floor
+
+```sh
+./build/deathward --short-dev --canyon-floor
+```
+
+This is the first playable generated floor. It uses seed 42 by default. Change it with `--seed NUMBER`. The two smaller reviews below keep their own layouts and room labels.
+
+**A route to try on seed 42**
+
+1. Start at the wagon in **1**. The ground trail toward the upper right runs under the bridge to **5**. The two groups overhead should stay idle.
+2. Clear **5** and take the stairs to **3**. Cross to **4** and slide back down to **1**. Use **Ctrl+F5** and **Ctrl+F6** upstairs to save and reload in the same session with the same build and settings.
+3. Visit the treasure in **8** and the shop in **7** from the entrance. The ground loop is **1 → 2 → 6 → 5 → 1**. Open **M** or click the minimap. **Dev Reveal Map** previews the layout. Click a cleared destination and press **Enter** to walk there.
+4. Take the branch from **6** into **9**. Defeat the boss, collect the physical reward and use the exit to finish the review. For a faster inspection use **F2** for invulnerability and **Shift+F3** to clear a fight.
+
+### Canyon map and HUD
+
+[Compare the map and HUD with Dust Devils](reports/dust-devils/atlas/compare.html) or [open the numbered seed 42 export](reports/dust-devils/atlas/legend.png).
+
+- Press **M** or click the floating map. The gold star shows your location, teal ticks mark cleared rooms and the white ring marks your selection. **Dev Reveal Map** previews the surface without recording a visit, opening doors or exposing hidden mine pockets. **M** or **Esc** returns to the game and clears reveal.
+- After clearing both upper encounters, descend to the wagon. Select **Bandit Bluff** on the map. The dotted path returns through the road and west stairs. **Travel Here** or **Enter** starts the walk. Move, dodge or shoot to cancel. Travel does not spend keys.
+- **Save Map** includes a numbered key. **Save Terrain** gives a clean survey. Both go into the current session’s `maps/` directory.
+- Use **Space** and watch the slim gold meter refill under the hearts. Use **C** for a charged item. In the guardian fight, watch the unnamed red health bar at the bottom.
+
+### Hidden mines
+
+```sh
+./build/deathward --short-dev --canyon-floor --seed 13 --overrides docs/reports/dust-devils/mines/mines.json --fps-cap 60
+```
+
+This seed and [11-room preset](reports/dust-devils/mines/mines.json) give nine surface rooms and two hidden rooms. The preset does not place an item or grant the player extra equipment. Other seeds and room counts can have fewer mines.
+
+1. Open **M** and try **Dev Reveal Map**. Both entrances stay hidden. Close the map.
+2. **Shift+I** grants one real Prospector’s Key for this test in short-dev generated canyons. It has its usual health, luck and key effects. Press **M** again. The two cream arches are entrances. Select one to inspect it. Walking and dynamite are still required.
+3. From the start, take the right-hand branch on the full map to **clearing 2**. Clear it and walk to the cliff on its lower-right side. Use [the before and after frames](reports/dust-devils/mines/compare.html) to locate the spot. Stand close to the cliff, press **Q**, then step away. Walk into the exposed timber frame to enter. The first opening can be partly hidden by the near cliff. Rotate with the middle mouse button to see it from the other side.
+4. Collect the three coins and avoid the four pits. **Ctrl+F5** saves and **Ctrl+F6** reloads this run in the current session. Walk back into the mine frame to return. The second mine is near **clearing 6** on the branch below clearing 2.
+5. In **Game Tuning → Rooms → Special rooms and rewards**, turn off **Prospector’s Key marks mines** and Apply. This hides the symbols immediately without changing the map, the inventory or the opened entrances. Save the experiment to reuse this choice with `--overrides`.
+
+### Shooting on the stairs
+
+In the default nine-room canyon, take the road **1 → 5** under the bridge. Clear **5** and climb the west stairs to **3**. Wait until the upper fight starts, then back down a few steps. The seal is now at the foot of the stairs. The pursuer can follow you onto them. The stationary shooter can fire down while it has a clear view. The lip can shield you when you retreat farther down.
+
+Hold the right mouse button over the pursuer to fire down the slope. At the original camera angle, **Up + Right** fires down these stairs and **Down + Left** fires up. The horizontal direction stays fixed. The game accounts for an active target's height only along that direction. There is no automatic fire. **Ctrl+F5** and **Ctrl+F6** can save and restore the active fight in this session. [See the measured exchange and screenshots](reports/dust-devils/encounters/README.md).
+
+**Change the floor while playing**
+
+Open **Esc → Game Tuning → Rooms → Size and routes**. Enter 9–15 rooms, 1–4 copies of each ordinary group, the nominal size range and the room scale in 1% steps. Use **Apply & rebuild floor**. A count change returns the player to the starting room. Live-only Apply leaves the floor draft pending. The generated floor starts at 1× population. The original booth mode retains its 4× multiplier.
+
+Save the experiment from Game Tuning. Load it in a new session with the same seed.
+
+```sh
+./build/deathward --short-dev --canyon-floor --seed 42 --overrides /path/to/experiment.json
+```
+
+### Wheels, wings and carriers
+
+Use `python3 scripts/canyon-review.py motherlode --short-dev` and press **Esc**. Watch the loaded wheels rise on the left. Try `boulder` to play through the split, `wildfire` for the jumping hare or `diveview` for the diving bird. Each launch uses a private copy. [Open all 48 comparisons](reports/dust-devils/riders/compare.html) or see [the coverage and remaining cases](reports/dust-devils/riders/README.md).
+
+### Mine carts and hot coals
+
+Use `python3 scripts/canyon-review.py brazier --short-dev` and press **Esc**. Follow the moving fire left of the player. Try `crosswind` for a closer view, `doused` for the spent ring, `bend` for the loaded cart just before a turn or `spark` for a hot coal in the air. Your inputs will change the outcome. The [18 before-and-after views](reports/dust-devils/freight/compare.html) follow identical inputs. [Play and verification notes](reports/dust-devils/freight/README.md) cover the cart scale and limits on curves.
+
+### Leaps, throws and charges
+
+Use `python3 scripts/canyon-review.py pitcher --short-dev` and press **Esc**. Look left of the player for a green coat lifting a clay pot. The rabbit crosses the fight. Try `bound` for the short jump, `skyward` for the high leap, `pounce` for the spider, `thunder` for the heavier buffalo and `flask` for the blue coat. Enable helpers in **Game Tuning → View** to compare the targeting circles. Each launch uses a private copy. [Generate the saves and compare the frames](reports/dust-devils/leaps/README.md).
+
+### Fitted rail yards
+
+Use `python3 scripts/canyon-review.py 38-3-boss --short-dev` and press **Esc** to play the repaired yard. The track now follows the open ground around the right bend and the lower loop. Use `10-3-boss` for the earlier layout that already fit. [Compare the four changed layouts](reports/dust-devils/rails/compare.html) or [recreate the saves](reports/dust-devils/rails/README.md#reproduce).
+
+### The mask and the iron hatches
+
+Run `python3 scripts/canyon-review.py mask --short-dev` and press **Esc**. Look left for the turquoise mask. Shoot the pursuer and track the two targets. Use `parting` to start after the split. Use `crank` for the iron hatch. The blue stone on top turns red when ordinary shots deal damage. Try `violet` to see the eagle take a hit as it charges. [Choose a starting point](reports/dust-devils/shells/README.md#play-a-fight) or [compare the two versions](reports/dust-devils/shells/compare.html). **Game Tuning → View** retains zoom, helper visibility and experiment export. [Recreate the checkpoints](reports/dust-devils/shells/README.md#reproduce) if the build changes.
+
+### Burrowers, eagles and ore carts
+
+Run `python3 scripts/canyon-review.py rise --short-dev` to begin before the burrower fires on floor 8. Press **Esc**. Try `talon` for the ordinary eagle, `violet` for a hit during the homing attack or `double` for opposing shots. In **Game Tuning → View**, switch helpers on or change the zoom and save the experiment. [Choose a starting point](reports/dust-devils/quills/README.md#play-a-fight) or [compare the two versions](reports/dust-devils/quills/compare.html). The launcher works with private copies. If the build or saves change, [recreate the checkpoints](reports/dust-devils/quills/README.md#reproduce) with matching executables.
+
+### Cacti and spider nests
+
+Run `python3 scripts/canyon-review.py open --short-dev`. Press **Esc** to watch the violet sack above the player release a spider. Use `rattle` to see a shake without a birth, `scuttle` for a walking cactus or `bud` to watch a scatter attack. [All 16 starting saves](reports/dust-devils/growths/README.md#play-a-fight) open in the main game using private copies. In **Game Tuning → View**, change zoom or helpers and save the experiment to reuse the settings. [Open the comparison gallery](reports/dust-devils/growths/compare.html).
+
+### Stone wheels and traps
+
+Run `python3 scripts/canyon-review.py axes --short-dev`. Press **Esc**. Look just below and to the right of the player. The orange tips point along the *next* four shots. Try `draw` for the moving blue fragments, `quake` for the jump or `ember` for the beam. [Choose from 13 moments](reports/dust-devils/wheels/README.md#play-a-fight) or [compare the two renderers](reports/dust-devils/wheels/compare.html). Each run uses a private copy. Use **Game Tuning → View** to change zoom and helpers, then save an experiment to reuse the settings.
+
+### Iron guards and scavengers
+
+Run `python3 scripts/canyon-review.py guard --short-dev`. Press **Esc** and circle the guard. Its iron plate blocks ordinary shots from the front. Aim at the red side. Try `pair` for the moment the ore separates, `hinge` to fight the original carrier or `rust` for the red bird. [All nine fights](reports/dust-devils/iron/README.md#play-a-fight) use a private copy of earned progress. **Game Tuning → View** controls zoom and helpers. You can export your settings from the same editor.
+
+### Lanterns and stone spiders
+
+Start with `python3 scripts/canyon-review.py lamp --short-dev` and press **Esc**. Look for the bright stone just above and to the right of the player. Step aside before the beam fires. Replace `lamp` with `return` to see the returning cart, `husk` to follow the splitting insect or `spurs` for the spider's four-way volley. In **Game Tuning → View**, turn helpers on to compare the guide lines with the bright stones on its back. Turn them off to judge the warning by itself. Each launch starts from a fresh copy. [See the 12 checkpoints](reports/dust-devils/lanterns/README.md#play-a-fight) or use `python3 scripts/canyon-review.py --list` for the full selection.
+
+### Vegetation and campsite
+
+Run `python3 scripts/canyon-review.py camp --short-dev` to begin beside the [seed 42 entrance fire](reports/dust-devils/camp/README.md). Press **Esc** and walk through the ring. It is decorative. Hostile fireplaces keep their own damage and effects. [Compare the light](reports/dust-devils/camp/compare.html) as the player returns under the bridge.
+
+The [entrance](reports/dust-devils/plants/entrance-roughshod.png) also has a stopped cart, sacks, a barrel, a lantern and a woodpile beside the tracks. Open **Esc → Game Tuning → View** and type a vegetation percentage. **Apply** updates the current scene. At 0% the rocks, cargo and tracks remain. At 250% the renderer uses one Dust Devils sampling pass. At 500% it includes a second plant pass. Save the experiment to carry this through `--overrides`. To check room size, change the scale under **Rooms** and choose **Apply & rebuild floor**. In the [comparison](reports/dust-devils/plants/compare.html), choose **Same terrain → Plants only** for the silhouettes or scroll down to see the playable camp at 75%, 110% and 150%.
+
+### Five elevated fights
+
+Use the [15-room experiment](reports/dust-devils/floor/fifteen.json) to play all five. The experiment sets ordinary groups to 2×. Lower **Enemy population** to 1 in Game Tuning for a quieter review.
+
+```sh
+./build/deathward --short-dev --canyon-floor --seed 42 --overrides docs/reports/dust-devils/floor/fifteen.json --fps-cap 60
+```
+
+On this map the bridge is between **3** and **4**, above the road between **5** and **6**. For the other three lookouts, take **1 → 2**. The west stairs in **2** lead to **10** (Smuggler’s Perch). Return to **2**, go north to **7** and climb to **9** (Signal Ridge). Return to **7**, head west to **8** and climb to **11** (Sun Temple). All three stairways work in both directions. Open **M** and select **Dev Reveal Map** to see the entire route.
+
+Changing the room count changes the layout. The bridge pair is always present. Floors with 13, 14 and 15 rooms include one, two and three additional elevated encounters respectively. With a fixed room count and seed, changing the room size preserves the selected connections. The [lookout report](reports/dust-devils/lookouts/README.md) includes the map, captures and automated checks.
+
+The generated layout uses Dust Devils connection spacing. The legacy route length control is hidden here. A saved experiment carries the settings. The Ctrl+F5 checkpoint carries current play progress separately. The [floor report](reports/dust-devils/floor/README.md) lists the evidence and remaining work.
+
+## Comparing the cliffs
+
+The [interactive comparison](reports/dust-devils/cliffs/compare.html) shows the original Dust Devils and native Roughshod walls from the same camera. Switch between the passage and the west plateau. The [audit report](reports/dust-devils/cliffs/README.md) includes gameplay views with props, measurements at four room sizes and commands for recreating the comparison. The following two commands open the playable reviews in Roughshod.
+
+## Elevated crossing
+
+[Compare the actors](reports/dust-devils/actors/compare.html) at the same camera angle before and after the size and stair adjustments. The left and right arrow keys cycle through 12 matched crops. In the game, watch the near boot on the west steps and the pursuers at the rail. The [15-room review](#five-elevated-fights) adds all three lookout stairways.
+
+```sh
+./build/deathward --short-dev --canyon-crossing
+```
+
+This opens the main game on the seed 42 crossing. It starts in room **1**.
+The two ground rooms are quiet. Each upper room has eight enemies at the
+default settings. Use **F2** for invincibility if you want to inspect the route.
+
+1. Follow the tracks under the bridge toward the upper right of the starting
+   view. Walk back and check that the deck fades and both groups stay idle.
+2. In **3**, turn left toward the wooden stairs. Climb into **20**, clear it,
+   then cross the bridge into **21**. Its fight starts separately. When both
+   fights are clear the bridge on the minimap turns teal.
+3. Pick up the reward. **Ctrl+F5** writes a separate `crossing.save` beside
+   the current short-development session file. **Ctrl+F6** reloads it during
+   play. The slot requires the same build, session, layout and balance settings.
+   Game Tuning exports remain separate. The campaign is untouched.
+4. Follow the painted chevrons downhill to **1**. Open **M**, select **21**
+   and press **Enter**. The return walk uses **3 → 20 → 21**. Manual movement,
+   dodging or firing cancels it.
+
+The [room controls](#resize-the-clearings) resize the two ground clearings.
+Changing the seed regenerates the mesa rims and heights from the Dust Devils survey. Changing the room dimensions leaves those profiles intact.
+There is no boss or exit in this four-room review. To run the desktop checks
+and save screenshots, use
+`./build/deathward_gds_tests --canyon-crossing build/crossing-captures`.
+The crossing models come from the Frontier and Town packs. The Blender
+exporter is [scripts/export_canyon_crossing.py](../scripts/export_canyon_crossing.py).
+
+### Player and camera comparison
+
+[Inspect eight paired views](reports/dust-devils/camera/compare.html) or open the [measurements](reports/dust-devils/camera/README.md). In the seed 42 crossing, keep the default 165% zoom and walk from the sunny approach to the road beneath the bridge. The deck should fade before it hides the cowboy. Walk back and re-enter from the opposite direction.
+
+On the west stairs, watch the boots and the contrast against the railing. The path follows a continuous slope underneath the individual steps. Try rotating the camera with the middle mouse button, zooming and clicking on the road and deck at the same spot. Press **K** to switch on the sandstorm, then again to return to the quiet drifting dust.
+
+## Two-room canyon review
+
+The [Dust Devils transfer](dust_devils_transfer.md) review runs in the main game on the two-room canyon.
+
+```sh
+./build/deathward --short-dev --canyon-junction
+```
+
+You start at the edge of a quiet clearing. Follow the pass toward the lower right.
+The second clearing seals for one ordinary fight. Clear it and walk back, then
+return to check that the enemies stay gone. Use the mouse wheel to zoom and
+drag with the middle button to inspect both cliff faces. F2 toggles invincibility.
+
+The saved 165% zoom matches the reference orthographic framing. The camera
+looks down at 43° from a 45° diagonal and leads the moving player slightly.
+Game Tuning → View changes vegetation live. 250% gives one reference pass
+with Synty plants. Lower settings thin the plants and higher settings add a
+second population. Neither changes rock placement or the wagon tracks.
+
+### Try the map
+
+1. Click the floating minimap or press **M**. The map pauses the fight. The
+   minimap shows the next trail, while the full map hides unvisited terrain.
+2. **Dev Reveal Map** previews the terrain. Select the second room. Travel
+   stays disabled until you have visited and cleared it. **Esc** or **M**
+   returns to play and resets reveal. In this mode **Left Ctrl + M** is
+   the developer rescue shortcut.
+3. Walk into the second clearing, open the map during combat and check both
+   markers. Clear it, select the first clearing and press **Enter** or click
+   **Travel Here**. WASD, shooting and dodge cancel automatic walking.
+4. **Save Map** exports numbered terrain. **Save Terrain** exports a clean
+   image. Both include the whole two-room survey at 3172 × 1984 in the
+   current short-development session's `maps/` directory. Repeated exports
+   use new filenames.
+
+### Resize the clearings
+
+Use **Esc → Game Tuning → Rooms → Size and routes**. Try 110% to 111%, then
+75% and 150%. Choose **Apply & rebuild floor** to regenerate in place. The
+entrance uses the minimum span on both axes. The second room uses the
+maximum width and minimum depth. Automatic uses the pacing range. The pass
+keeps the bend and edge gap from Dust Devils seed 42, rooms 1 and 11. The
+ordinary route length control has no effect in this review. A different
+`--seed` varies cliff noise and gameplay while retaining this reference path.
+
+Save settings in Game Tuning and reload with
+`--short-dev --canyon-junction --overrides FILE`. The review has no campaign
+resume, boss, upper rooms or floor exit. Omit `--canyon-junction` for the
+regular short-development floor.
+
+To repeat the automated walk and capture the native views, use
+`./build/deathward_gds_tests --canyon-junction build/junction-captures`
+on a desktop with a graphics display. The test driver uses invincibility
+during combat. Interactive play starts with normal health and damage.
+
 ## Tools
 
 During play:

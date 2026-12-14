@@ -1,0 +1,22 @@
+Initial pedestal return before the diagonal-first correction
+MISS room 9 at -0.844587,68.3022 goal 4.03803,49.7352 message Scatter Cylinder
+CONTEXT steps 3500 movement 1 from -0.999966,0.85,68.9925 at -0.844587,0.85,68.3022 center 0.671407,68.2707 target y 0.85 start blocked 0 target blocked 0 LOS 0 paths 2 small 2 reward 0 shop 0 story 0 exit 0
+FAIL walk
+
+First cover projection check and stair-pursuit regression
+  what():  motion round cover slide
+retreat -14.997 1.30331 -11.1048
+FAIL Canyon junction: native pursuer reaches slope
+
+Sun Temple click target before projecting the destination
+stalled -95.2554,-94.4914 -> -93.6872,-99.4275 path=0 sight=1
+
+Exploratory third-floor continuation before the pursuer and click-target corrections
+ARRIVE 42 floor 3 of 7 rooms 11 hp 4 keys 2 funds 33 items 4 boss 19
+RESULT room 5 shots 11 hp 0 left 5 pos 0.352804,-11.627
+FAIL combat
+
+Windows incremental build
+FAIL Cannot place raised canyon encounter in room 3
+opening process 62592 Roughshod | Canyon expedition at 5.1014604 seconds
+Exit -1073741819

@@ -1,0 +1,71 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start  19: canyon_visual_geometry
+      Start  58: spitty_family
+      Start  86: charger_variants
+      Start 134: hosts
+ 1/33 Test #134: hosts ............................   Passed  100.43 sec
+      Start 203: canyon_travel
+ 2/33 Test  #86: charger_variants .................   Passed  188.30 sec
+      Start 135: hard_host
+ 3/33 Test #203: canyon_travel ....................   Passed   90.92 sec
+      Start 206: canyon_floor_sweep
+ 4/33 Test  #19: canyon_visual_geometry ...........   Passed  216.79 sec
+      Start 247: development_overrides
+ 5/33 Test  #58: spitty_family ....................   Passed  233.70 sec
+      Start  85: creature_cycles
+ 6/33 Test #135: hard_host ........................   Passed   51.90 sec
+      Start 142: boil_family
+ 7/33 Test #206: canyon_floor_sweep ...............   Passed   68.58 sec
+      Start  97: hornfel_boss
+ 8/33 Test #247: development_overrides ............   Passed   61.91 sec
+      Start 198: canyon_expedition
+ 9/33 Test #142: boil_family ......................   Passed   48.43 sec
+      Start 141: leapers
+10/33 Test  #97: hornfel_boss .....................   Passed   31.11 sec
+      Start 207: canyon_resize
+11/33 Test #198: canyon_expedition ................   Passed   22.53 sec
+      Start 196: canyon_actors
+12/33 Test  #85: creature_cycles ..................   Passed   71.30 sec
+      Start  20: canyon_plant_windows
+13/33 Test #207: canyon_resize ....................   Passed   18.91 sec
+      Start 205: canyon_floor
+14/33 Test #141: leapers ..........................   Passed   27.17 sec
+      Start 201: canyon_rail_clearance
+15/33 Test  #20: canyon_plant_windows .............   Passed   14.85 sec
+      Start  13: expedition_save_resume
+16/33 Test #196: canyon_actors ....................   Passed   21.96 sec
+      Start 190: canyon_junction
+17/33 Test #205: canyon_floor .....................   Passed   18.47 sec
+      Start 197: canyon_mines
+18/33 Test  #13: expedition_save_resume ...........   Passed   22.20 sec
+      Start 102: gurgle_splasher_physical_lobs
+19/33 Test #190: canyon_junction ..................   Passed   23.11 sec
+      Start 204: canyon_atlas
+20/33 Test #201: canyon_rail_clearance ............   Passed   32.13 sec
+      Start 195: canyon_camp
+21/33 Test #197: canyon_mines .....................   Passed   25.19 sec
+      Start 192: canyon_encounter
+22/33 Test #204: canyon_atlas .....................   Passed   14.85 sec
+      Start  98: rail_passengers
+23/33 Test #195: canyon_camp ......................   Passed   13.69 sec
+      Start 193: canyon_camera
+24/33 Test #102: gurgle_splasher_physical_lobs ....   Passed   21.14 sec
+      Start 194: canyon_dust
+25/33 Test #192: canyon_encounter .................   Passed    9.61 sec
+      Start 191: canyon_crossing
+26/33 Test #191: canyon_crossing ..................   Passed    3.04 sec
+      Start 129: hardy_family
+27/33 Test #193: canyon_camera ....................   Passed    7.04 sec
+      Start 137: trite
+28/33 Test #194: canyon_dust ......................   Passed    5.69 sec
+      Start 115: danny_family
+29/33 Test #129: hardy_family .....................   Passed    3.66 sec
+      Start  94: authored_rails
+30/33 Test #115: danny_family .....................   Passed    1.39 sec
+31/33 Test  #94: authored_rails ...................   Passed    1.13 sec
+32/33 Test  #98: rail_passengers ..................   Passed   11.01 sec
+33/33 Test #137: trite ............................   Passed    3.74 sec
+
+100% tests passed, 0 tests failed out of 33
+
+Total Test time (real) = 372.71 sec

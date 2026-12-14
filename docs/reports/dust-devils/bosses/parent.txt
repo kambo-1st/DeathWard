@@ -1,0 +1,44 @@
+BASELINE e20c8aa9 deathward_shell_tests
+SHELL_ARMOR pair_5=1 head_invulnerability=1 body_hp=112 armor=15 full_explosive_damage=1 atomic_spawn=1
+SHELL_MOTION diagonal=1 reflection=1 flesh_slowdown=1 aimed_triple=1 tail_fly_bomb=1
+SHELL_SPLIT promotion=1 reversed_endpoint=1 short_armor_retirement=1 detached_group=1 stationary_single=1 simultaneous_masks=15
+One aggregate reward after all bodies, surviving offspring still blocks clearance
+EXIT 1
+CURRENT deathward_shell_tests
+SHELL_ARMOR pair_5=1 head_invulnerability=1 body_hp=112 armor=15 full_explosive_damage=1 atomic_spawn=1
+SHELL_MOTION diagonal=1 reflection=1 flesh_slowdown=1 aimed_triple=1 tail_fly_bomb=1
+SHELL_SPLIT promotion=1 reversed_endpoint=1 short_armor_retirement=1 detached_group=1 stationary_single=1 simultaneous_masks=15
+One aggregate reward after all bodies, surviving offspring still blocks clearance
+EXIT 1
+BASELINE e20c8aa9 deathward_bloat_tests
+BLOAT_LASERS down_pair=1 side_pair=1 no_up=1 immediate=1 owner_cleanup=1 cover=1
+BLOAT_ATTACK form=0 action=0 shots=0 summons=0 peak=1.3
+BLOAT_ATTACK form=0 action=1 shots=8 summons=0 peak=1.99841
+BLOAT_ATTACK form=0 action=2 shots=8 summons=0 peak=5.0987
+BLOAT_ATTACK form=3 action=0 shots=0 summons=2 peak=1.3
+BLOAT_ATTACK form=3 action=1 shots=2 summons=0 peak=1.99841
+BLOAT_ATTACK form=3 action=2 shots=3 summons=0 peak=5.0987
+CHARGER immediate_cardinal=1 locked_heading=1 untargeted_wander=1 los=1 collision_recovery=1
+BLOAT_STAGE seed=0 floor=5 band=3 form=0 completion=1
+BLOAT_STAGE seed=1 floor=5 band=2 form=0 completion=1
+BLOAT_STAGE seed=4 floor=4 band=2 form=3 completion=1
+BLOAT_STAGE seed=6 floor=3 band=3 form=3 completion=1
+BLOAT_STARTING_KIT form=0 hp=0 seconds=42.6333 kills=0
+FAIL starting 6 half-heart units/24-damage kit defeats boss without items/bombs/invulnerability
+EXIT 1
+CURRENT deathward_bloat_tests
+BLOAT_LASERS down_pair=1 side_pair=1 no_up=1 immediate=1 owner_cleanup=1 cover=1
+BLOAT_ATTACK form=0 action=0 shots=0 summons=0 peak=1.3
+BLOAT_ATTACK form=0 action=1 shots=8 summons=0 peak=1.99841
+BLOAT_ATTACK form=0 action=2 shots=8 summons=0 peak=5.0987
+BLOAT_ATTACK form=3 action=0 shots=0 summons=2 peak=1.3
+BLOAT_ATTACK form=3 action=1 shots=2 summons=0 peak=1.99841
+BLOAT_ATTACK form=3 action=2 shots=3 summons=0 peak=5.0987
+CHARGER immediate_cardinal=1 locked_heading=1 untargeted_wander=1 los=1 collision_recovery=1
+BLOAT_STAGE seed=0 floor=5 band=3 form=0 completion=1
+BLOAT_STAGE seed=1 floor=5 band=2 form=0 completion=1
+BLOAT_STAGE seed=4 floor=4 band=2 form=3 completion=1
+BLOAT_STAGE seed=6 floor=3 band=3 form=3 completion=1
+BLOAT_STARTING_KIT form=0 hp=0 seconds=42.6333 kills=0
+FAIL starting 6 half-heart units/24-damage kit defeats boss without items/bombs/invulnerability
+EXIT 1

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · The entrance camp</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,40px);max-width:1280px;background:#171c20;color:#fff4db;font:16px/1.5 system-ui,sans-serif}
+header,nav,.labels,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.labels,.options{justify-content:space-between}
+h1{font:600 clamp(28px,4vw,48px)/1.15 Georgia,serif;margin:4px 0 16px}
+small{font-size:.77rem;letter-spacing:.14em;color:#e5af7a}
+p{color:#d8d1c5;max-width:88ch}
+a{color:#ffd090}
+button{color:inherit;background:#253034;border:1px solid #53605f;font:inherit;cursor:pointer;padding:7px 14px;border-radius:4px}
+button:hover,button:focus-visible{border-color:#ffcf77}
+button[aria-pressed=true]{color:#241b0e;background:#ffc26f;border-color:#ffc26f}
+.labels button{font-size:.9rem}
+#crop{position:relative;overflow:hidden;aspect-ratio:8/5;margin:8px 0;background:#000;isolation:isolate;touch-action:pan-y}
+img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;transform-origin:var(--x,50%) var(--y,50%)}
+#layer{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#crop::after{content:"";position:absolute;left:var(--cut);top:0;bottom:0;width:1px;background:#ffca74}
+.close img{transform:scale(6);image-rendering:pixelated}
+.close{cursor:crosshair}
+input{accent-color:#ffc26f}
+#split{width:100%;margin:0 0 12px}
+.options label{display:flex;align-items:center;gap:5px}
+:focus-visible{outline:2px solid #ffeea4;outline-offset:3px}
+.pair{display:flex;gap:12px;flex-wrap:wrap}
+.pair a{flex:1 0 280px;min-width:0}
+.pair img{position:static;height:auto}
+</style>
+<header><div><small>ROUGHSHOD &nbsp; / &nbsp; CANYON EXPEDITION</small><h1>The entrance camp</h1></div>
+<a href="README.md">Play the review</a></header>
+<nav aria-label="View"></nav>
+<p id="desc"></p>
+<div class="labels"><button id="left">Dust Devils</button><button id="right">Roughshod</button></div>
+<div id="crop" style="--cut:50%"><img id="native" alt="Roughshod"><div id="layer"><img id="source" alt="Dust Devils"></div></div>
+<input type="range" min="0" max="100" step="0.5" value="50" id="split" aria-label="Dust Devils share">
+<div class="options">
+<label><input type="checkbox" id="zoom"> Magnify 6× and follow pointer</label>
+<a href="../dust/compare.html">Airborne dust ↗</a></div>
+<p>Drag the slider or select a game name to see a full image. The first three views show both games. The final three use each game’s actual flame effect and lens with the surrounding scene hidden.</p>
+<h2>Generated expedition · Roughshod</h2>
+<p>Seed 42 uses the game’s configured room sizes. Walk from the start to the stone ring to inspect the wagon, firewood and tracks.</p>
+<div class="pair"><a href="entrance-roughshod.png"><img alt="Entrance" src="entrance-roughshod.png"></a><a href="wagon-roughshod.png"><img alt="Camp by the wagon" src="wagon-roughshod.png"></a></div>
+<script>
+const $=id=>document.getElementById(id);
+const views=[
+ ['near','Beside the fire','Both cameras centre on the fire. Roughshod keeps the stone ring, woodpile, ground and tracks from its Western assets.'],
+ ['south','From the south','The player arrived from the start. The light is on. The larger Roughshod room puts the ring farther from the bridge.'],
+ ['north','From the north','The player came back from the north. The fire keeps burning. The local light stays off until re-entry.'],
+ ['kindle','Flames','The first frame at an eight-unit camera span. The colour and shape come from ten octahedra.'],
+ ['spark','Embers','At 0.625 seconds, look for rising embers and the width of the soft halo.'],
+ ['distant','At play scale','At 1.875 seconds with a 21.6-unit camera span. Thin edges can land on different sample positions.']
+];
+function split(v){$('split').value=v;$('crop').style.setProperty('--cut',v+'%')}
+function options(){
+ $('crop').classList.toggle('close',$('zoom').checked);
+}
+$('zoom').onchange=options;
+$('split').oninput=e=>split(e.target.value);
+$('left').onclick=()=>split(100);
+$('right').onclick=()=>split(0);
+$('crop').onpointermove=e=>{
+ const b=e.currentTarget.getBoundingClientRect();
+ $('crop').style.setProperty('--x',(e.clientX-b.left)/b.width*100+'%');
+ $('crop').style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%');
+};
+views.forEach(([key,name,detail],i)=>{
+ const b=document.createElement('button');
+ b.textContent=name;
+ b.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button'))other.setAttribute('aria-pressed',String(other===b));
+  $('source').src=key+'-source.png';$('native').src=key+'-roughshod.png';
+  $('desc').textContent=detail;
+  options();split(50);
+ };
+ document.querySelector('nav').append(b);
+});
+document.querySelector('nav button').click();
+</script>
+</html>

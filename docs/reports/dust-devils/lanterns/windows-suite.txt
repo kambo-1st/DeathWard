@@ -1,0 +1,59 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start  62: vis_family
+      Start  63: chubber_family
+      Start 130: rock_spider_family
+      Start  19: canyon_visual_geometry
+ 1/27 Test  #62: vis_family .......................   Passed    4.91 sec
+      Start 202: canyon_travel
+ 2/27 Test #202: canyon_travel ....................   Passed  104.46 sec
+      Start 205: canyon_floor_sweep
+ 3/27 Test #205: canyon_floor_sweep ...............   Passed   68.74 sec
+      Start 246: development_overrides
+ 4/27 Test  #19: canyon_visual_geometry ...........   Passed  194.55 sec
+      Start 198: canyon_expedition
+ 5/27 Test  #63: chubber_family ...................   Passed  207.02 sec
+      Start 206: canyon_resize
+ 6/27 Test #198: canyon_expedition ................   Passed   18.63 sec
+      Start  20: canyon_plant_windows
+ 7/27 Test #206: canyon_resize ....................   Passed   16.14 sec
+      Start 204: canyon_floor
+ 8/27 Test #246: development_overrides ............   Passed   47.19 sec
+      Start 196: canyon_actors
+ 9/27 Test  #20: canyon_plant_windows .............   Passed   12.07 sec
+      Start 190: canyon_junction
+10/27 Test #204: canyon_floor .....................   Passed   10.91 sec
+      Start 197: canyon_mines
+11/27 Test #190: canyon_junction ..................   Passed    9.93 sec
+      Start  13: expedition_save_resume
+12/27 Test #196: canyon_actors ....................   Passed   13.17 sec
+      Start  69: dip_variants
+13/27 Test #197: canyon_mines .....................   Passed    9.90 sec
+      Start 131: spider_variants
+14/27 Test  #69: dip_variants .....................   Passed    8.18 sec
+      Start 203: canyon_atlas
+15/27 Test  #13: expedition_save_resume ...........   Passed   11.72 sec
+      Start 192: canyon_encounter
+16/27 Test #130: rock_spider_family ...............   Passed  248.23 sec
+      Start 114: spider_family
+17/27 Test #192: canyon_encounter .................   Passed    4.67 sec
+      Start 195: canyon_camp
+18/27 Test #131: spider_variants ..................   Passed    8.22 sec
+      Start  70: dinga_family
+19/27 Test #203: canyon_atlas .....................   Passed    6.47 sec
+      Start 193: canyon_camera
+20/27 Test #114: spider_family ....................   Passed    4.50 sec
+      Start 194: canyon_dust
+21/27 Test #194: canyon_dust ......................   Passed    2.66 sec
+      Start 191: canyon_crossing
+22/27 Test #193: canyon_camera ....................   Passed    3.18 sec
+      Start  25: particle_emission
+23/27 Test  #70: dinga_family .....................   Passed    3.89 sec
+      Start  56: monster_patterns
+24/27 Test  #25: particle_emission ................   Passed    0.16 sec
+25/27 Test  #56: monster_patterns .................   Passed    0.65 sec
+26/27 Test #191: canyon_crossing ..................   Passed    1.65 sec
+27/27 Test #195: canyon_camp ......................   Passed    5.97 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) = 258.34 sec

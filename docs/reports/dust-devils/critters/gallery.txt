@@ -1,0 +1,7 @@
+Wandering rat 1048.8125 655.5 0 0 inset(0px 50% 0px 0px)
+Scurrying insects 1048.8125 655.5 0 0 inset(0px 50% 0px 0px)
+Small rats 1048.8125 655.5 0 0 inset(0px 50% 0px 0px)
+At the gate 1048.8125 655.5 0 0 inset(0px 50% 0px 0px)
+Insect scale 640 480 -1273.59375 -604.796875 inset(0px 37.75% 0px 0px)
+Adult rat scale 640 480 -1273.59375 -604.796875 inset(0px 37.75% 0px 0px)
+Small rat scale 640 480 -1273.59375 -604.796875 inset(0px 37.75% 0px 0px)

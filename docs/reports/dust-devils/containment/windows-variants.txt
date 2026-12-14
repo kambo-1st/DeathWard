@@ -1,0 +1,12 @@
+69: NATURAL_DINGA id=217 seed=0 floor=0 room=3
+68: NATURAL_VARIANT 217.1.0 seed=0 floor=2 room=6
+69: NATURAL_DINGA id=220 seed=1 floor=2 room=1
+68: NATURAL_VARIANT 217.2.0 seed=2 floor=0 room=4
+68: NATURAL_VARIANT 217.3.0 seed=15 floor=2 room=6
+69: NATURAL_DINGA id=223 seed=44 floor=5 room=9
+1/2 Test #69: dinga_family .....................   Passed    5.16 sec
+68: NATURAL_VARIANT 220.1.0 seed=4 floor=6 room=9
+68: NATURAL_VARIANT 870.0.0 seed=8 floor=3 room=7
+68: NATURAL_VARIANT 871.0.0 seed=8 floor=3 room=2
+2/2 Test #68: dip_variants .....................   Passed   10.18 sec
+100% tests passed, 0 tests failed out of 2

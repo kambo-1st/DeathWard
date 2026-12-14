@@ -1,0 +1,35 @@
+build/ash-cast mask 47 views 0 files differ []
+build/ash-cast turn 47 views 0 files differ []
+build/range-cast mask 65 views 0 files differ []
+build/range-cast turn 65 views 0 files differ []
+floor-3-pitch.png mean 0.191997 max 79 pixels 171487
+floor-3-shale.png mean 0.195185 max 47 pixels 163436
+floor-3-stride.png mean 0.208818 max 49 pixels 173211
+floor-3-spurs.png mean 0.216221 max 44 pixels 186617
+floor-4-husk.png mean 0.189914 max 101 pixels 159687
+floor-4-lamp.png mean 0.199116 max 68 pixels 160910
+floor-4-beam.png mean 0.202233 max 82 pixels 164291
+floor-4-tar.png mean 0.204108 max 131 pixels 175742
+floor-4-hatch.png mean 0.216594 max 93 pixels 180922
+floor-5-outbound.png mean 0.192629 max 68 pixels 189141
+floor-5-return.png mean 0.188185 max 96 pixels 189216
+floor-5-signal.png mean 0.1599 max 77 pixels 170455
+husk-roughshod.png mean 0.177146 max 147 pixels 150728
+tar-roughshod.png mean 0.177385 max 147 pixels 150725
+blue-husk-roughshod.png mean 0.171285 max 43 pixels 150253
+brook-roughshod.png mean 0.171099 max 43 pixels 150130
+signal-roughshod.png mean 0.170657 max 43 pixels 150067
+lamp-roughshod.png mean 0.170606 max 43 pixels 150139
+double-roughshod.png mean 0.17066 max 43 pixels 150060
+cross-roughshod.png mean 0.17066 max 43 pixels 150060
+return-roughshod.png mean 0.176985 max 147 pixels 150917
+spurs-roughshod.png mean 0.177189 max 147 pixels 151086
+pitch-roughshod.png mean 0.177428 max 147 pixels 151108
+ring-roughshod.png mean 0.177271 max 147 pixels 151060
+cinder-roughshod.png mean 0.177192 max 147 pixels 151118
+ochre-roughshod.png mean 0.177194 max 147 pixels 151073
+stride-roughshod.png mean 0.184702 max 147 pixels 151919
+wide-roughshod.png mean 0.179156 max 147 pixels 151298
+shale-roughshod.png mean 0.177442 max 147 pixels 151036
+coal-roughshod.png mean 0.177507 max 147 pixels 151091
+30 Linux and Windows RGB pairs, largest mean absolute error 0.21659407552083335

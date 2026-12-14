@@ -1,0 +1,3 @@
+deathward_gds_tests guide fixture compiled? no
+deathward_stone_tests guide fixture compiled? yes
+PASS new fixture present in the regular test executable

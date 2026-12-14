@@ -1,0 +1,99 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start 106: buzzing_flies
+      Start  63: chubber_family
+      Start  19: canyon_visual_geometry
+ 1/39 Test  #19: canyon_visual_geometry ...........   Passed  279.59 sec
+      Start 133: maw_family
+ 2/39 Test  #63: chubber_family ...................   Passed  296.11 sec
+      Start 202: canyon_travel
+ 3/39 Test #133: maw_family .......................   Passed   54.20 sec
+      Start 205: canyon_floor_sweep
+ 4/39 Test #106: buzzing_flies ....................   Passed  335.86 sec
+      Start 246: development_overrides
+ 5/39 Test #130: rock_spider_family ...............   Passed  343.85 sec
+      Start 142: boil_family
+ 6/39 Test #202: canyon_travel ....................   Passed   50.93 sec
+      Start 132: long_legs_and_sack
+ 7/39 Test #205: canyon_floor_sweep ...............   Passed   41.15 sec
+      Start  66: leech_behavior
+ 8/39 Test #132: long_legs_and_sack ...............   Passed   28.17 sec
+      Start 198: canyon_expedition
+ 9/39 Test #246: development_overrides ............   Passed   47.97 sec
+      Start 206: canyon_resize
+10/39 Test #142: boil_family ......................   Passed   41.61 sec
+      Start  20: canyon_plant_windows
+11/39 Test #198: canyon_expedition ................   Passed   22.49 sec
+      Start 204: canyon_floor
+12/39 Test  #20: canyon_plant_windows .............   Passed   16.26 sec
+      Start 196: canyon_actors
+13/39 Test  #66: leech_behavior ...................   Passed   28.41 sec
+      Start 190: canyon_junction
+14/39 Test #206: canyon_resize ....................   Passed   22.40 sec
+      Start 197: canyon_mines
+15/39 Test #204: canyon_floor .....................   Passed   15.14 sec
+      Start  13: expedition_save_resume
+16/39 Test #190: canyon_junction ..................   Passed   13.68 sec
+      Start  69: dip_variants
+17/39 Test #197: canyon_mines .....................   Passed   13.03 sec
+      Start 131: spider_variants
+18/39 Test #196: canyon_actors ....................   Passed   21.75 sec
+      Start  65: knight_lifecycle
+19/39 Test  #69: dip_variants .....................   Passed    9.68 sec
+      Start 203: canyon_atlas
+20/39 Test  #13: expedition_save_resume ...........   Passed   14.42 sec
+      Start 195: canyon_camp
+21/39 Test #131: spider_variants ..................   Passed   10.06 sec
+      Start 192: canyon_encounter
+22/39 Test #195: canyon_camp ......................   Passed    8.38 sec
+      Start 114: spider_family
+23/39 Test  #65: knight_lifecycle .................   Passed   12.74 sec
+      Start  70: dinga_family
+24/39 Test #192: canyon_encounter .................   Passed    7.11 sec
+      Start 193: canyon_camera
+25/39 Test #203: canyon_atlas .....................   Passed    9.63 sec
+      Start 194: canyon_dust
+26/39 Test #194: canyon_dust ......................   Passed    3.72 sec
+      Start  68: adult_leech
+27/39 Test #193: canyon_camera ....................   Passed    4.43 sec
+      Start  62: vis_family
+28/39 Test  #70: dinga_family .....................   Passed    5.27 sec
+      Start 191: canyon_crossing
+29/39 Test #114: spider_family ....................   Passed    6.23 sec
+      Start  89: maw_attraction
+30/39 Test  #62: vis_family .......................   Passed    1.73 sec
+      Start  90: quake_waves
+31/39 Test #191: canyon_crossing ..................   Passed    2.51 sec
+      Start  88: room_statues
+32/39 Test  #68: adult_leech ......................   Passed    3.84 sec
+      Start  56: monster_patterns
+33/39 Test  #89: maw_attraction ...................   Passed    2.43 sec
+      Start  25: particle_emission
+34/39 Test  #25: particle_emission ................   Passed    0.24 sec
+      Start  58: spitty_family
+35/39 Test  #90: quake_waves ......................   Passed    2.19 sec
+      Start  67: lump_behavior
+36/39 Test  #56: monster_patterns .................   Passed    1.14 sec
+37/39 Test  #88: room_statues .....................   Passed    1.81 sec
+38/39 Test  #58: spitty_family ....................***Failed    1.69 sec
+PRIMARY 31.0 count=1 source_frames=16 shoot=6
+PRIMARY 243.0 count=2 source_frames=16 shoot=6
+PRIMARY 31.1 count=10 source_frames=16 shoot=6
+WALK burst_event=1 no_pursuit=1 stun=1 room_suspend=1
+CAPACITY packet_atomicity=1 death_retention=1 owner_lifetime=1 completion=1
+GEOMETRY cover=1 CONFIG immutable_reload=1 invalid_profiles=5
+STARTING_KIT 31.0 seconds=17.6167 health=6
+STARTING_KIT 243.0 seconds=20.2667 health=3
+STARTING_KIT 31.1 seconds=40 health=2
+REMAINING hp=70.2175 dead=0
+default revolver defeats isolated source variant
+
+39/39 Test  #67: lump_behavior ....................   Passed    6.66 sec
+
+97% tests passed, 1 tests failed out of 39
+
+Total Test time (real) = 451.64 sec
+
+The following tests FAILED:
+	 58 - spitty_family (Failed)
+Errors while running CTest

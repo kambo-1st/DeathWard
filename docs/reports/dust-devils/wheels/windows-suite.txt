@@ -1,0 +1,206 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 133: maw_family
+      Start 130: rock_spider_family
+      Start  63: chubber_family
+      Start 106: buzzing_flies
+ 1/35 Test #133: maw_family .......................   Passed  103.52 sec
+      Start  19: canyon_visual_geometry
+ 2/35 Test  #63: chubber_family ...................   Passed  214.61 sec
+      Start 202: canyon_travel
+ 3/35 Test  #19: canyon_visual_geometry ...........   Passed  143.40 sec
+      Start 205: canyon_floor_sweep
+ 4/35 Test #106: buzzing_flies ....................   Passed  250.60 sec
+      Start 246: development_overrides
+ 5/35 Test #202: canyon_travel ....................   Passed   42.21 sec
+      Start 198: canyon_expedition
+ 6/35 Test #130: rock_spider_family ...............   Passed  259.91 sec
+      Start  66: leech_behavior
+ 7/35 Test #198: canyon_expedition ................   Passed   41.89 sec
+      Start 206: canyon_resize
+ 8/35 Test  #66: leech_behavior ...................   Passed   42.04 sec
+      Start  20: canyon_plant_windows
+ 9/35 Test #205: canyon_floor_sweep ...............   Passed   62.03 sec
+      Start 204: canyon_floor
+10/35 Test #246: development_overrides ............   Passed   69.64 sec
+      Start 196: canyon_actors
+11/35 Test  #20: canyon_plant_windows .............   Passed   20.95 sec
+      Start 190: canyon_junction
+12/35 Test #204: canyon_floor .....................   Passed   17.26 sec
+      Start 197: canyon_mines
+13/35 Test #206: canyon_resize ....................   Passed   28.13 sec
+      Start  13: expedition_save_resume
+14/35 Test #196: canyon_actors ....................***Failed   14.54 sec
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+CAST pursuer size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST outlaw size 0.784728,2.01293,0.67407 sole 0.000286424
+CAST stairs size 0.757771,2.01293,0.741719 sole 0.204297
+CAST deck size 0.784728,2.01293,0.674069 sole 0.000286579
+CAST sentry size 1.29015,1.56806,2.31965 sole 0.0373561
+CAST spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST buffalo size 0.652233,1.05745,1.86168 sole 0.0247247
+CAST meerkat size 0.853565,2.31468,1.39643 sole 0.000286428
+CAST honeybee size 1.69313,1.62121,1.79384 sole 0.25707
+CAST bumblebee size 1.84285,2.04035,1.7613 sole 0.127677
+CAST boar size 1.34357,2.71344,4.37832 sole 0.025
+CAST queen size 3.64988,4.04105,3.48837 sole 0.7843
+CAST lamp-miner size 1.77943,4.22329,1.68838 sole 0.000506979
+CAST bandit size 1.61667,4.22329,1.64966 sole 0.000506979
+CAST partner size 1.61837,4.22329,1.68691 sole 0.000506988
+CAST rail-miner size 0.86735,2.31468,0.925361 sole 0.000286425
+CAST orbit-bee size 1.84285,2.04035,1.7613 sole 0.127677
+CAST green-spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST yellow-spider size 2.30562,0.819005,1.73992 sole 0.00913357
+CAST cockroach size 1.21431,0.741288,1.8754 sole 1.86265e-09
+CAST rat size 0.675002,0.911617,2.8065 sole -2.79397e-09
+CAST small-rat size 0.337501,0.455809,1.40325 sole -1.39698e-09
+CAST powder-bee size 1.41094,1.35101,1.49486 sole 0.392171
+CAST volley-bee size 1.52401,1.68734,1.45657 sole 0.224008
+CAST flood-bee size 1.41094,1.35101,1.49486 sole 0.392171
+CAST bundle-bee size 1.44064,1.59504,1.37689 sole 0.270159
+CAST carrier size 1.14732,2.01293,1.13529 sole 0.000286425
+CAST ore size 1.01085,0.684323,1.0116 sole 0.507838
+CAST flood-buffalo size 0.652233,1.05745,1.86168 sole 0.0247247
+CAST tar-buffalo size 0.706586,1.14557,2.01682 sole 0.0267851
+CAST flank-buffalo size 0.727964,1.18023,2.32698 sole 0.0288594
+CAST bone size 1.17,2.31469,0.644604 sole 0.00031197
+CAST burst size 1.17,2.31468,0.631125 sole 0.000296672
+CAST summon size 1.52547,1.68896,1.45797 sole 0.223198
+CAST ink size 1.52547,1.68896,1.45797 sole 0.223198
+CAST burning size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST olive size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST slate size 0.784728,2.01293,0.674069 sole 0.000286424
+CAST brood size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST sage size 0.75777,2.01293,0.741719 sole 0.000286425
+CAST rose size 0.784728,2.01293,0.674069 sole 0.000286424
+CAST spit size 1.52547,1.68896,1.45797 sole 0.223198
+CAST soul size 1.52547,1.68896,1.45797 sole 0.223198
+CAST mother size 1.98311,2.19564,1.89536 sole 0.127677
+CAST bulb size 1.37292,1.52006,1.31217 sole 0.307646
+CAST blood size 1.52547,1.68896,1.45797 sole 0.223198
+CAST tainted size 1.83057,2.02675,1.74956 sole 0.127677
+CAST husk size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST tar size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST blue-husk size 1.09615,0.835001,1.692 sole 1.86265e-09
+CAST brook size 1.21431,0.741288,1.8754 sole 1.86265e-09
+CAST signal size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST lamp size 0.832336,2.31469,0.489569 sole 0.0003038
+CAST double size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST cross size 0.825421,2.31469,0.811834 sole 0.000301273
+CAST return size 1.42092,2.31468,1.92029 sole 0.0002864
+CAST spurs size 2.41445,0.857662,1.82204 sole 0
+CAST pitch size 2.41445,0.857662,1.82204 sole 0
+CAST ring size 2.58593,0.918575,1.95145 sole 0
+CAST cinder size 2.41445,0.857662,1.82204 sole 0
+CAST ochre size 2.41445,0.857662,1.82204 sole 0
+CAST stride size 2.30562,0.819005,1.73992 sole 0.8
+CAST wide size 2.30562,0.819005,1.73992 sole 0
+CAST shale size 2.0105,0.714172,1.51721 sole 0
+CAST coal size 2.00128,0.710896,1.51025 sole 0
+CAST guard size 0.868,2.01293,1.03977 sole 0.000286424
+CAST runner size 0.868,2.01293,1.19451 sole 0.000286425
+CAST hinge size 0.868,2.01293,1.12027 sole 0.000286424
+CAST empty size 0.868,1.67374,0.812795 sole 0.000286424
+CAST mirror size 0.93,2.15671,1.11404 sole 0.000306882
+CAST spring size 1.01451,0.686799,1.01526 sole 0.015
+CAST swoop size 1.51871,1.81906,1.17082 sole 0.88392
+CAST rust size 1.51871,1.81906,1.17082 sole 0.88392
+CAST escort size 1.51871,1.81906,1.17082 sole 0.88392
+CAST adult size 2.89936,3.47275,2.23521 sole 1.57141
+CAST satellite size 1.69109,1.61926,1.79167 sole 0.258048
+CAST twins size 1.84183,2.03922,1.76033 sole 0.277677
+CAST watch size 1.1005,1.04096,1.13756 sole 0
+CAST arc size 1.08702,1.10353,1.12362 sole 0
+CAST fan size 1.10379,1.04407,1.14331 sole 0
+CAST sweep size 0.94188,1.11483,0.973596 sole 0
+CAST fixed size 1.1005,1.04096,1.13756 sole 0
+CAST axes size 1.09508,1.03582,1.09427 sole 0
+CAST diagonal size 1.39711,1.03582,1.39711 sole 0
+CAST ember size 1.09886,1.30064,1.13586 sole 0
+CAST draw size 1.10873,1.20776,1.19324 sole 0
+CAST quake size 1.08504,1.12159,1.12158 sole 0
+GUIDE 808.0 helpers 0 pixels 0
+GUIDE 808.0 helpers 1 pixels 349
+GUIDE 206.0 helpers 0 pixels 0
+GUIDE 206.0 helpers 1 pixels 349
+GUIDE 206.1 helpers 0 pixels 0
+GUIDE 206.1 helpers 1 pixels 349
+GUIDE 207.0 helpers 0 pixels 0
+GUIDE 207.0 helpers 1 pixels 2657
+GUIDE 207.1 helpers 0 pixels 0
+GUIDE 207.1 helpers 1 pixels 2657
+GUIDE 884.0 helpers 0 pixels 0
+GUIDE 884.0 helpers 1 pixels 126
+PASS 252 bee and spider animation bounds, attack clips and guide toggle
+PASS 720 ground animal poses and visibility bounds, max sole error 4.76837e-07
+GUIDE 15.0 helpers 0 pixels 0
+GUIDE 15.0 helpers 1 pixels 1067
+GUIDE 15.1 helpers 0 pixels 0
+GUIDE 15.1 helpers 1 pixels 1279
+GUIDE 15.2 helpers 0 pixels 0
+GUIDE 15.2 helpers 1 pixels 2319
+GUIDE 15.3 helpers 0 pixels 0
+GUIDE 15.3 helpers 1 pixels 996
+GUIDE 872.0 helpers 0 pixels 0
+GUIDE 872.0 helpers 1 pixels 1067
+GUIDE 14.1 helpers 0 pixels 0
+GUIDE 14.1 helpers 1 pixels 156
+PASS 30 canyon actors, 1440 poses, attachments, lanes and bounds
+GUIDE 42.0 helpers 0 pixels 0
+GUIDE 42.0 helpers 1 pixels 448
+GUIDE 42.1 helpers 0 pixels 0
+GUIDE 42.1 helpers 1 pixels 308
+GUIDE 42.2 helpers 0 pixels 0
+GUIDE 42.2 helpers 1 pixels 1333
+GUIDE 203.0 helpers 0 pixels 0
+GUIDE 203.0 helpers 1 pixels 448
+GUIDE 804.0 helpers 0 pixels 0
+FAIL Canyon junction: canyon helpers on/off
+Evidence state: "C:\\Users\\bohus\\AppData\\Local\\Temp\\roughshod-gds-test-269417810145800"
+
+      Start  69: dip_variants
+15/35 Test #190: canyon_junction ..................   Passed   14.31 sec
+      Start 131: spider_variants
+16/35 Test #197: canyon_mines .....................   Passed   13.64 sec
+      Start  65: knight_lifecycle
+17/35 Test  #13: expedition_save_resume ...........   Passed   14.86 sec
+      Start 203: canyon_atlas
+18/35 Test  #69: dip_variants .....................   Passed    9.56 sec
+      Start 192: canyon_encounter
+19/35 Test #131: spider_variants ..................   Passed    9.71 sec
+      Start 195: canyon_camp
+20/35 Test #203: canyon_atlas .....................   Passed    7.17 sec
+      Start 114: spider_family
+21/35 Test #192: canyon_encounter .................   Passed    5.19 sec
+      Start  70: dinga_family
+22/35 Test  #65: knight_lifecycle .................   Passed   10.51 sec
+      Start 193: canyon_camera
+23/35 Test #195: canyon_camp ......................   Passed    6.05 sec
+      Start 194: canyon_dust
+24/35 Test #193: canyon_camera ....................   Passed    3.06 sec
+      Start  62: vis_family
+25/35 Test #114: spider_family ....................   Passed    4.60 sec
+      Start  68: adult_leech
+26/35 Test  #70: dinga_family .....................   Passed    3.84 sec
+      Start 191: canyon_crossing
+27/35 Test  #62: vis_family .......................   Passed    1.19 sec
+      Start  56: monster_patterns
+28/35 Test  #56: monster_patterns .................   Passed    0.68 sec
+      Start  25: particle_emission
+29/35 Test  #25: particle_emission ................   Passed    0.15 sec
+      Start  88: room_statues
+30/35 Test #191: canyon_crossing ..................   Passed    1.71 sec
+      Start  89: maw_attraction
+31/35 Test #194: canyon_dust ......................   Passed    2.71 sec
+      Start  90: quake_waves
+32/35 Test  #88: room_statues .....................   Passed    1.09 sec
+33/35 Test  #68: adult_leech ......................   Passed    2.81 sec
+34/35 Test  #89: maw_attraction ...................   Passed    1.50 sec
+35/35 Test  #90: quake_waves ......................   Passed    1.28 sec
+
+97% tests passed, 1 tests failed out of 35
+
+Total Test time (real) = 357.13 sec
+
+The following tests FAILED:
+	196 - canyon_actors (Failed)
+Errors while running CTest

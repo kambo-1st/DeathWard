@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Mine carts and hot coals</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Mine carts and hot coals</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<nav aria-label="View"></nav>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../leaps/compare.html">Leaps and throws ↗</a></footer>
+<script>
+const views=[
+ ["Into view","brazier-before","Before","brazier","Roughshod","Seed 38 · Floor 3 · Room 12 · Tick 4992. Find the flame left of the player. Follow it through Rolling fire and Put out."],
+ [
+  "Rolling fire",
+  "crosswind-before",
+  "Before",
+  "crosswind",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 5016. Follow the fire ring and the flame as the cart moves."
+ ],
+ [
+  "Still alight",
+  "lastglow-before",
+  "Before",
+  "lastglow",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 5028. This is the last sample with a flame on cart 890."
+ ],
+ [
+  "Put out",
+  "doused-before",
+  "Before",
+  "doused",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 5040. Check that the fire has stopped and the cart still carries the ring."
+ ],
+ [
+  "Cold ring",
+  "ashes-before",
+  "Before",
+  "ashes",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 5059. The same spent load rides on."
+ ],
+ [
+  "Approach",
+  "bend-before",
+  "Before",
+  "bend",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 10980. Compare the wheel treads with the two rails before the turn."
+ ],
+ [
+  "Hit",
+  "impact-before",
+  "Before",
+  "impact",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 11010. Follow the chassis through the turn and the white flash on the load."
+ ],
+ [
+  "After the hit",
+  "damaged-before",
+  "Before",
+  "damaged",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 11035. The flash has faded and the crate remains attached."
+ ],
+ [
+  "Incoming cart",
+  "delivery-before",
+  "Before",
+  "delivery",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 1260. Check the crate at the lip of the cart."
+ ],
+ [
+  "Down the track",
+  "freight-before",
+  "Before",
+  "freight",
+  "Roughshod",
+  "Seed 38 · Floor 3 · Room 12 · Tick 1302. Follow the same crate 42 ticks later."
+ ],
+ [
+  "Hot cargo",
+  "kiln-before",
+  "Before",
+  "kiln",
+  "Roughshod",
+  "Seed 10 · Floor 3 · Room 11 · Tick 2640. A second yard gives the fire a different backdrop."
+ ],
+ [
+  "Fire cart",
+  "firecart-before",
+  "Before",
+  "firecart",
+  "Roughshod",
+  "Seed 10 · Floor 3 · Room 11 · Tick 5215. Check the moving flame against the metal rim."
+ ],
+ [
+  "Box cart",
+  "shipment-before",
+  "Before",
+  "shipment",
+  "Roughshod",
+  "Seed 10 · Floor 3 · Room 11 · Tick 7378. Follow the load on another route."
+ ],
+ [
+  "Airborne",
+  "spark-before",
+  "Before",
+  "spark",
+  "Roughshod",
+  "Seed 15 · Floor 2 · Room 5 · Tick 1040. The coal is 0.44 units above the floor."
+ ],
+ [
+  "Landed",
+  "smolder-before",
+  "Before",
+  "smolder",
+  "Roughshod",
+  "Seed 15 · Floor 2 · Room 5 · Tick 1120. Follow the same coal on the ground."
+ ],
+ [
+  "Fading heat",
+  "cooling-before",
+  "Before",
+  "cooling",
+  "Roughshod",
+  "Seed 15 · Floor 2 · Room 5 · Tick 1600. Compare the core at five health with the earlier landing."
+ ],
+ [
+  "Hit in flight",
+  "cinderfall-before",
+  "Before",
+  "cinderfall",
+  "Roughshod",
+  "Seed 879 · Floor 4 · Room 5 · Tick 422. Check the flash on the coal while it is still off the floor."
+ ],
+ [
+  "On the ground",
+  "charcoal-before",
+  "Before",
+  "charcoal",
+  "Roughshod",
+  "Seed 879 · Floor 4 · Room 5 · Tick 456. The coal has landed and the flash has faded."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+document.querySelector('nav button').click();
+</script>
+</html>

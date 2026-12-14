@@ -1,0 +1,60 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 197: canyon_travel
+      Start 200: canyon_floor_sweep
+ 1/20 Test #200: canyon_floor_sweep ...............   Passed   58.91 sec
+      Start 201: canyon_resize
+ 2/20 Test #197: canyon_travel ....................   Passed   67.80 sec
+      Start 195: canyon_expedition
+ 3/20 Test #201: canyon_resize ....................   Passed   28.98 sec
+      Start 199: canyon_floor
+ 4/20 Test #195: canyon_expedition ................   Passed   27.15 sec
+      Start 189: canyon_junction
+ 5/20 Test #199: canyon_floor .....................   Passed   17.80 sec
+      Start 198: canyon_atlas
+ 6/20 Test #189: canyon_junction ..................   Passed   20.01 sec
+      Start 194: canyon_mines
+ 7/20 Test #198: canyon_atlas .....................   Passed   16.26 sec
+      Start 193: canyon_actors
+ 8/20 Test #194: canyon_mines .....................   Passed   20.70 sec
+      Start 191: canyon_encounter
+ 9/20 Test #193: canyon_actors ....................   Passed   18.48 sec
+      Start 192: canyon_camera
+10/20 Test #191: canyon_encounter .................   Passed    7.63 sec
+      Start 190: canyon_crossing
+11/20 Test #192: canyon_camera ....................   Passed    5.17 sec
+      Start 109: black_globin_family
+12/20 Test #109: black_globin_family ..............***Failed    0.25 sec
+FAIL live spider has full HP and ordinary persistent contact policy
+
+      Start 131: long_legs_and_sack
+13/20 Test #190: canyon_crossing ..................   Passed    2.85 sec
+      Start 141: boil_family
+14/20 Test #131: long_legs_and_sack ...............   Passed   30.69 sec
+      Start 144: segmented_bosses
+15/20 Test #144: segmented_bosses .................   Passed    9.27 sec
+      Start 153: spider_pooter_movement
+16/20 Test #153: spider_pooter_movement ...........***Failed    0.27 sec
+native Spider gates exist
+
+      Start 154: spider_pooter_movement_30hz
+17/20 Test #154: spider_pooter_movement_30hz ......***Failed    0.22 sec
+native Spider gates exist
+
+      Start 155: spider_pooter_movement_120hz
+18/20 Test #155: spider_pooter_movement_120hz .....***Failed    0.20 sec
+native Spider gates exist
+
+      Start 196: canyon_completion
+19/20 Test #141: boil_family ......................   Passed   41.29 sec
+20/20 Test #196: canyon_completion ................   Passed   41.16 sec
+
+80% tests passed, 4 tests failed out of 20
+
+Total Test time (real) = 227.79 sec
+
+The following tests FAILED:
+	109 - black_globin_family (Failed)
+	153 - spider_pooter_movement (Failed)
+	154 - spider_pooter_movement_30hz (Failed)
+	155 - spider_pooter_movement_120hz (Failed)
+Errors while running CTest

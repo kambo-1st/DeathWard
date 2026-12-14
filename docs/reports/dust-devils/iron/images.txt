@@ -1,0 +1,26 @@
+build/ash-cast mask 47 views 0 files differ []
+build/ash-cast turn 47 views 0 files differ []
+build/dawn-cast mask 65 views 0 files differ []
+build/dawn-cast turn 65 views 0 files differ []
+floor-4-swoop.png mean 0.190229 max 66 pixels 162971
+floor-4-rust.png mean 0.196656 max 128 pixels 159226
+floor-5-runner.png mean 0.215289 max 43 pixels 178032
+floor-5-hinge.png mean 0.224719 max 63 pixels 186704
+floor-6-escort.png mean 0.216162 max 43 pixels 176047
+floor-6-satellite.png mean 0.261557 max 81 pixels 196851
+floor-5-guard.png mean 0.165403 max 42 pixels 149899
+floor-5-pair.png mean 0.177541 max 116 pixels 167364
+floor-7-adult.png mean 0.184326 max 66 pixels 163638
+guard-roughshod.png mean 0.176323 max 149 pixels 150807
+runner-roughshod.png mean 0.177175 max 149 pixels 151007
+hinge-roughshod.png mean 0.184313 max 157 pixels 150904
+empty-roughshod.png mean 0.185374 max 157 pixels 151328
+mirror-roughshod.png mean 0.185139 max 157 pixels 151120
+spring-roughshod.png mean 0.183001 max 157 pixels 150380
+swoop-roughshod.png mean 0.185256 max 157 pixels 150723
+rust-roughshod.png mean 0.185051 max 157 pixels 150679
+escort-roughshod.png mean 0.185259 max 157 pixels 150730
+adult-roughshod.png mean 0.176139 max 152 pixels 150724
+satellite-roughshod.png mean 0.177282 max 152 pixels 150880
+twins-roughshod.png mean 0.176842 max 152 pixels 150948
+21 Linux and Windows RGB pairs, largest mean absolute error 0.261556640625

@@ -1,0 +1,12 @@
+GROWTH -scuttle floor 3 room 2 tick 500 actor 2 type 88.1 percent 100 frame -1 shake 0 fired 0 attacks 4 moving 1
+GROWTH -swell floor 3 room 2 tick 523 actor 2 type 88.1 percent 100 frame 11 shake 0 fired 0 attacks 4 moving 0
+GROWTH -lob floor 3 room 2 tick 538 actor 2 type 88.1 percent 100 frame 18 shake 0 fired 1 attacks 5 moving 0
+GROWTH -bud floor 4 room 8 tick 560 actor 21 type 30.0 percent 100 frame -1 shake 0 fired 0 attacks 2 moving 0
+GROWTH -bloom floor 4 room 8 tick 589 actor 21 type 30.0 percent 100 frame 11 shake 0 fired 0 attacks 2 moving 0
+GROWTH -scatter floor 4 room 8 tick 604 actor 21 type 30.0 percent 100 frame 18 shake 0 fired 1 attacks 3 moving 0
+GROWTH -wilt floor 4 room 8 tick 650 actor 21 type 30.0 percent 39 frame -1 shake 0 fired 0 attacks 3 moving 0
+GROWTH -acid floor 2 room 5 tick 1317 actor 12 type 30.1 percent 100 frame 11 shake 0 fired 0 attacks 6 moving 0
+GROWTH -spray floor 2 room 5 tick 1330 actor 12 type 30.1 percent 100 frame 17 shake 0 fired 1 attacks 7 moving 0
+GROWTH -rattle floor 2 room 2 tick 959 actor 156 type 30.2 percent 100 frame 8 shake 1 fired 0 attacks 0 moving 0
+GROWTH -nest floor 2 room 2 tick 995 actor 156 type 30.2 percent 100 frame -1 shake 1 fired 0 attacks 0 moving 0
+GROWTH -shrink floor 2 room 2 tick 1099 actor 156 type 30.2 percent 56 frame -1 shake 1 fired 0 attacks 0 moving 0

@@ -1,0 +1,41 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start  19: canyon_visual_geometry
+      Start 201: canyon_travel
+      Start 204: canyon_floor_sweep
+      Start 245: development_overrides
+ 1/18 Test #201: canyon_travel ....................   Passed   74.35 sec
+      Start 197: canyon_expedition
+ 2/18 Test #204: canyon_floor_sweep ...............   Passed   76.42 sec
+      Start 205: canyon_resize
+ 3/18 Test #245: development_overrides ............   Passed   77.99 sec
+      Start 203: canyon_floor
+ 4/18 Test #203: canyon_floor .....................   Passed   15.26 sec
+      Start 189: canyon_junction
+ 5/18 Test #197: canyon_expedition ................   Passed   24.23 sec
+      Start 195: canyon_actors
+ 6/18 Test #205: canyon_resize ....................   Passed   23.27 sec
+      Start 196: canyon_mines
+ 7/18 Test #189: canyon_junction ..................   Passed   16.41 sec
+      Start  13: expedition_save_resume
+ 8/18 Test #196: canyon_mines .....................   Passed   15.67 sec
+      Start 202: canyon_atlas
+ 9/18 Test #195: canyon_actors ....................   Passed   19.33 sec
+      Start 191: canyon_encounter
+10/18 Test #202: canyon_atlas .....................   Passed    8.71 sec
+      Start 192: canyon_camera
+11/18 Test #191: canyon_encounter .................   Passed    6.49 sec
+      Start 193: canyon_dust
+12/18 Test  #13: expedition_save_resume ...........   Passed   15.56 sec
+      Start 190: canyon_crossing
+13/18 Test #190: canyon_crossing ..................   Passed    1.78 sec
+      Start  24: particle_emission
+14/18 Test #193: canyon_dust ......................   Passed    2.85 sec
+      Start 194: canyon_camp
+15/18 Test  #24: particle_emission ................   Passed    0.15 sec
+16/18 Test #192: canyon_camera ....................   Passed    3.40 sec
+17/18 Test #194: canyon_camp ......................   Passed    3.13 sec
+18/18 Test  #19: canyon_visual_geometry ...........   Passed  143.22 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) = 143.27 sec

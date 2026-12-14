@@ -1,0 +1,2 @@
+PASS 1280 x 800 48 pairs ["1280x800"] picker, arrows, both buttons and no horizontal overflow
+PASS 390 x 844 48 pairs ["1280x800"] picker, arrows, both buttons and no horizontal overflow
