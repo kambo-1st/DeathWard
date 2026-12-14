@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber crossing · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,34px);max-width:1380px;color:#f8edd9;background:#101b1c;font:16px/1.5 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+a{color:#8fddc8}h1{font-size:clamp(23px,3vw,36px);line-height:1.13;margin:.3rem 0 1rem}
+small{font-size:.86rem;color:#ffc16e;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+button,select{background:#203233;color:inherit;font:inherit;padding:.45em .7em;border:1px solid #5b7876;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#ffc16e}
+:focus-visible{outline:3px solid #ffc16e;outline-offset:3px}
+nav{margin-bottom:1rem}
+figure{margin:0;min-width:0}figcaption{padding:0 0 .45rem;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:.5em}
+figcaption span{color:#a6c9bf;font-size:.92em;font-weight:400;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+figure a{display:block;background:#0a1112;line-height:0}
+img{width:100%;height:auto}
+main.close{max-width:900px;margin:auto}main.close img{image-rendering:pixelated}
+p{max-width:88ch;margin:1em auto;color:#d4dfd8}
+table{width:100%;max-width:820px;margin:auto;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.32em .45em;border-bottom:1px solid #304648}td:first-child,th:first-child{text-align:left}
+tr.active{background:#243c3b;color:#ffcf80}
+#notice{color:#ffcf80}
+@media(max-width:680px){main{grid-template-columns:1fr}select{max-width:100%}nav .row{width:100%}td,th{padding:.28em;font-size:14px}}
+</style>
+<header><small>Roughshod / Timber · Seed 42</small><a href="../review.html">Review all ten decisions</a></header>
+<h1>Across the bridge</h1>
+<nav aria-label="Comparison controls">
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select id="scene" aria-label="View"></select><button id="next" aria-label="Next view">→</button></div>
+<div class="row"><select id="base" aria-label="Compare with"></select><span>and</span><select id="port" aria-label="Desktop build"><option value="windows">Windows</option><option value="linux">Linux</option></select></div>
+</nav>
+<main id="pair"></main>
+<p id="notice"></p>
+<p id="tip"></p>
+<table><thead><tr><th>Capture</th><th>Body</th><th>Surround</th><th>Difference</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>Brightness runs from 0 to 255. The surround covers seven pixels around the silhouette. Positive differences mean the character is darker than its surroundings. Each pair uses the same camera and crop. Open a picture to see its original pixels.</p>
+<p>On Windows open <b>Play Crossing.cmd</b> in <code>%LOCALAPPDATA%&#92;Roughshod&#92;canyon-transfer&#92;timber</code>. On Linux run <code>./build/timber/deathward --short-dev --canyon-crossing --seed 42</code>. Follow the road under the bridge and take the west stair.</p>
+<script src="readings.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const labels={source:'Dust Devils',ridge:'Roughshod · Ridge',windows:'Timber · Windows',linux:'Timber · Linux'};
+const names={hero:'Player',coat:'Outlaw',bee:'Bee'};
+const loc={deck:'Bridge deck',road:'Under the bridge',lamp:'Lantern',stairs:'Stair',sun:'Open road',west:'West rim',shade:'Bridge shade',scrub:'Scrub',chute:'Descent',step:'Stair',camp:'Camp',open:'Open ground',sand:'Sand',track:'Tracks'};
+const order=['hero-deck','hero-road','coat-deck','coat-lamp','bee-camp'];
+const rows=order.map(key=>samples.find(r=>r.key===key)).concat(samples.filter(r=>!order.includes(r.key)));
+const scene=byId('scene'),port=byId('port'),base=byId('base');
+for(const [i,row] of rows.entries()){
+ const [who,where]=row.key.split('-');
+ scene.add(new Option((i+1)+' / '+rows.length+' · '+names[who]+' · '+loc[where],row.key));
+}
+function show(){
+ const row=rows.find(r=>r.key===location.hash.slice(1))||rows[0];
+ scene.value=row.key;
+ const selected=base.value;
+ base.replaceChildren();
+ for(const key of ['source','ridge','windows','linux']){
+   if(row[key]&&key!==port.value)base.add(new Option(labels[key],key));
+ }
+ base.value=row[selected]&&selected!==port.value?selected:'source';
+ const pair=byId('pair');
+ pair.classList.toggle('close',row.crop[2]-row.crop[0]!==1280);
+ pair.replaceChildren();
+ for(const key of [base.value,port.value]){
+   const fig=document.createElement('figure'),cap=document.createElement('figcaption'),size=document.createElement('span');
+   const a=document.createElement('a'),img=document.createElement('img');
+   size.textContent=row[key].width+' × '+row[key].height+' px';
+   cap.append(labels[key],size);
+   img.alt=scene.selectedOptions[0].text+' in '+labels[key];
+   img.src=a.href='views/'+row[key].file;
+   a.target='_blank';a.rel='noopener';
+   a.append(img);fig.append(cap,a);pair.append(fig);
+ }
+ byId('notice').textContent=row.faded&&base.value==='source'?'The source image shows the first draw under the bridge. A later source draw restores opacity. See the camera report for both states.':'';
+ byId('tip').textContent=row.key.endsWith('-camp')?'This short crossing has scrub where the Dust Devils campfire lights the ground. The expedition has a separate camp.':row.key.startsWith('hero')?'Check the player against the terrain. Choose Ridge to see the previous build.':row.key.startsWith('coat')?'Check the coat and hat against the surface behind them. The same exposure is used across all eight sites.':'The original bee model keeps its colours. Compare its outline with the ranged character at the same spot in Dust Devils.';
+ const metrics=byId('metrics');
+ metrics.replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+  const s=row[key];if(!s)continue;
+  const tr=metrics.insertRow();
+  if(key===port.value||key===base.value)tr.className='active';
+  for(const value of [label,s.body,s.surround,s.gap])tr.insertCell().textContent=typeof value==='number'?value.toFixed(1):value;
+ }
+}
+function step(n){location.hash=rows[(scene.selectedIndex+n+rows.length)%rows.length].key}
+byId('prev').onclick=()=>step(-1);
+byId('next').onclick=()=>step(1);
+scene.onchange=()=>{location.hash=scene.value};
+base.onchange=port.onchange=show;
+window.onhashchange=show;
+show();
+</script>
+</html>

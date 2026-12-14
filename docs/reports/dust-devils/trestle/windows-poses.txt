@@ -1,0 +1,23 @@
+PASS 252 bee and spider animation bounds, attack clips and guide toggle
+PASS 720 ground animal poses and visibility bounds, max sole error 4.76837e-07
+PASS 30 canyon actors, 1440 poses, attachments, lanes and bounds
+PASS 16 stone hazards, 512 poses, lanes, pull, shutdown, hop and visibility
+PASS 32 empty carts, 128 wheel contacts, 192 cargo states and 128 coal states
+PASS 22 trail actors, 1408 poses, attack holds, teleport, cargo, lift and shadows
+PASS armed fly group, owner and three attached orbiters
+PASS 47 outpost models, 3008 poses, visibility, tether, gear and lift
+PASS 7 jumping, throwing and charging actors, 448 states, joints, release, arcs and bounds
+PASS 9 split and hatch actors, 576 states, armour, queue holds, split attachments and bounds
+PASS 6 growths, 384 poses, health, carry, shake, charge, release and visibility
+PASS 7 ranged actors, 672 states, elevation, burial, shot capacity, cargo and bounds
+PASS 936 carrier poses, cargo counts, released pieces, max tail error 1.06624e-06
+PASS 912 poses, throw, release, summons, fire and transformations
+PASS quarry armor, lamps, teleport, rider, decoy and bounds
+PASS 840 exact actor poses and conservative camera/shadow bounds
+SUPPORT 0 player -0.106313 / 0.0668606 enemy -0.106345 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 2 player -0.102834 / 0.0327729 enemy -0.106358 / 0.105392 largest lift change 0.0771233 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -0.11646 / 0.071682 enemy -0.119108 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -0.106709 / 0.0632293 enemy -0.109568 / 0.0964534 largest lift change 0.0411243 / 0.0685312
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918

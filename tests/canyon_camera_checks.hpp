@@ -7,15 +7,67 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
-    static void boards() {
+    // Independently project the top of each source board onto X. A ray
+    // through the gap can strike a tilted end face far below the walking
+    // surface. Only the upper board faces count as support.
+    static bool deckTop(const C &crossing,float x) {
+        for(int i=0;i<30;++i) {
+            const float u=float(-6.3+(i+.5)*.42);
+            const float slope=std::atan2(crossing.deck(u+.19f)-crossing.deck(u-.19f),.38f);
+            if(std::abs(x-u+.095f*std::sin(slope))<=.2045f*std::cos(slope))return true;
+        }
+        return false;
+    }
+    static void deckMembers(const Path &out,const C &crossing,const crossingArt::Parts &parts,uint32_t seed) {
+        using junction::require;
+        using M=crossingArt::Member;
+        std::ofstream record;
+        if(!out.empty()) {
+            record.open(out/("bridge-"+std::to_string(seed)+".tsv"));
+            record<<std::setprecision(10)<<seed<<'\t'<<crossing.height(C::West)<<'\t'<<crossing.height(C::East)<<'\n';
+        }
+        std::array<int,6> counts{};
+        size_t index=0;
+        crossingArt::layoutDeck(crossing,seed,[&](M kind,Color color,Vector3 centre,Vector3 size,float angle) {
+            ++counts.at(size_t(kind));
+            const size_t triangles=kind==M::Bolt?13:kind==M::Plank?20:12;
+            const auto begin=index;
+            float left=1e6f,right=-1e6f,top=-1e6f,bottom=1e6f,front=-1e6f,back=1e6f;
+            for(;index<begin+triangles;++index) {
+                const auto &f=parts.deck.triangles.at(index);
+                require(ColorToInt(parts.deck.colors.at(index))==ColorToInt(color),"deck paint");
+                for(auto p:f) {
+                    const auto d=sub(p,centre);
+                    const float x=d.x*std::cos(angle)+d.y*std::sin(angle);
+                    const float y=d.y*std::cos(angle)-d.x*std::sin(angle);
+                    left=std::min(left,x);right=std::max(right,x);
+                    top=std::max(top,y);bottom=std::min(bottom,y);
+                    front=std::max(front,d.z);back=std::min(back,d.z);
+                }
+            }
+            const float error=std::max({std::abs(left+size.x/2),std::abs(right-size.x/2),
+                std::abs(bottom+size.y/2),std::abs(top-size.y/2),
+                std::abs(back+size.z/2),std::abs(front-size.z/2)});
+            require(error<.00005f,"deck component dimensions "+std::to_string(error));
+            if(!out.empty())record<<int(kind)<<'\t'<<(unsigned(ColorToInt(color))>>8)<<'\t'
+                <<centre.x<<'\t'<<centre.y<<'\t'<<centre.z<<'\t'
+                <<size.x<<'\t'<<size.y<<'\t'<<size.z<<'\t'<<angle<<'\n';
+        });
+        require(index==parts.deck.triangles.size()&&counts==std::array<int,6>{30,60,14,14,36,12},
+                "board, bolt, post, collar, rail and brace counts");
+        if(!out.empty())require(record.good(),"deck manifest");
+    }
+    static void boards(const Path &out) {
         using junction::require;
         for(uint32_t seed:{42,72,255}) {
             const auto plan=canyonPlan::generate(seed,15,FloorDimensions{});
             C crossing;
             crossing.build(seed,&plan);
-            const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing);
+            const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,seed);
+            deckMembers(out,crossing,parts,seed);
             auto scan=[&](const C::Section &part,const char *label,int count,float tolerance,auto at) {
                 int seams=0,missing=0;
+                const bool deck=&part==&parts.deck;
                 float low=0,high=0;
                 for(int lane=-2;lane<=2;++lane) for(int i=0;i<=count;++i) {
                     const auto p=at(.45f*lane,float(i)/float(count));
@@ -24,11 +76,16 @@ struct CanyonCameraChecks {
                         float y=-100;
                         for(const auto &f:part.triangles) {
                             auto hit=GetRayCollisionTriangle(ray,f[0],f[1],f[2]);
-                            if(hit.hit)y=std::max(y,hit.point.y);
+                            if(!hit.hit)continue;
+                            if(deck && (std::abs(hit.normal.y)<.9f ||
+                               Vector3CrossProduct(sub(f[1],f[0]),sub(f[2],f[0])).y<=0))continue;
+                            y=std::max(y,hit.point.y);
                         }
                         return y;
                     };
                     float y=support(p);
+                    if(deck)require((y> -5)==deckTop(crossing,p.x),
+                        "expected deck face or exact board gap at "+std::to_string(p.x));
                     // Thin seams between individual treads are intentional.
                     // A boot needs a board on at least one side within .02.
                     if(y< -5) {
@@ -47,9 +104,9 @@ struct CanyonCameraChecks {
                 }
                 std::cout<<seed<<' '<<label<<" probes="<<5*(count+1)<<" seams="<<seams<<" gaps="<<missing
                          <<" min="<<low<<" max="<<high<<std::endl;
-                require(missing==0 && seams<=60 && std::max(-low,high)<tolerance,std::string(label)+" board support");
+                require(missing==0 && (deck?seams>0:seams<=60) && std::max(-low,high)<tolerance,std::string(label)+" board support");
             };
-            scan(parts.deck,"bridge",600,.09f,[&](float lane,float t){return Vector3{12*t-6,3,lane};});
+            scan(parts.deck,"bridge",600,.02f,[&](float lane,float t){return Vector3{12*t-6,3,lane};});
             scan(parts.stairs,"stairs",290,.23f,[&](float lane,float t){return Vector3{-C::Offset+lane,0,-C::Foot+C::Run*t};});
             scan(parts.chute,"chute",290,.15f,[&](float lane,float t){return Vector3{C::Offset+lane,0,C::Ledge+C::Run*t};});
             for(const auto &r:crossing.rises)
@@ -57,6 +114,47 @@ struct CanyonCameraChecks {
                     return r.world(lane,0,C::Rise::Lip+C::Rise::Run*t);
                 });
         }
+    }
+    // Isolate linear sprite blending from the lamp model and dust. A covered
+    // lamp must contribute nothing, even through the surrounding bloom taps.
+    static void checkLanterns(Renderer &renderer,const Camera3D &cam) {
+        using junction::require;
+        const auto p=cam.target;
+        const Vector4 lamp{p.x,p.y,p.z,.78f};
+        const Vector4 pair[]{lamp,lamp};
+        const auto glow=renderer.missionEffects_.canyonGlow();
+        const auto &sun=renderer.westernScene_.lighting();
+        const auto climate=CanyonLight::at(p);
+        auto &post=renderer.postProcess_;
+        auto capture=[&](size_t n,bool covered) {
+            BeginDrawing();
+            post.begin({42,32,28,255},distance(cam.position,p),false,VisualStyle::Original,true);
+            BeginMode3D(cam);
+            post.sandstorm(0,0);
+            post.basinLight(sun.texture(),sun.shadowMatrix(),climate.sun);
+            if(covered)DrawCube(p,5,5,5,{42,32,28,255});
+            if(n)require(post.drawLanterns({pair,n},glow,climate.fog),"linear light pass unavailable");
+            EndMode3D();
+            post.end();
+            Image image=LoadImageFromScreen();
+            const auto pixels=static_cast<const unsigned char *>(image.data);
+            const int bytes=GetPixelDataSize(image.width,image.height,image.format);
+            require(image.format==PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 && bytes>0,"lantern pixels");
+            std::vector<unsigned char> data(pixels,pixels+bytes);
+            UnloadImage(image);
+            EndDrawing();
+            return data;
+        };
+        const auto dark=capture(0,false),one=capture(1,false),two=capture(2,false);
+        require(dark==capture(0,false) && one==capture(1,false),"lantern frame state leaked");
+        require(capture(0,true)==capture(2,true),"lantern visible through opaque cover");
+        int lit=0,brighter=0;
+        for(size_t i=0;i<dark.size();i+=4) {
+            if(one[i]>dark[i]+2)++lit;
+            if(two[i]>one[i]+2)++brighter;
+        }
+        require(lit>100 && brighter>100 && lit<10000,"additive lantern footprint");
+        std::cout<<"PASS lanterns "<<lit<<" lit pixels, "<<brighter<<" additive, opaque cover and reset"<<std::endl;
     }
     static void checkOpacity() {
         using junction::require;
@@ -187,6 +285,11 @@ struct CanyonCameraChecks {
             std::cout<<v.name<<" height="<<height<<" sole="<<sole<<" floor="<<floor<<" faded="<<faded<<std::endl;
             const auto &lights=renderer.westernScene_.crossingLanterns();
             require(lights.size()==4,"four lamps on bridge rails, found "+std::to_string(lights.size()));
+            for(float x:{-6.f,6.f})for(float z:{-1.56f,1.56f}) {
+                require(std::count_if(lights.begin(),lights.end(),[&](Vector4 c) {
+                    return c.x==x && c.z==z && std::abs(c.y-crossing.deck(x)-1.4f)<1e-5f && c.w==.78f;
+                })==1,"endpoint light position");
+            }
             require(decks==1 && faded==(v.name=="road"||v.name=="shade"),"bridge visibility "+v.name);
             const auto boardLift=actor.floorOffset_-actor.canyonFit_.floorOffset;
             require(boardLift>=0 && boardLift<.35f && ((v.name=="stairs"||v.name=="chute") || boardLift==0),
@@ -238,6 +341,7 @@ struct CanyonCameraChecks {
             require(std::any_of(chunks.begin(),chunks.end(),[](const auto &c){return c.deck&&c.faded;}),"bridge re-entry");
         }
         if(!out.empty())manifest<<"\n]\n";
+        checkLanterns(renderer,game.camera);
         auto from=game.camera.target;
         sim.player.velocity={3,0,4};
         sim.player.position.y+=1;
@@ -247,7 +351,7 @@ struct CanyonCameraChecks {
         sim.player.velocity={};
         animations(sim,actor);
         checkOpacity();
-        boards();
+        boards(out);
         std::cout<<"PASS paired lens, bridge opacity, native animation mixer and walkable surfaces\n";
     }
 };

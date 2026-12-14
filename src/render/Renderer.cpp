@@ -1971,7 +1971,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     rlEnableDepthMask();
     westernScene_.drawOccluders();
     westernScene_.drawGlass();
-    if(run.arena.isCanyonCrossing()) missionEffects_.drawLanterns(camera,westernScene_.crossingLanterns());
+    if(run.arena.isCanyonCrossing()) {
+        const auto &lamps=westernScene_.crossingLanterns();
+        if(!postProcess_.drawLanterns(lamps,missionEffects_.canyonGlow(),CanyonLight::at(run.player.position).fog))
+            missionEffects_.drawLanterns(camera,lamps);
+    }
     if(run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC) {
         const auto origin=horizontal(run.player.position);
         const auto glow=missionEffects_.canyonGlow();

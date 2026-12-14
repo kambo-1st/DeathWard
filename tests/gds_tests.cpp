@@ -131,8 +131,8 @@ int main(int argc,char **argv) {
             CloseWindow();
             return 0;
         }
-        if(argc>1 && std::string(argv[1])=="--canyon-actors") {
-            junction::castReview(directory,argc>2 ? argv[2] : "");
+        if(argc>1 && (std::string(argv[1])=="--canyon-actors" || std::string(argv[1])=="--canyon-visibility")) {
+            junction::castReview(directory,argc>2 ? argv[2] : "",std::string(argv[1])=="--canyon-visibility");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

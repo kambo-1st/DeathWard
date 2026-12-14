@@ -382,7 +382,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     if (!loaded())
         return;
     if (arena.isCanyonCrossing()) {
-        auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing);
+        auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,arena.visualSeed);
         auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false) {
             TerrainChunk chunk;
             chunk.sandstone=mesa;

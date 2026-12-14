@@ -1,0 +1,28 @@
+linux source map 20 0 changed
+linux source range-map 192 0 changed
+linux source start mean absolute channel difference 0.0
+linux source climb mean absolute channel difference 0.019932
+linux source half mean absolute channel difference 0.033058
+linux source clear mean absolute channel difference 0.02487
+linux source all mean absolute channel difference 0.033058
+linux roughshod map 20 0 changed
+linux roughshod range-map 192 0 changed
+linux roughshod start mean absolute channel difference 0.044836
+linux roughshod climb mean absolute channel difference 0.037867
+linux roughshod half mean absolute channel difference 0.064223
+linux roughshod clear mean absolute channel difference 0.063917
+linux roughshod all mean absolute channel difference 0.072491
+windows source map 20 0 changed
+windows source range-map 192 0 changed
+windows source start mean absolute channel difference 0.0
+windows source climb mean absolute channel difference 0.019932
+windows source half mean absolute channel difference 0.033058
+windows source clear mean absolute channel difference 0.024869
+windows source all mean absolute channel difference 0.033058
+windows roughshod map 20 0 changed
+windows roughshod range-map 192 0 changed
+windows roughshod start mean absolute channel difference 0.045037
+windows roughshod climb mean absolute channel difference 0.037162
+windows roughshod half mean absolute channel difference 0.070626
+windows roughshod clear mean absolute channel difference 0.061632
+windows roughshod all mean absolute channel difference 0.046912

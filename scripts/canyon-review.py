@@ -23,9 +23,21 @@ def main():
     if root is None:
         root = (Path(os.environ['LOCALAPPDATA']) / 'Roughshod/canyon-transfer'
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
-        # The landing is a staged test save paired with its own executable.
-        if args.landing and (root / 'ridge' / 'landing' / 'landing.save').is_file():
-            root = root / 'ridge'
+        # Snapshots include a source fingerprint. Keep the executable and
+        # recordings together, even during a new build in the parent folder.
+        for version in ('timber', 'ridge'):
+            candidate = root / version
+            binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
+            if not binary.is_file():
+                continue
+            report = candidate / 'reopen.log'
+            if args.landing:
+                ready = (candidate / 'landing' / 'landing.save').is_file()
+            else:
+                ready = report.is_file() and 'PASS reopened ' in report.read_text(errors='replace')
+            if ready:
+                root = candidate
+                break
     root = root.resolve()
     saves = {}
     for path in root.glob('canyon-play-*/floor-*-*.save'):

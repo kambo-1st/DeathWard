@@ -1,0 +1,50 @@
+hero linux mean absolute differences over eight views
+body 10.172 maximum 13.801
+surround 7.977 maximum 22.919
+gap 11.504 maximum 22.909
+hero windows mean absolute differences over eight views
+body 10.184 maximum 13.812
+surround 8.136 maximum 22.846
+gap 11.74 maximum 23.275
+coat linux mean absolute differences over eight views
+body 2.865 maximum 8.874
+surround 11.212 maximum 27.456
+gap 10.965 maximum 20.557
+coat windows mean absolute differences over eight views
+body 2.83 maximum 9.13
+surround 11.153 maximum 27.064
+gap 10.871 maximum 19.993
+bee linux mean absolute differences over eight views
+body 3.664 maximum 8.899
+surround 12.614 maximum 28.808
+gap 15.441 maximum 25.849
+bee windows mean absolute differences over eight views
+body 3.751 maximum 9.056
+surround 12.298 maximum 28.268
+gap 14.954 maximum 25.518
+
+Signed gap by view · Dust Devils, Ridge, Timber Linux, Timber Windows
+hero-sun 51.26 61.70 61.70 62.12
+hero-road 21.17 38.02 35.61 35.93
+hero-stairs 24.50 14.46 14.46 14.67
+hero-deck 19.33 37.64 29.46 29.77
+hero-west 49.43 72.34 72.34 72.70
+hero-shade 49.44 61.46 54.97 55.41
+hero-scrub 53.58 51.24 51.24 51.65
+hero-chute 14.77 30.96 30.96 31.60
+coat-track 32.63 - 24.98 25.45
+coat-open 34.17 - 22.24 22.82
+coat-lamp -8.69 38.62 6.46 7.13
+coat-deck -2.21 49.06 4.38 4.87
+coat-west 43.92 - 54.00 54.88
+coat-step -8.54 - -18.93 -18.41
+coat-camp 32.44 - 11.88 12.44
+coat-sand 31.78 - 26.41 27.06
+bee-track 58.74 - 39.41 39.89
+bee-open 59.31 - 37.12 37.66
+bee-lamp 23.30 - 14.78 15.39
+bee-deck 24.91 - 16.83 17.27
+bee-west 65.86 - 60.97 61.67
+bee-step 23.18 - 5.42 5.59
+bee-camp 51.59 25.74 25.74 26.07
+bee-sand 56.93 - 40.01 40.62

@@ -134,9 +134,25 @@ uniform vec3 canyonSun;
 uniform int hasDust;
 uniform vec4 campSprite;
 uniform sampler2D campGlow;
+uniform int lanternCount;
+uniform vec4 lanterns[20];
+uniform vec3 lanternFog;
 )GLSL"
 R"GLSL(
-vec3 basinLinear(vec2 v) {
+// Only run the depth and texture checks at pixels whose lens taps can
+// reach a light. The bloom taps extend .025 screen heights from the pixel.
+int lanternMask(vec2 uv) {
+    int mask=0;
+    vec2 resolution=vec2(textureSize(texture0,0));
+    for(int i=0;i<lanternCount;i++){
+        vec4 lamp=lanterns[i];
+        vec2 d=(uv-lamp.xy)*resolution;
+        float radius=.51*lamp.w+.025*resolution.y;
+        if(dot(d,d)<radius*radius)mask|=1<<i;
+    }
+    return mask;
+}
+vec3 basinLinear(vec2 v,int lamps) {
     vec4 raw=texture(texture0,v);
     vec3 c=max(raw.rgb,vec3(0.));
     vec3 base=mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
@@ -147,6 +163,17 @@ vec3 basinLinear(vec2 v) {
             vec4 mask=textureLod(campGlow,.5+delta,max(0.,log2(128./campSprite.w)));
             base+=vec3(1.,.152926152,.002428216)*mask.r*mask.a;
         }
+    }
+    // main.js freezeLights() replaces both original sprite materials
+    // with lanternMat. Its additive blend precedes the lens, in linear RGB.
+    for(int i=0;lamps!=0;++i,lamps>>=1){
+        if((lamps&1)==0)continue;
+        vec4 lamp=lanterns[i];
+        vec2 delta=(v-lamp.xy)*vec2(textureSize(texture0,0))/lamp.w;
+        if(dot(delta,delta)>.26 || textureLod(depthMap,v,0.).r<lamp.z)continue;
+        vec4 mask=textureLod(campGlow,.5+delta,max(0.,log2(128./lamp.w)));
+        float fog=smoothstep(48.,65.,mix(nearFar.x,nearFar.y,lamp.z));
+        base+=mix(vec3(1.,.242281122,.004776953),lanternFog,fog)*mask.r*mask.a;
     }
     // THREE.Color(0xffdf8e) in the linear scene target.
     return base+(hasDust!=0 ? vec3(1.,.73791041,.27049779)*raw.a : vec3(0.));
@@ -638,12 +665,13 @@ void main() {
         vec2 ratio=vec2(texel.x/texel.y,1.);
         float coc=smoothstep(.29,.54,abs(uv.y-.51))*.17;
         float center=inkDepth(uv),ao=0.;
-        vec3 c=basinLinear(uv),glow=vec3(0.);
+        int lamps=lanternMask(uv);
+        vec3 c=basinLinear(uv,lamps),glow=vec3(0.);
         for(int i=0;i<12;i++){
             float a=float(i)*2.39996;
             vec2 tap=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/12.)*ratio;
-            if(coc>.03)c+=basinLinear(uv+tap*.012*coc);
-            glow+=max(vec3(0.),basinLinear(uv+tap*.025)-.68);
+            if(coc>.03)c+=basinLinear(uv+tap*.012*coc,lamps);
+            glow+=max(vec3(0.),basinLinear(uv+tap*.025,lamps)-.68);
             float diff=(center-inkDepth(uv+tap*.022))*(150./149.9);
             ao+=smoothstep(.07,.38,diff)*(1.-smoothstep(.47,2.,diff));
         }
@@ -817,6 +845,10 @@ void PostProcess::begin(Color background, float focusDistance, bool artPoc, Visu
     visualStyle_ = visualStyle;
     sandstorm_ = 0;
     active_ = ready();
+    if(active_ && basin_) {
+        const int none=0;
+        SetShaderValue(composite_,GetShaderLocation(composite_,"lanternCount"),&none,SHADER_UNIFORM_INT);
+    }
     if (active_ && basin_ && !triedBasinSamples_) {
         triedBasinSamples_=true;
         basinSamples_=basinSamples(scene_);
@@ -842,6 +874,34 @@ void PostProcess::filter(Texture2D source, RenderTexture2D destination, int extr
     screenQuad(source, destination.texture.width, destination.texture.height);
     EndShaderMode();
     EndTextureMode();
+}
+bool PostProcess::drawLanterns(std::span<const Vector4> centres,Texture2D glow,Vector3 fog) {
+    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !glow.id)return false;
+    // Four span lights and two per additional lookout. The campaign supports
+    // at most three lookouts. Keep the ordinary path for other art styles.
+    std::array<Vector4,20> sprites;
+    const auto projection=rlGetMatrixProjection();
+    const auto matrix=MatrixMultiply(rlGetMatrixModelview(),projection);
+    int count=0;
+    for(auto p:centres) {
+        auto project=[&](float y,float z,float diameter) {
+            const auto v=Vector3Transform({p.x+.1f*p.w,p.y+y*p.w,p.z+z*p.w},matrix);
+            const float size=diameter*p.w*height_*.5f*projection.m5;
+            if(std::abs(v.z)>1 || std::abs(v.x)>1+size/width_ || std::abs(v.y)>1+size/height_)
+                return true;
+            if(count==int(sprites.size()))return false;
+            sprites[count++]={.5f+.5f*v.x,.5f+.5f*v.y,.5f+.5f*v.z,size};
+            return true;
+        };
+        if(!project(.18f,.12f,2.4f) || !project(.2f,.17f,1.f))return false;
+    }
+    if(count) {
+        campGlow_=glow;
+        SetShaderValue(composite_,GetShaderLocation(composite_,"lanternCount"),&count,SHADER_UNIFORM_INT);
+        SetShaderValue(composite_,GetShaderLocation(composite_,"lanternFog"),&fog,SHADER_UNIFORM_VEC3);
+        SetShaderValueV(composite_,GetShaderLocation(composite_,"lanterns[0]"),sprites.data(),SHADER_UNIFORM_VEC4,count);
+    }
+    return true;
 }
 void PostProcess::drawCamp(const CanyonCamp &camp,Texture2D glow) {
     if(!active_ || !basin_ || !glow.id)return;
@@ -965,7 +1025,7 @@ void PostProcess::end() {
         SetShaderValueMatrix(composite_, GetShaderLocation(composite_, "canyonProjection"), basinProjection_);
     }
     BeginShaderMode(composite_);
-    if(basin_ && campSprite_.w>0)
+    if(basin_ && campGlow_.id)
         SetShaderValueTexture(composite_,GetShaderLocation(composite_,"campGlow"),campGlow_);
     if (basin_ && basinDepth_.id)
         SetShaderValueTexture(composite_,GetShaderLocation(composite_,"canyonShadow"),basinDepth_);

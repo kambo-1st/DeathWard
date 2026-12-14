@@ -794,6 +794,9 @@ class EnemyModels {
         if(id.type==96)return .46f;
         if(id==monsterId(14,1))return -.49f;
         if(e.returningBody)return -.61f;
+        // The dark jacket and hat need the same exposure correction on
+        // sand, rock and timber. Preserve the separate returning-body tint.
+        if(id==monsterId(10))return 1.68f;
         if(CanyonEnemyProps::spurred(e)) {
             if(e.state==EnemyState::Windup)return 0;
             static constexpr float shell[]{-.79f,-.75f,-.84f,-.84f};

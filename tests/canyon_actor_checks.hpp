@@ -1310,7 +1310,7 @@ struct CanyonActorChecks {
     }
     static void footing(Simulation &sim,EnemyModels &models) {
         const auto &crossing=*sim.arena.canyon->basin()->crossing;
-        const auto mesh=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing);
+        const auto mesh=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,sim.arena.visualSeed);
         auto e=junction::castMember(*sim.content,{"feet",10,1,1,0,0,0,0});
         const auto choice=*models.selection(e);
         auto &asset=models.assets_[size_t(choice.slot)];
@@ -1368,7 +1368,7 @@ struct CanyonActorChecks {
 } // namespace dw
 
 namespace junction {
-inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out) {
+inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,bool visibility=false) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game.rememberBalancePreset();
@@ -1380,7 +1380,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     Renderer renderer;
     EnemyModels models;
     models.setCanyonPresentation(true,&crossing,s.content.get());
-    const CastView views[]={
+    const CastView fullCast[]={
         {"pursuer",10,1,1,3,7,-1,9},
         {"outlaw",10,0,1,3,-4,-1,-3},
         {"stairs",10,1,1,-15,-8.2f,-15,-11.2f},
@@ -1568,6 +1568,20 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"bone-runner",889,0,1,3,8,0,11},
         {"orbit-bundle",819,1,1,3,8,0,11}
     };
+    // Repeat the same model on several surfaces. A contrast fix at a single
+    // lamp must also work away from the pool of light and on the upper road.
+    const CastView contrastViews[]={
+        {"coat-track",10,0,1,3,7,-1,9}, {"coat-open",10,0,1,3,8,0,11},
+        {"coat-lamp",10,0,1,3,-4,-1,-3}, {"coat-deck",10,0,1,2.1f,0,-2.1f,0,true},
+        {"coat-west",10,0,1,-11,-2,-15,-3}, {"coat-step",10,0,1,-15,-8.2f,-15,-11.2f},
+        {"coat-camp",10,0,1,-2,9,-5,12}, {"coat-sand",10,0,1,3,12,-1,16},
+        {"bee-track",14,0,2,3,7,-1,9}, {"bee-open",14,0,2,3,8,0,11},
+        {"bee-lamp",14,0,2,3,-4,-1,-3}, {"bee-deck",14,0,2,2.1f,0,-2.1f,0,true},
+        {"bee-west",14,0,2,-11,-2,-15,-3}, {"bee-step",14,0,2,-15,-8.2f,-15,-11.2f},
+        {"bee-camp",14,0,2,-2,9,-5,12}, {"bee-sand",14,0,2,3,12,-1,16},
+    };
+    const std::span<const CastView> views=visibility?std::span<const CastView>(contrastViews):
+        std::span<const CastView>(fullCast);
     std::set<std::string> captureNames;
     for(const auto &view:views)
         require(captureNames.emplace(view.name).second,std::string("duplicate cast capture ")+view.name);
@@ -1614,7 +1628,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         }
         if(v.type==10 || v.type==244 || v.type==278 || v.type==56 || v.type==39 || CanyonEnemyProps::thrower(e)) {
             require(std::abs(size.y-(v.role==2?2.31468335f:2.01292566f))<.00005f,"upright height "+name);
-            require(name=="stairs" ? bottom>0 && bottom<.35f : std::abs(bottom-.000286425f)<.00005f,
+            require((name=="stairs" || name=="coat-step") ? bottom>0 && bottom<.35f : std::abs(bottom-.000286425f)<.00005f,
                     "upright sole "+name);
         }
         if(v.role==3)require(std::max({size.x,size.y,size.z})>4,"boss extent "+name);
@@ -1659,13 +1673,19 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
                 models.draw(sample,white);
             }
         });
-        if(&v!=views)manifest<<",\n";
+        if(&v!=views.data())manifest<<",\n";
         manifest<<"{\"name\":\""<<name<<"\",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
                 <<",\"floor\":"<<floor<<",\"height\":"<<size.y<<",\"sole\":"<<bottom
                 <<",\"feet\":["<<feet.x<<","<<feet.y<<"]}";
     }
     if(!out.empty())manifest<<"\n]\n";
+    if(visibility) {
+        require(manifest.good()&&!out.empty(),"visibility capture needs output");
+        models.unload();UnloadShader(white);
+        std::cout<<"PASS two actors in eight locations each\n";
+        return;
+    }
     CanyonActorChecks::insects(s,models);
     CanyonActorChecks::groundAnimals(*s.content,models);
     CanyonActorChecks::loadedActors(s,models,views);

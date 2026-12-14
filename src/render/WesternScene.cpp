@@ -332,14 +332,13 @@ void WesternScene::generate(const Arena &arena) {
                     place(WesternAsset::Lantern,foot,0,height/(lamp.max.y-lamp.min.y),owner);
                     crossingLanterns_.push_back({foot.x,foot.y+.31f*size,foot.z,size});
                 };
-                // Sample the top of the Synty handrail at the four source
-                // endpoints. The native rail is slightly wider than the span.
-                for(const auto &chunk:terrain_) if(chunk.deck)
-                    for(float x:{-6.f,6.f}) for(float z:{-1.61f,1.61f}) {
-                        const auto top=GetRayCollisionMesh({{x,8,z},{0,-1,0}},chunk.mesh,MatrixIdentity());
-                        if(top.hit && top.point.y>crossing.deck(x)+.65f)
-                            lantern(top.point,.78f,-1);
-                    }
+                // The source centres each light 1.4 above the bridge at
+                // the outer posts. Fit the existing lantern to the flat cut.
+                for(float x:{-6.f,6.f}) for(float z:{-1.56f,1.56f}) {
+                    const float y=crossing.deck(x);
+                    place(WesternAsset::Lantern,{x,y+1.13f,z},0,.69f*.78f/(lamp.max.y-lamp.min.y),-1);
+                    crossingLanterns_.push_back({x,y+1.4f,z,.78f});
+                }
                 auto detail=[&](int room,Vector3 p,float yaw,const MesaAnchor &anchor) {
                     const bool cactus=anchor.kind==MesaDetail::Cactus;
                     const auto asset=cactus ? WesternAsset::FlowerCactus : WesternAsset::RockA;

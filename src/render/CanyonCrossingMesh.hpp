@@ -1,6 +1,7 @@
 #pragma once
 #include "render/CanyonFooting.hpp"
 #include "world/CanyonCrossing.hpp"
+#include "world/CanyonCliff.hpp"
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
@@ -22,8 +23,55 @@ inline bool referenceAngle(const Camera3D &camera) {
 // and rail spacing. The unmodified prefab includes an extra platform and
 // close-set spindles that hide the player in the diagonal camera.
 struct Parts {
-    Section deck,stairs,chute,tread,post;
+    Section deck,stairs,chute,tread,post,upright,bolt;
 };
+// main.js buildTrestle(), ffc1a9f. Only the board lengths use cosmetic
+// randomness. No encounter stream or simulation geometry is involved.
+enum class Member { Plank, Bolt, Post, Collar, Rail, Brace };
+template<class Emit>
+inline void layoutDeck(const C &crossing,uint64_t seed,Emit emit) {
+    const Color oak{102,52,37,255},pine{188,112,55,255},iron{56,34,42,255};
+    CliffRandom random{uint32_t(seed)^0x4445434bU};
+    const auto y=[&](float x){return crossing.deck(x);};
+    for(int i=0;i<30;++i) {
+        const float u=float(-6.3+(i+.5)*.42);
+        const float angle=std::atan2(y(u+.19f)-y(u-.19f),.38f);
+        emit(Member::Plank,i%4?pine:Color{155,83,39,255},Vector3{u,y(u)-.095f,0},
+             Vector3{.409f,.19f,float(3.28+random()*.26)},angle);
+        for(int side:{-1,1})
+            emit(Member::Bolt,iron,Vector3{u,y(u)+.013f,side*1.28f},Vector3{.094f,.03f,.094f},0.f);
+    }
+    for(int side:{-1,1})for(int j=0;j<=6;++j) {
+        const float u=float(-6+j*2), z=side*1.56f;
+        emit(Member::Post,oak,Vector3{u,y(u)-.09f,z},Vector3{.19f,2.44f,.19f},0.f);
+        emit(Member::Collar,iron,Vector3{u,y(u)+.9f,z},Vector3{.22f,.14f,.22f},0.f);
+        if(j==6)continue;
+        const float slope=std::atan2(y(u+2)-y(u),2.f);
+        for(float h:{-.35f,.43f,.89f})
+            emit(Member::Rail,h<0?oak:pine,Vector3{u+1,(y(u+2)+y(u))*.5f+h,z},
+                 Vector3{2.06f,h<0?.36f:.12f,.16f},slope);
+        emit(Member::Brace,oak,Vector3{u+1,y(u+1)-.79f,z},Vector3{2.18f,.16f,.17f},
+             slope+(j%2?.41f:-.41f));
+    }
+}
+
+inline Section trestle(const Parts &parts,const C &crossing,uint64_t seed) {
+    Section deck;
+    layoutDeck(crossing,seed,[&](Member kind,Color color,Vector3 centre,Vector3 size,float angle) {
+        const float s=std::sin(angle),c=std::cos(angle);
+        const auto &piece=kind==Member::Bolt?parts.bolt:kind==Member::Plank?parts.tread:parts.upright;
+        auto fit=[&](Vector3 q) {
+            if(kind==Member::Plank)q={-q.z,q.y,q.x};
+            if(kind==Member::Rail||kind==Member::Brace)q={q.y,-q.x,q.z};
+            const float x=q.x*size.x,y=q.y*size.y;
+            return add(centre,{x*c-y*s,x*s+y*c,q.z*size.z});
+        };
+        for(const auto &f:piece.triangles)
+            deck.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
+    });
+    return deck;
+}
+
 inline Parts loadPieces(const std::filesystem::path &file,const C &crossing) {
     std::ifstream input(file);
     Parts parts;
@@ -62,14 +110,28 @@ inline Parts loadPieces(const std::filesystem::path &file,const C &crossing) {
                     }
                 } else continue;
             } else if(index==0) {
-                part=&parts.deck;
-                for(auto &p:triangle) {
-                    // Shorten the extra central pier to keep the road clear.
-                    const float x=p.x*1.56f;
-                    if (std::abs(p.x)<.55f) p.y=std::max(p.y,-.35f);
-                    const float crown=.81f-.015f*std::abs(x);
-                    p={x,crossing.deck(x)+(p.y-crown)*(p.y<.46f?.43f:1.f),p.z*.84f};
-                }
+                // Reuse a complete fastener and upright from SM_Env_Bridge_01.
+                // The prefab's single broad platform hides the gaps between
+                // boards and the fixed piers do not follow the sagging deck.
+                if(i>=420 && i<433) {
+                    part=&parts.bolt;
+                    for(auto &p:triangle) {
+                        // Point the capped end up and centre the shank.
+                        p={(p.y-.35757f)/.085604f,-(p.x+3.3769f)/.0267f,(p.z+1.86157f)/.08446f};
+                        if(std::max({std::abs(p.x),std::abs(p.y),std::abs(p.z)})>.501f)
+                            throw std::runtime_error("Unexpected Synty bridge fastener");
+                    }
+                } else if(i>=673 && i<685) {
+                    part=&parts.upright;
+                    for(auto &p:triangle) {
+                        if(p.y<.47f || p.y>1.82f)
+                            throw std::runtime_error("Unexpected Synty bridge timber");
+                        // Level the cut end so the endpoint lamps sit flush.
+                        p={(p.x+3.22206f)/.13686f,p.y>1.f?.5f:-.5f,(p.z-1.98902f)/.10744f};
+                        if(std::max(std::abs(p.x),std::abs(p.z))>.501f)
+                            throw std::runtime_error("Unexpected Synty bridge timber");
+                    }
+                } else continue;
             } else {
                 part=&parts.chute;
                 for(auto &p:triangle) {
@@ -83,6 +145,8 @@ inline Parts loadPieces(const std::filesystem::path &file,const C &crossing) {
     }
     if(parts.tread.triangles.size()!=20 || parts.post.triangles.size()!=40)
         throw std::runtime_error("Incomplete Synty staircase");
+    if(parts.bolt.triangles.size()!=13 || parts.upright.triangles.size()!=12)
+        throw std::runtime_error("Incomplete Synty bridge");
     return parts;
 }
 
@@ -156,8 +220,9 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
     }
     return result;
 }
-inline Parts load(const std::filesystem::path &file,const C &crossing) {
+inline Parts load(const std::filesystem::path &file,const C &crossing,uint64_t seed) {
     auto parts=loadPieces(file,crossing);
+    parts.deck=trestle(parts,crossing,seed);
     parts.stairs=approach(parts,crossing,nullptr);
     auto slide=approach(parts,crossing,nullptr,true);
     for(size_t i=0;i<slide.triangles.size();++i) {
