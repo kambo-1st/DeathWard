@@ -19,6 +19,8 @@
 
 ## Current playable review
 
+**[River discovery check](reports/dust-devils/river-map/README.md), 14 December.** Linux and Windows now test the rendered water on both sides of the deck, the [temporary reveal](reports/dust-devils/river-map/river-reveal.png), restoring the fog and the [return route](reports/dust-devils/river-map/river-map.png). Opening the map or using developer reveal cannot unlock the unvisited bank. The river remains a required part of terrain, placement, movement and discovery wherever a crossing is generated.
+
 **[Air and river review](reports/dust-devils/air/README.md), 14 December.** The current build keeps the river in the terrain and on the discovered map. [All 605 pieces](reports/dust-devils/air/ford-source.txt), [159,840 water samples and 12,800 steps](reports/dust-devils/air/bank-motion.txt) passed on both desktops. The [river map and seven-floor replay](reports/dust-devils/air/screen-replay.txt) matched Banks outside the live FPS display. [Compare dust at four sizes](reports/dust-devils/air/compare.html#start) or use `Play Dust.cmd` beside `Play River.cmd`. Linux uses `python3 scripts/canyon-review.py drift --short-dev`. Visual approval and the alternate renderer difference remain open.
 
 **River movement and settings, 14 December.** [Compare the two banks, bridge and channel](reports/dust-devils/ford/compare.html#deck) or [read the checks and open questions](reports/dust-devils/ford/README.md). On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\air\Play River.cmd`. On Linux run `python3 scripts/canyon-review.py --site ford`. Press **Esc**, cross the bridge to the treasure room, then open **M** and check the return path. This short review skips earlier battles. To start from the entrance use `python3 scripts/canyon-review.py --layout 42-14-110`.
@@ -258,7 +260,7 @@ Movement through an open connection should feel continuous. Keep Roughshod's rul
 
 ## 4. Elevation, stairs and bridges
 
-Keep the [river bridge](reports/dust-devils/ford/README.md) at ground level. Dust Devils uses a separate elevated trestle. The water cut must leave the surveyed walking strip intact, prevent shortcuts across open water and preserve the original room gates, key payments and discovery. Keep the 34 × 9.4 water sheet, bank stones, spillway, board spacing and four lamp positions together when room dimensions change. Retain the [source movement comparison](reports/dust-devils/banks/README.md#repeat-the-checks) and original boundary and interior river checks when revising terrain or navigation.
+Keep the [river bridge](reports/dust-devils/ford/README.md) at ground level. Dust Devils uses a separate elevated trestle. The water cut must leave the surveyed walking strip intact, prevent shortcuts across open water and preserve the original room gates, key payments and discovery. Keep the 34 × 9.4 water sheet, bank stones, spillway, board spacing and four lamp positions together when room dimensions change. Retain the [source movement comparison](reports/dust-devils/banks/README.md#repeat-the-checks), the [rendered river map test](reports/dust-devils/river-map/README.md) and original boundary and interior river checks when revising terrain or navigation.
 
 | Feature | Selected approach |
 | --- | --- |

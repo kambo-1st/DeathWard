@@ -1,0 +1,15 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 195: canyon_dust
+    Start 199: canyon_expedition
+1/5 Test #195: canyon_dust ......................   Passed    9.48 sec
+    Start 198: canyon_mines
+2/5 Test #199: canyon_expedition ................   Passed   20.16 sec
+    Start 208: canyon_atlas
+3/5 Test #198: canyon_mines .....................   Passed   12.64 sec
+    Start 207: canyon_river_map
+4/5 Test #208: canyon_atlas .....................   Passed   10.26 sec
+5/5 Test #207: canyon_river_map .................   Passed    8.86 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  30.98 sec

@@ -1,0 +1,13 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+    Start 194: canyon_dust
+1/4 Test #194: canyon_dust ......................   Passed    2.57 sec
+    Start 205: canyon_ford
+2/4 Test #205: canyon_ford ......................   Passed   22.84 sec
+    Start 206: canyon_river_map
+3/4 Test #206: canyon_river_map .................   Passed   10.21 sec
+    Start 207: canyon_atlas
+4/4 Test #207: canyon_atlas .....................   Passed    7.14 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  42.79 sec

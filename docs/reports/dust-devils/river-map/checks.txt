@@ -1,0 +1,28 @@
+linux
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+RIVER MAP approach terrain 73 -130 63 visible 14 14 14
+RIVER MAP reveal terrain 73 -130 63 visible 89 -160 77
+RIVER MAP approach terrain 73 -130 63 visible 14 14 14
+RIVER MAP crossed terrain 73 -130 63 visible 36 -160 30
+PASS seed 42 ford -48.4828 45.8419 room 5 to 13 and back after disk resume
+river-approach.png vs river-hidden.png 0 different pixels outside FPS counter
+ford.png vs ford.png 0 different pixels outside FPS counter
+deck.png vs deck.png 0 different pixels outside FPS counter
+bank.png vs bank.png 0 different pixels outside FPS counter
+river-map.png vs river-map.png 0 different pixels outside FPS counter
+PASS 605 components unchanged
+
+windows
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+RIVER MAP approach terrain 73 -130 63 visible 14 14 14
+RIVER MAP reveal terrain 73 -130 63 visible 89 -160 77
+RIVER MAP approach terrain 73 -130 63 visible 14 14 14
+RIVER MAP crossed terrain 73 -130 63 visible 36 -160 30
+PASS seed 42 ford -48.4828 45.8419 room 5 to 13 and back after disk resume
+river-approach.png vs river-hidden.png 0 different pixels outside FPS counter
+ford.png vs ford.png 0 different pixels outside FPS counter
+deck.png vs deck.png 0 different pixels outside FPS counter
+bank.png vs bank.png 1 different pixels outside FPS counter
+Changed pixel 389 34 [150, 97, 64] -> [150, 97, 65]
+river-map.png vs river-map.png 0 different pixels outside FPS counter
+PASS 605 components unchanged

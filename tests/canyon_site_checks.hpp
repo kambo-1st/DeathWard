@@ -1,6 +1,7 @@
 #pragma once
 #include "canyon_cliff_checks.hpp"
 #include "canyon_junction_checks.hpp"
+#include "canyon_atlas_checks.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "world/CanyonAppearance.hpp"
 
@@ -106,6 +107,18 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         require(!live.arena.canyon->waterBlocked(e.position),"enemy placed in water");
     require(CanyonMap::route(live,f.bank).empty(),"unknown river destination");
     capture("ford");
+    reopened->canyonMap.open=true;
+    capture("river-approach");
+    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
+    reopened->canyonMap.reveal=true;
+    capture("river-reveal");
+    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
+    require(CanyonMap::route(live,f.bank).empty(),"temporary reveal enabled river travel");
+    reopened->canyonMap.reveal=false;
+    capture("river-hidden");
+    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
+    reopened->canyonMap.open=false;
+    require(CanyonMap::route(live,f.bank).empty(),"opening map revealed the far bank");
     walk(live,centre);
     capture("deck");
     walk(live,add(centre,{0,0,8}));
@@ -116,6 +129,7 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
     reopened->canyonMap.open=true;
     reopened->canyonMap.selected=f.north;
     capture("river-map");
+    CanyonAtlasChecks::river(*renderer,*reopened,centre,true);
     reopened->canyonMap.open=false;
     walk(live,add(centre,{0,0,-8}));
     require(live.room==f.north,"return across bridge");

@@ -1,0 +1,17 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 206: canyon_ford
+    Start 204: canyon_travel
+    Start  23: canyon_rivers
+1/6 Test #206: canyon_ford ......................   Passed   16.62 sec
+    Start 205: canyon_fire_walk
+2/6 Test #205: canyon_fire_walk .................   Passed    0.64 sec
+    Start 189: generated_dungeons
+3/6 Test  #23: canyon_rivers ....................   Passed   18.55 sec
+    Start  22: canyon_roads
+4/6 Test  #22: canyon_roads .....................   Passed    8.26 sec
+5/6 Test #204: canyon_travel ....................   Passed   41.40 sec
+6/6 Test #189: generated_dungeons ...............   Passed   26.42 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  43.68 sec
