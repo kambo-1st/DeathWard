@@ -26,10 +26,29 @@ def load(p):
     return json.loads(p.read_text())
 
 
-def graph(root, case):
-    state = load(root / (case + ".json"))
-    state.pop("box")
-    return state
+def desktop_deltas(left, right, case):
+    """Keep routes, topology, ground coordinates and discovery exact.
+
+    Only sampled elevations and their projected vertical coordinates may
+    vary slightly between the two native compilers. Work on fresh JSON data.
+    """
+    def split(state):
+        samples = [p for link in state["links"] for p in link["points"]]
+        heights = [p.pop("height") for p in samples]
+        vertical = [p.pop("v") for p in samples]
+        for pair in state["route"]:
+            check(len(pair) == 2, case + " invalid walking point")
+            vertical.append(pair.pop())
+        return heights, vertical
+
+    a, b = split(left), split(right)
+    check(left == right, case + " desktop layout, discovery or route differs")
+    deltas = []
+    for x, y, limit, field in zip(a, b, (1e-6, 1e-4), ("height", "projected y")):
+        delta = np.abs(np.asarray(x) - np.asarray(y)).max(initial=0)
+        check(delta < limit, f"{case} desktop {field} delta {delta}")
+        deltas.append(delta)
+    return deltas
 
 
 def verify(linux, windows, timber, baseline, publish):
@@ -51,12 +70,18 @@ def verify(linux, windows, timber, baseline, publish):
         measurements = {(case, bg): readings for case, bg, *readings in desktop[0]["ink"]}
         check(len(desktop[0]["ink"]) == len(measurements) == len(cases)*2, group + " missing measurements")
         pairs = []
+        deltas = []
         for case in sorted(cases):
-            check(graph(left, case) == graph(previous, case), group + " changed input " + case)
+            current, other, old = (load(root / (case + ".json")) for root in (left, right, previous))
+            # The previous executable used different CSS bounds. Everything
+            # else in its test fixture must still match the Linux run exactly.
+            old_x = old["box"][0]
+            old["box"] = current["box"]
+            check(current == old, group + " changed input " + case)
             if group == "snap-map":
-                current = load(left / (case + ".json"))["box"][0]
-                old = load(previous / (case + ".json"))["box"][0]
-                check(current % 1 == .5 and int(current+.5) == int(old+.5)+1, case + " snap")
+                x = current["box"][0]
+                check(x % 1 == .5 and int(x+.5) == int(old_x+.5)+1, case + " snap")
+            deltas.append(desktop_deltas(current, other, case))
             for bg in ("sand", "dark"):
                 key = case + "-" + bg
                 source = key + "-source.png"
@@ -83,6 +108,8 @@ def verify(linux, windows, timber, baseline, publish):
         totals.extend(pairs)
         summary(group, pairs)
         print("  Maximum CSS rectangle delta", max(s["viewport"] for s in desktop))
+        height, y = np.max(deltas, axis=0)
+        print(f"  {len(deltas)} desktop pairs, maximum height delta {height:.9f}, vertical delta {y:.7f} px")
     summary("Overall", totals)
     check(len(totals) == 404, "incomplete comparison")
     if publish:
