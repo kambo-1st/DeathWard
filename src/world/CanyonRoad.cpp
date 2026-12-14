@@ -86,8 +86,22 @@ void planCanyonRoad(Arena &arena) {
     }
     std::stable_sort(candidates.begin(), candidates.end(),
                      [](const auto &a, const auto &b) { return a.priority < b.priority; });
+    // Keep through roads in seeded order. If none fit, a road can end
+    // on the approach to a cart or pedestal, clear of the occupied centre.
+    auto occupied = [&](int room) {
+        const auto kind = arena.rooms[size_t(room)].kind;
+        return kind == RoomKind::Shop || kind == RoomKind::Power;
+    };
+    std::stable_partition(candidates.begin(), candidates.end(), [&](const Candidate &c) {
+        return !occupied(c.rooms.front()) && !occupied(c.rooms.back());
+    });
     Arena nav = arena;
     nav.walls.clear(); // Gates remain authoritative in the real arena, not the material planner.
+    // Dungeon centres treasure after dressing. Plan against its final footprint
+    // without changing placement or random draws in the real arena.
+    for (auto &room : nav.rooms)
+        if (room.kind == RoomKind::Power)
+            room.objective = room.center;
     const auto originalCells = arena.floorCells;
     const float phase = random.real(0, 2 * Pi);
     for (const auto &candidate : candidates) {
@@ -112,13 +126,15 @@ void planCanyonRoad(Arena &arena) {
             const auto &layout = arena.rooms[size_t(room)];
             const auto size = sub(layout.bounds.max, layout.bounds.min);
             const auto away = unit(sub(layout.center, gate(link, room)));
-            const auto p = add(layout.center, mul(away, std::min(size.x, size.z) * .24f));
+            const float reach = std::min(size.x, size.z) * .24f;
+            const auto p = add(layout.center, mul(away, occupied(room) ? -reach : reach));
             return suitable(p) ? p : layout.center;
         };
         std::vector<Vector3> anchors{endpoint(candidate.rooms[0], candidate.links[0])};
         for (int n = 0; n < 3; ++n) {
             const int room = candidate.rooms[size_t(n)];
-            anchors.push_back(arena.rooms[size_t(room)].center);
+            if (n == 1 || !occupied(room))
+                anchors.push_back(arena.rooms[size_t(room)].center);
             if (n < 2) {
                 anchors.push_back(gate(candidate.links[size_t(n)], room));
                 anchors.push_back(gate(candidate.links[size_t(n)], candidate.rooms[size_t(n + 1)]));
@@ -126,7 +142,7 @@ void planCanyonRoad(Arena &arena) {
         }
         anchors.push_back(endpoint(candidate.rooms[2], candidate.links[1]));
         std::vector<Vector3> route{anchors.front()};
-        bool valid = suitable(route.front());
+        bool valid = suitable(route.front()) && !nav.blocked(route.front(), clearance);
         for (size_t i = 1; i < anchors.size() && valid; ++i) {
             const auto from = route.back(), to = anchors[i];
             if (distance(from, to) < .01f)

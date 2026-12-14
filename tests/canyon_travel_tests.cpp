@@ -47,7 +47,7 @@ void riverClearance() {
     check(selected>0 && selected<total,"expected both rivers and dry routes");
     std::cout<<"PASS "<<selected<<" rivers among "<<total<<" layouts at four sizes"<<std::endl;
 }
-void riverTravel() {
+void riverTravel(bool emit=false) {
     using namespace canyonRoad;
     constexpr float radius=pedestalGeometry::PlayerRadius;
     int total=0,shoreDetails=0;
@@ -55,7 +55,8 @@ void riverTravel() {
         int bank=-1;
         double span=0;
         for(int percent:{75,110,111,150}) {
-            std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
+            if(emit)std::cout<<"ford "<<seed<<'-'<<count<<'-'<<percent<<'\n';
+            else std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
             FloorDimensions d;
             d.canyonJunction=d.canyonCrossing=d.smallerRooms=true;
             d.canyonRooms=count;
@@ -67,12 +68,21 @@ void riverTravel() {
             a.rebuildWalls();
             const auto &basin=*a.canyon->basin();
             const auto &f=basin.ford.value();
+            canyonMotion::samples(a,emit);
+            if(emit)continue;
             check(bank<0 || bank==f.bank,"resize changed bank");
             bank=f.bank;
             const int id=a.rooms[bank].passages.at(0);
             auto &link=a.passages[id];
             check(a.rooms[bank].passages.size()==1 && f.connects(link.rooms[0],link.rooms[1]),"wrong link");
             const auto mid=Vector3{float(f.x),.85f,float(f.z)};
+            if(seed==42 && count==14 && percent==150) {
+                // ffc1a9f moveGround leaves the last west post diagonally.
+                // A second sweep of the chord used to reject step 71.
+                auto p=add(mid,{0,0,5});
+                for(int i=0;i<80;++i)p=a.move(p,{-.0625f,0,-.125f},radius);
+                check(distance(p,add(mid,{-2.682749f,0,-5.010267f}))<.0002f,"west rail exit changed");
+            }
             const auto &terrain=*a.canyon;
             const auto sample=terrain.riverSample(mid);
             check(std::abs(sample.width-4.7f)<.0001f && sample.distance<.0001f &&
@@ -102,11 +112,29 @@ void riverTravel() {
                           && !a.clear(add(p,{0,0,-8}),add(p,{0,0,8}),body),"bypassed river");
                     check(!a.blocked(add(mid,{sign*1.95f,0,0}),body),"narrowed bridge");
                     check(a.blocked(add(mid,{sign*2.15f,0,0}),body),"accessible water");
+                    // Exercise the movement solver as well as the point and
+                    // segment queries. A long step must stop at either rail.
+                    const auto edge=a.move(mid,{sign*12.f,0,0},body);
+                    const auto reach=sign*(edge.x-mid.x);
+                    check(reach>=1.9f && reach<=f.HalfRoad+.01 && !terrain.waterBlocked(edge),
+                          "sideways step left the deck or stopped short of its edge");
+                    const auto back=a.move(edge,sub(mid,edge),body);
+                    check(distance(back,mid)<.01f,"stuck against the bridge rail");
                 }
             }
             const auto one=walk(a,id,0,false),two=walk(a,id,1,false);
             check(std::abs(one-two)<.01 && (!span||std::abs(one-span)<.01),"changed length");
             span=one;
+            for(int room:{f.north,f.bank}) {
+                a.sealRoom(room);
+                for(int side:{0,1}) {
+                    const auto p=a.doorApproach(id,side),q=a.doorApproach(id,1-side);
+                    check(!a.blocked(p,radius) && !a.blocked(q,radius) && a.path(p,q,radius).empty(),
+                          "combat seal failed at river crossing");
+                }
+            }
+            a.sealRoom(-1);
+            check(std::abs(walk(a,id,0,false)-one)<.01,"bridge did not reopen after combat");
             link.locked=true;
             a.rebuildWalls();
             for(int side:{0,1}) {
@@ -117,7 +145,9 @@ void riverTravel() {
             ++total;
         }
     }
-    std::cout<<"PASS "<<total<<" bridges, "<<2*total<<" walks and "<<2*total<<" closed routes, "
+    if(emit)return;
+    std::cout<<"PASS "<<total<<" bridges, "<<3*total<<" walks, "<<4*total<<" rail returns, "
+             <<4*total<<" combat seals, "<<2*total<<" locked routes, "
              <<shoreDetails<<" source shoreline details"<<std::endl;
 }
 std::string location(Vector3 p) {
@@ -288,8 +318,13 @@ int main(int argc,char **argv) {
             return 1;
         }
     }
-    if(argc==2 && std::string(argv[1])=="--ford") {
-        try { riverClearance();riverTravel();return 0; }
+    if(argc==2 && (std::string(argv[1])=="--ford" || std::string(argv[1])=="--ford-motion")) {
+        try {
+            const bool emit=std::string(argv[1])=="--ford-motion";
+            if(!emit)riverClearance();
+            riverTravel(emit);
+            return 0;
+        }
         catch(const std::exception &e) {std::cerr<<" FAIL "<<e.what()<<std::endl;return 1;}
     }
     if(argc==2 && std::string(argv[1])=="--roads") { canyonRoad::dump(); return 0; }

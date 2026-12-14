@@ -1,0 +1,13 @@
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7
+Linux ford changed pixel bounds None outside FPS 0
+Linux deck changed pixel bounds None outside FPS 0
+Linux bank changed pixel bounds None outside FPS 0
+Linux river-map changed pixel bounds None outside FPS 0
+Windows ford changed pixel bounds None outside FPS 0
+Windows deck changed pixel bounds (1169, 4, 1208, 18) outside FPS 0
+Windows bank changed pixel bounds (1170, 4, 1208, 18) outside FPS 0
+Windows river-map changed pixel bounds (1170, 4, 1208, 18) outside FPS 0
+Source ford changed pixel bounds None outside FPS 0
+Source deck changed pixel bounds None outside FPS 0
+Source bank changed pixel bounds None outside FPS 0

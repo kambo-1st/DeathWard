@@ -1,4 +1,6 @@
 #include "combat/Simulation.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/ShopCartGeometry.hpp"
 #include <bit>
 #include <iostream>
 #include <queue>
@@ -65,6 +67,17 @@ std::set<int> reachable(const dw::Arena &arena) {
     }
     return seen;
 }
+// Routes end where a player can interact with the solid fixture.
+Vector3 interactionPoint(const dw::RoomLayout &room) {
+    if (room.kind == dw::RoomKind::Shop)
+        return dw::shopCartGeometry::stockPosition(room.center, room.center);
+    if (room.kind == dw::RoomKind::Power) {
+        const auto target = dw::pedestalGeometry::approach(room.objective, {0, 0, 1}, .85f);
+        check(dw::pedestalGeometry::touching(target, room.objective), "approach reaches the pedestal");
+        return target;
+    }
+    return room.objective;
+}
 void verifyRoute(const dw::Arena &arena, Vector3 from, Vector3 goal, float radius, const std::string &label) {
     check(!arena.blocked(from, radius) && !arena.blocked(goal, radius), label + ": clear endpoints");
     const auto route = arena.path(from, goal, radius);
@@ -119,11 +132,12 @@ int main() {
                     int powers=0;
                     for(const auto &room:arena.rooms) {
                         if(room.kind==dw::RoomKind::Power)++powers;
-                        verifyRoute(arena,room.entry,room.objective,.48f,"variable room objective");
+                        const auto target = interactionPoint(room);
+                        verifyRoute(arena, room.entry, target, .48f, "variable room objective");
                         for(int index:room.passages) {
                             const auto &p=arena.passages[size_t(index)];
                             const int side=p.rooms[0]==int(&room-arena.rooms.data())?0:1;
-                            verifyRoute(arena,room.objective,arena.doorApproach(index,side),.48f,"variable room passage");
+                            verifyRoute(arena, target, arena.doorApproach(index, side), .48f, "variable room passage");
                         }
                     }
                     check(powers>=1&&powers<=2&&int(arena.keys.size())>=powers,"variable floor retains rewards and sufficient keys");
@@ -145,9 +159,13 @@ int main() {
                 shapes.insert(room.shape);
                 check(!room.obstacles.empty(),
                       "each room contains seeded obstacles (seed " + std::to_string(seed) + ")");
-                verifyRoute(arena, room.entry, room.center, 0.48f, "room entry");
-                verifyRoute(arena, room.center, room.exit, 0.48f, "room exit");
-                verifyRoute(arena, room.center, room.objective, 0.48f, "room objective");
+                const bool occupied = room.kind == dw::RoomKind::Power || room.kind == dw::RoomKind::Shop;
+                check(arena.blocked(room.center, .48f) == occupied, "only fixtures occupy the centre");
+                const auto interior = occupied ? interactionPoint(room) : room.center;
+                verifyRoute(arena, room.entry, interior, 0.48f, "room entry");
+                verifyRoute(arena, interior, room.exit, 0.48f, "room exit");
+                if (!occupied)
+                    verifyRoute(arena, interior, room.objective, 0.48f, "room objective");
             }
             check(sizes.size() == dw::RoomCount && shapes.size() == 4,
                   "every expedition varies room sizes and footprints");

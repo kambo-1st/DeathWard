@@ -8,16 +8,8 @@
 
 namespace canyonMotion {
 using namespace dw;
-inline void samples(bool emit) {
-    // Movement through the actual generated arena. ffc1a9f's survey is
-    // translated to these clearings in canyon-motion-reference.mjs.
-    constexpr uint32_t seed=42;
-    FloorDimensions d;
-    d.canyonJunction=d.canyonCrossing=true;
-    d.canyonRooms=15;
-    d.smallerRooms=true;
-    d.minHalfTiles=7; d.maxHalfTiles=9; d.roomSizeScale=1.1f;
-    const Arena arena(seed,MissionTheme::Canyon,false,false,StoryRoom::None,15,d);
+// ffc1a9f's survey is translated to these clearings in canyon-motion-reference.mjs.
+inline void samples(const Arena &arena,bool emit) {
     const auto &mesh=*arena.canyon->basin();
     const auto &map=*mesh.crossing;
     if(emit) {
@@ -25,7 +17,7 @@ inline void samples(bool emit) {
         for(auto c:mesh.clearings)
             std::cout<<"field "<<c.x<<' '<<c.z<<' '<<c.w<<' '<<c.h<<'\n';
         for(const auto &r:map.rises)
-            std::cout<<"rise "<<r.origin.x<<' '<<r.origin.z<<'\n';
+            std::cout<<"rise "<<r.origin.x<<' '<<r.origin.z<<' '<<r.kind<<'\n';
     }
     int steps=0;
     auto walk=[&](std::string label,Vector3 p,float dx,float dz,int n) {
@@ -43,6 +35,26 @@ inline void samples(bool emit) {
     auto expect=[](bool ok,const std::string &name) {
         if(!ok) throw std::runtime_error("motion "+name);
     };
+    if(mesh.ford) {
+        const auto &f=*mesh.ford;
+        const Vector3 mid{float(f.x),.85f,float(f.z)};
+        if(emit) {
+            // Quarter-unit samples strictly inside the water rectangle.
+            std::cout<<"water "<<mid.x<<' '<<mid.z<<' ';
+            for(int z=-18;z<=18;++z) for(int x=-67;x<=67;++x)
+                std::cout<<(arena.canyon->waterBlocked(add(mid,{x*.25f,0,z*.25f}))?'1':'0');
+            std::cout<<'\n';
+        }
+        for(int s:{-1,1}) {
+            const auto start=add(mid,{0,0,-5.f*s});
+            const auto end=walk(s<0?"north":"south",start,0,.125f*s,80);
+            expect(std::abs(end.z-mid.z-5*s)<.001f,"ford across");
+            walk(s<0?"west":"east",mid,.125f*s,0,40);
+            const auto slide=walk(s<0?"west-slide":"east-slide",start,.0625f*s,.125f*s,80);
+            expect(s*(slide.z-mid.z)>0,"stuck at the bank while sliding along a rail");
+        }
+        return;
+    }
     const float west=.85f+map.height(CanyonCrossing::West);
     const float east=.85f+map.height(CanyonCrossing::East);
     expect(walk("road",{0,.85f,-7},0,.125f,112).z>6.99f,"walk under deck");
@@ -67,5 +79,14 @@ inline void samples(bool emit) {
         expect(p.z>centre.z+1.2f && planarDistance(p,centre)>=1.449f,"round cover slide");
     }
     if(!emit)std::cout<<"PASS canyon motion "<<steps<<" inputs"<<std::endl;
+}
+inline void samples(bool emit) {
+    FloorDimensions d;
+    d.canyonJunction=d.canyonCrossing=true;
+    d.canyonRooms=15;
+    d.smallerRooms=true;
+    d.minHalfTiles=7; d.maxHalfTiles=9; d.roomSizeScale=1.1f;
+    const Arena arena(42,MissionTheme::Canyon,false,false,StoryRoom::None,15,d);
+    samples(arena,emit);
 }
 } // namespace canyonMotion

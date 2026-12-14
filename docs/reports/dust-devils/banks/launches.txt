@@ -1,0 +1,22 @@
+Linux
+[(12582919, 'Roughshod | Canyon expedition', 1440)]
+12582919 1440 900
+site 0 [46.76905787037037, 45.84661805555555, 42.16067438271605]
+[(12582919, 'Roughshod | Canyon expedition', 1440)]
+12582919 1440 900
+layout 0 [163.25321604938273, 116.87922685185185, 78.48680324074074]
+PASS dry-test fresh presets/42-14-110.json off dry
+PASS dry-test resume presets/42-14-110.json on dry
+PASS river-test fresh sites/dry.json on allowed
+PASS preset-test fresh sites/dry.json None dry
+Windows
+Process dry-case fresh exit=0
+PASS dry-case fresh presets\42-14-110.json flag=off dry=True
+Process dry-case resume exit=0
+PASS dry-case resume presets\42-14-110.json flag=on dry=True
+Process river-test fresh exit=0
+PASS river-test fresh sites\dry.json flag=on dry=False
+Process preset-test fresh exit=0
+PASS preset-test fresh sites\dry.json flag= dry=True
+Process review-test resume exit=0
+PASS review-test resume presets\42-14-110.json flag= dry=False

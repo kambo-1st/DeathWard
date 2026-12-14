@@ -1,4 +1,7 @@
 #include "combat/Simulation.hpp"
+#include "canyon_gate_checks.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/ShopCartGeometry.hpp"
 #include <iostream>
 #include <queue>
 #include <stdexcept>
@@ -26,9 +29,21 @@ void verifyBoundary(const Arena &arena, const Arena &dry) {
         const float reach = std::abs(dot(size, outward)) * .5f;
         auto bank = add(room.center, mul(outward, reach - 2.5f));
         check(!arena.blocked(bank, .48f), "the replacement bank is walkable");
-        const auto route = arena.path(room.center, bank, .48f);
-        check(!route.empty() && distance(route.back(), bank) < .1f,
-              "each opened riverbank connects to its room");
+        check(!field.blocked(room.center, .48f), "the bank leaves the room centre on land");
+        auto interior = room.center;
+        if (room.kind == RoomKind::Power)
+            interior = pedestalGeometry::approach(room.center, outward, .85f);
+        if (room.kind == RoomKind::Shop)
+            interior = shopCartGeometry::reviewStart(room.center);
+        check(arena.blocked(room.center, .48f) == (room.kind == RoomKind::Power || room.kind == RoomKind::Shop),
+              "only the cart or pedestal can occupy the centre of a bank room");
+        for (auto from : {room.entry, interior}) {
+            check(!arena.blocked(from, .48f), "bank room entry and interaction point are walkable");
+            const auto route = arena.path(from, bank, .48f), back = arena.path(bank, from, .48f);
+            check(!route.empty() && distance(route.back(), bank) < .01f &&
+                      !back.empty() && distance(back.back(), from) < .01f,
+                  "each opened riverbank connects to its room in both directions");
+        }
         int roomRemoved = 0;
         const float span = std::abs(dot(size, tangent));
         for (float s = -span * .18f; s <= span * .18f; s += .5f)
@@ -80,7 +95,7 @@ void verifyInterior(const Arena &arena) {
         check(distance(arena.move(a, sub(b, a), .48f), b) > .5f,
               "a large movement step cannot tunnel across a river");
         const auto path = arena.path(a, b, .48f);
-        check(!path.empty(), "opposite riverbanks connect through a ford");
+        check(!path.empty() && distance(path.back(), b) < .01f, "a ford reaches the opposite bank");
         for (auto next : path) {
             const int count = std::max(1, int(distance(a, next) / .05f));
             for (int n = 0; n <= count; ++n)
@@ -173,23 +188,8 @@ CanyonRiverKind verify(uint64_t seed) {
     if (stranded)
         std::cerr << "Seed " << seed << " stranded cells: " << stranded << '\n';
     check(stranded == 0, "river generation does not isolate previously reachable banks");
-    for (int index : field.riverRooms) {
-        const auto &room = arena.rooms[size_t(index)];
-        for (int link : room.passages) {
-            auto &passage = arena.passages[size_t(link)];
-            passage.sealed[passage.rooms[0] == index ? 0 : 1] = true;
-        }
-        arena.rebuildWalls();
-        for (int link : room.passages) {
-            const auto &passage = arena.passages[size_t(link)];
-            const int other = passage.rooms[0] == index ? passage.rooms[1] : passage.rooms[0];
-            check(arena.path(room.center, arena.rooms[size_t(other)].center, .48f).empty(),
-                  "neither river type can bypass sealed room exits");
-        }
-        for (int link : room.passages)
-            arena.passages[size_t(link)].sealed = {false, false};
-        arena.rebuildWalls();
-    }
+    for (int index : field.riverRooms)
+        canyonChecks::checkSeals(arena, index);
     std::cout << "PASS river seed " << seed << ": "
               << (field.riverKind == CanyonRiverKind::Boundary ? "boundary" : "interior") << ", " << deep
               << " deep samples\n";

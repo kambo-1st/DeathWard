@@ -1,0 +1,109 @@
+roads
+PASS road seed 0 river 2: 134m, rooms 6 11 2
+PASS road seed 1 river 1: 128m, rooms 12 1 11
+PASS road seed 2 river 1: 121m, rooms 1 10 3
+PASS road seed 3 river 1: 117m, rooms 2 1 9
+PASS road seed 4 river 2: 107m, rooms 5 7 15
+PASS road seed 5 river 1: 141m, rooms 8 1 3
+PASS road seed 6 river 2: 109m, rooms 2 6 15
+PASS road seed 7 river 2: 119m, rooms 3 2 4
+PASS road seed 42 river 2: 109m, rooms 10 5 11
+PASS road seed 59 river 2: 106m, rooms 8 7 14
+PASS road seed 1866 river 1: 110m, rooms 3 1 2
+PASS road seed 69175541 river 2: 111m, rooms 11 8 7
+PASS road seed 42 river 0: 137m, rooms 1 7 4
+PASS road seed 1866 river 0: 110m, rooms 3 1 2
+
+rivers
+PASS river seed 0: interior, 162 deep samples
+PASS river seed 1: boundary, 2769 deep samples
+PASS river seed 2: boundary, 2391 deep samples
+PASS river seed 3: boundary, 2217 deep samples
+PASS river seed 4: interior, 62 deep samples
+PASS river seed 5: boundary, 2824 deep samples
+PASS river seed 6: interior, 63 deep samples
+PASS river seed 7: interior, 177 deep samples
+PASS river seed 42: interior, 113 deep samples
+PASS river seed 1866: boundary, 2414 deep samples
+PASS river seed 69175541: interior, 72 deep samples
+
+travel
+PASS 400 rivers among 1680 layouts at four sizes
+RIVER 8 rooms 9 size 75 link 4 -> 6 gap 7.96604 lock OK
+RIVER 8 rooms 9 size 110 link 4 -> 6 gap 7.96605 lock OK
+RIVER 8 rooms 9 size 111 link 4 -> 6 gap 7.96605 lock OK
+RIVER 8 rooms 9 size 150 link 4 -> 6 gap 7.96605 lock OK
+RIVER 16 rooms 9 size 75 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 110 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 111 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 150 link 4 -> 7 gap 6.55005 lock OK
+RIVER 93 rooms 10 size 75 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 110 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 111 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 150 link 1 -> 6 gap 6.8845 lock OK
+RIVER 16 rooms 11 size 75 link 5 -> 7 gap 6.96222 lock OK
+RIVER 16 rooms 11 size 110 link 5 -> 7 gap 6.96223 lock OK
+RIVER 16 rooms 11 size 111 link 5 -> 7 gap 6.96222 lock OK
+RIVER 16 rooms 11 size 150 link 5 -> 7 gap 6.96222 lock OK
+RIVER 5 rooms 12 size 75 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 110 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 111 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 150 link 6 -> 9 gap 7.87637 lock OK
+RIVER 5 rooms 13 size 75 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 110 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 111 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 150 link 6 -> 10 gap 7.87637 lock OK
+RIVER 42 rooms 14 size 75 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 110 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 111 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 150 link 4 -> 12 gap 6.68686 lock OK
+RIVER 6 rooms 15 size 75 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 110 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 111 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 150 link 1 -> 12 gap 6.411 lock OK
+PASS 32 bridges, 96 walks, 128 rail returns, 128 combat seals, 64 locked routes, 128 source shoreline details
+
+sites
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS seed 42 ford -48.4828 45.8419 room 5 to 13 and back after disk resume
+
+gds
+PASS bee=14 helpers=0 warning_pixels=0
+PASS bee=14 helpers=1 warning_pixels=124
+PASS bee=249 helpers=0 warning_pixels=0
+PASS bee=249 helpers=1 warning_pixels=104
+PASS geometry approaches=20 actual_walks=20 rooms=9
+PASS enemies 7 -> 32, bosses=1, environment actors=7
+PASS demo Q placement/held-key/camera and ordinary Q/B controls
+PASS attract idle/active-input/fresh-reset/freeze/mute/click-and-Q wake/disable
+PASS title/pause Play Trailer, keyboard activation, held-key guard and exact paused-run return
+PASS short-dev FPS buttons/custom presets/invalid guard/exact state; six empty frames at 30=0.199997s uncapped=0.0020361s
+PASS short-dev exact baseline, tools/input, no idle reset, tuning/staged map/population, export/load, remembered reset and manual trailer
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+
+PASS 32 bridges, 159840 water samples, 134953 blocked, 24887 walkable
+6-15-111/west maximum displacement error 0.00003692930040967308
+PASS 12800 moves, 192 paths, maximum displacement error 0.00003692930040967308
+
+road 112 maximum displacement error 0
+stair 64 maximum displacement error 1.7522328477070914e-7
+return 64 maximum displacement error 1.7522328477070914e-7
+deck 43 maximum displacement error 3.374401509326219e-7
+railing 66 maximum displacement error 3.5614008098150407e-7
+slide 22 maximum displacement error 3.063043871875948e-7
+reverse 22 maximum displacement error 0
+stair-edge 45 maximum displacement error 1.7522328477070914e-7
+basin 62 maximum displacement error 0.000001357440720921693
+up0 60 maximum displacement error 3.496805831559868e-7
+cover0 53 maximum displacement error 0.00003353511665813758
+up1 60 maximum displacement error 1.9868214939933182e-7
+cover1 53 maximum displacement error 0.00003431290853260264
+up2 60 maximum displacement error 3.1789143895011307e-7
+cover2 53 maximum displacement error 0.000018909641689184774
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+
+Generated dungeons
+Extra quiet rooms: 9 / 64 seeded floors
+PASS 64 seeds: deterministic varied geometry, connected floor, doors, objectives and boss clearance
+PASS branches, reachable keys, locks, combat seals, unique pickups and revisits

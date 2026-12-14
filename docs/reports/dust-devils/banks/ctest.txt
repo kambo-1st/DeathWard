@@ -1,0 +1,31 @@
+Linux Release
+      Start 189: generated_dungeons
+      Start 206: canyon_ford
+      Start 204: canyon_travel
+      Start 199: canyon_expedition
+      Start 198: canyon_mines
+ 1/13 Test #198: canyon_mines .....................   Passed   13.67 sec
+      Start 207: canyon_atlas
+ 2/13 Test #206: canyon_ford ......................   Passed   15.62 sec
+      Start 191: canyon_junction
+ 3/13 Test #199: canyon_expedition ................   Passed   22.93 sec
+      Start 208: canyon_floor
+ 4/13 Test #189: generated_dungeons ...............   Passed   24.16 sec
+      Start 205: canyon_fire_walk
+ 5/13 Test #205: canyon_fire_walk .................   Passed    0.70 sec
+      Start  23: canyon_rivers
+ 6/13 Test #207: canyon_atlas .....................   Passed   11.80 sec
+      Start 193: canyon_encounter
+ 7/13 Test #191: canyon_junction ..................   Passed   10.34 sec
+      Start  22: canyon_roads
+ 8/13 Test #193: canyon_encounter .................   Passed    6.57 sec
+      Start 192: canyon_crossing
+ 9/13 Test #192: canyon_crossing ..................   Passed    1.69 sec
+10/13 Test  #22: canyon_roads .....................   Passed    9.38 sec
+11/13 Test #208: canyon_floor .....................   Passed   14.56 sec
+12/13 Test #204: canyon_travel ....................   Passed   39.13 sec
+13/13 Test  #23: canyon_rivers ....................   Passed   20.16 sec
+
+100% tests passed out of 13
+
+Total Test time (real) =  45.02 sec

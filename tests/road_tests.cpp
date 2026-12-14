@@ -1,4 +1,5 @@
 #include "world/Dungeon.hpp"
+#include "canyon_gate_checks.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace dw;
@@ -15,6 +16,12 @@ void verify(uint64_t seed, bool river) {
     check(arena.roomAt(add(field.road.front().position, {0, .85f, 0})) == field.roadRooms.front() &&
               arena.roomAt(add(field.road.back().position, {0, .85f, 0})) == field.roadRooms.back(),
           "the road reaches both declared endpoint rooms without truncating at a bend");
+    if (river && (seed == 4 || seed == 59)) {
+        const auto kind = seed == 4 ? RoomKind::Shop : RoomKind::Power;
+        check(arena.rooms[size_t(field.roadRooms.front())].kind == kind ||
+                  arena.rooms[size_t(field.roadRooms.back())].kind == kind,
+              "the regression seed exercises the shop or treasure approach");
+    }
     const auto heights = field.heights;
     const auto floors = arena.floorCells;
     auto repeat = arena;
@@ -22,7 +29,8 @@ void verify(uint64_t seed, bool river) {
     planCanyonRoad(repeat);
     check(heights == repeat.canyon->heights && floors == repeat.floorCells,
           "road planning never changes terrain or navigation");
-    check(field.road.size() == repeat.canyon->road.size() && field.roadRooms == repeat.canyon->roadRooms,
+    check(field.road.size() == repeat.canyon->road.size() && field.roadRooms == repeat.canyon->roadRooms &&
+              field.roadPassages == repeat.canyon->roadPassages,
           "the same seed repeats its road route");
     for (size_t i = 0; i < field.road.size(); ++i) {
         const auto &p = field.road[i], &other = repeat.canyon->road[i];
@@ -53,11 +61,31 @@ void verify(uint64_t seed, bool river) {
             }
         }
     }
+    // A gate intentionally interrupts a road. Check the shoulders with
+    // the gates open and the permanent cart and pedestal collisions intact.
+    for (auto &p : arena.passages) {
+        p.locked = false;
+        p.sealed = {false, false};
+    }
+    arena.rebuildWalls();
     for (int room : field.roadRooms) {
         if (field.riverKind == CanyonRiverKind::Interior)
             check(std::find(field.riverRooms.begin(), field.riverRooms.end(), room) == field.riverRooms.end(),
                   "interior river and road regions occupy separate rooms");
         const auto &layout = arena.rooms[size_t(room)];
+        if (layout.kind == RoomKind::Shop || layout.kind == RoomKind::Power) {
+            check(room != field.roadRooms[1], "the road never runs through a cart or pedestal");
+            const int end = room == field.roadRooms.front() ? 0 : 1;
+            const auto &passage = arena.passages[size_t(field.roadPassages[end])];
+            const auto gate = passage.rooms[0] == room ? passage.from : passage.to;
+            const auto finish = end ? field.road.back().position : field.road.front().position;
+            check(dot(horizontal(sub(finish, layout.center)), horizontal(sub(gate, layout.center))) > 0,
+                  "the road finishes on the gate side of the occupied centre");
+            for (const auto &point : field.road)
+                if (arena.roomAt(add(point.position, {0, .85f, 0})) == room)
+                    check(!arena.blocked(add(point.position, {0, .85f, 0}), point.width + .4f),
+                          "road shoulders stay clear of the cart or pedestal");
+        }
         const auto size = sub(layout.bounds.max, layout.bounds.min);
         check(field.roadSample(layout.center).distance < std::min(size.x, size.z) * .25f,
               "the worn track passes through the interior of each selected room");
@@ -67,18 +95,7 @@ void verify(uint64_t seed, bool river) {
         for (auto gate : {p.from, p.to})
             check(field.roadSample(gate).distance < 1, "roads align with existing passage entrances");
     }
-    for (auto &p : arena.passages) {
-        p.locked = false;
-        p.sealed = {false, false};
-    }
-    const int middle = field.roadRooms[1];
-    arena.sealRoom(middle);
-    for (int link : arena.rooms[size_t(middle)].passages) {
-        const auto &p = arena.passages[size_t(link)];
-        const int other = p.rooms[0] == middle ? p.rooms[1] : p.rooms[0];
-        check(arena.path(arena.rooms[size_t(middle)].center, arena.rooms[size_t(other)].center, .48f).empty(),
-              "a road never creates a bypass around sealed room exits");
-    }
+    canyonChecks::checkSeals(arena, field.roadRooms[1]);
     std::cout << "PASS road seed " << seed << " river " << int(field.riverKind) << ": "
               << int(field.road.back().along) << "m, rooms";
     for (int room : field.roadRooms)
@@ -88,7 +105,7 @@ void verify(uint64_t seed, bool river) {
 } // namespace
 int main() {
     try {
-        for (uint64_t seed : {0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 42ULL, 1866ULL, 69175541ULL})
+        for (uint64_t seed : {0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 42ULL, 59ULL, 1866ULL, 69175541ULL})
             verify(seed, true);
         for (uint64_t seed : {42ULL, 1866ULL})
             verify(seed, false);
