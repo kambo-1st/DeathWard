@@ -1,26 +1,26 @@
 223 available
 ambiguous and invalid keys refused
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-wildfire 427006 4194311 0 110055
+FRAME 1440 900 many colours True attempt 3
+riders3-play-helper-wildfire 433304 4194311 0 110054
 PASS wildfire independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-spout 427075 4194311 0 149620
+FRAME 1440 900 many colours True attempt 3
+riders3-play-helper-spout 433643 4194311 0 149621
 PASS spout independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 1
-riders2-play-helper-motherlode 427109 4194311 0 269339
+FRAME 1440 900 many colours True attempt 2
+riders3-play-helper-motherlode 433718 4194311 0 269338
 PASS motherlode independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-pebbles 427167 4194311 0 199235
-PASS pebbles independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-watchlight 427225 4194311 0 142630
-PASS watchlight independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-unfurl 427265 4194311 0 149544
-PASS unfurl independent save and starting snapshot preserved
 FRAME 1440 900 many colours True attempt 1
-riders2-play-helper-diveview 427312 4194311 0 165490
+riders3-play-helper-pebbles 433931 4194311 0 199236
+PASS pebbles independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 4
+riders3-play-helper-watchlight 434070 4194311 0 142630
+PASS watchlight independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+riders3-play-helper-unfurl 434186 4194311 0 149544
+PASS unfurl independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 0
+riders3-play-helper-diveview 434238 4194311 0 165489
 PASS diveview independent save and starting snapshot preserved
-FRAME 1440 900 many colours True attempt 2
-riders2-play-helper-countershot 427483 4194311 0 189020
+FRAME 1440 900 many colours True attempt 0
+riders3-play-helper-countershot 434280 4194311 0 189020
 PASS countershot independent save and starting snapshot preserved

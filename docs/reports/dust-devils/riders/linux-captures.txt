@@ -1,10 +1,10 @@
 status-actor=0
 status-play=0
-start-riders2-camp
-status-riders2-camp=0
-start-riders2-suite
-status-riders2-suite=0
-start-riders2-guard
-status-riders2-guard=0
+start-riders3-camp
+status-riders3-camp=0
+start-riders3-suite
+status-riders3-suite=0
+start-riders3-guard
+status-riders3-guard=0
 status-poses=0
 status-particles=0

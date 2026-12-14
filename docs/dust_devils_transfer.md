@@ -19,9 +19,15 @@
 
 ## Current playable review
 
+**Checkpoint `73a40aaa`.** All ten areas have playable implementations. Final visual approval and broader character coverage remain open. The [Linux](reports/dust-devils/riders/linux-suite.txt) and [Windows](reports/dust-devils/riders/windows-suite.txt) builds each passed the 28 selected tests. Use this PowerShell command for a separate Windows review save. Repeat it to resume.
+
+```powershell
+& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\review-73a40aaa.save"
+```
+
 **Wheels, wings and carriers, 14 December.** Start `python3 scripts/canyon-review.py motherlode --short-dev` and press **Esc**. Look left of the player for a load of ore rising above its shadow. Try `boulder` just before the split and `pebbles` one frame later. [Compare 26 combat pairs and 22 scale checks](reports/dust-devils/riders/compare.html) or open the [evidence and limitations](reports/dust-devils/riders/README.md).
 
-**Campaign checks.** All nine [recordings and replays](reports/dust-devils/freight/campaigns.txt) cover 54 floors, 657 public room visits and 388 fights per platform. The earlier [seed 15 difference](reports/dust-devils/rails/actor-differences.txt) traced back to the order in which the compilers drew two random values for a projectile. With explicit draw order, the Linux and Windows summaries and all 2,155 actor records agree. [Seed 15 evidence](reports/dust-devils/leaps/README.md#seed-15). The two older [road and river failures](reports/dust-devils/critters/baseline.txt) remain separate.
+**Campaign checks.** All nine [recordings and replays](reports/dust-devils/riders/campaigns.txt) cover 54 floors, 657 public room visits and 388 fights per platform. The earlier [seed 15 difference](reports/dust-devils/rails/actor-differences.txt) traced back to the order in which the compilers drew two random values for a projectile. With explicit draw order, the Linux and Windows summaries and all 2,155 actor records agree. [Seed 15 evidence](reports/dust-devils/leaps/README.md#seed-15). The two older [road and river failures](reports/dust-devils/critters/baseline.txt) remain separate.
 
 **Character coverage.** The [cast audit](reports/dust-devils/riders/README.md#coverage) now finds loaded models for all 2,155 actor observations in those nine campaigns, up from 2,136. Separate initial placement surveys covered **22,873 actors across 775 floors**. Seeds 1–64 still had 49 procedural placements, down from 176. Seeds 65–128 added 45, including five previously unseen identities. The [26 remaining identities](reports/dust-devils/riders/remaining.tsv) cover these samples only. Other seeds and later transformations can add more.
 
