@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "world/CanyonLandings.hpp"
 namespace dw {
 void Simulation::championChild(const Enemy &e,MonsterId kind,Vector3 at,EntityId partner) {
     queueMonster(kind,at,partner,std::min(4,e.generation+1),false,1,0,e.id,0,-1,{},true);
@@ -47,13 +48,15 @@ void Simulation::updateChampion(Enemy &e,float dt) {
             std::none_of(arena.breakables.begin(),arena.breakables.end(),[&](const Breakable &p){return p.solid()&&planarDistance(p.rewardPosition,e.position)<2;})) {
             // Small breakable droppings cannot seal a passage or trap a body.
             const auto at=add(e.position,mul(unit(horizontal(e.facing)),-e.radius-1.f));
-            bool clear=arena.roomAt(at)==room&&!arena.blocked(at,.65f)&&distance(at,player.position)>1.5f;
+            const Box body{{at.x-.4f,0,at.z-.4f},{at.x+.4f,.55f,at.z+.4f}};
+            bool clear=arena.roomAt(at)==room&&!arena.blocked(at,.65f)&&distance(at,player.position)>1.5f&&
+                       !obstructsCanyonLanding(arena,room,body);
             for(const auto &other:enemies)if(other.alive&&distance(other.position,at)<other.radius+1)clear=false;
             const auto &layout=arena.rooms[size_t(room)];
             for(int link:layout.passages)if(distance(arena.doorApproach(link,arena.passages[size_t(link)].rooms[0]==room?0:1),at)<3)clear=false;
             if(clear) {
                 Breakable p;p.id=nextEntity_++;p.lootSeed=p.id^seed_;p.kind=BreakableKind::Dung;p.room=room;
-                p.bounds={{at.x-.4f,0,at.z-.4f},{at.x+.4f,.55f,at.z+.4f}};p.rewardPosition=at;p.health=p.initialHealth=3;
+                p.bounds=body;p.rewardPosition=at;p.health=p.initialHealth=3;
                 arena.breakables.push_back(p);arena.rebuildWalls();
                 bool connected=true;
                 for(auto destination:{layout.entry,layout.exit,layout.objective})if(!arena.blocked(destination,.48f)&&arena.path(player.position,destination,.48f).empty())connected=false;

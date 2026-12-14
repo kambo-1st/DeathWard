@@ -161,6 +161,137 @@ struct CanyonAtlasChecks {
         std::cout<<"PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat"<<std::endl;
     }
 
+    static void resize(int w,int h) {
+        if(GetScreenWidth()!=w || GetScreenHeight()!=h) {
+            SetWindowSize(w,h);
+            // GLFW reports the requested size before an asynchronous window
+            // resize has necessarily reached the back buffer. Check a blank
+            // frame at all four corners before recording any game pixels.
+            bool ready=false;
+            for(int frame=0;frame<12 && !ready;++frame) {
+                const Color probe{41,static_cast<unsigned char>(83+frame),171,255};
+                BeginDrawing();
+                ClearBackground(BLACK);
+                for(int y:{0,h-2})for(int x:{0,w-2})DrawRectangle(x,y,2,2,probe);
+                rlDrawRenderBatchActive();
+                auto image=LoadImageFromScreen();
+                EndDrawing();
+                ready=image.width==w && image.height==h;
+                for(int y:{0,h-1})for(int x:{0,w-1})
+                    ready=ready && ColorIsEqual(GetImageColor(image,x,y),probe);
+                UnloadImage(image);
+            }
+            junction::require(ready,"map back buffer resize");
+        }
+        junction::require(GetScreenWidth()==w&&GetScreenHeight()==h,"map resize");
+    }
+    static void captureMini(Renderer &renderer,const Simulation &sim,const Path &out,
+                            const std::string &name,int selected) {
+        const auto box=Map::mini(GetScreenWidth(),GetScreenHeight());
+        if(!out.empty())exportState(out,name,sim,selected);
+        const bool clear=sim.roomClear;
+        for(int i=0;i<2;++i) {
+            BeginDrawing();ClearBackground(i?Color{60,28,40,255}:Color{247,182,111,255});
+            renderer.quickCanyonMap(sim);
+            rlDrawRenderBatchActive();
+            auto image=LoadImageFromScreen();
+            EndDrawing();
+            const Rectangle crop{std::floor(box.x)-10,std::floor(box.y)-10,std::ceil(box.width)+21,std::ceil(box.height)+21};
+            ImageCrop(&image,crop);
+            int contrast=0;
+            for(int y=0;y<image.height;++y)for(int x=0;x<image.width;++x)
+                if(std::abs(GetImageColor(image,x,y).r-(i?60:247))>24)++contrast;
+            junction::require(contrast>25,"minimap drawn on both backgrounds "+name);
+            if(!out.empty())junction::require(ExportImage(image,(out/(name+(i?"-dark":"-sand")+"-roughshod.png")).string().c_str()),"map crop");
+            UnloadImage(image);
+            junction::require(sim.roomClear==clear,"map render leaves state unchanged");
+        }
+        junction::require(renderer.miniTexture_.id,"minimap texture "+name);
+    }
+
+    // Exercise the same native renderer when the public graph grows or the
+    // CSS width switches between its lower clamp, fractional range and cap.
+    static void mapRange(const Path &directory,const Path &out) {
+        using junction::require;
+        require(!out.empty(),"map range output path");
+        std::filesystem::create_directories(out/"presets");
+        Renderer renderer;
+        struct Case { int seed,count,percent,span; };
+        const Case cases[]={{42,9,110,0},{42,9,111,0},{72,10,75,10},{13,11,110,0},
+                            {15,12,150,20},{38,13,75,10},{83,14,111,0},{879,15,150,20}};
+        std::ofstream index(out/"states.txt");
+        int views=0;
+        for(auto [seed,count,percent,span]:cases) {
+            const auto tag=std::to_string(seed)+"-"+std::to_string(count)+"-"+std::to_string(percent);
+            Game game(directory/(tag+".save"));
+            game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+            game.rememberBalancePreset();
+            game.seedText=std::to_string(seed);
+            game.enableExhibition(true,0,true,true,true);
+            auto settings=game.currentOverrides();
+            settings.name="Canyon map "+tag;
+            settings.setValue("canyon.rooms",count);
+            settings.balance->roomSizeScale=percent/100.f;
+            if(span)settings.balance->roomMinHalfTiles=settings.balance->roomMaxHalfTiles=span/2;
+            game.applyOverrides(settings,game.overrideEditRevision());
+            auto &sim=*game.run;
+            require(sim.arena.isCanyonFloor() && sim.arena.roomCount()==count &&
+                    std::abs(sim.roomSizeScale-percent/100.f)<.00001f && sim.room==0 &&
+                    (!span || (sim.roomMinHalfTiles==span/2 && sim.roomMaxHalfTiles==span/2)),
+                    "map range layout "+tag);
+            // Save the applied profile. Recreate it via the normal expedition
+            // startup, with only the seed and imported settings provided.
+            const auto file=out/"presets"/(tag+".json");
+            const auto applied=game.currentOverrides();
+            applied.save(file);
+            const auto loaded=OverrideProfile::load(file);
+            require(loaded==applied,"map experiment round trip "+tag);
+            auto campaign=std::make_unique<Game>(directory/(tag+"-campaign.save"));
+            campaign->seedText=std::to_string(seed);
+            campaign->enableCanyonExpedition(true,{},&loaded);
+            const auto &fresh=*campaign->run;
+            require(campaign->currentOverrides()==applied && fresh.room==0 &&
+                    fresh.expedition.seed==uint64_t(seed) && fresh.arena.roomCount()==count &&
+                    fresh.arena.canyon->trails.size()==sim.arena.canyon->trails.size(),
+                    "fresh campaign settings "+tag);
+            for(int i=0;i<count;++i) {
+                const auto &a=sim.arena.rooms[i], &b=fresh.arena.rooms[i];
+                require(distance(a.center,b.center)==0 && a.secret==b.secret &&
+                        role(i,a)==std::string(role(i,b)),"campaign room marker "+tag);
+            }
+            for(size_t i=0;i<sim.arena.canyon->trails.size();++i) {
+                const auto &a=sim.arena.canyon->trails[i], &b=fresh.arena.canyon->trails[i];
+                require(a.size()==b.size() && std::equal(a.begin(),a.end(),b.begin(),
+                    [](Vector3 from,Vector3 to){return distance(from,to)==0;}),
+                    "campaign trail "+tag);
+            }
+            std::cout<<"PRESET "<<tag<<" public and secret sites "<<count
+                     <<" trails "<<sim.arena.canyon->trails.size()<<std::endl;
+            for(bool explored:{false,true}) {
+                if(explored) {
+                    // Controlled discovery only. Keep the active upper marker and
+                    // uncleared boss. Do not visit any detached mine pockets.
+                    for(int i=0;i<sim.arena.roomCount();++i) {
+                        if(!sim.arena.roomShownOnMap(i))continue;
+                        sim.rooms[i].visited=true;
+                        sim.rooms[i].cleared=i!=sim.finalRoom() && i!=C::West;
+                    }
+                    sim.room=C::West;
+                    sim.roomClear=false;
+                }
+                for(int width:{640,700,701,1111,1409,1410}) {
+                    resize(width,width<900?481:797);
+                    const auto name=tag+(explored?"-upper-":"-entry-")+std::to_string(width);
+                    captureMini(renderer,sim,out,name,sim.room);
+                    index<<name<<'\n';
+                    ++views;
+                }
+            }
+        }
+        require(index.good() && views==96,"map range count");
+        std::cout<<"PASS "<<views<<" minimap states on two backgrounds"<<std::endl;
+    }
+
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         Game game(directory/"atlas-campaign.save");
@@ -180,35 +311,10 @@ struct CanyonAtlasChecks {
         };
         frame("game");
         const auto &road=arena.passages[C::Road];
-        auto resize=[&](int w,int h) {
-            if(GetScreenWidth()!=w || GetScreenHeight()!=h) {
-                SetWindowSize(w,h);
-                BeginDrawing();EndDrawing();
-            }
-            require(GetScreenWidth()==w&&GetScreenHeight()==h,"map resize");
-        };
-        auto mini=[&](const std::string &name,int selected=-1) {
-            const auto box=Map::mini(GetScreenWidth(),GetScreenHeight());
-            if(!out.empty())exportState(out,name,sim,selected);
+        auto mini=[&](const std::string &name,int selected) {
             const auto before=renderer.miniKey_;
-            const bool clear=sim.roomClear;
-            for(int i=0;i<2;++i) {
-                BeginDrawing();ClearBackground(i?Color{60,28,40,255}:Color{247,182,111,255});
-                renderer.quickCanyonMap(sim);
-                rlDrawRenderBatchActive();
-                auto image=LoadImageFromScreen();
-                EndDrawing();
-                const Rectangle crop{std::floor(box.x)-10,std::floor(box.y)-10,std::ceil(box.width)+21,std::ceil(box.height)+21};
-                ImageCrop(&image,crop);
-                int contrast=0;
-                for(int y=0;y<image.height;++y)for(int x=0;x<image.width;++x)
-                    if(std::abs(GetImageColor(image,x,y).r-(i?60:247))>24)++contrast;
-                require(contrast>25,"minimap drawn on both backgrounds "+name);
-                if(!out.empty())require(ExportImage(image,(out/(name+(i?"-dark":"-sand")+"-roughshod.png")).string().c_str()),"map crop");
-                UnloadImage(image);
-                require(sim.roomClear==clear,"map render leaves state unchanged");
-            }
-            require(renderer.miniTexture_.id && (name=="start" || (name=="w1920")==(renderer.miniKey_==before)),"cache "+name);
+            captureMini(renderer,sim,out,name,selected);
+            require(name=="start" || (name=="w1920")==(renderer.miniKey_==before),"cache "+name);
         };
         auto atlas=[&](const std::string &name,int selected,bool reveal=false) {
             game.canyonMap.open=true;game.canyonMap.reveal=reveal;game.canyonMap.selected=selected;

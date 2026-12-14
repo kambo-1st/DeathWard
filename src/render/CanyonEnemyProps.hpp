@@ -1,5 +1,6 @@
 #pragma once
 #include "combat/StatueLanes.hpp"
+#include "render/CanyonCast.hpp"
 #include "render/StaticPropModel.hpp"
 #include "render/SkinnedModel.hpp"
 
@@ -56,7 +57,8 @@ class CanyonEnemyProps {
     // animation events here, since loading a save can replace the library.
     static constexpr MonsterId signalIds[]{
         monsterId(38),monsterId(38,1),monsterId(38,1,1),monsterId(38,3),
-        monsterId(22),monsterId(22,1),monsterId(57),monsterId(57,1),monsterId(57,2)
+        monsterId(22),monsterId(22,1),monsterId(57),monsterId(57,1),monsterId(57,2),
+        monsterId(817),monsterId(817,1),monsterId(205)
     };
     std::array<ShotCycle,std::size(signalIds)> signals_{};
     void setSignals(const MechanicsLibrary *rules) {
@@ -122,6 +124,28 @@ class CanyonEnemyProps {
     }
     template<typename F> bool required(const Enemy &e,F present) const {
         const auto id=e.monster;
+        if(const auto *o=canyonCast::outfit(id)) {
+            using canyonCast::Body;
+            using canyonCast::Gear;
+            if(collapsed(e))return present(id.type==889?Bone:Stone)&&present(id.type==889?Skull:Nest);
+            switch(o->body) {
+            case Body::Beacon:return present(Crate)&&present(Lamp)&&present(Stone);
+            case Body::Drum:return present(Wheel)&&present(Stone)&&present(Boulder);
+            case Body::Bud:return present(Barrel)&&present(Stone);
+            case Body::Stack:return present(Boulder)&&present(Stone);
+            default:break;
+            }
+            switch(o->gear) {
+            case Gear::Box:return present(Powder);
+            case Gear::Eggs:case Gear::Chain:return present(Stone);
+            case Gear::Bones:return present(Bone);
+            case Gear::Shield:return present(Panel);
+            case Gear::Mask:return present(Skull);
+            case Gear::Jug:return present(Pot);
+            case Gear::Hive:case Gear::Sack:return present(Nest)&&present(Stone);
+            case Gear::None:return true;
+            }
+        }
         if(trailProp(id)) {
             if(id.type==60)return present(Crate)&&present(Lamp)&&present(Stone);
             return present(Boulder)&&present(Stone)&&present(id.type==300?Flower:Wheel);
@@ -287,6 +311,9 @@ class CanyonEnemyProps {
         if(id.type==57)return .59716f;
         return .82013f;
     }
+    static bool collapsed(const Enemy &e) {
+        return e.state==EnemyState::Collapsed&&(e.monster.type==889||e.monster.type==24);
+    }
     static bool trailProp(MonsterId id) {
         return id==monsterId(60)||id==monsterId(300)||
                ((id.type==40||id.type==57)&&id.variant>=0&&id.variant<3&&id.subtype==0);
@@ -305,7 +332,8 @@ class CanyonEnemyProps {
     }
     template<typename Emit> void trailBody(const Enemy &e,Emit emit) const {
         const auto id=e.monster;
-        const float u=visualRadius(e)*trailScale(id);
+        const auto *outfit=canyonCast::outfit(id);
+        const float u=visualRadius(e)*(collapsed(e)?1.f:outfit?outfit->span:trailScale(id));
         const auto dir=facing(e);
         const auto yaw=std::atan2(dir.x,dir.z);
         const auto foot=Vector3{e.position.x,ground(e),e.position.z};
@@ -319,7 +347,41 @@ class CanyonEnemyProps {
             emit(id,MatrixMultiply(move,transform(at(0,y,0),yaw,scale*u)),tint);
             return y+scale*(b.max.y-b.min.y);
         };
-        if(id.type==60) {
+        if(collapsed(e)) {
+            const bool bones=id.type==889;
+            const auto part=bones?Bone:Stone;
+            for(int i=0;i<5;++i) {
+                const auto p=add(foot,rotateY({u*.6f,u*.17f,0},i*2.399963f));
+                emit(part,centered(p,i*1.7f,boxes_[part],u*(bones?1.12f:.49f)),bones?WHITE:outfit->tint);
+            }
+            const auto center=bones?Skull:Nest;
+            seat(center,0,1.12f,WHITE);
+            return;
+        }
+        if(outfit&&outfit->body==canyonCast::Body::Stack) {
+            // Damage strips the Hardy stack one layer at a time. Its low
+            // windup and the raised top of a throw use the controller clock.
+            const int layers=e.hardy?std::clamp(3-e.hardy->impacts,1,3):2;
+            const float squash=e.hardy&&e.hardy->phase==1?.18f*std::sin(e.hardy->frame*Pi/36):0;
+            const bool loaded=e.danny&&e.danny->frame>=0&&!e.danny->fired;
+            float top=0;
+            for(int i=0;i<layers;++i)
+                top=seat(Boulder,top,1.96f-.27f*i,outfit->tint)*(1-squash)-.055f;
+            emit(Stone,centered(at(0,top+.12f,.18f),yaw,boxes_[Stone],u*(loaded?.92f:.63f)),
+                 loaded?Color{254,120,23,255}:id.type==823?Color{255,176,77,255}:Color{127,178,180,255});
+            return;
+        }
+        if(outfit&&outfit->body==canyonCast::Body::Bud) {
+            const bool armed=e.memBrain&&e.memBrain->attackFrame>=0&&!e.memBrain->fired;
+            const float top=seat(Barrel,0,1.94f,outfit->tint);
+            for(int i=0;i<3;++i) {
+                const auto p=add(foot,rotateY({.44f*u,top*u,0},i*2*Pi/3));
+                emit(Stone,centered(p,yaw,boxes_[Stone],u*(armed?.9f:.62f)),
+                     armed?Color{255,180,47,255}:Color{213,75,63,255});
+            }
+            return;
+        }
+        if(id.type==60||id.type==812) {
             const bool armed=e.state==EnemyState::Windup;
             const float charge=armed?std::clamp(1-e.stateTime,.0f,1.f):0.f;
             const auto top=seat(Crate,0,1.45f,{137,115,91,255});
@@ -331,7 +393,7 @@ class CanyonEnemyProps {
                 emit(Stone,centered(at(side*.55f,y+charge*.4f,0),yaw,boxes_[Stone],.52f*u),
                      armed?Color{255,119,30,255}:Color{82,122,128,255});
             emit(Stone,centered(at(0,y,.51f),yaw,boxes_[Stone],u*(.5f+charge*.54f)),
-                 armed?Color{255,225,65,255}:Color{81,205,202,255});
+                 armed?Color{255,225,65,255}:outfit?outfit->tint:Color{81,205,202,255});
             return;
         }
         if(id.type==300) {
@@ -352,13 +414,13 @@ class CanyonEnemyProps {
             return;
         }
         const bool large=id.type==57;
-        const bool charging=e.guts&&e.guts->charging;
+        const bool charging=e.guts?e.guts->charging:e.state==EnemyState::Charging;
         const bool ready=e.guts&&e.guts->windup>=0;
         const auto cast=trailCast(e);
         const auto accent=large?(id.variant==1?Color{248,178,72,255}:id.variant?Color{240,87,52,255}:Color{128,202,212,255}):
                           id.variant==2?Color{247,95,34,255}:id.variant?Color{182,77,65,255}:Color{248,178,72,255};
         const auto metal=ready||charging?Color{255,155,60,255}:Color{141,128,117,255};
-        const float spin=2*Pi*(e.guts?e.guts->rollPhase:e.memBrain?e.memBrain->walkPhase:0);
+        const float spin=2*Pi*(e.guts?e.guts->rollPhase:e.memBrain?e.memBrain->walkPhase:id.type==44?float(e.animationTime()*.8f):0);
         const auto &wheel=boxes_[Wheel];
         const auto center=mul(add(wheel.min,wheel.max),.5f);
         const auto local=MatrixMultiply(MatrixTranslate(-center.x,-center.y,-center.z),MatrixRotateX(spin));
@@ -440,7 +502,7 @@ class CanyonEnemyProps {
     static Vector3 facing(const Enemy &e) {
         if(e.guts&&(e.guts->windup>=0||e.guts->charging)&&length(e.guts->chargeDirection)>.001f)
             return e.guts->chargeDirection;
-        if((e.monster==monsterId(60)||keeper(e.monster))&&e.state==EnemyState::Windup) {
+        if((e.monster.type==60||e.monster.type==812||keeper(e.monster))&&e.state==EnemyState::Windup) {
             const auto aim=horizontal(sub(e.target,e.position));
             if(length(aim)>.001f)return unit(aim);
         }
@@ -805,7 +867,8 @@ class CanyonEnemyProps {
         }
     }
     template<typename Emit> void visit(const Enemy &e,Emit emit) const {
-        if(trailProp(e.monster)) {
+        const auto *o=canyonCast::outfit(e.monster);
+        if(trailProp(e.monster)||(o&&o->fixed())||collapsed(e)) {
             trailBody(e,emit);
             return;
         }
@@ -891,10 +954,68 @@ class CanyonEnemyProps {
         const auto yaw=std::atan2(e.facing.x,e.facing.z);
         emit(Tail,centered(tip,yaw,boxes_[Tail],2*tailRadius_*e.radius),{255,86,143,255});
     }
+    // These are the collision samples from the controller. A tether can
+    // extend past the flying body, so include it in the shadow bounds too.
+    template<typename Emit> void tether(const Enemy &e,Emit emit) const {
+        if(!e.linkedHead)return;
+        for(int i=0;i<e.linkedHead->neckCount;++i)
+            emit(Stone,centered(e.linkedHead->neckPoints[i],i*Pi*.5f,boxes_[Stone],
+                 2.4f*e.linkedHead->neckRadius),{190,140,75,255});
+    }
+    template<typename Emit> void equipment(const Enemy &e,const canyonCast::Outfit &o,const SkinnedModel &model,
+                                            Vector3 position,float scale,Emit emit) const {
+        using canyonCast::Gear;
+        if(o.gear==Gear::Chain)return tether(e,emit);
+        const auto direction=facing(e);
+        const auto forward=unit(horizontal(direction));
+        const auto yaw=std::atan2(direction.x,direction.z);
+        const float u=visualRadius(e)/o.radius*.6f;
+        const auto gear=[&](Part id,Vector3 pivot,float x,float y,float z,float size,Color color) {
+            const auto p=add(pivot,rotateY(mul({x,y,z},u),yaw));
+            emit(id,centered(p,yaw,boxes_[id],size*u),color);
+        };
+        if(o.gear==Gear::Eggs) {
+            const auto pivot=model.jointPosition("joint2",{},position,direction,scale);
+            if(pivot)for(int n=-1;n<=1;++n)
+                gear(Stone,*pivot,n*.31f,.57f-std::abs(n)*.15f,-.21f,.54f,{255,226,156,255});
+            return;
+        }
+        if(o.gear==Gear::Box&&!o.coat()) {
+            const auto pivot=model.jointPosition("Tail2_M",{},position,direction,scale);
+            if(pivot)gear(Powder,*pivot,0,.5f,0,1.20f,WHITE);
+            return;
+        }
+        const auto hand=model.jointPosition("Hand_R",{},position,direction,scale);
+        const auto neck=model.jointPosition("Neck",{},position,direction,scale);
+        if(!hand||!neck)return;
+        if(o.gear==Gear::Mask) {
+            const bool open=e.faceless&&e.faceless->frame>=0;
+            gear(Skull,*neck,0,open?.56f:.29f,.42f,1.63f,open?Color{235,144,61,255}:WHITE);
+        } else if(o.gear==Gear::Shield) {
+            const bool wide=e.creature&&e.creature->inflated;
+            gear(Panel,*neck,0,-.63f,.44f,wide?1.74f:1.3f,wide?Color{255,152,55,255}:WHITE);
+        } else if(o.gear==Gear::Box) {
+            gear(Powder,*neck,0,-.46f,-.54f,1.14f,WHITE);
+        } else if(o.gear==Gear::Jug) {
+            gear(Pot,*hand,0,-.23f,.16f,1.14f,o.tint);
+        } else if(o.gear==Gear::Bones) {
+            for(float sign:{-1.f,1.f})gear(Bone,*neck,sign*.55f,0,0,.98f,WHITE);
+        } else {
+            const bool hive=o.gear==Gear::Hive;
+            const auto pack=hive?add(*neck,mul(forward,-.6f*u)):*hand;
+            gear(Nest,pack,0,hive?-.47f:-.22f,0,hive?1.55f:1.13f,o.tint);
+            const auto charge=trailCast(e);
+            if(!charge.fired&&e.monster.type!=16) {
+                const float f=charge.charge();
+                gear(Stone,pack,0,.21f+.46f*f,.4f*f,.5f+.33f*f,hive?Color{255,190,43,255}:o.tint);
+            }
+        }
+    }
     template<typename Emit> void attachments(const Enemy &e,const SkinnedModel &model,Vector3 position,float scale,Emit emit) const {
         const auto direction=facing(e);
         const float yaw=std::atan2(direction.x,direction.z);
         const auto forward=unit(horizontal(direction));
+        if(const auto *o=canyonCast::outfit(e.monster))return equipment(e,*o,model,position,scale,emit);
         const float radius=visualRadius(e)*kitFit(e);
         const auto id=e.monster;
         if(keeper(id)||id==monsterId(16)) {
@@ -1156,7 +1277,7 @@ class CanyonEnemyProps {
         visit(e,include(result));
         // Rotating the wheel's square AABB puts its corners below the
         // road. Only the circular rim reaches the ground.
-        if(trailProp(e.monster)&&(e.monster.type==40||e.monster.type==57))
+        if(e.monster.type==44||(trailProp(e.monster)&&(e.monster.type==40||e.monster.type==57)))
             result.min.y=ground(e);
         if(const auto *p=hostRule(e);p&&p->motion==HostMotion::Walk)
             result.min.y=e.position.y-.85f+e.lift;

@@ -1,4 +1,5 @@
 #include "world/Dungeon.hpp"
+#include "world/CanyonLandings.hpp"
 
 namespace dw {
 const char *roomServiceName(RoomService) { return "Rest Stop"; }
@@ -67,6 +68,7 @@ void Arena::dressFloor() {
                       rng.real(room.bounds.min.z+3,room.bounds.max.z-3)};
             const bool rail=n%2==0;
             Box box{{p.x-1.1f,0,p.z-.55f},{p.x+1.1f,rail?.16f:.8f,p.z+.55f}};
+            if(!rail && obstructsCanyonLanding(*this,index,box))continue;
             bool safe=true;
             for(auto end:routes)if(segmentBox(room.center,end,box,1.8f).hit)safe=false;
             for(const auto &key:keys)if(sphereBox(key.position,2,box))safe=false;

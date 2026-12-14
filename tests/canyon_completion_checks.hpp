@@ -7,6 +7,8 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/PedestalGeometry.hpp"
+#include <fstream>
+#include <set>
 #include <tuple>
 
 namespace junction::completion {
@@ -136,6 +138,47 @@ inline Input fight(const Simulation &s,int t) {
     return attack;
 }
 
+// The survey moves the bend at a stair. Entering a room on a new line
+// can leave the nearest-target controller wedged against cover, or out of
+// range. Plan a different line of attack on a copy *before* committing the
+// inputs. Every real fight and replay still has one life and the same limit.
+inline std::vector<Input> planFight(const Simulation &entry,int limit) {
+    std::vector<Input> inputs;
+    for(int attempt=0;attempt<=2;++attempt) {
+        Simulation trial=entry;
+        inputs.clear();
+        for(int t=0;t<limit&&!trial.dead&&!trial.roomClear;) {
+            auto attack=fight(trial,t);
+            if(attempt && attack.fire && !trial.carriedBomb() && trial.rooms[trial.room].segmented.empty()) {
+                const auto v=sub(attack.aim,trial.player.position);
+                const float d=length(horizontal(v));
+                const float side=attempt==1?1.f:-1.f;
+                constexpr float ideal=4.f;
+                const float angle=std::atan2(v.z,v.x);
+                // Strafe past cover, then close again on the target.
+                const bool strafe=t%630<140;
+                const float turn=strafe?.5f:d>ideal+2.f?0.f:d<ideal-1.f?.8f:.44f;
+                const float heading=std::round((angle+side*Pi*turn)*4/Pi)*Pi/4;
+                attack.movement={std::cos(heading),0,std::sin(heading)};
+            }
+            attack=canyonTest::planCombat(trial,attack,DecisionTicks);
+            for(int i=0;i<DecisionTicks&&t<limit&&!trial.dead&&!trial.roomClear;++i,++t) {
+                trial.step(attack);
+                inputs.push_back(attack);
+                attack.dodge=false;
+            }
+        }
+        if(!trial.dead&&trial.roomClear&&trial.roomThreats()==0&&trial.room==entry.room) {
+            if(attempt)std::cout<<"ALTERNATE floor "<<trial.floor+1<<" room "<<trial.room+1
+                                <<" choice "<<attempt<<" ticks "<<inputs.size()<<std::endl;
+            break;
+        }
+        std::cout<<"PLAN floor "<<trial.floor+1<<" room "<<trial.room+1<<" choice "<<attempt
+                 <<(trial.dead?" died":" timed out")<<" remaining "<<trial.roomThreats()<<std::endl;
+    }
+    return inputs;
+}
+
 enum class Action { Step,Walk,Door,Interact,Choose };
 struct Command {
     Action action;
@@ -221,15 +264,7 @@ inline void record(Simulation &s,FloorTape &tape,bool fixedStart) {
         // The cart can spend several passes outside the player's reach.
         const bool longFight=a.profile.bossMonster.type==19||a.profile.bossRails;
         const int limit=longFight&&s.room==s.finalRoom()?36000:9500;
-        constexpr int interval=DecisionTicks;
-        for(int t=0;t<limit&&!s.dead&&!s.roomClear;) {
-            auto attack=canyonTest::planCombat(s,fight(s,t),interval);
-            for(int i=0;i<interval&&!s.dead&&!s.roomClear;++i) {
-                issue({Action::Step,attack});
-                ++t;
-                attack.dodge=false;
-            }
-        }
+        for(auto attack:planFight(s,limit))issue({Action::Step,attack});
         require(!s.dead&&s.roomClear&&!s.godMode&&door.open(),
                 "combat in room "+std::to_string(s.room+1)+" hp "+std::to_string(s.player.totalHealth())+
                 " remaining "+std::to_string(s.roomThreats()));
@@ -461,37 +496,69 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                         // Follow the same entity through the entire attack or regrowth.
                         struct ActorView { int seed,depth,room,tick; MonsterId kind; EntityId id; const char *name; };
                         static constexpr ActorView riders[]{
-                            {5,4,2,297,monsterId(40,2),1,"-rockwind"},
-                            {5,4,2,3197,monsterId(40,2),1,"-rockrush"},
-                            {10,2,6,843,monsterId(54,0),10,"-wildfire"},
-                            {10,2,6,925,monsterId(54,0),10,"-scorch"},
-                            {10,2,7,1918,monsterId(16,0),14,"-fugitive"},
-                            {13,5,8,12,monsterId(38,0),20,"-kestrel"},
-                            {13,5,8,24,monsterId(38,0),20,"-stoop"},
-                            {13,5,8,354,monsterId(60,0),21,"-watchlight"},
-                            {13,5,8,430,monsterId(60,0),21,"-lookout"},
-                            {3,2,6,2487,monsterId(22,1),19,"-spout"},
-                            {3,2,6,3169,monsterId(22,1),19,"-porter"},
-                            {879,2,7,2377,monsterId(22,0),18,"-beekeeper"},
-                            {879,2,7,2389,monsterId(22,0),18,"-runaway"},
-                            {15,3,6,4096,monsterId(25,3),11,"-dragonwing"},
-                            {15,3,6,3115,monsterId(300,0),12,"-closed"},
-                            {15,3,6,3171,monsterId(300,0),12,"-unfurl"},
-                            {15,3,6,3186,monsterId(300,0),12,"-crown"},
-                            {15,7,2,398,monsterId(57,1),2,"-motherlode"},
-                            {15,7,2,427,monsterId(57,1),2,"-scattershot"},
-                            {15,7,2,614,monsterId(57,1),2,"-boulder"},
-                            {15,7,2,615,monsterId(40,0),327,"-pebbles"},
-                            {15,7,2,625,monsterId(40,0),328,"-rolling"},
-                            {15,8,2,476,monsterId(53,1),5,"-shadowcoat"},
-                            {15,8,2,501,monsterId(53,1),5,"-countershot"},
-                            {15,8,6,28,monsterId(38,3),15,"-rustwing"},
-                            {15,8,6,79,monsterId(38,3),15,"-diveview"},
+                            {5,4,2,1037,monsterId(40,2),1,"-rockwind"},
+                            {5,4,2,3071,monsterId(40,2),1,"-rockrush"},
+                            {10,2,6,733,monsterId(54,0),10,"-wildfire"},
+                            {10,2,6,817,monsterId(54,0),10,"-scorch"},
+                            {10,2,7,2236,monsterId(16,0),14,"-fugitive"},
+                            {13,5,8,8,monsterId(38,0),20,"-kestrel"},
+                            {13,5,8,20,monsterId(38,0),20,"-stoop"},
+                            {13,5,8,323,monsterId(60,0),21,"-watchlight"},
+                            {13,5,8,388,monsterId(60,0),21,"-lookout"},
+                            {3,2,6,1816,monsterId(22,1),19,"-spout"},
+                            {3,2,6,2466,monsterId(22,1),19,"-porter"},
+                            {879,2,7,2669,monsterId(22,0),18,"-beekeeper"},
+                            {879,2,7,2681,monsterId(22,0),18,"-runaway"},
+                            {15,3,6,2492,monsterId(25,3),11,"-dragonwing"},
+                            {15,3,6,1829,monsterId(300,0),12,"-closed"},
+                            {15,3,6,2055,monsterId(300,0),12,"-unfurl"},
+                            {15,3,6,2070,monsterId(300,0),12,"-crown"},
+                            {15,7,2,76,monsterId(57,1),2,"-motherlode"},
+                            {15,7,2,105,monsterId(57,1),2,"-scattershot"},
+                            {15,7,2,324,monsterId(57,1),2,"-boulder"},
+                            {15,7,2,325,monsterId(40,0),222,"-pebbles"},
+                            {15,7,2,330,monsterId(40,0),223,"-rolling"},
+                            {15,8,2,812,monsterId(53,1),5,"-shadowcoat"},
+                            {15,8,2,857,monsterId(53,1),5,"-countershot"},
+                            {15,8,6,198,monsterId(38,3),15,"-rustwing"},
+                            {15,8,6,204,monsterId(38,3),15,"-diveview"},
+                            {1,2,5,3173,monsterId(205,0),5,"-hive"},
+                            {1,2,5,3432,monsterId(205,0),5,"-buzzing"},
+                            {1,2,5,3440,monsterId(205,0),5,"-releasebag"},
+                            {1,4,7,66,monsterId(16,2),21,"-crateback"},
+                            {43,4,8,1504,monsterId(32,0),556,"-twinshells"},
+                            {43,4,8,1559,monsterId(32,0),556,"-ironshell"},
+                            {43,6,6,1004,monsterId(223,0),7,"-bullrush"},
+                            {43,6,6,1665,monsterId(223,0),7,"-longhorn"},
+                            {41,7,7,440,monsterId(29,3),20,"-snowbound"},
+                            {41,7,7,540,monsterId(29,3),20,"-snowdrop"},
+                            {81,3,7,512,monsterId(29,0),22,"-cottontail"},
+                            {81,3,7,528,monsterId(29,0),22,"-dustdown"},
+                            {81,4,7,376,monsterId(35,0),17,"-falconer"},
+                            {81,4,7,335,monsterId(35,1),31,"-tether"},
+                            {69,2,7,435,monsterId(823,0),36,"-slate"},
+                            {69,2,7,629,monsterId(823,0),36,"-upheaval"},
+                            {82,3,8,1329,monsterId(827,0),17,"-ivorymask"},
+                            {82,3,8,1281,monsterId(827,0),17,"-tilt"},
+                            {14,3,6,254,monsterId(874,0),17,"-greenglaze"},
+                            {83,2,8,3440,monsterId(16,1),29,"-leather"},
                         };
                         for(const auto &view:riders) {
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
                             const auto *e=s.findEnemy(view.id);
                             require(e&&e->alive&&e->monster==view.kind,"missing actor "+std::string(view.name));
+                            if(seed==81) {
+                                const auto height=e->position.y+e->lift;
+                                const std::string name=view.name;
+                                if(name=="-cottontail")require(height>2,"rabbit airborne");
+                                if(name=="-dustdown")require(height<.86f,"rabbit landed");
+                                if(name=="-tether"||name=="-falconer") {
+                                    const auto *other=s.findEnemy(e->id==17?31:17);
+                                    require(other&&other->alive,"paired flight");
+                                    const auto separation=planarDistance(e->position,other->position);
+                                    require(name=="-tether"?separation>4:separation<.1f,"bird and handler pose");
+                                }
+                            }
                             std::cout<<"TRAIL "<<view.name<<" floor "<<depth+1<<" room "<<s.room+1
                                      <<" tick "<<tick-1<<" actor "<<e->id<<" type "<<monsterIdText(e->monster)
                                      <<" state "<<int(e->state)<<" flash "<<(e->flash>0)
@@ -503,18 +570,18 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView growths[]{
-                            {2,3,2,500,monsterId(88,1),2,"-scuttle"},
+                            {2,3,2,496,monsterId(88,1),2,"-scuttle"},
                             {2,3,2,523,monsterId(88,1),2,"-swell"},
                             {2,3,2,538,monsterId(88,1),2,"-lob"},
-                            {2,4,8,560,monsterId(30,0),21,"-bud"},
-                            {2,4,8,589,monsterId(30,0),21,"-bloom"},
-                            {2,4,8,604,monsterId(30,0),21,"-scatter"},
-                            {2,4,8,650,monsterId(30,0),21,"-wilt"},
-                            {3,2,5,1317,monsterId(30,1),12,"-acid"},
-                            {3,2,5,1330,monsterId(30,1),12,"-spray"},
-                            {10,2,2,959,monsterId(30,2),156,"-rattle"},
-                            {10,2,2,995,monsterId(30,2),156,"-nest"},
-                            {10,2,2,1099,monsterId(30,2),156,"-shrink"},
+                            {2,4,8,486,monsterId(30,0),21,"-bud"},
+                            {2,4,8,510,monsterId(30,0),21,"-bloom"},
+                            {2,4,8,524,monsterId(30,0),21,"-scatter"},
+                            {2,4,8,586,monsterId(30,0),21,"-wilt"},
+                            {3,2,5,1843,monsterId(30,1),12,"-acid"},
+                            {3,2,5,1855,monsterId(30,1),12,"-spray"},
+                            {10,2,2,1177,monsterId(30,2),164,"-rattle"},
+                            {10,2,2,1223,monsterId(30,2),164,"-nest"},
+                            {10,2,2,1537,monsterId(30,2),164,"-shrink"},
                         };
                         for(const auto &view:growths) {
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
@@ -529,24 +596,24 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView freight[]{
-                            {38,3,12,1260,monsterId(292,0,0),536,"-delivery"},
-                            {38,3,12,1302,monsterId(292,0,0),536,"-freight"},
-                            {38,3,12,4992,monsterId(33,0,0),889,"-brazier"},
-                            {38,3,12,5016,monsterId(33,0,0),889,"-crosswind"},
-                            {38,3,12,5028,monsterId(33,0,0),889,"-lastglow"},
-                            {38,3,12,5040,monsterId(33,0,0),889,"-doused"},
-                            {38,3,12,5059,monsterId(33,0,0),889,"-ashes"},
-                            {38,3,12,10980,monsterId(292,0,0),1529,"-bend"},
-                            {38,3,12,11010,monsterId(292,0,0),1529,"-impact"},
-                            {38,3,12,11035,monsterId(292,0,0),1529,"-damaged"},
-                            {10,3,11,2640,monsterId(33,0,0),2898,"-kiln"},
-                            {10,3,11,5215,monsterId(33,0,0),3580,"-firecart"},
-                            {10,3,11,7378,monsterId(292,0,0),4255,"-shipment"},
-                            {879,4,5,422,monsterId(33,11,3),102,"-cinderfall"},
-                            {879,4,5,456,monsterId(33,11,3),102,"-charcoal"},
-                            {15,2,5,1040,monsterId(33,11,1),271,"-spark"},
-                            {15,2,5,1120,monsterId(33,11,1),271,"-smolder"},
-                            {15,2,5,1600,monsterId(33,11,1),271,"-cooling"},
+                            {38,3,12,11234,monsterId(292,0,0),1343,"-delivery"},
+                            {38,3,12,11252,monsterId(292,0,0),1343,"-freight"},
+                            {38,3,12,7010,monsterId(33,0,0),906,"-brazier"},
+                            {38,3,12,7034,monsterId(33,0,0),906,"-crosswind"},
+                            {38,3,12,7046,monsterId(33,0,0),906,"-lastglow"},
+                            {38,3,12,7081,monsterId(33,0,0),906,"-doused"},
+                            {38,3,12,7100,monsterId(33,0,0),906,"-ashes"},
+                            {38,3,12,7550,monsterId(292,0,0),977,"-bend"},
+                            {38,3,12,7558,monsterId(292,0,0),977,"-impact"},
+                            {38,3,12,7583,monsterId(292,0,0),977,"-damaged"},
+                            {10,3,11,2271,monsterId(33,0,0),3420,"-kiln"},
+                            {10,3,11,4772,monsterId(33,0,0),4035,"-firecart"},
+                            {10,3,11,4034,monsterId(292,0,0),3837,"-shipment"},
+                            {879,4,5,454,monsterId(33,11,3),116,"-cinderfall"},
+                            {879,4,5,494,monsterId(33,11,3),116,"-charcoal"},
+                            {15,2,5,684,monsterId(33,11,1),213,"-spark"},
+                            {15,2,5,744,monsterId(33,11,1),213,"-smolder"},
+                            {15,2,5,1001,monsterId(33,11,1),213,"-cooling"},
                         };
                         for(const auto &view:freight) {
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
@@ -560,24 +627,24 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView leaps[]{
-                            {38,4,2,114,monsterId(34,0),2,"-crouch"},
-                            {38,4,2,137,monsterId(34,0),2,"-bound"},
+                            {38,4,2,220,monsterId(34,0),2,"-crouch"},
+                            {38,4,2,245,monsterId(34,0),2,"-bound"},
                             {15,6,2,286,monsterId(34,0),2,"-skyward"},
                             {15,6,2,316,monsterId(34,0),2,"-touchdown"},
                             {15,6,2,322,monsterId(34,0),2,"-landed"},
-                            {42,5,6,193,monsterId(29,1),11,"-web"},
-                            {42,5,6,220,monsterId(29,1),11,"-pounce"},
-                            {42,5,6,251,monsterId(29,1),11,"-scuttleback"},
-                            {42,7,7,219,monsterId(855,0),17,"-stampede"},
-                            {42,7,7,242,monsterId(855,0),17,"-thunder"},
-                            {42,7,7,285,monsterId(855,0),17,"-graze"},
-                            {38,4,2,181,monsterId(87,0),1,"-pitcher"},
+                            {42,5,6,34,monsterId(29,1),11,"-web"},
+                            {42,5,6,58,monsterId(29,1),11,"-pounce"},
+                            {42,5,6,89,monsterId(29,1),11,"-scuttleback"},
+                            {42,7,7,324,monsterId(855,0),17,"-stampede"},
+                            {42,7,7,342,monsterId(855,0),17,"-thunder"},
+                            {42,7,7,385,monsterId(855,0),17,"-graze"},
+                            {38,4,2,130,monsterId(87,0),1,"-pitcher"},
                             {38,4,2,196,monsterId(87,0),1,"-hoist"},
                             {38,4,2,208,monsterId(87,0),1,"-toss"},
                             {38,4,2,262,monsterId(87,0),1,"-returning"},
-                            {15,4,8,926,monsterId(87,0),22,"-lastcast"},
-                            {15,4,8,1239,monsterId(238,0),21,"-flask"},
-                            {15,4,8,1254,monsterId(238,0),21,"-sluice"},
+                            {15,4,8,473,monsterId(87,0),22,"-lastcast"},
+                            {15,4,8,1246,monsterId(238,0),21,"-flask"},
+                            {15,4,8,1261,monsterId(238,0),21,"-sluice"},
                         };
                         for(const auto &view:leaps) {
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
@@ -592,25 +659,25 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView shells[]{
-                            {2,6,7,80,monsterId(278,0),20,"-mask"},
-                            {2,6,7,236,monsterId(279,0),804,"-sunder"},
-                            {2,6,7,256,monsterId(280,0),803,"-parting"},
-                            {2,6,7,288,monsterId(279,0),804,"-chase"},
+                            {2,6,7,82,monsterId(278,0),20,"-mask"},
+                            {2,6,7,198,monsterId(279,0),758,"-sunder"},
+                            {2,6,7,229,monsterId(280,0),757,"-parting"},
+                            {2,6,7,212,monsterId(279,0),758,"-chase"},
                             {10,6,2,64,monsterId(278,0),1,"-cloak"},
-                            {10,6,2,144,monsterId(280,0),318,"-twins"},
-                            {13,5,6,96,monsterId(279,0),1674,"-skitter"},
-                            {42,3,8,980,monsterId(27,0),29,"-shut"},
-                            {42,3,8,844,monsterId(27,0),29,"-crank"},
-                            {42,3,8,872,monsterId(27,0),29,"-expose"},
-                            {42,3,8,884,monsterId(27,0),29,"-salvo"},
-                            {42,3,8,944,monsterId(27,0),29,"-latch"},
-                            {879,8,7,720,monsterId(27,1),19,"-copper"},
-                            {10,5,5,420,monsterId(247,0),5,"-roll"},
-                            {10,5,5,490,monsterId(247,0),5,"-five"},
-                            {10,5,5,506,monsterId(247,0),5,"-fanout"},
-                            {3,4,7,560,monsterId(859,0),23,"-hover"},
-                            {3,4,7,1236,monsterId(859,0),23,"-levitate"},
-                            {3,4,7,1248,monsterId(859,0),23,"-midair"},
+                            {10,6,2,114,monsterId(280,0),324,"-twins"},
+                            {13,5,6,106,monsterId(279,0),2544,"-skitter"},
+                            {42,3,8,1101,monsterId(27,0),29,"-shut"},
+                            {42,3,8,965,monsterId(27,0),29,"-crank"},
+                            {42,3,8,993,monsterId(27,0),29,"-expose"},
+                            {42,3,8,1005,monsterId(27,0),29,"-salvo"},
+                            {42,3,8,1065,monsterId(27,0),29,"-latch"},
+                            {879,8,7,722,monsterId(27,1),19,"-copper"},
+                            {10,5,5,355,monsterId(247,0),5,"-roll"},
+                            {10,5,5,449,monsterId(247,0),5,"-five"},
+                            {10,5,5,465,monsterId(247,0),5,"-fanout"},
+                            {3,4,7,623,monsterId(859,0),23,"-hover"},
+                            {3,4,7,1048,monsterId(859,0),23,"-levitate"},
+                            {3,4,7,1060,monsterId(859,0),23,"-midair"},
                         };
                         for(const auto &view:shells) {
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
@@ -624,19 +691,19 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView critters[]{
-                            {879,8,2,658,monsterId(56,0),1,"-rise"},
-                            {879,8,2,677,monsterId(56,0),1,"-puff"},
-                            {879,8,2,691,monsterId(56,0),1,"-trio"},
-                            {879,8,2,727,monsterId(56,0),1,"-dive"},
-                            {879,8,2,743,monsterId(56,0),1,"-below"},
-                            {879,4,6,397,monsterId(26,0),20,"-glide"},
-                            {879,4,6,415,monsterId(26,0),20,"-talon"},
-                            {879,4,6,427,monsterId(26,0),20,"-soar"},
-                            {42,7,8,166,monsterId(26,1),21,"-scarlet"},
-                            {42,3,5,410,monsterId(26,2),16,"-violet"},
-                            {42,3,5,421,monsterId(26,2),16,"-curve"},
-                            {42,3,5,73,monsterId(31,0),17,"-haul"},
-                            {42,3,5,85,monsterId(31,0),17,"-drop"},
+                            {879,8,2,991,monsterId(56,0),1,"-rise"},
+                            {879,8,2,1025,monsterId(56,0),1,"-puff"},
+                            {879,8,2,1039,monsterId(56,0),1,"-trio"},
+                            {879,8,2,1075,monsterId(56,0),1,"-dive"},
+                            {879,8,2,1091,monsterId(56,0),1,"-below"},
+                            {879,4,6,279,monsterId(26,0),20,"-glide"},
+                            {879,4,6,301,monsterId(26,0),20,"-talon"},
+                            {879,4,6,313,monsterId(26,0),20,"-soar"},
+                            {42,7,8,87,monsterId(26,1),21,"-scarlet"},
+                            {42,3,5,400,monsterId(26,2),16,"-violet"},
+                            {42,3,5,411,monsterId(26,2),16,"-curve"},
+                            {42,3,5,74,monsterId(31,0),17,"-haul"},
+                            {42,3,5,86,monsterId(31,0),17,"-drop"},
                             {879,5,5,153,monsterId(243,0),6,"-double"},
                             {879,5,5,165,monsterId(243,0),6,"-splitshot"},
                         };
@@ -659,17 +726,17 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                         // route, including the moment a plate stops a hazard.
                         struct StoneView { int seed,depth,room,tick; MonsterId kind; const char *name; };
                         static constexpr StoneView stones[]{
-                            {10,3,7,4641,monsterId(202,10),"-diagonal"},
-                            {10,3,7,4656,monsterId(202,10),"-axes"},
-                            {10,4,7,363,monsterId(236,0),"-still"},
-                            {10,4,7,483,monsterId(236,0),"-draw"},
-                            {10,6,7,333,monsterId(42,1),"-arc"},
-                            {42,6,5,651,monsterId(42,0),"-watch"},
+                            {10,3,7,4488,monsterId(202,10),"-diagonal"},
+                            {10,3,7,4512,monsterId(202,10),"-axes"},
+                            {10,4,7,936,monsterId(236,0),"-still"},
+                            {10,4,7,1040,monsterId(236,0),"-draw"},
+                            {10,6,7,777,monsterId(42,1),"-arc"},
+                            {42,6,5,1396,monsterId(42,0),"-watch"},
                             {13,3,6,705,monsterId(804,0,2),"-quake"},
                             {13,3,6,735,monsterId(804,0,2),"-wave"},
                             {879,3,8,309,monsterId(202,0),"-fixed"},
                             {879,3,8,612,monsterId(202,0),"-spent"},
-                            {879,4,5,795,monsterId(42,2),"-fan"},
+                            {879,4,5,1013,monsterId(42,2),"-fan"},
                             {879,7,7,249,monsterId(203,0),"-ember"},
                             {879,7,7,258,monsterId(203,0),"-flare"},
                         };
@@ -871,8 +938,8 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
     std::cout<<"PASS "<<(replay?"replay":"record")<<" seed "<<seed<<" floors "<<levels
              <<" fights "<<fights<<" visits "<<visits<<std::endl;
 }
-// A second input sequence from an earned save. The normal replay interrupts
-// the Sack before a successful birth. Leave the canonical run untouched.
+// A second input sequence from an earned save. The parent has just begun
+// its release animation. Leave the canonical run untouched.
 inline void hatch(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(directory);
     const auto source=out/"floor-2-nest.save";
@@ -885,18 +952,20 @@ inline void hatch(const std::filesystem::path &directory,const std::filesystem::
     game.paused=false;
     Renderer renderer;
     auto &s=*game.run;
+    constexpr int release=24, landing=release+46;
+    constexpr int opening=release-16, airborne=release+22;
     EntityId spider=0;
-    for(int tick=0;tick<=1812;++tick) {
+    for(int tick=0;tick<=landing;++tick) {
         if(tick>0) {
             Input input;
             if(tick<=5)input.movement=rotateY({1,0,0},Pi/4);
             s.step(input);
         }
-        const auto *parent=s.findEnemy(156);
+        const auto *parent=s.findEnemy(164);
         require(!s.dead&&!s.roomClear&&parent&&parent->alive&&parent->monster==monsterId(30,2)&&
-                parent->sack&&parent->sack->attacks==(tick>=1766?1:0),"nest branch diverged");
+                parent->sack&&parent->sack->attacks==(tick>=release?1:0),"nest branch diverged");
         const auto &state=*parent->sack;
-        if(tick==1766) {
+        if(tick==release) {
             require(state.fired&&!state.shake&&state.frame==s.content->sack(parent->monster)->eventFrame,
                     "release clock");
             for(const auto &e:s.enemies)if(e.alive&&e.thrownOffspring&&
@@ -907,13 +976,13 @@ inline void hatch(const std::filesystem::path &directory,const std::filesystem::
             require(spider!=0,"missing spider");
         }
         const auto *child=spider?s.findEnemy(spider):nullptr;
-        if(spider)require(child&&child->alive&&(tick<1812?bool(child->thrownOffspring):
+        if(spider)require(child&&child->alive&&(tick<landing?bool(child->thrownOffspring):
                           !child->thrownOffspring&&child->spider&&std::abs(child->position.y-.85f)<.001f),
                           "throw and controller handoff");
-        const char *key=tick==1750?"open":tick==1766?"launch":tick==1788?"airborne":tick==1812?"land":nullptr;
+        const char *key=tick==opening?"open":tick==release?"launch":tick==airborne?"airborne":tick==landing?"land":nullptr;
         if(!key)continue;
-        if(tick==1750)require(!state.shake&&!state.fired&&state.frame>=0,"pre-release frame");
-        if(tick==1788)require(child&&child->position.y>6,"spider above the clearing");
+        if(tick==opening)require(!state.shake&&!state.fired&&state.frame>=0,"pre-release frame");
+        if(tick==airborne)require(child&&child->position.y>6,"spider above the clearing");
         auto copy=s;
         copy.checkpointNeeded=false;
         const auto bytes=encodeExpedition(copy,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
@@ -936,6 +1005,97 @@ inline void hatch(const std::filesystem::path &directory,const std::filesystem::
                  <<" spider "<<spider<<" airborne "<<bool(child&&child->thrownOffspring)<<std::endl;
     }
     std::cout<<"PASS earned nest, one birth, throw, landing and resume"<<std::endl;
+}
+// A visual fixture only. Skip the earlier fights so the reviewer can start
+// on the lower landing. The campaign walks and earned saves stay separate.
+inline void stairLanding(const std::filesystem::path &dir,const std::filesystem::path &out) {
+    std::filesystem::create_directories(out);
+    auto game=std::make_unique<Game>(dir/"landing.save");
+    game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    game->balanceDraft.roomSizeScale=1.5f;
+    game->balanceDraft.roomMinHalfTiles=game->balanceDraft.roomMaxHalfTiles=10;
+    game->rememberBalancePreset();
+    game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    game->seedText="15";
+    game->enableCanyonExpedition(false);
+    auto &s=*game->run;
+    for(int depth=0;depth<3;++depth) {
+        s.jumpDebug(s.finalRoom());
+        s.clearRoomDebug();
+        s.floorExitRequested=true;
+        require(s.advanceFloor(),"stair preview descent");
+    }
+    constexpr int link=CanyonCrossing::Stairs;
+    const auto &stair=s.arena.passages.at(link);
+    require(s.floor==3 && s.arena.roomCount()==12 && s.roomSizeScale==1.5f &&
+            s.roomMinHalfTiles==10 && s.roomMaxHalfTiles==10 && stair.rooms[0]==1,"stair preview layout");
+    s.jumpDebug(stair.rooms[0]);
+    if(!s.roomClear)s.clearRoomDebug();
+    auto walk=[&](Vector3 target) {
+        s.walkWithoutInteraction(target);
+        for(int tick=0;s.moveDestination()&&s.roomClear&&tick<3000;++tick)s.step({});
+    };
+    const auto foot=s.arena.doorApproach(link,0),top=s.arena.doorApproach(link,1);
+    walk(foot);
+    require(s.roomClear && !s.godMode && distance(s.player.position,foot)<.08f,"walk to lower landing");
+    require(!s.arena.path(s.player.position,top,.48f).empty(),"stair obstructed");
+    s.developmentOverrideProfile=game->currentOverrides().json();
+    s.checkpointNeeded=false;
+    const auto bytes=encodeExpedition(s,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub);
+    auto summary=s.summary();
+    summary.mechanicsFingerprint=game->campaign.data().pending->mechanicsFingerprint;
+    game->campaign.checkpoint(summary,bytes);
+    const auto file=out/"landing.save";
+    std::filesystem::copy_file(dir/"landing.save",file,std::filesystem::copy_options::overwrite_existing);
+    auto reopened=std::make_unique<Game>(file);
+    require(reopened->paused && reopened->run && reopened->run->floor==3 &&
+            !reopened->run->godMode && distance(reopened->run->player.position,foot)<.08f,"resume on landing");
+    auto renderer=std::make_unique<Renderer>();
+    auto frame=[&](const char *name) {
+        game->updateCamera(10);
+        BeginDrawing();
+        renderer->draw(*game);
+        CanyonCliffCapture::frame(out/name);
+    };
+    frame("approach.png");
+    walk(top);
+    require(!s.roomClear && s.room==CanyonCrossing::West && !stair.open() && !s.dead,
+            "upper encounter starts and seals");
+    frame("ascent.png");
+    std::cout<<"PASS test setup, landing save, ascent and upper encounter"<<std::endl;
+}
+
+// Check the actual on-disk files after all recordings have finished. The
+// in-fight round trips above only cover the encoded state before packaging.
+inline void checkPreviews(const std::filesystem::path &dir,const std::filesystem::path &root,
+                          const std::filesystem::path &manifest) {
+    std::ifstream input(manifest);
+    require(bool(input),"open preview list");
+    std::filesystem::create_directories(dir);
+    std::set<std::string> seen;
+    std::string key;
+    while(input>>key) {
+        const auto first=key.find('-'),second=key.find('-',first+1);
+        require(first!=std::string::npos && second!=std::string::npos &&
+                key.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789-_")==std::string::npos &&
+                seen.insert(key).second,"invalid or duplicate preview "+key);
+        const auto seed=key.substr(0,first),stage=key.substr(first+1,second-first-1);
+        auto source=root/("canyon-play-"+seed)/("floor-"+key.substr(first+1)+".save");
+        if(key=="42-1-drift")source=root/"canyon-play-air"/"wind.save";
+        if(key=="42-1-camp")source=root/"canyon-play-camp"/"camp.save";
+        const auto copy=dir/(key+".save");
+        std::filesystem::copy_file(source,copy);
+        auto game=std::make_unique<Game>(copy);
+        require(game->paused && game->run && game->run->arena.isCanyonFloor() &&
+                !game->run->dead && !game->run->godMode &&
+                std::to_string(game->run->expedition.seed)==seed &&
+                std::to_string(game->run->floor+1)==stage,"wrong preview "+key);
+        auto &s=*game->run;
+        std::cout<<"RESUME "<<key<<" room "<<s.room+1<<" hp "<<s.player.totalHealth()
+                 <<" threats "<<s.roomThreats()<<std::endl;
+    }
+    require(input.eof()&&!seen.empty(),"reading preview list");
+    std::cout<<"PASS reopened "<<seen.size()<<" canyon previews"<<std::endl;
 }
 inline void run(const std::filesystem::path &dir,int seed,const std::filesystem::path &out) {
     std::vector<FloorTape> tapes;

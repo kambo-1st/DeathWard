@@ -55,11 +55,13 @@ struct CanyonCliffCapture {
     // reference computes its own rims, clearings, sampled field and mesh.
     static void survey(std::ostream &out,const Simulation &run) {
         const auto &arena=run.arena;
-        FloorDimensions d;
-        d.smallerRooms=true;
+        auto d=run.expedition.dimensionsOnFloor(run.floor);
         d.roomSizeScale=run.roomSizeScale;
-        d.minHalfTiles=run.roomMinHalfTiles;
-        d.maxHalfTiles=run.roomMaxHalfTiles;
+        if(run.roomMinHalfTiles) {
+            d.smallerRooms=true;
+            d.minHalfTiles=run.roomMinHalfTiles;
+            d.maxHalfTiles=run.roomMaxHalfTiles;
+        }
         const auto plan=canyonPlan::generate(arena.visualSeed,arena.roomCount(),d);
         out<<std::setprecision(17)<<",\"survey\":{\"north\":"<<plan.north<<",\"south\":"<<plan.south<<",\"sites\":[";
         for(int i=0;i<arena.roomCount();++i) {
@@ -68,7 +70,7 @@ struct CanyonCliffCapture {
             const auto &s=plan.sites[i];
             if(r.center.y>2.85f) out<<"null";
             else out<<"["<<r.center.x<<","<<r.center.z<<","<<s.width<<","<<s.height<<","<<s.angle
-                    <<","<<s.x<<","<<s.z<<"]";
+                    <<","<<s.x<<","<<s.z<<","<<s.col<<","<<s.row<<"]";
         }
         out<<"],\"links\":[";
         bool first=true;
@@ -141,7 +143,8 @@ struct CanyonCliffCapture {
             }
         }
     }
-    static void run(const std::filesystem::path &dir,const std::filesystem::path &out,bool scatter=false) {
+    static void run(const std::filesystem::path &dir,const std::filesystem::path &out,
+                    bool scatter=false,bool floors=false) {
         std::filesystem::create_directories(out);
         std::ofstream views(out/"views.json");
         views<<std::setprecision(10)<<"[\n";
@@ -153,10 +156,20 @@ struct CanyonCliffCapture {
         SetShaderValue(solid,color,&white,SHADER_UNIFORM_FLOAT);
         Material mask=LoadMaterialDefault();
         mask.shader=solid;
-        struct Review { bool elevated; int seed; bool generated=false; };
-        for(auto [elevated,seed,generated]:{Review{false,42}, {true,42}, {true,72}, {true,255}, {true,42,true}}) {
-            const std::string suffix=generated?"-floor":seed==42?"":"-seed"+std::to_string(seed);
-            Game game(dir/((elevated?"high":"low")+suffix+".save"));
+        struct Review { bool elevated; int seed; int rooms=0, scale=0, halfTiles=-1; };
+        std::vector<Review> cases={{false,42},{true,42},{true,72},{true,255},{true,42,15}};
+        // Extend the fixed comparisons with real game rebuilds. Include the
+        // opening floor, an automatic range, two hidden mines, partial lookout
+        // sets and a difficult reservation at both dimension extremes.
+        if(floors)cases.insert(cases.end(),{
+            {true,42,9,110},{true,42,9,111},{true,72,10,110,0},
+            {true,13,11,110},{true,255,12,150},{true,5,13,111},
+            {true,42,14,75},{true,879,15,75,5},{true,879,15,150,10}});
+        for(auto [elevated,seed,rooms,scale,halfTiles]:cases) {
+            const bool generated=rooms>0;
+            const std::string suffix=scale?"-rooms"+std::to_string(rooms)+"-seed"+std::to_string(seed):
+                generated?"-floor":seed==42?"":"-seed"+std::to_string(seed);
+            Game game(dir/((elevated?"high":"low")+suffix+std::to_string(scale)+".save"));
             game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
             game.rememberBalancePreset();
             game.seedText=std::to_string(seed);
@@ -164,12 +177,21 @@ struct CanyonCliffCapture {
             WesternScene scene;
             if(!scene.load()) throw std::runtime_error("Western assets");
             for(int percent:{110,75,111,150}) {
-                if((generated||seed!=42) && percent!=110) continue;
+                if(scale?percent!=scale:((generated||seed!=42)&&percent!=110)) continue;
                 auto profile=game.currentOverrides();
                 profile.balance->roomSizeScale=percent*.01f;
-                if(generated) profile.setValue("canyon.rooms",15);
+                if(generated)profile.setValue("canyon.rooms",rooms);
+                if(halfTiles>=0)profile.balance->roomMinHalfTiles=profile.balance->roomMaxHalfTiles=halfTiles;
                 game.applyOverrides(profile,game.overrideEditRevision());
                 const auto &arena=game.run->arena;
+                if(scale) {
+                    if(arena.roomCount()!=rooms || std::abs(game.run->roomSizeScale-.01f*percent)>.00001f ||
+                       (halfTiles>=0 && (game.run->roomMinHalfTiles!=halfTiles || game.run->roomMaxHalfTiles!=halfTiles)) ||
+                       int(arena.canyon->basin()->crossing->rises.size())!=std::max(0,rooms-12))
+                        throw std::runtime_error("Wrong generated floor dimensions");
+                    if(seed==13 && (arena.secretRoom<0||arena.superSecretRoom<0))
+                        throw std::runtime_error("Expected both detached mines");
+                }
                 scene.setVegetationDensity(250);
                 scene.prepare(arena);
                 if (elevated && !generated) {
@@ -181,7 +203,7 @@ struct CanyonCliffCapture {
                     }
                     verifyDressing(scene,arena,locations);
                 }
-                const std::string id=(generated?"ridge-":elevated?"west-":"mouth-")+std::to_string(percent)+suffix;
+                const std::string id=(scale?"floor-":generated?"ridge-":elevated?"west-":"mouth-")+std::to_string(percent)+suffix;
                 if(scatter) exportScatter(scene,arena,out/(id+"-native.txt"));
                 else scene.placements_.clear();
                 auto &chunks=scene.terrain_;
@@ -251,6 +273,7 @@ struct CanyonCliffCapture {
                     views<<"],\"widths\":["<<half(game.run->roomMinHalfTiles)<<","<<half(game.run->roomMaxHalfTiles)
                          <<"],\"target\":";vec(target);views<<",\"eye\":";vec(eye);
                     if(generated) survey(views,*game.run);
+                    if(scale)views<<",\"mines\":["<<arena.secretRoom<<","<<arena.superSecretRoom<<"]";
                     if(scatter) habitats(views,arena);
                     views<<"}";
                 };
@@ -267,6 +290,14 @@ struct CanyonCliffCapture {
                     if(percent==110 && seed==42)
                         view("edge"+std::string(elevated?"-upper":"-lower"),
                              {r.center.x-2,.85f,r.bounds.min.z+3},215*DEG2RAD);
+                } else if(scale) {
+                    const auto &rises=arena.canyon->basin()->crossing->rises;
+                    if(rises.empty())view("floor",{-12,3,2},45*DEG2RAD);
+                    else {
+                        const auto &r=rises.back();
+                        view("floor",r.world(0,3,1),r.turn()?135*DEG2RAD:45*DEG2RAD);
+                    }
+                    view("entrance",{a.bounds.max.x-2,.85f,a.center.z-2},45*DEG2RAD);
                 } else if(generated) {
                     const auto &crossing=*arena.canyon->basin()->crossing;
                     if(crossing.rises.size()!=3) throw std::runtime_error("Need all three lookouts");

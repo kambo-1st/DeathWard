@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image
 
 root=Path(sys.argv[1] if len(sys.argv)>1 else "build/map-review")
+mini_only="--range" in sys.argv[2:]
 reference=json.loads((root/"reference.json").read_text())
 def pixels(name,mode='RGB'):
     with Image.open(root/(name+'.png')) as im:
@@ -40,17 +41,22 @@ for name,source in reference.items():
         err=np.abs(a-b)
         boards.append((name,float(err[field].mean()),float(err.mean())))
 for item in inks+fog+boards:print(*item)
-print('max viewport error',max(sizes),'projection',max(r['delta'] for r in reference.values()))
+projection=None if mini_only else max(r['delta'] for r in reference.values())
+print('max viewport error',max(sizes),'projection',projection)
 print('active ink MAE avg',np.mean([s[2] for s in inks]),'max',max(s[2] for s in inks),
       'min IoU',min(s[3] for s in inks),'whole crop MAE',np.mean([s[4] for s in inks]))
-print('max alpha MAE',max(s[1] for s in fog),'min IoU',min(s[2] for s in fog),
-      'max board MAE',max(s[1] for s in boards))
+if not mini_only:
+    print('max alpha MAE',max(s[1] for s in fog),'min IoU',min(s[2] for s in fog),
+          'max board MAE',max(s[1] for s in boards))
 (root/'metrics.json').write_text(json.dumps(dict(ink=inks,fog=fog,board=boards,viewport=max(sizes),
-    projection=max(r['delta'] for r in reference.values())),indent=2)+'\n')
-assert len(inks)==20 and len(fog)==len(boards)==5
+    projection=projection),indent=2)+'\n')
+if mini_only:
+    assert len(inks)==192 and not fog and not boards
+else:
+    assert len(inks)==20 and len(fog)==len(boards)==5 and projection<.002
 # Guard against a missing trail, a shifted footprint or opaque fog. Small
 # edge differences are expected between Chromium and the native rasterizer.
-assert max(sizes)<.025 and max(s['delta'] for s in reference.values())<.002
+assert max(sizes)<.025
 assert all(err<8 and overlap>.9 and crop<.8 for _,_,err,overlap,crop in inks)
 assert all(err<.03 and overlap>.997 for _,err,overlap,_ in fog)
 assert all(err<2.5 and full<7 for _,err,full in boards)

@@ -29,35 +29,36 @@ export function surveyFloor(v) {
   const survey=v.survey, sites=survey.sites, f=Math.fround;
   shapes.length=0;
   rooms[12].x=10000;
-  for(const s of sites) if(s) {
+  // Match survey()'s interleaved room/road order. The donor field's early
+  // rejection of distant ellipses depends on the minimum seen so far.
+  const nodes=sites.map(s=>s && ({x:s[0],z:s[1],col:s[7],row:s[8],neighbors:[]}));
+  const trails=[];
+  for(const [i,s] of sites.entries()) if(s) {
     const [x,z,w,h,angle]=s;
     clearing(x,z,w,h);
     clearing(x+Math.sin(angle)*w*.56,z+Math.cos(angle)*h*.5,6.6,5.5);
-  }
-  for(const [i,n,bend] of survey.links) {
-    const [, , , , ,x,z]=sites[i];
-    const dx=sites[n][5]-x, dz=sites[n][6]-z, len=Math.hypot(dx,dz);
-    const count=Math.ceil(len/.85);
-    for(let j=0;j<=count;j++) {
-      const t=j/count;
-      const b=bend*Math.sin(t*Math.PI)*(1+.29*Math.sin(t*6.28));
-      const width=3.85+.9*Math.sin(i*7+t*6)+.6*Math.cos(n*2);
-      clearing(f(x+dx*t-dz*b/len),f(z+dz*t+dx*b/len),width,width);
+    for(const [from,n,bend] of survey.links) {
+      if(from!==i)continue;
+      const points=[];
+      nodes[i].neighbors.push(nodes[n]);
+      nodes[n].neighbors.push(nodes[i]);
+      trails.push({r:nodes[i],n:nodes[n],points});
+      const dx=sites[n][5]-s[5], dz=sites[n][6]-s[6], len=Math.hypot(dx,dz);
+      const count=Math.ceil(len/.85);
+      for(let j=0;j<=count;j++) {
+        const t=j/count;
+        const b=bend*Math.sin(t*Math.PI)*(1+.29*Math.sin(t*6.28));
+        const width=3.85+.9*Math.sin(i*7+t*6)+.6*Math.cos(n*2);
+        const p={x:f(s[5]+dx*t-dz*b/len),z:f(s[6]+dz*t+dx*b/len)};
+        clearing(p.x,p.z,width,width);
+        points.push(p);
+      }
     }
   }
-  crossing.x=crossing.z=0;
-  clearing(0,0,6.65,3.8);
-  crossing.sides.forEach((site,i)=>{
-    const s=i?1:-1, room=sites[i?survey.south:survey.north];
-    site.x=mesaOffset*s;
-    site.z=0;
-    site.nativeRoom=i+2;
-    for(let d=ledge;d<ledge+spanRun;d+=.5) clearing(site.x,s*d,2.2,2.2);
-    for(let j=0;j<12;j++) {
-      const t=j/12;
-      clearing(site.x+(room[0]-site.x)*t,s*11.8+(room[1]-s*11.8)*t,2.35,2.35);
-    }
-  });
+  // The configurable room budget selects a prefix of the three source
+  // lookout profiles. Do not leave an unused rim in the source field.
+  if(survey.rises.length>rises.length)throw Error('Missing source lookout');
+  rises.length=survey.rises.length;
   rises.forEach((site,i)=>{
     const [id,parent,x,z]=survey.rises[i];
     const from=rooms[site.parent];
@@ -70,6 +71,17 @@ export function surveyFloor(v) {
     const [a,b]=sites[parent];
     const dx=f(f(site.x+(site.turn?half+run:0))-a), dz=f(f(site.z+(site.turn?0:half+run))-b);
     for(let j=0;j<=16;j++) clearing(f(a+f(dx*j/16)),f(b+f(dz*j/16)),2.7,2.7);
+  });
+  // Execute the actual buildCrossing() road selection and stair cuts,
+  // including its direct fallback when there is no public side road.
+  crossing.x=crossing.z=0;
+  clearing(0,0,6.65,3.8);
+  crossing.sides.forEach((site,i)=>{
+    const s=i?1:-1, z=0, end=nodes[i?survey.south:survey.north];
+    site.x=mesaOffset*s;
+    site.z=0;
+    site.nativeRoom=i+2;
+${slice(trail,'    const foot = { x: site.x, z: z + s * (ledge + spanRun) };','    const branch = [...points, junction];')}
   });
   return [...crossing.sides,...rises];
 }
@@ -284,7 +296,7 @@ try {
         scene.add(g);
       });
       let points;
-      if(!v.habitats && /^(mouth|west|ridge)-/.test(v.name)) {
+      if(!v.habitats && /^(mouth|west|ridge|floor)-/.test(v.name)) {
         const xyz=[];
         scene.updateMatrixWorld(true);
         scene.traverse(m=>{

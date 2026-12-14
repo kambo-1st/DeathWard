@@ -63,7 +63,14 @@ void Simulation::updateHeadless(Enemy &e,float dt) {
                 else r.momentum=mul(r.momentum,p.retention);
                 if(!afraid&&!e.railCarrier) {
                     if(!r.targetReady) {
-                        const auto at=add(e.position,mul(rotateY({1,0,0},combatRng.real(0,2*Pi)),p.wanderDistance*p.scale));
+                        // Keep the existing random angle and float displacement. Evaluating
+                        // the direction at double precision before rounding avoids a one-ULP
+                        // libm difference that can split canyon replays on the next turn.
+                        const float angle=combatRng.real(0,2*Pi);
+                        const Vector3 direction=arena.isCanyonFloor()
+                            ? Vector3{float(std::cos(double(angle))),0,-float(std::sin(double(angle)))}
+                            : rotateY({1,0,0},angle);
+                        const auto at=add(e.position,mul(direction,p.wanderDistance*p.scale));
                         if(!arena.blocked(at,e.radius)){r.destination=at;r.targetReady=true;}
                     }
                     if(r.targetReady) {

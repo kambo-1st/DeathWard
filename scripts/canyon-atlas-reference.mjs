@@ -9,6 +9,7 @@ import {inspectSource,png} from './canyon-source-review.mjs';
 
 const out=path.resolve(process.argv[2]||'build/map-review');
 const root=path.resolve(process.argv[3]||'../test-isaac');
+const range=process.argv[4]==='--range';
 const read=name=>execFileSync('git',['show','ffc1a9f:'+name],{cwd:root,encoding:'utf8'});
 // The original task rows address three rooms on a 21-room map. Only their
 // objective indices are reassigned for this nine-room comparison.
@@ -42,7 +43,7 @@ window.review={
     this.canvas=canvas;
     await document.fonts.ready;
   },
-  set(data) {
+  set(data,miniOnly) {
     level=data.level;
     $('atlas').hidden=true;
     rooms.splice(0,rooms.length,...data.rooms);
@@ -50,12 +51,22 @@ window.review={
       r.name='Clearing '+(r.index+1);
       r.neighbors=[];
     }
+    // Hidden mines leave gaps in the public indices. Keep each original
+    // room identity when wiring the graph, including the first visible room
+    // after a concealed pocket.
+    const sites=new Map(rooms.map(r=>[r.index,r]));
     trails.splice(0,trails.length,...data.links.map(t=>{
-      const r=rooms[t.from],n=rooms[t.to];
+      const r=sites.get(t.from),n=sites.get(t.to);
+      if(!r || !n)throw Error('Missing public endpoint '+t.id);
       if(t.open) {r.neighbors.push(n);if(t.id!==3)n.neighbors.push(r);}
       return {...t,r,n};
     }));
     Object.assign(crossing,{x:0,z:0,north:trails[0].r,south:trails[0].n,sides:[rooms[2],rooms[3]]});
+    if(miniOnly){
+      mapView();
+      const el=$('map'),b=el.querySelector('svg').getBoundingClientRect();
+      return {box:[b.x,b.y,b.width,b.height],svg:el.innerHTML};
+    }
     // Each exported sample already contains its world elevation. Project
     // it afresh with surveyMap's Three.js camera rather than trusting u,v.
     const all=[...rooms,...trails.flatMap(t=>t.points)];
@@ -81,17 +92,21 @@ window.review={
   }
 };
 `;
-const states=['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
-const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,'land.png')).toString('base64');
+const states=range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
+  ['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
+if(range)assert.equal(new Set(states).size,96);
 await inspectSource(root,hook,async page=>{
-  await page.evaluate(src=>window.review.terrain(src),terrain);
+  if(!range){
+    const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,'land.png')).toString('base64');
+    await page.evaluate(src=>window.review.terrain(src),terrain);
+  }
   const observed={};
   for(const name of states) {
     const data=JSON.parse(fs.readFileSync(path.join(out,name+'.json'),'utf8'));
     await page.setViewportSize({width:data.width,height:data.height});
-    const model=await page.evaluate(d=>window.review.set(d),data);
+    const model=await page.evaluate(([d,miniOnly])=>window.review.set(d,miniOnly),[data,range]);
     assert.ok(model.box.every((v,i)=>Math.abs(v-data.box[i])<.025),name+' viewport '+model.box);
-    assert.ok(model.delta<.002 && Math.abs(model.scale-data.scale)<.00001,name+' projection '+model.delta);
+    if(!range)assert.ok(model.delta<.002 && Math.abs(model.scale-data.scale)<.00001,name+' projection '+model.delta);
     const [x,y,w,h]=data.box;
     const clip={x:Math.floor(x)-10,y:Math.floor(y)-10,width:Math.ceil(w)+21,height:Math.ceil(h)+21};
     for(const [suffix,colour] of [['sand','#f7b66f'],['dark','#3c1c28']]) {
@@ -117,7 +132,7 @@ await inspectSource(root,hook,async page=>{
   }
   // Overlay the actual HUD CSS on the same in-engine frame. Use native
   // ratios for both renderers, including the partially depleted boss.
-  const rows=fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
+  const rows=range ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
   for(const row of rows) {
     const [name,...numbers]=row.split('\t');
     const [width,height,ready,hp,fill,red]=numbers.map(Number);

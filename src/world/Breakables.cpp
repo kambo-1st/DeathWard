@@ -1,4 +1,5 @@
 #include "world/Dungeon.hpp"
+#include "world/CanyonLandings.hpp"
 
 namespace dw {
 namespace {
@@ -35,6 +36,7 @@ void Arena::prepareBreakables(uint64_t seed) {
         std::swap(candidates[i], candidates[i + rng.bounded(uint32_t(candidates.size()-i))]);
     auto clearSite = [&](int index, Box area) {
         const auto &r = rooms[size_t(index)];
+        if(obstructsCanyonLanding(*this,index,area))return false;
         if (area.min.x < r.bounds.min.x + 1 || area.max.x > r.bounds.max.x - 1 ||
             area.min.z < r.bounds.min.z + 1 || area.max.z > r.bounds.max.z - 1) return false;
         std::vector<Vector3> destinations{r.entry, r.exit, r.objective};

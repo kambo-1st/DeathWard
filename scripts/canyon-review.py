@@ -14,6 +14,8 @@ def main():
     parser.add_argument('fight', nargs='?', help='A unique name like carrier, or a full key like 42-3-boss')
     parser.add_argument('--root', type=Path, help='Directory containing canyon-play-SEED folders and the matching build')
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
+    parser.add_argument('--landing', action='store_true',
+                        help='Open the separate seed 15 stair test with the earlier fights skipped')
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
@@ -21,6 +23,9 @@ def main():
     if root is None:
         root = (Path(os.environ['LOCALAPPDATA']) / 'Roughshod/canyon-transfer'
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
+        # The landing is a staged test save paired with its own executable.
+        if args.landing and (root / 'ridge' / 'landing' / 'landing.save').is_file():
+            root = root / 'ridge'
     root = root.resolve()
     saves = {}
     for path in root.glob('canyon-play-*/floor-*-*.save'):
@@ -33,12 +38,19 @@ def main():
     camp = root / 'canyon-play-camp' / 'camp.save'
     if camp.is_file():
         saves['42-1-camp'] = camp
-    if not saves:
+    if args.landing:
+        if args.fight or args.list:
+            parser.error('Use --landing alone for the stair test')
+        key = 'landing'
+        saves[key] = root / 'landing' / 'landing.save'
+        if not saves[key].is_file():
+            parser.error(f'No landing test under {root}. Use --root with a matching review build.')
+    elif not saves:
         parser.error(f'No review saves under {root}. See docs/reports/dust-devils/shells/README.md to generate them.')
-    if args.list:
+    elif args.list:
         print('\n'.join(sorted(saves)))
         return
-    if args.fight in saves:
+    elif args.fight in saves:
         key = args.fight
     else:
         matches = [k for k in saves if k.split('-', 2)[2] == args.fight]

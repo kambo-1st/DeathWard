@@ -602,13 +602,18 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
             if(!rise) r.objective=add(p,{4,0,3});
         }
     }
-    const auto south=arena.rooms[southID].center,north=arena.rooms[northID].center;
     const auto west=arena.rooms[C::West].center,east=arena.rooms[C::East].center;
     const Vector3 right{6,east.y,0},left{-6,west.y,0};
     const Vector3 bottom{-15,.85f,-C::Foot},top{-15,west.y,-6};
     const Vector3 lip{15,east.y,6},exit{15,.85f,C::Foot};
-    std::vector<std::vector<Clearing>> cuts;
-    auto ground=[&](const canyonPlan::Trail &edge) {
+    // Passage ids put the trestle first. Keep a second index in survey
+    // order, where each room is immediately followed by its outgoing cuts.
+    struct Road { int passage; std::vector<Clearing> cuts; };
+    std::vector<Road> roads(plan.links.size());
+    auto ground=[&](size_t index) {
+        const auto &edge=plan.links[index];
+        auto &road=roads[index];
+        road.passage=int(arena.passages.size());
         const auto &a=plan.sites[edge.from],&b=plan.sites[edge.to];
         const double dx=b.x-a.x,dz=b.z-a.z,len=std::hypot(dx,dz);
         const int steps=int(std::ceil(len/.85));
@@ -637,40 +642,30 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         }
         arena.passages.back().locked=arena.rooms[edge.from].kind==RoomKind::Power ||
                                      arena.rooms[edge.to].kind==RoomKind::Power;
-        cuts.resize(arena.passages.size());
         for(int i=0;i<=steps;++i) {
             const double t=double(i)/steps;
             const double width=3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
             const auto p=curve(t);
-            cuts.back().push_back({p.x,p.z,width,width});
+            road.cuts.push_back({p.x,p.z,width,width});
             terrain.trails.back().push_back(p);
         }
     };
     auto span=[&](const auto &e) {
         return (e.from==northID && e.to==southID)||(e.from==southID && e.to==northID);
     };
-    ground(*std::find_if(plan.links.begin(),plan.links.end(),span));
-    shapes.push_back({0,0,6.65,3.8});
-    // trail.js buildCrossing() cuts the mesa footprint, stairs and their
-    // approaches separately. Preserve the sandstone between those cuts.
-    for (int side : {-1,1}) {
-        const auto room=side<0 ? north : south;
-        for (double d=C::Ledge;d<C::Foot;d+=.5) shapes.push_back({side*15.,side*d,2.2,2.2});
-        for (int j=0;j<12;++j) {
-            const double t=j/12.;
-            shapes.push_back({std::lerp(15.*side,double(room.x),t),std::lerp(11.8*side,double(room.z),t),2.35,2.35});
-        }
-    }
+    const auto underpass=std::find_if(plan.links.begin(),plan.links.end(),span);
+    if(underpass==plan.links.end())throw std::logic_error("Missing trestle road");
+    const size_t roadIndex=size_t(underpass-plan.links.begin());
+    ground(roadIndex);
     terrain.link(arena,northID,C::West,bottom,top,{2.05f,1.5f,.2f});
-    terrain.leg(north,bottom);terrain.leg(bottom,top);terrain.leg(top,west);
     terrain.link(arena,C::West,C::East,left,right,{.21f,1.5f,2.35f});
     terrain.leg(west,left);terrain.leg(left,right);terrain.leg(right,east);
     for(auto &p:terrain.trails.back()) p.y=.85f+crossing.deck(p.x);
     terrain.link(arena,C::East,southID,lip,exit,{2.05f,1.5f,.2f});
-    terrain.leg(east,lip);terrain.leg(lip,exit);terrain.leg(exit,south);
     arena.rooms[C::West].entry=arena.doorApproach(C::Stairs,1);
     arena.rooms[C::East].entry=arena.doorApproach(C::Deck,1);
-    for(const auto &edge:plan.links) if(!span(edge)) ground(edge);
+    for(size_t i=0;i<roads.size();++i) if(i!=roadIndex)ground(i);
+    std::vector<Clearing> riseCuts;
     for(const auto &r:crossing.rises) {
         const auto parent=arena.rooms[r.parent].center;
         const auto foot=r.world(0,.85f,C::Rise::Foot);
@@ -679,11 +674,11 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         // the sixteen-step approach. The fight includes the entire slope.
         for(int d=C::Rise::Lip-1;d<=C::Rise::Foot;++d) {
             const auto p=r.world(0,0,float(d));
-            shapes.push_back({p.x,p.z,2.65,2.65});
+            riseCuts.push_back({p.x,p.z,2.65,2.65});
         }
         for(int j=0;j<=16;++j) {
             const auto p=add(parent,mul(sub(foot,parent),j/16.f));
-            shapes.push_back({p.x,p.z,2.7,2.7});
+            riseCuts.push_back({p.x,p.z,2.7,2.7});
         }
         terrain.link(arena,r.parent,r.room,foot,lip,r.turn()?Vector3{.2f,1.5f,2.5f}:Vector3{2.5f,1.5f,.2f});
         terrain.leg(parent,foot);terrain.leg(foot,lip);terrain.leg(lip,arena.rooms[r.room].center);
@@ -714,15 +709,54 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     if(secrets) arena.prepareSecretAccess();
     if(superSecrets) arena.prepareSecretAccess(true);
     if(arena.secretRoom>=0 || arena.superSecretRoom>=0) arena.detachSecretRooms();
+    // trail.js generate() runs survey(), buildRises(), then buildCrossing().
+    // field() culls distant ellipses using the current minimum. Evaluating a
+    // stair cut before the room can therefore change a distant upper shelf.
     for(int i=0;i<arena.roomCount();++i) if(!upper(i)) {
         const auto &s=plan.sites[i];
         const auto p=arena.rooms[i].center;
         shapes.push_back({p.x,p.z,s.width,s.height});
         shapes.push_back({p.x+std::sin(s.angle)*s.width*.56,p.z+std::cos(s.angle)*s.height*.5,6.6,5.5});
+        for(size_t j=0;j<roads.size();++j) if(plan.links[j].from==i) {
+            const auto &road=roads[j];
+            if(arena.passages[road.passage].secret)terrain.trails[road.passage].clear();
+            else shapes.insert(shapes.end(),road.cuts.begin(),road.cuts.end());
+        }
     }
-    for(size_t i=0;i<cuts.size();++i) {
-        if(arena.passages[i].secret) terrain.trails[i].clear();
-        else shapes.insert(shapes.end(),cuts[i].begin(),cuts[i].end());
+    shapes.insert(shapes.end(),riseCuts.begin(),riseCuts.end());
+    shapes.push_back({0,0,6.65,3.8});
+    for(int side:{-1,1}) {
+        const int room=side<0?northID:southID;
+        const int mesa=side<0?C::West:C::East;
+        const float x=side*C::Offset;
+        // Join the last road sample on the room side of the foot. A hidden
+        // mine no longer has a public road and must leave no visible stub.
+        std::vector<Vector3> approach;
+        for(size_t j=0;j<roads.size();++j) {
+            const auto &edge=plan.links[j];
+            if(!edge.horizontal || (edge.from!=room && edge.to!=room))continue;
+            const int other=edge.from==room?edge.to:edge.from;
+            if(plan.sites[other].col!=plan.sites[room].col+side)continue;
+            for(auto p:terrain.trails[roads[j].passage])
+                if(side*(p.x-x)<=0)approach.push_back(p);
+            if(edge.to==room)std::reverse(approach.begin(),approach.end());
+            break;
+        }
+        if(approach.empty())approach.push_back(arena.rooms[room].center);
+        auto &path=terrain.trails[side<0?C::Stairs:C::Chute];
+        path.push_back(arena.rooms[mesa].center);
+        for(float d=C::Ledge;d<C::Foot;d+=.5f) {
+            shapes.push_back({x,side*d,2.2,2.2});
+            path.push_back({x,.85f+crossing.height(mesa)*(C::Foot-d)/C::Run,side*d});
+        }
+        for(int j=0;j<12;++j) {
+            const double u=std::lerp(double(x),double(approach.back().x),j/12.);
+            const double v=std::lerp(11.8*side,double(approach.back().z),j/12.);
+            shapes.push_back({u,v,2.35,2.35});
+            path.push_back({float(u),.85f,float(v)});
+        }
+        path.insert(path.end(),approach.rbegin(),approach.rend());
+        if(side<0)std::reverse(path.begin(),path.end());
     }
     triangulate(terrain,arena,shapes);
 }

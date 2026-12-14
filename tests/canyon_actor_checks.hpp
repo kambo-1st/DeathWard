@@ -33,7 +33,13 @@ inline Enemy castMember(const MechanicsLibrary &content,const CastView &v) {
     if(v.type==279)e.brain.emplace();
     if(v.type==280)e.headless.emplace();
     if(content.host(e.monster))e.host.emplace();
-    if(v.type==16||v.type==22)e.evader.emplace();
+    if(v.type==16||v.type==22||v.type==817||v.type==205)e.evader.emplace();
+    if(v.type==35)e.linkedHead.emplace();
+    if(v.type==820)e.danny.emplace();
+    if(v.type==826)e.hardy.emplace();
+    if(v.type==827)e.faceless.emplace();
+    if(v.type==822||v.type==823||v.type==874||v.type==889)e.creature.emplace();
+    if(v.type==862)e.memBrain.emplace();
     if(v.type==38)e.baby.emplace();
     if(v.type==40)e.guts.emplace();
     if(v.type==53)e.mirror.emplace();
@@ -48,7 +54,7 @@ inline Enemy castMember(const MechanicsLibrary &content,const CastView &v) {
         e.hp=e.maxHp=d->hp;
     }
     if(v.type==235||v.type==236)e.statuePullActive=true;
-    if(v.type==840||v.type==34||(v.type==29&&v.variant==1))e.targetHop.emplace();
+    if(v.type==840||v.type==34||v.type==29||v.type==77||v.type==86)e.targetHop.emplace();
     if(v.type==34)e.leaper.emplace();
     if(v.type==87||v.type==238)e.lob.emplace();
     if(v.type==55)e.leech.emplace();
@@ -576,6 +582,120 @@ struct CanyonActorChecks {
         require(!models.preparePassengerCarts(),"legacy cart unchanged");
         std::cout<<"PASS 32 empty carts, 128 wheel contacts, 192 cargo states and 128 coal states"<<std::endl;
     }
+    static void outpost(const Simulation &s,EnemyModels &models,std::span<const junction::CastView> views) {
+        using junction::require;
+        using canyonCast::Gear;
+        models.setCanyonPresentation(true,nullptr,s.content.get());
+        std::set<MonsterId> seen;
+        size_t poses=0;
+        for(const auto &view:views) {
+            const auto id=monsterId(view.type,view.variant,view.subtype);
+            const auto *outfit=canyonCast::outfit(id);
+            if(!outfit)continue;
+            const auto name=std::string(view.name);
+            require(seen.insert(id).second&&s.content->monster(id),"unique canyon appearance "+name);
+            auto copy=s;
+            copy.enemies.clear();
+            const auto key=copy.spawnMonster(id,copy.player.position);
+            const auto *born=key?copy.findEnemy(key):nullptr;
+            require(born&&born->monster==id&&std::abs(born->radius-outfit->radius)<.00001f,"spawned controller "+name);
+            require(!models.selection(*born)&&models.prepare(*born)&&models.ready(*born),"pack selection "+name);
+            for(int angle=0;angle<8;++angle)for(int stage=0;stage<8;++stage) {
+                auto e=*born;
+                // Both of these controllers allocate on their first active update.
+                if(s.content->evader(id)&&!e.evader)e.evader.emplace();
+                if(s.content->creatureCycle(id)&&!e.creature)e.creature.emplace();
+                const float floor=angle*.5f;
+                e.position={5,.85f+floor,-3};
+                e.facing=rotateY({0,0,1},angle*Pi*.25f);
+                e.target=add(e.position,mul(e.facing,5));
+                e.state=stage==0?EnemyState::Ready:stage<5?EnemyState::Windup:EnemyState::Charging;
+                e.age=.23f*stage;
+                e.velocity=mul(e.facing,stage<5?0.f:3.f);
+                e.stateTime=1-stage/7.f;
+                if(id.type==889||id.type==24) {
+                    if(stage==6)e.state=EnemyState::Collapsed;
+                }
+                if(e.linkedHead&&outfit->gear==Gear::Chain) {
+                    auto &h=*e.linkedHead;
+                    h.neckCount=stage==0?0:8;
+                    for(int i=0;i<h.neckCount;++i)
+                        h.neckPoints[i]=add(e.position,mul(e.facing,float(i-8)));
+                    e.lift=.65f;
+                }
+                if(e.targetHop) {
+                    e.targetHop->arc=stage/7.f;
+                    e.targetHop->airborne=stage>0&&stage<7;
+                    e.position.y+=1.8f*std::sin(e.targetHop->arc*Pi);
+                }
+                if(e.evader&&id.type!=16) {
+                    const auto *def=s.content->evader(id);
+                    require(def&&def->shootFrame>0,"controller signal "+name);
+                    e.evader->attackFrame=def->shootFrame;
+                    e.evader->fired=stage>=4;
+                    const auto cue=models.props_.trailCast(e);
+                    if(stage==3)require(cue.charge()==1&&!cue.fired,"hold at capacity "+name);
+                    if(stage==4)require(cue.charge()==0&&cue.fired,"release after birth "+name);
+                }
+                if(e.hardy) {
+                    e.hardy->impacts=stage/3;
+                    e.hardy->frame=stage*5;
+                    e.hardy->phase=stage>5?2:1;
+                }
+                if(e.danny){e.danny->frame=stage*4;e.danny->fired=stage>=4;}
+                if(e.faceless){e.faceless->frame=stage*4;e.faceless->fired=stage>=4;}
+                if(e.creature)e.creature->inflated=stage>=4;
+                if(id.type==823)e.lift=3*std::sin(stage*Pi/7);
+                const auto choice=models.appearance(e);
+                require(choice&&models.prepare(e)&&models.ready(e),"pose loaded "+name);
+                const auto box=models.bounds(e),outer=models.conservativeBounds(e);
+                require(box&&outer,"pose bounds "+name);
+                for(auto p:{box->min,box->max})
+                    require(p.x>=outer->min.x&&p.x<=outer->max.x&&p.y>=outer->min.y&&p.y<=outer->max.y&&
+                            p.z>=outer->min.z&&p.z<=outer->max.z,"camera and shadow bounds "+name);
+                if(CanyonEnemyProps::collapsed(e))require(choice->propOnly&&box->max.y-floor<1.6f,"fallen load "+name);
+                else if(choice->propOnly||choice->scurrying)
+                    require(std::abs(box->min.y-CanyonEnemyProps::ground(e))<.0001f,"ground and lift "+name);
+                if(choice->carries) {
+                    auto &asset=models.assets_[size_t(choice->slot)];
+                    const auto [pos,scale]=models.placement(asset,e,*choice);
+                    int n=0;
+                    models.props_.attachments(e,asset.model,pos,scale,[&](auto,Matrix,Color){++n;});
+                    const int expected=outfit->gear==Gear::Chain?e.linkedHead->neckCount:
+                        outfit->gear==Gear::Eggs?3:outfit->gear==Gear::Bones?2:
+                        (outfit->gear==Gear::Hive||outfit->gear==Gear::Sack)&&id.type!=16?
+                            1+!models.props_.trailCast(e).fired:1;
+                    require(n==expected,"pack props "+name+" "+std::to_string(n)+" expected "+std::to_string(expected));
+                }
+                if(choice->burrower) {
+                    e.state=EnemyState::Buried;
+                    // Culling envelopes can still cover invisible animations.
+                    // Check the draw predicate and the exact posed geometry.
+                    require(!models.visible(e)&&!models.bounds(e),"hidden digger "+name);
+                }
+                ++poses;
+            }
+        }
+        require(seen.size()==std::size(canyonCast::roster),"missing canyon comparison");
+        // This variant can only exist in a group. Check real owner-created
+        // children as well as the separate silhouette sample and pose loop.
+        auto orbit=s;
+        orbit.enemies.clear();
+        const auto child=monsterId(819,1);
+        require(!orbit.spawnMonster(child,orbit.player.position),"independent orbiter rejected");
+        EntityId owner=0;
+        const auto center=orbit.arena.rooms[orbit.room].center;
+        for(int z=-6;!owner&&z<=6;++z)for(int x=-6;!owner&&x<=6;++x)
+            owner=orbit.spawnBombFlyHost(child,add(center,{float(x),.85f,float(z)}));
+        require(owner&&orbit.enemies.size()==4,"spawn three orbiters and owner");
+        for(const auto &actor:orbit.enemies) {
+            require(actor.id==owner||(actor.monster==child&&actor.componentOwner==owner),"group ownership");
+            require(models.prepare(actor)&&models.ready(actor)&&models.bounds(actor)&&models.conservativeBounds(actor),
+                    "orbiting cargo visible");
+        }
+        std::cout<<"PASS armed fly group, owner and three attached orbiters"<<std::endl;
+        std::cout<<"PASS "<<seen.size()<<" outpost models, "<<poses<<" poses, visibility, tether, gear and lift"<<std::endl;
+    }
     static void trailActors(const Simulation &s,EnemyModels &models,std::span<const junction::CastView> views) {
         using junction::require;
         models.setCanyonPresentation(true,nullptr,s.content.get());
@@ -583,6 +703,7 @@ struct CanyonActorChecks {
         for(const auto &view:views) {
             const auto actor=junction::castMember(*s.content,view);
             const auto id=actor.monster;
+            if(canyonCast::outfit(id))continue;
             const bool insect=id.type==25&&id.variant>=3&&id.variant<=5;
             if(!insect&&!actor.mirror&&!actor.baby&&!actor.evader&&id.type!=54&&!CanyonEnemyProps::trailProp(id))continue;
             const auto name=std::string(view.name);
@@ -1030,6 +1151,7 @@ struct CanyonActorChecks {
         };
         for(int variant:{0,1,2})inspect(monsterId(25,variant),variant==1?0:1);
         inspect(monsterId(819),1);
+        inspect(monsterId(819,1),1);
         for(int subtype=0;subtype<4;++subtype)inspect(monsterId(310,0,subtype),4-subtype);
         inspect(monsterId(310,1),1);
         for(int variant:{1,2,3})inspect(monsterId(23,variant),variant==3?1:0);
@@ -1396,8 +1518,59 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"swift",38,0,2,3,8,0,11},
         {"snow-swift",38,1,2,3,8,0,11},
         {"swift-chick",38,1,2,3,8,0,11,false,1},
-        {"rust-swift",38,3,2,3,8,0,11}
+        {"rust-swift",38,3,2,3,8,0,11},
+        {"thorn-bee",14,2,2,3,8,0,11},
+        {"russet",16,1,1,3,8,0,11},
+        {"powder-runner",16,2,1,3,8,0,11},
+        {"sky-bag",22,2,1,3,8,0,11},
+        {"plum-bag",22,3,1,3,8,0,11},
+        {"night-bull",23,0,1,3,8,0,11,false,1},
+        {"mud-runner",24,0,1,3,8,0,11},
+        {"scout",24,1,1,3,8,0,11},
+        {"tar-runner",24,2,1,3,8,0,11},
+        {"ochre-runner",24,3,1,3,8,0,11},
+        {"toxic-bee",25,6,1,3,8,0,11},
+        {"cottontail",29,0,1,3,8,0,11},
+        {"egg-spider",29,2,1,3,8,0,11},
+        {"dust-hare",29,3,1,3,8,0,11},
+        {"reed-beetle",32,0,1,3,8,0,11},
+        {"falconer",35,0,1,3,8,0,11},
+        {"falcon",35,1,1,3,8,0,11},
+        {"red-falconer",35,2,1,3,8,0,11},
+        {"red-falcon",35,3,1,3,8,0,11},
+        {"tumble",44,0,1,3,8,0,11},
+        {"runaway-wheel",44,1,1,3,8,0,11},
+        {"ochre-digger",58,0,2,3,8,0,11},
+        {"grey-digger",58,1,2,3,8,0,11},
+        {"rose-digger",59,0,2,3,8,0,11},
+        {"rose-lens",60,1,2,3,8,0,11},
+        {"sun-lens",60,2,2,3,8,0,11},
+        {"leveret",77,0,1,3,8,0,11},
+        {"little-bee",80,0,1,3,8,0,11},
+        {"dust-jumper",86,0,2,3,8,0,11},
+        {"burrow-train",89,0,1,3,8,0,11},
+        {"hive-keeper",205,0,1,3,8,0,11},
+        {"herd",223,0,1,3,8,0,11},
+        {"field-mouse",810,0,1,3,8,0,11},
+        {"lookout-lamp",812,0,2,3,8,0,11},
+        {"canvas",817,0,1,3,8,0,11},
+        {"indigo-bag",817,1,1,3,8,0,11},
+        {"gravel",820,0,1,3,8,0,11},
+        {"coal-stack",820,1,1,3,8,0,11},
+        {"red-runner",822,0,1,3,8,0,11},
+        {"tremor",823,0,1,3,8,0,11},
+        {"shale-stack",826,0,1,3,8,0,11},
+        {"sand-mask",827,0,1,3,8,0,11},
+        {"blood-mask",827,1,1,3,8,0,11},
+        {"pitaya",861,0,2,3,8,0,11},
+        {"wall-bloom",862,0,2,3,8,0,11},
+        {"green-pot",874,0,1,3,8,0,11},
+        {"bone-runner",889,0,1,3,8,0,11},
+        {"orbit-bundle",819,1,1,3,8,0,11}
     };
+    std::set<std::string> captureNames;
+    for(const auto &view:views)
+        require(captureNames.emplace(view.name).second,std::string("duplicate cast capture ")+view.name);
     for(auto &room:s.rooms)room.residents.clear();
     s.stats.duration=0;
     s.player.velocity={};s.player.facing={0,0,1};
@@ -1499,6 +1672,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     CanyonActorChecks::mills(s,models);
     CanyonActorChecks::freight(s,models);
     CanyonActorChecks::trailActors(s,models,views);
+    CanyonActorChecks::outpost(s,models,views);
     CanyonActorChecks::jumpersAndCarriers(s,models,views);
     CanyonActorChecks::shells(s,models,views);
     CanyonActorChecks::growths(s,models);

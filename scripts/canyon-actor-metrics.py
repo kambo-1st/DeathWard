@@ -7,6 +7,7 @@ from PIL import Image, ImageFilter
 
 root=Path(sys.argv[1] if len(sys.argv)>1 else 'build/actors')
 views=json.loads((root/'actors.json').read_text())
+assert len({v["name"] for v in views})==len(views), "duplicate cast capture"
 ref=json.loads((root/'donor.json').read_text())
 cargo=['powder-bee','volley-bee','flood-bee','bundle-bee','carrier','ore',
        'flood-buffalo','tar-buffalo','flank-buffalo']
@@ -30,9 +31,29 @@ trailGround=["watchlamp","stonebud","roller","copper-roller","rush-roller","seam
 trailCoats=["fleeing","keeper","canal","double-red","double-black"]
 trailAir=["drake","drake-cross","ivory-bee","swamp-bee","swift","snow-swift","swift-chick","rust-swift"]
 trail=trailGround+trailCoats+['ash-hare']+trailAir
+outpost=[
+    'thorn-bee', 'russet', 'powder-runner', 'sky-bag', 'plum-bag', 'night-bull', 'mud-runner',
+    'scout', 'tar-runner', 'ochre-runner', 'toxic-bee', 'cottontail', 'egg-spider', 'dust-hare',
+    'reed-beetle', 'falconer', 'falcon', 'red-falconer', 'red-falcon', 'tumble', 'runaway-wheel',
+    'ochre-digger', 'grey-digger', 'rose-digger', 'rose-lens', 'sun-lens', 'leveret', 'little-bee',
+    'dust-jumper', 'burrow-train', 'hive-keeper', 'herd', 'field-mouse', 'lookout-lamp', 'canvas',
+    'indigo-bag', 'gravel', 'coal-stack', 'red-runner', 'tremor', 'shale-stack', 'sand-mask',
+    'blood-mask', 'pitaya', 'wall-bloom', 'green-pot', 'bone-runner', 'orbit-bundle',
+]
+outpostStanding=[
+    'russet', 'powder-runner', 'sky-bag', 'plum-bag', 'mud-runner', 'scout', 'tar-runner',
+    'ochre-runner', 'falconer', 'red-falconer', 'ochre-digger', 'grey-digger', 'rose-digger',
+    'hive-keeper', 'canvas', 'indigo-bag', 'red-runner', 'sand-mask', 'blood-mask', 'green-pot',
+    'bone-runner',
+]
+outpostAir=[
+    'orbit-bundle', 'thorn-bee', 'toxic-bee', 'falcon', 'red-falcon', 'little-bee',
+]
+outpostScale={'night-bull':.5/.6,'dust-hare':.8/.6,'leveret':.45/.6,
+              'field-mouse':.45/.6,'herd':.95/.6,'little-bee':.5/.55}
 assert [v['name'] for v in views]==['pursuer','outlaw','stairs','deck','sentry','spider','buffalo','meerkat',
                                    'honeybee','bumblebee','boar','queen','lamp-miner','bandit','partner','rail-miner',
-                                   'orbit-bee','green-spider','yellow-spider','cockroach','rat','small-rat']+cargo+masked+summons[:2]+pursuers+summons[2:]+beetles+lamps+spurs+spiders+guards+['spring']+wings+mills+growths+ranged+coats+['mask-spider']+hatches+carriers+jumpers+trail
+                                   'orbit-bee','green-spider','yellow-spider','cockroach','rat','small-rat']+cargo+masked+summons[:2]+pursuers+summons[2:]+beetles+lamps+spurs+spiders+guards+['spring']+wings+mills+growths+ranged+coats+['mask-spider']+hatches+carriers+jumpers+trail+outpost
 assert len(views)==len(ref)
 
 def measure(name,device):
@@ -69,7 +90,9 @@ for src,v in zip(ref,views):
             'sweep':(.6/.7)**2,'snow-hare':(.65/.6)**2,'red-bull':(.75/.6)**2,'swift-chick':(.35/.55)**2}.get(name,1.)
     # Upright versions fit the donor's standing rig. Broad animal bodies and
     # the fixed sentry use the projected area of that role over eight yaws.
-    if name in coats+carriers+trailCoats:
+    if name in outpostScale:
+        target=outpostScale[name]**2
+    if name in coats+carriers+trailCoats+outpostStanding:
         assert abs(v['sole']-src['sole'])<.00005, name
         if name in ('bare-coat','cask-carrier'):
             assert 0<v['height']<src['height']*.9, name
@@ -103,11 +126,13 @@ for src,v in zip(ref,views):
     if name in beetles+spiders+spurs+mills+growths+ranged[4:]:
         # The Strider's controller holds it .8 units over the ground.
         assert abs(v['sole']-(.8 if name=='stride' else 0))<.00001, (name,v['sole'])
-    if name in trailAir:
+    if name in outpost and name not in outpostStanding+outpostAir+['night-bull','herd']:
+        assert abs(v['sole'])<.00001, (name,v['sole'])
+    if name in trailAir+outpostAir:
         assert v['sole']>0, (name,v['sole'])
     if name in hatches+['mask-spider']+jumpers[:-1]+trailGround+['ash-hare']:
         assert (.31<v['sole']<.47 if name=='floating-hatch' else abs(v['sole'])<.00001), name
-    if name in beetles+spiders+lamps+spurs+guards+['spring']+wings+mills+growths+ranged+coats+['mask-spider']+hatches+carriers+jumpers+trail:
+    if name in beetles+spiders+lamps+spurs+guards+['spring']+wings+mills+growths+ranged+coats+['mask-spider']+hatches+carriers+jumpers+trail+outpost:
         assert abs(nl-sl)<3, (name,nl,sl)
     factor=(target/ratio)**.5
     print(f"| {name} | {src['height']:.5f} | {v['height']:.5f} | {sarea} | {narea} | {sl:.1f} | {nl:.1f} | {100*ratio:.2f}% | {factor:.6f} |")

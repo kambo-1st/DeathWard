@@ -10,6 +10,7 @@
 #include "canyon_floor_checks.hpp"
 #include "canyon_encounter_checks.hpp"
 #include "canyon_cliff_checks.hpp"
+#include "canyon_light_checks.hpp"
 #include "canyon_camera_checks.hpp"
 #include "canyon_dust_checks.hpp"
 #include "canyon_camp_checks.hpp"
@@ -125,8 +126,25 @@ int main(int argc,char **argv) {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if(argc==3 && std::string(argv[1])=="--canyon-light") {
+            CanyonLightCheck::run(argv[2]);
+            CloseWindow();
+            return 0;
+        }
         if(argc>1 && std::string(argv[1])=="--canyon-actors") {
             junction::castReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc==3 && std::string(argv[1])=="--canyon-landing") {
+            junction::completion::stairLanding(directory,argv[2]);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc==4 && std::string(argv[1])=="--canyon-checkpoints") {
+            junction::completion::checkPreviews(directory,argv[2],argv[3]);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
@@ -161,8 +179,10 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc>1 && std::string(argv[1])=="--canyon-atlas") {
-            CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
+        if(argc>1 && (std::string(argv[1])=="--canyon-atlas" || std::string(argv[1])=="--canyon-map-range")) {
+            if(std::string(argv[1])=="--canyon-map-range")
+                CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "");
+            else CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
@@ -197,9 +217,11 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--canyon-dressing")) {
+        if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--cliff-floor-audit" ||
+                       std::string(argv[1])=="--canyon-dressing")) {
             SetTraceLogLevel(LOG_WARNING);
-            CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing");
+            CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing",
+                                    std::string(argv[1])=="--cliff-floor-audit");
             CloseWindow();std::filesystem::remove_all(directory);return 0;
         }
         if (argc>1 && (std::string(argv[1])=="--canyon-junction" || std::string(argv[1])=="--canyon-crossing")) {

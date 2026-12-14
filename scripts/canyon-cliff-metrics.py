@@ -34,7 +34,7 @@ print('\n| Survey | Dust Devils vertices | Roughshod vertices | Max distance in 
 print('| --- | ---: | ---: | ---: |')
 for v in json.loads((root/'views.json').read_text()):
     name = v['name']
-    if not name.startswith(('mouth-', 'west-', 'ridge-')):
+    if not name.startswith(('mouth-', 'west-', 'ridge-', 'floor-')):
         continue
     a,b = [np.fromfile(root/f'{name}-{who}.xyz', dtype='<f4').reshape(-1,3) for who in engines]
     # Multiplicity varies with native clip triangles at the sand and the

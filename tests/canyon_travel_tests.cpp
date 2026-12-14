@@ -1,7 +1,9 @@
 #include "combat/Simulation.hpp"
 #include "canyon_motion_checks.hpp"
+#include "canyon_road_checks.hpp"
 #include "canyon_test_route.hpp"
 #include "world/FlightNavigation.hpp"
+#include "world/CanyonLandings.hpp"
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -59,6 +61,17 @@ void travel(int seed,float scale,int minimum,int maximum) {
         const auto context="seed "+std::to_string(seed)+" floor "+std::to_string(level+1)+" scale "+std::to_string(scale);
         std::cout<<"WALK "<<context<<" rooms "<<a.roomCount()<<" boss "<<a.profile.bossMonster.type<<std::endl;
         check(a.visualSeed==s.expedition.floorSeed(level)&&a.roomCount()==s.expedition.roomsOnFloor(level),"schedule");
+        if(seed==15 && level==3 && scale==1.5f && minimum==10 && maximum==10) {
+            const Box old{{-15.962663f,0,-12.448848f},{-14.125163f,1.155f,-10.611348f}};
+            check(obstructsCanyonLanding(a,1,old),"original pile should overlap the west stair");
+            auto pile=std::find_if(a.breakables.begin(),a.breakables.end(),[](const auto &p){
+                return p.room==1 && p.kind==BreakableKind::Dung && p.solid();
+            });
+            check(pile!=a.breakables.end() && !obstructsCanyonLanding(a,1,pile->bounds),
+                  "keep a solid pile in the same room and leave the stair open");
+            std::cout<<"PILE "<<pile->id<<" room "<<pile->room<<" from "<<location(pile->bounds.min)
+                     <<" to "<<location(pile->bounds.max)<<std::endl;
+        }
         auto walk=[&](Vector3 target,int room,std::string what) {
             const int from=s.room;
             const auto start=s.player.position;
@@ -114,7 +127,19 @@ void travel(int seed,float scale,int minimum,int maximum) {
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--roads") { canyonRoad::dump(); return 0; }
     if(argc==2 && std::string(argv[1])=="--motion") { canyonMotion::samples(true); return 0; }
+    if(argc==5 && std::string(argv[1])=="--walk") {
+        const int seed=std::stoi(argv[2]),percent=std::stoi(argv[3]),span=std::stoi(argv[4]);
+        try {
+            if(span && (span<10||span>20||span%2))throw std::invalid_argument("0 or an even tile span from 10 to 20");
+            travel(seed,percent/100.f,span/2,span/2);
+            return 0;
+        } catch(const std::exception &e) {
+            std::cerr<<"FAIL "<<seed<<" "<<percent<<" "<<e.what()<<std::endl;
+            return 1;
+        }
+    }
     canyonMotion::samples(false);
     int rejected=0;
     // Covers each native expedition length, from four through eight floors.
@@ -125,6 +150,13 @@ int main(int argc,char **argv) {
             ++rejected;
             std::cerr<<"FAIL "<<seed<<" "<<percent<<" "<<e.what()<<std::endl;
         }
+    }
+    // At 20 tiles and 150%, a pile on floor four used to fill the gap
+    // between the room's lower approach and the first west stair.
+    try { travel(15,1.5f,10,10); }
+    catch(const std::exception &e) {
+        ++rejected;
+        std::cerr<<"FAIL 15 150 "<<e.what()<<std::endl;
     }
     return rejected?1:0;
 }

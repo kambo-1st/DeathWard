@@ -778,6 +778,23 @@ Vector3 Arena::doorApproach(int passage, int side) const {
         // Keep a full body clear of a nearly parallel gate after it closes.
         if(std::abs(point.z-at.z)<1.f)
             point.z=at.z+std::copysign(1.f,at.z);
+        if(isCanyonFloor()) {
+            // A lateral road meets the foot round a bend. A straight inset
+            // towards the room centre can land on the bank instead of sand.
+            // Keep the landing on the surveyed trail, inside the encounter
+            // and beyond both the combat seal and the room-entry threshold.
+            const auto &bounds=rooms[p.rooms[side]].bounds;
+            const auto &trail=canyon->trails.at(passage);
+            float nearest=std::numeric_limits<float>::max();
+            const auto desired=point;
+            for(auto q:trail) {
+                if(q.y!=at.y || std::abs(q.z-at.z)<1.f ||
+                   q.x<bounds.min.x+1.6f || q.x>bounds.max.x-1.6f ||
+                   q.z<bounds.min.z+1.6f || q.z>bounds.max.z-1.6f)continue;
+                const float d=planarDistance(q,desired);
+                if(d<nearest) {nearest=d;point=q;}
+            }
+        }
     }
     return point;
 }

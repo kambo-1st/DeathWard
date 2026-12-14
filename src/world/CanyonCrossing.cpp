@@ -292,6 +292,19 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
         nodes.push_back({side*7.f,.85f+h,0});
         nodes.push_back({0,.85f,side*8.f});
         nodes.push_back({side*Offset,.85f,side*15.f});
+        if(arena.isCanyonFloor()) {
+            // At a fork the ground road can run parallel to the stair
+            // before turning. Sample its centreline, keeping the directed
+            // collision checks below for both the stair and the drop.
+            const auto &trail=arena.canyon->trails.at(side<0?Stairs:Chute);
+            Vector3 last{side*Offset,.85f,side*Foot};
+            for(size_t j=0;j<trail.size();++j) {
+                const auto p=trail[side<0?trail.size()-1-j:j];
+                if(p.y!=.85f || planarDistance(last,p)<2.f)continue;
+                nodes.push_back(p);
+                last=p;
+            }
+        }
     }
     for(const auto &r:rises) {
         nodes.push_back(r.world(0,.85f,Rise::Foot+.7f));

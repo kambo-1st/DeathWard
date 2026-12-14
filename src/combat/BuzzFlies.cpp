@@ -1,5 +1,6 @@
 #include "combat/Simulation.hpp"
 #include "combat/SourceTime.hpp"
+#include "world/CanyonLandings.hpp"
 #include "world/DungGeometry.hpp"
 
 namespace dw {
@@ -265,7 +266,7 @@ void Simulation::prepareDung() {
                 const Vector3 point{x,.85f,z};const auto river=arena.canyon->riverSample(point);const auto road=arena.canyon->roadSample(point);
                 if(std::abs(arena.canyon->height(x,z))>.035f||river.distance<river.width+1||road.distance<road.width+.7f)clear=false;
             }
-            if(!clear||arena.path(layout.center,at,.48f).empty())continue;
+            if(!clear||obstructsCanyonLanding(arena,index,box)||arena.path(layout.center,at,.48f).empty())continue;
             Breakable prop;prop.id=0xd0000000ULL+uint64_t(index);prop.lootSeed=seed_^prop.id;
             prop.kind=BreakableKind::Dung;prop.room=index;prop.bounds=box;prop.rewardPosition=at;prop.health=p.hits;prop.initialHealth=p.hits;
             arena.breakables.push_back(prop);arena.rebuildWalls();++placed;break;

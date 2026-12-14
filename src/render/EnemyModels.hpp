@@ -85,6 +85,44 @@ class EnemyModels {
         return {};
     }
     // The booth and legacy encounters retain the static selection above.
+    static Selection outfitted(const Enemy &e,const canyonCast::Outfit &o) {
+        using canyonCast::Body;
+        const auto color=o.tint;
+        const bool pile=CanyonEnemyProps::collapsed(e);
+        if(o.fixed()||pile) {
+            const char *name=pile?"fallen-load":o.body==Body::Drum?"mill-wheel":
+                             o.body==Body::Stack?"walking-rock":o.body==Body::Bud?"pitaya":"signal-lamp";
+            Selection prop{name,-1,false,1,WHITE};
+            prop.propOnly=true;
+            return prop;
+        }
+        // Keep the shared Western and meerkat rigs at their canonical span
+        // regardless of the identity which happened to load the asset first.
+        const float span=o.span/o.radius;
+        Selection result{};
+        switch(o.body) {
+        case Body::Jacket:
+        case Body::Coat:
+            result={o.body==Body::Jacket?"thug_02":"thug",o.body==Body::Jacket?4:3,false,
+                    10.f/3,color,"enemies/western",true};
+            break;
+        case Body::Bull:result={"buffalo",10,false,span,color};result.charger=true;break;
+        case Body::Hawk:result={"eagle",20,true,span,color};break;
+        case Body::Bumble:result={"bumblebee",2,true,span,color};break;
+        case Body::Honey:result={"honeybee",1,true,span,color};break;
+        case Body::Digger:result={"meerkat",7,false,1.12f/.39f,color,"animals",false,-1,true};break;
+        case Body::WhiteHare:result={"rabbit_white",22,false,span,color};break;
+        case Body::BrownHare:result={"rabbit_brown",21,false,span,color};break;
+        case Body::PaleSpider:result={"spider_yellow",16,false,span,color};break;
+        case Body::Beetle:result={"cockroach",18,false,span,color};break;
+        case Body::Rat:result={"rat",17,false,span,color};break;
+        default:throw std::logic_error("Missing canyon rig");
+        }
+        result.scurrying=!result.humanoid&&!result.charger&&!result.flying&&!result.burrower;
+        result.carries=o.gear!=canyonCast::Gear::None;
+        result.dye={color.r,color.g,color.b,static_cast<unsigned char>(result.humanoid?86:100)};
+        return result;
+    }
     std::optional<Selection> appearance(const Enemy &e) const {
         if(!canyon_)return selection(e);
         if(CanyonEnemyProps::isFreight(e)) {
@@ -108,6 +146,7 @@ class EnemyModels {
                              e.swarmSpider&&e.swarmSpider->airborne?WHITE:Color{255,142,88,255}};
         if(e.kind==EnemyKind::Monster) {
             const auto id=e.monster;
+            if(const auto *o=canyonCast::outfit(id))return outfitted(e,*o);
             if(CanyonEnemyProps::trailProp(id)) {
                 const auto name=id.type==60?"watch-lamp":id.type==300?"stone-flower":
                                 id.type==57?"ore-carrier":id.variant==2?"rush-wheel":"ore-wheel";
@@ -368,7 +407,7 @@ class EnemyModels {
                 flyer.dye={255,111,85,108};
                 return flyer;
             }
-            if(id==monsterId(25)||id==monsterId(25,2)||id==monsterId(819)) {
+            if(id==monsterId(25)||id==monsterId(25,2)||id==monsterId(819)||id==monsterId(819,1)) {
                 // Only the two explosive bounce variants carry a powder
                 // crate. The red fly fires a volley instead. The smaller
                 // following variant carries a separate bundle.
@@ -557,6 +596,7 @@ class EnemyModels {
                 const float pad=2.f*radius*e.championVisual*shrink;
                 b.min=sub(b.min,{pad,pad,pad});
                 b.max=add(b.max,{pad,pad,pad});
+                if(e.linkedHead)props_.tether(e,props_.include(b));
             }
         }
         // Grounding/recentring and draw matrices round in a different order.
@@ -572,7 +612,7 @@ class EnemyModels {
         // between actors that share a mesh, or into Fort Mercy residents.
         // The pale fur nearly matches the luminance of the wagon trail.
         // The canyon retains the pack texture with darker chestnut shading.
-        Color tint=canyon_ && choice.burrower && !e.lump ? Color{126,116,146,255} : choice.tint;
+        Color tint=canyon_ && choice.burrower && e.roundWorm ? Color{126,116,146,255} : choice.tint;
         if (e.champion >= 0) tint = e.champion == 25
             ? ColorFromHSV(std::fmod(e.age*90, 360.f), .6f, .85f) : e.championTint;
         if (e.affectedBy(EnemyStatus::Fear)) tint = ColorLerp(tint, {147,176,188,255}, .4f);
@@ -705,6 +745,7 @@ class EnemyModels {
     // Keep attack flashes, champion colours and status effects independent.
     static float lightAdjustment(const Enemy &e) {
         const auto id=e.monster;
+        if(const auto *o=canyonCast::outfit(id))return o->light;
         if(id.type==60)return -.704f;
         if(id.type==300)return -.426f;
         if(id.type==40)return id.variant?1.02f:.87f;
@@ -871,7 +912,7 @@ class EnemyModels {
         // Actor time already holds during pause/inactive rooms and Freeze, and
         // accounts for Slow. Rendering never advances AI or fires an attack.
         const double phase = e.animationTime() + double(e.id % 31)*.071;
-        if(choice.slot==20||e.lump) {
+        if(choice.slot==20||e.lump||(choice.burrower&&!e.roundWorm)) {
             const bool bird=choice.slot==20;
             const auto shot=props_.cast(e);
             const auto *idle=bird?"Fly":"IdleStanding";
@@ -922,9 +963,9 @@ class EnemyModels {
             };
             // The controller already applies the entire jump to position.y,
             // including the long, high leap. Sample just the animal's pose.
-            if(e.targetHop&&e.targetHop->airborne&&(e.monster.type==34||e.monster==monsterId(54)||e.monster==monsterId(29,1))) {
+            if(e.targetHop&&e.targetHop->airborne&&(choice.slot==21||choice.slot==22||e.monster.type==29)) {
                 const float arc=std::clamp(e.targetHop->arc,0.f,1.f);
-                const char *clip=(e.monster.type==34||e.monster.type==54)?"RabbitJumpUp":"Attack";
+                const char *clip=(choice.slot==21||choice.slot==22)?"RabbitJumpUp":"Attack";
                 asset.model.poseBlend("Idle",time("Idle"),clip,arc,std::min(1.f,6*std::min(arc,1-arc)));
                 return;
             }
@@ -1030,9 +1071,11 @@ class EnemyModels {
             return;
         }
         if (choice.humanoid) {
-            if(CanyonEnemyProps::keeper(e.monster)||CanyonEnemyProps::doubleCoat(e.monster)) {
+            const auto *outfit=canyon_?canyonCast::outfit(e.monster):nullptr;
+            if(CanyonEnemyProps::keeper(e.monster)||CanyonEnemyProps::doubleCoat(e.monster)||(outfit&&outfit->coat())) {
                 const auto shot=props_.trailCast(e);
                 const float lift=e.mirror?(e.mirror->pending?1.f:e.mirror->shootFrame/3.f):
+                                 e.faceless&&e.faceless->frame>=0&&!e.faceless->fired?1.f:
                                  shot.fired?1.f-shot.recovery:shot.windup;
                 const float walk=float(std::fmod(phase/std::max(asset.model.clipDuration("Walk"),.001f),1.));
                 asset.model.posePursuer(phase,walk,std::clamp(e.animationSpeed()*.5f,0.f,1.f),
@@ -1083,8 +1126,13 @@ class EnemyModels {
         return (1-e.adultLeech->visibility)*(flightOffset(asset,e,scale,shrink)+
                (asset.centerY+asset.halfHeight)*scale);
     }
-    static float fitRadius(const Enemy &e,bool carries) {
+    float fitRadius(const Enemy &e,bool carries) const {
         const float radius=e.statuses&&e.statuses->unshrunkRadius>0?e.statuses->unshrunkRadius:e.radius;
+        if(canyon_)if(const auto *o=canyonCast::outfit(e.monster)) {
+            if(o->coat())return .6f*(radius/o->radius);
+            if(o->body==canyonCast::Body::Digger)return .39f*(o->span/1.12f)*(radius/o->radius);
+            return radius;
+        }
         // The carrier shares the pursuer rig but has a .65 contact
         // radius. Preserve the reference height and exact boot clearance.
         // The masked rigs fit the ranged role, including the horn tips.
