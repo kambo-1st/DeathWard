@@ -230,10 +230,10 @@ int main(int argc,char **argv) {
             return 0;
         }
         if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--cliff-floor-audit" ||
-                       std::string(argv[1])=="--cliff-ford-audit" || std::string(argv[1])=="--canyon-dressing")) {
+                       std::string(argv[1])=="--canyon-dressing")) {
             SetTraceLogLevel(LOG_WARNING);
             CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing",
-                                    std::string(argv[1])=="--cliff-floor-audit",std::string(argv[1])=="--cliff-ford-audit");
+                                    std::string(argv[1])=="--cliff-floor-audit");
             CloseWindow();std::filesystem::remove_all(directory);return 0;
         }
         if (argc>1 && (std::string(argv[1])=="--canyon-junction" || std::string(argv[1])=="--canyon-crossing")) {

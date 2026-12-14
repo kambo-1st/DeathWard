@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "world/PedestalGeometry.hpp"
 
 namespace dw {
 void Simulation::damageEnvironmentActor(Enemy &e,const Event &hit) {
@@ -62,6 +63,29 @@ bool Simulation::environmentActionsPending() const {
     });
 }
 
+// The entrance ring and breakable fireplaces share the same swept
+// contact, immunity, sight, monster reactions and cooldowns. Only actual
+// actors own health, destruction and reward state.
+void Simulation::fireplaceContact(Vector3 position,float radius,const EnvironmentActorDefinition &rule,
+                                  EntityId source,bool touchesGround) {
+    if(touchesGround && segmentSphere(playerStepStart_,player.position,position,
+                                      radius+pedestalGeometry::PlayerRadius)<=1 &&
+       arena.sight(position,player.position))
+        hurtPlayer(float(roomProps.fireDamageHalfHearts)*10,{0,0,source,-1});
+    if(enemies.empty())return;
+    Hazard fire;
+    fire.kind=HazardKind::Fire;
+    fire.position=fire.origin=position;
+    fire.radius=radius;
+    fire.delay=0;
+    fire.duration=1;
+    fire.damage=rule.contact;
+    fire.harmsMonsters=true;
+    fire.monsterDamageInterval=rule.contactInterval;
+    fire.context={nextChain_++,0,source,-1};
+    exposeMonstersToFire(fire);
+}
+
 void Simulation::updateEnvironmentActor(Enemy &e,float dt) {
     auto &state=*e.environment;const auto &p=*content->environmentActor(e.monster);
     e.age+=dt;e.flash=std::max(0.f,e.flash-dt);e.fireContactCooldown=std::max(0.f,e.fireContactCooldown-dt);
@@ -69,11 +93,7 @@ void Simulation::updateEnvironmentActor(Enemy &e,float dt) {
     if(p.kind==EnvironmentActorKind::Fireplace) {
         // A mounted fireplace is above flooded ground; a floor fireplace goes out.
         if(!e.railCarrier&&arena.rooms[size_t(room)].flooded){state.spent=true;e.hp=1;e.phase=1;return;}
-        if(!e.railCarrier&&segmentSphere(playerStepStart_,player.position,e.position,e.radius+.48f)<=1&&arena.sight(e.position,player.position))
-            hurtPlayer(float(roomProps.fireDamageHalfHearts)*10,{0,0,e.id,-1});
-        Hazard fire;fire.kind=HazardKind::Fire;fire.position=fire.origin=e.position;fire.radius=e.radius;
-        fire.delay=0;fire.duration=1;fire.damage=p.contact;fire.harmsMonsters=true;fire.monsterDamageInterval=p.contactInterval;
-        fire.context={nextChain_++,0,e.id,-1};exposeMonstersToFire(fire);
+        fireplaceContact(e.position,e.radius,p,e.id,!e.railCarrier);
         return;
     }
     if(e.railCarrier)return;

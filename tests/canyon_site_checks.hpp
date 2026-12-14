@@ -57,84 +57,110 @@ inline void riverSettings(const std::filesystem::path &directory,const std::file
 }
 inline void river(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
-    auto game=std::make_unique<Game>(directory/"ford.save");
-    game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
-    game->rememberBalancePreset();
-    game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-    game->seedText="42";
-    game->enableCanyonExpedition(true);
-    auto profile=game->currentOverrides();
-    profile.setValue("canyon.rooms",14);
-    riverSettings(directory,out,profile);
-    game->applyOverrides(profile,game->overrideEditRevision());
-    auto &s=*game->run;
-    const auto f=s.arena.canyon->basin()->ford.value();
-    std::ofstream pieces(out/"ford.tsv");
-    pieces<<std::setprecision(10);
-    crossingArt::layoutFord(s.arena.visualSeed,[&](auto kind,Color color,Vector3 c,Vector3 size,float yaw,float roll){
-        pieces<<int(kind)<<'\t'<<((color.r<<16)|(color.g<<8)|color.b);
-        for(auto v:{c.x,c.y,c.z,size.x,size.y,size.z,yaw,roll})pieces<<'\t'<<v;
-        pieces<<'\n';
-    });
-    require(bool(pieces),"river placement measurements");
-    s.jumpDebug(f.north,false);
-    if(!s.roomClear)s.clearRoomDebug();
-    auto walk=[](Simulation &live,Vector3 p) {
-        live.walkWithoutInteraction(p);
-        for(int i=0;i<2000 && live.moveDestination();++i)live.step({});
-        require(planarDistance(live.player.position,p)<.65f,"walk to river point");
-    };
-    const Vector3 centre{float(f.x),.85f,float(f.z)};
-    walk(s,add(centre,{0,0,-7}));
-    const auto start=s.player.position;
-    game->perform(Action::Quit);
-    const auto file=out/"ford.save";
-    std::filesystem::copy_file(directory/"ford.save",file,std::filesystem::copy_options::overwrite_existing);
-    auto reopened=std::make_unique<Game>(file);
-    require(reopened->paused && reopened->run && reopened->run->room==f.north &&
-            !reopened->run->godMode && distance(reopened->run->player.position,start)<.08f,"reopen river");
-    reopened->enableCanyonExpedition(true);
-    reopened->perform(Action::Resume);
     auto renderer=std::make_unique<Renderer>();
-    auto capture=[&](std::string name) {
-        reopened->updateCamera(10);
-        BeginDrawing();
-        renderer->draw(*reopened);
-        CanyonCliffCapture::frame(out/(name+".png"));
-    };
-    auto &live=*reopened->run;
-    for(int id:{f.north,f.bank})for(const auto &e:live.roomEnemies(id))
-        require(!live.arena.canyon->waterBlocked(e.position),"enemy placed in water");
-    require(CanyonMap::route(live,f.bank).empty(),"unknown river destination");
-    capture("ford");
-    reopened->canyonMap.open=true;
-    capture("river-approach");
-    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
-    reopened->canyonMap.reveal=true;
-    capture("river-reveal");
-    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
-    require(CanyonMap::route(live,f.bank).empty(),"temporary reveal enabled river travel");
-    reopened->canyonMap.reveal=false;
-    capture("river-hidden");
-    CanyonAtlasChecks::river(*renderer,*reopened,centre,false);
-    reopened->canyonMap.open=false;
-    require(CanyonMap::route(live,f.bank).empty(),"opening map revealed the far bank");
-    walk(live,centre);
-    capture("deck");
-    walk(live,add(centre,{0,0,8}));
-    require(live.room==f.bank,"cross into southern room");
-    capture("bank");
-    const auto route=CanyonMap::route(live,f.north);
-    require(route.size()==1 && route.front()==live.arena.rooms[f.bank].passages.at(0),"return trail on map");
-    reopened->canyonMap.open=true;
-    reopened->canyonMap.selected=f.north;
-    capture("river-map");
-    CanyonAtlasChecks::river(*renderer,*reopened,centre,true);
-    reopened->canyonMap.open=false;
-    walk(live,add(centre,{0,0,-8}));
-    require(live.room==f.north,"return across bridge");
-    std::cout<<"PASS seed "<<live.arena.visualSeed<<" ford "<<f.x<<" "<<f.z<<" room "<<f.north+1
-             <<" to "<<f.bank+1<<" and back after disk resume"<<std::endl;
+    for(bool coast:{false,true}) {
+        const std::string name=coast?"shore":"ford";
+        const auto path=directory/(name+".save");
+        auto game=std::make_unique<Game>(path);
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText=coast?"14":"42";
+        game->enableCanyonExpedition(true);
+        auto profile=game->currentOverrides();
+        profile.setValue("canyon.rooms",coast?9:14);
+        if(!coast)riverSettings(directory,out,profile);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        auto &s=*game->run;
+        const auto f=s.arena.canyon->basin()->ford.value();
+        if(!coast) {
+            std::ofstream pieces(out/"ford.tsv");
+            pieces<<std::setprecision(10);
+            crossingArt::layoutFord(s.arena.visualSeed,[&](auto kind,Color color,Vector3 c,Vector3 size,float yaw,float roll){
+                pieces<<int(kind)<<'\t'<<((color.r<<16)|(color.g<<8)|color.b);
+                for(auto v:{c.x,c.y,c.z,size.x,size.y,size.z,yaw,roll})pieces<<'\t'<<v;
+                pieces<<'\n';
+            });
+            require(bool(pieces),"river placement measurements");
+        }
+        const auto &field=*s.arena.canyon;
+        require((field.riverKind==CanyonRiverKind::Boundary)==coast,"wrong native river course");
+        std::cout<<name<<" room "<<f.room+1<<" at "<<f.centre.x<<","<<f.centre.z
+                 <<" span "<<f.halfSpan<<" falls "<<f.fall.x<<","<<f.fall.z<<std::endl;
+        if(s.room!=f.room)s.jumpDebug(f.room,false);
+        if(!s.roomClear)s.clearRoomDebug();
+        auto walk=[](Simulation &live,Vector3 p) {
+            live.walkWithoutInteraction(p);
+            for(int i=0;i<2000 && live.moveDestination();++i)live.step({});
+            require(planarDistance(live.player.position,p)<.65f,"walk to river point");
+        };
+        auto point=[&](float z) {auto p=f.at(0,z);p.y=.85f;return p;};
+        const auto start=point(-f.halfSpan-.4f);
+        require(!s.arena.blocked(start,.48f),"near bridge landing");
+        s.player.position=start;
+        s.player.velocity={};
+        game->perform(Action::Quit);
+        const auto file=directory/("resume-"+name+".save");
+        std::filesystem::copy_file(path,out/path.filename(),std::filesystem::copy_options::overwrite_existing);
+        std::filesystem::copy_file(path,file,std::filesystem::copy_options::overwrite_existing);
+        auto reopened=std::make_unique<Game>(file);
+        require(reopened->paused && reopened->run && reopened->run->room==f.room &&
+                !reopened->run->godMode && distance(reopened->run->player.position,start)<.08f,"reopen river");
+        reopened->enableCanyonExpedition(true);
+        reopened->perform(Action::Resume);
+        auto capture=[&](std::string suffix) {
+            reopened->updateCamera(10);
+            BeginDrawing();
+            renderer->draw(*reopened);
+            CanyonCliffCapture::frame(out/(name+suffix+".png"));
+        };
+        auto &live=*reopened->run;
+        capture("");
+        reopened->canyonMap.open=true;
+        capture("-approach");
+        const auto fog=CanyonAtlasChecks::river(*renderer,*reopened);
+        reopened->canyonMap.reveal=true;
+        capture("-map");
+        CanyonAtlasChecks::river(*renderer,*reopened);
+        reopened->canyonMap.reveal=false;
+        capture("-hidden");
+        require(fog==CanyonAtlasChecks::river(*renderer,*reopened),"reveal changed river discovery");
+        reopened->canyonMap.open=false;
+        walk(live,point(0));
+        capture("-deck");
+        walk(live,point(f.halfSpan+.4f));
+        capture("-bank");
+        walk(live,start);
+        require(live.room==f.room,"return across bridge");
+        std::cout<<"PASS "<<name<<" crossing after disk resume"<<std::endl;
+        if(coast) {
+            // The landing looks across the entire bridge and into the falls.
+            walk(live,point(f.halfSpan+1.6f));
+        } else {
+            int id=f.room;
+            for(int other:field.riverRooms)if(planarDistance(f.fall,s.arena.rooms[other].center)<
+                                                 planarDistance(f.fall,s.arena.rooms[id].center))id=other;
+            if(id!=live.room)live.jumpDebug(id,false);
+            if(!live.roomClear)live.clearRoomDebug();
+            float best=1.e6f;
+            for(float dx=-20;dx<=20;dx+=.5f)for(float dz=-20;dz<=20;dz+=.5f) {
+                auto p=add(f.fall,{dx,.85f,dz});
+                const float score=planarDistance(p,add(f.fall,mul(f.flow,6)))+.15f*planarDistance(p,s.arena.rooms[id].center);
+                if(score>=best || live.arena.blocked(p,.6f))continue;
+                best=score;
+                live.player.position=p;
+            }
+            require(best<1.e6f,"waterfall viewpoint");
+            live.player.velocity={};
+        }
+        capture("-falls");
+        reopened->perform(Action::Quit);
+        const auto falls=out/(coast?"inlet.save":"falls.save");
+        std::filesystem::copy_file(file,falls,std::filesystem::copy_options::overwrite_existing);
+        auto check=std::make_unique<Game>(falls);
+        require(check->paused && check->run && !check->run->godMode &&
+                distance(check->run->player.position,live.player.position)<.08f,"reopen falls");
+    }
 }
 // Compare the same contact with and without the flame. Keep the generated
 // actor (including elevation, radius and template), isolate other hazards,
@@ -144,7 +170,7 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
         auto trial=std::make_unique<Simulation>(s);
         std::erase_if(trial->enemies,[&](const auto &actor){return actor.id!=fireplace;});
         if(fireplace)trial->findEnemy(fireplace)->environment->spent=spent;
-        else if(spent)continue; // Scenic camp has no actor to extinguish.
+        else if(spent)continue; // The entrance ring is a persistent terrain feature.
         if(!spider)trial->player.position=position;
         const auto id=spider?trial->spawnMonster(monsterId(85),position):0;
         const auto health=[&] {
@@ -156,10 +182,12 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
         const float initial=health();
         trial->step({});
         const float after=health();
-        const float expected=fireplace&&!spent?(spider?10.f:1.f):0.f;
+        trial->step({});
+        require(health()==after,"fire ignored contact cooldown");
+        const float expected=!spent?(spider?10.f:1.f):0.f;
         require(std::abs(initial-after-expected)<.0001f,"fire contact damage");
         std::cout<<"CONTACT "<<s.expedition.seed<<" room "<<s.room+1<<" actor "<<fireplace
-                 <<(!fireplace?" scenic":spent?" spent":" lit")<<(spider?" spider HP ":" player half-hearts ")
+                 <<(!fireplace?" entrance":spent?" spent":" lit")<<(spider?" spider HP ":" player half-hearts ")
                  <<initial<<" -> "<<after<<std::endl;
     }
 }
@@ -189,7 +217,7 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
             const auto site=add(basin.camp.value().ring,{0,.85f,0});
             s.walkWithoutInteraction(add(site,{2.1f,0,-1.3f}));
             for(int i=0;i<2800 && s.moveDestination();++i)s.step({});
-            require(planarDistance(s.player.position,site)<3,"approach scenic camp");
+            require(planarDistance(s.player.position,site)<3,"approach entrance fire");
         } else {
             const auto &rises=basin.crossing->rises;
             require(rises.size()==3,"all three lookout orientations");

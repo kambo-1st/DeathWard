@@ -252,7 +252,15 @@ struct CanyonCameraChecks {
         scene.setVegetationDensity(250);
         require(scene.vegetationCount()==density,"restore landmark plants");
         CanyonCliffCapture::verifyDressing(scene,sim.arena,unused);
-        require(scene.crossingLanterns().size()==14,"all lookout and bridge lamps");
+        const auto &river=sim.arena.canyon->basin()->ford;
+        const auto &lamps=scene.crossingLanterns();
+        require(river && lamps.size()==18,"fourteen lookout and trestle lamps plus four river lamps");
+        for(float x:{-2.35f,2.35f})for(float z:{-4.f,4.f}) {
+            const auto post=add(river->at(x,z*(river->halfSpan/4.82f)),{0,1.46f,0});
+            require(std::count_if(lamps.begin(),lamps.end(),[&](const CanyonLantern &lamp){
+                return distance(lamp.center,post)<.0001f && lamp.size==.8f;
+            })==1,"river post lamp");
+        }
         for(int id=16;id<=20;++id) {
             const C::Rise *rise=id<19?&crossing.rises.at(size_t(id-16)):nullptr;
             const int room=rise?rise->room:id==19?C::West:C::East;

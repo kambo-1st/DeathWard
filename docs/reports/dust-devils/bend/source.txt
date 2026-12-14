@@ -1,0 +1,1 @@
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7

@@ -47,13 +47,20 @@ struct CanyonAppearance {
     CanyonTerrain surface;
     std::optional<CanyonCrossing> crossing;
     std::optional<CanyonFord> ford;
+    std::vector<unsigned char> waterCells;
+    bool nearWater(Vector3 p) const;
+    bool clearWater(Vector3 a,Vector3 b) const;
     // The logical survey precedes canyon.js's cosmetic rock displacement.
     // The same clearings feed the mesh and trail.js movement projection.
     struct Clearing { double x,z,w,h; };
     std::vector<Clearing> clearings;
     bool insideSurvey(Vector3 p) const;
     void constrain(Vector3 &p) const;
-    struct Camp { Vector3 ring,wood; };
+    struct Camp {
+        static constexpr float Radius=.82f;
+        Vector3 ring,wood;
+        Vector3 contact() const { return add(ring,{0,.85f,0}); }
+    };
     std::optional<Camp> camp;
     CanyonVisualParameters parameters;
     uint64_t seed = 0;
@@ -79,9 +86,10 @@ struct CanyonAppearance {
         return spatialOffsets.empty() ? entry : spatialTriangles[entry];
     }
     float height(float x, float z) const;
-    SegmentHit trace(Vector3 from, Vector3 to, float radius = 0) const;
+    SegmentHit trace(Vector3 from, Vector3 to, float radius = 0,bool waterPlane=false) const;
     void indexFacets();
     bool supports(Vector3 p, float radius, float tolerance = .18f) const;
 };
+void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh);
 CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualParameters &parameters = {});
 } // namespace dw

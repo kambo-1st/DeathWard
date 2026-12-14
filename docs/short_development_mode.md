@@ -160,21 +160,21 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 ./build/deathward --short-dev --canyon-floor --seed 42 --overrides /path/to/experiment.json
 ```
 
-### River crossing
+### Canyon rivers and fire
 
-Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\air\Play River.cmd` on Windows, or run `python3 scripts/canyon-review.py --site ford` from the Linux checkout. Press **Esc**. Walk from room 5 to room 13 and back. Hold diagonally against either rail as you reach the bank. Check the water at both rails and the path on **M**. The private save starts after the approach fight. **Play Heights.cmd** in the earlier **ford** folder still offers the live fireplace and safe camp tests.
+On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\bend`. Start **Play Boundary.cmd** for the far bank and waterfall or **Play River.cmd** for the three-room stream. **Play Falls.cmd** starts next to the interior cascade. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site inlet --short-dev`, substituting `ford` or `falls` for the other two views. Each opens a private copy. These [review checkpoints](reports/dust-devils/bend/README.md) skip the approach fights.
 
-For a fresh start run `python3 scripts/canyon-review.py --layout 42-14-110`. The [experiment](reports/dust-devils/ford/42-14-110.json) uses the normal seed 42 campaign with the room count set to 14. Change **Game Tuning → Rooms → Size and routes**, choose **Apply & rebuild floor** and save a named experiment to reuse the new size.
+Start a fresh campaign with `python3 scripts/canyon-review.py --layout 42-14-110`. **Canyon river** in **Rooms → Size and routes** enables the seeded native course. Light water permits wading. Deep water blocks movement outside the bridge. Use **Apply & rebuild floor** to change the setting and **Save** to export. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice.
 
-**River crossing** in the same group permits a bridge when the layout has a suitable trail. Switch it off for dry trails. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice. The [river controls report](reports/dust-devils/river/README.md) includes a dry preset and editor screenshots.
+**Play Camp.cmd** starts near the lit entrance ring. **Play Fireplaces.cmd** opens a room with breakable fireplaces. On Linux use `--site camp` or `--site fires`. Both kinds of flame cost half a heart by default. Change **Rooms → Doors and breakables → Fire contact damage** to adjust the amount. Setting zero protects the player. Enemy damage follows the fireplace rules. The entrance fire stays lit, while the breakable fireplaces go out when destroyed.
 
-For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `Play Dust.cmd` in the same folder or run `python3 scripts/canyon-review.py drift --short-dev`. This opens a second private checkpoint.
+For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `Play Dust.cmd` in the earlier **air** folder or run `python3 scripts/canyon-review.py drift --short-dev`.
 
 ### Generated cliffs and stair forks
 
 The Beacon build has its own saves. Earlier builds such as Sundial remain in their original directories.
 
-To [compare the plateau scenes and the two types of fire](reports/dust-devils/beacon/compare.html), open `%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon\Play Heights.cmd`. Choices **1–5** visit the two ends of the bridge, the water tower, the loaded cart and the stone arch. **6** opens seed 5 in room 5 with seven active fireplaces. **7** walks up to the decorative entrance camp on seed 42. Each choice opens a private copy. Press **Esc** to play. On Linux use `python3 scripts/canyon-review.py --site fires` or substitute `camp`, `cart`, `tower`, `ruins`, `west` or `east`. The two fire checks use normal health. The five overlooks use test travel and clear their encounters for inspection.
+To [compare the plateau scenes and the two types of fire](reports/dust-devils/beacon/compare.html), open `%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon\Play Heights.cmd`. Choices **1–5** visit the two ends of the bridge, the water tower, the loaded cart and the stone arch. **6** opens seed 5 in room 5 with seven active fireplaces. **7** opens the earlier, harmless camp. Use **Play Camp.cmd** in **bend** for current fire damage. Each choice opens a private copy. Press **Esc** to play. On Linux use `python3 scripts/canyon-review.py --site fires` or substitute `camp`, `cart`, `tower`, `ruins`, `west` or `east`. The two fire checks use normal health. The five overlooks use test travel and clear their encounters for inspection.
 
 Inspect the [minimap comparison](reports/dust-devils/sundial/compare.html). At 1368 pixels wide the map now starts at column 1177. Click it or press **M** to open the full terrain map. Press **Esc** to close it.
 
@@ -197,7 +197,7 @@ For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On
 
 This starts at the entrance with 15 sites at 150% size. Press **M** or click the top right map, then **Esc** to return. The [layout comparisons](reports/dust-devils/minimap/compare.html) include launch commands for all eight [editable profiles](reports/dust-devils/minimap/presets). Use a separate save for each experiment. Resuming a save restores its existing settings. These profiles start uncapped unless you add `--fps-cap 60`.
 
-To walk around the entrance fire, open **Play Camp.cmd** in the Beacon folder or run `python3 scripts/canyon-review.py camp --short-dev` on Linux. Both start from a private copy. Press **Esc** if paused. The [comparison](reports/dust-devils/firelight/compare.html#bee-near) adds two test actors at measured distances.
+To walk around the entrance fire, open **Play Camp.cmd** in the **bend** folder or run `python3 scripts/canyon-review.py --site camp --short-dev` on Linux. Both start from a private copy. Press **Esc** if paused. The [comparison](reports/dust-devils/firelight/compare.html#bee-near) adds two test actors at measured distances.
 
 For a short visibility check open **Play Crossing.cmd** beside those launchers. The Linux equivalent is `./build/beacon/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. It starts the crossing in its own short development session. Check the west stairs, underpass and deck against [the crossing comparisons](reports/dust-devils/trestle/compare.html). This route keeps your saved expedition separate.
 
@@ -273,7 +273,7 @@ Start with `python3 scripts/canyon-review.py lamp --short-dev` and press **Esc**
 
 ### Vegetation and campsite
 
-Run `python3 scripts/canyon-review.py camp --short-dev` to begin beside the [seed 42 entrance fire](reports/dust-devils/camp/README.md). Press **Esc** and walk through the ring. It is decorative. Hostile fireplaces keep their own damage and effects. [Compare the light](reports/dust-devils/camp/compare.html) as the player returns under the bridge.
+Run `python3 scripts/canyon-review.py --site camp --short-dev` to begin beside the [seed 42 entrance fire](reports/dust-devils/camp/README.md). Press **Esc** and walk through the ring. Contact costs half a heart by default. [Compare the light](reports/dust-devils/camp/compare.html) as the player returns under the bridge.
 
 The [entrance](reports/dust-devils/plants/entrance-roughshod.png) also has a stopped cart, sacks, a barrel, a lantern and a woodpile beside the tracks. Open **Esc → Game Tuning → View** and type a vegetation percentage. **Apply** updates the current scene. At 0% the rocks, cargo and tracks remain. At 250% the renderer uses one Dust Devils sampling pass. At 500% it includes a second plant pass. Save the experiment to carry this through `--overrides`. To check room size, change the scale under **Rooms** and choose **Apply & rebuild floor**. In the [comparison](reports/dust-devils/plants/compare.html), choose **Same terrain → Plants only** for the silhouettes or scroll down to see the playable camp at 75%, 110% and 150%.
 

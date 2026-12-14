@@ -14,7 +14,7 @@ echo     5   Stone arch
 echo.
 echo    Fire contact
 echo     6   Seven live fireplaces   - seed 5, fifth room
-echo     7   Safe entrance camp     - seed 42, first room
+echo     7   Lit entrance campfire   - seed 42, first room
 echo.
 echo A private copy opens paused. Press Esc to play.
 choice /c 1234567X /n /m "Choose 1-7, or X to exit: "

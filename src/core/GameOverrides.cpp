@@ -89,10 +89,13 @@ std::string Game::overrideSettingContext(const std::string &id) const {
             out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
         }
     } else if(id=="canyon.river" && s.arena.isCanyonFloor()) {
-        const auto &ford=s.arena.canyon->basin()->ford;
-        if(ford)out<<"Current bridge connects rooms "<<ford->north+1<<" and "<<ford->bank+1<<".";
-        else if(currentOverrides().canyonRiver)out<<"No suitable crossing on this layout.";
-        else out<<"River crossings are off for this expedition.";
+        const auto &field=*s.arena.canyon;
+        if(field.river.empty())out<<"River disabled.";
+        else {
+            out<<(field.riverKind==CanyonRiverKind::Interior?"Interior river through":"Boundary river beside");
+            for(int i:field.riverRooms)out<<" "<<i+1;
+            out<<".";
+        }
     } else if(id=="canyon.mine_map") {
         out<<"Prospector's Key "<<(CanyonMap::ownsMineMap(s)?"owned":"not owned")
            <<". Mine markers "<<(mineMapActive()?"enabled":"hidden")<<".";

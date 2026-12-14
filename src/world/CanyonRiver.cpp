@@ -1,22 +1,11 @@
 #include "world/CanyonTerrain.hpp"
-#include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
+#include "world/CanyonAppearance.hpp"
 #include <queue>
 
 namespace dw {
 RiverSample CanyonTerrain::riverSample(Vector3 p) const {
     RiverSample result;
-    // The survey has a finite rectangular water sheet. Report the full
-    // footprint, including under the deck, to the native placement rules.
-    if(const auto *mesh=basin();mesh && mesh->ford) {
-        const auto &f=*mesh->ford;
-        const float u=p.x-float(f.x),v=p.z-float(f.z);
-        result.width=f.HalfWidth;
-        result.distance=std::max(std::abs(v),std::abs(u)-f.HalfLength+f.HalfWidth);
-        result.along=std::clamp(u+f.HalfLength,0.f,2*f.HalfLength);
-        result.side=std::copysign(result.distance,v);
-        return result;
-    }
     p.y = 0;
     for (size_t i = 1; i < river.size(); ++i) {
         const auto &a = river[i - 1], &b = river[i];
@@ -35,30 +24,29 @@ RiverSample CanyonTerrain::riverSample(Vector3 p) const {
     return result;
 }
 bool CanyonTerrain::waterBlocked(Vector3 p) const {
-    if(const auto *mesh=basin();mesh && mesh->ford)
-        return mesh->ford->covers(p.x,p.z) && !mesh->insideSurvey(p);
-    return !river.empty() && height(p.x, p.z) < WaterLevel - WadeDepth;
+    if(river.empty())return false;
+    if(const auto *mesh=basin();mesh && (!mesh->nearWater(p) || p.y>1.1f ||
+                                         (mesh->ford && mesh->ford->onDeck(p))))return false;
+    return height(p.x, p.z) < WaterLevel - WadeDepth;
 }
 bool CanyonTerrain::waterClear(Vector3 from, Vector3 to, float radius) const {
-    if(const auto *mesh=basin();mesh && mesh->ford) {
-        const auto &f=*mesh->ford;
-        if(std::min(from.x,to.x)>f.x+f.HalfLength || std::max(from.x,to.x)<f.x-f.HalfLength ||
-           std::min(from.z,to.z)>f.z+f.HalfWidth || std::max(from.z,to.z)<f.z-f.HalfWidth)return true;
-        // Use the surveyed body centre, as in trail.js inside(). Inflating
-        // the water by the actor radius would narrow the 2.08 trail twice.
-        // Match Arena::clear's spacing so long steps cannot skip the channel.
-        const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
-        for(int i=0;i<=steps;++i) {
-            const auto p=add(from,mul(sub(to,from),float(i)/steps));
-            if(f.covers(p.x,p.z) && !mesh->insideSurvey(p))return false;
-        }
-        return true;
-    }
     if (river.empty())
+        return true;
+    if(const auto *mesh=basin();mesh && !mesh->nearWater(from) && planarDistance(from,to)+radius<2*step)
         return true;
     // Height is linear inside each of the two triangles per grid cell. Checking
     // every grid/diagonal crossing is an exact segment test, even for long dodges.
     auto clear = [&](Vector3 a, Vector3 b) {
+        if (const auto *mesh=basin()) {
+            if(a.y>1.1f && b.y>1.1f)return true;
+            if(waterBlocked(a))return false;
+            if(a.x==b.x && a.z==b.z)return true;
+            if(waterBlocked(b))return false;
+            // The survey uses displaced triangles instead of regular cells.
+            // Test the horizontal plane at the maximum wading depth against
+            // those same facets, excluding the usable width of the deck.
+            return mesh->clearWater(a,b);
+        }
         if (waterBlocked(a) || waterBlocked(b))
             return false;
         const auto delta = sub(b, a);
@@ -101,11 +89,11 @@ void planBoundaryRiver(const Arena &arena, CanyonTerrain &field) {
     float best = 10000;
     for (Vector3 outward : {Vector3{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}}) {
         float outer = -10000;
-        for (const auto &room : arena.rooms)if(!room.secret)
+        for (const auto &room : arena.rooms)if(!room.secret && (!arena.isCanyonFloor()||room.center.y<2.85f))
             outer = std::max(outer, dot(room.center, outward));
         std::vector<int> rooms;
         for (int i = 0; i < int(arena.rooms.size()); ++i)
-            if (!arena.rooms[size_t(i)].secret&&dot(arena.rooms[size_t(i)].center, outward) >= outer - .1f &&
+            if (!arena.rooms[size_t(i)].secret&&(!arena.isCanyonFloor()||arena.rooms[i].center.y<2.85f)&&dot(arena.rooms[size_t(i)].center, outward) >= outer - .1f &&
                 !(arena.profile.active()&&arena.rooms[size_t(i)].kind==RoomKind::Boss)&&
                 !arena.rooms[size_t(i)].wholeSourceContents&&arena.rooms[size_t(i)].sourceCombatTemplate<0&&arena.rooms[size_t(i)].sourceObstacleTemplate<0)
                 rooms.push_back(i);
@@ -159,6 +147,7 @@ void planInteriorRiver(const Arena &arena, CanyonTerrain &field) {
     std::erase_if(links,[&](int index) {
         const auto &p=arena.passages[size_t(index)];
         const auto &room=arena.rooms[size_t(p.rooms[0]==0?p.rooms[1]:p.rooms[0])];
+        if(arena.isCanyonFloor() && (room.center.y>2.85f || room.kind==RoomKind::Boss))return true;
         return room.sacrifice||room.secret||room.wholeSourceContents||room.sourceCombatTemplate>=0||room.sourceObstacleTemplate>=0||room.sourceTreasureTemplate>=0||room.sourceShopTemplate>=0;
     });
     if (links.size() < 2)
@@ -200,7 +189,10 @@ void planInteriorRiver(const Arena &arena, CanyonTerrain &field) {
             leave = add(room.center, mul(unit(sub(room.center, enter)), reach * .9f));
         const auto direction = unit(sub(leave, enter));
         const Vector3 side{-direction.z, 0, direction.x};
-        const float bend = reach * rng.real(.15f, .23f) * (rng.bounded(2) ? 1.f : -1.f);
+        // Preserve the original Linux sequence on both desktop compilers.
+        // Multiplication alone does not sequence the two RNG calls.
+        const float amplitude = reach * rng.real(.15f, .23f);
+        const float bend = amplitude * (rng.bounded(2) ? 1.f : -1.f);
         const float width = rng.real(2.5f, 3.4f);
         knot(enter, i == 0 ? width : 1.05f);
         knot(add(add(mul(enter, .4f), mul(room.center, .6f)), mul(side, bend * .7f)), width * .9f);
@@ -209,6 +201,19 @@ void planInteriorRiver(const Arena &arena, CanyonTerrain &field) {
         knot(leave, i == 2 ? width : 1.05f);
         if (i < 2) {
             auto trail = field.trails[size_t(links[size_t(i)])];
+            if(arena.isCanyonFloor()) {
+                // Survey polylines run centre to centre. Only the throat
+                // belongs between the bend knots of the adjacent rooms.
+                const auto &passage=arena.passages[links[size_t(i)]];
+                auto nearest=[&](Vector3 p) {
+                    return std::min_element(trail.begin(),trail.end(),[&](Vector3 a,Vector3 b){
+                        return planarDistance(a,p)<planarDistance(b,p);
+                    });
+                };
+                auto first=nearest(passage.from),last=nearest(passage.to);
+                if(last<first)std::swap(first,last);
+                trail=std::vector<Vector3>(first,last+1);
+            }
             if (distance(trail.front(), leave) > distance(trail.back(), leave))
                 std::reverse(trail.begin(), trail.end());
             for (auto p : trail)

@@ -219,7 +219,36 @@ float CanyonAppearance::height(float x, float z) const {
 
 void CanyonAppearance::indexFacets() { indexSurface(*this); }
 
-SegmentHit CanyonAppearance::trace(Vector3 from, Vector3 to, float radius) const {
+bool CanyonAppearance::nearWater(Vector3 p) const {
+    int x=int(std::floor((p.x-surface.x)/surface.step)),z=int(std::floor((p.z-surface.z)/surface.step));
+    return !waterCells.empty() && x>=0 && x<surface.width-1 && z>=0 && z<surface.depth-1 &&
+           waterCells[z*(surface.width-1)+x];
+}
+
+bool CanyonAppearance::clearWater(Vector3 a,Vector3 b) const {
+    const float limit=CanyonTerrain::WaterLevel-CanyonTerrain::WadeDepth;
+    a.y=b.y=limit;
+    auto dry=[&](Vector3 p,Vector3 q) {
+        return height(p.x,p.z)>=limit && height(q.x,q.z)>=limit && !trace(p,q,0,true).hit;
+    };
+    if(!ford)return dry(a,b);
+    // Clip the segment against the deck. Check every exposed part,
+    // including the instant it leaves a side rail over deep water.
+    float enter=0,exit=1;
+    auto clip=[&](Vector3 axis,float span) {
+        float u=dot(sub(a,ford->centre),axis),v=dot(sub(b,a),axis);
+        if(std::abs(v)<1.e-6f)return std::abs(u)<=span;
+        float lo=(-span-u)/v,hi=(span-u)/v;
+        if(hi<lo)std::swap(lo,hi);
+        enter=std::max(enter,lo);exit=std::min(exit,hi);
+        return enter<=exit;
+    };
+    if(!clip(ford->across,ford->halfSpan+.25f)||!clip(ford->tangent(),CanyonFord::HalfRoad))return dry(a,b);
+    const auto d=sub(b,a);
+    return (enter<=0||dry(a,add(a,mul(d,enter)))) && (exit>=1||dry(add(a,mul(d,exit)),b));
+}
+
+SegmentHit CanyonAppearance::trace(Vector3 from, Vector3 to, float radius,bool waterPlane) const {
     const float x = surface.x, z = surface.z, step = surface.step;
     const int width = surface.width, depth = surface.depth;
     const auto direction = sub(to, from);
@@ -231,7 +260,7 @@ SegmentHit CanyonAppearance::trace(Vector3 from, Vector3 to, float radius) const
     const auto start = add(from, mul(direction, begin));
     int ix = std::clamp(int(std::floor((start.x - x) / step)), 0, width - 2);
     int iz = std::clamp(int(std::floor((start.z - z) / step)), 0, depth - 2);
-    if (height(start.x, start.z) > start.y - radius) {
+    if (!waterPlane && height(start.x, start.z) > start.y - radius) {
         const Vector3 normal = unit(cross(sub(surface.vertex(ix, iz + 1), surface.vertex(ix, iz)),
                                           sub(surface.vertex(ix + 1, iz), surface.vertex(ix, iz))));
         return {true, volume.t, normal};

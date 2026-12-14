@@ -1,0 +1,18 @@
+Windows game launchers
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Falls, private falls save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+
+Linux game windows and mean RGB
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+[(12582919, 'Roughshod | Canyon expedition', 1440)]
+12582919 1440 900
+inlet 1 [45.872354938271606, 47.025189814814816, 43.705863425925926]
+[(12582919, 'Roughshod | Canyon expedition', 1440)]
+12582919 1440 900
+camp 3 [47.30083256172839, 45.774015432098764, 41.87183487654321]
+[(10485767, 'Roughshod | Canyon expedition', 1440)]
+10485767 1440 900
+dry 2 [48.24945061728395, 46.603500771604935, 42.20811805555556]

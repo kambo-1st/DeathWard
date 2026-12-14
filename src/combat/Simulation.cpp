@@ -2181,6 +2181,11 @@ void Simulation::step(const Input &input, float dt) {
     restoreCharmFollowers();
     prepareCharmContacts();
     updateEnemies(dt);
+    if(room==0 && arena.isCanyonJunction() && !arena.rooms.front().flooded) {
+        const auto &camp=arena.canyon->basin()->camp;
+        if(camp)if(const auto *rule=content->environmentActor(monsterId(33)))
+            fireplaceContact(camp->contact(),camp->Radius,*rule,0,true);
+    }
     updateHornfelDecoys(dt);
     spawnHornfelEscorts();
     updateCompanionContacts(dt);

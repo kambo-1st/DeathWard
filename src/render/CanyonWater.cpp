@@ -1,5 +1,7 @@
 #include "render/CanyonWater.hpp"
 #include "raymath.h"
+#include "render/CanyonLight.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "render/ShaderPlatform.hpp"
 #include <map>
 
@@ -61,6 +63,19 @@ void main() {
     gl_FragDepth = max(0.,gl_FragCoord.z-.00000012);
 }
 )GLSL";
+// Source landmark(12) uses deep turquoise, teal streaks and pale
+// reflections. Retain the lighter Roughshod indication of wading depth.
+constexpr const char *SurveyFragment=R"GLSL(
+void main() {
+    vec3 n=vec3(0.,1.,0.);
+    float deep=smoothstep(.03,.16,depth);
+    vec3 palette=mix(vec3(78.,173.,165.),vec3(8.,119.,126.),deep)/255.;
+    float wave=sin(flow.x*2.6-riverTime*1.1+sin(flow.y*1.9)*.5);
+    float lit=canyonVisibility(world,n);
+    finalColor=vec4(cliffSurface(n,world,palette,1.+wave*.035,lit),1.);
+    gl_FragDepth=max(0.,gl_FragCoord.z-.00000012);
+}
+)GLSL";
 struct VertexData {
     Vector3 p;
     Vector2 flow;
@@ -78,11 +93,18 @@ void CanyonWater::unload() {
     shader_ = {};
     material_ = {};
 }
-void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea) {
+void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea,const CanyonAppearance *survey) {
     unload();
     if (field.river.empty())
         return;
-    shader_ = loadWorldShader(Vertex, MissionLighting::withShadows(Fragment).c_str());
+    std::string fragment=Fragment;
+    if(survey) {
+        fragment.resize(fragment.find("float sandHash"));
+        fragment+=SurveyFragment;
+    }
+    fragment=MissionLighting::withShadows(fragment.c_str());
+    if(survey)fragment.insert(fragment.find("void main()"),CanyonMaterial);
+    shader_ = loadWorldShader(Vertex,fragment.c_str());
     material_ = LoadMaterialDefault();
     material_.shader = shader_;
     shader_.locs[SHADER_LOC_MAP_METALNESS] = GetShaderLocation(shader_, "shadowMap");
@@ -93,6 +115,29 @@ void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea) {
         const auto sample = field.riverSample(p);
         return VertexData{p, {sample.along, sample.side}, CanyonTerrain::WaterLevel - p.y};
     };
+    auto clip=[&](const std::array<Vector3,3> &tri,int x,int z) {
+        if(std::min({tri[0].y,tri[1].y,tri[2].y})>=CanyonTerrain::WaterLevel)return;
+        std::vector<VertexData> clipped;
+        for (int i = 0; i < 3; ++i) {
+            auto v = vertex(tri[size_t(i)]), w = vertex(tri[size_t((i + 1) % 3)]);
+            const bool inside = v.depth > 0, nextInside = w.depth > 0;
+            if (inside)
+                clipped.push_back(v);
+            if (inside != nextInside) {
+                const float t = v.depth / (v.depth - w.depth);
+                clipped.push_back(
+                    {add(v.p, mul(sub(w.p, v.p), t)),
+                     {std::lerp(v.flow.x, w.flow.x, t), std::lerp(v.flow.y, w.flow.y, t)},
+                     0});
+            }
+        }
+        auto &out = sections[(z / 24) * ((field.width + 22) / 24) + x / 24];
+        for (size_t n = 1; n + 1 < clipped.size(); ++n)
+            for (auto v : {clipped[0], clipped[n], clipped[n + 1]}) {
+                v.p.y = CanyonTerrain::WaterLevel;
+                out.push_back(v);
+            }
+    };
     for (int z = 0; z + 1 < field.depth; ++z)
         for (int x = 0; x + 1 < field.width; ++x) {
             const auto a = field.vertex(x, z), b = field.vertex(x + 1, z), c = field.vertex(x, z + 1),
@@ -101,29 +146,13 @@ void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea) {
             // floor must not fill every below-zero depression with water.
             if(dryArea&&d.x>=dryArea->min.x&&a.x<=dryArea->max.x&&
                 d.z>=dryArea->min.z&&a.z<=dryArea->max.z)continue;
-            if (std::min({a.y, b.y, c.y, d.y}) >= CanyonTerrain::WaterLevel)
-                continue;
-            for (auto tri : {std::array{a, d, b}, std::array{a, c, d}}) {
-                std::vector<VertexData> clipped;
-                for (int i = 0; i < 3; ++i) {
-                    auto v = vertex(tri[size_t(i)]), w = vertex(tri[size_t((i + 1) % 3)]);
-                    const bool inside = v.depth > 0, nextInside = w.depth > 0;
-                    if (inside)
-                        clipped.push_back(v);
-                    if (inside != nextInside) {
-                        const float t = v.depth / (v.depth - w.depth);
-                        clipped.push_back(
-                            {add(v.p, mul(sub(w.p, v.p), t)),
-                             {std::lerp(v.flow.x, w.flow.x, t), std::lerp(v.flow.y, w.flow.y, t)},
-                             0});
-                    }
-                }
-                auto &out = sections[(z / 24) * ((field.width + 22) / 24) + x / 24];
-                for (size_t n = 1; n + 1 < clipped.size(); ++n)
-                    for (auto v : {clipped[0], clipped[n], clipped[n + 1]}) {
-                        v.p.y = CanyonTerrain::WaterLevel;
-                        out.push_back(v);
-                    }
+            if(survey) {
+                size_t cell=z*(field.width-1)+x;
+                for(size_t i=survey->cellOffsets[cell];i<survey->cellOffsets[cell+1];++i)
+                    clip(survey->triangles[i].vertices,x,z);
+            } else {
+                clip({a,d,b},x,z);
+                clip({a,c,d},x,z);
             }
         }
     for (const auto &[key, vertices] : sections) {
@@ -160,7 +189,7 @@ void CanyonWater::draw(Vector3 focus, const MissionLighting &lighting) const {
     for (const auto &chunk : chunks_) {
         const Vector3 closest{std::clamp(focus.x, chunk.bounds.min.x, chunk.bounds.max.x), focus.y,
                               std::clamp(focus.z, chunk.bounds.min.z, chunk.bounds.max.z)};
-        if (distance(focus, closest) < 110)
+        if (lighting.survey() || distance(focus, closest) < 110)
             lighting.draw(chunk.mesh, material_, MatrixIdentity());
     }
 }

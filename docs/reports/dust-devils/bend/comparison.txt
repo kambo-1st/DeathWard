@@ -1,0 +1,12 @@
+7280 native centreline samples across 36 layouts
+maximum differences x z half-width arc-length [7.63e-06 3.82e-06 4.77e-07 3.06e-05]
+ford mean RGB error (0-255) 0.2084 fraction over 20 0.00102
+ford-falls mean RGB error (0-255) 0.3859 fraction over 20 0.00097
+ford-deck mean RGB error (0-255) 0.3506 fraction over 20 0.00119
+shore-bank mean RGB error (0-255) 0.2391 fraction over 20 0.00082
+shore-falls mean RGB error (0-255) 0.2782 fraction over 20 0.00087
+shore-deck mean RGB error (0-255) 0.2319 fraction over 20 0.00136
+camp mean RGB error (0-255) 0.2332 fraction over 20 0.00094
+fires mean RGB error (0-255) 0.1718 fraction over 20 0.00108
+ford-map mean RGB error (0-255) 0.0195 fraction over 20 0.00012
+shore-map mean RGB error (0-255) 0.0276 fraction over 20 0.00032

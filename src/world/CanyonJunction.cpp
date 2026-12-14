@@ -99,12 +99,11 @@ double surveyField(double x,double z,const std::vector<Clearing> &shapes,
     return d;
 }
 
-Sample basinSample(int i,int j,uint32_t seed,const CanyonAppearance &mesh) {
+Sample basinSample(int i, int j, uint32_t seed, const std::vector<Clearing> &shapes,const CanyonCrossing *crossing) {
     const double x = i*pitch + std::sin(i*87 + j*421)*.34;
     const double z = j*pitch + std::sin(i*423 + j*31)*.34;
-    double d=surveyField(x,z,mesh.clearings,mesh.crossing?&*mesh.crossing:nullptr);
+    double d=surveyField(x,z,shapes,crossing);
     d += .34*std::sin(x*1.38+z) + .26*std::sin(z*1.79-x*.49);
-    if(mesh.ford)d=std::min(d,mesh.ford->cut(x,z));
     if (d >= 4) d = std::max(4., d + std::min(1., (d-4)/4) *
                               (noise(x/7,z/7,seed)*9 + noise(x/3,z/3,seed)*3));
     return {x,z,d,.93 + .18*noise(x/6,z/6,seed) + .08*noise(x/2,z/2,seed)};
@@ -302,7 +301,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
         return mesh.crossing && std::abs(std::abs(x)-CanyonCrossing::Offset)<2.65 && std::abs(z)<14;
     };
     auto clearance=[&](Vector3 p,float span,float height,Zone zone) {
-        if(mesh.ford && mesh.ford->excludesPlant(p.x,p.z))return Exclusion::Crossing;
+        if(mesh.ford && (p.y<-.015f || mesh.ford->excludesPlant(p,.5f*span)))return Exclusion::Crossing;
         if(zone==Zone::Terrace || zone==Zone::Plateau) return Exclusion::None;
         // Dust Devils plants the clearing at sand level. Keep the exposed
         // crown of a cactus even when a shelf conceals its lower stem.
@@ -367,7 +366,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
             for(int i=-nx;i<=nx;++i) for(int j=-nz;j<=nz;++j) {
                 if(col+i<0 || col+i>=grid.width || row+j<0 || row+j>=grid.depth) continue;
                 const auto &p=samples[size_t((row+j)*grid.width+col+i)];
-                if(approach(p.x,p.z) || (mesh.ford && mesh.ford->excludesPlant(p.x,p.z))) continue;
+                if(approach(p.x,p.z)) continue;
                 const double closest=ownerDistance(r,p);
                 if(std::any_of(arena.rooms.begin(),arena.rooms.end(),[&](const auto &other) {
                     return ownerDistance(other,p)<closest;
@@ -426,6 +425,21 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
                 place(Kind::Cactus,Zone::Floor,cx+x,cz+z,2.1*s,3.8*s,random()*1.2-.6);
                 for(int j=0;j<43;++j) random(); // main.js cactus() flowers, crowns, spines
             }
+            // The low bank used to sit outside the donor clearing. Continue
+            // thicket() on its new sand, leaving the landing itself open.
+            if(grid.riverKind==CanyonRiverKind::Boundary && mesh.ford && mesh.ford->room==room) {
+                const auto &f=*mesh.ford;
+                for(int i=-18;i<=18;++i)for(int j=0;j<=9;++j) {
+                    const auto p=f.at(float((i+random()-.5)*pitch),float(f.halfSpan+(j+random())*pitch));
+                    if(planarDistance(p,f.at(0,f.halfSpan+2.6f))<3.6f || mesh.height(p.x,p.z)<0)continue;
+                    if(random()<.095) {
+                        const double s=.32+random()*.32;
+                        scrub(Zone::Plateau,p.x,p.z,s,random()<.21);
+                    } else if(random()<.2) {
+                        place(Kind::Rock,Zone::Plateau,p.x,p.z,1.3,.3,random()*tau);
+                    }
+                }
+            }
         }
     }
 }
@@ -441,7 +455,7 @@ void dressEntrance(Arena &arena,CanyonAppearance &mesh) {
         for(float dx:{-1.6f,-.5f,.5f,1.5f,2.4f}) for(float dz:{-.8f,.3f,1.5f}) {
             const auto p=add(center,{dx,0,dz});
             const auto road=mesh.surface.roadSample(p);
-            if(!mesh.supports(p,.3f,.04f)||road.distance<road.width+.5f||
+            if((mesh.ford && mesh.ford->excludesPlant(p,.4f)) || !mesh.supports(p,.3f,.04f)||road.distance<road.width+.5f||
                planarDistance(p,room.objective)<2.f||planarDistance(p,arena.entrance)<2.5f) return false;
             for(int link:room.passages) {
                 const auto &passage=arena.passages[link];
@@ -467,7 +481,7 @@ void dressEntrance(Arena &arena,CanyonAppearance &mesh) {
     }
 }
 
-void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clearing> &shapes) {
+void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clearing> &shapes,bool rivers=false) {
     auto bounds=arena.bounds;
     const auto seed=arena.visualSeed;
     auto &mesh = terrain.mesh;
@@ -500,7 +514,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
     samples.reserve(count);
     for (int j=0; j<grid.depth; ++j)
         for (int i=0; i<grid.width; ++i)
-            samples.push_back(basinSample(i+left,j+top,uint32_t(seed),mesh));
+            samples.push_back(basinSample(i+left,j+top,uint32_t(seed),shapes,mesh.crossing?&*mesh.crossing:nullptr));
 
     CliffRandom colours{uint32_t(seed)};
     auto triangle = [&](Sample a,Sample b,Sample c) {
@@ -547,6 +561,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
         for (int i=0; i<grid.width; ++i)
             grid.heights[size_t(j*grid.width+i)] = mesh.height(grid.x+i*grid.step,grid.z+j*grid.step);
     grid.boundaryHeights = grid.heights;
+    if(rivers) carveSurveyRiver(arena,mesh);
     wagonTrail(grid,seed,arena);
     if(arena.isCanyonFloor()) dressEntrance(arena,mesh);
     else dressCamp(mesh,arena);
@@ -559,7 +574,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
 void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dimensions,
                 bool secrets,bool superSecrets,bool rivers) {
     using C=CanyonCrossing;
-    const auto plan=canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions,rivers);
+    const auto plan=canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions);
     const int northID=plan.north,southID=plan.south;
     terrain.elevated=true;
     auto &crossing=terrain.mesh.crossing.emplace();
@@ -644,10 +659,9 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         }
         arena.passages.back().locked=arena.rooms[edge.from].kind==RoomKind::Power ||
                                      arena.rooms[edge.to].kind==RoomKind::Power;
-        const bool bridge=plan.ford && plan.ford->connects(edge.from,edge.to);
         for(int i=0;i<=steps;++i) {
             const double t=double(i)/steps;
-            const double width=bridge?CanyonFord::HalfRoad:3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
+            const double width=3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
             const auto p=curve(t);
             road.cuts.push_back({p.x,p.z,width,width});
             terrain.trails.back().push_back(p);
@@ -712,7 +726,6 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     if(secrets) arena.prepareSecretAccess();
     if(superSecrets) arena.prepareSecretAccess(true);
     if(arena.secretRoom>=0 || arena.superSecretRoom>=0) arena.detachSecretRooms();
-    if(plan.ford && !arena.rooms[plan.ford->bank].secret)terrain.mesh.ford=plan.ford;
     // trail.js generate() runs survey(), buildRises(), then buildCrossing().
     // field() culls distant ellipses using the current minimum. Evaluating a
     // stair cut before the room can therefore change a distant upper shelf.
@@ -762,7 +775,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         path.insert(path.end(),approach.rbegin(),approach.rend());
         if(side<0)std::reverse(path.begin(),path.end());
     }
-    triangulate(terrain,arena,shapes);
+    triangulate(terrain,arena,shapes,rivers);
 }
 
 void buildCrossing(Arena &arena,JunctionTerrain &terrain,float small,float large) {

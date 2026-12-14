@@ -1,0 +1,30 @@
+Linux selected suites before the lamp fixture update
+ 1/13 Test #195: canyon_dust ......................   Passed   20.39 sec
+ 2/13 Test #198: canyon_mines .....................   Passed   37.97 sec
+ 3/13 Test #199: canyon_expedition ................   Passed   62.79 sec
+ 4/13 Test #197: canyon_actors ....................   Passed   76.32 sec
+ 5/13 Test #208: canyon_atlas .....................   Passed   19.03 sec
+ 6/13 Test #191: canyon_junction ..................   Passed   13.39 sec
+ 7/13 Test #209: canyon_floor .....................   Passed   28.11 sec
+ 8/13 Test #193: canyon_encounter .................   Passed   12.12 sec
+ 9/13 Test  #23: canyon_rivers ....................   Passed   24.47 sec
+10/13 Test #192: canyon_crossing ..................   Passed    1.50 sec
+11/13 Test #194: canyon_camera ....................***Failed   12.75 sec
+FAIL Canyon junction: all lookout and bridge lamps
+12/13 Test  #75: monster_fire_reactions ...........   Passed    0.44 sec
+13/13 Test  #22: canyon_roads .....................   Passed    7.98 sec
+92% tests passed, 1 tests failed out of 13
+
+Linux camera rerun with the 18-lamp fixture
+Test project /home/kambo/workspace/DeathWard/build
+    Start 194: canyon_camera
+1/1 Test #194: canyon_camera ....................   Passed    8.21 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   8.21 sec
+
+Windows camera rerun with the 18-lamp fixture
+PASS lanterns 3737 lit pixels, 3770 additive, opaque cover and reset
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces

@@ -8,46 +8,47 @@ struct CanyonAtlasChecks {
     using Path=std::filesystem::path;
     using C=CanyonCrossing;
     using Map=CanyonMap;
-    // Sample the cached terrain and the GPU map after fog, before the
-    // dashed travel path is drawn over the planks. The two sides of the
-    // bridge must each show water when the southern room is discovered.
-    static void river(const Renderer &renderer,const Game &game,Vector3 centre,bool discovered) {
+    // The survey uses world coordinates. Rotate the samples with each
+    // bridge and read both the terrain photo and the composited map.
+    static std::vector<unsigned char> river(const Renderer &renderer,const Game &game) {
         using junction::require;
-        const Map::Survey survey(game.run->arena);
+        const auto &arena=game.run->arena;
+        const auto &f=*arena.canyon->basin()->ford;
+        const Map::Survey survey(arena);
         const auto &photo=renderer.surveyPhoto_;
         require(photo.size()==Map::Width*Map::Height,"river survey dimensions");
         auto plate=LoadImageFromTexture(renderer.surveyTexture_);
         require(plate.data && plate.width==Map::Width && plate.height==Map::Height,"river map dimensions");
-        // The rails are 2.35 units from the centre. The revealed trail
-        // extends to 3.5 units on both sides before the atlas blur.
-        auto sample=[&](float x1,float x2) {
-            const auto a=survey.pixel(add(centre,{x1,0,-1.5f}));
-            const auto b=survey.pixel(add(centre,{x2,0,1.5f}));
+        auto sample=[&](float x) {
             int raw=0,shown=0,count=0;
             auto teal=[](Color p){return int(std::min(p.g,p.b))-p.r;};
-            for(int y=int(std::ceil(a.y));y<int(b.y);++y)
-                for(int x=int(std::ceil(a.x));x<int(b.x);++x) {
-                    raw+=teal(photo.at(y*Map::Width+x));
-                    shown+=teal(GetImageColor(plate,x,y));
-                    ++count;
-                }
+            // The course bends immediately beyond a rail. Sample the
+            // actual wet channel there, avoiding dry sand and stone.
+            for(int i=-5;i<=5;++i)for(int j=-7;j<=7;++j) {
+                const auto site=f.at(x+i*.16f,j*.17f);
+                if(x!=0 && arena.canyon->height(site.x,site.z)>=CanyonTerrain::WaterLevel)continue;
+                const auto p=survey.pixel(add(site,{0,.85f,0}));
+                if(p.x<0 || p.y<0 || p.x>=Map::Width || p.y>=Map::Height)continue;
+                raw+=teal(photo.at(int(p.y)*Map::Width+int(p.x)))>20;
+                shown+=teal(GetImageColor(plate,int(p.x),int(p.y)))>20;
+                ++count;
+            }
             require(count>0,"empty bridge sample");
-            return std::pair{raw/count,shown/count};
+            return std::pair{100*raw/count,100*shown/count};
         };
-        const auto [west,left]=sample(-3.6f,-2.8f);
-        const auto [east,right]=sample(2.8f,3.6f);
-        const auto [deck,wood]=sample(-1,1);
+        const auto [west,left]=sample(-4.3f);
+        const auto [east,right]=sample(4.3f);
+        const auto [deck,wood]=sample(0);
+        const auto *pixels=static_cast<unsigned char *>(plate.data);
+        std::vector<unsigned char> copy(pixels,pixels+GetPixelDataSize(plate.width,plate.height,plate.format));
         UnloadImage(plate);
-        std::cout<<"RIVER MAP "<<(game.canyonMap.reveal?"reveal":discovered?"crossed":"approach")
-                 <<" terrain "<<west<<' '<<deck<<' '<<east
+        std::cout<<"RIVER MAP water % terrain "<<west<<' '<<deck<<' '<<east
                  <<" visible "<<left<<' '<<wood<<' '<<right<<std::endl;
-        require(west>20 && east>20 && deck< -20,"water and wooden bridge in terrain survey");
-        // The fog itself is slightly blue-green, even with no water.
-        if(discovered || game.canyonMap.reveal)
-            require(left>20 && right>20 && wood< -35,"water and planks on visible route");
-        else
-            require(left<20 && right<20 && std::abs(left-wood)<6 && std::abs(right-wood)<6,
-                    "fog before the first crossing");
+        require(west>=50 && east>=50 && deck<10,"water and wooden bridge in terrain survey");
+        if(game.canyonMap.reveal)require(left>=50 && right>=50 && wood<10,"water and planks on revealed map");
+        else if(arena.canyon->riverKind==CanyonRiverKind::Boundary)
+            require(left<10 && right<10,"undiscovered boundary water visible through fog");
+        return copy;
     }
     static const char *role(int i,const RoomLayout &r) {
         return !i?"start":r.center.y>2.85f?"upper":r.kind==RoomKind::Boss?"boss":

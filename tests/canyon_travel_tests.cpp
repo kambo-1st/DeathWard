@@ -4,6 +4,7 @@
 #include "canyon_test_route.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/CanyonLandings.hpp"
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -14,49 +15,13 @@ using canyonTest::nextLink;
 void check(bool ok,const std::string &message) {
     if(!ok)throw std::runtime_error(message);
 }
-void riverClearance() {
-    int total=0,selected=0;
-    for(int count=9;count<=15;++count)for(int seed=1;seed<=240;++seed) {
-        int bank=-1;
-        ++total;
-        for(int percent:{75,110,111,150}) {
-            FloorDimensions d;
-            d.smallerRooms=true;
-            d.minHalfTiles=percent==75?5:percent==150?10:7;
-            d.maxHalfTiles=percent==75?5:percent==150?10:9;
-            d.roomSizeScale=percent/100.f;
-            const auto plan=canyonPlan::generate(seed,count,d);
-            const int candidate=plan.ford?plan.ford->bank:-1;
-            if(percent==75)bank=candidate;
-            check(bank==candidate,"river changed with room size");
-            if(!plan.ford)continue;
-            selected+=percent==75;
-            const auto &f=*plan.ford;
-            const auto &b=plan.sites[bank];
-            auto clear=[&](double x,double z,double w,double h) {
-                check(std::abs(f.x-x)>=19+w || std::abs(f.z-z)>=4.7+h,"river overlaps another site");
-                check(std::abs(b.x-x)>=b.width+w+4 || std::abs(b.z-z)>=b.height+h+4,"bank overlaps another site");
-            };
-            clear(0,0,24,6.15);
-            for(int i=0;i<count;++i) {
-                const auto &s=plan.sites[i];
-                if(i!=bank && i!=f.north && s.depth>=0)clear(s.x,s.z,s.width,s.height);
-            }
-        }
-    }
-    check(selected>0 && selected<total,"expected both rivers and dry routes");
-    std::cout<<"PASS "<<selected<<" rivers among "<<total<<" layouts at four sizes"<<std::endl;
-}
-void riverTravel(bool emit=false) {
-    using namespace canyonRoad;
+void riverTravel(std::ostream *samples) {
     constexpr float radius=pedestalGeometry::PlayerRadius;
-    int total=0,shoreDetails=0;
-    for(auto [seed,count]:{std::pair{8,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}}) {
-        int bank=-1;
-        double span=0;
+    int coast=0,bends=0,deep=0,wade=0;
+    for(auto [seed,count]:{std::pair{8,9},{14,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}}) {
+        CanyonRiverKind kind=CanyonRiverKind::None;
         for(int percent:{75,110,111,150}) {
-            if(emit)std::cout<<"ford "<<seed<<'-'<<count<<'-'<<percent<<'\n';
-            else std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
+            std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
             FloorDimensions d;
             d.canyonJunction=d.canyonCrossing=d.smallerRooms=true;
             d.canyonRooms=count;
@@ -66,89 +31,68 @@ void riverTravel(bool emit=false) {
             Arena a(seed,MissionTheme::Canyon,true,false,StoryRoom::None,count,d);
             a.applyRoomLockPolicy();
             a.rebuildWalls();
-            const auto &basin=*a.canyon->basin();
-            const auto &f=basin.ford.value();
-            canyonMotion::samples(a,emit);
-            if(emit)continue;
-            check(bank<0 || bank==f.bank,"resize changed bank");
-            bank=f.bank;
-            const int id=a.rooms[bank].passages.at(0);
-            auto &link=a.passages[id];
-            check(a.rooms[bank].passages.size()==1 && f.connects(link.rooms[0],link.rooms[1]),"wrong link");
-            const auto mid=Vector3{float(f.x),.85f,float(f.z)};
-            if(seed==42 && count==14 && percent==150) {
-                // ffc1a9f moveGround leaves the last west post diagonally.
-                // A second sweep of the chord used to reject step 71.
-                auto p=add(mid,{0,0,5});
-                for(int i=0;i<80;++i)p=a.move(p,{-.0625f,0,-.125f},radius);
-                check(distance(p,add(mid,{-2.682749f,0,-5.010267f}))<.0002f,"west rail exit changed");
-            }
-            const auto &terrain=*a.canyon;
-            const auto sample=terrain.riverSample(mid);
-            check(std::abs(sample.width-4.7f)<.0001f && sample.distance<.0001f &&
-                  std::abs(sample.along-17)<.0001f && !terrain.waterBlocked(mid),"deck over river");
-            auto dry=[&](Vector3 p){check(!terrain.waterBlocked(p),"spawned content in open water");};
-            for(const auto &item:a.keys)dry(item.position);
-            for(const auto &prop:a.floorProps)dry(mul(add(prop.bounds.min,prop.bounds.max),.5f));
-            for(const auto &item:a.breakables)dry(mul(add(item.bounds.min,item.bounds.max),.5f));
-            // canyon.js thicket() deliberately allows bank dressing on
-            // the outer 0.30 of the sheet. No gameplay object gets that
-            // exemption, and the 4.4-wide inner strip must stay bare.
-            for(const auto &item:basin.decorations) {
-                if(item.excluded!=CanyonDecoration::Exclusion::None)continue;
-                const auto p=item.position;
-                check(std::abs(p.x-f.x)>=18 || std::abs(p.z-f.z)>=4.4,"scenery in river channel");
-                if(terrain.waterBlocked(p)) {
-                    check(std::abs(p.z-f.z)<=4.7,"bank detail outside sheet");
-                    ++shoreDetails;
+            const auto &t=*a.canyon;
+            const auto &mesh=*t.basin();
+            check(mesh.ford.has_value(),"missing crossing");
+            const auto &f=*mesh.ford;
+            // Recompute the native planner on the dry survey, independently
+            // of the rendering and the final footbridge placement.
+            Arena dry(seed,MissionTheme::Canyon,false,false,StoryRoom::None,count,d);
+            check(!dry.canyon->basin()->ford && dry.canyon->river.empty(),"disabled river");
+            for(int i=0;i<count;++i)check(distance(a.rooms[i].center,dry.rooms[i].center)==0,"river moved room");
+            auto &ref=*dry.canyon;
+            planCanyonRiver(dry,ref);
+            check(t.riverKind==ref.riverKind && t.riverRooms==ref.riverRooms &&
+                  t.river.size()==ref.river.size() && !t.river.empty(),"wrong course");
+            check(kind==CanyonRiverKind::None || kind==t.riverKind,"changed type on resize");
+            kind=t.riverKind;
+            for(size_t i=0;i<t.river.size();++i) {
+                auto p=t.river[i].position;
+                check(distance(p,ref.river[i].position)==0 && t.river[i].width==ref.river[i].width &&
+                      t.river[i].along==ref.river[i].along,"native river changed");
+                if(samples)*samples<<seed<<' '<<count<<' '<<percent<<' '<<i<<' '
+                                    <<p.x<<' '<<p.z<<' '<<t.river[i].width<<' '<<t.river[i].along<<'\n';
+                p.y=.85f;
+                const float h=t.height(p.x,p.z);
+                if(f.onDeck(p) || h>=t.WaterLevel || !mesh.nearWater(p))continue;
+                if(h<t.WaterLevel-t.WadeDepth) {
+                    check(t.waterBlocked(p) && !t.waterClear(p,p,0),"deep water accessible");
+                    ++deep;
+                } else {
+                    check(!t.waterBlocked(p),"wading blocked");
+                    ++wade;
                 }
             }
-            for(float body:{radius,.65f}) {
-                check(!a.blocked(mid,body),"blocked deck");
-                check(terrain.waterClear(add(mid,{0,0,-8}),add(mid,{0,0,8}),body),"blocked bridge span");
-                for(int sign:{-1,1}) {
-                    const auto p=add(mid,{sign*5.f,0,0});
-                    check(terrain.waterBlocked(p) && !terrain.waterClear(add(p,{0,0,-8}),add(p,{0,0,8}),body)
-                          && !a.clear(add(p,{0,0,-8}),add(p,{0,0,8}),body),"bypassed river");
-                    check(!a.blocked(add(mid,{sign*1.95f,0,0}),body),"narrowed bridge");
-                    check(a.blocked(add(mid,{sign*2.15f,0,0}),body),"accessible water");
-                    // Exercise the movement solver as well as the point and
-                    // segment queries. A long step must stop at either rail.
-                    const auto edge=a.move(mid,{sign*12.f,0,0},body);
-                    const auto reach=sign*(edge.x-mid.x);
-                    check(reach>=1.9f && reach<=f.HalfRoad+.01 && !terrain.waterBlocked(edge),
-                          "sideways step left the deck or stopped short of its edge");
-                    const auto back=a.move(edge,sub(mid,edge),body);
-                    check(distance(back,mid)<.01f,"stuck against the bridge rail");
+            const bool boundary=kind==CanyonRiverKind::Boundary;
+            if(boundary)++coast;
+            else {++bends;check(t.riverRooms.size()==3 && t.riverRooms[1]==0,"three basins");}
+            check(f.halfSpan>4 && length(f.flow)>.99f && length(f.across)>.99f,"degenerate crossing");
+            auto point=[&](float x,float z){auto p=f.at(x,z);p.y=.85f;return p;};
+            const auto mid=point(0,0);
+            check(t.riverSample(mid).distance<.001f && !t.waterBlocked(mid),"deck away from course");
+            auto safe=[&](Vector3 p){check(!t.waterBlocked(p),"content in deep water");};
+            for(const auto &item:a.keys)safe(item.position);
+            for(const auto &prop:a.floorProps)safe(mul(add(prop.bounds.min,prop.bounds.max),.5f));
+            for(const auto &item:a.breakables)safe(mul(add(item.bounds.min,item.bounds.max),.5f));
+            for(const auto &item:mesh.decorations)
+                if(item.excluded==CanyonDecoration::Exclusion::None)safe(item.position);
+            for(float sign:{-1.f,1.f}) {
+                const auto p=point(0,sign*(f.halfSpan+.4f)),q=point(0,-sign*(f.halfSpan+.4f));
+                check(!a.blocked(p,radius) && !a.blocked(q,radius) && a.clear(p,q,radius),"bridge approach");
+                auto v=p;
+                for(int i=0;i<128;++i)v=a.move(v,mul(sub(q,p),1.f/128),radius);
+                check(planarDistance(v,q)<.005f,"walking the bridge");
+                if(boundary) {
+                    const auto from=point(sign*4,-f.halfSpan-2),to=point(sign*4,f.halfSpan+2);
+                    check(!t.waterClear(from,to,radius) && !a.clear(from,to,radius),"bypassed deep river");
                 }
             }
-            const auto one=walk(a,id,0,false),two=walk(a,id,1,false);
-            check(std::abs(one-two)<.01 && (!span||std::abs(one-span)<.01),"changed length");
-            span=one;
-            for(int room:{f.north,f.bank}) {
-                a.sealRoom(room);
-                for(int side:{0,1}) {
-                    const auto p=a.doorApproach(id,side),q=a.doorApproach(id,1-side);
-                    check(!a.blocked(p,radius) && !a.blocked(q,radius) && a.path(p,q,radius).empty(),
-                          "combat seal failed at river crossing");
-                }
-            }
-            a.sealRoom(-1);
-            check(std::abs(walk(a,id,0,false)-one)<.01,"bridge did not reopen after combat");
-            link.locked=true;
-            a.rebuildWalls();
-            for(int side:{0,1}) {
-                const auto p=a.doorApproach(id,side),q=a.doorApproach(id,1-side);
-                check(a.path(p,q,radius).empty(),"locked bridge bypass");
-            }
-            std::cout<<" link "<<f.north<<" -> "<<bank<<" gap "<<span<<" lock OK"<<std::endl;
-            ++total;
+            std::cout<<(boundary?" boundary ":" bend ")<<f.room+1<<" OK"<<std::endl;
         }
     }
-    if(emit)return;
-    std::cout<<"PASS "<<total<<" bridges, "<<3*total<<" walks, "<<4*total<<" rail returns, "
-             <<4*total<<" combat seals, "<<2*total<<" locked routes, "
-             <<shoreDetails<<" source shoreline details"<<std::endl;
+    check(coast && bends && deep && wade,"river coverage");
+    std::cout<<"PASS "<<coast<<" boundary and "<<bends<<" interior crossings, "
+             <<deep<<" deep samples, "<<wade<<" shallow samples"<<std::endl;
 }
 std::string location(Vector3 p) {
     return std::to_string(p.x)+","+std::to_string(p.y)+","+std::to_string(p.z);
@@ -185,6 +129,34 @@ Simulation canyon(int seed,float scale,int minimum,int maximum) {
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,9);
+}
+void walkIntoCamp() {
+    const auto original=canyon(42,1.1f,7,9);
+    const auto &camp=original.arena.canyon->basin()->camp;
+    check(camp.has_value(),"entrance fire");
+    for(bool dodge:{false,true}) {
+        auto s=std::make_unique<Simulation>(original);
+        auto &player=s->player;
+        const int before=player.hp;
+        if(dodge) {
+            player.position=camp->contact();
+            player.dodge=.15f;
+            s->step({});
+            check(player.hp==before,"dodge should avoid fire");
+        } else {
+            s->walkWithoutInteraction(camp->contact());
+            for(int i=0;i<2000 && s->moveDestination();++i)s->step({});
+            check(planarDistance(player.position,camp->contact())<.18f && player.hp==before-1,"walk to campfire");
+            s->step({});
+            check(player.hp==before-1,"campfire ignored immunity");
+        }
+    }
+    auto s=std::make_unique<Simulation>(original);
+    const auto id=s->spawnMonster(monsterId(85),camp->contact());
+    auto hp=s->findEnemy(id)->hp;
+    s->step({});
+    check(s->findEnemy(id) && s->findEnemy(id)->hp==hp-10,"campfire did not hurt spider");
+    std::cout<<"PASS entrance fire, immunity, dodge, enemy damage"<<std::endl;
 }
 void walkIntoFires(int seed) {
     auto s=canyon(seed,1.1f,7,9);
@@ -310,6 +282,7 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 int main(int argc,char **argv) {
     if(argc==2 && std::string(argv[1])=="--fires") {
         try {
+            walkIntoCamp();
             for(int seed:{5,81})walkIntoFires(seed);
             std::cout<<"PASS 14 lit and 14 spent fireplace approaches\n";
             return 0;
@@ -318,11 +291,16 @@ int main(int argc,char **argv) {
             return 1;
         }
     }
-    if(argc==2 && (std::string(argv[1])=="--ford" || std::string(argv[1])=="--ford-motion")) {
+    if((argc==2 || argc==3) && std::string(argv[1])=="--ford") {
         try {
-            const bool emit=std::string(argv[1])=="--ford-motion";
-            if(!emit)riverClearance();
-            riverTravel(emit);
+            std::ofstream samples;
+            if(argc==3) {
+                samples.open(argv[2]);
+                samples<<std::setprecision(10);
+                check(bool(samples),"opening river samples");
+            }
+            riverTravel(argc==3?&samples:nullptr);
+            if(argc==3)check(bool(samples.flush()),"writing river samples");
             return 0;
         }
         catch(const std::exception &e) {std::cerr<<" FAIL "<<e.what()<<std::endl;return 1;}

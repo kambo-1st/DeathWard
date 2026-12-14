@@ -996,6 +996,7 @@ void WesternScene::prepareLighting(const Camera3D &camera,
     lighting_.bind(shader_);
     lighting_.bind(terrainShader_);
     bindClimate(terrainShader_);
+    bindClimate(water_.shader());
     bindClimate(lighting_.actorShader());
 }
 void WesternScene::drawBatches(bool transparent) {

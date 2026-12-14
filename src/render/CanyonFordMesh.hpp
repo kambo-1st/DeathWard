@@ -1,6 +1,6 @@
 #pragma once
 #include "render/CanyonCrossingMesh.hpp"
-#include "world/CanyonFord.hpp"
+#include "world/CanyonAppearance.hpp"
 
 namespace dw::crossingArt {
 enum class FordPiece { Water, Rock, Plank, Bolt, Post, Collar, Rail, Lamp };
@@ -92,13 +92,72 @@ inline std::vector<Triangle> fordRock(const Model &model,int first,int count,Box
     return faces;
 }
 template<class Lantern>
-Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const CanyonFord &ford,
+Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const CanyonAppearance &mesh,
                  uint64_t seed,Lantern lamp) {
     using P=FordPiece;
     Section result;
+    const auto &ford=*mesh.ford;
+    const auto &course=mesh.surface.river;
+    // The survey surface owns the water silhouette. Wrap the source
+    // reflections and bank stones along the native arc length.
+    bool downstream=false;
     layoutFord(seed,[&](P kind,Color color,Vector3 centre,Vector3 size,float yaw,float roll){
-        centre.x+=float(ford.x);
-        centre.z+=float(ford.z);
+        const bool glint=kind==P::Water && size.y<.03f;
+        downstream|=glint;
+        if(kind==P::Water && size.z>8)return;
+        if(glint || (downstream && kind==P::Rock)) {
+            for(float along=centre.x+16;along<course.back().along;along+=32) {
+                auto k=std::lower_bound(course.begin()+1,course.end(),along,
+                                        [](const RiverPoint &a,float d){return a.along<d;});
+                const auto &a=k[-1],&b=*k;
+                const auto dir=unit(sub(b.position,a.position));
+                const auto normal=Vector3{-dir.z,0,dir.x};
+                const float t=(along-a.along)/(b.along-a.along);
+                const auto mid=add(a.position,mul(dir,along-a.along));
+                const float width=std::lerp(a.width,b.width,t);
+                const auto p=add(mid,mul(normal,centre.z*width/4.2f));
+                if(ford.excludesPlant(p,glint?0:.5f))continue;
+                const float ground=mesh.height(p.x,p.z);
+                if(glint) {
+                    if(ground>=CanyonTerrain::WaterLevel-.004f)continue;
+                    const float c=std::cos(yaw),s=std::sin(yaw);
+                    const auto dx=mul(sub(mul(dir,c),mul(normal,s)),.5f*size.x);
+                    const auto dz=mul(add(mul(dir,s),mul(normal,c)),.5f*size.z);
+                    auto q=p;q.y=CanyonTerrain::WaterLevel+.012f;
+                    const auto l=sub(q,dx),r=add(q,dx);
+                    if(mesh.height(l.x,l.z)>q.y || mesh.height(r.x,r.z)>q.y)continue;
+                    result.add(sub(l,dz),add(l,dz),add(r,dz),color);
+                    result.add(sub(l,dz),add(r,dz),sub(r,dz),color);
+                } else {
+                    if(ground>1.3f || (mesh.insideSurvey(p) && ground>-.12f))continue;
+                    auto location=p;location.y=std::max(ground,-.16f);
+                    auto fit=[&](Vector3 q) {
+                        return add(location,rotateY({q.x*size.x,q.y*size.y,q.z*size.z},yaw));
+                    };
+                    for(const auto &face:rock)result.add(fit(face[0]),fit(face[1]),fit(face[2]),color);
+                }
+            }
+            return;
+        }
+        if(!downstream) {
+            // The source falls sit 14.5 units upstream of the straight
+            // bridge. Keep their local arrangement on the selected cliff.
+            const auto v=ford.flow;
+            const Vector3 side{-v.z,0,v.x};
+            auto at=add(ford.fall,add(mul(v,centre.x+14.5f),mul(side,centre.z*ford.fallWidth)));
+            at.y=centre.y+CanyonTerrain::WaterLevel;
+            centre=at;
+            size.z*=ford.fallWidth;
+            yaw+=std::atan2(-v.z,v.x);
+        } else {
+            // Stretch along the crossing only. Preserve every board,
+            // fastener, post and lamp, including the spacing across it.
+            float scale=ford.halfSpan/4.82f;
+            auto at=ford.at(centre.x,centre.z*scale);
+            at.y=centre.y;centre=at;
+            yaw+=std::atan2(ford.across.x,ford.across.z);
+            if(kind==P::Plank || kind==P::Rail)size.z*=scale;
+        }
         if(kind==P::Lamp) {lamp(centre,size.y);return;}
         const auto &faces=kind==P::Rock?rock:kind==P::Plank?parts.tread.triangles:
                           kind==P::Bolt?parts.bolt.triangles:parts.upright.triangles;

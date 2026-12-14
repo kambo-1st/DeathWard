@@ -3,14 +3,22 @@ setlocal
 rem Put this launcher beside Play Canyon.cmd in the matching review build.
 set "bin=%~dp0cmake\Release"
 if not exist "%bin%\deathward.exe" exit /b 1
-set "source=%~dp0sites\ford.save"
+set "site=ford"
+if /i "%~n0"=="Play Boundary" set "site=inlet"
+if /i "%~n0"=="Play Shore" set "site=shore"
+if /i "%~n0"=="Play Falls" set "site=falls"
+if /i "%~n0"=="Play Camp" set "site=camp"
+if /i "%~n0"=="Play Fireplaces" set "site=fires"
+set "source=%~dp0sites\%site%.save"
+set "audio="
+if /i "%~1"=="--mute" set "audio=--mute"
 if not exist "%source%" exit /b 1
 set /a tries=0 >nul
 :reserve
 set /a tries+=1 >nul
 if %tries% GTR 10 exit /b 1
-set "session=%~dp0review-ford-%RANDOM%-%RANDOM%"
+set "session=%~dp0review-%site%-%RANDOM%-%RANDOM%"
 mkdir "%session%" 2>nul || goto reserve
 set "save=%session%\campaign.save"
 copy /b "%source%" "%save%" >nul || exit /b 1
-start "" /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%"
+start "" /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%" %audio%

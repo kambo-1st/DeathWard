@@ -105,8 +105,9 @@ struct CanyonCampChecks {
         view("north");
         go(center,C::South);
         go(add(fire,{0,.85f,0}),C::South);
-        for(int i=0;i<180;++i)sim.step({});
-        require(sim.player.hp==hp && sim.roomClear,"decorative camp damaged player");
+        require(sim.player.hp==hp-1 && sim.roomClear,"lit camp contact should cost one half-heart");
+        for(int i=0;i<180 && sim.player.hp==hp-1;++i)sim.step({});
+        require(sim.player.hp==hp-2,"standing in fire after immunity expires");
         sim.player.position=add(fire,{3.546456f,.85f,-.9505107f});
         sim.player.velocity={};
         sim.player.facing={0,0,1};
@@ -123,7 +124,7 @@ struct CanyonCampChecks {
         PlayAutomationEvent({0,1,{KEY_M,0,0,0}});
         game.update(.03125f);
         require(game.canyonMap.open && std::abs(game.canyonSceneTime-.7375)<1e-8,"atlas keeps scene time");
-        std::cout<<"PASS two directions, no damage at ring, pause and map clock"<<std::endl;
+        std::cout<<"PASS two directions, ring contact and cooldown, pause and map clock"<<std::endl;
         game.canyonMap={};
         const auto glow=renderer.missionEffects_.canyonGlow();
         require(glow.id,"source radial texture");
@@ -164,7 +165,7 @@ struct CanyonCampChecks {
         const auto health=s.player.hp;
         s.walkWithoutInteraction(add(site,{0,.85f,0}));
         for(int i=0;i<2800 && s.moveDestination();++i)s.step({});
-        require(planarDistance(s.player.position,site)<.18f && s.player.hp==health,"generated camp access");
+        require(planarDistance(s.player.position,site)<.18f && s.player.hp==health-1,"generated camp damage");
         s.walkWithoutInteraction(add(site,{2.1f,.85f,-1.3f}));
         for(int i=0;i<2800 && s.moveDestination();++i)s.step({});
         render(*live,"wagon");
@@ -176,7 +177,21 @@ struct CanyonCampChecks {
         live=std::make_unique<Game>(path);
         require(live->paused && live->run && snapshot(*live)==checkpoint,"camp resume changed simulation");
         if(!out.empty())std::filesystem::copy_file(path,out/"camp.save",std::filesystem::copy_options::overwrite_existing);
-        std::cout<<"PASS generated expedition and gameplay state"<<std::endl;
+        live->enableCanyonExpedition(true);
+        live->perform(Action::Resume);
+        for(int halves:{0,1,3}) {
+            auto profile=live->currentOverrides();
+            profile.setValue("room_props.fire_damage_half_hearts",halves*.5);
+            const auto imported=OverrideProfile::parse(profile.json());
+            live->applyOverrides(imported,live->overrideEditRevision());
+            auto trial=std::make_unique<Simulation>(*live->run);
+            trial->player.position=trial->arena.canyon->basin()->camp->contact();
+            trial->player.hurt=0;
+            const auto before=trial->player.hp;
+            trial->step({});
+            require(before-trial->player.hp==halves,"live fire contact setting");
+        }
+        std::cout<<"PASS generated camp, disk resume, live and exported 0/1/3 half-hearts"<<std::endl;
         // Check the whole opening scene after the same rebuild used by
         // Game Tuning. Keep the saved launch checkpoint at its usual scale.
         live=std::make_unique<Game>(directory/"camp-resize.save");
@@ -186,7 +201,11 @@ struct CanyonCampChecks {
             auto profile=live->currentOverrides();
             profile.balance->roomSizeScale=percent/100.f;
             live->applyOverrides(profile,live->overrideEditRevision());
-            auto &attempt=*live->run;
+            // Rebuilding deliberately keeps the player's hurt timer.
+            // Test each contact on a fresh copy so a previous hit cannot
+            // shield the next approach or change subsequent resize inputs.
+            auto copy=std::make_unique<Simulation>(*live->run);
+            auto &attempt=*copy;
             const auto &arena=attempt.arena;
             const auto centre=ring(arena);
             require(attempt.roomSizeScale==percent/100.f && attempt.room==0,"camp size change");
@@ -202,8 +221,8 @@ struct CanyonCampChecks {
             const auto hpBefore=attempt.player.hp;
             attempt.walkWithoutInteraction(add(centre,{0,.85f,0}));
             for(int i=0;i<2800 && attempt.moveDestination();++i)attempt.step({});
-            require(planarDistance(attempt.player.position,centre)<.18f && attempt.player.hp==hpBefore,
-                    "resized camp unreachable or damaging");
+            require(planarDistance(attempt.player.position,centre)<.18f && attempt.player.hp==hpBefore-1,
+                    "resized camp contact");
             std::cout<<"RESIZE "<<percent<<" cart distance "<<planarDistance(wagon,centre)
                      <<" wood distance "<<planarDistance(wood,centre)<<std::endl;
             render(*live,"resize-"+std::to_string(percent));

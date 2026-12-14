@@ -32,6 +32,66 @@ struct TrailSegment {
     Vector3 a, b;
     float radius;
 };
+
+// Both Roughshod terrain representations use the same bed, bank and
+// shallow crossing profiles. The survey evaluates them on its own facets.
+float boundaryHeight(const Arena &arena,const CanyonTerrain &field,Vector3 p,float height) {
+    const auto water = field.riverSample(p);
+    const float outward = -water.side;
+    if (outward >= 0) {
+        // The opposite landscape stays low all the way to the field
+        // edge. There is no remaining cliff hidden behind the river.
+        const float lowland = .85f + .3f * std::sin(p.x * .073f + p.z * .031f) +
+                              .2f * std::sin(p.z * .091f - p.x * .023f);
+        height = std::lerp(-1.65f, lowland, smooth(water.width * .4f, water.width + 5, outward));
+    } else {
+        const Vector3 tangent{-field.riverOutward.z, 0, field.riverOutward.x};
+        float opening = 0;
+        for (int index : field.riverRooms) {
+            const auto &room = arena.rooms[size_t(index)];
+            const auto size = sub(room.bounds.max, room.bounds.min);
+            const auto local = sub(p, room.center);
+            const float span = std::abs(dot(size, tangent));
+            const float reach = std::abs(dot(size, field.riverOutward));
+            const float across =
+                1 - smooth(span * .20f, span * .43f, std::abs(dot(local, tangent)));
+            opening = std::max(opening, across * smooth(reach * .14f, reach * .32f,
+                                                      dot(local, field.riverOutward)));
+        }
+        // Cliff headlands between openings protect passage seals;
+        // only the exposed room front becomes a level, reachable bank.
+        height *= 1 - opening;
+        const float channel = 1 - smooth(water.width * .45f, water.width + 1.2f, -outward);
+        height = std::lerp(height, -1.65f, channel);
+    }
+    return height;
+}
+float interiorHeight(const CanyonTerrain &field,Vector3 p,float height,const std::vector<TrailSegment> &reserved) {
+    const auto water = field.riverSample(p);
+    const float bank = water.distance - water.width;
+    // A low, eroded shoulder softens the canyon beside the channel.
+    // It remains raised wherever the original terrain was a wall.
+    if (bank < 7) {
+        const float shoulder = std::max(.35f, .8f + std::max(0.f, bank) * .45f);
+        height = std::lerp(std::min(height, shoulder), height, smooth(1.5f, 7.f, bank));
+    }
+    if (bank < 1.15f) {
+        float crossing = 0;
+        // Fords only occupy existing floor: carving the river through
+        // a mesa must never create a route around gates or room locks.
+        if (height <= CanyonTerrain::WalkableHeight) {
+            for (const auto &route : reserved)
+                crossing = std::max(crossing, 1 - smooth(route.radius + 1.5f, route.radius + 3.5f,
+                                                         lineDistance(p, route.a, route.b)));
+        }
+        const float depth = std::lerp(1.7f, .065f, crossing);
+        const float channel = 1 - smooth(-water.width * .65f, 1.15f, bank);
+        // Eroded banks meet the riverbed continuously, including where
+        // the river disappears into the canyon beyond its end rooms.
+        height = std::lerp(height, -depth, channel);
+    }
+    return height;
+}
 } // namespace
 
 Vector3 CanyonTerrain::vertex(int ix, int iz, bool boundaryOnly) const {
@@ -61,11 +121,8 @@ bool CanyonTerrain::blocked(Vector3 p, float radius) const {
         const auto level=basin()->crossing->floor(p,CanyonCrossing::walkingPad(radius));
         if (!level || std::abs(p.y-.85f-*level)>.25f) return true;
     }
-    // The carved river bed lowers the sandstone outside the walkable
-    // trail. Ground pursuers must follow the same path as the player.
-    if(basin() && (radius==pedestalGeometry::PlayerRadius ||
-                   (basin()->ford && basin()->ford->cut(p.x,p.z)<1.)))
-        return !basin()->insideSurvey(p);
+    if(radius==pedestalGeometry::PlayerRadius && basin())
+        return !basin()->insideSurvey(p) || !waterClear(p,p,radius);
     if (height(p.x, p.z) > WalkableHeight || waterBlocked(p))
         return true;
     for (int n = 0; n < 8; ++n) {
@@ -140,6 +197,233 @@ SegmentHit CanyonTerrain::trace(Vector3 from, Vector3 to, float radius, bool bou
             break;
     }
     return {};
+}
+
+// The survey already owns a triangulation. Keep its X/Z coordinates and
+// colours and evaluate the same Roughshod bed profiles at shared vertices.
+void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
+    auto &field=mesh.surface;
+    planCanyonRiver(arena,field);
+    if(field.river.empty() || field.riverRooms.empty())return;
+    const bool boundary=field.riverKind==CanyonRiverKind::Boundary;
+    const auto &course=field.river;
+    auto &f=mesh.ford.emplace();
+    f.room=field.riverRooms[boundary?0:1];
+    const auto &room=arena.rooms[f.room];
+    std::vector<TrailSegment> reserved;
+    for(const auto &path:field.trails)
+        for(size_t i=1;i<path.size();++i)
+            reserved.push_back({path[i-1],path[i],1.5f});
+    // A spillway has a rock back and a plunge pool. Keep both away
+    // from every trail, including elevated stair approaches.
+    auto clearance=[&](Vector3 p) {
+        float d=1000;
+        for(const auto &route:reserved)
+            d=std::min(d,lineDistance(p,route.a,route.b));
+        return d;
+    };
+    if(boundary) {
+        f.across=field.riverOutward;
+        // Interpolate at the centre of the actual bank opening.
+        for(size_t i=1;i<course.size();++i) {
+            const auto &a=course[i-1],&b=course[i];
+            const float u=dot(sub(a.position,room.center),f.tangent());
+            const float v=dot(sub(b.position,room.center),f.tangent());
+            if(u*v>0)continue;
+            const float t=u/(u-v);
+            f.centre=add(a.position,mul(sub(b.position,a.position),t));
+            f.halfSpan=std::lerp(a.width,b.width,t)+1.55f;
+            break;
+        }
+        // End on a sand bar above the opposite waterline. The isolated
+        // landing connects only to this room, never to another passage.
+        for(float d=-f.halfSpan-2;d<f.halfSpan+3;d+=.6f) {
+            auto p=f.at(0,d);
+            const float r=d>=f.halfSpan?3.5f:2.08f;
+            mesh.clearings.push_back({p.x,p.z,r,r});
+        }
+        const float span=std::abs(dot(sub(room.bounds.max,room.bounds.min),f.tangent()));
+        // Feed the river from the sandstone headland beside the opening.
+        const float sign=dot(f.tangent(),{1,0,1})>0?-1.f:1.f;
+        const float offset=dot(f.across,{1,0,1})>0?std::max(10.f,.43f*span):9.8f;
+        const auto target=f.at(sign*offset,0);
+        const auto it=std::min_element(course.begin(),course.end(),[&](const auto &a,const auto &b) {
+            return std::abs(dot(sub(a.position,target),f.tangent()))<
+                   std::abs(dot(sub(b.position,target),f.tangent()));
+        });
+        // The default camera looks north-west. When the inner bank
+        // faces away, use a rock outcrop on the opposite low bank.
+        f.flow=dot(f.across,{1,0,1})>0?f.across:mul(f.across,-1);
+        f.fall=sub(it->position,mul(f.flow,it->width-1.8f));
+    } else {
+        // Find a broad bend in the entrance basin. Both ends of the bridge
+        // must be on the existing floor, clear of the stair, gates and camp.
+        float best=1.e9f;
+        for(size_t i=2;i+2<course.size();++i) {
+            const auto &a=course[i];
+            if(a.width<2.1f || !mesh.insideSurvey(a.position))continue;
+            const auto along=unit(sub(course[i+2].position,course[i-2].position));
+            const Vector3 across{-along.z,0,along.x};
+            const float half=std::max(4.3f,a.width+1.6f);
+            float score=planarDistance(a.position,room.center)-a.width*2;
+            for(float sign:{-1.f,1.f}) {
+                const auto p=add(a.position,mul(across,sign*(half+.5f)));
+                if(!mesh.insideSurvey(p) || mesh.height(p.x,p.z)>.1f)score+=1000;
+                const auto sample=field.riverSample(p);
+                score+=15*std::max(0.f,sample.width+1-sample.distance);
+                if(planarDistance(p,room.objective)<2.f)score+=20;
+            }
+            if(score<best) {
+                f.centre=a.position;
+                f.across=across;
+                f.halfSpan=half;
+                best=score;
+            }
+        }
+        // The channel begins and ends beyond the outer two rooms. Face
+        // the cascade towards the open basin where the valley meets rock.
+        float cost=1.e9f;
+        for(int end:{0,1}) {
+            const auto &outer=arena.rooms[field.riverRooms[end?2:0]];
+            for(size_t j=2;j+2<course.size()/2;++j) {
+                const size_t i=end?course.size()-1-j:j;
+                const auto &site=course[i];
+                if(site.width<1.6f)continue;
+                const auto along=mul(unit(sub(course[i+2].position,course[i-2].position)),end?-1.f:1.f);
+                if(dot(sub(outer.center,site.position),along)<2)break;
+                // At a fork the stream can follow a through trail beyond
+                // the basin. A side inlet lets the road stay open.
+                for(int side:{0,-1,1}) {
+                    const auto flow=side?Vector3{-side*along.z,0,side*along.x}:along;
+                    const auto mouth=sub(site.position,mul(flow,side?site.width-.5f:0.f));
+                    const auto back=sub(mouth,mul(flow,2.4f));
+                    const float distance=std::min(clearance(mouth),clearance(back));
+                    const float score=std::abs(mesh.height(back.x,back.z)-3.5f)+
+                        2*mesh.height(mouth.x,mouth.z)-.8f*dot(flow,{1,0,1})+
+                        (mesh.insideSurvey(back)?10.f:0.f)+(side?2.f:0.f)+
+                        100*std::max(0.f,6.f-distance)+200*std::max(0.f,11.f-planarDistance(mouth,f.centre));
+                    if(score<cost) {
+                        cost=score;f.flow=flow;f.fall=mouth;
+                        f.fallWidth=std::clamp(site.width/3.f,.68f,1.f);
+                    }
+                }
+            }
+        }
+    }
+    for(const auto &r:arena.rooms)if(!r.secret && r.center.y<2.85f)
+        for(auto to:{r.objective,r.entry,r.exit})reserved.push_back({r.center,to,2.f});
+    reserved.push_back({room.center,arena.entrance,2.f});
+    reserved.push_back({f.at(0,-f.halfSpan-1),f.at(0,f.halfSpan+1),1.2f});
+    float minX=1.e6f,minZ=minX,maxX=-minX,maxZ=-minX;
+    for(const auto &a:course) {
+        minX=std::min(minX,a.position.x);maxX=std::max(maxX,a.position.x);
+        minZ=std::min(minZ,a.position.z);maxZ=std::max(maxZ,a.position.z);
+    }
+    auto near=[&](Vector3 p) {
+        return p.x>=minX-13 && p.x<=maxX+13 && p.z>=minZ-13 && p.z<=maxZ+13;
+    };
+    auto carve=[&](Vector3 p) {
+        const auto d=sub(p,f.centre);
+        const float u=std::abs(dot(d,f.tangent())),v=dot(d,f.across);
+        float h=p.y;
+        if(!near(p) && (!boundary || v<0))return h;
+        for(int id:{arena.secretRoom,arena.superSecretRoom})if(id>=0) {
+            const auto &b=arena.rooms[id].bounds;
+            if(p.x>b.min.x-12 && p.x<b.max.x+12 && p.z>b.min.z-12 && p.z<b.max.z+12)return h;
+        }
+        h=boundary?boundaryHeight(arena,field,p,h):interiorHeight(field,p,h,reserved);
+        if(boundary) {
+            // Ease the low far shore into a firm landing and leave the
+            // rest of the deep boundary impassable.
+            const float dist=planarDistance(p,f.at(0,f.halfSpan+2.6f));
+            h=std::lerp(0.f,h,smooth(3.9f,5.6f,dist));
+        }
+        // Lower only the spillway mouth, retaining the cliff at its back.
+        const auto offset=sub(p,f.fall);
+        const float x=dot(offset,f.flow);
+        const float z=std::abs(dot(offset,{-f.flow.z,0,f.flow.x}));
+        if(z<4 && x>-2 && x<3) {
+            const float weight=(1-smooth(1.6f,3.8f,z))*smooth(-2.f,0.f,x)*(1-smooth(.5f,3.f,x));
+            h=std::lerp(h,std::min(h,-.8f),weight);
+        }
+        // Source stairs have walkable wood above the carved ground.
+        // Leave the entire foot and slope dry, including both landings.
+        if(mesh.crossing)for(const auto &rise:mesh.crossing->rises) {
+            const auto local=rise.local(p);
+            if(std::abs(local.x)<3.4f && local.z>rise.Lip-3 && local.z<rise.Foot+2)
+                h=std::max(h,0.f);
+        }
+        if(u<3.7f && std::abs(v)<f.halfSpan+1.6f) {
+            const float end=smooth(f.halfSpan-2.5f,f.halfSpan-.4f,std::abs(v));
+            const float weight=(1-smooth(2.6f,3.7f,u))*(1-smooth(f.halfSpan+.5f,f.halfSpan+1.6f,std::abs(v)));
+            h=std::lerp(h,std::lerp(std::min(h,-.065f),0.f,end),weight);
+        }
+        return h;
+    };
+    // Bisect only edges that straddle the waterline. Both incident faces
+    // use the same endpoint test and the same bed function at each midpoint.
+    // The dry skyline and every unaffected donor facet stay unchanged.
+    struct Vertex { Vector3 source,bed; };
+    auto vertex=[&](Vector3 p) {return Vertex{p,{p.x,carve(p),p.z}};};
+    auto original=std::move(mesh.triangles);
+    mesh.triangles.reserve(original.size());
+    auto emit=[&](auto &&self,const CanyonSurfaceTriangle &face,std::array<Vertex,3> v,int levels)->void {
+        constexpr float water=CanyonTerrain::WaterLevel;
+        const bool wet=v[0].bed.y<water;
+        if(levels>0 && (wet!=(v[1].bed.y<water) || wet!=(v[2].bed.y<water))) {
+            // Four children halve every edge. Keep uncut edges linear so
+            // that a dry neighbour never needs to subdivide for this one.
+            auto midpoint=[&](Vertex a,Vertex b) {
+                auto p=mul(add(a.source,b.source),.5f);
+                if((a.bed.y<water)!=(b.bed.y<water))return vertex(p);
+                return Vertex{p,mul(add(a.bed,b.bed),.5f)};
+            };
+            const auto ab=midpoint(v[0],v[1]),bc=midpoint(v[1],v[2]),ca=midpoint(v[2],v[0]);
+            self(self,face,{v[0],ab,ca},levels-1);
+            self(self,face,{ab,v[1],bc},levels-1);
+            self(self,face,{ca,bc,v[2]},levels-1);
+            self(self,face,{ab,bc,ca},levels-1);
+            return;
+        }
+        auto part=face;
+        for(int i=0;i<3;++i)part.vertices[i]=v[i].bed;
+        // The opposite landscape is now a low sandbank. Remove the
+        // old cliff strata wherever the underlying mesa was levelled.
+        if(part.rock && std::all_of(part.vertices.begin(),part.vertices.end(),[&](Vector3 p){
+            return p.y<=.01f || (boundary && p.y<1.4f && dot(sub(p,f.centre),f.across)>0);
+        }))part.rock=false;
+        mesh.triangles.push_back(part);
+    };
+    for(size_t cell=0;cell+1<mesh.cellOffsets.size();++cell) {
+        auto first=mesh.cellOffsets[cell];
+        mesh.cellOffsets[cell]=mesh.triangles.size();
+        for(size_t i=first;i<mesh.cellOffsets[cell+1];++i) {
+            const auto &face=original[i];
+            const auto &v=face.vertices;
+            emit(emit,face,{vertex(v[0]),vertex(v[1]),vertex(v[2])},2);
+        }
+    }
+    mesh.cellOffsets.back()=mesh.triangles.size();
+    mesh.indexFacets();
+    // Mark two extra cells around all wet
+    // triangles for the short-step movement and placement fast path.
+    mesh.waterCells.resize(mesh.cellOffsets.size()-1);
+    for(int z=0;z+1<field.depth;++z)for(int x=0;x+1<field.width;++x) {
+        const size_t cell=z*(field.width-1)+x;
+        for(auto k=mesh.queryBegin(cell);k<mesh.queryEnd(cell);++k) {
+            const auto &v=mesh.triangles[mesh.queryTriangle(k)].vertices;
+            if(std::min({v[0].y,v[1].y,v[2].y})>=CanyonTerrain::WaterLevel)continue;
+            for(int j=std::max(0,z-2);j<=std::min(z+2,field.depth-2);++j)
+                for(int i=std::max(0,x-2);i<=std::min(x+2,field.width-2);++i)
+                    mesh.waterCells[j*(field.width-1)+i]=1;
+            break;
+        }
+    }
+    for(int j=0;j<field.depth;++j)for(int i=0;i<field.width;++i) {
+        auto p=field.vertex(i,j);
+        field.heights[j*field.width+i]=mesh.height(p.x,p.z);
+    }
+    field.boundaryHeights=field.heights;
 }
 
 void buildCanyon(Arena &arena, bool river) {
@@ -325,34 +609,7 @@ void buildCanyon(Arena &arena, bool river) {
             // than a broad ramp. The foot still starts outside the reserved floor.
             float height = plateau * smooth(.35f, 2.8f + crag, d);
             if (!hiddenPocket&&field->riverKind == CanyonRiverKind::Boundary) {
-                const auto water = field->riverSample(p);
-                const float outward = -water.side;
-                if (outward >= 0) {
-                    // The opposite landscape stays low all the way to the field
-                    // edge. There is no remaining cliff hidden behind the river.
-                    const float lowland = .85f + .3f * std::sin(p.x * .073f + p.z * .031f) +
-                                          .2f * std::sin(p.z * .091f - p.x * .023f);
-                    height = std::lerp(-1.65f, lowland, smooth(water.width * .4f, water.width + 5, outward));
-                } else {
-                    const Vector3 tangent{-field->riverOutward.z, 0, field->riverOutward.x};
-                    float opening = 0;
-                    for (int index : field->riverRooms) {
-                        const auto &room = arena.rooms[size_t(index)];
-                        const auto size = sub(room.bounds.max, room.bounds.min);
-                        const auto local = sub(p, room.center);
-                        const float span = std::abs(dot(size, tangent));
-                        const float reach = std::abs(dot(size, field->riverOutward));
-                        const float across =
-                            1 - smooth(span * .20f, span * .43f, std::abs(dot(local, tangent)));
-                        opening = std::max(opening, across * smooth(reach * .14f, reach * .32f,
-                                                                  dot(local, field->riverOutward)));
-                    }
-                    // Cliff headlands between openings protect passage seals;
-                    // only the exposed room front becomes a level, reachable bank.
-                    height *= 1 - opening;
-                    const float channel = 1 - smooth(water.width * .45f, water.width + 1.2f, -outward);
-                    height = std::lerp(height, -1.65f, channel);
-                }
+                height=boundaryHeight(arena,*field,p,height);
             }
             field->boundaryHeights[size_t(z * field->width + x)] = height;
             for (const auto &r : rocks) {
@@ -365,29 +622,7 @@ void buildCanyon(Arena &arena, bool river) {
             }
             if (field->riverKind == CanyonRiverKind::Interior) {
                 dryHeights[size_t(z * field->width + x)] = height;
-                const auto water = field->riverSample(p);
-                const float bank = water.distance - water.width;
-                // A low, eroded shoulder softens the canyon beside the channel.
-                // It remains raised wherever the original terrain was a wall.
-                if (bank < 7) {
-                    const float shoulder = std::max(.35f, .8f + std::max(0.f, bank) * .45f);
-                    height = std::lerp(std::min(height, shoulder), height, smooth(1.5f, 7.f, bank));
-                }
-                if (bank < 1.15f) {
-                    float crossing = 0;
-                    // Fords only occupy existing floor: carving the river through
-                    // a mesa must never create a route around gates or room locks.
-                    if (height <= CanyonTerrain::WalkableHeight) {
-                        for (const auto &route : reserved)
-                            crossing = std::max(crossing, 1 - smooth(route.radius + 1.5f, route.radius + 3.5f,
-                                                                     lineDistance(p, route.a, route.b)));
-                    }
-                    const float depth = std::lerp(1.7f, .065f, crossing);
-                    const float channel = 1 - smooth(-water.width * .65f, 1.15f, bank);
-                    // Eroded banks meet the riverbed continuously, including where
-                    // the river disappears into the canyon beyond its end rooms.
-                    height = std::lerp(height, -depth, channel);
-                }
+                height=interiorHeight(*field,p,height,reserved);
             }
             field->heights[size_t(z * field->width + x)] = height;
         }

@@ -164,7 +164,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     auto openings=arena.secretPits;
     if(junction&&arena.rails)
         openings.insert(openings.end(),arena.rails->pits.begin(),arena.rails->pits.end());
-    water_.prepare(field,arena.rails?&arena.rails->bounds:nullptr);
+    water_.prepare(field,arena.rails?&arena.rails->bounds:nullptr,junction?&*canyonAppearance_:nullptr);
     auto fragment = withPlayerOcclusion(
         MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction).c_str()).c_str());
     fragment.insert(fragment.find("void main()"),CanyonMaterial);
@@ -262,6 +262,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     if (!field.river.empty())
         for (int z = 0; z < field.depth; ++z)
             for (int x = 0; x < field.width; ++x) {
+                if(junction && !canyonAppearance_->nearWater(field.vertex(x,z)))continue;
                 const auto sample = field.riverSample(field.vertex(x, z));
                 const float weight = std::clamp(1.f - (sample.distance - sample.width) / 4.f, 0.f, 1.f);
                 shores[size_t(z * field.width + x)] = static_cast<unsigned char>(weight * 255);
@@ -346,7 +347,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     // Sand remains visible through faded mesas; the original floor and physics stay intact.
     const Vector3 a{field.x, -.05f, field.z}, b{field.x + (field.width - 1) * field.step, -.05f, field.z},
         c{field.x, -.05f, field.z + (field.depth - 1) * field.step}, d{b.x, -.05f, c.z};
-    if (field.river.empty()) {
+    if (field.river.empty() || junction) {
         terrainBase_ = makeMesh({Triangle{a, d, b}, Triangle{a, c, d}},true);
     } else {
         // The old flat underlay would cap the riverbed. Keep it flat beneath
@@ -397,7 +398,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
         if(const auto &ford=canyonAppearance_->ford) {
             const auto &asset=assets_[size_t(WesternAsset::RockA)];
             const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
-            append(crossingArt::fordMesh(parts,rock,*ford,arena.visualSeed,[&](Vector3 p,float size){
+            append(crossingArt::fordMesh(parts,rock,*canyonAppearance_,arena.visualSeed,[&](Vector3 p,float size){
                 crossingLanterns_.push_back({p,size});
             }),false);
         }

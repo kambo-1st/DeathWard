@@ -1775,6 +1775,8 @@ class Simulation {
     void queueDeathBlast(Enemy &enemy);
     void reconcileDeathBlasts();
     void updateEnvironmentActor(Enemy &enemy,float dt);
+    void fireplaceContact(Vector3 position,float radius,const EnvironmentActorDefinition &rule,
+                          EntityId source,bool touchesGround);
     bool environmentActionsPending() const;
     void updateBloat(Enemy &enemy,float dt);
     void updateCharge(Enemy &enemy,float dt);

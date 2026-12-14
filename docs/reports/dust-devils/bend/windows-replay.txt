@@ -1,0 +1,37 @@
+RECORD 42 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+RECORD 42 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+RECORD 42 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+RECORD 42 floor-4 hp 3 boss 19
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+RECORD 42 floor-5 hp 1 boss 69
+PLAN floor 5 room 2 choice 0 died remaining 2
+ALTERNATE floor 5 room 2 choice 1 ticks 1772
+PLAN floor 5 room 8 choice 0 died remaining 3
+PLAN floor 5 room 8 choice 1 died remaining 6
+ALTERNATE floor 5 room 8 choice 2 ticks 2320
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+RECORD 42 floor-6 hp 1 boss 20
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+RECORD 42 floor-7 hp 1 boss 68
+EVADE floor 7 room 1 tick 217
+EVADE floor 7 room 7 tick 245
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS record seed 42 floors 7 fights 49 visits 84
+REPLAY 42 floor-1 hp 6 boss 20
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+REPLAY 42 floor-2 hp 8 boss 20
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+REPLAY 42 floor-3 hp 8 boss 19
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+REPLAY 42 floor-4 hp 3 boss 19
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+REPLAY 42 floor-5 hp 1 boss 69
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+REPLAY 42 floor-6 hp 1 boss 20
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+REPLAY 42 floor-7 hp 1 boss 68
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS replay seed 42 floors 7 fights 49 visits 84

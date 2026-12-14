@@ -812,15 +812,15 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &e:run.roomEnemies(room))if(e.alive&&CampfireModel::supports(e)&&e.state!=EnemyState::Teleporting)
             campfires.push_back(&e);
     }
-    // This decorative fire uses Black Creek's stone ring. Its sparks and
+    // The entrance fire uses Black Creek's stone ring. Its sparks and
     // point light never occupy an enemy or particle-light slot.
     const auto *basin=run.arena.isCanyonJunction()?westernScene_.canyonAppearance():nullptr;
     const auto *camp=basin && basin->camp && distance(basin->camp->ring,run.player.position)<65 ? &*basin->camp:nullptr;
     std::optional<CanyonCamp> fireScene;
-    if(camp)fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
+    if(camp && !run.arena.rooms.front().flooded)fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
     if(camp || !campfires.empty())campfireModel_.prepare();
     const auto drawCampfires=[&](Shader shader,Texture2D shadowMap) {
-        if(camp) campfireModel_.draw(add(camp->ring,{0,.85f,0}),.82f,shader,shadowMap);
+        if(camp) campfireModel_.draw(camp->contact(),camp->Radius,shader,shadowMap);
         for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap);
     };
     std::vector<const Enemy *> assetEnemies;

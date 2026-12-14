@@ -6,7 +6,7 @@
 namespace dw {
 // Dust Devils ffc1a9f, atmosphere.js campsite() and main.js frame().
 // Flames and embers share geometry. Only the light follows the active room.
-// There is no simulation entity and no dependency on gameplay randomness.
+// The simulation handles contact independently of the cosmetic sparks.
 struct CanyonCamp {
     struct Spark {
         Vector3 position, scale;

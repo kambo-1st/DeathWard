@@ -1,0 +1,11 @@
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+ford room 1 at -4.25923,19.9504 span 4.52068 falls -62.9192,27.5319
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+PASS ford crossing after disk resume
+shore room 8 at -73.6164,-26.9943 span 7.27749 falls -77.5238,-36.8737
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+RIVER MAP water % terrain 87 0 98 visible 87 0 98
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+PASS shore crossing after disk resume

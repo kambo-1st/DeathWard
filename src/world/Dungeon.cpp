@@ -852,44 +852,27 @@ bool Arena::blocked(Vector3 p, float radius) const {
             return true;
     return false;
 }
-static bool clearSegment(const Arena &arena, Vector3 from, Vector3 to, float radius, bool bankSlide) {
-    const auto &canyon = arena.canyon;
-    const auto &walls = arena.walls;
-    if (radius > .25f) {
-        auto crossesPit = [&](Box pit) {
-            pit.min.y = -100;
-            pit.max.y = 100;
-            return segmentBox(from, to, pit, radius).hit;
-        };
-        if (std::any_of(arena.secretPits.begin(), arena.secretPits.end(), crossesPit) ||
-            (arena.rails && std::any_of(arena.rails->pits.begin(), arena.rails->pits.end(), crossesPit)))
-            return false;
-        if (arena.bossRewardPedestal && pedestalGeometry::intersects(from, to, *arena.bossRewardPedestal, radius))
-            return false;
-        for (const auto &room : arena.rooms) {
-            if (room.sourceSecretTemplate == 8 && !room.keeper.destroyed &&
-                segmentBox(from, to, secretKeeperBounds(room), radius).hit)
-                return false;
-            if (room.kind == RoomKind::Shop && !room.keeper.destroyed &&
-                segmentBox(from, to, shopCartGeometry::bounds(room.center), radius).hit)
-                return false;
-            if (room.kind == RoomKind::Power && pedestalGeometry::intersects(from, to, room.objective, radius))
-                return false;
-        }
-        for (const auto &body : arena.movementBodies)
-            if (segmentBox(from, to, body, radius).hit)
-                return false;
-    }
+bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
+    if(radius>.25f)for(auto pit:secretPits){pit.min.y=-100;pit.max.y=100;if(segmentBox(from,to,pit,radius).hit)return false;}
+    if(radius>.25f)for(const auto &site:rooms)if(site.sourceSecretTemplate==8&&!site.keeper.destroyed&&segmentBox(from,to,secretKeeperBounds(site),radius).hit)return false;
+    if(radius>.25f&&bossRewardPedestal&&pedestalGeometry::intersects(from,to,*bossRewardPedestal,radius))return false;
+    if(radius>.25f)for(const auto &room:rooms)if(room.kind==RoomKind::Shop&&!room.keeper.destroyed&&segmentBox(from,to,shopCartGeometry::bounds(room.center),radius).hit)return false;
+    // Low treasure pedestals block grounded bodies, like chests, not sight/tears.
+    if(radius>.25f)for(const auto &room:rooms)if(room.kind==RoomKind::Power&&
+        pedestalGeometry::intersects(from,to,room.objective,radius))return false;
+    if(radius>.25f&&rails)for(auto pit:rails->pits){pit.min.y=-100;pit.max.y=100;if(segmentBox(from,to,pit,radius).hit)return false;}
+    if(radius>.25f)for(const auto &body:movementBodies)
+        if(segmentBox(from,to,body,radius).hit)return false;
     if (canyon) {
         if (radius > .25f) {
-            const bool raised=arena.isCanyonCrossing() && (from.y>1.f || to.y>1.f);
-            if(arena.isCanyonCrossing() && !canyon->basin()->crossing->traversable(
+            const bool raised=isCanyonCrossing() && (from.y>1.f || to.y>1.f);
+            if(isCanyonCrossing() && !canyon->basin()->crossing->traversable(
                     from,to,radius,raised?std::span<const Box>(walls):std::span<const Box>{})) return false;
-            if (!bankSlide && !canyon->waterClear(from, to, radius))
+            if (!canyon->waterClear(from, to, radius))
                 return false;
-            if (arena.isCanyonJunction() && radius==pedestalGeometry::PlayerRadius) {
+            if (isCanyonJunction() && radius==pedestalGeometry::PlayerRadius) {
                 const auto &mesh=*canyon->basin();
-                const int steps=bankSlide ? 1 : std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
+                const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
                 for(int i=1;i<=steps;++i) {
                     const auto p=add(from,mul(sub(to,from),float(i)/steps));
                     if(!mesh.insideSurvey(p)) return false;
@@ -916,16 +899,13 @@ static bool clearSegment(const Arena &arena, Vector3 from, Vector3 to, float rad
             }
             if(raised) return true; // Already tested walls along the walking surface.
         } else if (canyon->trace(from, to, radius).hit ||
-                   (arena.isCanyonCrossing() && canyon->basin()->crossing->trace(from,to,radius).hit))
+                   (isCanyonCrossing() && canyon->basin()->crossing->trace(from,to,radius).hit))
             return false;
     }
     for (const auto &wall : walls)
         if (segmentBox(from, to, wall, radius).hit)
             return false;
     return true;
-}
-bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
-    return clearSegment(*this, from, to, radius, false);
 }
 static SegmentHit traceWithWalls(const Arena &arena,const std::vector<Box> &walls,
                                  Vector3 from,Vector3 to,float radius) {
@@ -955,31 +935,19 @@ Vector3 Arena::move(Vector3 from, Vector3 delta, float radius) const {
         // main.js moveGround (ffc1a9f). A clear diagonal may brush an
         // octagonal pedestal even when the axis-first detour hits it.
         const auto *surface = isCanyonCrossing() ? &*canyon->basin()->crossing : nullptr;
-        constexpr float maxStep = .15f;
-        const int steps = std::max(1, int(std::ceil(std::hypot(delta.x, delta.z) / maxStep)));
+        const int steps = std::max(1, int(std::ceil(std::hypot(delta.x, delta.z) / .15f)));
         const float dx = delta.x / steps, dz = delta.z / steps;
         auto attempt = [&](float x, float z) {
-            const Vector3 requested{from.x + x, from.y, from.z + z};
-            auto p = requested;
-            bool bankSlide = false;
-            if (radius==pedestalGeometry::PlayerRadius) {
-                const auto &mesh = *canyon->basin();
-                mesh.constrain(p);
-                // trail.js projects a single .15 step onto the survey rim.
-                // At a rail end the chord to that projection can dip outside
-                // the two touching arcs. Check the projected landing once,
-                // still sweeping the full step against solids and gates.
-                if (mesh.ford && (p.x != requested.x || p.z != requested.z) &&
-                    (mesh.ford->covers(from.x, from.z) || mesh.ford->covers(p.x, p.z)))
-                    bankSlide = planarDistance(from, p) <= 2 * maxStep && mesh.insideSurvey(from);
-            }
+            Vector3 p{from.x + x, from.y, from.z + z};
+            if (radius==pedestalGeometry::PlayerRadius)
+                canyon->basin()->constrain(p);
             if (surface) {
                 const auto floor = surface->floor(p, CanyonCrossing::walkingPad(radius));
                 if (!floor || std::abs(*floor + .85f - from.y) > .32f)
                     return false;
                 p.y = *floor + .85f;
             }
-            if (blocked(p, radius) || !clearSegment(*this, from, p, radius, bankSlide))
+            if (blocked(p, radius) || !clear(from, p, radius))
                 return false;
             from = p;
             return true;
