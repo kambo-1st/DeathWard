@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the campfire · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1180px;margin:auto;padding:clamp(14px,3vw,34px);background:#101b1c;color:#f8edd9;font:16px/1.5 system-ui,sans-serif}
+header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+a{color:#8fddc8}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:.55em 0 .3em}
+p{max-width:82ch;color:#d4dfd8;margin:.6em 0 1.2em}
+small{font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;color:#ffc16e;font-weight:700}
+button,select{background:#203233;color:inherit;border:1px solid #5b7876;font:inherit;border-radius:4px;padding:.45rem .8rem;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#ffcf80;color:#142222;border-color:#ffc16e}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffc16e;outline-offset:3px}
+nav{margin:1rem 0}
+fieldset{display:flex;border:0;padding:0;gap:.45rem;margin:0}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0}figcaption{padding:0 0 .4em;font-size:1.08rem;font-weight:600}
+img{display:block;width:100%;height:auto;background:#182627}
+dl{margin:.65em 0;display:grid;grid-template-columns:1fr auto;gap:.12em .65em}
+dd{font-variant-numeric:tabular-nums;margin:0;text-align:right}
+dt{color:#a6c9bf}
+dt:nth-of-type(3),dd:nth-of-type(3){color:#ffcf80;font-weight:650}
+footer{padding-top:.8rem;margin-top:1rem;border-top:1px solid #304648}
+@media(max-width:770px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){main{grid-template-columns:1fr}fieldset{flex-wrap:wrap}nav{gap:1em}}
+</style>
+<header><small>Roughshod / Seed 42</small><a id="bridge" href="../trestle/compare.html#bee-camp">Compare from the bridge</a></header>
+<h1>At the campfire</h1>
+<p>Dust Devils uses a ranged cowboy for the bee’s role and a pursuer for the outlaw’s. Roughshod keeps its own models. The larger starting room moves the camp 6.7 units south. Here both cameras follow the fire. Switch the light off to see how much it adds to the actor. The flames stay visible.</p>
+<nav aria-label="Comparison controls">
+<fieldset aria-label="Actor"><button id="bee">Bee</button><button id="coat">Outlaw</button></fieldset>
+<select id="site" aria-label="Position">
+<option value="near">Original spot · 1.64 units</option><option value="side">Side · 1.90 units</option>
+<option value="middle">Middle · 3.25 units</option><option value="edge">Edge · 5.13 units</option><option value="far">Beyond the light · 7.52 units</option>
+</select>
+<fieldset aria-label="Point light"><button id="lit">Light on</button><button id="away">Light off</button></fieldset>
+</nav>
+<main id="frames"></main>
+<footer>
+<p id="note"></p>
+<p>The same 336 × 232 pixel area is shown for each renderer. Brightness runs from 0 to 255. Contrast is the brightness of a seven-pixel band around the silhouette minus the actor’s brightness. A positive value means the actor looks darker than its surroundings.</p>
+<a href="../review.html">Review all ten decisions</a>
+</footer>
+<script src="readings.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let state='lit';
+function choose(){
+ const sample=samples.find(row=>row.name===location.hash.slice(1))||samples.find(row=>row.name==='bee-near');
+ const [who,where]=sample.name.split('-');
+ el('bridge').href='../trestle/compare.html#'+who+'-camp';
+ for(const id of ['bee','coat','lit','away'])el(id).setAttribute('aria-pressed',String(id===who||id===state));
+ el('site').value=where;
+ el('frames').replaceChildren();
+ for(const [key,title] of [['source','Dust Devils'],['windows','Roughshod · Windows'],['linux','Roughshod · Linux']]){
+  const item=sample[key],reading=item[state];
+  const figure=document.createElement('figure'),label=document.createElement('figcaption');
+  const img=document.createElement('img'),link=document.createElement('a'),data=document.createElement('dl');
+  const actor=key==='source'?(who==='bee'?'Ranged cowboy':'Pursuer'):el(who).textContent;
+  label.textContent=title+' · '+actor;
+  link.href=img.src='views/'+reading.file;
+  link.target='_blank';link.rel='noopener';
+  img.alt=actor+' at '+sample.radius+' units in '+title+', '+el(state).textContent;
+  link.append(img);
+  for(const [name,v] of [['Actor',reading.body],['Surround',reading.surround],['Contrast',reading.gap],['Actor gain from light',item.change]]){
+   const dt=document.createElement('dt'),dd=document.createElement('dd');
+   dt.textContent=name;dd.textContent=v.toFixed(2);data.append(dt,dd);
+  }
+  figure.append(label,link,data);el('frames').append(figure);
+ }
+ el('note').textContent=where==='far'?'The point light stops at six units. The actor is outside its reach here.':where==='near'?'This position matches the original Dust Devils camp sample. The earlier comparison measured both locations from the bridge.':'Look at the ground, shadows and nearby plants. These affect contrast even when the actor has similar brightness.';
+}
+for(const who of ['bee','coat'])el(who).onclick=()=>{location.hash=who+'-'+el('site').value};
+for(const light of ['lit','away'])el(light).onclick=()=>{state=light;choose()};
+el('site').onchange=()=>{location.hash=(el('bee').getAttribute('aria-pressed')==='true'?'bee':'coat')+'-'+el('site').value};
+window.onhashchange=choose;
+choose();
+</script>
+</html>

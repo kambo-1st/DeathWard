@@ -44,6 +44,12 @@ code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;c
 </form>
 <details>
 <summary>Play this floor in Roughshod</summary>
+<p>For a fresh run in Timber on Windows, open <b>Play Layout.cmd</b> under <code>%LOCALAPPDATA%&#92;Roughshod&#92;canyon-transfer&#92;timber</code> and press <b id="choice"></b>. On Linux, run this from the repository root.</p>
+<code id="fresh"></code>
+<p>Each launch gets a private save. Try choices 1 and 2 for the same seed at 110% and 111%. Use Esc to open Game Tuning. The map images below are from Ridge.</p>
+</details>
+<details>
+<summary>Reopen a Ridge run or download its preset</summary>
 <p>Start at the entrance. Press M for the terrain map. The gallery controls for discovery, background and window width affect this comparison only. Repeating a command resumes its own save.</p>
 Windows PowerShell
 <code id="win"></code>
@@ -83,11 +89,18 @@ function show(){
  el('metrics').textContent='Drawn pixel overlap '+(100*overlap).toFixed(2)+'% · Mean error '+error.toFixed(2)+' / 255';
  const [seed,count,scale]=key.split('-');
  const tag=el('layout').value;
+ const order=['42-9-110','42-9-111','72-10-75','13-11-110','15-12-150','38-13-75','83-14-111','879-15-150'];
+ el('choice').textContent=String(order.indexOf(tag)+1);
+ el('fresh').textContent='python3 scripts/canyon-review.py --layout '+tag;
  el('file').href='presets/'+tag+'.json';
  const flags=' --short-dev --canyon-expedition --seed '+seed+' --overrides ';
  el('linux').textContent='./build/ridge/deathward'+flags+'build/ridge/presets/'+tag+'.json --save "$PWD/build/ridge/review-'+tag+'.save"';
  el('win').textContent='$r = "$env:LOCALAPPDATA\\Roughshod\\canyon-transfer\\ridge"\n& "$r\\cmake\\Release\\deathward.exe"'+flags+'"$r\\presets\\'+tag+'.json" --save "$r\\review-'+tag+'.save"';
  el('seed').textContent='Seed '+seed+' · '+count+' rooms · '+scale+'% · '+(el('width').value<900?'481':'797')+' px high';
+}
+if(location.hash==='#layouts'){
+ el('layout').value='42-9-110';
+ document.querySelector('details').open=true;
 }
 document.addEventListener('change',show);
 show();

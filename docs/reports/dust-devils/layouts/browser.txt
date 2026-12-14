@@ -1,0 +1,2 @@
+PASS all eight Windows keys, Linux commands, preset links and Ridge images at width 1290
+PASS all eight Windows keys, Linux commands, preset links and Ridge images at width 360

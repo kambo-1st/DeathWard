@@ -172,6 +172,8 @@ On this Windows machine, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\
 
 On Linux, run `./build/timber/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/timber/review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
 
+For a fresh run, open **Play Layout.cmd** in the Timber folder. Choose **1** or **2** to start seed 42 with nine rooms at 110% or 111%. Keys 3–8 open larger layouts. **X** cancels. On Linux, run `python3 scripts/canyon-review.py --layout 42-9-110` or `python3 scripts/canyon-review.py --layout 42-9-111`. The [eight layouts](reports/dust-devils/minimap/compare.html#layouts) show the matching key and command. Each launch starts in a separate save directory and enables Game Tuning. To keep an edit, save a named experiment from the editor.
+
 For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On Linux run
 
 ```sh
@@ -180,6 +182,8 @@ For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On
 ```
 
 This starts at the entrance with 15 sites at 150% size. Press **M** or click the top right map, then **Esc** to return. The [layout comparisons](reports/dust-devils/minimap/compare.html) include launch commands for all eight [editable profiles](reports/dust-devils/minimap/presets). Use a separate save for each experiment. Resuming a save restores its existing settings. These profiles start uncapped unless you add `--fps-cap 60`.
+
+To walk around the entrance fire, open **Play Camp.cmd** in the Timber folder or run `python3 scripts/canyon-review.py camp --short-dev` on Linux. Both start from a private copy. Press **Esc** if paused. The [comparison](reports/dust-devils/firelight/compare.html#bee-near) adds two test actors at measured distances.
 
 For a short visibility check open **Play Crossing.cmd** beside those launchers. The Linux equivalent is `./build/timber/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. It starts the crossing in its own short development session. Check the west stairs, underpass and deck against [the crossing comparisons](reports/dust-devils/trestle/compare.html). This route keeps your saved expedition separate.
 

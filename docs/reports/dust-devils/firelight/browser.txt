@@ -1,0 +1,5 @@
+PASS 20 light and placement combinations, 60 images at width 1290
+PASS 20 light and placement combinations, 60 images at width 360
+PASS both directions and both actors across the two comparisons
+PASS 24 views 118 pair choices
+PASS mobile, 10 decisions, 3 links, offline review export

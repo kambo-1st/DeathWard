@@ -13,14 +13,23 @@ window.review={
     muted=true; start(); mode='paused'; ring.visible=false;
     player.p.rotation.y=0; pose(player,0,false,false,0);
   },
-  view({x,z,playerX,playerZ,deck,role}){
+  view({x,z,playerX,playerZ,deck,role,ring}){
+    // The entrance room can be farther from the bridge in Roughshod.
+    // Read the donor flame group's actual world origin before framing.
+    let anchor;
+    if(ring){
+      const start=terrain.find(a=>a.userData.burn && a.position.x===rooms[0].x && a.position.z===rooms[0].z);
+      anchor=start.children.find(o=>o.isGroup && o.children.length===28 && o.children[27].isSprite)
+        .getWorldPosition(new V());
+      time=0;
+    }
     const place=(x,z)=>{
-      x+=crossing.x; z+=crossing.z;
+      x+=(anchor??crossing).x; z+=(anchor??crossing).z;
       return new V(x,deck?bridgeY(x,z):elevation(x,z),z);
     };
     P.copy(place(playerX,playerZ));
     framing.copy(P);framing.y+=.85;
-    level=cell(P.x,P.z)?.index??0;
+    level=ring?0:cell(P.x,P.z)?.index??0;
     const actors=packs.flatMap(a=>a.members);
     const e=actors.find(a=>a.type===role);
     for(const a of actors)a.p.visible=a===e;
@@ -34,6 +43,16 @@ window.review={
     const pos=e.p.position.clone().project(cam);
     const metadata={role:e.type,scale:e.p.scale.x,height:box.max.y-box.min.y,sole:box.min.y-e.p.position.y,
       floor:e.p.position.y,feet:[(pos.x+1)*innerWidth/2,(1-pos.y)*innerHeight/2]};
+    let away;
+    if(ring){
+      if(fireLight.intensity!==15 || Math.hypot(fireLight.position.x-anchor.x,fireLight.position.z-anchor.z)>1e-5)
+        throw Error('Source camp light and flames disagree');
+      metadata.ring=[anchor.x-crossing.x,anchor.z-crossing.z];
+      level=crossing.north.index;
+      frame(lastFrame); frame(lastFrame);
+      if(fireLight.intensity!==0 || time!==0)throw Error('Source light control');
+      away=R.domElement.toDataURL();
+    }
     const isolated=new T.Scene();
     isolated.overrideMaterial=new T.MeshBasicMaterial({color:0xffffff});
     const add=(p,yaw)=>{
@@ -55,7 +74,7 @@ window.review={
     R.render(isolated,cam);
     const turn=R.domElement.toDataURL();
     isolated.overrideMaterial.dispose();
-    return {photo,mask,turn,metadata};
+    return {photo,mask,turn,metadata,away};
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
@@ -64,9 +83,10 @@ await inspectSource(root,hook,async page=>{
   // Render each distinct reference once in this browser session.
   const rows=[],frames=new Map();
   for(const v of views) {
-    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role]);
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
-    const {photo,mask,turn,metadata}=frames.get(key);
+    const {photo,mask,turn,metadata,away}=frames.get(key);
+    if(v.ring)png(path.join(out,v.name+'-source-away.png'),away);
     for(const [suffix,uri] of [['',photo],['-mask',mask],['-turn',turn]])
       png(path.join(out,v.name+'-source'+suffix+'.png'),uri);
     rows.push({name:v.name,...metadata});

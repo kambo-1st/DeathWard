@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open a fresh copy of a recorded encounter with its matching desktop build."""
+"""Play a saved encounter or start a canyon layout with a private save."""
 import argparse
 import os
 from pathlib import Path
@@ -16,9 +16,16 @@ def main():
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
                         help='Open the separate seed 15 stair test with the earlier fights skipped')
+    parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
+                        help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+    if args.layout is not None:
+        if args.fight or args.list or args.landing:
+            parser.error('Choose either a new layout or a checkpoint')
+        if not re.fullmatch(r'[0-9]+-[0-9]+-[0-9]+', args.layout):
+            parser.error('Use a saved layout name such as 42-9-111')
     root = args.root
     if root is None:
         root = (Path(os.environ['LOCALAPPDATA']) / 'Roughshod/canyon-transfer'
@@ -31,7 +38,9 @@ def main():
             if not binary.is_file():
                 continue
             report = candidate / 'reopen.log'
-            if args.landing:
+            if args.layout:
+                ready = (candidate / 'presets' / (args.layout + '.json')).is_file()
+            elif args.landing:
                 ready = (candidate / 'landing' / 'landing.save').is_file()
             else:
                 ready = report.is_file() and 'PASS reopened ' in report.read_text(errors='replace')
@@ -50,7 +59,12 @@ def main():
     camp = root / 'canyon-play-camp' / 'camp.save'
     if camp.is_file():
         saves['42-1-camp'] = camp
-    if args.landing:
+    if args.layout:
+        key = 'layout-' + args.layout
+        profile = root / 'presets' / (args.layout + '.json')
+        if not profile.is_file():
+            parser.error(f'Missing layout {profile}')
+    elif args.landing:
         if args.fight or args.list:
             parser.error('Use --landing alone for the stair test')
         key = 'landing'
@@ -74,12 +88,15 @@ def main():
         parser.error(f'Missing executable {game}')
     session = Path(tempfile.mkdtemp(prefix=f'review-{key}-', dir=root))
     save = session / 'campaign.save'
-    shutil.copyfile(saves[key], save)
-    print(f'Playing {key} with a private save in {session}', flush=True)
     command = [str(game), '--canyon-expedition', '--save', str(save)]
+    if args.layout:
+        command.extend(['--seed', args.layout.split('-')[0], '--overrides', str(profile)])
+    else:
+        shutil.copyfile(saves[key], save)
+    print(f'Playing {key} with a private save in {session}', flush=True)
     if args.mute:
         command.append('--mute')
-    if args.short_dev:
+    if args.short_dev or args.layout:
         command.append('--short-dev')
     if os.name == 'posix':
         os.chdir(game.parent)

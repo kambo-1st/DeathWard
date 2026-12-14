@@ -44,7 +44,7 @@ void edgeThrow(Arena arena) {
     arena.canyon.reset();
     check(!thrownStepClear(arena,start,start,radius,0),"other arenas retain original bounds");
 }
-void travel(int seed,float scale,int minimum,int maximum) {
+void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false) {
     Simulation s(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
@@ -61,6 +61,18 @@ void travel(int seed,float scale,int minimum,int maximum) {
         const auto context="seed "+std::to_string(seed)+" floor "+std::to_string(level+1)+" scale "+std::to_string(scale);
         std::cout<<"WALK "<<context<<" rooms "<<a.roomCount()<<" boss "<<a.profile.bossMonster.type<<std::endl;
         check(a.visualSeed==s.expedition.floorSeed(level)&&a.roomCount()==s.expedition.roomsOnFloor(level),"schedule");
+        if(recordLayout) {
+            // Record the public graph before paying any locks. The neighbouring
+            // size must actually resize the entrance while retaining these IDs.
+            const auto &bounds=a.rooms.front().bounds;
+            std::cout<<"LAYOUT "<<bounds.max.x-bounds.min.x<<" "<<bounds.max.z-bounds.min.z
+                     <<" "<<a.visualSeed<<" "<<a.profile.bossMonster.type;
+            for(const auto &room:a.rooms)if(!room.secret)
+                std::cout<<' '<<static_cast<int>(room.kind);
+            for(const auto &p:a.passages)if(!p.secret)
+                std::cout<<' '<<p.rooms[0]<<(p.locked?'L':'-')<<p.rooms[1];
+            std::cout<<std::endl;
+        }
         if(seed==15 && level==3 && scale==1.5f && minimum==10 && maximum==10) {
             const Box old{{-15.962663f,0,-12.448848f},{-14.125163f,1.155f,-10.611348f}};
             check(obstructsCanyonLanding(a,1,old),"original pile should overlap the west stair");
@@ -129,14 +141,16 @@ void travel(int seed,float scale,int minimum,int maximum) {
 int main(int argc,char **argv) {
     if(argc==2 && std::string(argv[1])=="--roads") { canyonRoad::dump(); return 0; }
     if(argc==2 && std::string(argv[1])=="--motion") { canyonMotion::samples(true); return 0; }
-    if(argc==5 && std::string(argv[1])=="--walk") {
-        const int seed=std::stoi(argv[2]),percent=std::stoi(argv[3]),span=std::stoi(argv[4]);
+    if((argc==5 || argc==6) && std::string(argv[1])=="--walk") {
         try {
-            if(span && (span<10||span>20||span%2))throw std::invalid_argument("0 or an even tile span from 10 to 20");
-            travel(seed,percent/100.f,span/2,span/2);
+            const int seed=std::stoi(argv[2]),percent=std::stoi(argv[3]),span=std::stoi(argv[4]);
+            const int maximum=argc==6?std::stoi(argv[5]):span;
+            if((span || maximum) && (span<10||maximum>20||span>maximum||span%2||maximum%2))
+                throw std::invalid_argument("0 or an ordered range of even tile spans from 10 to 20");
+            travel(seed,percent/100.f,span/2,maximum/2,argc==6);
             return 0;
         } catch(const std::exception &e) {
-            std::cerr<<"FAIL "<<seed<<" "<<percent<<" "<<e.what()<<std::endl;
+            std::cerr<<"FAIL "<<argv[2]<<" "<<argv[3]<<" "<<e.what()<<std::endl;
             return 1;
         }
     }

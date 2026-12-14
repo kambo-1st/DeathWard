@@ -1,0 +1,10 @@
+PASS Linux recorded camp loaded on floor 1
+Window Roughshod | Canyon expedition for private camp, pid 78748
+Snapshot changed
+RESUME 42-1-camp room 1 hp 6 threats 0
+PASS reopened 1 canyon previews
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 895A9644717173405FD02244D0D344596E1DC2FCBFB77A37643233FD78AFE8CB
+build/timber/canyon-play-camp/camp.save: OK
+/mnt/c/Users/bohus/AppData/Local/Roughshod/canyon-transfer/timber/canyon-play-camp/camp.save: OK

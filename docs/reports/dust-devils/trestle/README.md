@@ -6,12 +6,14 @@
 
 ## Play it
 
-On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\timber`. The main executable is `cmake\Release\deathward.exe`. The four shortcuts in the parent folder select distinct tests.
+On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\timber`. The main executable is `cmake\Release\deathward.exe`. The six shortcuts in the parent folder select distinct tests.
 
 | Shortcut | What to try |
 | --- | --- |
+| Play Camp.cmd | Walk around the entrance fire. Compare the light on the player with [the controlled actor views](../firelight/compare.html#bee-near). |
 | Play Crossing.cmd | Follow the track under the bridge. Take the west stair. Cross the deck and descend. Watch the transition from transparent to solid boards. |
 | Play Canyon.cmd | Play the seed 42 expedition with the existing loadout. Take 1 → 5 beneath the bridge. Clear 5 and climb to 3. |
+| Play Layout.cmd | Choose one of [eight editable layouts](../minimap/compare.html#layouts) for a fresh run. Keys 1 and 2 compare 110% with 111% on seed 42. |
 | Play Wide Canyon.cmd | Open the map on seed 879 with 15 rooms at 150% size. |
 | Play Stair.cmd | Resume a private copy of the fourth-floor stair test. Press Esc to walk. The earlier fights were skipped for this test. |
 
@@ -56,11 +58,11 @@ The brightness readings use RGB weights 0.2126, 0.7152 and 0.0722 on a 0–255 s
 | [Player in bridge shade](compare.html#hero-shade) | 49.44 | 61.46 | 54.97 | 55.41 |
 | [Outlaw on deck](compare.html#coat-deck) | −2.21 | 49.06 | 4.38 | 4.87 |
 | [Outlaw by lamp](compare.html#coat-lamp) | −8.69 | 38.62 | 6.46 | 7.13 |
-| [Bee by the camp site](compare.html#bee-camp) | 51.59 | 25.74 | 25.74 | 26.07 |
+| [Bee, bridge coordinates](compare.html#bee-camp) | 51.59 | 25.74 | 25.74 | 26.07 |
 
 The [isolated exposure test](exposure.tsv) uses the **new** deck and lamps on both sides of the material change. Across eight views the neutral outlaw’s mean absolute body brightness error went from 30.114 to 2.865 on Linux and measured 2.830 on Windows. The same material factor applies at every location. Champion, hit and status colours keep their own rules. The two negative reference values above still have the opposite sign in Roughshod.
 
-The bee’s body brightness differed by less than four points on average. Its background differs more. At the reference camp site the short crossing has scrub where the donor has a fire. The [generated expedition camp](../camp/README.md) is a separate placement. The player still contrasts more strongly on the west rim and less strongly on the stair. Review those transitions in motion. Animal scale still uses projected area across eight directions.
+The bee’s body brightness differed by less than four points on average. The two fires are offset by 6.70 units because the start rooms have different dimensions. The table keeps the bridge fixed, which places only the Dust Devils ranged cowboy within the firelight. At [the same distance from each fire](../firelight/compare.html#bee-near) its contrast is 51.59 in Dust Devils, 51.37 on Linux and 51.81 on Windows. The [generated expedition camp](../camp/README.md) is playable separately. The player still contrasts more strongly on the west rim and less strongly on the stair. Review those transitions in motion. Animal scale still uses projected area across eight directions.
 
 [All signed differences](summary.txt) · [Per-view data](readings.js) · [Browser check](browser.txt)
 

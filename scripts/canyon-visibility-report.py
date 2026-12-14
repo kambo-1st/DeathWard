@@ -10,11 +10,14 @@ def check(ok, label):
         raise ValueError(label)
 
 
-def capture(folder, name, engine, faded=False):
+def capture(folder, name, engine, faded=False, *, away=False):
     key = folder / (name + "-" + engine)
     with Image.open(str(key) + "-mask.png") as original:
         mask = original.convert("L").point(lambda x: 255 if x >= 128 else 0)
     suffix = "-under" if faded and engine == "source" else ""
+    if away:
+        check(not faded, "inactive light and bridge modes are separate")
+        suffix = "-away"
     with Image.open(str(key) + suffix + ".png") as original:
         frame = original.convert("RGB")
     check(frame.size == mask.size == (1280, 800), name + " dimensions")

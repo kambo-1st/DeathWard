@@ -1368,7 +1368,8 @@ struct CanyonActorChecks {
 } // namespace dw
 
 namespace junction {
-inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,bool visibility=false) {
+enum class CastReview { All, Visibility, Firelight };
+inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game.rememberBalancePreset();
@@ -1580,8 +1581,29 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"bee-west",14,0,2,-11,-2,-15,-3}, {"bee-step",14,0,2,-15,-8.2f,-15,-11.2f},
         {"bee-camp",14,0,2,-2,9,-5,12}, {"bee-sand",14,0,2,3,12,-1,16},
     };
-    const std::span<const CastView> views=visibility?std::span<const CastView>(contrastViews):
-        std::span<const CastView>(fullCast);
+    // Keep the original bridge-relative measurements. In this additional
+    // series both actors and the camera move with the actual entrance ring.
+    // The first offset reproduces the donor's original (-2,9) sample.
+    constexpr float x=1.546456f,z=-.550511f;
+    const CastView fireViews[]={
+        {"coat-near",10,0,1,x,z,x-3,z+3}, {"bee-near",14,0,2,x,z,x-3,z+3},
+        {"coat-side",10,0,1,.6f,1.8f,-2.4f,4.8f}, {"bee-side",14,0,2,.6f,1.8f,-2.4f,4.8f},
+        {"coat-middle",10,0,1,3.2f,z,.2f,z+3}, {"bee-middle",14,0,2,3.2f,z,.2f,z+3},
+        {"coat-edge",10,0,1,5.1f,z,2.1f,z+3}, {"bee-edge",14,0,2,5.1f,z,2.1f,z+3},
+        {"coat-far",10,0,1,7.5f,z,4.5f,z+3}, {"bee-far",14,0,2,7.5f,z,4.5f,z+3},
+    };
+    const bool firelight=mode==CastReview::Firelight;
+    std::span<const CastView> views=fullCast;
+    if(mode==CastReview::Visibility)views=contrastViews;
+    if(firelight)views=fireViews;
+    if(mode!=CastReview::All)require(!out.empty(),"comparison needs output");
+    Vector3 origin{};
+    if(firelight) {
+        const auto &camp=s.arena.canyon->basin()->camp;
+        require(camp && s.room==CanyonCrossing::South && game.canyonSceneTime==0,"lit start");
+        origin=camp->ring;
+        std::cout<<"FIXED ring "<<origin.x<<" "<<origin.z<<std::endl;
+    }
     std::set<std::string> captureNames;
     for(const auto &view:views)
         require(captureNames.emplace(view.name).second,std::string("duplicate cast capture ")+view.name);
@@ -1598,6 +1620,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     for(const auto &v:views) {
         const std::string name=v.name;
         auto at=[&](float x,float z) {
+            x+=origin.x;z+=origin.z;
             auto h=crossing.floor({x,v.deck?4.f:.85f,z},0.f);
             require(bool(h),"standing surface "+name);
             return Vector3{x,*h+.85f,z};
@@ -1656,6 +1679,19 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         if(!out.empty())CanyonCliffCapture::frame(out/(name+"-roughshod.png"));
         else EndDrawing();
         require(snapshot()==before,"rendering changed simulation "+name);
+        if(firelight) {
+            // Inactive-room control at precisely the same pose and time.
+            // No simulation step. The visible camp and halo must remain.
+            const auto start=s.room;
+            s.room=CanyonCrossing::North;
+            const auto inactive=snapshot();
+            BeginDrawing();
+            renderer.draw(game);
+            CanyonCliffCapture::frame(out/(name+"-roughshod-away.png"));
+            require(snapshot()==inactive && game.canyonSceneTime==0,"inactive control changed state");
+            s.room=start;
+            require(snapshot()==before,"room control leaked");
+        }
         if(out.empty())continue;
         auto isolate=[&](const std::string &suffix,const auto &draw) {
             BeginDrawing();ClearBackground(BLACK);BeginMode3D(cam);
@@ -1674,16 +1710,19 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             }
         });
         if(&v!=views.data())manifest<<",\n";
-        manifest<<"{\"name\":\""<<name<<"\",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
+        manifest<<"{\"name\":\""<<name<<"\"";
+        if(firelight)manifest<<",\"ring\":["<<origin.x<<','<<origin.z<<']';
+        manifest<<",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
                 <<",\"floor\":"<<floor<<",\"height\":"<<size.y<<",\"sole\":"<<bottom
                 <<",\"feet\":["<<feet.x<<","<<feet.y<<"]}";
     }
     if(!out.empty())manifest<<"\n]\n";
-    if(visibility) {
-        require(manifest.good()&&!out.empty(),"visibility capture needs output");
+    if(mode!=CastReview::All) {
+        require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
-        std::cout<<"PASS two actors in eight locations each\n";
+        std::cout<<(firelight?"PASS two actors at five camp offsets, active and inactive\n":
+                            "PASS two actors in eight locations each\n");
         return;
     }
     CanyonActorChecks::insects(s,models);

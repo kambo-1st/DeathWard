@@ -1,0 +1,20 @@
+Linux PASS 48 native images identical outside FPS. FPS changed in 15
+Windows PASS 48 native images identical outside FPS. FPS changed in 15
+PASS 48 source images identical
+PASS two actors at five camp offsets, active and inactive
+Signed contrast by site · Dust Devils, Linux, Windows
+coat-near 32.435 36.971 37.545
+bee-near 51.585 51.366 51.812
+coat-side 36.47 35.844 36.54
+bee-side 64.266 51.379 51.967
+coat-middle 18.826 42.139 42.77
+bee-middle 46.603 56.249 56.862
+coat-edge 30.2 20.89 21.443
+bee-edge 56.297 40.783 41.317
+coat-far 37.635 40.599 41.216
+bee-far 61.979 51.465 52.085
+PASS 10 matched views, 3 renderers, 2 light states, 60 lossless crops
+Linux PASS 186 actor views with 7 support checks
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918
+Windows PASS 186 actor views with 7 support checks
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918
