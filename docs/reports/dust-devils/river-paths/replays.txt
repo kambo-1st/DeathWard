@@ -1,0 +1,17 @@
+1 0 PASS replay seed 1 floors 7 fights 49 visits 84
+2 1 PLAN floor 6 room 7 choice 1 died remaining 13 PLAN floor 6 room 7 choice 2 died remaining 16 FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 16
+3 0 PASS replay seed 3 floors 4 fights 29 visits 48
+5 0 PASS replay seed 5 floors 5 fights 36 visits 61
+10 0 PASS replay seed 10 floors 6 fights 43 visits 72
+13 0 PASS replay seed 13 floors 5 fights 36 visits 61
+14 0 PASS replay seed 14 floors 8 fights 58 visits 99
+15 1 PLAN floor 8 room 8 choice 2 died remaining 6 chain 108 depth 17 effect 3: generation limit FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 6
+38 0 PASS replay seed 38 floors 5 fights 36 visits 61
+41 0 PASS replay seed 41 floors 8 fights 58 visits 99
+42 0 PASS replay seed 42 floors 7 fights 49 visits 84
+43 0 PASS replay seed 43 floors 6 fights 43 visits 72
+69 0 PASS replay seed 69 floors 4 fights 29 visits 48
+81 0 PASS replay seed 81 floors 6 fights 43 visits 72
+82 0 PASS replay seed 82 floors 5 fights 36 visits 61
+83 0 PASS replay seed 83 floors 5 fights 36 visits 61
+879 0 PASS replay seed 879 floors 8 fights 58 visits 99

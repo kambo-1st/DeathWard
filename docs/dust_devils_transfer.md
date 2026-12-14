@@ -19,6 +19,9 @@
 
 ## Current playable review
 
+**15 December · [Small-room stair and river turn](reports/dust-devils/river-paths/README.md)**
+The wider navigation test found flooded stair approaches on compact boundary layouts and an early turn into deep water on seed 273. The first eight failing walks passed on the updated Linux build. The [matched seed 61 views](reports/dust-devils/river-paths/README.md) show the bank before and after the change. Wider checks remain in progress. In the separate normal-damage test of the earlier build the automated player finished 15 of 17 campaigns and died on seeds 2 and 15.
+
 **15 December · [Roughshod rivers and fire contact](reports/dust-devils/bend/README.md)**
 
 The main canyon expedition uses the original Roughshod seed choice between a winding, three-room stream and a boundary river. The old straight crossing trial is retired. Water follows the terrain, with the Dust Devils waterfall, timber bridge, lanterns and surface details fitted locally. The entrance campfire now uses the same contact damage as a lit fireplace. Visual approval of both courses remains open.

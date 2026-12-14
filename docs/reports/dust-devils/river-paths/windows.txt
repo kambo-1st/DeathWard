@@ -1,0 +1,18 @@
+approach mean absolute RGB error Windows to Linux 0.23930/255
+ascent mean absolute RGB error Windows to Linux 0.36217/255
+win-bank PASS test setup, landing save, ascent and upper encounter
+win-large PASS test setup, landing save, ascent and upper encounter
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+Test project E:/Roughshod/canyon-transfer/work/cmake
+    Start 204: canyon_fire_walk
+    Start 205: canyon_ford
+1/4 Test #204: canyon_fire_walk .................   Passed    5.92 sec
+    Start 206: canyon_river_stair
+2/4 Test #206: canyon_river_stair ...............   Passed    8.56 sec
+    Start 207: canyon_river_turn
+3/4 Test #207: canyon_river_turn ................   Passed   16.23 sec
+4/4 Test #205: canyon_ford ......................   Passed   83.57 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  83.81 sec

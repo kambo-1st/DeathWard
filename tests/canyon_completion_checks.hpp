@@ -1058,18 +1058,21 @@ inline void hatch(const std::filesystem::path &directory,const std::filesystem::
 }
 // A visual fixture only. Skip the earlier fights so the reviewer can start
 // on the lower landing. The campaign walks and earned saves stay separate.
-inline void stairLanding(const std::filesystem::path &dir,const std::filesystem::path &out) {
+inline void stairLanding(const std::filesystem::path &dir,const std::filesystem::path &out,bool river=false) {
     std::filesystem::create_directories(out);
     auto game=std::make_unique<Game>(dir/"landing.save");
     game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
-    game->balanceDraft.roomSizeScale=1.5f;
-    game->balanceDraft.roomMinHalfTiles=game->balanceDraft.roomMaxHalfTiles=10;
+    const float scale=river?.75f:1.5f;
+    const int tiles=river?5:10;
+    const int floor=river?0:3;
+    game->balanceDraft.roomSizeScale=scale;
+    game->balanceDraft.roomMinHalfTiles=game->balanceDraft.roomMaxHalfTiles=tiles;
     game->rememberBalancePreset();
     game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-    game->seedText="15";
+    game->seedText=river?"61":"15";
     game->enableCanyonExpedition(false);
     auto &s=*game->run;
-    for(int depth=0;depth<3;++depth) {
+    for(int depth=0;depth<floor;++depth) {
         s.jumpDebug(s.finalRoom());
         s.clearRoomDebug();
         s.floorExitRequested=true;
@@ -1077,8 +1080,9 @@ inline void stairLanding(const std::filesystem::path &dir,const std::filesystem:
     }
     constexpr int link=CanyonCrossing::Stairs;
     const auto &stair=s.arena.passages.at(link);
-    require(s.floor==3 && s.arena.roomCount()==12 && s.roomSizeScale==1.5f &&
-            s.roomMinHalfTiles==10 && s.roomMaxHalfTiles==10 && stair.rooms[0]==1,"stair preview layout");
+    require(s.floor==floor && s.arena.roomCount()==(river?9:12) && s.roomSizeScale==scale &&
+            s.roomMinHalfTiles==tiles && s.roomMaxHalfTiles==tiles && stair.rooms[0]==(river?4:1),"stair preview layout");
+    if(river)require(s.arena.canyon->riverKind==CanyonRiverKind::Boundary,"boundary stair preview");
     s.jumpDebug(stair.rooms[0]);
     if(!s.roomClear)s.clearRoomDebug();
     auto walk=[&](Vector3 target) {
@@ -1088,7 +1092,6 @@ inline void stairLanding(const std::filesystem::path &dir,const std::filesystem:
     const auto foot=s.arena.doorApproach(link,0),top=s.arena.doorApproach(link,1);
     walk(foot);
     require(s.roomClear && !s.godMode && distance(s.player.position,foot)<.08f,"walk to lower landing");
-    require(!s.arena.path(s.player.position,top,.48f).empty(),"stair obstructed");
     s.developmentOverrideProfile=game->currentOverrides().json();
     s.checkpointNeeded=false;
     const auto bytes=encodeExpedition(s,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub);
@@ -1098,7 +1101,7 @@ inline void stairLanding(const std::filesystem::path &dir,const std::filesystem:
     const auto file=out/"landing.save";
     std::filesystem::copy_file(dir/"landing.save",file,std::filesystem::copy_options::overwrite_existing);
     auto reopened=std::make_unique<Game>(file);
-    require(reopened->paused && reopened->run && reopened->run->floor==3 &&
+    require(reopened->paused && reopened->run && reopened->run->floor==floor &&
             !reopened->run->godMode && distance(reopened->run->player.position,foot)<.08f,"resume on landing");
     auto renderer=std::make_unique<Renderer>();
     auto frame=[&](const char *name) {
@@ -1108,6 +1111,7 @@ inline void stairLanding(const std::filesystem::path &dir,const std::filesystem:
         CanyonCliffCapture::frame(out/name);
     };
     frame("approach.png");
+    require(!s.arena.path(s.player.position,top,.48f).empty(),"stair obstructed");
     walk(top);
     require(!s.roomClear && s.room==CanyonCrossing::West && !stair.open() && !s.dead,
             "upper encounter starts and seals");

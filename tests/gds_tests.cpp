@@ -142,12 +142,13 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if((argc==3 && (std::string_view(argv[1])=="--canyon-landing" || std::string_view(argv[1])=="--canyon-sites")) ||
+        if((argc==3 && (std::string_view(argv[1])=="--canyon-landing" || std::string_view(argv[1])=="--canyon-bank" ||
+                        std::string_view(argv[1])=="--canyon-sites")) ||
            ((argc==2 || argc==3) && std::string_view(argv[1])=="--canyon-ford")) {
             if(std::string_view(argv[1])=="--canyon-ford")
                 junction::sites::river(directory,argc==3?std::filesystem::path(argv[2]):directory/"river");
             else if(std::string_view(argv[1])=="--canyon-sites")junction::sites::review(directory,argv[2]);
-            else junction::completion::stairLanding(directory,argv[2]);
+            else junction::completion::stairLanding(directory,argv[2],std::string_view(argv[1])=="--canyon-bank");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

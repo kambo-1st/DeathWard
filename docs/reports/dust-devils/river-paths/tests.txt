@@ -1,0 +1,13 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 206: canyon_ford
+    Start 205: canyon_fire_walk
+    Start 207: canyon_river_stair
+1/4 Test #205: canyon_fire_walk .................   Passed    2.97 sec
+    Start 208: canyon_river_turn
+2/4 Test #207: canyon_river_stair ...............   Passed    4.48 sec
+3/4 Test #208: canyon_river_turn ................   Passed    8.06 sec
+4/4 Test #206: canyon_ford ......................   Passed   46.03 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  46.04 sec

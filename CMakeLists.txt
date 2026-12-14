@@ -1372,6 +1372,10 @@ if(BUILD_TESTING)
     add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)
     add_test(NAME canyon_fire_walk COMMAND deathward_canyon_travel_tests --fires)
     add_test(NAME canyon_ford COMMAND deathward_canyon_travel_tests --ford)
+    # A boundary bend over the west stair and a near-tangent shore turn
+    # on the approach to a locked room. Both require real movement.
+    add_test(NAME canyon_river_stair COMMAND deathward_canyon_travel_tests --walk 18 75 10)
+    add_test(NAME canyon_river_turn COMMAND deathward_canyon_travel_tests --walk 273 110 14 18)
     add_test(NAME canyon_river_map COMMAND deathward_gds_tests --canyon-ford)
     add_test(NAME canyon_atlas COMMAND deathward_gds_tests --canyon-atlas)
     add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)

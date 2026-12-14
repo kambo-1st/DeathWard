@@ -346,6 +346,18 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             const float weight=(1-smooth(1.6f,3.8f,z))*smooth(-2.f,0.f,x)*(1-smooth(.5f,3.f,x));
             h=std::lerp(h,std::min(h,-.8f),weight);
         }
+        // The fixed stair and chute can extend beyond a small perimeter
+        // room. Follow the actual fork and its 2.35-wide survey cuts so
+        // the bank reaches the timber even when the channel bends inland.
+        if(boundary && mesh.crossing && h<0) {
+            float distanceToTrail=4;
+            for(int id:{CanyonCrossing::Stairs,CanyonCrossing::Chute}) {
+                const auto &path=field.trails[id];
+                for(size_t i=1;i<path.size();++i)
+                    distanceToTrail=std::min(distanceToTrail,lineDistance(p,path[i-1],path[i]));
+            }
+            h*=smooth(2.35f,4.f,distanceToTrail);
+        }
         // Source stairs have walkable wood above the carved ground.
         // Leave the entire foot and slope dry, including both landings.
         if(mesh.crossing)for(const auto &rise:mesh.crossing->rises) {
