@@ -1,0 +1,6 @@
+PASS 1280 x 800 576 captures, 384 comparison settings, preset commands, links, metrics and width
+PASS 390 x 844 576 captures, 384 comparison settings, preset commands, links, metrics and width
+PASS 1280 x 800 20 minimap, five map and five HUD pairs, slider, size, background and direct links
+PASS 390 x 844 20 minimap, five map and five HUD pairs, slider, size, background and direct links
+PASS 1280 x 800 10 sections, 30 local links, six launcher commands, section navigation, notes and JSON download
+PASS 390 x 844 10 sections, 30 local links, six launcher commands, section navigation, notes and JSON download

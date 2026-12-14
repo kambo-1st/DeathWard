@@ -1,0 +1,18 @@
+fresh started
+Exit 0
+reload started
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 18539EBA88318817FF623EA206A8AA80B64625637824BF0B94EF7D0457433502
+10-2-nest started
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 2D486FC7478A81A0CAE0A2E621F3580A365DC89807E7323547EDC899F86A2E3E
+42-1-boss started
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 6879F88DDD2C5F5E12247604DBCF7B47E648CD565D50AF7CDCFF933AE135362A
+15-4-lastcast started
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume 78E3262165E1A487C3D5B989AD8DF717E25DB92DA936114ECFF630A8F3C63E4F

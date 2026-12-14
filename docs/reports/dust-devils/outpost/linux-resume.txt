@@ -1,0 +1,26 @@
+292 available
+ambiguous and invalid keys refused
+FRAME 1440 900 many colours True attempt 2
+outpost-play-helper-hive 440401 4194311 0 119729
+PASS hive independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+outpost-play-helper-bullrush 440438 4194311 0 145301
+PASS bullrush independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+outpost-play-helper-snowbound 440474 4194311 0 334032
+PASS snowbound independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 2
+outpost-play-helper-tether 440545 4194311 0 131432
+PASS tether independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+outpost-play-helper-upheaval 440587 4194311 0 172854
+PASS upheaval independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+outpost-play-helper-tilt 440636 4194311 0 118724
+PASS tilt independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 3
+outpost-play-helper-greenglaze 440695 4194311 0 156084
+PASS greenglaze independent save and starting snapshot preserved
+FRAME 1440 900 many colours True attempt 1
+outpost-play-helper-leather 440863 4194311 0 125767
+PASS leather independent save and starting snapshot preserved

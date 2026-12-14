@@ -1,0 +1,23 @@
+Seed	Last recorded floor	Outcome
+9	floor-3	FAIL Canyon junction: combat in room 6 hp 8.000000 remaining 1
+12	floor-6	FAIL Canyon junction: combat in room 6 hp 7.000000 remaining 1
+17	floor-4	PASS replay seed 17 floors 4 fights 29 visits 48
+26	floor-3	FAIL Canyon junction: combat in room 7 hp 4.000000 remaining 1
+31	floor-7	PASS replay seed 31 floors 7 fights 49 visits 84
+32	floor-6	PASS replay seed 32 floors 6 fights 43 visits 72
+35	floor-8	PASS replay seed 35 floors 8 fights 58 visits 99
+44	floor-8	PASS replay seed 44 floors 8 fights 58 visits 99
+49	floor-3	FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 5
+51	floor-6	PASS replay seed 51 floors 6 fights 43 visits 72
+52	floor-3	FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 5
+53	floor-4	PASS replay seed 53 floors 4 fights 29 visits 48
+60	floor-7	PASS replay seed 60 floors 7 fights 49 visits 84
+65	floor-6	FAIL Canyon junction: combat in room 2 hp 0.000000 remaining 7
+84	floor-7	FAIL Canyon junction: combat in room 5 hp 0.000000 remaining 3
+91	floor-5	PASS replay seed 91 floors 5 fights 36 visits 61
+93	floor-8	FAIL Canyon junction: combat in room 2 hp 0.000000 remaining 6
+94	floor-3	FAIL Canyon junction: combat in room 5 hp 8.000000 remaining 1
+101	floor-7	FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 5
+111	floor-8	PASS replay seed 111 floors 8 fights 58 visits 99
+121	floor-7	PASS replay seed 121 floors 7 fights 49 visits 84
+124	floor-2	FAIL Canyon junction: combat in room 6 hp 8.000000 remaining 3

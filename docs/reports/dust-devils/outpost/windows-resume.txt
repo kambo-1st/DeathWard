@@ -1,0 +1,32 @@
+resume-1-2-hive process 69608 Roughshod | Canyon expedition at 5.6440095 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 41321EF5742823E00E423712A34918A5E1E6CCE8C094EC1E6B5CC8EC6F11B040
+resume-43-6-bullrush process 69428 Roughshod | Canyon expedition at 6.1390332 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 6. Seed and preset arguments apply to new runs only.
+PASS resume 2D1BC2B964F928B2A15172B18A9308C411CA6026F0640EFCF4AC3B1022811E49
+resume-41-7-snowbound process 66844 Roughshod | Canyon expedition at 6.6420456 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 7. Seed and preset arguments apply to new runs only.
+PASS resume C5407379CC006B4DD49EA8D1E76A34B70B1DCBA0098C37361EFFF5E2A14200C8
+resume-81-4-tether process 71904 Roughshod | Canyon expedition at 5.6280446 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 4. Seed and preset arguments apply to new runs only.
+PASS resume C1979A546F1C6DB137FFBF7B117C36336D37C969CDEFA035CAA42E4BA50ED5CE
+resume-69-2-upheaval process 72056 Roughshod | Canyon expedition at 6.1818417 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume F561181C7E6C33FDA8FF5F03186BC9583B2CF26CC4E23E71E6B6BE13CC7DA313
+resume-82-3-tilt process 67064 Roughshod | Canyon expedition at 7.1673481 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 3C37A250002FE5DCBB784C014862B89419A3DC0B7B7FBD4FEF044040CB735576
+resume-14-3-greenglaze process 65060 Roughshod | Canyon expedition at 7.1472142 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 3. Seed and preset arguments apply to new runs only.
+PASS resume 58B065553B8A34C6C6CC9E0100AE1970721F69F930C9D98561F8BB8D56F8BEBA
+resume-83-2-leather process 70168 Roughshod | Canyon expedition at 6.1070935 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 2. Seed and preset arguments apply to new runs only.
+PASS resume 377E631EA72159CAA78E3BDBBEBC7211717E42B2FE77F685AC2885D3B9153763

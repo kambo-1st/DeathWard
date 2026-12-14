@@ -1,0 +1,31 @@
+Seed 15, third floor. Original run lengths and first changes in the actor trace.
+Columns give the tolerance, tick and differing fields. Units are those of the original diagnostic trace.
+commands 30275 30552
+0 16619 7 [(34, '53879,0,-26216', '53876,0,-26216')]
+1 16619 7 [(34, '53879,0,-26216', '53876,0,-26216')]
+10 17174 7 [(29, '-38001,0,44339', '-38013,0,44330')]
+100 17210 7 [(14, '-13847,0,96461', '-13879,0,96612')]
+1000 17424 7 [(5, '10000,0,0', '0,0,0'), (6, '559902,8500,-642497', '565238,8500,-655212')]
+field (2,) 21449 7 7 9
+field (4,) 17425 7 565316,8500,-594650 564436,8500,-594650
+field (5,) 17424 7 10000,0,0 0,0,0
+field (6,) 17424 7 559902,8500,-642497 565238,8500,-655212
+field (7, 8) 21236 7 1 0
+Precise destination in D. Values printed as raw IEEE 754 binary32 bits.
+linux E22-11 0 1107296256 1111790419,1062836634,3265047019 1076750335,0,3228889983 D1112673867,1062836634,3265311565 M1063772159,0,3215150336
+windows E22-11 0 1107296256 1111790419,1062836634,3265047019 1076750335,0,3228889983 D1112673867,1062836634,3265311566 M1063772159,0,3215150336
+Before on Linux
+EXIT floor-3 fights 7 visits 11 commands 30275 dodges 5 items 6 hp 8 funds 66 snapshot 89288
+EXIT floor-3 fights 7 visits 11 commands 30275 dodges 5 items 6 hp 8 funds 66 snapshot 89288
+LEAP -lastcast floor 4 room 8 tick 836 actor 22 type 87.0 state 1 height 0.85 arc 0 frame 5 fired 1 flash 0
+Before on Windows
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+After on Linux
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+LEAP -lastcast floor 4 room 8 tick 473 actor 22 type 87.0 state 1 height 0.85 arc 0 frame 5 fired 1 flash 0
+After on Windows
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+EXIT floor-3 fights 7 visits 11 commands 30552 dodges 5 items 6 hp 8 funds 56 snapshot 89512
+LEAP -lastcast floor 4 room 8 tick 473 actor 22 type 87.0 state 1 height 0.85 arc 0 frame 5 fired 1 flash 0

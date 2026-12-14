@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Canyon map and HUD comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,.pair,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:.65rem 0}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{accent-color:#ffc554}
+figure{margin:0;flex:1;min-width:0}
+figcaption{font-size:.92em;color:#e5c992;margin:.3rem 0}
+img{display:block;width:100%;height:auto}
+.pair{flex-wrap:nowrap;align-items:flex-start}
+.compact .pair{margin:0 auto;max-width:730px}
+.original .pair img{width:auto;max-width:100%;margin:auto}
+#desc{min-height:3em;max-width:82ch}
+.row{margin-top:1.5rem;border-top:1px solid #78654a;padding:.7rem 0}
+.tools{justify-content:flex-start}
+#stage:not(.compact) #options,[hidden]{display:none}
+#full{position:relative}
+#full img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#full:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff4d8}
+#split{width:100%;margin:1rem 0}
+label{cursor:pointer}
+@media(max-width:600px){h1{font-size:1.7rem}#desc{min-height:auto}button{padding:.37rem .48rem}}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Ridge · Seed 42</small><h1>Canyon trails</h1></div>
+<a href="../routes/legend.png">Open numbered map ↗</a></header>
+<main id="stage">
+<nav id="modes" aria-label="Comparison"></nav>
+<nav id="states" aria-label="Situation"></nav>
+<div class="tools" id="options"><label><input id="dark" type="checkbox"> Dark cliffs</label>
+<label><input id="pixels" type="checkbox"> Original pixel size</label></div>
+<p id="desc"></p>
+<div id="mini" class="pair">
+<figure><figcaption>Dust Devils SVG</figcaption><img id="dd" alt="Dust Devils minimap"></figure>
+<figure><figcaption>Roughshod</figcaption><img id="rr" alt="Roughshod minimap"></figure></div>
+<div id="other" hidden>
+<div class="pair"><figcaption>Dust Devils overlay</figcaption><figcaption>Roughshod</figcaption></div>
+<div id="full"><img id="native" alt="Roughshod frame"><img id="source" alt="Dust Devils overlay on the same scene"></div>
+<input type="range" min="0" max="100" step="0.5" value="50" id="split" aria-label="Portion showing the Dust Devils overlay">
+</div>
+</main>
+<footer class="row"><a href="compare.html">All floor sizes</a><span id="size"></span><a href="README.md#map-and-hud">Measurements and limits</a></footer>
+<p>The same generated floor and camera feed both views. The browser runs the original SVG, fog, route and HUD code on Roughshod’s data. The game retains its own hearts, supplies, room roles, font and hidden boss names.</p>
+<script>
+const el=id=>document.getElementById(id);
+const lists=[
+ [['start','Entrance'],['road','Road'],['climb','First climb'],['half','One clear'],['clear','Both clear'],['all','Explored'],['w640','640px'],['w1024','1024px'],['w1440','1440px'],['w1920','1920px']],
+ [['start','Entrance'],['climb','First climb'],['clear','Directed route'],['half','Reveal'],['all','Explored']],
+ [['cooldown','Dodge'],['full-640','640px'],['full-1280','1280px'],['full-1920','1920px'],['damaged','Boss fight']]
+];
+const descriptions=[
+ 'Only the nearest trails are visible at first. The bridge stays gold until both elevated encounters are clear. Compare the curves, marker outlines and shadows on both backgrounds.',
+ 'Drag across the map to compare the fog, route, markers and controls. The uphill route crosses the approach, west stairs and deck. Roughshod’s trading post uses a coin icon.',
+ 'Drag the divider to compare meter placement and fill. Both views use the same live cooldown and boss health. The Roughshod side keeps the native heart and item rules.'
+];
+let mode=location.hash==='#hud'?2:location.hash==='#map'?1:0,index=0;
+function tabs(id,choices,selected,change) {
+ const parent=el(id);parent.replaceChildren();
+ choices.forEach((v,i)=>{
+   const b=document.createElement('button');b.textContent=v;
+   b.setAttribute('aria-pressed',String(i===selected));
+   b.onclick=()=>{change(i);show();parent.children[i].focus({preventScroll:true});};
+   parent.append(b);
+ });
+}
+function show() {
+ tabs('modes',['Minimap','Terrain map','HUD'],mode,i=>{mode=i;index=0;});
+ tabs('states',lists[mode].map(v=>v[1]),index,i=>index=i);
+ const key=lists[mode][index][0];
+ el('desc').textContent=descriptions[mode];
+ el('stage').classList.toggle('compact',!mode);
+ el('stage').classList.toggle('original',el('pixels').checked);
+ el('mini').hidden=!!mode;el('other').hidden=!mode;
+ const a=el(mode?'source':'dd'),b=el(mode?'native':'rr');
+ b.onload=()=>el('size').textContent=b.naturalWidth+' × '+b.naturalHeight+(mode?' frame':' crop, including shadow');
+ const stem=mode===2?'hud-'+key:mode===1?key+'-atlas':key+(el('dark').checked?'-dark':'-sand');
+ a.src=(mode?'':'../routes/')+stem+'-source.png';b.src=stem+(mode===2?'':'-roughshod')+'.png';
+}
+el('dark').onchange=el('pixels').onchange=show;
+el('split').oninput=e=>el('full').style.setProperty('--split',e.target.value+'%');
+show();
+</script>
+</html>

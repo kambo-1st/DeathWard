@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Hives, hawks and runners</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 4vw}
+header,footer,.labels,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+small{color:#5ce8d4;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+h1{font:2.1rem Georgia,serif;margin:.3rem 0 1.2rem}
+nav{justify-content:flex-start}
+a{color:#ffcb54}
+button{color:inherit;background:#203335;border:1px solid #927952;border-radius:4px;padding:.52rem .9rem;cursor:pointer;font:inherit;font-size:.95em}
+button[aria-pressed=true]{background:#ffca58;color:#191715}
+button:hover{border-color:white}
+input{display:block;accent-color:#ffc554;width:100%;margin:1rem 0;cursor:ew-resize}
+img{display:block;width:100%;height:auto}
+.labels{font-size:.92em;color:#e5c992;margin:.3rem 0}
+#frame{position:relative;margin:auto;overflow:hidden}
+#frame.scale{aspect-ratio:4/3}
+#frame.scale img{position:absolute;width:400%;max-width:none;top:-106%;left:-199%}
+#frame.scale img+img{clip-path:inset(0 calc(50.25% - var(--split,50%)/4) 0 0)}
+#frame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#frame:after{content:"";position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:1px solid #fff}
+#desc{max-width:86ch}
+footer{border-top:1px solid #78654a;padding:.7rem 0;margin:1.2rem 0}
+
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;margin-top:.8rem}
+select{font:inherit;width:100%;border:1px solid #927952;border-radius:4px;padding:.4rem;background:#1a3033;color:#fff4d8}
+summary{cursor:pointer;color:#ffcb54;margin-top:.7rem;font-size:.95rem}
+@media(max-width:500px){.pick button{font-size:.87rem;padding:.4rem}.pick select{padding:.15rem}}
+</style>
+<header><div><small>Roughshod &nbsp; / &nbsp; Canyon expedition</small><h1>Hives, hawks and runners</h1></div>
+<a href="README.md">Play an encounter</a></header>
+<main>
+<div class="pick">
+<button id="prev" aria-label="Previous pair">←</button>
+<select aria-label="Comparison" id="pair"><optgroup label="Combat · Roughshod" id="combat"></optgroup><optgroup label="Scale · Dust Devils and Roughshod" id="scale"></optgroup></select>
+<button id="next" aria-label="Next pair">→</button></div>
+<details><summary>Browse all 68 pairs</summary><nav aria-label="View"></nav></details>
+<p aria-live="polite" id="desc"></p>
+<div class="labels"><button id="left"></button><button id="right"></button></div>
+<div id="frame"><img id="after"><img id="before"></div>
+<input id="split" type="range" min="0" max="100" step="0.5" value="50" aria-label="Portion showing the first view">
+<p>Drag the slider or choose a caption to see either picture. The combat pairs show the same inputs at the same instant. Scale views show a magnified crop of the two games at matching camera and actor positions. The source supplies a size reference for each role.</p>
+</main>
+<footer><a href="README.md">Measurements and limits</a><a href="../riders/compare.html">Wheels, wings and carriers ↗</a></footer>
+<script>
+const views=[
+ [
+  "Hive keeper",
+  "hive-before",
+  "Before",
+  "hive",
+  "Roughshod",
+  "Seed 1 · Floor 2 · Room 5 · Tick 3136. The keeper carries a hive on his back just right of centre."
+ ],
+ [
+  "Turn",
+  "buzzing-before",
+  "Before",
+  "buzzing",
+  "Roughshod",
+  "Seed 1 · Floor 2 · Room 5 · Tick 3432. Look for the shoulder straps as the keeper turns beside a spider."
+ ],
+ [
+  "On the move",
+  "releasebag-before",
+  "Before",
+  "releasebag",
+  "Roughshod",
+  "Seed 1 · Floor 2 · Room 5 · Tick 3440. Follow the same load eight ticks later."
+ ],
+ [
+  "Crate runner",
+  "crateback-before",
+  "Before",
+  "crateback",
+  "Roughshod",
+  "Seed 1 · Floor 4 · Room 7 · Tick 88. Compare the outline of the crate above the runner’s shoulders."
+ ],
+ [
+  "In the swarm",
+  "twinshells-before",
+  "Before",
+  "twinshells",
+  "Roughshod",
+  "Seed 43 · Floor 4 · Room 8 · Tick 1496. A hit flash masks one beetle. The other crosses below it."
+ ],
+ [
+  "Second beetle",
+  "ironshell-before",
+  "Before",
+  "ironshell",
+  "Roughshod",
+  "Seed 43 · Floor 4 · Room 8 · Tick 1548. Look to the left of the player at the edge of the red circle."
+ ],
+ [
+  "Buffalo rush",
+  "bullrush-before",
+  "Before",
+  "bullrush",
+  "Roughshod",
+  "Seed 43 · Floor 6 · Room 6 · Tick 948. Watch the horns just below the player among the incoming shots."
+ ],
+ [
+  "Close quarters",
+  "longhorn-before",
+  "Before",
+  "longhorn",
+  "Roughshod",
+  "Seed 43 · Floor 6 · Room 6 · Tick 1620. The same buffalo faces the player at close range."
+ ],
+ [
+  "Hare in flight",
+  "snowbound-before",
+  "Before",
+  "snowbound",
+  "Roughshod",
+  "Seed 41 · Floor 7 · Room 7 · Tick 440. A raised hare crosses in front of two dark insects."
+ ],
+ [
+  "Touchdown",
+  "snowdrop-before",
+  "Before",
+  "snowdrop",
+  "Roughshod",
+  "Seed 41 · Floor 7 · Room 7 · Tick 540. Look for the hare inside the ring of dirt."
+ ],
+ [
+  "Cottontail",
+  "cottontail-before",
+  "Before",
+  "cottontail",
+  "Roughshod",
+  "Seed 81 · Floor 3 · Room 7 · Tick 1008. Compare the high jump to the shadow on the ground."
+ ],
+ [
+  "Back on earth",
+  "dustdown-before",
+  "Before",
+  "dustdown",
+  "Roughshod",
+  "Seed 81 · Floor 3 · Room 7 · Tick 1024. The same brown hare lands beside the player."
+ ],
+ [
+  "Falconer",
+  "falconer-before",
+  "Before",
+  "falconer",
+  "Roughshod",
+  "Seed 81 · Floor 4 · Room 7 · Tick 40. The bird overlaps its handler at the lower left."
+ ],
+ [
+  "Tether",
+  "tether-before",
+  "Before",
+  "tether",
+  "Roughshod",
+  "Seed 81 · Floor 4 · Room 7 · Tick 56. Look for the line of gold links between the bird and handler."
+ ],
+ [
+  "Stone at rest",
+  "slate-before",
+  "Before",
+  "slate",
+  "Roughshod",
+  "Seed 69 · Floor 2 · Room 7 · Tick 500. Look for the low stack above the trail. The nearby rocks make this one harder to distinguish."
+ ],
+ [
+  "Rising stone",
+  "upheaval-before",
+  "Before",
+  "upheaval",
+  "Roughshod",
+  "Seed 69 · Floor 2 · Room 7 · Tick 628. The stack rises on impact just to the left of the player."
+ ],
+ [
+  "Ivory mask",
+  "ivorymask-before",
+  "Before",
+  "ivorymask",
+  "Roughshod",
+  "Seed 82 · Floor 3 · Room 8 · Tick 1904. The runner is partially obscured against the cliff and brush."
+ ],
+ [
+  "At arm’s length",
+  "tilt-before",
+  "Before",
+  "tilt",
+  "Roughshod",
+  "Seed 82 · Floor 3 · Room 8 · Tick 1856. Compare the mask as the runner closes the gap."
+ ],
+ [
+  "Green pot",
+  "greenglaze-before",
+  "Before",
+  "greenglaze",
+  "Roughshod",
+  "Seed 14 · Floor 3 · Room 6 · Tick 296. Look for the pot inside the green cloud near the spider."
+ ],
+ [
+  "Leather sack",
+  "leather-before",
+  "Before",
+  "leather",
+  "Roughshod",
+  "Seed 83 · Floor 2 · Room 8 · Tick 3704. Follow the carrier just right of centre."
+ ],
+ [
+  "Thorn bee scale",
+  "ranged-source",
+  "Dust Devils",
+  "thorn-bee-roughshod",
+  "Roughshod",
+  "Actor 14.2 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Russet scale",
+  "pursuer-source",
+  "Dust Devils",
+  "russet-roughshod",
+  "Roughshod",
+  "Actor 16.1 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Powder runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "powder-runner-roughshod",
+  "Roughshod",
+  "Actor 16.2 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Sky bag scale",
+  "pursuer-source",
+  "Dust Devils",
+  "sky-bag-roughshod",
+  "Roughshod",
+  "Actor 22.2 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Plum bag scale",
+  "pursuer-source",
+  "Dust Devils",
+  "plum-bag-roughshod",
+  "Roughshod",
+  "Actor 22.3 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Night bull scale",
+  "pursuer-source",
+  "Dust Devils",
+  "night-bull-roughshod",
+  "Roughshod",
+  "Actor 23.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Mud runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "mud-runner-roughshod",
+  "Roughshod",
+  "Actor 24.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Scout scale",
+  "pursuer-source",
+  "Dust Devils",
+  "scout-roughshod",
+  "Roughshod",
+  "Actor 24.1 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Tar runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "tar-runner-roughshod",
+  "Roughshod",
+  "Actor 24.2 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Ochre runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "ochre-runner-roughshod",
+  "Roughshod",
+  "Actor 24.3 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Toxic bee scale",
+  "pursuer-source",
+  "Dust Devils",
+  "toxic-bee-roughshod",
+  "Roughshod",
+  "Actor 25.6 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Cottontail scale",
+  "pursuer-source",
+  "Dust Devils",
+  "cottontail-roughshod",
+  "Roughshod",
+  "Actor 29.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Egg spider scale",
+  "pursuer-source",
+  "Dust Devils",
+  "egg-spider-roughshod",
+  "Roughshod",
+  "Actor 29.2 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Dust hare scale",
+  "pursuer-source",
+  "Dust Devils",
+  "dust-hare-roughshod",
+  "Roughshod",
+  "Actor 29.3 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Reed beetle scale",
+  "pursuer-source",
+  "Dust Devils",
+  "reed-beetle-roughshod",
+  "Roughshod",
+  "Actor 32.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Falconer scale",
+  "pursuer-source",
+  "Dust Devils",
+  "falconer-roughshod",
+  "Roughshod",
+  "Actor 35.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Falcon scale",
+  "pursuer-source",
+  "Dust Devils",
+  "falcon-roughshod",
+  "Roughshod",
+  "Actor 35.1 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Red falconer scale",
+  "pursuer-source",
+  "Dust Devils",
+  "red-falconer-roughshod",
+  "Roughshod",
+  "Actor 35.2 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Red falcon scale",
+  "pursuer-source",
+  "Dust Devils",
+  "red-falcon-roughshod",
+  "Roughshod",
+  "Actor 35.3 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Tumble scale",
+  "pursuer-source",
+  "Dust Devils",
+  "tumble-roughshod",
+  "Roughshod",
+  "Actor 44.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Runaway wheel scale",
+  "pursuer-source",
+  "Dust Devils",
+  "runaway-wheel-roughshod",
+  "Roughshod",
+  "Actor 44.1 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Ochre digger scale",
+  "ranged-source",
+  "Dust Devils",
+  "ochre-digger-roughshod",
+  "Roughshod",
+  "Actor 58.0 · Ranged reference. Compare standing height and foot position."
+ ],
+ [
+  "Grey digger scale",
+  "ranged-source",
+  "Dust Devils",
+  "grey-digger-roughshod",
+  "Roughshod",
+  "Actor 58.1 · Ranged reference. Compare standing height and foot position."
+ ],
+ [
+  "Rose digger scale",
+  "ranged-source",
+  "Dust Devils",
+  "rose-digger-roughshod",
+  "Roughshod",
+  "Actor 59.0 · Ranged reference. Compare standing height and foot position."
+ ],
+ [
+  "Rose lens scale",
+  "ranged-source",
+  "Dust Devils",
+  "rose-lens-roughshod",
+  "Roughshod",
+  "Actor 60.1 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Sun lens scale",
+  "ranged-source",
+  "Dust Devils",
+  "sun-lens-roughshod",
+  "Roughshod",
+  "Actor 60.2 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Leveret scale",
+  "pursuer-source",
+  "Dust Devils",
+  "leveret-roughshod",
+  "Roughshod",
+  "Actor 77.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Little bee scale",
+  "pursuer-source",
+  "Dust Devils",
+  "little-bee-roughshod",
+  "Roughshod",
+  "Actor 80.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Dust jumper scale",
+  "ranged-source",
+  "Dust Devils",
+  "dust-jumper-roughshod",
+  "Roughshod",
+  "Actor 86.0 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Burrow train scale",
+  "pursuer-source",
+  "Dust Devils",
+  "burrow-train-roughshod",
+  "Roughshod",
+  "Actor 89.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Hive keeper scale",
+  "pursuer-source",
+  "Dust Devils",
+  "hive-keeper-roughshod",
+  "Roughshod",
+  "Actor 205.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Herd scale",
+  "pursuer-source",
+  "Dust Devils",
+  "herd-roughshod",
+  "Roughshod",
+  "Actor 223.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Field mouse scale",
+  "pursuer-source",
+  "Dust Devils",
+  "field-mouse-roughshod",
+  "Roughshod",
+  "Actor 810.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Lookout lamp scale",
+  "ranged-source",
+  "Dust Devils",
+  "lookout-lamp-roughshod",
+  "Roughshod",
+  "Actor 812.0 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Canvas scale",
+  "pursuer-source",
+  "Dust Devils",
+  "canvas-roughshod",
+  "Roughshod",
+  "Actor 817.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Indigo bag scale",
+  "pursuer-source",
+  "Dust Devils",
+  "indigo-bag-roughshod",
+  "Roughshod",
+  "Actor 817.1 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Gravel scale",
+  "pursuer-source",
+  "Dust Devils",
+  "gravel-roughshod",
+  "Roughshod",
+  "Actor 820.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Coal stack scale",
+  "pursuer-source",
+  "Dust Devils",
+  "coal-stack-roughshod",
+  "Roughshod",
+  "Actor 820.1 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Red runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "red-runner-roughshod",
+  "Roughshod",
+  "Actor 822.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Tremor scale",
+  "pursuer-source",
+  "Dust Devils",
+  "tremor-roughshod",
+  "Roughshod",
+  "Actor 823.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Shale stack scale",
+  "pursuer-source",
+  "Dust Devils",
+  "shale-stack-roughshod",
+  "Roughshod",
+  "Actor 826.0 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Sand mask scale",
+  "pursuer-source",
+  "Dust Devils",
+  "sand-mask-roughshod",
+  "Roughshod",
+  "Actor 827.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Blood mask scale",
+  "pursuer-source",
+  "Dust Devils",
+  "blood-mask-roughshod",
+  "Roughshod",
+  "Actor 827.1 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Pitaya scale",
+  "ranged-source",
+  "Dust Devils",
+  "pitaya-roughshod",
+  "Roughshod",
+  "Actor 861.0 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Wall bloom scale",
+  "ranged-source",
+  "Dust Devils",
+  "wall-bloom-roughshod",
+  "Roughshod",
+  "Actor 862.0 · Ranged reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ],
+ [
+  "Green pot scale",
+  "pursuer-source",
+  "Dust Devils",
+  "green-pot-roughshod",
+  "Roughshod",
+  "Actor 874.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Bone runner scale",
+  "pursuer-source",
+  "Dust Devils",
+  "bone-runner-roughshod",
+  "Roughshod",
+  "Actor 889.0 · Pursuit reference. Compare standing height and foot position."
+ ],
+ [
+  "Orbit bundle scale",
+  "pursuer-source",
+  "Dust Devils",
+  "orbit-bundle-roughshod",
+  "Roughshod",
+  "Actor 819.1 · Pursuit reference. Compare the space occupied by each silhouette. The measurement averages eight headings."
+ ]
+];
+const el=id=>document.getElementById(id);
+function split(v){el('split').value=v;el('frame').style.setProperty('--split',v+'%')}
+el('split').oninput=e=>split(e.target.value);
+el('left').onclick=()=>split(100);
+el('right').onclick=()=>split(0);
+for(const [title,a,left,b,right,text] of views){
+  if(title==='Thorn bee scale'){
+    const sub=document.createElement('strong');
+    sub.style.cssText='flex-basis:100%;margin-top:.65rem;color:#5ce8d4';
+    sub.textContent='Reference size · Dust Devils and Roughshod';
+    document.querySelector('nav').append(sub);
+  }
+  const button=document.createElement('button');
+  document.querySelector('nav').append(button);
+  button.textContent=title;
+  const index=document.querySelectorAll('nav button').length-1;
+  el(title.endsWith(' scale')?'scale':'combat').append(new Option((index+1)+' / '+views.length+' · '+title,index));
+  button.onclick=()=>{
+    el('pair').value=index;
+    for(const entry of document.querySelectorAll('nav button'))entry.setAttribute('aria-pressed',String(entry===button));
+    el('desc').textContent=text;
+    el('frame').classList.toggle('scale',(title.endsWith(' scale')||title.endsWith(' pose')));
+    el('frame').style.maxWidth=(title.endsWith(' scale')||title.endsWith(' pose'))?'640px':'none';
+    el('before').src=a+'.png';
+    el('after').src=b+'.png';
+    el('before').alt=el('left').textContent=left;
+    el('after').alt=el('right').textContent=right;
+    split(0);
+  };
+}
+const show=index=>document.querySelectorAll('nav button')[(index+views.length)%views.length].click();
+el('pair').onchange=()=>show(+el('pair').value);
+el('prev').onclick=()=>show(+el('pair').value-1);
+el('next').onclick=()=>show(+el('pair').value+1);
+show(0);
+</script>
+</html>

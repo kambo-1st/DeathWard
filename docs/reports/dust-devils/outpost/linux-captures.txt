@@ -1,0 +1,9 @@
+start-outpost-camp
+status-outpost-camp=0
+start-outpost-suite
+status-outpost-suite=0
+start-outpost-guard
+status-outpost-guard=0
+status-poses=0
+status-particles=0
+status-play=0

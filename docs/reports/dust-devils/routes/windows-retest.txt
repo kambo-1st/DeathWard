@@ -1,0 +1,7 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+    Start 242: ordinary_room_props
+1/1 Test #242: ordinary_room_props ..............   Passed   12.17 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  12.20 sec

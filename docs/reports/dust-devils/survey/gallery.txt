@@ -1,0 +1,4 @@
+PASS 1280 22 comparisons plus 3 earlier views
+PASS 390 22 comparisons plus 3 earlier views
+PASS 1280 x 800 10 sections, 29 local links, five saved fight and exploration links, section navigation, notes and JSON download
+PASS 390 x 844 10 sections, 29 local links, five saved fight and exploration links, section navigation, notes and JSON download

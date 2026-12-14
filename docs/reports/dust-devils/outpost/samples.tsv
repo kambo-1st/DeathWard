@@ -1,0 +1,4107 @@
+Seed	Displayed floor	Displayed room	First combat tick	Entity	Identity	Native selection	Mechanics name
+5	1	2	0	1	14.0.0	bumblebee	Pooter
+5	1	3	0	2	10.1.0	thug	Gaper
+5	1	3	0	3	12.0.0	mounted_gun	Horf
+5	1	4	0	4	10.1.0	thug	Gaper
+5	1	4	0	5	12.0.0	mounted_gun	Horf
+5	1	5	0	6	33.0.0	campfire	Fire Place
+5	1	5	0	7	33.0.0	campfire	Fire Place
+5	1	5	0	8	33.0.0	campfire	Fire Place
+5	1	5	0	9	10.1.0	thug	Gaper
+5	1	5	0	10	33.0.0	campfire	Fire Place
+5	1	5	0	11	10.1.0	thug	Gaper
+5	1	5	0	12	33.0.0	campfire	Fire Place
+5	1	5	0	13	33.0.0	campfire	Fire Place
+5	1	5	0	14	33.0.0	campfire	Fire Place
+5	1	6	0	15	10.1.0	thug	Gaper
+5	1	6	0	16	10.1.0	thug	Gaper
+5	1	6	0	17	10.1.0	thug	Gaper
+5	1	6	0	18	10.1.0	thug	Gaper
+5	1	6	1183	18	11.1.0	thug_headless	Pacer
+5	1	6	1426	16	11.0.0	thug_headless	Gusher
+5	1	9	0	19	20.0.0	boar	Monstro
+5	2	2	0	1	12.0.0	mounted_gun	Horf
+5	2	2	0	2	10.2.0	thug	Flaming Gaper
+5	2	2	0	3	11.1.0	thug_02_headless	Pacer
+5	2	2	0	4	10.2.0	thug	Flaming Gaper
+5	2	2	0	5	11.1.0	thug_02_headless	Pacer
+5	2	2	102	2	11.0.0	thug_headless	Gusher
+5	2	3	0	6	10.1.0	thug	Gaper
+5	2	3	0	7	12.0.0	mounted_gun	Horf
+5	2	3	205	6	11.1.0	thug_headless	Pacer
+5	2	4	0	8	10.1.0	thug	Gaper
+5	2	4	0	9	12.0.0	mounted_gun	Horf
+5	2	5	0	10	207.0.0	spider_green	Crazy Long Legs
+5	2	5	0	11	10.2.0	thug	Flaming Gaper
+5	2	5	0	12	10.2.0	thug	Flaming Gaper
+5	2	5	0	13	11.1.0	thug_02_headless	Pacer
+5	2	5	128	12	11.0.0	thug_headless	Gusher
+5	2	5	190	11	11.0.0	thug_headless	Gusher
+5	2	6	0	14	13.0.0	honeybee	Fly
+5	2	6	0	15	10.2.0	thug	Flaming Gaper
+5	2	6	0	16	11.1.0	thug_02_headless	Pacer
+5	2	6	0	17	11.1.0	thug_02_headless	Pacer
+5	2	6	0	18	10.1.0	thug	Gaper
+5	2	6	0	19	10.1.0	thug	Gaper
+5	2	6	104	15	11.0.0	thug_headless	Gusher
+5	2	6	1645	18	11.0.0	thug_headless	Gusher
+5	2	7	0	20	14.0.0	bumblebee	Pooter
+5	2	7	0	21	11.1.0	thug_02_headless	Pacer
+5	2	7	0	22	10.2.0	thug	Flaming Gaper
+5	2	7	0	23	10.1.0	thug	Gaper
+5	2	7	0	24	11.1.0	thug_02_headless	Pacer
+5	2	7	0	25	11.1.0	thug_02_headless	Pacer
+5	2	7	792	23	11.0.0	thug_headless	Gusher
+5	2	11	0	26	20.0.0	boar	Monstro
+5	3	6	0	5	808.0.0	bumblebee	Willo
+5	3	6	0	6	808.0.0	bumblebee	Willo
+5	3	6	0	7	15.1.0	spider_red	Clot
+5	3	6	0	8	207.1.0	spider_green	Small Crazy Long Legs
+5	3	6	0	9	10.0.0	thug_02	Frowning Gaper
+5	3	6	0	10	10.0.0	thug_02	Frowning Gaper
+5	3	6	292	10	11.0.0	thug_02_headless	Gusher
+5	3	6	734	9	11.1.0	thug_02_headless	Pacer
+5	3	3	0	1	10.1.0	thug	Gaper
+5	3	3	0	2	12.0.0	mounted_gun	Horf
+5	3	3	196	1	11.1.0	thug_headless	Pacer
+5	3	4	0	3	10.1.0	thug	Gaper
+5	3	4	0	4	12.0.0	mounted_gun	Horf
+5	3	7	0	11	31.0.0	ore-cart	Spitty
+5	3	7	0	12	26.0.0	eagle	Maw
+5	3	7	0	13	808.0.0	bumblebee	Willo
+5	3	7	0	14	808.0.0	bumblebee	Willo
+5	3	7	0	15	10.0.0	thug_02	Frowning Gaper
+5	3	7	0	16	21.0.0	rat	Maggot
+5	3	8	0	17	15.0.0	spider_red	Clotty
+5	3	8	0	18	818.0.3	spider_red	Rock Spider
+5	3	8	0	19	818.0.1	spider_red	Rock Spider
+5	3	8	0	20	10.1.0	thug	Gaper
+5	3	8	0	21	217.0.0	cockroach	Dip
+5	3	8	0	22	814.0.0	spider_green	Strider
+5	3	8	0	23	814.0.0	spider_green	Strider
+5	3	8	0	24	870.0.0	cockroach	Drip
+5	3	8	0	25	217.0.0	cockroach	Dip
+5	3	8	325	19	85.0.0	spider_red	Spider
+5	3	8	958	18	85.0.0	spider_red	Spider
+5	3	12	0	26	68.0.0	miner	Peep
+5	3	12	1635	1302	68.10.0	quarry	Peep Eye
+5	3	12	3232	1835	68.10.0	quarry	Peep Eye
+5	4	2	0	1	40.2.0	rush-wheel	Slog
+5	4	2	0	2	220.0.0	cockroach	Squirt
+5	4	2	0	3	55.0.0	vulture	Leech
+5	4	2	0	4	55.1.0	vulture	Kamikaze Leech
+5	4	2	0	5	11.1.0	thug_02_headless	Pacer
+5	4	2	0	6	11.1.0	thug_02_headless	Pacer
+5	4	2	2082	524	217.0.0	cockroach	Dip
+5	4	2	2082	525	217.0.0	cockroach	Dip
+5	4	6	0	11	25.0.0	honeybee	Boom Fly
+5	4	6	0	12	277.0.0	thug_02_headless	Black Bony
+5	4	6	0	13	25.1.0	bumblebee	Red Boom Fly
+5	4	6	0	14	25.0.0	honeybee	Boom Fly
+5	4	6	0	15	11.1.0	thug_02_headless	Pacer
+5	4	6	0	16	11.1.0	thug_02_headless	Pacer
+5	4	3	0	7	10.1.0	thug	Gaper
+5	4	3	0	8	12.0.0	mounted_gun	Horf
+5	4	4	0	9	10.1.0	thug	Gaper
+5	4	4	0	10	12.0.0	mounted_gun	Horf
+5	4	8	0	17	39.0.0	thug_02_headless	Vis
+5	4	8	0	18	277.0.0	thug_02_headless	Black Bony
+5	4	8	0	19	25.1.0	bumblebee	Red Boom Fly
+5	4	8	0	20	11.1.0	thug_02_headless	Pacer
+5	4	8	0	21	11.1.0	thug_02_headless	Pacer
+5	4	10	0	24	10.1.0	thug	Gaper
+5	4	10	0	25	12.0.0	mounted_gun	Horf
+5	4	10	142	24	11.0.0	thug_headless	Gusher
+5	4	9	0	22	10.1.0	thug	Gaper
+5	4	9	0	23	12.0.0	mounted_gun	Horf
+5	4	9	358	22	11.0.0	thug_headless	Gusher
+5	4	14	0	26	69.0.0	frontier_bandit	Loki
+5	4	14	74	1954	25.0.0	honeybee	Boom Fly
+5	4	14	286	2093	25.0.0	honeybee	Boom Fly
+5	4	14	1431	4170	25.0.0	honeybee	Boom Fly
+5	4	14	2067	4586	25.0.0	honeybee	Boom Fly
+5	5	2	0	1	41.1.0	thug	Selfless Knight
+5	5	2	0	2	55.0.0	vulture	Leech
+5	5	2	0	3	41.2.0	thug_02	Loose Knight
+5	5	2	0	4	11.1.0	thug_02_headless	Pacer
+5	5	2	0	5	853.0.0	rat	Small Maggot
+5	5	2	0	6	42.0.0	stone-wheel	Stone Grimace
+5	5	2	1236	3	41.3.0	thug_02_headless	Brainless Knight
+5	5	2	1236	339	840.0.0	rock-ore	Pon
+5	5	9	0	29	10.1.0	thug	Gaper
+5	5	9	0	30	12.0.0	mounted_gun	Horf
+5	5	3	0	7	10.1.0	thug	Gaper
+5	5	3	0	8	12.0.0	mounted_gun	Horf
+5	5	3	303	7	11.0.0	thug_headless	Gusher
+5	5	4	0	9	10.1.0	thug	Gaper
+5	5	4	0	10	12.0.0	mounted_gun	Horf
+5	5	4	88	9	11.0.0	thug_headless	Gusher
+5	5	5	0	11	15.0.0	spider_red	Clotty
+5	5	5	0	12	217.0.0	cockroach	Dip
+5	5	5	0	13	11.1.0	thug_02_headless	Pacer
+5	5	5	0	14	853.0.0	rat	Small Maggot
+5	5	5	0	15	853.0.0	rat	Small Maggot
+5	5	5	0	16	217.0.0	cockroach	Dip
+5	5	5	0	17	217.0.0	cockroach	Dip
+5	5	5	0	18	11.1.0	thug_02_headless	Pacer
+5	5	5	0	19	853.0.0	rat	Small Maggot
+5	5	5	0	20	853.0.0	rat	Small Maggot
+5	5	11	0	33	10.1.0	thug	Gaper
+5	5	11	0	34	12.0.0	mounted_gun	Horf
+5	5	11	197	33	11.1.0	thug_headless	Pacer
+5	5	8	0	21	25.0.0	honeybee	Boom Fly
+5	5	8	0	22	10.3.2	thug_02	Rotten Gaper
+5	5	8	0	23	10.3.3	thug	Rotten Gaper
+5	5	8	0	24	39.0.0	thug_02_headless	Vis
+5	5	8	0	25	11.1.0	thug_02_headless	Pacer
+5	5	8	0	26	853.0.0	rat	Small Maggot
+5	5	8	0	27	853.0.0	rat	Small Maggot
+5	5	8	0	28	203.0.0	stone-wheel	Brimstone Head
+5	5	8	134	2011	853.0.0	rat	Small Maggot
+5	5	10	0	31	10.1.0	thug	Gaper
+5	5	10	0	32	12.0.0	mounted_gun	Horf
+5	5	10	196	31	11.0.0	thug_headless	Gusher
+5	5	15	0	35	20.0.0	boar	Monstro
+10	1	2	0	1	14.0.0	bumblebee	Pooter
+10	1	3	0	2	10.1.0	thug	Gaper
+10	1	3	0	3	12.0.0	mounted_gun	Horf
+10	1	4	0	4	10.1.0	thug	Gaper
+10	1	4	0	5	12.0.0	mounted_gun	Horf
+10	1	5	0	6	244.0.0	meerkat	Round Worm
+10	1	5	0	7	244.0.0	meerkat	Round Worm
+10	1	6	0	8	10.1.0	thug	Gaper
+10	1	6	0	9	10.1.0	thug	Gaper
+10	1	6	0	10	10.1.0	thug	Gaper
+10	1	6	0	11	10.1.0	thug	Gaper
+10	1	6	0	12	10.1.0	thug	Gaper
+10	1	6	724	9	11.1.0	thug_headless	Pacer
+10	1	6	846	10	11.0.0	thug_headless	Gusher
+10	1	6	973	8	11.1.0	thug_headless	Pacer
+10	1	9	0	13	20.0.0	boar	Monstro
+10	2	6	0	10	54.0.0	rabbit_brown	Flaming Hopper
+10	2	6	0	11	10.1.0	thug	Gaper
+10	2	6	0	12	10.2.0	thug	Flaming Gaper
+10	2	6	0	13	10.1.0	thug	Gaper
+10	2	6	102	12	11.0.0	thug_headless	Gusher
+10	2	6	308	11	11.0.0	thug_headless	Gusher
+10	2	6	1074	13	11.0.0	thug_headless	Gusher
+10	2	3	0	6	10.1.0	thug	Gaper
+10	2	3	0	7	12.0.0	mounted_gun	Horf
+10	2	4	0	8	10.1.0	thug	Gaper
+10	2	4	0	9	12.0.0	mounted_gun	Horf
+10	2	4	112	8	11.0.0	thug_headless	Gusher
+10	2	2	0	1	206.1.0	spider_yellow	Small Baby Long Legs
+10	2	2	0	2	10.2.0	thug	Flaming Gaper
+10	2	2	0	3	217.0.0	cockroach	Dip
+10	2	2	0	4	85.0.0	spider_red	Spider
+10	2	2	0	5	85.0.0	spider_red	Spider
+10	2	2	100	2	11.0.0	thug_headless	Gusher
+10	2	2	293	156	30.2.0	nest	Sack
+10	2	2	635	168	30.2.0	nest	Sack
+10	2	2	2255	221	30.2.0	nest	Sack
+10	2	2	2351	225	30.2.0	nest	Sack
+10	2	7	0	14	16.0.0	thug	Mulligan
+10	2	7	0	15	85.0.0	spider_red	Spider
+10	2	7	0	16	85.0.0	spider_red	Spider
+10	2	7	0	17	10.1.0	thug	Gaper
+10	2	7	0	18	11.1.0	thug_02_headless	Pacer
+10	2	7	3457	360	13.0.0	honeybee	Fly
+10	2	7	3457	361	13.0.0	honeybee	Fly
+10	2	7	3457	362	13.0.0	honeybee	Fly
+10	2	7	3457	363	13.0.0	honeybee	Fly
+10	2	10	0	19	20.0.0	boar	Monstro
+10	3	2	0	1	227.0.0	thug_headless	Bony
+10	3	2	0	2	88.1.0	cockroach	Walking Gut
+10	3	2	0	3	819.0.0	bumblebee	Fly Bomb
+10	3	2	0	4	10.0.0	thug_02	Frowning Gaper
+10	3	2	0	5	11.1.0	thug_02_headless	Pacer
+10	3	2	0	6	10.0.0	thug_02	Frowning Gaper
+10	3	2	0	7	21.0.0	rat	Maggot
+10	3	2	302	4	11.0.0	thug_02_headless	Gusher
+10	3	6	0	18	14.0.0	bumblebee	Pooter
+10	3	6	0	19	11.0.0	thug_headless	Gusher
+10	3	6	0	20	220.0.0	cockroach	Squirt
+10	3	6	0	21	10.0.0	thug_02	Frowning Gaper
+10	3	6	0	22	10.0.0	thug_02	Frowning Gaper
+10	3	6	0	23	10.1.0	thug	Gaper
+10	3	6	0	24	21.0.0	rat	Maggot
+10	3	6	0	25	21.0.0	rat	Maggot
+10	3	6	0	26	10.0.0	thug_02	Frowning Gaper
+10	3	6	0	27	10.1.0	thug	Gaper
+10	3	6	603	21	11.0.0	thug_02_headless	Gusher
+10	3	6	653	22	11.0.0	thug_02_headless	Gusher
+10	3	6	1421	644	217.0.0	cockroach	Dip
+10	3	6	1421	645	217.0.0	cockroach	Dip
+10	3	3	0	8	10.1.0	thug	Gaper
+10	3	3	0	9	12.0.0	mounted_gun	Horf
+10	3	4	0	10	10.1.0	thug	Gaper
+10	3	4	0	11	12.0.0	mounted_gun	Horf
+10	3	5	0	12	23.0.0	buffalo	Charger
+10	3	5	0	13	23.0.0	buffalo	Charger
+10	3	5	0	14	23.3.0	buffalo	Carrion Princess
+10	3	5	0	15	10.1.0	thug	Gaper
+10	3	5	0	16	21.0.0	rat	Maggot
+10	3	5	0	17	11.1.0	thug_02_headless	Pacer
+10	3	7	0	28	14.0.0	bumblebee	Pooter
+10	3	7	0	29	31.0.0	ore-cart	Spitty
+10	3	7	0	30	872.0.0	spider_red	Cloggy
+10	3	7	0	31	11.1.0	thug_02_headless	Pacer
+10	3	7	0	32	21.0.0	rat	Maggot
+10	3	7	0	33	21.0.0	rat	Maggot
+10	3	7	0	34	21.0.0	rat	Maggot
+10	3	7	0	35	10.1.0	thug	Gaper
+10	3	7	0	36	202.10.0	stone-wheel	Cross Stone Shooter
+10	3	7	89	35	11.0.0	thug_headless	Gusher
+10	3	11	0	37	906.0.0	miner_01	Hornfel
+10	3	11	695	2401	906.1.0	miner_01	Hornfel Decoy
+10	3	11	695	2403	906.1.0	miner_01	Hornfel Decoy
+10	3	11	2515	2898	33.0.0	cart-fire	Fire Place
+10	3	11	3667	3179	33.0.0	cart-fire	Fire Place
+10	3	11	4029	3267	819.0.0	bumblebee	Fly Bomb
+10	3	11	4029	3268	819.0.0	bumblebee	Fly Bomb
+10	3	11	5061	3580	33.0.0	cart-fire	Fire Place
+10	3	11	6608	4036	906.1.0	miner_01	Hornfel Decoy
+10	3	11	6608	4038	906.1.0	miner_01	Hornfel Decoy
+10	3	11	7319	4255	292.0.0	cart-crate	Movable TNT
+10	4	5	0	12	23.1.0	buffalo	Drowned Charger
+10	4	5	0	13	220.1.0	cockroach	Dank Squirt
+10	4	5	0	14	55.0.0	vulture	Leech
+10	4	5	0	15	11.1.0	thug_02_headless	Pacer
+10	4	5	0	16	11.1.0	thug_02_headless	Pacer
+10	4	5	910	311	15.1.0	spider_red	Clot
+10	4	5	910	312	15.1.0	spider_red	Clot
+10	4	2	0	1	39.0.0	thug_02_headless	Vis
+10	4	2	0	2	25.1.0	bumblebee	Red Boom Fly
+10	4	2	0	3	227.0.0	thug_headless	Bony
+10	4	2	0	4	25.1.0	bumblebee	Red Boom Fly
+10	4	2	0	5	11.1.0	thug_02_headless	Pacer
+10	4	2	0	6	11.1.0	thug_02_headless	Pacer
+10	4	2	0	7	11.1.0	thug_02_headless	Pacer
+10	4	9	0	23	10.1.0	thug	Gaper
+10	4	9	0	24	12.0.0	mounted_gun	Horf
+10	4	9	356	23	11.0.0	thug_headless	Gusher
+10	4	3	0	8	10.1.0	thug	Gaper
+10	4	3	0	9	12.0.0	mounted_gun	Horf
+10	4	3	198	8	11.0.0	thug_headless	Gusher
+10	4	4	0	10	10.1.0	thug	Gaper
+10	4	4	0	11	12.0.0	mounted_gun	Horf
+10	4	4	104	10	11.0.0	thug_headless	Gusher
+10	4	7	0	17	25.2.0	honeybee	Drowned Boom Fly
+10	4	7	0	18	88.1.0	cockroach	Walking Gut
+10	4	7	0	19	277.0.0	thug_02_headless	Black Bony
+10	4	7	0	20	11.1.0	thug_02_headless	Pacer
+10	4	7	0	21	11.1.0	thug_02_headless	Pacer
+10	4	7	0	22	236.0.0	stone-wheel	Broken Gaping Maw
+10	4	7	119	2124	23.1.0	buffalo	Drowned Charger
+10	4	13	0	25	69.0.0	frontier_bandit	Loki
+10	4	13	858	2882	25.0.0	honeybee	Boom Fly
+10	4	13	1140	8678	25.0.0	honeybee	Boom Fly
+10	5	5	0	5	247.0.0	rolling-pot	Flesh Mobile Host
+10	5	5	0	6	34.0.0	rabbit_brown	Leaper
+10	5	5	0	7	207.1.0	spider_green	Small Crazy Long Legs
+10	5	5	0	8	11.1.0	thug_02_headless	Pacer
+10	5	5	0	9	11.1.0	thug_02_headless	Pacer
+10	5	5	0	10	11.1.0	thug_02_headless	Pacer
+10	5	3	0	1	10.1.0	thug	Gaper
+10	5	3	0	2	12.0.0	mounted_gun	Horf
+10	5	3	167	1	11.0.0	thug_headless	Gusher
+10	5	4	0	3	10.1.0	thug	Gaper
+10	5	4	0	4	12.0.0	mounted_gun	Horf
+10	5	8	0	18	25.2.0	honeybee	Drowned Boom Fly
+10	5	8	0	19	39.0.0	thug_02_headless	Vis
+10	5	8	0	20	25.0.0	honeybee	Boom Fly
+10	5	8	0	21	11.1.0	thug_02_headless	Pacer
+10	5	8	0	22	11.1.0	thug_02_headless	Pacer
+10	5	6	0	11	39.2.0	thug_02_headless	Chubber
+10	5	6	0	12	55.1.0	vulture	Kamikaze Leech
+10	5	6	0	13	14.0.0	bumblebee	Pooter
+10	5	6	0	14	11.1.0	thug_02_headless	Pacer
+10	5	6	0	15	11.1.0	thug_02_headless	Pacer
+10	5	6	0	16	11.1.0	thug_02_headless	Pacer
+10	5	6	0	17	11.1.0	thug_02_headless	Pacer
+10	5	6	51	2345	39.22.0	cart	Chubber returning body
+10	5	6	213	2398	39.22.0	cart	Chubber returning body
+10	5	6	573	2473	39.22.0	cart	Chubber returning body
+10	5	6	951	2753	39.22.0	cart	Chubber returning body
+10	5	6	1095	2785	39.22.0	cart	Chubber returning body
+10	5	6	1437	2980	39.22.0	cart	Chubber returning body
+10	5	6	1659	3083	39.22.0	cart	Chubber returning body
+10	5	6	1815	3144	39.22.0	cart	Chubber returning body
+10	5	10	0	25	10.1.0	thug	Gaper
+10	5	10	0	26	12.0.0	mounted_gun	Horf
+10	5	10	176	25	11.1.0	thug_headless	Pacer
+10	5	9	0	23	10.1.0	thug	Gaper
+10	5	9	0	24	12.0.0	mounted_gun	Horf
+10	5	9	321	23	11.0.0	thug_headless	Gusher
+10	5	14	0	27	20.0.0	boar	Monstro
+10	6	2	0	1	278.0.0	thug_02_headless	Black Globin
+10	6	2	0	2	55.2.0	vulture	Holy Leech
+10	6	2	0	3	14.0.0	bumblebee	Pooter
+10	6	2	0	4	11.1.0	thug_02_headless	Pacer
+10	6	2	0	5	853.0.0	rat	Small Maggot
+10	6	2	0	6	42.0.0	stone-wheel	Stone Grimace
+10	6	2	0	7	96.0.0	honeybee	Eternal Fly
+10	6	2	76	140	85.0.0	spider_red	Spider
+10	6	2	120	169	85.0.0	spider_red	Spider
+10	6	2	138	317	85.0.0	spider_red	Spider
+10	6	2	138	318	280.0.0	thug_02_headless	Black Globin's Body
+10	6	2	138	319	279.0.0	spider_green	Black Globin's Head
+10	6	5	0	12	10.3.4	thug	Rotten Gaper
+10	6	5	0	13	55.0.0	vulture	Leech
+10	6	5	0	14	39.2.0	thug_02_headless	Chubber
+10	6	5	0	15	10.3.1	thug	Rotten Gaper
+10	6	5	0	16	23.0.0	buffalo	Charger
+10	6	5	0	17	21.0.0	rat	Maggot
+10	6	5	0	18	11.1.0	thug_02_headless	Pacer
+10	6	5	0	19	853.0.0	rat	Small Maggot
+10	6	5	0	20	202.10.0	stone-wheel	Cross Stone Shooter
+10	6	5	247	890	39.22.0	cart	Chubber returning body
+10	6	5	565	1196	39.22.0	cart	Chubber returning body
+10	6	5	883	1300	39.22.0	cart	Chubber returning body
+10	6	7	0	21	25.0.0	honeybee	Boom Fly
+10	6	7	0	22	25.1.0	bumblebee	Red Boom Fly
+10	6	7	0	23	10.3.5	thug_02	Rotten Gaper
+10	6	7	0	24	277.0.0	thug_02_headless	Black Bony
+10	6	7	0	25	10.3.4	thug	Rotten Gaper
+10	6	7	0	26	853.0.0	rat	Small Maggot
+10	6	7	0	27	11.1.0	thug_02_headless	Pacer
+10	6	7	0	28	42.1.0	stone-wheel	Vomit Grimace
+10	6	10	0	31	10.1.0	thug	Gaper
+10	6	10	0	32	12.0.0	mounted_gun	Horf
+10	6	9	0	29	10.1.0	thug	Gaper
+10	6	9	0	30	12.0.0	mounted_gun	Horf
+10	6	11	0	33	10.1.0	thug	Gaper
+10	6	11	0	34	12.0.0	mounted_gun	Horf
+10	6	3	0	8	10.1.0	thug	Gaper
+10	6	3	0	9	12.0.0	mounted_gun	Horf
+10	6	4	0	10	10.1.0	thug	Gaper
+10	6	4	0	11	12.0.0	mounted_gun	Horf
+10	6	4	89	10	11.0.0	thug_headless	Gusher
+10	6	15	0	35	68.1.0	miner	The Bloat
+10	6	15	0	36	68.11.0	quarry	Bloat Eye
+10	6	15	0	37	68.11.0	quarry	Bloat Eye
+42	1	5	0	7	10.0.0	thug_02	Frowning Gaper
+42	1	5	0	8	10.0.0	thug_02	Frowning Gaper
+42	1	5	79	8	11.0.0	thug_02_headless	Gusher
+42	1	5	435	7	11.1.0	thug_02_headless	Pacer
+42	1	3	0	3	10.1.0	thug	Gaper
+42	1	3	0	4	12.0.0	mounted_gun	Horf
+42	1	3	154	3	11.0.0	thug_headless	Gusher
+42	1	4	0	5	10.1.0	thug	Gaper
+42	1	4	0	6	12.0.0	mounted_gun	Horf
+42	1	4	119	5	11.0.0	thug_headless	Gusher
+42	1	2	0	1	244.0.0	meerkat	Round Worm
+42	1	2	0	2	244.0.0	meerkat	Round Worm
+42	1	6	0	9	14.0.0	bumblebee	Pooter
+42	1	6	0	10	14.0.0	bumblebee	Pooter
+42	1	6	0	11	18.0.0	honeybee	Attack Fly
+42	1	6	0	12	18.0.0	honeybee	Attack Fly
+42	1	6	0	13	18.0.0	honeybee	Attack Fly
+42	1	6	0	14	14.0.0	bumblebee	Pooter
+42	1	6	0	15	18.0.0	honeybee	Attack Fly
+42	1	6	0	16	18.0.0	honeybee	Attack Fly
+42	1	6	0	17	14.0.0	bumblebee	Pooter
+42	1	6	0	18	18.0.0	honeybee	Attack Fly
+42	1	6	0	19	18.0.0	honeybee	Attack Fly
+42	1	6	0	20	14.0.0	bumblebee	Pooter
+42	1	6	0	21	18.0.0	honeybee	Attack Fly
+42	1	6	0	22	18.0.0	honeybee	Attack Fly
+42	1	6	0	23	14.0.0	bumblebee	Pooter
+42	1	6	0	24	18.0.0	honeybee	Attack Fly
+42	1	6	0	25	18.0.0	honeybee	Attack Fly
+42	1	6	0	26	18.0.0	honeybee	Attack Fly
+42	1	6	0	27	14.0.0	bumblebee	Pooter
+42	1	6	0	28	14.0.0	bumblebee	Pooter
+42	1	9	0	29	20.0.0	boar	Monstro
+42	2	5	0	5	206.1.0	spider_yellow	Small Baby Long Legs
+42	2	5	0	6	217.0.0	cockroach	Dip
+42	2	5	0	7	10.1.0	thug	Gaper
+42	2	5	0	8	217.2.0	cockroach	Brownie Corn
+42	2	5	0	9	217.0.0	cockroach	Dip
+42	2	5	0	10	217.2.0	cockroach	Brownie Corn
+42	2	5	249	38	30.2.0	nest	Sack
+42	2	5	1529	103	30.2.0	nest	Sack
+42	2	6	0	11	12.0.0	mounted_gun	Horf
+42	2	6	0	12	10.1.0	thug	Gaper
+42	2	6	0	13	10.1.0	thug	Gaper
+42	2	6	0	14	10.1.0	thug	Gaper
+42	2	6	0	15	10.1.0	thug	Gaper
+42	2	6	0	16	10.1.0	thug	Gaper
+42	2	6	94	13	11.1.0	thug_headless	Pacer
+42	2	6	368	12	11.0.0	thug_headless	Gusher
+42	2	6	441	15	11.1.0	thug_headless	Pacer
+42	2	6	677	16	11.1.0	thug_headless	Pacer
+42	2	7	0	17	14.0.0	bumblebee	Pooter
+42	2	7	0	18	10.1.0	thug	Gaper
+42	2	7	0	19	10.1.0	thug	Gaper
+42	2	7	0	20	11.1.0	thug_02_headless	Pacer
+42	2	7	0	21	10.1.0	thug	Gaper
+42	2	7	0	22	11.1.0	thug_02_headless	Pacer
+42	2	7	0	23	10.0.0	thug_02	Frowning Gaper
+42	2	7	285	19	11.0.0	thug_headless	Gusher
+42	2	3	0	1	10.1.0	thug	Gaper
+42	2	3	0	2	12.0.0	mounted_gun	Horf
+42	2	3	139	1	11.1.0	thug_headless	Pacer
+42	2	4	0	3	10.1.0	thug	Gaper
+42	2	4	0	4	12.0.0	mounted_gun	Horf
+42	2	10	0	24	20.0.0	boar	Monstro
+42	3	5	0	15	227.0.0	thug_headless	Bony
+42	3	5	0	16	26.2.0	eagle	Psychic Maw
+42	3	5	0	17	31.0.0	ore-cart	Spitty
+42	3	5	0	18	21.0.0	rat	Maggot
+42	3	5	0	19	10.0.0	thug_02	Frowning Gaper
+42	3	5	0	20	10.1.0	thug	Gaper
+42	3	5	0	21	96.0.0	honeybee	Eternal Fly
+42	3	3	0	11	10.1.0	thug	Gaper
+42	3	3	0	12	12.0.0	mounted_gun	Horf
+42	3	4	0	13	10.1.0	thug	Gaper
+42	3	4	0	14	12.0.0	mounted_gun	Horf
+42	3	4	101	13	11.0.0	thug_headless	Gusher
+42	3	2	0	1	819.0.0	bumblebee	Fly Bomb
+42	3	2	0	2	13.0.0	honeybee	Fly
+42	3	2	0	3	88.1.0	cockroach	Walking Gut
+42	3	2	0	4	10.0.0	thug_02	Frowning Gaper
+42	3	2	0	5	10.0.0	thug_02	Frowning Gaper
+42	3	2	0	6	11.1.0	thug_02_headless	Pacer
+42	3	2	0	7	10.1.0	thug	Gaper
+42	3	2	0	8	10.1.0	thug	Gaper
+42	3	2	0	9	10.0.0	thug_02	Frowning Gaper
+42	3	2	0	10	202.0.0	stone-wheel	Constant Stone Shooter
+42	3	2	123	8	11.1.0	thug_headless	Pacer
+42	3	8	0	28	14.0.0	bumblebee	Pooter
+42	3	8	0	29	27.0.0	iron-hatch	Host
+42	3	8	0	30	238.0.0	thug_02_headless	Splasher
+42	3	8	0	31	10.1.0	thug	Gaper
+42	3	8	0	32	10.1.0	thug	Gaper
+42	3	8	0	33	10.1.0	thug	Gaper
+42	3	8	0	34	11.1.0	thug_02_headless	Pacer
+42	3	8	0	35	10.1.0	thug	Gaper
+42	3	8	267	31	11.0.0	thug_headless	Gusher
+42	3	8	267	33	11.0.0	thug_headless	Gusher
+42	3	7	0	22	31.0.0	ore-cart	Spitty
+42	3	7	0	23	300.0.0	stone-flower	Mushroom
+42	3	7	0	24	207.0.0	spider_green	Crazy Long Legs
+42	3	7	0	25	10.1.0	thug	Gaper
+42	3	7	0	26	10.1.0	thug	Gaper
+42	3	7	0	27	10.1.0	thug	Gaper
+42	3	7	358	26	11.0.0	thug_headless	Gusher
+42	3	11	0	38	19.3.0	quarry	The Shell
+42	3	11	0	39	19.3.0	quarry	The Shell
+42	3	11	0	40	19.3.0	quarry	The Shell
+42	3	11	0	41	19.3.0	quarry	The Shell
+42	3	11	0	42	19.3.0	quarry	The Shell
+42	3	11	0	44	19.3.0	quarry	The Shell
+42	3	11	0	45	19.3.0	quarry	The Shell
+42	3	11	0	46	19.3.0	quarry	The Shell
+42	3	11	0	47	19.3.0	quarry	The Shell
+42	3	11	0	48	19.3.0	quarry	The Shell
+42	3	11	0	49	809.0.0	quarry	Bomb Grimace
+42	3	11	0	50	809.0.0	quarry	Bomb Grimace
+42	3	11	335	1059	819.0.0	bumblebee	Fly Bomb
+42	3	11	642	1078	819.0.0	bumblebee	Fly Bomb
+42	4	2	0	1	94.0.0	spider_green	Big Spider
+42	4	2	0	2	21.0.0	rat	Maggot
+42	4	2	0	3	818.0.3	spider_red	Rock Spider
+42	4	2	0	4	818.0.1	spider_red	Rock Spider
+42	4	2	0	5	884.0.0	spider_yellow	Swarm Spider
+42	4	2	0	6	884.0.0	spider_yellow	Swarm Spider
+42	4	2	0	7	884.0.0	spider_yellow	Swarm Spider
+42	4	2	0	8	884.0.0	spider_yellow	Swarm Spider
+42	4	2	0	9	10.1.0	thug	Gaper
+42	4	2	0	10	21.0.0	rat	Maggot
+42	4	2	0	11	870.0.0	cockroach	Drip
+42	4	2	0	12	217.1.0	cockroach	Corn
+42	4	2	0	13	21.0.0	rat	Maggot
+42	4	2	120	4	85.0.0	spider_red	Spider
+42	4	2	652	101	85.0.0	spider_red	Spider
+42	4	2	652	102	85.0.0	spider_red	Spider
+42	4	2	747	3	85.0.0	spider_red	Spider
+42	4	3	0	14	10.1.0	thug	Gaper
+42	4	3	0	15	12.0.0	mounted_gun	Horf
+42	4	3	185	14	11.0.0	thug_headless	Gusher
+42	4	4	0	16	10.1.0	thug	Gaper
+42	4	4	0	17	12.0.0	mounted_gun	Horf
+42	4	4	104	16	11.0.0	thug_headless	Gusher
+42	4	5	0	18	23.0.0	buffalo	Charger
+42	4	5	0	19	11.0.0	thug_headless	Gusher
+42	4	5	0	20	220.0.0	cockroach	Squirt
+42	4	5	0	21	10.0.0	thug_02	Frowning Gaper
+42	4	5	0	22	10.0.0	thug_02	Frowning Gaper
+42	4	5	0	23	11.1.0	thug_02_headless	Pacer
+42	4	5	0	24	10.0.0	thug_02	Frowning Gaper
+42	4	5	1160	478	217.0.0	cockroach	Dip
+42	4	5	1160	479	217.0.0	cockroach	Dip
+42	4	8	0	25	23.0.0	buffalo	Charger
+42	4	8	0	26	220.0.0	cockroach	Squirt
+42	4	8	0	27	23.3.0	buffalo	Carrion Princess
+42	4	8	0	28	10.1.0	thug	Gaper
+42	4	8	0	29	11.1.0	thug_02_headless	Pacer
+42	4	8	1205	594	217.0.0	cockroach	Dip
+42	4	8	1205	595	217.0.0	cockroach	Dip
+42	4	12	0	32	19.2.0	quarry	Tuff Twins
+42	4	12	0	33	19.2.0	quarry	Tuff Twins
+42	4	12	0	34	19.2.0	quarry	Tuff Twins
+42	4	12	0	35	19.2.0	quarry	Tuff Twins
+42	4	12	0	36	19.2.0	quarry	Tuff Twins
+42	4	12	0	37	19.2.0	quarry	Tuff Twins
+42	4	12	0	39	19.2.0	quarry	Tuff Twins
+42	4	12	0	40	19.2.0	quarry	Tuff Twins
+42	4	12	0	41	19.2.0	quarry	Tuff Twins
+42	4	12	0	42	19.2.0	quarry	Tuff Twins
+42	4	12	0	43	19.2.0	quarry	Tuff Twins
+42	4	12	0	44	19.2.0	quarry	Tuff Twins
+42	4	12	0	45	809.0.0	quarry	Bomb Grimace
+42	4	12	0	46	809.0.0	quarry	Bomb Grimace
+42	4	12	299	829	61.3.0	bumblebee	Ink
+42	4	12	299	830	61.3.0	bumblebee	Ink
+42	4	12	335	831	61.3.0	bumblebee	Ink
+42	4	12	335	832	61.3.0	bumblebee	Ink
+42	4	12	899	1085	61.3.0	bumblebee	Ink
+42	4	12	935	1089	61.3.0	bumblebee	Ink
+42	4	12	1199	1218	61.0.0	bumblebee	Sucker
+42	4	12	1199	1219	61.0.0	bumblebee	Sucker
+42	4	12	1235	1224	61.3.0	bumblebee	Ink
+42	4	12	1235	1225	61.3.0	bumblebee	Ink
+42	4	12	1246	1243	61.0.0	bumblebee	Sucker
+42	4	12	1246	1244	61.0.0	bumblebee	Sucker
+42	4	12	1290	1256	61.0.0	bumblebee	Sucker
+42	4	12	1290	1257	61.0.0	bumblebee	Sucker
+42	4	12	1535	1301	61.0.0	bumblebee	Sucker
+42	4	12	1590	1305	61.0.0	bumblebee	Sucker
+42	4	12	1649	1316	61.0.0	bumblebee	Sucker
+42	4	12	1835	1336	61.0.0	bumblebee	Sucker
+42	4	12	1949	1350	61.0.0	bumblebee	Sucker
+42	4	12	2135	1370	61.0.0	bumblebee	Sucker
+42	4	12	2249	1384	61.0.0	bumblebee	Sucker
+42	4	12	2249	1385	61.0.0	bumblebee	Sucker
+42	4	12	2435	1413	61.0.0	bumblebee	Sucker
+42	4	12	2435	1414	61.0.0	bumblebee	Sucker
+42	4	12	2735	1447	61.0.0	bumblebee	Sucker
+42	4	12	2735	1448	61.0.0	bumblebee	Sucker
+42	5	6	0	11	29.1.0	spider_yellow	Trite
+42	5	6	0	12	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	13	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	14	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	15	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	16	217.0.0	cockroach	Dip
+42	5	6	0	17	217.2.0	cockroach	Brownie Corn
+42	5	6	0	18	217.0.0	cockroach	Dip
+42	5	6	0	19	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	20	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	21	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	22	884.0.0	spider_yellow	Swarm Spider
+42	5	6	0	23	217.0.0	cockroach	Dip
+42	5	3	0	7	10.1.0	thug	Gaper
+42	5	3	0	8	12.0.0	mounted_gun	Horf
+42	5	3	165	7	11.0.0	thug_headless	Gusher
+42	5	4	0	9	10.1.0	thug	Gaper
+42	5	4	0	10	12.0.0	mounted_gun	Horf
+42	5	4	103	9	11.0.0	thug_headless	Gusher
+42	5	2	0	1	220.0.0	cockroach	Squirt
+42	5	2	0	2	14.0.0	bumblebee	Pooter
+42	5	2	0	3	23.1.0	buffalo	Drowned Charger
+42	5	2	0	4	55.0.0	vulture	Leech
+42	5	2	0	5	11.1.0	thug_02_headless	Pacer
+42	5	2	0	6	11.1.0	thug_02_headless	Pacer
+42	5	2	940	447	217.0.0	cockroach	Dip
+42	5	2	940	448	217.0.0	cockroach	Dip
+42	5	8	0	24	220.0.0	cockroach	Squirt
+42	5	8	0	25	41.0.0	thug_02	Knight
+42	5	8	0	26	41.2.0	thug_02	Loose Knight
+42	5	8	0	27	11.1.0	thug_02_headless	Pacer
+42	5	8	0	28	11.1.0	thug_02_headless	Pacer
+42	5	8	0	29	11.1.0	thug_02_headless	Pacer
+42	5	8	950	26	41.3.0	thug_02_headless	Brainless Knight
+42	5	8	950	636	840.0.0	rock-ore	Pon
+42	5	8	1070	718	217.0.0	cockroach	Dip
+42	5	8	1070	719	217.0.0	cockroach	Dip
+42	5	9	0	30	10.1.0	thug	Gaper
+42	5	9	0	31	12.0.0	mounted_gun	Horf
+42	5	9	190	30	11.0.0	thug_headless	Gusher
+42	5	13	0	32	69.0.0	frontier_bandit	Loki
+42	5	13	286	937	25.0.0	honeybee	Boom Fly
+42	6	2	0	1	41.2.0	thug_02	Loose Knight
+42	6	2	0	2	23.2.0	buffalo	Dank Charger
+42	6	2	0	3	14.0.0	bumblebee	Pooter
+42	6	2	0	4	11.1.0	thug_02_headless	Pacer
+42	6	2	0	5	11.1.0	thug_02_headless	Pacer
+42	6	2	0	6	11.1.0	thug_02_headless	Pacer
+42	6	2	0	7	203.0.0	stone-wheel	Brimstone Head
+42	6	2	269	1	41.3.0	thug_02_headless	Brainless Knight
+42	6	2	269	112	840.0.0	rock-ore	Pon
+42	6	3	0	8	10.1.0	thug	Gaper
+42	6	3	0	9	12.0.0	mounted_gun	Horf
+42	6	4	0	10	10.1.0	thug	Gaper
+42	6	4	0	11	12.0.0	mounted_gun	Horf
+42	6	4	104	10	11.0.0	thug_headless	Gusher
+42	6	5	0	12	220.1.0	cockroach	Dank Squirt
+42	6	5	0	13	41.0.0	thug_02	Knight
+42	6	5	0	14	220.0.0	cockroach	Squirt
+42	6	5	0	15	14.0.0	bumblebee	Pooter
+42	6	5	0	16	11.1.0	thug_02_headless	Pacer
+42	6	5	0	17	11.1.0	thug_02_headless	Pacer
+42	6	5	0	18	42.0.0	stone-wheel	Stone Grimace
+42	6	5	439	660	217.0.0	cockroach	Dip
+42	6	5	439	661	217.0.0	cockroach	Dip
+42	6	5	488	715	15.1.0	spider_red	Clot
+42	6	5	488	716	15.1.0	spider_red	Clot
+42	6	8	0	19	25.1.0	bumblebee	Red Boom Fly
+42	6	8	0	20	30.1.0	flower-cactus	Gut
+42	6	8	0	21	227.0.0	thug_headless	Bony
+42	6	8	0	22	11.1.0	thug_02_headless	Pacer
+42	6	8	0	23	11.1.0	thug_02_headless	Pacer
+42	6	8	0	24	11.1.0	thug_02_headless	Pacer
+42	6	8	0	25	11.1.0	thug_02_headless	Pacer
+42	6	8	0	26	42.0.0	stone-wheel	Stone Grimace
+42	6	9	0	27	10.1.0	thug	Gaper
+42	6	9	0	28	12.0.0	mounted_gun	Horf
+42	6	10	0	29	10.1.0	thug	Gaper
+42	6	10	0	30	12.0.0	mounted_gun	Horf
+42	6	14	0	31	20.0.0	boar	Monstro
+42	7	8	0	21	26.1.0	eagle	Red Maw
+42	7	8	0	22	217.0.0	cockroach	Dip
+42	7	8	0	23	853.0.0	rat	Small Maggot
+42	7	8	0	24	21.0.0	rat	Maggot
+42	7	8	0	25	11.1.0	thug_02_headless	Pacer
+42	7	8	0	26	853.0.0	rat	Small Maggot
+42	7	8	0	27	217.0.0	cockroach	Dip
+42	7	8	0	28	11.1.0	thug_02_headless	Pacer
+42	7	8	0	29	853.0.0	rat	Small Maggot
+42	7	8	0	30	217.0.0	cockroach	Dip
+42	7	8	0	31	853.0.0	rat	Small Maggot
+42	7	8	0	32	853.0.0	rat	Small Maggot
+42	7	8	0	33	853.0.0	rat	Small Maggot
+42	7	8	0	34	853.0.0	rat	Small Maggot
+42	7	5	0	5	310.1.0	rock-ore	Leper Flesh
+42	7	5	0	6	55.1.0	vulture	Kamikaze Leech
+42	7	5	0	7	55.0.0	vulture	Leech
+42	7	5	0	8	10.3.1	thug	Rotten Gaper
+42	7	5	0	9	23.0.0	buffalo	Charger
+42	7	5	0	10	11.1.0	thug_02_headless	Pacer
+42	7	5	0	11	853.0.0	rat	Small Maggot
+42	7	5	0	12	21.0.0	rat	Maggot
+42	7	5	0	13	21.0.0	rat	Maggot
+42	7	5	0	14	853.0.0	rat	Small Maggot
+42	7	7	0	15	854.0.0	vulture	Adult Leech
+42	7	7	0	16	10.3.3	thug	Rotten Gaper
+42	7	7	0	17	855.0.0	buffalo	Level 2 Charger
+42	7	7	0	18	11.1.0	thug_02_headless	Pacer
+42	7	7	0	19	11.1.0	thug_02_headless	Pacer
+42	7	7	0	20	202.0.0	stone-wheel	Constant Stone Shooter
+42	7	10	0	37	10.1.0	thug	Gaper
+42	7	10	0	38	12.0.0	mounted_gun	Horf
+42	7	3	0	1	10.1.0	thug	Gaper
+42	7	3	0	2	12.0.0	mounted_gun	Horf
+42	7	3	69	1	11.0.0	thug_headless	Gusher
+42	7	4	0	3	10.1.0	thug	Gaper
+42	7	4	0	4	12.0.0	mounted_gun	Horf
+42	7	9	0	35	10.1.0	thug	Gaper
+42	7	9	0	36	12.0.0	mounted_gun	Horf
+42	7	11	0	39	10.1.0	thug	Gaper
+42	7	11	0	40	12.0.0	mounted_gun	Horf
+42	7	15	0	41	68.1.0	miner	The Bloat
+42	7	15	0	42	68.11.0	quarry	Bloat Eye
+42	7	15	0	43	68.11.0	quarry	Bloat Eye
+42	7	15	241	1416	23.0.0	buffalo	Charger
+42	7	15	241	1417	23.0.0	buffalo	Charger
+13	1	5	0	7	10.1.0	thug	Gaper
+13	1	5	0	8	10.1.0	thug	Gaper
+13	1	6	0	9	10.1.0	thug	Gaper
+13	1	6	0	10	10.1.0	thug	Gaper
+13	1	6	1115	9	11.0.0	thug_headless	Gusher
+13	1	6	1274	10	11.0.0	thug_headless	Gusher
+13	1	2	0	1	10.0.0	thug_02	Frowning Gaper
+13	1	2	0	2	10.0.0	thug_02	Frowning Gaper
+13	1	3	0	3	10.1.0	thug	Gaper
+13	1	3	0	4	12.0.0	mounted_gun	Horf
+13	1	3	170	3	11.0.0	thug_headless	Gusher
+13	1	4	0	5	10.1.0	thug	Gaper
+13	1	4	0	6	12.0.0	mounted_gun	Horf
+13	1	9	0	11	20.0.0	boar	Monstro
+13	2	2	0	1	13.0.0	honeybee	Fly
+13	2	2	0	2	10.1.0	thug	Gaper
+13	2	2	0	3	85.0.0	spider_red	Spider
+13	2	2	0	4	85.0.0	spider_red	Spider
+13	2	2	0	5	884.0.0	spider_yellow	Swarm Spider
+13	2	2	0	6	884.0.0	spider_yellow	Swarm Spider
+13	2	2	0	7	884.0.0	spider_yellow	Swarm Spider
+13	2	2	0	8	884.0.0	spider_yellow	Swarm Spider
+13	2	2	0	9	11.1.0	thug_02_headless	Pacer
+13	2	2	0	10	217.0.0	cockroach	Dip
+13	2	2	0	11	217.2.0	cockroach	Brownie Corn
+13	2	3	0	12	10.1.0	thug	Gaper
+13	2	3	0	13	12.0.0	mounted_gun	Horf
+13	2	4	0	14	10.1.0	thug	Gaper
+13	2	4	0	15	12.0.0	mounted_gun	Horf
+13	2	4	85	14	11.0.0	thug_headless	Gusher
+13	2	5	0	16	14.0.0	bumblebee	Pooter
+13	2	5	0	17	11.1.0	thug_02_headless	Pacer
+13	2	5	0	18	10.1.0	thug	Gaper
+13	2	5	0	19	11.1.0	thug_02_headless	Pacer
+13	2	5	0	20	10.0.0	thug_02	Frowning Gaper
+13	2	5	0	21	10.1.0	thug	Gaper
+13	2	5	0	22	10.1.0	thug	Gaper
+13	2	5	462	22	11.0.0	thug_headless	Gusher
+13	2	5	586	20	11.0.0	thug_02_headless	Gusher
+13	2	7	0	30	12.0.0	mounted_gun	Horf
+13	2	7	0	31	884.0.0	spider_yellow	Swarm Spider
+13	2	7	0	32	884.0.0	spider_yellow	Swarm Spider
+13	2	7	0	33	884.0.0	spider_yellow	Swarm Spider
+13	2	7	0	34	884.0.0	spider_yellow	Swarm Spider
+13	2	7	0	35	10.1.0	thug	Gaper
+13	2	7	0	36	85.0.0	spider_red	Spider
+13	2	7	0	37	85.0.0	spider_red	Spider
+13	2	7	401	35	11.0.0	thug_headless	Gusher
+13	2	6	0	23	12.0.0	mounted_gun	Horf
+13	2	6	0	24	11.1.0	thug_02_headless	Pacer
+13	2	6	0	25	11.1.0	thug_02_headless	Pacer
+13	2	6	0	26	10.0.0	thug_02	Frowning Gaper
+13	2	6	0	27	10.0.0	thug_02	Frowning Gaper
+13	2	6	0	28	10.1.0	thug	Gaper
+13	2	6	0	29	10.1.0	thug	Gaper
+13	2	6	349	28	11.0.0	thug_headless	Gusher
+13	2	6	677	29	11.0.0	thug_headless	Gusher
+13	2	11	0	38	20.0.0	boar	Monstro
+13	3	5	0	17	88.1.0	cockroach	Walking Gut
+13	3	5	0	18	25.1.0	bumblebee	Red Boom Fly
+13	3	5	0	19	13.0.0	honeybee	Fly
+13	3	5	0	20	10.0.0	thug_02	Frowning Gaper
+13	3	5	0	21	10.1.0	thug	Gaper
+13	3	5	110	20	11.0.0	thug_02_headless	Gusher
+13	3	3	0	13	10.1.0	thug	Gaper
+13	3	3	0	14	12.0.0	mounted_gun	Horf
+13	3	4	0	15	10.1.0	thug	Gaper
+13	3	4	0	16	12.0.0	mounted_gun	Horf
+13	3	4	31	15	11.0.0	thug_headless	Gusher
+13	3	2	0	1	94.0.0	spider_green	Big Spider
+13	3	2	0	2	217.0.0	cockroach	Dip
+13	3	2	0	3	217.1.0	cockroach	Corn
+13	3	2	0	4	217.0.0	cockroach	Dip
+13	3	2	0	5	10.0.0	thug_02	Frowning Gaper
+13	3	2	0	6	217.1.0	cockroach	Corn
+13	3	2	0	7	21.0.0	rat	Maggot
+13	3	2	0	8	884.0.0	spider_yellow	Swarm Spider
+13	3	2	0	9	884.0.0	spider_yellow	Swarm Spider
+13	3	2	0	10	884.0.0	spider_yellow	Swarm Spider
+13	3	2	0	11	884.0.0	spider_yellow	Swarm Spider
+13	3	2	0	12	10.1.0	thug	Gaper
+13	3	2	187	148	85.0.0	spider_red	Spider
+13	3	2	187	149	85.0.0	spider_red	Spider
+13	3	2	196	5	11.0.0	thug_02_headless	Gusher
+13	3	2	460	12	11.1.0	thug_headless	Pacer
+13	3	6	0	22	41.0.0	thug_02	Knight
+13	3	6	0	23	23.0.0	buffalo	Charger
+13	3	6	0	24	23.0.0	buffalo	Charger
+13	3	6	0	25	10.0.0	thug_02	Frowning Gaper
+13	3	6	0	26	21.0.0	rat	Maggot
+13	3	6	0	27	10.1.0	thug	Gaper
+13	3	6	0	28	804.0.2	stone-wheel	Quake Grimace
+13	3	12	0	29	20.0.0	boar	Monstro
+13	4	2	0	1	25.0.0	honeybee	Boom Fly
+13	4	2	0	2	227.0.0	thug_headless	Bony
+13	4	2	0	3	30.1.0	flower-cactus	Gut
+13	4	2	0	4	11.1.0	thug_02_headless	Pacer
+13	4	2	0	5	11.1.0	thug_02_headless	Pacer
+13	4	2	0	6	11.1.0	thug_02_headless	Pacer
+13	4	2	0	7	11.1.0	thug_02_headless	Pacer
+13	4	3	0	8	10.1.0	thug	Gaper
+13	4	3	0	9	12.0.0	mounted_gun	Horf
+13	4	4	0	10	10.1.0	thug	Gaper
+13	4	4	0	11	12.0.0	mounted_gun	Horf
+13	4	5	0	12	30.0.0	barrel-cactus	Boil
+13	4	5	0	13	14.0.0	bumblebee	Pooter
+13	4	5	0	14	34.0.0	rabbit_brown	Leaper
+13	4	5	0	15	227.0.0	thug_headless	Bony
+13	4	5	0	16	11.1.0	thug_02_headless	Pacer
+13	4	5	0	17	11.1.0	thug_02_headless	Pacer
+13	4	9	0	23	10.1.0	thug	Gaper
+13	4	9	0	24	12.0.0	mounted_gun	Horf
+13	4	8	0	18	25.1.0	bumblebee	Red Boom Fly
+13	4	8	0	19	25.0.0	honeybee	Boom Fly
+13	4	8	0	20	39.0.0	thug_02_headless	Vis
+13	4	8	0	21	11.1.0	thug_02_headless	Pacer
+13	4	8	0	22	11.1.0	thug_02_headless	Pacer
+13	4	10	0	25	10.1.0	thug	Gaper
+13	4	10	0	26	12.0.0	mounted_gun	Horf
+13	4	14	0	27	68.1.0	miner	The Bloat
+13	4	14	0	28	68.11.0	quarry	Bloat Eye
+13	4	14	0	29	68.11.0	quarry	Bloat Eye
+13	4	14	87	477	23.0.0	buffalo	Charger
+13	4	14	87	478	23.0.0	buffalo	Charger
+13	5	2	0	1	55.1.0	vulture	Kamikaze Leech
+13	5	2	0	2	220.1.0	cockroach	Dank Squirt
+13	5	2	0	3	310.0.2	thug	Leper
+13	5	2	0	4	278.0.0	thug_02_headless	Black Globin
+13	5	2	0	5	310.0.3	thug	Leper
+13	5	2	0	6	21.0.0	rat	Maggot
+13	5	2	0	7	21.0.0	rat	Maggot
+13	5	2	89	5	11.0.0	thug_headless	Gusher
+13	5	2	89	52	310.1.0	rock-ore	Leper Flesh
+13	5	2	96	79	85.0.0	spider_red	Spider
+13	5	2	96	80	280.0.0	thug_02_headless	Black Globin's Body
+13	5	2	96	81	279.0.0	spider_green	Black Globin's Head
+13	5	2	107	304	15.1.0	spider_red	Clot
+13	5	2	107	305	15.1.0	spider_red	Clot
+13	5	2	124	3	310.0.3	thug	Leper
+13	5	2	125	3	11.0.0	thug_headless	Gusher
+13	5	2	125	1048	310.1.0	rock-ore	Leper Flesh
+13	5	2	125	1049	310.1.0	rock-ore	Leper Flesh
+13	5	10	0	28	10.1.0	thug	Gaper
+13	5	10	0	29	12.0.0	mounted_gun	Horf
+13	5	6	0	12	278.0.0	thug_02_headless	Black Globin
+13	5	6	0	13	25.0.0	honeybee	Boom Fly
+13	5	6	0	14	310.0.3	thug	Leper
+13	5	6	0	15	25.0.0	honeybee	Boom Fly
+13	5	6	0	16	310.0.2	thug	Leper
+13	5	6	0	17	853.0.0	rat	Small Maggot
+13	5	6	0	18	853.0.0	rat	Small Maggot
+13	5	6	88	1653	85.0.0	spider_red	Spider
+13	5	6	92	1658	85.0.0	spider_red	Spider
+13	5	6	92	1672	85.0.0	spider_red	Spider
+13	5	6	92	1673	280.0.0	thug_02_headless	Black Globin's Body
+13	5	6	92	1674	279.0.0	spider_green	Black Globin's Head
+13	5	6	95	14	11.0.0	thug_headless	Gusher
+13	5	6	95	1692	310.1.0	rock-ore	Leper Flesh
+13	5	6	338	16	310.0.3	thug	Leper
+13	5	6	339	1818	310.1.0	rock-ore	Leper Flesh
+13	5	6	357	1843	310.1.0	rock-ore	Leper Flesh
+13	5	3	0	8	10.1.0	thug	Gaper
+13	5	3	0	9	12.0.0	mounted_gun	Horf
+13	5	3	92	8	11.0.0	thug_headless	Gusher
+13	5	4	0	10	10.1.0	thug	Gaper
+13	5	4	0	11	12.0.0	mounted_gun	Horf
+13	5	8	0	19	56.0.0	meerkat	Lump
+13	5	8	0	20	38.0.0	eagle	Baby
+13	5	8	0	21	60.0.0	watch-lamp	Eye
+13	5	8	0	22	14.0.0	bumblebee	Pooter
+13	5	8	0	23	853.0.0	rat	Small Maggot
+13	5	8	0	24	11.1.0	thug_02_headless	Pacer
+13	5	8	0	25	21.0.0	rat	Maggot
+13	5	11	0	30	10.1.0	thug	Gaper
+13	5	11	0	31	12.0.0	mounted_gun	Horf
+13	5	9	0	26	10.1.0	thug	Gaper
+13	5	9	0	27	12.0.0	mounted_gun	Horf
+13	5	15	0	32	69.1.0	frontier_bandit	Lokii
+13	5	15	0	33	69.1.0	thug_02	Lokii
+13	5	15	69	2291	25.1.0	bumblebee	Red Boom Fly
+3	1	2	0	1	10.1.0	thug	Gaper
+3	1	2	0	2	10.1.0	thug	Gaper
+3	1	2	431	2	11.0.0	thug_headless	Gusher
+3	1	6	0	12	14.0.0	bumblebee	Pooter
+3	1	6	0	13	14.0.0	bumblebee	Pooter
+3	1	6	0	14	18.0.0	honeybee	Attack Fly
+3	1	6	0	15	18.0.0	honeybee	Attack Fly
+3	1	6	0	16	18.0.0	honeybee	Attack Fly
+3	1	6	0	17	14.0.0	bumblebee	Pooter
+3	1	6	0	18	18.0.0	honeybee	Attack Fly
+3	1	6	0	19	18.0.0	honeybee	Attack Fly
+3	1	6	0	20	14.0.0	bumblebee	Pooter
+3	1	6	0	21	18.0.0	honeybee	Attack Fly
+3	1	6	0	22	18.0.0	honeybee	Attack Fly
+3	1	6	0	23	14.0.0	bumblebee	Pooter
+3	1	6	0	24	18.0.0	honeybee	Attack Fly
+3	1	6	0	25	18.0.0	honeybee	Attack Fly
+3	1	6	0	26	14.0.0	bumblebee	Pooter
+3	1	6	0	27	18.0.0	honeybee	Attack Fly
+3	1	6	0	28	18.0.0	honeybee	Attack Fly
+3	1	6	0	29	18.0.0	honeybee	Attack Fly
+3	1	6	0	30	14.0.0	bumblebee	Pooter
+3	1	6	0	31	14.0.0	bumblebee	Pooter
+3	1	5	0	7	10.1.0	thug	Gaper
+3	1	5	0	8	10.1.0	thug	Gaper
+3	1	5	0	9	10.1.0	thug	Gaper
+3	1	5	0	10	10.1.0	thug	Gaper
+3	1	5	0	11	10.1.0	thug	Gaper
+3	1	5	804	11	11.0.0	thug_headless	Gusher
+3	1	5	1147	7	11.0.0	thug_headless	Gusher
+3	1	5	1550	10	11.0.0	thug_headless	Gusher
+3	1	3	0	3	10.1.0	thug	Gaper
+3	1	3	0	4	12.0.0	mounted_gun	Horf
+3	1	3	168	3	11.1.0	thug_headless	Pacer
+3	1	4	0	5	10.1.0	thug	Gaper
+3	1	4	0	6	12.0.0	mounted_gun	Horf
+3	1	9	0	32	20.0.0	boar	Monstro
+3	2	6	0	19	22.1.0	thug	Drowned Hive
+3	2	6	0	20	217.1.0	cockroach	Corn
+3	2	6	0	21	818.0.3	spider_red	Rock Spider
+3	2	6	0	22	818.0.3	spider_red	Rock Spider
+3	2	6	0	23	217.0.0	cockroach	Dip
+3	2	6	0	24	11.1.0	thug_02_headless	Pacer
+3	2	6	0	25	217.1.0	cockroach	Corn
+3	2	6	0	26	21.0.0	rat	Maggot
+3	2	6	0	27	11.1.0	thug_02_headless	Pacer
+3	2	6	0	28	10.0.0	thug_02	Frowning Gaper
+3	2	6	440	22	85.0.0	spider_red	Spider
+3	2	6	1048	21	85.0.0	spider_red	Spider
+3	2	6	1199	98	23.1.0	buffalo	Drowned Charger
+3	2	6	1407	110	23.1.0	buffalo	Drowned Charger
+3	2	6	1559	118	23.1.0	buffalo	Drowned Charger
+3	2	6	1711	127	23.1.0	buffalo	Drowned Charger
+3	2	6	2091	151	23.1.0	buffalo	Drowned Charger
+3	2	6	2243	163	23.1.0	buffalo	Drowned Charger
+3	2	6	2487	177	23.1.0	buffalo	Drowned Charger
+3	2	6	3059	206	23.1.0	buffalo	Drowned Charger
+3	2	6	3813	257	23.1.0	buffalo	Drowned Charger
+3	2	6	3965	269	23.1.0	buffalo	Drowned Charger
+3	2	6	4221	283	23.1.0	buffalo	Drowned Charger
+3	2	6	4392	293	23.1.0	buffalo	Drowned Charger
+3	2	7	0	29	14.0.0	bumblebee	Pooter
+3	2	7	0	30	207.0.0	spider_green	Crazy Long Legs
+3	2	7	0	31	15.0.0	spider_red	Clotty
+3	2	7	0	32	10.0.0	thug_02	Frowning Gaper
+3	2	7	0	33	10.1.0	thug	Gaper
+3	2	7	0	34	10.0.0	thug_02	Frowning Gaper
+3	2	7	0	35	11.1.0	thug_02_headless	Pacer
+3	2	7	0	36	236.0.0	stone-wheel	Broken Gaping Maw
+3	2	7	486	34	11.1.0	thug_02_headless	Pacer
+3	2	2	0	1	23.1.0	buffalo	Drowned Charger
+3	2	2	0	2	23.1.0	buffalo	Drowned Charger
+3	2	2	0	3	11.0.0	thug_headless	Gusher
+3	2	2	0	4	10.1.0	thug	Gaper
+3	2	2	0	5	11.1.0	thug_02_headless	Pacer
+3	2	2	0	6	21.0.0	rat	Maggot
+3	2	2	0	7	42.0.0	stone-wheel	Stone Grimace
+3	2	5	0	12	30.1.0	flower-cactus	Gut
+3	2	5	0	13	227.0.0	thug_headless	Bony
+3	2	5	0	14	15.0.0	spider_red	Clotty
+3	2	5	0	15	10.0.0	thug_02	Frowning Gaper
+3	2	5	0	16	21.0.0	rat	Maggot
+3	2	5	0	17	10.1.0	thug	Gaper
+3	2	5	0	18	10.1.0	thug	Gaper
+3	2	3	0	8	10.1.0	thug	Gaper
+3	2	3	0	9	12.0.0	mounted_gun	Horf
+3	2	4	0	10	10.1.0	thug	Gaper
+3	2	4	0	11	12.0.0	mounted_gun	Horf
+3	2	11	0	37	68.0.0	miner	Peep
+3	2	11	1276	1127	68.10.0	quarry	Peep Eye
+3	2	11	2475	1354	68.10.0	quarry	Peep Eye
+3	3	2	0	1	227.0.0	thug_headless	Bony
+3	3	2	0	2	25.0.0	honeybee	Boom Fly
+3	3	2	0	3	25.0.0	honeybee	Boom Fly
+3	3	2	0	4	25.1.0	bumblebee	Red Boom Fly
+3	3	2	0	5	11.1.0	thug_02_headless	Pacer
+3	3	2	0	6	11.1.0	thug_02_headless	Pacer
+3	3	2	0	7	202.0.0	stone-wheel	Constant Stone Shooter
+3	3	8	0	17	30.0.0	barrel-cactus	Boil
+3	3	8	0	18	26.0.0	eagle	Maw
+3	3	8	0	19	227.0.0	thug_headless	Bony
+3	3	8	0	20	227.0.0	thug_headless	Bony
+3	3	8	0	21	11.1.0	thug_02_headless	Pacer
+3	3	8	0	22	11.1.0	thug_02_headless	Pacer
+3	3	8	0	23	11.1.0	thug_02_headless	Pacer
+3	3	8	0	24	11.1.0	thug_02_headless	Pacer
+3	3	8	0	25	11.1.0	thug_02_headless	Pacer
+3	3	8	0	26	42.1.0	stone-wheel	Vomit Grimace
+3	3	3	0	8	10.1.0	thug	Gaper
+3	3	3	0	9	12.0.0	mounted_gun	Horf
+3	3	3	150	8	11.1.0	thug_headless	Pacer
+3	3	4	0	10	10.1.0	thug	Gaper
+3	3	4	0	11	12.0.0	mounted_gun	Horf
+3	3	9	0	27	10.1.0	thug	Gaper
+3	3	9	0	28	12.0.0	mounted_gun	Horf
+3	3	5	0	12	25.2.0	honeybee	Drowned Boom Fly
+3	3	5	0	13	30.1.0	flower-cactus	Gut
+3	3	5	0	14	25.0.0	honeybee	Boom Fly
+3	3	5	0	15	11.1.0	thug_02_headless	Pacer
+3	3	5	0	16	11.1.0	thug_02_headless	Pacer
+3	3	13	0	29	20.0.0	boar	Monstro
+3	4	2	0	1	39.0.0	thug_02_headless	Vis
+3	4	2	0	2	227.0.0	thug_headless	Bony
+3	4	2	0	3	310.0.1	thug	Leper
+3	4	2	0	4	25.1.0	bumblebee	Red Boom Fly
+3	4	2	0	5	25.0.0	honeybee	Boom Fly
+3	4	2	0	6	21.0.0	rat	Maggot
+3	4	2	0	7	853.0.0	rat	Small Maggot
+3	4	2	0	8	853.0.0	rat	Small Maggot
+3	4	2	4138	3	310.0.2	thug	Leper
+3	4	2	4139	399	310.1.0	rock-ore	Leper Flesh
+3	4	2	6048	3	310.0.3	thug	Leper
+3	4	2	6049	473	310.1.0	rock-ore	Leper Flesh
+3	4	2	6125	3	11.0.0	thug_headless	Gusher
+3	4	2	6125	484	310.1.0	rock-ore	Leper Flesh
+3	4	6	0	13	26.0.0	eagle	Maw
+3	4	6	0	14	14.0.0	bumblebee	Pooter
+3	4	6	0	15	15.0.0	spider_red	Clotty
+3	4	6	0	16	56.0.0	meerkat	Lump
+3	4	6	0	17	227.0.0	thug_headless	Bony
+3	4	6	0	18	11.1.0	thug_02_headless	Pacer
+3	4	6	0	19	11.1.0	thug_02_headless	Pacer
+3	4	6	0	20	853.0.0	rat	Small Maggot
+3	4	6	0	21	21.0.0	rat	Maggot
+3	4	3	0	9	10.1.0	thug	Gaper
+3	4	3	0	10	12.0.0	mounted_gun	Horf
+3	4	4	0	11	10.1.0	thug	Gaper
+3	4	4	0	12	12.0.0	mounted_gun	Horf
+3	4	4	163	11	11.0.0	thug_headless	Gusher
+3	4	10	0	31	10.1.0	thug	Gaper
+3	4	10	0	32	12.0.0	mounted_gun	Horf
+3	4	7	0	22	15.1.0	spider_red	Clot
+3	4	7	0	23	859.0.0	floating-hatch	Floast
+3	4	7	0	24	39.1.0	thug_02_headless	Double Vis
+3	4	7	0	25	310.1.0	rock-ore	Leper Flesh
+3	4	7	0	26	21.0.0	rat	Maggot
+3	4	7	0	27	11.1.0	thug_02_headless	Pacer
+3	4	7	0	28	202.10.0	stone-wheel	Cross Stone Shooter
+3	4	9	0	29	10.1.0	thug	Gaper
+3	4	9	0	30	12.0.0	mounted_gun	Horf
+3	4	9	399	29	11.0.0	thug_headless	Gusher
+3	4	11	0	33	10.1.0	thug	Gaper
+3	4	11	0	34	12.0.0	mounted_gun	Horf
+3	4	15	0	35	69.1.0	frontier_bandit	Lokii
+3	4	15	0	36	69.1.0	thug_02	Lokii
+3	4	15	269	1830	25.1.0	bumblebee	Red Boom Fly
+3	4	15	519	2341	25.1.0	bumblebee	Red Boom Fly
+3	4	15	719	2510	25.1.0	bumblebee	Red Boom Fly
+2	1	2	0	1	10.0.0	thug_02	Frowning Gaper
+2	1	2	0	2	10.0.0	thug_02	Frowning Gaper
+2	1	6	0	9	14.0.0	bumblebee	Pooter
+2	1	5	0	7	10.1.0	thug	Gaper
+2	1	5	0	8	10.1.0	thug	Gaper
+2	1	5	583	7	11.0.0	thug_headless	Gusher
+2	1	3	0	3	10.1.0	thug	Gaper
+2	1	3	0	4	12.0.0	mounted_gun	Horf
+2	1	4	0	5	10.1.0	thug	Gaper
+2	1	4	0	6	12.0.0	mounted_gun	Horf
+2	1	4	111	5	11.0.0	thug_headless	Gusher
+2	1	9	0	10	20.0.0	boar	Monstro
+2	2	6	0	10	12.0.0	mounted_gun	Horf
+2	2	6	0	11	11.1.0	thug_02_headless	Pacer
+2	2	6	0	12	85.0.0	spider_red	Spider
+2	2	6	0	13	85.0.0	spider_red	Spider
+2	2	6	0	14	10.2.0	thug	Flaming Gaper
+2	2	6	0	15	217.0.0	cockroach	Dip
+2	2	3	0	6	10.1.0	thug	Gaper
+2	2	3	0	7	12.0.0	mounted_gun	Horf
+2	2	4	0	8	10.1.0	thug	Gaper
+2	2	4	0	9	12.0.0	mounted_gun	Horf
+2	2	4	112	8	11.1.0	thug_headless	Pacer
+2	2	2	0	1	14.0.0	bumblebee	Pooter
+2	2	2	0	2	10.2.0	thug	Flaming Gaper
+2	2	2	0	3	10.2.0	thug	Flaming Gaper
+2	2	2	0	4	10.2.0	thug	Flaming Gaper
+2	2	2	0	5	11.1.0	thug_02_headless	Pacer
+2	2	2	99	2	11.0.0	thug_headless	Gusher
+2	2	2	160	3	11.0.0	thug_headless	Gusher
+2	2	2	256	4	11.0.0	thug_headless	Gusher
+2	2	7	0	16	14.0.0	bumblebee	Pooter
+2	2	7	0	17	11.1.0	thug_02_headless	Pacer
+2	2	7	0	18	10.1.0	thug	Gaper
+2	2	7	0	19	10.2.0	thug	Flaming Gaper
+2	2	7	0	20	11.1.0	thug_02_headless	Pacer
+2	2	7	0	21	11.1.0	thug_02_headless	Pacer
+2	2	10	0	22	20.0.0	boar	Monstro
+2	3	6	0	28	11.0.0	thug_headless	Gusher
+2	3	6	0	29	30.1.0	flower-cactus	Gut
+2	3	6	0	30	88.1.0	cockroach	Walking Gut
+2	3	6	0	31	21.0.0	rat	Maggot
+2	3	6	0	32	10.1.0	thug	Gaper
+2	3	6	112	32	11.0.0	thug_headless	Gusher
+2	3	3	0	10	10.1.0	thug	Gaper
+2	3	3	0	11	12.0.0	mounted_gun	Horf
+2	3	4	0	12	10.1.0	thug	Gaper
+2	3	4	0	13	12.0.0	mounted_gun	Horf
+2	3	2	0	1	227.0.0	thug_headless	Bony
+2	3	2	0	2	88.1.0	cockroach	Walking Gut
+2	3	2	0	3	13.0.0	honeybee	Fly
+2	3	2	0	4	10.1.0	thug	Gaper
+2	3	2	0	5	11.1.0	thug_02_headless	Pacer
+2	3	2	0	6	10.1.0	thug	Gaper
+2	3	2	0	7	10.1.0	thug	Gaper
+2	3	2	0	8	10.1.0	thug	Gaper
+2	3	2	0	9	11.1.0	thug_02_headless	Pacer
+2	3	2	229	4	11.0.0	thug_headless	Gusher
+2	3	8	0	33	220.0.0	cockroach	Squirt
+2	3	8	0	34	23.1.0	buffalo	Drowned Charger
+2	3	8	0	35	23.0.0	buffalo	Charger
+2	3	8	0	36	11.1.0	thug_02_headless	Pacer
+2	3	8	0	37	10.1.0	thug	Gaper
+2	3	8	0	38	10.1.0	thug	Gaper
+2	3	8	1537	203	217.0.0	cockroach	Dip
+2	3	8	1537	204	217.0.0	cockroach	Dip
+2	3	5	0	14	29.1.0	spider_yellow	Trite
+2	3	5	0	15	870.0.0	cockroach	Drip
+2	3	5	0	16	818.0.1	spider_red	Rock Spider
+2	3	5	0	17	818.0.2	spider_red	Rock Spider
+2	3	5	0	18	10.0.0	thug_02	Frowning Gaper
+2	3	5	0	19	10.0.0	thug_02	Frowning Gaper
+2	3	5	0	20	870.0.0	cockroach	Drip
+2	3	5	0	21	814.0.0	spider_green	Strider
+2	3	5	0	22	814.0.0	spider_green	Strider
+2	3	5	0	23	10.1.0	thug	Gaper
+2	3	5	0	24	884.0.0	spider_yellow	Swarm Spider
+2	3	5	0	25	884.0.0	spider_yellow	Swarm Spider
+2	3	5	0	26	884.0.0	spider_yellow	Swarm Spider
+2	3	5	0	27	884.0.0	spider_yellow	Swarm Spider
+2	3	5	523	17	85.0.0	spider_red	Spider
+2	3	5	531	16	85.0.0	spider_red	Spider
+2	3	11	0	39	20.0.0	boar	Monstro
+2	4	5	0	13	39.1.0	thug_02_headless	Double Vis
+2	4	5	0	14	34.0.0	rabbit_brown	Leaper
+2	4	5	0	15	27.0.0	iron-hatch	Host
+2	4	5	0	16	14.0.0	bumblebee	Pooter
+2	4	5	0	17	11.1.0	thug_02_headless	Pacer
+2	4	5	0	18	11.1.0	thug_02_headless	Pacer
+2	4	2	0	1	39.0.0	thug_02_headless	Vis
+2	4	2	0	2	25.0.0	honeybee	Boom Fly
+2	4	2	0	3	227.0.0	thug_headless	Bony
+2	4	2	0	4	11.1.0	thug_02_headless	Pacer
+2	4	2	0	5	11.1.0	thug_02_headless	Pacer
+2	4	2	0	6	11.1.0	thug_02_headless	Pacer
+2	4	2	0	7	11.1.0	thug_02_headless	Pacer
+2	4	2	0	8	203.0.0	stone-wheel	Brimstone Head
+2	4	8	0	19	26.2.0	eagle	Psychic Maw
+2	4	8	0	20	14.1.0	bumblebee	Super Pooter
+2	4	8	0	21	30.0.0	barrel-cactus	Boil
+2	4	8	0	22	11.1.0	thug_02_headless	Pacer
+2	4	8	0	23	11.1.0	thug_02_headless	Pacer
+2	4	8	0	24	11.1.0	thug_02_headless	Pacer
+2	4	8	0	25	96.0.0	honeybee	Eternal Fly
+2	4	8	447	25	18.0.0	honeybee	Attack Fly
+2	4	9	0	26	10.1.0	thug	Gaper
+2	4	9	0	27	12.0.0	mounted_gun	Horf
+2	4	9	271	26	11.0.0	thug_headless	Gusher
+2	4	3	0	9	10.1.0	thug	Gaper
+2	4	3	0	10	12.0.0	mounted_gun	Horf
+2	4	4	0	11	10.1.0	thug	Gaper
+2	4	4	0	12	12.0.0	mounted_gun	Horf
+2	4	4	92	11	11.0.0	thug_headless	Gusher
+2	4	13	0	28	69.0.0	frontier_bandit	Loki
+2	4	13	1712	418	25.0.0	honeybee	Boom Fly
+2	4	13	2354	503	25.0.0	honeybee	Boom Fly
+2	5	2	0	1	25.0.0	honeybee	Boom Fly
+2	5	2	0	2	25.0.0	honeybee	Boom Fly
+2	5	2	0	3	39.0.0	thug_02_headless	Vis
+2	5	2	0	4	11.1.0	thug_02_headless	Pacer
+2	5	2	0	5	11.1.0	thug_02_headless	Pacer
+2	5	2	0	6	11.1.0	thug_02_headless	Pacer
+2	5	8	0	19	41.2.0	thug_02	Loose Knight
+2	5	8	0	20	23.2.0	buffalo	Dank Charger
+2	5	8	0	21	220.0.0	cockroach	Squirt
+2	5	8	0	22	11.1.0	thug_02_headless	Pacer
+2	5	8	0	23	11.1.0	thug_02_headless	Pacer
+2	5	8	134	19	41.3.0	thug_02_headless	Brainless Knight
+2	5	8	134	140	840.0.0	rock-ore	Pon
+2	5	8	1401	246	217.0.0	cockroach	Dip
+2	5	8	1401	247	217.0.0	cockroach	Dip
+2	5	3	0	7	10.1.0	thug	Gaper
+2	5	3	0	8	12.0.0	mounted_gun	Horf
+2	5	3	140	7	11.1.0	thug_headless	Pacer
+2	5	4	0	9	10.1.0	thug	Gaper
+2	5	4	0	10	12.0.0	mounted_gun	Horf
+2	5	4	96	9	11.0.0	thug_headless	Gusher
+2	5	6	0	11	88.1.0	cockroach	Walking Gut
+2	5	6	0	12	227.0.0	thug_headless	Bony
+2	5	6	0	13	25.1.0	bumblebee	Red Boom Fly
+2	5	6	0	14	11.1.0	thug_02_headless	Pacer
+2	5	6	0	15	11.1.0	thug_02_headless	Pacer
+2	5	6	0	16	11.1.0	thug_02_headless	Pacer
+2	5	6	0	17	11.1.0	thug_02_headless	Pacer
+2	5	6	0	18	42.2.0	stone-wheel	Triple Grimace
+2	5	10	0	26	10.1.0	thug	Gaper
+2	5	10	0	27	12.0.0	mounted_gun	Horf
+2	5	9	0	24	10.1.0	thug	Gaper
+2	5	9	0	25	12.0.0	mounted_gun	Horf
+2	5	14	0	28	69.0.0	frontier_bandit	Loki
+2	5	14	192	589	25.0.0	honeybee	Boom Fly
+2	5	14	1249	791	25.0.0	honeybee	Boom Fly
+2	5	14	1688	857	25.0.0	honeybee	Boom Fly
+2	6	2	0	1	60.0.0	watch-lamp	Eye
+2	6	2	0	2	87.0.0	thug	Gurgle
+2	6	2	0	3	227.0.0	thug_headless	Bony
+2	6	2	0	4	56.0.0	meerkat	Lump
+2	6	2	0	5	21.0.0	rat	Maggot
+2	6	2	0	6	21.0.0	rat	Maggot
+2	6	2	0	7	853.0.0	rat	Small Maggot
+2	6	2	0	8	42.0.0	stone-wheel	Stone Grimace
+2	6	6	0	13	10.3.1	thug	Rotten Gaper
+2	6	6	0	14	14.0.0	bumblebee	Pooter
+2	6	6	0	15	41.2.0	thug_02	Loose Knight
+2	6	6	0	16	310.1.0	rock-ore	Leper Flesh
+2	6	6	0	17	853.0.0	rat	Small Maggot
+2	6	6	0	18	11.1.0	thug_02_headless	Pacer
+2	6	6	0	19	202.10.0	stone-wheel	Cross Stone Shooter
+2	6	6	770	15	41.3.0	thug_02_headless	Brainless Knight
+2	6	6	770	628	840.0.0	rock-ore	Pon
+2	6	3	0	9	10.1.0	thug	Gaper
+2	6	3	0	10	12.0.0	mounted_gun	Horf
+2	6	3	139	9	11.0.0	thug_headless	Gusher
+2	6	4	0	11	10.1.0	thug	Gaper
+2	6	4	0	12	12.0.0	mounted_gun	Horf
+2	6	7	0	20	278.0.0	thug_02_headless	Black Globin
+2	6	7	0	21	217.0.0	cockroach	Dip
+2	6	7	0	22	11.1.0	thug_02_headless	Pacer
+2	6	7	0	23	853.0.0	rat	Small Maggot
+2	6	7	0	24	217.0.0	cockroach	Dip
+2	6	7	0	25	217.0.0	cockroach	Dip
+2	6	7	0	26	11.1.0	thug_02_headless	Pacer
+2	6	7	0	27	853.0.0	rat	Small Maggot
+2	6	7	0	28	21.0.0	rat	Maggot
+2	6	7	0	29	853.0.0	rat	Small Maggot
+2	6	7	0	30	853.0.0	rat	Small Maggot
+2	6	7	0	31	853.0.0	rat	Small Maggot
+2	6	7	0	32	853.0.0	rat	Small Maggot
+2	6	7	82	716	85.0.0	spider_red	Spider
+2	6	7	84	721	85.0.0	spider_red	Spider
+2	6	7	124	728	85.0.0	spider_red	Spider
+2	6	7	184	787	85.0.0	spider_red	Spider
+2	6	7	236	803	280.0.0	thug_02_headless	Black Globin's Body
+2	6	7	236	804	279.0.0	spider_green	Black Globin's Head
+2	6	10	0	35	10.1.0	thug	Gaper
+2	6	10	0	36	12.0.0	mounted_gun	Horf
+2	6	10	99	35	11.0.0	thug_headless	Gusher
+2	6	9	0	33	10.1.0	thug	Gaper
+2	6	9	0	34	12.0.0	mounted_gun	Horf
+2	6	11	0	37	10.1.0	thug	Gaper
+2	6	11	0	38	12.0.0	mounted_gun	Horf
+2	6	15	0	39	20.0.0	boar	Monstro
+879	1	5	0	7	14.0.0	bumblebee	Pooter
+879	1	3	0	3	10.1.0	thug	Gaper
+879	1	3	0	4	12.0.0	mounted_gun	Horf
+879	1	4	0	5	10.1.0	thug	Gaper
+879	1	4	0	6	12.0.0	mounted_gun	Horf
+879	1	4	140	5	11.0.0	thug_headless	Gusher
+879	1	2	0	1	10.0.0	thug_02	Frowning Gaper
+879	1	2	0	2	10.0.0	thug_02	Frowning Gaper
+879	1	2	445	2	11.0.0	thug_02_headless	Gusher
+879	1	6	0	8	14.0.0	bumblebee	Pooter
+879	1	6	0	9	14.0.0	bumblebee	Pooter
+879	1	6	0	10	18.0.0	honeybee	Attack Fly
+879	1	6	0	11	18.0.0	honeybee	Attack Fly
+879	1	6	0	12	18.0.0	honeybee	Attack Fly
+879	1	6	0	13	14.0.0	bumblebee	Pooter
+879	1	6	0	14	18.0.0	honeybee	Attack Fly
+879	1	6	0	15	18.0.0	honeybee	Attack Fly
+879	1	6	0	16	14.0.0	bumblebee	Pooter
+879	1	6	0	17	18.0.0	honeybee	Attack Fly
+879	1	6	0	18	18.0.0	honeybee	Attack Fly
+879	1	6	0	19	14.0.0	bumblebee	Pooter
+879	1	6	0	20	18.0.0	honeybee	Attack Fly
+879	1	6	0	21	18.0.0	honeybee	Attack Fly
+879	1	6	0	22	14.0.0	bumblebee	Pooter
+879	1	6	0	23	18.0.0	honeybee	Attack Fly
+879	1	6	0	24	18.0.0	honeybee	Attack Fly
+879	1	6	0	25	18.0.0	honeybee	Attack Fly
+879	1	6	0	26	14.0.0	bumblebee	Pooter
+879	1	6	0	27	14.0.0	bumblebee	Pooter
+879	1	9	0	28	20.0.0	boar	Monstro
+879	2	5	0	5	94.0.0	spider_green	Big Spider
+879	2	5	0	6	11.1.0	thug_02_headless	Pacer
+879	2	5	0	7	11.1.0	thug_02_headless	Pacer
+879	2	5	0	8	85.0.0	spider_red	Spider
+879	2	5	0	9	85.0.0	spider_red	Spider
+879	2	5	0	10	10.2.0	thug	Flaming Gaper
+879	2	5	390	39	85.0.0	spider_red	Spider
+879	2	5	390	40	85.0.0	spider_red	Spider
+879	2	3	0	1	10.1.0	thug	Gaper
+879	2	3	0	2	12.0.0	mounted_gun	Horf
+879	2	4	0	3	10.1.0	thug	Gaper
+879	2	4	0	4	12.0.0	mounted_gun	Horf
+879	2	7	0	18	22.0.0	thug	Hive
+879	2	7	0	19	217.0.0	cockroach	Dip
+879	2	7	0	20	217.0.0	cockroach	Dip
+879	2	7	0	21	85.0.0	spider_red	Spider
+879	2	7	0	22	85.0.0	spider_red	Spider
+879	2	7	0	23	217.0.0	cockroach	Dip
+879	2	7	0	24	11.1.0	thug_02_headless	Pacer
+879	2	7	925	99	18.0.0	honeybee	Attack Fly
+879	2	7	1231	110	18.0.0	honeybee	Attack Fly
+879	2	7	1739	127	18.0.0	honeybee	Attack Fly
+879	2	7	2057	139	18.0.0	honeybee	Attack Fly
+879	2	7	2209	144	18.0.0	honeybee	Attack Fly
+879	2	7	2361	150	18.0.0	honeybee	Attack Fly
+879	2	7	2597	159	18.0.0	honeybee	Attack Fly
+879	2	7	2749	165	18.0.0	honeybee	Attack Fly
+879	2	7	2901	171	18.0.0	honeybee	Attack Fly
+879	2	7	3305	185	18.0.0	honeybee	Attack Fly
+879	2	7	3457	190	18.0.0	honeybee	Attack Fly
+879	2	7	3609	196	18.0.0	honeybee	Attack Fly
+879	2	7	3669	199	13.0.0	honeybee	Fly
+879	2	7	3669	200	13.0.0	honeybee	Fly
+879	2	7	3669	201	13.0.0	honeybee	Fly
+879	2	7	3669	202	13.0.0	honeybee	Fly
+879	2	6	0	11	29.1.0	spider_yellow	Trite
+879	2	6	0	12	85.0.0	spider_red	Spider
+879	2	6	0	13	85.0.0	spider_red	Spider
+879	2	6	0	14	217.0.0	cockroach	Dip
+879	2	6	0	15	217.0.0	cockroach	Dip
+879	2	6	0	16	10.1.0	thug	Gaper
+879	2	6	0	17	217.0.0	cockroach	Dip
+879	2	10	0	25	20.0.0	boar	Monstro
+879	3	2	0	1	217.3.0	cockroach	Big Corn
+879	3	2	0	2	11.1.0	thug_02_headless	Pacer
+879	3	2	0	3	10.0.0	thug_02	Frowning Gaper
+879	3	2	0	4	21.0.0	rat	Maggot
+879	3	2	0	5	10.0.0	thug_02	Frowning Gaper
+879	3	2	0	6	884.0.0	spider_yellow	Swarm Spider
+879	3	2	0	7	884.0.0	spider_yellow	Swarm Spider
+879	3	2	0	8	884.0.0	spider_yellow	Swarm Spider
+879	3	2	0	9	884.0.0	spider_yellow	Swarm Spider
+879	3	2	0	10	10.0.0	thug_02	Frowning Gaper
+879	3	2	0	11	10.0.0	thug_02	Frowning Gaper
+879	3	2	0	12	10.1.0	thug	Gaper
+879	3	2	0	13	10.1.0	thug	Gaper
+879	3	2	77	12	11.0.0	thug_headless	Gusher
+879	3	2	125	11	11.0.0	thug_02_headless	Gusher
+879	3	2	152	5	11.1.0	thug_02_headless	Pacer
+879	3	2	192	3	11.1.0	thug_02_headless	Pacer
+879	3	2	410	10	11.0.0	thug_02_headless	Gusher
+879	3	2	441	13	11.1.0	thug_headless	Pacer
+879	3	8	0	28	11.0.0	thug_headless	Gusher
+879	3	8	0	29	25.1.0	bumblebee	Red Boom Fly
+879	3	8	0	30	11.0.0	thug_headless	Gusher
+879	3	8	0	31	10.1.0	thug	Gaper
+879	3	8	0	32	11.1.0	thug_02_headless	Pacer
+879	3	8	0	33	11.1.0	thug_02_headless	Pacer
+879	3	8	0	34	10.1.0	thug	Gaper
+879	3	8	0	35	11.1.0	thug_02_headless	Pacer
+879	3	8	0	36	202.0.0	stone-wheel	Constant Stone Shooter
+879	3	8	253	31	11.0.0	thug_headless	Gusher
+879	3	7	0	23	14.0.0	bumblebee	Pooter
+879	3	7	0	24	41.0.0	thug_02	Knight
+879	3	7	0	25	220.0.0	cockroach	Squirt
+879	3	7	0	26	10.0.0	thug_02	Frowning Gaper
+879	3	7	0	27	11.1.0	thug_02_headless	Pacer
+879	3	7	449	195	217.0.0	cockroach	Dip
+879	3	7	449	196	217.0.0	cockroach	Dip
+879	3	6	0	18	220.0.0	cockroach	Squirt
+879	3	6	0	19	11.0.0	thug_headless	Gusher
+879	3	6	0	20	23.0.0	buffalo	Charger
+879	3	6	0	21	10.1.0	thug	Gaper
+879	3	6	0	22	21.0.0	rat	Maggot
+879	3	6	215	203	217.0.0	cockroach	Dip
+879	3	6	215	204	217.0.0	cockroach	Dip
+879	3	3	0	14	10.1.0	thug	Gaper
+879	3	3	0	15	12.0.0	mounted_gun	Horf
+879	3	3	90	14	11.1.0	thug_headless	Pacer
+879	3	4	0	16	10.1.0	thug	Gaper
+879	3	4	0	17	12.0.0	mounted_gun	Horf
+879	3	4	35	16	11.0.0	thug_headless	Gusher
+879	3	11	0	39	19.3.0	quarry	The Shell
+879	3	11	0	40	19.3.0	quarry	The Shell
+879	3	11	0	41	19.3.0	quarry	The Shell
+879	3	11	0	42	19.3.0	quarry	The Shell
+879	3	11	0	43	19.3.0	quarry	The Shell
+879	3	11	0	45	19.3.0	quarry	The Shell
+879	3	11	0	46	19.3.0	quarry	The Shell
+879	3	11	0	47	19.3.0	quarry	The Shell
+879	3	11	0	48	19.3.0	quarry	The Shell
+879	3	11	0	49	19.3.0	quarry	The Shell
+879	3	11	0	50	809.0.0	quarry	Bomb Grimace
+879	3	11	0	51	809.0.0	quarry	Bomb Grimace
+879	3	11	418	274	819.0.0	bumblebee	Fly Bomb
+879	3	11	653	297	819.0.0	bumblebee	Fly Bomb
+879	3	11	718	309	819.0.0	bumblebee	Fly Bomb
+879	3	11	953	343	819.0.0	bumblebee	Fly Bomb
+879	3	11	1018	357	819.0.0	bumblebee	Fly Bomb
+879	3	11	1162	371	819.0.0	bumblebee	Fly Bomb
+879	3	11	1189	373	819.0.0	bumblebee	Fly Bomb
+879	3	11	1218	374	819.0.0	bumblebee	Fly Bomb
+879	4	3	0	1	10.1.0	thug	Gaper
+879	4	3	0	2	12.0.0	mounted_gun	Horf
+879	4	3	90	1	11.1.0	thug_headless	Pacer
+879	4	4	0	3	10.1.0	thug	Gaper
+879	4	4	0	4	12.0.0	mounted_gun	Horf
+879	4	6	0	18	247.0.0	rolling-pot	Flesh Mobile Host
+879	4	6	0	19	87.0.0	thug	Gurgle
+879	4	6	0	20	26.0.0	eagle	Maw
+879	4	6	0	21	11.1.0	thug_02_headless	Pacer
+879	4	6	0	22	10.1.0	thug	Gaper
+879	4	8	0	23	41.0.0	thug_02	Knight
+879	4	8	0	24	14.0.0	bumblebee	Pooter
+879	4	8	0	25	871.0.0	cockroach	Splurt
+879	4	8	0	26	10.0.0	thug_02	Frowning Gaper
+879	4	8	0	27	10.1.0	thug	Gaper
+879	4	8	0	28	10.0.0	thug_02	Frowning Gaper
+879	4	8	0	29	10.1.0	thug	Gaper
+879	4	8	340	73	870.0.0	cockroach	Drip
+879	4	8	340	74	870.0.0	cockroach	Drip
+879	4	8	409	26	11.0.0	thug_02_headless	Gusher
+879	4	8	461	29	11.0.0	thug_headless	Gusher
+879	4	5	0	5	818.2.3	spider_red	Coal Spider
+879	4	5	0	6	21.0.0	rat	Maggot
+879	4	5	0	7	217.0.0	cockroach	Dip
+879	4	5	0	8	818.0.3	spider_red	Rock Spider
+879	4	5	0	9	818.0.1	spider_red	Rock Spider
+879	4	5	0	10	814.0.0	spider_green	Strider
+879	4	5	0	11	814.0.0	spider_green	Strider
+879	4	5	0	12	870.0.0	cockroach	Drip
+879	4	5	0	13	21.0.0	rat	Maggot
+879	4	5	0	14	814.0.0	spider_green	Strider
+879	4	5	0	15	814.0.0	spider_green	Strider
+879	4	5	0	16	217.0.0	cockroach	Dip
+879	4	5	0	17	42.2.0	stone-wheel	Triple Grimace
+879	4	5	112	9	85.0.0	spider_red	Spider
+879	4	5	246	8	85.0.0	spider_red	Spider
+879	4	5	412	102	33.11.3	hot-coal	Hot Coal
+879	4	12	0	30	68.0.0	miner	Peep
+879	4	12	0	31	68.10.0	quarry	Peep Eye
+879	4	12	0	32	68.10.0	quarry	Peep Eye
+879	5	9	0	22	10.1.0	thug	Gaper
+879	5	9	0	23	12.0.0	mounted_gun	Horf
+879	5	5	0	5	31.0.0	ore-cart	Spitty
+879	5	5	0	6	243.0.0	twin-cart	Conjoined Spitty
+879	5	5	0	7	227.0.0	thug_headless	Bony
+879	5	5	0	8	11.1.0	thug_02_headless	Pacer
+879	5	5	0	9	11.1.0	thug_02_headless	Pacer
+879	5	5	0	10	11.1.0	thug_02_headless	Pacer
+879	5	3	0	1	10.1.0	thug	Gaper
+879	5	3	0	2	12.0.0	mounted_gun	Horf
+879	5	4	0	3	10.1.0	thug	Gaper
+879	5	4	0	4	12.0.0	mounted_gun	Horf
+879	5	4	36	3	11.0.0	thug_headless	Gusher
+879	5	6	0	11	277.0.0	thug_02_headless	Black Bony
+879	5	6	0	12	25.0.0	honeybee	Boom Fly
+879	5	6	0	13	227.0.0	thug_headless	Bony
+879	5	6	0	14	11.1.0	thug_02_headless	Pacer
+879	5	6	0	15	11.1.0	thug_02_headless	Pacer
+879	5	6	0	16	11.1.0	thug_02_headless	Pacer
+879	5	7	0	17	41.0.0	thug_02	Knight
+879	5	7	0	18	41.2.0	thug_02	Loose Knight
+879	5	7	0	19	220.0.0	cockroach	Squirt
+879	5	7	0	20	11.1.0	thug_02_headless	Pacer
+879	5	7	0	21	11.1.0	thug_02_headless	Pacer
+879	5	7	97	18	41.3.0	thug_02_headless	Brainless Knight
+879	5	7	97	105	840.0.0	rock-ore	Pon
+879	5	7	378	111	217.0.0	cockroach	Dip
+879	5	7	378	112	217.0.0	cockroach	Dip
+879	5	13	0	24	68.1.0	miner	The Bloat
+879	5	13	0	25	68.11.0	quarry	Bloat Eye
+879	5	13	0	26	68.11.0	quarry	Bloat Eye
+879	6	3	0	8	10.1.0	thug	Gaper
+879	6	3	0	9	12.0.0	mounted_gun	Horf
+879	6	4	0	10	10.1.0	thug	Gaper
+879	6	4	0	11	12.0.0	mounted_gun	Horf
+879	6	2	0	1	55.0.0	vulture	Leech
+879	6	2	0	2	23.1.0	buffalo	Drowned Charger
+879	6	2	0	3	41.2.0	thug_02	Loose Knight
+879	6	2	0	4	14.0.0	bumblebee	Pooter
+879	6	2	0	5	11.1.0	thug_02_headless	Pacer
+879	6	2	0	6	11.1.0	thug_02_headless	Pacer
+879	6	2	0	7	42.2.0	stone-wheel	Triple Grimace
+879	6	2	218	3	41.3.0	thug_02_headless	Brainless Knight
+879	6	2	218	61	840.0.0	rock-ore	Pon
+879	6	10	0	28	10.1.0	thug	Gaper
+879	6	10	0	29	12.0.0	mounted_gun	Horf
+879	6	8	0	18	23.2.0	buffalo	Dank Charger
+879	6	8	0	19	55.0.0	vulture	Leech
+879	6	8	0	20	220.0.0	cockroach	Squirt
+879	6	8	0	21	55.0.0	vulture	Leech
+879	6	8	0	22	11.1.0	thug_02_headless	Pacer
+879	6	8	0	23	11.1.0	thug_02_headless	Pacer
+879	6	8	0	24	11.1.0	thug_02_headless	Pacer
+879	6	8	0	25	42.2.0	stone-wheel	Triple Grimace
+879	6	8	679	176	217.0.0	cockroach	Dip
+879	6	8	679	177	217.0.0	cockroach	Dip
+879	6	7	0	12	25.2.0	honeybee	Drowned Boom Fly
+879	6	7	0	13	277.0.0	thug_02_headless	Black Bony
+879	6	7	0	14	25.0.0	honeybee	Boom Fly
+879	6	7	0	15	227.0.0	thug_headless	Bony
+879	6	7	0	16	11.1.0	thug_02_headless	Pacer
+879	6	7	0	17	11.1.0	thug_02_headless	Pacer
+879	6	7	226	236	23.1.0	buffalo	Drowned Charger
+879	6	9	0	26	10.1.0	thug	Gaper
+879	6	9	0	27	12.0.0	mounted_gun	Horf
+879	6	14	0	30	20.0.0	boar	Monstro
+879	7	3	0	1	10.1.0	thug	Gaper
+879	7	3	0	2	12.0.0	mounted_gun	Horf
+879	7	3	104	1	11.0.0	thug_headless	Gusher
+879	7	4	0	3	10.1.0	thug	Gaper
+879	7	4	0	4	12.0.0	mounted_gun	Horf
+879	7	4	36	3	11.0.0	thug_headless	Gusher
+879	7	6	0	5	14.0.0	bumblebee	Pooter
+879	7	6	0	6	855.0.0	buffalo	Level 2 Charger
+879	7	6	0	7	41.2.0	thug_02	Loose Knight
+879	7	6	0	8	11.1.0	thug_02_headless	Pacer
+879	7	6	0	9	21.0.0	rat	Maggot
+879	7	6	0	10	11.1.0	thug_02_headless	Pacer
+879	7	6	610	7	41.3.0	thug_02_headless	Brainless Knight
+879	7	6	610	157	840.0.0	rock-ore	Pon
+879	7	7	0	11	220.1.0	cockroach	Dank Squirt
+879	7	7	0	12	55.2.0	vulture	Holy Leech
+879	7	7	0	13	855.0.0	buffalo	Level 2 Charger
+879	7	7	0	14	853.0.0	rat	Small Maggot
+879	7	7	0	15	11.1.0	thug_02_headless	Pacer
+879	7	7	0	16	203.0.0	stone-wheel	Brimstone Head
+879	7	7	0	17	96.0.0	honeybee	Eternal Fly
+879	7	7	252	235	15.1.0	spider_red	Clot
+879	7	7	252	236	15.1.0	spider_red	Clot
+879	7	8	0	18	56.0.0	meerkat	Lump
+879	7	8	0	19	10.3.1	thug	Rotten Gaper
+879	7	8	0	20	10.3.5	thug_02	Rotten Gaper
+879	7	8	0	21	27.0.0	iron-hatch	Host
+879	7	8	0	22	853.0.0	rat	Small Maggot
+879	7	8	0	23	853.0.0	rat	Small Maggot
+879	7	11	0	28	10.1.0	thug	Gaper
+879	7	11	0	29	12.0.0	mounted_gun	Horf
+879	7	11	93	28	11.0.0	thug_headless	Gusher
+879	7	9	0	24	10.1.0	thug	Gaper
+879	7	9	0	25	12.0.0	mounted_gun	Horf
+879	7	10	0	26	10.1.0	thug	Gaper
+879	7	10	0	27	12.0.0	mounted_gun	Horf
+879	7	15	0	30	68.1.0	miner	The Bloat
+879	7	15	0	31	68.11.0	quarry	Bloat Eye
+879	7	15	0	32	68.11.0	quarry	Bloat Eye
+879	7	15	83	586	23.0.0	buffalo	Charger
+879	7	15	83	587	23.0.0	buffalo	Charger
+879	7	15	755	1180	23.0.0	buffalo	Charger
+879	7	15	755	1181	23.0.0	buffalo	Charger
+879	8	2	0	1	56.0.0	meerkat	Lump
+879	8	2	0	2	310.0.1	thug	Leper
+879	8	2	0	3	310.0.0	thug	Leper
+879	8	2	0	4	207.1.0	spider_green	Small Crazy Long Legs
+879	8	2	0	5	853.0.0	rat	Small Maggot
+879	8	2	0	6	11.1.0	thug_02_headless	Pacer
+879	8	2	128	3	310.0.2	thug	Leper
+879	8	2	129	111	310.1.0	rock-ore	Leper Flesh
+879	8	2	129	112	310.1.0	rock-ore	Leper Flesh
+879	8	2	132	3	310.0.3	thug	Leper
+879	8	2	133	132	310.1.0	rock-ore	Leper Flesh
+879	8	2	146	2	310.0.2	thug	Leper
+879	8	2	147	151	310.1.0	rock-ore	Leper Flesh
+879	8	2	167	3	11.0.0	thug_headless	Gusher
+879	8	2	167	242	310.1.0	rock-ore	Leper Flesh
+879	8	2	210	2	310.0.3	thug	Leper
+879	8	2	211	313	310.1.0	rock-ore	Leper Flesh
+879	8	2	211	314	310.1.0	rock-ore	Leper Flesh
+879	8	7	0	18	310.1.0	rock-ore	Leper Flesh
+879	8	7	0	19	27.1.0	copper-pot	Red Host
+879	8	7	0	20	26.0.0	eagle	Maw
+879	8	7	0	21	859.0.0	floating-hatch	Floast
+879	8	7	0	22	11.1.0	thug_02_headless	Pacer
+879	8	7	0	23	853.0.0	rat	Small Maggot
+879	8	7	0	24	21.0.0	rat	Maggot
+879	8	3	0	7	10.1.0	thug	Gaper
+879	8	3	0	8	12.0.0	mounted_gun	Horf
+879	8	3	103	7	11.0.0	thug_headless	Gusher
+879	8	4	0	9	10.1.0	thug	Gaper
+879	8	4	0	10	12.0.0	mounted_gun	Horf
+879	8	4	35	9	11.1.0	thug_headless	Pacer
+879	8	9	0	25	10.1.0	thug	Gaper
+879	8	9	0	26	12.0.0	mounted_gun	Horf
+879	8	9	171	25	11.0.0	thug_headless	Gusher
+879	8	5	0	11	60.0.0	watch-lamp	Eye
+879	8	5	0	12	310.0.0	thug	Leper
+879	8	5	0	13	38.0.0	eagle	Baby
+879	8	5	0	14	38.0.0	eagle	Baby
+879	8	5	0	15	21.0.0	rat	Maggot
+879	8	5	0	16	853.0.0	rat	Small Maggot
+879	8	5	0	17	202.0.0	stone-wheel	Constant Stone Shooter
+879	8	5	104	12	310.0.2	thug	Leper
+879	8	5	105	1894	310.1.0	rock-ore	Leper Flesh
+879	8	5	105	1895	310.1.0	rock-ore	Leper Flesh
+879	8	5	582	12	310.0.3	thug	Leper
+879	8	5	583	12	11.0.0	thug_headless	Gusher
+879	8	5	583	2768	310.1.0	rock-ore	Leper Flesh
+879	8	5	583	2769	310.1.0	rock-ore	Leper Flesh
+879	8	10	0	27	10.1.0	thug	Gaper
+879	8	10	0	28	12.0.0	mounted_gun	Horf
+879	8	11	0	29	10.1.0	thug	Gaper
+879	8	11	0	30	12.0.0	mounted_gun	Horf
+879	8	15	0	31	20.0.0	boar	Monstro
+38	1	2	0	1	10.1.0	thug	Gaper
+38	1	2	0	2	10.1.0	thug	Gaper
+38	1	2	154	1	11.1.0	thug_headless	Pacer
+38	1	2	576	2	11.0.0	thug_headless	Gusher
+38	1	6	0	9	14.0.0	bumblebee	Pooter
+38	1	6	0	10	14.0.0	bumblebee	Pooter
+38	1	6	0	11	18.0.0	honeybee	Attack Fly
+38	1	6	0	12	18.0.0	honeybee	Attack Fly
+38	1	6	0	13	18.0.0	honeybee	Attack Fly
+38	1	6	0	14	14.0.0	bumblebee	Pooter
+38	1	6	0	15	18.0.0	honeybee	Attack Fly
+38	1	6	0	16	18.0.0	honeybee	Attack Fly
+38	1	6	0	17	14.0.0	bumblebee	Pooter
+38	1	6	0	18	18.0.0	honeybee	Attack Fly
+38	1	6	0	19	18.0.0	honeybee	Attack Fly
+38	1	6	0	20	14.0.0	bumblebee	Pooter
+38	1	6	0	21	18.0.0	honeybee	Attack Fly
+38	1	6	0	22	18.0.0	honeybee	Attack Fly
+38	1	6	0	23	14.0.0	bumblebee	Pooter
+38	1	6	0	24	18.0.0	honeybee	Attack Fly
+38	1	6	0	25	18.0.0	honeybee	Attack Fly
+38	1	6	0	26	18.0.0	honeybee	Attack Fly
+38	1	6	0	27	14.0.0	bumblebee	Pooter
+38	1	6	0	28	14.0.0	bumblebee	Pooter
+38	1	5	0	7	10.0.0	thug_02	Frowning Gaper
+38	1	5	0	8	10.0.0	thug_02	Frowning Gaper
+38	1	5	90	8	11.0.0	thug_02_headless	Gusher
+38	1	5	473	7	11.1.0	thug_02_headless	Pacer
+38	1	3	0	3	10.1.0	thug	Gaper
+38	1	3	0	4	12.0.0	mounted_gun	Horf
+38	1	4	0	5	10.1.0	thug	Gaper
+38	1	4	0	6	12.0.0	mounted_gun	Horf
+38	1	4	140	5	11.0.0	thug_headless	Gusher
+38	1	9	0	29	20.0.0	boar	Monstro
+38	2	2	0	1	207.0.0	spider_green	Crazy Long Legs
+38	2	2	0	2	10.0.0	thug_02	Frowning Gaper
+38	2	2	0	3	10.1.0	thug	Gaper
+38	2	2	0	4	10.0.0	thug_02	Frowning Gaper
+38	2	2	0	5	10.1.0	thug	Gaper
+38	2	2	0	6	10.1.0	thug	Gaper
+38	2	2	0	7	10.1.0	thug	Gaper
+38	2	2	394	4	11.0.0	thug_02_headless	Gusher
+38	2	2	1182	3	11.0.0	thug_headless	Gusher
+38	2	2	1829	2	11.1.0	thug_02_headless	Pacer
+38	2	2	3668	7	11.0.0	thug_headless	Gusher
+38	2	7	0	19	18.0.0	honeybee	Attack Fly
+38	2	7	0	20	10.1.0	thug	Gaper
+38	2	7	0	21	217.2.0	cockroach	Brownie Corn
+38	2	7	0	22	11.1.0	thug_02_headless	Pacer
+38	2	7	0	23	10.0.0	thug_02	Frowning Gaper
+38	2	7	0	24	217.0.0	cockroach	Dip
+38	2	7	0	25	10.1.0	thug	Gaper
+38	2	7	0	26	10.0.0	thug_02	Frowning Gaper
+38	2	7	508	20	11.1.0	thug_headless	Pacer
+38	2	5	0	12	12.0.0	mounted_gun	Horf
+38	2	5	0	13	10.0.0	thug_02	Frowning Gaper
+38	2	5	0	14	10.1.0	thug	Gaper
+38	2	5	0	15	10.1.0	thug	Gaper
+38	2	5	0	16	10.1.0	thug	Gaper
+38	2	5	0	17	10.0.0	thug_02	Frowning Gaper
+38	2	5	0	18	10.1.0	thug	Gaper
+38	2	5	183	16	11.0.0	thug_headless	Gusher
+38	2	5	1518	15	11.1.0	thug_headless	Pacer
+38	2	3	0	8	10.1.0	thug	Gaper
+38	2	3	0	9	12.0.0	mounted_gun	Horf
+38	2	3	172	8	11.0.0	thug_headless	Gusher
+38	2	4	0	10	10.1.0	thug	Gaper
+38	2	4	0	11	12.0.0	mounted_gun	Horf
+38	2	4	112	10	11.1.0	thug_headless	Pacer
+38	2	8	0	27	14.1.0	bumblebee	Super Pooter
+38	2	8	0	28	11.1.0	thug_02_headless	Pacer
+38	2	8	0	29	10.1.0	thug	Gaper
+38	2	8	0	30	10.1.0	thug	Gaper
+38	2	8	0	31	10.0.0	thug_02	Frowning Gaper
+38	2	8	0	32	10.1.0	thug	Gaper
+38	2	8	0	33	11.1.0	thug_02_headless	Pacer
+38	2	8	456	30	11.1.0	thug_headless	Pacer
+38	2	8	711	32	11.0.0	thug_headless	Gusher
+38	2	8	1491	29	11.1.0	thug_headless	Pacer
+38	2	11	0	34	20.0.0	boar	Monstro
+38	3	5	0	5	204.0.0	rolling-hatch	Mobile Host
+38	3	5	0	6	217.1.0	cockroach	Corn
+38	3	5	0	7	85.0.0	spider_red	Spider
+38	3	5	0	8	85.0.0	spider_red	Spider
+38	3	5	0	9	818.0.2	spider_red	Rock Spider
+38	3	5	0	10	818.0.3	spider_red	Rock Spider
+38	3	5	0	11	217.0.0	cockroach	Dip
+38	3	5	0	12	217.0.0	cockroach	Dip
+38	3	5	0	13	85.0.0	spider_red	Spider
+38	3	5	0	14	85.0.0	spider_red	Spider
+38	3	5	609	9	85.0.0	spider_red	Spider
+38	3	5	662	10	85.0.0	spider_red	Spider
+38	3	3	0	1	10.1.0	thug	Gaper
+38	3	3	0	2	12.0.0	mounted_gun	Horf
+38	3	3	221	1	11.0.0	thug_headless	Gusher
+38	3	4	0	3	10.1.0	thug	Gaper
+38	3	4	0	4	12.0.0	mounted_gun	Horf
+38	3	6	0	15	14.0.0	bumblebee	Pooter
+38	3	6	0	16	39.2.0	thug_02_headless	Chubber
+38	3	6	0	17	41.0.0	thug_02	Knight
+38	3	6	0	18	10.1.0	thug	Gaper
+38	3	6	0	19	21.0.0	rat	Maggot
+38	3	6	0	20	10.1.0	thug	Gaper
+38	3	6	0	21	10.1.0	thug	Gaper
+38	3	6	43	235	39.22.0	cart	Chubber returning body
+38	3	6	265	240	39.22.0	cart	Chubber returning body
+38	3	6	469	245	39.22.0	cart	Chubber returning body
+38	3	6	946	18	11.1.0	thug_headless	Pacer
+38	3	6	1213	260	39.22.0	cart	Chubber returning body
+38	3	6	1507	267	39.22.0	cart	Chubber returning body
+38	3	6	1657	270	39.22.0	cart	Chubber returning body
+38	3	6	1813	274	39.22.0	cart	Chubber returning body
+38	3	6	1963	278	39.22.0	cart	Chubber returning body
+38	3	7	0	22	11.0.0	thug_headless	Gusher
+38	3	7	0	23	13.0.0	honeybee	Fly
+38	3	7	0	24	25.1.0	bumblebee	Red Boom Fly
+38	3	7	0	25	21.0.0	rat	Maggot
+38	3	7	0	26	10.1.0	thug	Gaper
+38	3	7	0	27	10.1.0	thug	Gaper
+38	3	7	0	28	10.1.0	thug	Gaper
+38	3	7	0	29	10.1.0	thug	Gaper
+38	3	7	0	30	10.1.0	thug	Gaper
+38	3	12	0	31	906.0.0	miner_01	Hornfel
+38	3	12	1183	536	292.0.0	cart-crate	Movable TNT
+38	3	12	2217	616	906.1.0	miner_01	Hornfel Decoy
+38	3	12	2217	618	906.1.0	miner_01	Hornfel Decoy
+38	3	12	2383	637	33.0.0	cart-fire	Fire Place
+38	3	12	4825	878	906.1.0	miner_01	Hornfel Decoy
+38	3	12	4825	880	906.1.0	miner_01	Hornfel Decoy
+38	3	12	4875	889	33.0.0	cart-fire	Fire Place
+38	3	12	5223	940	906.1.0	miner_01	Hornfel Decoy
+38	3	12	5223	942	906.1.0	miner_01	Hornfel Decoy
+38	3	12	5579	986	906.1.0	miner_01	Hornfel Decoy
+38	3	12	5579	988	906.1.0	miner_01	Hornfel Decoy
+38	3	12	6248	1051	819.0.0	bumblebee	Fly Bomb
+38	3	12	6248	1052	819.0.0	bumblebee	Fly Bomb
+38	3	12	6996	1147	906.1.0	miner_01	Hornfel Decoy
+38	3	12	6996	1149	906.1.0	miner_01	Hornfel Decoy
+38	3	12	9055	1359	292.0.0	cart-crate	Movable TNT
+38	3	12	9079	1364	906.1.0	miner_01	Hornfel Decoy
+38	3	12	9079	1366	906.1.0	miner_01	Hornfel Decoy
+38	3	12	9507	1404	33.0.0	cart-fire	Fire Place
+38	3	12	10173	1464	906.1.0	miner_01	Hornfel Decoy
+38	3	12	10173	1466	906.1.0	miner_01	Hornfel Decoy
+38	3	12	10923	1529	292.0.0	cart-crate	Movable TNT
+38	4	2	0	1	87.0.0	thug	Gurgle
+38	4	2	0	2	34.0.0	rabbit_brown	Leaper
+38	4	2	0	3	247.0.0	rolling-pot	Flesh Mobile Host
+38	4	2	0	4	14.0.0	bumblebee	Pooter
+38	4	2	0	5	11.1.0	thug_02_headless	Pacer
+38	4	2	0	6	11.1.0	thug_02_headless	Pacer
+38	4	3	0	7	10.1.0	thug	Gaper
+38	4	3	0	8	12.0.0	mounted_gun	Horf
+38	4	4	0	9	10.1.0	thug	Gaper
+38	4	4	0	10	12.0.0	mounted_gun	Horf
+38	4	5	0	11	25.0.0	honeybee	Boom Fly
+38	4	5	0	12	277.0.0	thug_02_headless	Black Bony
+38	4	5	0	13	227.0.0	thug_headless	Bony
+38	4	5	0	14	11.1.0	thug_02_headless	Pacer
+38	4	5	0	15	11.1.0	thug_02_headless	Pacer
+38	4	5	0	16	11.1.0	thug_02_headless	Pacer
+38	4	5	0	17	42.2.0	stone-wheel	Triple Grimace
+38	4	10	0	27	10.1.0	thug	Gaper
+38	4	10	0	28	12.0.0	mounted_gun	Horf
+38	4	6	0	18	39.0.0	thug_02_headless	Vis
+38	4	6	0	19	25.1.0	bumblebee	Red Boom Fly
+38	4	6	0	20	25.2.0	honeybee	Drowned Boom Fly
+38	4	6	0	21	227.0.0	thug_headless	Bony
+38	4	6	0	22	11.1.0	thug_02_headless	Pacer
+38	4	6	0	23	11.1.0	thug_02_headless	Pacer
+38	4	6	0	24	11.1.0	thug_02_headless	Pacer
+38	4	9	0	25	10.1.0	thug	Gaper
+38	4	9	0	26	12.0.0	mounted_gun	Horf
+38	4	14	0	29	68.1.0	miner	The Bloat
+38	4	14	0	30	68.11.0	quarry	Bloat Eye
+38	4	14	0	31	68.11.0	quarry	Bloat Eye
+38	5	2	0	1	220.1.0	cockroach	Dank Squirt
+38	5	2	0	2	10.3.2	thug_02	Rotten Gaper
+38	5	2	0	3	10.3.2	thug_02	Rotten Gaper
+38	5	2	0	4	14.0.0	bumblebee	Pooter
+38	5	2	0	5	21.0.0	rat	Maggot
+38	5	2	0	6	11.1.0	thug_02_headless	Pacer
+38	5	2	881	441	15.1.0	spider_red	Clot
+38	5	2	881	442	15.1.0	spider_red	Clot
+38	5	7	0	23	855.0.0	buffalo	Level 2 Charger
+38	5	7	0	24	310.0.2	thug	Leper
+38	5	7	0	25	10.3.2	thug_02	Rotten Gaper
+38	5	7	0	26	21.0.0	rat	Maggot
+38	5	7	0	27	11.1.0	thug_02_headless	Pacer
+38	5	7	0	28	21.0.0	rat	Maggot
+38	5	7	98	24	310.0.3	thug	Leper
+38	5	7	99	746	310.1.0	rock-ore	Leper Flesh
+38	5	7	111	793	310.1.0	rock-ore	Leper Flesh
+38	5	10	0	31	10.1.0	thug	Gaper
+38	5	10	0	32	12.0.0	mounted_gun	Horf
+38	5	10	144	31	11.0.0	thug_headless	Gusher
+38	5	5	0	11	310.1.0	rock-ore	Leper Flesh
+38	5	5	0	12	217.0.0	cockroach	Dip
+38	5	5	0	13	853.0.0	rat	Small Maggot
+38	5	5	0	14	21.0.0	rat	Maggot
+38	5	5	0	15	11.1.0	thug_02_headless	Pacer
+38	5	5	0	16	11.1.0	thug_02_headless	Pacer
+38	5	5	0	17	217.0.0	cockroach	Dip
+38	5	5	0	18	853.0.0	rat	Small Maggot
+38	5	5	0	19	21.0.0	rat	Maggot
+38	5	5	0	20	217.0.0	cockroach	Dip
+38	5	5	0	21	21.0.0	rat	Maggot
+38	5	5	0	22	201.0.0	stone-wheel	Stone Eye
+38	5	3	0	7	10.1.0	thug	Gaper
+38	5	3	0	8	12.0.0	mounted_gun	Horf
+38	5	4	0	9	10.1.0	thug	Gaper
+38	5	4	0	10	12.0.0	mounted_gun	Horf
+38	5	4	88	9	11.0.0	thug_headless	Gusher
+38	5	11	0	33	10.1.0	thug	Gaper
+38	5	11	0	34	12.0.0	mounted_gun	Horf
+38	5	11	196	33	11.0.0	thug_headless	Gusher
+38	5	9	0	29	10.1.0	thug	Gaper
+38	5	9	0	30	12.0.0	mounted_gun	Horf
+38	5	15	0	35	68.1.0	miner	The Bloat
+38	5	15	0	36	68.11.0	quarry	Bloat Eye
+38	5	15	0	37	68.11.0	quarry	Bloat Eye
+15	1	5	0	7	10.1.0	thug	Gaper
+15	1	5	0	8	10.1.0	thug	Gaper
+15	1	5	0	9	10.1.0	thug	Gaper
+15	1	5	0	10	10.1.0	thug	Gaper
+15	1	5	0	11	10.1.0	thug	Gaper
+15	1	5	686	11	11.1.0	thug_headless	Pacer
+15	1	5	1002	9	11.0.0	thug_headless	Gusher
+15	1	5	2267	8	11.0.0	thug_headless	Gusher
+15	1	3	0	3	10.1.0	thug	Gaper
+15	1	3	0	4	12.0.0	mounted_gun	Horf
+15	1	4	0	5	10.1.0	thug	Gaper
+15	1	4	0	6	12.0.0	mounted_gun	Horf
+15	1	2	0	1	10.1.0	thug	Gaper
+15	1	2	0	2	10.1.0	thug	Gaper
+15	1	2	182	1	11.0.0	thug_headless	Gusher
+15	1	2	710	2	11.0.0	thug_headless	Gusher
+15	1	6	0	12	14.0.0	bumblebee	Pooter
+15	1	6	0	13	14.0.0	bumblebee	Pooter
+15	1	6	0	14	18.0.0	honeybee	Attack Fly
+15	1	6	0	15	18.0.0	honeybee	Attack Fly
+15	1	6	0	16	18.0.0	honeybee	Attack Fly
+15	1	6	0	17	14.0.0	bumblebee	Pooter
+15	1	6	0	18	18.0.0	honeybee	Attack Fly
+15	1	6	0	19	18.0.0	honeybee	Attack Fly
+15	1	6	0	20	14.0.0	bumblebee	Pooter
+15	1	6	0	21	18.0.0	honeybee	Attack Fly
+15	1	6	0	22	18.0.0	honeybee	Attack Fly
+15	1	6	0	23	14.0.0	bumblebee	Pooter
+15	1	6	0	24	18.0.0	honeybee	Attack Fly
+15	1	6	0	25	18.0.0	honeybee	Attack Fly
+15	1	6	0	26	14.0.0	bumblebee	Pooter
+15	1	6	0	27	18.0.0	honeybee	Attack Fly
+15	1	6	0	28	18.0.0	honeybee	Attack Fly
+15	1	6	0	29	18.0.0	honeybee	Attack Fly
+15	1	6	0	30	14.0.0	bumblebee	Pooter
+15	1	6	0	31	14.0.0	bumblebee	Pooter
+15	1	9	0	32	20.0.0	boar	Monstro
+15	2	2	0	1	18.0.0	honeybee	Attack Fly
+15	2	2	0	2	10.0.0	thug_02	Frowning Gaper
+15	2	2	0	3	884.0.0	spider_yellow	Swarm Spider
+15	2	2	0	4	884.0.0	spider_yellow	Swarm Spider
+15	2	2	0	5	884.0.0	spider_yellow	Swarm Spider
+15	2	2	0	6	884.0.0	spider_yellow	Swarm Spider
+15	2	2	0	7	10.1.0	thug	Gaper
+15	2	2	0	8	10.1.0	thug	Gaper
+15	2	2	0	9	217.2.0	cockroach	Brownie Corn
+15	2	2	0	10	85.0.0	spider_red	Spider
+15	2	2	0	11	85.0.0	spider_red	Spider
+15	2	2	585	2	11.0.0	thug_02_headless	Gusher
+15	2	3	0	12	10.1.0	thug	Gaper
+15	2	3	0	13	12.0.0	mounted_gun	Horf
+15	2	4	0	14	10.1.0	thug	Gaper
+15	2	4	0	15	12.0.0	mounted_gun	Horf
+15	2	5	0	16	818.2.1	spider_red	Coal Spider
+15	2	5	0	17	11.1.0	thug_02_headless	Pacer
+15	2	5	0	18	10.1.0	thug	Gaper
+15	2	5	0	19	10.1.0	thug	Gaper
+15	2	5	0	20	11.1.0	thug_02_headless	Pacer
+15	2	5	0	21	85.0.0	spider_red	Spider
+15	2	5	0	22	85.0.0	spider_red	Spider
+15	2	5	1032	271	33.11.1	hot-coal	Hot Coal
+15	2	6	0	23	88.2.0	cockroach	Walking Sack
+15	2	6	0	24	10.1.0	thug	Gaper
+15	2	6	0	25	10.1.0	thug	Gaper
+15	2	6	0	26	217.0.0	cockroach	Dip
+15	2	6	0	27	884.0.0	spider_yellow	Swarm Spider
+15	2	6	0	28	884.0.0	spider_yellow	Swarm Spider
+15	2	6	0	29	884.0.0	spider_yellow	Swarm Spider
+15	2	6	0	30	884.0.0	spider_yellow	Swarm Spider
+15	2	6	0	31	10.1.0	thug	Gaper
+15	2	6	1054	31	11.0.0	thug_headless	Gusher
+15	2	6	1217	25	11.1.0	thug_headless	Pacer
+15	2	6	1703	419	85.0.0	spider_red	Spider
+15	2	6	1875	432	85.0.0	spider_red	Spider
+15	2	10	0	32	20.0.0	boar	Monstro
+15	3	6	0	11	25.3.0	honeybee	Dragon Fly
+15	3	6	0	12	300.0.0	stone-flower	Mushroom
+15	3	6	0	13	27.3.0	stamp	Hard Host
+15	3	6	0	14	21.0.0	rat	Maggot
+15	3	6	0	15	11.1.0	thug_02_headless	Pacer
+15	3	6	0	16	10.1.0	thug	Gaper
+15	3	8	0	31	14.0.0	bumblebee	Pooter
+15	3	8	0	32	11.0.0	thug_headless	Gusher
+15	3	8	0	33	39.2.0	thug_02_headless	Chubber
+15	3	8	0	34	10.1.0	thug	Gaper
+15	3	8	0	35	10.1.0	thug	Gaper
+15	3	8	0	36	10.0.0	thug_02	Frowning Gaper
+15	3	8	0	37	10.1.0	thug	Gaper
+15	3	8	0	38	10.1.0	thug	Gaper
+15	3	8	127	240	39.22.0	cart	Chubber returning body
+15	3	8	307	248	39.22.0	cart	Chubber returning body
+15	3	8	388	35	11.0.0	thug_headless	Gusher
+15	3	8	457	254	39.22.0	cart	Chubber returning body
+15	3	8	613	264	39.22.0	cart	Chubber returning body
+15	3	8	671	36	11.1.0	thug_02_headless	Pacer
+15	3	8	869	38	11.1.0	thug_headless	Pacer
+15	3	8	949	279	39.22.0	cart	Chubber returning body
+15	3	8	1249	289	39.22.0	cart	Chubber returning body
+15	3	8	1495	299	39.22.0	cart	Chubber returning body
+15	3	8	1651	306	39.22.0	cart	Chubber returning body
+15	3	5	0	5	227.0.0	thug_headless	Bony
+15	3	5	0	6	243.0.0	twin-cart	Conjoined Spitty
+15	3	5	0	7	247.0.0	rolling-pot	Flesh Mobile Host
+15	3	5	0	8	11.1.0	thug_02_headless	Pacer
+15	3	5	0	9	10.0.0	thug_02	Frowning Gaper
+15	3	5	0	10	10.1.0	thug	Gaper
+15	3	5	221	9	11.1.0	thug_02_headless	Pacer
+15	3	5	674	10	11.0.0	thug_headless	Gusher
+15	3	3	0	1	10.1.0	thug	Gaper
+15	3	3	0	2	12.0.0	mounted_gun	Horf
+15	3	3	246	1	11.0.0	thug_headless	Gusher
+15	3	4	0	3	10.1.0	thug	Gaper
+15	3	4	0	4	12.0.0	mounted_gun	Horf
+15	3	7	0	17	217.3.0	cockroach	Big Corn
+15	3	7	0	18	217.0.0	cockroach	Dip
+15	3	7	0	19	870.0.0	cockroach	Drip
+15	3	7	0	20	21.0.0	rat	Maggot
+15	3	7	0	21	11.1.0	thug_02_headless	Pacer
+15	3	7	0	22	11.1.0	thug_02_headless	Pacer
+15	3	7	0	23	884.0.0	spider_yellow	Swarm Spider
+15	3	7	0	24	884.0.0	spider_yellow	Swarm Spider
+15	3	7	0	25	884.0.0	spider_yellow	Swarm Spider
+15	3	7	0	26	884.0.0	spider_yellow	Swarm Spider
+15	3	7	0	27	217.1.0	cockroach	Corn
+15	3	7	0	28	10.0.0	thug_02	Frowning Gaper
+15	3	7	0	29	217.0.0	cockroach	Dip
+15	3	7	0	30	42.0.0	stone-wheel	Stone Grimace
+15	3	7	489	28	11.1.0	thug_02_headless	Pacer
+15	3	11	0	39	20.0.0	boar	Monstro
+15	4	2	0	1	11.0.0	thug_headless	Gusher
+15	4	2	0	2	23.1.0	buffalo	Drowned Charger
+15	4	2	0	3	41.0.0	thug_02	Knight
+15	4	2	0	4	10.1.0	thug	Gaper
+15	4	2	0	5	10.1.0	thug	Gaper
+15	4	2	0	6	21.0.0	rat	Maggot
+15	4	2	0	7	21.0.0	rat	Maggot
+15	4	2	0	8	11.1.0	thug_02_headless	Pacer
+15	4	2	0	9	236.0.0	stone-wheel	Broken Gaping Maw
+15	4	7	0	14	87.0.0	thug	Gurgle
+15	4	7	0	15	31.0.0	ore-cart	Spitty
+15	4	7	0	16	227.0.0	thug_headless	Bony
+15	4	7	0	17	10.1.0	thug	Gaper
+15	4	7	0	18	11.1.0	thug_02_headless	Pacer
+15	4	7	0	19	10.1.0	thug	Gaper
+15	4	7	0	20	10.0.0	thug_02	Frowning Gaper
+15	4	7	382	19	11.0.0	thug_headless	Gusher
+15	4	7	569	17	11.0.0	thug_headless	Gusher
+15	4	7	850	20	11.1.0	thug_02_headless	Pacer
+15	4	8	0	21	238.0.0	thug_02_headless	Splasher
+15	4	8	0	22	87.0.0	thug	Gurgle
+15	4	8	0	23	26.0.0	eagle	Maw
+15	4	8	0	24	21.0.0	rat	Maggot
+15	4	8	0	25	10.1.0	thug	Gaper
+15	4	3	0	10	10.1.0	thug	Gaper
+15	4	3	0	11	12.0.0	mounted_gun	Horf
+15	4	3	547	10	11.0.0	thug_headless	Gusher
+15	4	4	0	12	10.1.0	thug	Gaper
+15	4	4	0	13	12.0.0	mounted_gun	Horf
+15	4	4	95	12	11.0.0	thug_headless	Gusher
+15	4	12	0	26	20.0.0	boar	Monstro
+15	5	8	0	17	25.1.0	bumblebee	Red Boom Fly
+15	5	8	0	18	39.0.0	thug_02_headless	Vis
+15	5	8	0	19	25.1.0	bumblebee	Red Boom Fly
+15	5	8	0	20	11.1.0	thug_02_headless	Pacer
+15	5	8	0	21	11.1.0	thug_02_headless	Pacer
+15	5	3	0	1	10.1.0	thug	Gaper
+15	5	3	0	2	12.0.0	mounted_gun	Horf
+15	5	4	0	3	10.1.0	thug	Gaper
+15	5	4	0	4	12.0.0	mounted_gun	Horf
+15	5	4	96	3	11.0.0	thug_headless	Gusher
+15	5	5	0	5	30.1.0	flower-cactus	Gut
+15	5	5	0	6	39.0.0	thug_02_headless	Vis
+15	5	5	0	7	227.0.0	thug_headless	Bony
+15	5	5	0	8	11.1.0	thug_02_headless	Pacer
+15	5	5	0	9	11.1.0	thug_02_headless	Pacer
+15	5	6	0	10	25.0.0	honeybee	Boom Fly
+15	5	6	0	11	39.0.0	thug_02_headless	Vis
+15	5	6	0	12	88.1.0	cockroach	Walking Gut
+15	5	6	0	13	11.1.0	thug_02_headless	Pacer
+15	5	6	0	14	11.1.0	thug_02_headless	Pacer
+15	5	6	0	15	11.1.0	thug_02_headless	Pacer
+15	5	6	0	16	42.0.0	stone-wheel	Stone Grimace
+15	5	9	0	22	10.1.0	thug	Gaper
+15	5	9	0	23	12.0.0	mounted_gun	Horf
+15	5	9	368	22	11.1.0	thug_headless	Pacer
+15	5	13	0	24	20.0.0	boar	Monstro
+15	6	2	0	1	31.0.0	ore-cart	Spitty
+15	6	2	0	2	34.0.0	rabbit_brown	Leaper
+15	6	2	0	3	34.0.0	rabbit_brown	Leaper
+15	6	2	0	4	207.1.0	spider_green	Small Crazy Long Legs
+15	6	2	0	5	11.1.0	thug_02_headless	Pacer
+15	6	2	0	6	11.1.0	thug_02_headless	Pacer
+15	6	2	0	7	42.0.0	stone-wheel	Stone Grimace
+15	6	3	0	8	10.1.0	thug	Gaper
+15	6	3	0	9	12.0.0	mounted_gun	Horf
+15	6	3	302	8	11.0.0	thug_headless	Gusher
+15	6	4	0	10	10.1.0	thug	Gaper
+15	6	4	0	11	12.0.0	mounted_gun	Horf
+15	6	6	0	12	39.2.0	thug_02_headless	Chubber
+15	6	6	0	13	55.0.0	vulture	Leech
+15	6	6	0	14	41.2.0	thug_02	Loose Knight
+15	6	6	0	15	220.0.0	cockroach	Squirt
+15	6	6	0	16	11.1.0	thug_02_headless	Pacer
+15	6	6	0	17	11.1.0	thug_02_headless	Pacer
+15	6	6	71	344	39.22.0	cart	Chubber returning body
+15	6	6	251	364	39.22.0	cart	Chubber returning body
+15	6	6	407	392	39.22.0	cart	Chubber returning body
+15	6	6	555	14	41.3.0	thug_02_headless	Brainless Knight
+15	6	6	555	416	840.0.0	rock-ore	Pon
+15	6	6	581	429	39.22.0	cart	Chubber returning body
+15	6	6	603	463	217.0.0	cockroach	Dip
+15	6	6	603	464	217.0.0	cockroach	Dip
+15	6	6	953	562	39.22.0	cart	Chubber returning body
+15	6	6	1121	586	39.22.0	cart	Chubber returning body
+15	6	6	1265	603	39.22.0	cart	Chubber returning body
+15	6	8	0	18	39.0.0	thug_02_headless	Vis
+15	6	8	0	19	227.0.0	thug_headless	Bony
+15	6	8	0	20	25.1.0	bumblebee	Red Boom Fly
+15	6	8	0	21	25.2.0	honeybee	Drowned Boom Fly
+15	6	8	0	22	11.1.0	thug_02_headless	Pacer
+15	6	8	0	23	11.1.0	thug_02_headless	Pacer
+15	6	8	0	24	11.1.0	thug_02_headless	Pacer
+15	6	8	0	25	11.1.0	thug_02_headless	Pacer
+15	6	8	0	26	11.1.0	thug_02_headless	Pacer
+15	6	8	1983	858	23.1.0	buffalo	Drowned Charger
+15	6	10	0	29	10.1.0	thug	Gaper
+15	6	10	0	30	12.0.0	mounted_gun	Horf
+15	6	9	0	27	10.1.0	thug	Gaper
+15	6	9	0	28	12.0.0	mounted_gun	Horf
+15	6	14	0	31	69.0.0	frontier_bandit	Loki
+15	6	14	498	1263	25.0.0	honeybee	Boom Fly
+15	7	2	0	1	207.0.0	spider_green	Crazy Long Legs
+15	7	2	0	2	57.1.0	ore-carrier	Mama Guts
+15	7	2	0	3	27.0.0	iron-hatch	Host
+15	7	2	0	4	227.0.0	thug_headless	Bony
+15	7	2	0	5	853.0.0	rat	Small Maggot
+15	7	2	0	6	11.1.0	thug_02_headless	Pacer
+15	7	2	0	7	201.0.0	stone-wheel	Stone Eye
+15	7	2	615	327	40.0.0	ore-wheel	Guts
+15	7	2	615	328	40.0.0	ore-wheel	Guts
+15	7	8	0	19	15.1.0	spider_red	Clot
+15	7	8	0	20	11.1.0	thug_02_headless	Pacer
+15	7	8	0	21	217.0.0	cockroach	Dip
+15	7	8	0	22	217.0.0	cockroach	Dip
+15	7	8	0	23	217.0.0	cockroach	Dip
+15	7	8	0	24	21.0.0	rat	Maggot
+15	7	8	0	25	11.1.0	thug_02_headless	Pacer
+15	7	8	0	26	11.1.0	thug_02_headless	Pacer
+15	7	8	0	27	21.0.0	rat	Maggot
+15	7	8	0	28	11.1.0	thug_02_headless	Pacer
+15	7	8	0	29	853.0.0	rat	Small Maggot
+15	7	8	0	30	853.0.0	rat	Small Maggot
+15	7	8	0	31	11.1.0	thug_02_headless	Pacer
+15	7	10	0	34	10.1.0	thug	Gaper
+15	7	10	0	35	12.0.0	mounted_gun	Horf
+15	7	3	0	8	10.1.0	thug	Gaper
+15	7	3	0	9	12.0.0	mounted_gun	Horf
+15	7	4	0	10	10.1.0	thug	Gaper
+15	7	4	0	11	12.0.0	mounted_gun	Horf
+15	7	4	36	10	11.1.0	thug_headless	Pacer
+15	7	5	0	12	310.0.3	thug	Leper
+15	7	5	0	13	10.3.3	thug	Rotten Gaper
+15	7	5	0	14	55.0.0	vulture	Leech
+15	7	5	0	15	310.1.0	rock-ore	Leper Flesh
+15	7	5	0	16	11.1.0	thug_02_headless	Pacer
+15	7	5	0	17	21.0.0	rat	Maggot
+15	7	5	0	18	11.1.0	thug_02_headless	Pacer
+15	7	5	91	12	11.0.0	thug_headless	Gusher
+15	7	5	91	1077	310.1.0	rock-ore	Leper Flesh
+15	7	5	138	1110	853.0.0	rat	Small Maggot
+15	7	11	0	36	10.1.0	thug	Gaper
+15	7	11	0	37	12.0.0	mounted_gun	Horf
+15	7	11	93	36	11.0.0	thug_headless	Gusher
+15	7	9	0	32	10.1.0	thug	Gaper
+15	7	9	0	33	12.0.0	mounted_gun	Horf
+15	7	15	0	38	20.0.0	boar	Monstro
+15	8	2	0	1	310.1.0	rock-ore	Leper Flesh
+15	8	2	0	2	14.0.0	bumblebee	Pooter
+15	8	2	0	3	10.3.4	thug	Rotten Gaper
+15	8	2	0	4	88.0.0	cockroach	Walking Boil
+15	8	2	0	5	53.1.0	thug_02	Evil Twin
+15	8	2	0	6	853.0.0	rat	Small Maggot
+15	8	2	0	7	853.0.0	rat	Small Maggot
+15	8	2	0	8	853.0.0	rat	Small Maggot
+15	8	2	0	9	853.0.0	rat	Small Maggot
+15	8	2	0	10	21.0.0	rat	Maggot
+15	8	6	0	15	38.3.0	eagle	Wrinkly Baby
+15	8	6	0	16	217.0.0	cockroach	Dip
+15	8	6	0	17	853.0.0	rat	Small Maggot
+15	8	6	0	18	11.1.0	thug_02_headless	Pacer
+15	8	6	0	19	11.1.0	thug_02_headless	Pacer
+15	8	6	0	20	21.0.0	rat	Maggot
+15	8	6	0	21	217.0.0	cockroach	Dip
+15	8	6	0	22	853.0.0	rat	Small Maggot
+15	8	6	0	23	21.0.0	rat	Maggot
+15	8	6	0	24	853.0.0	rat	Small Maggot
+15	8	3	0	11	10.1.0	thug	Gaper
+15	8	3	0	12	12.0.0	mounted_gun	Horf
+15	8	4	0	13	10.1.0	thug	Gaper
+15	8	4	0	14	12.0.0	mounted_gun	Horf
+15	8	4	36	13	11.1.0	thug_headless	Pacer
+15	8	8	0	25	10.3.5	thug_02	Rotten Gaper
+15	8	8	0	26	227.0.0	thug_headless	Bony
+15	8	8	0	27	278.0.0	thug_02_headless	Black Globin
+15	8	8	0	28	310.0.1	thug	Leper
+15	8	8	0	29	11.1.0	thug_02_headless	Pacer
+15	8	8	0	30	21.0.0	rat	Maggot
+15	8	8	0	31	202.0.0	stone-wheel	Constant Stone Shooter
+15	8	8	50	523	85.0.0	spider_red	Spider
+15	8	8	86	536	85.0.0	spider_red	Spider
+15	8	8	96	28	310.0.2	thug	Leper
+15	8	8	97	553	310.1.0	rock-ore	Leper Flesh
+15	8	8	104	28	310.0.3	thug	Leper
+15	8	8	105	28	11.0.0	thug_headless	Gusher
+15	8	8	105	582	310.1.0	rock-ore	Leper Flesh
+15	8	8	105	583	310.1.0	rock-ore	Leper Flesh
+15	8	8	145	654	85.0.0	spider_red	Spider
+15	8	8	145	655	280.0.0	thug_02_headless	Black Globin's Body
+15	8	8	145	656	279.0.0	spider_green	Black Globin's Head
+15	8	11	0	36	10.1.0	thug	Gaper
+15	8	11	0	37	12.0.0	mounted_gun	Horf
+15	8	11	93	36	11.1.0	thug_headless	Pacer
+15	8	9	0	32	10.1.0	thug	Gaper
+15	8	9	0	33	12.0.0	mounted_gun	Horf
+15	8	9	185	32	11.1.0	thug_headless	Pacer
+15	8	10	0	34	10.1.0	thug	Gaper
+15	8	10	0	35	12.0.0	mounted_gun	Horf
+15	8	10	71	34	11.1.0	thug_headless	Pacer
+15	8	15	0	38	68.1.0	miner	The Bloat
+15	8	15	0	39	68.11.0	quarry	Bloat Eye
+15	8	15	0	40	68.11.0	quarry	Bloat Eye
+15	8	15	271	1693	23.0.0	buffalo	Charger
+15	8	15	271	1694	23.0.0	buffalo	Charger
+15	8	15	409	1796	23.0.0	buffalo	Charger
+15	8	15	409	1797	23.0.0	buffalo	Charger
+1	1	2	0	1	10.1.0	thug	Gaper
+1	1	2	0	2	10.1.0	thug	Gaper
+1	1	2	0	3	10.1.0	thug	Gaper
+1	1	2	0	4	10.1.0	thug	Gaper
+1	1	2	0	5	10.1.0	thug	Gaper
+1	1	2	245	5	11.0.0	thug_headless	Gusher
+1	1	2	346	1	11.0.0	thug_headless	Gusher
+1	1	2	1987	2	11.0.0	thug_headless	Gusher
+1	1	6	0	12	10.1.0	thug	Gaper
+1	1	6	0	13	10.1.0	thug	Gaper
+1	1	6	210	12	11.0.0	thug_headless	Gusher
+1	1	5	0	10	10.1.0	thug	Gaper
+1	1	5	0	11	10.1.0	thug	Gaper
+1	1	5	210	11	11.1.0	thug_headless	Pacer
+1	1	5	680	10	11.1.0	thug_headless	Pacer
+1	1	3	0	6	10.1.0	thug	Gaper
+1	1	3	0	7	12.0.0	mounted_gun	Horf
+1	1	3	85	6	11.0.0	thug_headless	Gusher
+1	1	4	0	8	10.1.0	thug	Gaper
+1	1	4	0	9	12.0.0	mounted_gun	Horf
+1	1	4	84	8	11.0.0	thug_headless	Gusher
+1	1	9	0	14	20.0.0	boar	Monstro
+1	2	5	0	5	205.0.0	thug	Nest
+1	2	5	0	6	11.1.0	thug_02_headless	Pacer
+1	2	5	0	7	217.2.0	cockroach	Brownie Corn
+1	2	5	0	8	10.0.0	thug_02	Frowning Gaper
+1	2	5	0	9	85.0.0	spider_red	Spider
+1	2	5	0	10	85.0.0	spider_red	Spider
+1	2	5	0	11	217.2.0	cockroach	Brownie Corn
+1	2	5	237	39	85.0.0	spider_red	Spider
+1	2	5	873	71	85.0.0	spider_red	Spider
+1	2	5	1217	89	85.0.0	spider_red	Spider
+1	2	5	1483	103	85.0.0	spider_red	Spider
+1	2	5	1837	121	85.0.0	spider_red	Spider
+1	2	5	2181	139	85.0.0	spider_red	Spider
+1	2	5	2469	154	85.0.0	spider_red	Spider
+1	2	5	2785	170	85.0.0	spider_red	Spider
+1	2	5	3063	185	85.0.0	spider_red	Spider
+1	2	5	3421	203	85.0.0	spider_red	Spider
+1	2	5	3703	218	85.0.0	spider_red	Spider
+1	2	5	4137	240	85.0.0	spider_red	Spider
+1	2	5	4407	254	85.0.0	spider_red	Spider
+1	2	5	4781	274	85.0.0	spider_red	Spider
+1	2	5	5137	292	85.0.0	spider_red	Spider
+1	2	5	5433	307	85.0.0	spider_red	Spider
+1	2	5	5727	323	85.0.0	spider_red	Spider
+1	2	5	5997	337	85.0.0	spider_red	Spider
+1	2	5	6278	352	94.0.0	spider_green	Big Spider
+1	2	5	6413	359	85.0.0	spider_red	Spider
+1	2	5	6413	360	85.0.0	spider_red	Spider
+1	2	3	0	1	10.1.0	thug	Gaper
+1	2	3	0	2	12.0.0	mounted_gun	Horf
+1	2	4	0	3	10.1.0	thug	Gaper
+1	2	4	0	4	12.0.0	mounted_gun	Horf
+1	2	7	0	19	30.2.0	nest	Sack
+1	2	7	0	20	10.0.0	thug_02	Frowning Gaper
+1	2	7	0	21	217.0.0	cockroach	Dip
+1	2	7	0	22	85.0.0	spider_red	Spider
+1	2	7	0	23	85.0.0	spider_red	Spider
+1	2	7	0	24	10.0.0	thug_02	Frowning Gaper
+1	2	7	0	25	10.1.0	thug	Gaper
+1	2	7	184	24	11.0.0	thug_02_headless	Gusher
+1	2	7	576	25	11.0.0	thug_headless	Gusher
+1	2	7	707	421	85.0.0	spider_red	Spider
+1	2	7	813	427	85.0.0	spider_red	Spider
+1	2	6	0	12	16.0.0	thug	Mulligan
+1	2	6	0	13	85.0.0	spider_red	Spider
+1	2	6	0	14	85.0.0	spider_red	Spider
+1	2	6	0	15	10.1.0	thug	Gaper
+1	2	6	0	16	10.0.0	thug_02	Frowning Gaper
+1	2	6	0	17	217.2.0	cockroach	Brownie Corn
+1	2	6	0	18	11.1.0	thug_02_headless	Pacer
+1	2	6	285	15	11.0.0	thug_headless	Gusher
+1	2	6	1619	518	13.0.0	honeybee	Fly
+1	2	6	1619	519	13.0.0	honeybee	Fly
+1	2	6	1619	520	13.0.0	honeybee	Fly
+1	2	6	1619	521	18.0.0	honeybee	Attack Fly
+1	2	10	0	26	20.0.0	boar	Monstro
+1	3	7	0	17	39.2.0	thug_02_headless	Chubber
+1	3	7	0	18	23.0.0	buffalo	Charger
+1	3	7	0	19	10.1.0	thug	Gaper
+1	3	7	0	20	10.0.0	thug_02	Frowning Gaper
+1	3	7	0	21	10.1.0	thug	Gaper
+1	3	7	39	47	39.22.0	cart	Chubber returning body
+1	3	7	143	20	11.0.0	thug_02_headless	Gusher
+1	3	7	179	21	11.0.0	thug_headless	Gusher
+1	3	7	279	184	39.22.0	cart	Chubber returning body
+1	3	7	423	236	39.22.0	cart	Chubber returning body
+1	3	7	645	262	39.22.0	cart	Chubber returning body
+1	3	5	0	5	87.0.0	thug	Gurgle
+1	3	5	0	6	300.0.0	stone-flower	Mushroom
+1	3	5	0	7	26.0.0	eagle	Maw
+1	3	5	0	8	11.1.0	thug_02_headless	Pacer
+1	3	5	0	9	10.0.0	thug_02	Frowning Gaper
+1	3	5	0	10	236.0.0	stone-wheel	Broken Gaping Maw
+1	3	6	0	11	30.0.0	barrel-cactus	Boil
+1	3	6	0	12	227.0.0	thug_headless	Bony
+1	3	6	0	13	238.0.0	thug_02_headless	Splasher
+1	3	6	0	14	10.0.0	thug_02	Frowning Gaper
+1	3	6	0	15	10.1.0	thug	Gaper
+1	3	6	0	16	42.0.0	stone-wheel	Stone Grimace
+1	3	6	76	14	11.0.0	thug_02_headless	Gusher
+1	3	6	173	15	11.0.0	thug_headless	Gusher
+1	3	8	0	22	23.0.0	buffalo	Charger
+1	3	8	0	23	220.1.0	cockroach	Dank Squirt
+1	3	8	0	24	220.0.0	cockroach	Squirt
+1	3	8	0	25	10.1.0	thug	Gaper
+1	3	8	0	26	21.0.0	rat	Maggot
+1	3	8	0	27	10.0.0	thug_02	Frowning Gaper
+1	3	8	217	476	15.1.0	spider_red	Clot
+1	3	8	217	477	15.1.0	spider_red	Clot
+1	3	8	362	25	11.1.0	thug_headless	Pacer
+1	3	8	554	27	11.0.0	thug_02_headless	Gusher
+1	3	8	892	543	217.0.0	cockroach	Dip
+1	3	8	892	544	217.0.0	cockroach	Dip
+1	3	3	0	1	10.1.0	thug	Gaper
+1	3	3	0	2	12.0.0	mounted_gun	Horf
+1	3	3	108	1	11.1.0	thug_headless	Pacer
+1	3	4	0	3	10.1.0	thug	Gaper
+1	3	4	0	4	12.0.0	mounted_gun	Horf
+1	3	11	0	30	19.2.0	quarry	Tuff Twins
+1	3	11	0	31	19.2.0	quarry	Tuff Twins
+1	3	11	0	32	19.2.0	quarry	Tuff Twins
+1	3	11	0	33	19.2.0	quarry	Tuff Twins
+1	3	11	0	34	19.2.0	quarry	Tuff Twins
+1	3	11	0	35	19.2.0	quarry	Tuff Twins
+1	3	11	0	37	19.2.0	quarry	Tuff Twins
+1	3	11	0	38	19.2.0	quarry	Tuff Twins
+1	3	11	0	39	19.2.0	quarry	Tuff Twins
+1	3	11	0	40	19.2.0	quarry	Tuff Twins
+1	3	11	0	41	19.2.0	quarry	Tuff Twins
+1	3	11	0	42	19.2.0	quarry	Tuff Twins
+1	3	11	0	43	809.0.0	quarry	Bomb Grimace
+1	3	11	0	44	809.0.0	quarry	Bomb Grimace
+1	3	11	299	616	61.3.0	bumblebee	Ink
+1	3	11	335	617	61.3.0	bumblebee	Ink
+1	3	11	472	891	61.0.0	bumblebee	Sucker
+1	3	11	490	926	61.0.0	bumblebee	Sucker
+1	3	11	599	1025	61.3.0	bumblebee	Ink
+1	3	11	599	1026	61.3.0	bumblebee	Ink
+1	3	11	899	1163	61.3.0	bumblebee	Ink
+1	3	11	1109	1347	61.0.0	bumblebee	Sucker
+1	3	11	1120	1402	61.0.0	bumblebee	Sucker
+1	3	11	1125	1423	61.0.0	bumblebee	Sucker
+1	4	5	0	11	11.0.0	thug_headless	Gusher
+1	4	5	0	12	14.0.0	bumblebee	Pooter
+1	4	5	0	13	23.0.0	buffalo	Charger
+1	4	5	0	14	10.1.0	thug	Gaper
+1	4	5	0	15	10.0.0	thug_02	Frowning Gaper
+1	4	5	0	16	10.1.0	thug	Gaper
+1	4	5	0	17	10.1.0	thug	Gaper
+1	4	5	0	18	11.1.0	thug_02_headless	Pacer
+1	4	5	0	19	10.0.0	thug_02	Frowning Gaper
+1	4	5	0	20	42.0.0	stone-wheel	Stone Grimace
+1	4	5	193	19	11.0.0	thug_02_headless	Gusher
+1	4	5	207	15	11.0.0	thug_02_headless	Gusher
+1	4	3	0	7	10.1.0	thug	Gaper
+1	4	3	0	8	12.0.0	mounted_gun	Horf
+1	4	3	105	7	11.1.0	thug_headless	Pacer
+1	4	4	0	9	10.1.0	thug	Gaper
+1	4	4	0	10	12.0.0	mounted_gun	Horf
+1	4	4	56	9	11.0.0	thug_headless	Gusher
+1	4	2	0	1	15.0.0	spider_red	Clotty
+1	4	2	0	2	26.0.0	eagle	Maw
+1	4	2	0	3	87.0.0	thug	Gurgle
+1	4	2	0	4	10.1.0	thug	Gaper
+1	4	2	0	5	11.1.0	thug_02_headless	Pacer
+1	4	2	0	6	10.1.0	thug	Gaper
+1	4	7	0	21	16.2.0	thug_02	Mulliboom
+1	4	7	0	22	884.0.0	spider_yellow	Swarm Spider
+1	4	7	0	23	884.0.0	spider_yellow	Swarm Spider
+1	4	7	0	24	884.0.0	spider_yellow	Swarm Spider
+1	4	7	0	25	884.0.0	spider_yellow	Swarm Spider
+1	4	7	0	26	217.1.0	cockroach	Corn
+1	4	7	0	27	217.0.0	cockroach	Dip
+1	4	7	0	28	217.0.0	cockroach	Dip
+1	4	7	0	29	85.0.0	spider_red	Spider
+1	4	7	0	30	85.0.0	spider_red	Spider
+1	4	7	0	31	217.1.0	cockroach	Corn
+1	4	7	0	32	10.1.0	thug	Gaper
+1	4	7	0	33	217.0.0	cockroach	Dip
+1	4	7	0	34	21.0.0	rat	Maggot
+1	4	7	432	32	11.0.0	thug_headless	Gusher
+1	4	12	0	35	68.0.0	miner	Peep
+1	4	12	349	942	68.10.0	quarry	Peep Eye
+1	4	12	445	1051	68.10.0	quarry	Peep Eye
+1	5	2	0	1	30.1.0	flower-cactus	Gut
+1	5	2	0	2	25.1.0	bumblebee	Red Boom Fly
+1	5	2	0	3	88.1.0	cockroach	Walking Gut
+1	5	2	0	4	11.1.0	thug_02_headless	Pacer
+1	5	2	0	5	11.1.0	thug_02_headless	Pacer
+1	5	2	0	6	11.1.0	thug_02_headless	Pacer
+1	5	3	0	7	10.1.0	thug	Gaper
+1	5	3	0	8	12.0.0	mounted_gun	Horf
+1	5	3	76	7	11.0.0	thug_headless	Gusher
+1	5	4	0	9	10.1.0	thug	Gaper
+1	5	4	0	10	12.0.0	mounted_gun	Horf
+1	5	6	0	11	277.0.0	thug_02_headless	Black Bony
+1	5	6	0	12	25.1.0	bumblebee	Red Boom Fly
+1	5	6	0	13	30.1.0	flower-cactus	Gut
+1	5	6	0	14	25.0.0	honeybee	Boom Fly
+1	5	6	0	15	11.1.0	thug_02_headless	Pacer
+1	5	6	0	16	11.1.0	thug_02_headless	Pacer
+1	5	8	0	17	23.1.0	buffalo	Drowned Charger
+1	5	8	0	18	41.2.0	thug_02	Loose Knight
+1	5	8	0	19	55.0.0	vulture	Leech
+1	5	8	0	20	41.0.0	thug_02	Knight
+1	5	8	0	21	11.1.0	thug_02_headless	Pacer
+1	5	8	0	22	11.1.0	thug_02_headless	Pacer
+1	5	8	213	18	41.3.0	thug_02_headless	Brainless Knight
+1	5	8	213	746	840.0.0	rock-ore	Pon
+1	5	9	0	23	10.1.0	thug	Gaper
+1	5	9	0	24	12.0.0	mounted_gun	Horf
+1	5	9	173	23	11.1.0	thug_headless	Pacer
+1	5	13	0	25	20.0.0	boar	Monstro
+1	6	5	0	5	227.0.0	thug_headless	Bony
+1	6	5	0	6	30.1.0	flower-cactus	Gut
+1	6	5	0	7	277.0.0	thug_02_headless	Black Bony
+1	6	5	0	8	11.1.0	thug_02_headless	Pacer
+1	6	5	0	9	11.1.0	thug_02_headless	Pacer
+1	6	5	0	10	11.1.0	thug_02_headless	Pacer
+1	6	5	0	11	202.10.0	stone-wheel	Cross Stone Shooter
+1	6	3	0	1	10.1.0	thug	Gaper
+1	6	3	0	2	12.0.0	mounted_gun	Horf
+1	6	4	0	3	10.1.0	thug	Gaper
+1	6	4	0	4	12.0.0	mounted_gun	Horf
+1	6	6	0	12	57.1.0	ore-carrier	Mama Guts
+1	6	6	0	13	247.0.0	rolling-pot	Flesh Mobile Host
+1	6	6	0	14	207.1.0	spider_green	Small Crazy Long Legs
+1	6	6	0	15	11.1.0	thug_02_headless	Pacer
+1	6	6	0	16	11.1.0	thug_02_headless	Pacer
+1	6	6	315	517	40.0.0	ore-wheel	Guts
+1	6	6	315	518	40.0.0	ore-wheel	Guts
+1	6	10	0	25	10.1.0	thug	Gaper
+1	6	10	0	26	12.0.0	mounted_gun	Horf
+1	6	8	0	17	14.0.0	bumblebee	Pooter
+1	6	8	0	18	39.1.0	thug_02_headless	Double Vis
+1	6	8	0	19	87.0.0	thug	Gurgle
+1	6	8	0	20	30.0.0	barrel-cactus	Boil
+1	6	8	0	21	11.1.0	thug_02_headless	Pacer
+1	6	8	0	22	11.1.0	thug_02_headless	Pacer
+1	6	9	0	23	10.1.0	thug	Gaper
+1	6	9	0	24	12.0.0	mounted_gun	Horf
+1	6	14	0	27	68.1.0	miner	The Bloat
+1	6	14	0	28	68.11.0	quarry	Bloat Eye
+1	6	14	0	29	68.11.0	quarry	Bloat Eye
+1	7	6	0	12	14.0.0	bumblebee	Pooter
+1	7	6	0	13	10.3.3	thug	Rotten Gaper
+1	7	6	0	14	30.0.0	barrel-cactus	Boil
+1	7	6	0	15	310.0.0	thug	Leper
+1	7	6	0	16	21.0.0	rat	Maggot
+1	7	6	0	17	21.0.0	rat	Maggot
+1	7	6	0	18	21.0.0	rat	Maggot
+1	7	6	632	15	310.0.2	thug	Leper
+1	7	6	633	164	310.1.0	rock-ore	Leper Flesh
+1	7	6	633	165	310.1.0	rock-ore	Leper Flesh
+1	7	6	1444	15	310.0.3	thug	Leper
+1	7	6	1445	304	310.1.0	rock-ore	Leper Flesh
+1	7	6	1445	305	310.1.0	rock-ore	Leper Flesh
+1	7	3	0	1	10.1.0	thug	Gaper
+1	7	3	0	2	12.0.0	mounted_gun	Horf
+1	7	3	74	1	11.0.0	thug_headless	Gusher
+1	7	4	0	3	10.1.0	thug	Gaper
+1	7	4	0	4	12.0.0	mounted_gun	Horf
+1	7	7	0	19	10.3.1	thug	Rotten Gaper
+1	7	7	0	20	853.0.0	rat	Small Maggot
+1	7	7	0	21	217.0.0	cockroach	Dip
+1	7	7	0	22	217.0.0	cockroach	Dip
+1	7	7	0	23	11.1.0	thug_02_headless	Pacer
+1	7	7	0	24	217.0.0	cockroach	Dip
+1	7	7	0	25	11.1.0	thug_02_headless	Pacer
+1	7	7	0	26	11.1.0	thug_02_headless	Pacer
+1	7	7	0	27	853.0.0	rat	Small Maggot
+1	7	7	0	28	11.1.0	thug_02_headless	Pacer
+1	7	7	0	29	21.0.0	rat	Maggot
+1	7	7	0	30	11.1.0	thug_02_headless	Pacer
+1	7	7	0	31	853.0.0	rat	Small Maggot
+1	7	7	0	32	21.0.0	rat	Maggot
+1	7	5	0	5	25.1.0	bumblebee	Red Boom Fly
+1	7	5	0	6	310.0.3	thug	Leper
+1	7	5	0	7	10.3.5	thug_02	Rotten Gaper
+1	7	5	0	8	10.3.3	thug	Rotten Gaper
+1	7	5	0	9	853.0.0	rat	Small Maggot
+1	7	5	0	10	853.0.0	rat	Small Maggot
+1	7	5	0	11	853.0.0	rat	Small Maggot
+1	7	5	67	6	11.0.0	thug_headless	Gusher
+1	7	5	67	1094	310.1.0	rock-ore	Leper Flesh
+1	7	5	136	1116	853.0.0	rat	Small Maggot
+1	7	5	260	1162	853.0.0	rat	Small Maggot
+1	7	5	404	1175	853.0.0	rat	Small Maggot
+1	7	9	0	33	10.1.0	thug	Gaper
+1	7	9	0	34	12.0.0	mounted_gun	Horf
+1	7	11	0	37	10.1.0	thug	Gaper
+1	7	11	0	38	12.0.0	mounted_gun	Horf
+1	7	10	0	35	10.1.0	thug	Gaper
+1	7	10	0	36	12.0.0	mounted_gun	Horf
+1	7	10	69	35	11.0.0	thug_headless	Gusher
+1	7	15	0	39	20.0.0	boar	Monstro
+43	1	5	0	7	14.0.0	bumblebee	Pooter
+43	1	6	0	8	14.0.0	bumblebee	Pooter
+43	1	6	0	9	14.0.0	bumblebee	Pooter
+43	1	6	0	10	18.0.0	honeybee	Attack Fly
+43	1	6	0	11	18.0.0	honeybee	Attack Fly
+43	1	6	0	12	18.0.0	honeybee	Attack Fly
+43	1	6	0	13	14.0.0	bumblebee	Pooter
+43	1	6	0	14	18.0.0	honeybee	Attack Fly
+43	1	6	0	15	18.0.0	honeybee	Attack Fly
+43	1	6	0	16	14.0.0	bumblebee	Pooter
+43	1	6	0	17	18.0.0	honeybee	Attack Fly
+43	1	6	0	18	18.0.0	honeybee	Attack Fly
+43	1	6	0	19	14.0.0	bumblebee	Pooter
+43	1	6	0	20	18.0.0	honeybee	Attack Fly
+43	1	6	0	21	18.0.0	honeybee	Attack Fly
+43	1	6	0	22	14.0.0	bumblebee	Pooter
+43	1	6	0	23	18.0.0	honeybee	Attack Fly
+43	1	6	0	24	18.0.0	honeybee	Attack Fly
+43	1	6	0	25	18.0.0	honeybee	Attack Fly
+43	1	6	0	26	14.0.0	bumblebee	Pooter
+43	1	6	0	27	14.0.0	bumblebee	Pooter
+43	1	2	0	1	10.1.0	thug	Gaper
+43	1	2	0	2	10.1.0	thug	Gaper
+43	1	3	0	3	10.1.0	thug	Gaper
+43	1	3	0	4	12.0.0	mounted_gun	Horf
+43	1	3	199	3	11.1.0	thug_headless	Pacer
+43	1	4	0	5	10.1.0	thug	Gaper
+43	1	4	0	6	12.0.0	mounted_gun	Horf
+43	1	4	112	5	11.0.0	thug_headless	Gusher
+43	1	9	0	28	20.0.0	boar	Monstro
+43	2	5	0	10	11.0.0	thug_headless	Gusher
+43	2	5	0	11	11.1.0	thug_02_headless	Pacer
+43	2	5	0	12	11.1.0	thug_02_headless	Pacer
+43	2	5	0	13	10.1.0	thug	Gaper
+43	2	5	0	14	10.2.0	thug	Flaming Gaper
+43	2	5	0	15	11.1.0	thug_02_headless	Pacer
+43	2	3	0	6	10.1.0	thug	Gaper
+43	2	3	0	7	12.0.0	mounted_gun	Horf
+43	2	4	0	8	10.1.0	thug	Gaper
+43	2	4	0	9	12.0.0	mounted_gun	Horf
+43	2	4	112	8	11.0.0	thug_headless	Gusher
+43	2	2	0	1	15.3.0	spider_red	Grilled Clotty
+43	2	2	0	2	85.0.0	spider_red	Spider
+43	2	2	0	3	85.0.0	spider_red	Spider
+43	2	2	0	4	10.2.0	thug	Flaming Gaper
+43	2	2	0	5	10.2.0	thug	Flaming Gaper
+43	2	2	70	5	11.0.0	thug_headless	Gusher
+43	2	2	221	4	11.0.0	thug_headless	Gusher
+43	2	6	0	16	13.0.0	honeybee	Fly
+43	2	6	0	17	10.1.0	thug	Gaper
+43	2	6	0	18	10.2.0	thug	Flaming Gaper
+43	2	6	0	19	10.2.0	thug	Flaming Gaper
+43	2	6	0	20	10.2.0	thug	Flaming Gaper
+43	2	6	253	19	11.0.0	thug_headless	Gusher
+43	2	6	619	17	11.1.0	thug_headless	Pacer
+43	2	10	0	21	20.0.0	boar	Monstro
+43	3	5	0	10	31.0.0	ore-cart	Spitty
+43	3	5	0	11	207.0.0	spider_green	Crazy Long Legs
+43	3	5	0	12	25.4.0	honeybee	Bone Fly
+43	3	5	0	13	21.0.0	rat	Maggot
+43	3	5	0	14	10.1.0	thug	Gaper
+43	3	5	336	14	11.0.0	thug_headless	Gusher
+43	3	3	0	6	10.1.0	thug	Gaper
+43	3	3	0	7	12.0.0	mounted_gun	Horf
+43	3	3	351	6	11.0.0	thug_headless	Gusher
+43	3	4	0	8	10.1.0	thug	Gaper
+43	3	4	0	9	12.0.0	mounted_gun	Horf
+43	3	4	89	8	11.0.0	thug_headless	Gusher
+43	3	2	0	1	220.1.0	cockroach	Dank Squirt
+43	3	2	0	2	23.0.0	buffalo	Charger
+43	3	2	0	3	220.0.0	cockroach	Squirt
+43	3	2	0	4	10.1.0	thug	Gaper
+43	3	2	0	5	10.0.0	thug_02	Frowning Gaper
+43	3	2	520	338	217.0.0	cockroach	Dip
+43	3	2	520	339	217.0.0	cockroach	Dip
+43	3	2	779	5	11.1.0	thug_02_headless	Pacer
+43	3	2	821	4	11.0.0	thug_headless	Gusher
+43	3	2	1388	394	15.1.0	spider_red	Clot
+43	3	2	1388	395	15.1.0	spider_red	Clot
+43	3	8	0	23	23.1.0	buffalo	Drowned Charger
+43	3	8	0	24	23.0.0	buffalo	Charger
+43	3	8	0	25	23.3.0	buffalo	Carrion Princess
+43	3	8	0	26	10.1.0	thug	Gaper
+43	3	8	0	27	11.1.0	thug_02_headless	Pacer
+43	3	7	0	15	220.0.0	cockroach	Squirt
+43	3	7	0	16	220.0.0	cockroach	Squirt
+43	3	7	0	17	41.0.0	thug_02	Knight
+43	3	7	0	18	11.1.0	thug_02_headless	Pacer
+43	3	7	0	19	10.1.0	thug	Gaper
+43	3	7	0	20	10.1.0	thug	Gaper
+43	3	7	0	21	10.1.0	thug	Gaper
+43	3	7	0	22	10.0.0	thug_02	Frowning Gaper
+43	3	7	610	20	11.1.0	thug_headless	Pacer
+43	3	7	618	22	11.0.0	thug_02_headless	Gusher
+43	3	7	1253	21	11.0.0	thug_headless	Gusher
+43	3	7	1480	1032	217.0.0	cockroach	Dip
+43	3	7	1480	1033	217.0.0	cockroach	Dip
+43	3	7	1635	1047	217.0.0	cockroach	Dip
+43	3	7	1635	1048	217.0.0	cockroach	Dip
+43	3	11	0	28	20.0.0	boar	Monstro
+43	4	2	0	1	88.1.0	cockroach	Walking Gut
+43	4	2	0	2	25.0.0	honeybee	Boom Fly
+43	4	2	0	3	39.0.0	thug_02_headless	Vis
+43	4	2	0	4	11.1.0	thug_02_headless	Pacer
+43	4	2	0	5	11.1.0	thug_02_headless	Pacer
+43	4	2	0	6	203.0.0	stone-wheel	Brimstone Head
+43	4	6	0	11	25.0.0	honeybee	Boom Fly
+43	4	6	0	12	39.0.0	thug_02_headless	Vis
+43	4	6	0	13	25.2.0	honeybee	Drowned Boom Fly
+43	4	6	0	14	227.0.0	thug_headless	Bony
+43	4	6	0	15	11.1.0	thug_02_headless	Pacer
+43	4	6	0	16	11.1.0	thug_02_headless	Pacer
+43	4	3	0	7	10.1.0	thug	Gaper
+43	4	3	0	8	12.0.0	mounted_gun	Horf
+43	4	3	248	7	11.0.0	thug_headless	Gusher
+43	4	4	0	9	10.1.0	thug	Gaper
+43	4	4	0	10	12.0.0	mounted_gun	Horf
+43	4	4	88	9	11.0.0	thug_headless	Gusher
+43	4	8	0	17	57.0.0	ore-carrier	MemBrain
+43	4	8	0	18	87.0.0	thug	Gurgle
+43	4	8	0	19	207.1.0	spider_green	Small Crazy Long Legs
+43	4	8	0	20	11.1.0	thug_02_headless	Pacer
+43	4	8	0	21	11.1.0	thug_02_headless	Pacer
+43	4	8	1493	589	32.0.0	cockroach	Brain
+43	4	8	1493	590	32.0.0	cockroach	Brain
+43	4	9	0	22	10.1.0	thug	Gaper
+43	4	9	0	23	12.0.0	mounted_gun	Horf
+43	4	9	300	22	11.0.0	thug_headless	Gusher
+43	4	13	0	24	20.0.0	boar	Monstro
+43	5	6	0	10	39.0.0	thug_02_headless	Vis
+43	5	6	0	11	25.0.0	honeybee	Boom Fly
+43	5	6	0	12	25.1.0	bumblebee	Red Boom Fly
+43	5	6	0	13	11.1.0	thug_02_headless	Pacer
+43	5	6	0	14	11.1.0	thug_02_headless	Pacer
+43	5	8	0	15	55.1.0	vulture	Kamikaze Leech
+43	5	8	0	16	23.2.0	buffalo	Dank Charger
+43	5	8	0	17	14.0.0	bumblebee	Pooter
+43	5	8	0	18	11.1.0	thug_02_headless	Pacer
+43	5	8	0	19	11.1.0	thug_02_headless	Pacer
+43	5	2	0	1	39.0.0	thug_02_headless	Vis
+43	5	2	0	2	25.2.0	honeybee	Drowned Boom Fly
+43	5	2	0	3	227.0.0	thug_headless	Bony
+43	5	2	0	4	11.1.0	thug_02_headless	Pacer
+43	5	2	0	5	11.1.0	thug_02_headless	Pacer
+43	5	2	158	156	23.1.0	buffalo	Drowned Charger
+43	5	3	0	6	10.1.0	thug	Gaper
+43	5	3	0	7	12.0.0	mounted_gun	Horf
+43	5	4	0	8	10.1.0	thug	Gaper
+43	5	4	0	9	12.0.0	mounted_gun	Horf
+43	5	4	95	8	11.0.0	thug_headless	Gusher
+43	5	9	0	20	10.1.0	thug	Gaper
+43	5	9	0	21	12.0.0	mounted_gun	Horf
+43	5	10	0	22	10.1.0	thug	Gaper
+43	5	10	0	23	12.0.0	mounted_gun	Horf
+43	5	10	127	22	11.0.0	thug_headless	Gusher
+43	5	14	0	24	69.0.0	frontier_bandit	Loki
+43	5	14	74	349	25.0.0	honeybee	Boom Fly
+43	5	14	622	415	25.0.0	honeybee	Boom Fly
+43	5	14	2644	710	25.0.0	honeybee	Boom Fly
+43	5	14	3035	757	25.0.0	honeybee	Boom Fly
+43	5	14	3129	768	25.0.0	honeybee	Boom Fly
+43	6	3	0	1	10.1.0	thug	Gaper
+43	6	3	0	2	12.0.0	mounted_gun	Horf
+43	6	4	0	3	10.1.0	thug	Gaper
+43	6	4	0	4	12.0.0	mounted_gun	Horf
+43	6	4	95	3	11.0.0	thug_headless	Gusher
+43	6	7	0	12	310.0.3	thug	Leper
+43	6	7	0	13	310.1.0	rock-ore	Leper Flesh
+43	6	7	0	14	310.0.1	thug	Leper
+43	6	7	0	15	310.0.0	thug	Leper
+43	6	7	0	16	25.0.0	honeybee	Boom Fly
+43	6	7	0	17	11.1.0	thug_02_headless	Pacer
+43	6	7	0	18	853.0.0	rat	Small Maggot
+43	6	7	135	12	11.0.0	thug_headless	Gusher
+43	6	7	135	89	310.1.0	rock-ore	Leper Flesh
+43	6	7	1326	15	310.0.1	thug	Leper
+43	6	7	1327	195	310.1.0	rock-ore	Leper Flesh
+43	6	7	1778	15	310.0.2	thug	Leper
+43	6	7	1779	232	310.1.0	rock-ore	Leper Flesh
+43	6	7	2618	15	310.0.3	thug	Leper
+43	6	7	2619	304	310.1.0	rock-ore	Leper Flesh
+43	6	7	2689	310	310.1.0	rock-ore	Leper Flesh
+43	6	7	3006	14	310.0.2	thug	Leper
+43	6	7	3007	338	310.1.0	rock-ore	Leper Flesh
+43	6	7	3730	14	310.0.3	thug	Leper
+43	6	7	3731	395	310.1.0	rock-ore	Leper Flesh
+43	6	7	3765	14	11.0.0	thug_headless	Gusher
+43	6	7	3765	401	310.1.0	rock-ore	Leper Flesh
+43	6	8	0	19	23.0.0	buffalo	Charger
+43	6	8	0	20	41.1.0	thug	Selfless Knight
+43	6	8	0	21	41.2.0	thug_02	Loose Knight
+43	6	8	0	22	11.1.0	thug_02_headless	Pacer
+43	6	8	0	23	21.0.0	rat	Maggot
+43	6	8	0	24	236.0.0	stone-wheel	Broken Gaping Maw
+43	6	8	648	21	41.3.0	thug_02_headless	Brainless Knight
+43	6	8	648	481	840.0.0	rock-ore	Pon
+43	6	10	0	27	10.1.0	thug	Gaper
+43	6	10	0	28	12.0.0	mounted_gun	Horf
+43	6	10	84	27	11.0.0	thug_headless	Gusher
+43	6	9	0	25	10.1.0	thug	Gaper
+43	6	9	0	26	12.0.0	mounted_gun	Horf
+43	6	11	0	29	10.1.0	thug	Gaper
+43	6	11	0	30	12.0.0	mounted_gun	Horf
+43	6	6	0	5	53.1.0	thug_02	Evil Twin
+43	6	6	0	6	27.0.0	iron-hatch	Host
+43	6	6	0	7	223.0.0	buffalo	Dinga
+43	6	6	0	8	853.0.0	rat	Small Maggot
+43	6	6	0	9	11.1.0	thug_02_headless	Pacer
+43	6	6	0	10	11.1.0	thug_02_headless	Pacer
+43	6	6	0	11	42.2.0	stone-wheel	Triple Grimace
+43	6	6	424	738	217.0.0	cockroach	Dip
+43	6	6	424	739	217.0.0	cockroach	Dip
+43	6	6	712	797	217.0.0	cockroach	Dip
+43	6	6	712	798	217.0.0	cockroach	Dip
+43	6	6	1302	913	217.0.0	cockroach	Dip
+43	6	6	1302	914	217.0.0	cockroach	Dip
+43	6	6	1631	968	220.0.0	cockroach	Squirt
+43	6	6	1631	969	220.0.0	cockroach	Squirt
+43	6	6	2099	1020	217.0.0	cockroach	Dip
+43	6	6	2099	1021	217.0.0	cockroach	Dip
+43	6	6	2470	1058	217.0.0	cockroach	Dip
+43	6	6	2470	1059	217.0.0	cockroach	Dip
+43	6	15	0	31	69.1.0	frontier_bandit	Lokii
+43	6	15	0	32	69.1.0	thug_02	Lokii
+43	6	15	1511	1556	25.1.0	bumblebee	Red Boom Fly
+41	1	5	0	10	10.1.0	thug	Gaper
+41	1	5	0	11	10.1.0	thug	Gaper
+41	1	5	2080	11	11.0.0	thug_headless	Gusher
+41	1	6	0	12	10.1.0	thug	Gaper
+41	1	6	0	13	10.1.0	thug	Gaper
+41	1	6	756	12	11.0.0	thug_headless	Gusher
+41	1	2	0	1	10.1.0	thug	Gaper
+41	1	2	0	2	10.1.0	thug	Gaper
+41	1	2	0	3	10.1.0	thug	Gaper
+41	1	2	0	4	10.1.0	thug	Gaper
+41	1	2	0	5	10.1.0	thug	Gaper
+41	1	2	595	2	11.1.0	thug_headless	Pacer
+41	1	2	670	4	11.0.0	thug_headless	Gusher
+41	1	2	1334	1	11.0.0	thug_headless	Gusher
+41	1	3	0	6	10.1.0	thug	Gaper
+41	1	3	0	7	12.0.0	mounted_gun	Horf
+41	1	3	170	6	11.1.0	thug_headless	Pacer
+41	1	4	0	8	10.1.0	thug	Gaper
+41	1	4	0	9	12.0.0	mounted_gun	Horf
+41	1	9	0	14	20.0.0	boar	Monstro
+41	2	6	0	13	29.0.0	rabbit_brown	Hopper
+41	2	6	0	14	11.1.0	thug_02_headless	Pacer
+41	2	6	0	15	217.0.0	cockroach	Dip
+41	2	6	0	16	217.2.0	cockroach	Brownie Corn
+41	2	6	0	17	10.1.0	thug	Gaper
+41	2	6	0	18	217.0.0	cockroach	Dip
+41	2	6	0	19	10.0.0	thug_02	Frowning Gaper
+41	2	3	0	1	10.1.0	thug	Gaper
+41	2	3	0	2	12.0.0	mounted_gun	Horf
+41	2	3	79	1	11.0.0	thug_headless	Gusher
+41	2	4	0	3	10.1.0	thug	Gaper
+41	2	4	0	4	12.0.0	mounted_gun	Horf
+41	2	4	87	3	11.1.0	thug_headless	Pacer
+41	2	5	0	5	14.0.0	bumblebee	Pooter
+41	2	5	0	6	10.1.0	thug	Gaper
+41	2	5	0	7	10.0.0	thug_02	Frowning Gaper
+41	2	5	0	8	10.1.0	thug	Gaper
+41	2	5	0	9	11.1.0	thug_02_headless	Pacer
+41	2	5	0	10	11.1.0	thug_02_headless	Pacer
+41	2	5	0	11	10.1.0	thug	Gaper
+41	2	5	0	12	10.1.0	thug	Gaper
+41	2	5	252	11	11.0.0	thug_headless	Gusher
+41	2	5	299	7	11.1.0	thug_02_headless	Pacer
+41	2	5	305	12	11.0.0	thug_headless	Gusher
+41	2	5	539	8	11.1.0	thug_headless	Pacer
+41	2	7	0	20	11.0.0	thug_headless	Gusher
+41	2	7	0	21	10.1.0	thug	Gaper
+41	2	7	0	22	11.1.0	thug_02_headless	Pacer
+41	2	7	0	23	10.0.0	thug_02	Frowning Gaper
+41	2	7	0	24	10.1.0	thug	Gaper
+41	2	7	0	25	10.1.0	thug	Gaper
+41	2	7	0	26	10.1.0	thug	Gaper
+41	2	7	0	27	10.0.0	thug_02	Frowning Gaper
+41	2	7	72	24	11.0.0	thug_headless	Gusher
+41	2	7	501	21	11.0.0	thug_headless	Gusher
+41	2	10	0	28	20.0.0	boar	Monstro
+41	3	5	0	11	871.0.0	cockroach	Splurt
+41	3	5	0	12	11.0.0	thug_headless	Gusher
+41	3	5	0	13	11.0.0	thug_headless	Gusher
+41	3	5	0	14	10.1.0	thug	Gaper
+41	3	5	0	15	21.0.0	rat	Maggot
+41	3	5	185	14	11.0.0	thug_headless	Gusher
+41	3	5	720	125	870.0.0	cockroach	Drip
+41	3	5	720	126	870.0.0	cockroach	Drip
+41	3	6	0	16	11.0.0	thug_headless	Gusher
+41	3	6	0	17	23.0.0	buffalo	Charger
+41	3	6	0	18	11.0.0	thug_headless	Gusher
+41	3	6	0	19	11.1.0	thug_02_headless	Pacer
+41	3	6	0	20	10.0.0	thug_02	Frowning Gaper
+41	3	8	0	21	29.1.0	spider_yellow	Trite
+41	3	8	0	22	10.0.0	thug_02	Frowning Gaper
+41	3	8	0	23	870.0.0	cockroach	Drip
+41	3	8	0	24	10.1.0	thug	Gaper
+41	3	8	0	25	884.0.0	spider_yellow	Swarm Spider
+41	3	8	0	26	884.0.0	spider_yellow	Swarm Spider
+41	3	8	0	27	884.0.0	spider_yellow	Swarm Spider
+41	3	8	0	28	884.0.0	spider_yellow	Swarm Spider
+41	3	8	0	29	21.0.0	rat	Maggot
+41	3	8	0	30	870.0.0	cockroach	Drip
+41	3	8	0	31	217.1.0	cockroach	Corn
+41	3	8	240	24	11.0.0	thug_headless	Gusher
+41	3	2	0	1	25.1.0	bumblebee	Red Boom Fly
+41	3	2	0	2	11.0.0	thug_headless	Gusher
+41	3	2	0	3	13.0.0	honeybee	Fly
+41	3	2	0	4	10.1.0	thug	Gaper
+41	3	2	0	5	21.0.0	rat	Maggot
+41	3	2	0	6	10.0.0	thug_02	Frowning Gaper
+41	3	2	251	4	11.1.0	thug_headless	Pacer
+41	3	2	277	6	11.0.0	thug_02_headless	Gusher
+41	3	3	0	7	10.1.0	thug	Gaper
+41	3	3	0	8	12.0.0	mounted_gun	Horf
+41	3	3	107	7	11.0.0	thug_headless	Gusher
+41	3	4	0	9	10.1.0	thug	Gaper
+41	3	4	0	10	12.0.0	mounted_gun	Horf
+41	3	11	0	32	20.0.0	boar	Monstro
+41	4	7	0	19	14.0.0	bumblebee	Pooter
+41	4	7	0	20	23.0.0	buffalo	Charger
+41	4	7	0	21	220.0.0	cockroach	Squirt
+41	4	7	0	22	10.1.0	thug	Gaper
+41	4	7	0	23	10.1.0	thug	Gaper
+41	4	7	0	24	11.1.0	thug_02_headless	Pacer
+41	4	7	0	25	10.0.0	thug_02	Frowning Gaper
+41	4	7	0	26	10.1.0	thug	Gaper
+41	4	7	0	27	11.1.0	thug_02_headless	Pacer
+41	4	7	233	23	11.0.0	thug_headless	Gusher
+41	4	7	316	93	217.0.0	cockroach	Dip
+41	4	7	316	94	217.0.0	cockroach	Dip
+41	4	7	486	26	11.1.0	thug_headless	Pacer
+41	4	5	0	5	243.0.0	twin-cart	Conjoined Spitty
+41	4	5	0	6	87.1.0	thug_02	Crackle
+41	4	5	0	7	27.1.0	copper-pot	Red Host
+41	4	5	0	8	10.1.0	thug	Gaper
+41	4	5	0	9	10.1.0	thug	Gaper
+41	4	5	0	10	10.1.0	thug	Gaper
+41	4	5	292	8	11.0.0	thug_headless	Gusher
+41	4	5	391	10	11.0.0	thug_headless	Gusher
+41	4	6	0	11	15.1.0	spider_red	Clot
+41	4	6	0	12	14.0.0	bumblebee	Pooter
+41	4	6	0	13	31.0.0	ore-cart	Spitty
+41	4	6	0	14	10.1.0	thug	Gaper
+41	4	6	0	15	10.0.0	thug_02	Frowning Gaper
+41	4	6	0	16	11.1.0	thug_02_headless	Pacer
+41	4	6	0	17	11.1.0	thug_02_headless	Pacer
+41	4	6	0	18	21.0.0	rat	Maggot
+41	4	6	136	15	11.0.0	thug_02_headless	Gusher
+41	4	6	310	14	11.0.0	thug_headless	Gusher
+41	4	3	0	1	10.1.0	thug	Gaper
+41	4	3	0	2	12.0.0	mounted_gun	Horf
+41	4	3	88	1	11.1.0	thug_headless	Pacer
+41	4	4	0	3	10.1.0	thug	Gaper
+41	4	4	0	4	12.0.0	mounted_gun	Horf
+41	4	12	0	28	20.0.0	boar	Monstro
+41	5	5	0	5	27.0.0	iron-hatch	Host
+41	5	5	0	6	227.0.0	thug_headless	Bony
+41	5	5	0	7	14.0.0	bumblebee	Pooter
+41	5	5	0	8	88.0.0	cockroach	Walking Boil
+41	5	5	0	9	11.1.0	thug_02_headless	Pacer
+41	5	5	0	10	11.1.0	thug_02_headless	Pacer
+41	5	5	0	11	11.1.0	thug_02_headless	Pacer
+41	5	5	0	12	11.1.0	thug_02_headless	Pacer
+41	5	3	0	1	10.1.0	thug	Gaper
+41	5	3	0	2	12.0.0	mounted_gun	Horf
+41	5	4	0	3	10.1.0	thug	Gaper
+41	5	4	0	4	12.0.0	mounted_gun	Horf
+41	5	4	93	3	11.0.0	thug_headless	Gusher
+41	5	6	0	13	32.0.0	cockroach	Brain
+41	5	6	0	14	11.1.0	thug_02_headless	Pacer
+41	5	6	0	15	85.0.0	spider_red	Spider
+41	5	6	0	16	85.0.0	spider_red	Spider
+41	5	6	0	17	11.1.0	thug_02_headless	Pacer
+41	5	6	0	18	85.0.0	spider_red	Spider
+41	5	6	0	19	85.0.0	spider_red	Spider
+41	5	6	0	20	217.0.0	cockroach	Dip
+41	5	6	0	21	217.2.0	cockroach	Brownie Corn
+41	5	6	0	22	217.0.0	cockroach	Dip
+41	5	8	0	23	88.1.0	cockroach	Walking Gut
+41	5	8	0	24	30.1.0	flower-cactus	Gut
+41	5	8	0	25	25.0.0	honeybee	Boom Fly
+41	5	8	0	26	11.1.0	thug_02_headless	Pacer
+41	5	8	0	27	11.1.0	thug_02_headless	Pacer
+41	5	8	0	28	11.1.0	thug_02_headless	Pacer
+41	5	8	0	29	42.0.0	stone-wheel	Stone Grimace
+41	5	9	0	30	10.1.0	thug	Gaper
+41	5	9	0	31	12.0.0	mounted_gun	Horf
+41	5	9	152	30	11.1.0	thug_headless	Pacer
+41	5	13	0	32	68.1.0	miner	The Bloat
+41	5	13	0	33	68.11.0	quarry	Bloat Eye
+41	5	13	0	34	68.11.0	quarry	Bloat Eye
+41	6	2	0	1	39.0.0	thug_02_headless	Vis
+41	6	2	0	2	25.0.0	honeybee	Boom Fly
+41	6	2	0	3	25.1.0	bumblebee	Red Boom Fly
+41	6	2	0	4	11.1.0	thug_02_headless	Pacer
+41	6	2	0	5	11.1.0	thug_02_headless	Pacer
+41	6	7	0	24	55.1.0	vulture	Kamikaze Leech
+41	6	7	0	25	39.2.0	thug_02_headless	Chubber
+41	6	7	0	26	14.0.0	bumblebee	Pooter
+41	6	7	0	27	11.1.0	thug_02_headless	Pacer
+41	6	7	0	28	11.1.0	thug_02_headless	Pacer
+41	6	7	327	278	39.22.0	cart	Chubber returning body
+41	6	7	471	304	39.22.0	cart	Chubber returning body
+41	6	10	0	31	10.1.0	thug	Gaper
+41	6	10	0	32	12.0.0	mounted_gun	Horf
+41	6	5	0	10	32.0.0	cockroach	Brain
+41	6	5	0	11	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	12	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	13	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	14	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	15	217.0.0	cockroach	Dip
+41	6	5	0	16	217.0.0	cockroach	Dip
+41	6	5	0	17	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	18	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	19	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	20	884.0.0	spider_yellow	Swarm Spider
+41	6	5	0	21	217.2.0	cockroach	Brownie Corn
+41	6	5	0	22	217.0.0	cockroach	Dip
+41	6	5	0	23	217.2.0	cockroach	Brownie Corn
+41	6	3	0	6	10.1.0	thug	Gaper
+41	6	3	0	7	12.0.0	mounted_gun	Horf
+41	6	4	0	8	10.1.0	thug	Gaper
+41	6	4	0	9	12.0.0	mounted_gun	Horf
+41	6	9	0	29	10.1.0	thug	Gaper
+41	6	9	0	30	12.0.0	mounted_gun	Horf
+41	6	14	0	33	69.0.0	frontier_bandit	Loki
+41	6	14	286	956	25.0.0	honeybee	Boom Fly
+41	7	6	0	12	10.3.2	thug_02	Rotten Gaper
+41	7	6	0	13	27.0.0	iron-hatch	Host
+41	7	6	0	14	278.0.0	thug_02_headless	Black Globin
+41	7	6	0	15	10.3.4	thug	Rotten Gaper
+41	7	6	0	16	227.0.0	thug_headless	Bony
+41	7	6	0	17	11.1.0	thug_02_headless	Pacer
+41	7	6	0	18	11.1.0	thug_02_headless	Pacer
+41	7	6	0	19	203.0.0	stone-wheel	Brimstone Head
+41	7	6	72	106	85.0.0	spider_red	Spider
+41	7	6	93	185	85.0.0	spider_red	Spider
+41	7	6	93	186	280.0.0	thug_02_headless	Black Globin's Body
+41	7	6	93	187	279.0.0	spider_green	Black Globin's Head
+41	7	3	0	8	10.1.0	thug	Gaper
+41	7	3	0	9	12.0.0	mounted_gun	Horf
+41	7	3	101	8	11.0.0	thug_headless	Gusher
+41	7	4	0	10	10.1.0	thug	Gaper
+41	7	4	0	11	12.0.0	mounted_gun	Horf
+41	7	2	0	1	207.0.0	spider_green	Crazy Long Legs
+41	7	2	0	2	38.1.0	eagle	Angelic Baby
+41	7	2	0	3	27.0.0	iron-hatch	Host
+41	7	2	0	4	21.0.0	rat	Maggot
+41	7	2	0	5	21.0.0	rat	Maggot
+41	7	2	0	6	11.1.0	thug_02_headless	Pacer
+41	7	2	0	7	42.0.0	stone-wheel	Stone Grimace
+41	7	7	0	20	29.3.0	rabbit_white	Tainted Hopper
+41	7	7	0	21	853.0.0	rat	Small Maggot
+41	7	7	0	22	853.0.0	rat	Small Maggot
+41	7	7	0	23	21.0.0	rat	Maggot
+41	7	7	0	24	217.0.0	cockroach	Dip
+41	7	7	0	25	11.1.0	thug_02_headless	Pacer
+41	7	7	0	26	217.0.0	cockroach	Dip
+41	7	7	0	27	853.0.0	rat	Small Maggot
+41	7	7	0	28	21.0.0	rat	Maggot
+41	7	7	0	29	217.0.0	cockroach	Dip
+41	7	9	0	30	10.1.0	thug	Gaper
+41	7	9	0	31	12.0.0	mounted_gun	Horf
+41	7	11	0	34	10.1.0	thug	Gaper
+41	7	11	0	35	12.0.0	mounted_gun	Horf
+41	7	11	91	34	11.0.0	thug_headless	Gusher
+41	7	10	0	32	10.1.0	thug	Gaper
+41	7	10	0	33	12.0.0	mounted_gun	Horf
+41	7	10	74	32	11.0.0	thug_headless	Gusher
+41	7	15	0	36	68.1.0	miner	The Bloat
+41	7	15	0	37	68.11.0	quarry	Bloat Eye
+41	7	15	0	38	68.11.0	quarry	Bloat Eye
+41	8	2	0	1	10.3.3	thug	Rotten Gaper
+41	8	2	0	2	310.1.0	rock-ore	Leper Flesh
+41	8	2	0	3	38.0.0	eagle	Baby
+41	8	2	0	4	10.3.4	thug	Rotten Gaper
+41	8	2	0	5	21.0.0	rat	Maggot
+41	8	2	0	6	21.0.0	rat	Maggot
+41	8	2	0	7	11.1.0	thug_02_headless	Pacer
+41	8	2	164	116	853.0.0	rat	Small Maggot
+41	8	6	0	12	53.1.0	thug_02	Evil Twin
+41	8	6	0	13	277.0.0	thug_02_headless	Black Bony
+41	8	6	0	14	15.0.0	spider_red	Clotty
+41	8	6	0	15	10.3.4	thug	Rotten Gaper
+41	8	6	0	16	21.0.0	rat	Maggot
+41	8	6	0	17	21.0.0	rat	Maggot
+41	8	11	0	28	10.1.0	thug	Gaper
+41	8	11	0	29	12.0.0	mounted_gun	Horf
+41	8	11	91	28	11.0.0	thug_headless	Gusher
+41	8	3	0	8	10.1.0	thug	Gaper
+41	8	3	0	9	12.0.0	mounted_gun	Horf
+41	8	4	0	10	10.1.0	thug	Gaper
+41	8	4	0	11	12.0.0	mounted_gun	Horf
+41	8	4	100	10	11.1.0	thug_headless	Pacer
+41	8	9	0	24	10.1.0	thug	Gaper
+41	8	9	0	25	12.0.0	mounted_gun	Horf
+41	8	8	0	18	10.3.2	thug_02	Rotten Gaper
+41	8	8	0	19	10.3.2	thug_02	Rotten Gaper
+41	8	8	0	20	278.0.0	thug_02_headless	Black Globin
+41	8	8	0	21	10.3.4	thug	Rotten Gaper
+41	8	8	0	22	853.0.0	rat	Small Maggot
+41	8	8	0	23	11.1.0	thug_02_headless	Pacer
+41	8	8	130	1738	85.0.0	spider_red	Spider
+41	8	8	192	1762	85.0.0	spider_red	Spider
+41	8	8	239	1885	85.0.0	spider_red	Spider
+41	8	8	239	1886	280.0.0	thug_02_headless	Black Globin's Body
+41	8	8	239	1887	279.0.0	spider_green	Black Globin's Head
+41	8	10	0	26	10.1.0	thug	Gaper
+41	8	10	0	27	12.0.0	mounted_gun	Horf
+41	8	10	75	26	11.0.0	thug_headless	Gusher
+41	8	15	0	30	20.0.0	boar	Monstro
+81	1	2	0	1	10.1.0	thug	Gaper
+81	1	2	0	2	10.1.0	thug	Gaper
+81	1	3	0	3	10.1.0	thug	Gaper
+81	1	3	0	4	12.0.0	mounted_gun	Horf
+81	1	4	0	5	10.1.0	thug	Gaper
+81	1	4	0	6	12.0.0	mounted_gun	Horf
+81	1	5	0	7	10.1.0	thug	Gaper
+81	1	5	0	8	10.1.0	thug	Gaper
+81	1	5	0	9	10.1.0	thug	Gaper
+81	1	5	0	10	10.1.0	thug	Gaper
+81	1	5	0	11	10.1.0	thug	Gaper
+81	1	5	157	11	11.1.0	thug_headless	Pacer
+81	1	5	572	10	11.1.0	thug_headless	Pacer
+81	1	6	0	12	33.0.0	campfire	Fire Place
+81	1	6	0	13	33.0.0	campfire	Fire Place
+81	1	6	0	14	33.0.0	campfire	Fire Place
+81	1	6	0	15	10.1.0	thug	Gaper
+81	1	6	0	16	33.0.0	campfire	Fire Place
+81	1	6	0	17	10.1.0	thug	Gaper
+81	1	6	0	18	33.0.0	campfire	Fire Place
+81	1	6	0	19	33.0.0	campfire	Fire Place
+81	1	6	0	20	33.0.0	campfire	Fire Place
+81	1	6	123	17	11.0.0	thug_headless	Gusher
+81	1	9	0	21	20.0.0	boar	Monstro
+81	2	2	0	1	14.0.0	bumblebee	Pooter
+81	2	2	0	2	10.0.0	thug_02	Frowning Gaper
+81	2	2	0	3	10.0.0	thug_02	Frowning Gaper
+81	2	2	0	4	10.1.0	thug	Gaper
+81	2	2	0	5	10.1.0	thug	Gaper
+81	2	2	0	6	10.0.0	thug_02	Frowning Gaper
+81	2	2	0	7	10.1.0	thug	Gaper
+81	2	2	270	7	11.1.0	thug_headless	Pacer
+81	2	2	338	2	11.1.0	thug_02_headless	Pacer
+81	2	7	0	26	18.0.0	honeybee	Attack Fly
+81	2	7	0	27	11.1.0	thug_02_headless	Pacer
+81	2	7	0	28	884.0.0	spider_yellow	Swarm Spider
+81	2	7	0	29	884.0.0	spider_yellow	Swarm Spider
+81	2	7	0	30	884.0.0	spider_yellow	Swarm Spider
+81	2	7	0	31	884.0.0	spider_yellow	Swarm Spider
+81	2	7	0	32	217.2.0	cockroach	Brownie Corn
+81	2	7	0	33	217.0.0	cockroach	Dip
+81	2	7	0	34	10.1.0	thug	Gaper
+81	2	7	0	35	85.0.0	spider_red	Spider
+81	2	7	0	36	85.0.0	spider_red	Spider
+81	2	7	585	34	11.1.0	thug_headless	Pacer
+81	2	3	0	8	10.1.0	thug	Gaper
+81	2	3	0	9	12.0.0	mounted_gun	Horf
+81	2	3	146	8	11.0.0	thug_headless	Gusher
+81	2	4	0	10	10.1.0	thug	Gaper
+81	2	4	0	11	12.0.0	mounted_gun	Horf
+81	2	5	0	12	222.0.0	honeybee	Ring Fly
+81	2	5	0	13	222.0.0	honeybee	Ring Fly
+81	2	5	0	14	222.0.0	honeybee	Ring Fly
+81	2	5	0	15	222.0.0	honeybee	Ring Fly
+81	2	5	0	16	10.1.0	thug	Gaper
+81	2	5	0	17	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	18	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	19	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	20	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	21	10.1.0	thug	Gaper
+81	2	5	0	22	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	23	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	24	884.0.0	spider_yellow	Swarm Spider
+81	2	5	0	25	884.0.0	spider_yellow	Swarm Spider
+81	2	10	0	37	20.0.0	boar	Monstro
+81	3	2	0	1	25.3.1	honeybee	Dragon Fly X
+81	3	2	0	2	15.1.0	spider_red	Clot
+81	3	2	0	3	10.1.0	thug	Gaper
+81	3	2	0	4	21.0.0	rat	Maggot
+81	3	3	0	5	10.1.0	thug	Gaper
+81	3	3	0	6	12.0.0	mounted_gun	Horf
+81	3	4	0	7	10.1.0	thug	Gaper
+81	3	4	0	8	12.0.0	mounted_gun	Horf
+81	3	4	61	7	11.1.0	thug_headless	Pacer
+81	3	5	0	9	41.0.0	thug_02	Knight
+81	3	5	0	10	14.0.0	bumblebee	Pooter
+81	3	5	0	11	23.0.0	buffalo	Charger
+81	3	5	0	12	21.0.0	rat	Maggot
+81	3	5	0	13	10.0.0	thug_02	Frowning Gaper
+81	3	5	0	14	11.1.0	thug_02_headless	Pacer
+81	3	5	0	15	10.1.0	thug	Gaper
+81	3	5	279	13	11.1.0	thug_02_headless	Pacer
+81	3	5	702	15	11.1.0	thug_headless	Pacer
+81	3	7	0	22	29.0.0	rabbit_brown	Hopper
+81	3	7	0	23	884.0.0	spider_yellow	Swarm Spider
+81	3	7	0	24	884.0.0	spider_yellow	Swarm Spider
+81	3	7	0	25	884.0.0	spider_yellow	Swarm Spider
+81	3	7	0	26	884.0.0	spider_yellow	Swarm Spider
+81	3	7	0	27	217.0.0	cockroach	Dip
+81	3	7	0	28	21.0.0	rat	Maggot
+81	3	7	0	29	21.0.0	rat	Maggot
+81	3	7	0	30	85.0.0	spider_red	Spider
+81	3	7	0	31	85.0.0	spider_red	Spider
+81	3	7	0	32	10.0.0	thug_02	Frowning Gaper
+81	3	7	0	33	870.0.0	cockroach	Drip
+81	3	7	0	34	85.0.0	spider_red	Spider
+81	3	7	0	35	85.0.0	spider_red	Spider
+81	3	7	0	36	42.0.0	stone-wheel	Stone Grimace
+81	3	6	0	16	30.0.0	barrel-cactus	Boil
+81	3	6	0	17	25.3.1	honeybee	Dragon Fly X
+81	3	6	0	18	238.0.0	thug_02_headless	Splasher
+81	3	6	0	19	10.0.0	thug_02	Frowning Gaper
+81	3	6	0	20	10.1.0	thug	Gaper
+81	3	6	0	21	10.0.0	thug_02	Frowning Gaper
+81	3	6	344	20	11.0.0	thug_headless	Gusher
+81	3	11	0	37	20.0.0	boar	Monstro
+81	4	2	0	1	30.1.0	flower-cactus	Gut
+81	4	2	0	2	88.1.0	cockroach	Walking Gut
+81	4	2	0	3	39.0.0	thug_02_headless	Vis
+81	4	2	0	4	11.1.0	thug_02_headless	Pacer
+81	4	2	0	5	11.1.0	thug_02_headless	Pacer
+81	4	2	0	6	236.0.0	stone-wheel	Broken Gaping Maw
+81	4	3	0	7	10.1.0	thug	Gaper
+81	4	3	0	8	12.0.0	mounted_gun	Horf
+81	4	3	151	7	11.0.0	thug_headless	Gusher
+81	4	4	0	9	10.1.0	thug	Gaper
+81	4	4	0	10	12.0.0	mounted_gun	Horf
+81	4	4	51	9	11.0.0	thug_headless	Gusher
+81	4	5	0	11	25.0.0	honeybee	Boom Fly
+81	4	5	0	12	25.1.0	bumblebee	Red Boom Fly
+81	4	5	0	13	277.0.0	thug_02_headless	Black Bony
+81	4	5	0	14	227.0.0	thug_headless	Bony
+81	4	5	0	15	11.1.0	thug_02_headless	Pacer
+81	4	5	0	16	11.1.0	thug_02_headless	Pacer
+81	4	9	0	32	10.1.0	thug	Gaper
+81	4	9	0	33	12.0.0	mounted_gun	Horf
+81	4	7	0	17	35.0.0	thug	Mr. Maw
+81	4	7	0	18	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	19	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	20	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	21	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	22	11.1.0	thug_02_headless	Pacer
+81	4	7	0	23	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	24	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	25	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	26	884.0.0	spider_yellow	Swarm Spider
+81	4	7	0	27	217.2.0	cockroach	Brownie Corn
+81	4	7	0	28	85.0.0	spider_red	Spider
+81	4	7	0	29	85.0.0	spider_red	Spider
+81	4	7	0	30	217.0.0	cockroach	Dip
+81	4	7	0	31	35.1.0	eagle	Mr. Maw Head
+81	4	7	60	17	11.0.0	thug_headless	Gusher
+81	4	13	0	34	20.0.0	boar	Monstro
+81	5	2	0	1	26.0.0	eagle	Maw
+81	5	2	0	2	88.0.0	cockroach	Walking Boil
+81	5	2	0	3	30.0.0	barrel-cactus	Boil
+81	5	2	0	4	11.1.0	thug_02_headless	Pacer
+81	5	2	0	5	11.1.0	thug_02_headless	Pacer
+81	5	2	0	6	11.1.0	thug_02_headless	Pacer
+81	5	6	0	11	41.0.0	thug_02	Knight
+81	5	6	0	12	220.0.0	cockroach	Squirt
+81	5	6	0	13	14.0.0	bumblebee	Pooter
+81	5	6	0	14	220.0.0	cockroach	Squirt
+81	5	6	0	15	11.1.0	thug_02_headless	Pacer
+81	5	6	0	16	11.1.0	thug_02_headless	Pacer
+81	5	6	455	146	217.0.0	cockroach	Dip
+81	5	6	455	147	217.0.0	cockroach	Dip
+81	5	6	637	165	217.0.0	cockroach	Dip
+81	5	6	637	166	217.0.0	cockroach	Dip
+81	5	3	0	7	10.1.0	thug	Gaper
+81	5	3	0	8	12.0.0	mounted_gun	Horf
+81	5	3	95	7	11.0.0	thug_headless	Gusher
+81	5	4	0	9	10.1.0	thug	Gaper
+81	5	4	0	10	12.0.0	mounted_gun	Horf
+81	5	4	50	9	11.1.0	thug_headless	Pacer
+81	5	8	0	17	277.0.0	thug_02_headless	Black Bony
+81	5	8	0	18	25.0.0	honeybee	Boom Fly
+81	5	8	0	19	25.2.0	honeybee	Drowned Boom Fly
+81	5	8	0	20	25.0.0	honeybee	Boom Fly
+81	5	8	0	21	11.1.0	thug_02_headless	Pacer
+81	5	8	0	22	11.1.0	thug_02_headless	Pacer
+81	5	8	643	348	23.1.0	buffalo	Drowned Charger
+81	5	9	0	23	10.1.0	thug	Gaper
+81	5	9	0	24	12.0.0	mounted_gun	Horf
+81	5	9	158	23	11.0.0	thug_headless	Gusher
+81	5	10	0	25	10.1.0	thug	Gaper
+81	5	10	0	26	12.0.0	mounted_gun	Horf
+81	5	14	0	27	20.0.0	boar	Monstro
+81	6	2	0	1	25.0.0	honeybee	Boom Fly
+81	6	2	0	2	39.0.0	thug_02_headless	Vis
+81	6	2	0	3	278.0.0	thug_02_headless	Black Globin
+81	6	2	0	4	10.3.4	thug	Rotten Gaper
+81	6	2	0	5	11.1.0	thug_02_headless	Pacer
+81	6	2	0	6	21.0.0	rat	Maggot
+81	6	2	80	46	85.0.0	spider_red	Spider
+81	6	2	82	56	85.0.0	spider_red	Spider
+81	6	2	82	57	280.0.0	thug_02_headless	Black Globin's Body
+81	6	2	82	58	279.0.0	spider_green	Black Globin's Head
+81	6	5	0	11	10.3.1	thug	Rotten Gaper
+81	6	5	0	12	41.1.0	thug	Selfless Knight
+81	6	5	0	13	23.0.0	buffalo	Charger
+81	6	5	0	14	55.0.0	vulture	Leech
+81	6	5	0	15	11.1.0	thug_02_headless	Pacer
+81	6	5	0	16	21.0.0	rat	Maggot
+81	6	8	0	17	238.0.0	thug_02_headless	Splasher
+81	6	8	0	18	10.3.4	thug	Rotten Gaper
+81	6	8	0	19	30.0.0	barrel-cactus	Boil
+81	6	8	0	20	310.0.2	thug	Leper
+81	6	8	0	21	21.0.0	rat	Maggot
+81	6	8	0	22	21.0.0	rat	Maggot
+81	6	8	0	23	42.0.0	stone-wheel	Stone Grimace
+81	6	8	244	20	310.0.3	thug	Leper
+81	6	3	0	7	10.1.0	thug	Gaper
+81	6	3	0	8	12.0.0	mounted_gun	Horf
+81	6	3	92	7	11.0.0	thug_headless	Gusher
+81	6	4	0	9	10.1.0	thug	Gaper
+81	6	4	0	10	12.0.0	mounted_gun	Horf
+81	6	4	36	9	11.1.0	thug_headless	Pacer
+81	6	9	0	24	10.1.0	thug	Gaper
+81	6	9	0	25	12.0.0	mounted_gun	Horf
+81	6	11	0	28	10.1.0	thug	Gaper
+81	6	11	0	29	12.0.0	mounted_gun	Horf
+81	6	11	91	28	11.0.0	thug_headless	Gusher
+81	6	10	0	26	10.1.0	thug	Gaper
+81	6	10	0	27	12.0.0	mounted_gun	Horf
+81	6	15	0	30	69.1.0	frontier_bandit	Lokii
+81	6	15	0	31	69.1.0	thug_02	Lokii
+81	6	15	69	492	25.1.0	bumblebee	Red Boom Fly
+81	6	15	271	625	25.1.0	bumblebee	Red Boom Fly
+81	6	15	1041	942	25.1.0	bumblebee	Red Boom Fly
+81	6	15	1199	1103	25.1.0	bumblebee	Red Boom Fly
+69	1	2	0	1	10.1.0	thug	Gaper
+69	1	2	0	2	10.1.0	thug	Gaper
+69	1	2	496	1	11.0.0	thug_headless	Gusher
+69	1	3	0	3	10.1.0	thug	Gaper
+69	1	3	0	4	12.0.0	mounted_gun	Horf
+69	1	3	173	3	11.0.0	thug_headless	Gusher
+69	1	4	0	5	10.1.0	thug	Gaper
+69	1	4	0	6	12.0.0	mounted_gun	Horf
+69	1	4	166	5	11.1.0	thug_headless	Pacer
+69	1	5	0	7	244.0.0	meerkat	Round Worm
+69	1	5	0	8	244.0.0	meerkat	Round Worm
+69	1	6	0	9	10.0.0	thug_02	Frowning Gaper
+69	1	6	0	10	10.0.0	thug_02	Frowning Gaper
+69	1	6	76	10	11.0.0	thug_02_headless	Gusher
+69	1	9	0	11	20.0.0	boar	Monstro
+69	2	2	0	1	217.3.0	cockroach	Big Corn
+69	2	2	0	2	217.0.0	cockroach	Dip
+69	2	2	0	3	217.0.0	cockroach	Dip
+69	2	2	0	4	870.0.0	cockroach	Drip
+69	2	2	0	5	870.0.0	cockroach	Drip
+69	2	2	0	6	10.1.0	thug	Gaper
+69	2	2	0	7	217.1.0	cockroach	Corn
+69	2	2	0	8	85.0.0	spider_red	Spider
+69	2	2	0	9	85.0.0	spider_red	Spider
+69	2	2	0	10	10.0.0	thug_02	Frowning Gaper
+69	2	2	0	11	10.0.0	thug_02	Frowning Gaper
+69	2	2	0	12	217.0.0	cockroach	Dip
+69	2	2	302	6	11.1.0	thug_headless	Pacer
+69	2	2	492	10	11.0.0	thug_02_headless	Gusher
+69	2	7	0	36	823.0.0	walking-rock	Quakey
+69	2	7	0	37	217.1.0	cockroach	Corn
+69	2	7	0	38	10.1.0	thug	Gaper
+69	2	7	0	39	10.0.0	thug_02	Frowning Gaper
+69	2	7	0	40	11.1.0	thug_02_headless	Pacer
+69	2	7	0	41	85.0.0	spider_red	Spider
+69	2	7	0	42	85.0.0	spider_red	Spider
+69	2	7	0	43	85.0.0	spider_red	Spider
+69	2	7	0	44	85.0.0	spider_red	Spider
+69	2	7	0	45	10.1.0	thug	Gaper
+69	2	7	0	46	217.1.0	cockroach	Corn
+69	2	7	0	47	42.1.0	stone-wheel	Vomit Grimace
+69	2	7	568	45	11.0.0	thug_headless	Gusher
+69	2	6	0	25	16.2.0	thug_02	Mulliboom
+69	2	6	0	26	818.0.3	spider_red	Rock Spider
+69	2	6	0	27	818.0.1	spider_red	Rock Spider
+69	2	6	0	28	217.0.0	cockroach	Dip
+69	2	6	0	29	217.0.0	cockroach	Dip
+69	2	6	0	30	10.1.0	thug	Gaper
+69	2	6	0	31	217.0.0	cockroach	Dip
+69	2	6	0	32	10.1.0	thug	Gaper
+69	2	6	0	33	85.0.0	spider_red	Spider
+69	2	6	0	34	85.0.0	spider_red	Spider
+69	2	6	0	35	21.0.0	rat	Maggot
+69	2	6	580	27	85.0.0	spider_red	Spider
+69	2	6	707	26	85.0.0	spider_red	Spider
+69	2	6	777	32	11.0.0	thug_headless	Gusher
+69	2	5	0	17	13.0.0	honeybee	Fly
+69	2	5	0	18	227.0.0	thug_headless	Bony
+69	2	5	0	19	15.0.0	spider_red	Clotty
+69	2	5	0	20	10.1.0	thug	Gaper
+69	2	5	0	21	10.1.0	thug	Gaper
+69	2	5	0	22	10.1.0	thug	Gaper
+69	2	5	0	23	10.1.0	thug	Gaper
+69	2	5	0	24	10.1.0	thug	Gaper
+69	2	5	302	23	11.1.0	thug_headless	Pacer
+69	2	5	369	21	11.0.0	thug_headless	Gusher
+69	2	3	0	13	10.1.0	thug	Gaper
+69	2	3	0	14	12.0.0	mounted_gun	Horf
+69	2	3	139	13	11.1.0	thug_headless	Pacer
+69	2	4	0	15	10.1.0	thug	Gaper
+69	2	4	0	16	12.0.0	mounted_gun	Horf
+69	2	11	0	50	19.2.0	quarry	Tuff Twins
+69	2	11	0	51	19.2.0	quarry	Tuff Twins
+69	2	11	0	52	19.2.0	quarry	Tuff Twins
+69	2	11	0	53	19.2.0	quarry	Tuff Twins
+69	2	11	0	54	19.2.0	quarry	Tuff Twins
+69	2	11	0	55	19.2.0	quarry	Tuff Twins
+69	2	11	0	57	19.2.0	quarry	Tuff Twins
+69	2	11	0	58	19.2.0	quarry	Tuff Twins
+69	2	11	0	59	19.2.0	quarry	Tuff Twins
+69	2	11	0	60	19.2.0	quarry	Tuff Twins
+69	2	11	0	61	19.2.0	quarry	Tuff Twins
+69	2	11	0	62	19.2.0	quarry	Tuff Twins
+69	2	11	0	63	809.0.0	quarry	Bomb Grimace
+69	2	11	0	64	809.0.0	quarry	Bomb Grimace
+69	2	11	299	719	61.0.0	bumblebee	Sucker
+69	2	11	299	720	61.0.0	bumblebee	Sucker
+69	2	11	335	721	61.3.0	bumblebee	Ink
+69	2	11	335	722	61.3.0	bumblebee	Ink
+69	2	11	599	830	61.0.0	bumblebee	Sucker
+69	2	11	599	831	61.0.0	bumblebee	Sucker
+69	2	11	635	873	61.3.0	bumblebee	Ink
+69	2	11	635	874	61.3.0	bumblebee	Ink
+69	2	11	899	971	61.0.0	bumblebee	Sucker
+69	2	11	935	975	61.0.0	bumblebee	Sucker
+69	2	11	1199	1140	61.0.0	bumblebee	Sucker
+69	2	11	1235	1144	61.0.0	bumblebee	Sucker
+69	2	11	1499	1264	61.0.0	bumblebee	Sucker
+69	2	11	1499	1265	61.0.0	bumblebee	Sucker
+69	2	11	1535	1303	61.0.0	bumblebee	Sucker
+69	2	11	1535	1304	61.0.0	bumblebee	Sucker
+69	2	11	1799	1415	61.0.0	bumblebee	Sucker
+69	2	11	2099	1586	61.0.0	bumblebee	Sucker
+69	2	11	2135	1590	61.0.0	bumblebee	Sucker
+69	2	11	2399	1681	61.0.0	bumblebee	Sucker
+69	2	11	2435	1740	61.0.0	bumblebee	Sucker
+69	2	11	2699	1855	61.0.0	bumblebee	Sucker
+69	2	11	2699	1856	61.0.0	bumblebee	Sucker
+69	2	11	2735	1859	61.0.0	bumblebee	Sucker
+69	2	11	2735	1860	61.0.0	bumblebee	Sucker
+69	2	11	3035	2027	61.0.0	bumblebee	Sucker
+69	2	11	3035	2028	61.0.0	bumblebee	Sucker
+69	2	11	3299	2128	61.0.0	bumblebee	Sucker
+69	2	11	3299	2129	61.0.0	bumblebee	Sucker
+69	2	11	3599	2298	61.0.0	bumblebee	Sucker
+69	2	11	3635	2301	61.0.0	bumblebee	Sucker
+69	2	11	3899	2456	61.0.0	bumblebee	Sucker
+69	2	11	3899	2457	61.0.0	bumblebee	Sucker
+69	2	11	3935	2474	61.0.0	bumblebee	Sucker
+69	2	11	3935	2475	61.0.0	bumblebee	Sucker
+69	2	11	4199	2580	61.0.0	bumblebee	Sucker
+69	2	11	4235	2643	61.0.0	bumblebee	Sucker
+69	2	11	4499	2748	61.0.0	bumblebee	Sucker
+69	2	11	4535	2752	61.0.0	bumblebee	Sucker
+69	2	11	4799	2899	61.0.0	bumblebee	Sucker
+69	2	11	4799	2900	61.0.0	bumblebee	Sucker
+69	2	11	5099	3013	61.0.0	bumblebee	Sucker
+69	2	11	5099	3014	61.0.0	bumblebee	Sucker
+69	2	11	5435	3166	61.0.0	bumblebee	Sucker
+69	2	11	5699	3299	61.0.0	bumblebee	Sucker
+69	2	11	5735	3321	61.0.0	bumblebee	Sucker
+69	2	11	5999	3414	61.0.0	bumblebee	Sucker
+69	2	11	5999	3415	61.0.0	bumblebee	Sucker
+69	2	11	6035	3432	61.0.0	bumblebee	Sucker
+69	2	11	6299	3565	61.0.0	bumblebee	Sucker
+69	2	11	6599	3703	61.0.0	bumblebee	Sucker
+69	2	11	6635	3713	61.0.0	bumblebee	Sucker
+69	2	11	6899	3791	61.0.0	bumblebee	Sucker
+69	2	11	6935	3812	61.0.0	bumblebee	Sucker
+69	2	11	6935	3813	61.0.0	bumblebee	Sucker
+69	2	11	7199	3936	61.0.0	bumblebee	Sucker
+69	2	11	7235	3939	61.0.0	bumblebee	Sucker
+69	2	11	7499	4054	61.0.0	bumblebee	Sucker
+69	2	11	7499	4055	61.0.0	bumblebee	Sucker
+69	2	11	7799	4128	61.0.0	bumblebee	Sucker
+69	2	11	7799	4129	61.0.0	bumblebee	Sucker
+69	2	11	8099	4235	61.0.0	bumblebee	Sucker
+69	2	11	8099	4236	61.0.0	bumblebee	Sucker
+69	2	11	8107	4238	61.0.0	bumblebee	Sucker
+69	2	11	8135	4241	61.0.0	bumblebee	Sucker
+69	2	11	8135	4242	61.0.0	bumblebee	Sucker
+69	2	11	8399	4331	61.0.0	bumblebee	Sucker
+69	2	11	8699	4404	61.0.0	bumblebee	Sucker
+69	2	11	8699	4405	61.0.0	bumblebee	Sucker
+69	2	11	8707	4407	61.0.0	bumblebee	Sucker
+69	2	11	8999	4513	61.0.0	bumblebee	Sucker
+69	2	11	8999	4514	61.0.0	bumblebee	Sucker
+69	2	11	9007	4515	61.0.0	bumblebee	Sucker
+69	2	11	9035	4518	61.0.0	bumblebee	Sucker
+69	2	11	9299	4598	61.0.0	bumblebee	Sucker
+69	2	11	9335	4608	61.0.0	bumblebee	Sucker
+69	2	11	9335	4609	61.0.0	bumblebee	Sucker
+69	2	11	9599	4662	61.0.0	bumblebee	Sucker
+69	2	11	9635	4669	61.0.0	bumblebee	Sucker
+69	2	11	9635	4670	61.0.0	bumblebee	Sucker
+69	2	11	9899	4749	61.0.0	bumblebee	Sucker
+69	2	11	9989	4759	61.0.0	bumblebee	Sucker
+69	2	11	10199	4810	61.0.0	bumblebee	Sucker
+69	2	11	10199	4811	61.0.0	bumblebee	Sucker
+69	2	11	10799	4900	61.0.0	bumblebee	Sucker
+69	2	11	10835	4903	61.0.0	bumblebee	Sucker
+69	2	11	10835	4904	61.0.0	bumblebee	Sucker
+69	2	11	11399	4954	61.0.0	bumblebee	Sucker
+69	2	11	11399	4955	61.0.0	bumblebee	Sucker
+69	2	11	11435	4962	61.0.0	bumblebee	Sucker
+69	2	11	11735	4986	61.0.0	bumblebee	Sucker
+69	3	5	0	5	25.1.0	bumblebee	Red Boom Fly
+69	3	5	0	6	277.0.0	thug_02_headless	Black Bony
+69	3	5	0	7	25.2.0	honeybee	Drowned Boom Fly
+69	3	5	0	8	11.1.0	thug_02_headless	Pacer
+69	3	5	0	9	11.1.0	thug_02_headless	Pacer
+69	3	5	563	77	23.1.0	buffalo	Drowned Charger
+69	3	8	0	16	34.0.0	rabbit_brown	Leaper
+69	3	8	0	17	15.1.0	spider_red	Clot
+69	3	8	0	18	38.0.0	eagle	Baby
+69	3	8	0	19	11.1.0	thug_02_headless	Pacer
+69	3	8	0	20	11.1.0	thug_02_headless	Pacer
+69	3	8	0	21	11.1.0	thug_02_headless	Pacer
+69	3	7	0	10	39.1.0	thug_02_headless	Double Vis
+69	3	7	0	11	207.1.0	spider_green	Small Crazy Long Legs
+69	3	7	0	12	238.0.0	thug_02_headless	Splasher
+69	3	7	0	13	14.0.0	bumblebee	Pooter
+69	3	7	0	14	11.1.0	thug_02_headless	Pacer
+69	3	7	0	15	11.1.0	thug_02_headless	Pacer
+69	3	9	0	22	10.1.0	thug	Gaper
+69	3	9	0	23	12.0.0	mounted_gun	Horf
+69	3	3	0	1	10.1.0	thug	Gaper
+69	3	3	0	2	12.0.0	mounted_gun	Horf
+69	3	4	0	3	10.1.0	thug	Gaper
+69	3	4	0	4	12.0.0	mounted_gun	Horf
+69	3	4	87	3	11.1.0	thug_headless	Pacer
+69	3	13	0	24	69.0.0	frontier_bandit	Loki
+69	3	13	74	397	25.0.0	honeybee	Boom Fly
+69	3	13	937	506	25.0.0	honeybee	Boom Fly
+69	3	13	1140	517	25.0.0	honeybee	Boom Fly
+69	3	13	1328	535	25.0.0	honeybee	Boom Fly
+69	3	13	2291	639	25.0.0	honeybee	Boom Fly
+69	3	13	2691	690	25.0.0	honeybee	Boom Fly
+69	3	13	3185	751	25.0.0	honeybee	Boom Fly
+69	4	2	0	1	31.1.0	violet-cart	Tainted Spitty
+69	4	2	0	2	247.0.0	rolling-pot	Flesh Mobile Host
+69	4	2	0	3	11.1.0	thug_02_headless	Pacer
+69	4	2	0	4	11.1.0	thug_02_headless	Pacer
+69	4	2	0	5	202.10.0	stone-wheel	Cross Stone Shooter
+69	4	5	0	10	310.0.3	thug	Leper
+69	4	5	0	11	10.3.1	thug	Rotten Gaper
+69	4	5	0	12	310.0.2	thug	Leper
+69	4	5	0	13	310.1.0	rock-ore	Leper Flesh
+69	4	5	0	14	853.0.0	rat	Small Maggot
+69	4	5	0	15	11.1.0	thug_02_headless	Pacer
+69	4	5	0	16	202.0.0	stone-wheel	Constant Stone Shooter
+69	4	5	70	12	310.0.3	thug	Leper
+69	4	5	71	791	310.1.0	rock-ore	Leper Flesh
+69	4	5	163	801	310.1.0	rock-ore	Leper Flesh
+69	4	7	0	17	10.3.3	thug	Rotten Gaper
+69	4	7	0	18	21.0.0	rat	Maggot
+69	4	7	0	19	11.1.0	thug_02_headless	Pacer
+69	4	7	0	20	217.0.0	cockroach	Dip
+69	4	7	0	21	217.0.0	cockroach	Dip
+69	4	7	0	22	217.0.0	cockroach	Dip
+69	4	7	0	23	11.1.0	thug_02_headless	Pacer
+69	4	7	0	24	11.1.0	thug_02_headless	Pacer
+69	4	7	0	25	21.0.0	rat	Maggot
+69	4	7	0	26	202.10.0	stone-wheel	Cross Stone Shooter
+69	4	7	134	906	853.0.0	rat	Small Maggot
+69	4	7	256	924	853.0.0	rat	Small Maggot
+69	4	10	0	29	10.1.0	thug	Gaper
+69	4	10	0	30	12.0.0	mounted_gun	Horf
+69	4	10	74	29	11.1.0	thug_headless	Pacer
+69	4	9	0	27	10.1.0	thug	Gaper
+69	4	9	0	28	12.0.0	mounted_gun	Horf
+69	4	9	214	27	11.1.0	thug_headless	Pacer
+69	4	3	0	6	10.1.0	thug	Gaper
+69	4	3	0	7	12.0.0	mounted_gun	Horf
+69	4	4	0	8	10.1.0	thug	Gaper
+69	4	4	0	9	12.0.0	mounted_gun	Horf
+69	4	11	0	31	10.1.0	thug	Gaper
+69	4	11	0	32	12.0.0	mounted_gun	Horf
+69	4	11	92	31	11.0.0	thug_headless	Gusher
+69	4	15	0	33	20.0.0	boar	Monstro
+82	1	2	0	1	33.0.0	campfire	Fire Place
+82	1	2	0	2	33.0.0	campfire	Fire Place
+82	1	2	0	3	33.0.0	campfire	Fire Place
+82	1	2	0	4	10.1.0	thug	Gaper
+82	1	2	0	5	33.0.0	campfire	Fire Place
+82	1	2	0	6	10.1.0	thug	Gaper
+82	1	2	0	7	33.0.0	campfire	Fire Place
+82	1	2	0	8	33.0.0	campfire	Fire Place
+82	1	2	0	9	33.0.0	campfire	Fire Place
+82	1	2	153	4	11.0.0	thug_headless	Gusher
+82	1	2	614	6	11.0.0	thug_headless	Gusher
+82	1	6	0	18	10.1.0	thug	Gaper
+82	1	6	0	19	10.1.0	thug	Gaper
+82	1	6	524	19	11.0.0	thug_headless	Gusher
+82	1	5	0	14	10.1.0	thug	Gaper
+82	1	5	0	15	10.1.0	thug	Gaper
+82	1	5	0	16	10.1.0	thug	Gaper
+82	1	5	0	17	10.1.0	thug	Gaper
+82	1	5	543	17	11.1.0	thug_headless	Pacer
+82	1	5	1237	14	11.0.0	thug_headless	Gusher
+82	1	3	0	10	10.1.0	thug	Gaper
+82	1	3	0	11	12.0.0	mounted_gun	Horf
+82	1	3	168	10	11.0.0	thug_headless	Gusher
+82	1	4	0	12	10.1.0	thug	Gaper
+82	1	4	0	13	12.0.0	mounted_gun	Horf
+82	1	9	0	20	20.0.0	boar	Monstro
+82	2	2	0	1	818.2.2	spider_red	Coal Spider
+82	2	2	0	2	11.1.0	thug_02_headless	Pacer
+82	2	2	0	3	85.0.0	spider_red	Spider
+82	2	2	0	4	85.0.0	spider_red	Spider
+82	2	2	0	5	884.0.0	spider_yellow	Swarm Spider
+82	2	2	0	6	884.0.0	spider_yellow	Swarm Spider
+82	2	2	0	7	884.0.0	spider_yellow	Swarm Spider
+82	2	2	0	8	884.0.0	spider_yellow	Swarm Spider
+82	2	2	0	9	217.0.0	cockroach	Dip
+82	2	2	322	45	33.11.2	hot-coal	Hot Coal
+82	2	7	0	28	207.1.0	spider_green	Small Crazy Long Legs
+82	2	7	0	29	10.2.0	thug	Flaming Gaper
+82	2	7	0	30	10.0.0	thug_02	Frowning Gaper
+82	2	7	0	31	11.1.0	thug_02_headless	Pacer
+82	2	7	0	32	10.2.0	thug	Flaming Gaper
+82	2	7	97	32	11.0.0	thug_headless	Gusher
+82	2	7	190	29	11.0.0	thug_headless	Gusher
+82	2	7	926	30	11.0.0	thug_02_headless	Gusher
+82	2	6	0	23	13.0.0	honeybee	Fly
+82	2	6	0	24	10.0.0	thug_02	Frowning Gaper
+82	2	6	0	25	10.1.0	thug	Gaper
+82	2	6	0	26	10.1.0	thug	Gaper
+82	2	6	0	27	10.1.0	thug	Gaper
+82	2	6	579	25	11.0.0	thug_headless	Gusher
+82	2	5	0	14	11.0.0	thug_headless	Gusher
+82	2	5	0	15	10.2.0	thug	Flaming Gaper
+82	2	5	0	16	85.0.0	spider_red	Spider
+82	2	5	0	17	85.0.0	spider_red	Spider
+82	2	5	0	18	884.0.0	spider_yellow	Swarm Spider
+82	2	5	0	19	884.0.0	spider_yellow	Swarm Spider
+82	2	5	0	20	884.0.0	spider_yellow	Swarm Spider
+82	2	5	0	21	884.0.0	spider_yellow	Swarm Spider
+82	2	5	0	22	217.2.0	cockroach	Brownie Corn
+82	2	3	0	10	10.1.0	thug	Gaper
+82	2	3	0	11	12.0.0	mounted_gun	Horf
+82	2	3	168	10	11.1.0	thug_headless	Pacer
+82	2	4	0	12	10.1.0	thug	Gaper
+82	2	4	0	13	12.0.0	mounted_gun	Horf
+82	2	11	0	33	20.0.0	boar	Monstro
+82	3	5	0	11	872.0.0	spider_red	Cloggy
+82	3	5	0	12	27.0.0	iron-hatch	Host
+82	3	5	0	13	87.0.0	thug	Gurgle
+82	3	5	0	14	10.0.0	thug_02	Frowning Gaper
+82	3	5	0	15	11.1.0	thug_02_headless	Pacer
+82	3	5	0	16	804.0.1	stone-wheel	Quake Grimace
+82	3	3	0	7	10.1.0	thug	Gaper
+82	3	3	0	8	12.0.0	mounted_gun	Horf
+82	3	4	0	9	10.1.0	thug	Gaper
+82	3	4	0	10	12.0.0	mounted_gun	Horf
+82	3	4	167	9	11.0.0	thug_headless	Gusher
+82	3	2	0	1	23.1.0	buffalo	Drowned Charger
+82	3	2	0	2	871.0.0	cockroach	Splurt
+82	3	2	0	3	220.0.0	cockroach	Squirt
+82	3	2	0	4	11.1.0	thug_02_headless	Pacer
+82	3	2	0	5	10.1.0	thug	Gaper
+82	3	2	0	6	42.0.0	stone-wheel	Stone Grimace
+82	3	2	432	5	11.1.0	thug_headless	Pacer
+82	3	2	2145	398	870.0.0	cockroach	Drip
+82	3	2	2145	399	870.0.0	cockroach	Drip
+82	3	2	2145	400	217.0.0	cockroach	Dip
+82	3	2	2145	401	217.0.0	cockroach	Dip
+82	3	8	0	17	827.0.0	thug	Faceless
+82	3	8	0	18	10.1.0	thug	Gaper
+82	3	8	0	19	818.0.2	spider_red	Rock Spider
+82	3	8	0	20	818.0.3	spider_red	Rock Spider
+82	3	8	0	21	814.0.0	spider_green	Strider
+82	3	8	0	22	814.0.0	spider_green	Strider
+82	3	8	0	23	814.0.0	spider_green	Strider
+82	3	8	0	24	814.0.0	spider_green	Strider
+82	3	8	0	25	11.1.0	thug_02_headless	Pacer
+82	3	8	0	26	217.1.0	cockroach	Corn
+82	3	8	0	27	21.0.0	rat	Maggot
+82	3	8	228	20	85.0.0	spider_red	Spider
+82	3	8	328	19	85.0.0	spider_red	Spider
+82	3	8	516	18	11.1.0	thug_headless	Pacer
+82	3	12	0	28	20.0.0	boar	Monstro
+82	4	2	0	1	25.2.0	honeybee	Drowned Boom Fly
+82	4	2	0	2	30.1.0	flower-cactus	Gut
+82	4	2	0	3	25.0.0	honeybee	Boom Fly
+82	4	2	0	4	11.1.0	thug_02_headless	Pacer
+82	4	2	0	5	11.1.0	thug_02_headless	Pacer
+82	4	2	0	6	11.1.0	thug_02_headless	Pacer
+82	4	8	0	16	39.1.0	thug_02_headless	Double Vis
+82	4	8	0	17	34.1.0	rabbit_white	Sticky Leaper
+82	4	8	0	18	31.0.0	ore-cart	Spitty
+82	4	8	0	19	11.1.0	thug_02_headless	Pacer
+82	4	8	0	20	11.1.0	thug_02_headless	Pacer
+82	4	3	0	7	10.1.0	thug	Gaper
+82	4	3	0	8	12.0.0	mounted_gun	Horf
+82	4	4	0	9	10.1.0	thug	Gaper
+82	4	4	0	10	12.0.0	mounted_gun	Horf
+82	4	7	0	11	25.0.0	honeybee	Boom Fly
+82	4	7	0	12	30.1.0	flower-cactus	Gut
+82	4	7	0	13	25.1.0	bumblebee	Red Boom Fly
+82	4	7	0	14	11.1.0	thug_02_headless	Pacer
+82	4	7	0	15	11.1.0	thug_02_headless	Pacer
+82	4	10	0	23	10.1.0	thug	Gaper
+82	4	10	0	24	12.0.0	mounted_gun	Horf
+82	4	9	0	21	10.1.0	thug	Gaper
+82	4	9	0	22	12.0.0	mounted_gun	Horf
+82	4	14	0	25	68.1.0	miner	The Bloat
+82	4	14	0	26	68.11.0	quarry	Bloat Eye
+82	4	14	0	27	68.11.0	quarry	Bloat Eye
+82	5	3	0	1	10.1.0	thug	Gaper
+82	5	3	0	2	12.0.0	mounted_gun	Horf
+82	5	4	0	3	10.1.0	thug	Gaper
+82	5	4	0	4	12.0.0	mounted_gun	Horf
+82	5	4	89	3	11.0.0	thug_headless	Gusher
+82	5	5	0	5	278.0.0	thug_02_headless	Black Globin
+82	5	5	0	6	310.0.3	thug	Leper
+82	5	5	0	7	10.3.1	thug	Rotten Gaper
+82	5	5	0	8	10.3.5	thug_02	Rotten Gaper
+82	5	5	0	9	11.1.0	thug_02_headless	Pacer
+82	5	5	0	10	11.1.0	thug_02_headless	Pacer
+82	5	5	72	250	85.0.0	spider_red	Spider
+82	5	5	74	271	85.0.0	spider_red	Spider
+82	5	5	113	345	85.0.0	spider_red	Spider
+82	5	5	113	346	280.0.0	thug_02_headless	Black Globin's Body
+82	5	5	113	347	279.0.0	spider_green	Black Globin's Head
+82	5	6	0	11	38.3.0	eagle	Wrinkly Baby
+82	5	6	0	12	217.0.0	cockroach	Dip
+82	5	6	0	13	853.0.0	rat	Small Maggot
+82	5	6	0	14	21.0.0	rat	Maggot
+82	5	6	0	15	11.1.0	thug_02_headless	Pacer
+82	5	6	0	16	217.0.0	cockroach	Dip
+82	5	6	0	17	21.0.0	rat	Maggot
+82	5	6	0	18	217.0.0	cockroach	Dip
+82	5	6	0	19	11.1.0	thug_02_headless	Pacer
+82	5	6	0	20	853.0.0	rat	Small Maggot
+82	5	6	0	21	853.0.0	rat	Small Maggot
+82	5	6	0	22	11.1.0	thug_02_headless	Pacer
+82	5	6	0	23	853.0.0	rat	Small Maggot
+82	5	6	0	24	42.1.0	stone-wheel	Vomit Grimace
+82	5	7	0	25	25.0.0	honeybee	Boom Fly
+82	5	7	0	26	310.0.0	thug	Leper
+82	5	7	0	27	227.0.0	thug_headless	Bony
+82	5	7	0	28	310.0.2	thug	Leper
+82	5	7	0	29	11.1.0	thug_02_headless	Pacer
+82	5	7	0	30	853.0.0	rat	Small Maggot
+82	5	7	92	26	310.0.1	thug	Leper
+82	5	7	93	1063	310.1.0	rock-ore	Leper Flesh
+82	5	7	96	26	310.0.3	thug	Leper
+82	5	7	298	28	310.0.3	thug	Leper
+82	5	7	299	28	11.0.0	thug_headless	Gusher
+82	5	7	299	1573	310.1.0	rock-ore	Leper Flesh
+82	5	7	299	1574	310.1.0	rock-ore	Leper Flesh
+82	5	11	0	35	10.1.0	thug	Gaper
+82	5	11	0	36	12.0.0	mounted_gun	Horf
+82	5	9	0	31	10.1.0	thug	Gaper
+82	5	9	0	32	12.0.0	mounted_gun	Horf
+82	5	9	444	31	11.1.0	thug_headless	Pacer
+82	5	10	0	33	10.1.0	thug	Gaper
+82	5	10	0	34	12.0.0	mounted_gun	Horf
+82	5	15	0	37	20.0.0	boar	Monstro
+14	1	2	0	1	14.0.0	bumblebee	Pooter
+14	1	6	0	8	10.1.0	thug	Gaper
+14	1	6	0	9	10.1.0	thug	Gaper
+14	1	5	0	6	10.0.0	thug_02	Frowning Gaper
+14	1	5	0	7	10.0.0	thug_02	Frowning Gaper
+14	1	5	227	6	11.0.0	thug_02_headless	Gusher
+14	1	3	0	2	10.1.0	thug	Gaper
+14	1	3	0	3	12.0.0	mounted_gun	Horf
+14	1	3	170	2	11.0.0	thug_headless	Gusher
+14	1	4	0	4	10.1.0	thug	Gaper
+14	1	4	0	5	12.0.0	mounted_gun	Horf
+14	1	4	192	4	11.0.0	thug_headless	Gusher
+14	1	9	0	10	20.0.0	boar	Monstro
+14	2	2	0	1	12.0.0	mounted_gun	Horf
+14	2	2	0	2	11.1.0	thug_02_headless	Pacer
+14	2	2	0	3	11.1.0	thug_02_headless	Pacer
+14	2	2	0	4	11.1.0	thug_02_headless	Pacer
+14	2	2	0	5	10.2.0	thug	Flaming Gaper
+14	2	2	0	6	11.1.0	thug_02_headless	Pacer
+14	2	3	0	7	10.1.0	thug	Gaper
+14	2	3	0	8	12.0.0	mounted_gun	Horf
+14	2	4	0	9	10.1.0	thug	Gaper
+14	2	4	0	10	12.0.0	mounted_gun	Horf
+14	2	6	0	11	30.2.0	nest	Sack
+14	2	6	0	12	85.0.0	spider_red	Spider
+14	2	6	0	13	85.0.0	spider_red	Spider
+14	2	6	0	14	85.0.0	spider_red	Spider
+14	2	6	0	15	85.0.0	spider_red	Spider
+14	2	6	0	16	11.1.0	thug_02_headless	Pacer
+14	2	6	0	17	217.0.0	cockroach	Dip
+14	2	7	0	18	207.1.0	spider_green	Small Crazy Long Legs
+14	2	7	0	19	10.2.0	thug	Flaming Gaper
+14	2	7	0	20	10.1.0	thug	Gaper
+14	2	7	0	21	10.2.0	thug	Flaming Gaper
+14	2	7	0	22	11.1.0	thug_02_headless	Pacer
+14	2	7	194	21	11.0.0	thug_headless	Gusher
+14	2	7	453	20	11.1.0	thug_headless	Pacer
+14	2	10	0	23	20.0.0	boar	Monstro
+14	3	5	0	12	23.1.0	buffalo	Drowned Charger
+14	3	5	0	13	11.0.0	thug_headless	Gusher
+14	3	5	0	14	14.0.0	bumblebee	Pooter
+14	3	5	0	15	10.1.0	thug	Gaper
+14	3	5	0	16	10.1.0	thug	Gaper
+14	3	5	680	16	11.0.0	thug_headless	Gusher
+14	3	5	792	15	11.0.0	thug_headless	Gusher
+14	3	3	0	8	10.1.0	thug	Gaper
+14	3	3	0	9	12.0.0	mounted_gun	Horf
+14	3	4	0	10	10.1.0	thug	Gaper
+14	3	4	0	11	12.0.0	mounted_gun	Horf
+14	3	2	0	1	14.0.0	bumblebee	Pooter
+14	3	2	0	2	220.0.0	cockroach	Squirt
+14	3	2	0	3	220.0.0	cockroach	Squirt
+14	3	2	0	4	21.0.0	rat	Maggot
+14	3	2	0	5	11.1.0	thug_02_headless	Pacer
+14	3	2	0	6	21.0.0	rat	Maggot
+14	3	2	0	7	10.1.0	thug	Gaper
+14	3	2	105	7	11.1.0	thug_headless	Pacer
+14	3	2	602	211	217.0.0	cockroach	Dip
+14	3	2	602	212	217.0.0	cockroach	Dip
+14	3	2	1246	255	217.0.0	cockroach	Dip
+14	3	2	1246	256	217.0.0	cockroach	Dip
+14	3	6	0	17	874.0.0	thug_02	Gas Dwarf
+14	3	6	0	18	818.0.1	spider_red	Rock Spider
+14	3	6	0	19	818.0.3	spider_red	Rock Spider
+14	3	6	0	20	10.1.0	thug	Gaper
+14	3	6	0	21	870.0.0	cockroach	Drip
+14	3	6	0	22	85.0.0	spider_red	Spider
+14	3	6	0	23	85.0.0	spider_red	Spider
+14	3	6	0	24	10.1.0	thug	Gaper
+14	3	6	0	25	10.1.0	thug	Gaper
+14	3	6	0	26	884.0.0	spider_yellow	Swarm Spider
+14	3	6	0	27	884.0.0	spider_yellow	Swarm Spider
+14	3	6	0	28	884.0.0	spider_yellow	Swarm Spider
+14	3	6	0	29	884.0.0	spider_yellow	Swarm Spider
+14	3	6	0	30	202.10.1	stone-wheel	Cross Stone Shooter
+14	3	6	105	18	85.0.0	spider_red	Spider
+14	3	6	303	19	85.0.0	spider_red	Spider
+14	3	8	0	31	23.3.0	buffalo	Carrion Princess
+14	3	8	0	32	23.0.0	buffalo	Charger
+14	3	8	0	33	23.0.0	buffalo	Charger
+14	3	8	0	34	10.1.0	thug	Gaper
+14	3	8	0	35	11.1.0	thug_02_headless	Pacer
+14	3	8	0	36	202.10.0	stone-wheel	Cross Stone Shooter
+14	3	11	0	39	19.2.0	quarry	Tuff Twins
+14	3	11	0	40	19.2.0	quarry	Tuff Twins
+14	3	11	0	41	19.2.0	quarry	Tuff Twins
+14	3	11	0	42	19.2.0	quarry	Tuff Twins
+14	3	11	0	43	19.2.0	quarry	Tuff Twins
+14	3	11	0	44	19.2.0	quarry	Tuff Twins
+14	3	11	0	46	19.2.0	quarry	Tuff Twins
+14	3	11	0	47	19.2.0	quarry	Tuff Twins
+14	3	11	0	48	19.2.0	quarry	Tuff Twins
+14	3	11	0	49	19.2.0	quarry	Tuff Twins
+14	3	11	0	50	19.2.0	quarry	Tuff Twins
+14	3	11	0	51	19.2.0	quarry	Tuff Twins
+14	3	11	0	52	809.0.0	quarry	Bomb Grimace
+14	3	11	0	53	809.0.0	quarry	Bomb Grimace
+14	3	11	299	946	61.3.0	bumblebee	Ink
+14	3	11	299	947	61.3.0	bumblebee	Ink
+14	3	11	335	949	61.3.0	bumblebee	Ink
+14	3	11	599	1054	61.3.0	bumblebee	Ink
+14	3	11	599	1055	61.3.0	bumblebee	Ink
+14	3	11	899	1130	61.3.0	bumblebee	Ink
+14	3	11	935	1167	61.0.0	bumblebee	Sucker
+14	3	11	935	1168	61.0.0	bumblebee	Sucker
+14	3	11	1199	1228	61.3.0	bumblebee	Ink
+14	3	11	1235	1241	61.0.0	bumblebee	Sucker
+14	3	11	1499	1394	61.3.0	bumblebee	Ink
+14	3	11	1499	1395	61.3.0	bumblebee	Ink
+14	3	11	1535	1408	61.0.0	bumblebee	Sucker
+14	3	11	1535	1409	61.0.0	bumblebee	Sucker
+14	3	11	1799	1681	61.0.0	bumblebee	Sucker
+14	3	11	1799	1682	61.0.0	bumblebee	Sucker
+14	3	11	1835	1725	61.0.0	bumblebee	Sucker
+14	3	11	2099	1816	61.0.0	bumblebee	Sucker
+14	3	11	2099	1817	61.0.0	bumblebee	Sucker
+14	3	11	2135	1819	61.0.0	bumblebee	Sucker
+14	3	11	2135	1820	61.0.0	bumblebee	Sucker
+14	3	11	2399	1938	61.0.0	bumblebee	Sucker
+14	3	11	2399	1939	61.0.0	bumblebee	Sucker
+14	3	11	2735	2059	61.0.0	bumblebee	Sucker
+14	3	11	2735	2060	61.0.0	bumblebee	Sucker
+14	3	11	2922	2127	61.0.0	bumblebee	Sucker
+14	3	11	3035	2144	61.0.0	bumblebee	Sucker
+14	3	11	3035	2145	61.0.0	bumblebee	Sucker
+14	3	11	3222	2207	61.0.0	bumblebee	Sucker
+14	3	11	3222	2208	61.0.0	bumblebee	Sucker
+14	3	11	3268	2228	61.0.0	bumblebee	Sucker
+14	3	11	3335	2245	61.0.0	bumblebee	Sucker
+14	3	11	3335	2246	61.0.0	bumblebee	Sucker
+14	3	11	3568	2265	61.0.0	bumblebee	Sucker
+14	3	11	3635	2296	61.0.0	bumblebee	Sucker
+14	3	11	3935	2320	61.0.0	bumblebee	Sucker
+14	3	11	4235	2342	61.0.0	bumblebee	Sucker
+14	3	11	4535	2367	61.0.0	bumblebee	Sucker
+14	4	2	0	1	14.0.0	bumblebee	Pooter
+14	4	2	0	2	872.0.0	spider_red	Cloggy
+14	4	2	0	3	15.0.0	spider_red	Clotty
+14	4	2	0	4	11.1.0	thug_02_headless	Pacer
+14	4	2	0	5	10.1.0	thug	Gaper
+14	4	2	0	6	10.1.0	thug	Gaper
+14	4	2	0	7	202.10.0	stone-wheel	Cross Stone Shooter
+14	4	5	0	12	30.1.0	flower-cactus	Gut
+14	4	5	0	13	13.0.0	honeybee	Fly
+14	4	5	0	14	11.0.0	thug_headless	Gusher
+14	4	5	0	15	10.1.0	thug	Gaper
+14	4	5	0	16	11.1.0	thug_02_headless	Pacer
+14	4	5	0	17	10.1.0	thug	Gaper
+14	4	5	0	18	10.0.0	thug_02	Frowning Gaper
+14	4	5	0	19	10.1.0	thug	Gaper
+14	4	5	0	20	11.1.0	thug_02_headless	Pacer
+14	4	5	0	21	804.0.3	stone-wheel	Quake Grimace
+14	4	5	180	15	11.0.0	thug_headless	Gusher
+14	4	5	218	18	11.0.0	thug_02_headless	Gusher
+14	4	5	347	17	11.1.0	thug_headless	Pacer
+14	4	8	0	22	23.3.0	buffalo	Carrion Princess
+14	4	8	0	23	23.0.0	buffalo	Charger
+14	4	8	0	24	871.0.0	cockroach	Splurt
+14	4	8	0	25	10.1.0	thug	Gaper
+14	4	8	0	26	10.1.0	thug	Gaper
+14	4	8	0	27	236.0.0	stone-wheel	Broken Gaping Maw
+14	4	8	1263	375	870.0.0	cockroach	Drip
+14	4	8	1263	376	870.0.0	cockroach	Drip
+14	4	3	0	8	10.1.0	thug	Gaper
+14	4	3	0	9	12.0.0	mounted_gun	Horf
+14	4	4	0	10	10.1.0	thug	Gaper
+14	4	4	0	11	12.0.0	mounted_gun	Horf
+14	4	12	0	28	68.0.0	miner	Peep
+14	4	12	362	607	68.10.0	quarry	Peep Eye
+14	4	12	510	716	68.10.0	quarry	Peep Eye
+14	5	2	0	1	220.0.0	cockroach	Squirt
+14	5	2	0	2	41.0.0	thug_02	Knight
+14	5	2	0	3	55.1.0	vulture	Kamikaze Leech
+14	5	2	0	4	14.0.0	bumblebee	Pooter
+14	5	2	0	5	11.1.0	thug_02_headless	Pacer
+14	5	2	0	6	11.1.0	thug_02_headless	Pacer
+14	5	2	131	100	217.0.0	cockroach	Dip
+14	5	2	131	101	217.0.0	cockroach	Dip
+14	5	3	0	7	10.1.0	thug	Gaper
+14	5	3	0	8	12.0.0	mounted_gun	Horf
+14	5	4	0	9	10.1.0	thug	Gaper
+14	5	4	0	10	12.0.0	mounted_gun	Horf
+14	5	7	0	18	39.0.0	thug_02_headless	Vis
+14	5	7	0	19	30.1.0	flower-cactus	Gut
+14	5	7	0	20	88.1.0	cockroach	Walking Gut
+14	5	7	0	21	11.1.0	thug_02_headless	Pacer
+14	5	7	0	22	11.1.0	thug_02_headless	Pacer
+14	5	6	0	11	25.0.0	honeybee	Boom Fly
+14	5	6	0	12	25.2.0	honeybee	Drowned Boom Fly
+14	5	6	0	13	39.0.0	thug_02_headless	Vis
+14	5	6	0	14	11.1.0	thug_02_headless	Pacer
+14	5	6	0	15	11.1.0	thug_02_headless	Pacer
+14	5	6	0	16	11.1.0	thug_02_headless	Pacer
+14	5	6	0	17	42.0.0	stone-wheel	Stone Grimace
+14	5	6	514	549	23.1.0	buffalo	Drowned Charger
+14	5	9	0	23	10.1.0	thug	Gaper
+14	5	9	0	24	12.0.0	mounted_gun	Horf
+14	5	13	0	25	68.1.0	miner	The Bloat
+14	5	13	0	26	68.11.0	quarry	Bloat Eye
+14	5	13	0	27	68.11.0	quarry	Bloat Eye
+14	6	5	0	12	25.1.0	bumblebee	Red Boom Fly
+14	6	5	0	13	88.1.0	cockroach	Walking Gut
+14	6	5	0	14	25.1.0	bumblebee	Red Boom Fly
+14	6	5	0	15	11.1.0	thug_02_headless	Pacer
+14	6	5	0	16	11.1.0	thug_02_headless	Pacer
+14	6	3	0	8	10.1.0	thug	Gaper
+14	6	3	0	9	12.0.0	mounted_gun	Horf
+14	6	3	61	8	11.0.0	thug_headless	Gusher
+14	6	4	0	10	10.1.0	thug	Gaper
+14	6	4	0	11	12.0.0	mounted_gun	Horf
+14	6	2	0	1	41.0.0	thug_02	Knight
+14	6	2	0	2	220.1.0	cockroach	Dank Squirt
+14	6	2	0	3	55.1.0	vulture	Kamikaze Leech
+14	6	2	0	4	14.0.0	bumblebee	Pooter
+14	6	2	0	5	11.1.0	thug_02_headless	Pacer
+14	6	2	0	6	11.1.0	thug_02_headless	Pacer
+14	6	2	0	7	11.1.0	thug_02_headless	Pacer
+14	6	2	232	551	15.1.0	spider_red	Clot
+14	6	2	232	552	15.1.0	spider_red	Clot
+14	6	6	0	17	227.0.0	thug_headless	Bony
+14	6	6	0	18	25.2.0	honeybee	Drowned Boom Fly
+14	6	6	0	19	25.1.0	bumblebee	Red Boom Fly
+14	6	6	0	20	25.0.0	honeybee	Boom Fly
+14	6	6	0	21	11.1.0	thug_02_headless	Pacer
+14	6	6	0	22	11.1.0	thug_02_headless	Pacer
+14	6	10	0	25	10.1.0	thug	Gaper
+14	6	10	0	26	12.0.0	mounted_gun	Horf
+14	6	9	0	23	10.1.0	thug	Gaper
+14	6	9	0	24	12.0.0	mounted_gun	Horf
+14	6	14	0	27	68.1.0	miner	The Bloat
+14	6	14	0	28	68.11.0	quarry	Bloat Eye
+14	6	14	0	29	68.11.0	quarry	Bloat Eye
+14	7	6	0	5	310.1.0	rock-ore	Leper Flesh
+14	7	6	0	6	10.3.4	thug	Rotten Gaper
+14	7	6	0	7	10.3.3	thug	Rotten Gaper
+14	7	6	0	8	310.0.0	thug	Leper
+14	7	6	0	9	310.1.0	rock-ore	Leper Flesh
+14	7	6	0	10	21.0.0	rat	Maggot
+14	7	6	0	11	21.0.0	rat	Maggot
+14	7	6	0	12	42.1.0	stone-wheel	Vomit Grimace
+14	7	6	106	8	310.0.3	thug	Leper
+14	7	3	0	1	10.1.0	thug	Gaper
+14	7	3	0	2	12.0.0	mounted_gun	Horf
+14	7	3	61	1	11.0.0	thug_headless	Gusher
+14	7	4	0	3	10.1.0	thug	Gaper
+14	7	4	0	4	12.0.0	mounted_gun	Horf
+14	7	7	0	13	25.1.0	bumblebee	Red Boom Fly
+14	7	7	0	14	10.3.5	thug_02	Rotten Gaper
+14	7	7	0	15	10.3.3	thug	Rotten Gaper
+14	7	7	0	16	310.1.0	rock-ore	Leper Flesh
+14	7	7	0	17	21.0.0	rat	Maggot
+14	7	7	0	18	853.0.0	rat	Small Maggot
+14	7	7	154	759	853.0.0	rat	Small Maggot
+14	7	10	0	27	10.1.0	thug	Gaper
+14	7	10	0	28	12.0.0	mounted_gun	Horf
+14	7	8	0	19	10.3.3	thug	Rotten Gaper
+14	7	8	0	20	41.2.0	thug_02	Loose Knight
+14	7	8	0	21	55.1.0	vulture	Kamikaze Leech
+14	7	8	0	22	10.3.2	thug_02	Rotten Gaper
+14	7	8	0	23	21.0.0	rat	Maggot
+14	7	8	0	24	11.1.0	thug_02_headless	Pacer
+14	7	8	96	20	41.3.0	thug_02_headless	Brainless Knight
+14	7	8	96	1189	840.0.0	rock-ore	Pon
+14	7	9	0	25	10.1.0	thug	Gaper
+14	7	9	0	26	12.0.0	mounted_gun	Horf
+14	7	11	0	29	10.1.0	thug	Gaper
+14	7	11	0	30	12.0.0	mounted_gun	Horf
+14	7	15	0	31	20.0.0	boar	Monstro
+14	8	2	0	1	220.0.0	cockroach	Squirt
+14	8	2	0	2	41.0.0	thug_02	Knight
+14	8	2	0	3	220.0.0	cockroach	Squirt
+14	8	2	0	4	14.0.0	bumblebee	Pooter
+14	8	2	0	5	853.0.0	rat	Small Maggot
+14	8	2	0	6	853.0.0	rat	Small Maggot
+14	8	2	0	7	203.0.0	stone-wheel	Brimstone Head
+14	8	2	336	251	217.0.0	cockroach	Dip
+14	8	2	336	252	217.0.0	cockroach	Dip
+14	8	2	397	586	217.0.0	cockroach	Dip
+14	8	2	397	587	217.0.0	cockroach	Dip
+14	8	6	0	12	227.0.0	thug_headless	Bony
+14	8	6	0	13	39.0.0	thug_02_headless	Vis
+14	8	6	0	14	10.3.2	thug_02	Rotten Gaper
+14	8	6	0	15	10.3.1	thug	Rotten Gaper
+14	8	6	0	16	10.3.4	thug	Rotten Gaper
+14	8	6	0	17	21.0.0	rat	Maggot
+14	8	6	0	18	21.0.0	rat	Maggot
+14	8	6	0	19	42.0.0	stone-wheel	Stone Grimace
+14	8	9	0	31	10.1.0	thug	Gaper
+14	8	9	0	32	12.0.0	mounted_gun	Horf
+14	8	3	0	8	10.1.0	thug	Gaper
+14	8	3	0	9	12.0.0	mounted_gun	Horf
+14	8	3	89	8	11.0.0	thug_headless	Gusher
+14	8	4	0	10	10.1.0	thug	Gaper
+14	8	4	0	11	12.0.0	mounted_gun	Horf
+14	8	10	0	33	10.1.0	thug	Gaper
+14	8	10	0	34	12.0.0	mounted_gun	Horf
+14	8	10	71	33	11.0.0	thug_headless	Gusher
+14	8	7	0	20	14.0.0	bumblebee	Pooter
+14	8	7	0	21	217.0.0	cockroach	Dip
+14	8	7	0	22	217.0.0	cockroach	Dip
+14	8	7	0	23	217.0.0	cockroach	Dip
+14	8	7	0	24	21.0.0	rat	Maggot
+14	8	7	0	25	21.0.0	rat	Maggot
+14	8	7	0	26	21.0.0	rat	Maggot
+14	8	7	0	27	853.0.0	rat	Small Maggot
+14	8	7	0	28	11.1.0	thug_02_headless	Pacer
+14	8	7	0	29	853.0.0	rat	Small Maggot
+14	8	7	0	30	11.1.0	thug_02_headless	Pacer
+14	8	11	0	35	10.1.0	thug	Gaper
+14	8	11	0	36	12.0.0	mounted_gun	Horf
+14	8	15	0	37	20.0.0	boar	Monstro
+83	1	2	0	1	244.0.0	meerkat	Round Worm
+83	1	2	0	2	244.0.0	meerkat	Round Worm
+83	1	6	0	16	10.1.0	thug	Gaper
+83	1	6	0	17	10.1.0	thug	Gaper
+83	1	6	181	16	11.1.0	thug_headless	Pacer
+83	1	5	0	7	33.0.0	campfire	Fire Place
+83	1	5	0	8	33.0.0	campfire	Fire Place
+83	1	5	0	9	33.0.0	campfire	Fire Place
+83	1	5	0	10	10.1.0	thug	Gaper
+83	1	5	0	11	33.0.0	campfire	Fire Place
+83	1	5	0	12	10.1.0	thug	Gaper
+83	1	5	0	13	33.0.0	campfire	Fire Place
+83	1	5	0	14	33.0.0	campfire	Fire Place
+83	1	5	0	15	33.0.0	campfire	Fire Place
+83	1	5	123	10	11.1.0	thug_headless	Pacer
+83	1	5	482	12	11.1.0	thug_headless	Pacer
+83	1	3	0	3	10.1.0	thug	Gaper
+83	1	3	0	4	12.0.0	mounted_gun	Horf
+83	1	4	0	5	10.1.0	thug	Gaper
+83	1	4	0	6	12.0.0	mounted_gun	Horf
+83	1	9	0	18	20.0.0	boar	Monstro
+83	2	2	0	1	13.0.0	honeybee	Fly
+83	2	2	0	2	10.0.0	thug_02	Frowning Gaper
+83	2	2	0	3	10.0.0	thug_02	Frowning Gaper
+83	2	2	0	4	10.1.0	thug	Gaper
+83	2	2	0	5	10.1.0	thug	Gaper
+83	2	2	0	6	10.1.0	thug	Gaper
+83	2	2	0	7	10.1.0	thug	Gaper
+83	2	2	0	8	10.1.0	thug	Gaper
+83	2	2	0	9	10.1.0	thug	Gaper
+83	2	2	79	9	11.1.0	thug_headless	Pacer
+83	2	2	334	3	11.0.0	thug_02_headless	Gusher
+83	2	2	817	6	11.0.0	thug_headless	Gusher
+83	2	2	918	4	11.1.0	thug_headless	Pacer
+83	2	8	0	29	16.1.0	thug	Mulligoon
+83	2	8	0	30	11.1.0	thug_02_headless	Pacer
+83	2	8	0	31	884.0.0	spider_yellow	Swarm Spider
+83	2	8	0	32	884.0.0	spider_yellow	Swarm Spider
+83	2	8	0	33	884.0.0	spider_yellow	Swarm Spider
+83	2	8	0	34	884.0.0	spider_yellow	Swarm Spider
+83	2	8	0	35	217.0.0	cockroach	Dip
+83	2	8	0	36	85.0.0	spider_red	Spider
+83	2	8	0	37	85.0.0	spider_red	Spider
+83	2	5	0	14	14.0.0	bumblebee	Pooter
+83	2	5	0	15	10.1.0	thug	Gaper
+83	2	5	0	16	10.1.0	thug	Gaper
+83	2	5	0	17	10.1.0	thug	Gaper
+83	2	5	0	18	11.1.0	thug_02_headless	Pacer
+83	2	5	0	19	10.1.0	thug	Gaper
+83	2	5	0	20	10.1.0	thug	Gaper
+83	2	5	541	19	11.0.0	thug_headless	Gusher
+83	2	5	614	16	11.1.0	thug_headless	Pacer
+83	2	6	0	21	11.0.0	thug_headless	Gusher
+83	2	6	0	22	11.1.0	thug_02_headless	Pacer
+83	2	6	0	23	10.0.0	thug_02	Frowning Gaper
+83	2	6	0	24	10.1.0	thug	Gaper
+83	2	6	0	25	10.1.0	thug	Gaper
+83	2	6	0	26	11.1.0	thug_02_headless	Pacer
+83	2	6	0	27	11.1.0	thug_02_headless	Pacer
+83	2	6	0	28	10.0.0	thug_02	Frowning Gaper
+83	2	6	70	24	11.0.0	thug_headless	Gusher
+83	2	6	873	25	11.0.0	thug_headless	Gusher
+83	2	3	0	10	10.1.0	thug	Gaper
+83	2	3	0	11	12.0.0	mounted_gun	Horf
+83	2	3	141	10	11.1.0	thug_headless	Pacer
+83	2	4	0	12	10.1.0	thug	Gaper
+83	2	4	0	13	12.0.0	mounted_gun	Horf
+83	2	11	0	38	20.0.0	boar	Monstro
+83	3	6	0	5	25.0.0	honeybee	Boom Fly
+83	3	6	0	6	227.0.0	thug_headless	Bony
+83	3	6	0	7	15.0.0	spider_red	Clotty
+83	3	6	0	8	10.0.0	thug_02	Frowning Gaper
+83	3	6	0	9	10.0.0	thug_02	Frowning Gaper
+83	3	6	0	10	11.1.0	thug_02_headless	Pacer
+83	3	6	0	11	21.0.0	rat	Maggot
+83	3	3	0	1	10.1.0	thug	Gaper
+83	3	3	0	2	12.0.0	mounted_gun	Horf
+83	3	4	0	3	10.1.0	thug	Gaper
+83	3	4	0	4	12.0.0	mounted_gun	Horf
+83	3	4	97	3	11.1.0	thug_headless	Pacer
+83	3	7	0	12	11.0.0	thug_headless	Gusher
+83	3	7	0	13	23.1.0	buffalo	Drowned Charger
+83	3	7	0	14	39.2.0	thug_02_headless	Chubber
+83	3	7	0	15	10.0.0	thug_02	Frowning Gaper
+83	3	7	0	16	10.1.0	thug	Gaper
+83	3	7	0	17	804.0.1	stone-wheel	Quake Grimace
+83	3	7	43	251	39.22.0	cart	Chubber returning body
+83	3	7	421	267	39.22.0	cart	Chubber returning body
+83	3	7	1135	296	39.22.0	cart	Chubber returning body
+83	3	7	1279	303	39.22.0	cart	Chubber returning body
+83	3	7	1483	313	39.22.0	cart	Chubber returning body
+83	3	7	1627	320	39.22.0	cart	Chubber returning body
+83	3	7	1981	334	39.22.0	cart	Chubber returning body
+83	3	7	2215	342	39.22.0	cart	Chubber returning body
+83	3	7	2473	355	39.22.0	cart	Chubber returning body
+83	3	7	2641	361	39.22.0	cart	Chubber returning body
+83	3	7	2875	369	39.22.0	cart	Chubber returning body
+83	3	8	0	18	39.2.0	thug_02_headless	Chubber
+83	3	8	0	19	23.0.0	buffalo	Charger
+83	3	8	0	20	10.0.0	thug_02	Frowning Gaper
+83	3	8	0	21	21.0.0	rat	Maggot
+83	3	8	0	22	11.1.0	thug_02_headless	Pacer
+83	3	8	0	23	236.0.0	stone-wheel	Broken Gaping Maw
+83	3	8	43	376	39.22.0	cart	Chubber returning body
+83	3	8	937	405	39.22.0	cart	Chubber returning body
+83	3	8	1081	410	39.22.0	cart	Chubber returning body
+83	3	12	0	24	20.0.0	boar	Monstro
+83	4	5	0	11	39.0.0	thug_02_headless	Vis
+83	4	5	0	12	277.0.0	thug_02_headless	Black Bony
+83	4	5	0	13	227.0.0	thug_headless	Bony
+83	4	5	0	14	11.1.0	thug_02_headless	Pacer
+83	4	5	0	15	11.1.0	thug_02_headless	Pacer
+83	4	3	0	7	10.1.0	thug	Gaper
+83	4	3	0	8	12.0.0	mounted_gun	Horf
+83	4	4	0	9	10.1.0	thug	Gaper
+83	4	4	0	10	12.0.0	mounted_gun	Horf
+83	4	4	137	9	11.0.0	thug_headless	Gusher
+83	4	2	0	1	227.0.0	thug_headless	Bony
+83	4	2	0	2	30.1.0	flower-cactus	Gut
+83	4	2	0	3	39.0.0	thug_02_headless	Vis
+83	4	2	0	4	11.1.0	thug_02_headless	Pacer
+83	4	2	0	5	11.1.0	thug_02_headless	Pacer
+83	4	2	0	6	11.1.0	thug_02_headless	Pacer
+83	4	8	0	16	88.1.0	cockroach	Walking Gut
+83	4	8	0	17	277.0.0	thug_02_headless	Black Bony
+83	4	8	0	18	227.0.0	thug_headless	Bony
+83	4	8	0	19	11.1.0	thug_02_headless	Pacer
+83	4	8	0	20	11.1.0	thug_02_headless	Pacer
+83	4	10	0	23	10.1.0	thug	Gaper
+83	4	10	0	24	12.0.0	mounted_gun	Horf
+83	4	9	0	21	10.1.0	thug	Gaper
+83	4	9	0	22	12.0.0	mounted_gun	Horf
+83	4	9	317	21	11.0.0	thug_headless	Gusher
+83	4	14	0	25	20.0.0	boar	Monstro
+83	5	2	0	1	14.0.0	bumblebee	Pooter
+83	5	2	0	2	853.0.0	rat	Small Maggot
+83	5	2	0	3	217.0.0	cockroach	Dip
+83	5	2	0	4	217.0.0	cockroach	Dip
+83	5	2	0	5	853.0.0	rat	Small Maggot
+83	5	2	0	6	21.0.0	rat	Maggot
+83	5	2	0	7	217.0.0	cockroach	Dip
+83	5	2	0	8	853.0.0	rat	Small Maggot
+83	5	2	0	9	11.1.0	thug_02_headless	Pacer
+83	5	2	0	10	11.1.0	thug_02_headless	Pacer
+83	5	2	0	11	11.1.0	thug_02_headless	Pacer
+83	5	2	0	12	21.0.0	rat	Maggot
+83	5	2	0	13	853.0.0	rat	Small Maggot
+83	5	2	0	14	235.0.0	stone-wheel	Gaping Maw
+83	5	10	0	35	10.1.0	thug	Gaper
+83	5	10	0	36	12.0.0	mounted_gun	Horf
+83	5	10	160	35	11.0.0	thug_headless	Gusher
+83	5	5	0	19	39.1.0	thug_02_headless	Double Vis
+83	5	5	0	20	310.0.3	thug	Leper
+83	5	5	0	21	60.0.0	watch-lamp	Eye
+83	5	5	0	22	227.0.0	thug_headless	Bony
+83	5	5	0	23	853.0.0	rat	Small Maggot
+83	5	5	0	24	11.1.0	thug_02_headless	Pacer
+83	5	5	0	25	42.0.0	stone-wheel	Stone Grimace
+83	5	5	95	288	310.1.0	rock-ore	Leper Flesh
+83	5	6	0	26	227.0.0	thug_headless	Bony
+83	5	6	0	27	310.0.3	thug	Leper
+83	5	6	0	28	25.5.0	honeybee	Sick Boom Fly
+83	5	6	0	29	10.3.4	thug	Rotten Gaper
+83	5	6	0	30	11.1.0	thug_02_headless	Pacer
+83	5	6	0	31	21.0.0	rat	Maggot
+83	5	6	0	32	201.0.0	stone-wheel	Stone Eye
+83	5	6	89	27	11.0.0	thug_headless	Gusher
+83	5	6	89	427	310.1.0	rock-ore	Leper Flesh
+83	5	3	0	15	10.1.0	thug	Gaper
+83	5	3	0	16	12.0.0	mounted_gun	Horf
+83	5	4	0	17	10.1.0	thug	Gaper
+83	5	4	0	18	12.0.0	mounted_gun	Horf
+83	5	9	0	33	10.1.0	thug	Gaper
+83	5	9	0	34	12.0.0	mounted_gun	Horf
+83	5	9	486	33	11.1.0	thug_headless	Pacer
+83	5	11	0	37	10.1.0	thug	Gaper
+83	5	11	0	38	12.0.0	mounted_gun	Horf
+83	5	15	0	39	20.0.0	boar	Monstro

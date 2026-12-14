@@ -1,0 +1,4 @@
+PASS 1280 x 800 10 sections, 29 local links, six launcher commands, section navigation, notes and JSON download
+PASS 390 x 844 10 sections, 29 local links, six launcher commands, section navigation, notes and JSON download
+PASS 1280 x 800 20 minimap, five map and five HUD pairs, slider, size, background and direct links
+PASS 390 x 844 20 minimap, five map and five HUD pairs, slider, size, background and direct links

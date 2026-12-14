@@ -1,0 +1,13 @@
+camera linux · 8 views, 1 with absolute contrast within 3 levels
+  Brighter/darker reversed []
+  Largest differences west 22.91, deck 18.31, road 16.85, chute 16.20, shade 12.02, sun 10.44
+camera windows · 8 views, 1 with absolute contrast within 3 levels
+  Brighter/darker reversed []
+  Largest differences west 23.28, deck 18.37, road 17.19, chute 16.84, shade 12.43, sun 10.86
+actors linux · 186 views, 173 with absolute contrast within 3 levels
+  Brighter/darker reversed ['outlaw', 'deck']
+  Largest differences deck 46.85, outlaw 29.93, bumblebee 25.85, buffalo 13.56, honeybee 10.34, meerkat 8.37
+actors windows · 186 views, 172 with absolute contrast within 3 levels
+  Brighter/darker reversed ['outlaw', 'deck']
+  Largest differences deck 47.15, outlaw 30.45, bumblebee 25.52, buffalo 13.86, honeybee 11.37, queen 8.16
+PASS 194 views, 582 matched crops

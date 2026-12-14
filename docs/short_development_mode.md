@@ -160,6 +160,57 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 ./build/deathward --short-dev --canyon-floor --seed 42 --overrides /path/to/experiment.json
 ```
 
+### Generated cliffs and stair forks
+
+On this Windows machine, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\ridge\Play Canyon.cmd`. It runs the main game on seed 42. The equivalent PowerShell command is
+
+```powershell
+& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\ridge\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\ridge\review.save"
+```
+
+On Linux, run `./build/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/ridge-review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
+
+For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On Linux run
+
+```sh
+./build/ridge/deathward --short-dev --canyon-expedition --seed 879 \
+  --overrides build/ridge/presets/879-15-150.json --save "$PWD/build/ridge/wide-review.save"
+```
+
+This starts at the entrance with 15 sites at 150% size. Press **M** or click the top right map, then **Esc** to return. The [layout comparisons](reports/dust-devils/minimap/compare.html) include launch commands for all eight [editable profiles](reports/dust-devils/minimap/presets). Use a separate save for each experiment. Resuming a save restores its existing settings. These profiles start uncapped unless you add `--fps-cap 60`.
+
+For a short visibility check open **Play Crossing.cmd** beside those launchers. The Linux equivalent is `./build/ridge/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. It starts the crossing in its own short development session. Check the west stairs, underpass and deck against [the lighting comparisons](reports/dust-devils/lighting/compare.html). This route keeps your saved expedition separate.
+
+Walk under the bridge, clear the room on the other side and take the west stair. Check the bend where the road splits. Cross the deck and try the descent. Pause and open **Game Tuning → Rooms → Size and routes**. Compare 110% and 111% with **Apply & rebuild floor**. Try a nominal span of 10 tiles at 75% for the narrow approach. Use **Save** for the experiment and **Open** or `--overrides` to reload. [Compare the generated cliffs](reports/dust-devils/survey/compare.html).
+
+For a short [stair test](reports/dust-devils/routes/README.md), open **Play Stair.cmd** beside **Play Canyon.cmd**. On Linux, run `python3 scripts/canyon-review.py --landing --short-dev --root build/ridge`. It skips earlier fights to show seed 15 on the fourth floor at 150% with a nominal span of 20 tiles. Press **Esc** and walk left up the stairs. Each launch makes a separate copy.
+
+For an immediate fight, use the matching launcher and saved encounters from the repository root. Start the fourth-floor fight on Linux with `python3 scripts/canyon-review.py lastcast --short-dev --root build/ridge`. In Windows PowerShell, run
+
+```powershell
+py -3 scripts/canyon-review.py lastcast --short-dev --root "$env:LOCALAPPDATA\Roughshod\canyon-transfer\ridge"
+```
+
+Press **Esc** to continue. Try `10-2-launch` to see the spider leave the nest or `15-7-boulder` for the split. Replace the name with `--list` for the full selection. Each launch uses a new copy. The older Outpost, Survey, Summit and Switchback saves require their original builds.
+
+### Hives, hawks and runners
+
+Use `python3 scripts/canyon-review.py tether --short-dev --root build/preserved-outpost` on Linux. For Windows, run this from the repository root in PowerShell with Python 3 installed.
+
+```powershell
+py -3 scripts/canyon-review.py tether --short-dev --root "$env:LOCALAPPDATA\Roughshod\canyon-transfer\outpost"
+```
+
+The launcher copies the chosen save into a fresh directory. Press **Esc** to resume. Try `hive` for the hive keeper, `bullrush` for the buffalo, `snowbound` for the jumping hare, `upheaval` for the stone stack and `tilt` for the mask. Use `--list` to browse the [292 keys](reports/dust-devils/outpost/launches.txt). Keep the Windows `--root` argument when switching fights.
+
+To start at the entrance on this PC, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\outpost\Play Canyon.cmd` or run the same command in PowerShell.
+
+```powershell
+& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\outpost\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\outpost\review.save"
+```
+
+Open **Game Tuning** from pause to edit and export settings. [Compare the combat frames](reports/dust-devils/outpost/compare.html) and [read the test results](reports/dust-devils/outpost/README.md).
+
 ### Wheels, wings and carriers
 
 Use `python3 scripts/canyon-review.py motherlode --short-dev` and press **Esc**. Watch the loaded wheels rise on the left. Try `boulder` to play through the split, `wildfire` for the jumping hare or `diveview` for the diving bird. Each launch uses a private copy. [Open all 48 comparisons](reports/dust-devils/riders/compare.html) or see [the coverage and remaining cases](reports/dust-devils/riders/README.md).

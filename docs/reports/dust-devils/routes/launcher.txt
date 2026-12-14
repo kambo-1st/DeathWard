@@ -1,0 +1,5 @@
+PASS seed 42 campaign uses the separate review.save file
+PASS two independent, byte-equal stair copies with spaces in the batch path. Replaced only start with echo for this check.
+Original DA4EBA118C18480DBAC84DD355EEE0ECA1D157E8CAD34A7C57A99055B033EBE6 session DA4EBA118C18480DBAC84DD355EEE0ECA1D157E8CAD34A7C57A99055B033EBE6
+PASS Play Stair.cmd opened game window then exited 0.
+PASS Play Canyon.cmd opened game window then exited 0.

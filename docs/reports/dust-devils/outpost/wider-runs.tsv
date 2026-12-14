@@ -1,0 +1,42 @@
+Seed	Floor	Outcome	Same before and after	Test message	Live actors before last decision excluding hazards
+1	7	Replay	Yes	PASS replay seed 1 floors 7 fights 49 visits 84	-
+4	7	Replay	Yes	PASS replay seed 4 floors 7 fights 49 visits 84	-
+9	3	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 8.000000 remaining 1	Knight
+11	5	Defeat	Yes	FAIL Canyon junction: combat in room 15 hp 0.000000 remaining 2	-
+12	4	Combat limit	Yes	FAIL Canyon junction: combat in room 8 hp 7.000000 remaining 1	Boil
+14	8	Replay	Yes	PASS replay seed 14 floors 8 fights 58 visits 99	-
+17	2	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 8.000000 remaining 1	Flesh Mobile Host
+23	5	Defeat	Yes	FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 7	-
+26	2	Combat limit	Yes	FAIL Canyon junction: combat in room 7 hp 7.000000 remaining 1	Maggot
+31	5	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 4.000000 remaining 4	Baby Long Legs, Spider, Spider, Spider
+32	2	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 8.000000 remaining 4	Hive, Attack Fly, Attack Fly, Attack Fly
+35	3	Combat limit	Yes	FAIL Canyon junction: combat in room 7 hp 8.000000 remaining 2	Mullighoul, Willo
+41	8	Replay	Yes	PASS replay seed 41 floors 8 fights 58 visits 99	-
+43	6	Replay	Yes	PASS replay seed 43 floors 6 fights 43 visits 72	-
+44	2	Combat limit	Yes	FAIL Canyon junction: combat in room 7 hp 8.000000 remaining 1	Nest
+49	2	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 7.000000 remaining 1	Knight
+51	6	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 4.000000 remaining 1	Guts
+52	2	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 1.000000 remaining 1	Knight
+53	4	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 4.000000 remaining 1	Selfless Knight
+60	2	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 8.000000 remaining 4	Nest, Spider, Spider, Spider
+63	6	Replay	Yes	PASS replay seed 63 floors 6 fights 43 visits 72	-
+64	4	Defeat	Yes	FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 9	-
+65	3	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 7.000000 remaining 3	Carrion Princess, Gusher, Dip
+69	4	Replay	Yes	PASS replay seed 69 floors 4 fights 29 visits 48	-
+73	5	Defeat	Yes	FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 6	-
+75	2	Defeat	Yes	FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 3	-
+81	6	Replay	Yes	PASS replay seed 81 floors 6 fights 43 visits 72	-
+82	5	Replay	Yes	PASS replay seed 82 floors 5 fights 36 visits 61	-
+83	5	Replay	Yes	PASS replay seed 83 floors 5 fights 36 visits 61	-
+84	4	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 6.000000 remaining 1	Small Leech
+88	8	Defeat	Yes	FAIL Canyon junction: combat in room 6 hp 0.000000 remaining 8	-
+91	2	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 8.000000 remaining 3	Nest, Spider, Spider
+93	4	Combat limit	Yes	FAIL Canyon junction: combat in room 8 hp 4.000000 remaining 1	Knight
+94	2	Combat limit	Yes	FAIL Canyon junction: combat in room 6 hp 8.000000 remaining 2	Nest, Spider
+95	8	Defeat	Yes	FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 6	-
+101	2	Combat limit	Yes	FAIL Canyon junction: combat in room 5 hp 8.000000 remaining 2	Nest, Spider, Spider
+109	6	Defeat	Yes	FAIL Canyon junction: died while walking through room 5	-
+111	2	Combat limit	Yes	FAIL Canyon junction: combat in room 4 hp 8.000000 remaining 1	Horf
+120	4	Defeat	Yes	FAIL Canyon junction: combat in room 5 hp 0.000000 remaining 6	-
+121	7	Combat limit	Yes	FAIL Canyon junction: combat in room 6 hp 3.000000 remaining 1	Leper
+124	2	Combat limit	Yes	FAIL Canyon junction: combat in room 2 hp 8.000000 remaining 6	Baby Long Legs, Spider, Spider, Spider, Spider, Spider

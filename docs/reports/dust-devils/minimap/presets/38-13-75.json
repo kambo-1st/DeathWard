@@ -1,0 +1,511 @@
+{
+  "base": {
+    "enemy_copies": 4,
+    "preset": {
+      "compatibility": {
+        "content_version": "deathward-m1-61",
+        "contract": "d14a34-source-floor-v75",
+        "mechanics_fingerprint": "fd4d1164aa46305e"
+      },
+      "exceptions": {
+        "canyon_connections": true,
+        "canyon_room_geometry": true,
+        "eight_direction_controls": true,
+        "immediate_stopping": true,
+        "isometric": true,
+        "universal_dodge": true
+      },
+      "format": "deathward.balance",
+      "overrides": {
+        "default_zoom_percent": 165,
+        "player_speed": 1.1,
+        "room_max_half_tiles": 9,
+        "room_min_half_tiles": 7,
+        "room_size_scale": 1.1,
+        "route_length_scale": 0.26,
+        "sacrifice": {
+          "enabled": false,
+          "health_cost": 2
+        },
+        "seeded_bosses": false,
+        "shot_speed": 1.05,
+        "source_sacrifice_rooms": false,
+        "tears_per_second": 1.9272734
+      },
+      "reference": {
+        "attack_fly_calibration": "player-relative-ordinary-fly-v1",
+        "attack_fly_movement_multiplier": 1,
+        "batteries": {
+          "charges": 6,
+          "enabled": true,
+          "price": 5
+        },
+        "battery_policy": "ordinary-six-charge-shop-v1",
+        "blood_machine_explosion_policy": "ordinary-blood-machine-blast-v1",
+        "blood_machine_explosions": {
+          "destructible": true,
+          "outcome": 0,
+          "rewards": true
+        },
+        "bomb_reward_policy": "ordinary-normal-golden-gate-off-cap99-v1",
+        "book_of_shadows": {
+          "duration": 10,
+          "recharge": 1
+        },
+        "boss_reward_item": 25,
+        "boss_reward_policy": "breakfast-screw-fixed-v1",
+        "brother_bobby": {
+          "damage": 1,
+          "interval": 1,
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "chest_reward_policy": "pickup-batches-adapted-v1",
+        "coin_beggar": {
+          "blast_outcome": 0,
+          "blast_rewards": true,
+          "cost": 1,
+          "cycle_speed": 1,
+          "destructible": true,
+          "enabled": true,
+          "outcome": 0
+        },
+        "coin_donation": {
+          "cycle_speed": 1,
+          "destructible": true,
+          "enabled": true,
+          "jam_scale": 1,
+          "outcome": 0
+        },
+        "coin_donation_policy": "ordinary-campaign-bank-v1",
+        "coin_reward_policy": "ordinary-normal-rare-gates-off-v1",
+        "combat_room_template": "basement-1.47.0-canyon-v1",
+        "coverage": "Player, combat, enemy, map and camera configuration; native balance pending",
+        "cricket_head_strength": 1,
+        "damage_calibration": "source-damage-internal-hp-v1",
+        "default_zoom_percent": 160,
+        "duke": {
+          "enabled": false,
+          "fly_speed": 1,
+          "health": 1,
+          "movement": 1
+        },
+        "executable_sha256": "04469d0c3d3581936fcf85bea5f9f4f3a65b2ccf96b36310456c9626bac36dc6",
+        "frowning_calibration": "player-relative-head-after-ai-v1",
+        "frowning_movement_multiplier": 1,
+        "full_fly": {
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "gaper_calibration": "player-relative-v1",
+        "gaper_movement_multiplier": 1,
+        "golden_chests": {
+          "enabled": true,
+          "key_cost": 1
+        },
+        "grab_bag_policy": "ordinary-shop-bounded-contents-v1",
+        "grab_bags": {
+          "bomb_fuse": 1,
+          "bomb_movement": 1,
+          "enabled": true,
+          "golden_keys": true,
+          "price": 7
+        },
+        "halo_of_flies": {
+          "contact_radius": 1,
+          "orbit_radius": 1,
+          "orbit_speed": 1
+        },
+        "health_units_per_source": 3.2,
+        "inventory_bomb_calibration": "source-countdown-shooting-space-v1",
+        "inventory_bombs": {
+          "damage": 100,
+          "fuse_multiplier": 1,
+          "radius_multiplier": 1,
+          "rocks_block_blast": false,
+          "self_damage_half_hearts": -1
+        },
+        "keeper": {
+          "destructible": true,
+          "outcome": 0,
+          "rewards": true
+        },
+        "keeper_policy": "ordinary-recorded-steam-sale-only-v1",
+        "key_reward_policy": "ordinary-normal-charged-gate-off-v1",
+        "keyed_door_cost": 1,
+        "keyed_door_policy": "ordinary-one-key-v1",
+        "latch_key": {
+          "available": true,
+          "keys": 2,
+          "luck_strength": 1,
+          "soul_half_hearts": 2
+        },
+        "moms_eye_calibration": "ordinary-volley-luck-v1",
+        "moms_eye_chance_multiplier": 1,
+        "monstro": {
+          "enabled": true,
+          "health": 1,
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "opening_boss_policy": "supported-basement-monstro-duke-seeded-v1",
+        "pill_pool_policy": "health-stat-14-bounded-v1",
+        "pills": {
+          "binding": 0,
+          "purse_count": 4,
+          "stat_strength": 1
+        },
+        "player_damage": 3.5,
+        "player_luck": 0,
+        "player_speed": 1,
+        "pooter_attack_interval_multiplier": 1,
+        "pooter_calibration": "player-relative-mode0-v1",
+        "pooter_movement_multiplier": 1,
+        "pooter_shot_speed_multiplier": 1,
+        "range_tiles": 6.5,
+        "red_heart_appearance_speed": 1,
+        "red_heart_reward_policy": "ordinary-normal-rare-gates-off-v1",
+        "red_heart_timing": "appear33-drop25-collect12-30hz-v1",
+        "regular_health_multiplier": 1,
+        "room_heart_layout_policy": "basement-native-descriptor-bomb32-v11",
+        "room_heart_layouts": 1,
+        "room_lock_policy": "ordinary-stage1-free-shops-treasure-v1",
+        "room_props": {
+          "fire_damage_half_hearts": 1,
+          "layouts": 1,
+          "rewards": true
+        },
+        "room_size_baseline": "larger-compact-v1",
+        "room_size_scale": 1,
+        "round_worm": {
+          "cycle_speed": 1,
+          "shot_speed": 1
+        },
+        "route_length_scale": 1,
+        "sacrifice": {
+          "enabled": true,
+          "health_cost": 2
+        },
+        "sad_onion_strength": 1,
+        "screw": {
+          "shot_speed_strength": 1,
+          "tears_strength": 1
+        },
+        "seeded_bosses": true,
+        "shooting_calibration": "accepted-independent-v1",
+        "shop_bomb_price": 5,
+        "shop_collectible_policy": "steam-sale-purse-bogo-bounded-v2",
+        "shop_collectible_pool": 1,
+        "shop_heart_policy": "basic-shop-slot-red-heart-v1",
+        "shop_heart_price": 3,
+        "shop_key_policy": "basic-shop-slot-key-v1",
+        "shop_key_price": 5,
+        "shop_level_override": -1,
+        "shop_progress_policy": "donation-milestones-four-tiers-v1",
+        "shop_soul_heart_price": 5,
+        "shop_stock_policy": "basic-level0-recorded-shop-v3",
+        "shop_upgrade_price": 15,
+        "shot_speed": 1,
+        "source": "The Binding of Isaac: Repentance 1.7.9b",
+        "source_chest_pool_history": true,
+        "source_floor_contents": true,
+        "source_sacrifice_rooms": true,
+        "source_secret_rooms": true,
+        "source_super_secret_rooms": true,
+        "source_wooden_chest_loot": true,
+        "spider_calibration": "player-relative-burst-v1",
+        "spider_movement_multiplier": 1,
+        "squeezy": {
+          "available": true,
+          "soul_hearts": 2,
+          "tears_strength": 1
+        },
+        "steam_sale_discounts": true,
+        "tears_per_second": 2.7272727,
+        "temperance": {
+          "blood_bag_strength": 1,
+          "break_scale": 1,
+          "card_price": 5,
+          "cycle_speed": 1,
+          "health_cost": 1,
+          "iv_cooldown": 0.5,
+          "outcome": 0,
+          "payout_scale": 1
+        },
+        "temperance_policy": "normal-blood-machine-bounded-v1",
+        "treasure_collectible_policy": "onion-cricket-bobby-halo-yum-eye-book-bounded-v6",
+        "treasure_collectible_pool": 1,
+        "treasure_upgrade_policy": "sad-onion-ordinary-tears-v1",
+        "trinkets": {
+          "binding": 0,
+          "cancer_strength": 1,
+          "clear_rewards": true,
+          "whip_strength": 1
+        },
+        "walking_pace_at_speed_one": 4.8,
+        "wire_coat_hanger": {
+          "available": true,
+          "tears_strength": 1
+        },
+        "yum_heart": {
+          "binding": 0,
+          "healing": 2,
+          "recharge": 1
+        }
+      },
+      "resolved": {
+        "attack_fly_movement_multiplier": 1,
+        "batteries": {
+          "charges": 6,
+          "enabled": true,
+          "price": 5
+        },
+        "blood_machine_explosions": {
+          "destructible": true,
+          "outcome": 0,
+          "rewards": true
+        },
+        "bomb_clear_rewards": true,
+        "book_of_shadows": {
+          "duration": 10,
+          "recharge": 1
+        },
+        "boss_reward_item": 25,
+        "brother_bobby": {
+          "damage": 1,
+          "interval": 1,
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "chest_clear_rewards": true,
+        "coin_beggar": {
+          "blast_outcome": 0,
+          "blast_rewards": true,
+          "cost": 1,
+          "cycle_speed": 1,
+          "destructible": true,
+          "enabled": true,
+          "outcome": 0
+        },
+        "coin_clear_rewards": true,
+        "coin_donation": {
+          "cycle_speed": 1,
+          "destructible": true,
+          "enabled": true,
+          "jam_scale": 1,
+          "outcome": 0
+        },
+        "cricket_head_strength": 1,
+        "default_zoom_percent": 165,
+        "duke": {
+          "enabled": false,
+          "fly_speed": 1,
+          "health": 1,
+          "movement": 1
+        },
+        "frowning_movement_multiplier": 1,
+        "full_fly": {
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "gaper_movement_multiplier": 1,
+        "golden_chests": {
+          "enabled": true,
+          "key_cost": 1
+        },
+        "grab_bags": {
+          "bomb_fuse": 1,
+          "bomb_movement": 1,
+          "enabled": true,
+          "golden_keys": true,
+          "price": 7
+        },
+        "halo_of_flies": {
+          "contact_radius": 1,
+          "orbit_radius": 1,
+          "orbit_speed": 1
+        },
+        "inventory_bombs": {
+          "damage": 100,
+          "fuse_multiplier": 1,
+          "radius_multiplier": 1,
+          "rocks_block_blast": false,
+          "self_damage_half_hearts": -1
+        },
+        "keeper": {
+          "destructible": true,
+          "outcome": 0,
+          "rewards": true
+        },
+        "key_clear_rewards": true,
+        "keyed_door_cost": 1,
+        "latch_key": {
+          "available": true,
+          "keys": 2,
+          "luck_strength": 1,
+          "soul_half_hearts": 2
+        },
+        "moms_eye_chance_multiplier": 1,
+        "monstro": {
+          "enabled": true,
+          "health": 1,
+          "movement": 1,
+          "shot_speed": 1
+        },
+        "pills": {
+          "binding": 0,
+          "purse_count": 4,
+          "stat_strength": 1
+        },
+        "player_damage": 3.5,
+        "player_luck": 0,
+        "player_speed": 1.1,
+        "pooter_attack_interval_multiplier": 1,
+        "pooter_movement_multiplier": 1,
+        "pooter_shot_speed_multiplier": 1,
+        "range_tiles": 6.5,
+        "red_heart_appearance_speed": 1,
+        "red_heart_clear_rewards": true,
+        "regular_health_multiplier": 1,
+        "room_heart_layouts": 1,
+        "room_max_half_tiles": 9,
+        "room_min_half_tiles": 7,
+        "room_props": {
+          "fire_damage_half_hearts": 1,
+          "layouts": 1,
+          "rewards": true
+        },
+        "room_size_scale": 1.1,
+        "round_worm": {
+          "cycle_speed": 1,
+          "shot_speed": 1
+        },
+        "route_length_scale": 0.26,
+        "sacrifice": {
+          "enabled": false,
+          "health_cost": 2
+        },
+        "sad_onion_strength": 1,
+        "screw": {
+          "shot_speed_strength": 1,
+          "tears_strength": 1
+        },
+        "seeded_bosses": false,
+        "shop_bomb_price": 5,
+        "shop_collectible_pool": 1,
+        "shop_heart_price": 3,
+        "shop_key_price": 5,
+        "shop_level_override": -1,
+        "shop_soul_heart_price": 5,
+        "shop_upgrade_price": 15,
+        "shot_speed": 1.05,
+        "source_chest_pool_history": true,
+        "source_combat_room": true,
+        "source_floor_contents": true,
+        "source_room_locks": true,
+        "source_sacrifice_rooms": false,
+        "source_secret_rooms": true,
+        "source_shop_heart": true,
+        "source_shop_key": true,
+        "source_shop_variation": true,
+        "source_super_secret_rooms": true,
+        "source_treasure_upgrade": true,
+        "source_wooden_chest_loot": true,
+        "spider_movement_multiplier": 1,
+        "squeezy": {
+          "available": true,
+          "soul_hearts": 2,
+          "tears_strength": 1
+        },
+        "steam_sale_discounts": true,
+        "tears_per_second": 1.9272734,
+        "temperance": {
+          "blood_bag_strength": 1,
+          "break_scale": 1,
+          "card_price": 5,
+          "cycle_speed": 1,
+          "health_cost": 1,
+          "iv_cooldown": 0.5,
+          "outcome": 0,
+          "payout_scale": 1
+        },
+        "treasure_collectible_pool": 1,
+        "trinkets": {
+          "binding": 0,
+          "cancer_strength": 1,
+          "clear_rewards": true,
+          "whip_strength": 1
+        },
+        "wire_coat_hanger": {
+          "available": true,
+          "tears_strength": 1
+        },
+        "yum_heart": {
+          "binding": 0,
+          "healing": 2,
+          "recharge": 1
+        }
+      },
+      "schema_version": 75
+    },
+    "profile": "gds",
+    "revision": "gds-2eb73527e4fd1c8a-copies4",
+    "view": {
+      "fps_cap": 0,
+      "ground_detail": true,
+      "sandstorm": false,
+      "shot_size_percent": 35,
+      "style": "original",
+      "vegetation_percent": 250,
+      "visual_helpers": false
+    }
+  },
+  "format": "roughshod.overrides",
+  "name": "Canyon map 38-13-75",
+  "room_additions": [],
+  "schema_version": 3,
+  "settings": {
+    "balance_patch": [
+      {
+        "op": "replace",
+        "path": "/overrides/room_max_half_tiles",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/overrides/room_min_half_tiles",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/overrides/room_size_scale",
+        "value": 0.75
+      },
+      {
+        "op": "replace",
+        "path": "/resolved/room_max_half_tiles",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/resolved/room_min_half_tiles",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/resolved/room_size_scale",
+        "value": 0.75
+      }
+    ],
+    "canyon.rooms": 13,
+    "view": {
+      "fps_cap": 0,
+      "ground_detail": true,
+      "sandstorm": false,
+      "shot_size_percent": 35,
+      "style": "original",
+      "vegetation_percent": 250,
+      "visual_helpers": false
+    }
+  }
+}

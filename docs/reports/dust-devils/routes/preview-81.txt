@@ -1,0 +1,9 @@
+FAIL Canyon junction: missing actor -cottontail
+build/summit/canyon-play-81.log:TRAIL -cottontail floor 3 room 7 tick 1194 actor 22 type 29.0 state 7 flash 0 height 221 roll 0 attack -1 reveal 0
+build/summit/canyon-play-81.log:TRAIL -dustdown floor 3 room 7 tick 1210 actor 22 type 29.0 state 7 flash 0 height 85 roll 0 attack -1 reveal 0
+build/summit/canyon-play-81.log:TRAIL -tether floor 4 room 7 tick 55 actor 31 type 35.1 state 9 flash 0 height 150 roll 0 attack -1 reveal 0
+build/summit/canyon-play-81.log:TRAIL -falconer floor 4 room 7 tick 119 actor 17 type 35.0 state 0 flash 0 height 85 roll 0 attack -1 reveal 0
+build/switchback/canyon-play-81.log:TRAIL -cottontail floor 3 room 7 tick 512 actor 22 type 29.0 state 7 flash 0 height 221 roll 0 attack -1 reveal 0
+build/switchback/canyon-play-81.log:TRAIL -dustdown floor 3 room 7 tick 528 actor 22 type 29.0 state 7 flash 0 height 85 roll 0 attack -1 reveal 0
+build/switchback/canyon-play-81.log:TRAIL -tether floor 4 room 7 tick 335 actor 31 type 35.1 state 9 flash 0 height 150 roll 0 attack -1 reveal 0
+build/switchback/canyon-play-81.log:TRAIL -falconer floor 4 room 7 tick 376 actor 17 type 35.0 state 0 flash 0 height 85 roll 0 attack -1 reveal 0

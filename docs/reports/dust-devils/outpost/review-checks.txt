@@ -1,0 +1,2 @@
+PASS 1280 x 800 10 sections, 28 local links, section navigation, notes and JSON download
+PASS 390 x 844 10 sections, 28 local links, section navigation, notes and JSON download

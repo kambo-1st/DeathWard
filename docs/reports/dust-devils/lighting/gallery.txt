@@ -1,0 +1,2 @@
+PASS 1280 x 800 582 crops, all filters, both platforms, charts, deep link, zoom, 10 review sections, local links
+PASS 390 x 844 582 crops, all filters, both platforms, charts, deep link, zoom, 10 review sections, local links

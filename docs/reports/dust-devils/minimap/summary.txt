@@ -1,0 +1,5 @@
+range-map previous · 192 comparisons, 26 outside limits, mean ink error 4.312220, max 15.730349, min overlap 72.352390%, mean crop error 0.366475
+range-map current · 192 comparisons, 0 outside limits, mean ink error 3.220487, max 5.949833, min overlap 90.247350%, mean crop error 0.301162
+map previous · 20 comparisons, 0 outside limits, mean ink error 3.127054, max 6.726420, min overlap 91.851852%, mean crop error 0.406986
+map current · 20 comparisons, 0 outside limits, mean ink error 2.684293, max 5.381728, min overlap 92.560287%, mean crop error 0.360036
+PASS 212 matching desktop pairs and previous-renderer comparisons

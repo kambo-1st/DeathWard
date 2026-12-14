@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Canyon survey</title>
+<style>
+*{box-sizing:border-box}body{background:#1b1918;color:#f8eadd;font:16px/1.5 system-ui,sans-serif;margin:1.6rem auto;padding:0 1rem;max-width:1280px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
+a{color:#ffcb8b}h1{font:600 clamp(1.6rem,4vw,2.4rem) Georgia,serif;margin:0}p{color:#dfd3c7;margin:.65rem 0 1.2rem}
+button,select{background:#312d28;border:1px solid #6a5947;color:inherit;padding:.45rem .75rem;border-radius:.28rem;font:inherit;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{color:#24190e;background:#ffbe72;border-color:transparent}button:hover,select:hover{border-color:#ffbe72}
+figure{margin:.8rem 0;aspect-ratio:8/5;position:relative;background:#332b22;overflow:hidden}
+img{display:block;width:100%;height:100%;position:absolute;inset:0}
+#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+figure::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#ffe8bd;pointer-events:none}
+input{display:block;flex:1;min-width:100px;accent-color:#ffc37e;cursor:ew-resize}
+#split{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+figure:focus-within{outline:2px solid #ffc37e}footer{margin-top:1rem}footer,small{font-size:.92em;color:#d0b9a2}#range{flex-wrap:nowrap}
+nav .row{max-width:100%}
+@media(max-width:550px){nav .row:first-child{width:100%;flex-wrap:nowrap}select{flex:1;min-width:0}#range{font-size:.85em}#range input{min-width:3rem}}
+</style>
+<main>
+<header><h1>Canyon survey</h1><a href="../review.html">Review all ten decisions</a></header>
+<p>Inspect the cliff edge as the stair approach meets the side road. Both engines use the same room dimensions and camera. Roughshod keeps its ground and tracks. Scenery and actors are hidden for the cliff measurement.</p>
+<nav aria-label="View">
+<div class="row"><button id="prev" aria-label="Previous view">←</button><select aria-label="Camera and floor" id="view"></select><button id="next" aria-label="Next view">→</button></div>
+<div class="row"><button id="source" aria-pressed="true">Dust Devils</button><button id="before" aria-pressed="false">Previous build</button></div>
+</nav>
+<figure style="--x:50%">
+<img id="right" alt="Corrected Roughshod cliff">
+<img id="left" alt="Reference cliff">
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Move comparison divider">
+</figure>
+<div class="row" id="range"><a id="openLeft" href="#">Dust Devils</a><input type="range" min="0" max="100" value="50" aria-label="Left image width" id="width"><a id="openRight" href="#">Roughshod</a></div>
+<footer><span id="counter"></span><span>Drag across the picture or use the slider. Links open full resolution.</span><a href="README.md">Measurements</a></footer>
+</main>
+<script>
+const views=[];
+for(const [rooms,seed,scale] of [[9,42,110],[9,42,111],[10,72,110],[11,13,110],[12,255,150],[13,5,111],[14,42,75],[15,879,75],[15,879,150]]){
+  for(const [key,name] of [['floor','West mesa'],['entrance','Approach']])
+    views.push([key+'-'+scale+'-rooms'+rooms+'-seed'+seed, name+' · '+rooms+' rooms · '+scale+'% · seed '+seed, rooms===9 && scale===110]);
+}
+for(const [key,name] of [['bend','Bend'],['ridge','Ridge'],['perch','Perch'],['temple','Temple']])
+  views.push([key+'-110-floor',name+' · 15 rooms · 110% · seed 42',key==='bend']);
+const by=id=>document.getElementById(id);
+const view=by('view');
+for(const [key,label] of views)view.add(new Option(label,key));
+function show(index,prev=false){
+  const [key,label,hasBefore]=views[(index+views.length)%views.length];
+  view.value=key;
+  prev=prev&&hasBefore;
+  by('before').hidden=!hasBefore;
+  by('before').setAttribute('aria-pressed',String(prev));
+  by('source').setAttribute('aria-pressed',String(!prev));
+  by('left').src=by('openLeft').href=key+(prev?'-previous.png':'-dust-devils.png');
+  by('left').alt=(prev?'Previous Roughshod':'Dust Devils')+' · '+label;
+  by('right').src=by('openRight').href=key+'-roughshod.png';
+  by('openLeft').textContent=prev?'Previous build':'Dust Devils';
+  by('counter').textContent=(view.selectedIndex+1)+' of '+views.length;
+}
+by('prev').onclick=()=>show(view.selectedIndex-1);
+by('next').onclick=()=>show(view.selectedIndex+1);
+view.onchange=()=>show(view.selectedIndex);
+by('before').onclick=()=>show(view.selectedIndex,true);
+by('source').onclick=()=>show(view.selectedIndex);
+for(const id of ['width','split'])by(id).oninput=e=>{
+  by('width').value=by('split').value=e.target.value;
+  document.querySelector('figure').style.setProperty('--x',e.target.value+'%');
+};
+show(0);
+</script>
+</html>

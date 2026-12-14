@@ -1,0 +1,5 @@
+[(10485767, 'Roughshod | Canyon expedition', 1440)]
+10485767 1440 900
+PASS Linux game loaded the stair on floor 4 and retained the private copy.
+Automatic landing selection with --landing --short-dev
+PASS Linux game loaded the stair on floor 4 and retained the private copy.

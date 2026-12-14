@@ -1,0 +1,106 @@
+PASS canyon motion 839 inputs
+WALK seed 3 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 3 floor 2 scale 1.100000 rooms 11 boss 68
+WALK seed 3 floor 3 scale 1.100000 rooms 13 boss 20
+WALK seed 3 floor 4 scale 1.100000 rooms 15 boss 69
+PASS 3 scale 1.1 floors 4 visited 48 crossings 90 locked 8 keys 10
+WALK seed 3 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 3 floor 2 scale 0.750000 rooms 11 boss 68
+WALK seed 3 floor 3 scale 0.750000 rooms 13 boss 20
+WALK seed 3 floor 4 scale 0.750000 rooms 15 boss 69
+PASS 3 scale 0.75 floors 4 visited 48 crossings 90 locked 8 keys 10
+WALK seed 3 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 3 floor 2 scale 1.500000 rooms 11 boss 68
+WALK seed 3 floor 3 scale 1.500000 rooms 13 boss 20
+WALK seed 3 floor 4 scale 1.500000 rooms 15 boss 69
+PASS 3 scale 1.5 floors 4 visited 48 crossings 90 locked 8 keys 10
+WALK seed 13 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 13 floor 2 scale 1.100000 rooms 11 boss 20
+WALK seed 13 floor 3 scale 1.100000 rooms 12 boss 20
+WALK seed 13 floor 4 scale 1.100000 rooms 14 boss 68
+WALK seed 13 floor 5 scale 1.100000 rooms 15 boss 69
+PASS 13 scale 1.1 floors 5 visited 61 crossings 114 locked 11 keys 13
+WALK seed 13 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 13 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 13 floor 3 scale 0.750000 rooms 12 boss 20
+WALK seed 13 floor 4 scale 0.750000 rooms 14 boss 68
+WALK seed 13 floor 5 scale 0.750000 rooms 15 boss 69
+PASS 13 scale 0.75 floors 5 visited 61 crossings 114 locked 11 keys 13
+WALK seed 13 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 13 floor 2 scale 1.500000 rooms 11 boss 20
+WALK seed 13 floor 3 scale 1.500000 rooms 12 boss 20
+WALK seed 13 floor 4 scale 1.500000 rooms 14 boss 68
+WALK seed 13 floor 5 scale 1.500000 rooms 15 boss 69
+PASS 13 scale 1.5 floors 5 visited 61 crossings 114 locked 11 keys 13
+WALK seed 2 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 2 floor 2 scale 1.100000 rooms 10 boss 20
+WALK seed 2 floor 3 scale 1.100000 rooms 11 boss 20
+WALK seed 2 floor 4 scale 1.100000 rooms 13 boss 69
+WALK seed 2 floor 5 scale 1.100000 rooms 14 boss 69
+WALK seed 2 floor 6 scale 1.100000 rooms 15 boss 20
+PASS 2 scale 1.1 floors 6 visited 72 crossings 129 locked 13 keys 15
+WALK seed 2 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 2 floor 2 scale 0.750000 rooms 10 boss 20
+WALK seed 2 floor 3 scale 0.750000 rooms 11 boss 20
+WALK seed 2 floor 4 scale 0.750000 rooms 13 boss 69
+WALK seed 2 floor 5 scale 0.750000 rooms 14 boss 69
+WALK seed 2 floor 6 scale 0.750000 rooms 15 boss 20
+PASS 2 scale 0.75 floors 6 visited 72 crossings 129 locked 13 keys 15
+WALK seed 2 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 2 floor 2 scale 1.500000 rooms 10 boss 20
+WALK seed 2 floor 3 scale 1.500000 rooms 11 boss 20
+WALK seed 2 floor 4 scale 1.500000 rooms 13 boss 69
+WALK seed 2 floor 5 scale 1.500000 rooms 14 boss 69
+WALK seed 2 floor 6 scale 1.500000 rooms 15 boss 20
+PASS 2 scale 1.5 floors 6 visited 72 crossings 129 locked 13 keys 15
+WALK seed 42 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 42 floor 2 scale 1.100000 rooms 10 boss 20
+WALK seed 42 floor 3 scale 1.100000 rooms 11 boss 19
+WALK seed 42 floor 4 scale 1.100000 rooms 12 boss 19
+WALK seed 42 floor 5 scale 1.100000 rooms 13 boss 69
+WALK seed 42 floor 6 scale 1.100000 rooms 14 boss 20
+WALK seed 42 floor 7 scale 1.100000 rooms 15 boss 68
+PASS 42 scale 1.1 floors 7 visited 84 crossings 153 locked 16 keys 18
+WALK seed 42 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 42 floor 2 scale 0.750000 rooms 10 boss 20
+WALK seed 42 floor 3 scale 0.750000 rooms 11 boss 19
+WALK seed 42 floor 4 scale 0.750000 rooms 12 boss 19
+WALK seed 42 floor 5 scale 0.750000 rooms 13 boss 69
+WALK seed 42 floor 6 scale 0.750000 rooms 14 boss 20
+WALK seed 42 floor 7 scale 0.750000 rooms 15 boss 68
+PASS 42 scale 0.75 floors 7 visited 84 crossings 153 locked 16 keys 18
+WALK seed 42 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 42 floor 2 scale 1.500000 rooms 10 boss 20
+WALK seed 42 floor 3 scale 1.500000 rooms 11 boss 19
+WALK seed 42 floor 4 scale 1.500000 rooms 12 boss 19
+WALK seed 42 floor 5 scale 1.500000 rooms 13 boss 69
+WALK seed 42 floor 6 scale 1.500000 rooms 14 boss 20
+WALK seed 42 floor 7 scale 1.500000 rooms 15 boss 68
+PASS 42 scale 1.5 floors 7 visited 84 crossings 153 locked 16 keys 18
+WALK seed 879 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 879 floor 2 scale 1.100000 rooms 10 boss 20
+WALK seed 879 floor 3 scale 1.100000 rooms 11 boss 19
+WALK seed 879 floor 4 scale 1.100000 rooms 12 boss 68
+WALK seed 879 floor 5 scale 1.100000 rooms 13 boss 68
+WALK seed 879 floor 6 scale 1.100000 rooms 14 boss 20
+WALK seed 879 floor 7 scale 1.100000 rooms 15 boss 68
+WALK seed 879 floor 8 scale 1.100000 rooms 15 boss 20
+PASS 879 scale 1.1 floors 8 visited 99 crossings 187 locked 19 keys 21
+WALK seed 879 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 879 floor 2 scale 0.750000 rooms 10 boss 20
+WALK seed 879 floor 3 scale 0.750000 rooms 11 boss 19
+WALK seed 879 floor 4 scale 0.750000 rooms 12 boss 68
+WALK seed 879 floor 5 scale 0.750000 rooms 13 boss 68
+WALK seed 879 floor 6 scale 0.750000 rooms 14 boss 20
+WALK seed 879 floor 7 scale 0.750000 rooms 15 boss 68
+WALK seed 879 floor 8 scale 0.750000 rooms 15 boss 20
+PASS 879 scale 0.75 floors 8 visited 99 crossings 187 locked 19 keys 21
+WALK seed 879 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 879 floor 2 scale 1.500000 rooms 10 boss 20
+WALK seed 879 floor 3 scale 1.500000 rooms 11 boss 19
+WALK seed 879 floor 4 scale 1.500000 rooms 12 boss 68
+WALK seed 879 floor 5 scale 1.500000 rooms 13 boss 68
+WALK seed 879 floor 6 scale 1.500000 rooms 14 boss 20
+WALK seed 879 floor 7 scale 1.500000 rooms 15 boss 68
+WALK seed 879 floor 8 scale 1.500000 rooms 15 boss 20
+PASS 879 scale 1.5 floors 8 visited 99 crossings 187 locked 19 keys 21

@@ -1,0 +1,778 @@
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+room count 9 edges 10 start 0
+0 role=3 center=0.840843,0.85,24.6081 residents=0 secret=0 links: 0->4 3->3 4->1 5->7 6->6
+1 role=0 center=-47.0163,0.85,22.9496 residents=2 secret=0 links: 4->0 7->5
+2 role=0 center=-15,4.63189,0 residents=2 secret=0 links: 1->4 2->3
+3 role=0 center=15,4.13893,0 residents=2 secret=0 links: 2->2 3->0
+4 role=0 center=-0.840843,0.85,-24.6081 residents=2 secret=0 links: 0->0 1->2 8->5
+5 role=0 center=-46.9021,0.85,-24.4786 residents=20 secret=0 links: 7->1 8->4 9->8
+6 role=4 center=-0.822491,0.85,72.0818 residents=0 secret=0 links: 6->0
+7 role=1 center=48.9328,0.85,24.9098 residents=0 secret=0 links: 5->0
+8 role=2 center=-44.8612,0.85,-71.0172 residents=1 secret=0 links: 9->5
+SWEEP seed=1 rooms=9 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=43 area=174.805
+plateau 4 wall/cap joins=44 area=174.847
+CAMP ring 51.9804,-32.3143 wood 51.9804,-33.7543
+route 0 1->5 walk 1 / 1 blocked 0,0 at 0.418046,-7.9414 / 0.649519,7.91317
+route 1 1->2 walk 1 / 1 blocked 0,0 at -13.812,-13.0146 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 1 / 7 blocked 0,0 at 15,4 / 14.9999,13.5064
+route 4 0->1 walk 1 / 1 blocked 0,0 at 32.4212,-25.5288 / 15.5178,-25.8086
+route 5 0->4 walk 1 / 1 blocked 0,0 at 55.239,-8.66345 / 54.2844,5.58732
+route 6 0->6 walk 1 / 1 blocked 0,0 at 46.674,-45.4441 / 48.1025,-61.4487
+route 7 4->5 walk 1 / 1 blocked 0,0 at 34.2249,21.7918 / 17.0308,22.0376
+route 8 4->7 walk 1 / 1 blocked 0,0 at 71.0267,23.9552 / 83.7417,22.853
+route 9 5->8 walk 1 / 1 blocked 0,0 at -2.52998,36.1102 / -1.48075,48.3176
+SWEEP seed=2 rooms=10 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=43 area=176.276
+plateau 4 wall/cap joins=44 area=177.407
+CAMP ring -7.70255,18.6452 wood -7.70255,17.2052
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.296991,7.71206 / 0.640826,-7.6805
+route 1 1->2 walk 1 / 1 blocked 0,0 at -13.6815,-12.8121 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 9 blocked 0,0 at 15,4 / 14.9377,12.9008
+route 4 0->8 walk 1 / 1 blocked 0,0 at 2.017,40.2777 / 0.730814,56.1467
+route 5 0->4 walk 1 / 1 blocked 0,0 at -17.0449,25.6613 / -34.1611,25.5899
+route 6 0->5 walk 1 / 1 blocked 0,0 at 15.449,24.9231 / 33.6551,24.1628
+route 7 1->6 walk 1 / 1 blocked 0,0 at 17.0684,-25.4035 / 31.1069,-25.0227
+route 8 4->7 walk 1 / 1 blocked 0,0 at -62.2927,22.0965 / -77.584,22.7258
+route 9 5->6 walk 1 / 1 blocked 0,0 at 43.1329,7.1896 / 43.5391,-7.90624
+route 10 6->9 walk 1 / 1 blocked 0,0 at 59.286,-22.4453 / 78.0399,-23.3253
+SWEEP seed=7 rooms=11 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=44 area=174.863
+plateau 4 wall/cap joins=44 area=177.74
+CAMP ring -4.59634,15.9751 wood -4.59634,14.5351
+route 0 0->4 walk 1 / 1 blocked 0,0 at 0.542196,7.64216 / 0.699601,-7.60964
+route 1 4->2 walk 1 / 1 blocked 0,0 at -14.9396,-13.7061 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 2 / 7 blocked 0,0 at 15,4 / 12.4006,13.4458
+route 4 0->1 walk 1 / 1 blocked 0,0 at -19.0745,20.7989 / -33.3933,21.501
+route 5 1->5 walk 1 / 1 blocked 0,0 at -47.1134,36.6345 / -47.209,52.7755
+route 6 1->8 walk 1 / 1 blocked 0,0 at -65.9246,26.8693 / -83.5508,25.4383
+route 7 1->6 walk 1 / 1 blocked 0,0 at -52.3074,8.43638 / -50.7902,-7.80883
+route 8 4->6 walk 1 / 1 blocked 0,0 at -17.8552,-23.1718 / -32.2501,-22.7119
+route 9 4->7 walk 1 / 1 blocked 0,0 at 18.991,-23.8606 / 35.498,-24.1659
+route 10 5->9 walk 1 / 1 blocked 0,0 at -32.2309,75.1159 / -20.2843,74.2314
+route 11 7->10 walk 1 / 1 blocked 0,0 at 68.094,-21.3739 / 84.2223,-22.6247
+SWEEP seed=17 rooms=12 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=44 area=174.036
+plateau 4 wall/cap joins=43 area=177.479
+CAMP ring -7.02356,18.9887 wood -7.02356,17.5487
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.462809,8.04071 / 0.384869,-8.03625
+route 1 1->2 walk 1 / 1 blocked 0,0 at -13.738,-12.8407 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 7 blocked 0,0 at 15,4 / 14.9883,13.7293
+route 4 0->4 walk 1 / 1 blocked 0,0 at 16.1108,23.4439 / 32.6959,23.8328
+route 5 1->10 walk 1 / 1 blocked 0,0 at -4.36468,-40.4747 / -3.62733,-52.8069
+route 6 1->5 walk 1 / 1 blocked 0,0 at 16.4256,-25.4007 / 33.5283,-24.5163
+route 7 4->5 walk 1 / 1 blocked 0,0 at 49.4931,8.13977 / 48.9448,-7.17069
+route 8 4->7 walk 1 / 1 blocked 0,0 at 51.3668,40.6714 / 49.6081,56.4883
+route 9 5->6 walk 1 / 1 blocked 0,0 at 61.6158,-26.7277 / 78.2012,-26.3421
+route 10 6->11 walk 1 / 1 blocked 0,0 at 92.4922,-8.07154 / 92.7801,8.86658
+route 11 7->8 walk 1 / 1 blocked 0,0 at 44.5347,84.7852 / 45.506,98.1526
+route 12 7->9 walk 1 / 1 blocked 0,0 at 32.8623,67.0065 / 15.3489,68.0725
+SWEEP seed=42 rooms=13 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=45 area=174.714
+plateau 4 wall/cap joins=43 area=177.193
+plateau 9 wall/cap joins=54 area=188.355
+CAMP ring 43.0703,16.5568 wood 43.0703,15.1168
+route 0 4->6 walk 1 / 1 blocked 0,0 at -0.419115,8.68639 / -0.472218,-8.67604
+route 1 6->2 walk 1 / 1 blocked 0,0 at -13.7744,-12.8943 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->4 walk 1 / 7 blocked 0,0 at 15,4 / 14.9363,13.7426
+route 4 0->1 walk 1 / 1 blocked 0,0 at 64.0492,24.7585 / 80.0391,23.6625
+route 5 0->10 walk 1 / 1 blocked 0,0 at 53.7725,36.0568 / 51.9165,51.4851
+route 6 0->4 walk 1 / 1 blocked 0,0 at 35.9154,23.725 / 18.77,23.6778
+route 7 0->5 walk 1 / 1 blocked 0,0 at 52.5844,7.73831 / 51.7385,-6.01938
+route 8 1->11 walk 1 / 1 blocked 0,0 at 108.082,17.9147 / 127.991,18.4979
+route 9 5->9 walk 1 / 1 blocked 0,0 at 63.5636,-25.5559 / 82.4522,-24.3205
+route 10 5->6 walk 1 / 1 blocked 0,0 at 35.4802,-24.3592 / 18.2199,-24.9933
+route 11 6->7 walk 1 / 1 blocked 0,0 at -3.76268,-41.3314 / -1.54943,-54.3283
+route 12 7->12 walk 1 / 1 blocked 0,0 at 21.3427,-74.1682 / 35.7923,-72.7831
+route 13 7->8 walk 1 / 1 blocked 0,0 at 3.65373,-86.0002 / 3.75869,-95.9975
+SWEEP seed=72 rooms=14 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=42 area=172.597
+plateau 4 wall/cap joins=44 area=175.266
+plateau 9 wall/cap joins=54 area=188.556
+plateau 10 wall/cap joins=52 area=234.718
+CAMP ring 5.71689,64.8951 wood 5.71689,63.4551
+route 0 1->6 walk 1 / 1 blocked 0,0 at -0.690381,8.04871 / -0.328529,-8.05706
+route 1 6->2 walk 2 / 2 blocked 0,0 at -12.4683,-13.8841 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 2 / 9 blocked 0,0 at 15,4 / 13.3043,25.4872
+route 4 0->1 walk 1 / 1 blocked 0,0 at -2.29883,58.9269 / -2.106,45.021
+route 5 0->12 walk 1 / 1 blocked 0,0 at -1.49419,87.0722 / -0.701833,100.285
+route 6 0->11 walk 1 / 1 blocked 0,0 at 14.9363,69.4446 / 30.7091,70.2017
+route 7 0->4 walk 1 / 1 blocked 0,0 at -13.254,70.7858 / -31.1578,71.5921
+route 8 1->5 walk 1 / 1 blocked 0,0 at 13.8589,25.5077 / 32.8224,25.6142
+route 9 4->10 walk 1 / 1 blocked 0,0 at -47.9387,86.9925 / -47.2255,102.038
+route 10 5->7 walk 1 / 1 blocked 0,0 at 54.1013,7.74443 / 53.1184,-7.17557
+route 11 6->7 walk 1 / 1 blocked 0,0 at 14.2262,-22.5032 / 32.8833,-22.5495
+route 12 7->13 walk 1 / 1 blocked 0,0 at 69.7721,-26.4472 / 85.7706,-25.6998
+route 13 7->8 walk 1 / 1 blocked 0,0 at 52.2955,-39.044 / 52.4155,-49.0404
+route 14 4->9 walk 1 / 1 blocked 0,0 at -58.6181,72.9408 / -68.618,72.9455
+SWEEP seed=153 rooms=15 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=44 area=175.351
+plateau 4 wall/cap joins=44 area=174.385
+plateau 9 wall/cap joins=53 area=190.379
+plateau 10 wall/cap joins=54 area=235.624
+plateau 11 wall/cap joins=57 area=229.971
+CAMP ring -54.8086,18.2038 wood -54.8086,16.7638
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.597141,8.66931 / -0.694641,-8.64
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.1346,-21.5637 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 8 blocked 0,0 at 15,4 / 13.799,12.8919
+route 4 0->1 walk 1 / 1 blocked 0,0 at -31.7003,24.8577 / -13.4781,25.0007
+route 5 0->4 walk 1 / 1 blocked 0,0 at -45.0234,7.10375 / -46.9766,-7.23778
+route 6 1->12 walk 1 / 1 blocked 0,0 at 3.91761,41.3029 / 2.12823,53.216
+route 7 4->6 walk 1 / 1 blocked 0,0 at -65.9511,-25.4165 / -81.4142,-24.4762
+route 8 4->5 walk 1 / 1 blocked 0,0 at -33.4753,-20.381 / -14.6197,-21.533
+route 9 5->11 walk 1 / 1 blocked 0,0 at 13.4532,-24.5467 / 28.4712,-24.3051
+route 10 5->13 walk 1 / 1 blocked 0,0 at -5.30706,-36.7422 / -4.53833,-50.048
+route 11 6->7 walk 1 / 1 blocked 0,0 at -97.9365,-8.63873 / -97.1396,6.00194
+route 12 7->14 walk 1 / 1 blocked 0,0 at -99.9336,38.5018 / -98.7105,53.9505
+route 13 6->8 walk 1 / 1 blocked 0,0 at -96.6294,-36.1496 / -96.7881,-46.1433
+route 14 7->9 walk 1 / 1 blocked 0,0 at -108.564,24.374 / -118.54,24.6869
+route 15 4->10 walk 1 / 1 blocked 0,0 at -49.3529,-34.6234 / -49.2902,-44.6224
+SWEEP seed=2 rooms=9 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=43 area=176.276
+plateau 4 wall/cap joins=44 area=177.407
+CAMP ring 28.9803,-9.2796 wood 30.9003,-9.2796
+route 0 4->5 walk 1 / 1 blocked 0,0 at -0.239302,-8.2224 / 0.918091,8.16859
+route 1 4->2 walk 2 / 2 blocked 0,0 at -9.32327,-13.9027 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 2 / 8 blocked 0,0 at 15,4 / 9.67785,17.4164
+route 4 0->1 walk 1 / 1 blocked 0,0 at 37.0091,-7.08959 / 35.5556,7.87233
+route 5 0->4 walk 1 / 1 blocked 0,0 at 25.7415,-17.5186 / 7.30425,-17.4042
+route 6 0->7 walk 1 / 1 blocked 0,0 at 31.6196,-24.6896 / 33.6684,-38.0062
+route 7 0->6 walk 1 / 1 blocked 0,0 at 43.0364,-19.9685 / 61.1272,-19.0772
+route 8 1->5 walk 1 / 1 blocked 0,0 at 25.0729,17.7289 / 10.0384,17.4236
+route 9 5->8 walk 1 / 1 blocked 0,0 at -7.28223,15.6312 / -28.2661,15.5752
+SWEEP seed=3 rooms=10 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=43 area=178.23
+plateau 4 wall/cap joins=44 area=173.401
+CAMP ring -4.99058,10.3703 wood -4.99058,8.93029
+route 0 0->4 walk 1 / 1 blocked 0,0 at -0.407706,8.08043 / -0.321178,-8.07753
+route 1 4->2 walk 2 / 2 blocked 0,0 at -7.55471,-14.2651 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 2 / 8 blocked 0,0 at 15,4 / 7.73189,15.4787
+route 4 0->1 walk 1 / 1 blocked 0,0 at 8.84498,15.5206 / 22.5931,16.6079
+route 5 0->7 walk 1 / 1 blocked 0,0 at -8.52704,17.8621 / -22.8371,17.9062
+route 6 0->5 walk 1 / 1 blocked 0,0 at 1.97814,25.5303 / -0.0044418,42.19
+route 7 1->6 walk 1 / 1 blocked 0,0 at 34.8779,9.09793 / 33.5905,-8.14601
+route 8 4->6 walk 1 / 1 blocked 0,0 at 8.54859,-17.7394 / 23.0547,-17.4174
+route 9 5->8 walk 1 / 1 blocked 0,0 at 6.90842,54.2258 / 21.4192,52.8347
+route 10 6->9 walk 1 / 1 blocked 0,0 at 35.2817,-25.6753 / 35.8492,-39.2794
+SWEEP seed=8 rooms=11 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=44 area=178.539
+plateau 4 wall/cap joins=44 area=175.315
+CAMP ring 0.153706,-21.7434 wood 0.153706,-23.1834
+route 0 0->4 walk 1 / 1 blocked 0,0 at 0.139957,-7.82033 / 0.809027,7.76767
+route 1 0->2 walk 2 / 2 blocked 0,0 at -9.15262,-13.7348 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->4 walk 2 / 7 blocked 0,0 at 15,4 / 9.15262,13.7348
+route 4 0->1 walk 1 / 1 blocked 0,0 at -3.70508,-25.1364 / -2.87273,-40.008
+route 5 1->5 walk 1 / 1 blocked 0,0 at -10.2687,-50.8061 / -26.8139,-49.1335
+route 6 1->7 walk 1 / 1 blocked 0,0 at -5.09465,-57.513 / -2.88282,-70.4675
+route 7 4->9 walk 1 / 1 blocked 0,0 at -1.97643,24.9352 / -2.80868,39.6808
+route 8 4->8 walk 1 / 1 blocked 0,0 at -7.74016,16.9858 / -26.7784,15.7063
+route 9 5->6 walk 1 / 1 blocked 0,0 at -31.5978,-56.0062 / -32.1822,-71.6695
+route 10 6->10 walk 1 / 1 blocked 0,0 at -42.4179,-84.0107 / -56.5652,-84.7978
+route 11 6->7 walk 1 / 1 blocked 0,0 at -25.0571,-77.9535 / -8.67213,-78.1859
+SWEEP seed=18 rooms=12 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=44 area=178.494
+plateau 4 wall/cap joins=43 area=174.002
+CAMP ring -30.3213,-21.8429 wood -30.3213,-23.2829
+route 0 4->5 walk 1 / 1 blocked 0,0 at -0.404894,-8.48474 / -0.256003,8.48517
+route 1 4->2 walk 2 / 2 blocked 0,0 at -8.24021,-16.3297 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 2 / 7 blocked 0,0 at 15,4 / 8.22626,15.7241
+route 4 0->1 walk 1 / 1 blocked 0,0 at -35.0958,-25.3066 / -33.7605,-40.221
+route 5 0->4 walk 1 / 1 blocked 0,0 at -22.7542,-15.6041 / -8.61444,-16.3073
+route 6 1->8 walk 1 / 1 blocked 0,0 at -35.981,-57.6759 / -34.7675,-70.1285
+route 7 1->10 walk 1 / 1 blocked 0,0 at -40.3232,-44.9221 / -57.946,-45.358
+route 8 1->7 walk 1 / 1 blocked 0,0 at -22.9439,-52.2995 / -4.96941,-49.2686
+route 9 4->7 walk 1 / 1 blocked 0,0 at -2.39484,-25.9364 / 0.305832,-37.9446
+route 10 5->6 walk 1 / 1 blocked 0,0 at 3.06004,25.7546 / 2.62009,39.3597
+route 11 5->9 walk 1 / 1 blocked 0,0 at 8.57918,15.7358 / 25.3641,14.9605
+route 12 6->11 walk 1 / 1 blocked 0,0 at -7.42162,45.9154 / -22.428,46.3032
+SWEEP seed=43 rooms=13 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=44 area=179.255
+plateau 4 wall/cap joins=44 area=178.523
+plateau 9 wall/cap joins=53 area=188.899
+CAMP ring -6.7368,-52.9467 wood -6.7368,-51.5067
+route 0 6->7 walk 1 / 1 blocked 0,0 at 0.350973,-8.59987 / 0.239471,8.59948
+route 1 6->2 walk 2 / 2 blocked 0,0 at -7.52417,-14.5254 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->7 walk 2 / 8 blocked 0,0 at 15,4 / 8.41059,16.856
+route 4 0->1 walk 1 / 1 blocked 0,0 at 8.9432,-51.163 / 26.9731,-48.5306
+route 5 0->10 walk 1 / 1 blocked 0,0 at -8.48253,-43.4673 / -24.929,-44.2556
+route 6 1->4 walk 1 / 1 blocked 0,0 at 39.7525,-37.1235 / 38.4507,-24.2259
+route 7 1->11 walk 1 / 1 blocked 0,0 at 44.3764,-42.0517 / 61.4254,-44.1133
+route 8 4->5 walk 1 / 1 blocked 0,0 at 40.3434,-6.70752 / 38.9884,8.51787
+route 9 4->6 walk 1 / 1 blocked 0,0 at 27.555,-17.2354 / 8.64954,-17.5815
+route 10 5->9 walk 1 / 1 blocked 0,0 at 45.4968,14.3729 / 60.7549,15.0016
+route 11 5->7 walk 1 / 1 blocked 0,0 at 28.1846,16.568 / 8.7008,16.8613
+route 12 7->12 walk 1 / 1 blocked 0,0 at -8.62583,17.8363 / -27.9076,17.368
+route 13 1->8 walk 1 / 1 blocked 0,0 at 37.4271,-53.926 / 37.8752,-63.8752
+SWEEP seed=73 rooms=14 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=43 area=176.357
+plateau 4 wall/cap joins=45 area=178.992
+plateau 9 wall/cap joins=55 area=188.589
+plateau 10 wall/cap joins=55 area=238.765
+CAMP ring 27.7213,-19.0596 wood 25.8213,-19.0596
+route 0 4->5 walk 1 / 1 blocked 0,0 at -0.270694,-7.69469 / -0.901719,7.62793
+route 1 4->2 walk 2 / 2 blocked 0,0 at -6.60636,-15.636 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 3 / 6 blocked 0,0 at 15,4 / 6.65943,16.401
+route 4 0->1 walk 1 / 1 blocked 0,0 at 36.8474,-8.53186 / 36.1787,5.46129
+route 5 0->4 walk 1 / 1 blocked 0,0 at 24.4012,-15.4428 / 9.67811,-15.6548
+route 6 1->5 walk 1 / 1 blocked 0,0 at 25.9703,15.754 / 7.69603,16.375
+route 7 4->6 walk 1 / 1 blocked 0,0 at -7.75455,-15.6421 / -25.5237,-17.2738
+route 8 4->10 walk 1 / 1 blocked 0,0 at 4.7968,-25.1107 / 3.15198,-39.2229
+route 9 5->11 walk 1 / 1 blocked 0,0 at 2.75367,24.8986 / 2.27613,39.1018
+route 10 5->7 walk 1 / 1 blocked 0,0 at -9.64633,17.5266 / -23.418,17.2666
+route 11 6->12 walk 1 / 1 blocked 0,0 at -37.38,-27.2127 / -36.3609,-42.8048
+route 12 7->13 walk 1 / 1 blocked 0,0 at -29.3766,25.5003 / -29.5957,37.2896
+route 13 0->8 walk 1 / 1 blocked 0,0 at 31.6127,-25.1828 / 31.2624,-35.1519
+route 14 7->9 walk 1 / 1 blocked 0,0 at -40.1105,15.3455 / -50.0826,15.0127
+SWEEP seed=154 rooms=15 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=44 area=175.764
+plateau 4 wall/cap joins=43 area=175.699
+plateau 9 wall/cap joins=54 area=184.947
+plateau 10 wall/cap joins=55 area=232.541
+plateau 11 wall/cap joins=56 area=234.002
+CAMP ring -7.08558,46.3482 wood -7.08558,47.7882
+route 0 4->6 walk 1 / 1 blocked 0,0 at 0.127113,8.52104 / -0.923989,-8.46388
+route 1 6->2 walk 2 / 2 blocked 0,0 at -8.8581,-16.2692 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->4 walk 2 / 6 blocked 0,0 at 15,4 / 8.90845,17.5362
+route 4 0->1 walk 1 / 1 blocked 0,0 at -4.46045,56.6683 / -3.24964,71.0706
+route 5 0->4 walk 1 / 1 blocked 0,0 at -2.33553,39.1582 / -0.701764,25.7523
+route 6 1->13 walk 1 / 1 blocked 0,0 at 7.66615,83.03 / 24.9263,81.5015
+route 7 4->5 walk 1 / 1 blocked 0,0 at -7.40293,18.1103 / -25.5744,17.3785
+route 8 4->12 walk 1 / 1 blocked 0,0 at 10.0313,17.4815 / 26.222,15.753
+route 9 5->11 walk 1 / 1 blocked 0,0 at -37.3587,25.382 / -36.1632,40.7635
+route 10 5->7 walk 1 / 1 blocked 0,0 at -36.7573,7.93884 / -35.8921,-10.4507
+route 11 6->7 walk 1 / 1 blocked 0,0 at -10.039,-16.2883 / -25.9991,-17.8203
+route 12 7->14 walk 1 / 1 blocked 0,0 at -43.4131,-21.1718 / -57.7267,-20.7714
+route 13 7->8 walk 1 / 1 blocked 0,0 at -35.5821,-27.155 / -35.8222,-37.1405
+route 14 5->9 walk 1 / 1 blocked 0,0 at -42.2409,17.7815 / -52.2208,18.0642
+route 15 6->10 walk 1 / 1 blocked 0,0 at 0.0763599,-25.1702 / 0.409195,-35.1423
+SWEEP seed=3 rooms=9 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=43 area=178.23
+plateau 4 wall/cap joins=44 area=173.401
+CAMP ring 43.721,15.6864 wood 43.721,14.2464
+route 0 4->5 walk 1 / 1 blocked 0,0 at 0.254295,8.42206 / -0.664415,-8.38249
+route 1 5->2 walk 1 / 1 blocked 0,0 at -13.8728,-13.0695 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->4 walk 1 / 7 blocked 0,0 at 15,4 / 14.9847,13.4164
+route 4 0->1 walk 1 / 1 blocked 0,0 at 46.0847,7.07234 / 46.9961,-5.74234
+route 5 0->7 walk 1 / 1 blocked 0,0 at 62.0062,19.1823 / 78.7223,20.1337
+route 6 0->4 walk 1 / 1 blocked 0,0 at 33.4896,20.4969 / 17.8636,21.2511
+route 7 0->6 walk 1 / 1 blocked 0,0 at 51.5237,35.5475 / 50.6932,50.9683
+route 8 1->5 walk 1 / 1 blocked 0,0 at 35.4616,-24.2671 / 14.9117,-25.6237
+route 9 5->8 walk 1 / 1 blocked 0,0 at -5.0015,-45.8139 / -3.28918,-59.4061
+SWEEP seed=4 rooms=10 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=42 area=174.565
+plateau 4 wall/cap joins=44 area=176.296
+CAMP ring -8.34799,18.2446 wood -8.34799,16.8046
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.784688,7.6389 / 0.273088,-7.66323
+route 1 1->2 walk 1 / 1 blocked 0,0 at -13.7943,-12.822 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 7 blocked 0,0 at 15,4 / 14.9729,13.3563
+route 4 0->4 walk 1 / 1 blocked 0,0 at -18.0681,23.4371 / -35.6013,23.6934
+route 5 0->7 walk 1 / 1 blocked 0,0 at 19.1788,21.2124 / 33.7276,21.7598
+route 6 0->5 walk 1 / 1 blocked 0,0 at -1.54123,36.1178 / -0.795718,50.1873
+route 7 1->8 walk 1 / 1 blocked 0,0 at 4.77566,-40.334 / 3.69441,-56.5908
+route 8 4->6 walk 1 / 1 blocked 0,0 at -52.2063,38.08 / -51.3558,49.0106
+route 9 5->6 walk 1 / 1 blocked 0,0 at -17.1645,72.1982 / -33.7736,70.067
+route 10 6->9 walk 1 / 1 blocked 0,0 at -50.4734,86.2471 / -49.1968,104.619
+SWEEP seed=9 rooms=11 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=44 area=179.259
+plateau 4 wall/cap joins=43 area=174.409
+CAMP ring 39.5109,-31.1261 wood 39.5109,-32.5661
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.205053,-8.54533 / -1.1354,8.45195
+route 1 1->2 walk 2 / 2 blocked 0,0 at -10.7724,-15.6314 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 2 / 8 blocked 0,0 at 15,4 / 11.5013,27.0681
+route 4 0->1 walk 1 / 1 blocked 0,0 at 32.1662,-25.2495 / 16.0847,-26.0754
+route 5 0->4 walk 1 / 1 blocked 0,0 at 49.4265,-44.6061 / 47.9907,-57.0438
+route 6 1->6 walk 1 / 1 blocked 0,0 at -2.54352,-45.8176 / -1.37212,-58.1362
+route 7 4->9 walk 1 / 1 blocked 0,0 at 41.8603,-94.3727 / 43.9806,-110.912
+route 8 4->6 walk 1 / 1 blocked 0,0 at 30.2333,-73.6132 / 16.1443,-74.7981
+route 9 5->8 walk 1 / 1 blocked 0,0 at 12.3367,26.9989 / 34.0264,25.2868
+route 10 5->7 walk 1 / 1 blocked 0,0 at 3.62986,45.4721 / 3.21468,58.3812
+route 11 7->10 walk 1 / 1 blocked 0,0 at -12.412,70.3375 / -28.0426,71.5147
+SWEEP seed=19 rooms=12 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=44 area=174.333
+plateau 4 wall/cap joins=43 area=172.649
+CAMP ring -7.51734,18.8233 wood -7.51734,17.3833
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.5018,7.72904 / 0.70173,-7.69834
+route 1 1->2 walk 1 / 1 blocked 0,0 at -14.9629,-12.9384 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 7 blocked 0,0 at 15,4 / 13.6969,12.8269
+route 4 0->4 walk 1 / 1 blocked 0,0 at 2.9073,40.5036 / 2.3739,56.5175
+route 5 1->10 walk 1 / 1 blocked 0,0 at -18.0142,-25.5483 / -35.7599,-26.3373
+route 6 4->5 walk 1 / 1 blocked 0,0 at -4.23219,93.8053 / -2.84627,107.2
+route 7 4->7 walk 1 / 1 blocked 0,0 at 19.172,79.5264 / 30.3156,78.3372
+route 8 4->9 walk 1 / 1 blocked 0,0 at -18.0882,70.6486 / -33.7988,71.6549
+route 9 5->6 walk 1 / 1 blocked 0,0 at 18.0959,124.949 / 30.7742,124.281
+route 10 5->8 walk 1 / 1 blocked 0,0 at -19.0435,125.817 / -34.6031,124.901
+route 11 6->11 walk 1 / 1 blocked 0,0 at 68.0968,119.513 / 82.9159,120.531
+route 12 6->7 walk 1 / 1 blocked 0,0 at 53.7756,107.842 / 52.7777,93.2596
+SWEEP seed=44 rooms=13 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=43 area=174.588
+plateau 4 wall/cap joins=43 area=178.65
+plateau 9 wall/cap joins=54 area=187.153
+CAMP ring -9.61406,18.2649 wood -9.61406,16.8249
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.405526,7.69307 / 0.737212,-7.65566
+route 1 1->2 walk 1 / 1 blocked 0,0 at -14.9447,-12.9529 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 2 / 7 blocked 0,0 at 15,4 / 12.3777,13.4775
+route 4 0->9 walk 1 / 1 blocked 0,0 at -3.18893,36.1273 / -2.28344,50.7471
+route 5 0->4 walk 1 / 1 blocked 0,0 at -19.3201,23.9031 / -32.9494,23.9735
+route 6 1->6 walk 1 / 1 blocked 0,0 at 5.27705,-44.9854 / 3.65575,-60.0744
+route 7 1->10 walk 1 / 1 blocked 0,0 at 19.3945,-25.9106 / 35.0894,-26.766
+route 8 1->5 walk 1 / 1 blocked 0,0 at -17.9099,-25.7215 / -32.219,-26.2136
+route 9 4->5 walk 1 / 1 blocked 0,0 at -52.5306,9.41712 / -51.5089,-8.38183
+route 10 4->11 walk 1 / 1 blocked 0,0 at -65.9574,24.9313 / -80.7808,23.2531
+route 11 5->7 walk 1 / 1 blocked 0,0 at -46.2235,-45.6622 / -47.225,-59.7167
+route 12 6->7 walk 1 / 1 blocked 0,0 at -17.8544,-71.8084 / -32.5809,-73.3192
+route 13 7->12 walk 1 / 1 blocked 0,0 at -65.552,-80.5549 / -79.3829,-78.86
+route 14 7->8 walk 1 / 1 blocked 0,0 at -49.2909,-91.883 / -49.3221,-101.883
+SWEEP seed=74 rooms=14 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=44 area=176.502
+plateau 4 wall/cap joins=44 area=174.324
+plateau 9 wall/cap joins=53 area=186.16
+plateau 10 wall/cap joins=52 area=235.218
+CAMP ring -7.79424,-31.8997 wood -7.79424,-33.3397
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.238016,-7.98473 / 0.640174,7.95831
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.8262,-13.0333 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 14.8937,13.2615
+route 4 0->4 walk 1 / 1 blocked 0,0 at 15.5045,-25.3219 / 31.8755,-25.8865
+route 5 1->5 walk 1 / 1 blocked 0,0 at 17.347,20.6052 / 33.7509,21.4108
+route 6 1->6 walk 1 / 1 blocked 0,0 at -15.4956,20.611 / -30.9924,21.0066
+route 7 4->12 walk 1 / 1 blocked 0,0 at 49.1906,-45.3905 / 47.5523,-61.2142
+route 8 4->5 walk 1 / 1 blocked 0,0 at 50.315,-8.15578 / 49.3879,8.21941
+route 9 5->11 walk 1 / 1 blocked 0,0 at 62.1584,25.5898 / 77.0638,25.0865
+route 10 5->10 walk 1 / 1 blocked 0,0 at 50.5159,36.7336 / 49.6387,50.587
+route 11 6->7 walk 1 / 1 blocked 0,0 at -44.5221,7.5633 / -45.5829,-7.78648
+route 12 7->13 walk 1 / 1 blocked 0,0 at -65.2907,-30.4568 / -81.8949,-28.0209
+route 13 7->8 walk 1 / 1 blocked 0,0 at -50.3574,-44.3529 / -50.5375,-54.3448
+route 14 6->9 walk 1 / 1 blocked 0,0 at -63.1789,23.2752 / -73.1713,23.4496
+SWEEP seed=155 rooms=15 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=43 area=173.478
+plateau 4 wall/cap joins=43 area=176.198
+plateau 9 wall/cap joins=53 area=189.052
+plateau 10 wall/cap joins=54 area=233.364
+plateau 11 wall/cap joins=54 area=231.043
+CAMP ring -56.2378,19.5307 wood -56.2378,18.0907
+route 0 6->7 walk 1 / 1 blocked 0,0 at 0.97858,8.58203 / 0.346032,-8.61034
+route 1 7->2 walk 2 / 2 blocked 0,0 at -13.9526,-23.7924 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 1 / 8 blocked 0,0 at 15,4 / 13.9682,23.0828
+route 4 0->1 walk 1 / 1 blocked 0,0 at -49.5072,6.61602 / -48.2926,-7.21316
+route 5 0->4 walk 1 / 1 blocked 0,0 at -49.9669,39.6907 / -48.5957,53.8717
+route 6 1->13 walk 1 / 1 blocked 0,0 at -60.3073,-21.4988 / -81.579,-23.7337
+route 7 1->7 walk 1 / 1 blocked 0,0 at -31.7258,-22.6984 / -14.6763,-23.7286
+route 8 4->12 walk 1 / 1 blocked 0,0 at -59.7199,75.9883 / -81.3671,73.8845
+route 9 4->5 walk 1 / 1 blocked 0,0 at -31.1659,75.6372 / -15.3771,74.6398
+route 10 4->11 walk 1 / 1 blocked 0,0 at -42.0657,91.2015 / -43.6531,105.933
+route 11 5->6 walk 1 / 1 blocked 0,0 at 3.39615,54.2002 / 2.59906,41.5408
+route 12 6->14 walk 1 / 1 blocked 0,0 at 14.6617,23.132 / 32.263,23.0426
+route 13 1->8 walk 1 / 1 blocked 0,0 at -45.5337,-39.3425 / -45.4787,-49.3418
+route 14 0->9 walk 1 / 1 blocked 0,0 at -60.9004,22.4328 / -70.8978,22.3298
+route 15 7->10 walk 1 / 1 blocked 0,0 at -2.45678,-40.7863 / -2.70196,-50.7712
+SWEEP seed=4 rooms=9 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=42 area=174.565
+plateau 4 wall/cap joins=44 area=176.296
+CAMP ring -8.0098,33.2053 wood -8.0098,31.7653
+route 0 0->4 walk 1 / 1 blocked 0,0 at 0.884819,8.13782 / 0.323607,-8.16665
+route 1 4->2 walk 1 / 1 blocked 0,0 at -14.9506,-13.8417 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 7 blocked 0,0 at 15,4 / 14.9528,13.8576
+route 4 0->1 walk 1 / 1 blocked 0,0 at -27.7802,35.8352 / -40.5105,36.0143
+route 5 0->7 walk 1 / 1 blocked 0,0 at 29.5501,36.5969 / 44.1921,37.2351
+route 6 0->6 walk 1 / 1 blocked 0,0 at -4.52388,65.3904 / -3.6257,81.2794
+route 7 1->5 walk 1 / 1 blocked 0,0 at -65.4672,8.15199 / -65.9479,-8.93663
+route 8 4->5 walk 1 / 1 blocked 0,0 at -29.5323,-36.2794 / -39.0247,-36.5199
+route 9 5->8 walk 1 / 1 blocked 0,0 at -65.5711,-66.4145 / -67.3733,-81.0164
+SWEEP seed=5 rooms=10 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=44 area=176.236
+plateau 4 wall/cap joins=43 area=172.085
+CAMP ring -7.36985,-41.7657 wood -7.36985,-43.2057
+route 0 0->1 walk 1 / 1 blocked 0,0 at 0.518559,-7.82341 / 0.576163,7.80891
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.7908,-13.8555 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 14.9905,13.9211
+route 4 0->8 walk 1 / 1 blocked 0,0 at 2.85517,-65.2304 / 1.50381,-80.8084
+route 5 1->4 walk 1 / 1 blocked 0,0 at 29.1357,37.6214 / 45.5283,37.4538
+route 6 1->6 walk 1 / 1 blocked 0,0 at -1.75778,65.1492 / -1.12601,77.8159
+route 7 4->5 walk 1 / 1 blocked 0,0 at 79.2628,65.4679 / 78.3475,81.2254
+route 8 4->7 walk 1 / 1 blocked 0,0 at 77.4592,8.06079 / 75.8141,-9.10061
+route 9 5->6 walk 1 / 1 blocked 0,0 at 46.4659,111.904 / 29.7416,110.253
+route 10 6->9 walk 1 / 1 blocked 0,0 at -27.3267,111.406 / -43.7484,110.309
+SWEEP seed=10 rooms=11 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=175.735
+plateau 4 wall/cap joins=43 area=177.015
+CAMP ring 67.2006,29.7114 wood 67.2006,28.2714
+route 0 1->6 walk 1 / 1 blocked 0,0 at 0.446986,7.8373 / 0.454621,-7.82976
+route 1 6->2 walk 1 / 1 blocked 0,0 at -14.9977,-13.81 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 14.9933,13.8915
+route 4 0->1 walk 1 / 1 blocked 0,0 at 45.4606,37.295 / 28.3666,37.1796
+route 5 0->4 walk 1 / 1 blocked 0,0 at 70.7204,63.7461 / 71.8161,77.7808
+route 6 1->5 walk 1 / 1 blocked 0,0 at -3.0103,65.1694 / -2.13751,81.1117
+route 7 4->5 walk 1 / 1 blocked 0,0 at 46.5118,104.34 / 28.8749,106.038
+route 8 4->8 walk 1 / 1 blocked 0,0 at 103.869,110.669 / 118.087,110.371
+route 9 5->7 walk 1 / 1 blocked 0,0 at -28.2109,105.663 / -45.8585,105.625
+route 10 6->9 walk 1 / 1 blocked 0,0 at -28.4098,-36.0036 / -47.2632,-37.2296
+route 11 7->10 walk 1 / 1 blocked 0,0 at -78.5119,134.984 / -77.2484,150.228
+SWEEP seed=20 rooms=12 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=174.161
+plateau 4 wall/cap joins=43 area=173.426
+CAMP ring 142.354,29.383 wood 142.354,27.943
+route 0 6->7 walk 1 / 1 blocked 0,0 at -0.761171,7.98122 / -0.652238,-7.97341
+route 1 7->2 walk 1 / 1 blocked 0,0 at -13.7676,-13.8689 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 1 / 7 blocked 0,0 at 15,4 / 14.9641,13.8393
+route 4 0->1 walk 1 / 1 blocked 0,0 at 151.495,6.00648 / 150.814,-8.59655
+route 5 0->4 walk 1 / 1 blocked 0,0 at 120.463,37.8174 / 104.706,36.4415
+route 6 1->9 walk 1 / 1 blocked 0,0 at 177.44,-34.3838 / 193.271,-35.6794
+route 7 1->8 walk 1 / 1 blocked 0,0 at 151.2,-65.9265 / 150.346,-81.4545
+route 8 1->5 walk 1 / 1 blocked 0,0 at 119.983,-40.201 / 102.697,-39.1344
+route 9 4->10 walk 1 / 1 blocked 0,0 at 80.3049,61.4764 / 79.0773,76.8918
+route 10 4->5 walk 1 / 1 blocked 0,0 at 72.5197,4.18159 / 72.6741,-7.69166
+route 11 4->6 walk 1 / 1 blocked 0,0 at 47.517,35.1737 / 28.8991,35.8517
+route 12 5->7 walk 1 / 1 blocked 0,0 at 45.4177,-37.9808 / 28.4435,-37.6395
+route 13 7->11 walk 1 / 1 blocked 0,0 at 4.28847,-65.1478 / 3.53441,-79.8818
+SWEEP seed=45 rooms=13 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=176.408
+plateau 4 wall/cap joins=43 area=176.167
+plateau 9 wall/cap joins=56 area=190.179
+CAMP ring -9.09502,-40.5674 wood -9.09502,-42.0074
+route 0 0->1 walk 1 / 1 blocked 0,0 at -0.56375,-8.31408 / -0.333961,8.31945
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.7679,-13.8973 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 14.9637,13.9434
+route 4 0->4 walk 1 / 1 blocked 0,0 at -3.90548,-65.6262 / -3.11257,-79.9757
+route 5 1->10 walk 1 / 1 blocked 0,0 at 28.9312,37.438 / 45.6612,36.3751
+route 6 4->5 walk 1 / 1 blocked 0,0 at -28.9602,-112.176 / -44.3579,-111.746
+route 7 4->6 walk 1 / 1 blocked 0,0 at -3.8839,-137.243 / -3.45461,-153.45
+route 8 5->11 walk 1 / 1 blocked 0,0 at -77.2549,-81.4471 / -76.8108,-64.5315
+route 9 5->7 walk 1 / 1 blocked 0,0 at -78.2064,-138.528 / -77.8796,-153.489
+route 10 6->7 walk 1 / 1 blocked 0,0 at -30.4619,-185.548 / -47.3391,-184.7
+route 11 6->9 walk 1 / 1 blocked 0,0 at 26.8903,-184.012 / 46.0938,-183.027
+route 12 7->12 walk 1 / 1 blocked 0,0 at -104.63,-178.624 / -120.345,-180.002
+route 13 7->8 walk 1 / 1 blocked 0,0 at -74.8978,-210.278 / -74.8191,-220.276
+SWEEP seed=75 rooms=14 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=44 area=176.667
+plateau 4 wall/cap joins=44 area=179.007
+plateau 9 wall/cap joins=54 area=187.947
+plateau 10 wall/cap joins=56 area=235.158
+CAMP ring -7.74511,-42.2058 wood -7.74511,-43.6458
+route 0 0->5 walk 1 / 1 blocked 0,0 at -0.777195,-8.24118 / -0.240474,8.26522
+route 1 0->2 walk 1 / 1 blocked 0,0 at -14.9499,-13.9507 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 1 / 7 blocked 0,0 at 15,4 / 14.9461,13.991
+route 4 0->1 walk 1 / 1 blocked 0,0 at 27.7795,-38.3715 / 41.0244,-38.1767
+route 5 0->12 walk 1 / 1 blocked 0,0 at -29.51,-38.0267 / -46.6651,-37.8953
+route 6 0->4 walk 1 / 1 blocked 0,0 at 4.20152,-65.464 / 3.70841,-77.6249
+route 7 1->6 walk 1 / 1 blocked 0,0 at 73.2237,-65.8877 / 73.0594,-79.974
+route 8 4->11 walk 1 / 1 blocked 0,0 at 4.30018,-135.108 / 3.01993,-152.575
+route 9 4->6 walk 1 / 1 blocked 0,0 at 29.5331,-111.012 / 43.0931,-110.666
+route 10 5->10 walk 1 / 1 blocked 0,0 at 29.5284,38.5232 / 42.1574,38.1063
+route 11 6->7 walk 1 / 1 blocked 0,0 at 100.501,-112.429 / 113.043,-111.763
+route 12 7->13 walk 1 / 1 blocked 0,0 at 146.483,-137.481 / 145.669,-149.188
+route 13 6->8 walk 1 / 1 blocked 0,0 at 73.2413,-136.696 / 73.3406,-146.693
+route 14 4->9 walk 1 / 1 blocked 0,0 at -27.0181,-108.189 / -37.0139,-108.317
+SWEEP seed=156 rooms=15 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=176.691
+plateau 4 wall/cap joins=43 area=175.658
+plateau 9 wall/cap joins=54 area=189.464
+plateau 10 wall/cap joins=56 area=235.989
+plateau 11 wall/cap joins=57 area=232.768
+CAMP ring -9.46578,32.6917 wood -9.46578,31.2517
+route 0 0->4 walk 1 / 1 blocked 0,0 at -0.907928,7.62801 / -0.473466,-7.65062
+route 1 4->2 walk 1 / 1 blocked 0,0 at -14.9696,-13.8307 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->0 walk 1 / 7 blocked 0,0 at 15,4 / 14.967,13.9272
+route 4 0->1 walk 1 / 1 blocked 0,0 at 28.062,37.6835 / 43.3478,37.4236
+route 5 1->12 walk 1 / 1 blocked 0,0 at 68.7053,65.3221 / 70.0977,80.1556
+route 6 1->13 walk 1 / 1 blocked 0,0 at 100.732,32.0902 / 116.443,33.4362
+route 7 4->5 walk 1 / 1 blocked 0,0 at -5.013,-64.7994 / -4.45824,-81.3578
+route 8 4->6 walk 1 / 1 blocked 0,0 at -28.0968,-36.4325 / -43.399,-37.1778
+route 9 5->7 walk 1 / 1 blocked 0,0 at -30.7584,-105.465 / -42.5208,-106.054
+route 10 5->11 walk 1 / 1 blocked 0,0 at 26.4213,-114.945 / 42.3488,-114.289
+route 11 6->7 walk 1 / 1 blocked 0,0 at -69.3694,-67.4727 / -69.6976,-80.3877
+route 12 7->14 walk 1 / 1 blocked 0,0 at -99.9992,-106.831 / -118.485,-108.783
+route 13 5->8 walk 1 / 1 blocked 0,0 at -1.72581,-138.148 / -1.69528,-148.148
+route 14 6->9 walk 1 / 1 blocked 0,0 at -100.03,-37.3885 / -110.028,-37.2848
+route 15 7->10 walk 1 / 1 blocked 0,0 at -70.3342,-137.064 / -70.2696,-147.063
+SWEEP seed=13 rooms=11 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=44 area=173.888
+plateau 4 wall/cap joins=43 area=173.896
+CAMP ring -7.71982,-31.8662 wood -7.71982,-33.3062
+route 0 0->5 walk 1 / 1 blocked 0,0 at -1.07757,-8.08512 / -0.221012,8.1314
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.82,-13.0305 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 1 / 7 blocked 0,0 at 15,4 / 14.898,13.6026
+route 4 0->8 walk 1 / 1 blocked 0,0 at 4.21348,-44.9062 / 3.54137,-57.5214
+route 5 0->1 walk 1 / 1 blocked 0,0 at 15.4201,-25.2543 / 28.425,-25.5877
+route 8 1->9 walk 1 / 1 blocked 0,0 at 51.1802,-45.0663 / 50.5565,-56.717
+route 9 1->6 walk 1 / 1 blocked 0,0 at 43.4693,-8.07483 / 46.1568,7.81329
+route 10 5->6 walk 1 / 1 blocked 0,0 at 17.0852,22.5732 / 31.5401,22.8523
+route 11 6->10 walk 1 / 1 blocked 0,0 at 46.7101,40.0598 / 46.5922,55.0503
+SWEEP seed=12 rooms=13 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=43 area=173.3
+plateau 4 wall/cap joins=44 area=177.399
+plateau 9 wall/cap joins=54 area=187.752
+CAMP ring -53.6304,-73.5989 wood -53.6304,-75.0389
+route 0 5->6 walk 1 / 1 blocked 0,0 at -1.1294,-8.33864 / -0.0862395,8.39479
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.9496,-12.9015 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 1 / 7 blocked 0,0 at 15,4 / 14.8902,13.3738
+route 4 0->1 walk 1 / 1 blocked 0,0 at -32.5686,-70.8466 / -13.6172,-69.347
+route 5 0->4 walk 1 / 1 blocked 0,0 at -51.2481,-54.1898 / -50.2361,-40.4422
+route 6 1->11 walk 1 / 1 blocked 0,0 at 18.7318,-72.0023 / 35.2619,-71.0949
+route 8 1->5 walk 1 / 1 blocked 0,0 at 4.01166,-52.6337 / 2.4456,-40.7265
+route 9 4->5 walk 1 / 1 blocked 0,0 at -33.0186,-25.1859 / -17.244,-25.1054
+route 10 4->10 walk 1 / 1 blocked 0,0 at -49.7287,-7.746 / -47.8527,9.758
+route 11 5->9 walk 1 / 1 blocked 0,0 at 15.2756,-23.0575 / 35.0578,-23.6786
+route 12 6->12 walk 1 / 1 blocked 0,0 at 17.2258,21.1922 / 34.7899,21.3733
+route 13 0->8 walk 1 / 1 blocked 0,0 at -45.104,-81.7138 / -44.8604,-91.6989
+SWEEP seed=879 rooms=15 scale=110 population=1
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.1 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=2eb73527e4fd1c8a profile=custom
+plateau 3 wall/cap joins=43 area=178.478
+plateau 4 wall/cap joins=44 area=173.114
+plateau 9 wall/cap joins=56 area=187.433
+plateau 10 wall/cap joins=54 area=236.153
+plateau 11 wall/cap joins=56 area=231.938
+CAMP ring -6.29971,68.5206 wood -6.29971,67.0806
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.309755,8.58247 / -0.760486,-8.54088
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.7804,-19.4058 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 13.8321,12.8842
+route 4 0->1 walk 1 / 1 blocked 0,0 at 4.66676,55.3592 / 3.4082,41.1053
+route 5 0->13 walk 1 / 1 blocked 0,0 at -2.03382,92.2339 / -1.47039,107.4
+route 6 0->4 walk 1 / 1 blocked 0,0 at -13.6197,70.2355 / -32.265,72.0151
+route 7 1->7 walk 1 / 1 blocked 0,0 at -13.048,25.9813 / -31.6993,26.1964
+route 8 4->11 walk 1 / 1 blocked 0,0 at -64.8176,77.7805 / -78.5822,76.5588
+route 9 4->7 walk 1 / 1 blocked 0,0 at -44.455,56.7593 / -45.6563,42.3394
+route 10 5->12 walk 1 / 1 blocked 0,0 at 13.1802,-25.2719 / 33.5553,-23.3799
+route 11 5->6 walk 1 / 1 blocked 0,0 at -15.1159,-24.7528 / -32.2521,-23.2176
+route 12 6->7 walk 1 / 1 blocked 0,0 at -50.6067,-5.05681 / -49.7059,9.79834
+route 13 6->14 walk 1 / 1 blocked 0,0 at -64.544,-25.428 / -79.3789,-25.519
+route 14 5->8 walk 1 / 1 blocked 0,0 at -0.380198,-40.4113 / -0.302671,-50.4098
+route 15 7->9 walk 1 / 1 blocked 0,0 at -63.5687,26.9498 / -73.5654,27.0661
+route 16 6->10 walk 1 / 1 blocked 0,0 at -46.9285,-36.9606 / -46.7333,-46.951
+SWEEP seed=13 rooms=11 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=44 area=173.888
+plateau 4 wall/cap joins=43 area=173.896
+CAMP ring -7.71982,-22.0662 wood -7.71982,-20.6262
+route 0 0->5 walk 1 / 1 blocked 0,0 at -1.13344,-8.07027 / -0.0169106,8.13253
+route 1 0->2 walk 2 / 2 blocked 0,0 at -9.09993,-13.8693 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 2 / 8 blocked 0,0 at 15,4 / 9.17724,15.0744
+route 4 0->8 walk 1 / 1 blocked 0,0 at 3.68144,-25.3474 / 2.95241,-37.9214
+route 5 0->1 walk 1 / 1 blocked 0,0 at 7.83399,-15.5797 / 20.821,-16.0876
+route 8 1->9 walk 1 / 1 blocked 0,0 at 33.3706,-25.5141 / 32.6183,-37.0678
+route 9 1->6 walk 1 / 1 blocked 0,0 at 26.3161,-8.07483 / 29.4756,7.81359
+route 10 5->6 walk 1 / 1 blocked 0,0 at 9.49749,15.1754 / 23.933,15.5612
+route 11 6->10 walk 1 / 1 blocked 0,0 at 30.1668,24.8936 / 29.0305,39.8061
+SWEEP seed=12 rooms=13 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=43 area=173.3
+plateau 4 wall/cap joins=44 area=177.399
+plateau 9 wall/cap joins=54 area=187.752
+CAMP ring -40.6304,-52.9989 wood -40.6304,-51.5589
+route 0 5->6 walk 1 / 1 blocked 0,0 at -1.19583,-8.32627 / 0.0734475,8.39569
+route 1 5->2 walk 2 / 2 blocked 0,0 at -8.62525,-17.3564 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 2 / 6 blocked 0,0 at 15,4 / 9.31254,16.1108
+route 4 0->1 walk 1 / 1 blocked 0,0 at -24.9504,-49.9748 / -6.03163,-48.0545
+route 5 0->4 walk 1 / 1 blocked 0,0 at -37.9184,-38.9055 / -36.4288,-25.2787
+route 6 1->11 walk 1 / 1 blocked 0,0 at 11.1873,-50.7194 / 27.6619,-49.9664
+route 8 1->5 walk 1 / 1 blocked 0,0 at 3.94403,-37.4337 / 1.62868,-25.5335
+route 9 4->5 walk 1 / 1 blocked 0,0 at -25.4163,-17.4767 / -9.6457,-17.3759
+route 10 4->10 walk 1 / 1 blocked 0,0 at -36.4138,-7.72932 / -34.5129,9.75196
+route 11 5->9 walk 1 / 1 blocked 0,0 at 7.68931,-15.7132 / 27.4542,-16.3212
+route 12 6->12 walk 1 / 1 blocked 0,0 at 9.63126,16.1045 / 27.1856,15.8859
+route 13 0->8 walk 1 / 1 blocked 0,0 at -32.2318,-55.7337 / -31.8604,-65.6989
+SWEEP seed=879 rooms=15 scale=75 population=2
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=0.75 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=32323c0109d28578 profile=custom
+plateau 3 wall/cap joins=43 area=178.478
+plateau 4 wall/cap joins=44 area=173.114
+plateau 9 wall/cap joins=56 area=187.433
+plateau 10 wall/cap joins=54 area=236.153
+plateau 11 wall/cap joins=56 area=231.938
+CAMP ring -3.41971,43.1206 wood -3.41971,41.6806
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.0697262,8.58444 / -0.811381,-8.53678
+route 1 5->2 walk 2 / 2 blocked 0,0 at -8.63585,-17.2774 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 2 / 7 blocked 0,0 at 15,4 / 9.16059,14.0541
+route 4 0->1 walk 1 / 1 blocked 0,0 at 4.2254,40.0716 / 2.98247,25.9432
+route 5 0->13 walk 1 / 1 blocked 0,0 at -1.65504,57.4529 / -1.38117,72.5801
+route 6 0->4 walk 1 / 1 blocked 0,0 at -8.21971,45.6038 / -26.8409,47.8894
+route 7 1->7 walk 1 / 1 blocked 0,0 at -7.64793,18.2289 / -26.298,18.5531
+route 8 4->11 walk 1 / 1 blocked 0,0 at -44.2659,52.5667 / -57.9718,51.04
+route 9 4->7 walk 1 / 1 blocked 0,0 at -31.9058,41.4792 / -33.0659,27.1763
+route 10 5->12 walk 1 / 1 blocked 0,0 at 7.81135,-17.6527 / 28.1464,-15.1874
+route 11 5->6 walk 1 / 1 blocked 0,0 at -9.74183,-17.2033 / -26.8459,-15.1159
+route 12 6->7 walk 1 / 1 blocked 0,0 at -37.384,-5.01556 / -36.3199,9.79029
+route 13 6->14 walk 1 / 1 blocked 0,0 at -43.9945,-16.787 / -58.7789,-18.1335
+route 14 5->8 walk 1 / 1 blocked 0,0 at -0.438904,-25.2145 / -0.302671,-35.2098
+route 15 7->9 walk 1 / 1 blocked 0,0 at -42.9758,19.2622 / -52.9654,19.4661
+route 16 6->10 walk 1 / 1 blocked 0,0 at -34.0735,-21.7802 / -33.7333,-31.751
+SWEEP seed=13 rooms=11 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=44 area=173.888
+plateau 4 wall/cap joins=43 area=173.896
+CAMP ring -7.71982,-32.0462 wood -7.71982,-33.4862
+route 0 0->5 walk 1 / 1 blocked 0,0 at -1.07632,-8.08534 / -0.224429,8.13137
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.82,-13.0455 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 1 / 7 blocked 0,0 at 15,4 / 14.8751,13.6328
+route 4 0->8 walk 1 / 1 blocked 0,0 at 4.21769,-45.2663 / 3.5481,-57.8814
+route 5 0->1 walk 1 / 1 blocked 0,0 at 15.58,-25.4329 / 28.5851,-25.7647
+route 8 1->9 walk 1 / 1 blocked 0,0 at 51.5234,-45.4262 / 50.9025,-57.0778
+route 9 1->6 walk 1 / 1 blocked 0,0 at 43.8099,-8.07483 / 46.4845,7.81311
+route 10 5->6 walk 1 / 1 blocked 0,0 at 17.2451,22.7307 / 31.7002,23.009
+route 11 6->10 walk 1 / 1 blocked 0,0 at 47.0412,40.3798 / 46.935,55.371
+SWEEP seed=12 rooms=13 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=43 area=173.3
+plateau 4 wall/cap joins=44 area=177.399
+plateau 9 wall/cap joins=54 area=187.752
+CAMP ring -53.9304,-74.0589 wood -53.9304,-75.4989
+route 0 5->6 walk 1 / 1 blocked 0,0 at -1.12793,-8.33888 / -0.0900962,8.39477
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.9569,-12.9149 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 1 / 7 blocked 0,0 at 15,4 / 14.8976,13.3971
+route 4 0->1 walk 1 / 1 blocked 0,0 at -32.7296,-71.3117 / -13.7771,-69.8168
+route 5 0->4 walk 1 / 1 blocked 0,0 at -51.5545,-54.511 / -50.5464,-40.7616
+route 6 1->11 walk 1 / 1 blocked 0,0 at 18.8915,-72.4699 / 35.4219,-71.563
+route 8 1->5 walk 1 / 1 blocked 0,0 at 4.01173,-52.9537 / 2.45529,-41.0469
+route 9 4->5 walk 1 / 1 blocked 0,0 at -33.1787,-25.348 / -17.404,-25.2671
+route 10 4->10 walk 1 / 1 blocked 0,0 at -50.0305,-7.74711 / -48.161,9.75807
+route 11 5->9 walk 1 / 1 blocked 0,0 at 15.4354,-23.2148 / 35.2179,-23.8348
+route 12 6->12 walk 1 / 1 blocked 0,0 at 17.3857,21.3293 / 34.9499,21.5147
+route 13 0->8 walk 1 / 1 blocked 0,0 at -45.4018,-82.3135 / -45.1604,-92.2989
+SWEEP seed=879 rooms=15 scale=111 population=3
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.11 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=9f35d047f306a250 profile=custom
+plateau 3 wall/cap joins=43 area=178.478
+plateau 4 wall/cap joins=44 area=173.114
+plateau 9 wall/cap joins=56 area=187.433
+plateau 10 wall/cap joins=54 area=236.153
+plateau 11 wall/cap joins=56 area=231.938
+CAMP ring -6.29971,69.0206 wood -6.29971,67.5806
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.312831,8.58238 / -0.759815,-8.54096
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.9114,-14.0008 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 13.8321,12.8975
+route 4 0->1 walk 1 / 1 blocked 0,0 at 4.66897,55.6798 / 3.41555,41.4249
+route 5 0->13 walk 1 / 1 blocked 0,0 at -2.03567,92.9139 / -1.47345,108.08
+route 6 0->4 walk 1 / 1 blocked 0,0 at -13.7597,70.7285 / -32.4052,72.5027
+route 7 1->7 walk 1 / 1 blocked 0,0 at -13.188,26.1444 / -31.8394,26.3571
+route 8 4->11 walk 1 / 1 blocked 0,0 at -65.2766,78.2822 / -79.0422,77.0663
+route 9 4->7 walk 1 / 1 blocked 0,0 at -44.7526,57.0798 / -45.9493,42.659
+route 10 5->12 walk 1 / 1 blocked 0,0 at 13.3196,-25.4316 / 33.6953,-23.5483
+route 11 5->6 walk 1 / 1 blocked 0,0 at -15.2555,-24.9111 / -32.3921,-23.3843
+route 12 6->7 walk 1 / 1 blocked 0,0 at -50.9087,-5.05729 / -50.0116,9.7984
+route 13 6->14 walk 1 / 1 blocked 0,0 at -65.0039,-25.5986 / -79.8389,-25.6752
+route 14 5->8 walk 1 / 1 blocked 0,0 at -0.3795,-40.7313 / -0.302671,-50.7298
+route 15 7->9 walk 1 / 1 blocked 0,0 at -64.0287,27.1109 / -74.0254,27.2261
+route 16 6->10 walk 1 / 1 blocked 0,0 at -47.2267,-37.2804 / -47.0333,-47.271
+SWEEP seed=13 rooms=11 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=44 area=173.888
+plateau 4 wall/cap joins=43 area=173.896
+CAMP ring -7.71982,-42.0662 wood -7.71982,-43.5062
+route 0 0->5 walk 1 / 1 blocked 0,0 at -1.05696,-8.09486 / -0.465958,8.13006
+route 1 0->2 walk 1 / 1 blocked 0,0 at -13.82,-13.8805 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->5 walk 1 / 7 blocked 0,0 at 15,4 / 14.9451,13.7757
+route 4 0->8 walk 1 / 1 blocked 0,0 at 4.35322,-65.3218 / 3.81439,-77.9605
+route 5 0->1 walk 1 / 1 blocked 0,0 at 27.8147,-35.4246 / 40.8261,-35.7274
+route 8 1->9 walk 1 / 1 blocked 0,0 at 73.8833,-65.4713 / 73.3979,-77.1464
+route 9 1->6 walk 1 / 1 blocked 0,0 at 66.0229,-8.07483 / 67.8629,7.80473
+route 10 5->6 walk 1 / 1 blocked 0,0 at 29.4828,34.8822 / 43.9455,35.1802
+route 11 6->10 walk 1 / 1 blocked 0,0 at 69.1123,64.8794 / 69.3425,79.8899
+SWEEP seed=12 rooms=13 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=173.3
+plateau 4 wall/cap joins=44 area=177.399
+plateau 9 wall/cap joins=54 area=187.752
+CAMP ring -80.6304,-112.999 wood -80.6304,-114.439
+route 0 5->6 walk 1 / 1 blocked 0,0 at -1.0834,-8.35299 / -0.414156,8.39324
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.9653,-13.9262 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->6 walk 1 / 7 blocked 0,0 at 15,4 / 14.9585,13.8196
+route 4 0->1 walk 1 / 1 blocked 0,0 at -45.0242,-110.425 / -26.0234,-109.116
+route 5 0->4 walk 1 / 1 blocked 0,0 at -78.4923,-79.0437 / -77.546,-65.2109
+route 6 1->11 walk 1 / 1 blocked 0,0 at 31.1407,-111.699 / 47.7036,-110.928
+route 8 1->5 walk 1 / 1 blocked 0,0 at 3.82601,-77.4337 / 2.70996,-65.5717
+route 9 4->5 walk 1 / 1 blocked 0,0 at -45.4185,-37.6954 / -29.6409,-37.5638
+route 10 4->10 walk 1 / 1 blocked 0,0 at -76.8054,-7.80187 / -75.5715,9.75957
+route 11 5->9 walk 1 / 1 blocked 0,0 at 27.6692,-35.3599 / 47.4596,-35.8704
+route 12 6->12 walk 1 / 1 blocked 0,0 at 29.6263,35.7698 / 47.1934,36.0501
+route 13 0->8 walk 1 / 1 blocked 0,0 at -71.9861,-135.703 / -71.8604,-145.699
+SWEEP seed=879 rooms=15 scale=150 population=4
+BALANCE secret_access=1 latch_available=1 latch_strength=1 latch_keys=2 latch_soul=2 squeezy_available=1 squeezy_strength=1 squeezy_hearts=2 chest_pool_history=1 hanger_available=1 hanger_strength=1 wooden_chest_source=1 golden_chests=1 golden_chest_cost=1 grab_bag_enabled=1 grab_bag_golden_keys=1 grab_bag_bomb_fuse=1 grab_bag_bomb_movement=1 grab_bag_price=7 battery_enabled=1 battery_charges=6 battery_price=5 duke=0 duke_hp=1 duke_movement=1 duke_flies=1 monstro=1 boss_policy=fixed opening_boss=20 boss_hp=1 boss_movement=1 boss_shots=1 speed=1.1 room_size=1.5 routes=0.26 zoom=165 tears=1.92727 shot_speed=1.05 range=6.5 shop_level=0 shop_level_override=-1 donation_unlocks=0 coin_donation=1 donation_jam=1 donation_outcome=0 donation_bank=0 blood_machine_destruction=1 blood_machine_drops=1 blood_machine_outcome=0 keeper_destruction=1 keeper_rewards=1 keeper_outcome=0 card_price=5 blood_cost=1 blood_cycle=1 blood_outcome=0 purse_count=4 pill_strength=1 pill_key=F moms_eye_chance=1 attack_fly_movement=1 frowning_movement=1 gaper_movement=1 spider_movement=1 pooter_movement=1 pooter_shot=1 pooter_delay=1 damage=3.5 regular_hp=1 bomb_fuse=1 bomb_radius=1 bomb_damage=100 bomb_self=-1 treasure_upgrade=1 treasure_pool=1 whip_strength=1 cancer_strength=1 trinket_rewards=1 trinket_key=U book_duration=10 book_recharge=1 yum_healing=2 yum_recharge=1 active_key=C halo_orbit_speed=1 halo_orbit_radius=1 halo_contact_radius=1 bobby_movement=1 bobby_interval=1 bobby_damage=1 bobby_shot_speed=1 cricket_strength=1 onion_strength=1 shop_collectible_pool=1 shop_stock=1 shop_upgrade_price=15 steam_sale=1 shop_heart=1 shop_key=1 shop_soul_heart_price=5 shop_bomb_price=5 shop_key_price=5 shop_heart_price=3 room_locks=1 key_cost=1 rock_shielding=0 bomb_rewards=1 key_rewards=1 chest_rewards=1 coin_rewards=1 red_heart_rewards=1 heart_appearance=1 luck=0 room_hearts=1 source_room=1 boss_reward=25 screw_tears=1 round_worm_cycle=1 round_worm_shots=1 full_fly_movement=1 full_fly_shots=1 screw_shots=1 revision=113c57d850064516 profile=custom
+plateau 3 wall/cap joins=43 area=178.478
+plateau 4 wall/cap joins=44 area=173.114
+plateau 9 wall/cap joins=56 area=187.433
+plateau 10 wall/cap joins=54 area=236.153
+plateau 11 wall/cap joins=56 area=231.938
+CAMP ring -6.29971,103.521 wood -6.29971,102.081
+route 0 1->5 walk 1 / 1 blocked 0,0 at -0.45416,8.5766 / -0.727404,-8.54557
+route 1 5->2 walk 1 / 1 blocked 0,0 at -14.9632,-13.9229 / -15,-4
+route 2 2->3 walk 1 / 1 blocked 0,0 at -8,0 / 8,0
+route 3 3->1 walk 1 / 7 blocked 0,0 at 15,4 / 13.8321,13.9175
+route 4 0->1 walk 1 / 1 blocked 0,0 at 4.78339,80.1738 / 3.95491,65.8894
+route 5 0->13 walk 1 / 1 blocked 0,0 at -2.1302,137.442 / -1.82403,152.607
+route 6 0->4 walk 1 / 1 blocked 0,0 at -28.1731,104.964 / -46.861,106.554
+route 7 1->7 walk 1 / 1 blocked 0,0 at -27.6512,38.5765 / -46.3041,38.6232
+route 8 4->11 walk 1 / 1 blocked 0,0 at -104.174,112.815 / -117.98,111.943
+route 9 4->7 walk 1 / 1 blocked 0,0 at -71.3387,81.5707 / -72.1313,67.1237
+route 10 5->12 walk 1 / 1 blocked 0,0 at 27.7434,-37.5261 / 48.1437,-36.1073
+route 11 5->6 walk 1 / 1 blocked 0,0 at -29.6878,-36.9321 / -46.8425,-35.8555
+route 12 6->7 walk 1 / 1 blocked 0,0 at -77.6627,-5.07761 / -77.0001,9.79977
+route 13 6->14 walk 1 / 1 blocked 0,0 at -103.973,-38.0432 / -118.829,-37.7164
+route 14 5->8 walk 1 / 1 blocked 0,0 at -0.348176,-65.2104 / -0.302671,-75.2098
+route 15 7->9 walk 1 / 1 blocked 0,0 at -102.967,39.3978 / -112.965,39.4661
+route 16 6->10 walk 1 / 1 blocked 0,0 at -73.8482,-61.7544 / -73.7333,-71.7511
+PASS 40 generated floors

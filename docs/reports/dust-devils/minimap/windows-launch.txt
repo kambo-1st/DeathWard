@@ -1,0 +1,17 @@
+foreach($entry in 'fresh','reload') {
+C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\ridge\resume-bf38bc3b
+fresh process 71852 Roughshod | Canyon expedition at 6.1785052 seconds
+Exit 0
+reload process 76072 Roughshod | Canyon expedition at 6.1590759 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 05E2D9B7004A403E6D415073116B2F2953817412152B20138A1448F8EF78E3F1
+$overrides=Join-Path $root 'presets\879-15-150.json'
+  if($entry -eq 'fresh'){$config+=@('--seed','879','--overrides',$overrides)}
+C:\Users\bohus\AppData\Local\Roughshod\canyon-transfer\ridge\resume-8c312063
+fresh process 46172 Roughshod | Canyon expedition at 8.3121322 seconds
+Exit 0
+reload process 74928 Roughshod | Canyon expedition at 7.7028303 seconds
+Exit 0
+Resumed saved canyon and tuning on floor 1. Seed and preset arguments apply to new runs only.
+PASS resume 540EB901AF29A9EA06EBD81B98F18070D5FB35717000D346F0A857196A117D49

@@ -1,0 +1,9 @@
+[(20971527, 'Roughshod | Canyon expedition', 1440)]
+20971527 1440 900
+PASS wide canyon started
+[(18874375, 'Roughshod | Canyon expedition', 1440)]
+18874375 1440 900
+PASS wide canyon reloaded
+[(20971527, 'Roughshod | Canyon expedition', 1440)]
+20971527 1440 900
+PASS Linux game loaded the stair on floor 4 and retained the private copy.

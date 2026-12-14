@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Character visibility</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:24px;color:#ffefd6;background:#101b1e;font:16px/1.48 system-ui,sans-serif}
+a{color:#81dccc}h1{font:clamp(2rem,4vw,3rem)/1 Georgia,serif;margin:22px 0 12px}
+h2{font-size:1.2rem;margin:.5rem 0}p{margin:.65rem 0;color:#d4d7cc}small,label{color:#b4c7c1}
+header,nav,.row,.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{margin-bottom:20px}header b{letter-spacing:.13em;color:#e8bc78;font-size:.82rem}
+.toolbar{margin-top:24px;padding:14px 0;border-top:1px solid #405155}
+label{display:grid;gap:4px;flex:1;font-size:.9rem;min-width:145px}label:first-child{flex:2}
+button,select{font:inherit;font-size:1rem;background:#1f3136;border:1px solid #506369;border-radius:4px;color:#ffefd6;min-height:44px;padding:6px 12px;max-width:100%}
+button{cursor:pointer}button:hover,select:hover{border-color:#e8bc78}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:2px solid #81dccc}button[aria-pressed=true]{color:#10262d;background:#80d2bc}
+nav{margin:0 0 14px}nav button{min-width:44px}
+#progress{color:#e8bc78;font-variant-numeric:tabular-nums}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;background:#1c2a2e;border:1px solid #334649;border-radius:6px;overflow:hidden}
+figcaption{padding:10px 14px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;justify-content:space-between}
+.screen{background:#0b1417;display:grid;place-items:center;min-height:215px;overflow:hidden}
+.large .screen{aspect-ratio:224/188}
+img{display:block;max-width:100%;height:auto}.large img{width:100%;image-rendering:pixelated}
+.stats{padding:12px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats span{display:grid;font-size:.9rem;color:#bac9c6}.stats b{font-size:1.14rem;color:#f6e1bf;font-variant-numeric:tabular-nums}
+#note{margin:15px 0;padding:14px;background:#1a2b30;border-left:3px solid #e8bc78}
+details{border-top:1px solid #405155;padding:14px 0}summary{cursor:pointer;color:#81dccc}
+@media(max-width:670px){body{padding:14px}#pair{grid-template-columns:1fr;gap:10px}.toolbar{margin-top:14px}label:first-child,label:nth-child(2){flex:1 0 100%}
+nav{gap:6px}.stats{padding:7px 12px}.screen{min-height:0}figcaption{padding:6px 12px}button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<header><b>ROUGHSHOD &nbsp; / &nbsp; CANYON TESTS</b><a href="../review.html">Review all ten decisions ↗</a></header>
+<h1>Character visibility</h1>
+<p>Compare the same spot in each game. Start with the hardest cases, then check the player on the stairs. The art, ground and shadows differ by design.</p>
+<div class="toolbar">
+<label>Show<select id="filter"><option value="all">All views · largest contrast gap first</option><option value="camera">Player only</option><option value="actors">Enemies only</option><option value="reverse">Light and dark reversed</option></select></label>
+<label>View<select id="sample"></select></label>
+<label>Roughshod build<select id="platform"><option value="linux">Linux</option><option value="windows">Windows</option></select></label>
+</div>
+<nav aria-label="View navigation">
+<div class="row"><button id="prev" aria-label="Previous view">←</button><span id="progress"></span><button id="next" aria-label="Next view">→</button></div>
+<button id="zoom" aria-pressed="false">Enlarge pixels</button>
+</nav>
+<div id="pair"></div>
+<p id="note" aria-live="polite"></p>
+<details open><summary>How to read the comparison</summary>
+<p>Brightness is measured from 0 to 255. Contrast is the difference between the average character brightness and a band extending seven pixels outside its silhouette. A bright lantern or a dark shadow in that band can change the result. “Lighter” or “darker” tells you which side of that difference the character occupies.</p>
+<p>The dimensions describe the silhouette in this pose. Across eight facings, comparable area can still give very different outlines. The player’s held prop is excluded from the native mask. For two underpass measurements the source uses its separate underpass frame.</p>
+<p>These are unscaled crops of test poses. Select <b>Enlarge pixels</b> for close inspection. Play the crossing to judge the full scene in motion.</p></details>
+<details><summary>Controlled light and fog</summary>
+<p>These panels use identical triangles, paints and lighting in each game. Each group of eight columns is farther into the fog. The left group is closest to the camera. Open an image to inspect the full capture.</p>
+<div class="toolbar"><label>Climate<select id="radius"><option value="45-0">Start · 45°</option><option value="135-136">Outer canyon · 135°</option></select></label>
+<label>Render pass<select id="stage"><option value="-graded">After grading</option><option value="">Before grading</option></select></label></div>
+<div class="row" id="charts"></div></details>
+<a href="README.md">Measurements, limitations and repeat instructions ↗</a>
+<script src="readings.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(1), contrast=(r,p)=>Math.abs(r[p].gap);
+const label=r=>(r.group==='camera'?'Player':'Enemy')+' · '+r.name.replaceAll('-',' ');
+let list=[],index=0;
+function card(r,platform,title){
+ const v=r[platform],fig=document.createElement('figure');
+ const image='views/'+r.key+'-'+platform+'.png';
+ const stat=(label,n)=>'<span>'+label+'<b>'+fmt(n)+'</b></span>';
+ fig.innerHTML='<figcaption><strong>'+title+'</strong><small>'+v.width+' × '+v.height+' px</small></figcaption>'+
+   '<div class="screen"><img src="'+image+'" alt="'+title+' · '+label(r)+'"></div><div class="stats">'+
+   stat('Character',v.body)+stat('Surrounds',v.surround)+stat('Contrast',Math.abs(v.gap))+'</div>';
+ return fig;
+}
+function show(i){
+ index=(i+list.length)%list.length;
+ const r=list[index],p=el('platform').value;
+ el('sample').value=r.key;
+ el('progress').textContent=(index+1)+' / '+list.length;
+ el('pair').replaceChildren(card(r,'source','Dust Devils'),card(r,p,'Roughshod · '+(p==='linux'?'Linux':'Windows')));
+ const direction=n=>n.gap<0?'lighter':'darker';
+ const note='The character is '+direction(r.source)+' than the surroundings in Dust Devils and '+direction(r[p])+' in Roughshod. ';
+ const extra=r[p].turn?' Across eight facings, the total area in Roughshod is '+fmt(100*r[p].turn.reduce((a,b)=>a+b)/r.source.turn.reduce((a,b)=>a+b))+'% of the reference. This raw ratio includes intentional size variants.':'';
+ el('note').textContent=note+'The contrast differs by '+fmt(Math.abs(contrast(r,p)-contrast(r,'source')))+' levels.'+extra;
+ history.replaceState(null,'','#'+r.key);
+}
+function choose(key){
+ const mode=el('filter').value,p=el('platform').value;
+ const error=r=>Math.abs(contrast(r,p)-contrast(r,'source'));
+ list=readings.filter(r=>mode==='all'||mode===r.group||(mode==='reverse'&&r[p].gap*r.source.gap<0)).sort((a,b)=>error(b)-error(a));
+ el('sample').replaceChildren(...list.map(r=>new Option(label(r),r.key)));
+ show(Math.max(0,list.findIndex(r=>r.key===key)));
+}
+function charts(){
+ const p=el('platform').value;
+ el('charts').replaceChildren(...['source',p].map(tag=>{
+  const a=document.createElement('a'),caption=tag==='source'?'Dust Devils':'Roughshod · '+tag;
+  a.href='charts/'+el('radius').value+el('stage').value+'-'+tag+'.png';
+  a.style.flex='1';a.style.minWidth='0';
+  a.innerHTML='<img alt="'+caption+'" src="'+a.href+'">'+caption;
+  return a;
+ }));
+}
+el('sample').onchange=e=>show(e.target.selectedIndex);
+el('filter').onchange=()=>choose();
+el('platform').onchange=()=>{choose(el('sample').value);charts()};
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('radius').onchange=el('stage').onchange=charts;
+el('zoom').onclick=()=>{const on=el('pair').classList.toggle('large');el('zoom').setAttribute('aria-pressed',String(on));el('zoom').textContent=on?'Restore size':'Enlarge pixels'};
+choose(location.hash.slice(1));charts();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+NEST open tick 8 hp 8 threats 5 parent 164 frame 4 attacks 0 spider 0 airborne 0
+NEST launch tick 24 hp 8 threats 6 parent 164 frame 12 attacks 1 spider 203 airborne 1
+NEST airborne tick 46 hp 8 threats 6 parent 164 frame -1 attacks 1 spider 203 airborne 1
+NEST land tick 70 hp 8 threats 6 parent 164 frame -1 attacks 1 spider 203 airborne 0
+PASS earned nest, one birth, throw, landing and resume

@@ -1,0 +1,20 @@
+PASS 96 minimap states on two backgrounds
+PASS 42-9-110 Linux and Windows game exports match
+PASS 13-11-110 Linux and Windows game exports match
+PASS 15-12-150 Linux and Windows game exports match
+PASS 879-15-150 Linux and Windows game exports match
+PASS 72-10-75 Linux and Windows game exports match
+PASS 38-13-75 Linux and Windows game exports match
+PASS 83-14-111 Linux and Windows game exports match
+PASS 42-9-111 Linux and Windows game exports match
+PASS 192 captures unchanged
+PASS 192 captures unchanged
+PRESET 42-9-110 public and secret sites 9 trails 10
+PRESET 42-9-111 public and secret sites 9 trails 10
+PRESET 72-10-75 public and secret sites 10 trails 11
+PRESET 13-11-110 public and secret sites 11 trails 12
+PRESET 15-12-150 public and secret sites 12 trails 13
+PRESET 38-13-75 public and secret sites 13 trails 15
+PRESET 83-14-111 public and secret sites 14 trails 15
+PRESET 879-15-150 public and secret sites 15 trails 17
+PASS 96 minimap states on two backgrounds

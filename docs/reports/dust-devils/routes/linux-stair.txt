@@ -1,0 +1,10 @@
+WALK seed 15 floor 1 scale 1.500000 rooms 9 boss 20
+WALK seed 15 floor 2 scale 1.500000 rooms 10 boss 20
+WALK seed 15 floor 3 scale 1.500000 rooms 11 boss 20
+WALK seed 15 floor 4 scale 1.500000 rooms 12 boss 20
+PILE 3489660929 room 1 from 4.933881,0.000000,-61.505394 to 6.771380,1.155000,-59.667892
+WALK seed 15 floor 5 scale 1.500000 rooms 13 boss 20
+WALK seed 15 floor 6 scale 1.500000 rooms 14 boss 69
+WALK seed 15 floor 7 scale 1.500000 rooms 15 boss 20
+WALK seed 15 floor 8 scale 1.500000 rooms 15 boss 68
+PASS 15 scale 1.5 floors 8 visited 99 crossings 193 locked 19 keys 21

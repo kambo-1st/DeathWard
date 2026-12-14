@@ -1,0 +1,7 @@
+crossing process 2168 Roughshod | Short development at 67.448294 seconds
+Exit 0
+PASS Windows crossing launch
+[(10485767, 'Roughshod | Short development', 1440)]
+10485767 1440 900
+Initial red channel average 47.693530864197534
+PASS Linux crossing launch

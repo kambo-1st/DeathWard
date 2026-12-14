@@ -1,0 +1,16 @@
+paint · 14 charts, 14,000 facets, 28,392,000 interior RGB channel samples
+climate · mean 0.000000200 · min 0.000000156 · max 0.000000359
+mean · mean 0.026807587 · min 0.023728304 · max 0.029684911
+peak · mean 1.000000000 · min 1.000000000 · max 1.000000000
+full · mean 0.026741420 · min 0.023861328 · max 0.029350911
+peak_full · mean 1.000000000 · min 1.000000000 · max 1.000000000
+exact · mean 0.973192413 · min 0.970315089 · max 0.976271696
+worst_mean · mean 0.482847281 · min 0.333333333 · max 0.666666667
+graded · 14 charts, 14,000 facets, 28,392,000 interior RGB channel samples
+climate · mean 0.000000200 · min 0.000000156 · max 0.000000359
+mean · mean 0.189189173 · min 0.175021203 · max 0.203310651
+peak · mean 7.000000000 · min 7.000000000 · max 7.000000000
+full · mean 0.209096447 · min 0.194246094 · max 0.224398763
+peak_full · mean 20.357142857 · min 19.000000000 · max 22.000000000
+exact · mean 0.834055896 · min 0.823805227 · max 0.844246548
+worst_mean · mean 0.579846436 · min 0.557692308 · max 0.649408284

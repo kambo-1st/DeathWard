@@ -1,0 +1,4 @@
+186 distinct file names. 48 repeat frames match outside the FPS readout. Changes inside it in 48 frames.
+All 48 masks and 48 turn sheets match byte for byte. The gallery uses the corrected captures.
+PASS 1280 x 800 68 pairs ["1280x800"] picker, arrows, both buttons and no horizontal overflow
+PASS 390 x 844 68 pairs ["1280x800"] picker, arrows, both buttons and no horizontal overflow

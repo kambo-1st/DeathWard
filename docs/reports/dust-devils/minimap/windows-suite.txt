@@ -1,0 +1,21 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+    Start 190: canyon_junction
+1/8 Test #190: canyon_junction ..................   Passed   20.47 sec
+    Start 191: canyon_crossing
+2/8 Test #191: canyon_crossing ..................   Passed    3.17 sec
+    Start 192: canyon_encounter
+3/8 Test #192: canyon_encounter .................   Passed   10.38 sec
+    Start 193: canyon_camera
+4/8 Test #193: canyon_camera ....................   Passed    5.47 sec
+    Start 197: canyon_mines
+5/8 Test #197: canyon_mines .....................   Passed   20.39 sec
+    Start 198: canyon_expedition
+6/8 Test #198: canyon_expedition ................   Passed   34.75 sec
+    Start 204: canyon_atlas
+7/8 Test #204: canyon_atlas .....................   Passed   14.52 sec
+    Start 205: canyon_floor
+8/8 Test #205: canyon_floor .....................   Passed   28.03 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) = 137.27 sec

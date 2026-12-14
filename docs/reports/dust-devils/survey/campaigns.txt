@@ -1,0 +1,66 @@
+Seed 1
+PASS replay seed 1 floors 7 fights 49 visits 84
+
+Seed 2
+PASS replay seed 2 floors 6 fights 43 visits 72
+
+Seed 3
+PASS replay seed 3 floors 4 fights 29 visits 48
+
+Seed 5
+PLAN floor 5 room 2 choice 0 died remaining 4
+ALTERNATE floor 5 room 2 choice 1 ticks 1145
+PLAN floor 5 room 8 choice 0 died remaining 7
+ALTERNATE floor 5 room 8 choice 1 ticks 2173
+PASS replay seed 5 floors 5 fights 36 visits 61
+
+Seed 10
+PASS replay seed 10 floors 6 fights 43 visits 72
+
+Seed 13
+PASS replay seed 13 floors 5 fights 36 visits 61
+
+Seed 14
+PASS replay seed 14 floors 8 fights 58 visits 99
+
+Seed 15
+PASS replay seed 15 floors 8 fights 58 visits 99
+
+Seed 38
+PASS replay seed 38 floors 5 fights 36 visits 61
+
+Seed 41
+PASS replay seed 41 floors 8 fights 58 visits 99
+
+Seed 42
+PLAN floor 2 room 6 choice 0 timed out remaining 1
+ALTERNATE floor 2 room 6 choice 1 ticks 1334
+PLAN floor 5 room 8 choice 0 died remaining 6
+ALTERNATE floor 5 room 8 choice 1 ticks 1821
+PLAN floor 7 room 5 choice 0 died remaining 1
+PLAN floor 7 room 5 choice 1 died remaining 6
+ALTERNATE floor 7 room 5 choice 2 ticks 987
+PASS replay seed 42 floors 7 fights 49 visits 84
+
+Seed 43
+PLAN floor 6 room 7 choice 0 died remaining 7
+ALTERNATE floor 6 room 7 choice 1 ticks 1776
+PASS replay seed 43 floors 6 fights 43 visits 72
+
+Seed 69
+PASS replay seed 69 floors 4 fights 29 visits 48
+
+Seed 81
+PASS replay seed 81 floors 6 fights 43 visits 72
+
+Seed 82
+PASS replay seed 82 floors 5 fights 36 visits 61
+
+Seed 83
+PASS replay seed 83 floors 5 fights 36 visits 61
+
+Seed 879
+PLAN floor 8 room 5 choice 0 timed out remaining 1
+PLAN floor 8 room 5 choice 1 timed out remaining 1
+ALTERNATE floor 8 room 5 choice 2 ticks 1364
+PASS replay seed 879 floors 8 fights 58 visits 99

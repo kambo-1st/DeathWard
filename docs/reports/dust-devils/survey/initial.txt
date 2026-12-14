@@ -1,0 +1,71 @@
+floora
+Outside comparison tolerances: floor-110-rooms10-seed72 vertices
+
+floorc-before
+Outside comparison tolerances: bend-110-floor, floor-110-rooms9-seed42, entrance-110-rooms9-seed42, floor-111-rooms9-seed42, entrance-111-rooms9-seed42, entrance-110-rooms10-seed72, entrance-110-rooms11-seed13, floor-150-rooms12-seed255, entrance-150-rooms12-seed255, floor-111-rooms13-seed5, entrance-111-rooms13-seed5, entrance-75-rooms15-seed879, ridge-110-floor vertices, floor-110-rooms9-seed42 vertices, floor-111-rooms9-seed42 vertices, floor-110-rooms10-seed72 vertices, floor-110-rooms11-seed13 vertices, floor-150-rooms12-seed255 vertices, floor-111-rooms13-seed5 vertices, floor-75-rooms14-seed42 vertices, floor-75-rooms15-seed879 vertices
+
+survey-suite
+ 1/28 Test #204: canyon_travel ....................***Failed   76.52 sec
+MISS seed 13 floor 3 scale 0.750000 cross 1 4 -> 2 got 4 at -8.821770,0.850000,-13.936289 from -8.821770,0.850000,-13.936289 wanted -15.000000,4.402509,-4.000000 steps 0 blocked 0 Key found
+FAIL 13 75 physical walk
+MISS seed 42 floor 1 scale 0.750000 cross 1 4 -> 2 got 4 at -9.223450,0.850000,-13.907328 from -9.223450,0.850000,-13.907328 wanted -15.000000,4.631890,-4.000000 steps 0 blocked 0 CHEAT / room cleared. All combat seals open.
+FAIL 42 75 physical walk
+ 5/28 Test #207: canyon_floor_sweep ...............***Failed  125.65 sec
+REJECT seed=9 rooms=11 scale=111 Canyon junction: sealed landing 3 side 1
+FAIL Canyon junction: 1 rejected generated floors
+11/28 Test #206: canyon_floor .....................***Failed    5.81 sec
+FAIL Canyon junction: accessible passage 1
+
+win-survey-suite
+ 2/28 Test #203: canyon_travel ....................***Failed   96.17 sec
+MISS seed 13 floor 3 scale 0.750000 cross 1 4 -> 2 got 4 at -8.821770,0.850000,-13.936289 from -8.821770,0.850000,-13.936289 wanted -15.000000,4.402509,-4.000000 steps 0 blocked 0 Key found
+FAIL 13 75 physical walk
+MISS seed 42 floor 1 scale 0.750000 cross 1 4 -> 2 got 4 at -9.223450,0.850000,-13.907328 from -9.223450,0.850000,-13.907328 wanted -15.000000,4.631890,-4.000000 steps 0 blocked 0 CHEAT / room cleared. All combat seals open.
+FAIL 42 75 physical walk
+ 6/28 Test #206: canyon_floor_sweep ...............***Failed   99.85 sec
+REJECT seed=9 rooms=11 scale=111 Canyon junction: sealed landing 3 side 1
+FAIL Canyon junction: 1 rejected generated floors
+11/28 Test #205: canyon_floor .....................***Failed    3.11 sec
+FAIL Canyon junction: accessible passage 1
+
+survey-initial
+1 PASS replay seed 1 floors 7 fights 49 visits 84
+10 FAIL Canyon junction: missing cargo -kiln
+13 FAIL Canyon junction: missing shell actor -skitter
+14 FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 2
+15 FAIL Canyon junction: missing cargo -spark
+2 FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 4
+3 PASS replay seed 3 floors 4 fights 29 visits 48
+38 FAIL Canyon junction: physical click route in room 2
+41 PASS replay seed 41 floors 8 fights 58 visits 99
+42 FAIL Canyon junction: missing ranged actor -scarlet
+43 FAIL Canyon junction: combat in room 8 hp 0.000000 remaining 4
+5 FAIL Canyon junction: combat in room 2 hp 8.000000 remaining 1
+69 PASS replay seed 69 floors 4 fights 29 visits 48
+81 FAIL Canyon junction: missing actor -cottontail
+82 FAIL Canyon junction: missing actor -tilt
+83 FAIL Canyon junction: physical click route in room 6
+879 FAIL Canyon junction: missing ranged actor -soar
+
+surveyd
+1 PASS replay seed 1 floors 7 fights 49 visits 84
+10 PASS replay seed 10 floors 6 fights 43 visits 72
+13 PASS replay seed 13 floors 5 fights 36 visits 61
+14 PASS replay seed 14 floors 8 fights 58 visits 99
+15 PASS replay seed 15 floors 8 fights 58 visits 99
+2 PASS replay seed 2 floors 6 fights 43 visits 72
+38 PASS replay seed 38 floors 5 fights 36 visits 61
+42 FAIL Canyon junction: combat in room 6 hp 8.000000 remaining 1
+43 FAIL Canyon junction: combat in room 7 hp 0.000000 remaining 7
+5 FAIL Canyon junction: combat in room 2 hp 0.000000 remaining 4
+81 PASS replay seed 81 floors 6 fights 43 visits 72
+82 PASS replay seed 82 floors 5 fights 36 visits 61
+83 PASS replay seed 83 floors 5 fights 36 visits 61
+879 FAIL Canyon junction: combat in room 5 hp 5.000000 remaining 1
+
+38 STUCK 2 room 2 from 15.919014,0.850000,-25.417074 to -11.954330,0.850000,-14.420724 still -12.999862,0.850000,-15.021959 after 401 walking 1 dest 0
+38 GATE 2 to 3 side 0 locked 0 open 1
+38 CLEAR 0.48 start 1 player 1 target 0 line 0 paths 2/1
+83 STUCK 5 room 6 from 5.378974,0.850000,-19.149899 to -12.416813,0.850000,-13.432268 still -13.000000,0.850000,-13.000000 after 257 walking 1 dest 0
+83 GATE 6 to 3 side 0 locked 0 open 1
+83 CLEAR 0.48 start 1 player 1 target 0 line 0 paths 2/1

@@ -1,0 +1,73 @@
+Test project C:/Users/bohus/AppData/Local/Roughshod/canyon-transfer/cmake
+      Start 130: rock_spider_family
+      Start 106: buzzing_flies
+ 1/31 Test #130: rock_spider_family ...............   Passed  305.61 sec
+      Start  19: canyon_visual_geometry
+ 2/31 Test #106: buzzing_flies ....................   Passed  306.64 sec
+      Start 134: hosts
+ 3/31 Test #134: hosts ............................   Passed  110.15 sec
+      Start 203: canyon_travel
+ 4/31 Test #203: canyon_travel ....................   Passed  111.48 sec
+      Start 206: canyon_floor_sweep
+ 5/31 Test  #19: canyon_visual_geometry ...........   Passed  224.86 sec
+      Start 135: hard_host
+ 6/31 Test #135: hard_host ........................   Passed   51.40 sec
+      Start 247: development_overrides
+ 7/31 Test #206: canyon_floor_sweep ...............   Passed   80.37 sec
+      Start  97: hornfel_boss
+ 8/31 Test  #97: hornfel_boss .....................   Passed   46.50 sec
+      Start 198: canyon_expedition
+ 9/31 Test #247: development_overrides ............   Passed   76.10 sec
+      Start 201: canyon_rail_clearance
+10/31 Test #201: canyon_rail_clearance ............   Passed   23.74 sec
+      Start 207: canyon_resize
+11/31 Test #198: canyon_expedition ................   Passed   27.11 sec
+      Start 196: canyon_actors
+12/31 Test #207: canyon_resize ....................   Passed   22.40 sec
+      Start  20: canyon_plant_windows
+13/31 Test #196: canyon_actors ....................   Passed   29.09 sec
+      Start 205: canyon_floor
+14/31 Test  #20: canyon_plant_windows .............   Passed   14.47 sec
+      Start  13: expedition_save_resume
+15/31 Test #205: canyon_floor .....................   Passed   15.41 sec
+      Start 190: canyon_junction
+16/31 Test  #13: expedition_save_resume ...........   Passed   12.64 sec
+      Start 197: canyon_mines
+17/31 Test #190: canyon_junction ..................   Passed   10.91 sec
+      Start 204: canyon_atlas
+18/31 Test #197: canyon_mines .....................   Passed   12.12 sec
+      Start  71: membrain_family
+19/31 Test #204: canyon_atlas .....................   Passed    7.01 sec
+      Start 195: canyon_camp
+20/31 Test  #71: membrain_family ..................   Passed    7.53 sec
+      Start 192: canyon_encounter
+21/31 Test #195: canyon_camp ......................   Passed    6.19 sec
+      Start  98: rail_passengers
+22/31 Test #192: canyon_encounter .................   Passed    6.25 sec
+      Start 193: canyon_camera
+23/31 Test  #98: rail_passengers ..................   Passed    6.90 sec
+      Start 194: canyon_dust
+24/31 Test #193: canyon_camera ....................   Passed    3.27 sec
+      Start 191: canyon_crossing
+25/31 Test #194: canyon_dust ......................   Passed    2.71 sec
+      Start  61: baby_family
+26/31 Test  #61: baby_family ......................   Passed    1.19 sec
+      Start  94: authored_rails
+27/31 Test #191: canyon_crossing ..................   Passed    1.73 sec
+      Start  25: particle_emission
+28/31 Test  #94: authored_rails ...................   Passed    0.34 sec
+      Start   8: expedition_destruction
+29/31 Test  #25: particle_emission ................   Passed    0.15 sec
+      Start 242: ordinary_room_props
+30/31 Test #242: ordinary_room_props ..............***Failed    0.08 sec
+FAIL native fixture exists
+
+31/31 Test   #8: expedition_destruction ...........   Passed  162.87 sec
+
+97% tests passed, 1 tests failed out of 31
+
+Total Test time (real) = 925.27 sec
+
+The following tests FAILED:
+	242 - ordinary_room_props (Failed)
+Errors while running CTest
