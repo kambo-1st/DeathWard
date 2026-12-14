@@ -28,7 +28,10 @@ export function surveyFloor(v) {
   generate(v.seed);
   const survey=v.survey, sites=survey.sites, f=Math.fround;
   shapes.length=0;
-  rooms[12].x=10000;
+  if(survey.ford){
+    rooms[12].x=survey.ford[2];
+    rooms[12].z=survey.ford[3]-13;
+  } else rooms[12].x=10000;
   // Match survey()'s interleaved room/road order. The donor field's early
   // rejection of distant ellipses depends on the minimum seen so far.
   const nodes=sites.map(s=>s && ({x:s[0],z:s[1],col:s[7],row:s[8],neighbors:[]}));
@@ -39,16 +42,18 @@ export function surveyFloor(v) {
     clearing(x+Math.sin(angle)*w*.56,z+Math.cos(angle)*h*.5,6.6,5.5);
     for(const [from,n,bend] of survey.links) {
       if(from!==i)continue;
+      const bridge=survey.ford &&
+        ((survey.ford[0]===i && survey.ford[1]===n) || (survey.ford[0]===n && survey.ford[1]===i));
       const points=[];
       nodes[i].neighbors.push(nodes[n]);
       nodes[n].neighbors.push(nodes[i]);
-      trails.push({r:nodes[i],n:nodes[n],points});
+      trails.push({r:nodes[i],n:nodes[n],points,bridge});
       const dx=sites[n][5]-s[5], dz=sites[n][6]-s[6], len=Math.hypot(dx,dz);
       const count=Math.ceil(len/.85);
       for(let j=0;j<=count;j++) {
         const t=j/count;
         const b=bend*Math.sin(t*Math.PI)*(1+.29*Math.sin(t*6.28));
-        const width=3.85+.9*Math.sin(i*7+t*6)+.6*Math.cos(n*2);
+        const width=bridge ? 2.08 : 3.85+.9*Math.sin(i*7+t*6)+.6*Math.cos(n*2);
         const p={x:f(s[5]+dx*t-dz*b/len),z:f(s[6]+dz*t+dx*b/len)};
         clearing(p.x,p.z,width,width);
         points.push(p);
@@ -255,10 +260,17 @@ const files = new Map([
     export function seed(runSeed){${sequence}}`],
   ...['three.module.js','three.core.js'].map(name=>['/'+name,fs.readFileSync(path.join(root,'node_modules/three/build',name))])
 ]);
-const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+// SwiftShader exposes 4 subpixel bits here. An optional second pass with
+// ANGLE's Vulkan backend measures raster precision on the same fixtures.
+const args=['--enable-unsafe-swiftshader'];
+if(process.argv.includes('--vulkan'))args.push('--ignore-gpu-blocklist','--use-gl=angle','--use-angle=vulkan');
+const browser=await chromium.launch({args});
 try {
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  page.on('console',m=>{ if(m.type()==='error') console.error(m.text()); });
+  page.on('console',m=>{
+    if(m.type()==='error')console.error(m.text());
+    if(m.text().startsWith('Rasterizer '))console.log(m.text());
+  });
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
     if(url.pathname==='/') return route.fulfill({contentType:'text/html',body:
@@ -282,6 +294,12 @@ try {
       const camera=new T.OrthographicCamera(-17.28,17.28,10.8,-10.8,.1,150);
       camera.position.set(...v.eye); camera.lookAt(P);
       const renderer=window.renderer??=new T.WebGLRenderer({preserveDrawingBuffer:true});
+      if(!window.reported) {
+        const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
+        console.log('Rasterizer '+(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unknown')+
+                    ', subpixel bits '+gl.getParameter(gl.SUBPIXEL_BITS));
+        window.reported=true;
+      }
       renderer.setSize(1280,800);
       renderer.shadowMap.enabled=true;
       renderer.shadowMap.type=T.PCFShadowMap;

@@ -99,11 +99,12 @@ double surveyField(double x,double z,const std::vector<Clearing> &shapes,
     return d;
 }
 
-Sample basinSample(int i, int j, uint32_t seed, const std::vector<Clearing> &shapes,const CanyonCrossing *crossing) {
+Sample basinSample(int i,int j,uint32_t seed,const CanyonAppearance &mesh) {
     const double x = i*pitch + std::sin(i*87 + j*421)*.34;
     const double z = j*pitch + std::sin(i*423 + j*31)*.34;
-    double d=surveyField(x,z,shapes,crossing);
+    double d=surveyField(x,z,mesh.clearings,mesh.crossing?&*mesh.crossing:nullptr);
     d += .34*std::sin(x*1.38+z) + .26*std::sin(z*1.79-x*.49);
+    if(mesh.ford)d=std::min(d,mesh.ford->cut(x,z));
     if (d >= 4) d = std::max(4., d + std::min(1., (d-4)/4) *
                               (noise(x/7,z/7,seed)*9 + noise(x/3,z/3,seed)*3));
     return {x,z,d,.93 + .18*noise(x/6,z/6,seed) + .08*noise(x/2,z/2,seed)};
@@ -301,6 +302,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
         return mesh.crossing && std::abs(std::abs(x)-CanyonCrossing::Offset)<2.65 && std::abs(z)<14;
     };
     auto clearance=[&](Vector3 p,float span,float height,Zone zone) {
+        if(mesh.ford && mesh.ford->excludesPlant(p.x,p.z))return Exclusion::Crossing;
         if(zone==Zone::Terrace || zone==Zone::Plateau) return Exclusion::None;
         // Dust Devils plants the clearing at sand level. Keep the exposed
         // crown of a cactus even when a shelf conceals its lower stem.
@@ -365,7 +367,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
             for(int i=-nx;i<=nx;++i) for(int j=-nz;j<=nz;++j) {
                 if(col+i<0 || col+i>=grid.width || row+j<0 || row+j>=grid.depth) continue;
                 const auto &p=samples[size_t((row+j)*grid.width+col+i)];
-                if(approach(p.x,p.z)) continue;
+                if(approach(p.x,p.z) || (mesh.ford && mesh.ford->excludesPlant(p.x,p.z))) continue;
                 const double closest=ownerDistance(r,p);
                 if(std::any_of(arena.rooms.begin(),arena.rooms.end(),[&](const auto &other) {
                     return ownerDistance(other,p)<closest;
@@ -498,7 +500,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
     samples.reserve(count);
     for (int j=0; j<grid.depth; ++j)
         for (int i=0; i<grid.width; ++i)
-            samples.push_back(basinSample(i+left,j+top,uint32_t(seed),shapes,mesh.crossing?&*mesh.crossing:nullptr));
+            samples.push_back(basinSample(i+left,j+top,uint32_t(seed),mesh));
 
     CliffRandom colours{uint32_t(seed)};
     auto triangle = [&](Sample a,Sample b,Sample c) {
@@ -642,9 +644,10 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         }
         arena.passages.back().locked=arena.rooms[edge.from].kind==RoomKind::Power ||
                                      arena.rooms[edge.to].kind==RoomKind::Power;
+        const bool bridge=plan.ford && plan.ford->connects(edge.from,edge.to);
         for(int i=0;i<=steps;++i) {
             const double t=double(i)/steps;
-            const double width=3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
+            const double width=bridge?CanyonFord::HalfRoad:3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
             const auto p=curve(t);
             road.cuts.push_back({p.x,p.z,width,width});
             terrain.trails.back().push_back(p);
@@ -709,6 +712,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     if(secrets) arena.prepareSecretAccess();
     if(superSecrets) arena.prepareSecretAccess(true);
     if(arena.secretRoom>=0 || arena.superSecretRoom>=0) arena.detachSecretRooms();
+    if(plan.ford && !arena.rooms[plan.ford->bank].secret)terrain.mesh.ford=plan.ford;
     // trail.js generate() runs survey(), buildRises(), then buildCrossing().
     // field() culls distant ellipses using the current minimum. Evaluating a
     // stair cut before the room can therefore change a distant upper shelf.

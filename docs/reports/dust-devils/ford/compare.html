@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · River crossing</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--amber:#ffd07a;--muted:#c2d0c8;--rule:#43585b}
+body{margin:0 auto;width:min(1316px,97%);padding:1.15rem 0 2rem;background:#101d20;color:#fff4df;font:16px/1.45 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+header,.row,footer{justify-content:space-between}
+a,.tip,strong{color:var(--amber)}
+nav{margin:1rem 0}
+a{text-underline-offset:4px}
+small{font-size:.77rem;letter-spacing:.13em;color:#9dd6cc}
+h1{font:normal clamp(1.7rem,3vw,2.4rem)/1.07 Georgia,serif;margin:.45rem 0}
+button,select{background:#203335;border:1px solid var(--rule);border-radius:4px;font:inherit;color:inherit;padding:.45rem .7rem;cursor:pointer}
+[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#182323}
+button:hover,a:hover{color:white;background:#395653}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#stage{position:relative;overflow:hidden;aspect-ratio:8/5;margin:.65rem 0 0;background:#0d1416}
+#stage img{position:absolute;width:100%;height:auto;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{position:absolute;left:var(--cut);height:100%;width:2px;background:#ffe4a8;box-shadow:0 0 5px #000}
+#drag{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+#stage:focus-within{outline:3px solid var(--amber)}
+#stage:focus-within #split{background:white}
+#position{width:100%;accent-color:var(--amber);margin:0;height:22px;cursor:ew-resize}
+#help{color:var(--muted);max-width:92ch;margin:.5rem 0}
+#badge{position:absolute;bottom:.6rem;left:.6rem;background:#0c1a1de6;padding:.25rem .55rem}
+[hidden]{display:none!important}
+footer{padding-top:.7rem;border-top:1px solid var(--rule);margin-top:.8rem}
+code{overflow-wrap:anywhere;color:#a6e2d6}
+@media(max-width:600px){body{font-size:14px}button,select{padding:.35rem}nav{gap:.25rem}}
+</style>
+<header><div><small>ROUGHSHOD &nbsp; / &nbsp; CANYON REVIEW</small><h1 id="heading">River crossing</h1></div>
+<a href="../review.html">Review all ten decisions</a></header>
+<nav id="menu" aria-label="River views"></nav>
+<div class="row"><strong>Left &nbsp; Dust Devils</strong><strong>Right &nbsp; Roughshod</strong></div>
+<div id="stage" style="--cut:50%">
+<img id="right" width="1280" height="800" alt="Roughshod">
+<img id="left" width="1280" height="800" alt="Dust Devils">
+<div id="split"></div>
+<input id="drag" type="range" min="0" max="100" value="50" tabindex="-1" aria-label="Drag to compare">
+</div>
+<input id="position" type="range" min="0" max="100" value="50" aria-label="Comparison position">
+<div class="row"><div><button id="native">Roughshod</button> <button id="both">Split</button> <button id="original">Dust Devils</button></div>
+<a id="full" href="deck-roughshod.webp" target="_blank" rel="noopener">Open Roughshod at full size</a></div>
+<p id="help"></p>
+<footer><span>Windows · Play River.cmd · Press Esc to resume</span><code>python3 scripts/canyon-review.py --site ford</code></footer>
+<script>
+const sites=[
+ ['ford','North approach','The river runs out of the west wall. Look for the two lanterns at the near end and the tracks leading onto the planks.'],
+ ['deck','On the bridge','Check the width between the rails, the water highlights and the stones at the base of the falls.'],
+ ['bank','South bank','Roughshod keeps the treasure room beyond the river. Walk back along the tracks to return to the cleared room.'],
+ ['cut','Channel shape','At 110% room scale, compare the rock edges with the bridge, river, vegetation and characters hidden.'],
+ ['fall','Spillway wall','Look down the channel from the west. Compare the upper steps and the exposed edge where the spillway meets the cliff.']
+];
+const el=id=>document.getElementById(id);
+function cut(value){
+ el('stage').style.setProperty('--cut',value+'%');
+ el('position').value=el('drag').value=value;
+}
+function show(){
+ const index=sites.findIndex(([key])=>key===location.hash.slice(1));
+ const current=index<0?1:index;
+ const [key,title,description]=sites[current];
+ for(const [i,button] of [...el('menu').children].entries())button.setAttribute('aria-pressed',String(i===current));
+ el('heading').textContent=title;
+ el('right').alt=title+' in Roughshod';
+ el('full').href=el('right').src=key+'-roughshod.webp';
+ el('left').src=key+'-source.webp';
+ el('left').alt=title+' in Dust Devils';
+ el('help').textContent=description+(current<3?
+ ' Both games use seed 42. The room sizes, encounters, ground and Synty models differ.':
+ ' Both renderers use the same surveyed rooms, camera and dimensions. The comparison measures sandstone only.');
+}
+sites.forEach(([key,title])=>{
+ const btn=document.createElement('button');
+ btn.textContent=title;
+ btn.onclick=()=>location.hash=key;
+ el('menu').append(btn);
+});
+for(const id of ['position','drag'])el(id).oninput=e=>cut(e.target.value);
+el('native').onclick=()=>cut(0);
+el('both').onclick=()=>cut(50);
+el('original').onclick=()=>cut(100);
+window.onhashchange=show;
+show();
+</script>
+</html>

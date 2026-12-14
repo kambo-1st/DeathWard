@@ -1,0 +1,10 @@
+FAIL Canyon junction: missing actor -twinshells
+FAIL Canyon junction: missing actor -bullrush
+FAIL filesystem error: cannot copy file: No such file or directory [./canyon-play-5/floor-4-rockrush.save]
+TRAIL -twinshells floor 4 room 8 tick 1456 actor 544 type 32.0 state 2 flash 0 height 85 roll 0 attack -1 reveal 0
+TRAIL -ironshell floor 4 room 8 tick 1511 actor 544 type 32.0 state 0 flash 0 height 85 roll 0 attack -1 reveal 0
+TRAIL -longhorn floor 6 room 6 tick 30 actor 7 type 223.0 state 0 flash 0 height 85 roll 0 attack -1 reveal 0
+TRAIL -bullrush floor 6 room 6 tick 120 actor 7 type 223.0 state 1 flash 0 height 85 roll 0 attack 58 reveal 0
+TRAIL -rockrush floor 4 room 2 tick 150 actor 1 type 40.2 state 2 flash 0 height 85 roll 1 attack -1 reveal 0
+TRAIL -rockwind floor 4 room 2 tick 1037 actor 1 type 40.2 state 0 flash 0 height 85 roll 0 attack -1 reveal 0
+SHELL -copper floor 8 room 7 tick 51 actor 19 type 27.1 frame 22 exposed 1 fired 0 flash 0

@@ -16,8 +16,8 @@ def main():
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
                         help='Open the separate seed 15 stair test with the earlier fights skipped')
-    parser.add_argument('--site', choices=['west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp'],
-                        help='Inspect a plateau, live fireplaces or the safe entrance in a private save')
+    parser.add_argument('--site', choices=['ford', 'west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp'],
+                        help='Inspect the river crossing, a plateau, live fireplaces or the safe entrance in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
     parser.add_argument('--mute', action='store_true')
@@ -36,7 +36,7 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        for version in ('beacon', 'sundial', 'timber', 'ridge'):
+        for version in ('ford', 'beacon', 'sundial', 'timber', 'ridge'):
             candidate = root / version
             binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
             if not binary.is_file():
@@ -69,7 +69,8 @@ def main():
         key = 'site-' + args.site
         saves[key] = root / 'sites' / (args.site + '.save')
         if not saves[key].is_file():
-            parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests --canyon-sites.')
+            flag = '--canyon-ford' if args.site == 'ford' else '--canyon-sites'
+            parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests {flag} {root / "sites"}.')
     elif args.layout:
         key = 'layout-' + args.layout
         profile = root / 'presets' / (args.layout + '.json')

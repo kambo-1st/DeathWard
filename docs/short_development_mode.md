@@ -160,6 +160,12 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 ./build/deathward --short-dev --canyon-floor --seed 42 --overrides /path/to/experiment.json
 ```
 
+### River crossing
+
+Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\ford\Play River.cmd` on Windows, or run `python3 scripts/canyon-review.py --site ford` from the Linux checkout. Press **Esc**. Walk from room 5 to room 13 and back. Check the banks, the water at both rails and the path on **M**. The private save starts after the approach fight. **Play Heights.cmd** still offers the live fireplace and safe camp tests.
+
+For a fresh start run `python3 scripts/canyon-review.py --layout 42-14-110`. The [experiment](reports/dust-devils/ford/42-14-110.json) uses the normal seed 42 campaign with the room count set to 14. Change **Game Tuning → Rooms → Size and routes**, choose **Apply & rebuild floor** and save a named experiment to reuse the new size. The generator chooses the crossing from the layout. There is no separate river override.
+
 ### Generated cliffs and stair forks
 
 The Beacon build has its own saves. Earlier builds such as Sundial remain in their original directories.

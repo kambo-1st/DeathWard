@@ -1,6 +1,7 @@
 #pragma once
 #include "world/CanyonTerrain.hpp"
 #include "world/CanyonCrossing.hpp"
+#include "world/CanyonFord.hpp"
 #include <filesystem>
 namespace dw {
 struct CanyonVisualParameters {
@@ -45,6 +46,7 @@ struct CanyonSurfaceTriangle {
 struct CanyonAppearance {
     CanyonTerrain surface;
     std::optional<CanyonCrossing> crossing;
+    std::optional<CanyonFord> ford;
     // The logical survey precedes canyon.js's cosmetic rock displacement.
     // The same clearings feed the mesh and trail.js movement projection.
     struct Clearing { double x,z,w,h; };

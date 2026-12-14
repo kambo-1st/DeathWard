@@ -10,7 +10,8 @@ root = Path(sys.argv[1] if len(sys.argv)>1 else 'build/rock-audit')
 failures = []
 print('| View | Rock pixels (union) | Unmatched | IoU | Mean RGB error | 99th percentile |')
 print('| --- | ---: | ---: | ---: | ---: | ---: |')
-for v in json.loads((root/'views.json').read_text()):
+views = json.loads((root/'views.json').read_text())
+for v in views:
     name = v['name']
     def read(who, suffix=''):
         image = Image.open(root/f'{name}-{who}{suffix}.png')
@@ -32,7 +33,7 @@ for v in json.loads((root/'views.json').read_text()):
 
 print('\n| Survey | Dust Devils vertices | Roughshod vertices | Max distance in either direction |')
 print('| --- | ---: | ---: | ---: |')
-for v in json.loads((root/'views.json').read_text()):
+for v in views:
     name = v['name']
     if not name.startswith(('mouth-', 'west-', 'ridge-', 'floor-')):
         continue
@@ -46,18 +47,23 @@ for v in json.loads((root/'views.json').read_text()):
     if maximum > .00005:
         failures.append(name+' vertices')
 
-original, native = [np.loadtxt(root/f'mesa-{who}.txt') for who in engines]
-if original.shape != native.shape or not np.array_equal(original[:,:2], native[:,:2]):
-    sys.exit('Different mesa decoration counts, rooms, ordering or asset categories')
-change = abs(original[:,2:]-native[:,2:])
-print('\n| Plateau | Rocks | Cacti | Max X/Z error | Max height error | Max yaw error |')
-print('| --- | ---: | ---: | ---: | ---: | ---: |')
-for room,label in [(2,'West'), (3,'East')]:
-    here = original[:,0]==room
-    plants = int(original[here,1].sum())
-    d = change[here]
-    print(f'| {label} | {here.sum()-plants} | {plants} | {d[:,:2].max():.8f} | {d[:,2].max():.8f} | {d[:,3].max():.8f} |')
-if change.max() > .00005:
-    failures.append('mesa dressing')
+# The dedicated river audit has no isolated plateau fixture.
+river_only = views and all(v.get('survey', {}).get('ford') for v in views)
+if river_only:
+    assert len(views) == 8 and {v['name'].split('-')[0] for v in views} == {'floor','fall'}
+else:
+    original, native = [np.loadtxt(root/f'mesa-{who}.txt') for who in engines]
+    if original.shape != native.shape or not np.array_equal(original[:,:2], native[:,:2]):
+        sys.exit('Different mesa decoration counts, rooms, ordering or asset categories')
+    change = abs(original[:,2:]-native[:,2:])
+    print('\n| Plateau | Rocks | Cacti | Max X/Z error | Max height error | Max yaw error |')
+    print('| --- | ---: | ---: | ---: | ---: | ---: |')
+    for room,label in [(2,'West'), (3,'East')]:
+        here = original[:,0]==room
+        plants = int(original[here,1].sum())
+        d = change[here]
+        print(f'| {label} | {here.sum()-plants} | {plants} | {d[:,:2].max():.8f} | {d[:,2].max():.8f} | {d[:,3].max():.8f} |')
+    if change.max() > .00005:
+        failures.append('mesa dressing')
 if failures:
     sys.exit('Outside comparison tolerances: '+', '.join(failures))

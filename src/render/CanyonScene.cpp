@@ -1,6 +1,6 @@
 #include "raylib.h"
 #include "render/CanyonLight.hpp"
-#include "render/CanyonCrossingMesh.hpp"
+#include "render/CanyonFordMesh.hpp"
 #include "world/PitGeometry.hpp"
 #include "world/CanyonCliff.hpp"
 #include "raymath.h"
@@ -394,6 +394,13 @@ void WesternScene::generateCanyon(const Arena &arena) {
             terrain_.push_back(chunk);
         };
         const auto &crossing=*canyonAppearance_->crossing;
+        if(const auto &ford=canyonAppearance_->ford) {
+            const auto &asset=assets_[size_t(WesternAsset::RockA)];
+            const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
+            append(crossingArt::fordMesh(parts,rock,*ford,arena.visualSeed,[&](Vector3 p,float size){
+                crossingLanterns_.push_back({p,size});
+            }),false);
+        }
         for (const auto &mesa:crossing.mesas) append(mesa,true);
         for (const auto &rise:crossing.rises) {
             append(rise.mesh,true);

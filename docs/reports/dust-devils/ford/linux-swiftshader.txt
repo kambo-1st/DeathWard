@@ -1,0 +1,17 @@
+| View | Rock pixels (union) | Unmatched | IoU | Mean RGB error | 99th percentile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| floor-75-rooms14-seed42 | 285559 | 23 | 99.991946% | 0.369 | 5.0 |
+| fall-75-rooms14-seed42 | 632101 | 22 | 99.996520% | 0.343 | 5.0 |
+| floor-110-rooms14-seed42 | 237073 | 28 | 99.988189% | 0.399 | 6.0 |
+| fall-110-rooms14-seed42 | 519738 | 25 | 99.995190% | 0.374 | 6.0 |
+| floor-111-rooms14-seed42 | 238279 | 44 | 99.981534% | 0.403 | 6.0 |
+| fall-111-rooms14-seed42 | 518362 | 22 | 99.995756% | 0.378 | 6.0 |
+| floor-150-rooms14-seed42 | 146815 | 24 | 99.983653% | 0.421 | 6.0 |
+| fall-150-rooms14-seed42 | 348583 | 9 | 99.997418% | 0.398 | 6.0 |
+
+| Survey | Dust Devils vertices | Roughshod vertices | Max distance in either direction |
+| --- | ---: | ---: | ---: |
+| floor-75-rooms14-seed42 | 716911 | 719047 | 0.00000853 |
+| floor-110-rooms14-seed42 | 978405 | 981115 | 0.00003323 |
+| floor-111-rooms14-seed42 | 986140 | 988853 | 0.00000854 |
+| floor-150-rooms14-seed42 | 1822264 | 1826128 | 0.00001526 |

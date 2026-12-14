@@ -93,7 +93,10 @@ struct CanyonCliffCapture {
             else out<<"["<<r.center.x<<","<<r.center.z<<","<<s.width<<","<<s.height<<","<<s.angle
                     <<","<<s.x<<","<<s.z<<","<<s.col<<","<<s.row<<"]";
         }
-        out<<"],\"links\":[";
+        out<<"]";
+        if(const auto &f=arena.canyon->basin()->ford)
+            out<<",\"ford\":["<<f->north<<","<<f->bank<<","<<f->x<<","<<f->z<<"]";
+        out<<",\"links\":[";
         bool first=true;
         for(auto e:plan.links) {
             if(arena.rooms[e.from].secret || arena.rooms[e.to].secret) continue;
@@ -165,7 +168,7 @@ struct CanyonCliffCapture {
         }
     }
     static void run(const std::filesystem::path &dir,const std::filesystem::path &out,
-                    bool scatter=false,bool floors=false) {
+                    bool scatter=false,bool floors=false,bool river=false) {
         std::filesystem::create_directories(out);
         std::ofstream views(out/"views.json");
         views<<std::setprecision(10)<<"[\n";
@@ -186,6 +189,7 @@ struct CanyonCliffCapture {
             {true,42,9,110},{true,42,9,111},{true,72,10,110,0},
             {true,13,11,110},{true,255,12,150},{true,5,13,111},
             {true,42,14,75},{true,879,15,75,5},{true,879,15,150,10}});
+        if(river)cases={{true,42,14,75,5},{true,42,14,110},{true,42,14,111},{true,42,14,150,10}};
         for(auto [elevated,seed,rooms,scale,halfTiles]:cases) {
             const bool generated=rooms>0;
             const std::string suffix=scale?"-rooms"+std::to_string(rooms)+"-seed"+std::to_string(seed):
@@ -311,6 +315,10 @@ struct CanyonCliffCapture {
                     if(percent==110 && seed==42)
                         view("edge"+std::string(elevated?"-upper":"-lower"),
                              {r.center.x-2,.85f,r.bounds.min.z+3},215*DEG2RAD);
+                } else if(river) {
+                    const auto &f=arena.canyon->basin()->ford.value();
+                    view("floor",{float(f.x),.85f,float(f.z)},45*DEG2RAD);
+                    view("fall",{float(f.x)-14.5f,1.8f,float(f.z)},315*DEG2RAD);
                 } else if(scale) {
                     const auto &rises=arena.canyon->basin()->crossing->rises;
                     if(rises.empty())view("floor",{-12,3,2},45*DEG2RAD);

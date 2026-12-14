@@ -135,7 +135,7 @@ uniform int hasDust;
 uniform vec4 campSprite;
 uniform sampler2D campGlow;
 uniform int lanternCount;
-uniform vec4 lanterns[28];
+uniform vec4 lanterns[36];
 uniform vec3 lanternFog;
 )GLSL"
 R"GLSL(
@@ -148,7 +148,8 @@ int lanternMask(vec2 uv) {
         vec4 lamp=lanterns[i];
         vec2 d=(uv-lamp.xy)*resolution;
         float radius=.51*lamp.w+.025*resolution.y;
-        if(dot(d,d)<radius*radius)mask|=1<<i;
+        // Two consecutive visible sprites share a bit to fit all 36.
+        if(dot(d,d)<radius*radius)mask|=1<<(i/2);
     }
     return mask;
 }
@@ -166,14 +167,16 @@ vec3 basinLinear(vec2 v,int lamps) {
     }
     // main.js freezeLights() replaces both original sprite materials
     // with lanternMat. Its additive blend precedes the lens, in linear RGB.
-    for(int i=0;lamps!=0;++i,lamps>>=1){
+    for(int pair=0;lamps!=0;++pair,lamps>>=1){
         if((lamps&1)==0)continue;
-        vec4 lamp=lanterns[i];
-        vec2 delta=(v-lamp.xy)*vec2(textureSize(texture0,0))/lamp.w;
-        if(dot(delta,delta)>.26 || textureLod(depthMap,v,0.).r<lamp.z)continue;
-        vec4 mask=textureLod(campGlow,.5+delta,max(0.,log2(128./lamp.w)));
-        float fog=smoothstep(48.,65.,mix(nearFar.x,nearFar.y,lamp.z));
-        base+=mix(vec3(1.,.242281122,.004776953),lanternFog,fog)*mask.r*mask.a;
+        for(int i=pair*2;i<min(lanternCount,pair*2+2);++i){
+            vec4 lamp=lanterns[i];
+            vec2 delta=(v-lamp.xy)*vec2(textureSize(texture0,0))/lamp.w;
+            if(dot(delta,delta)>.26 || textureLod(depthMap,v,0.).r<lamp.z)continue;
+            vec4 mask=textureLod(campGlow,.5+delta,max(0.,log2(128./lamp.w)));
+            float fog=smoothstep(48.,65.,mix(nearFar.x,nearFar.y,lamp.z));
+            base+=mix(vec3(1.,.242281122,.004776953),lanternFog,fog)*mask.r*mask.a;
+        }
     }
     // THREE.Color(0xffdf8e) in the linear scene target.
     return base+(hasDust!=0 ? vec3(1.,.73791041,.27049779)*raw.a : vec3(0.));
@@ -879,7 +882,7 @@ bool PostProcess::drawLanterns(std::span<const CanyonLantern> lamps,Texture2D gl
     if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !glow.id)return false;
     // Two sprites per lamp. Four on the deck, six on the stairs,
     // one each on the wagon and tower, and two on the temple.
-    std::array<Vector4,28> sprites;
+    std::array<Vector4,36> sprites;
     const auto projection=rlGetMatrixProjection();
     const auto matrix=MatrixMultiply(rlGetMatrixModelview(),projection);
     int count=0;

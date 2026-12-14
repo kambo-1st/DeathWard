@@ -1,11 +1,13 @@
 #pragma once
 #include "world/CanyonSurveyGraph.hpp"
+#include "world/CanyonFord.hpp"
 #include "world/Expedition.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <map>
 #include <numbers>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -23,6 +25,7 @@ struct Layout {
     std::vector<Trail> links;
     struct Rise { int room=-1,parent=-1; };
     std::vector<Rise> rises;
+    std::optional<CanyonFord> ford;
     int north=-1,south=-1,shop=-1;
 };
 inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions) {
@@ -188,7 +191,61 @@ inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions
             if(!placed) {missing=true;break;}
         }
         if(missing) continue;
+        // trail.js gives room 12 a southern leaf (14) with the same X and
+        // a straight 26-unit connection. Reuse an existing terminal link
+        // in our smaller graph. Preserve the roles, boss, trestle, stairs,
+        // and every random draw for the other trails. Select this pair on
+        // the minimum envelope so 1% edits never create or remove a ford.
+        auto reserved=[&](int i) {
+            return !i || i==total-1 || i==result.north || i==result.south ||
+                   std::any_of(result.rises.begin(),result.rises.end(),
+                               [&](const auto &rise){return rise.parent==i;});
+        };
+        auto riverPosition=[&](int parent,int bank) {
+            const auto &p=sites[parent];
+            // Preserve each source bank's distance from the facing edge.
+            const double z=p.z+p.height+13-rows.at(p.row).source;
+            return CanyonFord{parent,bank,p.x,z};
+        };
+        auto bankPosition=[&](const CanyonFord &river) {
+            const auto &b=sites[river.bank];
+            return river.z+13+b.height-rows.at(b.row).source;
+        };
+        for(int bank=1;bank<total-1;++bank) {
+            const auto &b=sites[bank];
+            if(reserved(bank) || b.neighbors.size()!=1)continue;
+            const int parent=b.neighbors.front();
+            const auto &p=sites[parent];
+            if(reserved(parent) || p.row<0 || p.col!=b.col || b.row!=p.row+1)continue;
+            if(std::any_of(sites.begin(),sites.end(),[&](const Site &other){
+                return other.depth>=0 && other.col==p.col && other.row>b.row;
+            }))continue;
+            // Recheck the shifted leaf and the whole spillway here. The
+            // original reservations only considered the old leaf position.
+            const auto river=riverPosition(parent,bank);
+            const double farBank=bankPosition(river);
+            auto overlapsRiver=[&](double x,double z,double w,double h) {
+                const double across=std::abs(river.x-x)-w;
+                return (across<19.5 && std::abs(river.z-z)<h+5.75) ||
+                       (across<b.width+4 && std::abs(farBank-z)<b.height+h+4);
+            };
+            if(overlapsRiver(0,0,24,6.15))continue;
+            if(std::any_of(sites.begin(),sites.end(),[&](const Site &other){
+                return &other!=&b && &other!=&p && other.depth>=0 &&
+                       overlapsRiver(other.x,other.z,other.width,other.height);
+            }))continue;
+            result.ford=river;
+            break;
+        }
         position(false);
+        if(result.ford) {
+            auto &river=*result.ford;
+            river=riverPosition(river.north,river.bank);
+            auto &b=sites[river.bank];
+            // Moving this leaf cannot move any other route.
+            b.x=river.x;
+            b.z=bankPosition(river);
+        }
         for(int profile=0;profile<riseCount;++profile) {
             const auto [room,parent]=result.rises[profile];
             sites[room]=lookout(parent,profile==1);
@@ -200,6 +257,7 @@ inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions
             double bend=random()<.5?-1:1;
             bend*=2.2+random()*2.5;
             bend*=span?.18:horizontal&&(crossingEnd(i)||crossingEnd(j))?.37:1.;
+            if(result.ford && result.ford->connects(i,j))bend=0;
             result.links.push_back({i,j,bend,horizontal});
         }
         return result;

@@ -1,9 +1,77 @@
 #pragma once
 #include "canyon_cliff_checks.hpp"
 #include "canyon_junction_checks.hpp"
+#include "render/CanyonFordMesh.hpp"
 #include "world/CanyonAppearance.hpp"
 
 namespace junction::sites {
+inline void river(const std::filesystem::path &directory,const std::filesystem::path &out) {
+    std::filesystem::create_directories(out);
+    auto game=std::make_unique<Game>(directory/"ford.save");
+    game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    game->rememberBalancePreset();
+    game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    game->seedText="42";
+    game->enableCanyonExpedition(true);
+    auto profile=game->currentOverrides();
+    profile.setValue("canyon.rooms",14);
+    game->applyOverrides(profile,game->overrideEditRevision());
+    auto &s=*game->run;
+    const auto f=s.arena.canyon->basin()->ford.value();
+    std::ofstream pieces(out/"ford.tsv");
+    pieces<<std::setprecision(10);
+    crossingArt::layoutFord(s.arena.visualSeed,[&](auto kind,Color color,Vector3 c,Vector3 size,float yaw,float roll){
+        pieces<<int(kind)<<'\t'<<((color.r<<16)|(color.g<<8)|color.b);
+        for(auto v:{c.x,c.y,c.z,size.x,size.y,size.z,yaw,roll})pieces<<'\t'<<v;
+        pieces<<'\n';
+    });
+    require(bool(pieces),"river placement measurements");
+    s.jumpDebug(f.north,false);
+    if(!s.roomClear)s.clearRoomDebug();
+    auto walk=[](Simulation &live,Vector3 p) {
+        live.walkWithoutInteraction(p);
+        for(int i=0;i<2000 && live.moveDestination();++i)live.step({});
+        require(planarDistance(live.player.position,p)<.65f,"walk to river point");
+    };
+    const Vector3 centre{float(f.x),.85f,float(f.z)};
+    walk(s,add(centre,{0,0,-7}));
+    const auto start=s.player.position;
+    game->perform(Action::Quit);
+    const auto file=out/"ford.save";
+    std::filesystem::copy_file(directory/"ford.save",file,std::filesystem::copy_options::overwrite_existing);
+    auto reopened=std::make_unique<Game>(file);
+    require(reopened->paused && reopened->run && reopened->run->room==f.north &&
+            !reopened->run->godMode && distance(reopened->run->player.position,start)<.08f,"reopen river");
+    reopened->enableCanyonExpedition(true);
+    reopened->perform(Action::Resume);
+    auto renderer=std::make_unique<Renderer>();
+    auto capture=[&](std::string name) {
+        reopened->updateCamera(10);
+        BeginDrawing();
+        renderer->draw(*reopened);
+        CanyonCliffCapture::frame(out/(name+".png"));
+    };
+    auto &live=*reopened->run;
+    for(int id:{f.north,f.bank})for(const auto &e:live.roomEnemies(id))
+        require(!live.arena.canyon->waterBlocked(e.position),"enemy placed in water");
+    require(CanyonMap::route(live,f.bank).empty(),"unknown river destination");
+    capture("ford");
+    walk(live,centre);
+    capture("deck");
+    walk(live,add(centre,{0,0,8}));
+    require(live.room==f.bank,"cross into southern room");
+    capture("bank");
+    const auto route=CanyonMap::route(live,f.north);
+    require(route.size()==1 && route.front()==live.arena.rooms[f.bank].passages.at(0),"return trail on map");
+    reopened->canyonMap.open=true;
+    reopened->canyonMap.selected=f.north;
+    capture("river-map");
+    reopened->canyonMap.open=false;
+    walk(live,add(centre,{0,0,-8}));
+    require(live.room==f.north,"return across bridge");
+    std::cout<<"PASS seed "<<live.arena.visualSeed<<" ford "<<f.x<<" "<<f.z<<" room "<<f.north+1
+             <<" to "<<f.bank+1<<" and back after disk resume"<<std::endl;
+}
 // Compare the same contact with and without the flame. Keep the generated
 // actor (including elevation, radius and template), isolate other hazards,
 // and never write these damage experiments to the playable checkpoint.

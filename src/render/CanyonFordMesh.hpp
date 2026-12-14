@@ -1,0 +1,116 @@
+#pragma once
+#include "render/CanyonCrossingMesh.hpp"
+#include "world/CanyonFord.hpp"
+
+namespace dw::crossingArt {
+enum class FordPiece { Water, Rock, Plank, Bolt, Post, Collar, Rail, Lamp };
+
+// main.js landmark(12) and rock(), ffc1a9f. Keep the original argument and
+// draw order, including the two draws inside rock(). Only these cosmetic
+// draws are seeded independently, just as on the elevated crossing.
+template<class Emit>
+void layoutFord(uint64_t seed,Emit emit) {
+    using P=FordPiece;
+    CliffRandom random{uint32_t(seed)^0x464f5244u};
+    auto range=[&](double lo,double hi){return lo+(hi-lo)*random();};
+    auto piece=[&](P kind,unsigned color,double x,double y,double z,double w,double h,double d,
+                   double yaw=0,double roll=0) {
+        emit(kind,cliffPalette(color),Vector3{float(x),float(y),float(z)},
+             Vector3{float(w),float(h),float(d)},float(yaw),float(roll));
+    };
+    auto rock=[&](unsigned color,double x,double y,double z,double s) {
+        const double h=s*range(.55,1.1);
+        piece(P::Rock,color,x,y,z,2*s,2*h,1.8*s,random()*6);
+    };
+    piece(P::Water,0x08777e,0,-.015,0,2*CanyonFord::HalfLength,.04,2*CanyonFord::HalfWidth);
+    for(int i=-4;i<=4;++i) {
+        rock(i%2?0xbf582b:0xe37c3a,-17.35,2.1,i*.81,2.12);
+        if(std::abs(i)>1)rock(0xcd6533,-15.9,2.65,i,1.4);
+    }
+    for(int i=-5;i<=5;++i) {
+        const double z=i*.31,h=3.45+.13*std::cos(double(i));
+        piece(P::Water,i%3?0x39bab8:0x98e7d4,-14.5,h*.5,z,.62,h,.33,0,.15);
+        piece(P::Water,0x33b8b8,-15.58,h-.09,z,1.8,.18,.33);
+        for(int j=0;j<4;++j) {
+            const double x=-14+range(-.36,.66);
+            const double p=z+range(-.35,.35);
+            rock(j%2?0xa9ffff:0xd9fff1,x,.08,p,range(.12,.38));
+        }
+    }
+    for(int i=0;i<36;++i) {
+        const double z=range(1.7,4.1)*(i%2?1:-1);
+        const double x=range(-16,-14.4);
+        const double y=range(0,2.5);
+        rock(i%3?0xa24c2e:0xd07943,x,y,z,range(.7,1.43));
+    }
+    for(int i=0;i<320;++i) {
+        const double x=range(-16,16);
+        const double z=range(-4.2,4.2);
+        const double w=range(.12,1.9);
+        const double d=range(.02,.2);
+        piece(P::Water,i%5?0x169697:0x9beed4,x,.013,z,w,.012,d,range(-.16,.16));
+    }
+    constexpr unsigned oak=0x77412b,pine=0xbd733a,iron=0x34232a;
+    for(int side:{-1,1}) {
+        for(int i=0;i<38;++i) {
+            const double x=range(3,16)*(i%2?1:-1);
+            const double z=side*range(3.8,4.5);
+            rock(i%3?0xb45532:0xe98e46,x,0,z,range(.3,1.25));
+        }
+        const double x=side*2.35;
+        for(int j=-4;j<=4;j+=2) {
+            piece(P::Post,oak,x,.65,j,.34,1.55,.34);
+            piece(P::Collar,iron,x,1.25,j,.36,.12,.36);
+            if(std::abs(j)==4)piece(P::Lamp,0xffcf68,x,1.46,j,.8,.8,.8);
+        }
+        for(double h:{.48,1.})piece(P::Rail,pine,x,h,0,.15,.17,8.25);
+    }
+    for(int i=-10;i<=10;++i) {
+        piece(P::Plank,i%3?pine:0x9e5731,0,.058,i*.46,range(4.7,5),.13,.435);
+        for(int x:{-2,2})piece(P::Bolt,iron,x,.13,i*.46,.11,.024,.11);
+    }
+}
+
+// Use the existing Synty rock's facets for both bank stones and foam.
+// The source rock scales are radii. Fit the full bounds before rotating.
+inline std::vector<Triangle> fordRock(const Model &model,int first,int count,Box bounds) {
+    std::vector<Triangle> faces;
+    const auto centre=mul(add(bounds.min,bounds.max),.5f);
+    const auto size=sub(bounds.max,bounds.min);
+    for(int i=first;i<first+count;++i) {
+        const auto &m=model.meshes[i];
+        for(int t=0;t<m.triangleCount;++t) {
+            Triangle f;
+            for(int j=0;j<3;++j) {
+                const int k=3*t+j;
+                const auto p=m.vertices+3*(m.indices?m.indices[k]:k);
+                f[j]={(p[0]-centre.x)/size.x,(p[1]-centre.y)/size.y,(p[2]-centre.z)/size.z};
+            }
+            faces.push_back(f);
+        }
+    }
+    return faces;
+}
+template<class Lantern>
+Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const CanyonFord &ford,
+                 uint64_t seed,Lantern lamp) {
+    using P=FordPiece;
+    Section result;
+    layoutFord(seed,[&](P kind,Color color,Vector3 centre,Vector3 size,float yaw,float roll){
+        centre.x+=float(ford.x);
+        centre.z+=float(ford.z);
+        if(kind==P::Lamp) {lamp(centre,size.y);return;}
+        const auto &faces=kind==P::Rock?rock:kind==P::Plank?parts.tread.triangles:
+                          kind==P::Bolt?parts.bolt.triangles:parts.upright.triangles;
+        const float c=std::cos(roll),s=std::sin(roll),u=std::cos(yaw),v=std::sin(yaw);
+        auto fit=[&](Vector3 q) {
+            if(kind==P::Rail)q={q.x,-q.z,q.y};
+            const float x=q.x*size.x,y=q.y*size.y,z=q.z*size.z;
+            const float dx=x*c-y*s;
+            return add(centre,{dx*u+z*v,x*s+y*c,z*u-dx*v});
+        };
+        for(const auto &f:faces)result.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
+    });
+    return result;
+}
+} // namespace dw::crossingArt

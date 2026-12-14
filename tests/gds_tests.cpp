@@ -142,8 +142,10 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc==3 && (std::string_view(argv[1])=="--canyon-landing" || std::string_view(argv[1])=="--canyon-sites")) {
-            if(std::string_view(argv[1])=="--canyon-sites")junction::sites::review(directory,argv[2]);
+        if(argc==3 && (std::string_view(argv[1])=="--canyon-landing" || std::string_view(argv[1])=="--canyon-sites" ||
+                       std::string_view(argv[1])=="--canyon-ford")) {
+            if(std::string_view(argv[1])=="--canyon-ford")junction::sites::river(directory,argv[2]);
+            else if(std::string_view(argv[1])=="--canyon-sites")junction::sites::review(directory,argv[2]);
             else junction::completion::stairLanding(directory,argv[2]);
             CloseWindow();
             std::filesystem::remove_all(directory);
@@ -227,10 +229,10 @@ int main(int argc,char **argv) {
             return 0;
         }
         if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--cliff-floor-audit" ||
-                       std::string(argv[1])=="--canyon-dressing")) {
+                       std::string(argv[1])=="--cliff-ford-audit" || std::string(argv[1])=="--canyon-dressing")) {
             SetTraceLogLevel(LOG_WARNING);
             CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing",
-                                    std::string(argv[1])=="--cliff-floor-audit");
+                                    std::string(argv[1])=="--cliff-floor-audit",std::string(argv[1])=="--cliff-ford-audit");
             CloseWindow();std::filesystem::remove_all(directory);return 0;
         }
         if (argc>1 && (std::string(argv[1])=="--canyon-junction" || std::string(argv[1])=="--canyon-crossing")) {

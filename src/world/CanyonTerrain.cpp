@@ -61,7 +61,10 @@ bool CanyonTerrain::blocked(Vector3 p, float radius) const {
         const auto level=basin()->crossing->floor(p,CanyonCrossing::walkingPad(radius));
         if (!level || std::abs(p.y-.85f-*level)>.25f) return true;
     }
-    if(radius==pedestalGeometry::PlayerRadius && basin())
+    // The carved river bed lowers the sandstone outside the walkable
+    // trail. Ground pursuers must follow the same path as the player.
+    if(basin() && (radius==pedestalGeometry::PlayerRadius ||
+                   (basin()->ford && basin()->ford->cut(p.x,p.z)<1.)))
         return !basin()->insideSurvey(p);
     if (height(p.x, p.z) > WalkableHeight || waterBlocked(p))
         return true;

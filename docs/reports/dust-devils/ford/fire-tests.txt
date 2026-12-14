@@ -1,0 +1,13 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start  75: monster_fire_reactions
+1/4 Test  #75: monster_fire_reactions ...........   Passed    0.63 sec
+    Start 132: spider_variants
+2/4 Test #132: spider_variants ..................   Passed    4.78 sec
+    Start 204: canyon_travel
+3/4 Test #204: canyon_travel ....................   Passed   78.54 sec
+    Start 205: canyon_fire_walk
+4/4 Test #205: canyon_fire_walk .................   Passed    1.62 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  85.58 sec

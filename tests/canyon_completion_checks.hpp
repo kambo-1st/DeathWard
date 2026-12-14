@@ -471,7 +471,9 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
             std::set<std::string> seenViews;
             std::set<std::tuple<int,EntityId,MonsterId>> seen;
             int warned=0,overCover=0;
-            bool rode=false,fled=false,exposed=false,capturedThrow=false;
+            bool rode=false,fled=false,exposed=false,capturedThrow=false,capturedCopper=false;
+            EntityId secondShell=0;
+            int splitTick=0,shellSamples=0;
             for(const auto &c:tape.commands) {
                 c.apply(s);
                 if(c.action==Action::Step&&!s.roomClear) {
@@ -497,7 +499,6 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                         struct ActorView { int seed,depth,room,tick; MonsterId kind; EntityId id; const char *name; };
                         static constexpr ActorView riders[]{
                             {5,4,2,1037,monsterId(40,2),1,"-rockwind"},
-                            {5,4,2,3071,monsterId(40,2),1,"-rockrush"},
                             {10,2,6,733,monsterId(54,0),10,"-wildfire"},
                             {10,2,6,817,monsterId(54,0),10,"-scorch"},
                             {10,2,7,2236,monsterId(16,0),14,"-fugitive"},
@@ -515,9 +516,11 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {15,3,6,2070,monsterId(300,0),12,"-crown"},
                             {15,7,2,76,monsterId(57,1),2,"-motherlode"},
                             {15,7,2,105,monsterId(57,1),2,"-scattershot"},
-                            {15,7,2,324,monsterId(57,1),2,"-boulder"},
-                            {15,7,2,325,monsterId(40,0),222,"-pebbles"},
-                            {15,7,2,330,monsterId(40,0),223,"-rolling"},
+                            // Last frame before the split, both children at
+                            // birth and the second child five ticks later.
+                            {15,7,2,274,monsterId(57,1),2,"-boulder"},
+                            {15,7,2,275,monsterId(40,0),260,"-pebbles"},
+                            {15,7,2,280,monsterId(40,0),261,"-rolling"},
                             {15,8,2,812,monsterId(53,1),5,"-shadowcoat"},
                             {15,8,2,857,monsterId(53,1),5,"-countershot"},
                             {15,8,6,198,monsterId(38,3),15,"-rustwing"},
@@ -526,10 +529,6 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {1,2,5,3432,monsterId(205,0),5,"-buzzing"},
                             {1,2,5,3440,monsterId(205,0),5,"-releasebag"},
                             {1,4,7,66,monsterId(16,2),21,"-crateback"},
-                            {43,4,8,1504,monsterId(32,0),556,"-twinshells"},
-                            {43,4,8,1559,monsterId(32,0),556,"-ironshell"},
-                            {43,6,6,1004,monsterId(223,0),7,"-bullrush"},
-                            {43,6,6,1665,monsterId(223,0),7,"-longhorn"},
                             {41,7,7,440,monsterId(29,3),20,"-snowbound"},
                             {41,7,7,540,monsterId(29,3),20,"-snowdrop"},
                             {81,3,7,512,monsterId(29,0),22,"-cottontail"},
@@ -543,8 +542,8 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {14,3,6,254,monsterId(874,0),17,"-greenglaze"},
                             {83,2,8,3440,monsterId(16,1),29,"-leather"},
                         };
-                        for(const auto &view:riders) {
-                            if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
+                        auto rider=[&](const ActorView &view) {
+                            if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)return;
                             const auto *e=s.findEnemy(view.id);
                             require(e&&e->alive&&e->monster==view.kind,"missing actor "+std::string(view.name));
                             if(seed==81) {
@@ -568,6 +567,42 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                                                     e->memBrain?int(e->memBrain->attackFrame):e->mirror?e->mirror->shootFrame:-1)
                                      <<" reveal "<<(e->mushroom?std::lround(e->mushroom->opening*100):0)<<std::endl;
                             sample(view.name,view.tick);
+                        };
+                        for(const auto &view:riders)rider(view);
+                        if(seed==5 && depth==3 && s.room==1) {
+                            const auto *e=s.findEnemy(1);
+                            if(e && e->alive && e->guts && e->guts->charging && e->flash<=0 &&
+                               seenViews.insert("-rockrush").second)
+                                rider({5,4,2,tick-1,monsterId(40,2),1,"-rockrush"});
+                        }
+                        if(seed==43 && depth==5 && s.room==5 && tick>30) {
+                            // Walking to the encounter can change its timing.
+                            // Require the original buffalo both walking and
+                            // in the same attack phase as the reference.
+                            const auto *e=s.findEnemy(7);
+                            if(e && e->alive && e->memBrain && e->flash<=0) {
+                                const float frame=e->memBrain->attackFrame;
+                                const char *name=frame<0?"-longhorn":frame>=58?"-bullrush":nullptr;
+                                if(name && seenViews.insert(name).second)
+                                    rider({43,6,6,tick-1,monsterId(223,0),7,name});
+                            }
+                        }
+                        if(seed==43 && depth==3 && s.room==7) {
+                            // The approach changes when the carrier splits.
+                            // Track the same second sibling 65 and 120 ticks
+                            // after both children actually appear.
+                            if(!secondShell) {
+                                int siblings=0;
+                                for(const auto &e:s.enemies)if(e.alive && e.monster==monsterId(32,0)) {
+                                    if(++siblings==2){secondShell=e.id;splitTick=tick;break;}
+                                }
+                            }
+                            const int age=tick-splitTick;
+                            if(secondShell && (age==65 || age==120)) {
+                                rider({43,4,8,tick-1,monsterId(32,0),secondShell,
+                                       age==65?"-twinshells":"-ironshell"});
+                                ++shellSamples;
+                            }
                         }
                         static constexpr ActorView growths[]{
                             {2,3,2,496,monsterId(88,1),2,"-scuttle"},
@@ -609,8 +644,9 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {10,3,11,2271,monsterId(33,0,0),3420,"-kiln"},
                             {10,3,11,4772,monsterId(33,0,0),4035,"-firecart"},
                             {10,3,11,4034,monsterId(292,0,0),3837,"-shipment"},
-                            {879,4,5,454,monsterId(33,11,3),116,"-cinderfall"},
-                            {879,4,5,494,monsterId(33,11,3),116,"-charcoal"},
+                            // Same coal five and 45 ticks after its birth.
+                            {879,4,5,262,monsterId(33,11,3),126,"-cinderfall"},
+                            {879,4,5,302,monsterId(33,11,3),126,"-charcoal"},
                             {15,2,5,684,monsterId(33,11,1),213,"-spark"},
                             {15,2,5,744,monsterId(33,11,1),213,"-smolder"},
                             {15,2,5,1001,monsterId(33,11,1),213,"-cooling"},
@@ -665,13 +701,13 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {2,6,7,212,monsterId(279,0),758,"-chase"},
                             {10,6,2,64,monsterId(278,0),1,"-cloak"},
                             {10,6,2,114,monsterId(280,0),324,"-twins"},
-                            {13,5,6,106,monsterId(279,0),2544,"-skitter"},
+                            {13,5,6,126,monsterId(279,0),1669,"-skitter"},
                             {42,3,8,1101,monsterId(27,0),29,"-shut"},
                             {42,3,8,965,monsterId(27,0),29,"-crank"},
                             {42,3,8,993,monsterId(27,0),29,"-expose"},
                             {42,3,8,1005,monsterId(27,0),29,"-salvo"},
                             {42,3,8,1065,monsterId(27,0),29,"-latch"},
-                            {879,8,7,722,monsterId(27,1),19,"-copper"},
+                            {879,8,7,-1,monsterId(27,1),19,"-copper"},
                             {10,5,5,355,monsterId(247,0),5,"-roll"},
                             {10,5,5,449,monsterId(247,0),5,"-five"},
                             {10,5,5,465,monsterId(247,0),5,"-fanout"},
@@ -680,15 +716,23 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {3,4,7,1060,monsterId(859,0),23,"-midair"},
                         };
                         for(const auto &view:shells) {
-                            if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
+                            if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1)continue;
+                            if(view.tick>=0 && view.tick!=tick-1)continue;
                             const auto *e=s.findEnemy(view.id);
+                            // Use the exposed frame, since the player's approach
+                            // changes the time of this attack.
+                            if(view.tick<0) {
+                                if(capturedCopper || !e || !e->alive || !e->host || !e->host->exposed ||
+                                   e->host->frame!=22)continue;
+                                capturedCopper=true;
+                            }
                             require(e&&e->alive&&e->monster==view.kind&&(e->host||e->brain||e->blackGlobin||e->headless),
                                     "missing shell actor "+std::string(view.name));
                             std::cout<<"SHELL "<<view.name<<" floor "<<depth+1<<" room "<<s.room+1
                                      <<" tick "<<tick-1<<" actor "<<e->id<<" type "<<monsterIdText(e->monster)
                                      <<" frame "<<(e->host?e->host->frame:-1)<<" exposed "<<(e->host&&e->host->exposed)
                                      <<" fired "<<(e->host&&e->host->fired)<<" flash "<<(e->flash>0)<<std::endl;
-                            sample(view.name,view.tick);
+                            sample(view.name,tick-1);
                         }
                         static constexpr ActorView critters[]{
                             {879,8,2,991,monsterId(56,0),1,"-rise"},
@@ -904,6 +948,12 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                     }
                 }
             }
+            if(renderer && seed==879 && depth==7)require(capturedCopper,"exposed copper checkpoint");
+            if(renderer && seed==43 && depth==3)require(shellSamples==2,"both shell checkpoints");
+            if(renderer && seed==43 && depth==5)
+                require(seenViews.contains("-bullrush") && seenViews.contains("-longhorn"),"both buffalo checkpoints");
+            if(renderer && seed==5 && depth==3)
+                require(seenViews.contains("-rockrush"),"charging wheel checkpoint");
             if(seed==5 && depth==2) {
                 std::cout<<"ORBIT room 6 samples "<<orbitSamples[5]<<" room 7 samples "<<orbitSamples[6]
                          <<" over cover "<<overCover<<" warning "<<warned<<std::endl;

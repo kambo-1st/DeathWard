@@ -1,0 +1,3 @@
+PASS replay seed 42 floors 7 fights 49 visits 84
+35 saves, 0 differences []
+total	103	740	1253	4077	7

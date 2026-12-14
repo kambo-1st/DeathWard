@@ -1,10 +1,22 @@
 #include "world/CanyonTerrain.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
 #include <queue>
 
 namespace dw {
 RiverSample CanyonTerrain::riverSample(Vector3 p) const {
     RiverSample result;
+    // The survey has a finite rectangular water sheet. Report the full
+    // footprint, including under the deck, to the native placement rules.
+    if(const auto *mesh=basin();mesh && mesh->ford) {
+        const auto &f=*mesh->ford;
+        const float u=p.x-float(f.x),v=p.z-float(f.z);
+        result.width=f.HalfWidth;
+        result.distance=std::max(std::abs(v),std::abs(u)-f.HalfLength+f.HalfWidth);
+        result.along=std::clamp(u+f.HalfLength,0.f,2*f.HalfLength);
+        result.side=std::copysign(result.distance,v);
+        return result;
+    }
     p.y = 0;
     for (size_t i = 1; i < river.size(); ++i) {
         const auto &a = river[i - 1], &b = river[i];
@@ -23,9 +35,25 @@ RiverSample CanyonTerrain::riverSample(Vector3 p) const {
     return result;
 }
 bool CanyonTerrain::waterBlocked(Vector3 p) const {
+    if(const auto *mesh=basin();mesh && mesh->ford)
+        return mesh->ford->covers(p.x,p.z) && !mesh->insideSurvey(p);
     return !river.empty() && height(p.x, p.z) < WaterLevel - WadeDepth;
 }
 bool CanyonTerrain::waterClear(Vector3 from, Vector3 to, float radius) const {
+    if(const auto *mesh=basin();mesh && mesh->ford) {
+        const auto &f=*mesh->ford;
+        if(std::min(from.x,to.x)>f.x+f.HalfLength || std::max(from.x,to.x)<f.x-f.HalfLength ||
+           std::min(from.z,to.z)>f.z+f.HalfWidth || std::max(from.z,to.z)<f.z-f.HalfWidth)return true;
+        // Use the surveyed body centre, as in trail.js inside(). Inflating
+        // the water by the actor radius would narrow the 2.08 trail twice.
+        // Match Arena::clear's spacing so long steps cannot skip the channel.
+        const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
+        for(int i=0;i<=steps;++i) {
+            const auto p=add(from,mul(sub(to,from),float(i)/steps));
+            if(f.covers(p.x,p.z) && !mesh->insideSurvey(p))return false;
+        }
+        return true;
+    }
     if (river.empty())
         return true;
     // Height is linear inside each of the two triangles per grid cell. Checking

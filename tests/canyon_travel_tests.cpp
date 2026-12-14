@@ -14,6 +14,112 @@ using canyonTest::nextLink;
 void check(bool ok,const std::string &message) {
     if(!ok)throw std::runtime_error(message);
 }
+void riverClearance() {
+    int total=0,selected=0;
+    for(int count=9;count<=15;++count)for(int seed=1;seed<=240;++seed) {
+        int bank=-1;
+        ++total;
+        for(int percent:{75,110,111,150}) {
+            FloorDimensions d;
+            d.smallerRooms=true;
+            d.minHalfTiles=percent==75?5:percent==150?10:7;
+            d.maxHalfTiles=percent==75?5:percent==150?10:9;
+            d.roomSizeScale=percent/100.f;
+            const auto plan=canyonPlan::generate(seed,count,d);
+            const int candidate=plan.ford?plan.ford->bank:-1;
+            if(percent==75)bank=candidate;
+            check(bank==candidate,"river changed with room size");
+            if(!plan.ford)continue;
+            selected+=percent==75;
+            const auto &f=*plan.ford;
+            const auto &b=plan.sites[bank];
+            auto clear=[&](double x,double z,double w,double h) {
+                check(std::abs(f.x-x)>=19+w || std::abs(f.z-z)>=4.7+h,"river overlaps another site");
+                check(std::abs(b.x-x)>=b.width+w+4 || std::abs(b.z-z)>=b.height+h+4,"bank overlaps another site");
+            };
+            clear(0,0,24,6.15);
+            for(int i=0;i<count;++i) {
+                const auto &s=plan.sites[i];
+                if(i!=bank && i!=f.north && s.depth>=0)clear(s.x,s.z,s.width,s.height);
+            }
+        }
+    }
+    check(selected>0 && selected<total,"expected both rivers and dry routes");
+    std::cout<<"PASS "<<selected<<" rivers among "<<total<<" layouts at four sizes"<<std::endl;
+}
+void riverTravel() {
+    using namespace canyonRoad;
+    constexpr float radius=pedestalGeometry::PlayerRadius;
+    int total=0,shoreDetails=0;
+    for(auto [seed,count]:{std::pair{8,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}}) {
+        int bank=-1;
+        double span=0;
+        for(int percent:{75,110,111,150}) {
+            std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
+            FloorDimensions d;
+            d.canyonJunction=d.canyonCrossing=d.smallerRooms=true;
+            d.canyonRooms=count;
+            d.minHalfTiles=percent==75?5:percent==150?10:7;
+            d.maxHalfTiles=percent==75?5:percent==150?10:9;
+            d.roomSizeScale=percent/100.f;
+            Arena a(seed,MissionTheme::Canyon,false,false,StoryRoom::None,count,d);
+            a.applyRoomLockPolicy();
+            a.rebuildWalls();
+            const auto &basin=*a.canyon->basin();
+            const auto &f=basin.ford.value();
+            check(bank<0 || bank==f.bank,"resize changed bank");
+            bank=f.bank;
+            const int id=a.rooms[bank].passages.at(0);
+            auto &link=a.passages[id];
+            check(a.rooms[bank].passages.size()==1 && f.connects(link.rooms[0],link.rooms[1]),"wrong link");
+            const auto mid=Vector3{float(f.x),.85f,float(f.z)};
+            const auto &terrain=*a.canyon;
+            const auto sample=terrain.riverSample(mid);
+            check(std::abs(sample.width-4.7f)<.0001f && sample.distance<.0001f &&
+                  std::abs(sample.along-17)<.0001f && !terrain.waterBlocked(mid),"deck over river");
+            auto dry=[&](Vector3 p){check(!terrain.waterBlocked(p),"spawned content in open water");};
+            for(const auto &item:a.keys)dry(item.position);
+            for(const auto &prop:a.floorProps)dry(mul(add(prop.bounds.min,prop.bounds.max),.5f));
+            for(const auto &item:a.breakables)dry(mul(add(item.bounds.min,item.bounds.max),.5f));
+            // canyon.js thicket() deliberately allows bank dressing on
+            // the outer 0.30 of the sheet. No gameplay object gets that
+            // exemption, and the 4.4-wide inner strip must stay bare.
+            for(const auto &item:basin.decorations) {
+                if(item.excluded!=CanyonDecoration::Exclusion::None)continue;
+                const auto p=item.position;
+                check(std::abs(p.x-f.x)>=18 || std::abs(p.z-f.z)>=4.4,"scenery in river channel");
+                if(terrain.waterBlocked(p)) {
+                    check(std::abs(p.z-f.z)<=4.7,"bank detail outside sheet");
+                    ++shoreDetails;
+                }
+            }
+            for(float body:{radius,.65f}) {
+                check(!a.blocked(mid,body),"blocked deck");
+                check(terrain.waterClear(add(mid,{0,0,-8}),add(mid,{0,0,8}),body),"blocked bridge span");
+                for(int sign:{-1,1}) {
+                    const auto p=add(mid,{sign*5.f,0,0});
+                    check(terrain.waterBlocked(p) && !terrain.waterClear(add(p,{0,0,-8}),add(p,{0,0,8}),body)
+                          && !a.clear(add(p,{0,0,-8}),add(p,{0,0,8}),body),"bypassed river");
+                    check(!a.blocked(add(mid,{sign*1.95f,0,0}),body),"narrowed bridge");
+                    check(a.blocked(add(mid,{sign*2.15f,0,0}),body),"accessible water");
+                }
+            }
+            const auto one=walk(a,id,0,false),two=walk(a,id,1,false);
+            check(std::abs(one-two)<.01 && (!span||std::abs(one-span)<.01),"changed length");
+            span=one;
+            link.locked=true;
+            a.rebuildWalls();
+            for(int side:{0,1}) {
+                const auto p=a.doorApproach(id,side),q=a.doorApproach(id,1-side);
+                check(a.path(p,q,radius).empty(),"locked bridge bypass");
+            }
+            std::cout<<" link "<<f.north<<" -> "<<bank<<" gap "<<span<<" lock OK"<<std::endl;
+            ++total;
+        }
+    }
+    std::cout<<"PASS "<<total<<" bridges, "<<2*total<<" walks and "<<2*total<<" closed routes, "
+             <<shoreDetails<<" source shoreline details"<<std::endl;
+}
 std::string location(Vector3 p) {
     return std::to_string(p.x)+","+std::to_string(p.y)+","+std::to_string(p.z);
 }
@@ -181,6 +287,10 @@ int main(int argc,char **argv) {
             std::cerr<<"FAIL "<<e.what()<<'\n';
             return 1;
         }
+    }
+    if(argc==2 && std::string(argv[1])=="--ford") {
+        try { riverClearance();riverTravel();return 0; }
+        catch(const std::exception &e) {std::cerr<<" FAIL "<<e.what()<<std::endl;return 1;}
     }
     if(argc==2 && std::string(argv[1])=="--roads") { canyonRoad::dump(); return 0; }
     if(argc==2 && std::string(argv[1])=="--motion") { canyonMotion::samples(true); return 0; }

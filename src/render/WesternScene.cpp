@@ -327,6 +327,11 @@ void WesternScene::generate(const Arena &arena) {
                 using C=CanyonCrossing;
                 const auto &crossing=*arena.canyon->basin()->crossing;
                 const auto lamp=assetBounds(WesternAsset::Lantern);
+                // generateCanyon registered the four river lights alongside
+                // their supports. The trestle and mesa lamps follow below.
+                for(const auto &light:crossingLanterns_)
+                    place(WesternAsset::Lantern,sub(light.center,{0,.31f*light.size,0}),0,
+                          .69f*light.size/(lamp.max.y-lamp.min.y),-1);
                 auto lantern=[&](Vector3 center,float size,int owner,float yaw) {
                     const float height=.69f*size;
                     place(WesternAsset::Lantern,sub(center,{0,.31f*size,0}),yaw,height/(lamp.max.y-lamp.min.y),owner);
