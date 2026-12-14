@@ -19,6 +19,17 @@
 
 ## Current playable review
 
+**Beacon · plateaus and fire contact, 14 December.** [Compare the five plateaus](reports/dust-devils/beacon/compare.html#cart) or [read the test results](reports/dust-devils/beacon/README.md). On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon\Play Heights.cmd`. Choose **4** to see the loaded cart, **6** for seven combat fireplaces or **7** for the decorative entrance camp. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site fires` or substitute `cart` or `camp`. The two fire types share the stone ring. Only the combat fireplaces deal damage.
+
+The source checks cover 49 placement and geometry records, 20 glow sprites and five camera positions. Both desktops also passed the 36 cliff comparisons and 20 geometry checks. The lowest silhouette overlap was 99.9913%. [The stone arch](reports/dust-devils/beacon/compare.html#ruins) is farther from the map origin on this layout. Select **Dust Devils · same lighting distance** to see the effect of that difference. Model silhouettes, lighting in play and visual acceptance of all ten decisions remain open.
+
+**Main game.** Start `Play Canyon.cmd` beside `Play Heights.cmd` or run `./build/beacon/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/beacon/review.save"`. Each build has its own saves. [Review all ten decisions](reports/dust-devils/review.html) and export the notes before closing the page.
+
+**Gameplay checks.** Beacon matched the prior [17 campaign replays](reports/dust-devils/beacon/replays.tsv) on both desktops across 103 floors and 740 fights. All [292 saved encounters](reports/dust-devils/beacon/restored.txt) reopened on each platform. The [fire walks](reports/dust-devils/beacon/walks.txt) lost half a heart at each of 14 lit fireplaces and none after extinguishing them. Fire damage and the swarm spider exception remain unchanged.
+
+<details>
+<summary>Sundial · previous minimap build</summary>
+
 **Sundial · minimap, 14 December.** Open [the comparison at 1368 pixels](reports/dust-devils/sundial/compare.html). Switch between Sundial and Timber. The one-pixel shift is fixed. The native renderer still has antialiasing and shadow differences. Both desktops passed [404 comparisons](reports/dust-devils/sundial/README.md) with the source CSS and SVG on matching graphs. The original 212 cases remain in the test. The additional 192 exposed the shift.
 
 **Windows** — open `%LOCALAPPDATA%\Roughshod\canyon-transfer\sundial\Play Layout.cmd` and choose **1** for seed 42. For a persistent run use **Play Canyon.cmd**. **Linux** — run `python3 scripts/canyon-review.py --layout 42-9-110 --root build/sundial`. Click the upper-right map or press **M**. Use **Esc** to return. The eight exported experiments keep the same seeds and settings on both systems. [Launch commands](short_development_mode.md#generated-cliffs-and-stair-forks).
@@ -26,6 +37,8 @@
 **Sundial gameplay checks.** Linux and Windows matched across [17 replays](reports/dust-devils/sundial/replays.tsv) covering 103 floors and 740 fights. Both reopened [292 checkpoints](reports/dust-devils/sundial/restored.txt). In a [focused Linux game window](reports/dust-devils/sundial/README.md#gameplay-and-saves), the minimap click and **M** produced identical terrain views below the FPS strip. **Esc** returned to play both times.
 
 [Review all ten decisions](reports/dust-devils/review.html) in a browser. Each section links the relevant comparisons. Use **Export notes** before closing the tab to keep your ratings and comments. The page starts with every decision unreviewed and sends nothing.
+
+</details>
 
 <details>
 <summary>Timber and Ridge comparisons, earlier playable builds</summary>
@@ -188,6 +201,8 @@ This decision covers the terrain at a passage mouth. Decision 3 covers the route
 
 ## 2. Ground surface, vegetation and environmental details
 
+The [cart and cargo comparison](reports/dust-devils/beacon/compare.html#cart) shows the fitted Synty cart, its load, lantern and four barrels in the original lookout arrangement. The camp at the entrance is a safe scenic prop. [Fire contact checks](reports/dust-devils/beacon/README.md#fire-contact) cover both player damage and the exceptions for monsters.
+
 | Detail | Selected approach |
 | --- | --- |
 | Ground texture and colour | Keep Roughshod's ground surface and palette beneath the Dust Devils cliffs. |
@@ -238,6 +253,8 @@ Movement through an open connection should feel continuous. Keep Roughshod's rul
 | Combat and rewards on elevated platforms | Roughshod |
 
 ### Crossing check · tested on both desktop builds, visual review open
+
+In Beacon, [inspect the two bridgeheads, tower, cart and stone arch](reports/dust-devils/beacon/compare.html#west). The comparison includes the original source layout and the earlier Roughshod build. Windows choices 1–5 in **Play Heights.cmd** open the same places with the current encounter cleared. Use the main expedition for the live fights.
 
 In Timber, compare [the bridge](reports/dust-devils/trestle/compare.html#hero-deck) with [the road underneath](reports/dust-devils/trestle/compare.html#hero-road). The board tops followed the walking surface within 0.01 world units across three seeds. The Synty fasteners have a different silhouette. Check the lamps, the boot contact and the transition between the two levels in motion.
 

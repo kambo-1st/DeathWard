@@ -320,24 +320,24 @@ void WesternScene::generate(const Arena &arena) {
                 const auto size = mul(sub(assetBounds(asset).max,assetBounds(asset).min),scale);
                 const float c=std::abs(std::cos(yaw)),s=std::abs(std::sin(yaw));
                 const Vector3 pad{(size.x*c+size.z*s)*.5f,0,(size.z*c+size.x*s)*.5f};
-                const bool solid=asset==WesternAsset::Cart || asset==WesternAsset::Crate;
+                const bool solid=owner==0 && (asset==WesternAsset::Cart || asset==WesternAsset::Crate);
                 placements_.push_back({asset,{sub(base,pad),add(add(base,pad),{0,size.y,0})},yaw,false,solid?-1:owner,scale});
             };
             if (arena.isCanyonCrossing()) {
                 using C=CanyonCrossing;
                 const auto &crossing=*arena.canyon->basin()->crossing;
                 const auto lamp=assetBounds(WesternAsset::Lantern);
-                auto lantern=[&](Vector3 foot,float size,int owner) {
+                auto lantern=[&](Vector3 center,float size,int owner,float yaw) {
                     const float height=.69f*size;
-                    place(WesternAsset::Lantern,foot,0,height/(lamp.max.y-lamp.min.y),owner);
-                    crossingLanterns_.push_back({foot.x,foot.y+.31f*size,foot.z,size});
+                    place(WesternAsset::Lantern,sub(center,{0,.31f*size,0}),yaw,height/(lamp.max.y-lamp.min.y),owner);
+                    crossingLanterns_.push_back({center,size,yaw});
                 };
                 // The source centres each light 1.4 above the bridge at
                 // the outer posts. Fit the existing lantern to the flat cut.
                 for(float x:{-6.f,6.f}) for(float z:{-1.56f,1.56f}) {
                     const float y=crossing.deck(x);
                     place(WesternAsset::Lantern,{x,y+1.13f,z},0,.69f*.78f/(lamp.max.y-lamp.min.y),-1);
-                    crossingLanterns_.push_back({x,y+1.4f,z,.78f});
+                    crossingLanterns_.push_back({{x,y+1.4f,z},.78f});
                 }
                 auto detail=[&](int room,Vector3 p,float yaw,const MesaAnchor &anchor) {
                     const bool cactus=anchor.kind==MesaDetail::Cactus;
@@ -351,18 +351,20 @@ void WesternScene::generate(const Arena &arena) {
                     else p.y+=anchor.height-scale*size.y;
                     place(asset,p,anchor.yaw+yaw,scale,room);
                 };
+                float cactusYaw=0;
                 for (auto room : {C::West,C::East}) {
                     auto centre=arena.rooms[room].center;
                     centre.y-=.85f;
-                    dressMesa(crossing,arena.visualSeed,room,[&](MesaAnchor anchor) {
+                    const float yaw=dressMesa(crossing,arena.visualSeed,room,[&](MesaAnchor anchor) {
                         detail(room,add(centre,anchor.local),0,anchor);
                     });
+                    if(room==C::East)cactusYaw=yaw;
                 }
                 for(const auto &r:crossing.rises) {
                     const float yaw=r.turn()?Pi*.5f:0;
                     const float h=r.profile.height;
                     for(int side:{-1,1})
-                        lantern(r.world(side*C::Rise::HalfWidth,h+1.02f,C::Rise::Lip),.7f,r.room);
+                        lantern(r.world(side*C::Rise::HalfWidth,h+1.03f,C::Rise::Lip),.7f,r.room,yaw);
                     dressLookout(r,arena.visualSeed,[&](MesaAnchor a) {
                         detail(r.room,r.world(a.local.x,h,a.local.z),yaw,a);
                     },[&](float u,float v,float rotation,float length) {
@@ -370,17 +372,36 @@ void WesternScene::generate(const Arena &arena) {
                         const auto box=assetBounds(asset);
                         place(asset,r.world(u,h-.05f,v),yaw+rotation,length/(box.max.x-box.min.x),r.room);
                     });
-                    auto prop=[&](WesternAsset asset,float u,float v,float scale) {
-                        place(asset,r.world(u,h-.02f,v),yaw,scale,r.room);
-                    };
                     for(auto site:canyonEncounter::cover(r.kind)) {
                         const auto asset=site.x>0?WesternAsset::Barrel:WesternAsset::RockA;
                         placements_.push_back({asset,canyonEncounter::coverBox(r,site),yaw,false,r.room});
                     }
-                    if(r.kind==0) prop(WesternAsset::WaterTower,-3,-4.94f,.48f);
+                    if(r.kind==0) {
+                        // The tank is a four-sided cone of radius 2.25 with
+                        // a 45 degree turn. Fit the Synty tower to its span.
+                        const float half=2.25f/std::sqrt(2.f);
+                        const auto base=r.world(-3,h,-4.94f);
+                        placements_.push_back({WesternAsset::WaterTower,
+                            {sub(base,{half,0,half}),add(base,{half,4.85f,half})},yaw,false,r.room});
+                        lantern(r.world(-2,h+3.4f,-3.94f),1,r.room,yaw);
+                    }
                     if(r.kind==13) {
-                        prop(WesternAsset::Cart,-3.3f,-4.55f,.65f);
-                        for(int i=0;i<4;++i) prop(WesternAsset::Barrel,1.8f+i*1.17f,-4.74f+i*.39f,.8f);
+                        // main.js wagon(top,-3.3,-4.55,.65). The last
+                        // argument is the local rotation in radians. The
+                        // Synty two-wheel cart's bed is .56 behind its pivot.
+                        const float heading=yaw+.65f;
+                        const auto base=r.world(-3.3f,h,-4.55f);
+                        auto at=[&](Vector3 p){return add(base,rotateY(p,heading));};
+                        const float scale=1.68f,bed=.62f*scale;
+                        place(WesternAsset::Cart,at({0,0,.56f*scale}),heading,scale,r.room);
+                        place(WesternAsset::Barrel,at({0,bed,-.55f}),heading,1.15f,r.room);
+                        place(WesternAsset::Crate,at({0,bed,.83f}),heading,1.32f,r.room);
+                        lantern(at({.89f,2,1.59f}),1,r.room,heading);
+                        for(int i=0;i<4;++i) {
+                            const auto p=r.world(1.8f+i*1.17f,h,-4.74f+i*.39f);
+                            placements_.push_back({WesternAsset::Barrel,
+                                {sub(p,{.58f,0,.58f}),add(p,{.58f,1.37f,.58f})},yaw,false,r.room});
+                        }
                     }
                     if(r.kind==9) {
                         // main.js lookout() stone causeway and lintel. Fit the
@@ -393,12 +414,27 @@ void WesternScene::generate(const Arena &arena) {
                         for(int side:{-1,1}) {
                             for(int j=-10;j<=5;++j) block(side*.83f,.015f,j*1.1f,1.59f,.055f,1.04f);
                             for(int j=0;j<3;++j) block(side*2.85f,.28f+j*.55f,-11.5f,1.23f,.56f,1.2f);
-                            place(WesternAsset::Lantern,r.world(side*2.85f,h+1.66f,-11.5f),0,.9f,r.room);
+                            lantern(r.world(side*2.85f,h+1.68f,-11.5f),1,r.room,yaw);
                             for(int j=0;j<5;++j) block(side*3.25f,.36f+j*.72f,-5,1.4f,.72f,1.4f);
                         }
                         block(0,3.98f,-5,8,.76f,1.4f);
                     }
                 }
+                // main.js buildTrestle() adds these after the scatter. They
+                // are scenery, like the source barrels outside blocks[].
+                // Keep the crate out of the solid story-prop and loot paths.
+                auto cargo=[&](int room,WesternAsset asset,float x,float z,float width,float height) {
+                    const auto foot=add(arena.rooms[room].center,{x,-.85f,z});
+                    const Vector3 half{width*.5f,0,width*.5f};
+                    placements_.push_back({asset,{sub(foot,half),add(add(foot,half),{0,height,0})},0,false,room});
+                };
+                cargo(C::West,WesternAsset::Barrel,-5.3f,2.5f,1.16f,1.37f);
+                cargo(C::East,WesternAsset::Crate,4.8f,-2.6f,1.62f,1.7f);
+                cargo(C::East,WesternAsset::Barrel,4.9f,-1,1.16f,1.37f);
+                // Keep the density draws for the existing desert and rims
+                // in their original order. This cactus is the last root.
+                detail(C::East,add(arena.rooms[C::East].center,{4.7f,-.85f,3.5f}),0,
+                       {MesaDetail::Cactus,{},.88f,3.8f*.88f,cactusYaw});
             }
             for (const auto &prop : arena.floorProps) {
                 auto p=mul(add(prop.bounds.min,prop.bounds.max),.5f);

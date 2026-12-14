@@ -38,7 +38,7 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>%LOCALAPPDATA%\Roughshod\canyon-transfer\sundial</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/sundial/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/sundial/review.save"</code>.</p>
+<aside>On Windows, open <code>%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/beacon/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/beacon/review.save"</code>.</p>
 <p>These images show successive playable builds. Open each comparison for the original reference or earlier build.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
@@ -61,10 +61,10 @@ Linux
 <script>
 const checks=[
  ['Cliffs','Plateau edges and cliff joins','survey/floor-110-rooms9-seed42-roughshod','Walk around the bend and up the west stair. Inspect the rim and the entrance at 110% and 111%. Look for cracks or raised lips where the top meets the wall.',[['Generated floors','survey'],['Fixed views','cliffs']]],
- ['Ground','Tracks, plants and the wagon','camp/wagon-roughshod','Use Play Camp.cmd on Windows to inspect the entrance at gameplay zoom. Follow the tracks onto the road and check that the rocks and plants leave the route readable.',[['Plants','plants'],['Wagon','camp'],['Firelight','firelight']]],
+ ['Ground','Tracks, plants and the wagon','camp/wagon-roughshod','In Play Heights.cmd, compare the live fireplaces at 6 with the safe camp at 7. Follow the tracks onto the road and check that the rocks and plants leave the route readable.',[['Fire contact','beacon'],['Plants','plants'],['Wagon','camp'],['Firelight','firelight']]],
  ['Routes','Room sizes and connections','minimap/clear-atlas-roughshod','Choose 1 and 2 in Play Layout.cmd for seed 42 at 110% and 111%. Press M and check the bends and branch lengths. To try the change in one run, use Game Tuning → Rooms → Size and routes, then apply the rebuild.',[['Minimap','minimap'],['Maps','minimap'],['Rail yards','rails']]],
- ['Elevation','Stairs and the underpass','routes/approach','On seed 42, follow 1 → 5 under the bridge, clear 5 and climb to 3. For a quick look at the new planks and lamps, open Play Crossing.cmd. For the enlarged stair shown here, open Play Stair.cmd. This test skips to floor 4. Press Esc and walk left up the stairs. Watch where the boots meet the steps.',[['Bridge','trestle'],['Landings','cliffs'],['Camera','camera']]],
- ['Camera','Look ahead, shadows and weather','dust/breeze-roughshod','Change direction at the crossing. Look for sudden shifts in framing or shadow contrast. The drift checkpoint shows the dust in motion.',[['Camera','camera'],['Dust','dust'],['Lanterns','trestle'],['Lighting','lighting']]],
+ ['Elevation','Stairs and the underpass','routes/approach','On seed 42, follow 1 → 5 under the bridge, clear 5 and climb to 3. For a quick look at the new planks and lamps, open Play Crossing.cmd. For the enlarged stair shown here, open Play Stair.cmd. This test skips to floor 4. Press Esc and walk left up the stairs. Watch where the boots meet the steps.',[['Plateaus','beacon'],['Bridge','trestle'],['Landings','cliffs'],['Camera','camera']]],
+ ['Camera','Look ahead, shadows and weather','dust/breeze-roughshod','Change direction at the crossing. Look for sudden shifts in framing or shadow contrast. The drift checkpoint shows the dust in motion.',[['Sunlight','beacon'],['Camera','camera'],['Dust','dust'],['Lanterns','trestle'],['Lighting','lighting']]],
  ['Characters','Silhouettes and attachment points','outpost/tether','Load tether and follow the bird as it leaves the handler. Check the visible space under the links, then try hive for the keeper’s load.',[['New cast','outpost'],['Player','actors'],['Outlaw and bee','trestle'],['Earlier contrast','lighting']]],
  ['Combat','Movement and firing on a slope','actors/stairs-after','On the stairs from 5 to 3, start the upper encounter. Back down a few steps and check firing in both directions. Listen for the player firing cue and try a dodge.',[['Stair poses','actors'],['View','camera']]],
  ['Progression','Fights, rewards and the next floor','rails/yard-38','Try 38-3-boss for a rail yard. Check the gate and the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Rail yards','rails'],['Bosses','bosses']]],
@@ -94,12 +94,13 @@ function show(index){
  if(key){
   el('preview-title').textContent=key==='--landing'?'Try the enlarged stair · Play Stair.cmd on Windows':'Play saved moment '+key;
   const command='scripts/canyon-review.py '+key+' --short-dev --root ';
-  el('powershell').textContent='py -3 '+command+'"$env:LOCALAPPDATA\\Roughshod\\canyon-transfer\\sundial"';
-  el('linux').textContent='python3 '+command+'build/sundial';
+  el('powershell').textContent='py -3 '+command+'"$env:LOCALAPPDATA\\Roughshod\\canyon-transfer\\beacon"';
+  el('linux').textContent='python3 '+command+'build/beacon';
  }
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder==='minimap' && label!=='Minimap' ? 'minimap/atlas.html'+(area==='HUD'?'#hud':'#map') : folder+'/compare.html';
   if(folder==='minimap' && label==='Minimap' && area==='Routes')a.href+='#layouts';
+  if(folder==='beacon')a.href+=area==='Ground'?'#fires':area==='Camera'?'#ruins':'#cart';
   if(folder==='trestle')a.href+=area==='Characters'?'#coat-deck':area==='Camera'?'#hero-road':'#hero-deck';
   a.target='_blank';a.rel='noopener';return a;
  }));
@@ -119,7 +120,7 @@ el('next').onclick=()=>show((i+1)%checks.length);
 el('export').onclick=()=>{
  save();
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Sundial',notes},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Beacon',notes},null,2)],{type:'application/json'}));
  a.download='roughshod-canyon-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
 show(0);

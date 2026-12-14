@@ -34,7 +34,7 @@ struct CanyonCliffCapture {
                     placements.push_back(p);
             size_t index=0;
             int outcrops=0;
-            dressMesa(*arena.canyon->basin()->crossing,arena.visualSeed,room,[&](MesaAnchor anchor) {
+            const auto yaw=dressMesa(*arena.canyon->basin()->crossing,arena.visualSeed,room,[&](MesaAnchor anchor) {
                 const auto &p=placements.at(index++);
                 const bool plant=anchor.kind==MesaDetail::Cactus;
                 const auto point=mul(add(p.bounds.min,p.bounds.max),.5f);
@@ -47,6 +47,27 @@ struct CanyonCliffCapture {
                     locations<<room<<' '<<int(plant)<<' '<<point.x-center.x<<' '<<point.z-center.z<<' '
                              <<p.bounds.max.y-floor+(plant?.12f:0.f)<<' '<<p.yaw<<'\n';
             });
+            // Scene pieces follow the random scatter and must have native
+            // support even when there are no floor props on the low road.
+            auto check=[&](WesternAsset asset,float x,float z,float width,float height) {
+                const auto &p=placements.at(index++);
+                const auto base=add(center,{x,-.85f,z});
+                const auto half=Vector3{width*.5f,0,width*.5f};
+                if(p.asset!=asset || distance(p.bounds.min,sub(base,half))>.0001f ||
+                   distance(p.bounds.max,add(add(base,half),{0,height,0}))>.0001f ||
+                   arena.canyon->basin()->crossing->distanceToRim(room,base)>-width*.71f)
+                    throw std::runtime_error("Unsupported or displaced plateau cargo");
+            };
+            if(room==C::West) check(WesternAsset::Barrel,-5.3f,2.5f,1.16f,1.37f);
+            else {
+                check(WesternAsset::Crate,4.8f,-2.6f,1.62f,1.7f);
+                check(WesternAsset::Barrel,4.9f,-1,1.16f,1.37f);
+                const auto &p=placements.at(index++);
+                if(p.asset!=WesternAsset::FlowerCactus || p.yaw!=yaw ||
+                   planarDistance(mul(add(p.bounds.min,p.bounds.max),.5f),add(center,{4.7f,0,3.5f}))>.0001f ||
+                   std::abs(p.bounds.min.y-floor+.12f)>.0001f || std::abs(p.bounds.max.y-floor-3.224f)>.0001f)
+                    throw std::runtime_error("Unsupported or displaced plateau cactus");
+            }
             if (index!=placements.size() || outcrops!=4)
                 throw std::runtime_error("Unexpected plateau decoration count");
         }

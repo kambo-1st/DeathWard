@@ -24,6 +24,7 @@ inline bool referenceAngle(const Camera3D &camera) {
 // close-set spindles that hide the player in the diagonal camera.
 struct Parts {
     Section deck,stairs,chute,tread,post,upright,bolt;
+    std::vector<Triangle> mast,cloth;
 };
 // main.js buildTrestle(), ffc1a9f. Only the board lengths use cosmetic
 // randomness. No encounter stream or simulation geometry is involved.
@@ -147,7 +148,68 @@ inline Parts loadPieces(const std::filesystem::path &file,const C &crossing) {
         throw std::runtime_error("Incomplete Synty staircase");
     if(parts.bolt.triangles.size()!=13 || parts.upright.triangles.size()!=12)
         throw std::runtime_error("Incomplete Synty bridge");
+    // Both components come from SM_Prop_FlagPole_01. The material and
+    // markings belong to the canyon, so the export contains no atlas UVs.
+    std::ifstream flags(file.parent_path()/"flag.mesh");
+    auto readPart=[&](const char *name,int expected,std::vector<Triangle> &faces) {
+        std::string label;
+        int n=0;
+        if(!(flags>>label>>n) || label!=name || n!=expected)
+            throw std::runtime_error("Missing or invalid canyon flag part "+std::string(name));
+        faces.resize(n);
+        for(auto &face:faces)for(auto &p:face)
+            if(!(flags>>p.x>>p.y>>p.z) || std::max({std::abs(p.x),std::abs(p.y),std::abs(p.z)})>.501f)
+                throw std::runtime_error("Invalid canyon flag coordinate");
+    };
+    readPart("SM_Prop_FlagPole_01",48,parts.mast);
+    readPart("SM_Prop_Flag_USA_01",136,parts.cloth);
     return parts;
+}
+
+// Dust Devils main.js buildTrestle() and lookout(). The short outer rails
+// stay attached to their own cap when the bridge fades over the low road.
+inline Section rail(const Parts &parts,const C &crossing,int room) {
+    Section result;
+    const float side=room==C::West?-1.f:1.f;
+    const Vector3 base{side*(C::Offset+6.3f),crossing.height(room),0};
+    auto piece=[&](Vector3 center,Vector3 size,Color color) {
+        auto point=[&](Vector3 q) {
+            return add(add(base,center),{q.x*size.x,q.y*size.y,q.z*size.z});
+        };
+        for(const auto &f:parts.upright.triangles)
+            result.add(point(f[0]),point(f[1]),point(f[2]),color);
+    };
+    for(int j=-2;j<=2;++j) {
+        const float z=j*1.35f;
+        piece({0,.47f,z},{.17f,1.08f,.17f},{102,52,37,255});
+        if(j<2)for(float y:{.31f,.77f})
+            piece({0,y,z+.675f},{.13f,.12f,1.36f},{188,112,55,255});
+    }
+    return result;
+}
+
+inline Section flag(const Parts &parts,const C &crossing,const C::Rise *rise=nullptr) {
+    Section result;
+    auto piece=[&](const std::vector<Triangle> &faces,Vector3 center,Vector3 size,Color color,float angle=0) {
+        const auto c=std::cos(angle),s=std::sin(angle);
+        auto point=[&](Vector3 q) {
+            const float x=q.x*size.x,y=q.y*size.y;
+            const auto v=add(center,{c*x-s*y,s*x+c*y,q.z*size.z});
+            if(!rise)return add({-C::Offset-5.3f,crossing.height(C::West),-3.2f},v);
+            return rise->world((rise->kind==0?8.3f:3.6f)+v.x,rise->profile.height+v.y,
+                               (rise->kind==0?-4.6f:-4.9f)+v.z);
+        };
+        for(const auto &f:faces)result.add(point(f[0]),point(f[1]),point(f[2]),color);
+    };
+    if(rise) {
+        piece(parts.mast,{0,2,0},{.2f,4.1f,.2f},{102,52,37,255});
+        piece(parts.cloth,{1,3.4f,0},{2,1.1f,.08f},{205,35,24,255});
+        piece(parts.upright.triangles,{1,3.4f,.05f},{.48f,.48f,.06f},{255,181,43,255},Pi/4);
+    } else {
+        piece(parts.mast,{0,1.84f,0},{.17f,3.9f,.17f},{102,52,37,255});
+        piece(parts.cloth,{.99f,3.24f,0},{2,.91f,.08f},{220,35,22,255});
+    }
+    return result;
 }
 
 // main.js buildTrestle() and lookout(). All sections point downhill in

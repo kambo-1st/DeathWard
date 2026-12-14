@@ -1,0 +1,10 @@
+16 ridge 10 members and camera
+LIGHT 16 original distance 92.99292100109716 sun 4.31326085945089 Roughshod distance 105.96912781665263 sun 3.941135990846239
+17 perch 16 members and camera
+LIGHT 17 original distance 37.92154354076542 sun 3.729241765186063 Roughshod distance 85.70872300135235 sun 4.248774283041384
+18 temple 11 members and camera
+LIGHT 18 original distance 91.95391889010872 sun 4.30406263488008 Roughshod distance 134.80680632471882 sun 2.60527294231082
+19 west 16 members and camera
+20 east 16 members and camera
+PASS 49 geometry and placement records, 20 lantern sprites, 5 cameras, maximum world delta 0.000005187990000002363 projection 0.0001220999999986816 px
+PASS 49 geometry and placement records, 20 lantern sprites, 5 cameras, maximum world delta 0.000005187990000002363 projection 0.0001220999999986816 px

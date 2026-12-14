@@ -1,4 +1,5 @@
 #pragma once
+#include "render/CanyonLantern.hpp"
 #include "world/ObjectAnimation.hpp"
 #include "world/Particles.hpp"
 #include <deque>
@@ -31,7 +32,7 @@ class ParticleEffects {
                       const std::function<float(Vector3)> &ground);
     void draw(const Camera3D &camera);
     Texture2D canyonGlow() const { return soft_; }
-    void drawLanterns(const Camera3D &camera,const std::vector<Vector4> &centres);
+    void drawLanterns(const Camera3D &camera,const std::vector<CanyonLantern> &lamps);
     size_t attachmentCount() const { return bound_.size(); }
     size_t particleCount() const { return particles_.size(); }
     bool loaded() const { return !resources_.empty(); }

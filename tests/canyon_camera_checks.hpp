@@ -120,8 +120,8 @@ struct CanyonCameraChecks {
     static void checkLanterns(Renderer &renderer,const Camera3D &cam) {
         using junction::require;
         const auto p=cam.target;
-        const Vector4 lamp{p.x,p.y,p.z,.78f};
-        const Vector4 pair[]{lamp,lamp};
+        const CanyonLantern lamp{p,.78f};
+        const CanyonLantern pair[]{lamp,lamp};
         const auto glow=renderer.missionEffects_.canyonGlow();
         const auto &sun=renderer.westernScene_.lighting();
         const auto climate=CanyonLight::at(p);
@@ -221,6 +221,136 @@ struct CanyonCameraChecks {
         actor.update(sim.player,0,nullptr);
         require(actor.scale_==normal.scale_ && actor.floorOffset_==normal.floorOffset_,"return to ordinary fit");
     }
+    // Inspect the uploaded chunks and live instances on a generated floor.
+    // Relative coordinates let the source use its own room centres.
+    static void landmarks(const Path &directory,const Path &out,Renderer &renderer) {
+        using junction::require;
+        Game game(directory/"landmarks.save");
+        game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game.rememberBalancePreset();
+        game.visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game.seedText="42";
+        game.enableExhibition(true,0,true,true,true);
+        auto profile=game.currentOverrides();
+        profile.setValue("canyon.rooms",15);
+        game.applyOverrides(profile,game.overrideEditRevision());
+        auto &sim=*game.run;
+        const auto &crossing=*sim.arena.canyon->basin()->crossing;
+        require(crossing.rises.size()==3,"all three lookout orientations");
+        auto &scene=renderer.westernScene_;
+        scene.setVegetationDensity(250);
+        scene.prepare(sim.arena);
+        std::ofstream record,unused;
+        if(!out.empty()) {
+            record.open(out/"landmarks.tsv");
+            record<<std::setprecision(10);
+        }
+        CanyonCliffCapture::verifyDressing(scene,sim.arena,unused);
+        const auto density=scene.vegetationCount();
+        scene.setVegetationDensity(0);
+        require(scene.vegetationCount()==0,"landmark plants respect zero density");
+        scene.setVegetationDensity(250);
+        require(scene.vegetationCount()==density,"restore landmark plants");
+        CanyonCliffCapture::verifyDressing(scene,sim.arena,unused);
+        require(scene.crossingLanterns().size()==14,"all lookout and bridge lamps");
+        for(int id=16;id<=20;++id) {
+            const C::Rise *rise=id<19?&crossing.rises.at(size_t(id-16)):nullptr;
+            const int room=rise?rise->room:id==19?C::West:C::East;
+            const float floor=rise?rise->profile.height:crossing.height(room);
+            const auto base=rise?rise->world(0,floor,0):Vector3{room==C::West?-C::Offset:C::Offset,floor,0};
+            const auto local=[&](Vector3 p) {
+                return rise?sub(rise->local(p),{0,floor,0}):sub(p,base);
+            };
+            auto log=[&](const char *name,int rgb,Vector3 centre,Vector3 size) {
+                if(!out.empty())record<<id<<'\t'<<name<<'\t'<<rgb<<'\t'<<centre.x<<'\t'<<centre.y<<'\t'
+                    <<centre.z<<'\t'<<size.x<<'\t'<<size.y<<'\t'<<size.z<<'\n';
+            };
+            int flags=0,rails=0;
+            for(const auto &chunk:scene.terrainChunks()) {
+                const auto &mesh=chunk.mesh;
+                if(!chunk.elevated || chunk.sandstone || chunk.deck)continue;
+                const auto centre=local(mul(add(chunk.bounds.min,chunk.bounds.max),.5f));
+                if(std::abs(centre.x)>10 || std::abs(centre.z)>7)continue;
+                auto part=[&](const char *name,int first,int count,int color) {
+                    Vector3 lo{999,999,999},hi{-999,-999,-999};
+                    for(int i=first*3;i<(first+count)*3;++i) {
+                        auto v=mesh.vertices+3*i;
+                        const auto p=local({v[0],v[1],v[2]});
+                        const auto c=mesh.colors+4*i;
+                        require((c[0]*65536+c[1]*256+c[2])==color,"plateau colour");
+                        lo=Vector3Min(lo,p);hi=Vector3Max(hi,p);
+                    }
+                    log(name,color,mul(add(lo,hi),.5f),sub(hi,lo));
+                };
+                if(mesh.triangleCount==(rise?196:184)) {
+                    part("mast",0,48,0x663425);
+                    part("flag",48,136,rise?0xcd2318:0xdc2316);
+                    if(rise)part("badge",184,12,0xffb52b);
+                    ++flags;
+                } else if(!rise && mesh.triangleCount==156) {
+                    for(int j=0;j<13;++j)part(j%3?"rail":"post",12*j,12,j%3?0xbc7037:0x663425);
+                    ++rails;
+                }
+            }
+            require(flags==(id!=20) && rails==(id>=19),"flags and fences at "+std::to_string(id));
+            if(rise) {
+                int lights=0,carts=0,barrels=0,loads=0;
+                for(const auto &lamp:scene.crossingLanterns()) {
+                    if(planarDistance(base,lamp.center)>14)continue;
+                    ++lights;
+                    for(auto s:lamp.sprites())
+                        log("glow",0,local({s.x,s.y,s.z}),{s.w,0,0});
+                }
+                require(lights==(id==18?4:3),"stair and prop lanterns");
+                for(const auto &p:scene.placements())if(p.decorationRoom==room) {
+                    const auto mid=local(mul(add(p.bounds.min,p.bounds.max),.5f));
+                    const auto size=sub(p.bounds.max,p.bounds.min);
+                    if(p.asset==WesternAsset::WaterTower)log("tower",0,mid,size);
+                    if(!rise->turn())continue;
+                    if(p.asset==WesternAsset::Cart) {
+                        const float angle=p.yaw-Pi*.5f;
+                        const auto dir=rotateY({0,0,1},angle);
+                        const auto pivot=sub(horizontal(mid),mul(dir,.56f*p.naturalScale));
+                        require(size.y>1.7f && std::abs(angle-.65f)<1e-5f,"wagon scale and yaw");
+                        log("cart",0,pivot,dir);
+                        ++carts;
+                    }
+                    if(p.asset==WesternAsset::Barrel && mid.z<-3 && mid.x>1) {
+                        log("barrel",0,mid,size);
+                        ++barrels;
+                    }
+                    if((p.asset==WesternAsset::Barrel || p.asset==WesternAsset::Crate) && mid.y>1) {
+                        require(std::abs(p.bounds.min.y-floor-1.0416f)<.0001f,"cargo supported by cart");
+                        log(p.asset==WesternAsset::Barrel?"load-barrel":"load-crate",0,horizontal(mid),{});
+                        ++loads;
+                    }
+                }
+                if(rise->turn())require(carts==1 && barrels==4 && loads==2,"loaded cart and four barrels");
+            }
+            if(!rise)for(const auto &p:scene.placements()) {
+                if(p.decorationRoom!=room || p.bounds.max.y<floor+1)continue;
+                const auto mid=local(mul(add(p.bounds.min,p.bounds.max),.5f));
+                if(p.asset==WesternAsset::Barrel || p.asset==WesternAsset::Crate) {
+                    log(p.asset==WesternAsset::Crate?"crate":"barrel",0,mid,sub(p.bounds.max,p.bounds.min));
+                } else if(p.asset==WesternAsset::FlowerCactus && p.bounds.max.y>floor+3) {
+                    log("cactus",0,{mid.x,0,mid.z},{0,p.bounds.max.y-p.bounds.min.y,0});
+                }
+            }
+            if(out.empty())continue;
+            sim.player.position=add(base,{0,.85f,0});
+            sim.player.facing={0,0,1};
+            sim.player.velocity={};
+            game.updateCamera(10);
+            const auto feet=GetWorldToScreen(base,game.camera);
+            require(std::abs(feet.y-423.0241f)<.003f && std::abs(feet.x-640)<.003f,"landmark lens");
+            log("lens",0,{feet.x,feet.y,floor},sub(game.camera.position,game.camera.target));
+            BeginDrawing();
+            renderer.draw(game);
+            CanyonCliffCapture::frame(out/("site-"+std::to_string(id)+"-roughshod.png"));
+        }
+        if(!out.empty())require(record.good(),"landmark measurements");
+        std::cout<<"PASS west and east cargo, two fences and four flags on five sites\n";
+    }
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         Game game(directory/"camera.save");
@@ -286,8 +416,9 @@ struct CanyonCameraChecks {
             const auto &lights=renderer.westernScene_.crossingLanterns();
             require(lights.size()==4,"four lamps on bridge rails, found "+std::to_string(lights.size()));
             for(float x:{-6.f,6.f})for(float z:{-1.56f,1.56f}) {
-                require(std::count_if(lights.begin(),lights.end(),[&](Vector4 c) {
-                    return c.x==x && c.z==z && std::abs(c.y-crossing.deck(x)-1.4f)<1e-5f && c.w==.78f;
+                require(std::count_if(lights.begin(),lights.end(),[&](const CanyonLantern &lamp) {
+                    const auto c=lamp.center;
+                    return c.x==x && c.z==z && std::abs(c.y-crossing.deck(x)-1.4f)<1e-5f && lamp.size==.78f;
                 })==1,"endpoint light position");
             }
             require(decks==1 && faded==(v.name=="road"||v.name=="shade"),"bridge visibility "+v.name);
@@ -352,6 +483,7 @@ struct CanyonCameraChecks {
         animations(sim,actor);
         checkOpacity();
         boards(out);
+        landmarks(directory,out,renderer);
         std::cout<<"PASS paired lens, bridge opacity, native animation mixer and walkable surfaces\n";
     }
 };

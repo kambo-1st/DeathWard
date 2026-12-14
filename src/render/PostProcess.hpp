@@ -2,6 +2,7 @@
 #include "core/VisualStyle.hpp"
 #include "core/CanyonDust.hpp"
 #include "render/CanyonCamp.hpp"
+#include "render/CanyonLantern.hpp"
 #include "raylib.h"
 #include <array>
 #include <functional>
@@ -28,7 +29,7 @@ class PostProcess {
     }
     // Last world pass, while the depth buffer and camera are still bound.
     void drawCamp(const CanyonCamp &camp,Texture2D glow);
-    bool drawLanterns(std::span<const Vector4> centres,Texture2D glow,Vector3 fog);
+    bool drawLanterns(std::span<const CanyonLantern> lamps,Texture2D glow,Vector3 fog);
     void drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow);
     int dustCount() const { return dustCount_; }
     void end();

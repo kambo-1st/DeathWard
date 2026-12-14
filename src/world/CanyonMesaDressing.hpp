@@ -12,8 +12,10 @@ struct MesaAnchor {
     float radius, height, yaw;
 };
 
+// Return the rotation of the lone cargo-side cactus, drawn after the last
+// outcrop. The caller places this plant after the existing density groups.
 template<class Emit>
-void dressMesa(const CanyonCrossing &crossing, uint64_t seed, int room, Emit emit) {
+float dressMesa(const CanyonCrossing &crossing, uint64_t seed, int room, Emit emit) {
     using C=CanyonCrossing;
     const int side=room==C::West ? -1 : 1;
     CliffRandom random{uint32_t(seed)^0x52494d00U^uint32_t(room)};
@@ -45,6 +47,7 @@ void dressMesa(const CanyonCrossing &crossing, uint64_t seed, int room, Emit emi
         const double u=side*range(6.7,7.55),v=range(-1.6,.6);
         rock(MesaDetail::Outcrop,u,v,.75+random()*.36);
     }
+    return room==C::East ? float(range(-.6,.6)) : 0.f;
 }
 // main.js lookout(). Use the donor's local coordinates, even when the
 // whole lookout is turned through 90 degrees. Fence length is in cap units.

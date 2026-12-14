@@ -1,0 +1,2 @@
+PASS 1440 px, 10 decisions, 3 links, 7 sites, 20 images, launch commands, slider and lighting option
+PASS 360 px, 10 decisions, 3 links, 7 sites, 20 images, launch commands, slider and lighting option

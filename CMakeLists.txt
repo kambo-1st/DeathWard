@@ -398,7 +398,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/donation"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/donation/donation.glb" "$<TARGET_FILE_DIR:deathward>/assets/props/donation/donation.glb"
         VERBATIM)
-    foreach(western_file western.glb western.catalog crossing.mesh scrub.mesh)
+    foreach(western_file western.glb western.catalog crossing.mesh scrub.mesh flag.mesh)
         set(western_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/western/${western_file}")
         add_custom_command(TARGET deathward_runtime_assets POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/western"
@@ -455,7 +455,7 @@ if(EMSCRIPTEN)
     set(web_assets
         assets/ui/title.ttf assets/ui/body.ttf assets/ui/LICENSE.txt
         assets/ui/deathward-display/DeathWardDisplay-Regular.otf assets/ui/deathward-display/OFL.txt
-        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog assets/western/crossing.mesh assets/western/scrub.mesh
+        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog assets/western/crossing.mesh assets/western/scrub.mesh assets/western/flag.mesh
         assets/enemies/quarry/engine.glb assets/enemies/quarry/cart.glb assets/enemies/quarry/ore.glb
         assets/enemies/western/frontier_bandit.glb assets/enemies/western/miner.glb
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
@@ -1370,6 +1370,7 @@ if(BUILD_TESTING)
     add_executable(deathward_canyon_travel_tests tests/canyon_travel_tests.cpp)
     target_link_libraries(deathward_canyon_travel_tests PRIVATE deathward_core)
     add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)
+    add_test(NAME canyon_fire_walk COMMAND deathward_canyon_travel_tests --fires)
     add_test(NAME canyon_atlas COMMAND deathward_gds_tests --canyon-atlas)
     add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)
     add_test(NAME canyon_floor_sweep COMMAND deathward_gds_tests --canyon-floor-sweep)

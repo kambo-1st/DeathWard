@@ -1,0 +1,15 @@
+PASS Linux fires
+PASS Linux camp
+PASS Linux tower
+PASS Linux cart
+PASS Linux ruins
+PASS Linux west
+PASS Linux east
+PASS Windows X
+PASS Windows 1 west
+PASS Windows 2 east
+PASS Windows 3 tower
+PASS Windows 4 cart
+PASS Windows 5 ruins
+PASS Windows 6 fires
+PASS Windows 7 camp

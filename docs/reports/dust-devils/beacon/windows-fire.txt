@@ -1,0 +1,6 @@
+1/3 Test  #74: monster_fire_reactions ...........   Passed    0.50 sec
+131: FIREPLACE swarm=15.04 ordinary=10.8 fire=5 spent=0
+2/3 Test #131: spider_variants ..................   Passed    7.52 sec
+204: PASS 14 lit and 14 spent fireplace approaches
+3/3 Test #204: canyon_fire_walk .................   Passed    0.82 sec
+100% tests passed, 0 tests failed out of 3

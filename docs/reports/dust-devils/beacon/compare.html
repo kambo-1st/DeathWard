@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Plateau and fire review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--amber:#ffd07a;--muted:#c2d0c8;--rule:#43585b}
+body{margin:0 auto;width:min(1316px,97%);padding:1.15rem 0 2rem;background:#101d20;color:#fff4df;font:16px/1.45 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+header,.row,footer{justify-content:space-between}
+a,.tip,strong{color:var(--amber)}
+nav{margin:1rem 0}
+a{text-underline-offset:4px}
+small{font-size:.77rem;letter-spacing:.13em;color:#9dd6cc}
+h1{font:normal clamp(1.7rem,3vw,2.4rem)/1.07 Georgia,serif;margin:.45rem 0}
+button,select{background:#203335;border:1px solid var(--rule);border-radius:4px;font:inherit;color:inherit;padding:.45rem .7rem;cursor:pointer}
+[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#182323}
+button:hover,a:hover{color:white;background:#395653}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#stage{position:relative;overflow:hidden;aspect-ratio:8/5;margin:.65rem 0 0;background:#0d1416}
+#stage img{position:absolute;width:100%;height:auto;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#split{position:absolute;left:var(--cut);height:100%;width:2px;background:#ffe4a8;box-shadow:0 0 5px #000}
+#drag{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+#stage:focus-within{outline:3px solid var(--amber)}
+#stage:focus-within #split{background:white}
+#position{width:100%;accent-color:var(--amber);margin:0;height:22px;cursor:ew-resize}
+#help{color:var(--muted);max-width:92ch;margin:.5rem 0}
+#badge{position:absolute;bottom:.6rem;left:.6rem;background:#0c1a1de6;padding:.25rem .55rem}
+[hidden]{display:none!important}
+footer{padding-top:.7rem;border-top:1px solid var(--rule);margin-top:.8rem}
+code{overflow-wrap:anywhere;color:#a6e2d6}
+@media(max-width:600px){body{font-size:14px}button,select{padding:.35rem}nav{gap:.25rem}}
+</style>
+<header><div><small>ROUGHSHOD &nbsp; / &nbsp; CANYON REVIEW</small><h1 id="heading">Plateaus</h1></div>
+<a href="../review.html">Review all ten decisions</a></header>
+<nav id="menu" aria-label="Playable locations"></nav>
+<div class="row"><label id="comparison">Left &nbsp;<select id="mode">
+<option value="source">Dust Devils · seed 42</option>
+<option value="radius">Dust Devils · same lighting distance</option>
+<option value="before">Roughshod · earlier build</option>
+</select></label><span id="side"></span><strong id="rightLabel">Right &nbsp; Roughshod</strong></div>
+<div id="stage" style="--cut:50%">
+<img id="right" width="1280" height="800" alt="Roughshod">
+<img id="left" width="1280" height="800" alt="Dust Devils">
+<div id="split"></div><span id="badge" hidden></span>
+<input id="drag" type="range" min="0" max="100" value="50" tabindex="-1" aria-label="Drag to compare">
+</div>
+<input id="position" type="range" min="0" max="100" value="50" aria-label="Comparison position">
+<div class="row"><div id="actions"><button id="native">Roughshod</button> <button id="both">Split</button> <button id="original">Left only</button></div>
+<a id="full" href="cart-roughshod.webp" target="_blank" rel="noopener">Open Roughshod at full size</a></div>
+<p id="help"></p>
+<footer><span id="start"></span><code id="command"></code></footer>
+<script>
+const sites=[
+ ['west','West bridgehead','Inspect the cargo barrel, two rails, and flag on the cliff side of the landing.'],
+ ['east','East bridgehead','Look for the crate and barrel to the right of the player. The tall cactus follows the decoration density setting.'],
+ ['tower','Water tower','Check the roof, silhouette and lantern on the tower. Roughshod fits the existing Synty tower into the reference footprint and height.'],
+ ['cart','Cart and cargo','Look at the cargo bed, the lantern and four ground barrels. Choose the earlier build to compare the original tiny cart. Roughshod keeps the two-wheel Synty cart.'],
+ ['ruins','Stone arch','Look at the two lanterns beyond the arch. The original room is 92 units from the map origin. This layout puts it 135 units away, where the sunlight is cooler.'],
+ ['fires','Live fireplaces','Seed 5, room 5. Press Esc and walk into a burning ring. Expect half a heart of damage at default settings. Other enemies are active in this save. The controlled test isolates each fireplace.'],
+ ['camp','Safe camp','Seed 42, room 1. The decorative fire beside the wagon shares the stone ring model. It deals no contact damage to the player or to an enemy.']
+];
+const el=id=>document.getElementById(id);
+let current,choice='source';
+function cut(value){
+ el('stage').style.setProperty('--cut',value+'%');
+ el('position').value=el('drag').value=value;
+}
+function show(){
+ const index=sites.findIndex(([key])=>key===location.hash.slice(1));
+ current=index<0?3:index;
+ const [key,title,description]=sites[current],fire=current>=5;
+ const hasRadius=current>=2&&current<=4;
+ for(const [i,button] of [...el('menu').children].entries())button.setAttribute('aria-pressed',String(i===current));
+ el('heading').textContent=title;
+ el('mode').options[1].disabled=!hasRadius;
+ el('mode').value=choice==='radius'&&!hasRadius?'source':choice;
+ const mode=el('mode').value;
+ for(const id of ['left','split','position','drag','comparison','actions','rightLabel'])el(id).hidden=fire;
+ el('badge').hidden=!fire;
+ el('badge').textContent=current===5?'Half a heart on contact':'No contact damage';
+ el('side').textContent=fire?(current===5?'Seed 5 · Room 5':'Seed 42 · Entrance'):'';
+ el('right').alt=title+' in Roughshod';
+ el('full').href=el('right').src=fire?key+'.webp':key+'-roughshod.webp';
+ if(!fire){
+   el('left').src=key+'-'+mode+'.webp';
+   el('left').alt=title+' in '+el('mode').selectedOptions[0].textContent;
+ }
+ el('help').textContent=description+(fire?'':mode==='radius'?' Only the input distance to the source lighting formula changes.':' Gameplay, ground, surroundings and Synty models differ between games.');
+ el('start').textContent='Windows · Play Heights.cmd → '+(current+1)+' · Press Esc to resume';
+ el('command').textContent='python3 scripts/canyon-review.py --site '+key;
+}
+sites.forEach(([key,title],i)=>{
+ const btn=document.createElement('button');
+ btn.textContent=(i+1)+' '+title;
+ btn.onclick=()=>location.hash=key;
+ el('menu').append(btn);
+});
+for(const id of ['position','drag'])el(id).oninput=e=>cut(e.target.value);
+el('mode').onchange=e=>{choice=e.target.value;show()};
+el('native').onclick=()=>cut(0);
+el('both').onclick=()=>cut(50);
+el('original').onclick=()=>cut(100);
+window.onhashchange=show;
+show();
+</script>
+</html>

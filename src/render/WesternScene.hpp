@@ -1,5 +1,6 @@
 #pragma once
 #include "core/VisualSettings.hpp"
+#include "render/CanyonLantern.hpp"
 #include "render/CanyonWater.hpp"
 #include "render/GroundSurface.hpp"
 #include "render/MissionLighting.hpp"
@@ -138,7 +139,7 @@ class WesternScene {
     std::array<Asset, size_t(WesternAsset::Count)> assets_{};
     std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches_;
     std::vector<WesternPlacement> placements_;
-    std::vector<Vector4> crossingLanterns_; // World-space glass centres and glow scale.
+    std::vector<CanyonLantern> crossingLanterns_;
     std::vector<WesternPlacement> allPlacements_;
     int vegetationDensity_ = VisualSettings{}.vegetation;
     std::vector<const WesternPlacement *> occluders_;

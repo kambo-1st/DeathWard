@@ -18,6 +18,7 @@
 #include "canyon_mine_checks.hpp"
 #include "canyon_expedition_checks.hpp"
 #include "canyon_completion_checks.hpp"
+#include "canyon_site_checks.hpp"
 #include "canyon_actor_checks.hpp"
 #include "rlgl.h"
 #include <chrono>
@@ -141,8 +142,9 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc==3 && std::string(argv[1])=="--canyon-landing") {
-            junction::completion::stairLanding(directory,argv[2]);
+        if(argc==3 && (std::string_view(argv[1])=="--canyon-landing" || std::string_view(argv[1])=="--canyon-sites")) {
+            if(std::string_view(argv[1])=="--canyon-sites")junction::sites::review(directory,argv[2]);
+            else junction::completion::stairLanding(directory,argv[2]);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

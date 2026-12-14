@@ -16,11 +16,15 @@ def main():
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
                         help='Open the separate seed 15 stair test with the earlier fights skipped')
+    parser.add_argument('--site', choices=['west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp'],
+                        help='Inspect a plateau, live fireplaces or the safe entrance in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+    if args.site and (args.fight or args.list or args.layout or args.landing):
+        parser.error('Choose a single --site without a layout or fight')
     if args.layout is not None:
         if args.fight or args.list or args.landing:
             parser.error('Choose either a new layout or a checkpoint')
@@ -32,13 +36,15 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        for version in ('sundial', 'timber', 'ridge'):
+        for version in ('beacon', 'sundial', 'timber', 'ridge'):
             candidate = root / version
             binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
             if not binary.is_file():
                 continue
             report = candidate / 'reopen.log'
-            if args.layout:
+            if args.site:
+                ready = (candidate / 'sites' / (args.site + '.save')).is_file()
+            elif args.layout:
                 ready = (candidate / 'presets' / (args.layout + '.json')).is_file()
             elif args.landing:
                 ready = (candidate / 'landing' / 'landing.save').is_file()
@@ -59,7 +65,12 @@ def main():
     camp = root / 'canyon-play-camp' / 'camp.save'
     if camp.is_file():
         saves['42-1-camp'] = camp
-    if args.layout:
+    if args.site:
+        key = 'site-' + args.site
+        saves[key] = root / 'sites' / (args.site + '.save')
+        if not saves[key].is_file():
+            parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests --canyon-sites.')
+    elif args.layout:
         key = 'layout-' + args.layout
         profile = root / 'presets' / (args.layout + '.json')
         if not profile.is_file():
@@ -96,7 +107,7 @@ def main():
     print(f'Playing {key} with a private save in {session}', flush=True)
     if args.mute:
         command.append('--mute')
-    if args.short_dev or args.layout:
+    if args.short_dev or args.layout or args.site:
         command.append('--short-dev')
     if os.name == 'posix':
         os.chdir(game.parent)

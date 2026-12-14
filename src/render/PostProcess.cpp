@@ -135,7 +135,7 @@ uniform int hasDust;
 uniform vec4 campSprite;
 uniform sampler2D campGlow;
 uniform int lanternCount;
-uniform vec4 lanterns[20];
+uniform vec4 lanterns[28];
 uniform vec3 lanternFog;
 )GLSL"
 R"GLSL(
@@ -875,25 +875,21 @@ void PostProcess::filter(Texture2D source, RenderTexture2D destination, int extr
     EndShaderMode();
     EndTextureMode();
 }
-bool PostProcess::drawLanterns(std::span<const Vector4> centres,Texture2D glow,Vector3 fog) {
+bool PostProcess::drawLanterns(std::span<const CanyonLantern> lamps,Texture2D glow,Vector3 fog) {
     if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !glow.id)return false;
-    // Four span lights and two per additional lookout. The campaign supports
-    // at most three lookouts. Keep the ordinary path for other art styles.
-    std::array<Vector4,20> sprites;
+    // Two sprites per lamp. Four on the deck, six on the stairs,
+    // one each on the wagon and tower, and two on the temple.
+    std::array<Vector4,28> sprites;
     const auto projection=rlGetMatrixProjection();
     const auto matrix=MatrixMultiply(rlGetMatrixModelview(),projection);
     int count=0;
-    for(auto p:centres) {
-        auto project=[&](float y,float z,float diameter) {
-            const auto v=Vector3Transform({p.x+.1f*p.w,p.y+y*p.w,p.z+z*p.w},matrix);
-            const float size=diameter*p.w*height_*.5f*projection.m5;
-            if(std::abs(v.z)>1 || std::abs(v.x)>1+size/width_ || std::abs(v.y)>1+size/height_)
-                return true;
-            if(count==int(sprites.size()))return false;
-            sprites[count++]={.5f+.5f*v.x,.5f+.5f*v.y,.5f+.5f*v.z,size};
-            return true;
-        };
-        if(!project(.18f,.12f,2.4f) || !project(.2f,.17f,1.f))return false;
+    for(const auto &lamp:lamps)for(const auto p:lamp.sprites()) {
+        const auto v=Vector3Transform({p.x,p.y,p.z},matrix);
+        const float size=p.w*height_*.5f*projection.m5;
+        if(std::abs(v.z)>1 || std::abs(v.x)>1+size/width_ || std::abs(v.y)>1+size/height_)
+            continue;
+        if(count==int(sprites.size()))return false;
+        sprites[count++]={.5f+.5f*v.x,.5f+.5f*v.y,.5f+.5f*v.z,size};
     }
     if(count) {
         campGlow_=glow;

@@ -1,0 +1,102 @@
+#pragma once
+#include "canyon_cliff_checks.hpp"
+#include "canyon_junction_checks.hpp"
+#include "world/CanyonAppearance.hpp"
+
+namespace junction::sites {
+// Compare the same contact with and without the flame. Keep the generated
+// actor (including elevation, radius and template), isolate other hazards,
+// and never write these damage experiments to the playable checkpoint.
+inline void contact(const Simulation &s,Vector3 position,int fireplace) {
+    for(bool spider:{false,true})for(bool spent:{false,true}) {
+        auto trial=std::make_unique<Simulation>(s);
+        std::erase_if(trial->enemies,[&](const auto &actor){return actor.id!=fireplace;});
+        if(fireplace)trial->findEnemy(fireplace)->environment->spent=spent;
+        else if(spent)continue; // Scenic camp has no actor to extinguish.
+        if(!spider)trial->player.position=position;
+        const auto id=spider?trial->spawnMonster(monsterId(85),position):0;
+        const auto health=[&] {
+            if(!spider)return float(trial->player.hp);
+            auto e=trial->findEnemy(id);
+            require(e && e->alive,"spider survived contact");
+            return e->hp;
+        };
+        const float initial=health();
+        trial->step({});
+        const float after=health();
+        const float expected=fireplace&&!spent?(spider?10.f:1.f):0.f;
+        require(std::abs(initial-after-expected)<.0001f,"fire contact damage");
+        std::cout<<"CONTACT "<<s.expedition.seed<<" room "<<s.room+1<<" actor "<<fireplace
+                 <<(!fireplace?" scenic":spent?" spent":" lit")<<(spider?" spider HP ":" player half-hearts ")
+                 <<initial<<" -> "<<after<<std::endl;
+    }
+}
+
+inline void review(const std::filesystem::path &directory,const std::filesystem::path &out) {
+    std::filesystem::create_directories(out);
+    auto renderer=std::make_unique<Renderer>();
+    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east"}) {
+        const bool fire=name=="fires",camp=name=="camp";
+        const auto path=directory/(name+".save");
+        auto game=std::make_unique<Game>(path);
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText=fire?"5":"42";
+        game->enableCanyonExpedition(true);
+        if(!fire&&!camp) {
+            auto profile=game->currentOverrides();
+            profile.setValue("canyon.rooms",15);
+            game->applyOverrides(profile,game->overrideEditRevision());
+        }
+        auto &s=*game->run;
+        const auto &basin=*s.arena.canyon->basin();
+        if(fire) {
+            s.jumpDebug(4,false);
+        } else if(camp) {
+            const auto site=add(basin.camp.value().ring,{0,.85f,0});
+            s.walkWithoutInteraction(add(site,{2.1f,0,-1.3f}));
+            for(int i=0;i<2800 && s.moveDestination();++i)s.step({});
+            require(planarDistance(s.player.position,site)<3,"approach scenic camp");
+        } else {
+            const auto &rises=basin.crossing->rises;
+            require(rises.size()==3,"all three lookout orientations");
+            const int room=name=="west"?CanyonCrossing::West:name=="east"?CanyonCrossing::East:
+                           rises.at(name=="tower"?0:name=="cart"?1:2).room;
+            s.jumpDebug(room,false);
+            if(!s.roomClear)s.clearRoomDebug();
+            const auto centre=s.arena.rooms.at(size_t(room)).center;
+            if(!s.arena.blocked(centre,.48f))s.player.position=centre;
+        }
+        const int room=s.room;
+        const auto position=s.player.position;
+        game->perform(Action::Quit);
+        const auto file=out/path.filename();
+        std::filesystem::copy_file(path,file,std::filesystem::copy_options::overwrite_existing);
+        auto reopened=std::make_unique<Game>(file);
+        require(reopened->paused && reopened->run && reopened->run->room==room &&
+                !reopened->run->godMode && distance(reopened->run->player.position,position)<.08f,
+                "reopen site "+name);
+        reopened->enableCanyonExpedition(true);
+        reopened->perform(Action::Resume);
+        const auto &live=*reopened->run;
+        if(fire) {
+            int tested=0;
+            for(const auto &e:live.enemies)if(e.monster==monsterId(33)) {
+                require(e.alive && !e.railCarrier && e.environment && !e.environment->spent,"active floor fireplace");
+                contact(live,e.position,e.id);
+                ++tested;
+            }
+            require(tested==7,"seven live fireplaces in fifth room");
+        } else if(camp) {
+            contact(live,add(live.arena.canyon->basin()->camp.value().ring,{0,.85f,0}),0);
+        }
+        reopened->updateCamera(10);
+        BeginDrawing();
+        renderer->draw(*reopened);
+        CanyonCliffCapture::frame(out/(name+".png"));
+        std::cout<<"PASS "<<name<<" seed "<<live.expedition.seed<<" room "<<room+1
+                 <<" of "<<live.arena.roomCount()<<" saved, resumed and drawn"<<std::endl;
+    }
+}
+} // namespace junction::sites

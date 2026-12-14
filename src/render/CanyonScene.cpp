@@ -398,7 +398,11 @@ void WesternScene::generateCanyon(const Arena &arena) {
         for (const auto &rise:crossing.rises) {
             append(rise.mesh,true);
             append(crossingArt::approach(parts,crossing,&rise),false);
+            append(crossingArt::flag(parts,crossing,&rise),false);
         }
+        for(int room:{CanyonCrossing::West,CanyonCrossing::East})
+            append(crossingArt::rail(parts,crossing,room),false);
+        append(crossingArt::flag(parts,crossing),false);
         append(parts.deck,false,true);
         append(parts.stairs,false);
         append(parts.chute,false);

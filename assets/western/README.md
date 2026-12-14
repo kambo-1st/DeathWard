@@ -4,6 +4,16 @@ Selected assets from the user's `PolygonWestern` Unity project now furnish Death
 
 The library includes 29 source assets: a crate, barrel, sacks, woodpile, lantern, coffin, cart, fence, saloon, jail, church, railway station, water tower, well, straight track, sand ground, two rocks, two cacti, three cliff pieces (wall, cap and pillar), two dry grass patches, two sticks, a cow skull and a small bone pile. A rectangular floor tile samples the original sand mesh's atlas coordinates. A solid sandstone box samples the original cliff atlas in six strata; its six closed faces exactly fill an obstacle collider. Together these produce 31 catalog entries and 36 mesh/material sections sharing one embedded atlas. Sticks are laid flat during conversion for ground debris; source FBXs and textures are preserved.
 
+## Canyon flags
+
+`flag.mesh` comes from the existing Synty Frontier `assets/frontier/source/Models/SM_Prop_FlagPole_01.fbx`. The export retains the pole and fabric as separate components with 48 and 136 triangles. Each has normalized local coordinates. The renderer sets the size, colours and diamond from the Dust Devils lookout or trestle. The source texture and insignia are omitted. The cart, water tower, barrel and crate reuse the existing Western catalogue.
+
+To rebuild only the flag from the project root using Blender 4.5, run
+
+```sh
+blender -b -t 1 --python scripts/export_canyon_crossing.py -- "$PWD" --flag-only
+```
+
 ## In the game
 
 - Seeded crate stacks fill the generated cover boxes; their outer bounds match the existing collision volumes.

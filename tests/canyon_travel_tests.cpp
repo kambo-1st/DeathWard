@@ -44,11 +44,44 @@ void edgeThrow(Arena arena) {
     arena.canyon.reset();
     check(!thrownStepClear(arena,start,start,radius,0),"other arenas retain original bounds");
 }
-void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false) {
-    Simulation s(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,
+Simulation canyon(int seed,float scale,int minimum,int maximum) {
+    return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,9);
+}
+void walkIntoFires(int seed) {
+    auto s=canyon(seed,1.1f,7,9);
+    s.multiplyInitialRoomEnemies(4);
+    int fires=0;
+    for(int room=0;room<s.arena.roomCount();++room) {
+        for(const auto &fire:s.roomEnemies(room)) {
+            if(fire.monster!=monsterId(33))continue;
+            check(fire.alive && fire.environment && !fire.environment->spent && !fire.railCarrier,"floor fire");
+            ++fires;
+            for(bool spent:{false,true}) {
+                auto run=std::make_unique<Simulation>(s);
+                run->jumpDebug(room,false);
+                // Other hits during the approach can leave the player invulnerable
+                // on arrival. Preserve the room, player, path and one original fire.
+                std::erase_if(run->enemies,[&](const auto &other){return other.id!=fire.id;});
+                check(run->enemies.size()==1 && !run->godMode,"isolated fire");
+                run->enemies.front().environment->spent=spent;
+                check(planarDistance(run->player.position,fire.position)>3,"start outside fire");
+                const int hp=run->player.hp;
+                run->walkWithoutInteraction(fire.position);
+                for(int tick=0;run->moveDestination() && tick<1500;++tick)run->step({});
+                check(planarDistance(run->player.position,fire.position)<.1f,"walk to fire");
+                check(hp-run->player.hp==(spent?0:1),"fire contact while walking");
+                std::cout<<"WALK seed "<<seed<<" room "<<room+1<<" fire "<<fire.id
+                         <<(spent?" spent":" lit")<<" half-hearts "<<hp<<" -> "<<run->player.hp<<'\n';
+            }
+        }
+    }
+    check(fires==7,"expected seven generated fires");
+}
+void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false) {
+    auto s=canyon(seed,scale,minimum,maximum);
     s.multiplyInitialRoomEnemies(1);
     if(seed==42 && minimum==7)edgeThrow(s.arena);
     // This is a physical reachability test. Only the fight is skipped.
@@ -139,6 +172,16 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--fires") {
+        try {
+            for(int seed:{5,81})walkIntoFires(seed);
+            std::cout<<"PASS 14 lit and 14 spent fireplace approaches\n";
+            return 0;
+        } catch(const std::exception &e) {
+            std::cerr<<"FAIL "<<e.what()<<'\n';
+            return 1;
+        }
+    }
     if(argc==2 && std::string(argv[1])=="--roads") { canyonRoad::dump(); return 0; }
     if(argc==2 && std::string(argv[1])=="--motion") { canyonMotion::samples(true); return 0; }
     if((argc==5 || argc==6) && std::string(argv[1])=="--walk") {

@@ -426,15 +426,15 @@ void ParticleEffects::addSandstorm(const Camera3D &camera, float strength, uint6
         }
     sort();
 }
-void ParticleEffects::drawLanterns(const Camera3D &camera,const std::vector<Vector4> &centres) {
-    if(!soft_.id || centres.empty())return;
+void ParticleEffects::drawLanterns(const Camera3D &camera,const std::vector<CanyonLantern> &lamps) {
+    if(!soft_.id || lamps.empty())return;
     rlDrawRenderBatchActive();
     rlDisableDepthMask();
     BeginBlendMode(BLEND_ADDITIVE);
-    for(auto p:centres) {
-        const Vector3 centre{p.x,p.y,p.z};
-        DrawBillboard(camera,soft_,add(centre,mul({.1f,.18f,.12f},p.w)),2.4f*p.w,{255,120,11,255});
-        DrawBillboard(camera,soft_,add(centre,mul({.1f,.2f,.17f},p.w)),p.w,{255,173,57,255});
+    for(const auto &lamp:lamps) {
+        const auto [outer,inner]=lamp.sprites();
+        DrawBillboard(camera,soft_,{outer.x,outer.y,outer.z},outer.w,{255,120,11,255});
+        DrawBillboard(camera,soft_,{inner.x,inner.y,inner.z},inner.w,{255,173,57,255});
     }
     EndBlendMode();
     rlEnableDepthMask();

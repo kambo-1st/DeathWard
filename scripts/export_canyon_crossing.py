@@ -1,4 +1,4 @@
-"""Rebuild the Synty crossing and scrub geometry with Blender 4.5 in background mode. Pass the checkout path after --."""
+"""Rebuild Synty crossing geometry with Blender 4.5. Pass the checkout path after --."""
 import pathlib
 import sys
 import bpy
@@ -39,6 +39,32 @@ def write_scrub():
     lines = extract("frontier","SM_Env_Shrub_01","PolygonWesternFrontier_Texture_01_A")
     (root / "assets" / "western" / "scrub.mesh").write_bytes(("\n".join(lines)+"\n").encode("ascii"))
 
+def write_flag():
+    # One pole and one fabric mesh. Drop the UVs and insignia. The two
+    # canyon sites supply their own colours and dimensions in buildTrestle
+    # and lookout. Blender +Y runs from the mast to the free edge.
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    path = root / "assets/frontier/source/Models/SM_Prop_FlagPole_01.fbx"
+    bpy.ops.import_scene.fbx(filepath=str(path), use_image_search=False, use_anim=False)
+    lines = []
+    for name in ("SM_Prop_FlagPole_01", "SM_Prop_Flag_USA_01"):
+        obj = bpy.data.objects[name]
+        mesh = obj.data
+        mesh.transform(obj.matrix_world)
+        mesh.calc_loop_triangles()
+        axes = [1, 2, 0]
+        spans = [(min(v.co[k] for v in mesh.vertices), max(v.co[k] for v in mesh.vertices)) for k in axes]
+        lines.append(f"{name} {len(mesh.loop_triangles)}")
+        for face in mesh.loop_triangles:
+            values = [(mesh.vertices[i].co[k]-lo)/(hi-lo)-.5
+                      for i in face.vertices for k, (lo, hi) in zip(axes, spans)]
+            lines.append(" ".join("%.8g" % v for v in values))
+    (root / "assets/western/flag.mesh").write_bytes(("\n".join(lines)+"\n").encode("ascii"))
+
+if "--scrub-only" not in sys.argv:
+    write_flag()
+if "--flag-only" in sys.argv:
+    sys.exit(0)
 write_scrub()
 if "--scrub-only" in sys.argv:
     sys.exit(0)

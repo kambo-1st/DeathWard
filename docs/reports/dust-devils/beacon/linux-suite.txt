@@ -1,0 +1,10 @@
+1/8 Test #191: canyon_junction ..................   Passed   25.94 sec
+2/8 Test #192: canyon_crossing ..................   Passed    3.04 sec
+3/8 Test #193: canyon_encounter .................   Passed   13.01 sec
+4/8 Test #194: canyon_camera ....................   Passed   19.14 sec
+5/8 Test #198: canyon_mines .....................   Passed   31.54 sec
+6/8 Test #199: canyon_expedition ................   Passed   57.69 sec
+7/8 Test #205: canyon_atlas .....................   Passed   15.39 sec
+8/8 Test #206: canyon_floor .....................   Passed   13.92 sec
+100% tests passed out of 8
+Total Test time (real) = 179.68 sec
