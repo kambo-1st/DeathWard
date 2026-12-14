@@ -84,7 +84,10 @@ void configAndPlacement() {
     const auto path=std::filesystem::temp_directory_path()/("dw-maw-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     std::filesystem::create_directories(path);
     for(const auto &f:std::filesystem::directory_iterator(defaultMechanics()->directory()))if(f.path().extension()==".mechanics")std::filesystem::copy_file(f.path(),path/f.path().filename());
-    const auto file=path/"maw_family.mechanics";std::ifstream in(file);const std::string original((std::istreambuf_iterator<char>(in)),{});
+    const auto file=path/"maw_family.mechanics";
+    std::ifstream in(file);
+    const std::string original((std::istreambuf_iterator<char>(in)),{});
+    in.close(); // Release the fixture before rewriting and removing it on Windows.
     for(const auto &entry:std::vector<std::pair<std::string,std::string>>{{".1 .13 .93",".1 .13 1"},{"96.0.0 10 4.2","9999.0.0 10 4.2"},{"7 28 20 4","0 28 20 4"}}) {
         auto text=original;const auto at=text.find(entry.first);check(at!=text.npos,"config fixture exists");text.replace(at,entry.first.size(),entry.second);std::ofstream(file)<<text;
         bool rejected=false;try{MechanicsLibrary::load(path);}catch(...){rejected=true;}check(rejected,"invalid profile rejected");

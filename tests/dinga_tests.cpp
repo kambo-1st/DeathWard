@@ -122,7 +122,9 @@ void configuration() {
 }
 void placement() {
     struct Witness{int type;uint64_t seed;int floor,room;};
-    for(auto w:std::array<Witness,3>{{{217,0,0,6},{220,0,2,5},{223,4,5,10}}}) {
+    // Compact expeditions, zero-based floors and rooms. Keep the same
+    // floor for each controller when refreshing deterministic encounters.
+    for(auto w:std::array<Witness,3>{{{217,0,0,3},{220,1,2,1},{223,44,5,9}}}) {
         Simulation s(w.seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,w.floor);s.godMode=true;
         std::vector<EntityId> ids;
         for(const auto &e:s.roomEnemies(w.room))if(e.monster==monsterId(w.type)) {

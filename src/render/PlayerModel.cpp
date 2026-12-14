@@ -1,4 +1,6 @@
 #include "render/PlayerModel.hpp"
+#include "render/CanyonFooting.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "platform/Assets.hpp"
 #include "raymath.h"
 #include "rlgl.h"
@@ -105,12 +107,34 @@ bool PlayerModel::load(const std::filesystem::path &path) {
             }
         }
     }
-    if (animations)
-        UnloadModelAnimations(animations, count);
+
     for (const auto &clip : clips_)
         valid = valid && !clip.frames.empty();
     for (int i = 0; valid && i < model_.meshCount; ++i)
         valid = model_.meshes[i].boneIds && model_.meshes[i].boneWeights && model_.meshes[i].animVertices;
+    if(valid) {
+        // Measure the skinned idle pose once. GetModelBoundingBox returns
+        // the bind pose, whose hat and soles have a different separation.
+        for(int i=0;i<count;++i) {
+            if(std::strcmp(animations[i].name,animationName(PlayerAnimation::Idle))!=0) continue;
+            UpdateModelAnimation(model_,animations[i],0);
+            float low=1e6f,high=-1e6f;
+            for(int j=0;j<model_.meshCount;++j) {
+                const auto &mesh=model_.meshes[j];
+                for(int v=0;v<mesh.vertexCount;++v) {
+                    const float y=mesh.animVertices[3*v+1];
+                    low=std::min(low,y);
+                    high=std::max(high,y);
+                }
+            }
+            // ffc1a9f frontier.js model(0), after pose(0) and main.js scale.
+            constexpr float height=2.399046f;
+            canyonFit_.scale=height/std::max(.1f,high-low);
+            canyonFit_.floorOffset=.000315f-low*canyonFit_.scale;
+            break;
+        }
+    }
+    if(animations) UnloadModelAnimations(animations,count);
     if (!valid) {
         TraceLog(LOG_WARNING, "BANDIT: Invalid mesh, skeleton or animation set: %s", path.string().c_str());
         unload();
@@ -120,6 +144,7 @@ bool PlayerModel::load(const std::filesystem::path &path) {
     const auto bounds = GetModelBoundingBox(model_);
     scale_ = 2.05f / std::max(0.1f, bounds.max.y - bounds.min.y);
     floorOffset_ = 0.025f - bounds.min.y * scale_;
+    ordinaryFit_={scale_,floorOffset_};
     pose_ = clips_[size_t(PlayerAnimation::Idle)].frames.front();
     worldPose_.resize(pose_.size());
     blendFrom_ = pose_;
@@ -156,10 +181,21 @@ Transform PlayerModel::sample(PlayerAnimation animation, float seconds, int bone
 }
 void PlayerModel::update(const Simulation &run, float deathTime) {
     update(run.player, run.stats.duration + deathTime, &run, run.dead, deathTime);
+    if(run.arena.isCanyonJunction()) {
+        scale_=canyonFit_.scale;
+        floorOffset_=canyonFit_.floorOffset;
+        if(loaded() && run.arena.isCanyonCrossing()) {
+            const auto *crossing=&*run.arena.canyon->basin()->crossing;
+            const auto at=add(run.player.position,{0,floorOffset_-.85f,0});
+            floorOffset_+=CanyonFooting::at(crossing,run.player.position).lift(model_,at,yaw_,scale_);
+        }
+    }
 }
 void PlayerModel::update(const Player &player, double time, const void *context, bool dead, float deathTime) {
     if (!attempted_)
         load();
+    scale_=ordinaryFit_.scale;
+    floorOffset_=ordinaryFit_.floorOffset;
     if (!loaded())
         return;
     const bool reset = lastRun_ != context || lastTime_ < 0 || time < lastTime_;
@@ -229,7 +265,7 @@ Vector3 PlayerModel::worldPoint(Vector3 point, const Player &player) const {
 Vector3 PlayerModel::muzzlePosition(const Player &player) const {
     const auto direction = unit(sub(player.aim,player.position));
     if (hand_ < 0 || !loaded()) return add(player.position,mul(direction,.7f));
-    return add(worldPoint(worldPose_[size_t(hand_)].translation,player),mul(direction,.48f));
+    return add(worldPoint(worldPose_[size_t(hand_)].translation,player),mul(direction,.48f*accessoryScale()));
 }
 void PlayerModel::draw(const Simulation &run) const {
     draw(run.player, run.dead);
@@ -268,8 +304,9 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
                       : finger_ >= 0
                           ? unit(sub(worldPoint(worldPose_[size_t(finger_)].translation, player), hand))
                           : Vector3{0, -1, 0};
-    const Vector3 muzzle = add(hand, mul(forward, 0.48f));
-    DrawCylinderEx(hand, muzzle, 0.055f, 0.045f, 6, Color{160, 167, 169, 255});
-    DrawSphereEx(add(hand, mul(forward, 0.12f)), 0.09f, 4, 6, Color{75, 78, 80, 255});
+    const float s=accessoryScale();
+    const Vector3 muzzle = add(hand, mul(forward, 0.48f*s));
+    DrawCylinderEx(hand, muzzle, 0.055f*s, 0.045f*s, 6, Color{160, 167, 169, 255});
+    DrawSphereEx(add(hand, mul(forward, 0.12f*s)), 0.09f*s, 4, 6, Color{75, 78, 80, 255});
 }
 } // namespace dw

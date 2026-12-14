@@ -318,7 +318,7 @@ float SkinnedModel::clipDuration(const std::string &name) const {
     const auto at = std::find(asset_.names.begin(), asset_.names.end(), name);
     return at == asset_.names.end() ? 0 : asset_.clips[size_t(at - asset_.names.begin())].duration;
 }
-bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walking, float alert) {
+bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walking, float alert, float throwLift) {
     auto &a = asset_;
     if (!loaded()) return false;
     const auto &walk = a.clips[size_t(a.slots[1])];
@@ -352,6 +352,11 @@ bool SkinnedModel::posePursuer(double idleSeconds, float walkCycle, float walkin
     tilt("Head", .48f*(1-alert));
     for (const char *name : {"Shoulder_L", "Shoulder_R"}) tilt(name, -.25f*alert);
     for (const char *name : {"Elbow_L", "Elbow_R"}) tilt(name, -.55f*alert);
+    // Blend the throw into the locomotion pose on the existing attack clock.
+    if(throwLift>0) {
+        tilt("Shoulder_R",-1.92f*throwLift);
+        tilt("Elbow_R",-.82f*throwLift);
+    }
     applyPose(a.model, a.world.data());
     return true;
 }

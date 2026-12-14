@@ -118,8 +118,9 @@ void configuration() {
 }
 void placement() {
     struct Witness {MonsterId id;uint64_t seed;int floor,room;};
-    for(const auto w:std::array<Witness,4>{{{monsterId(57),0,5,2},{monsterId(57,1),1,5,7},
-        {monsterId(57,2),16,3,10},{monsterId(862),22,7,1}}}) {
+    // Generated compact expeditions. Floor and room are zero-based.
+    for(const auto w:std::array<Witness,4>{{{monsterId(57),0,5,9},{monsterId(57,1),0,5,10},
+        {monsterId(57,2),18,5,9},{monsterId(862),6,3,8}}}) {
         Simulation s(w.seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,w.floor);s.godMode=true;
         std::vector<EntityId> ids;
         for(const auto &e:s.roomEnemies(w.room))if(e.monster==w.id) {

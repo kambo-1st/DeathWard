@@ -1,5 +1,6 @@
 #pragma once
 #include "world/CanyonTerrain.hpp"
+#include "world/CanyonCrossing.hpp"
 #include <filesystem>
 namespace dw {
 struct CanyonVisualParameters {
@@ -29,14 +30,29 @@ struct CanyonDecoration {
     float span = 0, height = 0, yaw = 0;
     int room = -1;
     int vegetationTier = 0; // 0: baseline; 1–4: additions through 200–500%.
+    // Keep source anchors even where a native track or solid occupies the site.
+    enum class Exclusion { None, Sandstone, Crossing, Track, Cargo };
+    Exclusion excluded = Exclusion::None;
+    uint32_t crownSeed = 0; // Replay the branch tips when the Synty pack loads.
 };
 // Cosmetic copy only. Arena::canyon remains the authoritative gameplay field.
 struct CanyonSurfaceTriangle {
     std::array<Vector3, 3> vertices;
     bool rock = false;
+    Color tint = WHITE;
+    float gain = 1; // Linear-light multiplier, kept separate from the sRGB palette.
 };
 struct CanyonAppearance {
     CanyonTerrain surface;
+    std::optional<CanyonCrossing> crossing;
+    // The logical survey precedes canyon.js's cosmetic rock displacement.
+    // The same clearings feed the mesh and trail.js movement projection.
+    struct Clearing { double x,z,w,h; };
+    std::vector<Clearing> clearings;
+    bool insideSurvey(Vector3 p) const;
+    void constrain(Vector3 &p) const;
+    struct Camp { Vector3 ring,wood; };
+    std::optional<Camp> camp;
     CanyonVisualParameters parameters;
     uint64_t seed = 0;
     size_t cliffTopologyPatches=0, cliffTopologyFallbacks=0;
@@ -61,7 +77,8 @@ struct CanyonAppearance {
         return spatialOffsets.empty() ? entry : spatialTriangles[entry];
     }
     float height(float x, float z) const;
-    SegmentHit trace(Vector3 from, Vector3 to) const;
+    SegmentHit trace(Vector3 from, Vector3 to, float radius = 0) const;
+    void indexFacets();
     bool supports(Vector3 p, float radius, float tolerance = .18f) const;
 };
 CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualParameters &parameters = {});

@@ -40,10 +40,30 @@ void Simulation::updateWillo(Enemy &e,float dt) {
     auto correction=mul(horizontal(sub(target,add(e.position,carry))),p.tracking);
     if(length(correction)>p.trackingCap*p.scale)correction=mul(unit(correction),p.trackingCap*p.scale);
     e.velocity=mul(add(carry,correction),30);
-    // Source grid collision NONE: an orbit may cross scenery or leave the room.
-    // Shooting is gated below while outside. Clamping to a flight path would
-    // break the player-centred circle and strand members against canyon edges.
-    e.position=add(e.position,mul(e.velocity,dt));e.position.y=.85f;
+    // The orbit can pass over ordinary cover. Keep the unmodified step
+    // wherever possible, sliding along the survey edge or a sealed gate.
+    const auto delta=mul(e.velocity,dt);
+    if(arena.isCanyonFloor()) {
+        const auto old=e.position;
+        auto at=old;
+        auto move=[&](Vector3 step) {
+            auto next=add(at,step);
+            if(arena.roomAt({next.x,.85f,next.z})!=room ||
+               !arena.flightClear(at,next,e.radius,room))return false;
+            at=next;
+            return true;
+        };
+        if(!move(delta)) {
+            move({delta.x,0,0});
+            move({0,0,delta.z});
+            if(dt>0)e.velocity=mul(horizontal(sub(at,old)),1/dt);
+        }
+        at.y=arena.flightHeight(at,e.radius);
+        e.position=at;
+    } else {
+        e.position=add(e.position,delta);
+        e.position.y=.85f;
+    }
     if(length(horizontal(e.velocity))>.001f)e.facing=unit(horizontal(e.velocity));
     r.clock+=dt;
     while(r.clock+1e-6f>=1.f/30) {
@@ -56,7 +76,7 @@ void Simulation::updateWillo(Enemy &e,float dt) {
                 if(queue_.size()>=limits.queuedEvents||projectiles.size()+size_t(queued)>=limits.projectiles)continue;
                 const auto aim=sub(add(player.position,mul(player.velocity,p.prediction/30)),e.position);
                 auto velocity=mul(unit(horizontal(aim)),p.speed);velocity.y=p.up;
-                Event shot;shot.hostile=true;shot.context.sourceEntity=e.id;shot.position=shot.origin={e.position.x,p.height,e.position.z};
+                Event shot;shot.hostile=true;shot.context.sourceEntity=e.id;shot.position=shot.origin={e.position.x,p.height+(e.position.y-.85f),e.position.z};
                 shot.direction=unit(velocity);shot.speed=length(velocity);shot.damage=p.damage;shot.projectileLife=p.life;
                 shot.projectileGravity=p.gravity;shot.projectileFlightRetention=p.retention;shot.projectileRadius=p.projectileRadius;
                 shot.noWallCollision=p.noWallCollision;

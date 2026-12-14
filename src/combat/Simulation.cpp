@@ -1,3 +1,5 @@
+#include "world/CanyonAppearance.hpp"
+#include "world/FlightNavigation.hpp"
 #include "world/SourceRecordedShop.hpp"
 #include "world/SourceFullFlyRoom.hpp"
 #include "world/SourcePropRooms.hpp"
@@ -27,11 +29,14 @@
 
 namespace dw {
 Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, MissionTheme theme,
-                       bool canyonRiver, bool tutorial, WitnessAccount account, int level, ExpeditionPacing pacing, std::shared_ptr<const MechanicsLibrary> library, float requestedRoomScale, int roomMinimum, int roomMaximum, float requestedRouteScale, bool requestedSourceRoom, int requestedHeartLayouts, bool requestedCoins, bool requestedRoomLocks, bool requestedTreasureUpgrade, bool requestedShopHeart, bool requestedShopKey, bool requestedShopVariation, int requestedCollectiblePool, int requestedTreasurePool, MonstroTuning requestedMonstro,DukeTuning requestedDuke,bool requestedSeededBosses,int requestedBossReward,RoomPropsTuning requestedProps,bool requestedSecretRooms,bool requestedSuperSecretRooms,bool requestedSacrificeRooms,bool requestedSourceFloor)
+                       bool canyonRiver, bool tutorial, WitnessAccount account, int level, ExpeditionPacing pacing, std::shared_ptr<const MechanicsLibrary> library, float requestedRoomScale, int roomMinimum, int roomMaximum, float requestedRouteScale, bool requestedSourceRoom, int requestedHeartLayouts, bool requestedCoins, bool requestedRoomLocks, bool requestedTreasureUpgrade, bool requestedShopHeart, bool requestedShopKey, bool requestedShopVariation, int requestedCollectiblePool, int requestedTreasurePool, MonstroTuning requestedMonstro,DukeTuning requestedDuke,bool requestedSeededBosses,int requestedBossReward,RoomPropsTuning requestedProps,bool requestedSecretRooms,bool requestedSuperSecretRooms,bool requestedSacrificeRooms,bool requestedSourceFloor,bool canyonJunction,bool canyonCrossing,int canyonRooms)
     : content(library ? std::move(library) : defaultMechanics()), expedition(seed,tutorial,account,pacing),floor(level),roomSizeScale(requestedRoomScale),routeLengthScale(requestedRouteScale),sourceRoomLocks(requestedRoomLocks),sourceTreasureUpgrade(requestedTreasureUpgrade),monstroTuning(requestedMonstro),dukeTuning(requestedDuke),bossRewardItem(requestedBossReward),roomProps(requestedProps),seededBosses(requestedSeededBosses),treasureCollectiblePool(requestedTreasurePool),sourceShopHeart(requestedShopHeart),sourceShopKey(requestedShopKey),sourceShopVariation(requestedShopVariation),shopCollectiblePool(requestedCollectiblePool),sourceSecretRooms(requestedSecretRooms),sourceSuperSecretRooms(requestedSuperSecretRooms),sourceFloorContents(requestedSourceFloor),sourceSacrificeRooms(requestedSacrificeRooms),sourceCombatRoom(requestedSourceRoom),roomHeartLayouts(requestedHeartLayouts),roomMinHalfTiles(roomMinimum),roomMaxHalfTiles(roomMaximum),
       arena(expedition.floorSeed(level), theme, canyonRiver, tutorial, expedition.storyAt(level),
             expedition.roomsOnFloor(level),[&]{auto dimensions=expedition.dimensionsOnFloor(level);
                 dimensions.roomSizeScale=roomSizeScale;dimensions.routeLengthScale=routeLengthScale;
+                dimensions.canyonJunction=canyonJunction||canyonCrossing||canyonRooms;
+                dimensions.canyonCrossing=canyonCrossing||canyonRooms;
+                dimensions.canyonRooms=canyonRooms;
                 if(roomMinHalfTiles||roomMaxHalfTiles) {
                     if(roomMinHalfTiles<5||roomMaxHalfTiles<roomMinHalfTiles||roomMaxHalfTiles>10)
                         throw std::invalid_argument("Room range must be 10-20 tiles, minimum no larger than maximum");
@@ -72,9 +77,10 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
     player.facing = unit(sub(player.aim, player.position));
     enemies.reserve(256);
     projectiles.reserve(4096);
-    if (!tutorial && pacing != ExpeditionPacing::Classic)
+    if (!tutorial && pacing != ExpeditionPacing::Classic && (!arena.isCanyonJunction() || arena.isCanyonFloor())) {
         arena.prepareBreakables(seed_);
-    if (!tutorial && pacing != ExpeditionPacing::Classic)prepareDung();
+        prepareDung();
+    }
     for (int index = 0; index < arena.roomCount(); ++index) {
         if(arena.profile.active()) {
             rooms[size_t(index)].offers=drawItemOffers(arena.rooms[size_t(index)].kind==RoomKind::Boss?
@@ -116,12 +122,13 @@ bool Simulation::storySeen() const {
     });
 }
 bool Simulation::canUseFloorExit() const {
-    return room==finalRoom()&&roomClear&&(!surveyTutorial||surveyRecovered)&&storySeen();
+    return (!arena.isCanyonJunction()||arena.isCanyonFloor())&&room==finalRoom()&&roomClear&&(!surveyTutorial||surveyRecovered)&&storySeen();
 }
 bool Simulation::canResizeRooms() const {
     return !arena.rooms.empty(); // Explicit testing control; exploration/combat do not lock it.
 }
-void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScale,std::optional<bool> sourceRoom,std::optional<int> heartLayouts,std::optional<bool> roomLocks,std::optional<bool> treasureUpgrade, std::optional<bool> shopHeart, std::optional<bool> shopKey, std::optional<bool> shopVariation, std::optional<int> collectiblePool, std::optional<int> treasurePool, std::optional<MonstroTuning> monstro,std::optional<DukeTuning> duke,std::optional<bool> seeded,std::optional<int> reward,std::optional<RoomPropsTuning> props,std::optional<int> requestedShopLevel,std::optional<bool> secretRooms,std::optional<bool> superSecretRooms,std::optional<bool> sacrificeRooms,std::optional<bool> sourceFloor) {
+void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScale,std::optional<bool> sourceRoom,std::optional<int> heartLayouts,std::optional<bool> roomLocks,std::optional<bool> treasureUpgrade, std::optional<bool> shopHeart, std::optional<bool> shopKey, std::optional<bool> shopVariation, std::optional<int> collectiblePool, std::optional<int> treasurePool, std::optional<MonstroTuning> monstro,std::optional<DukeTuning> duke,std::optional<bool> seeded,std::optional<int> reward,std::optional<RoomPropsTuning> props,std::optional<int> requestedShopLevel,std::optional<bool> secretRooms,std::optional<bool> superSecretRooms,std::optional<bool> sacrificeRooms,std::optional<bool> sourceFloor,int canyonRooms,bool forceRebuild) {
+    if (!canyonRooms && arena.isCanyonFloor()) canyonRooms=arena.roomCount();
     const bool secretChoice=secretRooms.value_or(sourceSecretRooms);
     const bool superSecretChoice=superSecretRooms.value_or(sourceSuperSecretRooms);
     const bool sacrificeChoice=sacrificeRooms.value_or(sourceSacrificeRooms);
@@ -144,10 +151,10 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     const bool locks=roomLocks.value_or(sourceRoomLocks);
     const bool enabled=sourceRoom.value_or(sourceCombatRoom);
     const int heartMode=heartLayouts.value_or(roomHeartLayouts);
-    if(wholeChoice==sourceFloorContents&&sacrificeChoice==sourceSacrificeRooms&&superSecretChoice==sourceSuperSecretRooms&&secretChoice==sourceSecretRooms&&(levelChoice<0?donationShopLevel(donation.unlocks):levelChoice)==shopLevel&&levelChoice==shopLevelOverride&&propChoice.layouts==roomProps.layouts&&rewardChoice==bossRewardItem&&seededChoice==seededBosses&&flies.enabled==dukeTuning.enabled&&boss.enabled==monstroTuning.enabled&&treasureChoice==treasureCollectiblePool&&pool==shopCollectiblePool&&variation==sourceShopVariation&&keyStock==sourceShopKey&&shop==sourceShopHeart&&treasure==sourceTreasureUpgrade&&locks==sourceRoomLocks&&heartMode==roomHeartLayouts&&enabled==sourceCombatRoom&&scale==roomSizeScale&&minimum==roomMinHalfTiles&&maximum==roomMaxHalfTiles&&routeScale==routeLengthScale)return;
+    if(!forceRebuild&&(!canyonRooms||canyonRooms==arena.roomCount())&&wholeChoice==sourceFloorContents&&sacrificeChoice==sourceSacrificeRooms&&superSecretChoice==sourceSuperSecretRooms&&secretChoice==sourceSecretRooms&&(levelChoice<0?donationShopLevel(donation.unlocks):levelChoice)==shopLevel&&levelChoice==shopLevelOverride&&propChoice.layouts==roomProps.layouts&&rewardChoice==bossRewardItem&&seededChoice==seededBosses&&flies.enabled==dukeTuning.enabled&&boss.enabled==monstroTuning.enabled&&treasureChoice==treasureCollectiblePool&&pool==shopCollectiblePool&&variation==sourceShopVariation&&keyStock==sourceShopKey&&shop==sourceShopHeart&&treasure==sourceTreasureUpgrade&&locks==sourceRoomLocks&&heartMode==roomHeartLayouts&&enabled==sourceCombatRoom&&scale==roomSizeScale&&minimum==roomMinHalfTiles&&maximum==roomMaxHalfTiles&&routeScale==routeLengthScale)return;
     if(!canResizeRooms())throw std::runtime_error("No floor to resize");
     Simulation next(expedition.seed,runId_,startingWorld_,arena.theme,canyonRiver_,surveyTutorial,
-                    expedition.account,floor,expedition.pacing,content,scale,minimum,maximum,routeScale,enabled,heartMode,coinClearRewards,locks,treasure,shop,keyStock,variation,pool,treasureChoice,boss,flies,seededChoice,rewardChoice,propChoice,secretChoice,superSecretChoice,sacrificeChoice,wholeChoice);
+                    expedition.account,floor,expedition.pacing,content,scale,minimum,maximum,routeScale,enabled,heartMode,coinClearRewards,locks,treasure,shop,keyStock,variation,pool,treasureChoice,boss,flies,seededChoice,rewardChoice,propChoice,secretChoice,superSecretChoice,sacrificeChoice,wholeChoice,arena.isCanyonJunction(),arena.isCanyonCrossing(),canyonRooms);
     next.sacrificeTuning=sacrificeTuning;
     next.coinBeggarTuning=coinBeggarTuning;next.beggarPool=beggarPool;next.beggarPool.seen=0;
     next.latchKey=latchKey;next.latchKeyRng_=latchKeyRng_;next.squeezy=squeezy;next.squeezyRng_=squeezyRng_;next.sourceChestPoolHistory=sourceChestPoolHistory;next.chestCollectiblePool=chestCollectiblePool;next.chestCollectiblePool.newRoom();next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=levelChoice;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
@@ -158,7 +165,7 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.bookOfShadows=bookOfShadows;next.bookProtectionRemaining=bookProtectionRemaining;
     next.yumHeart=yumHeart;next.activeItem=activeItem;next.activeInputHeld_=activeInputHeld_;
     next.haloOfFlies=haloOfFlies;next.brotherBobby=brotherBobby;next.cricketHeadStrength=cricketHeadStrength;next.sadOnionStrength=sadOnionStrength;next.shopHeartPrice=shopHeartPrice;next.shopKeyPrice=shopKeyPrice;next.shopBombPrice=shopBombPrice;next.shopSoulHeartPrice=shopSoulHeartPrice;next.shopUpgradePrice=shopUpgradePrice;next.steamSaleDiscounts=steamSaleDiscounts;
-    int targetRoom=std::clamp(room,0,next.finalRoom());
+    int targetRoom=next.arena.roomCount()!=arena.roomCount()?0:std::clamp(room,0,next.finalRoom());
     if(!next.arena.roomRevealed(targetRoom)) {
         const auto &site=next.arena.rooms[size_t(targetRoom)];
         const auto &door=next.arena.passages[size_t(site.passages.front())];
@@ -171,9 +178,10 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;
     next.surveyRecovered=surveyRecovered;
     const auto &oldBounds=arena.rooms[size_t(room)].bounds,&newBounds=next.arena.rooms[size_t(targetRoom)].bounds;
+    const float targetY=next.arena.isCanyonCrossing() ? next.arena.rooms[size_t(targetRoom)].center.y : player.position.y;
     const Vector3 wanted{
         newBounds.min.x+(player.position.x-oldBounds.min.x)*(newBounds.max.x-newBounds.min.x)/(oldBounds.max.x-oldBounds.min.x),
-        player.position.y,
+        targetY,
         newBounds.min.z+(player.position.z-oldBounds.min.z)*(newBounds.max.z-newBounds.min.z)/(oldBounds.max.z-oldBounds.min.z)};
     auto terrainSafe=[&](Vector3 point) {
         if(next.arena.roomAt(point)!=targetRoom||next.arena.blocked(point,.48f))return false;
@@ -189,14 +197,14 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     auto position=wanted;float best=std::numeric_limits<float>::infinity();
     if(safe(wanted))best=0;
     for(auto cell:next.arena.floorCells) {
-        const Vector3 point{(cell.first+.5f)*FloorTile,player.position.y,(cell.second+.5f)*FloorTile};
+        const Vector3 point{(cell.first+.5f)*FloorTile,targetY,(cell.second+.5f)*FloorTile};
         const float score=distance(point,wanted);
         if(score<best&&safe(point)) {best=score;position=point;}
     }
     if(!std::isfinite(best)) {
         // A crowded test room may lack enemy clearance; retain terrain safety.
         for(auto cell:next.arena.floorCells) {
-            const Vector3 point{(cell.first+.5f)*FloorTile,player.position.y,(cell.second+.5f)*FloorTile};
+            const Vector3 point{(cell.first+.5f)*FloorTile,targetY,(cell.second+.5f)*FloorTile};
             const float score=distance(point,wanted);
             if(score<best&&terrainSafe(point)){best=score;position=point;}
         }
@@ -256,11 +264,13 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.extraDynamiteChance=extraDynamiteChance;
     *this=std::move(next); // Same expedition ID, seed, timer and player; no campaign restart/consequences.
 }
-bool Simulation::advanceFloor() {
+bool Simulation::advanceFloor(int canyonRooms,int population) {
     if(!floorExitRequested||lastFloor()||dead||!canUseFloorExit())return false;
-    // Construct first: a load failure leaves the previous floor and player intact.
+    const bool generated=arena.isCanyonFloor();
+    if(generated && !canyonRooms)canyonRooms=expedition.roomsOnFloor(floor+1);
+    // Construct first. A load failure leaves the previous floor and player intact.
     Simulation next(expedition.seed,runId_,startingWorld_,arena.theme,canyonRiver_,false,expedition.account,floor+1,
-                    expedition.pacing,content,roomSizeScale,roomMinHalfTiles,roomMaxHalfTiles,routeLengthScale,sourceCombatRoom,roomHeartLayouts,coinClearRewards,sourceRoomLocks,sourceTreasureUpgrade,sourceShopHeart,sourceShopKey,sourceShopVariation,shopCollectiblePool,treasureCollectiblePool,monstroTuning,dukeTuning,seededBosses,bossRewardItem,roomProps,sourceSecretRooms,sourceSuperSecretRooms,sourceSacrificeRooms,sourceFloorContents);
+                    expedition.pacing,content,roomSizeScale,roomMinHalfTiles,roomMaxHalfTiles,routeLengthScale,sourceCombatRoom,roomHeartLayouts,coinClearRewards,sourceRoomLocks,sourceTreasureUpgrade,sourceShopHeart,sourceShopKey,sourceShopVariation,shopCollectiblePool,treasureCollectiblePool,monstroTuning,dukeTuning,seededBosses,bossRewardItem,roomProps,sourceSecretRooms,sourceSuperSecretRooms,sourceSacrificeRooms,sourceFloorContents,generated,generated,generated?canyonRooms:0);
     next.sacrificeTuning=sacrificeTuning;
     next.coinBeggarTuning=coinBeggarTuning;next.beggarPool=beggarPool;next.beggarPool.seen=0;
     next.latchKey=latchKey;next.latchKeyRng_=latchKeyRng_;next.squeezy=squeezy;next.squeezyRng_=squeezyRng_;next.sourceChestPoolHistory=sourceChestPoolHistory;next.chestCollectiblePool=chestCollectiblePool;next.chestCollectiblePool.newRoom();next.wireCoatHanger=wireCoatHanger;next.sourceWoodenChestLoot=sourceWoodenChestLoot;next.goldenChests=goldenChests;next.grabBagTuning=grabBagTuning;next.batteryTuning=batteryTuning;next.coinDonationTuning=coinDonationTuning;next.donation=donation;next.shopLevelOverride=shopLevelOverride;next.prepareShop();next.coinDonationMachines.clear();next.syncMovementBodies();next.prepareCoinDonation();
@@ -278,6 +288,11 @@ bool Simulation::advanceFloor() {
     next.inventoryBombTuning=inventoryBombTuning;
     next.keyedDoorCost=keyedDoorCost;
     next.bombClearRewards=bombClearRewards;next.keyClearRewards=keyClearRewards;next.chestClearRewards=chestClearRewards;next.coinClearRewards=coinClearRewards;next.redHeartClearRewards=redHeartClearRewards;next.redHeartAppearanceSpeed=redHeartAppearanceSpeed;
+    if(generated) {
+        next.developmentOverrideProfile=developmentOverrideProfile;
+        next.setExtraDynamiteChance(extraDynamiteChance);
+        next.multiplyInitialRoomEnemies(population);
+    }
     if(powerupReview)next.powerupReview=PowerupReviewState{-1,4};
     const auto spawn=next.player;
     next.player=player;next.player.position=spawn.position;next.player.aim=spawn.aim;next.player.facing=spawn.facing;
@@ -490,6 +505,23 @@ void Simulation::admitBossPedestal() {
     // through the player or move them unexpectedly after defeating the boss.
     if(pedestalGeometry::intersects(player.position,player.position,at,.5f))return;
     arena.bossRewardPedestal=at;
+    // The player can already be walking to the exit when the reward appears.
+    // Replace only a path that crosses the new base. Keep its arrival action.
+    if(!arena.isCanyonFloor())return;
+    auto previous=player.position;
+    for(size_t i=waypoint_;i<movePath_.size();++i) {
+        if(pedestalGeometry::intersects(previous,movePath_[i],at,pedestalGeometry::PlayerRadius)) {
+            const auto target=movePath_.back();
+            if(planarDistance(target,at)<1.f)requestMove(at);
+            else {
+                movePath_=arena.path(player.position,target,pedestalGeometry::PlayerRadius);
+                waypoint_=0;
+                if(movePath_.empty())cancelMove();
+            }
+            break;
+        }
+        previous=movePath_[i];
+    }
 }
 bool Simulation::hasSourceTreasure(int index) const {
     if(hasSourceBoss(index))return true;
@@ -678,7 +710,7 @@ void Simulation::enterRoom(int index) {
     } else if (!roomClear) {
         cancelMove();
         arena.sealRoom(room);
-        if (room == finalRoom() && !surveyTutorial)
+        if (kind == RoomKind::Boss && !surveyTutorial)
             beginBossEncounter();
     } else {
         arena.sealRoom(-1);
@@ -717,7 +749,7 @@ void Simulation::clearRoom() {
     roomClearedAt=stats.duration;
     refillRottenHeartFlies();
     audioCues.push(AudioCueKind::RoomClear, player.position);
-    if (room == finalRoom() && !surveyTutorial && arena.theme == MissionTheme::Canyon)
+    if (arena.rooms[size_t(room)].kind == RoomKind::Boss && !surveyTutorial && arena.theme == MissionTheme::Canyon)
         bossKilled = true;
     for (auto &enemy : enemies)
         if (const auto *d = content->monster(enemy.monster); d && d->roomHazard&&!content->statue(enemy.monster)&&!content->hornfelDecoy(enemy.monster)&&!enemy.environment)
@@ -827,6 +859,10 @@ void Simulation::startBoss(BossKind kind) {
 }
 void Simulation::beginBossEncounter() {
     if(const auto *e=boss();e&&canyonBoss(e->bossKind)) {
+        if(arena.isCanyonFloor()) {
+            announce(bossHint(*e),6);
+            return;
+        }
         announce(std::string(testimony()?accountName(expedition.account):arena.profile.name)+
                  " / "+(e->bossKind==BossKind::Isaac?content->monster(e->monster)->name:bossName(e->bossKind))+". "+bossHint(*e),6);return;
     }
@@ -886,7 +922,7 @@ void Simulation::clearRoomDebug() {
     visuals.clear();
     particleBursts.clear();
     rewardOpen = shopOpen = debugScenario = false;
-    if (room == finalRoom() && !surveyTutorial)
+    if (arena.rooms[size_t(room)].kind == RoomKind::Boss && !surveyTutorial)
         bossKilled = true;
     clearRoom();
     // A stress scenario may have started in an already-cleared room.
@@ -1505,7 +1541,13 @@ void Simulation::updatePlayer(const Input &input, float dt) {
     const Vector3 previousPosition = player.position;
     playerStepStart_=previousPosition;
     player.aim = input.aimDirection ? add(player.position, mul(*input.aimDirection, 10)) : input.aim;
-    player.aim.y = input.aimDirection ? player.position.y : std::max(player.position.y,input.aim.y);
+    // Only the active upper encounter owns its incline. A default/ground
+    // pointer elsewhere retains the original level-shot clamp.
+    if(input.aimDirection) player.aim.y=player.position.y;
+    else if(input.aim.y<player.position.y &&
+            (!arena.isCanyonCrossing() || roomClear || input.aim.y<.85f ||
+             !arena.canyon->basin()->crossing->onCombatSurface(room,input.aim)))
+        player.aim.y=player.position.y;
     // Retain fractional interval overshoot only while holding canonical fire;
     // idle time cannot bank extra shots. Legacy firing retains its old gate.
     const bool carryFireTime=canonicalShooting&&input.fire&&shooting.enabled()&&player.fireCooldown>0;
@@ -1539,7 +1581,8 @@ void Simulation::updatePlayer(const Input &input, float dt) {
             arena.sight(player.position, movePath_.back())) {
             interact();
         }
-        while (!movePath_.empty() && distance(player.position, movePath_[waypoint_]) < 0.04f) {
+        while (!movePath_.empty() && (arena.isCanyonCrossing() ?
+               planarDistance(player.position,movePath_[waypoint_]) : distance(player.position,movePath_[waypoint_])) < .04f) {
             if (++waypoint_ == movePath_.size()) {
                 cancelMove();
                 // Click-to-move is a DeathWard control adaptation. Complete its
@@ -1550,6 +1593,7 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         }
         if (!movePath_.empty()) {
             Vector3 offset = sub(movePath_[waypoint_], player.position);
+            if (arena.isCanyonCrossing()) offset.y=0;
             movement = walkSpeed > 0 ? mul(unit(offset), std::min(1.0f, length(offset) / (walkSpeed * dt))) : Vector3{};
         }
     }
@@ -1813,8 +1857,9 @@ void Simulation::updateProjectiles(float dt) {
             EntityId target = 0;
             bool wall = false, playerHit = false, caught = false, weakPointHit = false;
             HaloFlyRuntime *haloHit=nullptr;
-            if(!p.noWallCollision) {
-                const auto terrainHit = arena.trace(p.position, end, p.radius);
+            if(!p.noWallCollision || arena.isCanyonJunction()) {
+                const auto terrainHit = p.noWallCollision ? traceFlightBoundary(arena,p.position,end,p.radius)
+                                                         : arena.trace(p.position,end,p.radius);
                 if (terrainHit.hit) {
                     best = terrainHit.t;
                     normal = terrainHit.normal;
@@ -2052,7 +2097,7 @@ void Simulation::step(const Input &input, float dt) {
     refreshStatueAttraction(dt);
     for (auto &burst : particleBursts) burst.age += dt;
     std::erase_if(particleBursts, [](const auto &burst) { return burst.age >= 3; });
-    if (boss() || (arena.theme == MissionTheme::Canyon && room == finalRoom() && !roomClear))
+    if (boss() || (arena.theme == MissionTheme::Canyon && arena.rooms[size_t(room)].kind == RoomKind::Boss && !roomClear))
         stats.bossDuration += dt;
     messageTime = std::max(0.0f, messageTime - dt);
     const int movementRoom=room;
@@ -2091,10 +2136,18 @@ void Simulation::step(const Input &input, float dt) {
     if ((roomClear||secretEscape) && location >= 0 && location != room) {
         const auto &bounds = arena.rooms[size_t(location)].bounds;
         const auto p = player.position;
-        // Close doors only once the entire player is safely beyond the threshold.
-        if (p.x > bounds.min.x + 1.1f && p.x < bounds.max.x - 1.1f && p.z > bounds.min.z + 1.1f &&
-            p.z < bounds.max.z - 1.1f)
-            enterRoom(location);
+        // A concave rim can extend past its stair lip. Its bounding box
+        // alone cannot tell us when it is safe to put the seal behind us.
+        const bool atGate=arena.isCanyonCrossing() && std::any_of(
+            arena.rooms[location].passages.begin(),arena.rooms[location].passages.end(),[&](int link) {
+                const auto &door=arena.passages[link];
+                const int side=door.rooms[0]==location?0:1;
+                return !door.secret && sphereBox(p,chestGeometry::PlayerRadius+.12f,door.gates[side]);
+            });
+        const bool entered=(arena.isCanyonCrossing() && !arena.isCanyonFloor() && location<2) ||
+            (p.x > bounds.min.x + 1.1f && p.x < bounds.max.x - 1.1f &&
+             p.z > bounds.min.z + 1.1f && p.z < bounds.max.z - 1.1f);
+        if(entered && !atGate) enterRoom(location);
     }
     collectKeys();
     admitBossPedestal();

@@ -7,6 +7,7 @@ RoadSample CanyonTerrain::roadSample(Vector3 p) const {
     p.y = 0;
     for (size_t i = 1; i < road.size(); ++i) {
         const auto &a = road[i - 1], &b = road[i];
+        if (b.along==0) continue; // Each fork starts its own track.
         const auto edge = sub(b.position, a.position);
         const float t =
             std::clamp(dot(sub(p, a.position), edge) / std::max(.001f, dot(edge, edge)), 0.f, 1.f);

@@ -6,7 +6,7 @@ inline std::string withPlayerOcclusion(const char *fragment) {
     constexpr const char *opacity = R"GLSL(
 uniform int objectFaded;
 vec4 playerOcclusionSurface(vec3 world, vec4 surface) {
-    if (objectFaded != 0) surface.a *= .22;
+    if (objectFaded != 0) surface.a *= objectFaded == 2 ? .19 : .22;
     return surface;
 }
 )GLSL";
@@ -58,8 +58,8 @@ struct PlayerOcclusion {
         }
         return false;
     }
-    void bind(Shader shader, bool faded) const {
-        const int active = enabled && faded;
+    void bind(Shader shader, bool faded, bool trestle=false) const {
+        const int active = enabled && faded ? (trestle ? 2 : 1) : 0;
         SetShaderValue(shader, GetShaderLocation(shader, "objectFaded"), &active, SHADER_UNIFORM_INT);
     }
 };

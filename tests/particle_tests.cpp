@@ -51,16 +51,26 @@ int main() {
         run.arena=Arena{}; run.debugScenario=true; run.roomClear=false;
         run.moneyPickups.clear(); run.player.position={0,.85f,8};
         run.arena.walls.push_back({{-8,0,2},{8,4,3}});
-        const auto rng=run.combatRng.state, rewards=run.rewardRng.state, encounter=run.encounterRng.state;
+        // The player flight model samples its initial falling speed once.
+        // Account for that gameplay draw independently of cosmetic emissions.
+        auto expectedCombat=run.combatRng;
+        expectedCombat.next();
+        const auto rewards=run.rewardRng.state, encounter=run.encounterRng.state;
         Input fire; fire.fire=true; fire.aim={0,.85f,-5};
         run.step(fire);
         check(run.particleBursts.size()==1 && run.particleBursts[0].kind==ParticleEffect::PlayerMuzzle,
               "An actual player shot emits one muzzle burst");
+        check(run.projectiles.size()==1 && run.projectiles.front().playerFlight &&
+              run.combatRng.state==expectedCombat.state,"One player shot consumes one flight sample");
+        const float contactZ=run.arena.walls.front().max.z+run.projectiles.front().radius;
         run.audioCues.clear();
-        for(int n=0;n<20;++n)run.step({});
-        check(std::any_of(run.particleBursts.begin(),run.particleBursts.end(),[](const auto &b){
-                return b.kind==ParticleEffect::Wood;
-            }), "Swept collision against a mine obstacle creates a wood impact without audio");
+        for(int n=0;n<60 && !run.projectiles.empty();++n)run.step({});
+        check(run.projectiles.empty() && std::count_if(run.particleBursts.begin(),run.particleBursts.end(),
+              [](const auto &b){return b.kind==ParticleEffect::Wood;})==1 &&
+              run.particleBursts.back().kind==ParticleEffect::Wood &&
+              std::abs(run.particleBursts.back().position.z-contactZ)<.001f &&
+              run.particleBursts.back().direction.z>.99f,
+              "The shot stops at the near mine wall with one outward wood impact without audio playback");
         check(run.impactMaterial({0,1,0},{0,1,0})==ParticleEffect::Dirt,"Ground impacts use dirt");
         run.arena.theme=MissionTheme::Canyon;
         check(run.impactMaterial({0,1,0},{1,0,0})==ParticleEffect::Stone,"Canyon impacts use rock");
@@ -79,7 +89,7 @@ int main() {
         run.shopOpen=true;run.step({});
         check(run.particleBursts.back().age==age,"Modal pause freezes burst aging");
         run.shopOpen=false;
-        check(run.combatRng.state==rng && run.rewardRng.state==rewards && run.encounterRng.state==encounter,
+        check(run.combatRng.state==expectedCombat.state && run.rewardRng.state==rewards && run.encounterRng.state==encounter,
               "Cosmetic effects never perturb combat, loot or encounter random streams");
         for(int n=0;n<1000;++n)run.particleEffect(ParticleEffect::Metal,{0,1,0});
         check(run.particleBursts.size()==128,"Chain reactions have a bounded cosmetic queue");

@@ -189,6 +189,8 @@ add_library(deathward_core
     src/combat/FloorEncounters.cpp
     src/combat/CanyonBoss.cpp
     src/world/CanyonTerrain.cpp
+    src/world/CanyonJunction.cpp
+    src/world/CanyonCrossing.cpp
     src/world/CanyonAppearance.cpp
     src/world/CliffWallTopology.cpp
     src/world/CliffFacetRefinement.cpp
@@ -319,7 +321,7 @@ function(deathward_assets target)
             COMMAND ${CMAKE_COMMAND} -E copy_if_different "${particle_asset}" "$<TARGET_FILE_DIR:deathward>/assets/particles/${particle_file}"
             VERBATIM)
     endforeach()
-    file(GLOB_RECURSE audio_assets CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio/*.wav" "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio/*.ogg")
+    file(GLOB_RECURSE audio_assets CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio/*.wav" "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio/*.ogg" "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio/*.f32")
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/audio" "$<TARGET_FILE_DIR:deathward>/assets/audio"
         VERBATIM)
@@ -331,7 +333,15 @@ function(deathward_assets target)
             VERBATIM)
     endforeach()
     set(bandit_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/bandit/bandit.glb")
-    foreach(enemy_character thug thug_02 thug_headless thug_02_headless)
+    foreach(vehicle engine cart ore)
+        add_custom_command(TARGET deathward_runtime_assets POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/enemies/quarry"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/assets/enemies/quarry/${vehicle}.glb"
+                "$<TARGET_FILE_DIR:deathward>/assets/enemies/quarry/${vehicle}.glb"
+            VERBATIM)
+    endforeach()
+    foreach(enemy_character thug thug_02 thug_headless thug_02_headless frontier_bandit miner)
         add_custom_command(TARGET deathward_runtime_assets POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/enemies/western"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -341,7 +351,15 @@ function(deathward_assets target)
     endforeach()
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models"
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb" "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models/crate.glb"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/skull.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/bone.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/lantern.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/wheel.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/barrel-cactus.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/flower-cactus.glb"
+            "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/enemies/mounted-gun" "$<TARGET_FILE_DIR:deathward>/assets/enemies/mounted-gun"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/familiars/fly-helpers" "$<TARGET_FILE_DIR:deathward>/assets/familiars/fly-helpers"
         COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets/pickups/collectible-models" "$<TARGET_FILE_DIR:deathward>/assets/pickups/collectible-models"
@@ -380,7 +398,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/donation"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/donation/donation.glb" "$<TARGET_FILE_DIR:deathward>/assets/props/donation/donation.glb"
         VERBATIM)
-    foreach(western_file western.glb western.catalog)
+    foreach(western_file western.glb western.catalog crossing.mesh scrub.mesh)
         set(western_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/western/${western_file}")
         add_custom_command(TARGET deathward_runtime_assets POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/western"
@@ -403,20 +421,20 @@ function(deathward_assets target)
     endforeach()
 endfunction()
 
-add_executable(deathward src/main.cpp src/core/FrontEnd.cpp src/audio/AudioSystem.cpp src/audio/MusicDirector.cpp src/cinematic/CinematicAudio.cpp src/editor/CinematicEditor.cpp src/render/PostProcess.cpp src/editor/TownEditor.cpp src/editor/TownEditorAnimals.cpp src/editor/TownEditorNavigation.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp)
+add_executable(deathward src/main.cpp src/core/FrontEnd.cpp src/audio/AudioSystem.cpp src/audio/MusicDirector.cpp src/cinematic/CinematicAudio.cpp src/editor/CinematicEditor.cpp src/render/PostProcess.cpp src/editor/TownEditor.cpp src/editor/TownEditorAnimals.cpp src/editor/TownEditorNavigation.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp)
 # Isolated human-review room. Production movement/input code is reused unchanged.
 add_executable(deathward_movement_review EXCLUDE_FROM_ALL tools/movement_review.cpp
-    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp
+    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp
     src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp
     src/render/CanyonScene.cpp src/render/TownScene.cpp)
 target_link_libraries(deathward_movement_review PRIVATE deathward_core raylib)
 add_executable(deathward_projectile_review EXCLUDE_FROM_ALL tools/projectile_review.cpp
-    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp
+    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp
     src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp
     src/render/CanyonScene.cpp src/render/TownScene.cpp)
 target_link_libraries(deathward_projectile_review PRIVATE deathward_core raylib)
 add_executable(deathward_damage_health_review EXCLUDE_FROM_ALL tools/damage_health_review.cpp
-    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp
+    src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp
     src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp
     src/render/CanyonScene.cpp src/render/TownScene.cpp)
 target_link_libraries(deathward_damage_health_review PRIVATE deathward_core raylib)
@@ -437,10 +455,15 @@ if(EMSCRIPTEN)
     set(web_assets
         assets/ui/title.ttf assets/ui/body.ttf assets/ui/LICENSE.txt
         assets/ui/deathward-display/DeathWardDisplay-Regular.otf assets/ui/deathward-display/OFL.txt
-        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog
+        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog assets/western/crossing.mesh assets/western/scrub.mesh
+        assets/enemies/quarry/engine.glb assets/enemies/quarry/cart.glb assets/enemies/quarry/ore.glb
+        assets/enemies/western/frontier_bandit.glb assets/enemies/western/miner.glb
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
         assets/npcs/coin-beggar/miner_01.glb assets/props/actor-models/crate.glb
+        assets/props/actor-models/skull.glb assets/props/actor-models/bone.glb assets/props/actor-models/lantern.glb
+        assets/props/actor-models/wheel.glb
+        assets/props/actor-models/barrel-cactus.glb assets/props/actor-models/flower-cactus.glb
         assets/enemies/mounted-gun/carriage.glb assets/enemies/mounted-gun/receiver.glb assets/enemies/mounted-gun/barrel.glb
         assets/familiars/fly-helpers/defensive-bumblebee.glb assets/familiars/fly-helpers/blue-honeybee.glb assets/pickups/collectible-models/eye-lamp.glb
         assets/pickups/collectible-models/lunch-provisions.glb assets/pickups/collectible-models/dinner-bowl.glb assets/pickups/collectible-models/dessert-milk.glb
@@ -498,7 +521,7 @@ if(EMSCRIPTEN)
         endforeach()
     endforeach()
     file(GLOB_RECURSE web_audio CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
-        "assets/audio/*.wav" "assets/audio/*.ogg")
+        "assets/audio/*.wav" "assets/audio/*.ogg" "assets/audio/*.f32")
     list(APPEND web_assets ${web_audio})
     file(GLOB web_cast CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "assets/cinematic_cast/*.glb")
     list(APPEND web_assets ${web_cast} assets/train_opening/arrival.cinematic)
@@ -589,7 +612,7 @@ if(BUILD_TESTING)
     add_executable(deathward_save_slot_tests tests/save_slot_tests.cpp)
     target_link_libraries(deathward_save_slot_tests PRIVATE deathward_core)
     add_test(NAME save_slots COMMAND deathward_save_slot_tests)
-    add_executable(deathward_arrival_input_tests tests/arrival_input_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    add_executable(deathward_arrival_input_tests tests/arrival_input_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_arrival_input_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_arrival_input_tests)
     add_executable(deathward_arrival_quest_tests tests/arrival_quest_tests.cpp)
@@ -757,6 +780,7 @@ if(BUILD_TESTING)
     target_link_libraries(deathward_canyon_appearance_tests PRIVATE deathward_core)
     target_compile_definitions(deathward_canyon_appearance_tests PRIVATE DEATHWARD_ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")
     add_test(NAME canyon_visual_geometry COMMAND deathward_canyon_appearance_tests)
+    add_test(NAME canyon_plant_windows COMMAND deathward_canyon_appearance_tests --plants)
     add_executable(deathward_road_tests tests/road_tests.cpp)
     target_link_libraries(deathward_road_tests PRIVATE deathward_core)
     add_test(NAME canyon_roads COMMAND deathward_road_tests)
@@ -1315,7 +1339,7 @@ if(BUILD_TESTING)
     target_link_libraries(deathward_room_graph_tests PRIVATE deathward_core)
     add_test(NAME generated_room_graphs COMMAND deathward_room_graph_tests)
     # Run explicitly when a graphics display is available; keep CTest headless.
-    add_executable(deathward_occlusion_tests tests/occlusion_tests.cpp src/render/PostProcess.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/TownScene.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/Renderer.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp)
+    add_executable(deathward_occlusion_tests tests/occlusion_tests.cpp src/render/PostProcess.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/TownScene.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp)
     target_link_libraries(deathward_occlusion_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_occlusion_tests)
     add_executable(deathward_post_process_tests tests/post_process_tests.cpp src/render/PostProcess.cpp)
@@ -1324,13 +1348,37 @@ if(BUILD_TESTING)
     add_executable(deathward_editor_tests tests/editor_tests.cpp src/render/AnimalModels.cpp src/render/PostProcess.cpp src/editor/TownEditor.cpp src/editor/TownEditorAnimals.cpp src/editor/TownEditorNavigation.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_editor_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_editor_tests)
-    add_executable(deathward_input_tests tests/input_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    add_executable(deathward_input_tests tests/input_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_input_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_input_tests)
-    add_executable(deathward_gds_tests tests/gds_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    add_executable(deathward_gds_tests tests/gds_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_gds_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_gds_tests)
-    add_executable(deathward_pose_cache_tests tests/pose_cache_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    add_test(NAME canyon_junction COMMAND deathward_gds_tests --canyon-junction)
+    add_test(NAME canyon_crossing COMMAND deathward_gds_tests --canyon-crossing)
+    add_test(NAME canyon_encounter COMMAND deathward_gds_tests --canyon-encounter)
+    add_test(NAME canyon_camera COMMAND deathward_gds_tests --canyon-camera)
+    add_test(NAME canyon_dust COMMAND deathward_gds_tests --canyon-dust)
+    add_test(NAME canyon_camp COMMAND deathward_gds_tests --canyon-camp)
+    add_test(NAME canyon_actors COMMAND deathward_gds_tests --canyon-actors)
+    add_test(NAME canyon_mines COMMAND deathward_gds_tests --canyon-mines)
+    add_test(NAME canyon_expedition COMMAND deathward_gds_tests --canyon-expedition)
+    add_test(NAME canyon_completion COMMAND deathward_gds_tests --canyon-completion)
+    add_test(NAME canyon_rail_completion COMMAND deathward_gds_tests --canyon-completion 10)
+    add_test(NAME canyon_rail_clearance COMMAND deathward_gds_tests --canyon-rails)
+    add_test(NAME canyon_orbit_completion COMMAND deathward_gds_tests --canyon-completion 5)
+    add_executable(deathward_canyon_travel_tests tests/canyon_travel_tests.cpp)
+    target_link_libraries(deathward_canyon_travel_tests PRIVATE deathward_core)
+    add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)
+    add_test(NAME canyon_atlas COMMAND deathward_gds_tests --canyon-atlas)
+    add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)
+    add_test(NAME canyon_floor_sweep COMMAND deathward_gds_tests --canyon-floor-sweep)
+    # The geometry regression runs locally. Only the optional reference script needs the donor checkout.
+    add_executable(canyon_formation_samples tests/canyon_formation_samples.cpp)
+    target_include_directories(canyon_formation_samples PRIVATE src)
+    target_link_libraries(canyon_formation_samples PRIVATE raylib)
+    add_test(NAME canyon_resize COMMAND canyon_formation_samples --resize)
+    add_executable(deathward_pose_cache_tests tests/pose_cache_tests.cpp src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_link_libraries(deathward_pose_cache_tests PRIVATE deathward_core raylib)
     deathward_assets(deathward_pose_cache_tests)
     add_executable(deathward_trailer_tests tests/trailer_player_tests.cpp)

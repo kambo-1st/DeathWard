@@ -16,6 +16,14 @@ inline void require(bool ok,const char *message="Invalid expedition snapshot") {
 // little-endian bytes; IEEE floats retain their exact bits. No RNG is consumed.
 struct Writer {
     std::string bytes;
+    // A generated canyon's immutable mesh and samples are reconstructed
+    // from its generation inputs. Other terrain retains the legacy format.
+    bool regenerateCanyon=false;
+    void value(const std::shared_ptr<CanyonTerrain> &v) {
+        const bool present=v && !regenerateCanyon;
+        value(present);
+        if(present)value(*v);
+    }
     template<class... T> void operator()(const T &...v) { (value(v),...); }
     void integer(uint64_t v) { for(int i=0;i<8;++i)bytes.push_back(char(v>>(i*8)));require(bytes.size()<=MaxBytes); }
     template<class T> void value(const T &v) {

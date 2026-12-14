@@ -1,0 +1,9 @@
+{
+  "source": "assets/western/western.glb",
+  "source_sha256": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37",
+  "source_node": "bones",
+  "output": "bone.glb",
+  "sha256": "a0e93ebb712fdcd3fa043f99d01686aa4e3ab3ddf6dfefb948e350d44aefc434",
+  "vertices": 150,
+  "triangles": 70
+}

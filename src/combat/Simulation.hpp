@@ -1216,7 +1216,7 @@ class Simulation {
                MissionTheme theme = MissionTheme::Mine, bool canyonRiver = true, bool tutorial = false,
                WitnessAccount account = WitnessAccount::None, int floor = 0,
                ExpeditionPacing pacing = ExpeditionPacing::Compact,
-               std::shared_ptr<const MechanicsLibrary> content = defaultMechanics(), float roomSizeScale = 1, int roomMinHalfTiles = 0, int roomMaxHalfTiles = 0, float routeLengthScale = 1, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool coinClearRewards = false, bool sourceRoomLocks = false, bool sourceTreasureUpgrade = false, bool sourceShopHeart = false, bool sourceShopKey = false, bool sourceShopVariation = false, int shopCollectiblePool = 0, int treasureCollectiblePool = 0, MonstroTuning monstro = {false}, DukeTuning duke = {}, bool seededBosses = false, int bossRewardItem = 25, RoomPropsTuning roomProps = {0}, bool sourceSecretRooms = false, bool sourceSuperSecretRooms = false, bool sourceSacrificeRooms = false, bool sourceFloorContents = false);
+               std::shared_ptr<const MechanicsLibrary> content = defaultMechanics(), float roomSizeScale = 1, int roomMinHalfTiles = 0, int roomMaxHalfTiles = 0, float routeLengthScale = 1, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool coinClearRewards = false, bool sourceRoomLocks = false, bool sourceTreasureUpgrade = false, bool sourceShopHeart = false, bool sourceShopKey = false, bool sourceShopVariation = false, int shopCollectiblePool = 0, int treasureCollectiblePool = 0, MonstroTuning monstro = {false}, DukeTuning duke = {}, bool seededBosses = false, int bossRewardItem = 25, RoomPropsTuning roomProps = {0}, bool sourceSecretRooms = false, bool sourceSuperSecretRooms = false, bool sourceSacrificeRooms = false, bool sourceFloorContents = false, bool canyonJunction = false, bool canyonCrossing = false, int canyonRooms = 0);
     std::shared_ptr<const MechanicsLibrary> content;
     ExpeditionPlan expedition;
     int floor = 0;
@@ -1391,6 +1391,7 @@ class Simulation {
     std::string developmentOverrideProfile;
     void setExtraDynamiteChance(double percent);
     void stopClickMovement(){cancelMove();}
+    void walkWithoutInteraction(Vector3 destination) { requestMove(destination,false); }
     void resolveExtraDynamiteAward();
     void deliverExtraDynamiteAward();
     const SuppliedBomb *carriedBomb() const;
@@ -1444,9 +1445,9 @@ class Simulation {
     int storyRoomIndex() const;
     bool storySeen() const;
     bool canUseFloorExit() const;
-    bool advanceFloor();
+    bool advanceFloor(int canyonRooms=0,int population=1);
     bool canResizeRooms() const;
-    void resizeRooms(float scale, int minimum = 0, int maximum = 0, float routeScale = 1, std::optional<bool> sourceRoom = std::nullopt, std::optional<int> heartLayouts = std::nullopt, std::optional<bool> roomLocks = std::nullopt, std::optional<bool> treasureUpgrade = std::nullopt, std::optional<bool> shopHeart = std::nullopt, std::optional<bool> shopKey = std::nullopt, std::optional<bool> shopVariation = std::nullopt, std::optional<int> collectiblePool = std::nullopt, std::optional<int> treasurePool = std::nullopt, std::optional<MonstroTuning> monstro = std::nullopt, std::optional<DukeTuning> duke = std::nullopt, std::optional<bool> seededBosses = std::nullopt, std::optional<int> bossRewardItem = std::nullopt, std::optional<RoomPropsTuning> roomProps = std::nullopt,std::optional<int> shopLevel=std::nullopt,std::optional<bool> secretRooms=std::nullopt,std::optional<bool> superSecretRooms=std::nullopt,std::optional<bool> sacrificeRooms=std::nullopt,std::optional<bool> sourceFloor=std::nullopt);
+    void resizeRooms(float scale, int minimum = 0, int maximum = 0, float routeScale = 1, std::optional<bool> sourceRoom = std::nullopt, std::optional<int> heartLayouts = std::nullopt, std::optional<bool> roomLocks = std::nullopt, std::optional<bool> treasureUpgrade = std::nullopt, std::optional<bool> shopHeart = std::nullopt, std::optional<bool> shopKey = std::nullopt, std::optional<bool> shopVariation = std::nullopt, std::optional<int> collectiblePool = std::nullopt, std::optional<int> treasurePool = std::nullopt, std::optional<MonstroTuning> monstro = std::nullopt, std::optional<DukeTuning> duke = std::nullopt, std::optional<bool> seededBosses = std::nullopt, std::optional<int> bossRewardItem = std::nullopt, std::optional<RoomPropsTuning> roomProps = std::nullopt,std::optional<int> shopLevel=std::nullopt,std::optional<bool> secretRooms=std::nullopt,std::optional<bool> superSecretRooms=std::nullopt,std::optional<bool> sacrificeRooms=std::nullopt,std::optional<bool> sourceFloor=std::nullopt, int canyonRooms=0, bool forceRebuild=false);
     int finalRoom() const { return arena.roomCount()-1; }
     Vector3 surveyPosition() const { return arena.rooms.back().objective; }
     bool canReturn() const { return lastFloor()&&canUseFloorExit(); }

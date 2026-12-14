@@ -1,39 +1,63 @@
-#include "world/Dungeon.hpp"
+#include "world/FlightNavigation.hpp"
 
 namespace dw {
-bool Arena::flightBlocked(Vector3 p, float radius, int room) const {
-    const auto &area=rooms.at(size_t(room)).bounds;
+namespace {
+bool blockedWithin(const Arena &arena,Vector3 p,float radius,const Box &area) {
     if(p.x-radius<area.min.x||p.x+radius>area.max.x||p.z-radius<area.min.z||p.z+radius>area.max.z)
         return true;
     p.y=.85f;
-    for(const auto &body:movementBodies)if(sphereBox(p,radius,body))return true;
-    if(canyon) {
-        if(canyon->height(p.x,p.z,true)>CanyonTerrain::WalkableHeight)return true;
+    for(const auto &body:arena.movementBodies)if(sphereBox(p,radius,body))return true;
+    if(arena.canyon) {
+        if(arena.canyon->height(p.x,p.z,true)>CanyonTerrain::WalkableHeight)return true;
         for(int i=0;i<8;++i) {
             const auto edge=add(p,rotateY({radius,0,0},float(i)*Pi/4));
-            if(canyon->height(edge.x,edge.z,true)>CanyonTerrain::WalkableHeight)return true;
+            if(arena.canyon->height(edge.x,edge.z,true)>CanyonTerrain::WalkableHeight)return true;
         }
     }
     // Unprepared synthetic arenas retain their explicit solid walls.
-    for(const auto &wall:flightCollisionPrepared?flightWalls:walls)
+    for(const auto &wall:arena.flightCollisionPrepared?arena.flightWalls:arena.walls)
         if(sphereBox(p,radius,wall))return true;
     return false;
 }
-bool Arena::flightClear(Vector3 from,Vector3 to,float radius,int room) const {
-    if(flightBlocked(from,radius,room)||flightBlocked(to,radius,room))return false;
+bool clearWithin(const Arena &arena,Vector3 from,Vector3 to,float radius,const Box &area) {
+    if(blockedWithin(arena,from,radius,area)||blockedWithin(arena,to,radius,area))return false;
     from.y=to.y=.85f;
-    for(const auto &body:movementBodies)if(segmentBox(from,to,body,radius).hit)return false;
-    for(const auto &wall:flightCollisionPrepared?flightWalls:walls)
+    for(const auto &body:arena.movementBodies)if(segmentBox(from,to,body,radius).hit)return false;
+    for(const auto &wall:arena.flightCollisionPrepared?arena.flightWalls:arena.walls)
         if(segmentBox(from,to,wall,radius).hit)return false;
-    if(canyon) {
+    if(arena.canyon) {
         from.y=to.y=CanyonTerrain::WalkableHeight;
-        if(canyon->trace(from,to,0,true).hit)return false;
+        if(arena.canyon->trace(from,to,0,true).hit)return false;
         for(int i=0;i<8;++i) {
             const auto offset=rotateY({radius,0,0},float(i)*Pi/4);
-            if(canyon->trace(add(from,offset),add(to,offset),0,true).hit)return false;
+            if(arena.canyon->trace(add(from,offset),add(to,offset),0,true).hit)return false;
         }
     }
     return true;
+}
+}
+
+bool Arena::flightBlocked(Vector3 p,float radius,int room) const {
+    return blockedWithin(*this,p,radius,rooms.at(size_t(room)).bounds);
+}
+bool Arena::flightClear(Vector3 from,Vector3 to,float radius,int room) const {
+    return clearWithin(*this,from,to,radius,rooms.at(size_t(room)).bounds);
+}
+bool thrownStepClear(const Arena &arena,Vector3 from,Vector3 to,float radius,int room) {
+    auto area=arena.rooms.at(size_t(room)).bounds;
+    // Ground parents can stand closer than a child's radius to the survey
+    // rectangle. Never expand past the current footprint or waive a wall,
+    // a closed passage, a body, the terrain sweep or the landing test.
+    if(arena.isCanyonFloor() &&
+       (from.x-radius<area.min.x || from.x+radius>area.max.x ||
+        from.z-radius<area.min.z || from.z+radius>area.max.z) &&
+       arena.roomAt({from.x,.85f,from.z})==room) {
+        area.min.x=std::min(area.min.x,from.x-radius);
+        area.max.x=std::max(area.max.x,from.x+radius);
+        area.min.z=std::min(area.min.z,from.z-radius);
+        area.max.z=std::max(area.max.z,from.z+radius);
+    }
+    return clearWithin(arena,from,to,radius,area);
 }
 float Arena::flightHeight(Vector3 p,float radius) const {
     float support=0;

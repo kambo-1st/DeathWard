@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "world/FlightNavigation.hpp"
 
 namespace dw {
 bool Simulation::planThrownOffspring(ThrownOffspringRuntime &r,Vector3 target,float radius,bool overPits) const {
@@ -12,7 +13,7 @@ bool Simulation::planThrownOffspring(ThrownOffspringRuntime &r,Vector3 target,fl
         auto next=add(p,r.step);next.y=landed?.85f:.85f-height*r.profile.heightScale;
         // Source walls-only airborne collision is adapted to actual 3D cover:
         // a birth may fly over a rock/pit, but may not pass through its mesh.
-        if(!arena.flightClear(p,next,radius,room)||arena.trace(p,next,radius).hit)return false;
+        if(!thrownStepClear(arena,p,next,radius,room)||arena.trace(p,next,radius).hit)return false;
         p=next;
         if(landed) {
             if((overPits?arena.swimBlocked(p,radius,room):arena.blocked(p,radius))||arena.reservedSupplyCache(p,radius))return false;

@@ -1,4 +1,7 @@
 #include "world/CanyonTerrain.hpp"
+#include "world/CanyonCrossing.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
 #include "world/SourceShopHeart.hpp"
 #include <memory>
@@ -38,6 +41,7 @@ Vector3 CanyonTerrain::vertex(int ix, int iz, bool boundaryOnly) const {
     return {x + float(ix) * step, h, z + float(iz) * step};
 }
 float CanyonTerrain::height(float px, float pz, bool boundaryOnly) const {
+    if (const auto *mesh = basin()) return mesh->height(px,pz);
     const float gx = (px - x) / step, gz = (pz - z) / step;
     const int ix = int(std::floor(gx)), iz = int(std::floor(gz));
     if (ix < 0 || iz < 0 || ix >= width - 1 || iz >= depth - 1)
@@ -47,7 +51,18 @@ float CanyonTerrain::height(float px, float pz, bool boundaryOnly) const {
                 c=vertex(ix,iz+1,boundaryOnly).y,d=vertex(ix+1,iz+1,boundaryOnly).y;
     return u >= v ? a + u * (b - a) + v * (d - b) : a + v * (c - a) + u * (d - c);
 }
+float CanyonCrossing::walkingPad(float radius) {
+    // main.js moveGround uses the same stepFloor() for the player and
+    // pursuers. A larger monster radius otherwise closes the stair lip.
+    return radius>.25f?.4f:radius;
+}
 bool CanyonTerrain::blocked(Vector3 p, float radius) const {
+    if (crossing()) {
+        const auto level=basin()->crossing->floor(p,CanyonCrossing::walkingPad(radius));
+        if (!level || std::abs(p.y-.85f-*level)>.25f) return true;
+    }
+    if(radius==pedestalGeometry::PlayerRadius && basin())
+        return !basin()->insideSurvey(p);
     if (height(p.x, p.z) > WalkableHeight || waterBlocked(p))
         return true;
     for (int n = 0; n < 8; ++n) {
@@ -59,6 +74,7 @@ bool CanyonTerrain::blocked(Vector3 p, float radius) const {
     return false;
 }
 SegmentHit CanyonTerrain::trace(Vector3 from, Vector3 to, float radius, bool boundaryOnly) const {
+    if (const auto *mesh = basin()) return mesh->trace(from,to,radius);
     const auto direction = sub(to, from);
     const auto volume =
         segmentBox(from, to, {{x, -10000, z}, {x + (width - 1) * step, 10000, z + (depth - 1) * step}});

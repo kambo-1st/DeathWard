@@ -1,0 +1,9 @@
+{
+  "source": "assets/town/town.glb",
+  "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "node": "part_0006",
+  "output": "flower-cactus.glb",
+  "sha256": "2aac37b2fcaf1d0d2051a7a0d5032f337e6f4881ec1d5ea5063a2accf032d468",
+  "triangles": 556,
+  "prefab": "Prefabs/Environments/SM_Env_Cactus_08.prefab"
+}

@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/LobFlight.hpp"
 
 namespace dw {
 namespace {
@@ -53,7 +54,7 @@ void Simulation::creatureDeath(Enemy &e) {
             for(int n=0;n<12;++n) {
                 auto velocity=mul(rotateY({1,0,0},combatRng.real(0,2*Pi)),21);
                 velocity.y=-(5-combatRng.real(0,24))*1.5f;
-                shot(e.position,velocity,28.8f,.9f,.22f*(.9f+.4f*float(combatRng.bounded(2))+combatRng.real(0,.05f)));
+                shot(e.position,velocity,28.8f,.9f,.22f*rollLobScale(combatRng));
             }
             for(int n=0;n<22;++n) {
                 auto at=add(e.position,rotateY({.5f,0,0},combatRng.real(0,2*Pi)));at.y=2.2f+combatRng.real(0,.8f);

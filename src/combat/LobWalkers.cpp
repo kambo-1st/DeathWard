@@ -8,7 +8,10 @@ bool Simulation::shootLobWalker(Enemy &e,Vector3 aim) {
     const auto queued=std::count_if(queue_.begin(),queue_.end(),[](const auto &event){return event.type==EventType::Shot;});
     if(queue_.size()>=limits.queuedEvents||projectiles.size()+size_t(queued)>=limits.projectiles)return false;
     auto velocity=mul(unit(aim),p.speed);
-    if(p.jitter>0)velocity=add(velocity,rotateY({combatRng.real(0,p.jitter),0,0},combatRng.real(-Pi,Pi)));
+    if(p.jitter>0) {
+        const auto angle=combatRng.real(-Pi,Pi);
+        velocity=add(velocity,rotateY({combatRng.real(0,p.jitter),0,0},angle));
+    }
     velocity.y=combatRng.real(p.upMin,p.upMax);
     Event shot;shot.hostile=true;shot.context.sourceEntity=e.id;
     shot.position=shot.origin=add(e.position,{0,p.height-.85f,0});

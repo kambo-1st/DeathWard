@@ -33,7 +33,21 @@ void armor(){
     }
     for(auto key:{monsterId(27,1),monsterId(247)}){auto s=fixture();auto id=s.spawnMonster(key,{0,.85f,0});const float hp=s.findEnemy(id)->hp;hit(s,id,4);check(near(s.findEnemy(id)->hp,hp-4),"flesh variants always vulnerable");}
     auto s=fixture();auto id=s.spawnMonster(monsterId(27),{0,.85f,0});s.player.position.z=40;
-    hit(s,id,3.2f);hit(s,id,3.2f);tick(s,2);check(s.findEnemy(id)->host->delay==1,"same-frame pellets aggregate before source rounding");
+    // The entity ID offsets the seven-frame cooldown check. If that check
+    // lands on this very tick it also consumes the newly accrued delay.
+    const auto &p=*s.content->host(monsterId(27));
+    const auto &host=*s.findEnemy(id)->host;
+    const auto pair=[&] {
+        hit(s,id,p.healthScale);hit(s,id,p.healthScale);
+        check(near(s.findEnemy(id)->host->blockedDamage,2),"aggregate both blocked hits before rounding");
+        tick(s,2);
+    };
+    if((host.tick+id+1)%p.checkFrames==0) {
+        pair();
+        check(s.findEnemy(id)->host->delay==0,"same-frame cooldown consumes one delay");
+    }
+    pair();
+    check(s.findEnemy(id)->host->delay==1,"same-frame pellets aggregate before source rounding");
     hit(s,id,1000);tick(s,2);check(s.findEnemy(id)->host->delay>=9&&s.findEnemy(id)->host->shake,"delay capped and high blocked damage shakes shell");
     tick(s,160);check(s.findEnemy(id)->host->delay==0,"idle delay decays in seven-frame checks");
     for(auto key:{monsterId(27),monsterId(27,1),monsterId(204),monsterId(247),monsterId(859)}) {
@@ -77,6 +91,7 @@ void configuration(){
     auto root=std::filesystem::temp_directory_path()/("dw-host-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directories(root);
     for(const auto &f:std::filesystem::directory_iterator(defaultMechanics()->directory()))if(f.path().extension()==".mechanics")std::filesystem::copy_file(f.path(),root/f.path().filename());
     const auto file=root/"hosts.mechanics";std::ifstream in(file);std::string original((std::istreambuf_iterator<char>(in)),{});
+    in.close();
     for(auto replacement:{std::pair{"61 9 24 55","61 24 9 55"},std::pair{"still 1","bad 1"},std::pair{".1 0 .7 .7",".1 0 1 .7"}}){auto text=original;const auto at=text.find(replacement.first);check(at!=text.npos,"mutation fixture");text.replace(at,std::string(replacement.first).size(),replacement.second);std::ofstream(file)<<text;bool rejected=false;try{MechanicsLibrary::load(root);}catch(...){rejected=true;}check(rejected,"invalid Host external config rejected");}
     std::ofstream(file)<<original;auto before=MechanicsLibrary::load(root);auto text=original;const auto at=text.find("61 9 24 55");text.replace(at,10,"61 8 24 55");std::ofstream(file)<<text;auto after=MechanicsLibrary::load(root);
     check(before->host(monsterId(27))->openFrame==9&&after->host(monsterId(27))->openFrame==8&&before->fingerprint()!=after->fingerprint(),"reload immutable and fingerprinted");std::filesystem::remove_all(root);

@@ -1,0 +1,9 @@
+{
+  "source": "assets/town/town.glb",
+  "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "node": "part_0098",
+  "output": "wheel.glb",
+  "sha256": "7ae9ac44e39b8068b755102419319c197dcc953c52f43a8bf1544b6856af9194",
+  "triangles": 376,
+  "prefab": "Prefabs/Props/SM_Prop_CartWheel_01.prefab"
+}

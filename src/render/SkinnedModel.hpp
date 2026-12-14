@@ -16,7 +16,7 @@ class SkinnedModel {
     bool attempted() const { return asset_.attempted; }
     bool pose(double phase, float walking, float alternate = 0);
     // Render-only humanoid posture; caller supplies existing locomotion/alert state.
-    bool posePursuer(double idleSeconds, float walkCycle, float walking, float alert);
+    bool posePursuer(double idleSeconds, float walkCycle, float walking, float alert, float throwLift = 0);
     bool poseSequence(double seconds, const std::vector<std::string> &clips, float speed = 1);
     // Stateless, clamped clip phases for presentation driven by a gameplay clock.
     // Optional body root retains the first clip's translation/orientation while
@@ -53,6 +53,8 @@ class SkinnedModel {
   private:
     uint64_t generation_ = 0;
     std::array<ArtWardrobe, 4> wardrobe_;
+    friend struct CanyonActorChecks;
+    friend class EnemyModels;
     struct Clip { std::vector<std::vector<Transform>> frames; float duration = 0; };
     struct Asset {
         Model model{};

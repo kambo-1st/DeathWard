@@ -202,10 +202,21 @@ size_t verifyCanyon(WesternScene &scene) {
         verifyDecorations(scene, arena);
         verifyVegetation(scene, arena);
         const auto &field = *arena.canyon;
-        for (const auto &p : first)
+        // The current game adds exactly two non-decorative endpoint lamps.
+        for(auto point:{arena.entrance,arena.exit}) {
+            const WesternPlacement lamp{WesternAsset::Lantern,
+                {{point.x-.22f,1.96f,point.z-.14f},{point.x+.22f,2.61f,point.z+.14f}}};
+            check(std::count_if(first.begin(),first.end(),[&](const auto &p){return same(p,lamp);})==1,
+                  "one fitted lamp at each canyon endpoint");
+        }
+        check(std::count_if(first.begin(),first.end(),[](const auto &p){return p.asset==WesternAsset::Lantern;})==2,
+              "only the two endpoint lamps");
+        for (const auto &p : first) {
+            if(p.asset==WesternAsset::Lantern) continue;
             check(p.asset == WesternAsset::RockA || p.asset == WesternAsset::CactusA ||
                       p.asset == WesternAsset::CactusB || p.decorationRoom >= 0,
                   "canyon decorations contain no cube cover, straight walls or repeated cliff cards");
+        }
         for (const auto &chunk : scene.terrainChunks()) {
             check(chunk.mesh.vertexCount > 0, "terrain chunks upload visible triangles");
             // Rock sections and floor chunks have irregular footprints; sample an actual triangle.
@@ -310,6 +321,15 @@ void verify() {
     for (uint64_t seed : {0ULL, 1ULL, 42ULL, 1866ULL, 90210ULL}) {
         Arena arena(seed);
         scene.prepare(arena);
+        if(seed==0) {
+            const auto initial=scene.placements();
+            scene.setVegetationDensity(250);
+            check(scene.placements().size()==initial.size() &&
+                  std::equal(initial.begin(),initial.end(),scene.placements().begin(),same),
+                  "the initial placement list matches the accepted 250 percent setting");
+            // verifyVegetation measures growth from 100% and restores 100%.
+            scene.setVegetationDensity(100);
+        }
         const auto first = scene.placements();
         verifyDecorations(scene, arena);
         verifyVegetation(scene, arena);

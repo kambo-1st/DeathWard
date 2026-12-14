@@ -9,10 +9,10 @@ using namespace dw;
 namespace {
 void check(bool b,const char *s){if(!b)throw std::runtime_error(s);}
 bool near(float a,float b,float epsilon=.015f){return std::abs(a-b)<epsilon;}
-Simulation fixture() {
+Simulation fixture(float extent=80.f) {
     Simulation s(1866,1,{},MissionTheme::Mine,true,false,WitnessAccount::None);
-    s.arena=Arena{};s.arena.bounds={{-80,-1,-80},{80,20,80}};
-    for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,.85f,0};r.kind=RoomKind::Combat;r.floors={{{-80,-.4f,-80},{80,0,80}}};}
+    s.arena=Arena{};s.arena.bounds={{-extent,-1,-extent},{extent,20,extent}};
+    for(auto &r:s.arena.rooms){r.bounds=s.arena.bounds;r.center={0,.85f,0};r.kind=RoomKind::Combat;r.floors={{{-extent,-.4f,-extent},{extent,0,extent}}};}
     s.arena.rebuildWalls();s.enemies.clear();s.projectiles.clear();s.hazards.clear();s.moneyPickups.clear();
     s.rooms.assign(s.arena.roomCount(),{});s.room=0;s.stats={};s.debugScenario=true;s.godMode=true;s.roomClear=false;
     s.player.position={60,.85f,0};return s;
@@ -30,7 +30,17 @@ void motion() {
     tick(s,35);check(e.hardy->phase==1&&e.hardy->launches==0,"no charge before animation Slide event36");
     s.player.position={0,.85f,60};tick(s);check(e.hardy->phase==2&&e.hardy->launches==1&&near(e.velocity.z,60)&&near(e.velocity.x,0),"launch frame36 samples current target and source20 impulse");
     s.player.position={60,.85f,0};tick(s,3);check(near(e.velocity.x,0)&&e.velocity.z>0,"charge commits direction");
-    auto a=fixture(),b=fixture();auto ia=spawn(a),ib=spawn(b);tick(a,120);tick(b,480,1.f/120);
+    // The full four-second charge used to hit the player at tick 96, then the
+    // wall. Keep both out of the way when comparing unobstructed integration.
+    auto a=fixture(160),b=fixture(160);
+    a.player.position=b.player.position={130,.85f,0};
+    auto ia=spawn(a),ib=spawn(b);
+    for(int n=0;n<120;++n) {
+        tick(a);tick(b,4,1.f/120);
+        for(const auto *actor:{a.findEnemy(ia),b.findEnemy(ib)})
+            check(actor&&actor->hardy&&actor->hardy->impacts==0&&actor->position.x<125,"clear run to target");
+    }
+    check(a.findEnemy(ia)->hardy->launches==1&&b.findEnemy(ib)->hardy->launches==1,"both charges launched");
     check(distance(a.findEnemy(ia)->position,b.findEnemy(ib)->position)<.04f,"30/120Hz unobstructed source-tick motion");
     std::cout<<"MOTION natural_start=1 telegraph36=1 late_target=1 commitment=1 partition=1\n";
 }
@@ -104,11 +114,11 @@ void configAndPlacement() {
     for(const auto &invalid:std::vector<std::pair<std::string,std::string>>{{".1 .95 .5 .7 20",".1 1 .5 .7 20"},{"217.0.0 2 818.0.0","27.0.0 2 818.0.0"},{"217.0.0 2 818.0.0","217.0.0 2 818.2.0"},{"hardy_payload 826.0.0","#hardy_payload 826.0.0"}}) {
         bool failed=false;try{edit(invalid.first,invalid.second);}catch(const std::exception&){failed=true;}check(failed,"incompatible or missing Hardy contracts rejected");
     }
-    Simulation natural(5,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,2);
+    Simulation natural(36,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,2);
     bool found=false;
-    for(const auto &e:natural.roomEnemies(3))if(e.monster==monsterId(826)) {
+    for(const auto &e:natural.roomEnemies(7))if(e.monster==monsterId(826)) {
         check(natural.arena.profile.band==1&&e.hardy&&!natural.arena.blocked(e.position,e.radius),"natural Hardy is a legal Quarry resident");
-        std::cout<<"NATURAL_HARDY seed=5 floor=2 room=3 hp="<<e.maxHp<<'\n';found=true;
+        std::cout<<"NATURAL_HARDY seed=36 floor=2 room=7 hp="<<e.maxHp<<'\n';found=true;
     }
     check(found,"actual seeded Hardy population reached");
     std::cout<<"CONFIG snapshots=1 invalid_contracts=4 placement=1\n";

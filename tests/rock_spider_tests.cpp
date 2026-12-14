@@ -98,12 +98,13 @@ void collision() {
     for(int n=0;n<200;++n){tick(s);const auto &e=*s.findEnemy(id);check(!s.arena.blocked(e.position,e.radius),"skitter collision never enters solid obstacle");}
     auto contact=fixture();contact.godMode=false;id=contact.spawnMonster(monsterId(818,0,1),contact.player.position);tick(contact);
     check(near(contact.player.hp,StartingHealth-1),"disguised rock still has contact damage");
-    for(float height:{-60.f,-20.f}) {
+    for(float height:{-60.f,-20.f})for(bool onBody:{false,true}) {
         auto air=fixture();id=spawn(air);auto &e=*air.findEnemy(id);
         e.rockSpider->initialized=true;e.rockSpider->height=height;e.lift=-height*.1f;
-        Event shot;shot.position={-1,.85f+e.lift,0};shot.direction={1,0,0};shot.speed=120;shot.damage=1;
+        // A low bounce can be hit at the rock's height, never on its shadow.
+        Event shot;shot.position={-1,.85f+(onBody?e.lift:0.f),0};shot.direction={1,0,0};shot.speed=120;shot.damage=1;
         air.queueRoot(shot);air.drainEvents();tick(air);
-        check(height<-50?near(air.findEnemy(id)->hp,38.4f):air.findEnemy(id)->hp<38.4f,
+        check(!onBody||height<-50?near(air.findEnemy(id)->hp,38.4f):air.findEnemy(id)->hp<38.4f,
             "real projectile respects high intangible and lower rendered-height hull");
     }
     std::cout<<"COLLISION walls=1 contact=1 height_classes=1\n";

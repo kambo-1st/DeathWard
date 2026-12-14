@@ -1,0 +1,8 @@
+{
+  "source": "assets/western/western.glb",
+  "source_sha256": "9524898254be1113b9b761d6bd4c72c9966150411dd8c950801bf8dc79896f37",
+  "node": "lantern",
+  "output": "lantern.glb",
+  "sha256": "eb3ee89ff9d4dedcbca2b967f6e0325b2fadd1bd1838b07fcfda24dd45b07c11",
+  "triangles": 536
+}

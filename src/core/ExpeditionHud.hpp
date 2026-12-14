@@ -10,6 +10,6 @@ inline constexpr Rectangle Trinket{708,674,286,34};
 inline constexpr Rectangle Active{452,674,242,34};
 inline constexpr Rectangle Dodge{592,716,100,40};
 inline constexpr float ItemSize=36, ItemStride=40;
-inline Rectangle items(int count) {return {1256-float(count)*ItemStride,736,float(count)*ItemStride,40};}
+inline Rectangle items(int count,bool canyon=false) {return {1256-float(count)*ItemStride,canyon?756.f:736.f,float(count)*ItemStride,40};}
 inline Rectangle exit(Vector2 marker) {return {marker.x-120,marker.y-30,240,56};}
 }

@@ -15,7 +15,11 @@ class MissionLighting {
     MissionLighting(const MissionLighting &) = delete;
     MissionLighting &operator=(const MissionLighting &) = delete;
     void unload();
-    void setFireLights(const std::vector<ParticleLight> &lights) { fireLights_.assign(lights.begin(),lights.begin()+std::min(size_t(4),lights.size())); }
+    void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) {
+        fireLights_.assign(lights.begin(),lights.begin()+std::min(size_t(4),lights.size()));
+        campLight_=camp;
+    }
+    Vector4 campLight() const { return campLight_; }
     void setVisualStyle(VisualStyle style) { visualStyle_ = style; }
     void invalidate() {
         dirty_ = true;
@@ -27,6 +31,7 @@ class MissionLighting {
         return prepared_;
     }
     bool contains(Box bounds) const;
+    Matrix shadowMatrix() const { return lightVP_; }
     Texture2D texture() const {
         return prepared_ ? shadow_.depth : Texture2D{};
     }
@@ -39,16 +44,27 @@ class MissionLighting {
     void draw(Mesh mesh, Material material, Matrix transform) const;
     void drawInstanced(Mesh mesh, Material material, const Matrix *transforms, int count) const;
     static std::string withShadows(const char *fragment);
-    static Vector3 sun();
+    static Vector3 sun(bool basin=false);
+    bool basinSun() const { return basinSun_; }
+    bool survey() const { return basinSun_ && surveyWidth_>0; }
+    void setBasinFocus(Vector3 player,float surveyWidth=0) {
+        basinFocus_={player.x,0,player.z};
+        surveyWidth_=surveyWidth;
+    }
+    void setBasinSun(bool enabled) {
+        if (basinSun_!=enabled) { basinSun_=enabled; invalidate(); }
+    }
 
   private:
     static constexpr int Size = 2048;
     RenderTexture2D shadow_{}, staticShadow_{};
     std::vector<ParticleLight> fireLights_;
+    Vector4 campLight_{};
     Shader instanceDepth_{}, meshDepth_{}, primitiveDepth_{}, actor_{}, primitive_{};
     Matrix view_{}, lightVP_{};
-    Vector3 focus_{};
-    float span_ = 0;
+    Vector3 focus_{}, basinFocus_{};
+    bool basinSun_ = false;
+    float span_ = 0, surveyWidth_ = 0;
     bool attempted_ = false, dirty_ = true, prepared_ = false;
     VisualStyle visualStyle_ = VisualStyle::Original;
     bool load();

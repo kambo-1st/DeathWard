@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/LobFlight.hpp"
 
 namespace dw {
 bool Simulation::shootBoil(Enemy &e,const BoilDefinition &p,bool aimed) {
@@ -10,7 +11,8 @@ bool Simulation::shootBoil(Enemy &e,const BoilDefinition &p,bool aimed) {
         Vector3 velocity;
         if(aimed) {
             velocity=mul(unit(horizontal(sub(player.position,e.position))),p.shotSpeed);
-            velocity=add(velocity,rotateY({combatRng.real(0,p.shotScatter),0,0},combatRng.real(0,2*Pi)));
+            const auto angle=combatRng.real(0,2*Pi);
+            velocity=add(velocity,rotateY({combatRng.real(0,p.shotScatter),0,0},angle));
             velocity=mul(velocity,combatRng.real(p.aimedMultiplierMin,p.aimedMultiplierMax));
         } else velocity=rotateY({p.shotSpeed,0,0},combatRng.real(0,2*Pi));
         velocity.y=combatRng.real(p.upMin,p.upMax);
@@ -22,7 +24,7 @@ bool Simulation::shootBoil(Enemy &e,const BoilDefinition &p,bool aimed) {
         if(p.payload==BoilPayload::Ipecac) {
             shot.projectileKind=ProjectileKind::Ipecac;shot.projectileBlastRadius=p.blastRadius;
             shot.projectileBlastDamage=p.blastDamage;shot.projectileBlastPlayerDamage=p.playerDamage;
-        } else shot.projectileRadius*=.9f+.4f*float(combatRng.bounded(2))+combatRng.real(0,.05f);
+        } else shot.projectileRadius*=rollLobScale(combatRng);
         queueRoot(shot);
     }
     return true;

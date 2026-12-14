@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/LobFlight.hpp"
 #include "world/CanyonTerrain.hpp"
 
 namespace dw {
@@ -40,7 +41,7 @@ void Simulation::hardyImpact(Enemy &e,Vector3 normal) {
         for(int n=0;n<(r.impacts==2?6:8);++n) {
             const auto jitter=mul(rotateY({1,0,0},combatRng.real(0,2*Pi)),combatRng.real(0,p.clusterScatter));
             const auto velocity=mul(add(mul(aimed,p.clusterSpeed),jitter),p.shotScale*30);
-            const float size=(.9f+.4f*float(combatRng.bounded(2))+combatRng.real(0,.05f))*(r.impacts==3?1.2f:1);
+            const float size=rollLobScale(combatRng)*(r.impacts==3?1.2f:1);
             shot(velocity,-combatRng.real(p.clusterFallMin,p.clusterFallMax)*1.5f,size,p.clusterGravity,r.impacts==3);
         }
     }

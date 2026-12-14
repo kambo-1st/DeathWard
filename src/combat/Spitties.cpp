@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/LobFlight.hpp"
 
 namespace dw {
 bool Simulation::shootSpitty(Enemy &e,bool burst,bool death) {
@@ -20,7 +21,7 @@ bool Simulation::shootSpitty(Enemy &e,bool burst,bool death) {
             size=p.deathSize;motion=SourcePlanarMotionDefinition{1,0,ring?-1:1,e.position};
         } else if(burst) {
             direction=rotateY({1,0,0},combatRng.real(0,2*Pi));
-            size=p.burstSize+p.burstSizeToggle*float(combatRng.bounded(2))+combatRng.real(0,p.burstSizeJitter);
+            size=rollLobScale(combatRng,p.burstSize,p.burstSizeToggle,p.burstSizeJitter);
         } else if(p.kind==SpittyKind::Conjoined)direction=mul(direction,n?-1.f:1.f);
         else if(p.kind==SpittyKind::Tainted) {
             direction=rotateY(direction,combatRng.real(-.5f,.5f)*float(n)*p.streamJitter);

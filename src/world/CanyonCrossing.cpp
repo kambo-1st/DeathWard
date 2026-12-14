@@ -1,0 +1,353 @@
+#include "world/CanyonEncounter.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/CanyonFormations.hpp"
+#include "world/CanyonPlan.hpp"
+#include <stdexcept>
+#include "world/Dungeon.hpp"
+
+namespace dw {
+namespace {
+using C=CanyonCrossing;
+using Section=C::Section;
+Vector3 cross(Vector3 a,Vector3 b) {
+    return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};
+}
+// The simple counterclockwise rings use the same ear order as
+// ShapeUtils.triangulateShape (Three r187). No holes or Steiner points.
+template<class Emit>
+void cap(const std::vector<Vector2> &rim, Emit emit) {
+    auto turn=[&](size_t i,size_t j,size_t k) {
+        const auto a=rim[i],b=rim[j],c=rim[k];
+        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+    };
+    std::vector<size_t> remaining;
+    for(size_t i=0;i<rim.size();++i) remaining.push_back(i);
+    size_t cursor=remaining.size()-1, skipped=0;
+    while (remaining.size()>2) {
+        const auto n=remaining.size();
+        const auto a=remaining[(cursor+n-1)%n],b=remaining[cursor],c=remaining[(cursor+1)%n];
+        bool ear=turn(a,b,c)>0;
+        for (auto v:remaining) if (v!=a && v!=b && v!=c &&
+            turn(a,b,v)>=0 && turn(b,c,v)>=0 && turn(c,a,v)>=0) ear=false;
+        if(!ear) {
+            if (++skipped==n) throw std::logic_error("Invalid crossing rim");
+            cursor=(cursor+1)%n;
+            continue;
+        }
+        emit(a,b,c);
+        remaining.erase(remaining.begin()+cursor);
+        cursor=(cursor+1)%(n-1);
+        skipped=0;
+    }
+}
+
+Section mesa(const C::Profile &profile,int room,uint64_t seed,const C::Rise *rise=nullptr) {
+    constexpr double levels[]={0,.26,.38,.49,.78,.89,1};
+    constexpr double widths[]={.67,.39,.42,.18,.24,.2,0};
+    constexpr unsigned colors[]={0x9b402b,0xc55833,0x9d3925,0xc95f35,0xe17a40,0xf4914c};
+    CliffRandom random{uint32_t(seed)^uint32_t(room)*0x4d455341U};
+    const auto &rim=profile.rim;
+    const float height=profile.height;
+    std::vector<std::array<Vector3,7>> columns;
+    std::vector<size_t> corners(rim.size());
+    for (size_t i=0;i<rim.size();++i) {
+        corners[i]=columns.size();
+        const auto a=rim[i],b=rim[(i+1)%rim.size()];
+        const int steps=int(std::ceil(std::hypot(a.x-b.x,a.y-b.y)/1.45));
+        for (int j=0;j<steps;++j) {
+            const double u=a.x+(double(b.x)-a.x)*j/steps,v=a.y+(double(b.y)-a.y)*j/steps;
+            const double drift=.65+random()*.72,offset=(random()-.5)*.11;
+            auto &column=columns.emplace_back();
+            for(size_t k=0;k<column.size();++k) {
+                const double w=widths[k]*drift;
+                const float x=float(u+w*((u>0)-(u<0))),z=float(v+w*((v>0)-(v<0)));
+                const float y=float(height*(levels[k]+(k>0 && k<6?offset:0)));
+                column[k]=rise?rise->world(x,y,z):Vector3{(room==C::West?-C::Offset:C::Offset)+x,y,z};
+            }
+        }
+    }
+    Section result;
+    for (size_t i=0;i<columns.size();++i) {
+        const auto &a=columns[i],&b=columns[(i+1)%columns.size()];
+        for (int k=0;k<6;++k) {
+            const double gain=.88+random()*.19;
+            result.add(a[k],a[k+1],b[k+1],cliffPalette(colors[k]),float(gain));
+            result.add(a[k],b[k+1],b[k],cliffPalette(colors[k]),float(gain+.025));
+        }
+    }
+    cap(rim,[&](size_t i,size_t j,size_t k) {
+        const float gain=float(.986+.025*random());
+        // Retain every original cap facet and colour, subdividing its outside
+        // edges at the exact wall vertices to keep the surface watertight.
+        using Face=std::array<size_t,3>;
+        std::vector<Face> faces{{corners[i],corners[j],corners[k]}};
+        for(auto corner:{i,j,k}) {
+            const size_t next=(corner+1)%rim.size(),end=corners[next];
+            if (next!=i && next!=j && next!=k) continue;
+            for (size_t p=corners[corner]+1;p<(next?end:columns.size());++p) {
+                for (auto &face:faces) {
+                    const auto a=std::find(face.begin(),face.end(),p-1);
+                    const auto b=std::find(face.begin(),face.end(),end);
+                    if (a==face.end() || b==face.end()) continue;
+                    auto half=face;
+                    half[size_t(a-face.begin())]=p;
+                    *b=p;
+                    faces.push_back(half);
+                    break;
+                }
+            }
+        }
+        for (auto [a,b,c]:faces) result.add(columns[c].back(),columns[b].back(),columns[a].back(),
+                                             cliffPalette(0xf4a559),gain);
+    });
+    return result;
+}
+
+} // namespace
+
+void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout) {
+    auto profiles=canyonPlan::formations(seed);
+    for(int i=0;i<2;++i) {
+        auto &m=profiles.mesas[i];
+        sides[i]={float(m.height),std::move(m.rim)};
+        mesas[i]=mesa(sides[i],West+i,seed);
+    }
+    walkways.clear();
+    auto quad=[&](Vector3 a,Vector3 b,Vector3 c,Vector3 d) {
+        walkways.push_back({a,b,c});
+        walkways.push_back({c,d,a});
+    };
+    rises.clear();
+    if(layout) for(size_t i=0;i<layout->rises.size();++i) {
+        const auto [id,parent]=layout->rises[i];
+        const auto &s=layout->sites[id];
+        auto &p=profiles.rises.at(i);
+        auto &r=rises.emplace_back();
+        r.room=id;
+        r.parent=parent;
+        r.kind=p.kind;
+        r.profile={float(p.height),std::move(p.rim)};
+        r.origin={float(s.x+(r.turn()?0:p.lateral)),0,float(s.z+(r.turn()?p.lateral:0))};
+        r.mesh=mesa(r.profile,id,seed,&r);
+        const float h=r.profile.height,w=Rise::HalfWidth;
+        quad(r.world(-w,h,Rise::Lip),r.world(w,h,Rise::Lip),r.world(w,0,Rise::Foot),r.world(-w,0,Rise::Foot));
+    }
+    for (int i=0;i<24;++i) {
+        const float x=-6+.5f*i,u=x+.5f;
+        quad({x,deck(x),-1.64f},{x,deck(x),1.64f},{u,deck(u),1.64f},{u,deck(u),-1.64f});
+    }
+    for (int side : {-1,1}) {
+        const float x=side*Offset,h=height(side<0?West:East);
+        quad({x-1.6f,h,side*Ledge},{x+1.6f,h,side*Ledge},{x+1.6f,0,side*Foot},{x-1.6f,0,side*Foot});
+    }
+}
+
+SegmentHit CanyonCrossing::trace(Vector3 from,Vector3 to,float radius) const {
+    // Test both sides of the raised surfaces. A shot under a bridge has the
+    // same XZ as one on top, so a height-field lookup cannot decide this.
+    const auto delta=sub(to,from);
+    SegmentHit best;
+    auto test=[&](const Triangle &face) {
+        const auto &a=face[0],&b=face[1],&c=face[2];
+        Vector3 n=unit(cross(sub(b,a),sub(c,a)));
+        float speed=dot(n,delta);
+        if (std::abs(speed)<.000001f) return;
+        const float offset=std::copysign(radius,-speed);
+        const float t=(offset-dot(n,sub(from,a)))/speed;
+        if(t<0 || t>best.t) return;
+        const auto p=sub(add(from,mul(delta,t)),mul(n,offset));
+        auto inside=[&](Vector3 u,Vector3 v){return dot(cross(sub(v,u),sub(p,u)),n)>=-.00001f;};
+        if(inside(a,b) && inside(b,c) && inside(c,a))
+            best={true,t,speed>0 ? mul(n,-1) : n};
+    };
+    for (int i=0;i<2;++i) {
+        const float x=i ? Offset : -Offset;
+        if (segmentBox(from,to,{{x-10.3f,-.1f,-7.f},{x+10.3f,height(West+i),7.f}},radius).hit)
+            for(const auto &face:mesas[size_t(i)].triangles) test(face);
+    }
+    for(const auto &r:rises) {
+        const auto bounds=Box{sub(r.origin,{15,.1f,15}),add(r.origin,{15,r.profile.height,15})};
+        if(segmentBox(from,to,bounds,radius).hit)
+            for(const auto &face:r.mesh.triangles) test(face);
+    }
+    if (std::min(from.y,to.y)<=std::max(3.8f,height(West))+radius)
+        for(const auto &face:walkways) test(face);
+    return best;
+}
+
+float CanyonCrossing::deck(float x) const {
+    const float t=std::clamp((x+6)/12,0.f,1.f);
+    return std::lerp(height(West),height(East),t)-.32f*std::sin(Pi*t);
+}
+float CanyonCrossing::ramp(int room,float z) const {
+    return height(room)*std::clamp((Foot-std::abs(z))/Run,0.f,1.f);
+}
+float CanyonCrossing::distanceToRim(int room,Vector3 p) const {
+    return sides.at(room-West).distance(p.x+(room==West?Offset:-Offset),p.z);
+}
+float CanyonCrossing::Profile::distance(float x,float z) const {
+    const auto &outline=rim;
+    float best=1e6f;
+    bool inside=false;
+    auto a=outline.back();
+    for (auto b : outline) {
+        const float u=b.x-a.x,v=b.y-a.y;
+        const float t=std::clamp(((x-a.x)*u+(z-a.y)*v)/(u*u+v*v),0.f,1.f);
+        const float dx=x-a.x-u*t,dz=z-a.y-v*t;
+        best=std::min(best,dx*dx+dz*dz);
+        if ((a.y>z)!=(b.y>z) && x<a.x+u*(z-a.y)/v) inside=!inside;
+        a=b;
+    }
+    return (inside?-1.f:1.f)*std::sqrt(best);
+}
+int CanyonCrossing::roomAt(Vector3 p) const {
+    for(const auto &r:rises) if(p.y>2.85f && r.distanceToRim(p)<=.02f) return r.room;
+    const int room=p.x<0 ? West : East;
+    if (p.y>2.85f && distanceToRim(room,p)<=0) return room;
+    if (p.y<1.1f && std::abs(p.z)>6.5f) return p.z>0 ? South : North;
+    return -1;
+}
+bool CanyonCrossing::onCombatSurface(int room,Vector3 p) const {
+    // Landing ownership is stable before the seal closes. Once the upper
+    // room is active, it also owns the stair back to the closed foot.
+    if(room==West && std::abs(p.x+Offset)<=1.6f && p.z>=-Foot && p.z<=-Ledge) return true;
+    if(const auto *r=rise(room)) {
+        const auto local=r->local(p);
+        if(std::abs(local.x)<=Rise::HalfWidth && local.z>=Rise::Lip && local.z<=Rise::Foot) return true;
+        return r->distanceToRim(p)<=.02f;
+    }
+    return (room==West || room==East) && distanceToRim(room,p)<=.02f;
+}
+std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
+    const float ax=std::abs(p.x),az=std::abs(p.z);
+    const int room=p.x<0 ? West : East;
+    if (p.y>2.85f && ax<=6.7f && az<=1.64f-pad) return deck(p.x);
+    // trail.js mesaFloor() tests the cap before the stair landing.
+    if(ax>=5 && ax<=25 && az<=Foot) {
+        const float d=distanceToRim(room,p);
+        if(d<=-pad) return height(room);
+        const float w=std::abs(ax-Offset);
+        const bool landing=p.x*p.z>0 && az>=Ledge-.55f;
+        if(landing && w<1.6f-pad) return ramp(room,p.z);
+        if(pad && (d<pad || (landing && w<1.6f+pad))) return {};
+    }
+    // trail.js elevation(). These are ordinary bidirectional stairs,
+    // including the rotated approach along the west side of a clearing.
+    for(const auto &r:rises) {
+        const auto local=r.local(p);
+        const float u=std::abs(local.x),v=local.z;
+        if(u>16 || v< -16 || v>Rise::Foot) continue;
+        const float d=r.profile.distance(local.x,v);
+        if(d<=-pad) return r.profile.height;
+        if(u<=Rise::HalfWidth-pad && v>=0)
+            return r.profile.height*std::min(1.f,(Rise::Foot-v)/Rise::Run);
+        if(pad>0 && (d<pad || (v>=Rise::Lip-.4f && u<=Rise::HalfWidth+pad))) return {};
+    }
+    return 0.f;
+}
+
+// Follow a continuous walking surface, never jumping between two floors at
+// the same XZ. Sweep even a dodge or a path simplification in short steps.
+bool CanyonCrossing::traversable(Vector3 from,Vector3 to,float radius,std::span<const Box> walls) const {
+    const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
+    Vector3 previous=from;
+    for (int i=1;i<=steps;++i) {
+        const float t=float(i)/steps;
+        Vector3 p{std::lerp(from.x,to.x,t),previous.y,std::lerp(from.z,to.z,t)};
+        if (p.z<previous.z-.000001f && std::abs(p.x-Offset)<2 &&
+            p.z>Ledge && p.z<=Foot) return false;
+        const auto h=floor(p,walkingPad(radius));
+        if (!h || std::abs(*h+.85f-previous.y)>.32f) return false;
+        p.y=*h+.85f;
+        // A straight 3D chord from a room centre to the top of a stair
+        // can pass above the seal at its foot. Sweep the actual walk.
+        for(const auto &wall:walls) {
+            if(!segmentBox(previous,p,wall,radius).hit) continue;
+            // An inflated AABB has square corners. Its corner can project
+            // past the circular slide around lookout cover. The midpoint
+            // sphere encloses the whole swept body, including both ends.
+            if(sphereBox(mul(add(previous,p),.5f),radius+distance(previous,p)*.5f,wall))
+                return false;
+        }
+        previous=p;
+    }
+    return std::abs(to.y-previous.y)<.12f;
+}
+
+std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector3 to,float radius) const {
+    // trail.js route() constrains the requested point before searching.
+    // A clicked enemy can stand closer to a barrel than the player can.
+    if(radius==pedestalGeometry::PlayerRadius)
+        for(const auto &r:rises) canyonEncounter::constrainCover(r,to);
+    if (arena.blocked(to,radius)) return {};
+    if (arena.clear(from,to,radius)) return {to};
+    // Ordinary floor cells only carry XZ. Use the actual 3D landings as
+    // visibility graph vertices, and test each directed edge independently.
+    std::vector<Vector3> nodes{from,to};
+    for (const auto &room:arena.rooms) nodes.push_back(room.center);
+    for (int side : {-1,1}) {
+        const float h=height(side<0?West:East);
+        nodes.push_back({side*Offset,.85f+h,side*5.f});
+        nodes.push_back({side*Offset,.85f,side*(Foot+.7f)});
+        nodes.push_back({side*7.f,.85f+h,0});
+        nodes.push_back({0,.85f,side*8.f});
+        nodes.push_back({side*Offset,.85f,side*15.f});
+    }
+    for(const auto &r:rises) {
+        nodes.push_back(r.world(0,.85f,Rise::Foot+.7f));
+        nodes.push_back(r.world(0,.85f+r.profile.height,Rise::Lip-.7f));
+        // A lookout can have several cover pieces between its stairs
+        // and a side alcove. Route past the corners on this cap only.
+        if(r.distanceToRim(from)>1.f && r.distanceToRim(to)>1.f) continue;
+        for(auto site:canyonEncounter::cover(r.kind)) {
+            const auto body=canyonEncounter::coverBox(r,site);
+            const float margin=radius+.12f;
+            for(float x:{body.min.x-margin,body.max.x+margin})
+                for(float z:{body.min.z-margin,body.max.z+margin})
+                    nodes.push_back({x,r.profile.height+.85f,z});
+        }
+        // Inner points at the rim bends connect the wings of concave caps.
+        for(auto q:r.profile.rim)
+            nodes.push_back(r.world(q.x*.75f,.85f+r.profile.height,q.y*.75f));
+    }
+    std::vector<int> previous(nodes.size(),-1);
+    std::vector<float> cost(nodes.size(),1e8f);
+    std::vector<bool> done(nodes.size());
+    cost[0]=0;
+    for (;;) {
+        int at=-1;
+        for (size_t i=0;i<nodes.size();++i)
+            if (!done[i] && cost[i]<1e8f && (at<0 || cost[i]<cost[size_t(at)])) at=int(i);
+        if (at<0) return {};
+        if (at==1) break;
+        done[size_t(at)]=true;
+        for (size_t i=1;i<nodes.size();++i) {
+            const float length=cost[size_t(at)]+distance(nodes[size_t(at)],nodes[i]);
+            if (done[i] || length>=cost[i] || arena.blocked(nodes[i],radius) ||
+                !arena.clear(nodes[size_t(at)],nodes[i],radius)) continue;
+            cost[i]=length;
+            previous[i]=at;
+        }
+    }
+    std::vector<Vector3> result;
+    for (int i=1;i!=0;i=previous[size_t(i)]) result.push_back(nodes[size_t(i)]);
+    std::reverse(result.begin(),result.end());
+    return result;
+}
+
+std::optional<Vector3> CanyonCrossing::pick(Ray ray,Vector3 player) const {
+    if (ray.direction.y>=-.001f) return {};
+    // Project the pointer onto the same surfaces used by movement. Below
+    // the bridge, the boards do not steal a click intended for the road.
+    for (float h=std::max(3.8f,height(West));h>=-.02f;h-=.025f) {
+        auto p=add(ray.position,mul(ray.direction,(h-ray.position.y)/ray.direction.y));
+        p.y=player.y;
+        const auto y=floor(p,0);
+        if (y && *y>0 && std::abs(h-*y)<.03f) {
+            p.y=*y+.85f;
+            return p;
+        }
+    }
+    return {};
+}
+} // namespace dw

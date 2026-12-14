@@ -1,0 +1,128 @@
+#pragma once
+#include "audio/AudioSystem.hpp"
+#include <atomic>
+#include <chrono>
+#include <fstream>
+#include <iostream>
+#include <thread>
+
+namespace canyon_audio {
+using namespace dw;
+using Samples = std::vector<float>;
+
+// Copy the actual stereo mix after the native limiter, before sending silence
+// to the device. Only the audio thread appends. Attach/detach hold raylib's lock.
+inline std::array<float, 192000> buffer;
+inline std::atomic<size_t> framesSeen;
+inline void record(void *data, unsigned count) {
+    auto *output = static_cast<float *>(data);
+    const auto at = framesSeen.load();
+    const auto n = std::min<size_t>(count, buffer.size() / 2 - at);
+    std::copy_n(output, 2 * n, buffer.data() + 2 * at);
+    std::fill_n(output, 2 * count, 0.f);
+    framesSeen.store(at + n);
+}
+
+inline void require(bool ok, const char *why) {
+    if (!ok) throw std::runtime_error(why);
+}
+
+inline Samples capture(AudioSystem &system, AudioFrame &frame, AudioCueKind kind, unsigned rate, float effects) {
+    AudioSettings settings;
+    settings.effects = effects;
+    settings.master = 1;
+    settings.music = settings.ambience = 0;
+    settings.muted = false;
+    ++frame.context;
+    frame.player = {};
+    system.update(frame, settings, {});
+    framesSeen = 0;
+    AttachAudioMixedProcessor(record);
+    const std::array<AudioCue, 1> event{{{kind, {}}}};
+    const auto before = system.played();
+    system.update(frame, settings, event);
+    // Move the listener during the decay. The source player tone is centred.
+    if (kind == AudioCueKind::Shot) {
+        frame.player.x = 2;
+        system.update(frame, settings, {});
+    }
+    for (int i = 0; i < 250 && framesSeen < rate / 4; ++i)
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    ++frame.context;
+    system.update(frame, settings, {});
+    DetachAudioMixedProcessor(record);
+    require(system.played() == before + 1, "one voice per cue");
+    const auto end = buffer.begin() + 2 * framesSeen.load();
+    auto first = std::find_if(buffer.begin(), end, [](float x) { return std::abs(x) > 1e-8f; });
+    require(first != end, "silent mixer capture");
+    // Discard driver latency. Both channels of the first frame are retained.
+    first -= (first - buffer.begin()) % 2;
+    const auto count = rate * 14 / 100;
+    require(end - first >= 2 * count, "short mixer capture");
+    return {first, first + 2 * count};
+}
+
+inline void compare(const Samples &mix, const Samples &source, float gain) {
+    // Web Audio starts on phase zero. The first non-zero sample is frame 1.
+    require(source.front() == 0 && source[1] > 1e-8f, "unexpected reference onset");
+    float peakError = 0;
+    double sum = 0;
+    for (size_t i = 0; i < mix.size(); ++i) {
+        const auto frame = i / 2 + 1;
+        const float input = frame < source.size() ? gain * source[frame] : 0;
+        const float error = std::abs(mix[i] - .95f * std::tanh(input / .95f));
+        require(std::isfinite(error), "non-finite sample");
+        peakError = std::max(peakError, error);
+        sum += double(error) * error;
+    }
+    std::cout << "TONE effects=" << gain << " peak_error=" << peakError
+              << " rms_error=" << std::sqrt(sum / mix.size()) << std::endl;
+    require(peakError < 1e-6f, "source oscillator or mixer mismatch");
+}
+
+inline void review() {
+    std::vector<Samples> original;
+    for (bool canyon : {false, true}) {
+        AudioSystem system;
+        const auto dir = AudioSystem::assetDirectory();
+        require(system.initialize(true, dir, canyon) == AudioStatus::Ready, "device and full sound pack required");
+        auto probe = LoadSound((dir / "pickup.wav").string().c_str());
+        const auto rate = probe.stream.sampleRate;
+        UnloadSound(probe);
+        require(rate == 44100 || rate == 48000, "comparison needs a 44100 or 48000 Hz device");
+        std::cout << "DEVICE " << rate << " canyon=" << canyon << std::endl;
+        AudioFrame frame;
+        frame.camera = {{0, 20, 20}, {}, {0, 1, 0}, 21.6f, CAMERA_ORTHOGRAPHIC};
+        frame.dt = .02f;
+        frame.music = MusicScene::Silent;
+        frame.environment = AudioEnvironment::Canyon;
+        frame.footsteps = false;
+        Samples source(rate * 11 / 100);
+        std::ifstream file(dir / ("canyon-shot-" + std::to_string(rate) + ".f32"), std::ios::binary);
+        require(bool(file.read(reinterpret_cast<char *>(source.data()), source.size() * sizeof(float))),
+                "missing source PCM");
+        size_t different = 0;
+        // Interleave control cues after the player shot so changed pitch or
+        // variant RNG also changes the following recorded effects.
+        for (size_t i = 0; i < size_t(AudioCueKind::Count); ++i) {
+            const auto kind = AudioCueKind(i);
+            const auto mix = capture(system, frame, kind, rate, 1);
+            if (!canyon) original.push_back(mix);
+            else if (kind == AudioCueKind::Shot) {
+                require(original[i] != mix, "ordinary player cue changed");
+                ++different;
+                compare(mix, source, 1);
+            } else {
+                if (original[i] != mix) std::cerr << "DIVERGENCE cue=" << i << std::endl;
+                require(original[i] == mix, "unrelated mixer output changed");
+            }
+        }
+        if (canyon) {
+            compare(capture(system, frame, AudioCueKind::Shot, rate, .35f), source, .35f);
+            require(different == 1, "shot override");
+            std::cout << "PASS reference player cue, fixed pitch, decay, stereo, effects gain and "
+                      << original.size() - 1 << " identical control cues" << std::endl;
+        }
+    }
+}
+} // namespace canyon_audio

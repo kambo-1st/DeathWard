@@ -136,7 +136,8 @@ void startingKit() {
     while(!s.dead&&s.roomThreats()&&frames<600) {
         Input input;if(const auto *e=s.findEnemy(id);e&&e->alive) {
             input.fire=true;input.aim=e->position;const auto delta=horizontal(sub(e->position,s.player.position));
-            input.movement=length(delta)>18?unit(delta):rotateY(unit(delta),Pi/2);
+            // Approach within firing range and stop to aim at the parent.
+            if(length(delta)>3.6f)input.movement=unit(delta);
         }
         s.step(input);++frames;
     }

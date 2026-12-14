@@ -1,5 +1,6 @@
 #pragma once
 #include "platform/Assets.hpp"
+#include "combat/Simulation.hpp"
 #include "render/CampfirePlacement.hpp"
 #include "raylib.h"
 #include "raymath.h"
@@ -16,6 +17,9 @@ class CampfireModel {
     CampfireModel()=default;
     CampfireModel(const CampfireModel &)=delete;
     CampfireModel &operator=(const CampfireModel &)=delete;
+    static bool supports(const Enemy &e) {
+        return !e.railCarrier&&e.monster==monsterId(33)&&e.environment.has_value();
+    }
     bool ready()const{return model_.meshCount>0;}
     void unload() {
         std::unordered_set<unsigned> textures;

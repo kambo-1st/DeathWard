@@ -1,6 +1,7 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "persistence/SnapshotArchive.hpp"
 #include "ExpeditionBuild.hpp"
+#include <fstream>
 namespace dw {
 namespace {
 void validate(const Simulation &s,const RunSummary &pending) {
@@ -16,17 +17,122 @@ void validate(const Simulation &s,const RunSummary &pending) {
     require(!s.dead&&!s.finished,"Completed expeditions cannot resume");
     if(s.activeItem)s.activeItem->validate();
 }
+void restoreCanyon(Simulation &s) {
+    auto &saved=s.arena;
+    using snapshot::require;
+    require(!saved.canyon && saved.theme==MissionTheme::Canyon && !s.surveyTutorial &&
+            s.expedition.account==WitnessAccount::None && saved.roomCount()>=9 && saved.roomCount()<=15 &&
+            saved.visualSeed==s.expedition.floorSeed(s.floor),"Invalid generated canyon identity");
+    auto d=s.expedition.dimensionsOnFloor(s.floor);
+    d.canyonJunction=d.canyonCrossing=true;
+    d.canyonRooms=saved.roomCount();
+    d.roomSizeScale=s.roomSizeScale;
+    require(std::isfinite(d.roomSizeScale)&&d.roomSizeScale>=.75f&&d.roomSizeScale<=1.5f);
+    if(s.roomMinHalfTiles||s.roomMaxHalfTiles) {
+        d.smallerRooms=true;
+        d.minHalfTiles=s.roomMinHalfTiles;
+        d.maxHalfTiles=s.roomMaxHalfTiles;
+        require(d.minHalfTiles>=5&&d.maxHalfTiles<=10&&d.minHalfTiles<=d.maxHalfTiles);
+    }
+    Arena layout;
+    layout.visualSeed=saved.visualSeed;
+    layout.theme=saved.theme;
+    layout.profile=saved.profile;
+    buildCanyonJunction(layout,d,!s.floor&&s.sourceSecretRooms,!s.floor&&s.sourceSuperSecretRooms);
+    require(saved.rooms.size()==layout.rooms.size() && saved.passages.size()==layout.passages.size() &&
+            saved.secretRoom==layout.secretRoom && saved.superSecretRoom==layout.superSecretRoom &&
+            saved.floorCells==layout.floorCells,"Generated surface does not match the saved floor");
+    for(size_t i=0;i<saved.rooms.size();++i) {
+        const auto &a=saved.rooms[i],&b=layout.rooms[i];
+        require(distance(a.center,b.center)<.0001f && a.passages==b.passages,"Saved room layout differs");
+    }
+    for(size_t i=0;i<saved.passages.size();++i)
+        require(saved.passages[i].rooms==layout.passages[i].rooms,"Saved route differs");
+    // All mutable objects including destroyed cover, gates and the player's
+    // current vertical position remain the ones from the checkpoint.
+    saved.canyon=std::move(layout.canyon);
 }
-std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub) {
+// Presentation data is outside the gameplay archive. Cameras, replays and
+// combat snapshots never own a render clock.
+std::optional<CanyonDust::Cloud> readDust(snapshot::Reader &in) {
+    std::optional<CanyonDust::Cloud> dust;
+    in(dust);
+    if(dust)for(const auto &p:*dust)
+        snapshot::require(std::abs(p.x)<=18 && std::abs(p.z)<=11 && std::isfinite(p.y),
+                          "Invalid canyon dust sample");
+    return dust;
+}
+std::string crossingHeader(const Simulation &s,const BalancePreset &preset) {
+    snapshot::require(s.arena.isCanyonCrossing() && (s.arena.roomCount()==4 || s.arena.isCanyonFloor()));
+    snapshot::Writer header;
+    header(std::string("ROUGHSHOD CROSSING 3"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+           s.content->fingerprint(),s.expedition.seed,s.arena.visualSeed,s.arena.roomCount(),s.developmentOverrideProfile,preset);
+    return std::move(header.bytes);
+}
+}
+void saveCrossing(const std::filesystem::path &file,const Simulation &run,const BalancePreset &preset,
+                  const std::optional<CanyonDust::Cloud> &dust) {
+    snapshot::Writer out;
+    out.bytes=crossingHeader(run,preset);
+    out(run,dust);
+    std::filesystem::create_directories(file.parent_path());
+    auto temp=file;
+    temp+=".tmp";
+    {
+        std::ofstream stream(temp,std::ios::binary|std::ios::trunc);
+        stream.write(out.bytes.data(),std::streamsize(out.bytes.size()));
+        stream.close();
+        snapshot::require(bool(stream),"Could not write crossing save");
+    }
+    std::filesystem::rename(temp,file);
+}
+std::unique_ptr<Simulation> loadCrossing(const std::filesystem::path &file,const Simulation &current,const BalancePreset &preset,
+                                         CanyonDust *dust) {
+    std::ifstream stream(file,std::ios::binary|std::ios::ate);
+    snapshot::require(bool(stream),"Save the crossing first with Ctrl+F5");
+    const auto size=stream.tellg();
+    snapshot::require(size>0 && size<=std::streamoff(snapshot::MaxBytes));
+    std::string bytes(size_t(size),'\0');
+    stream.seekg(0);
+    snapshot::require(bool(stream.read(bytes.data(),size)),"Could not read crossing save");
+    const auto header=crossingHeader(current,preset);
+    snapshot::require(bytes.starts_with(header),"Crossing save needs the original layout and tuning");
+    snapshot::Reader in(std::string_view(bytes).substr(header.size()));
+    auto run=SnapshotAccess::empty();
+    in(*run);
+    const auto restored=readDust(in);
+    in.end();
+    run->content=current.content;
+    validate(*run,current.summary());
+    snapshot::require(run->arena.roomCount()==current.arena.roomCount() &&
+                      run->arena.passages.size()==current.arena.passages.size() &&
+                      run->arena.visualSeed==current.arena.visualSeed);
+    for (size_t i=0;i<current.arena.rooms.size();++i)
+        snapshot::require(distance(run->arena.rooms[i].center,current.arena.rooms[i].center)<.001f);
+    // Reattach the same immutable geometry. Only mutable simulation state comes
+    // from disk, including seals, inactive residents and the reward decisions.
+    run->arena.canyon=current.arena.canyon;
+    SnapshotAccess::rebuild(*run);
+    run->arena.profile.name=current.arena.profile.name;
+    if(dust)dust->restore(restored);
+    return run;
+}
+std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub,
+                             const std::optional<CanyonDust::Cloud> &dust) {
+    const bool generated=run.arena.isCanyonFloor();
+    snapshot::require(generated||!run.arena.isCanyonJunction(),"Fixed canyon reviews support session saves only");
     applied.validate();draft.validate();if(next)next->validate();
     snapshot::Writer out;
-    out(std::string("DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+    out.regenerateCanyon=generated;
+    out(std::string(generated?"ROUGHSHOD CANYON 2":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
         run.content->fingerprint(),run.content->regularHealthMultiplier(),hub,applied,draft,next,run);
+    if(generated)out(dust);
     return std::move(out.bytes);
 }
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,std::shared_ptr<const MechanicsLibrary> mechanics) {
     snapshot::Reader in(bytes);std::string magic,schema,build,fingerprint;in(magic,schema,build,fingerprint);
-    snapshot::require(magic=="DEATHWARD LIVE 1"&&schema==SnapshotSchema&&build==ExpeditionBuild,
+    const bool generated=magic=="ROUGHSHOD CANYON 2";
+    snapshot::require((generated||magic=="DEATHWARD LIVE 1")&&schema==SnapshotSchema&&build==ExpeditionBuild,
         "Expedition was saved by an incompatible game build. Save preserved; use its original build to continue.");
     snapshot::require(fingerprint==mechanics->fingerprint(),"Expedition mechanics have changed. Save preserved.");
     float health=1;in(health);snapshot::require(std::isfinite(health)&&health>=.05f&&health<=4);
@@ -34,9 +140,20 @@ ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pendi
     snapshot::require(int(result.hub)>=0&&int(result.hub)<=int(HubKind::Redstone));
     result.applied.validate();result.draft.validate();if(result.next)result.next->validate();
     snapshot::require(result.applied.mechanicsFingerprint==fingerprint&&result.draft.mechanicsFingerprint==fingerprint);
-    result.run=SnapshotAccess::empty();in(*result.run);in.end();
+    result.run=SnapshotAccess::empty();in(*result.run);
+    if(generated)result.dust=readDust(in);
+    in.end();
     result.run->content=mechanics->withRegularHealthMultiplier(health);
-    validate(*result.run,pending);SnapshotAccess::rebuild(*result.run);result.canyonRiver=SnapshotAccess::river(*result.run);
+    validate(*result.run,pending);
+    if(generated)restoreCanyon(*result.run);
+    SnapshotAccess::rebuild(*result.run);
+    // The derived name is not part of the archive. Match Simulation's
+    // floor variant instead of displaying the unmodified region name.
+    if(generated) {
+        auto &s=*result.run;
+        s.arena.profile.name=s.content->configureFloor(s.expedition.profileOnFloor(s.floor),s.arena.visualSeed).name;
+    }
+    result.canyonRiver=SnapshotAccess::river(*result.run);
     return result;
 }
 }

@@ -3,9 +3,42 @@
 #include "raymath.h"
 #include "rlgl.h"
 #include <algorithm>
+#ifndef __EMSCRIPTEN__
+#include "external/glad.h" // raylib's OpenGL 3.3 loader
+#endif
 
 namespace dw {
 namespace {
+// main.js uses additive Three.Points with the soft texture. All particles
+// share one colour, so the unused scene alpha can hold their summed coverage.
+// Resolve it with the scene, then add the linear radiance in basinLinear().
+constexpr const char *DustVertex = R"GLSL(#version 330
+uniform mat4 mvp;
+uniform vec3 origin;
+uniform vec3 offsets[140];
+void main() {
+    gl_Position=mvp*vec4(origin+offsets[gl_VertexID],1.);
+    gl_PointSize=2.5;
+}
+)GLSL";
+constexpr const char *DustFragment = R"GLSL(#version 330
+uniform sampler2D texture0;
+out vec4 finalColor;
+void main() {
+    vec4 texel=texture(texture0,gl_PointCoord);
+    finalColor=vec4(0.,0.,0.,texel.r*texel.a);
+}
+)GLSL";
+// The world stores display-space colour. Encode the source linear
+// emission in the shared HDR target without clipping the highlights.
+constexpr const char *CampFragment = R"GLSL(#version 330
+in vec4 fragColor;
+out vec4 finalColor;
+void main() {
+    vec3 c=fragColor.r>.5 ? vec3(3.,1.22,.13) : vec3(3.,.36,.025);
+    finalColor=vec4(1.055*pow(c,vec3(1./2.4))-.055,1.);
+}
+)GLSL";
 constexpr const char *SilhouetteVertex = R"GLSL(#version 330
 in vec3 vertexPosition;
 uniform mat4 mvp;
@@ -94,6 +127,43 @@ uniform sampler2D bloomMap;
 uniform sampler2D depthMap;
 uniform vec2 texel;
 uniform vec2 nearFar;
+uniform int basinView;
+uniform sampler2D canyonShadow;
+uniform mat4 canyonProjection;
+uniform vec3 canyonSun;
+uniform int hasDust;
+uniform vec4 campSprite;
+uniform sampler2D campGlow;
+)GLSL"
+R"GLSL(
+vec3 basinLinear(vec2 v) {
+    vec4 raw=texture(texture0,v);
+    vec3 c=max(raw.rgb,vec3(0.));
+    vec3 base=mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
+    // Add the depth-tested billboard before the lens and bloom taps.
+    if(campSprite.w>0.) {
+        vec2 delta=(v-campSprite.xy)*vec2(textureSize(texture0,0))/campSprite.w;
+        if(dot(delta,delta)<.26 && textureLod(depthMap,v,0.).r>=campSprite.z) {
+            vec4 mask=textureLod(campGlow,.5+delta,max(0.,log2(128./campSprite.w)));
+            base+=vec3(1.,.152926152,.002428216)*mask.r*mask.a;
+        }
+    }
+    // THREE.Color(0xffdf8e) in the linear scene target.
+    return base+(hasDust!=0 ? vec3(1.,.73791041,.27049779)*raw.a : vec3(0.));
+}
+float scatterVisibility(vec3 q) {
+    vec2 size=vec2(textureSize(canyonShadow,0)), at=q.xy*size-.5;
+    vec2 f=fract(at), p=floor(at)+.5;
+    float a=step(q.z,texture(canyonShadow,p/size).r);
+    float b=step(q.z,texture(canyonShadow,(p+vec2(1.,0.))/size).r);
+    float c=step(q.z,texture(canyonShadow,(p+vec2(0.,1.))/size).r);
+    float d=step(q.z,texture(canyonShadow,(p+vec2(1.))/size).r);
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+}
+float eyeDepth(float depth) {
+    if (basinView!=0) return mix(nearFar.x,nearFar.y,depth);
+    return nearFar.x*nearFar.y/(nearFar.y-depth*(nearFar.y-nearFar.x));
+}
 uniform float fogStart;
 uniform float focusDistance;
 uniform int fogEnabled;
@@ -118,7 +188,7 @@ float dustNoise(vec2 p) {
 vec3 stormColor(vec3 c,vec2 uv) {
     if (sandstorm <= 0.) return c;
     float depth=texture(depthMap,uv).r;
-    float eye=nearFar.x*nearFar.y/(nearFar.y-depth*(nearFar.y-nearFar.x));
+    float eye=eyeDepth(depth);
     vec4 world=inverseViewProjection*vec4(uv*2.-1.,depth*2.-1.,1.);
     vec2 p=world.xz/world.w-vec2(7.5,2.4)*weatherTime;
     // Two scales of advected dust give broad gusts and broken, softer edges.
@@ -152,7 +222,7 @@ vec3 antialias(vec2 uv) {
 }
 float inkDepth(vec2 uv) {
     float d = texture(depthMap,uv).r;
-    return nearFar.x*nearFar.y/(nearFar.y-d*(nearFar.y-nearFar.x));
+    return eyeDepth(d);
 }
 float inkEdge(vec2 uv, float radius) {
     float center = inkDepth(uv);
@@ -548,13 +618,55 @@ void main() {
         c/=1.+max(c-.80,vec3(0.))*.45;
         if (fogEnabled != 0) {
             float depth=texture(depthMap,uv).r;
-            float eye=nearFar.x*nearFar.y/(nearFar.y-depth*(nearFar.y-nearFar.x));
+            float eye=eyeDepth(depth);
             float haze=.28*(1.-exp(-max(eye-fogStart,0.)/65.));
             c=mix(c,vec3(.64,.66,.65),haze);
         }
         float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
         c+=grain*.0025;
         c*=1.-smoothstep(.35,.75,length(uv-.5))*.06;
+        finalColor=vec4(clamp(stormColor(c,uv),0.,1.),1.);
+        return;
+    }
+    if (basinView!=0) {
+        // canyon.js lens. Reconstruct orthographic world positions with the
+        // actual raylib clip planes, then use the reference's world distances.
+        float depth=texture(depthMap,uv).r;
+        vec3 pos=(inverseViewProjection*vec4(uv*2.-1.,depth*2.-1.,1.)).xyz;
+        vec3 ray=normalize(inverseViewProjection[2].xyz);
+        float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+        vec2 ratio=vec2(texel.x/texel.y,1.);
+        float coc=smoothstep(.29,.54,abs(uv.y-.51))*.17;
+        float center=inkDepth(uv),ao=0.;
+        vec3 c=basinLinear(uv),glow=vec3(0.);
+        for(int i=0;i<12;i++){
+            float a=float(i)*2.39996;
+            vec2 tap=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/12.)*ratio;
+            if(coc>.03)c+=basinLinear(uv+tap*.012*coc);
+            glow+=max(vec3(0.),basinLinear(uv+tap*.025)-.68);
+            float diff=(center-inkDepth(uv+tap*.022))*(150./149.9);
+            ao+=smoothstep(.07,.38,diff)*(1.-smoothstep(.47,2.,diff));
+        }
+        c/=coc>.03?13.:1.;
+        c*=1.-min(.47,ao*.09);
+        float scatter=0.;
+        for(int i=0;i<16;i++){
+            vec3 sampleAt=pos-ray*(float(i)+noise)*.56;
+            vec3 q=(canyonProjection*vec4(sampleAt,1.)).xyz*.5+.5;
+            float haze=.61+.21*sin(sampleAt.x*1.3+sampleAt.z*.68-weatherTime*.39)
+                       +.18*cos(.71*sampleAt.x+weatherTime*.61);
+            scatter+=scatterVisibility(q)*haze*(1.-smoothstep(.2,7.,sampleAt.y));
+        }
+        c+=glow*.038;
+        float dusk=dot(canyonSun,vec3(.37,.4,.23));
+        float veil=pow(max(0.,1.-length((uv-vec2(.12,1.06))*.92)),3.);
+        c+=canyonSun*vec3(1.,.79,.61)*(scatter*.003+veil*.07)*dusk;
+        c+=vec3(.008,.015,.037)*(1.-smoothstep(.02,.4,c.r));
+        c*=.78;
+        c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);
+        c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,.94);
+        c+=vec3(.007,.005,.009)+(noise-.5)*.009;
+        c=mix(1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,12.92*c,lessThanEqual(c,vec3(.0031308)));
         finalColor=vec4(clamp(stormColor(c,uv),0.,1.),1.);
         return;
     }
@@ -608,6 +720,36 @@ RenderTexture2D target(int width, int height, bool depth) {
     SetTextureWrap(result.texture, TEXTURE_WRAP_CLAMP);
     return result;
 }
+// Dust Devils resolves its two-sample scene target before the lens pass.
+// rlgl exposes the blit and attachment APIs but only single-sample allocation.
+void releaseSamples(RenderTexture2D &target) {
+    if (target.texture.id) glDeleteRenderbuffers(1,&target.texture.id);
+    if (target.id) rlUnloadFramebuffer(target.id); // also releases the depth attachment
+    target={};
+}
+RenderTexture2D basinSamples(RenderTexture2D scene) {
+    auto width=scene.texture.width,height=scene.texture.height;
+    RenderTexture2D result{};
+    result.id=rlLoadFramebuffer();
+    if (!result.id) return {};
+    auto attach=[&](unsigned format,int slot) {
+        unsigned id=0;
+        glGenRenderbuffers(1,&id);
+        glBindRenderbuffer(GL_RENDERBUFFER,id);
+        glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,format,width,height);
+        glBindRenderbuffer(GL_RENDERBUFFER,0);
+        rlFramebufferAttach(result.id,id,slot,RL_ATTACHMENT_RENDERBUFFER,0);
+        return Texture2D{id,width,height,1,0};
+    };
+    result.texture=attach(scene.texture.format==PIXELFORMAT_UNCOMPRESSED_R16G16B16A16 ? GL_RGBA16F : GL_RGBA8,
+                          RL_ATTACHMENT_COLOR_CHANNEL0);
+    result.depth=attach(GL_DEPTH_COMPONENT24,RL_ATTACHMENT_DEPTH);
+    if (!rlFramebufferComplete(result.id)) {
+        releaseSamples(result);
+        TraceLog(LOG_WARNING,"CANYON: Two-sample target unavailable, using single-sample rendering");
+    }
+    return result;
+}
 void screenQuad(Texture2D texture, int width, int height) {
     // Each framebuffer pass flips its input once; all intermediate images stay upright.
     DrawTexturePro(texture, {0, 0, float(texture.width), -float(texture.height)},
@@ -618,14 +760,19 @@ PostProcess::~PostProcess() {
     unload();
 }
 void PostProcess::unload() {
+    releaseSamples(basinSamples_);
+    triedBasinSamples_=false;
     for (auto texture : {scene_, bloom_[0], bloom_[1], silhouette_})
         if (texture.id)
             UnloadRenderTexture(texture);
-    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_})
+    if(dustArray_)rlUnloadVertexArray(dustArray_);
+    dustArray_=0;
+    dustCount_=0;
+    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_})
         if (shader.id && shader.id != rlGetShaderIdDefault())
             UnloadShader(shader);
     scene_ = bloom_[0] = bloom_[1] = {};
-    composite_ = filter_ = {};
+    composite_ = filter_ = dustShader_ = campShader_ = {};
     silhouette_ = {};
     silhouetteShader_ = outlineShader_ = {};
     width_ = height_ = 0;
@@ -658,20 +805,29 @@ void PostProcess::resize(int width, int height) {
         TraceLog(LOG_WARNING, "POST: Framebuffer unavailable; using direct world rendering");
     }
 }
-void PostProcess::begin(Color background, float focusDistance, bool artPoc, VisualStyle visualStyle) {
+void PostProcess::begin(Color background, float focusDistance, bool artPoc, VisualStyle visualStyle, bool basin) {
+    basin_=basin;
+    dustCount_=0;
+    campSprite_={};
+    campGlow_={};
+    basinDepth_={};
     resize(std::max(1, GetRenderWidth()), std::max(1, GetRenderHeight()));
     focusDistance_ = focusDistance;
     artPoc_ = artPoc;
     visualStyle_ = visualStyle;
     sandstorm_ = 0;
     active_ = ready();
+    if (active_ && basin_ && !triedBasinSamples_) {
+        triedBasinSamples_=true;
+        basinSamples_=basinSamples(scene_);
+    }
     if (active_)
-        BeginTextureMode(scene_);
+        BeginTextureMode(basin_ && basinSamples_.id ? basinSamples_ : scene_);
     ClearBackground(background);
 }
 void PostProcess::sandstorm(float strength, float time) {
     sandstorm_ = std::clamp(strength, 0.f, 1.f);
-    if (sandstorm_ <= 0)
+    if (sandstorm_ <= 0 && !basin_)
         return;
     weatherTime_ = time;
     inverseViewProjection_ = MatrixInvert(MatrixMultiply(rlGetMatrixModelview(), rlGetMatrixProjection()));
@@ -687,11 +843,96 @@ void PostProcess::filter(Texture2D source, RenderTexture2D destination, int extr
     EndShaderMode();
     EndTextureMode();
 }
+void PostProcess::drawCamp(const CanyonCamp &camp,Texture2D glow) {
+    if(!active_ || !basin_ || !glow.id)return;
+    if(!campShader_.id)campShader_=loadWorldShader(nullptr,CampFragment);
+    if(!campShader_.id || campShader_.id==rlGetShaderIdDefault())return;
+    const auto p=camp.ring;
+    const auto projection=rlGetMatrixProjection();
+    const auto center=Vector3Transform({p.x,p.y+.89f,p.z},MatrixMultiply(rlGetMatrixModelview(),projection));
+    campSprite_={.5f+.5f*center.x,.5f+.5f*center.y,.5f+.5f*center.z,camp.halo*height_*.5f*projection.m5};
+    campGlow_=glow;
+    rlDrawRenderBatchActive();
+    rlDisableDepthMask();
+    rlSetTexture(glow.id);
+    rlBegin(RL_QUADS);
+    rlColor4ub(0x23,0x0f,0x18,217);
+    for(Vector2 uv:std::array<Vector2,4>{{{0,0},{0,1},{1,1},{1,0}}}) {
+        rlTexCoord2f(uv.x,uv.y);
+        rlVertex3f(p.x+3.5f*(uv.x-.5f),p.y+.012f,p.z+3.5f*(uv.y-.5f));
+    }
+    rlEnd();
+    rlSetTexture(0);
+    rlDrawRenderBatchActive();
+    rlEnableDepthMask();
+    // Batch the source OctahedronGeometry(1) meshes. Depth writes allow
+    // the ring, actor, terrain and sparks to occlude each other.
+    BeginShaderMode(campShader_);
+    rlBegin(RL_TRIANGLES);
+    for(size_t i=0;i<camp.sparks.size();++i) {
+        const auto &s=camp.sparks[i];
+        const float sn=std::sin(s.turn),cs=std::cos(s.turn);
+        const auto c=Vector3Add(p,s.position);
+        const Vector3 x{cs*s.scale.x,sn*s.scale.x,0},y{-sn*s.scale.y,cs*s.scale.y,0},z{0,0,s.scale.z};
+        const Vector3 rim[]{x,y,Vector3Negate(x),Vector3Negate(y)};
+        auto emit=[&](Vector3 a){rlVertex3f(c.x+a.x,c.y+a.y,c.z+a.z);};
+        rlColor4ub(i%2?255:0,0,0,255);
+        for(int j=0;j<4;++j) {
+            emit(rim[j]);emit(rim[(j+1)%4]);emit(z);
+            emit(rim[(j+1)%4]);emit(rim[j]);emit(Vector3Negate(z));
+        }
+    }
+    rlEnd();
+    EndShaderMode();
+}
+void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow) {
+    if(!active_ || !basin_ || !glow.id)return;
+    if(!dustShader_.id) {
+        dustShader_=loadWorldShader(DustVertex,DustFragment);
+        dustArray_=rlLoadVertexArray();
+    }
+    if(!dustArray_ || !dustShader_.id || dustShader_.id==rlGetShaderIdDefault())return;
+    static_assert(sizeof(Vector3)==3*sizeof(float) && std::tuple_size_v<CanyonDust::Cloud> == 140);
+    rlDrawRenderBatchActive();
+    rlColorMask(false,false,false,true);
+    const float zero[4]={};
+    glClearBufferfv(GL_COLOR,0,zero);
+    rlDisableDepthMask();
+    BeginBlendMode(BLEND_ADD_COLORS);
+    rlEnableShader(dustShader_.id);
+    rlSetUniformMatrix(dustShader_.locs[SHADER_LOC_MATRIX_MVP],
+                       MatrixMultiply(rlGetMatrixModelview(),rlGetMatrixProjection()));
+    rlSetUniform(GetShaderLocation(dustShader_,"origin"),&origin,SHADER_UNIFORM_VEC3,1);
+    rlSetUniform(GetShaderLocation(dustShader_,"offsets[0]"),cloud.data(),SHADER_UNIFORM_VEC3,int(cloud.size()));
+    rlActiveTextureSlot(0);
+    rlEnableTexture(glow.id);
+    rlEnableVertexArray(dustArray_);
+#ifndef __EMSCRIPTEN__
+    glEnable(GL_PROGRAM_POINT_SIZE);
+#endif
+    glDrawArrays(GL_POINTS,0,int(cloud.size()));
+#ifndef __EMSCRIPTEN__
+    glDisable(GL_PROGRAM_POINT_SIZE);
+#endif
+    rlDisableVertexArray();
+    rlDisableTexture();
+    rlDisableShader();
+    EndBlendMode();
+    rlEnableDepthMask();
+    rlColorMask(true,true,true,true);
+    dustCount_=int(cloud.size());
+}
 void PostProcess::end() {
     if (!active_)
         return;
+    if (basin_ && basinSamples_.id) {
+        rlDrawRenderBatchActive();
+        rlBindFramebuffer(RL_READ_FRAMEBUFFER,basinSamples_.id);
+        rlBindFramebuffer(RL_DRAW_FRAMEBUFFER,scene_.id);
+        rlBlitFramebuffer(0,0,width_,height_,0,0,width_,height_,GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+    }
     EndTextureMode();
-    if (visualStyle_ == VisualStyle::Original) {
+    if (visualStyle_ == VisualStyle::Original && !basin_) {
         filter(scene_.texture, bloom_[0], 1, {});
         filter(bloom_[0].texture, bloom_[1], 0, {2.0f, 0});
         filter(bloom_[1].texture, bloom_[0], 0, {0, 2.0f});
@@ -703,17 +944,31 @@ void PostProcess::end() {
     SetShaderValue(composite_, GetShaderLocation(composite_, "focusDistance"), &focusDistance_, SHADER_UNIFORM_FLOAT);
     const int fogEnabled = focusDistance_ > 0, artEnabled = artPoc_;
     const int style = int(visualStyle_);
+    const int basin = basin_;
+    SetShaderValue(composite_, GetShaderLocation(composite_, "basinView"), &basin, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "visualStyle"), &style, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "artEnabled"), &artEnabled, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "nearFar"), &nearFar, SHADER_UNIFORM_VEC2);
     SetShaderValue(composite_, GetShaderLocation(composite_, "fogStart"), &fogStart, SHADER_UNIFORM_FLOAT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "fogEnabled"), &fogEnabled, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "sandstorm"), &sandstorm_, SHADER_UNIFORM_FLOAT);
-    if (sandstorm_ > 0) {
+    if (sandstorm_ > 0 || basin_) {
         SetShaderValue(composite_, GetShaderLocation(composite_, "weatherTime"), &weatherTime_, SHADER_UNIFORM_FLOAT);
         SetShaderValueMatrix(composite_, GetShaderLocation(composite_, "inverseViewProjection"), inverseViewProjection_);
     }
+    if (basin_) {
+        SetShaderValue(composite_,GetShaderLocation(composite_,"campSprite"),&campSprite_,SHADER_UNIFORM_VEC4);
+        const int hasDust=dustCount_>0;
+        SetShaderValue(composite_, GetShaderLocation(composite_, "hasDust"), &hasDust, SHADER_UNIFORM_INT);
+        const Vector3 sun=basinDepth_.id ? basinSun_ : Vector3{};
+        SetShaderValue(composite_, GetShaderLocation(composite_, "canyonSun"), &sun, SHADER_UNIFORM_VEC3);
+        SetShaderValueMatrix(composite_, GetShaderLocation(composite_, "canyonProjection"), basinProjection_);
+    }
     BeginShaderMode(composite_);
+    if(basin_ && campSprite_.w>0)
+        SetShaderValueTexture(composite_,GetShaderLocation(composite_,"campGlow"),campGlow_);
+    if (basin_ && basinDepth_.id)
+        SetShaderValueTexture(composite_,GetShaderLocation(composite_,"canyonShadow"),basinDepth_);
     SetShaderValueTexture(composite_, GetShaderLocation(composite_, "bloomMap"), bloom_[0].texture);
     SetShaderValueTexture(composite_, GetShaderLocation(composite_, "depthMap"), scene_.depth);
     screenQuad(scene_.texture, GetScreenWidth(), GetScreenHeight());

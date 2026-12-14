@@ -1,10 +1,14 @@
 # DeathWard audio
 
+## Transferred canyon player cue
+
+The canyon junction, crossing, generated floor and expedition use the original Dust Devils Web Audio graph rendered as `canyon-shot-44100.f32` and `canyon-shot-48000.f32`. Each file contains 110 ms of mono little-endian 32-bit floating-point samples. Only the player cue changes. See the [render and playback checks](../../docs/reports/dust-devils/sound/README.md).
+
 ## Recorded revolver
 
 Gunfire now uses `revolver.wav`, prepared from the user’s `trailer/Revolver Gun Shot.mp3` download. The matching archive also contained `Revolver Gun Shot.wav`; that original stereo PCM recording is retained in `trailer/` and used instead of decoding the MP3 again. Original asset rights apply.
 
-`scripts/import_revolver_audio.py` converts it to positional mono, removes229ms of leading silence, retains the report and decay down to -60dBFS RMS with50ms padding, and applies constant gain with peak headroom. The packaged PCM16/44.1kHz clip lasts1.241seconds. Short fades only affect the quiet preroll and tail. There is one supplied take; runtime pitch varies between0.98 and1.02. No synthetic extra shots, compression or added reverb are used. Player and ordinary enemy gun-shot cues share it at their existing gains. Monster attacks, impacts, music and ambience keep their existing sounds.
+`scripts/import_revolver_audio.py` converts it to positional mono, removes229ms of leading silence, retains the report and decay down to -60dBFS RMS with50ms padding, and applies constant gain with peak headroom. The packaged PCM16/44.1kHz clip lasts1.241seconds. Short fades only affect the quiet preroll and tail. There is one supplied take; runtime pitch varies between0.98 and1.02. No synthetic extra shots, compression or added reverb are used. Ordinary enemy cues and the player outside the transferred canyon share it at their existing gains. Monster attacks, impacts, music and ambience keep their existing sounds.
 
 Regenerate with NumPy installed:
 

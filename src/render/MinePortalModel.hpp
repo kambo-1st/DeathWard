@@ -40,12 +40,16 @@ class MinePortalModel {
         if(!std::filesystem::is_regular_file(path)){TraceLog(LOG_ERROR,"Mine portal missing: %s",path.string().c_str());return false;}
         model_=LoadModel(path.string().c_str());return ready();
     }
-    void draw(Vector3 center,Vector3 facing,Shader shader={},Texture2D shadowMap={}) {
+    void draw(Vector3 center,Vector3 facing,Shader shader={},Texture2D shadowMap={},bool railGate=false) {
         if(!prepare())return;
         const auto rotation=MatrixRotateY(std::atan2(facing.x,facing.z));
-        const auto transform=MatrixMultiply(MatrixMultiply(model_.transform,rotation),MatrixTranslate(center.x,.02f,center.z));
+        const auto shape=railGate?MatrixMultiply(model_.transform,MatrixScale(1.34f,1.34f,1.34f)):model_.transform;
+        const auto transform=MatrixMultiply(MatrixMultiply(shape,rotation),MatrixTranslate(center.x,.02f,center.z));
         rlDrawRenderBatchActive();rlDisableBackfaceCulling();
         for(int i=0;i<model_.meshCount;++i) {
+            // The final two-triangle blackout belongs to the secret mine.
+            // A rail gate has moving doors and must open all the way.
+            if(railGate&&model_.meshes[i].triangleCount==2)continue;
             auto material=model_.materials[model_.meshMaterial[i]];
             std::array<MaterialMap,12> maps;std::copy_n(material.maps,maps.size(),maps.begin());material.maps=maps.data();
             if(shader.id){material.shader=shader;maps[MATERIAL_MAP_METALNESS].texture=shadowMap;}

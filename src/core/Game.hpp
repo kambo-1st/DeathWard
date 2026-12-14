@@ -1,6 +1,8 @@
 #pragma once
 #include "combat/Simulation.hpp"
 #include "core/BalancePreset.hpp"
+#include "core/CanyonMap.hpp"
+#include "core/CanyonDust.hpp"
 #include "overrides/OverrideProfile.hpp"
 #include "core/VisualSettings.hpp"
 #include "core/VisualStyle.hpp"
@@ -150,6 +152,10 @@ enum class Action {
 class Game {
   public:
     struct Exhibition {
+        int population() const {
+            if(!canyonFloor) return enemyCopies;
+            return overrides?overrides->canyonPopulation:OverrideProfile::DefaultCanyonPopulation;
+        }
         BalancePreset preset;
         VisualSettings visuals;
         AudioSettings audio;
@@ -160,6 +166,7 @@ class Game {
         bool attract=false, wakeInputBlocked=false;
         Vector2 lastPointer{};
         bool development=false;
+        bool canyonJunction=false,canyonCrossing=false,canyonFloor=false,canyonExpedition=false;
         int frameCap=60; // Rendering only; zero means uncapped.
         std::optional<OverrideProfile> overrides;
         std::optional<BalancePreset> overrideBaseline;
@@ -168,7 +175,9 @@ class Game {
         uint64_t overrideEpoch=0;
     };
     std::optional<Exhibition> exhibition;
-    void enableExhibition(bool development=false,int frameCap=60);
+    void enableExhibition(bool development=false,int frameCap=60,bool canyonJunction=false,bool canyonCrossing=false,bool canyonFloor=false);
+    bool canyonExpedition() const { return exhibition && exhibition->canyonExpedition; }
+    void enableCanyonExpedition(bool development,std::optional<int> frameCap={},const OverrideProfile *start=nullptr);
     bool shortDevelopment() const { return exhibition && exhibition->development; }
     void setDevelopmentFrameCap(int cap);
     void restartExhibition(bool title);
@@ -284,6 +293,14 @@ class Game {
     bool editorRequested = false;
     Screen screen = Screen::Hub;
     RunSummary lastSummary;
+    CanyonMap canyonMap;
+    CanyonDust canyonDust;
+    double canyonSceneTime = 0;
+    bool mineMapActive() const {
+        return run && (!exhibition || !exhibition->overrides || exhibition->overrides->canyonMineMap) &&
+               CanyonMap::ownsMineMap(*run);
+    }
+    bool updateCanyonMap();
     Camera3D camera{};
     AudioSettings audioSettings;
     VisualSettings visualSettings;
@@ -369,6 +386,7 @@ class Game {
     Vector3 cameraOffset() const;
     Vector3 cameraFocus() const;
     void updateCameraInput(float dt);
+    void updateFrame(float dt,const SceneryPicker &pickScenery);
     void snapCamera();
     void resetPointerInput();
     void debugInput();
@@ -386,7 +404,7 @@ class Game {
     std::optional<RetrySetup> retrySetup_;
     std::string balanceRestoreError_, balancePathBeforeEdit_;
     void initializeBalance();
-    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true);
+    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0);
     void useDefaultZoom();
     void archiveBalance(const BalancePreset &preset) const;
     void startExpedition(std::unique_ptr<Simulation> candidate, bool retry = false);

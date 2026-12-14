@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/LobFlight.hpp"
 
 namespace dw {
 bool Simulation::flushDannyShots(Enemy &e) {
@@ -28,7 +29,7 @@ void Simulation::dannyAttack(Enemy &e) {
         const auto jitter=mul(rotateY({1,0,0},combatRng.real(0,2*Pi)),combatRng.real(0,p.scatter));
         auto velocity=mul(add(mul(aim,p.shotSpeed),jitter),p.scale*30);
         velocity.y=-combatRng.real(p.fallMin,p.fallMax)*1.5f;
-        const float size=.9f+.4f*float(combatRng.bounded(2))+combatRng.real(0,.05f);
+        const float size=rollLobScale(combatRng);
         Event shot;shot.hostile=true;shot.context.sourceEntity=e.id;
         shot.position=shot.origin={e.position.x,p.shotHeight,e.position.z};
         shot.direction=unit(velocity);shot.speed=length(velocity);shot.damage=p.shotDamage;

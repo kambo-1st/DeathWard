@@ -1,4 +1,7 @@
 #include "render/WesternScene.hpp"
+#include "render/CanyonLight.hpp"
+#include "world/CanyonEncounter.hpp"
+#include "world/CanyonMesaDressing.hpp"
 #include "platform/Assets.hpp"
 #include "raymath.h"
 #include "render/ShaderPlatform.hpp"
@@ -9,7 +12,7 @@
 
 namespace dw {
 namespace {
-constexpr std::array<const char *, size_t(WesternAsset::Count)> Names{
+constexpr std::array<const char *, size_t(WesternAsset::Scrub)> Names{
     "crate",       "barrel",   "sacks",      "woodpile",     "lantern",      "coffin",
     "cart",        "fence",    "saloon",     "jail",         "church",       "station",
     "water_tower", "well",     "rail",       "ground",       "rock_a",       "rock_b",
@@ -47,16 +50,26 @@ void main() {
     vec4 surface = texture(texture0, uv) * colDiffuse;
     if(canyonAccent == 1) surface.rgb=mix(surface.rgb,vec3(.70,.56,.16),.8);
     if(canyonAccent == 2) surface.rgb=mix(surface.rgb,vec3(.33,.43,.12),.35);
-    if(canyonAccent == 3)surface.rgb=mix(surface.rgb,vec3(.5,.34,.22),.4);
+    if(canyonAccent == 3)surface.rgb=basinSun!=0 ?
+        mix(surface.rgb,vec3(.78,.34,.17),.79) : mix(surface.rgb,vec3(.5,.34,.22),.4);
+    if(canyonAccent >= 6) {
+        vec3 base=canyonAccent==6 ? vec3(.36,.39,.16) : canyonAccent==7 ? vec3(.45,.46,.20) : vec3(.69,.34,.125);
+        vec3 tip=canyonAccent==6 ? vec3(.69,.64,.17) : canyonAccent==7 ? vec3(.92,.71,.19) : vec3(1.,.73,.16);
+        surface=vec4(mix(base,tip,smoothstep(.35,1.,uv.y)),1.);
+    }
+    if(canyonAccent == 5)surface.rgb=mix(surface.rgb,vec3(.53,.58,.18),.58);
     if(canyonAccent == 4)surface.rgb=mix(surface.rgb,vec3(.24,.38,.10),.78);
     surface.rgb = groundSurface(surface.rgb,world);
     if (surface.a < 0.02) discard;
     surface = playerOcclusionSurface(world,surface);
     vec3 litNormal = gl_FrontFacing ? normalize(normal) : -normalize(normal);
     finalColor = vec4(worldSurfaceColor(surface.rgb) * (westernDaylight(litNormal,missionSun,missionVisibility(world,litNormal))+missionFireLight(world,litNormal)), surface.a);
+    finalColor.rgb=campOnWestern(finalColor.rgb,worldSurfaceColor(surface.rgb),world,litNormal);
 }
 )GLSL";
-int desertAccentFor(WesternAsset asset) {
+int desertAccentFor(WesternAsset asset,bool basin) {
+    if(isCrown(asset)) return 6+int(asset)-int(WesternAsset::Scrub);
+    if (basin && asset==WesternAsset::Bush) return 5;
     if (asset == WesternAsset::GrassB)
         return 1;
     if(asset==WesternAsset::DesertGrass)return 4;
@@ -96,6 +109,8 @@ void WesternScene::unload() {
             if (texture.id && texture.id != rlGetTextureIdDefault() && textures.insert(texture.id).second)
                 UnloadTexture(texture);
         }
+    if(scrub_.meshCount) UnloadModel(scrub_);
+    scrub_={};
     if (model_.meshCount)
         UnloadModel(model_);
     if (shader_.id)
@@ -123,7 +138,7 @@ bool WesternScene::load(const std::filesystem::path &directory) {
         TraceLog(LOG_WARNING, "WESTERN: Asset pack unavailable; using primitive scenery");
         return false;
     }
-    std::array<bool, size_t(WesternAsset::Count)> found{};
+    std::array<bool, Names.size()> found{};
     std::string name;
     bool valid = true;
     int expectedMeshes = 0;
@@ -156,7 +171,8 @@ bool WesternScene::load(const std::filesystem::path &directory) {
         model_ = LoadModel((directory / "western.glb").string().c_str());
         valid = model_.meshCount == expectedMeshes;
     }
-    for (const auto &asset : assets_) {
+    for (size_t iAsset=0;iAsset<Names.size();++iAsset) {
+        const auto &asset=assets_[iAsset];
         if (!valid)
             break;
         BoundingBox actual = GetMeshBoundingBox(model_.meshes[asset.firstMesh]);
@@ -231,6 +247,7 @@ void WesternScene::prepare(const Arena &arena) {
         {layoutSignature^=std::bit_cast<uint32_t>(coordinate);layoutSignature*=1099511628211ULL;}
     if (lastLayoutSignature_!=layoutSignature || lastArena_ != &arena || lastSeed_ != arena.visualSeed || lastTheme_ != arena.theme ||
         terrainField_ != arena.canyon) {
+        lighting_.setBasinSun(arena.isCanyonJunction());
         generate(arena);
         std::vector<Box> groundRocks;
         for (const auto &p : placements_)
@@ -241,8 +258,16 @@ void WesternScene::prepare(const Arena &arena) {
             terrainMaterial_.maps[MATERIAL_MAP_OCCLUSION].texture = ground_.texture();
         Random densityRandom(arena.visualSeed ^ 0x7665676574617465ULL);
         Random extraDensityRandom(arena.visualSeed ^ 0x64656e7365353030ULL);
+        int plantThreshold=0;
         for (auto &p : placements_)
-            if (isVegetation(p.asset))
+            if (isCrown(p.asset)) {
+                // Leaves immediately follow their root. Density hides the
+                // whole group, including shadows, without another RNG draw.
+                p.vegetationLevel=plantThreshold;
+            } else if (arena.isCanyonJunction() && isVegetation(p.asset)) {
+                const bool extra = p.vegetationLevel > 100;
+                plantThreshold=p.vegetationLevel = (extra ? 251 : 1) + int((extra ? extraDensityRandom : densityRandom).bounded(250));
+            } else if (isVegetation(p.asset))
                 p.vegetationLevel = (p.vegetationLevel ? p.vegetationLevel : 1) +
                     int((p.vegetationLevel>200?extraDensityRandom:densityRandom).bounded(100));
         allPlacements_ = std::move(placements_);
@@ -281,7 +306,7 @@ void WesternScene::applyVegetationDensity() {
 }
 int WesternScene::vegetationCount() const {
     return int(std::count_if(placements_.begin(), placements_.end(),
-                             [](const auto &p) { return isVegetation(p.asset); }));
+                             [](const auto &p) { return isVegetation(p.asset) && !isCrown(p.asset); }));
 }
 void WesternScene::generate(const Arena &arena) {
     placements_.clear();
@@ -289,6 +314,146 @@ void WesternScene::generate(const Arena &arena) {
     lighting_.invalidate();
     if (arena.theme == MissionTheme::Canyon && arena.canyon) {
         generateCanyon(arena);
+        if (arena.isCanyonJunction()) {
+            if (!loaded()) return;
+            auto place = [&](WesternAsset asset,Vector3 base,float yaw,float scale,int owner=0) {
+                const auto size = mul(sub(assetBounds(asset).max,assetBounds(asset).min),scale);
+                const float c=std::abs(std::cos(yaw)),s=std::abs(std::sin(yaw));
+                const Vector3 pad{(size.x*c+size.z*s)*.5f,0,(size.z*c+size.x*s)*.5f};
+                const bool solid=asset==WesternAsset::Cart || asset==WesternAsset::Crate;
+                placements_.push_back({asset,{sub(base,pad),add(add(base,pad),{0,size.y,0})},yaw,false,solid?-1:owner,scale});
+            };
+            if (arena.isCanyonCrossing()) {
+                using C=CanyonCrossing;
+                const auto &crossing=*arena.canyon->basin()->crossing;
+                const auto lamp=assetBounds(WesternAsset::Lantern);
+                auto lantern=[&](Vector3 foot,float size,int owner) {
+                    const float height=.69f*size;
+                    place(WesternAsset::Lantern,foot,0,height/(lamp.max.y-lamp.min.y),owner);
+                    crossingLanterns_.push_back({foot.x,foot.y+.31f*size,foot.z,size});
+                };
+                // Sample the top of the Synty handrail at the four source
+                // endpoints. The native rail is slightly wider than the span.
+                for(const auto &chunk:terrain_) if(chunk.deck)
+                    for(float x:{-6.f,6.f}) for(float z:{-1.61f,1.61f}) {
+                        const auto top=GetRayCollisionMesh({{x,8,z},{0,-1,0}},chunk.mesh,MatrixIdentity());
+                        if(top.hit && top.point.y>crossing.deck(x)+.65f)
+                            lantern(top.point,.78f,-1);
+                    }
+                auto detail=[&](int room,Vector3 p,float yaw,const MesaAnchor &anchor) {
+                    const bool cactus=anchor.kind==MesaDetail::Cactus;
+                    const auto asset=cactus ? WesternAsset::FlowerCactus : WesternAsset::RockA;
+                    const auto bounds=assetBounds(asset);
+                    const auto size=sub(bounds.max,bounds.min);
+                    // Source rock centres sit at cap height. Bury each
+                    // native base to expose the corresponding upper half.
+                    const float scale=cactus ? anchor.height/size.y : 2*anchor.radius/std::max(size.x,size.z);
+                    if(cactus) p.y-=.12f;
+                    else p.y+=anchor.height-scale*size.y;
+                    place(asset,p,anchor.yaw+yaw,scale,room);
+                };
+                for (auto room : {C::West,C::East}) {
+                    auto centre=arena.rooms[room].center;
+                    centre.y-=.85f;
+                    dressMesa(crossing,arena.visualSeed,room,[&](MesaAnchor anchor) {
+                        detail(room,add(centre,anchor.local),0,anchor);
+                    });
+                }
+                for(const auto &r:crossing.rises) {
+                    const float yaw=r.turn()?Pi*.5f:0;
+                    const float h=r.profile.height;
+                    for(int side:{-1,1})
+                        lantern(r.world(side*C::Rise::HalfWidth,h+1.02f,C::Rise::Lip),.7f,r.room);
+                    dressLookout(r,arena.visualSeed,[&](MesaAnchor a) {
+                        detail(r.room,r.world(a.local.x,h,a.local.z),yaw,a);
+                    },[&](float u,float v,float rotation,float length) {
+                        const auto asset=WesternAsset::Fence;
+                        const auto box=assetBounds(asset);
+                        place(asset,r.world(u,h-.05f,v),yaw+rotation,length/(box.max.x-box.min.x),r.room);
+                    });
+                    auto prop=[&](WesternAsset asset,float u,float v,float scale) {
+                        place(asset,r.world(u,h-.02f,v),yaw,scale,r.room);
+                    };
+                    for(auto site:canyonEncounter::cover(r.kind)) {
+                        const auto asset=site.x>0?WesternAsset::Barrel:WesternAsset::RockA;
+                        placements_.push_back({asset,canyonEncounter::coverBox(r,site),yaw,false,r.room});
+                    }
+                    if(r.kind==0) prop(WesternAsset::WaterTower,-3,-4.94f,.48f);
+                    if(r.kind==13) {
+                        prop(WesternAsset::Cart,-3.3f,-4.55f,.65f);
+                        for(int i=0;i<4;++i) prop(WesternAsset::Barrel,1.8f+i*1.17f,-4.74f+i*.39f,.8f);
+                    }
+                    if(r.kind==9) {
+                        // main.js lookout() stone causeway and lintel. Fit the
+                        // native sandstone blocks and lanterns to the cap.
+                        auto block=[&](float x,float y,float z,float w,float height,float depth) {
+                            const auto p=r.world(x,h+y,z);
+                            const Vector3 half{w*.5f,height*.5f,depth*.5f};
+                            placements_.push_back({WesternAsset::Sandstone,{sub(p,half),add(p,half)},0,false,r.room});
+                        };
+                        for(int side:{-1,1}) {
+                            for(int j=-10;j<=5;++j) block(side*.83f,.015f,j*1.1f,1.59f,.055f,1.04f);
+                            for(int j=0;j<3;++j) block(side*2.85f,.28f+j*.55f,-11.5f,1.23f,.56f,1.2f);
+                            place(WesternAsset::Lantern,r.world(side*2.85f,h+1.66f,-11.5f),0,.9f,r.room);
+                            for(int j=0;j<5;++j) block(side*3.25f,.36f+j*.72f,-5,1.4f,.72f,1.4f);
+                        }
+                        block(0,3.98f,-5,8,.76f,1.4f);
+                    }
+                }
+            }
+            for (const auto &prop : arena.floorProps) {
+                auto p=mul(add(prop.bounds.min,prop.bounds.max),.5f);
+                p.y=0;
+                if (prop.kind==StoryPropKind::Cart) {
+                    place(WesternAsset::Cart,p,Pi*.5f,1);
+                    place(WesternAsset::Barrel,add(p,{-.46f,.55f,0}),0,.75f);
+                    place(WesternAsset::Sacks,add(p,{.42f,0,1.14f}),-.18f,.93f);
+                } else if (prop.kind==StoryPropKind::Crate) {
+                    place(WesternAsset::Crate,p,0,1);
+                    place(WesternAsset::Lantern,add(p,{0,.844f,0}),.34f,1);
+                } else {
+                    const auto asset=prop.kind==StoryPropKind::Rail?WesternAsset::Rail:
+                        prop.kind==StoryPropKind::Timber?WesternAsset::Woodpile:WesternAsset::RockA;
+                    placements_.push_back({asset,prop.bounds});
+                }
+            }
+            if(const auto &camp=canyonAppearance_->camp) {
+                place(WesternAsset::Woodpile,camp->wood,.12f,.31f);
+                const auto toward=unit(sub(camp->wood,camp->ring));
+                const auto twig=add(camp->ring,mul(toward,1.08f));
+                place(WesternAsset::StickA,twig,.78f,.51f);
+                place(WesternAsset::StickB,add(twig,{.18f,0,.11f}),-.46f,.44f);
+            }
+            if(arena.isCanyonFloor()) {
+                // main.js landmark(5) groups an animal's remains along a
+                // diagonal. Keep each whole scene off active pads and trails.
+                for(int room=5;room<arena.roomCount();++room) {
+                    const auto &r=arena.rooms[room];
+                    if(r.secret || r.kind!=RoomKind::Combat || r.center.y>2.85f) continue;
+                    const Vector3 center{r.center.x-6,0,r.center.z-4};
+                    auto clear=[&](int i) {
+                        auto p=add(center,{.94f*i,0,.28f*i});
+                        const auto road=canyonAppearance_->surface.roadSample(p);
+                        return road.distance>road.width+1 && canyonAppearance_->supports(p,.94f,.03f) &&
+                               !arena.blocked({p.x,.85f,p.z},.94f) && planarDistance(p,r.reward)>2 &&
+                               std::none_of(arena.breakables.begin(),arena.breakables.end(),[&](const auto &b) {
+                                   return sphereBox(p,.94f,b.bounds);
+                               });
+                    };
+                    if(!clear(-2) || !clear(-1) || !clear(0) || !clear(1) || !clear(2)) continue;
+                    for(int i=-2;i<=1;++i) {
+                        auto p=add(center,{.94f*i,0,.28f*i});
+                        place(WesternAsset::Bones,p,-.29f+i*.17f,.8f,room);
+                    }
+                    place(WesternAsset::Skull,add(center,{1.88f,0,.56f}),1.23f,1.29f,room);
+                    break;
+                }
+                const auto p=arena.exit;
+                placements_.push_back({WesternAsset::Lantern,
+                    {{p.x-.22f,1.96f,p.z-.14f},{p.x+.22f,2.61f,p.z+.14f}}});
+            }
+            return;
+        }
         auto props=arena.storyProps;props.insert(props.end(),arena.floorProps.begin(),arena.floorProps.end());
         for(const auto &prop:props) {
             const auto asset=prop.kind==StoryPropKind::Cart?WesternAsset::Cart:
@@ -453,7 +618,7 @@ void WesternScene::generate(const Arena &arena) {
 }
 int WesternScene::decorationCount(int room) const {
     return int(std::count_if(placements_.begin(), placements_.end(), [&](const auto &p) {
-        return p.decorationRoom >= 0 && (room < 0 || p.decorationRoom == room);
+        return !isCrown(p.asset) && p.decorationRoom >= 0 && (room < 0 || p.decorationRoom == room);
     }));
 }
 void WesternScene::generateRoomDecorations(const Arena &arena) {
@@ -649,7 +814,7 @@ void WesternScene::updateDrawState(Vector3 focus) {
         const auto &box = placement.bounds;
         const Vector3 nearest{std::clamp(focus.x, box.min.x, box.max.x), focus.y,
                               std::clamp(focus.z, box.min.z, box.max.z)};
-        if (distance(nearest, focus) > 75)
+        if (!lighting_.survey() && distance(nearest, focus) > 75)
             continue;
         bool blocked = false;
         if (lastTheme_ == MissionTheme::Canyon) {
@@ -666,7 +831,7 @@ void WesternScene::updateDrawState(Vector3 focus) {
         const auto transform = placementTransform(asset.bounds, placement);
         if (occlusion_.intersects(box))
             for (int mesh = asset.firstMesh; mesh < asset.firstMesh + asset.meshCount && !blocked; ++mesh)
-                blocked = occlusion_.blocks(model_.meshes[mesh], transform);
+                blocked = occlusion_.blocks(modelFor(placement.asset).meshes[mesh], transform);
         if (blocked)
             occluders_.push_back(&placement);
         else
@@ -696,7 +861,7 @@ RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
             nearest = hit;
     };
     for (const auto &chunk : terrain_)
-        if (!chunk.faded && couldHit(chunk.bounds))
+        if (!chunk.elevated && !chunk.faded && couldHit(chunk.bounds))
             meshHit(chunk.mesh, MatrixIdentity());
     if (loaded())
         for (const auto &placement : placements_) {
@@ -728,7 +893,24 @@ void WesternScene::drawGlass() {
     rlEnableDepthMask();
 }
 void WesternScene::prepareLighting(const Camera3D &camera,
-                                   const std::function<void(Shader, Shader)> &actors) {
+                                   const std::function<void(Shader, Shader)> &actors, float surveyWidth) {
+    if (lighting_.basinSun()) {
+        lighting_.setBasinFocus(occlusion_.player,surveyWidth);
+    }
+    const auto bindClimate=[&](Shader shader) {
+        if(!lighting_.basinSun() || !shader.id)return;
+        const auto climate = CanyonLight::at(occlusion_.player);
+        auto set = [&](const char *name, Vector3 v) {
+            SetShaderValue(shader,GetShaderLocation(shader,name),&v,SHADER_UNIFORM_VEC3);
+        };
+        set("cliffEye",camera.position);
+        set("cliffView",unit(sub(camera.position,camera.target)));
+        set("cliffSun",climate.sun);
+        set("cliffSky",climate.sky);
+        set("cliffFog",climate.fog);
+        Vector2 intensity{climate.intensity,climate.fill};
+        SetShaderValue(shader,GetShaderLocation(shader,"cliffIntensity"),&intensity,SHADER_UNIFORM_VEC2);
+    };
     lighting_.prepare(
         camera,
         [&](Shader instanceDepth, Shader meshDepth) {
@@ -738,8 +920,17 @@ void WesternScene::prepareLighting(const Camera3D &camera,
                 auto material = terrainMaterial_;
                 material.shader = meshDepth;
                 for (const auto &chunk : terrain_)
-                    if (lighting_.contains(chunk.bounds))
+                    if (lighting_.contains(chunk.bounds)) {
+                        if (chunk.sandstone) {
+                            rlEnableBackfaceCulling();
+                            rlSetCullFace(RL_CULL_FACE_FRONT);
+                        }
                         DrawMesh(chunk.mesh, material, MatrixIdentity());
+                        if (chunk.sandstone) {
+                            rlSetCullFace(RL_CULL_FACE_BACK);
+                            rlDisableBackfaceCulling();
+                        }
+                    }
             }
             std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches;
             for (const auto &placement : placements_)
@@ -752,17 +943,20 @@ void WesternScene::prepareLighting(const Camera3D &camera,
                 if (batch.empty())
                     continue;
                 for (int j = asset.firstMesh; j < asset.firstMesh + asset.meshCount; ++j) {
-                    auto material = model_.materials[model_.meshMaterial[j]];
+                    const auto &source=modelFor(WesternAsset(i));
+                    auto material = source.materials[source.meshMaterial[j]];
                     if (material.maps[MATERIAL_MAP_ALBEDO].color.a < 255)
                         continue;
                     material.shader = instanceDepth;
-                    DrawMeshInstanced(model_.meshes[j], material, batch.data(), int(batch.size()));
+                    DrawMeshInstanced(source.meshes[j], material, batch.data(), int(batch.size()));
                 }
             }
         },
         actors);
     lighting_.bind(shader_);
     lighting_.bind(terrainShader_);
+    bindClimate(terrainShader_);
+    bindClimate(lighting_.actorShader());
 }
 void WesternScene::drawBatches(bool transparent) {
     lighting_.bind(shader_);
@@ -774,7 +968,7 @@ void WesternScene::drawBatches(bool transparent) {
         const auto &asset = assets_[i];
         const bool floor = i == size_t(WesternAsset::Floor);
         int tone =
-            canyonAppearance_ && canyonAppearance_->parameters.enabled ? desertAccentFor(WesternAsset(i)) : 0;
+            canyonAppearance_ && canyonAppearance_->parameters.enabled ? desertAccentFor(WesternAsset(i),terrainField_ && terrainField_->basin()) : 0;
         SetShaderValue(shader_, GetShaderLocation(shader_, "canyonAccent"), &tone, SHADER_UNIFORM_INT);
         ground_.bind(shader_, floor);
         const bool cliff = i == size_t(WesternAsset::CliffWall) || i == size_t(WesternAsset::CliffCap) ||
@@ -787,7 +981,8 @@ void WesternScene::drawBatches(bool transparent) {
         if (cliff)
             rlDisableBackfaceCulling();
         for (int mesh = asset.firstMesh; mesh < asset.firstMesh + asset.meshCount; ++mesh) {
-            const auto &material = model_.materials[model_.meshMaterial[mesh]];
+            const auto &source=modelFor(WesternAsset(i));
+            const auto &material = source.materials[source.meshMaterial[mesh]];
             if ((material.maps[MATERIAL_MAP_ALBEDO].color.a < 255) != transparent)
                 continue;
             std::array<MaterialMap, 12> maps;
@@ -796,7 +991,7 @@ void WesternScene::drawBatches(bool transparent) {
             if (floor)
                 maps[MATERIAL_MAP_OCCLUSION].texture = ground_.texture();
             surface.maps = maps.data();
-            lighting_.drawInstanced(model_.meshes[mesh], surface, batch.data(), int(batch.size()));
+            lighting_.drawInstanced(source.meshes[mesh], surface, batch.data(), int(batch.size()));
         }
         if (cliff)
             rlEnableBackfaceCulling();
@@ -825,8 +1020,6 @@ void WesternScene::drawOccluders() {
               [](const auto &a, const auto &b) { return a.depth > b.depth; });
     rlDrawRenderBatchActive();
     rlDisableDepthMask();
-    if (terrainShader_.id)
-        occlusion_.bind(terrainShader_, true);
     ground_.bind(terrainShader_);
     ground_.bind(shader_, false);
     if (loaded())
@@ -836,12 +1029,13 @@ void WesternScene::drawOccluders() {
         SetShaderValue(shader_, GetShaderLocation(shader_, "canyonAccent"), &tone, SHADER_UNIFORM_INT);
     for (const auto &surface : surfaces) {
         if (surface.terrain) {
+            occlusion_.bind(terrainShader_,true,surface.terrain->deck);
             lighting_.draw(surface.terrain->mesh, terrainMaterial_, MatrixIdentity());
         } else {
             const auto *placement = surface.placement;
             const auto &asset = assets_[size_t(placement->asset)];
             int accent = canyonAppearance_ && canyonAppearance_->parameters.enabled
-                             ? desertAccentFor(placement->asset)
+                             ? desertAccentFor(placement->asset,terrainField_ && terrainField_->basin())
                              : 0;
             SetShaderValue(shader_, GetShaderLocation(shader_, "canyonAccent"), &accent, SHADER_UNIFORM_INT);
             const auto transform = placementTransform(asset.bounds, *placement);
@@ -853,8 +1047,9 @@ void WesternScene::drawOccluders() {
             if (cliff)
                 rlDisableBackfaceCulling();
             for (int j = asset.firstMesh; j < asset.firstMesh + asset.meshCount; ++j) {
-                const auto &material = model_.materials[model_.meshMaterial[j]];
-                lighting_.drawInstanced(model_.meshes[j], material, &transform, 1);
+                const auto &source=modelFor(placement->asset);
+                const auto &material = source.materials[source.meshMaterial[j]];
+                lighting_.drawInstanced(source.meshes[j], material, &transform, 1);
             }
             if (cliff)
                 rlEnableBackfaceCulling();

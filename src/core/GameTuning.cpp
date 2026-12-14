@@ -41,10 +41,10 @@ void Game::archiveBalance(const BalancePreset &preset) const {
             throw std::runtime_error("Saved balance revision does not match its contents");
     } else preset.save(path);
 }
-void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoint) {
+void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoint,int canyonRooms,int population) {
     preset.validate();archiveBalance(preset); // No partial runtime update on validation/write failure.
     const bool zoomChanged=preset.defaultZoomPercent!=balancePreset.defaultZoomPercent;
-    const bool resize=run&&(preset.sourceFloorContents!=run->sourceFloorContents||preset.sourceSacrificeRooms!=run->sourceSacrificeRooms||preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
+    const bool resize=run&&(canyonRooms||preset.sourceFloorContents!=run->sourceFloorContents||preset.sourceSacrificeRooms!=run->sourceSacrificeRooms||preset.sourceSuperSecretRooms!=run->sourceSuperSecretRooms||preset.sourceSecretRooms!=run->sourceSecretRooms||(refreshShop&&preset.shopLevelOverride<0&&run->shopLevel!=donationShopLevel(run->donation.unlocks))||preset.shopLevelOverride!=run->shopLevelOverride||preset.roomProps.layouts!=run->roomProps.layouts||preset.bossRewardItem!=run->bossRewardItem||preset.seededBosses!=run->seededBosses||preset.duke.enabled!=run->dukeTuning.enabled||preset.monstro.enabled!=run->monstroTuning.enabled||preset.roomSizeScale!=run->roomSizeScale||preset.roomMinHalfTiles!=run->roomMinHalfTiles||preset.roomMaxHalfTiles!=run->roomMaxHalfTiles||preset.routeLengthScale!=run->routeLengthScale||preset.sourceCombatRoom!=run->sourceCombatRoom||preset.roomHeartLayouts!=run->roomHeartLayouts||preset.sourceRoomLocks!=run->sourceRoomLocks||preset.sourceTreasureUpgrade!=run->sourceTreasureUpgrade||preset.sourceShopHeart!=run->sourceShopHeart||preset.sourceShopKey!=run->sourceShopKey||preset.sourceShopVariation!=run->sourceShopVariation||preset.shopCollectiblePool!=run->shopCollectiblePool||preset.treasureCollectiblePool!=run->treasureCollectiblePool);
     if(resize) {
         // Creation-time reward policies must match a mixed live/map Apply. The
         // resize constructs separately; restore these inputs if construction fails.
@@ -55,7 +55,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoin
         run->sourceChestPoolHistory=preset.sourceChestPoolHistory;run->redHeartAppearanceSpeed=preset.redHeartAppearanceSpeed;
         run->wireCoatHanger=preset.wireCoatHanger;run->squeezy=preset.squeezy;run->latchKey=preset.latchKey;
         try {
-        run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents);
+        run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents,canyonRooms,canyonRooms!=0);
         } catch(...) {
             run->coinClearRewards=oldCoins;run->sourceWoodenChestLoot=oldWood;
             run->sourceChestPoolHistory=oldHistory;run->redHeartAppearanceSpeed=oldAppearance;
@@ -63,7 +63,10 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoin
             throw;
         }
     }
-    if(resize&&shortDevelopment())run->multiplyInitialRoomEnemies(exhibition->enemyCopies);
+    if(resize&&shortDevelopment()) {
+        run->multiplyInitialRoomEnemies(population?population:exhibition->population());
+        canyonMap={};
+    }
     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
     balanceDraft.tearsPerSecond=balancePreset.tearsPerSecond;balanceDraft.shotSpeed=balancePreset.shotSpeed;
@@ -592,7 +595,8 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
                            candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing};
     campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);
     balancePreset=balanceDraft=preset;retrySetup_=setup;seedText=std::to_string(setup.seed);
-    run=std::move(candidate);buildOpen=balanceOpen=balancePathEditing=false;
+    run=std::move(candidate);canyonDust={};
+    buildOpen=balanceOpen=balancePathEditing=false;
     run->checkpointNeeded=true;checkpoint();
     walkingToQuest_=false;++audioContext;audioCues.clear();
     missionMenu=walkingToMission=false;town.stop();screen=Screen::Expedition;

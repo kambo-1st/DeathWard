@@ -1,0 +1,9 @@
+{
+  "source": "assets/town/town.glb",
+  "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "node": "part_0130",
+  "output": "barrel-cactus.glb",
+  "sha256": "1251f1ed7242c1c8b7639c5a642d902259995dd09d2c05c97aac54086e676320",
+  "triangles": 556,
+  "prefab": "Prefabs/Environments/SM_Env_Cactus_09.prefab"
+}

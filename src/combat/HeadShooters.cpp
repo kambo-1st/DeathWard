@@ -61,13 +61,24 @@ void Simulation::updateHeadShooter(Enemy &e,float dt) {
                 if(queue_.size()>=limits.queuedEvents||projectiles.size()+size_t(queued)>=limits.projectiles)continue;
                 // Aim on Shoot; leaving acquisition range does not cancel it.
                 Event shot;shot.hostile=true;shot.context.sourceEntity=e.id;
-                shot.position=shot.origin=e.position;shot.direction=unit(horizontal(sub(resolvedEnemyTarget(e),e.position)));
+                const auto delta=sub(resolvedEnemyTarget(e),e.position);
+                shot.position=shot.origin=e.position;shot.direction=unit(horizontal(delta));
                 if(length(shot.direction)<.001f)shot.direction=e.facing;
                 shot.speed=p.speed;shot.damage=p.damage;shot.projectileLife=p.life;
                 shot.projectileTimeScale=enemyShotTimeScale(e);
                 setEnemyShotAffiliation(e,shot);
                 if(p.shotRetention>0) {
-                    const auto velocity=add(mul(shot.direction,p.speed),{0,p.shotUp,0});
+                    auto velocity=add(mul(shot.direction,p.speed),{0,p.shotUp,0});
+                    if(arena.isCanyonCrossing() && arena.rooms[room].center.y>2.85f && std::abs(delta.y)>.0001f) {
+                        // Retain the native horizontal speed, gravity and arc.
+                        // Solve the damped 30 Hz recurrence for just the extra
+                        // launch velocity needed to traverse the height delta.
+                        const float scale=shot.projectileTimeScale;
+                        const float travel=length(horizontal(delta))/(p.speed*scale);
+                        float unitUp=1;
+                        const float gain=scale*advanceLobHeight(unitUp,0,sourceTimeRetention(p.shotRetention,scale),travel);
+                        if(gain>.0001f) velocity.y+=delta.y/gain;
+                    }
                     shot.position=shot.origin=add(e.position,{0,p.shotHeight-.85f,0});
                     shot.direction=unit(velocity);shot.speed=length(velocity);
                     shot.projectileGravity=p.shotGravity;shot.projectileFlightRetention=p.shotRetention;

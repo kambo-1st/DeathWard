@@ -2,7 +2,7 @@
 #include "rlgl.h"
 
 namespace dw {
-std::string GroundSurface::withDetail(const char *fragment) {
+std::string GroundSurface::withDetail(const char *fragment,bool stableCorners) {
     constexpr const char *functions = R"GLSL(
 uniform int groundEnabled;
 uniform int roadEnabled;
@@ -17,8 +17,17 @@ float groundHash(vec2 p) {
 float groundNoise(vec2 p) {
     vec2 i = floor(p), f = fract(p);
     f = f*f*(3.-2.*f);
+#ifdef STABLE_GROUND_CORNERS
+    // Hash each shared lattice corner identically from either side. Adding
+    // floats before the hash lets some drivers fuse one neighbour offset
+    // into the multiply, leaving a visible seam across a clearing.
+    ivec2 cell=ivec2(i);
+    return mix(mix(groundHash(vec2(cell)),groundHash(vec2(cell+ivec2(1,0))),f.x),
+               mix(groundHash(vec2(cell+ivec2(0,1))),groundHash(vec2(cell+ivec2(1,1))),f.x),f.y);
+#else
     return mix(mix(groundHash(i),groundHash(i+vec2(1,0)),f.x),
                mix(groundHash(i+vec2(0,1)),groundHash(i+vec2(1,1)),f.x),f.y);
+#endif
 }
 vec3 groundNatural(vec3 base, vec3 position) {
     if (groundEnabled == 0) return base;
@@ -64,7 +73,9 @@ vec3 groundSurface(vec3 base, vec3 position) {
 }
 )GLSL";
     std::string result(fragment);
-    result.insert(result.find("void main()"), functions);
+    const auto at=result.find("void main()");
+    result.insert(at, functions);
+    if(stableCorners) result.insert(at,"\n#define STABLE_GROUND_CORNERS\n");
     return result;
 }
 void GroundSurface::unload() {
@@ -142,8 +153,14 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
         };
         // Rasterize only the small boxes touched by each segment, rather than
         // searching the whole polyline at every texel of a large dungeon.
+        size_t end=0;
         for (size_t i = 1; i < road.size(); ++i) {
             const auto &a = road[i - 1], &b = road[i];
+            if(b.along==0) continue;
+            if(end<i) {
+                end=i;
+                while(end+1<road.size() && road[end+1].along>0) ++end;
+            }
             const auto edge = sub(b.position, a.position);
             const float span = std::max(.001f, dot(edge, edge));
             const float radius = std::max(a.width, b.width) + .4f;
@@ -162,7 +179,7 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
                     const auto offset = sub(p, add(a.position, mul(edge, t)));
                     const float side = length(offset), halfWidth = std::lerp(a.width, b.width, t);
                     const float along = std::lerp(a.along, b.along, t);
-                    const float fade = smooth(0, 5, along) * smooth(0, 5, road.back().along - along);
+                    const float fade = smooth(0, 5, along) * smooth(0, 5, road[end].along - along);
                     const float ragged =
                         .12f * std::sin(p.x * .91f + p.z * .72f) + .06f * std::sin(p.z * 2.1f - p.x * 1.3f);
                     const float wear = (1 - smooth(halfWidth * .55f, halfWidth + .2f, side + ragged)) * fade;

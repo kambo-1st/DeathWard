@@ -33,6 +33,24 @@ constexpr std::array<const char *, 4> AmbienceNames{"town", "frontier", "canyon"
 float volume(float value) {
     return std::isfinite(value) ? std::clamp(value, 0.f, 1.f) : 0.f;
 }
+// scripts/canyon-shot-reference.mjs renders the original Web Audio graph.
+// Load the float samples directly. raylib's WAV decoder rounds them to 16 bits.
+Sound basinPlayerShot(const std::filesystem::path &directory, unsigned deviceRate) {
+    const unsigned rate = deviceRate == 44100 ? 44100 : 48000;
+    const unsigned frames = rate * 11 / 100;
+    std::vector<float> pcm(frames);
+    std::ifstream input(directory / ("canyon-shot-" + std::to_string(rate) + ".f32"), std::ios::binary);
+    if (!input.read(reinterpret_cast<char *>(pcm.data()), frames * sizeof(float)) ||
+        input.peek() != std::char_traits<char>::eof() ||
+        !std::all_of(pcm.begin(), pcm.end(), [](float v) { return std::isfinite(v) && std::abs(v) <= 1; }))
+        return {};
+    // Flush one frame of pitch-converter lookahead, even at unity.
+    // raylib 5.5 divides the buffer into equal halves. An odd last
+    // frame at a device block boundary would be skipped as a third half.
+    const unsigned padded = frames + (frames % 2 == 0 ? 2 : 1);
+    pcm.resize(padded, 0.f);
+    return LoadSoundFromWave(Wave{padded, rate, 32, 1, pcm.data()});
+}
 void limitMix(void *buffer, unsigned int frames) {
     // raylib's mixer is interleaved float stereo. No allocation or game access on this thread.
     auto *samples = static_cast<float *>(buffer);
@@ -98,7 +116,7 @@ std::filesystem::path AudioSystem::assetDirectory() {
 AudioSystem::~AudioSystem() {
     unload();
 }
-AudioStatus AudioSystem::initialize(bool enabled, const std::filesystem::path &directory) {
+AudioStatus AudioSystem::initialize(bool enabled, const std::filesystem::path &directory, bool basinShot) {
     if (!enabled)
         return AudioStatus::Disabled;
     if (attempted_)
@@ -109,11 +127,14 @@ AudioStatus AudioSystem::initialize(bool enabled, const std::filesystem::path &d
         TraceLog(LOG_WARNING, "AUDIO: No playback device; continuing silently");
         return AudioStatus::Unavailable;
     }
+    basinShot_ = basinShot;
     ready_ = true;
     SetMasterVolume(0);
     AttachAudioMixedProcessor(limitMix);
     bool complete = true;
     for (size_t i = 0; i < Clips.size(); ++i) {
+        if (basinShot_ && i == size_t(AudioCueKind::Shot))
+            continue;
         const auto &clip = Clips[i];
         sounds_[i].reserve(size_t(clip.variants));
         for (int n = 0; n < clip.variants; ++n) {
@@ -125,6 +146,16 @@ AudioStatus AudioSystem::initialize(bool enabled, const std::filesystem::path &d
             else
                 complete = false;
         }
+    }
+    if (basinShot_ && complete) {
+        // Loaded sounds expose the mixer's actual device rate. Keep the
+        // regular enemy cue, its variants and the audio RNG stream unchanged.
+        const auto rate = sounds_[size_t(AudioCueKind::EnemyShot)].front().stream.sampleRate;
+        auto sound = basinPlayerShot(directory, rate);
+        if (IsSoundValid(sound))
+            sounds_[size_t(AudioCueKind::Shot)].push_back(sound);
+        else
+            complete = false;
     }
     // Two-second stream halves cover brief scene-loading stalls. This only prebuffers
     // ambient PCM; it does not change the playback device or one-shot sound latency.
@@ -158,6 +189,9 @@ void AudioSystem::play(AudioCue cue, bool positional, const AudioFrame &frame,
                        const AudioSettings &settings) {
     const size_t index = size_t(cue.kind);
     const auto &clip = Clips[index];
+    const bool playerTone = basinShot_ && cue.kind == AudioCueKind::Shot;
+    if (playerTone)
+        positional = false; // The source tone stays centred while the player moves.
     const auto spatial =
         positional ? spatialAudio(cue.position, frame.player, frame.camera) : AudioSpatial{1, .5f};
     if (time_ < nextCue_[index] || spatial.gain < .01f || volume(settings.effects) <= 0) {
@@ -186,15 +220,18 @@ void AudioSystem::play(AudioCue cue, bool positional, const AudioFrame &frame,
         voice->source = source;
     }
     voice->cue = cue;
-    voice->gain = clip.gain;
+    // raylib 5.5 applies a gain of 0.6875 to each channel at centre.
+    // Web Audio sends a mono oscillator at unity to both channels.
+    voice->gain = playerTone ? 1.f / .6875f : clip.gain;
     voice->positional = positional;
     voice->started = time_;
-    SetSoundVolume(voice->alias, clip.gain * spatial.gain * volume(settings.effects));
+    SetSoundVolume(voice->alias, voice->gain * spatial.gain * volume(settings.effects));
     SetSoundPan(voice->alias, spatial.pan);
     const bool tune = cue.kind == AudioCueKind::Pickup || cue.kind == AudioCueKind::RoomClear ||
                       cue.kind == AudioCueKind::Test;
     const bool gunshot = cue.kind == AudioCueKind::Shot || cue.kind == AudioCueKind::EnemyShot;
-    SetSoundPitch(voice->alias, tune ? 1.f : gunshot ? random_.real(.98f, 1.02f) : random_.real(.94f, 1.06f));
+    const float pitch = tune ? 1.f : gunshot ? random_.real(.98f, 1.02f) : random_.real(.94f, 1.06f);
+    SetSoundPitch(voice->alias, playerTone ? 1.f : pitch);
     PlaySound(voice->alias);
     nextCue_[index] = time_ + clip.cooldown;
     ++played_;

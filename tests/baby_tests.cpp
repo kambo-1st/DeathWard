@@ -182,7 +182,11 @@ void lifecycleAndKit() {
                 input.fire=true;input.aim=e->position;
                 auto away=unit(horizontal(sub(fight.player.position,e->position)));
                 const auto side=Vector3{-away.z,0,away.x};
-                input.movement=planarDistance(fight.player.position,e->position)<5?away:side;
+                // The old fixed strafe let a teleport put the target beyond the
+                // starting shot's range for the rest of the fight. Close the
+                // gap using ordinary movement and keep turning at close range.
+                const float distance=planarDistance(fight.player.position,e->position);
+                input.movement=distance>5?mul(away,-1.f):distance<3?away:side;
             }
             fight.step(input);++frames;
         }

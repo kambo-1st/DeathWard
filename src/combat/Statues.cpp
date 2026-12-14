@@ -1,4 +1,4 @@
-#include "combat/Simulation.hpp"
+#include "combat/StatueLanes.hpp"
 #include "combat/ChestGeometry.hpp"
 
 namespace dw {
@@ -144,12 +144,9 @@ void Simulation::updateStatue(Enemy &e,float dt) {
         Hazard beam;beam.kind=HazardKind::Beam;beam.origin=start;beam.position=end;
         beam.radius=s.beamRadius;beam.delay=0;beam.duration=s.beamDuration;beam.damage=s.damage;
         beam.ownerBound=true;beam.context.sourceEntity=e.id;beam.tint={172,36,52,255};addHazard(beam);
-    } else if(s.attack==StatueAttack::Cross) {
-        const float angle=s.angle+float(e.statueVolley%2)*Pi/4;
-        for(int n=0;n<4;++n)shootEnemy(e,rotateY({1,0,0},angle+float(n)*Pi/2),s.damage,s.speed);
-    } else if(s.attack==StatueAttack::Triple) {
-        for(int n=-1;n<=1;++n)shootEnemy(e,rotateY(e.facing,float(n)*s.spread),s.damage,s.speed);
-    } else shootEnemy(e,e.facing,s.damage,s.speed);
+    } else {
+        for(int n=0;n<statueLaneCount(s.attack);++n)shootEnemy(e,statueLane(e,s,n),s.damage,s.speed);
+    }
     ++e.statueVolley;
 }
 

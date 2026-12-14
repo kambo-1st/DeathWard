@@ -46,6 +46,8 @@ struct FloorDimensions {
     int minGapTiles = 4, maxGapTiles = 8;
     float routeLengthScale = 1; // Scales separation between rooms, never corridor width.
     float roomSizeScale = 1; // Ordinary room envelopes only; gates/bosses keep their sizes.
+    bool canyonJunction = false, canyonCrossing = false; // Short-development terrain reviews.
+    int canyonRooms = 0; // Positive counts include both occupied mesas.
 };
 const char *accountName(WitnessAccount account);
 const char *storyRoomName(StoryRoom room);

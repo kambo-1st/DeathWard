@@ -46,10 +46,15 @@ enum class WesternAsset {
     DesertGrass,
     DesertTree,
     FlowerCactus,
+    // These are three palette entries for one optional Frontier mesh.
+    Scrub, ScrubGold, ScrubRust,
     Count
 };
+inline bool isCrown(WesternAsset asset) {
+    return asset>=WesternAsset::Scrub && asset<=WesternAsset::ScrubRust;
+}
 inline bool isVegetation(WesternAsset asset) {
-    return asset == WesternAsset::GrassA || asset == WesternAsset::GrassB || asset == WesternAsset::CactusA ||
+    return isCrown(asset) || asset == WesternAsset::GrassA || asset == WesternAsset::GrassB || asset == WesternAsset::CactusA ||
            asset == WesternAsset::CactusB || asset == WesternAsset::Bush ||
            asset == WesternAsset::GreenBush || asset == WesternAsset::DesertGrass ||
            asset == WesternAsset::DesertTree || asset == WesternAsset::FlowerCactus;
@@ -66,6 +71,7 @@ struct WesternPlacement {
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
 class WesternScene {
+    friend struct CanyonCliffCapture;
   public:
     WesternScene() = default;
     ~WesternScene();
@@ -75,13 +81,14 @@ class WesternScene {
     void unload();
     void prepare(const Arena &arena);
     void setVegetationDensity(int percent);
-    void setFireLights(const std::vector<ParticleLight> &lights) { lighting_.setFireLights(lights); }
+    void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) { lighting_.setFireLights(lights,camp); }
     void setVisualStyle(VisualStyle style) { lighting_.setVisualStyle(style); }
     void setGroundDetail(bool enabled) {
         ground_.enabled = enabled;
     }
     void draw(Vector3 focus);
-    void prepareLighting(const Camera3D &camera, const std::function<void(Shader, Shader)> &actors = {});
+    void prepareLighting(const Camera3D &camera, const std::function<void(Shader, Shader)> &actors = {},
+                         float surveyWidth=0);
     const MissionLighting &lighting() const {
         return lighting_;
     }
@@ -101,6 +108,7 @@ class WesternScene {
     const CanyonAppearance *canyonAppearance() const {
         return canyonAppearance_ ? &*canyonAppearance_ : nullptr;
     }
+    const auto &crossingLanterns() const { return crossingLanterns_; }
     const auto &terrainChunks() const {
         return terrain_;
     }
@@ -123,11 +131,14 @@ class WesternScene {
         int firstMesh = 0, meshCount = 0;
         Box bounds{};
     };
-    Model model_{};
+    Model model_{},scrub_{};
+    void loadScrub();
+    const Model &modelFor(WesternAsset type) const { return isCrown(type)?scrub_:model_; }
     Shader shader_{};
     std::array<Asset, size_t(WesternAsset::Count)> assets_{};
     std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches_;
     std::vector<WesternPlacement> placements_;
+    std::vector<Vector4> crossingLanterns_; // World-space glass centres and glow scale.
     std::vector<WesternPlacement> allPlacements_;
     int vegetationDensity_ = VisualSettings{}.vegetation;
     std::vector<const WesternPlacement *> occluders_;
@@ -140,7 +151,7 @@ class WesternScene {
         Mesh mesh{};
         Box bounds{};
         std::vector<std::array<Vector3, 2>> floorOutline;
-        bool rock = false, faded = false;
+        bool rock = false, sandstone = false, faded = false, elevated = false, deck = false;
     };
     std::vector<TerrainChunk> terrain_;
     Mesh terrainBase_{};

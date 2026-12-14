@@ -101,8 +101,9 @@ void water() {
 }
 void placement() {
     struct Witness{MonsterId id;uint64_t seed;int floor,room;};
-    for(auto w:std::array<Witness,6>{{{monsterId(217,1),2,2,4},{monsterId(217,2),0,0,5},
-        {monsterId(217,3),11,2,2},{monsterId(220,1),1,6,7},{monsterId(870),1,3,8},{monsterId(871),4,3,3}}}) {
+    // Compact expeditions. Each exact variant still has its original floor.
+    for(auto w:std::array<Witness,6>{{{monsterId(217,1),0,2,6},{monsterId(217,2),2,0,4},
+        {monsterId(217,3),15,2,6},{monsterId(220,1),4,6,9},{monsterId(870),8,3,7},{monsterId(871),8,3,2}}}) {
         Simulation s(w.seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,w.floor);s.godMode=true;
         std::vector<EntityId> ids;
         for(const auto &e:s.roomEnemies(w.room))if(e.monster==w.id) {

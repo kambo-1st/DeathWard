@@ -1,4 +1,5 @@
 #include "world/SourceSecretRoom.hpp"
+#include "world/CanyonSurvey.hpp"
 #include "world/SourceSacrificeRoom.hpp"
 #include "combat/SourceRoomRewards.hpp"
 namespace dw {
@@ -96,14 +97,21 @@ void Arena::detachSecretRooms() {
         auto &oldLinks=rooms[size_t(portal.rooms[size_t(outside)])].passages;
         std::erase(oldLinks,link);
         std::vector<int> hosts;
-        for(int i=0;i<roomCount();++i)if(!rooms[size_t(i)].secret&&rooms[size_t(i)].kind!=RoomKind::Boss&&
+        for(int i=0;i<roomCount();++i)if(!(isCanyonFloor()&&rooms[size_t(i)].center.y>2.85f)&&!rooms[size_t(i)].secret&&rooms[size_t(i)].kind!=RoomKind::Boss&&
             (rooms[size_t(i)].kind==RoomKind::Combat||rooms[size_t(i)].kind==RoomKind::Empty))hosts.push_back(i);
         Random choose(visualSeed^0x4d494e45484f5354ULL^uint64_t(index));
         const int host=hosts.at(choose.bounded(uint32_t(hosts.size())));
         portal.rooms[size_t(outside)]=host;rooms[size_t(host)].passages.push_back(link);
-        // Separate pockets stay beyond the ordinary scene's terrain/actor draw
-        // distance. They are reached only by a revealed mine, never a surface trail.
-        const Vector3 wanted{std::ceil((surface.max.x+220)/10)*10,.85f,
+        // A tall floor can show far beyond its eastmost clearing on the
+        // terrain export. Keep the whole mine pocket outside that frame.
+        float pocketX=surface.max.x+220;
+        if(isCanyonFloor()) {
+            const CanyonSurvey survey(*this);
+            const float edge=survey.camera.target.x+survey.width*.5f;
+            const float half=(site.bounds.max.x-site.bounds.min.x)*.5f;
+            pocketX=std::max(surface.max.x+60,edge+half+20);
+        }
+        const Vector3 wanted{std::ceil(pocketX/10)*10,.85f,
             std::floor((surface.min.z+surface.max.z)/20)*10+(site.superSecret?pocketOffset:-pocketOffset)};
         const auto shift=sub(wanted,site.center);
         auto moveBox=[&](Box &box){box.min=add(box.min,shift);box.max=add(box.max,shift);};

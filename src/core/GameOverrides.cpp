@@ -44,15 +44,24 @@ OverrideProfile Game::prepareOverrides(OverrideProfile p)const {
     if(!p.view){p.view=currentOverrideView();p.viewBaseline=exhibition&&exhibition->overrideViewBaseline?*exhibition->overrideViewBaseline:*p.view;}
     p.validate();return p;
 }
-bool Game::overridesNeedRebuild(const OverrideProfile&p)const{return p.balance&&!balancePreset.sameFloorSettings(*p.balance);}
+bool Game::overridesNeedRebuild(const OverrideProfile&p)const{
+    if(run&&run->arena.isCanyonFloor()&&(p.roomsOnFloor(run->expedition,run->floor)!=run->arena.roomCount()||
+       p.canyonPopulation!=exhibition->population()))return true;
+    return p.balance&&!balancePreset.sameFloorSettings(*p.balance);
+}
 OverrideProfile Game::liveOverrides(const OverrideProfile &input)const {
-    auto p=prepareOverrides(input);p.balance->copyFloorSettings(balancePreset);return p;
+    auto p=prepareOverrides(input);p.balance->copyFloorSettings(balancePreset);
+    const auto current=currentOverrides();
+    p.canyonRooms=current.canyonRooms;p.canyonPopulation=current.canyonPopulation;p.canyonGrowth=current.canyonGrowth;
+    return p;
 }
 void Game::applyOverrides(const OverrideProfile &input,const std::string &expectedRevision,bool liveOnly) {
     if(!shortDevelopment()||!run||run->dead||run->finished)throw std::runtime_error("Overrides require an active short-development run");
     if(expectedRevision!=overrideEditRevision())throw std::runtime_error("Game settings changed. Discard your draft to refresh, then edit again.");
     const auto p=liveOnly?liveOverrides(input):prepareOverrides(input);const auto bytes=p.json();const bool rebuild=overridesNeedRebuild(p);
-    if(p.balance->json()!=balancePreset.json())applyBalance(*p.balance,false,false);
+    const bool canyon=rebuild&&run->arena.isCanyonFloor();
+    if(canyon||p.balance->json()!=balancePreset.json())
+        applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0);
     if(rebuild)balanceDraft=balancePreset;
     applyOverrideView(*p.view);exhibition->overrideViewBaseline=p.viewBaseline;
     run->setExtraDynamiteChance(p.extraDynamiteChance);run->developmentOverrideProfile=bytes;
@@ -68,7 +77,16 @@ std::string Game::overrideSettingContext(const std::string &id) const {
     if(!setting)return {};
     const std::string group=setting->group;
     std::ostringstream out;out<<std::fixed<<std::setprecision(1);
-    if(group=="Lookout Lantern") {
+    if(canyonExpedition()&&(id=="canyon.growth"||id=="canyon.rooms")) {
+        const auto p=currentOverrides();
+        out<<"Applied floor sizes";
+        for(int i=0;i<s.expedition.floorCount;++i) {
+            out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
+        }
+    } else if(id=="canyon.mine_map") {
+        out<<"Prospector's Key "<<(CanyonMap::ownsMineMap(s)?"owned":"not owned")
+           <<". Mine markers "<<(mineMapActive()?"enabled":"hidden")<<".";
+    } else if(group=="Lookout Lantern") {
         const auto count=s.itemStacks({"isaac",ItemKind::Collectible,55});
         const float chance=std::clamp((.5f+.1f*s.effectivePlayerStats().luck)*s.momsEyeChanceMultiplier,0.f,1.f);
         out<<"Applied: owned "<<count<<" | effective Luck "<<s.effectivePlayerStats().luck<<" | rear-shot chance "<<(count?chance*100:0)<<"%.";

@@ -104,7 +104,11 @@ void landingAndCompletion() {
         for(int i=0;i<240&&e->segmentSettling;++i){s.step({});e=s.findEnemy(body);}
         check(e&&e->alive&&!e->segmentSettling&&e->position.y==.85f&&!s.arena.blocked(e->position,e->radius),"Flesh lands on connected legal ground without teleport/deletion");
     }
-    auto s=fixture();spawn(s);s.debugScenario=false;const auto child=s.spawnMonster(monsterId(819),{19,.85f,-19});
+    auto s=fixture();
+    // This case checks the single money payout of an active expedition.
+    // The isolated Mine fixture has no expedition profile by default.
+    s.arena.profile.band=1;
+    spawn(s);s.debugScenario=false;const auto child=s.spawnMonster(monsterId(819),{19,.85f,-19});
     const auto all=s.rooms[0].segmented[0].allMembers;
     for(auto id:all)if(const auto *e=s.findEnemy(id);e&&e->alive&&!e->segmentHead)hit(s,id,10000,true);
     check(s.bossKilled&&s.rooms[0].bossPaid&&s.moneyPickups.size()==1&&s.findEnemy(child)->alive&&!s.roomClear,"One aggregate reward after all bodies, surviving offspring still blocks clearance");

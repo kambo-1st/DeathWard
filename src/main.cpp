@@ -53,7 +53,7 @@ int main(int argc, char **argv) {
     std::optional<dw::VisualStyle> styleChoice;
     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
     bool mute = false, explicitAudio = false, sandstorm = false;
-    bool gdsDemo = false, shortDev = false, fullscreen = false;
+    bool gdsDemo = false, shortDev = false, canyonJunction = false, canyonCrossing = false, canyonFloor = false, canyonExpedition = false, fullscreen = false;
     std::optional<int> developmentFrameCap;
     std::filesystem::path gdsDataDirectory;
     std::optional<bool> canyonRiver;
@@ -108,6 +108,10 @@ int main(int argc, char **argv) {
         std::string arg = argv[i];
         if(arg=="--gds-demo")gdsDemo=true;
         else if(arg=="--short-dev")shortDev=true;
+        else if(arg=="--canyon-expedition")canyonExpedition=true;
+        else if(arg=="--canyon-floor")canyonFloor=true;
+        else if(arg=="--canyon-junction")canyonJunction=true;
+        else if(arg=="--canyon-crossing")canyonCrossing=true;
         else if(arg=="--overrides"&&i+1<argc)overridesPath=argv[++i];
         else if(arg=="--fps-cap"&&i+1<argc) {
             const std::string value=argv[++i];int cap=0;
@@ -394,6 +398,10 @@ int main(int argc, char **argv) {
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
+                         "  --canyon-expedition   Persistent multi-floor canyon. Add --short-dev for Game Tuning.\n"
+                         "  --canyon-floor      Generated canyon, bridge, shop, upgrades and boss with --short-dev\n"
+                         "  --canyon-junction   Playable canyon and atlas review with --short-dev\n"
+                         "  --canyon-crossing   Walk under or across the bridge with --short-dev\n"
                          "  --overrides FILE    Short-dev experiment (baseline + applied settings)\n"
                          "  --fps-cap N         Short-dev render limit: 1-1000, or uncapped / 0 (default 60)\n"
                          "  --gds-data-dir DIR  Override GDS/short-dev session directory (optional)\n"
@@ -484,17 +492,37 @@ int main(int argc, char **argv) {
         }
     }
     if(gdsDemo&&shortDev){std::cerr<<"Choose --gds-demo or --short-dev, not both\n";return 2;}
+    if(canyonExpedition && (gdsDemo||canyonFloor||canyonJunction||canyonCrossing)) {
+        std::cerr<<"Choose --canyon-expedition separately from a booth or one-floor review\n";
+        return 2;
+    }
+    if(canyonFloor && (!shortDev || canyonJunction || canyonCrossing)) {
+        std::cerr<<"--canyon-floor requires --short-dev and cannot be combined with a fixed review\n";
+        return 2;
+    }
+    canyonCrossing|=canyonFloor;
+    if (canyonCrossing && (!shortDev || canyonJunction)) {
+        std::cerr << "Use --short-dev --canyon-crossing without --canyon-junction\n";
+        return 2;
+    }
+    canyonJunction|=canyonCrossing;
+    if(canyonJunction&&!shortDev){std::cerr<<"--canyon-junction requires --short-dev\n";return 2;}
     if(!overridesPath.empty()&&!shortDev){std::cerr<<"--overrides requires --short-dev\n";return 2;}
     if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
-    gdsDemo=gdsDemo||shortDev;
+    gdsDemo=gdsDemo||shortDev||canyonExpedition;
     if(gdsDemo) {
         for(int i=1;i<argc;++i) {
             const std::string option=argv[i];
+            if(canyonExpedition&&option=="--canyon-expedition")continue;
+            if(canyonExpedition&&option=="--save"){++i;continue;}
+            if(canyonExpedition&&option=="--gds-data-dir"){
+                std::cerr<<"Use --save PATH for persistent canyon expeditions\n";return 2;
+            }
             if(option=="--gds-demo"||option=="--short-dev"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
-            if(shortDev&&(option=="--sandstorm"||option=="--cel-shading"))continue;
+            if(shortDev&&(option=="--sandstorm"||option=="--cel-shading"||option=="--canyon-floor"||option=="--canyon-junction"||option=="--canyon-crossing"))continue;
             if(shortDev&&option=="--style"){++i;continue;}
             if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"||option=="--overrides"){++i;continue;}
-            std::cerr<<(shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
+            std::cerr<<(canyonExpedition?"--canyon-expedition":shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
         }
     } else if(!gdsDataDirectory.empty()) {
         std::cerr<<"--gds-data-dir requires --gds-demo or --short-dev\n";return 2;
@@ -563,7 +591,10 @@ int main(int argc, char **argv) {
                     std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + ".save");
     }
     try {
-        if(gdsDemo) {
+        if(canyonExpedition) {
+            if(!explicitSave)save=dw::CampaignStore::defaultPath().parent_path()/"canyon-expedition"/"campaign.save";
+            std::cout<<"Canyon expedition save: "<<save<<std::endl;
+        } else if(gdsDemo) {
             const auto root=gdsDataDirectory.empty()?dw::CampaignStore::defaultPath().parent_path()/(shortDev?"short-dev":"gds-demo"):gdsDataDirectory;
             std::filesystem::create_directories(root);
             const auto session=root/("session-"+std::to_string(std::chrono::system_clock::now().time_since_epoch().count()));
@@ -573,7 +604,7 @@ int main(int argc, char **argv) {
         }
         dw::prepareBrowserFiles();
         SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT);
-        InitWindow(1440, 900, shortDev?"Roughshod | Short development":gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
+        InitWindow(1440, 900, canyonExpedition?"Roughshod | Canyon expedition":shortDev?"Roughshod | Short development":gdsDemo?"Roughshod | GDS playable preview":"DeathWard | The consequences remain");
         if (!IsWindowReady())
             throw std::runtime_error("Cannot create a graphics window");
 #ifndef __EMSCRIPTEN__
@@ -584,7 +615,7 @@ int main(int argc, char **argv) {
         SetExitKey(KEY_NULL);
         if(fullscreen)dw::toggleDesktopFullscreen();
         if(gdsDemo&&balancePresetPath.empty())balancePresetPath=dw::sourceAssetDirectory()/"gds"/"preset.json";
-        if(gdsDemo&&expeditionSeedText.empty())expeditionSeedText=dw::exhibitionSeed();
+        if(gdsDemo&&expeditionSeedText.empty())expeditionSeedText=canyonJunction||canyonExpedition?"42":dw::exhibitionSeed();
 #ifdef __EMSCRIPTEN__
         // The browser schedules frames. Never busy-wait or nanosleep on its UI thread.
         SetTargetFPS(0);
@@ -602,7 +633,8 @@ int main(int argc, char **argv) {
         if(gdsDemo)visualSettings=dw::loadVisualSettings(dw::sourceAssetDirectory()/"gds"/"visual.cfg");
         if (canyonRiver)
             visualSettings.canyonRiver = *canyonRiver;
-        const auto audioStatus = audio.initialize(!mute && (!(smoke || benchmark) || explicitAudio));
+        const auto audioStatus = audio.initialize(!mute && (!(smoke || benchmark) || explicitAudio),
+                                                  dw::AudioSystem::assetDirectory(), canyonJunction||canyonExpedition);
         bool menuExit = false;
         if (fullExperience) {
             dw::FrontEnd frontEnd(slotsDirectory.empty() ? save.parent_path() / "slots" : slotsDirectory,
@@ -646,7 +678,12 @@ int main(int argc, char **argv) {
             return 0;
         }
         dw::Game game(save, initialHub);
-        if(!balancePresetPath.empty()) {
+        const bool resumedCanyon=game.canyonExpedition();
+        if(resumedCanyon&&!canyonExpedition)
+            throw std::runtime_error("Resume this file with --canyon-expedition and the same --save path");
+        if(canyonExpedition&&game.run&&!resumedCanyon)
+            throw std::runtime_error("The selected save has another expedition in progress. Choose a separate --save path.");
+        if(!resumedCanyon&&!balancePresetPath.empty()) {
             game.loadBalancePreset(balancePresetPath);
             game.rememberBalancePreset();
         }
@@ -667,9 +704,17 @@ int main(int argc, char **argv) {
                     throw std::runtime_error("Could not reload the upgraded town navigation.");
                 game.updateCamera(1);
             }
-        if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60));
-        if(!overridesPath.empty())game.loadOverrides(overridesPath);
-        if(shortDev&&!overridesPath.empty()&&(developmentFrameCap||styleChoice||sandstorm)) {
+        if(canyonExpedition) {
+            std::optional<dw::OverrideProfile> initial;
+            if(!resumedCanyon&&!overridesPath.empty())initial=dw::OverrideProfile::load(overridesPath);
+            game.enableCanyonExpedition(shortDev,developmentFrameCap,initial?&*initial:nullptr);
+            if(resumedCanyon)std::cout<<"Resumed saved canyon and tuning on floor "<<game.run->floor+1
+                <<". Seed and preset arguments apply to new runs only."<<std::endl;
+        } else {
+            if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60),canyonJunction,canyonCrossing,canyonFloor);
+            if(!overridesPath.empty())game.loadOverrides(overridesPath);
+        }
+        if(shortDev&&(canyonExpedition||!overridesPath.empty())&&(developmentFrameCap||styleChoice||sandstorm)) {
             auto selected=game.currentOverrides();
             if(developmentFrameCap)selected.view->frameCap=*developmentFrameCap;
             if(styleChoice)selected.view->style=*styleChoice;
@@ -997,7 +1042,7 @@ int main(int argc, char **argv) {
                 SetWindowSize(browserWidth, browserHeight);
             }
 #else
-            if(gdsDemo&&!IsWindowFocused()&&game.exhibition&&!game.exhibition->title&&game.run&&!game.run->dead)game.paused=true;
+            if(gdsDemo&&!game.canyonMap.open&&!IsWindowFocused()&&game.exhibition&&!game.exhibition->title&&game.run&&!game.run->dead)game.paused=true;
             if (WindowShouldClose()) {
                 if (cinematic.active)
                     cinematic.requestClose(true);
@@ -1551,7 +1596,7 @@ int main(int argc, char **argv) {
             audioFrame.dt = GetFrameTime();
             audioFrame.context = game.audioContext;
             audioFrame.music = editing || filming ? dw::MusicScene::Silent : game.musicScene();
-            audioFrame.paused = editing || filming || game.paused || game.buildOpen || game.balanceOpen || game.letterVisible() || game.journalVisible() ||
+            audioFrame.paused = editing || filming || game.paused || game.canyonMap.open || game.buildOpen || game.balanceOpen || game.letterVisible() || game.journalVisible() ||
                                 (game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen)) ||
                                 (game.screen != dw::Screen::Hub && game.screen != dw::Screen::Expedition);
             audioFrame.environment = game.activeHub == dw::HubKind::Redstone

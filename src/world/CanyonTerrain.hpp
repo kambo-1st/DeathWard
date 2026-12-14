@@ -3,6 +3,8 @@
 
 namespace dw {
 struct Arena;
+struct CanyonAppearance;
+struct FloorDimensions;
 enum class CanyonRiverKind { None, Boundary, Interior };
 struct RiverPoint {
     Vector3 position{};
@@ -27,6 +29,11 @@ struct CanyonTerrain {
     float x = 0, z = 0, step = 1.25f;
     int width = 0, depth = 0;
     std::vector<float> heights;
+    // Review terrain owns an exact facet mesh. Regular floors and their
+    // persisted grids stay independent of that transient render data.
+    virtual ~CanyonTerrain() = default;
+    virtual const CanyonAppearance *basin() const { return nullptr; }
+    virtual bool crossing() const { return false; }
     // Terrain before interior outcrops: flight still respects canyon boundaries.
     // Queries also take the minimum with live heights so later fords/roads stay open.
     std::vector<float> boundaryHeights;
@@ -50,4 +57,5 @@ void planCanyonRiver(const Arena &arena, CanyonTerrain &field);
 void connectInteriorRiver(Arena &arena, const std::vector<float> &dryHeights);
 void planCanyonRoad(Arena &arena);
 void buildCanyon(Arena &arena, bool river = true);
+void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool secrets=false,bool superSecrets=false);
 } // namespace dw

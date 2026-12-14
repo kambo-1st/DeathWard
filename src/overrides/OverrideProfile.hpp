@@ -5,6 +5,7 @@
 #include <span>
 #include <vector>
 namespace dw {
+struct ExpeditionPlan;
 enum class OverrideValueKind { Integer, Decimal, Boolean, Choice };
 struct OverrideSetting {
     const char *id, *category, *label, *keywords, *help, *units, *timing;
@@ -28,6 +29,10 @@ struct OverrideProfile {
     std::optional<BalancePreset> baseline, balance;
     std::optional<OverrideView> viewBaseline, view;
     int enemyCopies=4;
+    static constexpr int DefaultCanyonRooms=9,DefaultCanyonPopulation=1;
+    int canyonRooms=DefaultCanyonRooms, canyonPopulation=DefaultCanyonPopulation;
+    bool canyonMineMap=true, canyonGrowth=true;
+    int roomsOnFloor(const ExpeditionPlan &plan,int floor) const;
     bool importedBalance=false;
     bool operator==(const OverrideProfile &) const;
     double value(const std::string &id) const;

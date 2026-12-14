@@ -239,7 +239,10 @@ void Simulation::flushMonsterSpawns(Random *placement, float playerClearance) {
                          rotateY({.8f + float(attempt / 8) * .45f, 0, 0}, float(attempt % 8) * Pi / 4));
             if(thrown&&attempt==64)at=thrown->origin; // A vertical birth remains possible in narrow spaces.
             at.y = .85f;
+            // Offspring can be requested on the far side of a thin seal.
+            // Test ownership even for the fallback steps of a live birth.
             if ((placement && !roomSpawnClear(at, d->radius)) ||
+                (!placement && arena.isCanyonFloor() && arena.roomAt(at)!=room) ||
                 ((content->strider(request.id)||((content->swimmer(request.id)||(content->slide(request.id)&&content->slide(request.id)->floodedPits))&&arena.swimmingRoom(room)))?arena.swimBlocked(at,d->radius,room):
                  d->flying?arena.flightBlocked(at,d->radius,room):arena.blocked(at,d->radius)) ||
                 arena.reservedSupplyCache(at,d->radius) ||

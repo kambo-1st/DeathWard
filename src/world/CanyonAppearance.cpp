@@ -217,8 +217,10 @@ float CanyonAppearance::height(float x, float z) const {
     return result == -10000 ? surface.height(x, z) : result;
 }
 
-SegmentHit CanyonAppearance::trace(Vector3 from, Vector3 to) const {
-    const float x = surface.x, z = surface.z, step = surface.step, radius = 0;
+void CanyonAppearance::indexFacets() { indexSurface(*this); }
+
+SegmentHit CanyonAppearance::trace(Vector3 from, Vector3 to, float radius) const {
+    const float x = surface.x, z = surface.z, step = surface.step;
     const int width = surface.width, depth = surface.depth;
     const auto direction = sub(to, from);
     const auto volume =
@@ -363,6 +365,53 @@ bool CanyonAppearance::supports(Vector3 p, float radius, float tolerance) const 
     return high - low <= tolerance && low >= -.015f && high < parameters.maxHeight + .5f;
 }
 
+// The generated basin arrives with a fully tessellated mesh. Apply the same
+// openings to both floor builders after native secret-room contents are known.
+// Clip only nearby faces and retain the original sandstone palette and gain.
+static void cutFloorPits(CanyonAppearance &out,const std::vector<Box> &pits,bool keepCliffs=false) {
+    if(pits.empty())return;
+    const auto &source=out.surface;
+    std::vector<CanyonSurfaceTriangle> cut;
+    std::vector<size_t> offsets;
+    cut.reserve(out.triangles.size()+pits.size()*32);
+    offsets.reserve(out.cellOffsets.size());
+    std::vector<std::pair<size_t,Box>> openings;
+    Box extent=pits.front();
+    for(const auto &pit:pits) {
+        const int x=std::clamp(int((pit.min.x-source.x)/source.step),0,source.width-2);
+        const int z=std::clamp(int((pit.min.z-source.z)/source.step),0,source.depth-2);
+        openings.emplace_back(size_t(z*(source.width-1)+x),pit);
+        extent.min.x=std::min(extent.min.x,pit.min.x);extent.min.z=std::min(extent.min.z,pit.min.z);
+        extent.max.x=std::max(extent.max.x,pit.max.x);extent.max.z=std::max(extent.max.z,pit.max.z);
+    }
+    for(size_t cell=0;cell+1<out.cellOffsets.size();++cell) {
+        offsets.push_back(cut.size());
+        for(size_t i=out.cellOffsets[cell];i<out.cellOffsets[cell+1];++i) {
+            const auto &face=out.triangles[i];
+            const auto &[a,b,c]=face.vertices;
+            // A rail cell can extend past the edge of the survey. Its pit
+            // opens through sand only. Keep the cliff above the far rim.
+            if((keepCliffs&&face.rock) || std::max({a.x,b.x,c.x})<=extent.min.x || std::min({a.x,b.x,c.x})>=extent.max.x ||
+               std::max({a.z,b.z,c.z})<=extent.min.z || std::min({a.z,b.z,c.z})>=extent.max.z)
+                cut.push_back(face);
+            else for(const auto &t:cutPits(face.vertices,pits))
+                cut.push_back({t,face.rock,face.tint,face.gain});
+        }
+        for(const auto &[index,pit]:openings)if(cell==index)
+            for(const auto &t:pitInterior(pit))cut.push_back({t,false});
+    }
+    offsets.push_back(cut.size());
+    out.triangles=std::move(cut);
+    out.cellOffsets=std::move(offsets);
+    indexSurface(out);
+    std::erase_if(out.decorations,[&](const auto &dec){
+        return std::any_of(pits.begin(),pits.end(),[&](auto pit){
+            pit.min.y=-100;pit.max.y=100;
+            return sphereBox(dec.position,dec.span,pit);
+        });
+    });
+}
+
 CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualParameters &p) {
     p.validate();
     CanyonAppearance out;
@@ -371,6 +420,35 @@ CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualPar
     if (!arena.canyon)
         return out;
     const auto &source = *arena.canyon;
+    if (const auto *mesh = source.basin()) {
+        out=*mesh;
+        cutFloorPits(out,arena.secretPits);
+        if(arena.rails) {
+            // The authored rail network arrives after the survey. Keep its
+            // pits and tracks out of the donor's placement/random sequence.
+            const auto &yard=*arena.rails;
+            cutFloorPits(out,yard.pits,true);
+            for(auto &d:out.decorations) {
+                if(d.excluded!=CanyonDecoration::Exclusion::None)continue;
+                const float reach=.85f+.5f*d.span;
+                if(d.position.x<yard.bounds.min.x-reach || d.position.x>yard.bounds.max.x+reach ||
+                   d.position.z<yard.bounds.min.z-reach || d.position.z>yard.bounds.max.z+reach)continue;
+                for(const auto &path:yard.paths) {
+                    for(size_t i=1;i<path.points.size();++i) {
+                        auto v=horizontal(sub(path.points[i],path.points[i-1]));
+                        auto p=horizontal(sub(d.position,path.points[i-1]));
+                        float u=std::clamp(dot(p,v)/std::max(dot(v,v),1.e-8f),0.f,1.f);
+                        if(length(sub(p,mul(v,u)))<reach) {
+                            d.excluded=CanyonDecoration::Exclusion::Track;
+                            break;
+                        }
+                    }
+                    if(d.excluded!=CanyonDecoration::Exclusion::None)break;
+                }
+            }
+        }
+        return out;
+    }
     out.surface = source;
     if (!p.enabled)
         return out;
@@ -965,21 +1043,7 @@ CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualPar
         out.cellOffsets = std::move(offsets);
         indexSurface(out);
     }
-    if(!arena.secretPits.empty()) {
-        std::vector<CanyonSurfaceTriangle> cut;std::vector<size_t> offsets;
-        for(size_t cell=0;cell+1<out.cellOffsets.size();++cell) {
-            offsets.push_back(cut.size());
-            for(size_t i=out.cellOffsets[cell];i<out.cellOffsets[cell+1];++i)
-                for(const auto &t:cutPits(out.triangles[i].vertices,arena.secretPits))cut.push_back({t,out.triangles[i].rock});
-            for(const auto &pit:arena.secretPits) {
-                const int x=std::clamp(int((pit.min.x-source.x)/source.step),0,source.width-2);
-                const int z=std::clamp(int((pit.min.z-source.z)/source.step),0,source.depth-2);
-                if(cell==size_t(z*(source.width-1)+x))for(const auto &t:pitInterior(pit))cut.push_back({t,false});
-            }
-        }
-        offsets.push_back(cut.size());out.triangles=std::move(cut);out.cellOffsets=std::move(offsets);indexSurface(out);
-        std::erase_if(out.decorations,[&](const auto &dec){return std::any_of(arena.secretPits.begin(),arena.secretPits.end(),[&](auto pit){pit.min.y=-100;pit.max.y=100;return sphereBox(dec.position,dec.span,pit);});});
-    }
+    cutFloorPits(out,arena.secretPits);
     return out;
 }
 } // namespace dw

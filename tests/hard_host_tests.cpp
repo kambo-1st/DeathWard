@@ -76,6 +76,7 @@ void configuration(){
  auto root=std::filesystem::temp_directory_path()/("dw-hard-host-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));std::filesystem::create_directories(root);
  for(const auto &p:std::filesystem::directory_iterator(defaultMechanics()->directory()))if(p.path().extension()==".mechanics")std::filesystem::copy_file(p.path(),root/p.path().filename());
  const auto file=root/"hosts.mechanics";std::ifstream in(file);const std::string original((std::istreambuf_iterator<char>(in)),{});
+    in.close();
  for(auto pair:{std::pair{"71 10 54 54","71 10 53 54"},std::pair{"2 240 6 20 3 2","0 240 6 20 3 2"},std::pair{"75 .5 2 12 9 27 99 .8","75 .5 2 12 9 27 0 .8"}}){auto text=original;auto at=text.find(pair.first);check(at!=text.npos,"configuration mutation exists");text.replace(at,std::string(pair.first).size(),pair.second);std::ofstream(file)<<text;bool bad=false;try{MechanicsLibrary::load(root);}catch(...){bad=true;}check(bad,"invalid slam rejected");}
  std::ofstream(file)<<original;auto before=MechanicsLibrary::load(root);auto text=original;auto at=text.find("2 240 6 20 3 2");text.replace(at,14,"2 240 6 20 4 2");std::ofstream(file)<<text;auto after=MechanicsLibrary::load(root);
  check(near(before->host(monsterId(27,3))->slam->wave.spacing,3)&&near(after->host(monsterId(27,3))->slam->wave.spacing,4)&&before->fingerprint()!=after->fingerprint(),"immutable external wave reload");std::filesystem::remove_all(root);

@@ -1,0 +1,85 @@
+// Match the source actor and camera on the actual seed 42 crossing.
+import path from 'node:path';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {inspectSource,png} from './canyon-source-review.mjs';
+
+const out=path.resolve(process.argv[2]||'build/actors');
+const root=path.resolve(process.argv[3]||'../test-isaac');
+const hook=`
+window.review={
+  ready:()=>sand.image?.width>0,
+  boot(){
+    muted=true; start(); mode='paused'; ring.visible=false;
+    player.p.rotation.y=0; pose(player,0,false,false,0);
+  },
+  view({x,z,playerX,playerZ,deck,role}){
+    const place=(x,z)=>{
+      x+=crossing.x; z+=crossing.z;
+      return new V(x,deck?bridgeY(x,z):elevation(x,z),z);
+    };
+    P.copy(place(playerX,playerZ));
+    framing.copy(P);framing.y+=.85;
+    level=cell(P.x,P.z)?.index??0;
+    const actors=packs.flatMap(a=>a.members);
+    const e=actors.find(a=>a.type===role);
+    for(const a of actors)a.p.visible=a===e;
+    e.p.position.copy(place(x,z));
+    e.p.rotation.y=0;
+    pose(e,0,false,!!(e.boss||e.ranged),0);
+    frame(lastFrame); frame(lastFrame);
+    const photo=R.domElement.toDataURL();
+    e.p.updateMatrixWorld(true);
+    const box=new T.Box3().setFromObject(e.root,true);
+    const pos=e.p.position.clone().project(cam);
+    const metadata={role:e.type,scale:e.p.scale.x,height:box.max.y-box.min.y,sole:box.min.y-e.p.position.y,
+      floor:e.p.position.y,feet:[(pos.x+1)*innerWidth/2,(1-pos.y)*innerHeight/2]};
+    const isolated=new T.Scene();
+    isolated.overrideMaterial=new T.MeshBasicMaterial({color:0xffffff});
+    const add=(p,yaw)=>{
+      const g=new T.Group();
+      g.add(e.root.clone());
+      g.scale.copy(e.p.scale);
+      g.position.copy(p);
+      g.rotation.y=yaw;
+      isolated.add(g);
+    };
+    add(e.p.position,0);
+    R.render(isolated,cam);
+    const mask=R.domElement.toDataURL();
+    isolated.clear();
+    for(let i=0;i<8;i++){
+      const u=(i%4-1.5)*8,w=i<4?-6:6;
+      add(P.clone().add(new V((u+w)*Math.SQRT1_2,0,(w-u)*Math.SQRT1_2)),i*Math.PI/4);
+    }
+    R.render(isolated,cam);
+    const turn=R.domElement.toDataURL();
+    isolated.overrideMaterial.dispose();
+    return {photo,mask,turn,metadata};
+  }
+}`;
+const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
+await inspectSource(root,hook,async page=>{
+  // Many Roughshod actors share a Dust Devils role at the same spot.
+  // Render each distinct reference once in this browser session.
+  const rows=[],frames=new Map();
+  for(const v of views) {
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role]);
+    if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
+    const {photo,mask,turn,metadata}=frames.get(key);
+    for(const [suffix,uri] of [['',photo],['-mask',mask],['-turn',turn]])
+      png(path.join(out,v.name+'-source'+suffix+'.png'),uri);
+    rows.push({name:v.name,...metadata});
+    console.log(v.name,metadata.height,metadata.sole,metadata.floor,'feet',metadata.feet);
+  }
+  fs.writeFileSync(path.join(out,'donor.json'),JSON.stringify(rows,null,2)+'\n');
+  for(const [i,v] of views.entries()) {
+    assert.equal(rows[i].role,v.role);
+    for(const field of ['feet','floor']) {
+      const expected=[rows[i][field]].flat(),got=[v[field]].flat();
+      assert.equal(expected.length,got.length);
+      const delta=Math.max(...expected.map((x,j)=>Math.abs(x-got[j])));
+      assert(delta<(field==='feet'?.003:.00005),v.name+' '+field+' delta '+delta);
+    }
+  }
+});

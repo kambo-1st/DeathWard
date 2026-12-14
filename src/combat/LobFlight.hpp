@@ -1,7 +1,16 @@
 #pragma once
+#include "core/Types.hpp"
 #include <cmath>
 
 namespace dw {
+// Keep the Linux gameplay stream on every compiler. Evaluating both
+// random draws in one sum let MSVC use the jitter roll for the size bit.
+inline float rollLobScale(Random &random,float base=.9f,float step=.4f,float jitter=.05f) {
+    const auto large=random.bounded(2);
+    const auto variation=random.real(0,jitter);
+    return base+step*float(large)+variation;
+}
+
 // Native30Hz recurrence in upward world coordinates: v'=q*v-g/30;
 // y'=y+v'/30. Fractional interpolation composes to these exact endpoints.
 // This interpolation is a3D adaptation, not the native time-scale helper.

@@ -1,5 +1,8 @@
 #include "world/SourceRecordedShop.hpp"
 #include "world/Dungeon.hpp"
+#include "world/FlightNavigation.hpp"
+#include "world/CanyonAppearance.hpp"
+#include "world/CanyonEncounter.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/MinePortalGeometry.hpp"
 #include "world/SourceTreasureStock.hpp"
@@ -100,6 +103,14 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
         throw std::invalid_argument("Route length must be between 25% and 200%");
     if(!std::isfinite(dimensions.roomSizeScale)||dimensions.roomSizeScale<.75f||dimensions.roomSizeScale>1.5f)
         throw std::invalid_argument("Room size must be between 75% and 150%");
+    if (dimensions.canyonJunction) {
+        if (theme != MissionTheme::Canyon || tutorial || story != StoryRoom::None)
+            throw std::invalid_argument("Canyon junction requires an ordinary canyon floor");
+        buildCanyonJunction(*this, dimensions,secretRooms&&profile.floor==0,superSecretRooms&&profile.floor==0);
+        if (!dimensions.canyonRooms) return;
+        if(profile.active()&&profile.floor>0)allocateServices();
+    }
+    if (!dimensions.canyonRooms) {
     Random layout(seed ^ 0x4c41594f55544d31ULL);
     std::set<std::pair<int, int>> usedSizes;
     const auto graph = generateRoomGraph(seed,tutorial,requestedRooms,
@@ -478,6 +489,8 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(superSecretRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0)prepareSecretAccess(true);
     if(sacrificeRooms&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0&&roomHeartLayouts==1&&propLayouts==1)prepareSacrificeAccess();
     if(secretRoom>=0||superSecretRoom>=0)detachSecretRooms();
+    }
+    // Both terrain paths feed the same room, stock and encounter policies.
     sourceRoomLocks=requestedRoomLocks&&!tutorial&&theme==MissionTheme::Canyon&&profile.active();
     if(sourceRoomLocks)applyRoomLockPolicy();
     if(sourceCombatRoom&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0) {
@@ -486,6 +499,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
         for(int i=1;i<roomCount()-1;++i) {
             const auto &r=rooms[size_t(i)];
             if(r.kind!=RoomKind::Combat||r.story!=StoryRoom::None||
+               (isCanyonFloor()&&r.center.y>2.85f)||
                std::any_of(keys.begin(),keys.end(),[&](const auto &k){return k.room==i;}))continue;
             if(chosen<0||r.depth<rooms[size_t(chosen)].depth)chosen=i;
         }
@@ -501,7 +515,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     const bool wholeSource=sourceFloorContents&&sourceCombatRoom&&!tutorial&&theme==MissionTheme::Canyon&&profile.active()&&profile.floor==0&&roomHeartLayouts==1&&propLayouts==1;
     if(wholeSource)for(int i=1;i<roomCount()-1;++i) {
         auto &r=rooms[size_t(i)];
-        if(!r.secret&&!r.sacrifice&&!r.vacantServiceSite&&r.story==StoryRoom::None&&(r.kind==RoomKind::Combat||r.kind==RoomKind::Empty)) {
+        if(!(isCanyonFloor()&&r.center.y>2.85f)&&!r.secret&&!r.sacrifice&&!r.vacantServiceSite&&r.story==StoryRoom::None&&(r.kind==RoomKind::Combat||r.kind==RoomKind::Empty)) {
             r.wholeSourceContents=true;r.sourceCombatTemplate=-1;
         }
     }
@@ -523,7 +537,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
         }
     }
     rebuildWalls();
-    if (theme == MissionTheme::Canyon) {
+    if (theme == MissionTheme::Canyon && !dimensions.canyonRooms) {
         buildCanyon(*this, canyonRiver);
         if(!fitRecordedPropRoom())buildCanyon(*this,canyonRiver);
     }
@@ -562,7 +576,7 @@ void Arena::prepareSecretAccess(bool super) {
     std::vector<int> sites;
     for(int i=1;i<roomCount()-1;++i) {
         const auto &site=rooms[size_t(i)];
-        if(site.secret||i==2||i==3||site.story!=StoryRoom::None||site.passages.size()!=1||
+        if(site.secret||(isCanyonFloor()?site.center.y>2.85f:i==2||i==3)||site.story!=StoryRoom::None||site.passages.size()!=1||
            (site.kind!=RoomKind::Empty&&site.kind!=RoomKind::Combat)||
            std::any_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==i;}))continue;
         const auto &door=passages[size_t(site.passages.front())];
@@ -638,6 +652,12 @@ void Arena::rebuildWalls() {
     for(const auto &prop:storyProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:floorProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:breakables)if(prop.solid())walls.push_back(prop.bounds);
+    if(isCanyonCrossing()) for(const auto &rise:canyon->basin()->crossing->rises)
+        for(auto site:canyonEncounter::cover(rise.kind)) {
+            const auto body=canyonEncounter::coverBox(rise,site);
+            walls.push_back(body);
+            flightCover.push_back(body);
+        }
     for(const auto &portal:passages)if(portal.secret&&portal.discovered&&portal.portalReady)
         for(int side=0;side<2;++side)for(auto body:minePortalGeometry::frame(side==0?portal.from:portal.to,portal.mineFacing[size_t(side)])) {
             walls.push_back(body);flightWalls.push_back(body);
@@ -725,13 +745,41 @@ void Arena::sealRoom(int index) {
 }
 Vector3 Arena::doorPosition(int passage, int side) const {
     const auto &p = passages[size_t(passage)];
+    if(isCanyonFloor() && p.locked && !p.secret) {
+        const auto &gate=p.gates[size_t(side)];
+        return mul(add(gate.min,gate.max),.5f);
+    }
     return side == 0 ? p.from : p.to;
 }
 Vector3 Arena::doorApproach(int passage, int side) const {
     const auto &p = passages[size_t(passage)];
     const auto at = doorPosition(passage, side);
     if(p.secret)return add(at,mul(p.mineFacing[size_t(side)],2.4f));
-    return add(at, mul(unit(sub(rooms[size_t(p.rooms[size_t(side)])].center, at)), 2));
+    auto point=add(at,mul(unit(sub(rooms[size_t(p.rooms[size_t(side)])].center,at)),2));
+    if(isCanyonFloor() && !p.locked && rooms[p.rooms[0]].center.y<1.1f && rooms[p.rooms[1]].center.y<1.1f) {
+        // A winding trail can place its gate farther out than the nominal
+        // .65 margin. End the walk past the 1.1 room-entry threshold even
+        // after the last .04 of a click path is consumed.
+        const auto &bounds=rooms[p.rooms[side]].bounds;
+        point.x=std::clamp(point.x,bounds.min.x+1.2f,bounds.max.x-1.2f);
+        point.z=std::clamp(point.z,bounds.min.z+1.2f,bounds.max.z-1.2f);
+    }
+    if(isCanyonCrossing() && ((passage==CanyonCrossing::Stairs && side==0) ||
+                              (passage==CanyonCrossing::Chute && side==1))) {
+        // The fixed stair can reach past the side of a small clearing.
+        // Follow the same cut to the room side of any lateral trail gate.
+        if(isCanyonFloor()) {
+            const auto &room=rooms[p.rooms[side]];
+            const float dx=std::abs(at.x-room.center.x);
+            const float inset=(room.bounds.max.x-room.bounds.min.x)*.5f-1.6f;
+            if(std::abs(point.x-room.center.x)>inset)
+                point=add(at,mul(sub(room.center,at),1.f-inset/dx));
+        }
+        // Keep a full body clear of a nearly parallel gate after it closes.
+        if(std::abs(point.z-at.z)<1.f)
+            point.z=at.z+std::copysign(1.f,at.z);
+    }
+    return point;
 }
 float RoomLayout::usableArea() const {
     if (floorArea >= 0)
@@ -748,8 +796,13 @@ float RoomLayout::usableArea() const {
     return std::max(0.0f, area);
 }
 int Arena::roomAt(Vector3 p) const {
+    if (isCanyonCrossing() && (!isCanyonFloor() || p.y>1.1f)) {
+        const int id=canyon->basin()->crossing->roomAt(p);
+        if(isCanyonFloor() && id<CanyonCrossing::West)return -1;
+        return contains(p) ? id : -1;
+    }
     for (int i = 0; i < roomCount(); ++i)
-        if (inside(p, rooms[size_t(i)].bounds) && contains(p))
+        if ((!isCanyonFloor() || rooms[i].center.y<2.85f) && inside(p, rooms[size_t(i)].bounds) && contains(p))
             return i;
     return -1;
 }
@@ -773,7 +826,9 @@ bool Arena::blocked(Vector3 p, float radius) const {
     for(const auto &body:movementBodies)if(sphereBox(p,radius,body))return true;
     if (canyon && canyon->blocked(p, radius))
         return true;
-    if (!contains(p))
+    // The survey already tested the player. A second zero-radius mesh
+    // check would turn decorative ripples into invisible stops on its rim.
+    if (!(isCanyonJunction() && radius==pedestalGeometry::PlayerRadius) && !contains(p))
         return true;
     for (const auto &wall : walls)
         if (sphereBox(p, radius, wall))
@@ -793,19 +848,41 @@ bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
         if(segmentBox(from,to,body,radius).hit)return false;
     if (canyon) {
         if (radius > .25f) {
+            const bool raised=isCanyonCrossing() && (from.y>1.f || to.y>1.f);
+            if(isCanyonCrossing() && !canyon->basin()->crossing->traversable(
+                    from,to,radius,raised?std::span<const Box>(walls):std::span<const Box>{})) return false;
             if (!canyon->waterClear(from, to, radius))
                 return false;
-            auto a = from, b = to;
-            a.y = b.y = .12f;
-            if (canyon->trace(a, b).hit)
-                return false;
-            for (int n = 0; n < 8; ++n) {
-                const float angle = float(n) * Pi / 4;
-                const Vector3 offset{radius * std::cos(angle), 0, radius * std::sin(angle)};
-                if (canyon->trace(add(a, offset), add(b, offset)).hit)
+            if (isCanyonJunction() && radius==pedestalGeometry::PlayerRadius) {
+                const auto &mesh=*canyon->basin();
+                const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
+                for(int i=1;i<=steps;++i) {
+                    const auto p=add(from,mul(sub(to,from),float(i)/steps));
+                    if(!mesh.insideSurvey(p)) return false;
+                }
+                if(raised) for(const auto &rise:mesh.crossing->rises)
+                    for(auto site:canyonEncounter::cover(rise.kind)) {
+                        const auto b=rise.world(site.x,0,site.y);
+                        const auto v=horizontal(sub(to,from));
+                        const auto d=horizontal(sub(b,from));
+                        const float t=std::clamp(dot(v,d)/std::max(1e-8f,dot(v,v)),0.f,1.f);
+                        if(length(sub(d,mul(v,t)))<canyonEncounter::CoverReach-.002f) return false;
+                    }
+            } else {
+                auto a = from, b = to;
+                a.y = b.y = .12f;
+                if (canyon->trace(a, b).hit)
                     return false;
+                for (int n = 0; n < 8; ++n) {
+                    const float angle = float(n) * Pi / 4;
+                    const Vector3 offset{radius * std::cos(angle), 0, radius * std::sin(angle)};
+                    if (canyon->trace(add(a, offset), add(b, offset)).hit)
+                        return false;
+                }
             }
-        } else if (canyon->trace(from, to, radius).hit)
+            if(raised) return true; // Already tested walls along the walking surface.
+        } else if (canyon->trace(from, to, radius).hit ||
+                   (isCanyonCrossing() && canyon->basin()->crossing->trace(from,to,radius).hit))
             return false;
     }
     for (const auto &wall : walls)
@@ -813,8 +890,13 @@ bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
             return false;
     return true;
 }
-SegmentHit Arena::trace(Vector3 from, Vector3 to, float radius) const {
-    auto best = canyon ? canyon->trace(from, to, radius) : SegmentHit{};
+static SegmentHit traceWithWalls(const Arena &arena,const std::vector<Box> &walls,
+                                 Vector3 from,Vector3 to,float radius) {
+    auto best = arena.canyon ? arena.canyon->trace(from, to, radius) : SegmentHit{};
+    if (arena.isCanyonCrossing()) {
+        const auto raised=arena.canyon->basin()->crossing->trace(from,to,radius);
+        if (raised.hit && (!best.hit || raised.t<best.t)) best=raised;
+    }
     for (const auto &wall : walls) {
         const auto hit = segmentBox(from, to, wall, radius);
         if (hit.hit && (!best.hit || hit.t < best.t))
@@ -822,10 +904,45 @@ SegmentHit Arena::trace(Vector3 from, Vector3 to, float radius) const {
     }
     return best;
 }
+SegmentHit Arena::trace(Vector3 from, Vector3 to, float radius) const {
+    return traceWithWalls(*this,walls,from,to,radius);
+}
+SegmentHit traceFlightBoundary(const Arena &arena,Vector3 from,Vector3 to,float radius) {
+    return traceWithWalls(arena,arena.flightCollisionPrepared?arena.flightWalls:arena.walls,from,to,radius);
+}
 bool Arena::sight(Vector3 from, Vector3 to) const {
     return clear(from, to, 0);
 }
 Vector3 Arena::move(Vector3 from, Vector3 delta, float radius) const {
+    if (isCanyonJunction()) {
+        // main.js moveGround (ffc1a9f). A clear diagonal may brush an
+        // octagonal pedestal even when the axis-first detour hits it.
+        const auto *surface = isCanyonCrossing() ? &*canyon->basin()->crossing : nullptr;
+        const int steps = std::max(1, int(std::ceil(std::hypot(delta.x, delta.z) / .15f)));
+        const float dx = delta.x / steps, dz = delta.z / steps;
+        auto attempt = [&](float x, float z) {
+            Vector3 p{from.x + x, from.y, from.z + z};
+            if (radius==pedestalGeometry::PlayerRadius)
+                canyon->basin()->constrain(p);
+            if (surface) {
+                const auto floor = surface->floor(p, CanyonCrossing::walkingPad(radius));
+                if (!floor || std::abs(*floor + .85f - from.y) > .32f)
+                    return false;
+                p.y = *floor + .85f;
+            }
+            if (blocked(p, radius) || !clear(from, p, radius))
+                return false;
+            from = p;
+            return true;
+        };
+        for (int i = 0; i < steps; ++i) {
+            if (attempt(dx, dz))
+                continue;
+            if (dx) attempt(dx, 0);
+            if (dz) attempt(0, dz);
+        }
+        return from;
+    }
     Vector3 x = add(from, {delta.x, 0, 0});
     if (!blocked(x, radius) && clear(from, x, radius))
         from = x;

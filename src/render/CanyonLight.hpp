@@ -1,0 +1,177 @@
+#pragma once
+#include "raylib.h"
+#include <algorithm>
+#include <cmath>
+
+namespace dw {
+// Dust Devils main.js, lighting(). Interpolate Three Color values in linear space.
+struct CanyonLight {
+    Vector3 sun, sky, fog;
+    float intensity, fill;
+
+    static CanyonLight at(Vector3 player) {
+        struct Stop { unsigned sun, sky, fog; float intensity, fill; };
+        static constexpr Stop stops[]{
+            {0xffedcb,0xa2b4ee,0xf89f61,3.05f,1.20f}, {0xffcf9a,0xa1b1ef,0xfc9751,3.92f,1.22f},
+            {0xffe6bc,0x99cafc,0xfdd293,4.35f,1.37f}, {0x93dafa,0x9ca5fc,0x7d8bcc,2.1f,1.01f}};
+        const float t = std::min(1.f,std::hypot(player.x,player.z)/136.f)*2.8f;
+        const auto &a=stops[int(t)], &b=stops[int(t)+1];
+        auto mix=[f=t-int(t)](float x,float y){return x+(y-x)*f;};
+        auto channel=[](unsigned n) {
+            float x=float(n&255)/255;
+            return x<=.04045f?x/12.92f:std::pow((x+.055f)/1.055f,2.4f);
+        };
+        auto rgb=[&](unsigned x,unsigned y) {
+            auto c=[&](unsigned shift){return mix(channel(x>>shift),channel(y>>shift));};
+            return Vector3{c(16),c(8),c(0)};
+        };
+        return {rgb(a.sun,b.sun),rgb(a.sky,b.sky),rgb(a.fog,b.fog),
+                mix(a.intensity,b.intensity),mix(a.fill,b.fill)};
+    }
+};
+
+// Three.js StandardMaterial with the sandstone's fixed metalness 0, roughness 1.
+// Specializing GGX at alpha=1 removes the half-vector term in D. These are the
+// last column of Three's 16x16 half-float DFG lookup. See licenses/three.txt.
+inline constexpr const char *CanyonMaterial = R"GLSL(
+uniform vec3 cliffEye, cliffView, cliffSun, cliffSky, cliffFog;
+uniform vec2 cliffIntensity;
+// Match Three's 5-sample Vogel disk PCF. The shared depth texture is
+// also read as raw depth, so perform each bilinear comparison explicitly.
+float canyonCompare(vec2 uv, float z) {
+    vec2 size=vec2(textureSize(shadowMap,0)), at=uv*size-.5;
+    vec2 f=fract(at), p=floor(at)+.5;
+    float a=step(z,texture(shadowMap,p/size).r);
+    float b=step(z,texture(shadowMap,(p+vec2(1.,0.))/size).r);
+    float c=step(z,texture(shadowMap,(p+vec2(0.,1.))/size).r);
+    float d=step(z,texture(shadowMap,(p+vec2(1.))/size).r);
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+}
+float canyonVisibility(vec3 position,vec3 n) {
+    if (shadowEnabled==0) return 1.;
+    vec3 q=(lightVP*vec4(position+n*.046,1.)).xyz*.5+.5;
+    q.z-=.00045;
+    if(any(lessThan(q.xy,vec2(0.))) || any(greaterThan(q,vec3(1.)))) return 1.;
+    float phi=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    float lit=0.;
+    for(int i=0;i<5;i++){
+        float theta=float(i)*2.39996323+phi;
+        vec2 tap=vec2(cos(theta),sin(theta))*sqrt((float(i)+.5)/5.);
+        lit+=canyonCompare(q.xy+tap*(3./2048.),q.z);
+    }
+    return lit*.2;
+}
+vec3 cliffLinear(vec3 c) {
+    return mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
+}
+vec3 cliffDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) {
+    float nl=max(dot(n,l),0.);
+    float vh=clamp(dot(cliffView,normalize(l+cliffView)),0.,1.);
+    float F=.04+.96*exp2((-5.55473*vh-6.98316)*vh);
+    return flux*nl/3.14159265*(base*(1.-F)+vec3(F*.5/max(nl+nv,1e-6)*compensation));
+}
+vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility) {
+    const vec2 lut[16]=vec2[16](
+        vec2(0.85986328125,0.039031982421875),
+        vec2(0.7548828125,0.0269775390625),
+        vec2(0.68359375,0.019439697265625),
+        vec2(0.62841796875,0.01419830322265625),
+        vec2(0.583984375,0.01041412353515625),
+        vec2(0.54638671875,0.007633209228515625),
+        vec2(0.51416015625,0.005565643310546875),
+        vec2(0.486083984375,0.00402069091796875),
+        vec2(0.46142578125,0.0028629302978515625),
+        vec2(0.439453125,0.0020046234130859375),
+        vec2(0.419677734375,0.00136566162109375),
+        vec2(0.402099609375,0.0008993148803710938),
+        vec2(0.385986328125,0.0005650520324707031),
+        vec2(0.37109375,0.0003311634063720703),
+        vec2(0.357666015625,0.00017201900482177734),
+        vec2(0.34521484375,0.00007051229476928711));
+    float nv=clamp(dot(n,cliffView),0.,1.);
+    float y=clamp(nv*16.-.5,0.,15.);
+    vec2 dfg=mix(lut[int(y)],lut[int(ceil(y))],fract(y));
+    float ess=dfg.x+dfg.y;
+    float single=.04*dfg.x+dfg.y, avg=.04+.96/21.;
+    float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
+    float comp=1.+.04*(1./ess-1.);
+    vec3 base=cliffLinear(palette)*gain;
+    vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
+    vec3 lit=base*sky/3.14159265*(1.-single-multi);
+    vec3 fire=startCamp.xyz-position;
+    if(startCamp.w>0. && dot(n,fire)>0. && dot(fire,fire)<36.)
+        lit+=cliffDirect(n,normalize(fire),campFlux(fire),base,nv,comp);
+    lit+=cliffDirect(n,missionSun,cliffSun*cliffIntensity.x*visibility,base,nv,comp);
+    lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
+    if(basinSun!=2) lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
+    // The shared HDR target also contains Roughshod surfaces in display space.
+    return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
+}
+)GLSL";
+
+// frontier.js paint.onBeforeCompile applied to the native Synty albedo.
+// Three's MeshStandardMaterial, fixed roughness .78, dielectric, flat facets.
+// Interpolate DFGLUTData.js columns 11 and 12 at .78*16-.5 (licenses/three.txt).
+inline constexpr const char *CanyonActorMaterial = R"GLSL(
+uniform int canyonCharacter;
+uniform vec4 canyonDye;
+uniform float canyonLightAdjustment;
+vec3 actorDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) {
+    vec3 halfVector=normalize(l+cliffView);
+    float nl=max(dot(n,l),0.), nh=max(dot(n,halfVector),0.);
+    float vh=clamp(dot(cliffView,halfVector),0.,1.);
+    float F=.04+.96*exp2((-5.55473*vh-6.98316)*vh);
+    const float a2=.78*.78*.78*.78;
+    float gv=nl*sqrt(a2+(1.-a2)*nv*nv);
+    float gl=nv*sqrt(a2+(1.-a2)*nl*nl);
+    float d=nh*nh*(a2-1.)+1.;
+    float specular=.5*a2/(max(gv+gl,1e-6)*d*d);
+    return flux*nl/3.14159265*(base*(1.-F)+vec3(F*specular*compensation));
+}
+vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
+    const vec2 lut[16]=vec2[16](
+        vec2(0.8631445312,0.06467285156),
+        vec2(0.7965332031,0.04867004395),
+        vec2(0.7522363281,0.03718444824),
+        vec2(0.7181933594,0.0284185791),
+        vec2(0.6914746094,0.02160980225),
+        vec2(0.6696289062,0.0162713623),
+        vec2(0.6516992187,0.012081604),
+        vec2(0.6371582031,0.008826751709),
+        vec2(0.6250683594,0.006316070557),
+        vec2(0.6149316406,0.004385147095),
+        vec2(0.6067382813,0.0029454422),
+        vec2(0.6000097656,0.001888980865),
+        vec2(0.5947363281,0.001140708923),
+        vec2(0.5899609375,0.0006288051605),
+        vec2(0.587109375,0.0003004598618),
+        vec2(0.5847558594,0.0001063978672));
+    float nv=clamp(dot(n,cliffView),0.,1.);
+    float y=clamp(nv*16.-.5,0.,15.);
+    vec2 dfg=mix(lut[int(y)],lut[int(ceil(y))],fract(y));
+    float ess=dfg.x+dfg.y;
+    float single=.04*dfg.x+dfg.y, avg=.04+.96/21.;
+    float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
+    float comp=1.+.04*(1./ess-1.);
+    // A material tint for dark coat variants. Zero on other actors.
+    vec3 base=cliffLinear(mix(palette,canyonDye.rgb,canyonDye.a));
+    vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
+    vec3 lit=base*sky/3.14159265*(1.-single-multi);
+    vec3 fire=startCamp.xyz-position;
+    if(startCamp.w>0. && dot(n,fire)>0. && dot(fire,fire)<36.)
+        lit+=actorDirect(n,normalize(fire),campFlux(fire),base,nv,comp);
+    lit+=actorDirect(n,missionSun,cliffSun*cliffIntensity.x*missionVisibility(position,n),base,nv,comp);
+    lit+=actorDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
+    // frontier.js uses view-space normals even when the camera rotates.
+    vec3 right=normalize(cross(vec3(0.,1.,0.),cliffView));
+    vec3 up=cross(cliffView,right);
+    float edge=pow(1.-clamp(dot(n,normalize(cliffEye-position)),0.,1.),3.);
+    lit+=edge*vec3(.69,.31,.095)*smoothstep(-.45,.54,dot(n,up-right));
+    lit+=base*(vec3(.19,.15,.13)+missionFireLight(position,n));
+    // Character material response, applied before atmospheric scattering.
+    lit*=1.+canyonLightAdjustment;
+    if(basinSun!=2)lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
+    return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
+}
+)GLSL";
+} // namespace dw

@@ -6,6 +6,18 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "platform/Assets.hpp"
 #include "world/PedestalGeometry.hpp"
+#include "canyon_junction_checks.hpp"
+#include "canyon_floor_checks.hpp"
+#include "canyon_encounter_checks.hpp"
+#include "canyon_cliff_checks.hpp"
+#include "canyon_camera_checks.hpp"
+#include "canyon_dust_checks.hpp"
+#include "canyon_camp_checks.hpp"
+#include "canyon_atlas_checks.hpp"
+#include "canyon_mine_checks.hpp"
+#include "canyon_expedition_checks.hpp"
+#include "canyon_completion_checks.hpp"
+#include "canyon_actor_checks.hpp"
 #include "rlgl.h"
 #include <chrono>
 #include <fstream>
@@ -110,8 +122,93 @@ void navigation(Game &game) {
 int main(int argc,char **argv) {
     const auto directory=std::filesystem::temp_directory_path()/("roughshod-gds-test-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     try {
+        if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if(argc>1 && std::string(argv[1])=="--canyon-actors") {
+            junction::castReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc==3 && std::string(argv[1])=="--canyon-hatch") {
+            junction::completion::hatch(directory,argv[2]);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-rails") {
+            junction::completion::railReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-completion") {
+            junction::completion::run(directory,argc>2 ? std::stoi(argv[2]) : 42,argc>3 ? argv[3] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-expedition") {
+            junction::expeditionReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-mines") {
+            junction::mineReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-atlas") {
+            CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-camp") {
+            CanyonCampChecks::run(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-dust") {
+            CanyonDustChecks::run(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-camera") {
+            CanyonCameraChecks::run(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-encounter") {
+            junction::encounter(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if (argc>1 && (std::string(argv[1])=="--canyon-floor" || std::string(argv[1])=="--canyon-floor-sweep")) {
+            junction::floorReview(directory,argc>2 ? argv[2] : "",std::string(argv[1])=="--canyon-floor-sweep");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--canyon-dressing")) {
+            SetTraceLogLevel(LOG_WARNING);
+            CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing");
+            CloseWindow();std::filesystem::remove_all(directory);return 0;
+        }
+        if (argc>1 && (std::string(argv[1])=="--canyon-junction" || std::string(argv[1])=="--canyon-crossing")) {
+            auto checkCanyon=std::string(argv[1])=="--canyon-crossing" ? junction::crossing : junction::review;
+            checkCanyon(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1&&std::string(argv[1])=="--catalog") {
             catalog(directory,argc>2?std::stoull(argv[2]):2,argc>3?std::stoull(argv[3]):2);CloseWindow();std::filesystem::remove_all(directory);return 0;
         }

@@ -103,7 +103,7 @@ void configuration() {
 }
 void placement() {
     { // Native search witness: actual seeded late-band room, not injected population.
-        constexpr uint64_t seed=5;constexpr int floor=4;
+        constexpr uint64_t seed=7;constexpr int floor=4;
         Simulation s(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,floor);s.godMode=true;
         for(int room=1;room<int(s.arena.roomCount());++room)for(const auto &e:s.roomEnemies(room))if(e.monster==monsterId(854)) {
             const auto id=e.id;check(s.arena.profile.band==3&&!s.arena.flightBlocked(e.position,e.radius,room),"band3 natural legal flight footprint");

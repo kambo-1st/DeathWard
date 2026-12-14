@@ -113,7 +113,8 @@ bool Simulation::throwDynamite(Vector3 target) {
 bool Simulation::placeDynamite() {
     auto charge = makeDynamite(player.position);
     charge.position = player.position;
-    const float floor = arena.canyon ? arena.canyon->height(player.position.x, player.position.z) : 0;
+    const float floor = arena.isCanyonCrossing() ? player.position.y-.85f :
+                        arena.canyon ? arena.canyon->height(player.position.x, player.position.z) : 0;
     charge.position.y = floor + ChargeRadius;
     charge.origin = player.position;
     charge.velocity = {};

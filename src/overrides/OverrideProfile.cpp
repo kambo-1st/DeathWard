@@ -39,6 +39,9 @@ constexpr std::array registry{
     OverrideSetting{"player_luck","Player & weapons","Luck","luck chance rewards effects", "Base Luck used by supported reward and owned-item chance rules. Higher values improve effects that use Luck; this is not a universal drop percentage. Earlier rolls are retained.","stat","Future eligible rolls",decimal,-3,20,1,&BalancePreset::playerLuck,nullptr,nullptr,"Movement and shooting"},
     OverrideSetting{"default_zoom_percent","View","Default zoom","camera view zoom magnification", "Default camera zoom. Higher percentages bring the camera closer. Apply updates this view and the next retry; it does not change room geometry.","%","Immediately after Apply",decimal,25,500,1,&BalancePreset::defaultZoomPercent,nullptr,nullptr,"Camera"},
     OverrideSetting{"room_clear.extra_dynamite_chance","Loot","Extra dynamite chance","bomb dynamite reward drop chance probability percent room clear", "Independent extra roll after the first ordinary room clear. 0 keeps normal drops. No bonus when the normal reward is dynamite; already cleared rooms are never rerolled. This is a testing override.","%","Future first room clears",decimal,0,100,1,nullptr,nullptr,nullptr,"Extra dynamite"},
+    OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count","Includes both bridge fights, shop, upgrades and boss. Floors of 13, 14 or 15 rooms have one, two or three extra lookouts. A count change returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.growth","Rooms","Grow on later floors","generated canyon number rooms progression growth schedule","Use Rooms per floor for the first floor. Add Roughshod’s usual floor increments up to 15. Turn off to repeat the selected count on every floor.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.population","Rooms","Enemy population","generated canyon enemy count copies difficulty density","Copies of each ordinary enemy group, including plateau fights. Bosses and hazards keep their normal counts.","times","Rebuild floor",OverrideValueKind::Integer,1,4,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"room_size_scale","Rooms","Room size","room size scale Room size","Scales canyon rooms after their nominal size is chosen. Higher makes rooms bigger; canyon outlines and connection shapes stay in use.","%","Rebuild floor",OverrideValueKind::Decimal,75,150,1,nullptr,+[](const BalancePreset&b)->double{return displayPercent(b.roomSizeScale);},+[](BalancePreset&b,double v){b.roomSizeScale=float(v/100.);},"Size and routes","",true,false,0,+[](BalancePreset&b,const BalancePreset&o){b.roomSizeScale=o.roomSizeScale;}},
     OverrideSetting{"room_size_mode","Rooms","Generated size range","room size mode Generated size range","Automatic uses the generation pacing range. Custom enables minimum and maximum nominal room spans before Room size scale. A rebuild resets this floor.","","Rebuild floor",OverrideValueKind::Choice,0,1,1,nullptr,+[](const BalancePreset&b)->double{return b.roomMinHalfTiles?1:0;},+[](BalancePreset&b,double v){if(v==0){b.roomMinHalfTiles=0;b.roomMaxHalfTiles=0;}else if(!b.roomMinHalfTiles){b.roomMinHalfTiles=5;b.roomMaxHalfTiles=10;}},"Size and routes","Automatic|Custom range",true,false,0},
     OverrideSetting{"room_min_half_tiles","Rooms","Minimum nominal size","room min half tiles Minimum nominal size","Lower nominal room span before Room size scale. Custom range allows 10-20 tiles in two-tile steps; minimum cannot exceed maximum. Automatic uses the pacing profile.","tiles","Rebuild floor",OverrideValueKind::Integer,0,20,2,nullptr,+[](const BalancePreset&b)->double{return double(float(b.roomMinHalfTiles*2.f));},+[](BalancePreset&b,double v){b.roomMinHalfTiles=int(v/2.);},"Size and routes","",true,false,2},
@@ -52,6 +55,7 @@ constexpr std::array registry{
     OverrideSetting{"room_props.rewards","Rooms","Breakable drops","room props.rewards Breakable drops","Allows normal drops on future supported prop destructions. Previously destroyed props and resolved rewards are retained.","","Future prop destructions",OverrideValueKind::Boolean,0,1,1,nullptr,+[](const BalancePreset&b)->double{return double(b.roomProps.rewards);},+[](BalancePreset&b,double v){b.roomProps.rewards=bool(v);},"Doors and breakables","",false,false,0},
     OverrideSetting{"source_room_locks","Rooms","Room-lock policy","source room locks Room-lock policy","Uses the existing stage-dependent special-room locks. Legacy comparison selects the older lock policy; connection geometry stays unchanged.","","Rebuild floor",OverrideValueKind::Choice,0,1,1,nullptr,+[](const BalancePreset&b)->double{return double(b.sourceRoomLocks);},+[](BalancePreset&b,double v){b.sourceRoomLocks=bool(v);},"Doors and breakables","Legacy comparison|Current rules",true,false,0},
     OverrideSetting{"keyed_door_cost","Rooms","Keys per locked door","keyed door cost Keys per locked door","Ordinary keys spent on future locked-door openings. Zero is a free-door experiment. Already open doors stay open; golden-key rules remain.","keys","Future door openings",OverrideValueKind::Integer,0,5,1,nullptr,+[](const BalancePreset&b)->double{return double(b.keyedDoorCost);},+[](BalancePreset&b,double v){b.keyedDoorCost=int(v);},"Doors and breakables","",false,false,0},
+    OverrideSetting{"canyon.mine_map","Rooms","Prospector's Key marks mines","secret rooms mines map artifact marker latch key prospectors","When you own the Prospector's Key, both maps mark old mine entrances. The marks do not open the mines or change where they spawn. Ordinary keys do not count.","","Live",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Special rooms and rewards"},
     OverrideSetting{"source_secret_rooms","Rooms","Hidden mine-room access","source secret rooms Hidden mine-room access","Enables supported hidden-room generation and access. Entrances remain hidden until discovered with dynamite; applying this does not reveal them.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,+[](const BalancePreset&b)->double{return double(b.sourceSecretRooms);},+[](BalancePreset&b,double v){b.sourceSecretRooms=bool(v);},"Special rooms and rewards","",true,false,0},
     OverrideSetting{"source_super_secret_rooms","Rooms","Second hidden-room access","source super secret rooms Second hidden-room access","Enables the supported second hidden-room category and contents. These rooms still require discovery.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,+[](const BalancePreset&b)->double{return double(b.sourceSuperSecretRooms);},+[](BalancePreset&b,double v){b.sourceSuperSecretRooms=bool(v);},"Special rooms and rewards","",true,false,0},
     OverrideSetting{"source_sacrifice_rooms","Rooms","Offering rooms","source sacrifice rooms Offering rooms","Disabled by the GDS-based short-development mode. This read-only status cannot re-enable offering rooms or payments.","","Disabled in this mode",OverrideValueKind::Boolean,0,0,1,nullptr,+[](const BalancePreset&b)->double{return double(b.sourceSacrificeRooms);},+[](BalancePreset&b,double v){b.sourceSacrificeRooms=bool(v);},"Special rooms and rewards","",false,true,0},
@@ -205,15 +209,25 @@ BalancePreset preset(const Json&j){return BalancePreset::parse(j.dump(),defaultM
 }
 std::span<const OverrideSetting> overrideSettings(){return registry;}
 void OverrideProfile::bind(const BalancePreset &b,int copies){baseline=b;balance=b;enemyCopies=copies;baseRevision=identity(b,copies);importedBalance=false;}
+int OverrideProfile::roomsOnFloor(const ExpeditionPlan &plan,int floor) const {
+    return std::min(15,canyonRooms+(canyonGrowth?plan.roomsOnFloor(floor)-plan.roomsOnFloor(0):0));
+}
 bool OverrideProfile::operator==(const OverrideProfile&o)const {
-    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&
+    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
+    if(id=="canyon.growth")return canyonGrowth;
+    if(id=="canyon.mine_map")return canyonMineMap;
+    if(id=="canyon.rooms")return canyonRooms;
+    if(id=="canyon.population")return canyonPopulation;
     for(const auto&s:registry)if(id==s.id){if(s.viewRead){require(bool(view),"Load View settings before editing");return s.viewRead(*view);}if(!s.member&&!s.read)return extraDynamiteChance;require(bool(balance),"Load a baseline before editing settings");return s.read?s.read(*balance):(*balance).*s.member;}
     throw std::runtime_error("Unsupported setting: "+id);
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
+    if(id=="canyon.growth"||id=="canyon.mine_map")return 1;
+    if(id=="canyon.rooms")return DefaultCanyonRooms;
+    if(id=="canyon.population")return DefaultCanyonPopulation;
     for(const auto&s:registry)if(id==s.id){if(s.viewRead){require(bool(viewBaseline),"Missing View baseline");return s.viewRead(*viewBaseline);}if(!s.member&&!s.read)return 0;require(bool(baseline),"Missing baseline");return s.read?s.read(*baseline):(*baseline).*s.member;}
     throw std::runtime_error("Unsupported setting: "+id);
 }
@@ -224,12 +238,17 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(s.kind!=OverrideValueKind::Decimal&&std::floor(v)!=v)throw std::runtime_error(label+"enter a whole number or select a named choice");
         if(s.quantum&&std::abs(v/s.quantum-std::round(v/s.quantum))>1e-6)throw std::runtime_error(label+"use steps of "+number(s.quantum)+" "+s.units);
         if(s.readOnly&&v!=value(id))throw std::runtime_error(label+"disabled in this mode");
+        if(id=="canyon.growth"){canyonGrowth=bool(v);return;}
+        if(id=="canyon.mine_map"){canyonMineMap=bool(v);return;}
+        if(id=="canyon.rooms"){canyonRooms=int(v);return;}
+        if(id=="canyon.population"){canyonPopulation=int(v);return;}
         if(s.viewWrite){require(bool(view),"Missing View settings");s.viewWrite(*view,v);return;}
         if(s.copyBaseline&&baseline&&v==baselineValue(id)){s.copyBaseline(*balance,*baseline);}else if(s.write){require(bool(balance),"Missing baseline");s.write(*balance,v);}else if(s.member){require(bool(balance),"Missing baseline");(*balance).*s.member=float(v);}else extraDynamiteChance=v;return;
     }
     throw std::runtime_error("Unsupported setting: "+id);
 }
 void OverrideProfile::validate()const {
+    require(canyonRooms>=9&&canyonRooms<=15&&canyonPopulation>=1&&canyonPopulation<=4,"Invalid generated canyon counts");
     require(!name.empty()&&name.size()<=80&&name.find_first_of("\r\n\t")==std::string::npos,"Profile name must contain 1-80 characters on one line");
     require(!baseRevision.empty()&&baseRevision.size()<=128,"Missing or invalid baseline revision");
     require(std::isfinite(extraDynamiteChance)&&extraDynamiteChance>=0&&extraDynamiteChance<=100,"Extra dynamite chance must be a number from 0 to 100 percent");
@@ -284,6 +303,10 @@ std::string OverrideProfile::dynamiteSummary()const {
 }
 std::string OverrideProfile::json()const {
     validate();auto settings=Json::object();auto base=Json{{"profile","gds"},{"revision",baseRevision}};
+    if(!canyonGrowth)settings["canyon.growth"]=false;
+    if(!canyonMineMap)settings["canyon.mine_map"]=false;
+    if(canyonRooms!=DefaultCanyonRooms)settings["canyon.rooms"]=canyonRooms;
+    if(canyonPopulation!=DefaultCanyonPopulation)settings["canyon.population"]=canyonPopulation;
     if(extraDynamiteChance!=0)settings["room_clear.extra_dynamite_chance"]=extraDynamiteChance;
     if(baseline){base["enemy_copies"]=enemyCopies;base["preset"]=Json::parse(baseline->json());settings["balance_patch"]=Json::diff(base["preset"],Json::parse(balance->json()));}
     if(view){base["view"]=viewJson(*viewBaseline);settings["view"]=viewJson(*view);}
@@ -315,6 +338,16 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
     }
     if(version==3){p.viewBaseline=readView(base.at("view"));p.view=readView(settings.at("view"));}
     for(auto it=settings.begin();it!=settings.end();++it){
+        if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth")&&version==3) {
+            require(it.value().is_boolean(),"Canyon setting must be on or off");
+            p.setValue(it.key(),it.value().get<bool>());
+            continue;
+        }
+        if((it.key()=="canyon.rooms"||it.key()=="canyon.population")&&version==3) {
+            require(it.value().is_number_integer(),"Canyon counts must be integers");
+            p.setValue(it.key(),it.value().get<double>());
+            continue;
+        }
         if(it.key()=="view"&&version==3)continue;
         if(it.key()=="balance_patch"&&version>=2)continue;
         require(it.key()=="room_clear.extra_dynamite_chance"&&it.value().is_number(),"Unsupported override setting");p.extraDynamiteChance=it.value().get<double>();

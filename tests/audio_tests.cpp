@@ -1,4 +1,5 @@
 #include "audio/AudioSystem.hpp"
+#include "canyon_audio_checks.hpp"
 #include <atomic>
 #include <chrono>
 #include <fstream>
@@ -265,6 +266,16 @@ void verify(bool noDevice) {
           "missing music is optional and cannot disable the existing audio device");
     missing.unload();
     audio.unload();
+    check(audio.initialize(true,AudioSystem::assetDirectory(),true)==AudioStatus::Ready,"junction audio");
+    frame.paused=false;
+    frame.music=MusicScene::Silent;
+    frame.camera.projection=CAMERA_ORTHOGRAPHIC;
+    frame.player={};
+    const auto playedBefore=audio.played();
+    std::array<AudioCue,2> pair{{{AudioCueKind::Shot},{AudioCueKind::EnemyShot}}};
+    audio.update(frame,AudioSettings{},pair);
+    check(audio.played()==playedBefore+2,"junction tone and ordinary enemy shot play independently");
+    audio.unload();
 
     const auto file =
         std::filesystem::temp_directory_path() /
@@ -295,6 +306,10 @@ int main(int argc, char **argv) {
     }
     try {
         SetTraceLogLevel(LOG_INFO);
+        if (argc == 2 && std::string(argv[1]) == "--canyon-shot") {
+            canyon_audio::review();
+            return 0;
+        }
         verify(noDevice);
         std::cout << "PASS audio playback, mixing and lifecycle checks\n";
     } catch (const std::exception &e) {

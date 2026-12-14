@@ -1,5 +1,7 @@
+#include "world/CanyonAppearance.hpp"
 #include "world/SourcePropRooms.hpp"
 #include "combat/Simulation.hpp"
+#include "world/CanyonCrossing.hpp"
 #include "combat/ChestGeometry.hpp"
 #include "world/PedestalGeometry.hpp"
 #include "world/ShopCartGeometry.hpp"
@@ -107,10 +109,10 @@ std::vector<Vector3> floorPath(const Arena &arena, Vector3 from, Vector3 target,
 // Selected source rocks leave real aisles between the ordinary two-unit
 // navigation samples. Align a bounded fallback to the placed source cells.
 // This is canyon navigation, not native AI; every edge retains full collision.
-std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Vector3 target,float radius) {
+std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Vector3 target,float radius,bool local=false) {
     const auto &layout=arena.rooms[size_t(index)];
     const auto *props=sourcePropRoom(layout.sourceObstacleTemplate);
-    const float step=(props?sourcePropCellSize(layout,*props):sourceHeartCellSize(layout))*.5f;
+    const float step=local?.5f:(props?sourcePropCellSize(layout,*props):sourceHeartCellSize(layout))*.5f;
     const Vector3 origin{layout.center.x-step*.5f,0,layout.center.z-step*.5f};
     std::set<FloorCell> cells;
     for(int x=int(std::floor((layout.bounds.min.x-origin.x-FloorTile)/step));x<int(std::ceil((layout.bounds.max.x-origin.x+FloorTile)/step));++x)
@@ -137,9 +139,23 @@ std::vector<Vector3> Arena::swimPath(Vector3 from,Vector3 target,float radius,in
     return floorPath(*this,from,target,radius,cells,room,1,true);
 }
 std::vector<Vector3> Arena::path(Vector3 from, Vector3 target, float radius) const {
+    if (isCanyonCrossing() && (!isCanyonFloor() || std::abs(from.y-.85f)>.01f || std::abs(target.y-.85f)>.01f))
+        return canyon->basin()->crossing->path(*this,from,target,radius);
     target.y = from.y;
     if (!floorCells.empty()) {
         auto route=floorPath(*this,from,target,radius,floorCells);
+        // A two-unit grid can miss an aisle around cover and send a local
+        // click through a different encounter. Try the actual room at finer
+        // spacing before committing to that detour. Keep full edge checks.
+        if(isCanyonFloor()&&route.size()>1) {
+            const int here=roomAt(from);
+            if(here>=0&&here==roomAt(target)&&std::any_of(route.begin(),route.end(),[&](Vector3 p){
+                return roomAt(p)!=here;
+            })) {
+                auto local=sourceRockPath(*this,here,from,target,radius,true);
+                if(!local.empty())return local;
+            }
+        }
         if(route.empty()) {
             const int start=roomAt(from),goal=roomAt(target);
             const auto sourceRoom=[&](int i){return i>=0&&(rooms[size_t(i)].sourceShopTemplate>=0||sourcePropRoom(rooms[size_t(i)].sourceObstacleTemplate)||sourceCombatRockRoom(rooms[size_t(i)].sourceObstacleTemplate)||
@@ -284,7 +300,7 @@ void Simulation::cancelMove() {
     doorOnArrival_.reset();
 }
 void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
-    target.y = player.position.y;
+    if (!arena.isCanyonCrossing()) target.y = player.position.y;
     cancelMove();
     // An explicit passage command must reach its threshold even when an altar,
     // shop or cache happens to lie near the approach. Ground clicks may interact.

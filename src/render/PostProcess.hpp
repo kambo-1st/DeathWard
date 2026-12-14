@@ -1,5 +1,7 @@
 #pragma once
 #include "core/VisualStyle.hpp"
+#include "core/CanyonDust.hpp"
+#include "render/CanyonCamp.hpp"
 #include "raylib.h"
 #include <functional>
 
@@ -12,10 +14,20 @@ class PostProcess {
     PostProcess(const PostProcess &) = delete;
     PostProcess &operator=(const PostProcess &) = delete;
     // A positive focus distance enables depth fog around the 3D camera's focal plane.
-    void begin(Color background, float focusDistance = 0, bool artPoc = false, VisualStyle visualStyle = VisualStyle::Original);
+    void begin(Color background, float focusDistance = 0, bool artPoc = false, VisualStyle visualStyle = VisualStyle::Original,
+               bool basin = false);
     // Call inside BeginMode3D, before drawing models, to capture the world camera.
     // begin() resets the effect so menus and other views cannot inherit old weather.
     void sandstorm(float strength, float time);
+    void basinLight(Texture2D depth, Matrix projection, Vector3 color) {
+        basinDepth_ = depth;
+        basinProjection_ = projection;
+        basinSun_ = color;
+    }
+    // Last world pass, while the depth buffer and camera are still bound.
+    void drawCamp(const CanyonCamp &camp,Texture2D glow);
+    void drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow);
+    int dustCount() const { return dustCount_; }
     void end();
     // After end(): outline only silhouette edges hidden behind the rendered world depth.
     void outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels,
@@ -26,15 +38,23 @@ class PostProcess {
     }
 
   private:
-    RenderTexture2D scene_{}, bloom_[2]{};
-    Shader composite_{}, filter_{};
+    friend struct CanyonDustChecks;
+    RenderTexture2D scene_{}, bloom_[2]{}, basinSamples_{};
+    bool triedBasinSamples_ = false;
+    Shader composite_{}, filter_{}, dustShader_{}, campShader_{};
+    Vector4 campSprite_{};
+    Texture2D campGlow_{};
+    unsigned int dustArray_=0;
+    int dustCount_=0;
     RenderTexture2D silhouette_{};
     Shader silhouetteShader_{}, outlineShader_{};
     int width_ = 0, height_ = 0;
     float focusDistance_ = 0;
     float sandstorm_ = 0, weatherTime_ = 0;
-    Matrix inverseViewProjection_{};
-    bool active_ = false, artPoc_ = false;
+    Matrix inverseViewProjection_{}, basinProjection_{};
+    Texture2D basinDepth_{};
+    Vector3 basinSun_{};
+    bool active_ = false, artPoc_ = false, basin_ = false;
     VisualStyle visualStyle_ = VisualStyle::Original;
     bool outlineAttempted_ = false;
     void resize(int width, int height);

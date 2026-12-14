@@ -24,10 +24,14 @@ class ParticleEffects {
     void animate(const ObjectAnimationSystem &animation);
     void prepare(const Camera3D &camera);
     bool artDust = false;
-    void prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle, float sandstorm = 0);
+    struct AttachedFire { Vector3 position; float scale; uint32_t id; };
+    void prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle, float sandstorm = 0,
+                        const std::vector<AttachedFire> &burning = {});
     void addSandstorm(const Camera3D &camera, float strength, uint64_t seed,
                       const std::function<float(Vector3)> &ground);
     void draw(const Camera3D &camera);
+    Texture2D canyonGlow() const { return soft_; }
+    void drawLanterns(const Camera3D &camera,const std::vector<Vector4> &centres);
     size_t attachmentCount() const { return bound_.size(); }
     size_t particleCount() const { return particles_.size(); }
     bool loaded() const { return !resources_.empty(); }
@@ -56,6 +60,7 @@ class ParticleEffects {
     std::vector<Bound> bound_;
     std::vector<DrawParticle> particles_;
     std::vector<ParticleLight> lights_;
+    Texture2D soft_{};
     Shader shader_{};
     int emissionLocation_ = -1;
     double time_ = 0;

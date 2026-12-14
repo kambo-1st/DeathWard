@@ -50,6 +50,24 @@ void growth() {
  tick(boil,100);tick(sack,100);check(boil.findEnemy(a)->hp>sack.findEnemy(b)->hp+5,"Sack grows slower than Boil");
  std::cout<<"PASS stationary growth/damage/reset versus nonregenerating walkers\n";
 }
+// Seed 15, displayed floor 8, room 2. A shuffled size roll for shot 109
+// changed the impact tick and the player's next evasion on Windows.
+void volleyOrder() {
+ Pack pack;auto lib=pack.load(force(pack.original));
+ for(int type:{30,88}) {
+  auto s=fixture(lib);
+  const auto id=s.spawnMonster(monsterId(type),{0,.85f,0});s.findEnemy(id)->hp=64;
+  tick(s,24);
+  check(s.findEnemy(id)->sack->frame==11,"volley recording starts at frame 11");
+  s.combatRng.state=3132949490727193081ULL;
+  tick(s,2);
+  check(s.projectiles.size()==3&&s.combatRng.state==9786316992676543389ULL,"volley stream length");
+  constexpr std::array radii{.199009970f,.137521639f,.195006922f};
+  for(size_t i=0;i<radii.size();++i)
+   check(std::abs(s.projectiles[i].radius-radii[i])<.0000001f,"seed 15 projectile radius sequence");
+ }
+ std::cout<<"PASS seed 15 floor 8 projectile radii and RNG state on both emitters\n";
+}
 void attacks() {
  Pack pack;auto lib=pack.load(force(pack.original));
  for(int type:{30,88})for(int variant:{0,1}) {
@@ -166,4 +184,4 @@ void natural() {
  check(wanted.empty(),"all six family members occur in actual seeded stage pools");
 }
 }
-int main(){try{growth();attacks();throwAndMotion();immunityAndConfig();flightAndBlast();natural();std::cout<<"PASS Boil family\n";return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
+int main(){try{growth();volleyOrder();attacks();throwAndMotion();immunityAndConfig();flightAndBlast();natural();std::cout<<"PASS Boil family\n";return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

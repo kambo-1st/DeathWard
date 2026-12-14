@@ -1,4 +1,5 @@
 #include "render/MissionLighting.hpp"
+#include "render/CanyonLight.hpp"
 #include "raymath.h"
 #include "render/ShaderPlatform.hpp"
 #include "render/WorldPalette.hpp"
@@ -84,6 +85,17 @@ void main() {
     float normalLengthSquared=dot(rawNormal,rawNormal);
     vec3 n=normalLengthSquared>1e-12 ? rawNormal*inversesqrt(normalLengthSquared) : vec3(0.,1.,0.);
     finalColor=vec4(worldSurfaceColor(surface.rgb)*(westernDaylight(n,missionSun,missionVisibility(world,n))+missionFireLight(world,n)),surface.a);
+    if(startCamp.w>0.)finalColor.rgb=campOnWestern(finalColor.rgb,surface.rgb,world,n);
+#ifndef PRIMITIVE
+    if (basinSun!=0 && canyonCharacter!=0) {
+        vec3 face=cross(dFdx(world),dFdy(world));
+        if(dot(face,face)>1e-12)n=normalize(face);
+        finalColor.rgb=frontierSurface(world,surface.rgb,n);
+    } else if (basinSun!=0) {
+        float rim=max(dot(n,normalize(vec3(.55,.45,-.8))),0.);
+        finalColor.rgb+=vec3(.11,.065,.035)*rim*rim+.055*surface.rgb;
+    }
+#endif
 }
 )GLSL";
 constexpr const char *ShadowFunctions = R"GLSL(
@@ -91,6 +103,26 @@ uniform sampler2D shadowMap;
 uniform mat4 lightVP;
 uniform int shadowEnabled;
 uniform float shadowTexelDepth;
+// main.js PointLight(0xff7022, ..., 6), Three lights_pars_begin
+// inverse-square attenuation with a smooth finite cutoff. xyz is the
+// position and w is the intensity. Keep the four gameplay lights separate.
+uniform vec4 startCamp;
+vec3 campFlux(vec3 delta) {
+    float d2=dot(delta,delta);
+    float cutoff=max(0.,1.-d2*d2/(36.*36.));
+    return vec3(1.,.162029376,.015996293)*startCamp.w*cutoff*cutoff/max(d2,.01);
+}
+vec3 campOnWestern(vec3 lit,vec3 base,vec3 position,vec3 n) {
+    if(startCamp.w<=0.)return lit;
+    vec3 d=startCamp.xyz-position;
+    if(dot(d,d)>=36.||dot(n,d)<=0.)return lit;
+    // Keep the Western palette and daylight, adding only the diffuse
+    // response to the new light. Both inputs are display-space colours.
+    vec3 flux=campFlux(d)*(dot(n,normalize(d))/3.14159265);
+    vec3 linear=mix(pow((lit+.055)/1.055,vec3(2.4)),lit/12.92,lessThanEqual(lit,vec3(.04045)));
+    linear+=flux*mix(pow((base+.055)/1.055,vec3(2.4)),base/12.92,lessThanEqual(base,vec3(.04045)));
+    return mix(1.055*pow(linear,vec3(1./2.4))-.055,linear*12.92,lessThanEqual(linear,vec3(.0031308)));
+}
 uniform int fireCount;
 uniform vec3 firePositions[4];
 uniform vec3 fireColors[4];
@@ -104,7 +136,8 @@ vec3 missionFireLight(vec3 position,vec3 n) {
     }
     return light;
 }
-const vec3 missionSun=normalize(vec3(-.55,.85,.38));
+uniform int basinSun;
+#define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? normalize(vec3(-13.,16.,3.)) : normalize(vec3(-.55,.85,.38)))
 float missionVisibility(vec3 position, vec3 n) {
     if (shadowEnabled==0) return 1.;
     vec4 projected=lightVP*vec4(position,1.);
@@ -149,7 +182,8 @@ RenderTexture2D target(int size) {
     return result;
 }
 } // namespace
-Vector3 MissionLighting::sun() {
+Vector3 MissionLighting::sun(bool basin) {
+    if (basin) return Vector3Normalize({-13,16,3});
     return Vector3Normalize({-.55f, .85f, .38f});
 }
 std::string MissionLighting::withShadows(const char *fragment) {
@@ -162,6 +196,7 @@ MissionLighting::~MissionLighting() {
 }
 void MissionLighting::unload() {
     fireLights_.clear();
+    campLight_={};
     if (shadow_.id)
         UnloadRenderTexture(shadow_);
     if (staticShadow_.id)
@@ -183,7 +218,9 @@ bool MissionLighting::load() {
     meshDepth_ = loadWorldShader(Vertex, Depth);
     primitiveDepth_ = loadWorldShader(variant(Vertex, "PRIMITIVE").c_str(), Depth);
     const auto fragment = withShadows(Surface);
-    actor_ = loadWorldShader(Vertex, fragment.c_str());
+    auto actorFragment=fragment;
+    actorFragment.insert(actorFragment.find("void main()"),std::string(CanyonMaterial)+CanyonActorMaterial);
+    actor_ = loadWorldShader(Vertex, actorFragment.c_str());
     primitive_ =
         loadWorldShader(variant(Vertex, "PRIMITIVE").c_str(), variant(fragment.c_str(), "PRIMITIVE").c_str());
     bool valid = true;
@@ -215,21 +252,24 @@ bool MissionLighting::contains(Box b) const {
             }
     const float edge = span_ * .5f + 2;
     return bounds.max.x >= -edge && bounds.min.x <= edge && bounds.max.y >= -edge && bounds.min.y <= edge &&
-           bounds.max.z >= -360 && bounds.min.z <= -1;
+           bounds.max.z >= (survey()?-460:-360) && bounds.min.z <= -1;
 }
 void MissionLighting::prepare(const Camera3D &camera, const std::function<void(Shader, Shader)> &scenery,
                               const std::function<void(Shader, Shader)> &actors) {
     if (!load())
         return;
-    const float span =
+    const float span = survey() ? surveyWidth_*1.24f : basinSun_ ? 38.f :
         std::clamp(std::ceil(distance(camera.position, camera.target) * 2.5f / 16) * 16, 80.f, 256.f);
     const float texel = span / Size;
-    const auto direction = sun();
+    const auto direction = sun(basinSun_);
     const Vector3 up{0, 1, 0};
     const auto right = Vector3Normalize(Vector3CrossProduct(up, direction));
     const auto sky = Vector3CrossProduct(direction, right);
-    const bool rebuild = dirty_ || span_ != span || distance(camera.target, focus_) > span * .075f;
-    if (rebuild) {
+    const bool rebuild = dirty_ || span_ != span || (basinSun_ ? distance(basinFocus_, focus_) > 0
+                                                               : distance(camera.target, focus_) > span * .075f);
+    if (basinSun_) {
+        focus_ = basinFocus_;
+    } else if (rebuild) {
         focus_ = camera.target;
         for (auto axis : {right, sky, direction}) {
             const float coordinate = dot(focus_, axis);
@@ -237,8 +277,8 @@ void MissionLighting::prepare(const Camera3D &camera, const std::function<void(S
         }
     }
     span_ = span;
-    Camera3D light{add(focus_, mul(direction, 180)), focus_, up, span, CAMERA_ORTHOGRAPHIC};
-    const auto projection = MatrixOrtho(-span * .5, span * .5, -span * .5, span * .5, 1, 360);
+    Camera3D light{add(focus_, survey() ? Vector3{-115,150,33} : basinSun_ ? Vector3{-13,16,3} : mul(direction,180)), focus_, up, span, CAMERA_ORTHOGRAPHIC};
+    const auto projection = MatrixOrtho(-span * .5, span * .5, -span * .5, span * .5, 1, survey() ? 460 : basinSun_ ? 75 : 360);
     view_ = GetCameraMatrix(light);
     lightVP_ = MatrixMultiply(view_, projection);
     if (rebuild) {
@@ -275,6 +315,10 @@ void MissionLighting::prepare(const Camera3D &camera, const std::function<void(S
 void MissionLighting::bind(Shader shader) const {
     if (!shader.id)
         return;
+    const int basin=survey()?2:int(basinSun_);
+    SetShaderValue(shader,GetShaderLocation(shader,"basinSun"),&basin,SHADER_UNIFORM_INT);
+    const Vector4 camp=basin==1?campLight_:Vector4{};
+    SetShaderValue(shader,GetShaderLocation(shader,"startCamp"),&camp,SHADER_UNIFORM_VEC4);
     const int fireCount=int(fireLights_.size());
     SetShaderValue(shader,GetShaderLocation(shader,"fireCount"),&fireCount,SHADER_UNIFORM_INT);
     if(fireCount) {
@@ -287,7 +331,7 @@ void MissionLighting::bind(Shader shader) const {
     const int enabled = prepared_ ? 1 : 0;
     const int style = int(visualStyle_);
     SetShaderValue(shader, GetShaderLocation(shader, "visualStyle"), &style, SHADER_UNIFORM_INT);
-    const float depth = span_ / Size / 359;
+    const float depth = span_ / Size / (survey() ? 459 : basinSun_ ? 74 : 359);
     SetShaderValue(shader, GetShaderLocation(shader, "shadowEnabled"), &enabled, SHADER_UNIFORM_INT);
     SetShaderValue(shader, GetShaderLocation(shader, "shadowTexelDepth"), &depth, SHADER_UNIFORM_FLOAT);
     SetShaderValueMatrix(shader, GetShaderLocation(shader, "lightVP"), lightVP_);

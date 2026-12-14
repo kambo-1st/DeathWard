@@ -199,7 +199,7 @@ void configuration() {
 }
 void placement() {
     struct Witness{MonsterId type;uint64_t seed;int floor,room;};
-    for(auto w:std::array<Witness,5>{{{monsterId(41),0,2,5},{monsterId(41,1),1,6,7},{monsterId(41,2),0,3,2},{monsterId(41,4),1,6,10},{monsterId(840),28,7,3}}}) {
+    for(auto w:std::array<Witness,5>{{{monsterId(41),0,4,6},{monsterId(41,1),11,4,6},{monsterId(41,2),0,3,2},{monsterId(41,4),3,3,4},{monsterId(840),15,6,8}}}) {
         Simulation s(w.seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,w.floor);s.godMode=true;
         EntityId actor=0;
         for(const auto &e:s.roomEnemies(w.room))if(e.monster==w.type) {

@@ -1,0 +1,69 @@
+{
+  "exporter": "scripts/export_canyon_bosses.py",
+  "blender": "4.5.0",
+  "prefabs": [
+    {
+      "pack": "town",
+      "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+      "prefab": "Prefabs/Vehicles/SM_Veh_Train_01.prefab",
+      "instance": "60904987",
+      "size": [
+        3.2773616313934326,
+        12.49493408203125,
+        5.799452781677246
+      ],
+      "parts": [
+        {
+          "file": "engine.glb",
+          "assets": [
+            "part_0029",
+            "part_0030",
+            "part_0031",
+            "part_0032",
+            "part_0033",
+            "part_0034",
+            "part_0035",
+            "part_0036",
+            "part_0037",
+            "part_0038",
+            "part_0039",
+            "part_0040",
+            "part_0041",
+            "part_0042"
+          ],
+          "sha256": "0b75f65d4d5ce4214ffa8d2d6d83d010d0a72132b7ab5c305294433c5eb1a703"
+        }
+      ]
+    },
+    {
+      "pack": "frontier",
+      "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+      "prefab": "Prefabs/Props/SM_Prop_Cart_01.prefab",
+      "instance": "36845020",
+      "size": [
+        0.8933847546577454,
+        1.207358956336975,
+        0.9624397158622742
+      ],
+      "parts": [
+        {
+          "file": "cart.glb",
+          "assets": [
+            "part_0023",
+            "part_0024",
+            "part_0025",
+            "part_0026"
+          ],
+          "sha256": "3c96f3e77369b04813e6c3c99a704509a8f5fb7b494c12298f7c849bf1fd0eb5"
+        },
+        {
+          "file": "ore.glb",
+          "assets": [
+            "part_0027"
+          ],
+          "sha256": "46f17cdaf2cdd6d11e5c3e140f743d9d17ce9c248019ce9487dbc2d830d50ad2"
+        }
+      ]
+    }
+  ]
+}

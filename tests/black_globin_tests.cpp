@@ -34,7 +34,8 @@ void damageAndMotion() {
     damage(s,id,16);tick(s);check(count(s,85)==0,"exactly5sourceHP does not cross strict threshold");
     damage(s,id,.1f);tick(s);check(count(s,85)==1,"small hits accumulate past source threshold");
     auto *kid=first(s,85);const auto childId=kid->id;
-    check(kid->thrownOffspring&&near(kid->hp,20.8f)&&!kid->spider->diesOnContact,"live spider has full HP and ordinary persistent contact policy");
+    // Ordinary thrown children acquire their ground controller on landing.
+    check(kid->thrownOffspring&&near(kid->hp,20.8f)&&!kid->spider,"airborne child starts at full HP before ground initialization");
     const auto flight=*kid->thrownOffspring;
     check(near(flight.height,-30)&&near(flight.verticalVelocity,-8),"spider begins at source height and upward velocity");
     check(near(flight.step.z,(s.player.position.z-flight.origin.z)*.75f*.04f),"launch targets three quarters of player delta");
@@ -49,7 +50,9 @@ void damageAndMotion() {
     auto *moving=s.findEnemy(childId);s.godMode=false;s.player.position=moving->position;tick(s);
     check(near(s.player.hp,StartingHealth),"airborne entity-collision-zero spider cannot touch player");
     s.godMode=true;s.player.position={-25,.85f,-25};tick(s,45);
-    check(s.findEnemy(childId)&&!s.findEnemy(childId)->thrownOffspring,"spider lands and remains an independent threat");
+    const auto *landed=s.findEnemy(childId);
+    check(landed&&!landed->thrownOffspring&&landed->spider&&!landed->spider->diesOnContact,
+          "landed spider has ordinary persistent contact policy");
     s.player.position=s.findEnemy(childId)->position;s.findEnemy(childId)->state=EnemyState::Stunned;s.findEnemy(childId)->stateTime=2;
     s.godMode=false;tick(s);check(s.findEnemy(childId)&&s.player.hp<StartingHealth,"landed spider damages on contact without Nest expiration");
     auto a=fixture(),b=fixture();const auto ai=spawn(a),bi=spawn(b);

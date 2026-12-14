@@ -1,4 +1,5 @@
 #include "core/ExhibitionText.hpp"
+#include "render/CanyonLight.hpp"
 #include "world/DungGeometry.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/SourceSacrificeRoom.hpp"
@@ -323,17 +324,25 @@ void cowboy(Vector3 p, Vector3 direction, Color coat, float scale, bool boss = f
              0.16f * scale, Gold);
 }
 void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawShadow = true, bool drawBody = true) {
-    if(enemy.monster==monsterId(227)||enemy.monster==monsterId(277)){drawBonyModel(enemy,drawShadow);return;}
-    if(const auto *rules=content.environmentActor(enemy.monster)){drawEnvironmentActorModel(enemy,*rules,drawShadow);return;}
+    if(enemy.monster==monsterId(227)||enemy.monster==monsterId(277)){
+        if(drawBody)drawBonyModel(enemy,drawShadow);
+        return;
+    }
+    if(const auto *rules=content.environmentActor(enemy.monster)) {
+        if(drawBody)drawEnvironmentActorModel(enemy,*rules,drawShadow);
+        return;
+    }
     if(enemy.duke){if(drawBody)drawDukeModel(enemy,drawShadow);return;}
     if(enemy.monstro){if(drawBody)drawMonstroModel(enemy,drawShadow);return;}
     if(retiredCustomBoss(enemy.bossKind))return;
+    if(!drawBody&&(enemy.segmentedEncounter||enemy.monster.type==906||
+       enemy.monster.type==69||enemy.monster.type==68||enemy.monster==monsterId(809)))return;
     if(enemy.segmentedEncounter){drawSegmentedBossModel(enemy,drawShadow);return;}
     if(content.hornfel(enemy.monster)||content.hornfelDecoy(enemy.monster)){drawHornfelModel(enemy,drawShadow);return;}
     if(content.loki(enemy.monster)){drawLokiModel(enemy,drawShadow);return;}
     if(enemy.bossKind==BossKind::Isaac){drawPeepModel(enemy,drawShadow);return;}
-    if(content.flyBomb(enemy.monster)){drawFlyBombModel(enemy,drawShadow);return;}
-    if(const auto *boom=content.boomFly(enemy.monster)){drawBoomFlyModel(enemy,*boom,drawShadow);return;}
+    if(content.flyBomb(enemy.monster)){if(drawBody)drawFlyBombModel(enemy,drawShadow);return;}
+    if(const auto *boom=content.boomFly(enemy.monster)){if(drawBody)drawBoomFlyModel(enemy,*boom,drawShadow);return;}
     if (enemy.kind == EnemyKind::Monster) {
         const float scale=enemy.statuses?enemy.statuses->visualScale:1;
         if(scale!=1) {
@@ -461,13 +470,7 @@ void enemyModel(const Enemy &enemy, const MechanicsLibrary &content, bool drawSh
 void enemyWarning(const Enemy &enemy, const Simulation &run, bool visualHelpers) {
     if(enemy.mushroom)return; // Cap reveal telegraphs its fixed-axis cross; an aimed ray would misrepresent it.
     if(enemy.targetHop) {
-        if(enemy.leaper&&enemy.leaper->phase&&(enemy.leaper->phase==1||enemy.targetHop->airborne)) {
-            const auto at=enemy.leaper->target;
-            DrawCircle3D({at.x,.09f,at.z},enemy.radius+.45f,{1,0,0},90,Gold);
-            DrawCircle3D({at.x,.1f,at.z},.2f,{1,0,0},90,Paper);
-            return;
-        }
-        if(enemy.state==EnemyState::Windup)DrawCircle3D({enemy.position.x,.08f,enemy.position.z},enemy.radius+.15f,{1,0,0},90,Gold);
+        drawMonsterWarning(enemy,run,visualHelpers);
         return;
     }
     if(run.content->hornfel(enemy.monster)||run.content->hornfelDecoy(enemy.monster))return; // Rail motion and visible held bombs communicate its actions.
@@ -771,18 +774,19 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
     return best;
 }
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
-                         EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers) {
+                         EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers,
+                         const CanyonDust::Cloud *dust,double sceneTime) {
+    enemyModels_.setCanyonPresentation(run.arena.isCanyonJunction(),
+        run.arena.isCanyonCrossing()?&*run.arena.canyon->basin()->crossing:nullptr,run.content.get());
     auto enemyPoseFrame=enemyModels_.beginPoseFrame();
     enemyVisibilityStats_={};
     collisions = collisions && visualHelpers;
     playerModel_.artPoc = false;
     playerModel_.update(run, deathTime);
     if (!particlesAttempted_) { particlesAttempted_ = true; missionEffects_.load(); }
-    missionEffects_.prepareMission(run,camera,playerModel_.muzzlePosition(run.player),sandstorm);
     westernScene_.prepare(run.arena);
     westernScene_.setPlayerOcclusion(camera, run.player.position);
     westernScene_.setVisualStyle(visualStyle);
-    westernScene_.setFireLights(missionEffects_.lights());
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
     const auto &lighting = westernScene_.lighting();
@@ -805,11 +809,18 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     std::vector<const Enemy *> campfires;
     for(int room=0;room<run.arena.roomCount();++room) {
         if(room!=run.room&&!visible(run.arena.rooms[size_t(room)].bounds))continue;
-        for(const auto &e:run.roomEnemies(room))if(e.alive&&!e.railCarrier&&e.monster==monsterId(33)&&e.environment&&e.state!=EnemyState::Teleporting)
+        for(const auto &e:run.roomEnemies(room))if(e.alive&&CampfireModel::supports(e)&&e.state!=EnemyState::Teleporting)
             campfires.push_back(&e);
     }
-    if(!campfires.empty())campfireModel_.prepare();
+    // This decorative fire uses Black Creek's stone ring. Its sparks and
+    // point light never occupy an enemy or particle-light slot.
+    const auto *basin=run.arena.isCanyonJunction()?westernScene_.canyonAppearance():nullptr;
+    const auto *camp=basin && basin->camp && distance(basin->camp->ring,run.player.position)<65 ? &*basin->camp:nullptr;
+    std::optional<CanyonCamp> fireScene;
+    if(camp)fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
+    if(camp || !campfires.empty())campfireModel_.prepare();
     const auto drawCampfires=[&](Shader shader,Texture2D shadowMap) {
+        if(camp) campfireModel_.draw(add(camp->ring,{0,.85f,0}),.82f,shader,shadowMap);
         for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap);
     };
     std::vector<const Enemy *> assetEnemies;
@@ -822,17 +833,31 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 ++enemyVisibilityStats_.considered;
                 const auto bound=enemyVisibilityEnabled_?enemyModels_.conservativeBounds(e):std::nullopt;
                 const bool onCamera=!bound||actorVisibility.camera(*bound);
-                const bool onShadow=!bound||actorVisibility.shadow(*bound,MissionLighting::sun());
+                const bool onShadow=!bound||actorVisibility.shadow(*bound,MissionLighting::sun(run.arena.isCanyonJunction()));
                 if(onCamera||onShadow) {
                     assetEnemies.push_back(&e);++enemyVisibilityStats_.retained;
                     if(!onCamera)++enemyVisibilityStats_.shadowOnly;
                 } else {skippedAssetEnemies.push_back(&e);++enemyVisibilityStats_.skipped;}
             }
     }
+    const bool passengerModels=run.arena.rails&&enemyModels_.preparePassengerCarts();
+    std::vector<ParticleEffects::AttachedFire> burning;
+    if(run.arena.isCanyonJunction())for(const auto *e:assetEnemies) {
+        if(const auto at=enemyModels_.flameAnchor(*e)) {
+            const float size=e->championVisual*(e->statuses?e->statuses->visualScale:1.f);
+            const float scale=CanyonEnemyProps::isCoal(*e)?.42f:e->railCarrier?.83f:.64f;
+            burning.push_back({*at,scale*size,uint32_t(e->id)});
+        }
+    }
+    missionEffects_.prepareMission(run,camera,playerModel_.muzzlePosition(run.player),sandstorm,burning);
+    westernScene_.setFireLights(missionEffects_.lights(),fireScene?fireScene->light:Vector4{});
     const auto contributes=[&](const Enemy &e) {
         return std::find(skippedAssetEnemies.begin(),skippedAssetEnemies.end(),&e)==skippedAssetEnemies.end();
     };
     const auto drawAssetEnemies = [&](Shader shader, Texture2D shadowMap) {
+        if(passengerModels)for(const auto &room:run.rooms)if(room.hornfel)
+            for(const auto &passenger:room.hornfel->traffic.passengers)
+                enemyModels_.drawPassengerCart(passenger.cart,shader,shadowMap);
         for (const auto *e : assetEnemies) enemyModels_.draw(*e, shader, shadowMap);
     };
     auto enemies = [&](bool depthOnly) {
@@ -845,7 +870,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 if (depthOnly &&
                     (enemy.state == EnemyState::Buried || enemy.state == EnemyState::Teleporting))
                     continue;
-                if(!enemy.railCarrier&&enemy.monster==monsterId(33)&&enemy.environment&&campfireModel_.ready())continue;
+                if(CampfireModel::supports(enemy)&&campfireModel_.ready())continue;
                 enemyModel(enemy, *run.content, !depthOnly && !lighting.ready(), !enemyModels_.ready(enemy));
                 if(contributes(enemy))enemyModels_.drawEffects(enemy);
             }
@@ -918,6 +943,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     // light cues and gameplay geometry retain their current placements.
     lanternPostModel_.prepare("props/scene-models/lantern-post.glb");
     const auto drawLanternPosts=[&](Shader shader,Texture2D shadowMap){
+        if(run.arena.isCanyonJunction()) {
+            if(run.arena.isCanyonFloor())
+                lanternPostModel_.draw(MatrixTranslate(run.arena.exit.x,0,run.arena.exit.z),shader,shadowMap);
+            return;
+        }
         for(auto p:{run.arena.entrance,run.arena.exit})
             lanternPostModel_.draw(MatrixTranslate(p.x,0,p.z),shader,shadowMap);
     };
@@ -932,7 +962,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             rlPopMatrix();
         }
         for(const auto &bomb:run.bombPickups)if(bomb.room==run.room&&!pickupModels_.ready(PickupModels::Dynamite)) {
-            auto at=bomb.position;at.y=.42f;float scale=1;
+            auto at=bomb.position;at.y=PickupModels::floorY(run,at)+.42f;float scale=1;
             if(bomb.timing.phase==BombTiming::Phase::Appear)
                 at.y+=.6f*(1-std::clamp(bomb.timing.frame/BombTiming::DropFrame,0.f,1.f));
             else if(bomb.timing.phase==BombTiming::Phase::Collect) {
@@ -1009,7 +1039,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             const Vector3 side{-direction.z, 0, direction.x};
             const bool eastWest = std::abs(direction.x) > .5f;
             for (int end = 0; end < 2; ++end) {
-                const auto at = end == 0 ? passage.from : passage.to;
+                const auto &gate=passage.gates[size_t(end)];
+                const auto at = run.arena.isCanyonFloor()?mul(add(gate.min,gate.max),.5f):(end==0?passage.from:passage.to);
                 if(passage.concealed()) {
                     if(end==1)continue; // Both endpoints share the single outer rock closure.
                     Breakable cover;cover.kind=BreakableKind::CrackedRock;cover.bounds=passage.gates[size_t(end)];
@@ -1034,7 +1065,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 }
             }
         }
-        if(!lanternPostModel_.ready()) {
+        if(!run.arena.isCanyonJunction()&&!lanternPostModel_.ready()) {
             lanternPost(run.arena.entrance);
             lanternPost(run.arena.exit);
         }
@@ -1164,7 +1195,13 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     if(run.arena.shopRoom>=0)shopCartModel_.prepare();
     if(std::any_of(run.arena.rooms.begin(),run.arena.rooms.end(),[&](const auto &site){return site.kind==RoomKind::Shop&&site.keeper.destroyed&&distance(run.player.position,site.center)<60;}))
         shopDebrisModel_.prepare("props/support-models/shop-debris.glb");
+    const bool railGates=run.arena.isCanyonFloor()&&run.arena.rails&&minePortalModel_.prepare();
     const auto drawShopCarts=[&](Shader shader,Texture2D shadowMap) {
+        if(railGates) {
+            const auto &rail=*run.arena.rails;
+            for(size_t i=0;i<rail.doors.size();++i)
+                minePortalModel_.draw(rail.doors[i],mul(railDirection(rail.doorSides[i]),-1),shader,shadowMap,true);
+        }
         for(const auto &portal:run.arena.passages)if(portal.secret&&portal.discovered&&portal.portalReady) {
             const int side=portal.rooms[0]==run.room?0:portal.rooms[1]==run.room?1:-1;
             if(side>=0)minePortalModel_.draw(side==0?portal.from:portal.to,portal.mineFacing[size_t(side)],shader,shadowMap);
@@ -1205,7 +1242,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             keyModel_.draw(at,1.25f,false,shader,shadowMap);
         }
         for(const auto &key:run.keyPickups)if(key.room==run.room) {
-            auto at=key.position;at.y=.65f;
+            auto at=key.position;at.y=PickupModels::floorY(run,at)+.65f;
             float scale=1;
             if(key.timing.phase==KeyTiming::Phase::Appear) {
                 const float t=std::clamp(key.timing.frame/KeyTiming::DropFrame,0.f,1.f);
@@ -1235,7 +1272,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         BeginShaderMode(primitiveDepth);
         solids(true);
         enemies(true);
-        drawRailEncounter(run);
+        drawRailEncounter(run,railGates,passengerModels);
         if (!westernScene_.loaded() && !westernScene_.terrainReady())
             for (size_t i = 0; i < run.arena.boundaryWalls.size() + run.arena.obstacles.size(); ++i) {
                 const auto &wall = run.arena.walls[i];
@@ -1266,14 +1303,18 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawChests(meshDepth,{});
         drawBatteries(meshDepth,{});drawKeys(meshDepth,{});drawDonations(meshDepth,{});
     });
-    postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle);
+    postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle,
+                       run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC);
     BeginMode3D(camera);
     postProcess_.sandstorm(sandstorm, float(run.stats.duration));
+    if (run.arena.isCanyonJunction())
+        postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), CanyonLight::at(run.player.position).sun);
     lighting.beginPrimitives();
     DrawPlane({camera.target.x, canyon ? -3.f : -.5f, camera.target.z}, {220, 220}, theme.backdrop);
     lighting.endPrimitives();
     if (westernScene_.loaded() || westernScene_.terrainReady())
         westernScene_.draw(run.player.position);
+    if(fireScene)postProcess_.drawCamp(*fireScene,missionEffects_.canyonGlow());
     lighting.beginPrimitives();
     auto floor = [&](Box box, Color color) {
         if (!visible(box))
@@ -1301,7 +1342,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     deposits(run.arena.scorchPatches,{63,49,43,255});
     deposits(run.arena.dampPatches,{62,88,89,255});
-    drawRailEncounter(run);
+    drawRailEncounter(run,railGates,passengerModels);
     for (size_t i = 0; i < run.arena.walls.size(); ++i) {
         const auto &wall = run.arena.walls[i];
         if (i >= run.arena.boundaryWalls.size() + run.arena.obstacles.size() || !visible(wall))
@@ -1332,7 +1373,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawStoryProps(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
+    const auto characterLighting=[&](int enabled){
+        if(!lighting.basinSun() || !lighting.ready())return;
+        const auto shader=lighting.actorShader();
+        SetShaderValue(shader,GetShaderLocation(shader,"canyonCharacter"),&enabled,SHADER_UNIFORM_INT);
+    };
+    characterLighting(1);
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
+    characterLighting(0);
     drawCoinBeggars(lighting.actorShader(), lighting.texture());
     drawSupportModels(lighting.actorShader(),lighting.texture());
     drawCollectibleModels(lighting.actorShader(),lighting.texture());
@@ -1360,7 +1408,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
         for (int end = 0; end < 2; ++end) {
-            const auto at = end == 0 ? passage.from : passage.to;
+            const auto &gate=passage.gates[size_t(end)];
+            const auto at = run.arena.isCanyonFloor()?mul(add(gate.min,gate.max),.5f):(end==0?passage.from:passage.to);
             const Color color = passage.locked ? Gold : passage.closed(end) ? Rust : Teal;
             if (passage.closed(end)&&!passage.concealed()) {
                 if (canyon) {
@@ -1543,7 +1592,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         case HeartKind::Rotten:color={116,153,66,255};break;
         default:break;
         }
-        auto point=pickup.position;point.y=.55f+.08f*std::sin(float(run.stats.duration)*3);
+        auto point=pickup.position;point.y=PickupModels::floorY(run,point)+.55f+.08f*std::sin(float(run.stats.duration)*3);
         float scale=1;
         if(pickup.timing.phase==RedHeartTiming::Phase::Appear) {
             const float descent=1-std::min(1.f,pickup.timing.frame/RedHeartTiming::DropFrame);
@@ -1600,7 +1649,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         const Color color=coin.sourceSubtype==2?Color{188,196,205,255}:coin.sourceSubtype==3?Color{215,229,240,255}:Gold;
         for (int i = 0; i < (coin.sourceSubtype?1:std::min(coin.value, 3)); ++i) {
             Vector3 center = add(coin.position, {float(i - 1) * .18f, 0, float(i % 2) * .12f});
-            center.y = .4f + bounce + .05f * std::sin(phase + float(i))+(collecting?coin.timing.frame*.06f:0);
+            center.y = PickupModels::floorY(run,center) + .4f + bounce + .05f * std::sin(phase + float(i))+(collecting?coin.timing.frame*.06f:0);
             const Vector3 axis{std::cos(phase), 0, std::sin(phase)};
             const auto front = add(center, mul(axis, .07f));
             DrawCylinderEx(sub(center, mul(axis, .07f)), front, .25f, .25f, 12, ColorAlpha(color,alpha));
@@ -1614,7 +1663,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawSphereWires({p.x, 1.3f, p.z}, .7f, 6, 8, Gold);
         }
     }
-    lantern(run.arena.entrance, Gold, westernScene_.loaded());
+    if(!run.arena.isCanyonJunction())lantern(run.arena.entrance, Gold, westernScene_.loaded());
     if(visualHelpers&&run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
         const auto p=run.surveyPosition();
         DrawCircle3D({p.x,.07f,p.z},1.5f,{1,0,0},90,run.surveyRecovered?Teal:Gold);
@@ -1626,8 +1675,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawCircle3D({p.x,.07f,p.z},1.4f,{1,0,0},90,run.storySeen()?Teal:Gold);
         }
     }
-    lantern(run.arena.exit, run.canUseFloorExit() ? Teal : Gold,
-            westernScene_.loaded());
+    if(!run.arena.isCanyonJunction()||run.arena.isCanyonFloor())
+        lantern(run.arena.exit, run.canUseFloorExit() ? Teal : Gold, westernScene_.loaded());
     if (visualHelpers && run.canUseFloorExit()) {
         const auto p=run.arena.exit;
         const float pulse=.5f+.5f*std::sin(float(run.stats.duration)*2.5f);
@@ -1794,7 +1843,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             shadow(run.player.position, 0.65f);
         if (visualHelpers && !run.dead)
             DrawCircle3D({run.player.position.x, 0.06f, run.player.position.z}, 0.65f, {1, 0, 0}, 90, Teal);
+        characterLighting(1);
         playerModel_.draw(run.player, run.dead, lighting.actorShader(), lighting.texture());
+        characterLighting(0);
     } else {
         lighting.beginPrimitives();
         cowboy(run.player.position, run.player.facing, run.player.hurt > 0 ? Rust : Color{90, 145, 137, 255},
@@ -1920,6 +1971,13 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     rlEnableDepthMask();
     westernScene_.drawOccluders();
     westernScene_.drawGlass();
+    if(run.arena.isCanyonCrossing()) missionEffects_.drawLanterns(camera,westernScene_.crossingLanterns());
+    if(run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC) {
+        const auto origin=horizontal(run.player.position);
+        const auto glow=missionEffects_.canyonGlow();
+        if(dust)postProcess_.drawDust(*dust,origin,glow);
+        else postProcess_.drawDust(CanyonDust::initial(run.arena.visualSeed),origin,glow);
+    }
     EndMode3D();
     postProcess_.end();
     auto outlineEligible = [](const Enemy &e) {
@@ -1949,6 +2007,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             const auto *environment=run.content->environmentActor(e.monster);
             if(environment&&environment->kind==EnvironmentActorKind::Fireplace)continue;
             Vector2 at = GetWorldToScreen(add(e.position, {0, 1.6f, 0}), camera);
+            // Keep bars above the actual silhouette even for a raised wing
+            // or a champion. Use the same posed mesh as the colour pass.
+            if(run.arena.isCanyonJunction() && contributes(e) && enemyModels_.ready(e)) {
+                if(const auto b=enemyModels_.bounds(e)) {
+                    for(float x:{b->min.x,b->max.x}) for(float z:{b->min.z,b->max.z})
+                        at.y=std::min(at.y,GetWorldToScreen({x,b->max.y,z},camera).y-3);
+                }
+            }
             if (!exhibitionPresentation_ && e.id == hoveredEnemy && e.kind == EnemyKind::Monster) {
                 const auto &d = *run.content->monster(e.monster);
                 const std::string label = d.name;
@@ -2262,7 +2328,8 @@ void Renderer::floorExitMarker(const Game &game) {
     const bool ready=run.canUseFloorExit();
     const auto color=ready?Teal:Gold;
     const float x=marker->x,y=marker->y;
-    const std::string label=!ready?"EXIT LOCKED":game.exhibition?"FINISH DEMO":!run.lastFloor()?"NEXT FLOOR":
+    const std::string label=!ready?"EXIT LOCKED":game.canyonExpedition()?(run.lastFloor()?"FINISH RUN":"NEXT FLOOR"):
+        game.exhibition?"FINISH DEMO":!run.lastFloor()?"NEXT FLOOR":
         run.surveyTutorial||run.testimony()?"RETURN TO FORT":"RETURN TO HUB";
     const auto rect=expeditionHud::exit(*marker);
     panel(rect.x,rect.y,rect.width,rect.height,Panel);
@@ -2312,7 +2379,7 @@ void Renderer::itemIcon(ItemId item,Rectangle rect) const {
 Action Renderer::buildStrip(const Game &game) {
     const int count=game.ownedItemTypes();
     if(!count)return Action::None;
-    const auto strip=expeditionHud::items(count);
+    const auto strip=expeditionHud::items(count,game.run->arena.isCanyonJunction());
     const Vector2 mouse{GetMouseX()/sx_,GetMouseY()/sy_};
     const ItemDefinition *hovered=nullptr;
     int index=0;
@@ -2358,7 +2425,8 @@ Action Renderer::buildDetails(const Game &game) {
 Action Renderer::expedition(const Game &game) {
     const auto &run = *game.run;
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
-              sandstormStrength_, game.visualSettings.visualHelpers);
+              sandstormStrength_, game.visualSettings.visualHelpers,
+              game.canyonDust.visible ? &*game.canyonDust.visible : nullptr,game.canyonSceneTime);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
         if(game.reviewSceneModels)for(const auto &b:run.suppliedBombs)if(b.room==run.room&&b.state==SuppliedBombState::Pickup){
             const auto at=GetWorldToScreen(b.charge.position,game.camera);const float x=at.x/sx_-85,y=at.y/sy_+12;
@@ -2481,7 +2549,8 @@ Action Renderer::expedition(const Game &game) {
         for(const auto &key:run.keyPickups)if(key.shopStock&&key.room==run.room&&key.timing.collectible())priceTag(key.position,run.shopPrice(run.shopKeyPrice,run.shopKeySlot));
         for(const auto &bomb:run.bombPickups)if(bomb.shopStock&&bomb.room==run.room&&bomb.timing.collectible())priceTag(bomb.position,run.shopPrice(run.shopBombPrice,run.shopBombSlot));
     }
-    if(run.stats.duration-run.roomEnteredAt<3.0) {
+    const bool basin=run.arena.isCanyonJunction();
+    if(!basin && run.stats.duration-run.roomEnteredAt<3.0) {
         panel(24,22,292,34,Panel);
         text(run.roomName(),40,31,18,Paper,260);
     }
@@ -2508,7 +2577,19 @@ Action Renderer::expedition(const Game &game) {
         dungeonMap(game);
     }
     floorExitMarker(game);
-    if (const auto *boss = run.boss()) {
+    if (basin) {
+        quickCanyonMap(run,game.mineMapActive());
+        if (!game.ownedItemTypes()) {
+            const auto r=CanyonMap::Shortcut;
+            panel(r.x,r.y,r.width,r.height,Panel);
+            text("CANYON TRAILS  [M]",r.x+16,r.y+13,18,Paper,r.width-32);
+        }
+        if (const auto *boss=run.boss()) {
+            const auto bar=CanyonMap::boss(GetScreenWidth(),GetScreenHeight());
+            DrawRectangleRec(bar,{53,24,25,255});
+            DrawRectangleRec({bar.x+2,bar.y+2,(bar.width-4)*run.bossHealthFraction(*boss),bar.height-4},{209,50,32,255});
+        }
+    } else if (const auto *boss = run.boss()) {
         panel(412, 24, 476, game.exhibition?34:70, Panel);
         const float barY=game.exhibition?37.f:66.f;
         const auto bossLabel=game.exhibition?std::string("CANYON GUARDIAN"):boss->bossKind==BossKind::Isaac?run.content->monster(boss->monster)->name:std::string(bossName(boss->bossKind));
@@ -2522,16 +2603,21 @@ Action Renderer::expedition(const Game &game) {
     } else if(run.arena.rooms[size_t(run.room)].kind==RoomKind::Combat&&run.stats.duration-run.roomClearedAt<1.4) {
         text("ROOM CLEAR",440,38,14,Teal);
     }
-    panel(24, 674, 344, 116, Panel);
-    text("HEARTS",41,686,12,Muted);
-    if(game.exhibition)
+    if (!basin) {
+        panel(24, 674, 344, 116, Panel);
+        text("HEARTS",41,686,12,Muted);
+    }
+    if(!basin && game.exhibition)
         text("COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+(run.goldenKey?" + GOLD":""),130,686,11,Gold,221);
     const auto &hp=run.player;
+    const float heartXScale=basin?std::min({sx_,sy_,1.15f}):sx_;
+    const float heartYScale=basin?heartXScale:sy_;
+    const float heartY=basin?(GetScreenHeight()*.035f+3)/heartYScale:705.f;
     const int redSlots=int(std::ceil(hp.maxHp/2));
     const int protectiveSlots=(hp.soulHearts+1)/2+hp.boneHearts;
     int soul=hp.soulHearts,bone=0;
     for(int slot=0;slot<redSlots+protectiveSlots+hp.brokenHearts&&slot<12;++slot) {
-        const float x=41+slot*26;
+        const float x=(basin?.03f*GetScreenWidth()/heartXScale:41)+slot*26;
         Color color{222,65,62,255},empty{79,37,40,255};
         float filled=0;
         if(slot<redSlots) {
@@ -2548,15 +2634,34 @@ Action Renderer::expedition(const Game &game) {
                 empty={34,43,59,255};filled=std::min(2,soul);soul-=std::min(2,soul);
             }
         } else {color={121,68,74,255};empty=color;filled=2;}
-        redHeart(x,705,filled,sx_,sy_,color,empty);
-        if(slot>=redSlots+protectiveSlots)DrawLine(int((x+12)*sx_),int(706*sy_),int((x+8)*sx_),int(722*sy_),Ink);
+        if (basin) redHeart(x+1,heartY+2,2,heartXScale,heartYScale,{56,19,14,191},empty);
+        redHeart(x,heartY,filled,heartXScale,heartYScale,color,empty);
+        if(slot>=redSlots+protectiveSlots)DrawLine(int((x+12)*heartXScale),int((heartY+1)*heartYScale),int((x+8)*heartXScale),int((heartY+17)*heartYScale),Ink);
         const int occupiedRed=int(std::ceil(std::min(hp.hp,hp.maxHp)/2));
         const bool gold=slot<redSlots?slot<occupiedRed&&slot>=occupiedRed+protectiveSlots-hp.goldenHearts:
             slot<redSlots+protectiveSlots&&slot-redSlots>=occupiedRed+protectiveSlots-hp.goldenHearts-occupiedRed;
-        if(gold)DrawRectangleLinesEx({(x-1)*sx_,703*sy_,25*sx_,21*sy_},sx_,Gold);
+        if(gold)DrawRectangleLinesEx({(x-1)*heartXScale,(heartY-2)*heartYScale,25*heartXScale,21*heartYScale},heartXScale,Gold);
         if(hp.eternalHearts>0&&slot==std::max(0,redSlots-1))
-            redHeart(x+12,705,1,sx_,sy_,Paper,Color{0,0,0,0});
+            redHeart(x+12,heartY,1,heartXScale,heartYScale,Paper,Color{0,0,0,0});
     }
+    if (basin) {
+        const auto bar=CanyonMap::dodge(GetScreenWidth(),GetScreenHeight());
+        const float fraction=1-std::clamp(hp.dodgeCooldown/1.1f,0.f,1.f);
+        for(float d=1;d<=4;++d)DrawRectangleRec({bar.x-d,bar.y+1-d,bar.width+2*d,bar.height+2*d},{54,21,12,23});
+        DrawRectangleRec(bar,{33,19,20,156});
+        DrawRectangleRec({bar.x,bar.y,bar.width*fraction,bar.height},{255,207,116,255});
+        for(int pass=0;pass<2;++pass) {
+            const float x=bar.x-15+(1-pass),y=bar.y+5+(1-pass)*2;
+            const auto c=pass?Color{255,244,220,255}:Color{33,9,19,170};
+            DrawTriangle({x+3,y-8},{x-5,y+1},{x+1,y+1},c);
+            DrawTriangle({x-1,y-1},{x-3,y+8},{x+5,y-1},c);
+        }
+        const std::string stock="COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+
+            (run.goldenKey?" + GOLD":"")+"   DYNAMITE "+std::to_string(run.dynamite);
+        const float y=CanyonMap::stockY(GetScreenHeight());
+        text(stock,40,y+2,15,{51,24,17,255});
+        text(stock,39,y,15,{255,235,193,255});
+    } else {
     DrawRectangleRec({41*sx_,734*sy_,310*sx_,sy_},Border);
     text("DYNAMITE",41,744,12,Muted);
     constexpr int visibleDynamite=10;
@@ -2564,6 +2669,7 @@ Action Renderer::expedition(const Game &game) {
     for(int i=0;i<std::max(1,std::min(charges,visibleDynamite));++i)
         dynamiteIcon(41+i*26,765,sx_,sy_,charges>0);
     if(charges>visibleDynamite)text("+"+std::to_string(charges-visibleDynamite),309,765,14,Paper);
+    }
     Action controls = Action::None;
     if (!game.paused && !game.buildOpen && !run.rewardOpen && !run.shopOpen && !run.dead) {
         const auto control=[&](Action action,const std::string &label,Rectangle r,bool primary=false) {
@@ -2592,7 +2698,7 @@ Action Renderer::expedition(const Game &game) {
             }
         }
         if(run.activeItem) {
-            const auto r=expeditionHud::Active;
+            const auto r=basin ? CanyonMap::active(GetScreenHeight()) : expeditionHud::Active;
             const int capacity=activeCapacity(run.activeItem->item);
             const bool portable=run.activeItem->item==IvBagKey;
             const std::string status=portable?(run.ivBagCooldown<=1e-7?" READY":" WAIT"):" "+std::to_string(run.activeItem->charge)+"/"+std::to_string(capacity);
@@ -2609,8 +2715,11 @@ Action Renderer::expedition(const Game &game) {
         }
         if(run.heldTrinket&&control(Action::DropTrinket,std::string(run.trinkets.keyName())+" / DROP "+trinketName(*run.heldTrinket),expeditionHud::Trinket))controls=Action::DropTrinket;
         const auto dodge=expeditionHud::Dodge;
-        if(control(Action::Dodge,"DODGE",dodge))controls=Action::Dodge;
-        if(run.player.dodgeCooldown>0)
+        if (basin) {
+            const auto meter=CanyonMap::dodge(GetScreenWidth(),GetScreenHeight());
+            if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(),meter))controls=Action::Dodge;
+        } else if(control(Action::Dodge,"DODGE",dodge))controls=Action::Dodge;
+        if(!basin && run.player.dodgeCooldown>0)
             DrawRectangleRec({dodge.x*sx_,(dodge.y+dodge.height-3)*sy_,dodge.width*sx_*(1-std::clamp(run.player.dodgeCooldown/1.1f,0.f,1.f)),3*sy_},Teal);
         if(const auto action=buildStrip(game);action!=Action::None)controls=action;
     }
@@ -2658,9 +2767,31 @@ Action Renderer::expedition(const Game &game) {
             panel(x, 280, 275, 287, Ink);
             text(medicine ? "SUPPLIES" : item.rarity, x + 18, 298, 12,
                  !medicine && offer.item == ItemId::Judas ? Rust : Gold);
-            wrap(medicine ? "Field Medicine" : item.name, x + 18, 335, 235, 25, Paper);
-            wrap(medicine ? "Restore up to one red heart. Empty red containers stay available." : item.description,
-                 x + 18, 410, 237, 15, Muted);
+            const auto title=medicine ? "Field Medicine" : item.name;
+            const auto description=medicine ? "Restore up to one red heart. Empty red containers stay available." : item.description;
+            if(game.canyonExpedition()) {
+                // Reserve the price and buy rows even with a long public item name.
+                text(title,x+18,327,22,Paper,237);
+                int size=15;
+                for(;size>10;--size) {
+                    const float font=float(size)*std::min(sx_,sy_);
+                    std::istringstream words(displayText(description));
+                    std::string word,line;
+                    int lines=1;
+                    while(words>>word) {
+                        auto next=line.empty()?word:line+" "+word;
+                        if(!line.empty()&&mainFont_.width(next.c_str(),font)>237*sx_) {
+                            ++lines;
+                            line=word;
+                        } else line=std::move(next);
+                    }
+                    if(lines*(size+7)<=112)break;
+                }
+                wrap(description,x+18,370,237,size,Muted);
+            } else {
+                wrap(title,x+18,335,235,25,Paper);
+                wrap(description,x+18,410,237,15,Muted);
+            }
             text(std::to_string(offer.price) + " COINS", x + 18, 488, 16, Gold);
             const auto unavailable = run.shopUnavailable(i);
             if (unavailable.empty()) {
@@ -3624,10 +3755,16 @@ Action Renderer::balancePanel(const Game &game) {
     return Action::None;
 }
 Action Renderer::exhibitionPanel(const Game &game) {
-    if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false);
+    if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false,
+                          game.canyonDust.visible ? &*game.canyonDust.visible : nullptr,game.canyonSceneTime);
     panel(0,0,1280,800,{12,15,19,220});
     text("ROUGHSHOD",80,64,76,Paper);
-    text(game.shortDevelopment()?"SHORT DEVELOPMENT / GDS BASE":"GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
+    if(game.canyonExpedition()) {
+        const int floor=game.run?game.run->floor:game.lastSummary.floor;
+        const int total=game.run?game.run->expedition.floorCount:game.lastSummary.floorCount;
+        text("CANYON EXPEDITION   /   FLOOR "+std::to_string(floor+1)+" OF "+std::to_string(total)+
+             "   /   SEED "+game.exhibition->seed,84,156,18,Gold,1100);
+    } else text(game.shortDevelopment()?"SHORT DEVELOPMENT / GDS BASE":"GDS PRAGUE / PLAYABLE PREVIEW",84,156,18,Gold);
     Action action=Action::None;
     const auto soundLabel=game.audioStatus==AudioStatus::Disabled?"AUDIO DISABLED AT LAUNCH":
         game.audioStatus==AudioStatus::Unavailable?"AUDIO DEVICE UNAVAILABLE":
@@ -3679,20 +3816,30 @@ Action Renderer::exhibitionPanel(const Game &game) {
     } else if((game.run&&game.run->dead)||game.screen==Screen::Summary) {
         const bool won=game.screen==Screen::Summary&&game.lastSummary.reason==EndReason::Victory;
         text(won?"YOU MADE IT OUT.":"DUST YOURSELF OFF.",84,245,38,Paper);
-        wrap(won?"Thanks for playing Roughshod. Tell us what you thought!":"Try the canyon again. Dodge with Space when danger closes in.",84,320,950,24,Muted);
+        if(demo.canyonExpedition)
+            wrap(won?"Every guardian defeated. The trail is clear.":"Your expedition has ended. Try the same route again.",84,320,950,24,Muted);
+        else wrap(won?"Thanks for playing Roughshod. Tell us what you thought!":"Try the canyon again. Dodge with Space when danger closes in.",84,320,950,24,Muted);
         const auto &stats=game.run?game.run->stats:game.lastSummary.stats;
         text("TIME "+timeLabel(stats.duration)+"  /  KILLS "+number(stats.kills),84,400,20,Gold);
-        choose(Action::ExhibitionRestart,"PLAY AGAIN  [ENTER]",480,true);
-        choose(Action::ExhibitionTitle,"NEXT VISITOR / TITLE",550);
-        choose(Action::ExhibitionTrailer,"PLAY TRAILER",620);
+        choose(Action::ExhibitionRestart,demo.canyonExpedition?"RETRY SEED  [ENTER]":"PLAY AGAIN  [ENTER]",480,true);
+        if(demo.canyonExpedition)choose(Action::Quit,"QUIT",550);
+        else {
+            choose(Action::ExhibitionTitle,"NEXT VISITOR / TITLE",550);
+            choose(Action::ExhibitionTrailer,"PLAY TRAILER",620);
+        }
     } else {
         text("TAKE A BREATH",84,235,34,Paper);
         choose(Action::Resume,"KEEP GOING  [ESC]",320,true);
         choose(Action::Controls,"CONTROLS",388);
         choose(Action::AudioMute,soundLabel,456);
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
-        choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
-        choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
+        if(demo.canyonExpedition) {
+            choose(Action::Quit,"SAVE AND QUIT",592);
+            text("Reopen the same save to resume.",84,665,16,Muted);
+        } else {
+            choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
+            choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
+        }
         if(game.shortDevelopment()) {
             panel(650,252,550,450,Panel);
             text("DEVELOPER TOOLS",680,275,24,Gold);
@@ -3756,6 +3903,10 @@ Action Renderer::drawContent(const Game &game) {
     if(game.exhibition&&(game.exhibition->title||game.exhibition->confirmRestart||game.controlsOpen||
         game.paused||(game.run&&game.run->dead)||game.screen==Screen::Summary))return exhibitionPanel(game);
     Action action = Action::None;
+    if (game.run && game.run->arena.isCanyonJunction() && game.canyonMap.open) {
+        drawCanyonMap(game);
+        return Action::None;
+    }
     switch (game.screen) {
     case Screen::Hub:
         action = hub(game);
@@ -3834,7 +3985,7 @@ Action Renderer::drawContent(const Game &game) {
     if(!game.exhibition) {
         panel(1160, 2, 96, 18, Panel);
         text(std::to_string(GetFPS()) + " FPS", 1170, 5, 12, Teal);
-    } else if(game.run&&!game.buildOpen&&game.run->stats.duration<35) {
+    } else if(!game.exhibition->canyonJunction&&game.run&&!game.buildOpen&&game.run->stats.duration<35) {
         panel(964,22,292,131,Panel);
         text("CONTROLS",982,37,13,Gold);
         text("WASD   Move",982,61,13,Paper);

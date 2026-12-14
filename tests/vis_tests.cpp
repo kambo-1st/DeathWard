@@ -124,9 +124,9 @@ void startingKit() {
             if(const auto *e=s.findEnemy(id);e&&e->alive) {
                 input.fire=true;input.aim=e->position;
                 const auto delta=horizontal(sub(e->position,s.player.position));
-                // Strafe out of a visible cardinal lane while firing the real
-                // starting revolver. No injected damage, health or invulnerability.
-                input.movement=length(delta)>18?unit(delta):rotateY(unit(delta),Pi/2);
+                // Close within the starting shot's range. Stop to fire so
+                // lateral velocity does not send every shot past the target.
+                if(length(delta)>3.6f)input.movement=unit(delta);
             }
             s.step(input);++frames;
         }

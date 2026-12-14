@@ -73,9 +73,10 @@ void Simulation::flushLeaperLanding(Enemy &e) {
         shot.position=shot.origin=landing.position;shot.position.y=shot.origin.y=p.shotHeight;
         shot.direction=unit(velocity);shot.speed=length(velocity);shot.damage=p.damage;shot.projectileLife=p.life;
         shot.projectileGravity=p.gravity;shot.projectileFlightRetention=p.retention;
-        const float scale=p.sizeLow+(p.sizeStep>0?float(combatRng.bounded(2))*p.sizeStep:0)+
-            (p.sizeJitter>0?combatRng.real(0,p.sizeJitter):0);
-        shot.projectileRadius=p.radius*scale;
+        // This profile skips disabled rolls, unlike the fixed two-draw volleys.
+        const float step=p.sizeStep>0?float(combatRng.bounded(2))*p.sizeStep:0;
+        const float jitter=p.sizeJitter>0?combatRng.real(0,p.sizeJitter):0;
+        shot.projectileRadius=p.radius*(p.sizeLow+step+jitter);
         // A color override must not grant Tar's impact-creep behavior.
         if(p.sticky)shot.projectileTint={67,57,63,255};
         if(e.friendly) {

@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "canyon_test_combat.hpp"
 #include <filesystem>
 #include <fstream>
 #include <chrono>
@@ -131,25 +132,20 @@ void stages() {
 void startingKit() {
     for(auto form:{BossForm::Normal,BossForm::Green}) {
         auto s=fixture();s.godMode=false;s.dynamite=0;const auto id=bloat(s,form);s.player.position={0,.85f,-10};
-        for(int tick=0;tick<12000&&!s.dead&&s.findEnemy(id);++tick) {
-            const auto *boss=s.findEnemy(id);Input in;in.fire=true;in.aim=boss->position;
-            const auto desired=add(boss->position,{std::sin(float(tick)*.025f)*5,0,-10});
-            in.movement=unit(horizontal(sub(desired,s.player.position)));
-            // Three-heart health requires the bot to avoid the marked landing
-            // area, rather than waiting until an arcing projectile touches it.
-            for(const auto &p:s.projectiles)if(p.hostile&&p.gravity>0&&p.blastRadius>0) {
-                const float h=std::max(0.f,p.position.y-.22f);
-                const float until=(p.velocity.y+std::sqrt(p.velocity.y*p.velocity.y+2*p.gravity*h))/p.gravity;
-                const auto landing=add(p.position,mul(horizontal(p.velocity),until));
-                const auto away=horizontal(sub(s.player.position,landing));
-                if(until<.9f&&length(away)<p.blastRadius+2) {
-                    in.movement=length(away)>.1f?unit(away):Vector3{1,0,0};
-                    if(until<.2f)in.dodge=true;
-                }
+        constexpr int interval=canyonTest::DecisionTicks;
+        for(int tick=0;tick<12000&&!s.dead&&s.findEnemy(id);tick+=interval) {
+            const auto *boss=s.findEnemy(id);
+            Input in;in.fire=true;in.aim=boss->position;
+            // Keep above the lateral and downward beams. Stop moving once
+            // within range so inherited velocity won't divert every shot.
+            const auto offset=horizontal(sub(add(boss->position,{0,0,-6}),s.player.position));
+            if(length(offset)>1.f)in.movement=unit(offset);
+            const int frames=std::min(interval,12000-tick);
+            in=canyonTest::planCombat(s,in,frames);
+            for(int i=0;i<frames&&!s.dead&&s.findEnemy(id);++i) {
+                s.step(in);
+                in.dodge=false;
             }
-            if((boss->hop.active&&planarDistance(boss->hop.end,s.player.position)<3)||
-                std::any_of(s.projectiles.begin(),s.projectiles.end(),[&](const auto &p){return p.hostile&&distance(p.position,s.player.position)<3;}))in.dodge=true;
-            s.step(in);
         }
         std::cout<<"BLOAT_STARTING_KIT form="<<int(form)<<" hp="<<s.player.hp<<" seconds="<<s.stats.duration<<" kills="<<s.stats.kills<<'\n';
         check(!s.dead&&!s.findEnemy(id)&&s.player.hp>0,"starting 6 half-heart units/24-damage kit defeats boss without items/bombs/invulnerability");

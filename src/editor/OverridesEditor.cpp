@@ -212,7 +212,10 @@ struct OverridesEditor::Impl {
             const int scrollTop=top+(groups?72:34);const int left=enemyList?225:0;pg.scroll->resize(18+left,scrollTop,w-36-left,top+ht-scrollTop-4);if(enemyList){pg.selector->resize(22,scrollTop,205,pg.scroll->h());if(filtered)pg.selector->deactivate();else pg.selector->activate();}int y=scrollTop+10;
             for(size_t n=0;n<rows.size();++n){auto&r=rows[n];if(r.page!=i)continue;const auto&f=*r.setting;
                 const bool match=term.empty()||lower(std::string(f.id)+" "+f.category+" "+f.group+" "+f.label+" "+f.keywords+" "+f.help).find(term)!=std::string::npos;
-                const bool show=match&&(!changedOnly->value()||!d||d->value(f.id)!=d->baselineValue(f.id))&&(filtered||!groups||pg.sections[size_t(pg.section->value())]==f.group);
+                const bool generated=game&&game->run&&game->run->arena.isCanyonFloor();
+                const bool available=generated?std::string(f.id)!="route_length_scale"&&
+                    (std::string(f.id)!="canyon.growth"||game->canyonExpedition()):!std::string(f.id).starts_with("canyon.");
+                const bool show=available&&match&&(!changedOnly->value()||!d||d->value(f.id)!=d->baselineValue(f.id))&&(filtered||!groups||pg.sections[size_t(pg.section->value())]==f.group);
                 for(auto*v:r.widgets()){if(show)v->show();else v->hide();}if(!show)continue;
                 if(filtered){results->add((std::string(f.category)+" / "+f.group+" / "+f.label).c_str());resultRows.push_back(n);}
                 const int controlX=enemyList?430:300;r.label->resize(30+left,y,enemyList?170:265,26);r.control()->resize(controlX,y,r.input?125:255,26);if(r.input){r.less->resize(controlX+130,y,27,26);r.more->resize(controlX+160,y,27,26);}

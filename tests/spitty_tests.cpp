@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/PlayerShooting.hpp"
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -102,17 +103,24 @@ void navigationAndConfiguration() {
 void startingKit() {
     for(auto key:{monsterId(31),monsterId(243),monsterId(31,1)}) {
         auto s=fixture();s.godMode=false;s.player.position={0,.85f,8};const auto id=spawn(s,key);int frames=0;
+        // Use the ordinary starting shot and the same spacing as the
+        // canyon combat route. The former 6–12 unit orbit extended beyond starting range.
+        const auto shot=AcceptedPlayerShooting.resolve(s.effectivePlayerStats());
+        check(s.canonicalShooting&&shot.enabled(),"starting projectile profile");
         while(s.roomThreats()&&!s.dead&&frames<2400) {
             Input input;input.fire=true;
             if(const auto *e=s.findEnemy(id)) {
                 const auto delta=horizontal(sub(e->position,s.player.position));const float range=length(delta);
-                input.aim=add(e->position,mul(e->velocity,std::min(.5f,range/26)));
-                input.movement=range>12?unit(delta):range<6?mul(unit(delta),-1):rotateY(unit(delta),Pi/2);
+                input.aim=add(e->position,mul(e->velocity,std::min(.5f,range/shot.launchSpeed)));
+                input.movement=range>5?unit(delta):range<4?mul(unit(delta),-1):rotateY(unit(delta),Pi/2);
             }
             s.step(input);++frames;
         }
         std::cout<<"STARTING_KIT "<<monsterIdText(key)<<" seconds="<<float(frames)*Tick<<" health="<<s.player.hp<<'\n';
-        if(s.roomThreats())std::cout<<"REMAINING hp="<<s.findEnemy(id)->hp<<" dead="<<s.dead<<'\n';
+        if(s.roomThreats()) {
+            const auto *enemy=s.findEnemy(id);
+            std::cout<<"REMAINING hp="<<(enemy?enemy->hp:0)<<" dead="<<s.dead<<'\n';
+        }
         check(!s.dead&&s.roomThreats()==0,"default revolver defeats isolated source variant");
     }
 }

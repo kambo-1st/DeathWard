@@ -8,6 +8,8 @@ void Arena::allocateServices() {
     int combat=0;
     for(int i=1;i<roomCount()-1;++i) {
         const auto &r=rooms[size_t(i)];combat+=r.kind==RoomKind::Combat;
+        if(isCanyonFloor()&&(r.center.y>2.85f||r.secret||
+           std::any_of(keys.begin(),keys.end(),[&](const auto &key){return key.room==i;})))continue;
         if(i!=2&&i!=3&&r.story==StoryRoom::None&&(r.kind==RoomKind::Combat||r.kind==RoomKind::Empty))sites.push_back(i);
     }
     for(size_t i=0;i<sites.size();++i)std::swap(sites[i],sites[i+rng.bounded(uint32_t(sites.size()-i))]);

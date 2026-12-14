@@ -2,6 +2,7 @@
 #include "render/CampfirePlacement.hpp"
 #include "platform/Assets.hpp"
 #include "combat/Simulation.hpp"
+#include "world/CanyonAppearance.hpp"
 #include <set>
 #include "render/ShaderPlatform.hpp"
 #include "raymath.h"
@@ -96,6 +97,8 @@ void ParticleEffects::unload() {
         }
         if (r.texture.id) UnloadTexture(r.texture);
     }
+    if(soft_.id)UnloadTexture(soft_);
+    soft_={};
     if (shader_.id) UnloadShader(shader_);
     shader_ = {};
     resources_.clear(); bound_.clear(); particles_.clear(); lights_.clear();
@@ -244,7 +247,7 @@ std::optional<Box> ParticleEffects::bounds(const std::string &emitter) const {
     return result;
 }
 void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle,
-                                     float sandstorm) {
+                                     float sandstorm, const std::vector<AttachedFire> &burning) {
     particles_.clear(); lights_.clear();
     time_ = run.stats.duration;
     const auto view = GetCameraMatrix(camera);
@@ -293,7 +296,43 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
         for(size_t a=0;a<library_.attachments.size();++a)if(library_.attachments[a].label==TownCampfireLabel)
             appendBound({0,a,transform,seedFor(identity,a),{}},view);
     }
-    if (run.arena.theme == MissionTheme::Canyon && run.arena.canyon) {
+    // Reuse the town flame and embers on moving collars, fire carts and coals.
+    // Ground fires retain priority for the four available point lights.
+    for(const auto &fire:burning) {
+        const auto at=fire.position;
+        const float k=fire.scale;
+        const auto transform=MatrixMultiply(MatrixScale(k,k,k),MatrixTranslate(at.x,at.y-.15f*k,at.z));
+        const auto identity="canyon-pursuer-"+std::to_string(fire.id);
+        for(size_t a=0;a<library_.attachments.size();++a) {
+            const auto &part=library_.attachments[a];
+            if(part.label!=TownCampfireLabel)continue;
+            const auto &name=library_.emitters[part.emitter].name;
+            if(name=="flame"||name=="ember")
+                appendBound({0,a,transform,seedFor(identity,a),{}},view);
+        }
+    }
+    if (run.arena.isCanyonJunction()) {
+        if(!soft_.id) {
+            // The shared radial alpha stops used by main.js paint(128).
+            Image glow=GenImageColor(128,128,WHITE);
+            auto *pixels=static_cast<Color *>(glow.data);
+            for(int y=0;y<128;++y) for(int x=0;x<128;++x) {
+                const float r=std::min(1.f,std::hypot(x-63.5f,y-63.5f)/64.f);
+                const float a=r<.26f?std::lerp(1.f,.68f,r/.26f):
+                    r<.58f?std::lerp(.68f,.22f,(r-.26f)/.32f):std::lerp(.22f,0.f,(r-.58f)/.42f);
+                // CanvasTexture returns transparent black outside the disc.
+                // RGB and alpha are filtered independently in its mip chain.
+                const auto opacity=static_cast<unsigned char>(std::lround(255*a));
+                pixels[y*128+x]=opacity?Color{255,255,255,opacity}:BLANK;
+            }
+            soft_=LoadTextureFromImage(glow);
+            UnloadImage(glow);
+            SetTextureWrap(soft_,TEXTURE_WRAP_CLAMP);
+            GenTextureMipmaps(&soft_);
+            SetTextureFilter(soft_,TEXTURE_FILTER_TRILINEAR);
+        }
+        dustReady_=false;
+    } else if (run.arena.theme == MissionTheme::Canyon && run.arena.canyon) {
         if (!dustReady_ || dustSeed_ != run.arena.visualSeed || dustRoomCount_ != run.arena.roomCount()) {
             dustRoomCount_ = run.arena.roomCount();
             dustSeed_ = run.arena.visualSeed; dustReady_ = true; dustAnchors_.clear();
@@ -328,6 +367,18 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
     } else { dustReady_ = false; dustAnchors_.clear(); }
     if (sandstorm > 0)
         addSandstorm(camera, sandstorm, run.arena.visualSeed, [&](Vector3 p) {
+            if (run.arena.isCanyonCrossing()) {
+                // Weather samples carry a particle offset, not a body's centre.
+                // Project them onto the current road/deck layer before asking
+                // the same terrain query used by actors on raised ground.
+                p.y=run.player.position.y;
+                const auto floor=run.arena.canyon->basin()->crossing->floor(p,0);
+                if(floor) {
+                    p.y=*floor+.85f;
+                    if(run.arena.contains(p))return *floor;
+                }
+                return std::numeric_limits<float>::quiet_NaN();
+            }
             if (!run.arena.contains(p))
                 return std::numeric_limits<float>::quiet_NaN();
             return run.arena.canyon ? run.arena.canyon->height(p.x, p.z) : 0.f;
@@ -375,6 +426,19 @@ void ParticleEffects::addSandstorm(const Camera3D &camera, float strength, uint6
         }
     sort();
 }
+void ParticleEffects::drawLanterns(const Camera3D &camera,const std::vector<Vector4> &centres) {
+    if(!soft_.id || centres.empty())return;
+    rlDrawRenderBatchActive();
+    rlDisableDepthMask();
+    BeginBlendMode(BLEND_ADDITIVE);
+    for(auto p:centres) {
+        const Vector3 centre{p.x,p.y,p.z};
+        DrawBillboard(camera,soft_,add(centre,mul({.1f,.18f,.12f},p.w)),2.4f*p.w,{255,120,11,255});
+        DrawBillboard(camera,soft_,add(centre,mul({.1f,.2f,.17f},p.w)),p.w,{255,173,57,255});
+    }
+    EndBlendMode();
+    rlEnableDepthMask();
+}
 void ParticleEffects::draw(const Camera3D &camera) {
     if (particles_.empty()) return;
     rlDrawRenderBatchActive();
@@ -396,7 +460,8 @@ void ParticleEffects::draw(const Camera3D &camera) {
                     DrawMesh(r.model.meshes[m], material, p.transform);
                 }
             } else {
-                DrawBillboardPro(camera, r.texture, {0,0,float(r.texture.width),float(r.texture.height)},
+                const auto texture=r.texture;
+                DrawBillboardPro(camera, texture, {0,0,float(texture.width),float(texture.height)},
                     p.position, camera.up, {p.size,p.size}, {p.size*.5f,p.size*.5f}, p.rotation, p.color);
             }
         }

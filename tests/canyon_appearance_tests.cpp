@@ -241,9 +241,67 @@ void verify() {
               << " original_max=" << original.back() << " visual_max=" << visual.back()
               << " appearance_mean_ms=" << elapsed / 12 << "\n";
 }
+// Sample the real game arenas without drawing. Keep decorative and combat
+// randomness separate. The export can be compared with the source audit.
+void plantWindows(const char *file) {
+    std::ofstream out;
+    if(file)out.open(file);
+    int sites=0,passages=0,wideCamps=0;
+    for(int seed:{42,1,2,3,5,10,13,22,36,52,72,73,76,129,255,879})
+        for(int rooms:{0,9})for(int scale:{75,110,150}) {
+            Arena a;
+            a.visualSeed=seed;
+            a.theme=MissionTheme::Canyon;
+            FloorDimensions d;
+            d.canyonCrossing=d.canyonJunction=d.smallerRooms=true;
+            d.canyonRooms=rooms;
+            d.roomSizeScale=scale*.01f;
+            d.minHalfTiles=7;
+            d.maxHalfTiles=9;
+            buildCanyonJunction(a,d);
+            const auto &m=*a.canyon->basin();
+            check(m.camp.has_value(),"missing opening camp");
+            const auto &site=a.rooms.front();
+            const auto c=site.center,fire=m.camp->ring;
+            if(file)out<<"room "<<seed<<" "<<rooms<<" "<<scale<<" "<<c.x<<" "<<c.z<<" "<<fire.x<<" "
+                       <<fire.z<<" "<<site.bounds.max.x-c.x<<" "<<site.bounds.max.z-c.z<<"\n";
+            int shrubs=0,grass=0,under=0;
+            for(const auto &p:m.decorations) {
+                if(p.vegetationTier)continue;
+                const auto point=p.position;
+                const bool road=std::abs(point.x)<10 && std::abs(point.z)<9;
+                if(p.room!=0 && !road)continue;
+                if(file)out<<p.room<<" "<<int(p.kind)<<" "<<int(p.zone)<<" "<<point.x<<" "<<point.z
+                           <<" "<<p.span<<" "<<int(p.excluded)<<"\n";
+                if(p.excluded!=CanyonDecoration::Exclusion::None || p.kind==CanyonDecorationKind::Rock)continue;
+                if(road) {
+                    ++under;
+                    if(p.zone==CanyonZone::CliffBase)++shrubs;
+                }
+                if(p.kind==CanyonDecorationKind::Grass && planarDistance(point,fire)<7)++grass;
+            }
+            if(seed==42 && rooms==0 && scale==110) {
+                std::cout<<"FIXED 42 passage "<<under<<" scrub "<<shrubs<<" camp grass "<<grass<<"\n";
+                check(under>0 && shrubs>0 && grass>0,"empty start or underpass at the review seed");
+            }
+            ++sites;
+            if(under)++passages;
+            if(scale==150 && grass)++wideCamps;
+        }
+    check(!file||out.good(),"plant audit export");
+    std::cout<<"SAMPLE "<<sites<<" layouts, "<<passages<<" occupied passages, "
+             <<wideCamps<<"/32 largest rooms with grass near camp\n";
+    // Individual streams may legitimately leave a gap. Catch a whole
+    // missing band across seeds, without requiring a bush on every map.
+    check(passages>=90 && wideCamps>=24,"plant coverage lost on resized floors");
+}
 } // namespace
-int main() {
+int main(int argc,char **argv) {
     try {
+        if(argc>=2 && std::string(argv[1])=="--plants") {
+            plantWindows(argc>2 ? argv[2] : nullptr);
+            return 0;
+        }
         configuration();
         narrowSupportRegression();
         displacedQueryRegression();

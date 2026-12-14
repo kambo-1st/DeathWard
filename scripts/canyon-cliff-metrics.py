@@ -1,0 +1,63 @@
+"""Measure the actual screenshots, without alignment, rescaling or colour adjustment."""
+from pathlib import Path
+import json
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy.spatial import cKDTree
+
+root = Path(sys.argv[1] if len(sys.argv)>1 else 'build/rock-audit')
+failures = []
+print('| View | Rock pixels (union) | Unmatched | IoU | Mean RGB error | 99th percentile |')
+print('| --- | ---: | ---: | ---: | ---: | ---: |')
+for v in json.loads((root/'views.json').read_text()):
+    name = v['name']
+    def read(who, suffix=''):
+        image = Image.open(root/f'{name}-{who}{suffix}.png')
+        assert image.size == (1280,800)
+        return image.convert('RGB') if not suffix else image.convert('L')
+    engines = ('dust-devils', 'roughshod')
+    a, b = [np.asarray(read(who,'-mask'))>127 for who in engines]
+    union, common = (a | b).sum(), (a & b).sum()
+    assert common > 50000 and union < a.size
+    # Ignore 3 pixels at the sand boundary. Include the internal facet edges,
+    # shadows, upper ledges, plateaux and every captured viewing direction.
+    valid = np.asarray(Image.fromarray((a & b).astype('uint8')).filter(ImageFilter.MinFilter(7))) > 0
+    x,y = [np.asarray(read(who),dtype='int16') for who in engines]
+    delta = abs(x-y)[valid]
+    mae, p99 = delta.mean(), np.percentile(delta,99)
+    print(f'| {name} | {union} | {union-common} | {common/union:.6%} | {mae:.3f} | {p99:.1f} |')
+    if common/union < .9999 or mae > 1 or p99 > 8:
+        failures.append(name)
+
+print('\n| Survey | Dust Devils vertices | Roughshod vertices | Max distance in either direction |')
+print('| --- | ---: | ---: | ---: |')
+for v in json.loads((root/'views.json').read_text()):
+    name = v['name']
+    if not name.startswith(('mouth-', 'west-', 'ridge-')):
+        continue
+    a,b = [np.fromfile(root/f'{name}-{who}.xyz', dtype='<f4').reshape(-1,3) for who in engines]
+    # Multiplicity varies with native clip triangles at the sand and the
+    # watertight cap fan. A vertex must have a counterpart in both directions.
+    def max_nearest(x,y):
+        return cKDTree(x).query(y)[0].max()
+    maximum=max(max_nearest(a,b),max_nearest(b,a))
+    print(f'| {name} | {len(a)} | {len(b)} | {maximum:.8f} |')
+    if maximum > .00005:
+        failures.append(name+' vertices')
+
+original, native = [np.loadtxt(root/f'mesa-{who}.txt') for who in engines]
+if original.shape != native.shape or not np.array_equal(original[:,:2], native[:,:2]):
+    sys.exit('Different mesa decoration counts, rooms, ordering or asset categories')
+change = abs(original[:,2:]-native[:,2:])
+print('\n| Plateau | Rocks | Cacti | Max X/Z error | Max height error | Max yaw error |')
+print('| --- | ---: | ---: | ---: | ---: | ---: |')
+for room,label in [(2,'West'), (3,'East')]:
+    here = original[:,0]==room
+    plants = int(original[here,1].sum())
+    d = change[here]
+    print(f'| {label} | {here.sum()-plants} | {plants} | {d[:,:2].max():.8f} | {d[:,2].max():.8f} | {d[:,3].max():.8f} |')
+if change.max() > .00005:
+    failures.append('mesa dressing')
+if failures:
+    sys.exit('Outside comparison tolerances: '+', '.join(failures))

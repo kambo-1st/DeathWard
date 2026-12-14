@@ -11,7 +11,8 @@ float Simulation::enemyProjectileHit(const Enemy &e,Vector3 from,Vector3 to,floa
     if(e.adultLeech&&e.adultLeech->intangible)return 2.f;
     if(e.rockSpider) {
         if(e.rockSpider->height<content->rockSpider(e.monster)->entityHeight)return 2.f;
-        return segmentSphere(from,to,content->creatureCycle(e.monster)?add(e.position,{0,e.lift,0}):e.position,e.radius+radius);
+        // The rock controller owns its vertical motion independently of creature cycles.
+        return segmentSphere(from,to,add(e.position,{0,e.lift,0}),e.radius+radius);
     }
     if(e.thrownOffspring||e.dyingEggy())return 2.f; // These source states have no entity collision.
     if(content->statue(e.monster)&&content->monster(e.monster)->shape==MonsterShape::Stone) {

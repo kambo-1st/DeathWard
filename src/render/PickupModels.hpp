@@ -8,6 +8,9 @@ namespace dw {
 class PickupModels {
  public:
     enum Slot {Heart,HalfHeart,Penny,Nickel,Dime,Dynamite,Count};
+    static float floorY(const Simulation &s,Vector3 anchor) {
+        return s.arena.isCanyonCrossing() ? anchor.y-.85f : 0.f;
+    }
     struct Instance {Slot slot;Matrix transform;Color tint=WHITE;bool solid=false;};
     bool prepare(Slot slot){return models_[slot].prepare(std::string("props/pickup-models/")+Names[slot]+".glb");}
     bool ready(Slot slot)const{return models_[slot].ready();}
@@ -29,7 +32,7 @@ class PickupModels {
             case HeartKind::Rotten:color={116,153,66,255};break;
             default:break;
             }
-            auto point=p.position;point.y=.55f+.08f*std::sin(float(s.stats.duration)*3);float scale=1;
+            auto point=p.position;point.y=floorY(s,p.position)+.55f+.08f*std::sin(float(s.stats.duration)*3);float scale=1;
             if(p.timing.phase==RedHeartTiming::Phase::Appear)point.y+=1.2f*(1-std::min(1.f,p.timing.frame/RedHeartTiming::DropFrame));
             else if(p.timing.phase==RedHeartTiming::Phase::Collect){const float progress=p.timing.frame/RedHeartTiming::CollectFrames;point.y+=progress*.6f;scale=std::max(0.f,1-progress);color=ColorAlpha(color,scale);}
             if(scale<=0)continue;
@@ -46,7 +49,7 @@ class PickupModels {
             if(alpha<=0)continue;
             for(int i=0;i<(p.sourceSubtype?1:std::min(p.value,3));++i){
                 auto center=add(p.position,{float(i-1)*.18f,0,float(i%2)*.12f});
-                center.y=.4f+bounce+.05f*std::sin(phase+float(i))+(collecting?p.timing.frame*.06f:0);
+                center.y=floorY(s,p.position)+.4f+bounce+.05f*std::sin(phase+float(i))+(collecting?p.timing.frame*.06f:0);
                 // Keep the numeral upright, the existing rotating normal, and ~0.5 diameter.
                 auto matrix=MatrixMultiply(MatrixScale(.88f,1,.88f),MatrixRotateX(Pi/2));
                 matrix=MatrixMultiply(matrix,at(center,{1,1,1},Pi/2-phase));
@@ -55,13 +58,13 @@ class PickupModels {
         }
         const auto stick=[&](Vector3 point,float scale){if(scale>0)emit(Instance{Dynamite,at(point,{scale,scale,scale}),ColorAlpha(WHITE,scale)});};
         for(const auto &p:s.bombPickups)if(p.room==s.room&&p.timing.phase!=BombTiming::Phase::Gone){
-            auto point=p.position;point.y=.42f;float scale=1;
+            auto point=p.position;point.y=floorY(s,p.position)+.42f;float scale=1;
             if(p.timing.phase==BombTiming::Phase::Appear)point.y+=.6f*(1-std::clamp(p.timing.frame/BombTiming::DropFrame,0.f,1.f));
             else if(p.timing.phase==BombTiming::Phase::Collect){scale=std::max(0.f,1-p.timing.frame/p.timing.collectFrames);point.y+=(1-scale)*.6f;}
             for(int n=0;n<(p.sourceSubtype==2?2:1);++n)stick(add(point,{0,0,n*.35f*scale}),scale);
         }
         for(const auto &p:s.chestSupplies)if(p.bomb&&p.room==s.room&&p.timing.phase!=CoinTiming::Phase::Gone){
-            auto point=p.position;point.y=.5f;const bool collecting=p.timing.phase==CoinTiming::Phase::Collect;
+            auto point=p.position;point.y=floorY(s,p.position)+.5f;const bool collecting=p.timing.phase==CoinTiming::Phase::Collect;
             const float scale=collecting?std::max(0.f,1-p.timing.frame/CoinTiming::CollectFrames):1;
             if(collecting)point.y+=(1-scale)*.6f;
             stick(point,scale);

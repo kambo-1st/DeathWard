@@ -1,4 +1,6 @@
 #include "world/SourceFullFlyRoom.hpp"
+#include "world/CanyonAppearance.hpp"
+#include "world/CanyonEncounter.hpp"
 #include "world/SourcePropRooms.hpp"
 #include "combat/Simulation.hpp"
 #include "world/SourceCombatRoom.hpp"
@@ -41,7 +43,7 @@ EntityId Simulation::spawn(EnemyKind kind, Vector3 position) {
     enemy.id = nextEntity_++;
     enemy.kind = kind;
     enemy.position = position;
-    enemy.position.y = 0.85f;
+    enemy.position.y = arena.isCanyonCrossing() ? arena.rooms[size_t(room)].center.y : .85f;
     enemy.hp = enemy.maxHp = definition.hp;
     enemy.radius = definition.radius;
     enemy.facing = unit(sub(player.position, enemy.position));
@@ -53,6 +55,7 @@ EntityId Simulation::spawn(EnemyKind kind, Vector3 position) {
 bool Simulation::placeEnemy(EnemyKind kind, Random &rng, bool spaced, MonsterId monster) {
     const auto &layout = arena.rooms[size_t(room)];
     const auto &bounds = layout.bounds;
+    const float y=arena.isCanyonCrossing()?layout.center.y:.85f;
     const float radius = monster ? content->monster(monster)->radius : enemyDefinition(kind).radius;
     auto valid = [&](Vector3 point) {
         // Terrain collision samples the perimeter: a larger clearance ring can
@@ -93,8 +96,18 @@ bool Simulation::placeEnemy(EnemyKind kind, Random &rng, bool spaced, MonsterId 
             enemies.back().cooldown=float(lob->initialMin+int(rng.bounded(unsigned(lob->initialMax-lob->initialMin+1))))/30;
         return true;
     };
+    // Extra copies consume remaining donor slots first. Once exhausted,
+    // the ordinary deterministic sampler still owns crowding and admission.
+    if(spaced && layout.sourceCombatTemplate==canyonEncounter::Template && arena.isCanyonCrossing()) {
+        const auto &crossing=*arena.canyon->basin()->crossing;
+        if(const auto p=canyonEncounter::position(crossing,room,enemies.size());
+           p && roomSpawnClear(*p,radius) && !arena.blocked(*p,radius) &&
+           std::none_of(enemies.begin(),enemies.end(),[&](const auto &other) {
+               return distance(*p,other.position)<radius+other.radius+.35f;
+           })) return create(*p);
+    }
     for (int attempt = 0; attempt < 240; ++attempt) {
-        Vector3 point{rng.real(bounds.min.x + 1, bounds.max.x - 1), 0.85f,
+        Vector3 point{rng.real(bounds.min.x + 1, bounds.max.x - 1), y,
                       rng.real(bounds.min.z + 1, bounds.max.z - 1)};
         if (valid(point))
             return create(point);
@@ -102,8 +115,8 @@ bool Simulation::placeEnemy(EnemyKind kind, Random &rng, bool spaced, MonsterId 
     // Deterministic fallback for heavily clipped rooms or crowded cheat spawns.
     for (float x = bounds.min.x + 1; x < bounds.max.x - 1; x += 1)
         for (float z = bounds.min.z + 1; z < bounds.max.z - 1; z += 1)
-            if (valid({x, 0.85f, z}))
-                return create({x, 0.85f, z});
+            if (valid({x, y, z}))
+                return create({x, y, z});
     return false;
 }
 
@@ -182,7 +195,7 @@ void Simulation::multiplyInitialRoomEnemies(int copies) {
     // components. Never copy live actors or rerun room generation on revisit.
     for(int index=0;index<arena.roomCount();++index) {
         auto &layout=arena.rooms[size_t(index)];
-        if(index==0||layout.kind==RoomKind::Boss)continue;
+        if(index==0||layout.kind==RoomKind::Boss || (arena.isCanyonFloor() && layout.vacantServiceSite) || (arena.isCanyonCrossing() && !arena.isCanyonFloor() && layout.kind==RoomKind::Empty))continue;
         // Keep the entrance safe. Other ordinary quiet rooms become fights
         // in this exhibition only, using the normal guarded placement.
         const bool quiet=layout.kind==RoomKind::Empty&&!layout.secret&&!layout.superSecret&&
@@ -276,6 +289,15 @@ void Simulation::prepareRoomEnemies(int index) {
 
 void Simulation::spawnRoomEnemies() {
     const auto &layout = arena.rooms[size_t(room)];
+    if(layout.sourceCombatTemplate==canyonEncounter::Template && arena.isCanyonCrossing()) {
+        // Keep the native two-body encounter and its population multiplier.
+        // Pair a pursuer with an existing grounded ranged controller.
+        Random placement(seed_^uint64_t(room+1)*0x4d455341ULL);
+        for(auto id:{monsterId(10,1),monsterId(12)})
+            if(!placeEnemy(EnemyKind::Monster,placement,true,id))
+                throw std::runtime_error("Cannot place raised canyon encounter in room "+std::to_string(room+1));
+        return;
+    }
     if(layout.sourceCombatTemplate==FullFlyRoomTemplate) {
         for(int i=0;i<2;++i) {
             const auto at=fullFlyRoomPosition(layout,i);

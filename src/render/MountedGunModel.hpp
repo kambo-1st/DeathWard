@@ -6,6 +6,7 @@ namespace dw {
 // Only saved Horf frames drive barrel rotation/recoil; this class fires no shots.
 class MountedGunModel {
  public:
+    void setDisplayScale(float scale){displayScale_=scale;}
     void unload(){carriage_.unload();receiver_.unload();barrel_.unload();attempted_=ready_=false;}
     bool ready()const{return ready_;}
     bool prepare(){
@@ -39,18 +40,19 @@ class MountedGunModel {
     // Source prefab coordinates, preserved by export_mounted_gun.py (Y up, +Z muzzle).
     static constexpr Vector3 Pivot{0,.84f,.375f},Axis{0,1.1248518f,.6891908f},Muzzle{0,1.1248518f,1.245051f};
     static constexpr float Scale=(.69f-.025f)/Axis.y;
-    static float ratio(const Enemy &e){const float radius=e.statuses&&e.statuses->unshrunkRadius>0?e.statuses->unshrunkRadius:e.radius;return radius/.65f*e.championVisual*(e.statuses?e.statuses->visualScale:1);}
-    static Matrix baseTransform(const Enemy &e){
+    float displayScale_=1;
+    float ratio(const Enemy &e)const{const float radius=e.statuses&&e.statuses->unshrunkRadius>0?e.statuses->unshrunkRadius:e.radius;return displayScale_*radius/.65f*e.championVisual*(e.statuses?e.statuses->visualScale:1);}
+    Matrix baseTransform(const Enemy &e)const{
         const float r=ratio(e),s=Scale*r;
         auto m=MatrixMultiply(MatrixScale(s,s,s),MatrixRotateY(std::atan2(e.facing.x,e.facing.z)));
         return MatrixMultiply(m,MatrixTranslate(e.position.x,e.position.y-.85f+(.025f+e.lift)*r,e.position.z));
     }
-    static Matrix receiverTransform(const Enemy &e){
+    Matrix receiverTransform(const Enemy &e)const{
         const auto f=facing(e);const float yaw=std::atan2(f.x,f.z)-std::atan2(e.facing.x,e.facing.z);
         auto m=MatrixMultiply(MatrixTranslate(-Pivot.x,-Pivot.y,-Pivot.z),MatrixRotateY(yaw));
         return MatrixMultiply(MatrixMultiply(m,MatrixTranslate(Pivot.x,Pivot.y,Pivot.z)),baseTransform(e));
     }
-    static Matrix barrelTransform(const Enemy &e){
+    Matrix barrelTransform(const Enemy &e)const{
         const float frame=e.headShooter?float(e.headShooter->attackFrame):-1;
         const float rotation=frame<0?0:2*Pi*std::clamp(frame/20,0.f,1.f);
         auto m=MatrixMultiply(MatrixTranslate(-Axis.x,-Axis.y,-Axis.z),MatrixRotateZ(rotation));

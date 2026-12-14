@@ -1,5 +1,6 @@
 #pragma once
 #include "combat/Simulation.hpp"
+#include "render/CanyonEnemyProps.hpp"
 #include "rlgl.h"
 
 namespace dw {
@@ -146,10 +147,10 @@ inline void drawHornfelModel(const Enemy &e,bool drawShadow=true) {
     if(!decoy&&!e.phase&&e.state==EnemyState::Windup&&!sick&&e.bossAttack!=5)DrawSphereEx(at(.83f,.6f,.4f),.24f,5,8,iron);
     if(sick)DrawSphereEx(at(0,.38f-lean,.52f+lean),.14f,4,6,{58,39,29,255});
 }
-inline void drawRailEncounter(const Simulation &run) {
+inline void drawRailEncounter(const Simulation &run,bool gateModels=false,bool cartModels=false) {
     if(!run.arena.rails)return;
     const auto &rail=*run.arena.rails;
-    for(const auto &room:run.rooms)if(room.hornfel)
+    if(!cartModels)for(const auto &room:run.rooms)if(room.hornfel)
         for(const auto &passenger:room.hornfel->traffic.passengers)drawPassengerCart(passenger.cart);
     std::set<std::array<int,4>> drawn;
     for(const auto &path:rail.paths)for(size_t i=1;i<path.points.size();++i) {
@@ -170,8 +171,10 @@ inline void drawRailEncounter(const Simulation &run) {
         const auto &door=room.hornfel->doors[i];const auto p=door.position;
         const auto direction=railDirection(rail.doorSides[i]);const Vector3 side{-direction.z,0,direction.x};
         const Color timber{80,59,45,255},dark{29,27,27,255};
-        for(float s:{-1.25f,1.25f})DrawCubeV(add(p,add(mul(side,s),{0,1.45f,0})),{.3f,2.9f,.3f},timber);
-        DrawCylinderEx(add(p,add(mul(side,-1.4f),{0,2.9f,0})),add(p,add(mul(side,1.4f),{0,2.9f,0})),.2f,.2f,4,timber);
+        if(!gateModels) {
+            for(float s:{-1.25f,1.25f})DrawCubeV(add(p,add(mul(side,s),{0,1.45f,0})),{.3f,2.9f,.3f},timber);
+            DrawCylinderEx(add(p,add(mul(side,-1.4f),{0,2.9f,0})),add(p,add(mul(side,1.4f),{0,2.9f,0})),.2f,.2f,4,timber);
+        }
         const float width=1.25f*(1-door.openness);
         for(float s:{-1.f,1.f}) {
             const auto center=add(p,add(mul(side,s*(1.25f-width*.5f)),{0,1.3f,0}));
@@ -1402,12 +1405,64 @@ inline void drawMonsterModel(const Enemy &e, const MonsterDefinition &d, bool dr
     }
 }
 inline void drawMonsterWarning(const Enemy &e, const Simulation &run, bool visualHelpers=false) {
+    if(e.targetHop) {
+        const bool animal=e.monster==monsterId(34)||e.monster==monsterId(34,1)||e.monster==monsterId(29,1);
+        if(animal&&run.arena.isCanyonJunction()&&!visualHelpers)return;
+        constexpr Color gold{224,168,86,255},paper{236,226,201,255};
+        if(e.leaper&&e.leaper->phase&&(e.leaper->phase==1||e.targetHop->airborne)) {
+            const auto at=e.leaper->target;
+            DrawCircle3D({at.x,.09f,at.z},e.radius+.45f,{1,0,0},90,gold);
+            DrawCircle3D({at.x,.1f,at.z},.2f,{1,0,0},90,paper);
+            return;
+        }
+        if(e.state==EnemyState::Windup)DrawCircle3D({e.position.x,.08f,e.position.z},e.radius+.15f,{1,0,0},90,gold);
+        return;
+    }
+    // These canyon actors now telegraph on the rig. Keep attack warnings
+    // on other bodies that still depend on the ground markings.
+    if(!visualHelpers&&run.arena.isCanyonJunction()&&(e.willo||e.longLegs||e.swarmSpider||
+       (run.content->statue(e.monster)&&e.monster.type!=809)||
+       CanyonEnemyProps::pitcher(e)||CanyonEnemyProps::thrower(e)||CanyonEnemyProps::spurred(e)||
+       e.monster==monsterId(14,1)))return;
+    if(run.arena.isCanyonJunction()&&e.host) {
+        const auto *p=run.content->host(e.monster);
+        if(!visualHelpers||!p||e.host->frame<0||e.host->fired||e.state==EnemyState::Stunned)return;
+        // The controller picks the player position on release. Show the
+        // origin while charging, without claiming the direction is locked.
+        DrawCircle3D(add(e.position,{0,-.76f,0}),e.radius*1.5f,{1,0,0},90,{243,181,90,230});
+        return;
+    }
+    if(run.arena.isCanyonJunction()&&CanyonEnemyProps::growthFamily(e.monster)) {
+        // Direction and scatter are decided at release. Mark the charging
+        // body itself, never a speculative landing point or rejected birth.
+        if(visualHelpers&&e.sack&&e.state==EnemyState::Windup&&e.sack->frame>=0&&
+           !e.sack->shake&&!e.sack->fired)
+            DrawCircle3D(add(e.position,{0,-.76f,0}),e.radius*2,{1,0,0},90,{243,181,90,230});
+        return;
+    }
     // The shooting bees' aimed ray/marker is a guide. Their animated attack
     // pose and actual projectiles already communicate firing in the clean view.
     if(!visualHelpers&&(e.monster==monsterId(14)||e.monster==monsterId(249)))return;
     if(e.adultLeech)return; // Body pose, falling silhouette and audio signal its attacks.
     if(e.slide)return; // Squirt body squash telegraphs its committed slide.
     if(e.memBrain)return; // Body hop and recovery telegraph the radial packet.
+    if(run.arena.isCanyonJunction()&&(e.maw||e.lump||e.spitty)) {
+        if(!visualHelpers||e.state!=EnemyState::Windup)return;
+        if(e.lump) {
+            if(e.lump->phase==LumpPhase::Spitting&&!e.lump->fired)
+                DrawCircle3D(add(e.position,{0,-.76f,0}),e.radius*2,{1,0,0},90,{243,181,90,230});
+            return;
+        }
+        if(e.spitty) {
+            if(e.spitty->attackFrame<0||e.spitty->fired)return;
+            const auto *p=run.content->spitty(e.monster);
+            const auto ahead=mul(e.spitty->attackDirection,3.f);
+            const bool paired=p&&p->kind==SpittyKind::Conjoined;
+            DrawLine3D(paired?sub(e.position,ahead):e.position,add(e.position,ahead),{243,181,90,230});
+            return;
+        }
+        if(e.maw->cast.fired||e.maw->cast.attackFrame<0)return;
+    }
     if(e.roundWorm)return;
     if(e.lump)return; // Mouth/Hide/Appear poses carry the source warning, without an aim laser.
     if(e.vis)return; // Distinct mouths show every committed lane and charge on the body.
@@ -1436,15 +1491,21 @@ inline void drawMonsterWarning(const Enemy &e, const Simulation &run, bool visua
             end = add(e.position, mul(sub(end, e.position), hit.t));
         DrawLine3D({e.position.x, .1f, e.position.z}, {end.x, .1f, end.z}, warning);
     };
-    if (d.motion == MonsterMotion::Hop || d.attack == MonsterAttack::Lob || d.attack == MonsterAttack::Light)
+    if(const auto *rule=run.content->statue(e.monster);run.arena.isCanyonJunction()&&rule&&
+       rule->attack!=StatueAttack::Supply&&rule->attack!=StatueAttack::Lob) {
+        for(int i=0;i<statueLaneCount(rule->attack);++i)line(statueLane(e,*rule,i));
+    } else if (d.motion == MonsterMotion::Hop || d.attack == MonsterAttack::Lob || d.attack == MonsterAttack::Light)
         DrawCircle3D({e.target.x, .1f, e.target.z}, d.motion == MonsterMotion::Hop ? .8f : 2.2f, {1, 0, 0},
                      90, warning);
     else if (d.attack == MonsterAttack::Cross || d.attack == MonsterAttack::Diagonal ||
              d.attack == MonsterAttack::Ring) {
-        const int count = d.attack == MonsterAttack::Ring ? 8 : 4;
+        const auto *graph=run.arena.isCanyonJunction()&&CanyonEnemyProps::spurred(e)
+                              ?run.content->behavior(d.behavior):nullptr;
+        const bool radial=graph&&graph->projectilePattern==BehaviorPattern::Radial;
+        const int count = radial ? graph->projectileCount : (d.attack == MonsterAttack::Ring ? 8 : 4);
+        const float offset = radial ? graph->projectileAngle : (d.attack == MonsterAttack::Diagonal ? Pi / 4 : 0);
         for (int n = 0; n < count; ++n)
-            line(rotateY({1, 0, 0}, float(n) * 2 * Pi / float(count) +
-                                        (d.attack == MonsterAttack::Diagonal ? Pi / 4 : 0)));
+            line(rotateY({1, 0, 0}, float(n) * 2 * Pi / float(count) + offset));
     } else {
         line(direction);
         if (d.attack == MonsterAttack::DoubleBeam)

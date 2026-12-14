@@ -20,7 +20,7 @@ class GroundSurface {
     Texture2D texture() const {
         return soil_;
     }
-    static std::string withDetail(const char *fragment);
+    static std::string withDetail(const char *fragment,bool stableCorners=false);
 
   private:
     Texture2D soil_{};

@@ -105,7 +105,12 @@ void baselineFights() {
         int frames=0;
         while(s.roomThreats()&&frames<1800&&!s.dead) {
             Input input;input.fire=true;
-            if(const auto *e=s.findEnemy(id))input.aim=e->position;
+            if(const auto *e=s.findEnemy(id)) {
+                input.aim=e->position;
+                // The wanderer can leave the starting shot's range.
+                const auto delta=horizontal(sub(e->position,s.player.position));
+                if(length(delta)>3.6f)input.movement=unit(delta);
+            }
             s.step(input);++frames;
         }
         check(s.roomThreats()==0&&!s.dead,"default revolver can defeat isolated patterned enemy");
