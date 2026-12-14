@@ -28,7 +28,7 @@ struct Layout {
     std::optional<CanyonFord> ford;
     int north=-1,south=-1,shop=-1;
 };
-inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions) {
+inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions,bool rivers=true) {
     if(total<9 || total>15) throw std::invalid_argument("Canyon floors require 9 to 15 rooms");
     const int riseCount=std::max(0,total-12);
     const int count=total-2-riseCount, powers=total<12?1:2;
@@ -211,7 +211,7 @@ inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions
             const auto &b=sites[river.bank];
             return river.z+13+b.height-rows.at(b.row).source;
         };
-        for(int bank=1;bank<total-1;++bank) {
+        for(int bank=1;rivers && bank<total-1;++bank) {
             const auto &b=sites[bank];
             if(reserved(bank) || b.neighbors.size()!=1)continue;
             const int parent=b.neighbors.front();

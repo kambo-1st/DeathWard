@@ -1,6 +1,6 @@
 # Ford · The river crossing
 
-**Playable in the main canyon expedition on Linux and Windows.** The waterfall, banks and bridge use the Dust Devils landmark. Roughshod selects a suitable road in its own expedition graph. The original game always has a fixed pair of rooms at the river. Our procedural layouts can be dry. Visual review remains open.
+**Playable in the main canyon expedition on Linux and Windows.** For the newer build with a river switch, see [River controls](../river/README.md). The waterfall, banks and bridge use the Dust Devils landmark. Roughshod selects a suitable road in its own expedition graph. The original game always has a fixed pair of rooms at the river. Our procedural layouts can be dry. Visual review remains open.
 
 [Compare five views](compare.html#deck) · [See the discovered return path](river-map.webp) · [Review all ten decisions](../review.html)
 

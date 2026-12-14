@@ -57,5 +57,5 @@ void planCanyonRiver(const Arena &arena, CanyonTerrain &field);
 void connectInteriorRiver(Arena &arena, const std::vector<float> &dryHeights);
 void planCanyonRoad(Arena &arena);
 void buildCanyon(Arena &arena, bool river = true);
-void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool secrets=false,bool superSecrets=false);
+void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool secrets=false,bool superSecrets=false,bool rivers=true);
 } // namespace dw

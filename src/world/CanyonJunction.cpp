@@ -557,9 +557,9 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
 // discovery, navigation and rewards. The underpass is link zero, followed
 // by stairs, deck and descent. Additional links are ordinary ground trails.
 void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dimensions,
-                bool secrets,bool superSecrets) {
+                bool secrets,bool superSecrets,bool rivers) {
     using C=CanyonCrossing;
-    const auto plan=canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions);
+    const auto plan=canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions,rivers);
     const int northID=plan.north,southID=plan.south;
     terrain.elevated=true;
     auto &crossing=terrain.mesh.crossing.emplace();
@@ -866,7 +866,7 @@ void CanyonAppearance::constrain(Vector3 &p) const {
     }
 }
 
-void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool secrets,bool superSecrets) {
+void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool secrets,bool superSecrets,bool rivers) {
     // Reference eastward trail 1 -> 11, Dust Devils seed 42. Retain the gap
     // between clearing edges as Roughshod changes the two room envelopes.
     constexpr double gap = 34.6992555949837 - 12.449542573327198 - 10.512814071495086;
@@ -879,7 +879,7 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
     auto terrain = std::make_shared<JunctionTerrain>();
     arena.canyon = terrain;
     if (dimensions.canyonRooms) {
-        buildFloor(arena,*terrain,dimensions,secrets,superSecrets);
+        buildFloor(arena,*terrain,dimensions,secrets,superSecrets,rivers);
     } else if (dimensions.canyonCrossing) {
         buildCrossing(arena,*terrain,small,large);
     } else {

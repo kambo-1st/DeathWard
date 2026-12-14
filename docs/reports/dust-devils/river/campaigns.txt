@@ -1,0 +1,6 @@
+win 5 0 PASS replay seed 5 floors 5 fights 36 visits 61
+win 43 0 PASS replay seed 43 floors 6 fights 43 visits 72
+win 42 0 PASS replay seed 42 floors 7 fights 49 visits 84
+linux 43 0 PASS replay seed 43 floors 6 fights 43 visits 72
+linux 42 0 PASS replay seed 42 floors 7 fights 49 visits 84
+linux 5 0 PASS replay seed 5 floors 5 fights 36 visits 61

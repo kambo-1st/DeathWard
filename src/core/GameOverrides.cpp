@@ -1,5 +1,6 @@
 #include "core/Game.hpp"
 #include "editor/OverridesEditor.hpp"
+#include "world/CanyonAppearance.hpp"
 #include <stdexcept>
 #include <sstream>
 #include <iomanip>
@@ -46,13 +47,15 @@ OverrideProfile Game::prepareOverrides(OverrideProfile p)const {
 }
 bool Game::overridesNeedRebuild(const OverrideProfile&p)const{
     if(run&&run->arena.isCanyonFloor()&&(p.roomsOnFloor(run->expedition,run->floor)!=run->arena.roomCount()||
-       p.canyonPopulation!=exhibition->population()))return true;
+       p.canyonPopulation!=exhibition->population()||
+       p.canyonRiver!=(!exhibition->overrides||exhibition->overrides->canyonRiver)))return true;
     return p.balance&&!balancePreset.sameFloorSettings(*p.balance);
 }
 OverrideProfile Game::liveOverrides(const OverrideProfile &input)const {
     auto p=prepareOverrides(input);p.balance->copyFloorSettings(balancePreset);
     const auto current=currentOverrides();
     p.canyonRooms=current.canyonRooms;p.canyonPopulation=current.canyonPopulation;p.canyonGrowth=current.canyonGrowth;
+    p.canyonRiver=current.canyonRiver;
     return p;
 }
 void Game::applyOverrides(const OverrideProfile &input,const std::string &expectedRevision,bool liveOnly) {
@@ -61,7 +64,9 @@ void Game::applyOverrides(const OverrideProfile &input,const std::string &expect
     const auto p=liveOnly?liveOverrides(input):prepareOverrides(input);const auto bytes=p.json();const bool rebuild=overridesNeedRebuild(p);
     const bool canyon=rebuild&&run->arena.isCanyonFloor();
     if(canyon||p.balance->json()!=balancePreset.json())
-        applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0);
+        applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0,
+                     canyon?std::optional<bool>{p.canyonRiver}:std::nullopt);
+    if(canyon)visualSettings.canyonRiver=exhibition->visuals.canyonRiver=p.canyonRiver;
     if(rebuild)balanceDraft=balancePreset;
     applyOverrideView(*p.view);exhibition->overrideViewBaseline=p.viewBaseline;
     run->setExtraDynamiteChance(p.extraDynamiteChance);run->developmentOverrideProfile=bytes;
@@ -83,6 +88,11 @@ std::string Game::overrideSettingContext(const std::string &id) const {
         for(int i=0;i<s.expedition.floorCount;++i) {
             out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
         }
+    } else if(id=="canyon.river" && s.arena.isCanyonFloor()) {
+        const auto &ford=s.arena.canyon->basin()->ford;
+        if(ford)out<<"Current bridge connects rooms "<<ford->north+1<<" and "<<ford->bank+1<<".";
+        else if(currentOverrides().canyonRiver)out<<"No suitable crossing on this layout.";
+        else out<<"River crossings are off for this expedition.";
     } else if(id=="canyon.mine_map") {
         out<<"Prospector's Key "<<(CanyonMap::ownsMineMap(s)?"owned":"not owned")
            <<". Mine markers "<<(mineMapActive()?"enabled":"hidden")<<".";

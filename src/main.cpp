@@ -482,7 +482,7 @@ int main(int argc, char **argv) {
                          "  --sequence PATH     Cinematic file to edit (default: arrival.cinematic in hub)\n"
                          "  --cinematic-at SEC  Preview a specific timeline time\n"
                          "  --expedition-pacing NAME  compact (default), growing, classic, corridors or rooms\n"
-                         "  --canyon-river MODE  on (default) or off; applies to new canyon missions\n"
+                         "  --canyon-river MODE  on (default) or off for new missions and generated canyon floors\n"
                          "  --mute              Skip audio initialization\n"
                          "  --audio             Enable audio in scripted checks (silent by default)\n";
             return 0;
@@ -515,6 +515,7 @@ int main(int argc, char **argv) {
             const std::string option=argv[i];
             if(canyonExpedition&&option=="--canyon-expedition")continue;
             if(canyonExpedition&&option=="--save"){++i;continue;}
+            if((canyonExpedition||canyonFloor)&&option=="--canyon-river"){++i;continue;}
             if(canyonExpedition&&option=="--gds-data-dir"){
                 std::cerr<<"Use --save PATH for persistent canyon expeditions\n";return 2;
             }
@@ -707,12 +708,16 @@ int main(int argc, char **argv) {
         if(canyonExpedition) {
             std::optional<dw::OverrideProfile> initial;
             if(!resumedCanyon&&!overridesPath.empty())initial=dw::OverrideProfile::load(overridesPath);
-            game.enableCanyonExpedition(shortDev,developmentFrameCap,initial?&*initial:nullptr);
+            game.enableCanyonExpedition(shortDev,developmentFrameCap,initial?&*initial:nullptr,canyonRiver);
             if(resumedCanyon)std::cout<<"Resumed saved canyon and tuning on floor "<<game.run->floor+1
                 <<". Seed and preset arguments apply to new runs only."<<std::endl;
         } else {
             if(gdsDemo)game.enableExhibition(shortDev,developmentFrameCap.value_or(60),canyonJunction,canyonCrossing,canyonFloor);
-            if(!overridesPath.empty())game.loadOverrides(overridesPath);
+            if(canyonFloor && canyonRiver) {
+                auto p=overridesPath.empty()?game.currentOverrides():dw::OverrideProfile::load(overridesPath);
+                p.canyonRiver=*canyonRiver;
+                game.applyOverrides(p,game.overrideEditRevision());
+            } else if(!overridesPath.empty())game.loadOverrides(overridesPath);
         }
         if(shortDev&&(canyonExpedition||!overridesPath.empty())&&(developmentFrameCap||styleChoice||sandstorm)) {
             auto selected=game.currentOverrides();

@@ -20,9 +20,12 @@ def main():
                         help='Inspect the river crossing, a plateau, live fireplaces or the safe entrance in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
+    parser.add_argument('--river', choices=('on', 'off'), help='Override river eligibility on a fresh --layout')
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+    if args.river and not args.layout:
+        parser.error('Use --river with --layout. Saved games keep their terrain.')
     if args.site and (args.fight or args.list or args.layout or args.landing):
         parser.error('Choose a single --site without a layout or fight')
     if args.layout is not None:
@@ -36,7 +39,8 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        for version in ('ford', 'beacon', 'sundial', 'timber', 'ridge'):
+        versions = ('river',) if args.river else ('river', 'ford', 'beacon', 'sundial', 'timber', 'ridge')
+        for version in versions:
             candidate = root / version
             binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
             if not binary.is_file():
@@ -103,6 +107,8 @@ def main():
     command = [str(game), '--canyon-expedition', '--save', str(save)]
     if args.layout:
         command.extend(['--seed', args.layout.split('-')[0], '--overrides', str(profile)])
+        if args.river:
+            command.extend(['--canyon-river', args.river])
     else:
         shutil.copyfile(saves[key], save)
     print(f'Playing {key} with a private save in {session}', flush=True)

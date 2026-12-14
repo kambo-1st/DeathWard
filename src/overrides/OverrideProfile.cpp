@@ -41,6 +41,7 @@ constexpr std::array registry{
     OverrideSetting{"room_clear.extra_dynamite_chance","Loot","Extra dynamite chance","bomb dynamite reward drop chance probability percent room clear", "Independent extra roll after the first ordinary room clear. 0 keeps normal drops. No bonus when the normal reward is dynamite; already cleared rooms are never rerolled. This is a testing override.","%","Future first room clears",decimal,0,100,1,nullptr,nullptr,nullptr,"Extra dynamite"},
     OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count","Includes both bridge fights, shop, upgrades and boss. Floors of 13, 14 or 15 rooms have one, two or three extra lookouts. A count change returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.growth","Rooms","Grow on later floors","generated canyon number rooms progression growth schedule","Use Rooms per floor for the first floor. Add Roughshod’s usual floor increments up to 15. Turn off to repeat the selected count on every floor.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.river","Rooms","River crossing","water ford falls bridge waterfall river canyon","Allow a river and wooden bridge on a suitable southbound trail. Some layouts have no safe site. Turn off to keep all ground trails dry.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.population","Rooms","Enemy population","generated canyon enemy count copies difficulty density","Copies of each ordinary enemy group, including plateau fights. Bosses and hazards keep their normal counts.","times","Rebuild floor",OverrideValueKind::Integer,1,4,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"room_size_scale","Rooms","Room size","room size scale Room size","Scales canyon rooms after their nominal size is chosen. Higher makes rooms bigger; canyon outlines and connection shapes stay in use.","%","Rebuild floor",OverrideValueKind::Decimal,75,150,1,nullptr,+[](const BalancePreset&b)->double{return displayPercent(b.roomSizeScale);},+[](BalancePreset&b,double v){b.roomSizeScale=float(v/100.);},"Size and routes","",true,false,0,+[](BalancePreset&b,const BalancePreset&o){b.roomSizeScale=o.roomSizeScale;}},
     OverrideSetting{"room_size_mode","Rooms","Generated size range","room size mode Generated size range","Automatic uses the generation pacing range. Custom enables minimum and maximum nominal room spans before Room size scale. A rebuild resets this floor.","","Rebuild floor",OverrideValueKind::Choice,0,1,1,nullptr,+[](const BalancePreset&b)->double{return b.roomMinHalfTiles?1:0;},+[](BalancePreset&b,double v){if(v==0){b.roomMinHalfTiles=0;b.roomMaxHalfTiles=0;}else if(!b.roomMinHalfTiles){b.roomMinHalfTiles=5;b.roomMaxHalfTiles=10;}},"Size and routes","Automatic|Custom range",true,false,0},
@@ -213,10 +214,11 @@ int OverrideProfile::roomsOnFloor(const ExpeditionPlan &plan,int floor) const {
     return std::min(15,canyonRooms+(canyonGrowth?plan.roomsOnFloor(floor)-plan.roomsOnFloor(0):0));
 }
 bool OverrideProfile::operator==(const OverrideProfile&o)const {
-    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&
+    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&canyonRiver==o.canyonRiver&&
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
+    if(id=="canyon.river")return canyonRiver;
     if(id=="canyon.growth")return canyonGrowth;
     if(id=="canyon.mine_map")return canyonMineMap;
     if(id=="canyon.rooms")return canyonRooms;
@@ -225,7 +227,7 @@ double OverrideProfile::value(const std::string&id)const {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
-    if(id=="canyon.growth"||id=="canyon.mine_map")return 1;
+    if(id=="canyon.growth"||id=="canyon.mine_map"||id=="canyon.river")return 1;
     if(id=="canyon.rooms")return DefaultCanyonRooms;
     if(id=="canyon.population")return DefaultCanyonPopulation;
     for(const auto&s:registry)if(id==s.id){if(s.viewRead){require(bool(viewBaseline),"Missing View baseline");return s.viewRead(*viewBaseline);}if(!s.member&&!s.read)return 0;require(bool(baseline),"Missing baseline");return s.read?s.read(*baseline):(*baseline).*s.member;}
@@ -238,6 +240,7 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(s.kind!=OverrideValueKind::Decimal&&std::floor(v)!=v)throw std::runtime_error(label+"enter a whole number or select a named choice");
         if(s.quantum&&std::abs(v/s.quantum-std::round(v/s.quantum))>1e-6)throw std::runtime_error(label+"use steps of "+number(s.quantum)+" "+s.units);
         if(s.readOnly&&v!=value(id))throw std::runtime_error(label+"disabled in this mode");
+        if(id=="canyon.river"){canyonRiver=bool(v);return;}
         if(id=="canyon.growth"){canyonGrowth=bool(v);return;}
         if(id=="canyon.mine_map"){canyonMineMap=bool(v);return;}
         if(id=="canyon.rooms"){canyonRooms=int(v);return;}
@@ -303,6 +306,7 @@ std::string OverrideProfile::dynamiteSummary()const {
 }
 std::string OverrideProfile::json()const {
     validate();auto settings=Json::object();auto base=Json{{"profile","gds"},{"revision",baseRevision}};
+    if(!canyonRiver)settings["canyon.river"]=false;
     if(!canyonGrowth)settings["canyon.growth"]=false;
     if(!canyonMineMap)settings["canyon.mine_map"]=false;
     if(canyonRooms!=DefaultCanyonRooms)settings["canyon.rooms"]=canyonRooms;
@@ -338,7 +342,7 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
     }
     if(version==3){p.viewBaseline=readView(base.at("view"));p.view=readView(settings.at("view"));}
     for(auto it=settings.begin();it!=settings.end();++it){
-        if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth")&&version==3) {
+        if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth"||it.key()=="canyon.river")&&version==3) {
             require(it.value().is_boolean(),"Canyon setting must be on or off");
             p.setValue(it.key(),it.value().get<bool>());
             continue;

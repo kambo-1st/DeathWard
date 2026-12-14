@@ -62,7 +62,7 @@ void riverTravel() {
             d.minHalfTiles=percent==75?5:percent==150?10:7;
             d.maxHalfTiles=percent==75?5:percent==150?10:9;
             d.roomSizeScale=percent/100.f;
-            Arena a(seed,MissionTheme::Canyon,false,false,StoryRoom::None,count,d);
+            Arena a(seed,MissionTheme::Canyon,true,false,StoryRoom::None,count,d);
             a.applyRoomLockPolicy();
             a.rebuildWalls();
             const auto &basin=*a.canyon->basin();

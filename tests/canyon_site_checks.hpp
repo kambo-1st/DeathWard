@@ -5,6 +5,55 @@
 #include "world/CanyonAppearance.hpp"
 
 namespace junction::sites {
+inline void riverSettings(const std::filesystem::path &directory,const std::filesystem::path &out,
+                          const OverrideProfile &wet) {
+    const auto file=directory/"dry.save";
+    auto dry=wet;
+    dry.name="Dry trails 42-14-110";
+    dry.setValue("canyon.river",0);
+    dry.save(out/"dry.json");
+    const auto loaded=OverrideProfile::load(out/"dry.json");
+    require(loaded==dry && !loaded.canyonRiver && loaded.baselineValue("canyon.river")==1 &&
+            wet.canyonRiver && OverrideProfile::parse(wet.json()).canyonRiver,"river setting round trip");
+    auto start=[&](const OverrideProfile &profile,std::optional<bool> cli) {
+        auto game=std::make_unique<Game>(file);
+        game->seedText="42";
+        game->enableCanyonExpedition(true,{},&profile,cli);
+        return game;
+    };
+    auto check=[&](const Game &g,bool river) {
+        require(g.run && g.run->arena.roomCount()==14 && g.currentOverrides().canyonRiver==river &&
+                g.run->arena.canyon->basin()->ford.has_value()==river,"river setting and terrain differ");
+    };
+    {
+        auto game=start(loaded,true);
+        check(*game,true);
+        require(game->overridesNeedRebuild(loaded),"river change must wait for Apply");
+        game->applyOverrides(loaded,game->overrideEditRevision(),true);
+        check(*game,true);
+        game->applyOverrides(loaded,game->overrideEditRevision());
+        check(*game,false);
+        require(!game->overridesNeedRebuild(loaded),"unchanged dry setting");
+        game->perform(Action::Quit);
+    }
+    {
+        auto game=start(wet,true);
+        require(game->paused,"restore saved expedition");
+        check(*game,false);
+        game->perform(Action::Resume);
+        game->applyOverrides(wet,game->overrideEditRevision());
+        check(*game,true);
+        game->perform(Action::Quit);
+    }
+    for(bool cli:{false,true}) {
+        auto game=std::make_unique<Game>(directory/(cli?"explicit-off.save":"from-export.save"));
+        game->seedText="42";
+        if(cli)game->enableCanyonExpedition(true,{},&wet,false);
+        else game->enableCanyonExpedition(true,{},&loaded);
+        check(*game,false);
+    }
+    std::cout<<"PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice"<<std::endl;
+}
 inline void river(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto game=std::make_unique<Game>(directory/"ford.save");
@@ -15,6 +64,7 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
     game->enableCanyonExpedition(true);
     auto profile=game->currentOverrides();
     profile.setValue("canyon.rooms",14);
+    riverSettings(directory,out,profile);
     game->applyOverrides(profile,game->overrideEditRevision());
     auto &s=*game->run;
     const auto f=s.arena.canyon->basin()->ford.value();

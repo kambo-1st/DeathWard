@@ -31,7 +31,7 @@ struct OverrideProfile {
     int enemyCopies=4;
     static constexpr int DefaultCanyonRooms=9,DefaultCanyonPopulation=1;
     int canyonRooms=DefaultCanyonRooms, canyonPopulation=DefaultCanyonPopulation;
-    bool canyonMineMap=true, canyonGrowth=true;
+    bool canyonMineMap=true, canyonGrowth=true, canyonRiver=true;
     int roomsOnFloor(const ExpeditionPlan &plan,int floor) const;
     bool importedBalance=false;
     bool operator==(const OverrideProfile &) const;

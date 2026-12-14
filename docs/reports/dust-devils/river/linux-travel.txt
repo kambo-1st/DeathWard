@@ -1,0 +1,34 @@
+PASS 400 rivers among 1680 layouts at four sizes
+RIVER 8 rooms 9 size 75 link 4 -> 6 gap 7.96604 lock OK
+RIVER 8 rooms 9 size 110 link 4 -> 6 gap 7.96605 lock OK
+RIVER 8 rooms 9 size 111 link 4 -> 6 gap 7.96605 lock OK
+RIVER 8 rooms 9 size 150 link 4 -> 6 gap 7.96605 lock OK
+RIVER 16 rooms 9 size 75 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 110 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 111 link 4 -> 7 gap 6.55005 lock OK
+RIVER 16 rooms 9 size 150 link 4 -> 7 gap 6.55005 lock OK
+RIVER 93 rooms 10 size 75 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 110 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 111 link 1 -> 6 gap 6.88449 lock OK
+RIVER 93 rooms 10 size 150 link 1 -> 6 gap 6.8845 lock OK
+RIVER 16 rooms 11 size 75 link 5 -> 7 gap 6.96222 lock OK
+RIVER 16 rooms 11 size 110 link 5 -> 7 gap 6.96223 lock OK
+RIVER 16 rooms 11 size 111 link 5 -> 7 gap 6.96222 lock OK
+RIVER 16 rooms 11 size 150 link 5 -> 7 gap 6.96222 lock OK
+RIVER 5 rooms 12 size 75 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 110 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 111 link 6 -> 9 gap 7.87638 lock OK
+RIVER 5 rooms 12 size 150 link 6 -> 9 gap 7.87637 lock OK
+RIVER 5 rooms 13 size 75 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 110 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 111 link 6 -> 10 gap 7.87638 lock OK
+RIVER 5 rooms 13 size 150 link 6 -> 10 gap 7.87637 lock OK
+RIVER 42 rooms 14 size 75 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 110 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 111 link 4 -> 12 gap 6.68686 lock OK
+RIVER 42 rooms 14 size 150 link 4 -> 12 gap 6.68686 lock OK
+RIVER 6 rooms 15 size 75 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 110 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 111 link 1 -> 12 gap 6.411 lock OK
+RIVER 6 rooms 15 size 150 link 1 -> 12 gap 6.411 lock OK
+PASS 32 bridges, 64 walks and 64 closed routes, 128 source shoreline details

@@ -1,0 +1,8 @@
+Process dry-case fresh exit=0
+PASS dry-case fresh presets\42-14-110.json flag=off dry=True
+Process dry-case resume exit=0
+PASS dry-case resume presets\42-14-110.json flag=on dry=True
+Process river-test fresh exit=0
+PASS river-test fresh sites\dry.json flag=on dry=False
+Process preset-test fresh exit=0
+PASS preset-test fresh sites\dry.json flag= dry=True

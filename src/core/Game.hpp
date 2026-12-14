@@ -177,7 +177,7 @@ class Game {
     std::optional<Exhibition> exhibition;
     void enableExhibition(bool development=false,int frameCap=60,bool canyonJunction=false,bool canyonCrossing=false,bool canyonFloor=false);
     bool canyonExpedition() const { return exhibition && exhibition->canyonExpedition; }
-    void enableCanyonExpedition(bool development,std::optional<int> frameCap={},const OverrideProfile *start=nullptr);
+    void enableCanyonExpedition(bool development,std::optional<int> frameCap={},const OverrideProfile *start=nullptr,std::optional<bool> river={});
     bool shortDevelopment() const { return exhibition && exhibition->development; }
     void setDevelopmentFrameCap(int cap);
     void restartExhibition(bool title);
@@ -404,7 +404,7 @@ class Game {
     std::optional<RetrySetup> retrySetup_;
     std::string balanceRestoreError_, balancePathBeforeEdit_;
     void initializeBalance();
-    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0);
+    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0,std::optional<bool> river={});
     void useDefaultZoom();
     void archiveBalance(const BalancePreset &preset) const;
     void startExpedition(std::unique_ptr<Simulation> candidate, bool retry = false);

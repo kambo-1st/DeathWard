@@ -65,7 +65,7 @@ inline void dump() {
             d.roomSizeScale=percent/100.f;
             // Opening-floor shop and treasure access. The campaign travel
             // tests check locked doors, combat seals and payment separately.
-            Arena arena(seed,MissionTheme::Canyon,false,false,StoryRoom::None,count,d);
+            Arena arena(seed,MissionTheme::Canyon,true,false,StoryRoom::None,count,d);
             arena.applyRoomLockPolicy();
             arena.rebuildWalls();
             const auto plan=canyonPlan::generate(arena.visualSeed,count,d);

@@ -177,7 +177,7 @@ void Game::enableExhibition(bool development,int frameCap,bool canyonJunction,bo
 }
 // Use the canyon controls, camera and inventory HUD with native campaign
 // checkpoints. Never run a visitor reset against an expedition store.
-void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,const OverrideProfile *start) {
+void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,const OverrideProfile *start,std::optional<bool> river) {
     if(run&&!run->arena.isCanyonFloor())throw std::runtime_error("This campaign already has a different expedition in progress.");
     if(frameCap&&(*frameCap<0||*frameCap>1000))throw std::invalid_argument("Invalid expedition frame limit");
     if(run) {
@@ -209,6 +209,7 @@ void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,c
     if(run && (p.roomsOnFloor(run->expedition,run->floor)!=run->arena.roomCount() ||
                p.balance->json()!=balancePreset.json()))
         throw std::runtime_error("Canyon settings do not match the saved expedition");
+    if(!run && river)p.canyonRiver=*river;
     if(frameCap)p.view->frameCap=*frameCap;
     mode.overrideBaseline=p.baseline;
     mode.overrideViewBaseline=p.viewBaseline;
@@ -368,6 +369,10 @@ void Game::launch(bool freeMission) {
         for(int i=0;i<plan.floorCount;++i)if(int(plan.storyAt(i))==reviewStoryModel){firstFloor=i;break;}
     }
     const auto theme = search||account?MissionTheme::Canyon:resolveTheme(themeChoice, seed);
+    // The booth preset controls legacy boundary rivers. Generated floors
+    // use their own exported choice, also when restarting a visitor run.
+    if(exhibition && exhibition->canyonFloor)
+        visualSettings.canyonRiver=!exhibition->overrides || exhibition->overrides->canyonRiver;
     auto candidate = std::make_unique<Simulation>(seed, campaign.data().nextRunId, campaign.data().world,
                                                   theme, visualSettings.canyonRiver,search,
                                                   account?WitnessAccount::Rourke:WitnessAccount::None,firstFloor,expeditionPacing,defaultMechanics(),

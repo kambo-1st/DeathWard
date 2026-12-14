@@ -1,0 +1,10 @@
+Linux 605 records identical
+Linux ford bounds of differences None changed outside FPS 0
+Linux deck bounds of differences None changed outside FPS 0
+Linux bank bounds of differences None changed outside FPS 0
+Linux river-map bounds of differences None changed outside FPS 0
+Windows 605 records identical
+Windows ford bounds of differences None changed outside FPS 0
+Windows deck bounds of differences (1170, 4, 1208, 18) changed outside FPS 0
+Windows bank bounds of differences (1169, 4, 1208, 18) changed outside FPS 0
+Windows river-map bounds of differences (1169, 4, 1208, 18) changed outside FPS 0

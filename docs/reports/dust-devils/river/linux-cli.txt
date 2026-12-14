@@ -1,0 +1,4 @@
+PASS dry-test fresh presets/42-14-110.json off dry
+PASS dry-test resume presets/42-14-110.json on dry
+PASS river-test fresh sites/dry.json on allowed
+PASS preset-test fresh sites/dry.json None dry

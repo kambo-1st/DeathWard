@@ -38,7 +38,7 @@ void restoreCanyon(Simulation &s) {
     layout.visualSeed=saved.visualSeed;
     layout.theme=saved.theme;
     layout.profile=saved.profile;
-    buildCanyonJunction(layout,d,!s.floor&&s.sourceSecretRooms,!s.floor&&s.sourceSuperSecretRooms);
+    buildCanyonJunction(layout,d,!s.floor&&s.sourceSecretRooms,!s.floor&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
     require(saved.rooms.size()==layout.rooms.size() && saved.passages.size()==layout.passages.size() &&
             saved.secretRoom==layout.secretRoom && saved.superSecretRoom==layout.superSecretRoom &&
             saved.floorCells==layout.floorCells,"Generated surface does not match the saved floor");

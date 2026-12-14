@@ -106,7 +106,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if (dimensions.canyonJunction) {
         if (theme != MissionTheme::Canyon || tutorial || story != StoryRoom::None)
             throw std::invalid_argument("Canyon junction requires an ordinary canyon floor");
-        buildCanyonJunction(*this, dimensions,secretRooms&&profile.floor==0,superSecretRooms&&profile.floor==0);
+        buildCanyonJunction(*this, dimensions,secretRooms&&profile.floor==0,superSecretRooms&&profile.floor==0,canyonRiver);
         if (!dimensions.canyonRooms) return;
         if(profile.active()&&profile.floor>0)allocateServices();
     }
