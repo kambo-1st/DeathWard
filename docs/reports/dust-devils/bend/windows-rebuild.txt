@@ -1,0 +1,26 @@
+Windows x64, rebuilt from 17ff0768 on E:
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+Playable canyon review in E:\Roughshod\canyon-transfer\bend
+A first smoke run exited with status 0xC000013A when closing Camp via the default window handle.
+Rerun targeting only the verified GLFW window for the matching executable and private save
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+
+bf1c43ec93223210f13cafa886657ec2231459610daa3b27dc48055811b4adeb  cmake/Release/deathward.exe
+d3cbcd7f8a2521c019542afe0cbaca43ac8084d3860312b75bcd39e356ea1513  sites/camp.save
+e3a487f6edae59877ae94a281e824fd7b95f35bf2a9fe991f74dd2cb3a0d6a0d  sites/ford.save
+e0a137ca96164198b6f9916578f4d823990287503a1abc340e12b3f15fef883b  sites/fires.save
+9d5e4307b1f600cecec341d74441f1fc2791e3496e20933309709cfb9f039c01  sites/inlet.save

@@ -25,7 +25,7 @@ The main canyon expedition uses the original Roughshod seed choice between a win
 
 Linux and Windows passed [36 river layouts, the seven-floor replay and fire contact checks](reports/dust-devils/bend/README.md#verification). The player lost one half-heart and a susceptible spider lost 10 HP at the entrance. Extinguished fireplaces caused no damage. The [boundary](reports/dust-devils/bend/windows-shore-falls.webp) and [interior](reports/dust-devils/bend/windows-ford.webp) captures show the two courses in the main game.
 
-Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\bend` on Windows. The review launchers copy the relevant checkpoint before starting. On Linux use `python3 scripts/canyon-review.py --site inlet --short-dev`. Press **Esc** to resume.
+Open `E:\Roughshod\canyon-transfer\bend` on Windows. The review launchers copy the relevant checkpoint before starting. On Linux use `python3 scripts/canyon-review.py --site inlet --short-dev`. Press **Esc** to resume.
 
 | Windows | Linux site | What to check |
 | --- | --- | --- |

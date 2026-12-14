@@ -2,7 +2,7 @@
 
 **15 December 2026 · Main game review**
 
-Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\bend` on Windows. The game is in `cmake\Release\deathward.exe`. The launchers open private copies of saved games. Press **Esc** to resume. These inspection saves skip earlier encounters, and the river views clear the approach fight. A fresh campaign starts normally with **Play Canyon.cmd**.
+Open `E:\Roughshod\canyon-transfer\bend` on Windows. The game is in `cmake\Release\deathward.exe`. The launchers open private copies of saved games. Press **Esc** to resume. These inspection saves skip earlier encounters, and the river views clear the approach fight. A fresh campaign starts normally with **Play Canyon.cmd**.
 
 | Windows launcher | Linux command | Scene |
 | --- | --- | --- |
@@ -11,6 +11,19 @@ Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\bend` on Windows. The game is in 
 | Play Falls.cmd | `python3 scripts/canyon-review.py --site falls` | Follow the interior river to its plunge pool. |
 | Play Camp.cmd | `python3 scripts/canyon-review.py --site camp` | Seed 42, nine rooms. Touch the flame next to the wagon. |
 | Play Fireplaces.cmd | `python3 scripts/canyon-review.py --site fires` | Seed 5, room five. Extinguish a fireplace and step into its ring. |
+
+### Rebuild the Windows review
+
+The [E: rebuild and launcher checks](windows-rebuild.txt) cover Boundary, River, Camp and Fireplaces. The launchers share a single native executable. Saves carry a build fingerprint. After a rebuild use the matching Release test executable to make fresh checkpoints. From the repository root in PowerShell, with a configured Windows build that has `BUILD_TESTING=ON` and `DEATHWARD_PACKAGED_ASSETS=ON`, run the following. Choose a new output directory to keep any existing play sessions.
+
+```powershell
+$cache = 'E:\Roughshod\canyon-transfer\work\cmake'
+cmake --build $cache --config Release --target deathward deathward_gds_tests
+if ($LASTEXITCODE) { throw 'Review build failed' }
+.\scripts\stage-canyon-review.ps1 -ReleaseDirectory "$cache\Release" -OutputDirectory 'E:\Roughshod\canyon-transfer\bend-new'
+```
+
+The staging script runs the river and site checks, copies the runtime assets, supplies the scene launchers and eight editable layout presets, and publishes the folder only after both checks pass. The entire folder can move together.
 
 ## Water and terrain
 

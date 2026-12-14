@@ -162,7 +162,7 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### Canyon rivers and fire
 
-On Windows open `%LOCALAPPDATA%\Roughshod\canyon-transfer\bend`. Start **Play Boundary.cmd** for the far bank and waterfall or **Play River.cmd** for the three-room stream. **Play Falls.cmd** starts next to the interior cascade. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site inlet --short-dev`, substituting `ford` or `falls` for the other two views. Each opens a private copy. These [review checkpoints](reports/dust-devils/bend/README.md) skip the approach fights.
+On Windows open `E:\Roughshod\canyon-transfer\bend`. Start **Play Boundary.cmd** for the far bank and waterfall or **Play River.cmd** for the three-room stream. **Play Falls.cmd** starts next to the interior cascade. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site inlet --short-dev`, substituting `ford` or `falls` for the other two views. Each opens a private copy. These [review checkpoints](reports/dust-devils/bend/README.md) skip the approach fights.
 
 Start a fresh campaign with `python3 scripts/canyon-review.py --layout 42-14-110`. **Canyon river** in **Rooms → Size and routes** enables the seeded native course. Light water permits wading. Deep water blocks movement outside the bridge. Use **Apply & rebuild floor** to change the setting and **Save** to export. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice.
 
@@ -172,21 +172,21 @@ For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `P
 
 ### Generated cliffs and stair forks
 
-The Beacon build has its own saves. Earlier builds such as Sundial remain in their original directories.
+The current Windows build is in the **bend** folder on E:. Earlier builds use different save formats. The older C: review directory is no longer available on this machine.
 
-To [compare the plateau scenes and the two types of fire](reports/dust-devils/beacon/compare.html), open `%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon\Play Heights.cmd`. Choices **1–5** visit the two ends of the bridge, the water tower, the loaded cart and the stone arch. **6** opens seed 5 in room 5 with seven active fireplaces. **7** opens the earlier, harmless camp. Use **Play Camp.cmd** in **bend** for current fire damage. Each choice opens a private copy. Press **Esc** to play. On Linux use `python3 scripts/canyon-review.py --site fires` or substitute `camp`, `cart`, `tower`, `ruins`, `west` or `east`. The two fire checks use normal health. The five overlooks use test travel and clear their encounters for inspection.
+To [compare the plateau scenes and the two types of fire](reports/dust-devils/beacon/compare.html), open `E:\Roughshod\canyon-transfer\bend\Play Heights.cmd`. Choices **1–5** visit the two ends of the bridge, the water tower, the loaded cart and the stone arch. **6** opens seed 5 in room 5 with seven active fireplaces. **7** opens the lit entrance fire, the same checkpoint as **Play Camp.cmd**. Each choice opens a private copy. Press **Esc** to play. On Linux use `python3 scripts/canyon-review.py --site fires` or substitute `camp`, `cart`, `tower`, `ruins`, `west` or `east`. The two fire checks use normal health. The five overlooks use test travel and clear their encounters for inspection.
 
 Inspect the [minimap comparison](reports/dust-devils/sundial/compare.html). At 1368 pixels wide the map now starts at column 1177. Click it or press **M** to open the full terrain map. Press **Esc** to close it.
 
-On this Windows machine, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\beacon\Play Canyon.cmd`. It runs the main game on seed 42. The equivalent PowerShell command is
+On this Windows machine, double-click `E:\Roughshod\canyon-transfer\bend\Play Canyon.cmd`. It runs the main game on seed 42. The equivalent PowerShell command is
 
 ```powershell
-& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\beacon\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\beacon\review.save"
+& "E:\Roughshod\canyon-transfer\bend\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "E:\Roughshod\canyon-transfer\bend\review.save"
 ```
 
-On Linux, run `./build/beacon/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/beacon/review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
+On Linux, run `./build/bend/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/bend/review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
 
-For a fresh run, open **Play Layout.cmd** in the Beacon folder. Choose **1** or **2** to start seed 42 with nine rooms at 110% or 111%. Keys 3–8 open larger layouts. **X** cancels. On Linux, run `python3 scripts/canyon-review.py --layout 42-9-110` or `python3 scripts/canyon-review.py --layout 42-9-111`. The [eight layouts](reports/dust-devils/minimap/compare.html#layouts) show the matching key and command. Each launch starts in a separate save directory and enables Game Tuning. To keep an edit, save a named experiment from the editor.
+For a fresh run, open **Play Layout.cmd** in the **bend** folder. Choose **1** or **2** to start seed 42 with nine rooms at 110% or 111%. Keys 3–8 open larger layouts. **X** cancels. On Linux, run `python3 scripts/canyon-review.py --layout 42-9-110` or `python3 scripts/canyon-review.py --layout 42-9-111`. The [eight layouts](reports/dust-devils/minimap/compare.html#layouts) show the matching key and command. Each launch starts in a separate save directory and enables Game Tuning. To keep an edit, save a named experiment from the editor.
 
 For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On Linux run
 
