@@ -1,0 +1,39 @@
+Refresh deathward.dir/Release/Renderer.obj
+Refresh deathward.dir/Release/Game.obj
+Refresh deathward.dir/Release/GameQuest.obj
+Refresh deathward.dir/Release/GameTuning.obj
+Refresh deathward_gds_tests.dir/Release/Renderer.obj
+Refresh deathward_gds_tests.dir/Release/Game.obj
+Refresh deathward_gds_tests.dir/Release/GameQuest.obj
+Refresh deathward_gds_tests.dir/Release/GameTuning.obj
+Refresh deathward_pose_cache_tests.dir/Release/Renderer.obj
+Refresh deathward_pose_cache_tests.dir/Release/Game.obj
+Refresh deathward_pose_cache_tests.dir/Release/GameQuest.obj
+Refresh deathward_pose_cache_tests.dir/Release/GameTuning.obj
+Refresh deathward.dir/Release/main.obj
+Refresh deathward_pose_cache_tests.dir/Release/pose_cache_tests.obj
+Refresh deathward_core.dir/Release/GameOverrides.obj
+Refresh deathward_core.dir/Release/OverridesEditor.obj
+PASS all 17 native Windows record and replay logs match Linux
+Windows wrapper interrupted after 13 exit notifications. All 17 final record/replay logs verified against Linux, and the remaining hatching check passed separately.
+PASS Windows campaigns
+NEST open tick 8 hp 8 threats 5 parent 164 frame 4 attacks 0 spider 0 airborne 0
+NEST launch tick 24 hp 8 threats 6 parent 164 frame 12 attacks 1 spider 203 airborne 1
+NEST airborne tick 46 hp 8 threats 6 parent 164 frame -1 attacks 1 spider 203 airborne 1
+NEST land tick 70 hp 8 threats 6 parent 164 frame -1 attacks 1 spider 203 airborne 0
+PASS earned nest, one birth, throw, landing and resume
+Windows stderr in recorded campaigns, compared with Timber
+canyon-play-1.err identical, 7 lines
+      7  generation limit
+canyon-play-10.err identical, 6 lines
+      6  chain event limit
+canyon-play-13.err identical, 6 lines
+      6  generation limit
+canyon-play-14.err identical, 6 lines
+      6  generation limit
+canyon-play-3.err identical, 6 lines
+      6  projectile capacity
+canyon-play-42.err identical, 55 lines
+     55  generation limit
+canyon-play-5.err identical, 6 lines
+      6  generation limit

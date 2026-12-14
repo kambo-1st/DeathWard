@@ -183,10 +183,13 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc>1 && (std::string(argv[1])=="--canyon-atlas" || std::string(argv[1])=="--canyon-map-range")) {
-            if(std::string(argv[1])=="--canyon-map-range")
-                CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "");
-            else CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
+        if(argc>1 && (std::string_view(argv[1])=="--canyon-atlas" ||
+                      std::string_view(argv[1])=="--canyon-map-range" ||
+                      std::string_view(argv[1])=="--canyon-map-snap")) {
+            if(std::string_view(argv[1])=="--canyon-atlas")
+                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
+            else CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "",
+                                             std::string_view(argv[1])=="--canyon-map-snap");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

@@ -38,7 +38,7 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>%LOCALAPPDATA%\Roughshod\canyon-transfer\timber</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/timber/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/timber/review.save"</code>.</p>
+<aside>On Windows, open <code>%LOCALAPPDATA%\Roughshod\canyon-transfer\sundial</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/sundial/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/sundial/review.save"</code>.</p>
 <p>These images show successive playable builds. Open each comparison for the original reference or earlier build.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
@@ -68,7 +68,7 @@ const checks=[
  ['Characters','Silhouettes and attachment points','outpost/tether','Load tether and follow the bird as it leaves the handler. Check the visible space under the links, then try hive for the keeper’s load.',[['New cast','outpost'],['Player','actors'],['Outlaw and bee','trestle'],['Earlier contrast','lighting']]],
  ['Combat','Movement and firing on a slope','actors/stairs-after','On the stairs from 5 to 3, start the upper encounter. Back down a few steps and check firing in both directions. Listen for the player firing cue and try a dodge.',[['Stair poses','actors'],['View','camera']]],
  ['Progression','Fights, rewards and the next floor','rails/yard-38','Try 38-3-boss for a rail yard. Check the gate and the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Rail yards','rails'],['Bosses','bosses']]],
- ['Map','Reveal, travel and hidden entrances','minimap/half-atlas-roughshod','Check the quick map before and after a climb. Press M, select an accessible room and follow the route. An unrevealed mine should stay hidden without its special item.',[['Minimap','minimap'],['Terrain map','minimap'],['Mines','mines']]],
+ ['Map','Reveal, travel and hidden entrances','minimap/half-atlas-roughshod','Check the quick map before and after a climb. Press M, select an accessible room and follow the route. An unrevealed mine should stay hidden without its special item.',[['Minimap','sundial'],['Terrain map','minimap'],['Mines','mines']]],
  ['HUD','Hearts, cooldown and boss bar','minimap/hud-cooldown','Spend a dodge, watch the meter refill and check the hearts at your normal window size. In a boss fight, check the unnamed health bar.',[['Map and HUD','minimap']]]
 ];
 const el=id=>document.getElementById(id);
@@ -94,8 +94,8 @@ function show(index){
  if(key){
   el('preview-title').textContent=key==='--landing'?'Try the enlarged stair · Play Stair.cmd on Windows':'Play saved moment '+key;
   const command='scripts/canyon-review.py '+key+' --short-dev --root ';
-  el('powershell').textContent='py -3 '+command+'"$env:LOCALAPPDATA\\Roughshod\\canyon-transfer\\timber"';
-  el('linux').textContent='python3 '+command+'build/timber';
+  el('powershell').textContent='py -3 '+command+'"$env:LOCALAPPDATA\\Roughshod\\canyon-transfer\\sundial"';
+  el('linux').textContent='python3 '+command+'build/sundial';
  }
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder==='minimap' && label!=='Minimap' ? 'minimap/atlas.html'+(area==='HUD'?'#hud':'#map') : folder+'/compare.html';
@@ -119,7 +119,7 @@ el('next').onclick=()=>show((i+1)%checks.length);
 el('export').onclick=()=>{
  save();
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Timber',notes},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Sundial',notes},null,2)],{type:'application/json'}));
  a.download='roughshod-canyon-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
 show(0);

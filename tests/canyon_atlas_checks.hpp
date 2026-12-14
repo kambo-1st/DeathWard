@@ -211,7 +211,7 @@ struct CanyonAtlasChecks {
 
     // Exercise the same native renderer when the public graph grows or the
     // CSS width switches between its lower clamp, fractional range and cap.
-    static void mapRange(const Path &directory,const Path &out) {
+    static void mapRange(const Path &directory,const Path &out,bool checkSnap) {
         using junction::require;
         require(!out.empty(),"map range output path");
         std::filesystem::create_directories(out/"presets");
@@ -279,8 +279,17 @@ struct CanyonAtlasChecks {
                     sim.room=C::West;
                     sim.roomClear=false;
                 }
-                for(int width:{640,700,701,1111,1409,1410}) {
+                // At the second set of widths the CSS left edge lands at
+                // exactly half a pixel after layout. Both sides of the
+                // 155px clamp exercise the fixed right margin.
+                constexpr std::array normal{640,700,701,1111,1409,1410};
+                constexpr std::array snaps{768,968,1118,1368,1417,1917};
+                for(int width:checkSnap?snaps:normal) {
                     resize(width,width<900?481:797);
+                    if(checkSnap) {
+                        const auto box=Map::mini(GetScreenWidth(),GetScreenHeight());
+                        require(box.x-std::floor(box.x)==.5f,"SVG half-pixel origin at "+std::to_string(width));
+                    }
                     const auto name=tag+(explored?"-upper-":"-entry-")+std::to_string(width);
                     captureMini(renderer,sim,out,name,sim.room);
                     index<<name<<'\n';

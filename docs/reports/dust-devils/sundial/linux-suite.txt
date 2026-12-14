@@ -1,0 +1,21 @@
+Test project /home/kambo/workspace/DeathWard/build
+    Start 191: canyon_junction
+1/8 Test #191: canyon_junction ..................   Passed   12.50 sec
+    Start 192: canyon_crossing
+2/8 Test #192: canyon_crossing ..................   Passed    1.55 sec
+    Start 193: canyon_encounter
+3/8 Test #193: canyon_encounter .................   Passed    8.50 sec
+    Start 194: canyon_camera
+4/8 Test #194: canyon_camera ....................   Passed    9.23 sec
+    Start 198: canyon_mines
+5/8 Test #198: canyon_mines .....................   Passed   23.74 sec
+    Start 199: canyon_expedition
+6/8 Test #199: canyon_expedition ................   Passed   36.30 sec
+    Start 205: canyon_atlas
+7/8 Test #205: canyon_atlas .....................   Passed   18.37 sec
+    Start 206: canyon_floor
+8/8 Test #206: canyon_floor .....................   Passed   18.09 sec
+
+100% tests passed out of 8
+
+Total Test time (real) = 128.29 sec

@@ -2,7 +2,7 @@
 setlocal
 set "bin=%~dp0cmake\Release"
 if not exist "%bin%\deathward.exe" (
-  echo Missing Timber executable in "%bin%".
+  echo Missing game executable in "%bin%".
   exit /b 1
 )
 echo.

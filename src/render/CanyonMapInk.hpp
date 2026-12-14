@@ -1,5 +1,6 @@
 #pragma once
 #include "core/CanyonMap.hpp"
+#include <array>
 #include <cmath>
 #include <bit>
 
@@ -150,17 +151,58 @@ class Mini {
             bits|=uint64_t(1)<<((y%Samples)*Samples+x%Samples);
         }
     }
+    // Sample SVG straight edges on the browser raster grid. Quantize the
+    // final outline in device space, never the projected trail or dash phase.
+    template<size_t N>
+    static auto contour(std::array<Vector2,N> points) {
+        for(auto &p:points) {
+            p.x=std::round(p.x*64)/64;
+            p.y=std::round(p.y*4)/4;
+        }
+        return [points](float x,float y) {
+            bool inside=false;
+            for(size_t i=0,j=N-1;i<N;j=i++) {
+                const auto a=points[j],b=points[i];
+                if((y<a.y)!=(y<b.y) && x<a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y))
+                    inside=!inside;
+            }
+            return inside;
+        };
+    }
     void circle(Vector2 p,float r,Color color,float inner=0) {
+        if(inner>0 && r-inner<1) {
+            // Thin SVG outlines use the same coverage rule as a trail.
+            // Four chords per quadrant keep the maximum deviation below
+            // 1/8 pixel for the largest subpixel-stroked radius (5.5).
+            const float middle=(inner+r)*.5f;
+            const Vector2 first{p.x+middle,p.y};
+            auto a=first;
+            for(int j=1;j<=16;++j) {
+                const float angle=2*Pi*j/16;
+                const Vector2 b=j==16?first:Vector2{p.x+middle*std::cos(angle),p.y+middle*std::sin(angle)};
+                hairline(a,b,r-inner,color);
+                a=b;
+            }
+            return;
+        }
         fill(p,r,r,[=](float x,float y){const float d=x*x+y*y;return d<=r*r && d>=inner*inner;});
         paint(color);
     }
     void triangle(Vector2 p,float scale,float stroke,Color color) {
         // M0 -6 L5 4 H-5 Z, with a centred one-unit miter stroke.
-        const float h=std::sqrt(5.f)*stroke;
+        auto corners=[=](float inset) {
+            const float bottom=(4+inset)*scale,top=(-6-std::sqrt(5.f)*inset)*scale;
+            const float half=(bottom-top)*.5f;
+            return std::array{Vector2{p.x,p.y+top},Vector2{p.x+half,p.y+bottom},Vector2{p.x-half,p.y+bottom}};
+        };
+        if(stroke>0 && scale<1) {
+            const auto v=corners(0);
+            for(size_t i=0;i<v.size();++i)hairline(v[i],v[(i+1)%v.size()],scale,color);
+            return;
+        }
+        const auto outer=contour(corners(stroke)),inner=contour(corners(-stroke));
         fill(p,7*scale,8*scale,[=](float x,float y){
-            const auto v=y-2*std::abs(x);
-            return y<=(4+stroke)*scale && v>=(-6-h)*scale &&
-                   (stroke==0 || y>=(4-stroke)*scale || v<=(-6+h)*scale);
+            return outer(p.x+x,p.y+y) && (stroke==0 || !inner(p.x+x,p.y+y));
         });
         paint(color);
     }
@@ -194,10 +236,12 @@ class Mini {
         const float x=to.x-from.x,y=to.y-from.y,len=std::hypot(x,y);
         if(len<=1e-6f)return;
         // The small SVG uses butt caps, unlike the big survey route.
-        fill({(from.x+to.x)*.5f,(from.y+to.y)*.5f},(std::abs(x)+width)*.5f,
-             (std::abs(y)+width)*.5f,[=](float u,float v){
-            return std::abs(x*v-y*u)<=width*len*.5f && std::abs(x*u+y*v)<=len*len*.5f;
-        });
+        const float dx=y*width/(2*len),dy=-x*width/(2*len);
+        const auto inside=contour(std::array{Vector2{from.x+dx,from.y+dy},Vector2{to.x+dx,to.y+dy},
+                                             Vector2{to.x-dx,to.y-dy},Vector2{from.x-dx,from.y-dy}});
+        const Vector2 center{(from.x+to.x)*.5f,(from.y+to.y)*.5f};
+        fill(center,std::abs(x)*.5f+std::abs(dx)+1/128.f,std::abs(y)*.5f+std::abs(dy)+.125f,
+             [=](float u,float v){return inside(center.x+u,center.y+v);});
     }
     // The viewBox dash can continue across a polyline vertex. Fill the
     // wedge between both butt ends up to the SVG miter limit of four.

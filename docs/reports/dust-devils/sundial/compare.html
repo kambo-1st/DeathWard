@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Minimap placement</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gilt:#ffc975;--line:#425659;--paper:#f8eedc;--pool:#8ce4d8}
+body{margin:auto;max-width:1130px;padding:clamp(12px,3vw,38px);font:16px/1.5 system-ui,sans-serif;background:#101b1e;color:var(--paper)}
+a{color:var(--pool)}small{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gilt)}
+header,nav,footer,.metric,figcaption{display:flex;align-items:center;justify-content:space-between;gap:.7em;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,40px);margin:.42em 0 .1em;line-height:1.2}
+p{max-width:82ch;color:#d0dfdb;margin:.5em 0 1.15em}
+form{display:flex;gap:.65em;align-items:end;flex-wrap:wrap;padding:14px 0;border-block:1px solid var(--line);margin:1rem 0}
+label{display:grid;gap:.2em;color:var(--pool);font-size:.92em;flex:1}
+label:first-child{flex:2}
+button,select{border:1px solid #61787a;background:#223337;color:var(--paper);font:inherit;padding:.45rem .65rem;border-radius:4px;cursor:pointer}
+select{width:100%;min-height:40px}
+button[aria-pressed=true]{background:var(--gilt);color:#18272a;border-color:var(--gilt)}
+:focus-visible{outline:2px solid var(--pool);outline-offset:3px}
+nav span{display:flex;flex-wrap:wrap;gap:.4em}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin-block:1.15em}
+figure{min-width:0;margin:0}figcaption{margin-bottom:.55em;font-weight:650}
+figure a{display:grid;justify-items:center;align-items:center;min-height:202px;padding:8px;background:#1a2a2e}
+img{max-width:100%;height:auto;display:block}
+.zoom img{width:100%;image-rendering:pixelated}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{width:34%;padding:.4rem;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-size:.91em;font-weight:500;color:#b6c8c8}tr.chosen td{color:var(--gilt)}
+code{overflow-wrap:anywhere;user-select:all;color:var(--pool)}
+details{margin-top:1rem;padding:1rem;background:#1a2a2e}summary{cursor:pointer;color:var(--gilt)}
+footer{font-size:.94rem;border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+@media(max-width:720px){form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0}label:nth-child(-n+2){grid-column:span 2}figcaption .title{display:none}select{font-size:.91em;padding:.35rem}nav{gap:.65rem}main{gap:.5em}figure a{padding:0;min-height:0}figcaption{font-size:.92em}table{font-size:.86em}}
+</style>
+<header><small>Roughshod / Sundial</small><a href="../review.html">Review all ten decisions</a></header>
+<h1>Reading the thin trails</h1>
+<p>Switch between the two Roughshod builds and watch the dashes and edges on the right. The reference stays fixed. Enlarge the images to see the individual pixels.</p>
+<form>
+<label>Layout<select id="layout"></select></label>
+<label>Window width<select id="width"></select></label>
+<label>Discovery<select id="state"><option value="upper">On the plateau</option><option value="entry">At the entrance</option></select></label>
+<label>Background<select id="back"><option value="dark">Dark cliffs</option><option value="sand">Sand</option></select></label>
+</form>
+<nav aria-label="Comparison">
+<span><button id="sundial" aria-pressed="true">Sundial</button><button id="timber" aria-pressed="false">Timber · previous</button></span>
+<button id="zoom" aria-pressed="false">Enlarge pixels</button>
+</nav>
+<main id="images">
+<figure><figcaption>Dust Devils</figcaption><a id="openSource" target="_blank" rel="noopener"><img id="reference" alt="Dust Devils reference map"></a></figure>
+<figure><figcaption><span><span class="title">Roughshod · </span><span id="caption"></span></span></figcaption><a id="openGame" target="_blank" rel="noopener"><img id="game"></a></figure>
+</main>
+<table aria-label="Comparison to Dust Devils"><thead><tr><th>Build</th><th>Pixel overlap</th><th>Colour error / 255</th></tr></thead>
+<tbody><tr id="new"><td>Sundial</td><td></td><td></td></tr><tr id="old"><td>Timber</td><td></td><td></td></tr></tbody></table>
+<p id="info" aria-live="polite"></p>
+<details><summary>Play this layout in Sundial</summary>
+<p>On Windows open <code>%LOCALAPPDATA%&#92;Roughshod&#92;canyon-transfer&#92;sundial&#92;Play Layout.cmd</code> and press <strong id="pick"></strong>. On Linux, run this from the repository root.</p>
+<code id="cmd"></code>
+<p>Each launch starts at the entrance with a private save. Press M to open the full map. Use Game Tuning to adjust the floor and save a named experiment. The width and discovery controls above apply to the comparison only.</p>
+</details>
+<footer><a href="README.md">Measurements and limits</a><a href="pairs.tsv">All 404 readings</a><a href="../minimap/atlas.html#map">Terrain map and HUD</a></footer>
+<script src="pairs.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const layouts=['42-9-110','42-9-111','72-10-75','13-11-110','15-12-150','38-13-75','83-14-111','879-15-150'];
+let version='sundial';
+for(const tag of layouts){
+ const [seed,count,size]=tag.split('-');
+ el('layout').add(new Option(count+' rooms · '+size+'% · seed '+seed,tag));
+}
+function widths(preferred){
+ const prefix=el('layout').value+'-upper-';
+ const available=Object.keys(pairs).filter(k=>k.startsWith(prefix)&&k.endsWith('-dark'))
+   .map(k=>Number(k.split('-').at(-2))).sort((a,b)=>a-b);
+ el('width').replaceChildren(...available.map(w=>new Option(w+' px',w)));
+ el('width').value=available.includes(Number(preferred))?preferred:'1368';
+}
+function show(){
+ const key=['layout','state','width','back'].map(id=>el(id).value).join('-');
+ const label=version==='sundial'?'Sundial':'Timber';
+ const file='views/'+key+'-';
+ el('caption').textContent=label;
+ el('reference').src=el('openSource').href=file+'source.png';
+ el('game').src=el('openGame').href=file+version+'.png';
+ el('game').alt=label+' map '+key;
+ for(const id of ['sundial','timber'])el(id).setAttribute('aria-pressed',String(version===id));
+ for(const [i,id] of ['old','new'].entries()){
+  const [error,overlap]=pairs[key][i];
+  const row=el(id);
+  row.classList.toggle('chosen',(i===1)===(version==='sundial'));
+  row.cells[1].textContent=(overlap*100).toFixed(2)+'%';
+  row.cells[2].textContent=error.toFixed(2);
+ }
+ const shifted=[768,968,1118,1368,1417,1917].includes(Number(el('width').value));
+ el('info').textContent=shifted?'Timber placed the map one pixel to the left at this width. Sundial matches the reference origin. Antialiasing and shadow differences remain.':'Both builds place the map at the same origin here. Look at the trail ends and the thin outlines around the markers.';
+ el('pick').textContent=el('layout').selectedIndex+1;
+ el('cmd').textContent='python3 scripts/canyon-review.py --layout '+el('layout').value+' --root build/sundial';
+ if(location.hash.slice(1)!==key)history.replaceState(null,'','#'+key);
+}
+function visit(){
+ const hash=location.hash.slice(1);
+ const parts=(Object.hasOwn(pairs,hash)?hash:'42-9-110-upper-1368-dark').split('-');
+ el('layout').value=parts.slice(0,3).join('-');widths(parts[4]);
+ el('state').value=parts[3];el('back').value=parts[5];show();
+}
+document.querySelector('form').onchange=e=>{if(e.target.id==='layout')widths(el('width').value);show()};
+for(const id of ['sundial','timber']) el(id).onclick=()=>{version=id;show()};
+el('zoom').onclick=()=>el('zoom').setAttribute('aria-pressed',String(el('images').classList.toggle('zoom')));
+window.onhashchange=visit;
+visit();
+</script>
+</html>

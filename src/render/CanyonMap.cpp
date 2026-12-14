@@ -113,10 +113,10 @@ void Renderer::quickCanyonMap(const Simulation &run,bool mines) {
     const auto &arena=run.arena;
     const int w=GetScreenWidth(),h=GetScreenHeight();
     const auto box=Map::mini(w,h);
-    // The SVG origin snaps to the nearest pixel. The viewBox transform still
-    // uses the fractional CSS size, rounded down to a 1/64 px layout unit.
+    // Snap the SVG origin only after layout. Both the viewBox and the
+    // pointer target retain the fractional dimensions from Map::mini.
     const int left=int(std::round(box.x)),top=int(std::round(box.y));
-    const int units=int(std::floor(box.width*64));
+    const int units=int(box.width*64);
     const int side=(units+63)/64;
     std::string key=std::to_string(units)+"/"+std::to_string(run.room)+"/";
     for(int i=0;i<arena.roomCount();++i)

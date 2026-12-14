@@ -162,39 +162,41 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### Generated cliffs and stair forks
 
-The Timber build uses a separate set of saves. To compare it with Ridge, run the earlier executable from its own folder and keep each build’s saves there.
+The Sundial build uses a separate set of saves. To compare it with Timber, run the earlier executable from its own folder and keep each build’s saves there.
 
-On this Windows machine, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\timber\Play Canyon.cmd`. It runs the main game on seed 42. The equivalent PowerShell command is
+Inspect the [minimap comparison](reports/dust-devils/sundial/compare.html). At 1368 pixels wide the map now starts at column 1177. Click it or press **M** to open the full terrain map. Press **Esc** to close it.
+
+On this Windows machine, double-click `%LOCALAPPDATA%\Roughshod\canyon-transfer\sundial\Play Canyon.cmd`. It runs the main game on seed 42. The equivalent PowerShell command is
 
 ```powershell
-& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\timber\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\timber\review.save"
+& "$env:LOCALAPPDATA\Roughshod\canyon-transfer\sundial\cmake\Release\deathward.exe" --canyon-expedition --seed 42 --short-dev --save "$env:LOCALAPPDATA\Roughshod\canyon-transfer\sundial\review.save"
 ```
 
-On Linux, run `./build/timber/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/timber/review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
+On Linux, run `./build/sundial/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/sundial/review.save"`. Repeat the command to resume. Keep earlier saves with their matching build.
 
-For a fresh run, open **Play Layout.cmd** in the Timber folder. Choose **1** or **2** to start seed 42 with nine rooms at 110% or 111%. Keys 3–8 open larger layouts. **X** cancels. On Linux, run `python3 scripts/canyon-review.py --layout 42-9-110` or `python3 scripts/canyon-review.py --layout 42-9-111`. The [eight layouts](reports/dust-devils/minimap/compare.html#layouts) show the matching key and command. Each launch starts in a separate save directory and enables Game Tuning. To keep an edit, save a named experiment from the editor.
+For a fresh run, open **Play Layout.cmd** in the Sundial folder. Choose **1** or **2** to start seed 42 with nine rooms at 110% or 111%. Keys 3–8 open larger layouts. **X** cancels. On Linux, run `python3 scripts/canyon-review.py --layout 42-9-110` or `python3 scripts/canyon-review.py --layout 42-9-111`. The [eight layouts](reports/dust-devils/minimap/compare.html#layouts) show the matching key and command. Each launch starts in a separate save directory and enables Game Tuning. To keep an edit, save a named experiment from the editor.
 
 For the largest map, use **Play Wide Canyon.cmd** in the same Windows folder. On Linux run
 
 ```sh
-./build/timber/deathward --short-dev --canyon-expedition --seed 879 \
-  --overrides build/timber/presets/879-15-150.json --save "$PWD/build/timber/wide-review.save"
+./build/sundial/deathward --short-dev --canyon-expedition --seed 879 \
+  --overrides build/sundial/presets/879-15-150.json --save "$PWD/build/sundial/wide-review.save"
 ```
 
 This starts at the entrance with 15 sites at 150% size. Press **M** or click the top right map, then **Esc** to return. The [layout comparisons](reports/dust-devils/minimap/compare.html) include launch commands for all eight [editable profiles](reports/dust-devils/minimap/presets). Use a separate save for each experiment. Resuming a save restores its existing settings. These profiles start uncapped unless you add `--fps-cap 60`.
 
-To walk around the entrance fire, open **Play Camp.cmd** in the Timber folder or run `python3 scripts/canyon-review.py camp --short-dev` on Linux. Both start from a private copy. Press **Esc** if paused. The [comparison](reports/dust-devils/firelight/compare.html#bee-near) adds two test actors at measured distances.
+To walk around the entrance fire, open **Play Camp.cmd** in the Sundial folder or run `python3 scripts/canyon-review.py camp --short-dev` on Linux. Both start from a private copy. Press **Esc** if paused. The [comparison](reports/dust-devils/firelight/compare.html#bee-near) adds two test actors at measured distances.
 
-For a short visibility check open **Play Crossing.cmd** beside those launchers. The Linux equivalent is `./build/timber/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. It starts the crossing in its own short development session. Check the west stairs, underpass and deck against [the crossing comparisons](reports/dust-devils/trestle/compare.html). This route keeps your saved expedition separate.
+For a short visibility check open **Play Crossing.cmd** beside those launchers. The Linux equivalent is `./build/sundial/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. It starts the crossing in its own short development session. Check the west stairs, underpass and deck against [the crossing comparisons](reports/dust-devils/trestle/compare.html). This route keeps your saved expedition separate.
 
 Walk under the bridge, clear the room on the other side and take the west stair. Check the bend where the road splits. Cross the deck and try the descent. Pause and open **Game Tuning → Rooms → Size and routes**. Compare 110% and 111% with **Apply & rebuild floor**. Try a nominal span of 10 tiles at 75% for the narrow approach. Use **Save** for the experiment and **Open** or `--overrides` to reload. [Compare the generated cliffs](reports/dust-devils/survey/compare.html).
 
-For a short [stair test](reports/dust-devils/routes/README.md), open **Play Stair.cmd** beside **Play Canyon.cmd**. On Linux, run `python3 scripts/canyon-review.py --landing --short-dev --root build/timber`. It skips earlier fights to show seed 15 on the fourth floor at 150% with a nominal span of 20 tiles. Press **Esc** and walk left up the stairs. Each launch makes a separate copy.
+For a short [stair test](reports/dust-devils/routes/README.md), open **Play Stair.cmd** beside **Play Canyon.cmd**. On Linux, run `python3 scripts/canyon-review.py --landing --short-dev --root build/sundial`. It skips earlier fights to show seed 15 on the fourth floor at 150% with a nominal span of 20 tiles. Press **Esc** and walk left up the stairs. Each launch makes a separate copy.
 
-For an immediate fight, use the matching launcher and saved encounters from the repository root. Start the fourth-floor fight on Linux with `python3 scripts/canyon-review.py lastcast --short-dev --root build/timber`. In Windows PowerShell, run
+For an immediate fight, use the matching launcher and saved encounters from the repository root. Start the fourth-floor fight on Linux with `python3 scripts/canyon-review.py lastcast --short-dev --root build/sundial`. In Windows PowerShell, run
 
 ```powershell
-py -3 scripts/canyon-review.py lastcast --short-dev --root "$env:LOCALAPPDATA\Roughshod\canyon-transfer\timber"
+py -3 scripts/canyon-review.py lastcast --short-dev --root "$env:LOCALAPPDATA\Roughshod\canyon-transfer\sundial"
 ```
 
 Press **Esc** to continue. Try `10-2-launch` to see the spider leave the nest or `15-7-boulder` for the split. Replace the name with `--list` for the full selection. Each launch uses a new copy. The older Outpost, Survey, Summit and Switchback saves require their original builds.

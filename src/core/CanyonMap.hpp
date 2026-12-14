@@ -21,8 +21,13 @@ struct CanyonMap {
     static float stockY(int height) {return 28+50*800.f/std::max(1,height);}
     static Rectangle active(int height) {return {38,stockY(height)+26,248,32};}
     static Rectangle mini(int width,int height) {
-        const float side=std::clamp(.11f*width,77.f,155.f);
-        return {.97f*width-side,.035f*height+47,side,side};
+        // index.html #map. Resolve each CSS length to a 1/64 px layout
+        // unit before positioning the right-aligned SVG. At 1368 px this
+        // puts the left edge at 1176.5, which paints at 1177, not 1176.
+        const int side=std::clamp(width*11*64/100,77*64,155*64);
+        const int right=width*3*64/100;
+        const int top=height*35*64/1000+47*64;
+        return {width-(right+side)/64.f,top/64.f,side/64.f,side/64.f};
     }
     static Rectangle viewport(int width,int height) {
         const float scale=std::min(float(width)/Width,float(height)/Height);

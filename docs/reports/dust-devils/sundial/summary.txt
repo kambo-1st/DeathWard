@@ -1,0 +1,12 @@
+snap-map previous · 192 comparisons, 192 outside limits, mean ink error 31.422646, max 59.277443, min overlap 48.059150%, mean crop error 2.581464
+snap-map current · 192 comparisons, 0 outside limits, mean ink error 2.088041, max 3.793744, min overlap 90.748588%, mean crop error 0.209207
+  Maximum CSS rectangle delta 0.0
+range-map previous · 192 comparisons, 0 outside limits, mean ink error 3.220487, max 5.949833, min overlap 90.247350%, mean crop error 0.301162
+range-map current · 192 comparisons, 0 outside limits, mean ink error 2.126198, max 3.994771, min overlap 90.748588%, mean crop error 0.217247
+  Maximum CSS rectangle delta 0.0
+map previous · 20 comparisons, 0 outside limits, mean ink error 2.684293, max 5.381728, min overlap 92.560287%, mean crop error 0.360036
+map current · 20 comparisons, 0 outside limits, mean ink error 1.797359, max 3.067164, min overlap 93.459552%, mean crop error 0.266466
+  Maximum CSS rectangle delta 0.0
+Overall previous · 404 comparisons, 192 outside limits, mean ink error 16.596949, max 59.277443, min overlap 48.059150%, mean crop error 1.387784
+Overall current · 404 comparisons, 0 outside limits, mean ink error 2.091785, max 3.994771, min overlap 90.748588%, mean crop error 0.215863
+PASS 404 cases on both desktops, 92 gallery selections

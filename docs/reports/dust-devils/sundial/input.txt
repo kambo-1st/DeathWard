@@ -1,0 +1,14 @@
+[(10485767, 'Roughshod | Canyon expedition', 1440)]
+10485767 1440 900
+Resized 1368 797
+Initial red channel average 159.32777245812147
+Focused 159.30244722534064
+play red average 159.26832163008945
+map red average 34.649192512858896
+return red average 159.29511618863134
+shortcut red average 34.64993726474278
+again red average 159.1967850932224
+map and M mean difference below FPS strip 0.0
+return mean difference from initial scene in central field 0.6246236363636364
+again mean difference from initial scene in central field 0.8847193939393939
+PASS 1368x797 real game window, click minimap, Esc, M, Esc

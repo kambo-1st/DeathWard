@@ -32,7 +32,7 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        for version in ('timber', 'ridge'):
+        for version in ('sundial', 'timber', 'ridge'):
             candidate = root / version
             binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
             if not binary.is_file():
