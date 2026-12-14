@@ -1,4 +1,4 @@
-"""Compare dust coverage before the lens, in the same 1280 by 800 frame."""
+"""Compare matching dust readbacks at their original resolutions."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -8,17 +8,20 @@ from scipy import ndimage
 native=Path(sys.argv[1])
 ref=Path(sys.argv[2]) if len(sys.argv)>2 else native
 
-def load(directory,filename):
+def load(directory,filename,size=(1280,800)):
     with Image.open(directory/(filename+'.png')) as frame:
-        assert frame.size==(1280,800)
+        assert frame.size==size
         return np.array(frame.convert('L'),dtype=np.float64)
 
 assert not load(native,'behind-roughshod').any(), 'Depth test leaked dust through a solid cube'
 print('| View | Clusters | Source pixels | Native pixels | Source brightness | Native brightness | Max centre shift (px) | Peak pixel error | Absolute error / source |')
 print('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
-for name in ['start','breeze','wrap','shift']:
-    a=load(ref,name+'-source')
-    b=load(native,name+'-roughshod')
+views={name:(1280,800) for name in ['start','breeze','wrap','shift','cover']}
+views.update({f'width-{w}':(w,h) for w,h in [(853,533),(1368,768),(1920,1080)]})
+failed=[]
+for name,size in views.items():
+    a=load(ref,name+'-source',size)
+    b=load(native,name+'-roughshod',size)
     labels,n=ndimage.label((a+b)>0,structure=np.ones((3,3)))
     ids=np.arange(1,n+1)
     # If even one cluster is missing on either side, centres alone
@@ -31,4 +34,7 @@ for name in ['start','breeze','wrap','shift']:
     diff=abs(a-b)
     power=abs(b.sum()/a.sum()-1)
     print(f'| {name} | {n} | {(a>0).sum()} | {(b>0).sum()} | {a.sum()/255:.3f} | {b.sum()/255:.3f} | {shift:.4f} | {diff.max():.0f} | {diff.sum()/a.sum():.2%} |')
-    assert power<.01 and shift<.5 and diff.max()<20, name
+    if not (power<.01 and shift<.15 and diff.max()<12 and diff.sum()/a.sum()<.04):
+        failed.append(name)
+if failed:
+    sys.exit('Outside dust tolerances: '+', '.join(failed))

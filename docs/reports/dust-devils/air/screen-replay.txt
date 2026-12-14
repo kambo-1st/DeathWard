@@ -1,0 +1,22 @@
+linux ford pixels changed outside FPS 1153 peak channel delta 21
+linux bank pixels changed outside FPS 1101 peak channel delta 22
+linux deck pixels changed outside FPS 1124 peak channel delta 21
+linux river-map pixels changed outside FPS 0 peak channel delta 0
+windows ford pixels changed outside FPS 1155 peak channel delta 21
+windows bank pixels changed outside FPS 1098 peak channel delta 21
+windows deck pixels changed outside FPS 1135 peak channel delta 21
+windows river-map pixels changed outside FPS 0 peak channel delta 0
+9 native masks including full occlusion identical between platforms
+source sun same as archived Dust captures True
+source road same as archived Dust captures True
+source start same as archived Dust captures True
+source breeze same as archived Dust captures True
+source shift same as archived Dust captures True
+source wrap same as archived Dust captures True
+42 floor 30 30 30 30
+match b7bf6d45ea5bda53f5c25ee66984807dc43097f9ab1f5eeea01339e29c553eab
+42 input 7 7 7 7
+match 30ad906a39d585b191292cd39edcfe92d5b4aa277ade543379e5a7f6a71d195d
+42 actor 325 325 325 325
+match df5fe9de597adb660dd85d0345d7d440d3e2cd0ae71157e3ef334b819f113a1a
+PASS replay seed 42 floors 7 fights 49 visits 84

@@ -1,0 +1,2 @@
+PASS 360 pixels, 10 comparisons, sizes and controls
+PASS 1440 pixels, 10 comparisons, sizes and controls

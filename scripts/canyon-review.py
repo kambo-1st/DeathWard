@@ -39,7 +39,7 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('banks', 'river')
+        versions = ('air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for version in versions:
@@ -54,6 +54,8 @@ def main():
                 ready = (candidate / 'presets' / (args.layout + '.json')).is_file()
             elif args.landing:
                 ready = (candidate / 'landing' / 'landing.save').is_file()
+            elif args.fight in ('drift', '42-1-drift'):
+                ready = (candidate / 'canyon-play-air' / 'wind.save').is_file()
             else:
                 ready = report.is_file() and 'PASS reopened ' in report.read_text(errors='replace')
             if ready:

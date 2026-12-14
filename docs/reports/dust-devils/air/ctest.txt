@@ -1,0 +1,29 @@
+Test project /home/kambo/workspace/DeathWard/build
+      Start 197: canyon_actors
+      Start 196: canyon_camp
+      Start 206: canyon_ford
+ 1/12 Test #196: canyon_camp ......................   Passed   10.89 sec
+      Start 195: canyon_dust
+ 2/12 Test #206: canyon_ford ......................   Passed   16.25 sec
+      Start 204: canyon_travel
+ 3/12 Test #195: canyon_dust ......................   Passed   11.78 sec
+      Start 207: canyon_atlas
+ 4/12 Test #207: canyon_atlas .....................   Passed   12.14 sec
+      Start 208: canyon_floor
+ 5/12 Test #197: canyon_actors ....................   Passed   46.38 sec
+      Start 191: canyon_junction
+ 6/12 Test #208: canyon_floor .....................   Passed   13.34 sec
+      Start 193: canyon_encounter
+ 7/12 Test #204: canyon_travel ....................   Passed   37.14 sec
+      Start 205: canyon_fire_walk
+ 8/12 Test #193: canyon_encounter .................   Passed    5.59 sec
+      Start 194: canyon_camera
+ 9/12 Test #205: canyon_fire_walk .................   Passed    0.59 sec
+      Start 192: canyon_crossing
+10/12 Test #192: canyon_crossing ..................   Passed    1.16 sec
+11/12 Test #191: canyon_junction ..................   Passed    9.09 sec
+12/12 Test #194: canyon_camera ....................   Passed    7.60 sec
+
+100% tests passed out of 12
+
+Total Test time (real) =  61.34 sec

@@ -16,17 +16,36 @@ constexpr const char *DustVertex = R"GLSL(#version 330
 uniform mat4 mvp;
 uniform vec3 origin;
 uniform vec3 offsets[140];
+uniform vec2 viewport;
+flat out vec2 particleCenter;
 void main() {
     gl_Position=mvp*vec4(origin+offsets[gl_VertexID],1.);
-    gl_PointSize=2.5;
+    // Conservative raster bounds only. Include pixels touched by one
+    // corner sample and leave depth testing to the scene framebuffer.
+    particleCenter=floor((gl_Position.xy/gl_Position.w*.5+.5)*viewport*16.+.5)/16.;
+    gl_PointSize=4.25;
 }
 )GLSL";
 constexpr const char *DustFragment = R"GLSL(#version 330
 uniform sampler2D texture0;
+flat in vec2 particleCenter;
 out vec4 finalColor;
 void main() {
-    vec4 texel=texture(texture0,gl_PointCoord);
-    finalColor=vec4(0.,0.,0.,texel.r*texel.a);
+    // main.js uses 2.5 pixel points. The reference browser resolves
+    // four samples with four bits of subpixel precision. Evaluate just
+    // the square coverage here, independently of the world's MSAA count.
+    const float size=2.5;
+    const vec2 grid[4]=vec2[](vec2(-.125,-.375),vec2(.375,-.125),
+                              vec2(-.375,.125),vec2(.125,.375));
+    vec2 d=gl_FragCoord.xy-particleCenter;
+    vec4 texel=texture(texture0,d*vec2(1.,-1.)/size+.5);
+    float coverage=0.;
+    for(int i=0;i<4;i++) {
+        vec2 q=d+grid[i];
+        if(all(greaterThanEqual(q,vec2(-size*.5))) && all(lessThan(q,vec2(size*.5))))
+            coverage+=.25;
+    }
+    finalColor=vec4(0.,0.,0.,texel.r*texel.a*coverage);
 }
 )GLSL";
 // The world stores display-space colour. Encode the source linear
@@ -961,6 +980,8 @@ void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Textu
     rlEnableShader(dustShader_.id);
     rlSetUniformMatrix(dustShader_.locs[SHADER_LOC_MATRIX_MVP],
                        MatrixMultiply(rlGetMatrixModelview(),rlGetMatrixProjection()));
+    const Vector2 viewport{float(width_),float(height_)};
+    rlSetUniform(GetShaderLocation(dustShader_,"viewport"),&viewport,SHADER_UNIFORM_VEC2,1);
     rlSetUniform(GetShaderLocation(dustShader_,"origin"),&origin,SHADER_UNIFORM_VEC3,1);
     rlSetUniform(GetShaderLocation(dustShader_,"offsets[0]"),cloud.data(),SHADER_UNIFORM_VEC3,int(cloud.size()));
     rlActiveTextureSlot(0);

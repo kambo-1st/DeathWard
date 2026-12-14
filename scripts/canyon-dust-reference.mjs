@@ -83,19 +83,26 @@ window.review={
     player.p.rotation.y=0;
     pose(player,0,false,false,0);
   },
-  pointMask(values,shift) {
+  pointMask(values,shift,w,height,cover,probe=false) {
     flecks.set(values);
     particles.attributes.position.needsUpdate=true;
     const isolated=new T.Scene(),eye=cam.clone();
     const cloud=particlesMesh.clone();
     cloud.position.set(shift?3:0,0,shift?-4:0);
+    // Independent diagnostic after the source captures. Report where the
+    // browser samples the sprite texture relative to each projected centre.
+    if(probe)cloud.material=new T.ShaderMaterial({
+      vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=2.5;}',
+      fragmentShader:'void main(){gl_FragColor=vec4(gl_PointCoord,1.,1.);}',
+    });
     isolated.add(cloud);
+    if(cover)isolated.add(new T.Mesh(new T.BoxGeometry(6,6,6),new T.MeshBasicMaterial({color:0})));
     const h=shift?30:21.6;
-    Object.assign(eye,{left:-h*.8,right:h*.8,top:h*.5,bottom:-h*.5,zoom:1});
+    const halfWidth=.5*h*w/height;
+    Object.assign(eye,{left:-halfWidth,right:halfWidth,top:h*.5,bottom:-h*.5,zoom:1});
     eye.position.copy(cameraOffset);
     eye.lookAt(0,0,0);
     eye.updateProjectionMatrix();
-    const w=1280,height=800;
     const hdr=R.extensions.has('EXT_color_buffer_float');
     const target=new T.WebGLRenderTarget(w,height,{samples:2,type:hdr?T.HalfFloatType:T.UnsignedByteType});
     const old=R.getClearColor(new T.Color());
@@ -103,12 +110,35 @@ window.review={
     R.setRenderTarget(target);
     const gl=R.getContext();
     const samples=gl.getParameter(gl.SAMPLES);
+    const bits=gl.getParameter(gl.SUBPIXEL_BITS);
     R.render(isolated,eye);
     R.setRenderTarget(null);
     const bytes=hdr?new Uint16Array(w*height*4):new Uint8Array(w*height*4);
     R.readRenderTargetPixels(target,0,0,w,height,bytes);
     R.setClearColor(old,1);
     target.dispose();
+    if(probe) {
+      cloud.material.dispose();
+      const xy=[];
+      for(let i=0;i<values.length;i+=3) {
+        const c=new T.Vector3().fromArray(values,i).add(cloud.position).project(eye);
+        xy.push([(1+c.x)*w/2,(1-c.y)*height/2]);
+      }
+      const offsets=[];
+      const channel=i=>hdr?T.DataUtils.fromHalfFloat(bytes[i]):bytes[i]/255;
+      for(const [i,[cx,cy]] of xy.entries()) {
+        if(cx<4||cy<4||cx>=w-4||cy>=height-4)continue;
+        if(xy.some(([u,v],j)=>j!==i&&Math.hypot(u-cx,v-cy)<8))continue;
+        const x=Math.floor(cx),y=Math.floor(cy);
+        const k=4*((height-1-y)*w+x);
+        if(channel(k+2)!==1)continue;
+        offsets.push([(channel(k)-.5)*2.5-(x+.5-cx),(channel(k+1)-.5)*2.5-(y+.5-cy)]);
+      }
+      const median=axis=>offsets.map(q=>q[axis]).sort((a,b)=>a-b)[Math.floor(offsets.length/2)];
+      const ext=gl.getExtension('WEBGL_debug_renderer_info');
+      return {renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+              isolated:offsets.length,medianX:median(0),medianY:median(1)};
+    }
     const image=new ImageData(w,height);
     for(let y=0;y<height;++y)for(let x=0;x<w;++x) {
       const i=4*(y*w+x);
@@ -119,7 +149,7 @@ window.review={
     const canvas=document.createElement('canvas');
     canvas.width=w;canvas.height=height;
     canvas.getContext('2d').putImageData(image,0,0);
-    return {uri:canvas.toDataURL(),hdr,samples};
+    return {uri:canvas.toDataURL(),hdr,samples,bits};
   },
   world(values,road) {
     flecks.set(values);
@@ -134,14 +164,21 @@ window.review={
 };
 `;
 await inspectSource(root,hook,async page=>{
-  for(const [name,values] of Object.entries(clouds)) {
-    const {uri,hdr,samples}=await page.evaluate(([points,move])=>window.review.pointMask(points,move),[values,name==='shift']);
+  const views=Object.entries(clouds).map(([name,values])=>[name,values,1280,800]);
+  views.push(['cover',clouds.start,1280,800]);
+  for(const [w,h] of [[853,533],[1368,768],[1920,1080]])views.push(['width-'+w,clouds.start,w,h]);
+  for(const [name,values,w,h] of views) {
+    const {uri,hdr,samples,bits}=await page.evaluate(args=>window.review.pointMask(...args),
+        [values,name==='shift',w,h,name==='cover']);
     png(path.join(out,name+'-source.png'),uri);
-    console.log('Captured',name,hdr?'RGBA16F':'RGBA8','samples',samples);
+    console.log('Captured',name,hdr?'RGBA16F':'RGBA8','samples',samples,'subpixel bits',bits);
   }
   for(const name of ['sun','road']) {
     const uri=await page.evaluate(([points,road])=>window.review.world(points,road),[clouds.shift,name==='road']);
     png(path.join(out,name+'-source.png'),uri);
     console.log('Captured',name);
   }
+  const probe=await page.evaluate(points=>window.review.pointMask(points,false,1280,800,false,true),clouds.start);
+  assert(probe.isolated>80);
+  console.log('Texture offset in pixels',JSON.stringify(probe));
 });

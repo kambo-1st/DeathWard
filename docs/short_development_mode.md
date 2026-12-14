@@ -162,11 +162,13 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### River crossing
 
-Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\banks\Play River.cmd` on Windows, or run `python3 scripts/canyon-review.py --site ford` from the Linux checkout. Press **Esc**. Walk from room 5 to room 13 and back. Hold diagonally against either rail as you reach the bank. Check the water at both rails and the path on **M**. The private save starts after the approach fight. **Play Heights.cmd** in the earlier **ford** folder still offers the live fireplace and safe camp tests.
+Open `%LOCALAPPDATA%\Roughshod\canyon-transfer\air\Play River.cmd` on Windows, or run `python3 scripts/canyon-review.py --site ford` from the Linux checkout. Press **Esc**. Walk from room 5 to room 13 and back. Hold diagonally against either rail as you reach the bank. Check the water at both rails and the path on **M**. The private save starts after the approach fight. **Play Heights.cmd** in the earlier **ford** folder still offers the live fireplace and safe camp tests.
 
 For a fresh start run `python3 scripts/canyon-review.py --layout 42-14-110`. The [experiment](reports/dust-devils/ford/42-14-110.json) uses the normal seed 42 campaign with the room count set to 14. Change **Game Tuning → Rooms → Size and routes**, choose **Apply & rebuild floor** and save a named experiment to reuse the new size.
 
 **River crossing** in the same group permits a bridge when the layout has a suitable trail. Switch it off for dry trails. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice. The [river controls report](reports/dust-devils/river/README.md) includes a dry preset and editor screenshots.
+
+For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `Play Dust.cmd` in the same folder or run `python3 scripts/canyon-review.py drift --short-dev`. This opens a second private checkpoint.
 
 ### Generated cliffs and stair forks
 

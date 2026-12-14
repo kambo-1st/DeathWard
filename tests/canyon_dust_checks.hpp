@@ -78,7 +78,7 @@ struct CanyonDustChecks {
         lens.begin(BLACK,0,false,VisualStyle::Original,true);
         BeginMode3D(cam);
         lens.sandstorm(0,0);
-        if(block) DrawCube(cam.target,6,6,6,RED);
+        if(block || name=="cover") DrawCube(cam.target,6,6,6,RED);
         int samples=0;
         glGetIntegerv(GL_SAMPLES,&samples);
         lens.drawDust(cloud,origin,glow);
@@ -106,6 +106,8 @@ struct CanyonDustChecks {
         // A 2.5-pixel sprite can touch four columns and four rows with
         // coverage sampling. The actual count depends on the sample grid.
         require(block?touched==0:(touched>150&&touched<=140*4*4),"point coverage or occlusion "+name);
+        if(name=="start")
+            require(touched>1190 && touched<1240,"reference dust coverage at 1280 by 800");
     }
 
     static void run(const Path &directory,const Path &out) {
@@ -140,6 +142,16 @@ struct CanyonDustChecks {
         cam.fovy=21.6f;
         Cloud hidden{};
         mask(lens,cam,glow,hidden,{},out,"behind",true);
+        mask(lens,cam,glow,start,{},out,"cover");
+        // A half-pixel origin, a wide display and a higher resolution.
+        // Each resize recreates the actual world and depth targets.
+        for(auto [width,height]:{std::pair{853,533},{1368,768},{1920,1080},{1280,800}}) {
+            SetWindowSize(width,height);
+            BeginDrawing();EndDrawing();
+            require(GetRenderWidth()==width && GetRenderHeight()==height,"resize dust target");
+            if(width!=1280)
+                mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));
+        }
         constexpr float steps[]={1.f/60,1.f/30,1.f/144,1.f/24,0,.2f,1.f/90,.007f,.019f};
         std::ofstream trace;
         if(!out.empty())trace.open(out/"motion.f32",std::ios::binary);

@@ -20,7 +20,9 @@ export async function inspectSource(root,hook,inspect,seed=42,viewport={width:12
   files.set('/main.js','const requestAnimationFrame=()=>{};\n'+source('main.js')
      .replace('import sandURL from "./public/sand.png?inline";','const sandURL="/sand.png";')+'\n'+hook);
   if(observe)observe(files);
-  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+  const args=['--enable-unsafe-swiftshader'];
+  if(process.argv.includes('--vulkan'))args.push('--ignore-gpu-blocklist','--use-gl=angle','--use-angle=vulkan');
+  const browser=await chromium.launch({args});
   try {
     const page=await browser.newPage({viewport});
     page.on('pageerror',e=>console.error('Donor',e.message));
