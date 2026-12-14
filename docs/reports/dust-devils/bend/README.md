@@ -23,7 +23,7 @@ if ($LASTEXITCODE) { throw 'Review build failed' }
 .\scripts\stage-canyon-review.ps1 -ReleaseDirectory "$cache\Release" -OutputDirectory 'E:\Roughshod\canyon-transfer\bend-new'
 ```
 
-The staging script runs the river and site checks, copies the runtime assets, supplies the scene launchers and eight editable layout presets, and publishes the folder only after both checks pass. The entire folder can move together.
+The [new review](../river-paths/README.md) uses a separate output directory to keep the older stair save playable. For that cache, pass `-ReleaseDirectory 'E:\Roughshod\canyon-transfer\work\creek-build\Release'`. The staging script runs the river, site and stair checks, copies the runtime assets, supplies the scene launchers and eight editable layout presets, and publishes the folder only after all three checks pass. The entire folder can move together.
 
 ## Water and terrain
 

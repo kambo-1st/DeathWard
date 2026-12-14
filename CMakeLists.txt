@@ -1367,6 +1367,10 @@ if(BUILD_TESTING)
     add_test(NAME canyon_rail_completion COMMAND deathward_gds_tests --canyon-completion 10)
     add_test(NAME canyon_rail_clearance COMMAND deathward_gds_tests --canyon-rails)
     add_test(NAME canyon_orbit_completion COMMAND deathward_gds_tests --canyon-completion 5)
+    # These expeditions enter two late fights with only one or two half-hearts.
+    # Record real inputs, then replay without using the combat planner.
+    add_test(NAME canyon_six_floor_replay COMMAND deathward_gds_tests --canyon-completion 2)
+    add_test(NAME canyon_eight_floor_replay COMMAND deathward_gds_tests --canyon-completion 15)
     add_executable(deathward_canyon_travel_tests tests/canyon_travel_tests.cpp)
     target_link_libraries(deathward_canyon_travel_tests PRIVATE deathward_core)
     add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)

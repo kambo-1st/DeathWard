@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--root', type=Path, help='Directory containing canyon-play-SEED folders and the matching build')
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
-                        help='Open the separate seed 15 stair test with the earlier fights skipped')
+                        help='Open the stair checkpoint with the earlier fights skipped')
     parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp'],
                         help='Inspect the river, falls, a plateau, live fireplaces or the entrance fire in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
@@ -39,7 +39,7 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('bend', 'air', 'banks', 'river')
+        versions = ('creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for version in versions:

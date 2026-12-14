@@ -1,6 +1,12 @@
 # River approaches on small floors
 
-The Windows [four-scene review](../bend/README.md) remains available on E: with its original executable and matching saves. This is a separate follow-up build. For the compact west stair on Windows use `E:\Roughshod\canyon-transfer\work\Play Stair.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/flow --landing --short-dev`. Press Esc, click the top of the stairs on the left, and check that the upper encounter starts. This checkpoint skips the previous fights.
+Open **`E:\Roughshod\canyon-transfer\creek`** for the rebuilt Windows game. **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd**, **Play Fireplaces.cmd** and **Play Stair.cmd** each open a private copy of a checkpoint. The first four use the [same starting scenes](../bend/README.md) as the previous review. Press **Esc** to resume. To play from the beginning with ordinary damage and progression, use **Play Canyon.cmd**.
+
+On Linux use `python3 scripts/canyon-review.py --site inlet` for the boundary river. The other three sites are `ford`, `camp` and `fires`. Use `python3 scripts/canyon-review.py --landing --short-dev` for the west stair. Click the top of the stairs on the left and check that the upper encounter starts. This checkpoint skips the previous fights.
+
+The [desktop checks](creek.txt) include five real launches per platform, the game and checkpoint hashes, 16 boundary crossings, 20 interior crossings, and the 75% walks on seeds 160, 172 and 183. On Linux the first stair window check stopped when the monitor failed to read a growing log on E:. Its separate rerun passed. The [23 paired captures](desktop.tsv) compare the two desktop builds. The largest mean absolute channel difference was 0.481 or less on a 0–255 scale. The earlier Windows `bend` review and its saves remain available.
+
+All seven generated fireplaces and the campfire injured the player by one half-heart and a susceptible spider by 10 HP in isolated contact tests on each platform. Extinguishing the seven ordinary fireplaces prevented both injuries. The entrance campfire stays lit.
 
 | Earlier bank on seed 61 | Repaired approach | After climbing |
 | --- | --- | --- |
@@ -20,13 +26,19 @@ On seed 273 the player could stop in the shallows on a click route to a locked r
 
 The first [eight failing walks and reruns](walks.txt) cover seeds 18, 32, 45, 56, 61, 92 and 105 at 75% with ten tiles, plus seed 273 at 110% with 14–18 tiles. All eight reruns reached the final exit, covering 51 floors, 612 public room visits, 1,177 crossings and 114 lock payments. They walk the player with damage disabled and use a test command to clear fights. The [Linux tests](tests.txt) also exercised the 36 river layouts and fire contact.
 
-The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gameplay. Fifteen completed both recording and replay. On seeds 2 and 15 the automated player died during recording, on floors six and eight respectively. Those results remain open. The larger route sweeps and the replay of the updated game are separate checks.
+The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gameplay. Fifteen completed both recording and replay. On seeds 2 and 15 the automated player died during recording, on floors six and eight respectively.
+
+### Low-health fights
+
+The original controller reproduced both deaths on the repaired banks. It entered seed 2's sixth-floor fight in room 7 with two half-hearts and seed 15's eighth-floor fight in room 8 with one. After the three usual approaches fail on simulation copies, the test player now looks ahead 38 ticks instead of 20. It still makes decisions every seven ticks. The simulation receives a single sequence of ordinary controls. Health, damage, enemy counts, collision, fight duration limits and production code remain unchanged.
+
+[Linux and Windows both replayed the two expeditions](low-health.txt) from the start, covering 14 floors, 101 fights and 171 public room visits per platform. The test compares the full serialized state at each floor exit against that run's recording. The results show that both routes are playable with normal damage. They do not measure difficulty for a human player.
 
 ## Waterfall and guaranteed key
 
 The subsequent [seed 123 check](key.txt) found a required key at ground height −0.236716 on floor four. The lowest walkable bed is −0.12. The waterfall had deepened the otherwise accessible shelf. Waterfall selection now accounts for the path from the room centre to the key. Even in a tight layout the additional pool depth tapers off before the key. Neither key placement nor the planner's random stream changes.
 
-After this fix, the Windows and Linux travel tests each walked all five floors at 75% with ten tiles, visited 61 public rooms, collected 13 keys, and paid 11 locks in 118 crossings. This last change is in source and the Linux main build. The Windows scene launchers retain the executables used to create their saves.
+After this fix, the Windows and Linux travel tests each walked all five floors at 75% with ten tiles, visited 61 public rooms, collected 13 keys, and paid 11 locks in 118 crossings. The `creek` launchers include this change.
 
 ## Repeat
 
@@ -34,7 +46,7 @@ Run these commands from the repository root with a display available. Use a fres
 
 ```sh
 cmake --build build --target deathward deathward_gds_tests deathward_canyon_travel_tests
-ctest --test-dir build -R '^canyon_(river_key|river_stair|river_turn|ford|river_map|fire_walk)$' --output-on-failure
+ctest --test-dir build -R '^canyon_(river_key|river_stair|river_turn|ford|river_map|fire_walk|camp|six_floor_replay|eight_floor_replay)$' --output-on-failure
 ./build/deathward_gds_tests --canyon-bank build/landing
 python3 scripts/canyon-review.py --root build --landing --short-dev
 ```

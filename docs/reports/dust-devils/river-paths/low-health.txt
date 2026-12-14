@@ -1,0 +1,65 @@
+Linux, seed 2
+PLAN floor 4 room 8 choice 0 died remaining 4 starting hp 4 ticks 532 at -16.308,-74.325
+ALTERNATE floor 4 room 8 choice 1 ticks 1065
+PLAN floor 6 room 7 choice 0 died remaining 15 starting hp 2 ticks 217 at -29.4621,32.5166
+PLAN floor 6 room 7 choice 1 died remaining 13 starting hp 2 ticks 164 at -33.5466,12.6462
+PLAN floor 6 room 7 choice 2 died remaining 16 starting hp 2 ticks 242 at -39.2707,42.625
+PLAN floor 6 room 7 choice 3 died remaining 13 starting hp 2 ticks 227 at -36.7143,43.4342
+ALTERNATE floor 6 room 7 choice 4 ticks 1849
+PASS record seed 2 floors 6 fights 43 visits 72
+PASS replay seed 2 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+
+Windows, seed 2
+PLAN floor 4 room 8 choice 0 died remaining 4 starting hp 4 ticks 532 at -16.308,-74.325
+ALTERNATE floor 4 room 8 choice 1 ticks 1065
+PLAN floor 6 room 7 choice 0 died remaining 15 starting hp 2 ticks 217 at -29.4621,32.5166
+PLAN floor 6 room 7 choice 1 died remaining 13 starting hp 2 ticks 164 at -33.5466,12.6462
+PLAN floor 6 room 7 choice 2 died remaining 16 starting hp 2 ticks 242 at -39.2707,42.625
+PLAN floor 6 room 7 choice 3 died remaining 13 starting hp 2 ticks 227 at -36.7143,43.4342
+ALTERNATE floor 6 room 7 choice 4 ticks 1849
+PASS record seed 2 floors 6 fights 43 visits 72
+PASS replay seed 2 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+
+Linux, seed 15
+PLAN floor 8 room 8 choice 0 died remaining 7 starting hp 1 ticks 96 at -34.5384,-30.2806
+PLAN floor 8 room 8 choice 1 died remaining 7 starting hp 1 ticks 133 at -39.624,-27.7294
+PLAN floor 8 room 8 choice 2 died remaining 6 starting hp 1 ticks 103 at -34.9506,-24.1138
+ALTERNATE floor 8 room 8 choice 3 ticks 1005
+PASS record seed 15 floors 8 fights 58 visits 99
+PASS replay seed 15 floors 8 fights 58 visits 99
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174
+
+Windows, seed 15
+PLAN floor 8 room 8 choice 0 died remaining 7 starting hp 1 ticks 96 at -34.5384,-30.2806
+PLAN floor 8 room 8 choice 1 died remaining 7 starting hp 1 ticks 133 at -39.624,-27.7294
+PLAN floor 8 room 8 choice 2 died remaining 6 starting hp 1 ticks 103 at -34.9506,-24.1138
+ALTERNATE floor 8 room 8 choice 3 ticks 1005
+PASS record seed 15 floors 8 fights 58 visits 99
+PASS replay seed 15 floors 8 fights 58 visits 99
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174

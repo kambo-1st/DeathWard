@@ -30,6 +30,9 @@ try {
             & $tests $mode $sites
             if ($LASTEXITCODE) { throw "$mode failed with code $LASTEXITCODE" }
         }
+        & $tests --canyon-bank "$stage\landing"
+        if ($LASTEXITCODE) { throw "Stair check failed with code $LASTEXITCODE" }
+        if (!(Get-Item -LiteralPath "$stage\landing\landing.save").Length) { throw 'Empty stair checkpoint' }
     } finally { Pop-Location }
     $scenes = [ordered]@{
         'Boundary' = 'inlet'
@@ -45,6 +48,7 @@ try {
         Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-ford.cmd" -Destination "$stage\Play $name.cmd"
     }
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon.cmd" -Destination "$stage\Play Canyon.cmd"
+    Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-stair.cmd" -Destination "$stage\Play Stair.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-crossing.cmd" -Destination "$stage\Play Crossing.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-sites.cmd" -Destination "$stage\Play Heights.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\..\docs\reports\dust-devils\minimap\presets" -Destination $stage -Recurse

@@ -144,15 +144,19 @@ inline Input fight(const Simulation &s,int t) {
 // inputs. Every real fight and replay still has one life and the same limit.
 inline std::vector<Input> planFight(const Simulation &entry,int limit) {
     std::vector<Input> inputs;
-    for(int attempt=0;attempt<=2;++attempt) {
+    // At low health, a short dodge forecast can commit to a dead end.
+    // Retry those same approaches with more warning before the next hit.
+    for(int attempt=0;attempt<6;++attempt) {
+        const int approach=attempt%3;
+        const int forecast=attempt<3?DecisionTicks:DecisionTicks+18;
         Simulation trial=entry;
         inputs.clear();
         for(int t=0;t<limit&&!trial.dead&&!trial.roomClear;) {
             auto attack=fight(trial,t);
-            if(attempt && attack.fire && !trial.carriedBomb() && trial.rooms[trial.room].segmented.empty()) {
+            if(approach && attack.fire && !trial.carriedBomb() && trial.rooms[trial.room].segmented.empty()) {
                 const auto v=sub(attack.aim,trial.player.position);
                 const float d=length(horizontal(v));
-                const float side=attempt==1?1.f:-1.f;
+                const float side=approach==1?1.f:-1.f;
                 constexpr float ideal=4.f;
                 const float angle=std::atan2(v.z,v.x);
                 // Strafe past cover, then close again on the target.
@@ -161,7 +165,7 @@ inline std::vector<Input> planFight(const Simulation &entry,int limit) {
                 const float heading=std::round((angle+side*Pi*turn)*4/Pi)*Pi/4;
                 attack.movement={std::cos(heading),0,std::sin(heading)};
             }
-            attack=canyonTest::planCombat(trial,attack,DecisionTicks);
+            attack=canyonTest::planCombat(trial,attack,forecast);
             for(int i=0;i<DecisionTicks&&t<limit&&!trial.dead&&!trial.roomClear;++i,++t) {
                 trial.step(attack);
                 inputs.push_back(attack);
@@ -174,7 +178,9 @@ inline std::vector<Input> planFight(const Simulation &entry,int limit) {
             break;
         }
         std::cout<<"PLAN floor "<<trial.floor+1<<" room "<<trial.room+1<<" choice "<<attempt
-                 <<(trial.dead?" died":" timed out")<<" remaining "<<trial.roomThreats()<<std::endl;
+                 <<(trial.dead?" died":" timed out")<<" remaining "<<trial.roomThreats()
+                 <<" starting hp "<<entry.player.totalHealth()<<" ticks "<<inputs.size()
+                 <<" at "<<trial.player.position.x<<","<<trial.player.position.z<<std::endl;
     }
     return inputs;
 }

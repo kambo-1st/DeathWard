@@ -1,0 +1,135 @@
+Windows SHA-256
+08318989ec085e824e8184df46afc80d01aa1c1f08b015c2bcd8861546f0f72e  cmake/Release/deathward.exe
+1bfdaeae55a25f5d6579ea270a1aea5a1c84865fe096738679c0250fe7976b52  sites/inlet.save
+a91073b091005f5566f7080f0853b859363e262a8c3c8ea651c7bf7440ae4762  sites/ford.save
+b2b6e365abc45ee5cef557153e6f4cab2c78a160fa707150c227c821de251743  sites/camp.save
+ebcf5d87033378f5f4e5699e0cadda776ca546dae04637cf99aef62798cd3b4c  sites/fires.save
+e94e5e6e1a326c5717a1c1bc8ff71edcfbc338af89f409fc36b5452df8e630d9  landing/landing.save
+
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+
+1/7 Test #207: canyon_river_turn ................   Passed   19.96 sec
+2/7 Test #206: canyon_river_stair ...............   Passed   10.16 sec
+3/7 Test #208: canyon_river_key .................   Passed    9.11 sec
+4/7 Test #204: canyon_fire_walk .................   Passed    7.24 sec
+5/7 Test #195: canyon_camp ......................   Passed   27.49 sec
+6/7 Test #205: canyon_ford ......................   Passed  107.64 sec
+7/7 Test #209: canyon_river_map .................   Passed   49.71 sec
+100% tests passed, 0 tests failed out of 7
+PASS 183 scale 0.75 floors 4 visited 48 crossings 87 locked 8 keys 10
+PASS 160 scale 0.75 floors 4 visited 48 crossings 92 locked 8 keys 10
+PASS 172 scale 0.75 floors 5 visited 61 crossings 116 locked 11 keys 13
+
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS test setup, landing save, ascent and upper encounter
+
+Linux SHA-256
+5b74763123774eaa0ba6760519d2a3b8fc881dd1b497e8cc095e378f95bd6774  deathward
+cfdd702d564bcd7a55c47f25147c167828b52f2389dcfb77f16b6ff8471e0714  sites/inlet.save
+c5155a971f9d48a9ccad08a0f777e2ca97e0bd9232a02ba9098b3e0edc3d9fcc  sites/ford.save
+04abcd95dbf7a3aa5830e9777ff128d9ef0ddf9b443bae2efe986d82d4d52377  sites/camp.save
+47910fbca995ff1fdfb0558672cadc44e50d147a6d3db276d6f08ae2f887b250  sites/fires.save
+ced0d9f4dbbfa96cf8b0574ae00aa820378cc5ade5450e6dc3dd462876f94f3d  landing/landing.save
+
+PASS inlet
+PASS ford
+PASS camp
+PASS fires
+PASS landing
+
+1/6 Test #196: canyon_camp ......................   Passed   43.05 sec
+2/6 Test #210: canyon_river_map .................   Passed   54.93 sec
+3/6 Test #208: canyon_river_turn ................   Passed   12.00 sec
+4/6 Test #209: canyon_river_key .................   Passed    6.36 sec
+5/6 Test #207: canyon_river_stair ...............   Passed    6.95 sec
+6/6 Test #205: canyon_fire_walk .................   Passed    3.89 sec
+100% tests passed out of 6
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS 183 scale 0.75 floors 4 visited 48 crossings 87 locked 8 keys 10
+PASS 160 scale 0.75 floors 4 visited 48 crossings 92 locked 8 keys 10
+PASS 172 scale 0.75 floors 5 visited 61 crossings 116 locked 11 keys 13
+
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS test setup, landing save, ascent and upper encounter

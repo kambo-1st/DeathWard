@@ -1,0 +1,24 @@
+View	Width	Height	Desktop RGB MAE	Change from previous Linux review (RGB MAE)
+landing/approach.png	1280	800	0.31092	n/a
+landing/ascent.png	1280	800	0.348	n/a
+sites/camp.png	1280	800	0.22713	0.048
+sites/cart.png	1280	800	0.19996	0.02272
+sites/east.png	1280	800	0.25254	0.02538
+sites/fires.png	1280	800	0.17179	0.0
+sites/ford-approach.png	1280	800	0.02454	0.02434
+sites/ford-bank.png	1280	800	0.24251	0.09895
+sites/ford-deck.png	1280	800	0.217	0.0957
+sites/ford-falls.png	1280	800	0.25566	0.12445
+sites/ford-hidden.png	1280	800	0.00099	0.02434
+sites/ford-map.png	1280	800	0.01116	0.03115
+sites/ford.png	1280	800	0.26602	0.09685
+sites/ruins.png	1280	800	0.20725	0.02522
+sites/shore-approach.png	1280	800	0.00028	0.0
+sites/shore-bank.png	1280	800	0.44937	0.3546
+sites/shore-deck.png	1280	800	0.48011	0.33414
+sites/shore-falls.png	1280	800	0.37739	0.32399
+sites/shore-hidden.png	1280	800	0.00028	0.0
+sites/shore-map.png	1280	800	0.01641	0.0184
+sites/shore.png	1280	800	0.41551	0.10084
+sites/tower.png	1280	800	0.24366	0.02289
+sites/west.png	1280	800	0.22052	0.0253

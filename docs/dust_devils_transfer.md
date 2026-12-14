@@ -19,11 +19,11 @@
 
 ## Current playable review
 
-**15 December · [Small-room stair and river turn](reports/dust-devils/river-paths/README.md)**
+**15 December · [Windows and Linux river review](reports/dust-devils/river-paths/README.md)**
 
-The wider navigation test found flooded stair approaches on compact boundary layouts and an early turn into deep water on seed 273. The first eight failing walks passed on the updated Linux build. The [matched seed 61 views](reports/dust-devils/river-paths/README.md) show the bank before and after the change. Wider checks remain in progress. In the separate normal-damage test of the earlier build the automated player finished 15 of 17 campaigns and died on seeds 2 and 15.
+Open `E:\Roughshod\canyon-transfer\creek` on Windows. The five launchers listed below and **Play Stair.cmd** include the fixes for flooded stair approaches, the early turn into deep water and waterfall pools over guaranteed keys. Existing sessions in the earlier `bend` folder still use their original executable. [Compare the two desktop builds](reports/dust-devils/river-paths/desktop.tsv) or [see the bank before and after on seed 61](reports/dust-devils/river-paths/README.md).
 
-A ninth case put a guaranteed key inside the waterfall pool. [Seed 123](reports/dust-devils/river-paths/key.txt) now reaches the exit on both desktop test builds. This additional fix is in source. The launchers below retain their matching saves and executables.
+On the earlier terrain, the automated player finished 15 of 17 campaigns. The two failures on seeds 2 and 15 now pass with normal damage [on Linux and Windows](reports/dust-devils/river-paths/README.md#low-health-fights). Only the test player changed its dodge planning. Wider checks are still running.
 
 **15 December · [Roughshod rivers and fire contact](reports/dust-devils/bend/README.md)**
 
@@ -31,7 +31,7 @@ The main canyon expedition uses the original Roughshod seed choice between a win
 
 Linux and Windows passed [36 river layouts, the seven-floor replay and fire contact checks](reports/dust-devils/bend/README.md#verification). The player lost one half-heart and a susceptible spider lost 10 HP at the entrance. Extinguished fireplaces caused no damage. The [boundary](reports/dust-devils/bend/windows-shore-falls.webp) and [interior](reports/dust-devils/bend/windows-ford.webp) captures show the two courses in the main game.
 
-Open `E:\Roughshod\canyon-transfer\bend` on Windows. The review launchers copy the relevant checkpoint before starting. On Linux use `python3 scripts/canyon-review.py --site inlet --short-dev`. Press **Esc** to resume.
+The review launchers copy the relevant checkpoint before starting. On Linux use `python3 scripts/canyon-review.py --site inlet --short-dev`. Press **Esc** to resume.
 
 | Windows | Linux site | What to check |
 | --- | --- | --- |
