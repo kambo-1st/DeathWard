@@ -221,6 +221,100 @@ struct CanyonCameraChecks {
         actor.update(sim.player,0,nullptr);
         require(actor.scale_==normal.scale_ && actor.floorOffset_==normal.floorOffset_,"return to ordinary fit");
     }
+    static void approachVisibility(Game &game,Renderer &renderer,const Path &out) {
+        using junction::require;
+        using Chunk=WesternScene::TerrainChunk;
+        using A=Chunk::Approach;
+        auto &sim=*game.run;
+        auto &scene=renderer.westernScene_;
+        const auto &crossing=*sim.arena.canyon->basin()->crossing;
+        const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,sim.arena.visualSeed);
+        std::vector<const Chunk*> pieces;
+        const Chunk *deck=nullptr;
+        for(const auto &chunk:scene.terrainChunks()) {
+            if(chunk.approach!=A::None)pieces.push_back(&chunk);
+            if(chunk.deck)deck=&chunk;
+        }
+        require(pieces.size()==15 && deck,"four stairs, chute and trestle");
+        game.updateCamera(10);
+        const auto eye=sub(game.camera.position,game.camera.target);
+        require(crossingArt::referenceAngle(game.camera),"reference stair camera");
+        auto observe=[&](Vector3 p,int turn,float span) {
+            auto cam=game.camera;
+            cam.target=p;
+            cam.position=add(p,rotateY(eye,turn*Pi*.5f));
+            cam.fovy=span;
+            scene.setPlayerOcclusion(cam,p);
+            scene.updateTerrainOcclusion();
+            return cam;
+        };
+        int samples=0,guards=0,triangles=0,former=0;
+        std::ofstream trace;
+        if(!out.empty()) {
+            trace.open(out/"visibility.tsv");
+            trace<<"flight\tturn\tspan\tlane\tfraction\tx\ty\tz\tboards\tleft\tright\n"<<std::setprecision(9);
+        }
+        for(int i=0;i<5;++i) {
+            const auto *rise=i<3?&crossing.rises[i]:nullptr;
+            const bool chute=i==4;
+            const auto &floor=*pieces[i*3],&left=*pieces[i*3+1],&right=*pieces[i*3+2];
+            require(floor.approach==A::Surface && left.approach==A::Guard && right.approach==A::Guard,
+                    "separate stair treads and rails");
+            // Rejoining the three uploaded meshes must reproduce the
+            // complete, unsplit Synty triangle stream in its original order.
+            const auto whole=rise?crossingArt::approach(parts,crossing,rise):chute?parts.chute:parts.stairs;
+            size_t face=0;
+            for(const auto *piece:{&floor,&left,&right}) {
+                const auto &mesh=piece->mesh;
+                for(int v=0;v<mesh.vertexCount;++v) {
+                    const auto *p=mesh.vertices+v*3;
+                    const auto *c=mesh.colors+v*4;
+                    const auto t=whole.colors.at(face);
+                    require(distance({p[0],p[1],p[2]},whole.triangles.at(face)[v%3])==0 &&
+                            c[0]==t.r && c[1]==t.g && c[2]==t.b,"changed stair vertices or paint");
+                    if(v%3==2)++face;
+                }
+            }
+            require(face==whole.triangles.size(),"missing stair fittings");
+            triangles+=int(face);
+            const float edge=rise?C::Rise::HalfWidth:1.6f;
+            const float height=rise?rise->profile.height:crossing.height(chute?C::East:C::West);
+            for(int turn=0;turn<4;++turn)for(float span:{15.f,21.6f,30.f})
+                for(int lane:{-1,0,1})for(float t:{.08f,.25f,.5f,.75f,.92f}) {
+                    const float x=lane*(edge-.48f),y=.85f+height*t;
+                    const float z=C::Foot-C::Run*t;
+                    const auto p=rise?rise->world(x,y,C::Rise::Foot-C::Rise::Run*t):
+                        Vector3{(chute?C::Offset:-C::Offset)+x,y,chute?z:-z};
+                    const auto cam=observe(p,turn,span);
+                    require(!floor.faded && !deck->faded,"standing on transparent steps or unrelated span");
+                    if(turn==0) {
+                        require(!left.faded && !right.faded,"guard faded at reference angle");
+                        PlayerOcclusion rays;
+                        rays.set(cam,p);
+                        if(rays.blocks(left.mesh,MatrixIdentity()) || rays.blocks(right.mesh,MatrixIdentity()))++former;
+                    } else {
+                        require(!(left.faded && right.faded),"both sides vanished");
+                        guards+=left.faded || right.faded;
+                    }
+                    if(trace.is_open())trace<<i<<'\t'<<turn<<'\t'<<span<<'\t'<<lane<<'\t'<<t<<'\t'
+                        <<p.x<<'\t'<<p.y<<'\t'<<p.z<<'\t'<<floor.faded<<'\t'<<left.faded<<'\t'<<right.faded<<'\n';
+                    ++samples;
+                }
+        }
+        require(guards>0 && former>0,"stair camera sweep missed obstructing rails");
+        int roads=0;
+        for(int turn=0;turn<4;++turn)for(float span:{15.f,21.6f,30.f}) {
+            observe({0,.85f+crossing.deck(0),0},turn,span);
+            require(!deck->faded,"deck faded from above");
+            observe({0,.85f,0},turn,span);
+            require(deck->faded,"bridge hides road");
+            ++roads;
+        }
+        scene.setPlayerOcclusion(game.camera,sim.player.position);
+        scene.updateTerrainOcclusion();
+        std::cout<<"PASS stair visibility "<<samples<<" views, "<<triangles<<" triangles, "<<former
+                 <<" reference rail hits, "<<guards<<" rotated fades, "<<roads<<" deck/road pairs"<<std::endl;
+    }
     // Inspect the uploaded chunks and live instances on a generated floor.
     // Relative coordinates let the source use its own room centres.
     static void landmarks(const Path &directory,const Path &out,Renderer &renderer) {
@@ -240,6 +334,7 @@ struct CanyonCameraChecks {
         auto &scene=renderer.westernScene_;
         scene.setVegetationDensity(250);
         scene.prepare(sim.arena);
+        approachVisibility(game,renderer,out);
         std::ofstream record,unused;
         if(!out.empty()) {
             record.open(out/"landmarks.tsv");

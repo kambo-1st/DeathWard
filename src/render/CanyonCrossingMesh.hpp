@@ -214,7 +214,9 @@ inline Section flag(const Parts &parts,const C &crossing,const C::Rise *rise=nul
 
 // main.js buildTrestle() and lookout(). All sections point downhill in
 // local +Z, then rotate onto the actual stair approach in the survey.
-inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise,bool slide=false) {
+using Guards=std::array<Section,2>;
+inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise,bool slide=false,
+                        Guards *guards=nullptr) {
     const bool temple=rise && rise->kind==9;
     const float h=rise?rise->profile.height:crossing.height(slide?C::East:C::West);
     const float lip=rise?C::Rise::Lip:C::Ledge,run=rise?C::Rise::Run:C::Run;
@@ -225,6 +227,7 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         return slide ? Vector3{C::Offset+p.x,p.y,p.z}:Vector3{-C::Offset-p.x,p.y,-p.z};
     };
     Section result;
+    Section *target=&result;
     auto timber=[&](const Section &piece,Color color,Vector3 centre,Vector3 size,bool incline=false) {
         auto fit=[&](Vector3 q) {
             Vector3 p{q.x*size.x,q.y*size.y,q.z*size.z};
@@ -235,7 +238,7 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
             return world(add(centre,p));
         };
         for(const auto &f:piece.triangles)
-            result.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
+            target->add(fit(f[0]),fit(f[1]),fit(f[2]),color);
     };
     const Color oak{102,52,37,255},pine=rise?Color{191,118,63,255}:Color{188,112,55,255};
     if(slide) {
@@ -266,6 +269,9 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         }
     }
     for(int side:{-1,1}) {
+        // A rotated camera can look through one rail. Leave the opposite
+        // rail and the boards under the player in the opaque draw pass.
+        if(guards)target=&(*guards)[side>0?1:0];
         const float x=side*half;
         const int intervals=rise?2:3;
         for(int i=0;i<=intervals;++i) {
@@ -282,11 +288,12 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
     }
     return result;
 }
-inline Parts load(const std::filesystem::path &file,const C &crossing,uint64_t seed) {
+inline Parts load(const std::filesystem::path &file,const C &crossing,uint64_t seed,
+                  Guards *stairs=nullptr,Guards *chute=nullptr) {
     auto parts=loadPieces(file,crossing);
     parts.deck=trestle(parts,crossing,seed);
-    parts.stairs=approach(parts,crossing,nullptr);
-    auto slide=approach(parts,crossing,nullptr,true);
+    parts.stairs=approach(parts,crossing,nullptr,false,stairs);
+    auto slide=approach(parts,crossing,nullptr,true,chute);
     for(size_t i=0;i<slide.triangles.size();++i) {
         const auto &f=slide.triangles[i];
         parts.chute.add(f[0],f[1],f[2],slide.colors[i]);

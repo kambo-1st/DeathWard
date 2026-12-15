@@ -73,6 +73,7 @@ struct WesternPlacement {
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
 class WesternScene {
     friend struct CanyonCliffCapture;
+    friend struct CanyonCameraChecks;
     friend struct CanyonLightCheck;
   public:
     WesternScene() = default;
@@ -150,10 +151,12 @@ class WesternScene {
     bool attempted_ = false;
     PlayerOcclusion occlusion_;
     struct TerrainChunk {
+        enum class Approach { None, Surface, Guard };
         Mesh mesh{};
         Box bounds{};
         std::vector<std::array<Vector3, 2>> floorOutline;
         bool rock = false, sandstone = false, faded = false, elevated = false, deck = false;
+        Approach approach = Approach::None;
     };
     std::vector<TerrainChunk> terrain_;
     Mesh terrainBase_{};

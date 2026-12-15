@@ -1,0 +1,27 @@
+View	Width	Height	Mean absolute RGB	Largest channel change	Pixels change above 6	Central 160 px square change above 6
+sites/camp	1280	800	0.03679	4	0	0
+sites/cart	1280	800	0.0	0	0	0
+sites/climb	1280	800	0.00057	2	0	0
+sites/descent	1280	800	0.00056	2	0	0
+sites/east	1280	800	0.0	0	0	0
+sites/fires	1280	800	0.0	0	0	0
+sites/ford-approach	1280	800	0.0007	4	0	0
+sites/ford-bank	1280	800	0.11029	4	0	0
+sites/ford-deck	1280	800	0.10336	4	0	0
+sites/ford-falls	1280	800	0.20273	5	0	0
+sites/ford-hidden	1280	800	0.0007	4	0	0
+sites/ford-map	1280	800	0.00746	4	0	0
+sites/ford	1280	800	0.07204	3	0	0
+sites/ruins	1280	800	0.0	0	0	0
+sites/shore-approach	1280	800	0.00031	1	0	0
+sites/shore-bank	1280	800	0.22916	3	0	0
+sites/shore-deck	1280	800	0.19867	3	0	0
+sites/shore-falls	1280	800	0.21917	3	0	0
+sites/shore-hidden	1280	800	0.00031	1	0	0
+sites/shore-map	1280	800	0.00957	2	0	0
+sites/shore-unvisited	1280	800	0.0	0	0	0
+sites/shore	1280	800	0.04672	1	0	0
+sites/tower	1280	800	0.0	0	0	0
+sites/west	1280	800	0.0	0	0	0
+landing/approach	1280	800	0.02012	1	0	0
+landing/ascent	1280	800	0.02546	1	0	0

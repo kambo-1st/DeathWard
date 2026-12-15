@@ -1,0 +1,10 @@
+Dust Devils ffc1a9f, seed 42. Each material state is opacity / transparent / depthWrite.
+west 1.825739895715539 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+road 0 0.19/true/false {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+deck 3.215409399566706 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+chute 1.5877588349005918 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+shade 0 0.19/true/false {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+rise0 1.9 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+rise1 1.75 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+rise2 1.55 1/false/true {"lookout0":[26,"1/false/true"],"lookout13":[26,"1/false/true"],"lookout9":[26,"1/false/true"],"west":[37,"1/false/true"],"chute":[33,"1/false/true"]}
+PASS 8 views, all five stair and chute groups opaque

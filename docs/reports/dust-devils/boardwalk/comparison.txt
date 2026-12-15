@@ -1,0 +1,51 @@
+900 visibility samples identical across desktops
+Each line has 45 reference and 135 rotated views spanning 3 zoom levels
+Stair, reference guard fades, rotated guard fades, board fades
+Signal Ridge 0 30 0
+Smuggler’s Perch 0 30 0
+Sun Temple 0 30 0
+West stair 0 15 0
+Chute 0 30 0
+linux PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+linux maximum differences against ffc1a9f at the eight camera positions
+height 0.0000007775
+width 0.0000013700
+sole 0.0000008703
+floor 0.0000001174
+alpha 0.0000000024
+eye 0.0000017490
+feet 0.0001329861
+span 0.0000003800
+win PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+win maximum differences against ffc1a9f at the eight camera positions
+height 0.0000007775
+width 0.0000013700
+sole 0.0000008703
+floor 0.0000001174
+alpha 0.0000000024
+eye 0.0000017490
+feet 0.0001329861
+span 0.0000003800
+Linux camera checks versus Switchback, outside the live FPS display
+chute-roughshod-mask.png pixels 0 max channel 0
+chute-roughshod.png pixels 0 max channel 0
+deck-roughshod-mask.png pixels 0 max channel 0
+deck-roughshod.png pixels 0 max channel 0
+road-roughshod-mask.png pixels 0 max channel 0
+road-roughshod.png pixels 0 max channel 0
+scrub-roughshod-mask.png pixels 0 max channel 0
+scrub-roughshod.png pixels 0 max channel 0
+shade-roughshod-mask.png pixels 0 max channel 0
+shade-roughshod.png pixels 0 max channel 0
+site-16-roughshod.png pixels 0 max channel 0
+site-17-roughshod.png pixels 0 max channel 0
+site-18-roughshod.png pixels 0 max channel 0
+site-19-roughshod.png pixels 0 max channel 0
+site-20-roughshod.png pixels 0 max channel 0
+stairs-roughshod-mask.png pixels 0 max channel 0
+stairs-roughshod.png pixels 0 max channel 0
+storm.png pixels 0 max channel 0
+sun-roughshod-mask.png pixels 0 max channel 0
+sun-roughshod.png pixels 1 max channel 1
+west-roughshod-mask.png pixels 0 max channel 0
+west-roughshod.png pixels 0 max channel 0

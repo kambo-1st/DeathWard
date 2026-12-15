@@ -1,0 +1,10 @@
+PASS linux 24 original, unscaled 256 x 192 crops
+PASS win 24 original, unscaled 256 x 192 crops
+Stair 0 before versus Linux. Different pixels by tick 0 0 0 14376 15088 16968 17394 17890 18078 18144 18583 18778
+Mean absolute RGB difference 4.5074
+Stair 0 win versus Linux. Different pixels by tick 13918 13854 14146 13575 13360 14299 14600 14385 13904 13874 13903 13715
+Mean absolute RGB difference 0.37904
+Stair 1 before versus Linux. Different pixels by tick 0 0 0 0 0 0 0 0 0 0 0 0
+Mean absolute RGB difference 0.0
+Stair 1 win versus Linux. Different pixels by tick 18020 17232 16553 15900 15248 14547 13858 13361 12728 12107 11490 11064
+Mean absolute RGB difference 0.44262

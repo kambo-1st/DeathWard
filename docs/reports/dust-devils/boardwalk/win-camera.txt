@@ -1,0 +1,16 @@
+sun height=2.39905 sole=0.000314594 floor=0 faded=0
+road height=2.39905 sole=0.000314022 floor=0 faded=1
+stairs height=2.39905 sole=0.247766 floor=1.82574 faded=0
+deck height=2.39905 sole=0.000314022 floor=3.21541 faded=0
+west height=2.39905 sole=0.000314022 floor=3.78189 faded=0
+shade height=2.39905 sole=0.000314022 floor=0 faded=1
+scrub height=2.39905 sole=0.000314022 floor=0 faded=0
+chute height=2.39905 sole=0.0856425 floor=1.58776 faded=0
+PASS lanterns 3737 lit pixels, 3770 additive, opaque cover and reset
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+f79cf3cd018a99a8ed9f458026b1a291a009c28c4d61b91323880eb140a8e22d  diagonal.tsv
+d027ece0d8f4179229976b62d6b66ffcadbcafb91bdb4d356216aafa030122cc  treads.tsv
+PASS diagonal stair poses 2272 flat passes 104
+PASS stair inputs 5172 poses

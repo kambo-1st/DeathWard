@@ -398,8 +398,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
     if (!loaded())
         return;
     if (arena.isCanyonCrossing()) {
-        auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,arena.visualSeed);
-        auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false) {
+        using Approach=TerrainChunk::Approach;
+        crossingArt::Guards stairs,chute;
+        auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,
+                                     arena.visualSeed,&stairs,&chute);
+        auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false,
+                        Approach approach=Approach::None) {
             TerrainChunk chunk;
             chunk.sandstone=mesa;
             chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr);
@@ -407,7 +411,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
             chunk.bounds={bounds.min,bounds.max};
             chunk.rock=chunk.elevated=true;
             chunk.deck=deck;
+            chunk.approach=approach;
             terrain_.push_back(chunk);
+        };
+        auto incline=[&](const crossingArt::Section &surface,const crossingArt::Guards &sides) {
+            append(surface,false,false,Approach::Surface);
+            for(const auto &side:sides)append(side,false,false,Approach::Guard);
         };
         const auto &crossing=*canyonAppearance_->crossing;
         if(const auto &ford=canyonAppearance_->ford) {
@@ -420,15 +429,17 @@ void WesternScene::generateCanyon(const Arena &arena) {
         for (const auto &mesa:crossing.mesas) append(mesa,true);
         for (const auto &rise:crossing.rises) {
             append(rise.mesh,true);
-            append(crossingArt::approach(parts,crossing,&rise),false);
+            crossingArt::Guards guards;
+            const auto boards=crossingArt::approach(parts,crossing,&rise,false,&guards);
+            incline(boards,guards);
             append(crossingArt::flag(parts,crossing,&rise),false);
         }
         for(int room:{CanyonCrossing::West,CanyonCrossing::East})
             append(crossingArt::rail(parts,crossing,room),false);
         append(crossingArt::flag(parts,crossing),false);
         append(parts.deck,false,true);
-        append(parts.stairs,false);
-        append(parts.chute,false);
+        incline(parts.stairs,stairs);
+        incline(parts.chute,chute);
     }
     if (parameters.enabled) {
         if(junction) loadScrub();
@@ -651,14 +662,19 @@ void WesternScene::updateTerrainOcclusion() {
         section.faded = false;
     if (occlusion_.enabled) {
         const auto p=occlusion_.player;
+        const bool reference=crossingArt::referenceAngle(occlusion_.camera);
         for (auto &section:terrain_) if (section.elevated && p.y-.85f<section.bounds.max.y-.15f) {
-            // main.js fadeTrestle() is defined for the original 45°/43°
-            // camera. Rotating the native camera changes which side is behind
-            // the span, so use the real body rays for those views.
-            if(section.deck && crossingArt::referenceAngle(occlusion_.camera)) {
-                section.faded=crossingArt::underTrestle(sub(p,{0,.95f,0}));
+            // main.js at ffc1a9f gives only the span its fadeTrestle
+            // materials. A handrail across a shoulder leaves the stair solid.
+            if(reference) {
+                section.faded=section.deck && crossingArt::underTrestle(sub(p,{0,.95f,0}));
                 continue;
             }
+            // Roughshod also allows turning the camera. Only fade an
+            // obstructing side while the player stands on this flight.
+            if(section.approach==TerrainChunk::Approach::Surface &&
+               p.x>=section.bounds.min.x && p.x<=section.bounds.max.x &&
+               p.z>=section.bounds.min.z && p.z<=section.bounds.max.z)continue;
             section.faded=occlusion_.intersects(section.bounds) &&
                           occlusion_.blocks(section.mesh,MatrixIdentity());
         }
