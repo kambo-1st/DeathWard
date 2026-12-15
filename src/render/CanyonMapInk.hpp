@@ -5,30 +5,36 @@
 #include <bit>
 
 namespace dw::canyonInk {
-// SVG drop shadows and canvas blur use three area passes. The middle
-// two-tap offset is reversed on even windows so the blur stays centred.
+// The three boxes form a single kernel on each axis. Round only after
+// the third sum so faint coverage survives until the final division.
 using Mask=std::vector<unsigned char>;
 inline void blur(Mask &values,int w,int h,float sigma) {
     const int d=std::max(1,int(std::floor(sigma*3*std::sqrt(2*Pi)/4+.5f)));
+    if(d==1)return;
+    const int left=d/2,right=(d-1)/2;
+    const int64_t area=int64_t(d)*d*(2*left+1);
     Mask scratch(values.size());
-    auto axis=[&](const Mask &src,Mask &dest,int width,int height,int before,int after) {
-        const int size=before+after+1;
-        for(int y=0;y<height;++y) {
-            const auto *line=src.data()+y*width;
-            int sum=0;
+    std::vector<int64_t> first(std::max(w,h)),second(first.size());
+    auto axis=[&](const Mask &src,Mask &dest,int width,int height) {
+        auto slide=[&](const auto *line,int before,int after,auto emit) {
+            int64_t sum=0;
             for(int i=0;i<after && i<width;++i)sum+=line[i];
             for(int x=0;x<width;++x) {
                 if(x+after<width)sum+=line[x+after];
                 if(x>before)sum-=line[x-before-1];
-                dest[x*height+y]=static_cast<unsigned char>((sum+size/2)/size);
+                emit(x,sum);
             }
+        };
+        for(int y=0;y<height;++y) {
+            slide(src.data()+y*width,left,right,[&](int x,int64_t sum){first[x]=sum;});
+            slide(first.data(),right,left,[&](int x,int64_t sum){second[x]=sum;});
+            slide(second.data(),left,left,[&](int x,int64_t sum){
+                dest[x*height+y]=static_cast<unsigned char>((sum+area/2)/area);
+            });
         }
     };
-    for(int i=0;i<3;++i) {
-        const int left=d/2-(d%2==0 && i==1),right=d/2-(d%2==0 && i==0);
-        axis(values,scratch,w,h,left,right);
-        axis(scratch,values,h,w,left,right);
-    }
+    axis(values,scratch,w,h);
+    axis(scratch,values,h,w);
 }
 
 inline unsigned char byte(float x) {return static_cast<unsigned char>(std::clamp(x+.5f,0.f,255.f));}
@@ -170,23 +176,8 @@ class Canvas {
             return inside;
         };
     }
-    void circle(Vector2 p,float r,Color color,float inner=0) {
-        if(inner>0 && r-inner<1) {
-            // Thin SVG outlines use the same coverage rule as a trail.
-            // Four chords per quadrant keep the maximum deviation below
-            // 1/8 pixel for the largest subpixel-stroked radius (5.5).
-            const float middle=(inner+r)*.5f;
-            const Vector2 first{p.x+middle,p.y};
-            auto a=first;
-            for(int j=1;j<=16;++j) {
-                const float angle=2*Pi*j/16;
-                const Vector2 b=j==16?first:Vector2{p.x+middle*std::cos(angle),p.y+middle*std::sin(angle)};
-                hairline(a,b,r-inner,color);
-                a=b;
-            }
-            return;
-        }
-        fill(p,r,r,[=](float x,float y){const float d=x*x+y*y;return d<=r*r && d>=inner*inner;});
+    void circle(Vector2 p,float r,Color color) {
+        fill(p,r,r,[=](float x,float y){return x*x+y*y<=r*r;});
         paint(color);
     }
     void triangle(Vector2 p,float scale,float stroke,Color color) {
@@ -265,16 +256,62 @@ class Canvas {
         // Both drop-shadow filters use a one-pixel vertical offset.
         for(int i=w;i<w*h;++i) {
             auto &p=output[i];
-            const float shadow=alpha[i-w]*(1-p.a/255.f);
-            const float a=p.a+shadow;
-            if(a>0) p={byte((p.r*p.a+tint.r*shadow)/a),byte((p.g*p.a+tint.g*shadow)/a),
-                       byte((p.b*p.a+tint.b*shadow)/a),byte(a)};
+            const int shadow=alpha[i-w];
+            if(!shadow || p.a==255)continue;
+            // CSS multiplies the shadow tint by its own alpha *before*
+            // covering it with the path. Convert back to straight RGBA
+            // for raylib. Account for rounding in the final GL blend.
+            const int inverse=256-p.a;
+            const int a=p.a+shadow*inverse/256;
+            auto channel=[&](int front,int back) {
+                const int premul=(front*p.a+127)/255+(back*shadow+127)/255*inverse/256;
+                return byte((premul-.5f)*255/a+.5f);
+            };
+            p={channel(p.r,tint.r),channel(p.g,tint.g),channel(p.b,tint.b),static_cast<unsigned char>(a)};
         }
         return output;
     }
 };
 
 class Mini : private Canvas {
+    // The source SVG circles keep their viewBox radii. Approximate the
+    // browser's quadratic subdivision *after* scaling to device pixels.
+    // A quarter circle has rational weight sqrt(1/2). Split at 45 degrees
+    // if replacing that weight by 1 would exceed 1/4 px conic error.
+    static std::array<Vector2,16> ring(Vector2 p,float radius,bool thin) {
+        constexpr float h=.7071067812f;
+        const bool split=radius*(1-h)>(1+h)*h;
+        const bool two=!split && (thin || radius<2.5f);
+        std::array<Vector2,16> points{};
+        points[0]={1,0};
+        points[2]=split?Vector2{h,h}:Vector2{.75f,.75f};
+        // Midpoints of the two 45 degree arcs, or the quarter points
+        // of a single quadratic with control point (1,1).
+        points[1]=split?Vector2{(3+h)*.25f,(5*h-2)*.25f}:Vector2{.9375f,.4375f};
+        points[3]={points[1].y,points[1].x};
+        for(int j=4;j<16;++j)points[j]={-points[j-4].y,points[j-4].x};
+        for(int j=0;j<16;++j) {
+            auto &q=points[j];
+            if(two && (j&1)) {q=points[j-1];continue;}
+            q={p.x+radius*q.x,p.y+radius*q.y};
+            if(thin)q={std::floor(q.x*64)/64,std::floor(q.y*64)/64};
+        }
+        return points;
+    }
+    void markerDisc(Vector2 p,float radius,float width,Color color) {
+        if(width>0 && width<1) {
+            const auto v=ring(p,radius,true);
+            for(size_t j=0;j<v.size();++j)hairline(v[j],v[(j+1)%v.size()],width,color);
+            return;
+        }
+        const auto outer=contour(ring(p,radius+width*.5f,false));
+        const auto inner=contour(ring(p,radius-width*.5f,false));
+        const float extent=radius+width*.5f+.125f;
+        fill(p,extent,extent,[&](float x,float y) {
+            return outer(p.x+x,p.y+y) && (width==0 || !inner(p.x+x,p.y+y));
+        });
+        paint(color);
+    }
   public:
     static constexpr int Border=8;
     explicit Mini(int side):Canvas(side+2*Border,side+2*Border) {}
@@ -354,9 +391,9 @@ class Mini : private Canvas {
                 triangle(p,scale,0,color);
                 triangle(p,scale,.5f,ink);
             } else {
-                float radius=i==here?5.5f:3.5f;
-                circle(p,radius*scale,color);
-                circle(p,(radius+.5f)*scale,ink,(radius-.5f)*scale);
+                const float radius=(i==here?5.5f:3.5f)*scale;
+                markerDisc(p,radius,0,color);
+                markerDisc(p,radius,scale,ink);
             }
         }
         using C=CanyonCrossing;

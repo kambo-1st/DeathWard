@@ -1,0 +1,25 @@
+map-range previous · 192 comparisons, 0 outside limits, mean ink error 2.126198, max 3.994771, min overlap 90.748588%, mean crop error 0.217247
+map-range current · 192 comparisons, 0 outside limits, mean ink error 1.222688, max 2.589342, min overlap 94.117647%, mean crop error 0.129551
+map-snap previous · 192 comparisons, 0 outside limits, mean ink error 2.088041, max 3.793744, min overlap 90.748588%, mean crop error 0.209207
+map-snap current · 192 comparisons, 0 outside limits, mean ink error 1.230677, max 2.823142, min overlap 94.838213%, mean crop error 0.126496
+atlas previous · 20 comparisons, 0 outside limits, mean ink error 1.797359, max 3.067164, min overlap 93.459552%, mean crop error 0.266466
+atlas current · 20 comparisons, 0 outside limits, mean ink error 1.131509, max 1.711684, min overlap 95.579399%, mean crop error 0.169014
+All previous · 404 comparisons, 0 outside limits, mean ink error 2.091785, max 3.994771, min overlap 90.748588%, mean crop error 0.215863
+All current · 404 comparisons, 0 outside limits, mean ink error 1.221971, max 2.823142, min overlap 94.117647%, mean crop error 0.130053
+Overlap higher 393
+Overlap equal 4
+Overlap lower 7
+38-13-75-entry-701-sand -0.326796 percentage points
+879-15-150-upper-701-dark -0.267951 percentage points
+42-9-110-upper-701-sand -0.230017 percentage points
+42-9-110-entry-701-sand -0.065958 percentage points
+72-10-75-upper-1409-sand -0.065071 percentage points
+13-11-110-upper-968-sand -0.040338 percentage points
+15-12-150-entry-768-sand -0.002644 percentage points
+PASS 404 matching source images and desktop pairs, lower mean absolute colour error in all 404
+damaged Linux 0.971726 0.989485 0.1396 Windows 0.970472 0.989146 0.139562
+cooldown Linux 0.710241 0.990361 0.118719 Windows 0.71004 0.990361 0.118783
+full-640 Linux 0.632719 0.990377 0.125746 Windows 0.631115 0.990377 0.125538
+full-1280 Linux 0.709525 0.990665 0.118554 Windows 0.709425 0.990665 0.118605
+full-1920 Linux 0.942101 0.992004 0.138053 Windows 0.942193 0.992004 0.138021
+Published 101 matched triplets

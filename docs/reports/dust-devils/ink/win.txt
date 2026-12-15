@@ -1,0 +1,122 @@
+win
+55f7ae56baa3aca5dad7ad5396467445a89fb7988af35f7a740cf544abd87be9  /mnt/e/Roughshod/canyon-transfer/ink/cmake/Release/deathward.exe
+ 1/20 Test #191: canyon_crossing ..................   Passed    2.09 sec
+ 2/20 Test #193: canyon_camera ....................   Passed    7.60 sec
+ 3/20 Test #190: canyon_junction ..................   Passed   12.17 sec
+ 4/20 Test #194: canyon_dust ......................   Passed    4.59 sec
+ 5/20 Test #192: canyon_encounter .................   Passed   14.54 sec
+ 6/20 Test #195: canyon_camp ......................   Passed   12.69 sec
+ 7/20 Test #196: canyon_actors ....................   Passed   25.91 sec
+ 8/20 Test #197: canyon_mines .....................   Passed   26.33 sec
+ 9/20 Test #206: canyon_fire_walk .................   Passed    4.06 sec
+10/20 Test #208: canyon_river_stair ...............   Passed    6.63 sec
+11/20 Test #209: canyon_river_turn ................   Passed   12.96 sec
+12/20 Test #210: canyon_river_key .................   Passed    6.45 sec
+13/20 Test #198: canyon_expedition ................   Passed   48.55 sec
+14/20 Test #212: canyon_atlas .....................   Passed   11.34 sec
+15/20 Test #213: canyon_route_preview .............   Passed    8.93 sec
+16/20 Test #211: canyon_river_map .................   Passed   28.23 sec
+17/20 Test #214: canyon_route_trip ................   Passed    9.61 sec
+18/20 Test #207: canyon_ford ......................   Passed   67.80 sec
+19/20 Test #215: canyon_floor .....................   Passed   32.17 sec
+20/20 Test #216: canyon_floor_sweep ...............   Passed  144.37 sec
+100% tests passed, 0 tests failed out of 20
+Total Test time (real) = 248.00 sec
+
+Full campaigns and recording checks
+PASS record seed 42 floors 7 fights 49 visits 84
+TRAIL -outlaw floor 1 room 5 tick 36 actor 7 type 10.0 state 0 flash 0 height 85 roll 0 attack -1 reveal 0
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS record seed 38 floors 5 fights 36 visits 61
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS record seed 81 floors 6 fights 43 visits 72
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS identical EXIT and campaign summaries across both platforms and the earlier Silhouette and Markers builds
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+Saved sites and travel
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS reopened 5 canyon previews
+
+Quick map and full map checks
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 1.2226881746513147 max 2.589341640472412 min IoU 0.9411764705882353 whole crop MAE 0.12955094093922526
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 1.2306772459608812 max 2.823141574859619 min IoU 0.948382126348228 whole crop MAE 0.12649596051778644
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+max viewport error 0.0 projection 8.418038397249776e-05
+active ink MAE avg 1.131509429216385 max 1.7116843461990356 min IoU 0.955793991416309 whole crop MAE 0.1690144632011652
+max alpha MAE 0.012808012776076794 min IoU 0.9984221203696747 max board MAE 1.6254537105560303
+PASS 15 route previews and deselections at five viewport sizes
+
+Launcher checks
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Route, private route save, opened, closed successfully, original SHA-256 unchanged
+PASS Outlaws, private outlaw save, opened, closed successfully, original SHA-256 unchanged
+PASS Dust, private dust save, opened, closed successfully, original SHA-256 unchanged
+PASS Tether, private tether save, opened, closed successfully, original SHA-256 unchanged
+PASS Rail Yard, private rail-yard save, opened, closed successfully, original SHA-256 unchanged
+PASS Guardian, private guardian save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 1, private layout-42-9-110 save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+Scanned E:\Roughshod\canyon-transfer\work\ink-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\ink-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\ink-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.

@@ -8,6 +8,29 @@ struct CanyonAtlasChecks {
     using Path=std::filesystem::path;
     using C=CanyonCrossing;
     using Map=CanyonMap;
+    static void mapBlur() {
+        // The SVG's 2px shadow has box widths 4, 4 and 5. Their
+        // convolution is symmetric, with a single rounding per axis.
+        constexpr int w=33,h=25;
+        constexpr int kernel[]{1,3,6,10,13,14,13,10,6,3,1};
+        canyonInk::Mask original(w*h);
+        for(int y=6;y<19;++y)for(int x=6;x<27;++x)
+            original[y*w+x]=static_cast<unsigned char>((13*x+29*y+41*x*y)%256);
+        auto mask=original;
+        canyonInk::blur(mask,w,h,0);
+        junction::require(mask==original,"map zero blur");
+        canyonInk::blur(mask,w,h,2);
+        for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
+            int vertical=0;
+            for(int j=std::max(-y,-5);j<=std::min(h-1-y,5);++j) {
+                int horizontal=0;
+                for(int i=std::max(-x,-5);i<=std::min(w-1-x,5);++i)
+                    horizontal+=kernel[i+5]*original[(y+j)*w+x+i];
+                vertical+=kernel[j+5]*((horizontal+40)/80);
+            }
+            junction::require(mask[y*w+x]==(vertical+40)/80,"map shadow coverage");
+        }
+    }
     // The survey uses world coordinates. Rotate the samples with each
     // bridge and read both the terrain photo and the composited map.
     static std::vector<unsigned char> river(const Renderer &renderer,const Game &game) {
@@ -345,6 +368,7 @@ struct CanyonAtlasChecks {
 
     static void run(const Path &directory,const Path &out,bool routesOnly=false) {
         using junction::require;
+        mapBlur();
         Game game(directory/"atlas-campaign.save");
         game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
         game.rememberBalancePreset();
