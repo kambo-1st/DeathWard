@@ -1,0 +1,17 @@
+system	view	changed_pixels	mean_rgb_error	over_20	peak
+linux	ford	85543	0.125677	5	43
+linux	ford-deck	89059	0.131755	129	149
+linux	ford-bank	90189	0.137286	125	148
+linux	ford-falls	140454	0.175087	124	148
+linux	shore	22780	0.031168	324	164
+linux	shore-deck	143660	0.063478	1	53
+linux	shore-bank	156418	0.070777	1	38
+linux	shore-falls	147074	0.067601	0	19
+win	ford	84771	0.112208	5	41
+win	ford-deck	90276	0.161689	129	148
+win	ford-bank	91440	0.170292	125	148
+win	ford-falls	144725	0.225294	124	148
+win	shore	47746	0.040761	324	164
+win	shore-deck	55775	0.020839	2	54
+win	shore-bank	51338	0.019444	1	39
+win	shore-falls	46203	0.017707	0	17

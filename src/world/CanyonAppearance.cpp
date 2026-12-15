@@ -1,4 +1,5 @@
 #include "world/CanyonAppearance.hpp"
+#include "world/CanyonSurfaceCuts.hpp"
 #include "world/PitGeometry.hpp"
 #include "core/VisualSettings.hpp"
 #include "world/CliffWallTopology.hpp"
@@ -218,6 +219,13 @@ float CanyonAppearance::height(float x, float z) const {
 }
 
 void CanyonAppearance::indexFacets() { indexSurface(*this); }
+void CanyonAppearance::stitchBanks() {
+    if(!bankCuts)return;
+    std::vector<CanyonSurfaceTriangle> scratch;
+    bankCuts->apply(*this,scratch);
+    bankCuts.reset();
+    indexFacets();
+}
 
 bool CanyonAppearance::nearWater(Vector3 p) const {
     int x=int(std::floor((p.x-surface.x)/surface.step)),z=int(std::floor((p.z-surface.z)/surface.step));
@@ -451,6 +459,7 @@ CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualPar
     const auto &source = *arena.canyon;
     if (const auto *mesh = source.basin()) {
         out=*mesh;
+        out.stitchBanks();
         cutFloorPits(out,arena.secretPits);
         if(arena.rails) {
             // The authored rail network arrives after the survey. Keep its

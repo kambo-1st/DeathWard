@@ -1,6 +1,7 @@
 #include "combat/Simulation.hpp"
 #include "canyon_motion_checks.hpp"
 #include "canyon_road_checks.hpp"
+#include "canyon_surface_coverage.hpp"
 #include "canyon_test_route.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/CanyonLandings.hpp"
@@ -8,6 +9,7 @@
 #include "render/CanyonMapInk.hpp"
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <stdexcept>
 #include <string>
 
@@ -18,6 +20,83 @@ void check(bool ok,const std::string &message) {
     if(!ok)throw std::runtime_error(message);
 }
 constexpr std::pair<int,int> riverCases[]={{8,9},{14,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}};
+// Screenshots can miss a T-junction at a bank or a subpixel shelf. Count
+// the actual directed edges of the entire survey, without snapping points.
+void surveySeams(int seed,int count,int percent,bool river) {
+    FloorDimensions d;
+    d.canyonJunction=d.canyonCrossing=d.smallerRooms=true;
+    d.canyonRooms=count;
+    d.minHalfTiles=percent==75?5:percent==150?10:7;
+    d.maxHalfTiles=percent==75?5:percent==150?10:9;
+    d.roomSizeScale=percent/100.f;
+    Arena arena(seed,MissionTheme::Canyon,river,false,StoryRoom::None,count,d);
+    const auto &t=*arena.canyon;
+    // Inspect the surface before separate cutouts for secret pits and rails.
+    auto mesh=*t.basin();
+    mesh.stitchBanks();
+    check(mesh.ford.has_value()==river,"unexpected river state");
+    using Point=std::array<float,3>;
+    struct Edge { Point a,b; bool forward; };
+    std::vector<Edge> edges;
+    edges.reserve(mesh.triangles.size()*3);
+    size_t flat=0,unpaired=0,invalid=0;
+    for(const auto &face:mesh.triangles) {
+        const auto &[a,b,c]=face.vertices;
+        const auto u=sub(b,a),v=sub(c,a);
+        if(double(u.y)*v.z==double(u.z)*v.y && double(u.z)*v.x==double(u.x)*v.z &&
+           double(u.x)*v.y==double(u.y)*v.x)++flat;
+        for(int i=0;i<3;++i) {
+            const auto &p=face.vertices[i],&q=face.vertices[(i+1)%3];
+            check(std::isfinite(p.x+p.y+p.z),"nonfinite survey vertex");
+            const Point first{p.x,p.y,p.z},second{q.x,q.y,q.z};
+            edges.push_back({std::min(first,second),std::max(first,second),first<second});
+        }
+    }
+    std::sort(edges.begin(),edges.end(),[](const Edge &a,const Edge &b){
+        return a.a==b.a?a.b<b.b:a.a<b.a;
+    });
+    auto outside=[&](Point p) {
+        // The source jitters grid corners by up to 0.34 world units.
+        return p[0]<t.x+.4f || p[2]<t.z+.4f || p[0]>t.x+(t.width-1)*t.step-.4f ||
+               p[2]>t.z+(t.depth-1)*t.step-.4f;
+    };
+    std::map<Point,Point> rim;
+    for(size_t i=0,end;i<edges.size();i=end) {
+        const auto &e=edges[i];
+        end=i+1;
+        while(end<edges.size() && edges[end].a==e.a && edges[end].b==e.b)++end;
+        if(end-i==1) {
+            if(!outside(e.a) || !outside(e.b))++unpaired;
+            else if(!rim.emplace(e.forward?e.a:e.b,e.forward?e.b:e.a).second)++invalid;
+        } else if(end-i!=2 || e.forward==edges[i+1].forward)++invalid;
+    }
+    const auto perimeter=rim.size();
+    check(perimeter>=size_t(2*(t.width+t.depth-2)),"missing outer grid");
+    const auto start=rim.begin()->first;
+    auto p=start;
+    do {
+        const auto next=rim.at(p);
+        rim.erase(p);
+        p=next;
+    } while(p!=start);
+    std::cout<<seed<<' '<<count<<' '<<percent<<' '
+             <<(!river?"dry":t.riverKind==CanyonRiverKind::Boundary?"boundary":"interior")
+             <<' '<<mesh.triangles.size()<<' '<<perimeter<<' '<<unpaired<<' '<<invalid<<' '<<flat<<std::endl;
+    check(rim.empty() && !unpaired && !invalid && !flat,"open, overlapping or collapsed terrain");
+}
+void riverSeams() {
+    std::cout<<"seed rooms scale type faces perimeter unpaired invalid flat\n";
+    for(auto [seed,count]:riverCases)for(int scale:{75,110,111,150})for(bool river:{false,true})
+        surveySeams(seed,count,scale,river);
+    // Rounding at distant shelves and a boundary river levelling a vertical face.
+    surveySeams(10,9,75,false);
+    surveySeams(34,12,75,false);
+    surveySeams(81,10,119,true);
+    surveySeams(93,15,150,true);
+    surveySeams(132,12,111,true);
+    surveySeams(134,14,99,true);
+    std::cout<<"PASS 78 continuous surveys\n";
+}
 void riverTravel(std::ostream *samples) {
     constexpr float radius=pedestalGeometry::PlayerRadius;
     int coast=0,bends=0,deep=0,wade=0;
@@ -351,6 +430,27 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--river-coverage") {
+        SetTraceLogLevel(LOG_WARNING);
+        SetConfigFlags(FLAG_WINDOW_HIDDEN);
+        InitWindow(1280,800,"Terrain coverage");
+        try {
+            std::cout<<"seed quarter_turn step holes first_x first_y\n";
+            int holes=canyonSurface::measure(canyon(14,1.1f,7,9,9),14,CanyonRiverKind::Boundary);
+            holes+=canyonSurface::measure(canyon(42,1.1f,7,9,14),42,CanyonRiverKind::Interior);
+            check(holes==0,"background visible through the terrain");
+            CloseWindow();
+            return 0;
+        } catch(const std::exception &e) {
+            std::cerr<<"FAIL "<<e.what()<<std::endl;
+            CloseWindow();
+            return 1;
+        }
+    }
+    if(argc==2 && std::string(argv[1])=="--river-seams") {
+        try {riverSeams();return 0;}
+        catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}
+    }
     if(argc==2 && std::string(argv[1])=="--fires") {
         try {
             walkIntoCamp();

@@ -1,0 +1,2 @@
+seed 14 centre -73.6164 -26.9943 faces 40150 frames 128 affected 0 background pixels 0
+seed 42 centre -4.25923 19.9504 faces 40749 frames 128 affected 0 background pixels 0

@@ -1,0 +1,19 @@
+Initial attempt with river subdivision applied to the contact mesh
+linux
+EXIT floor-4 fights 6 visits 12 commands 18384 dodges 5 items 9 hp 1 funds 61 snapshot 99930
+EXIT floor-4 fights 6 visits 12 commands 18384 dodges 5 items 9 hp 1 funds 61 snapshot 99930
+FAIL Canyon junction: buffalo charge -stampede
+win
+EXIT floor-4 fights 6 visits 12 commands 19866 dodges 6 items 9 hp 1 funds 73 snapshot 99962
+FAIL Canyon junction: died while walking through room 7
+Original CanyonJunction.cpp with the other changes in place on Linux
+EXIT floor-4 fights 6 visits 12 commands 18384 dodges 5 items 9 hp 1 funds 61 snapshot 99930
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-4 fights 6 visits 12 commands 18384 dodges 5 items 9 hp 1 funds 61 snapshot 99930
+FAIL Canyon junction: buffalo charge -stampede
+Original CanyonTerrain.cpp with the other changes in place on Linux
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS previous floor, replay and 338 actor summaries with original river contact

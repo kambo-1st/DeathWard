@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Riverbanks and cliffs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:18px clamp(12px,3vw,44px) 40px;max-width:1270px;background:#1a2222;color:#fcefd7;font:16px/1.45 system-ui,sans-serif}
+header,nav,.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+header{color:#d8b576;font-size:.88rem;text-transform:uppercase;letter-spacing:.07em;padding-bottom:15px;border-bottom:1px solid #49534d}
+h1{font:600 clamp(1.6rem,4vw,2.4rem)/1.14 Georgia,serif;margin:22px 0 12px}
+a{color:#8fddc8}button{color:inherit;background:#253131;border:1px solid #53615b;padding:8px 13px;border-radius:4px;font:inherit;cursor:pointer}
+nav{justify-content:flex-start}button:hover{border-color:#f6cb86}button[aria-pressed=true]{color:#182321;background:#f4c578;border-color:#f4c578}
+p{margin:10px 0 16px;color:#c7cfc2;max-width:88ch}
+figure{margin:0;position:relative;cursor:ew-resize;touch-action:pan-y;background:#121b1c;aspect-ratio:8/5;overflow:hidden;--cut:50%}
+figure img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#earlier{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure::after{content:'';position:absolute;left:var(--cut);top:0;bottom:0;border-left:2px solid #fff9db;box-shadow:0 0 6px #000b}
+.tools{margin:8px 0 20px;display:grid;grid-template-columns:auto minmax(50px,1fr) auto;font-size:.9rem}
+input{width:100%;accent-color:#7fd3b8}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{padding:16px 0;border-top:1px solid #49534d}
+h2{font-size:1.28rem;margin:0}strong{color:#89dbc3}
+@media(max-width:600px){button{padding:7px 8px;font-size:14px}.tools{font-size:.77rem}header{font-size:.75rem}}
+</style>
+<header>Roughshod · Bedrock <a href="../review.html">Canyon playtest</a></header>
+<h1>Riverbanks and cliffs</h1>
+<nav aria-label="Location">
+<button id="shore">Boundary falls</button><button id="ford">Interior crossing</button>
+<button id="entrance">Cliff entrance</button><button id="bend">Stair bend</button>
+</nav>
+<p id="intro"></p>
+<figure><img id="current" alt=""><img id="earlier" alt=""></figure>
+<div class="tools"><button id="left"></button><input id="cut" type="range" min="0" max="100" aria-label="Reveal left image"><button id="right">Bedrock</button></div>
+<section aria-live="polite">
+<h2 id="heading"></h2>
+<p id="note"></p>
+<a id="a">Open left image</a> · <a id="b">Open right image</a> · <button id="reset">Show both</button>
+</section>
+<script>
+const find=id=>document.getElementById(id);
+const pair={
+ shore:['shore-falls','Seed 14 · Play Boundary.cmd. Follow the sandstone to the right of the falling water.','322','117'],
+ ford:['ford','Seed 42 · Play River.cmd. Follow the waterline past the near end of the wooden bridge.','412','123'],
+ entrance:['entrance-75-rooms14-seed42','Seed 42 · Fourteen rooms at 75%. Compare the shelves around the entrance.'],
+ bend:['bend-110-floor','Seed 42 · Fifteen rooms at 110%. Compare the facets beside the stair approach.']
+};
+const box=document.querySelector('figure'),cut=find('cut');
+function reveal(v){
+ cut.value=Math.round(Math.max(0,Math.min(100,v)));
+ box.style.setProperty('--cut',cut.value+'%');
+}
+function show(){
+ const key=Object.hasOwn(pair,location.hash.slice(1))?location.hash.slice(1):'shore';
+ const [file,intro,holes,frames]=pair[key];
+ for(const k of Object.keys(pair)) find(k).setAttribute('aria-pressed',String(k===key));
+ const label=holes?'Horizon':'Dust Devils';
+ find('left').textContent=label;
+ find('intro').textContent=intro+' Drag the divider or use the slider.';
+ find('earlier').src=find('a').href=holes?file+'-before.png':'../survey/'+file+'-dust-devils.png';
+ find('current').src=find('b').href=holes?file+'.png':'../survey/'+file+'-roughshod.png';
+ find('earlier').alt=label+' · '+intro;
+ find('current').alt='Bedrock · '+intro;
+ find('heading').textContent=holes?'Terrain coverage in 128 camera positions':'Matched cliff renders';
+ find('note').textContent=holes
+  ?'In a separate Linux test with water and props hidden, '+frames+' frames exposed '+holes+' background pixels in total. The new surface exposed zero. These gameplay screenshots include animated water and the FPS counter, so both can vary between captures.'
+  :'The same camera looks at two renderings of the survey. The left image runs the Dust Devils source. The right uses the main Roughshod renderer. Ground material and the shadow buffer remain native. Actors and props are hidden for this check.';
+ reveal(50);
+}
+for(const key of Object.keys(pair))find(key).onclick=()=>location.hash=key;
+find('left').onclick=()=>reveal(100);
+find('right').onclick=()=>reveal(0);
+find('reset').onclick=()=>reveal(50);
+cut.oninput=()=>reveal(cut.value);
+function drag(e){const r=box.getBoundingClientRect();reveal(100*(e.clientX-r.left)/r.width)}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)};
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)};
+addEventListener('hashchange',show);show();
+</script>
+</html>

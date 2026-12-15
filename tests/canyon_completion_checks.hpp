@@ -360,7 +360,10 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
 inline void inspectRailYard(const Arena &arena) {
     const auto &yard=*arena.rails;
     const auto scene=buildCanyonAppearance(arena);
-    const auto &source=*arena.canyon->basin();
+    // Compare the same display mesh immediately before and after the pit
+    // cuts. Collision facets deliberately omit the linear bank subdivisions.
+    auto source=*arena.canyon->basin();
+    source.stitchBanks();
     auto expected=source.triangles.begin();
     for(const auto &face:scene.triangles)if(face.rock) {
         while(expected!=source.triangles.end()&&!expected->rock)++expected;
@@ -375,7 +378,7 @@ inline void inspectRailYard(const Arena &arena) {
         auto p=mul(add(pit.min,pit.max),.5f);
         p.y=.85f;
         require(arena.blocked(p,.48f),"rail pit collision");
-        if(source.height(p.x,p.z)>.1f)continue;
+        if(arena.canyon->basin()->height(p.x,p.z)>.1f)continue;
         ++visible;
         require(std::abs(scene.height(p.x,p.z)-pit.min.y)<.001f,"visible ground cut to rail pit");
     }

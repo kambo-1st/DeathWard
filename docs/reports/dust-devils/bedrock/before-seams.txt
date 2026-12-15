@@ -1,0 +1,4 @@
+seed rooms scale type faces perimeter unpaired invalid flat
+8 9 75 dry 218810 1202 0 0 0
+8 9 75 interior 223460 1202 3794 0 0
+FAIL open, overlapping or collapsed terrain

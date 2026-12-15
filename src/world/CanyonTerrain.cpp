@@ -4,6 +4,7 @@
 #include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
 #include "world/SourceShopHeart.hpp"
+#include "world/CanyonSurfaceCuts.hpp"
 #include <memory>
 
 namespace dw {
@@ -380,29 +381,30 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         }
         return h;
     };
-    // Bisect only edges that straddle the waterline. Both incident faces
-    // use the same endpoint test and the same bed function at each midpoint.
-    // The dry skyline and every unaffected donor facet stay unchanged.
+    // Both incident faces resample an edge that crosses the waterline.
+    // On the third edge only one face may refine. Save its linear midpoint
+    // so the coarser neighbour can use that exact vertex as well.
+    auto cuts=std::make_shared<CanyonSurfaceCuts>(field);
     struct Vertex { Vector3 source,bed; };
     auto vertex=[&](Vector3 p) {return Vertex{p,{p.x,carve(p),p.z}};};
     auto original=std::move(mesh.triangles);
     mesh.triangles.reserve(original.size());
-    auto emit=[&](auto &&self,const CanyonSurfaceTriangle &face,std::array<Vertex,3> v,int levels)->void {
+    auto emit=[&](auto &&self,size_t cell,const CanyonSurfaceTriangle &face,std::array<Vertex,3> v,int levels)->void {
         constexpr float water=CanyonTerrain::WaterLevel;
         const bool wet=v[0].bed.y<water;
         if(levels>0 && (wet!=(v[1].bed.y<water) || wet!=(v[2].bed.y<water))) {
-            // Four children halve every edge. Keep uncut edges linear so
-            // that a dry neighbour never needs to subdivide for this one.
             auto midpoint=[&](Vertex a,Vertex b) {
                 auto p=mul(add(a.source,b.source),.5f);
                 if((a.bed.y<water)!=(b.bed.y<water))return vertex(p);
-                return Vertex{p,mul(add(a.bed,b.bed),.5f)};
+                const auto mid=mul(add(a.bed,b.bed),.5f);
+                cuts->insert(cell,a.bed,b.bed,mid);
+                return Vertex{p,mid};
             };
             const auto ab=midpoint(v[0],v[1]),bc=midpoint(v[1],v[2]),ca=midpoint(v[2],v[0]);
-            self(self,face,{v[0],ab,ca},levels-1);
-            self(self,face,{ab,v[1],bc},levels-1);
-            self(self,face,{ca,bc,v[2]},levels-1);
-            self(self,face,{ab,bc,ca},levels-1);
+            self(self,cell,face,{v[0],ab,ca},levels-1);
+            self(self,cell,face,{ab,v[1],bc},levels-1);
+            self(self,cell,face,{ca,bc,v[2]},levels-1);
+            self(self,cell,face,{ab,bc,ca},levels-1);
             return;
         }
         auto part=face;
@@ -412,7 +414,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         if(part.rock && std::all_of(part.vertices.begin(),part.vertices.end(),[&](Vector3 p){
             return p.y<=.01f || (boundary && p.y<1.4f && dot(sub(p,f.centre),f.across)>0);
         }))part.rock=false;
-        mesh.triangles.push_back(part);
+        if(cuts->keep(cell,part.vertices[0],part.vertices[1],part.vertices[2]))mesh.triangles.push_back(part);
     };
     for(size_t cell=0;cell+1<mesh.cellOffsets.size();++cell) {
         auto first=mesh.cellOffsets[cell];
@@ -420,10 +422,13 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         for(size_t i=first;i<mesh.cellOffsets[cell+1];++i) {
             const auto &face=original[i];
             const auto &v=face.vertices;
-            emit(emit,face,{vertex(v[0]),vertex(v[1]),vertex(v[2])},2);
+            emit(emit,cell,face,{vertex(v[0]),vertex(v[1]),vertex(v[2])},2);
         }
     }
     mesh.cellOffsets.back()=mesh.triangles.size();
+    // A linear split preserves shape but changes floating point intersection
+    // results. Do it only when preparing the ground and water draw meshes.
+    mesh.bankCuts=std::move(cuts);
     mesh.indexFacets();
     // Mark two extra cells around all wet
     // triangles for the short-step movement and placement fast path.

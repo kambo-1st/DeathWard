@@ -2,6 +2,7 @@
 #include "world/CanyonEncounter.hpp"
 #include "world/CanyonSurvey.hpp"
 #include "world/CanyonCliff.hpp"
+#include "world/CanyonSurfaceCuts.hpp"
 #include "world/CanyonPlan.hpp"
 #include "world/Dungeon.hpp"
 #include "world/SourceCombatRoom.hpp"
@@ -134,7 +135,8 @@ Polygon split(Polygon &remaining, double level) {
     return low;
 }
 
-void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom &random) {
+void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom &random,
+          CanyonSurfaceCuts &cuts,size_t cell) {
     if (poly.count < 3) return;
     const bool rock = band > 0;
     const auto &top = shelves[band], &base = shelves[rock ? band-1 : 0];
@@ -145,7 +147,7 @@ void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom 
         return Vector3{float(p.x), float(h*p.h), float(p.z)};
     };
     auto addFacet=[&](Vector3 a,Vector3 b,Vector3 c,bool above) {
-        if ((b.z-a.z)*(c.x-a.x)==(b.x-a.x)*(c.z-a.z)) return;
+        if (!cuts.keep(cell,a,b,c)) return;
         mesh.triangles.push_back({{a,b,c},above,above?color:WHITE,above?gain:1.f});
     };
     const auto a=vertex(poly.points[0]);
@@ -517,7 +519,8 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
             samples.push_back(basinSample(i+left,j+top,uint32_t(seed),shapes,mesh.crossing?&*mesh.crossing:nullptr));
 
     CliffRandom colours{uint32_t(seed)};
-    auto triangle = [&](Sample a,Sample b,Sample c) {
+    CanyonSurfaceCuts cuts(grid);
+    auto triangle = [&](Sample a,Sample b,Sample c,size_t cell) {
         const double lo=std::min({a.d,b.d,c.d}),hi=std::max({a.d,b.d,c.d});
         for (size_t k=0;k<std::size(shelves);++k) {
             if (lo>=shelves[k].distance || (k && hi<shelves[k-1].distance)) continue;
@@ -525,7 +528,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
             // progressively smaller polygon changes the fan and facet normals.
             Polygon poly{{a,b,c},3};
             if (k) split(poly,shelves[k-1].distance);
-            emit(mesh,split(poly,shelves[k].distance),k,colours);
+            emit(mesh,split(poly,shelves[k].distance),k,colours,cuts,cell);
         }
     };
     // Match the source's 20 by 20 patch traversal for colour draws. Preserve
@@ -536,12 +539,13 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
         for (int v=0;v+1<grid.depth;v+=20)
             for(int i=u;i<std::min(u+20,grid.width-1);++i)
                 for(int j=v;j<std::min(v+20,grid.depth-1);++j) {
-                    auto &range=ranges[size_t(j*(grid.width-1)+i)];
+                    const size_t cell=size_t(j*(grid.width-1)+i);
+                    auto &range=ranges[cell];
                     range.first=mesh.triangles.size();
                     const size_t p=size_t(j*grid.width+i);
                     const auto &a=samples[p],&b=samples[p+1],&c=samples[p+grid.width],&d=samples[p+grid.width+1];
-                    triangle(a,c,b);
-                    triangle(b,c,d);
+                    triangle(a,c,b,cell);
+                    triangle(b,c,d,cell);
                     range.second=mesh.triangles.size();
                 }
     {
@@ -552,6 +556,7 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
             mesh.triangles.insert(mesh.triangles.end(),source.begin()+first,source.begin()+last);
         }
         mesh.cellOffsets.push_back(mesh.triangles.size());
+        cuts.apply(mesh,source);
     }
     mesh.indexFacets();
     // Regular-grid consumers (bounds, navigation and ground detail) still need

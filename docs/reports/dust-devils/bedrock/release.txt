@@ -1,0 +1,6 @@
+Scanned E:\Roughshod\canyon-transfer\work\bedrock-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\bedrock-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\bedrock-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.
+ccaccb1c7fa4762efd357abca8ef9e5fd79547a8b0699e3a39f0bef9bbcfb66b  build/bedrock/deathward
+878f954c177610318d9688a499eb005a9ac9310ad2162857379326153aefa6ea  /mnt/e/Roughshod/canyon-transfer/bedrock/cmake/Release/deathward.exe

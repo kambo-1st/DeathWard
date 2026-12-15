@@ -3,7 +3,9 @@
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonFord.hpp"
 #include <filesystem>
+#include <memory>
 namespace dw {
+class CanyonSurfaceCuts;
 struct CanyonVisualParameters {
     bool enabled = true;
     bool irregularFacets = true;
@@ -47,6 +49,10 @@ struct CanyonAppearance {
     CanyonTerrain surface;
     std::optional<CanyonCrossing> crossing;
     std::optional<CanyonFord> ford;
+    // Keep the native contact planes intact. The visual copy uses the same
+    // bed with additional vertices along existing edges to close pixel gaps.
+    std::shared_ptr<const CanyonSurfaceCuts> bankCuts;
+    void stitchBanks();
     std::vector<unsigned char> waterCells;
     bool nearWater(Vector3 p) const;
     bool clearWater(Vector3 a,Vector3 b) const;
