@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characters at the crossing · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1060px;margin:0 auto;padding:clamp(12px,3vw,34px);background:#192323;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+a,small{color:#f2ca8b}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:12px 0 20px}
+p{color:#d7dfd8;max-width:81ch}
+button,select{font:inherit;color:inherit;border:1px solid #546d68;background:#203433;border-radius:6px;cursor:pointer;padding:7px 12px;max-width:100%}
+button[aria-pressed=true]{color:#1a2222;background:#efbe73;border-color:transparent}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+img{display:block;width:100%;height:auto;aspect-ratio:10/7;background:#0b1413;border-radius:5px}
+figure{margin:0}figcaption{margin-bottom:6px;font-weight:600}
+footer{padding-top:14px;border-top:1px solid #546d68;font-size:15px}
+@media(max-width:670px){main{grid-template-columns:1fr}body{font-size:15px}}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; WATERSHED</small><a href="../review.html">Canyon playtest</a></header>
+<h1>Characters at the crossing</h1>
+<nav aria-label="Comparison controls">
+<select id="view" aria-label="Scene"></select>
+<div><button id="win">Windows</button> <button id="linux">Linux</button></div>
+<button id="light" hidden>Firelight on</button>
+</nav>
+<main>
+<figure><figcaption>Dust Devils</figcaption><img id="left" alt=""></figure>
+<figure><figcaption id="caption">Roughshod</figcaption><img id="right" alt=""></figure>
+</main>
+<p id="note" aria-live="polite"></p>
+<footer><span>Seed 42 · Matched camera and foot position</span><a href="results.tsv">44 measurements per renderer</a></footer>
+<script>
+const scenes=[
+ ['coat-deck','Outlaw on the bridge','The pale hat stands out. The original figure averages slightly brighter than the planks and the Synty outlaw slightly darker. Both differences are small.'],
+ ['coat-lamp','Outlaw by the lantern','The coat and the ground are very close in brightness. Watch the outline of the hat against the lantern glow. Both spans are faded to 19% opacity.'],
+ ['coat-middle','Outlaw beside the camp','Compare the shrub behind the original figure with the open sand. Toggle the light to see how much of that difference remains. The flames stay visible in both views.',true],
+ ['bee-near','Bee beside the camp','The bee fills the ranged role. The camera and both characters are at the same offsets from their respective fires. Toggle the light to compare the wing and the sand behind it.',true],
+ ['bee-lamp','Bee by the lantern','The glow crosses the bee’s wings. The ranged cowboy in the original has stronger contrast here.'],
+ ['deck','Player on the bridge','Follow the dark coat against the timber planks. The two games retain their own models and shadows.'],
+ ['road','Player below the bridge','The same bridge fades above the player. The Roughshod coat is darker in the shadow of the span.'],
+ ['stairs','Player on the west stair','The fitted road puts a dark cliff behind the hat. Compare the background on the right of the stairs.']
+]
+const byId=id=>document.getElementById(id)
+for(const [id,title] of scenes)byId('view').add(new Option(title,id))
+let os='win',lit=true
+function render(){
+ const [id,title,note,fire]=scenes.find(s=>s[0]===location.hash.slice(1))||scenes[0]
+ byId('view').value=id
+ byId('note').textContent=note
+ byId('light').hidden=!fire
+ byId('light').textContent=lit?'Firelight on':'Firelight off'
+ byId('light').setAttribute('aria-pressed',String(lit))
+ for(const tag of ['win','linux'])byId(tag).setAttribute('aria-pressed',String(os===tag))
+ byId('caption').textContent='Roughshod · '+byId(os).textContent
+ const stem=id+(fire&&!lit?'-away':'')
+ for(const [side,tag] of [['left','source'],['right',os]]){
+  byId(side).src=stem+'-'+tag+'.webp'
+  byId(side).alt=(side==='left'?'Dust Devils':byId('caption').textContent)+' · '+title
+ }
+}
+byId('view').onchange=e=>location.hash=e.target.value
+for(const tag of ['win','linux'])byId(tag).onclick=()=>{os=tag;render()}
+byId('light').onclick=()=>{lit=!lit;render()}
+addEventListener('hashchange',()=>{lit=true;render()})
+render()
+</script>
+</html>
