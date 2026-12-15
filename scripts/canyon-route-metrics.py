@@ -9,16 +9,17 @@ import numpy as np
 from PIL import Image
 
 SIZES = {640: 480, 1024: 768, 1280: 800, 1368: 797, 1920: 1080}
+DISPLAYS = {1280: 720, 1366: 768, 1440: 900, 2560: 1440, 3840: 2160}
 ROUTES = {"climb": 159, "drop": 43, "return": 102}
 
 
-def measure(root, ref, name, model):
+def measure(root, ref, name, model, sizes=SIZES):
     data = json.loads((root / (name + ".json")).read_text())
     assert data == json.loads((ref / (name + ".json")).read_text())
     assert model["delta"] < .002 and len(data["route"]) == model["points"]
     width, height = data["width"], data["height"]
     route, size = name.split("-")
-    assert width == int(size) and height == SIZES[width] and model["points"] == ROUTES[route]
+    assert width == int(size) and height == sizes[width] and model["points"] == ROUTES[route]
     scale = min(width / 1586, height / 992)
     points = (np.array(data["route"]) - [793, 496]) * scale + [width / 2, height / 2]
     left, top = np.floor(points.min(axis=0)).astype(int) - 16
@@ -58,10 +59,12 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--reference", type=Path, help="Reuse a capture with the same room and camera inputs")
     parser.add_argument("--baseline", type=Path, help="Require lower mean error and higher overlap than this TSV")
+    parser.add_argument("--displays", action="store_true", help="Use the additional 720p through 4K viewport set")
     args = parser.parse_args()
     ref = args.reference or args.root
     observed = json.loads((ref / "reference.json").read_text())
-    assert set(observed) == {f"{route}-{size}" for size in SIZES for route in ROUTES}
+    sizes = DISPLAYS if args.displays else SIZES
+    assert set(observed) == {f"{route}-{size}" for size in sizes for route in ROUTES}
     if args.baseline:
         with args.baseline.open(newline="") as file:
             baseline = {r["View"]: r for r in csv.DictReader(file, delimiter="\t")}
@@ -69,7 +72,7 @@ if __name__ == "__main__":
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     writer.writerow(["View", "Points", "Projection error", "Changed pixels", "Mean RGB error", "Overlap", "Light overlap"])
     for case, values in observed.items():
-        row = measure(args.root, ref, case, values)
+        row = measure(args.root, ref, case, values, sizes)
         writer.writerow(row)
         if args.baseline:
             assert row[4] < float(baseline[case]["Mean RGB error"]), f"colour error {case}"

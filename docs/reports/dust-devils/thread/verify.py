@@ -13,7 +13,10 @@ metrics = runpy.run_path(str(report.parents[3] / 'scripts/canyon-route-metrics.p
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('root', type=Path)
 parser.add_argument('--publish', action='store_true')
+parser.add_argument('--output', type=Path, default=report, help='Destination for a new comparison with --publish')
+parser.add_argument('--paired', action='store_true', help='Compare before/{linux,win} with {linux,win}')
 args = parser.parse_args()
+report = args.output
 views = [f'{route}-{size}' for size in metrics['SIZES'] for route in metrics['ROUTES']]
 index = {}
 
@@ -42,6 +45,8 @@ def backdrop_error(folder, view, model, route):
 
 
 for system, old in [('linux', 'before'), ('win', 'previous')]:
+    if args.paired:
+        old = Path('before') / system
     pairs = [args.root / name / 'routes' for name in (old, system)]
     references = [json.loads((folder / 'reference.json').read_text()) for folder in pairs]
     assert references[0] == references[1] and set(references[0]) == set(views)

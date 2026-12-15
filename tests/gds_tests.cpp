@@ -235,7 +235,8 @@ int main(int argc,char **argv) {
                       std::string_view(argv[1])=="--canyon-map-range" ||
                       std::string_view(argv[1])=="--canyon-map-snap")) {
             if(std::string_view(argv[1])=="--canyon-atlas" || std::string_view(argv[1])=="--canyon-routes")
-                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "",std::string_view(argv[1])=="--canyon-routes");
+                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "",std::string_view(argv[1])=="--canyon-routes",
+                                       argc==4 && std::string_view(argv[3])=="--displays");
             else CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "",
                                              std::string_view(argv[1])=="--canyon-map-snap");
             CloseWindow();

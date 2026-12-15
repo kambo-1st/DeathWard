@@ -435,7 +435,8 @@ struct CanyonAtlasChecks {
                     ready=ready && ColorIsEqual(GetImageColor(image,x,y),probe);
                 UnloadImage(image);
             }
-            junction::require(ready,"map back buffer resize");
+            junction::require(ready,"map back buffer resize to "+std::to_string(w)+"x"+std::to_string(h)+
+                                    ", received "+std::to_string(GetRenderWidth())+"x"+std::to_string(GetRenderHeight()));
         }
         junction::require(GetScreenWidth()==w&&GetScreenHeight()==h,"map resize");
     }
@@ -555,7 +556,7 @@ struct CanyonAtlasChecks {
         std::cout<<"PASS "<<views<<" minimap states on two backgrounds"<<std::endl;
     }
 
-    static void run(const Path &directory,const Path &out,bool routesOnly=false) {
+    static void run(const Path &directory,const Path &out,bool routesOnly=false,bool displays=false) {
         using junction::require;
         mapBlur();
         Game game(directory/"atlas-campaign.save");
@@ -588,7 +589,18 @@ struct CanyonAtlasChecks {
             game.update(0);
             require(game.exhibition->inputReady && game.canyonMap.open,"atlas input ready");
             const int south=road.rooms[0];
-            for(auto [width,height]:{std::pair{640,480},{1024,768},{1280,800},{1368,797},{1920,1080}}) {
+            using Size=std::pair<int,int>;
+            constexpr std::array<Size,5> reference{{{640,480},{1024,768},{1280,800},{1368,797},{1920,1080}}};
+            constexpr std::array<Size,5> additional{{{1280,720},{1366,768},{1440,900},{2560,1440},{3840,2160}}};
+#if defined(_WIN32)
+            // Win32 can clamp the hidden GLFW window to the monitor's tracking
+            // limit. Give the test window enough room for the largest sample.
+            if(displays) {
+                SetWindowState(FLAG_WINDOW_RESIZABLE);
+                SetWindowMaxSize(additional.back().first,additional.back().second);
+            }
+#endif
+            for(auto [width,height]:displays?additional:reference) {
                 resize(width,height);
                 const auto ui=Map::controls(arena,width,height);
                 if(!out.empty()) {

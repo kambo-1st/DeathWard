@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Canyon routes</title>
+<style>
+*{box-sizing:border-box}body{background:#101b1c;color:#fff4db;font:16px/1.45 system-ui,sans-serif;max-width:1220px;margin:0 auto;padding:clamp(14px,3vw,36px)}
+a{color:#7ee1cc}nav,section,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px}h1{font:700 clamp(30px,5vw,53px)/1.1 Georgia,serif;margin:26px 0 12px}
+h1,th,figcaption{color:#ffcd83}p{color:#c4c9ba;max-width:80ch}label{flex:1 1 124px;font-size:13px;color:#c4c9ba}select{font:inherit;font-size:16px;width:100%;margin-top:5px;border:1px solid #536359;background:#203333;color:#fff4db;padding:8px 4px;border-radius:4px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+figure{margin:0;background:#192929;border:1px solid #39504d;border-radius:5px;overflow:hidden}
+figcaption{border-bottom:1px solid #39504d;padding:8px 14px;font-weight:600}
+div.pic{display:grid;place-items:center;min-height:220px;padding:12px;background:#0b1415}
+canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #39504d;padding:9px 5px}
+th:first-child,td:first-child{text-align:left}th{font-size:14px}#summary{color:#8ce5ce}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}th,td{font-size:13px;padding:7px 3px}div.pic{min-height:120px}h1{margin-top:14px}label{min-width:40%}}
+</style>
+<nav><a href="../review.html">← Canyon playtest</a><a href="README.md">Measurements</a></nav>
+<h1>Full-map routes</h1>
+<p>Follow the pale dashes on the way up to Bandit Bluff, down the chute or back from Outlaw Heights. Compare Stencil with Dust Devils, then switch to the previous build named Current. The terrain is the same in both builds.</p>
+<section>
+<label>Trip<select id="trip"><option value="return">Return</option><option value="climb">Climb</option><option value="drop">Descent</option></select></label>
+<label>Window<select id="size"><option value="640">640 × 480</option><option value="1024">1024 × 768</option><option value="1280">1280 × 800</option><option value="1368">1368 × 797</option><option value="1920">1920 × 1080</option></select></label>
+<label>Platform<select id="os"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<label>Comparison<select id="pair"><option value="2,3">Stencil / Source</option><option value="0,1">Current / Source</option><option value="0,2">Before / After</option></select></label>
+<label>Magnification<select id="zoom"><option value="4">4× if space allows</option><option value="2">2× if space allows</option><option value="1">Actual size</option></select></label>
+</section>
+<main><figure><figcaption></figcaption><div class="pic"><canvas></canvas></div></figure>
+<figure><figcaption></figcaption><div class="pic"><canvas></canvas></div></figure></main>
+<div class="bar" id="summary" aria-live="polite"></div>
+<table><thead><tr><th>Build</th><th>Line with shadow</th><th>Light stroke</th><th>RGB error</th></tr></thead><tbody></tbody></table>
+<p>Both builds use the same route and discovery state. Each Dust Devils comparison uses the survey captured with that build. The percentages measure overlap outside the pins. Higher is better. RGB error is the average channel difference out of 255. Lower is better.</p>
+<script src="metrics.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let request=0;
+async function draw(){
+  const id=++request;
+  const key=[el('os').value,el('trip').value,el('size').value].join('-');
+  const img=new Image();
+  img.src=key+'.webp';
+  await img.decode();
+  if(id!==request)return;
+  const w=img.naturalWidth/4,h=img.naturalHeight,labels=['Current','Dust Devils','Stencil','Dust Devils'];
+  const slots=el('pair').value.split(',').map(Number);
+  document.querySelectorAll('figure').forEach((fig,i)=>{
+    const canvas=fig.querySelector('canvas'),source=slots[i];
+    fig.querySelector('figcaption').textContent=labels[source];
+    canvas.width=w;canvas.height=h;
+    canvas.style.width=w*Number(el('zoom').value)+'px';
+    canvas.getContext('2d').drawImage(img,source*w,0,w,h,0,0,w,h);
+  });
+  const tbody=document.querySelector('tbody');
+  tbody.replaceChildren();
+  measurements[key].forEach(([error,shadow,light],i)=>{
+    const row=tbody.insertRow();
+    for(const text of [labels[i*2],(shadow*100).toFixed(2)+'%',(light*100).toFixed(2)+'%',error.toFixed(3)])
+      row.insertCell().textContent=text;
+  });
+  el('summary').textContent=w+' × '+h+' pixel crops · Seed 42';
+  document.body.dataset.view=key;
+  history.replaceState(null,'','#'+key);
+}
+function openView(){
+  const saved=location.hash.slice(1);
+  if(Object.hasOwn(measurements,saved))[el('os').value,el('trip').value,el('size').value]=saved.split('-');
+  draw();
+}
+document.querySelectorAll('select').forEach(node=>node.addEventListener('change',draw));
+window.addEventListener('hashchange',openView);
+openView();
+</script>
+</html>
