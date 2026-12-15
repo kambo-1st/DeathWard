@@ -14,6 +14,16 @@ namespace {
 // Ground-level basin from Dust Devils ffc1a9f (trail.js survey/field and
 // canyon.js sample/basin). No river or raised rooms in this pair.
 using Clearing=CanyonAppearance::Clearing;
+// trail.js survey() cuts the basin at the unrounded trail coordinates.
+// Only the navigation polyline and gates need raylib's float positions.
+struct TrailPoint {
+    double x,z;
+    Vector3 position() const { return {float(x),.85f,float(z)}; }
+};
+TrailPoint trailPoint(double x,double z,double dx,double dz,double length,double bend,double t) {
+    const double b=bend*std::sin(t*std::numbers::pi)*(1+.29*std::sin(t*6.28));
+    return {x+dx*t-dz*b/length,z+dz*t+dx*b/length};
+}
 struct Sample {
     double x, z, d, h;
 };
@@ -640,13 +650,12 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         const double dx=b.x-a.x,dz=b.z-a.z,len=std::hypot(dx,dz);
         const int steps=int(std::ceil(len/.85));
         auto curve=[&](double t) {
-            const double swing=edge.bend*std::sin(t*std::numbers::pi)*(1+.29*std::sin(t*6.28));
-            return Vector3{float(a.x+dx*t-dz*swing/len),.85f,float(a.z+dz*t+dx*swing/len)};
+            return trailPoint(a.x,a.z,dx,dz,len,edge.bend,t);
         };
         // Put both seals across the throat, just outside each room's envelope.
         const double length=edge.horizontal?std::abs(dx):std::abs(dz);
-        const auto from=curve(((edge.horizontal?a.width:a.height)+.65)/length);
-        const auto to=curve(1-((edge.horizontal?b.width:b.height)+.65)/length);
+        const auto from=curve(((edge.horizontal?a.width:a.height)+.65)/length).position();
+        const auto to=curve(1-((edge.horizontal?b.width:b.height)+.65)/length).position();
         const Vector3 pad=edge.horizontal?Vector3{.21f,1.5f,6.2f}:Vector3{6.2f,1.5f,.21f};
         terrain.link(arena,edge.from,edge.to,from,to,pad);
         // Small clearings share their outer trail with the stair foot. Move
@@ -659,7 +668,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
             const auto &site=plan.sites[id];
             const double fork=C::Offset+3.-std::copysign(1.,direction)*site.x;
             if(fork<=site.width+.65)continue;
-            const auto at=curve(side?1-fork/length:fork/length);
+            const auto at=curve(side?1-fork/length:fork/length).position();
             arena.passages.back().gates[side]={sub(at,pad),add(at,pad)};
         }
         arena.passages.back().locked=arena.rooms[edge.from].kind==RoomKind::Power ||
@@ -669,7 +678,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
             const double width=3.85+.9*std::sin(edge.from*7+t*6)+.6*std::cos(edge.to*2);
             const auto p=curve(t);
             road.cuts.push_back({p.x,p.z,width,width});
-            terrain.trails.back().push_back(p);
+            terrain.trails.back().push_back(p.position());
         }
     };
     auto span=[&](const auto &e) {
@@ -929,8 +938,7 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
     arena.profile.bossMonster = {};
     arena.profile.bossRails.reset();
     auto curve = [&](double t) {
-        const double b = bend*std::sin(t*std::numbers::pi)*(1+.29*std::sin(t*6.28));
-        return Vector3{float(dx*t-dz*b/length),.85f,float(dz*t+dx*b/length)};
+        return trailPoint(0,0,dx,dz,length,bend,t);
     };
     auto &trail = terrain->trails.emplace_back();
     const int count = int(std::ceil(length/.85));
@@ -939,12 +947,12 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
         const double width = 3.85+.9*std::sin(t*6)+.6*std::cos(10.*2);
         const auto p = curve(t);
         shapes.push_back({p.x,p.z,width,width});
-        trail.push_back(p);
+        trail.push_back(p.position());
     }
     auto &link = arena.passages.emplace_back();
     link.rooms = {0,1};
-    link.from = curve(small/dx);
-    link.to = curve(1-large/dx);
+    link.from = curve(small/dx).position();
+    link.to = curve(1-large/dx).position();
     link.from.x = start.bounds.max.x;
     link.to.x = fight.bounds.min.x;
     link.floor = {{link.from.x,-.4f,-9},{link.to.x,0,9}};
@@ -955,7 +963,7 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
     }
     start.exit = arena.doorApproach(0,0);
     fight.entry = arena.doorApproach(0,1);
-    arena.entrance = start.entry = curve((small-1.25)/dx);
+    arena.entrance = start.entry = curve((small-1.25)/dx).position();
     arena.exit = fight.exit = fight.center;
     arena.bounds = {{-small-4,-1,-small-4},{float(dx)+large+4,4,small+4}};
     wagonCamp(arena,{.55f*start.bounds.max.x,0,std::max(3.2f,.25f*start.bounds.max.z)});

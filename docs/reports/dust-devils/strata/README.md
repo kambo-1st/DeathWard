@@ -45,11 +45,11 @@ Build `deathward_gds_tests` and `canyon_formation_samples` in the same configura
 ```sh
 out=/mnt/e/Roughshod/canyon-transfer/checks/my-strata-comparison
 build/deathward_gds_tests --cliff-floor-audit "$out"
-node scripts/canyon-cliff-reference.mjs "$out" ../test-isaac
+node scripts/canyon-cliff-reference.mjs "$out" ../test-isaac --fitted-trails
 python3 scripts/canyon-cliff-metrics.py "$out" --walls
 node scripts/canyon-formation-reference.mjs build/canyon_formation_samples ../test-isaac --sweep
 ```
 
-The [reference adapter](../../../../scripts/canyon-survey-reference.mjs) fits the original survey to Roughshod’s room dimensions and route graph. The [capture script](../../../../scripts/canyon-cliff-reference.mjs) executes the original basin and mesa functions and replays the camera, lighting and cosmetic seeds. The default comparison uses fitted trail sample coordinates. To isolate the effect of rounding ordinary trail points, repeat the captures in a second directory and append `--source-trails` to the Node capture command. Keep the two sets separate.
+The [reference adapter](../../../../scripts/canyon-survey-reference.mjs) fits the original survey to Roughshod’s room dimensions and route graph. The [capture script](../../../../scripts/canyon-cliff-reference.mjs) executes the original basin and mesa functions and replays the camera, lighting and cosmetic seeds. The historical Strata comparison uses fitted trail samples. Cutbank makes the unrounded trail coordinates the default. Use `--fitted-trails` with the Strata executable for the first check. Omit that option in a separate capture directory for the original failure case.
 
 These checks do not establish visual approval of the complete game. The playable scene includes Roughshod props, player and ground. The terrain-only comparisons isolate the sandstone.

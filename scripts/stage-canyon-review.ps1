@@ -117,6 +117,7 @@ try {
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-sites.cmd" -Destination "$stage\Play Heights.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\..\docs\reports\dust-devils\minimap\presets" -Destination $stage -Recurse
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-layout.cmd" -Destination "$stage\Play Layout.cmd"
+    Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-layout.cmd" -Destination "$stage\Play Cutbank.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-wide-canyon.cmd" -Destination "$stage\Play Wide Canyon.cmd"
     Copy-Item -LiteralPath "$release\deathward.exe" -Destination $bin
     Copy-Item -LiteralPath "$release\assets" -Destination $bin -Recurse

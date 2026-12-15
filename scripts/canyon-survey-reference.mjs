@@ -4,7 +4,7 @@ export const slice = (s,a,b) => {
   if(i<0||j<0) throw new Error('Missing reference block '+a);
   return s.slice(i,j);
 };
-export function fittedSurvey(trail,originalCanyon,{sourceTrails=false}={}) {
+export function fittedSurvey(trail,originalCanyon,{sourceTrails=true}={}) {
 // Two isolated edges in place of the complete source layout. Preserve the
 // survey's lobes, swept clearance and actual generated mesa definitions. Only
 // the two rooms' centres and dimensions come from the Roughshod manifest.

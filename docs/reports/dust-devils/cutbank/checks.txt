@@ -1,0 +1,89 @@
+win --exact exit 1
+Outside comparison tolerances: ridge-110-floor vertices, floor-110-rooms9-seed42 vertices, floor-111-rooms9-seed42 vertices, floor-110-rooms10-seed72 vertices, floor-110-rooms11-seed13 vertices, floor-150-rooms12-seed255 vertices, floor-111-rooms13-seed5 vertices, floor-75-rooms15-seed879 vertices, floor-110-rooms14-seed424 vertices, floor-111-rooms14-seed39216 vertices, floor-75-rooms14-seed49314 vertices
+
+linux --exact exit 1
+Outside comparison tolerances: ridge-110-floor vertices, floor-110-rooms9-seed42 vertices, floor-111-rooms9-seed42 vertices, floor-110-rooms10-seed72 vertices, floor-110-rooms11-seed13 vertices, floor-150-rooms12-seed255 vertices, floor-111-rooms13-seed5 vertices, floor-75-rooms15-seed879 vertices, floor-110-rooms14-seed424 vertices, floor-111-rooms14-seed39216 vertices, floor-75-rooms14-seed49314 vertices
+
+Entry timing
+Identical entries 150 clears 8
+Idle hits 106 earliest ((42, 7, 5), 32)
+walk minimum 2 all directions 90
+dodge minimum 4 all directions 125
+42-5-entry-13 idle 0 walk 8 dodge 8 clear 534 1
+42-6-entry-14 idle 0 walk 8 dodge 8 clear 689 1
+42-7-entry-15 idle 0 walk 7 dodge 6 clear 893 1
+42-5-entry-2 idle 142 walk 7 dodge 6 clear 1772 1
+42-5-entry-8 idle 119 walk 8 dodge 8 clear 2320 1
+2-6-entry-7 idle 113 walk 8 dodge 8 clear 1849 2
+15-8-entry-8 idle 64 walk 4 dodge 6 clear 1005 1
+42-7-entry-5 idle 32 walk 2 dodge 7 clear 1538 1
+Idle frame 15 mean RGB difference 0.17867447916666668
+Idle frame 31 mean RGB difference 0.18811197916666667
+
+Matched views
+PASS docs/reports/dust-devils/cutbank 1290 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS docs/reports/dust-devils/cutbank 390 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS /mnt/e/Roughshod/canyon-transfer/cutbank/Review/cutbank 1290 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS /mnt/e/Roughshod/canyon-transfer/cutbank/Review/cutbank 390 4 pairs, keyboard controls, zoom, links, layout and stats
+
+Windows seed 879
+Window Cutbank, responding True, memory 474886144
+PASS Cutbank, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+
+stdout-layout-879-15-150.log
+INFO: CANYON_RENDER: enabled=1 triangles=695709 chunks=216 instances=21410 vegetation=1677 density=250
+cli-cutbank.log
+INFO: CANYON_RENDER: enabled=1 triangles=695709 chunks=216 instances=21410 vegetation=1677 density=250
+
+First Linux actor run
+BOAR frame 10 helpers 0 guide pixels 0
+BOAR frame 10 helpers 1 guide pixels 3221
+BOAR bounds 749,347 to 948,498
+BOAR frame 35 helpers 0 guide pixels 1
+BOAR bounds 1081,480 to 1081,480
+FAIL Canyon junction: boar guide toggle
+
+Linux control draws. Pixel values are RGBA in hex.
+SCENE storm 0 renderer 1280 GPU D3D12 (NVIDIA GeForce RTX 4070 Ti SUPER)
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PROBE 10 ready 0
+PROBE 10 windup 0
+PIX 1081 480 d7af3fff d7b03fff
+PROBE 35 ready 1
+PIX 1081 480 d7af3fff d7b03fff
+PROBE 35 windup 1
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0
+PROBE 35 ready 0
+PROBE 35 windup 0

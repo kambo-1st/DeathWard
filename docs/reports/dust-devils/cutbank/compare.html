@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutbank · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1180px;margin:0 auto;padding:clamp(12px,3vw,34px);background:#101b1c;color:#f5e8d6;font:16px/1.45 system-ui,sans-serif}
+h1{font:700 clamp(29px,4vw,48px)/1.1 Georgia,serif;color:#ffca81;margin:.4em 0}
+a{color:#8ae0cf}p{margin:.65em 0}
+nav,.controls,.labels,dl{display:flex;gap:.65em;flex-wrap:wrap;justify-content:space-between}
+button,select{font:inherit;color:inherit;background:#203536;border:1px solid #718988;padding:.5em .7em;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#102321;background:#ffca81}
+#frame{position:relative;overflow:hidden;margin:.7em 0 .4em;aspect-ratio:8/5;border-radius:5px;background:#070d0e;isolation:isolate}
+#frame>div,#frame>input{position:absolute;inset:0}
+img{display:block;width:100%}.zoom img{transform:scale(2);transform-origin:var(--origin)}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff0d9;box-shadow:0 0 4px #131716}
+#split{width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#frame:focus-within{outline:2px solid #8ae0cf;outline-offset:3px}
+#grip{position:absolute;top:50%;left:clamp(18px,var(--split),100% - 18px);translate:-50% -50%;background:#fff0d9;color:#152223;border-radius:50%;padding:5px 8px}
+dl{background:#1b2c2d;border-radius:6px;padding:1em}
+dt,footer{font-size:.92em;color:#bdcecb}dd{font-size:1.28em;font-weight:700;margin:0}
+</style>
+<nav><a href="../review.html">← Canyon playtest</a><a href="../strata/compare.html">Earlier wall repairs ↗</a></nav>
+<h1>Cutbank · Seed 879</h1>
+<p>Drag the divider across the sandstone. The left side shows Dust Devils fitted to Roughshod’s room sizes. On the right, switch between the two desktop builds. Both views isolate the terrain.</p>
+<div class="controls">
+<select id="view" aria-label="View"><option value="floor">Upper plateau</option><option value="entrance">Entrance bend</option></select>
+<select id="system" aria-label="Roughshod version"><option value="win">Roughshod · Windows</option><option value="linux">Roughshod · Linux</option></select>
+<button id="zoom" aria-pressed="false">Inspect edge</button>
+</div>
+<div id="frame" style="--split:50%">
+ <div><img id="native" alt="Roughshod terrain"></div>
+ <div id="left"><img id="source" alt="Dust Devils terrain"></div>
+ <span id="line"></span><span id="grip">↔</span>
+ <input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+</div>
+<div class="labels"><a id="openSource">Dust Devils ↗</a><a id="openNative"></a></div>
+<dl aria-live="polite">
+ <div><dt>Silhouette overlap</dt><dd id="overlap"></dd></div>
+ <div><dt>Different silhouette pixels</dt><dd id="pixels"></dd></div>
+ <div><dt>Mean channel error inside rock</dt><dd id="colour"></dd></div>
+ <div><dt>Largest vertex distance on this floor</dt><dd id="distance"></dd></div>
+</dl>
+<p>Open <b>Play Cutbank.cmd</b> for the playable version. It starts at the entrance of a dry 15-room expedition with room size set to 150%. The save is private. Game Tuning is available from Pause.</p>
+<footer>Each image is an original 1280 × 800 capture. The slider scales both sides equally. Colour measurements exclude three pixels along the sand boundary. The distance compares positions across the whole floor in world units.</footer>
+<script src="measurements.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+ const view=el('view').value, os=el('system').value;
+ const row=measurements[os][view];
+ el('frame').style.setProperty('--origin',view==='floor'?'48% 85%':'72% 58%');
+ el('openSource').href=el('source').src=view+'-source.webp';
+ el('openNative').href=el('native').src=view+'-'+os+'.webp';
+ el('openNative').textContent=el('system').selectedOptions[0].textContent+' ↗';
+ for(const key of ['overlap','pixels','colour','distance'])el(key).textContent=row[key];
+}
+for(const id of ['system','view'])el(id).onchange=update;
+el('split').oninput=e=>el('frame').style.setProperty('--split',e.target.value+'%');
+el('zoom').onclick=()=>el('zoom').setAttribute('aria-pressed',el('frame').classList.toggle('zoom'));
+update();
+</script>
+</html>

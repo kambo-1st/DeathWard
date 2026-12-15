@@ -74,9 +74,9 @@ The frozen GDS release packages do not contain this new development option.
 
 ## Persistent canyon expedition
 
-Open `E:\Roughshod\canyon-transfer\strata\Play Canyon.cmd` to start or resume seed 42. **Play Perch.cmd** opens a cleared plateau on seed 424. Press **Esc**, walk to the stair lip and rotate the camera. [Compare the walls with Dust Devils](reports/dust-devils/strata/compare.html). **Play Ambush.cmd** opens a riverside fight with half a heart. **Play Late Floors.cmd** offers [ten later starts](reports/dust-devils/gauntlet/README.md#play).
+Open `E:\Roughshod\canyon-transfer\cutbank\Play Canyon.cmd` to start or resume seed 42. **Play Cutbank.cmd** opens [seed 879 at 150%](reports/dust-devils/cutbank/compare.html) with the river disabled only in that session. **Play Perch.cmd** opens a cleared plateau on seed 424. Press **Esc**, walk to the stair lip and rotate the camera. [Compare the walls with Dust Devils](reports/dust-devils/strata/compare.html). **Play Ambush.cmd** opens a riverside fight with half a heart. **Play Late Floors.cmd** offers [ten later starts](reports/dust-devils/gauntlet/README.md#play).
 
-On Linux use `python3 scripts/canyon-review.py --root build/strata --site perch`. Replace `--site perch` with `--site ambush` or `--late 7` for the fights. Each checkpoint opens a private copy. Keep earlier saves with their original executables because each archive checks its build identity.
+On Linux use `python3 scripts/canyon-review.py --root build/cutbank --site perch`. Replace `--site perch` with `--layout 879-15-150 --river off` for Cutbank, or use `--site ambush` or `--late 7` for the fights. Each checkpoint opens a private copy. Keep earlier saves with their original executables because each archive checks its build identity.
 
 To check movement, try the [short crossing, three lookouts and first two floors](reports/dust-devils/motion/README.md). The three routes share the same player controls and firing cue. The 15-room experiment doubles ordinary groups. The default expedition uses one copy.
 

@@ -14,7 +14,7 @@ const lighting = slice(main,'let light = new','const ink =')+
                  slice(main,'const climate = [','for (let j = 0; j < 68');
 const trail = source('trail.js');
 const {fixture,canyon,sequence}=fittedSurvey(trail,source('canyon.js'),{
-  sourceTrails:process.argv.includes('--source-trails')
+  sourceTrails:!process.argv.includes('--fitted-trails')
 });
 // Run main.js's actual trestle layout. Record top-level anchors while
 // letting its cactus and rock functions consume their normal random draws.

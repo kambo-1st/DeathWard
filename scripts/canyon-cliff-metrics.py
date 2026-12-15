@@ -8,9 +8,16 @@ from scipy.spatial import cKDTree
 
 root = Path(sys.argv[1] if len(sys.argv)>1 else 'build/rock-audit')
 failures = []
+exact = '--exact' in sys.argv
 print('| View | Rock pixels (union) | Unmatched | IoU | Mean RGB error | 99th percentile |')
 print('| --- | ---: | ---: | ---: | ---: | ---: |')
 views = json.loads((root/'views.json').read_text())
+if exact:
+    # A short or repeated camera list must not pass the full dry-floor check.
+    names = {v['name'] for v in views}
+    assert len(names) == len(views) == 42
+    for seed, percent in ((424,110), (39216,111), (49314,75), (879,150)):
+        assert f'floor-{percent}-rooms{14 if seed != 879 else 15}-seed{seed}' in names
 for v in views:
     name = v['name']
     def read(who, suffix=''):
@@ -33,6 +40,7 @@ for v in views:
 
 print('\n| Survey | Dust Devils vertices | Roughshod vertices | Max distance in either direction |')
 print('| --- | ---: | ---: | ---: |')
+distances = []
 for v in views:
     name = v['name']
     if not name.startswith(('mouth-', 'west-', 'ridge-', 'floor-')):
@@ -43,9 +51,14 @@ for v in views:
     def max_nearest(x,y):
         return cKDTree(x).query(y)[0].max()
     maximum=max(max_nearest(a,b),max_nearest(b,a))
+    distances.append(maximum)
     print(f'| {name} | {len(a)} | {len(b)} | {maximum:.8f} |')
-    if maximum > .00005:
+    if not np.isfinite(maximum) or maximum > (0 if exact else .00005):
         failures.append(name+' vertices')
+if distances:
+    print(f'\nExact vertex sets: {distances.count(0)} of {len(distances)}')
+if exact:
+    assert len(distances) == 23
 
 # The dedicated river audit has no isolated plateau fixture.
 river_only = views and all(v.get('survey', {}).get('ford') for v in views)
@@ -68,7 +81,7 @@ else:
 
 # One wall export per survey, regardless of secondary camera angles. This
 # comparison includes the base at sand height and preserves triangle order.
-if '--walls' in sys.argv:
+if exact or '--walls' in sys.argv:
     print('\n| Survey | Source columns | Native columns | Unequal vertex entries |')
     print('| --- | ---: | ---: | ---: |')
     measured = 0
@@ -87,5 +100,7 @@ if '--walls' in sys.argv:
             failures.append(name+' ordered walls')
         measured += 1
     assert measured > 0
+    if exact:
+        assert measured == 19
 if failures:
     sys.exit('Outside comparison tolerances: '+', '.join(failures))
