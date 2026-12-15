@@ -11,13 +11,20 @@ const out=path.resolve(process.argv[2]||'build/map-review');
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const range=process.argv[4]==='--range';
 const routes=process.argv[4]==='--routes';
-const rivers=process.argv[4]==='--rivers';
+const keys=process.argv[4]==='--keys';
+const rivers=process.argv[4]==='--rivers'||keys;
 const read=name=>execFileSync('git',['show','ffc1a9f:'+name],{cwd:root,encoding:'utf8'});
 // The original task rows address three rooms on a 21-room map. Only their
 // objective indices are reassigned for this nine-room comparison.
 const panels=read('atlas.js').split('const symbols =')[1].split('export async function saveMap')[0];
 const atlas='const symbols ='+panels.replace('export function showAtlas','function displayMap')
     .replaceAll('[7, 5, 15]','[2, 7, 8]');
+// Compare the terrain portion of atlas.js drawKey. Stop at the fixed
+// legend, where the game uses its own lettering and fits the river margin.
+const donorKey=read('atlas.js');
+const keyLayer=donorKey.slice(donorKey.indexOf('function drawKey('),
+    donorKey.indexOf('  c.fillStyle = dark;\n  c.fillRect(1276'))+'\n}';
+assert.ok(keyLayer.includes('t.branch ?? t.points') && keyLayer.includes('badge(r, r.u, r.v, 16)'));
 const main=read('main.js');
 let survey=main.slice(main.indexOf('  const xs = rooms.map',main.indexOf('function surveyMap(')),
     main.indexOf('  const fog = scene.fog;',main.indexOf('function surveyMap(')))
@@ -56,6 +63,7 @@ function crossing(data) {
 const hook=`
 import {itinerary,runSeed} from './trail.js';
 ${atlas}
+${keys?keyLayer:''}
 window.review={
   ready:()=>sand.image?.width>0,
   boot() {
@@ -121,6 +129,38 @@ window.review={
     const el=$('map'),b=el.querySelector('svg').getBoundingClientRect();
     return {box:[b.x,b.y,b.width,b.height],svg:el.innerHTML,delta,scale:1586/w};
   },
+  key() {
+    // Reconstruct trail.js buildCrossing independently from the full
+    // navigation trails. Both branches start at their respective mesa.
+    // The last branch point is the first point on the shared road.
+    const [,stairs,deck,chute]=trails;
+    const ground=trails.filter(t=>!t.r.height&&!t.n.height);
+    for (const t of [stairs,chute]) {
+      const path=t===stairs?t.points.slice().reverse():t.points;
+      const fork=path.findIndex(p=>ground.some(g=>g.points.some(q=>q.x===p.x && q.z===p.z)));
+      t.branch=fork<0?path:path.slice(0,fork+1);
+    }
+    deck.trestle=true;
+    deck.points=[deck.r,deck.n];
+    // Keep the walkable paths unchanged in the game. The source paints
+    // ordinary trails, stairs and chute before the trestle.
+    trails.splice(0,trails.length,...trails.filter(t=>t!==stairs&&t!==chute&&t!==deck),stairs,chute,deck);
+    rooms.forEach((r,i)=>{r.index=i;});
+    const original=this.canvas.getContext('2d').getImageData(0,0,3172,1984);
+    for(let i=3;i<original.data.length;i+=4)original.data[i]=255;
+    const render=withTrails=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=3172;
+      canvas.height=1984;
+      const c=canvas.getContext('2d',{alpha:false});
+      c.putImageData(original,0,0);
+      const saved=withTrails?[]:trails.splice(0);
+      drawKey(canvas);
+      trails.push(...saved);
+      return canvas.toDataURL();
+    };
+    return {full:render(true),base:render(false),branches:[stairs.branch.length,chute.branch.length]};
+  },
   async atlas(data,reveal) {
     $('revealMap').checked=reveal;
     const count=trails.length;
@@ -160,13 +200,21 @@ await inspectSource(root,hook,async page=>{
     if(data.ford)data.river=crossing(data);
     if(rivers){
       assert.ok(data.river,name+' river survey record');
-      const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,name+'-land.png')).toString('base64');
+      const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,name+(keys?'-clean.png':'-land.png'))).toString('base64');
       await page.evaluate(src=>window.review.terrain(src),terrain);
     }
     await page.setViewportSize({width:data.width,height:data.height});
     const model=await page.evaluate(([d,miniOnly])=>window.review.set(d,miniOnly),[data,range]);
     assert.ok(model.box.every((v,i)=>Math.abs(v-data.box[i])<.025),name+' viewport '+model.box);
     if(!range)assert.ok(model.delta<.002 && Math.abs(model.scale-data.scale)<.00001,name+' projection '+model.delta);
+    if(keys) {
+      const {full,base,branches}=await page.evaluate(()=>window.review.key());
+      png(path.join(out,name+'-key-source.png'),full);
+      png(path.join(out,name+'-base-source.png'),base);
+      console.log(name,'key branches',branches,'projection delta',model.delta);
+      observed[name]={branches,delta:model.delta};
+      continue;
+    }
     if(rivers) {
       const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,false),data);
       png(path.join(out,name+'-source-mask.png'),mask);
@@ -251,5 +299,5 @@ await inspectSource(root,hook,async page=>{
       await page.screenshot({path:path.join(out,'hud-'+name+'-source.png')});
     }
   }
-  fs.writeFileSync(path.join(out,'reference.json'),JSON.stringify(observed,null,2)+'\n');
+  fs.writeFileSync(path.join(out,keys?'keys.json':'reference.json'),JSON.stringify(observed,null,2)+'\n');
 });

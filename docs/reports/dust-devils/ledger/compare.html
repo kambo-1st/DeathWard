@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Numbered map exports</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#172223;color:#fff0d4;font:16px/1.5 system-ui,sans-serif;max-width:1180px;padding:20px clamp(14px,3vw,44px)}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:#ddab63;text-transform:uppercase;letter-spacing:.08em;font-size:13px;border-bottom:1px solid #53615b;padding-bottom:15px}
+h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;margin:26px 0 12px}
+nav{justify-content:flex-start;margin:22px 0 12px}
+p{color:#d1d8cc;max-width:74ch;margin:12px 0 18px}
+button,select{background:#243335;color:#fff0d4;border:1px solid #607472;border-radius:4px;padding:8px 11px;font:inherit}
+button,select,input{cursor:pointer}
+button[aria-pressed=true]{color:#102326;background:#ffcb54}
+button:hover,select:hover{border-color:#ffcb54}
+a{color:#8fddc8}input{accent-color:#ffcb54;width:100%;margin:12px 0}
+main{display:grid;grid-template-columns:minmax(0,720px) minmax(210px,1fr);gap:clamp(16px,3vw,40px);margin-top:24px}
+aside{border-left:1px solid #53615b;padding-left:22px}
+label{display:block;color:#ffcb54;margin:0 0 6px}
+select{display:block;max-width:100%;width:100%;margin:0 0 18px}
+figure{position:relative;margin:0;cursor:ew-resize;touch-action:pan-y;aspect-ratio:720/496;overflow:hidden;--divider:50%}
+img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#current{clip-path:inset(0 0 0 var(--divider))}
+#earlier{clip-path:inset(0 calc(100% - var(--divider)) 0 0)}
+figure::after{content:'';position:absolute;left:var(--divider);top:0;bottom:0;border-left:2px solid #fff9db;box-shadow:0 0 6px #000b}
+small{color:#a1b3ac}strong{color:#a7e2cc}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffcb54}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}aside{border:0;padding:0}button,select{font-size:14px;padding:7px 8px}}
+</style>
+<header>Roughshod · Ledger <a href="../review.html">Canyon playtest</a></header>
+<h1>Numbered maps</h1>
+<p>Open <b>Play Route.cmd</b>, resume with <b>Esc</b> and press <b>M</b>. Export the numbered map and the clean terrain. The game saves both PNGs in the session’s <b>maps</b> folder.</p>
+<nav aria-label="Export location">
+<button id="west">Stair fork</button><button id="wide">Outer edge</button>
+<button id="key">Both branches</button><button id="bend">Bridge</button>
+</nav>
+<p id="note" aria-live="polite"></p>
+<main>
+<div>
+<figure><img id="current" alt=""><img id="earlier" alt=""></figure>
+<input id="cut" type="range" min="0" max="100" aria-label="Amount of left image">
+<div class="row"><button id="left">Bedrock</button><button id="reset">Split</button><button id="right">Ledger</button></div>
+</div>
+<aside>
+<label for="pair">Compare</label>
+<select id="pair"><option value="before">Bedrock and Ledger</option><option value="source">Dust Devils and Ledger</option><option value="win">Windows and Linux</option></select>
+<label for="back">PNG background</label>
+<select id="back"><option value="#f9f6ec">Paper</option><option value="#151b1b">Charcoal</option></select>
+<p>Slide the divider or tap either build name. Try changing the background while you look at the outer edge.</p>
+<small>Each crop covers 720 × 496 pixels. The Dust Devils comparison draws its own map key on the same terrain. Roughshod keeps its lettering and room names.</small>
+<p><a id="openA">Left PNG</a> · <a id="openB">Right PNG</a></p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scene={
+  west:'Seed 14 · Follow the road east from the stair fork above pin 3. The dashes should stay separate as the trail rejoins the road.',
+  wide:'Seed 14 at 150% · On the earlier map, the ground changes with the backing colour. The new image keeps its shading over both backgrounds.',
+  key:'Seed 5 · Trace the stairs and the descent to their junctions. The shared approach should have just one dotted line.',
+  bend:'Seed 42 · Check the gold trestle between pins 3 and 4 and the descent to the entrance.'
+};
+const box=document.querySelector('figure');
+function slide(n){
+  $('cut').value=Math.round(Math.max(0,Math.min(100,n)));
+  box.style.setProperty('--divider',$('cut').value+'%');
+}
+function show(){
+  const site=Object.hasOwn(scene,location.hash.slice(1))?location.hash.slice(1):'west';
+  for(const name of Object.keys(scene))$(name).setAttribute('aria-pressed',String(site===name));
+  const pair=$('pair').value;
+  const left={before:'Bedrock',source:'Dust Devils',win:'Ledger · Windows'}[pair];
+  const right=pair==='win'?'Ledger · Linux':'Ledger';
+  $('earlier').src=$('openA').href=site+'-'+pair+'.png';
+  $('current').src=$('openB').href=site+'-linux.png';
+  $('earlier').alt=$('left').textContent=left;
+  $('current').alt=$('right').textContent=right;
+  $('note').textContent=scene[site];
+  box.style.backgroundColor=$('back').value;
+  slide(50);
+}
+for(const name of Object.keys(scene))$(name).onclick=()=>location.hash=name;
+$('left').onclick=()=>slide(100);
+$('right').onclick=()=>slide(0);
+$('reset').onclick=()=>slide(50);
+$('cut').oninput=()=>slide($('cut').value);
+$('pair').onchange=show;
+$('back').onchange=()=>box.style.backgroundColor=$('back').value;
+function drag(e){
+  const r=box.getBoundingClientRect();
+  slide(100*(e.clientX-r.left)/r.width);
+}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)};
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)};
+onhashchange=show;
+show();
+</script>
+</html>

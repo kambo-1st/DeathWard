@@ -1,0 +1,14 @@
+Source inputs
+2068647f1b280963d13b8fab7b11ffcd89d658306190ff23b5ddddb8fdf1ffe0  /mnt/e/Roughshod/canyon-transfer/checks/ledger/files.sha256
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.
+0c3b1a541e0d608c1f780d588620a9fce2cb8b181e2c96f66d02f2ac19b46803  build/ledger/deathward
+cf6e127498e5c0c06c223bc882169e99959f4d16632ca862860499f8cb6c5da1  /mnt/e/Roughshod/canyon-transfer/work/copper-build/Release/deathward.exe
+Linux
+PASS opaque export canyon-map-42 3172 x 1984
+PASS opaque export canyon-terrain-42 3172 x 1984
+Windows
+PASS opaque export canyon-map-42 3172 x 1984
+PASS opaque export canyon-terrain-42 3172 x 1984

@@ -1,0 +1,5 @@
+layout	max_projection_error_px	fog_iou	fog_alpha_mae	peak_alpha_error	changed_alpha_over_5	empty_pixels	legend_left_2x	restored_pixels_changed	fog_target
+west	0.00009871	0.9987129	0.0064145	34	5	0	2612	0	met
+wide	0.00016168	0.9979845	0.0080810	34	3	0	2646	0	met
+key	0.00010866	0.9982660	0.0093122	34	7	0	2802	0	met
+bend	0.00011071	0.9979068	0.0038473	34	5	0	2552	0	met

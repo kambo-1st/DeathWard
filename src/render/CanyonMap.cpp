@@ -19,6 +19,11 @@ struct Legend {
     Color color;
     std::string name;
 };
+struct KeyEntry {
+    Vector2 pin,index;
+    Legend info;
+    std::string number;
+};
 Legend legend(const Arena &arena,int index) {
     const std::string number=std::to_string(labelFor(arena,index));
     const auto &r=arena.rooms[index];
@@ -61,42 +66,84 @@ void eachDash(const std::vector<Vector3> &points,Project project,float scale,flo
     }
 }
 
-template<class Project>
-void dashed(const std::vector<Vector3> &points,Project project,float scale,float width,
-            Color color,float on,float gap) {
-    eachDash(points,project,scale,on,gap,[&](Vector2 p,Vector2 q,bool start,bool end) {
-        DrawLineEx(p,q,width,color);
-        if(start)DrawCircleV(p,width*.5f,color);
-        if(end)DrawCircleV(q,width*.5f,color);
-    });
-}
-
-// ffc1a9f index.html #valley svg. Stroke widths and dash lengths are
-// in the 1586 x 992 viewBox. The CSS filter is in display pixels.
+// Each canvas stroke paints its union once, including the round ends.
+// Otherwise the export's translucent outline darkens at every join.
 class RouteInk : private canyonInk::Canvas {
-  public:
-    RouteInk(int width,int height):Canvas(width,height) {}
     template<class Project>
-    Texture2D render(const std::vector<Vector3> &points,Project project,float scale) {
-        constexpr Color cream{255,242,182,255};
-        const float radius=2.5f*scale;
+    void stroke(const std::vector<Vector3> &points,Project project,float scale,float width,
+                Color ink,float on,float gap) {
+        const float radius=width*.5f*scale;
         auto cap=[&](Vector2 p) {
             fill(p,radius,radius,[&](float x,float y){return x*x+y*y<=radius*radius;});
         };
         Vector2 previous{};
-        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,bool start,bool end) {
+        eachDash(points,project,scale,on,gap,[&](Vector2 a,Vector2 b,bool start,bool end) {
             const float dx=b.x-a.x,dy=b.y-a.y,len=std::hypot(dx,dy);
             if(len<=1e-6f)return;
             const Vector2 direction{dx/len,dy/len};
             if(start)cap(a);
             else join(a,previous,direction,radius);
-            line(a,b,2*radius,cream);
+            line(a,b,2*radius,ink);
             if(end)cap(b);
             previous=direction;
         });
-        paint(cream);
+        paint(ink);
+    }
+  public:
+    RouteInk(int width,int height):Canvas(width,height) {}
+    // index.html #valley svg. Stroke and dash lengths use the 1586 x 992
+    // viewBox. The CSS filter uses display pixels.
+    template<class Project>
+    Texture2D render(const std::vector<Vector3> &points,Project project,float scale) {
+        stroke(points,project,scale,5,{255,242,182,255},6,11);
         auto pixels=withShadow(3,{55,25,16,255});
         return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+    }
+    // atlas.js drawKey at ffc1a9f. Canvas interpolates both colour and
+    // opacity between the two circles and extends the final stop outward.
+    template<class Project>
+    Texture2D key(const Arena &arena,Project project,float scale,int border,
+                  const std::vector<KeyEntry> &entries) {
+        for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
+            const float dx=(x+.5f)/scale-690,dy=(y+.5f)/scale-450;
+            const float t=std::clamp((std::sqrt(dx*dx+dy*dy)-295)/555,0.f,1.f);
+            rgba[y*w+x]={canyonInk::byte(45-9*t),canyonInk::byte(16-4*t),
+                         canyonInk::byte(16*t),canyonInk::byte(136*t)};
+        }
+        using C=CanyonCrossing;
+        const auto &trails=arena.canyon->trails;
+        auto mark=[&](const std::vector<Vector3> &points,bool trestle=false) {
+            stroke(points,project,scale,5,{87,39,10,136},2,7);
+            stroke(points,project,scale,2.6f,trestle?Gold:Color{255,237,189,255},2,7);
+        };
+        for(size_t i=0;i<arena.passages.size();++i) {
+            const auto &link=arena.passages[i];
+            if(link.secret || !arena.roomShownOnMap(link.rooms[0]) || !arena.roomShownOnMap(link.rooms[1]))continue;
+            if(arena.isCanyonCrossing() && (i==C::Stairs || i==C::Chute || i==C::Deck))continue;
+            mark(trails.at(i));
+        }
+        if(arena.isCanyonCrossing()) {
+            const auto &branches=arena.canyon->basin()->crossing->branches;
+            // The four-room crossing fixture has no shared road approach.
+            if(branches[0].empty())mark({trails[C::Stairs].rbegin(),trails[C::Stairs].rend()});
+            else mark(branches[0]);
+            mark(branches[1].empty()?trails[C::Chute]:branches[1]);
+            mark({arena.rooms[C::West].center,arena.rooms[C::East].center},true);
+        }
+        constexpr Color dark{16,35,38,255};
+        auto badge=[&](Vector2 p,float radius,Color colour) {
+            circle(p,(radius+1)*scale,colour);
+            circle(p,(radius-1)*scale,dark);
+        };
+        for(const auto &row:entries)badge(row.pin,16,row.info.color);
+        for(int y=0;y<h;++y) {
+            auto *start=rgba.data()+y*w+border;
+            auto *edge=start+int(3*scale);
+            std::fill(start,edge,Gold);
+            std::fill(edge,rgba.data()+(y+1)*w,dark);
+        }
+        for(const auto &row:entries)badge(row.index,14,row.info.color);
+        return LoadTextureFromImage({rgba.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
     }
 };
 
@@ -293,27 +340,27 @@ Image Renderer::captureSurvey(const Game &game,int resolution,bool numbered) {
     westernScene_.draw(survey.camera.target);
     westernScene_.drawGlass();
     EndMode3D();
+    Texture2D overlay{};
     if(numbered) {
         const float k=float(resolution);
-        constexpr Color dark{16,35,38,255};
-        auto project=[&](Vector3 p){auto q=survey.pixel(p);return Vector2{q.x*k,q.y*k};};
-        // Draw the same 1586 x 992 key at 2x, independent of HUD/window size.
-        for(int i=1;i<=128;++i) {
-            float r=295.f+555.f*i/128;
-            DrawRing({690*k,450*k},(r-555.f/128)*k,r*k,0,360,144,{36,12,16,canyonInk::byte(136.f*i/128)});
-        }
-        for(size_t i=0;i<arena.passages.size();++i) {
-            const auto &link=arena.passages[i];
-            if(link.secret || !arena.roomShownOnMap(link.rooms[0]) || !arena.roomShownOnMap(link.rooms[1]))continue;
-            const auto &points=arena.canyon->trails.at(i);
-            dashed(points,project,k,5*k,{87,39,10,136},2,7);
-            dashed(points,project,k,2.6f*k,arena.isCanyonCrossing() && i==CanyonCrossing::Deck?Gold:Color{255,237,189,255},2,7);
-        }
         const int edge=survey.keyLeft;
         const int column=Map::Width-edge;
         const bool stacked=edge>Map::Survey::KeyLeft;
-        DrawRectangle(edge*resolution,0,column*resolution,Map::Height*resolution,dark);
-        DrawRectangle(edge*resolution,0,3*resolution,Map::Height*resolution,Gold);
+        auto project=[&](Vector3 p){auto q=survey.pixel(p);return Vector2{q.x*k,q.y*k};};
+        std::vector<KeyEntry> entries;
+        for(int i=0;i<arena.roomCount();++i) {
+            if(!arena.roomShownOnMap(i))continue;
+            Vector2 index{(stacked?edge+28:1313)*k,(129+41.f*entries.size())*k};
+            entries.push_back({project(arena.rooms[i].center),index,legend(arena,i),std::to_string(labelFor(arena,i))});
+        }
+        // Draw the same 1586 x 992 key at 2x, independent of HUD/window size.
+        overlay=RouteInk(target.texture.width,target.texture.height).key(arena,project,k,edge*resolution,entries);
+        if(!overlay.id) {
+            EndTextureMode();
+            UnloadRenderTexture(target);
+            return {};
+        }
+        DrawTexture(overlay,0,0,WHITE);
         auto label=[&](const std::string &line,float x,float y,float size,Color color,float align=0.f,float maxWidth=300.f) {
             const float length=mainFont_.width(line.c_str(),size*k);
             if(length>maxWidth*k)size*=maxWidth*k/length;
@@ -321,33 +368,44 @@ Image Renderer::captureSurvey(const Game &game,int resolution,bool numbered) {
         };
         label("ROUGHSHOD",edge+24,47,30,Gold,0,column-44);
         label("CANYON TRAILS   /   "+game.exhibition->seed,edge+25,85,19,Cream,0,column-44);
-        int row=0;
-        for(int i=0;i<arena.roomCount();++i) {
-            if(!arena.roomShownOnMap(i))continue;
-            const auto info=legend(arena,i);
-            const auto number=std::to_string(labelFor(arena,i));
+        for(const auto &[pin,index,info,number]:entries) {
             auto badge=[&](Vector2 p,float radius) {
-                DrawCircleV(p,(radius+1)*k,info.color);
-                DrawCircleV(p,(radius-1)*k,dark);
-                label(number,p.x/k,p.y/k+1,19,info.color,.5f,(radius-2)*1.8f);
+                // The source's 20px Bar numerals measure 14px high.
+                // MainFont takes cap height directly. Fit the bottom
+                // corners inside the ring including its +1 baseline shift.
+                constexpr float cap=14,offset=1,dy=cap*.5f+offset;
+                const float safe=radius-2.5f;
+                const float width=2*std::sqrt(safe*safe-dy*dy);
+                label(number,p.x/k,p.y/k+offset,cap,info.color,.5f,width);
             };
-            const float y=129+41.f*row++;
-            badge(project(arena.rooms[i].center),16);
+            const float y=index.y/k;
+            badge(pin,16);
+            badge(index,14);
             if(stacked) {
-                badge({(edge+28)*k,y*k},14);
                 label(info.name,edge+50,y-7,18,Cream,0,column-60);
                 label(info.role,edge+50,y+10,13,info.color,0,column-60);
             } else {
-                badge({1313*k,y*k},14);
                 label(info.name,1338,y+1,18,Cream,0,163);
                 label(info.role,1567,y+1,13,info.color,1,55);
             }
         }
     }
     EndTextureMode();
+    if(overlay.id)UnloadTexture(overlay);
     auto image=LoadImageFromTexture(target.texture);
     UnloadRenderTexture(target);
-    if (image.data) ImageFlipVertical(&image);
+    if(image.data) {
+        ImageFlipVertical(&image);
+        // main.js surveyMap(true) copies an opaque WebGL canvas. The GL
+        // target already contains the blended colours. Do not apply glass
+        // and trail alpha a second time in a PNG viewer. Keep the 1x
+        // interactive survey's existing coverage for fog compositing.
+        if(resolution==2) {
+            ImageFormat(&image,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+            auto *pixels=static_cast<Color *>(image.data);
+            for(int i=0;i<image.width*image.height;++i)pixels[i].a=255;
+        }
+    }
     return image;
 }
 

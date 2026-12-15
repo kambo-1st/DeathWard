@@ -38,13 +38,15 @@ def main():
     if root is None:
         root = (Path(os.environ['LOCALAPPDATA']) / 'Roughshod/canyon-transfer'
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
+        # Current Windows reviews live on E:. Keep earlier local sessions
+        # available when a checkpoint only exists in the old location.
+        bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
-        for version in versions:
-            candidate = root / version
+        for candidate in (base / version for version in versions for base in bases):
             binary = candidate / ('cmake/Release/deathward.exe' if os.name == 'nt' else 'deathward')
             if not binary.is_file():
                 continue

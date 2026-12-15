@@ -777,6 +777,9 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
             shapes.push_back({u,v,2.35,2.35});
             path.push_back({float(u),.85f,float(v)});
         }
+        auto &branch=crossing.branches[side<0?0:1];
+        branch=path;
+        branch.push_back(approach.back());
         path.insert(path.end(),approach.rbegin(),approach.rend());
         if(side<0)std::reverse(path.begin(),path.end());
     }

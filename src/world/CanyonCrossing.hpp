@@ -18,6 +18,9 @@ struct CanyonCrossing {
         float distance(float x,float z) const;
     };
     std::array<Profile,2> sides{};
+    // trail.js buildCrossing keeps the mesa-to-fork branches for the
+    // numbered atlas. Navigation still follows the complete room trails.
+    std::array<std::vector<Vector3>,2> branches;
     float height(int room) const { return sides.at(room-West).height; }
     const auto &rim(int room) const { return sides.at(room-West).rim; }
     static constexpr int labels[]={1,3,20,21};

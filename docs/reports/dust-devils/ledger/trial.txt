@@ -1,0 +1,12 @@
+before west 18 0 3
+before wide 18 0 3
+before key 24 0 8
+before bend 28 0 12
+linux west 18 0 7
+linux wide 18 0 7
+linux key 24 0 13
+linux bend 28 0 17
+win west 18 0 7
+win wide 18 0 7
+win key 24 0 13
+win bend 28 0 17

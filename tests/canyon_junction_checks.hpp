@@ -181,6 +181,11 @@ inline void review(const std::filesystem::path &directory, const std::filesystem
         const auto field=directory/"maps"/(std::string(stem)+".png");
         auto image=LoadImage(field.string().c_str());
         require(image.data && image.width==3172 && image.height==1984,"high resolution survey export");
+        ImageFormat(&image,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+        const auto *pixels=static_cast<const Color *>(image.data);
+        require(std::all_of(pixels,pixels+image.width*image.height,[](Color p){return p.a==255;}),
+                std::string(stem)+" should be opaque on disk");
+        std::cout<<"PASS opaque export "<<stem<<" "<<image.width<<" x "<<image.height<<std::endl;
         UnloadImage(image);
     }
     button(CanyonMap::controls(game.run->arena,1280,800).reveal());

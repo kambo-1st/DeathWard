@@ -9,6 +9,25 @@ struct CanyonAtlasChecks {
     using Path=std::filesystem::path;
     using C=CanyonCrossing;
     using Map=CanyonMap;
+    static void exportBranches(const Arena &arena) {
+        const auto &trails=arena.canyon->trails;
+        const auto &branches=arena.canyon->basin()->crossing->branches;
+        for(int side:{0,1}) {
+            const auto &branch=branches[side];
+            const auto &path=trails[side?C::Chute:C::Stairs];
+            // A mesa, twelve stair samples, twelve approach samples and
+            // the junction. Any continuation belongs to the ground road.
+            junction::require(branch.size()==26 && branch.size()<=path.size(),"atlas branch size");
+            for(size_t i=0;i<branch.size();++i)
+                junction::require(distance(branch[i],path[side?i:path.size()-1-i])==0,"atlas branch direction");
+            if(path.size()>branch.size()) {
+                bool shared=false;
+                for(size_t j=C::Chute+1;j<trails.size();++j)
+                    for(auto p:trails[j])shared|=distance(p,branch.back())==0;
+                junction::require(shared,"atlas branch must stop at a shared road");
+            }
+        }
+    }
     // Export matching scenes for the actual atlas, clean survey and numbered
     // key. Only the test controls discovery. The graph and assets come from
     // the main game, including each generated river and its fitted span.
@@ -31,6 +50,7 @@ struct CanyonAtlasChecks {
             game->applyOverrides(profile,game->overrideEditRevision());
             auto &sim=*game->run;
             const auto &a=sim.arena;
+            exportBranches(a);
             const auto &f=a.canyon->basin()->ford.value();
             require(a.roomCount()==v.rooms && (f.room==0)==(name=="bend"),"river atlas room");
             auto capture=[&](std::string suffix,bool reveal=false) {
@@ -54,6 +74,12 @@ struct CanyonAtlasChecks {
             exportState(out,name,sim,sim.room);
             const Map::Survey survey(a);
             auto save=[&](Image image,const char *suffix) {
+                if(image.width==2*Map::Width) {
+                    const auto *pixels=static_cast<const Color *>(image.data);
+                    require(image.data && image.format==PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
+                        std::all_of(pixels,pixels+image.width*image.height,[](Color p){return p.a==255;}),
+                        "opaque river export "+name+suffix);
+                }
                 if(image.data && std::string_view(suffix)=="-clean") {
                     // This is the render target clear colour, visible when
                     // the orthographic camera reaches beyond the terrain.
@@ -476,6 +502,7 @@ struct CanyonAtlasChecks {
         auto &sim=*game.run;
         const auto &arena=sim.arena;
         require(arena.roomCount()==9 && arena.isCanyonFloor() && sim.room==0,"seed 42 generated atlas");
+        exportBranches(arena);
         if(!out.empty())std::filesystem::create_directories(out);
         auto frame=[&](std::string name) {
             BeginDrawing();renderer.draw(game);
