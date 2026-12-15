@@ -16,9 +16,11 @@ def main():
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
+    parser.add_argument('--late', choices=list('1234567890'), help='Late floors menu number. '
+                        '1–3 start floors 5–7, 4–6 start their bosses, 7–0 open close calls')
     parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
                                           'fires', 'camp', 'route', 'pursuit', 'span', 'chute',
-                                          'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd'],
+                                          'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd', 'ambush'],
                         help='Inspect scenery, travel or a recorded fight in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
@@ -26,6 +28,8 @@ def main():
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+    if args.late and (args.site or args.layout or args.landing or args.fight or args.list):
+        parser.error('Choose a single --late checkpoint')
     if args.river and not args.layout:
         parser.error('Use --river with --layout. Saved games keep their terrain.')
     if args.site and (args.fight or args.list or args.layout or args.landing):
@@ -44,7 +48,7 @@ def main():
         bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):
@@ -52,7 +56,9 @@ def main():
             if not binary.is_file():
                 continue
             report = candidate / 'reopen.log'
-            if args.site:
+            if args.late:
+                ready = (candidate / 'late' / (args.late + '.save')).is_file()
+            elif args.site:
                 ready = (candidate / 'sites' / (args.site + '.save')).is_file()
             elif args.layout:
                 ready = (candidate / 'presets' / (args.layout + '.json')).is_file()
@@ -77,10 +83,17 @@ def main():
     camp = root / 'canyon-play-camp' / 'camp.save'
     if camp.is_file():
         saves['42-1-camp'] = camp
-    if args.site:
+    if args.late:
+        key = 'late-' + args.late
+        saves[key] = root / 'late' / (args.late + '.save')
+        if not saves[key].is_file():
+            parser.error(f'Missing {saves[key]}. Use --root with a late-floor review build.')
+    elif args.site:
         key = 'site-' + args.site
         saves[key] = root / 'sites' / (args.site + '.save')
         if not saves[key].is_file():
+            if args.site == 'ambush':
+                parser.error('Use --root with a late-floor review build containing the ambush.')
             if args.site in ('dust', 'guardian', 'rail-yard', 'tether', 'outlaw'):
                 parser.error(f'Missing {saves[key]}. See docs/reports/dust-devils/silhouette/README.md for the playtest recordings.')
             flag = '--canyon-ford' if args.site in ('ford', 'falls', 'shore', 'inlet') else '--canyon-sites'
@@ -126,7 +139,7 @@ def main():
     print(f'Playing {key} with a private save in {session}', flush=True)
     if args.mute:
         command.append('--mute')
-    if args.short_dev or args.layout or args.site:
+    if args.short_dev or args.layout or args.site or args.late:
         command.append('--short-dev')
     if os.name == 'posix':
         os.chdir(game.parent)

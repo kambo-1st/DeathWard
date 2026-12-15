@@ -597,8 +597,41 @@ inline void railReview(const std::filesystem::path &directory,const std::filesys
     }
 }
 
+// Compare the actual room entry with simple reactions on independent copies.
+// No aiming, shooting, path correction or invincibility is applied in the probes.
+inline void entryPressure(const Simulation &s,int seed,float damageBeforeEntry) {
+    auto firstHit=[&](int direction,bool dodge) {
+        auto copy=std::make_unique<Simulation>(s);
+        const int limit=direction<0?180:60;
+        for(int tick=1;tick<=limit&&!copy->roomClear&&!copy->dead;++tick) {
+            Input input{};
+            // Release the controls for 250 ms, then hold a single movement key
+            // or diagonal. The separate dodge trial taps Space once at 250 ms.
+            if(direction>=0 && tick>15) {
+                const float angle=direction*Pi/4;
+                input.movement={std::cos(angle),0,std::sin(angle)};
+                input.dodge=dodge&&tick==16;
+            }
+            copy->step(input);
+            require(copy->room==s.room,"escaped a sealed encounter during entry probe");
+            if(copy->stats.damageTaken>s.stats.damageTaken || copy->dead)return tick;
+        }
+        return 0;
+    };
+    const int idle=firstHit(-1,false);
+    int walk=0,roll=0;
+    for(int dir=0;dir<8;++dir) {
+        if(!firstHit(dir,false))++walk;
+        if(!firstHit(dir,true))++roll;
+    }
+    std::cout<<"ENTRY "<<seed<<' '<<s.floor+1<<' '<<s.room+1<<' '<<s.player.totalHealth()
+             <<' '<<s.roomThreats()<<' '<<(s.room==s.finalRoom())<<' '<<s.items.size()
+             <<' '<<(s.stats.damageTaken-damageBeforeEntry)<<' '<<idle<<' '<<walk<<' '<<roll
+             <<' '<<s.player.dodgeCooldown<<' '<<s.player.hurt<<std::endl;
+}
+
 inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTape> &tapes,bool replay,
-                 const std::filesystem::path &out) {
+                 const std::filesystem::path &out,bool pressure=false) {
     Game game(path);
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game.rememberBalancePreset();
@@ -681,10 +714,67 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
             bool rode=false,fled=false,exposed=false,capturedThrow=false,capturedCopper=false;
             EntityId secondShell=0;
             int splitTick=0,shellSamples=0;
+            std::unique_ptr<Game> resumed;
+            std::string reviewName;
+            int measured=0,repeatTicks=0;
             for(const auto &c:tape.commands) {
+                const auto damage=s.stats.damageTaken;
                 c.apply(s);
+                if(resumed) {
+                    c.apply(*resumed->run);
+                    ++repeatTicks;
+                    require(!resumed->run->dead && resumed->run->room==s.room &&
+                            resumed->run->roomClear==s.roomClear &&
+                            resumed->run->player.totalHealth()==s.player.totalHealth() &&
+                            distance(resumed->run->player.position,s.player.position)<.00001f,
+                            "reloaded input diverged at "+reviewName+" tick "+std::to_string(repeatTicks));
+                    if(s.roomClear) {
+                        require(encodeExpedition(*resumed->run,resumed->balancePreset,resumed->balanceDraft,
+                                                 resumed->nextBalancePreset,resumed->activeHub)==
+                                encodeExpedition(s,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub),
+                                "reloaded clear state "+reviewName);
+                        std::cout<<"CLEAR "<<seed<<' '<<reviewName<<" ticks "<<repeatTicks
+                                 <<" hp "<<s.player.totalHealth()<<" equal save"<<std::endl;
+                        resumed.reset();
+                    }
+                }
                 if(c.action==Action::Step&&!s.roomClear) {
                     const int tick=++combatTicks[s.room];
+                    if(pressure && tick==1) {
+                        ++measured;
+                        entryPressure(s,seed,damage);
+                        const bool hard=(seed==2&&depth==5&&s.room==6)||(seed==15&&depth==7&&s.room==7);
+                        const bool late=seed==42&&depth>=4&&s.room==s.finalRoom();
+                        const bool retry=seed==42&&depth==4&&(s.room==1||s.room==7);
+                        const bool ambush=seed==42&&depth==6&&s.room==4;
+                        if(hard||late||retry||ambush) {
+                            reviewName=label+"-entry-"+std::to_string(s.room+1);
+                            checkpointFight(reviewName);
+                            capture(reviewName);
+                            const auto copy=path.parent_path()/(reviewName+".save");
+                            std::filesystem::copy_file(out/(reviewName+".save"),copy);
+                            resumed=std::make_unique<Game>(copy);
+                            require(resumed->paused&&resumed->run&&!resumed->run->godMode,"resume "+reviewName);
+                            resumed->enableCanyonExpedition(true);
+                            resumed->perform(dw::Action::Resume);
+                            require(!resumed->paused&&!resumed->run->roomClear,"active "+reviewName);
+                            repeatTicks=0;
+                            if(ambush) {
+                                // Keep the accepted inputs and checkpoint intact. Only
+                                // the idle branch advances to the first half-heart hit.
+                                auto idle=std::make_unique<Simulation>(*resumed->run);
+                                for(int i=1;i<=32;++i) {
+                                    idle->step({});
+                                    require(idle->dead==(i==32),"riverside ambush first idle hit");
+                                    if(i==15||i==31) {
+                                        game.run.swap(idle);
+                                        capture(reviewName+"-idle-"+std::to_string(i));
+                                        game.run.swap(idle);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if(seed==5 && ((depth==2 && (s.room==6 || s.room==7)) || (depth==4 && s.room==1))) {
                         const auto name=label+(depth==4?"-brood":s.room==6?"-walker":"-dash");
                         if(tick==101) {
@@ -729,10 +819,12 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {15,7,2,274,monsterId(57,1),2,"-boulder"},
                             {15,7,2,275,monsterId(40,0),260,"-pebbles"},
                             {15,7,2,280,monsterId(40,0),261,"-rolling"},
-                            {15,8,2,812,monsterId(53,1),5,"-shadowcoat"},
-                            {15,8,2,857,monsterId(53,1),5,"-countershot"},
-                            {15,8,6,198,monsterId(38,3),15,"-rustwing"},
-                            {15,8,6,204,monsterId(38,3),15,"-diveview"},
+                            // The low-health route now ends both fights earlier.
+                            // Follow the last visible volley and the bird's dive.
+                            {15,8,2,780,monsterId(53,1),5,"-shadowcoat"},
+                            {15,8,2,781,monsterId(53,1),5,"-countershot"},
+                            {15,8,6,192,monsterId(38,3),15,"-rustwing"},
+                            {15,8,6,198,monsterId(38,3),15,"-diveview"},
                             {1,2,5,3173,monsterId(205,0),5,"-hive"},
                             {1,2,5,3432,monsterId(205,0),5,"-buzzing"},
                             {1,2,5,3440,monsterId(205,0),5,"-releasebag"},
@@ -754,6 +846,11 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)return;
                             const auto *e=s.findEnemy(view.id);
                             require(e&&e->alive&&e->monster==view.kind,"missing actor "+std::string(view.name));
+                            if(seed==15&&view.kind.type==53)
+                                require(e->mirror && e->mirror->shootFrame==(view.tick==780?0:3) &&
+                                        e->mirror->volleys==(view.tick==780?11:12),"mirror volley");
+                            if(seed==15&&view.kind.type==38)
+                                require(e->baby && e->baby->attackFrame==(view.tick==192?5:8),"bird dive");
                             if(seed==81) {
                                 const auto height=e->position.y+e->lift;
                                 const std::string name=view.name;
@@ -945,9 +1042,11 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                         }
                         static constexpr ActorView shells[]{
                             {2,6,7,82,monsterId(278,0),20,"-mask"},
-                            {2,6,7,198,monsterId(279,0),758,"-sunder"},
-                            {2,6,7,229,monsterId(280,0),757,"-parting"},
-                            {2,6,7,212,monsterId(279,0),758,"-chase"},
+                            // The body and spider only share the birth tick on
+                            // this route. Follow the spider until the next hit.
+                            {2,6,7,180,monsterId(279,0),563,"-sunder"},
+                            {2,6,7,180,monsterId(280,0),562,"-parting"},
+                            {2,6,7,183,monsterId(279,0),563,"-chase"},
                             {10,6,2,64,monsterId(278,0),1,"-cloak"},
                             {10,6,2,114,monsterId(280,0),324,"-twins"},
                             {13,5,6,126,monsterId(279,0),1669,"-skitter"},
@@ -1223,6 +1322,7 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                     }
                 }
             }
+            if(pressure)require(measured==tape.fights && !resumed,"every entry measured and save cleared");
             if(renderer && seed==42 && depth==0)require(volleyFrame==65,"complete opening volley");
             if(renderer && seed==879 && depth==7)require(capturedCopper,"exposed copper checkpoint");
             if(renderer && seed==43 && depth==3)require(shellSamples==2,"both shell checkpoints");
@@ -1411,6 +1511,8 @@ inline void checkPreviews(const std::filesystem::path &dir,const std::filesystem
                 seen.insert(key).second,"invalid or duplicate preview "+key);
         const auto seed=key.substr(0,first),stage=key.substr(first+1,second-first-1);
         auto source=root/("canyon-play-"+seed)/("floor-"+key.substr(first+1)+".save");
+        const auto scene=key.substr(second+1);
+        if(scene=="start")source=root/("canyon-play-"+seed)/("floor-"+stage+".save");
         if(key=="42-1-drift")source=root/"canyon-play-air"/"wind.save";
         if(key=="42-1-camp")source=root/"canyon-play-camp"/"camp.save";
         const auto copy=dir/(key+".save");
@@ -1421,15 +1523,19 @@ inline void checkPreviews(const std::filesystem::path &dir,const std::filesystem
                 std::to_string(game->run->expedition.seed)==seed &&
                 std::to_string(game->run->floor+1)==stage,"wrong preview "+key);
         auto &s=*game->run;
+        if(scene=="start")require(s.room==0&&s.roomClear,"late floor entrance "+key);
+        if(scene.starts_with("entry-"))
+            require(!s.roomClear&&std::to_string(s.room+1)==scene.substr(6),"active fight "+key);
         std::cout<<"RESUME "<<key<<" room "<<s.room+1<<" hp "<<s.player.totalHealth()
                  <<" threats "<<s.roomThreats()<<std::endl;
     }
     require(input.eof()&&!seen.empty(),"reading preview list");
     std::cout<<"PASS reopened "<<seen.size()<<" canyon previews"<<std::endl;
 }
-inline void run(const std::filesystem::path &dir,int seed,const std::filesystem::path &out) {
+inline void run(const std::filesystem::path &dir,int seed,const std::filesystem::path &out,bool pressure=false) {
+    require(!pressure||!out.empty(),"pressure review needs an output folder");
     std::vector<FloorTape> tapes;
     play(dir/"record.save",seed,tapes,false,{});
-    play(dir/"replay.save",seed,tapes,true,out);
+    play(dir/"replay.save",seed,tapes,true,out,pressure);
 }
 }

@@ -1,0 +1,48 @@
+Repository
+1290 01Cliffs Play Falls.cmd
+1290 02Ground Play Camp.cmd
+1290 03Routes Play River.cmd
+1290 04Elevation Play Span.cmd
+1290 05Camera Play Dust.cmd
+1290 06Characters Play Pursuit.cmd
+1290 07Combat Play Stair.cmd
+1290 08Progression Play Rail Yard.cmd
+1290 09Map Play Route.cmd
+1290 10HUD Play Guardian.cmd
+390 01Cliffs Play Falls.cmd
+390 02Ground Play Camp.cmd
+390 03Routes Play River.cmd
+390 04Elevation Play Span.cmd
+390 05Camera Play Dust.cmd
+390 06Characters Play Pursuit.cmd
+390 07Combat Play Stair.cmd
+390 08Progression Play Rail Yard.cmd
+390 09Map Play Route.cmd
+390 10HUD Play Guardian.cmd
+PASS two viewports, ten steps, all image and comparison links and notes
+Portable
+1290 01Cliffs Play Falls.cmd
+1290 02Ground Play Camp.cmd
+1290 03Routes Play River.cmd
+1290 04Elevation Play Span.cmd
+1290 05Camera Play Dust.cmd
+1290 06Characters Play Pursuit.cmd
+1290 07Combat Play Stair.cmd
+1290 08Progression Play Rail Yard.cmd
+1290 09Map Play Route.cmd
+1290 10HUD Play Guardian.cmd
+390 01Cliffs Play Falls.cmd
+390 02Ground Play Camp.cmd
+390 03Routes Play River.cmd
+390 04Elevation Play Span.cmd
+390 05Camera Play Dust.cmd
+390 06Characters Play Pursuit.cmd
+390 07Combat Play Stair.cmd
+390 08Progression Play Rail Yard.cmd
+390 09Map Play Route.cmd
+390 10HUD Play Guardian.cmd
+PASS two viewports, ten steps, all image and comparison links and notes
+PASS Repository 1290 eight fights, three ambush frames, links and commands
+PASS Repository 390 eight fights, three ambush frames, links and commands
+PASS Portable 1290 eight fights, three ambush frames, links and commands
+PASS Portable 390 eight fights, three ambush frames, links and commands

@@ -8,7 +8,7 @@ if os.environ.get('LIBCLANG_FILE'):c.Config.set_library_file(os.environ['LIBCLAN
 idx=c.Index.create();tu=idx.parse('snapshot-fields.cpp',args=['-x','c++','-std=c++20','-I'+str(root/'src'),'-I'+str(root/'build/_deps/raylib-src/src')],unsaved_files=[('snapshot-fields.cpp','#include "combat/Simulation.hpp"\n#include "core/BalancePreset.hpp"\n')])
 for d in tu.diagnostics:
  if d.severity>=3:raise RuntimeError(str(d))
-seen={}; issues=[]
+seen={}; bases={}; issues=[]
 exclude={'dw::Simulation':{'content','audioCues','statueAttractors_','grid_'},'dw::FloorProfile':{'name'}}
 def name(cur):
  p=cur.semantic_parent
@@ -27,8 +27,18 @@ def walk(t):
    if a.kind!=c.TypeKind.INVALID:walk(a)
   return
  if n in seen:return
- fields=[f for f in decl.get_children() if f.kind==c.CursorKind.FIELD_DECL]
+ children=list(decl.get_children())
+ fields=[f for f in children if f.kind==c.CursorKind.FIELD_DECL]
  seen[n]=[dict(name=f.spelling,type=f.type.spelling,access=str(f.access_specifier),file=str(f.location.file),line=f.location.line) for f in fields]
+ # Clang lists inherited state separately from FIELD_DECL. Traverse the
+ # actual base record and archive it before the derived record's own fields.
+ for base in children:
+  if base.kind!=c.CursorKind.CXX_BASE_SPECIFIER:continue
+  record=base.type.get_canonical()
+  walk(record)
+  parent=name(record.get_declaration())
+  if parent not in seen:issues.append(f'{n} has unsupported base {parent}')
+  bases.setdefault(n,[]).append(parent)
  for f in fields:
   if f.spelling not in exclude.get(n,set()):walk(f.type)
 
@@ -51,6 +61,8 @@ for n,fs in sorted(seen.items()):
     fs=[f for f in fs if f['name'] not in exclude.get(n,set())]
     for const in ('','const '):
         lines.append(f'    template<class A> static void fields(A &a,{const}{n} &v) {{')
+        for parent in bases.get(n,[]):
+            lines.append(f'        a(static_cast<{const}{parent} &>(v));')
         for i in range(0,len(fs),6):
             lines.append('        a('+','.join('v.'+f['name'] for f in fs[i:i+6])+');')
         lines.append('    }')
@@ -62,7 +74,7 @@ lines+=['    static std::unique_ptr<Simulation> empty() { return std::unique_ptr
         '        for(const auto &e:s.enemies) if(e.statuePullActive)',
         '            if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});',
         '    }','};']
-identity=hashlib.sha256(json.dumps([manifest,{n:sorted(fs) for n,fs in exclude.items()}],sort_keys=True).encode()).hexdigest()
+identity=hashlib.sha256(json.dumps([manifest,bases,{n:sorted(fs) for n,fs in exclude.items()}],sort_keys=True).encode()).hexdigest()
 lines += [f'inline constexpr char SnapshotSchema[]="{identity}";','} // namespace dw','']
 text='\n'.join(lines);dest=root/'src/persistence/SnapshotFields.hpp'
 headers=sorted({str(pathlib.Path(f['file']).resolve().relative_to(root)) for fs in seen.values() for f in fs if pathlib.Path(f['file']).resolve().is_relative_to(root/'src')})
@@ -72,4 +84,4 @@ if opts.check:
     if dest.read_text()!=text or manifest_path.read_text()!=hashes:raise RuntimeError('Snapshot fields changed: regenerate and review save compatibility')
 else:
     dest.write_text(text);manifest_path.write_text(hashes)
-print(f'Snapshot schema: {len(seen)} records, {sum(map(len,seen.values()))} fields')
+print(f'Snapshot schema: {len(seen)} records, {sum(map(len,seen.values()))} fields, {sum(map(len,bases.values()))} base subobjects')

@@ -74,6 +74,8 @@ The frozen GDS release packages do not contain this new development option.
 
 ## Persistent canyon expedition
 
+Open `E:\Roughshod\canyon-transfer\gauntlet\Play Canyon.cmd` to start or resume seed 42 or **Play Late Floors.cmd** for [ten later starts](reports/dust-devils/gauntlet/README.md#play). **Play Ambush.cmd** opens a riverside fight with half a heart. Press **Esc** to resume. On Linux use `python3 scripts/canyon-review.py --root build/gauntlet --site ambush` or replace `--site ambush` with `--late 7`. These checkpoints use private copies. Keep earlier saves with their original executables because the archive now includes inherited enemy movement.
+
 To check movement, try the [short crossing, three lookouts and first two floors](reports/dust-devils/motion/README.md). The three routes share the same player controls and firing cue. The 15-room experiment doubles ordinary groups. The default expedition uses one copy.
 
 The [desktop report](reports/dust-devils/desktop/README.md) records the current Windows development build and launch path. From its Release directory, run `.\deathward.exe --canyon-expedition --seed 42` in PowerShell. Use a fresh save when changing development builds. On Linux, run the following command from the project directory.

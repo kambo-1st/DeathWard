@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$ReleaseDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$PlaytestDirectory
+    [string]$PlaytestDirectory,
+    [string]$LateDirectory
 )
 
 # Package a matched game and saves. Never replace a previous run or its saves.
@@ -85,6 +86,29 @@ try {
         $save = Join-Path $sites ($scenes[$name] + '.save')
         if (!(Get-Item -LiteralPath $save).Length) { throw "Empty checkpoint for $name" }
         Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-ford.cmd" -Destination "$stage\Play $name.cmd"
+    }
+    if ($LateDirectory) {
+        $late = (Resolve-Path -LiteralPath $LateDirectory).ProviderPath
+        $slots = Join-Path $PSScriptRoot 'canyon-late-slots.txt'
+        $check = Join-Path $scratch 'late.txt'
+        @((Get-Content -LiteralPath $slots)) + '42-7-entry-5' | Set-Content -LiteralPath $check -Encoding ASCII
+        Push-Location -LiteralPath $release
+        try {
+            & $tests --canyon-checkpoints $late $check
+            if ($LASTEXITCODE) { throw "Late-floor checkpoint verification failed with code $LASTEXITCODE" }
+        } finally { Pop-Location }
+        New-Item -ItemType Directory -Path "$stage\late" | Out-Null
+        $index = 0
+        foreach ($key in Get-Content -LiteralPath $slots) {
+            $seed, $floor, $scene = $key -split '-', 3
+            $suffix = if ($scene -eq 'start') { '' } else { "-$scene" }
+            $slot = (++$index) % 10
+            Copy-Item -LiteralPath "$late\canyon-play-$seed\floor-$floor$suffix.save" -Destination "$stage\late\$slot.save"
+        }
+        if ($index -ne 10) { throw 'Expected ten late-floor checkpoints' }
+        Copy-Item -LiteralPath "$late\canyon-play-42\floor-7-entry-5.save" -Destination "$sites\ambush.save"
+        Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-ford.cmd" -Destination "$stage\Play Ambush.cmd"
+        Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-late.cmd" -Destination "$stage\Play Late Floors.cmd"
     }
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon.cmd" -Destination "$stage\Play Canyon.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-stair.cmd" -Destination "$stage\Play Stair.cmd"

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Late floors</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:1.2rem clamp(1rem,4vw,3rem) 2rem;max-width:1180px;background:#111c1d;color:#f5ead7;font:16px/1.45 system-ui}
+a{color:#8ae3cd}nav,.bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}nav{justify-content:space-between}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 Georgia,serif;color:#ffca80;margin:.6em 0 .45em}
+p{margin:.65rem 0}article{display:grid;grid-template-columns:1fr 16rem;gap:1.2rem;margin-top:1rem}
+select,button{padding:.52rem .7rem;border:1px solid #5b7876;border-radius:4px;background:#1f3131;color:inherit;font:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{color:#111c1d;background:#ffca80;border-color:#ffca80}
+select{margin-right:auto;min-width:0}figure,dl{margin:0;min-width:0}img{width:100%;height:auto;display:block;border-radius:6px}
+aside{padding:1rem;background:#1d2c2d;border-radius:6px}dt{font-size:.88rem;color:#c7cdbc}dd{font-weight:bold;font-size:1.3rem;margin:0 0 .65rem}dd:last-child{margin:0}
+figcaption,footer{margin-top:.75rem;color:#bec6b8}code{overflow-wrap:anywhere;color:#8ae3cd}footer{font-size:.9rem}
+[hidden]{display:none}
+@media(max-width:850px){article{grid-template-columns:100%}dl{display:grid;grid-template-columns:1fr auto;gap:.5rem}dd{font-size:1rem;margin:0}button,select{font-size:.9rem}nav{font-size:.85rem}}
+</style>
+<nav><a href="../review.html">← Canyon playtest</a><a href="entries.tsv">All 150 fight entries</a></nav>
+<h1>Late floors</h1>
+<div class="bar">
+<select id="pick" aria-label="Encounter"></select>
+<div id="time" class="bar" role="group" aria-label="Time after entering">
+<button data-step="0">Entry</button><button data-step="15">0.25 s</button><button data-step="31">Before hit</button>
+</div>
+</div>
+<article>
+<figure><a id="open"><img width="1280" height="800" id="shot" alt=""></a>
+<figcaption id="caption" aria-live="polite"></figcaption></figure>
+<aside><dl>
+<dt>Health at entry</dt><dd id="hp"></dd>
+<dt>Threats at entry</dt><dd id="count"></dd>
+<dt>First hit with no input</dt><dd id="idle"></dd>
+<dt>Safe walking directions</dt><dd id="walk"></dd>
+<dt>Safe dodge directions</dt><dd id="dodge"></dd>
+<dt>Recorded clear time</dt><dd id="duration"></dd>
+</dl></aside>
+</article>
+<p id="play"></p><code id="cli"></code>
+<p>For a longer run, open <b>Play Late Floors.cmd</b>. Keys 1, 2 and 3 start floors 5, 6 and 7 on seed 42. Each starts at half a heart with the items earned so far.</p>
+<footer>These are Windows game captures. Each movement test waits 0.25 seconds, then holds one of eight directions until the first second ends. The dodge test adds one tap of Space. A direction counts as safe when the player takes no damage in that second. The clear time comes from a separate recorded fight with ordinary damage.</footer>
+<script src="scenes.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const pick=el('pick');
+for(const row of [...scenes].reverse()) {
+ const name=row.slot==='ambush'?'Ambush':row.slot+' · '+(row.boss==='1'?'Boss':'Fight');
+ pick.add(new Option(name+' · Seed '+row.seed+' / F'+row.floor+' / R'+row.room,row.slot));
+}
+pick.value=scenes.some(r=>String(r.slot)===location.hash.slice(1))?location.hash.slice(1):'ambush';
+function show(step=0){
+ const row=scenes.find(r=>String(r.slot)===pick.value);
+ const ambush=row.slot==='ambush';
+ el('time').hidden=!ambush;
+ for(const button of el('time').children)button.setAttribute('aria-pressed', Number(button.dataset.step)===step);
+ el('shot').alt='Seed '+row.seed+', floor '+row.floor+', room '+row.room+' after '+step+' ticks';
+ el('open').href=el('shot').src=row.seed+'-'+row.floor+'-entry-'+row.room+(step?'-idle-'+step:'')+'.webp';
+ el('hp').textContent=row.half_hearts==='1'?'Half a heart':'One heart';
+ el('count').textContent=row.threats;
+ el('idle').textContent=row.idle_hit_tick==='0'?'None in 3 s':(row.idle_hit_tick/60).toFixed(2)+' s';
+ el('walk').textContent=row.walk+' of 8';
+ el('dodge').textContent=row.dodge+' of 8';
+ el('duration').textContent=(row.clear_ticks/60).toFixed(2)+' s';
+ el('caption').textContent=ambush?['The fastest first hit in 150 encounters. Step through the opening with no movement.', 'This is when the walking and dodge tests start.', 'One tick before the first hit. The player has half a heart left.'][step===0?0:step===15?1:2]:'The first frame of the saved fight. Select the image to inspect the full HUD.';
+ el('play').textContent=(ambush?'Open Play Ambush.cmd.':'Open Play Late Floors.cmd and choose '+row.slot+'.')+' Press Esc to resume. Reopen the launcher to try again.';
+ el('cli').textContent='python3 scripts/canyon-review.py --root build/gauntlet '+(ambush?'--site ambush':'--late '+row.slot);
+}
+pick.addEventListener('change',()=>{location.hash=pick.value;show()});
+for(const button of el('time').children)button.onclick=()=>show(Number(button.dataset.step));
+show();
+</script>
+</html>

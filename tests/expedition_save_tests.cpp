@@ -7,8 +7,40 @@ using namespace dw;
 void check(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
 std::string bytes(const std::filesystem::path &p){std::ifstream f(p,std::ios::binary);return {std::istreambuf_iterator<char>(f),{}};}
 Simulation generated(uint64_t seed){return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),1.1f,7,9,.26f,true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},true,25,RoomPropsTuning{});}
+// Comparing two archives alone cannot catch a field missing from both of them.
+// Check the actual movement state of each controller after a save and reload.
+void inheritedMotion(const BalancePreset &preset) {
+    auto s=generated(2);
+    auto exercise=[&](auto field) {
+        auto &actors=s.enemies;
+        actors.emplace_back();
+        auto &motion=(actors.back().*field).emplace();
+        motion.clock=.016f;
+        motion.destination={3,.85f,-9};
+        motion.momentum={-.3f,0,.2f};
+        motion.hasDestination=true;
+        motion.stuckTicks=3;
+        motion.walkFrame=4;
+        motion.walkAxis=1;
+        motion.ticks=120;
+        auto save=encodeExpedition(s,preset,preset,{});
+        auto loaded=decodeExpedition(save,s.summary());
+        const auto &copy=loaded.run->enemies.back().*field;
+        check(copy && copy->clock==motion.clock && distance(copy->destination,motion.destination)==0 &&
+              distance(copy->momentum,motion.momentum)==0 && copy->hasDestination && copy->stuckTicks==3 &&
+              copy->walkFrame==4 && copy->walkAxis==1 && copy->ticks==120,"inherited movement lost on reload");
+        actors.pop_back();
+    };
+    exercise(&Enemy::leech);
+    exercise(&Enemy::spitty);
+    exercise(&Enemy::vis);
+    exercise(&Enemy::knight);
+    exercise(&Enemy::brain);
+    std::cout<<"PASS five controllers retain all eight inherited movement fields\n";
+}
 int main(){const auto root=std::filesystem::temp_directory_path()/("dw-live-save-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));try{
     BalancePreset p;p.mechanicsFingerprint=defaultMechanics()->fingerprint();p.regularHealthMultiplier=.75f;
+    inheritedMotion(p);
     auto draft=p;draft.roomSizeScale=1.01f;std::optional<BalancePreset> next=draft;
     for(const auto [seed,source]:{std::pair{11,414},std::pair{456,51},std::pair{445,505},std::pair{2,47}}){
         auto s=generated(seed);check(s.enterSourceRoomReview(source),"recorded source room exists");

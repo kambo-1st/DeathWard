@@ -275,10 +275,12 @@ struct SnapshotAccess {
         a(v.min,v.max);
     }
     template<class A> static void fields(A &a,dw::BrainRuntime &v) {
+        a(static_cast<dw::AxisWanderRuntime &>(v));
         a(v.initialized,v.charging,v.blocked,v.walkPhase,v.chargeDirection,v.predictedTarget);
         a(v.pendingCreep,v.charges,v.stops,v.creepPatches);
     }
     template<class A> static void fields(A &a,const dw::BrainRuntime &v) {
+        a(static_cast<const dw::AxisWanderRuntime &>(v));
         a(v.initialized,v.charging,v.blocked,v.walkPhase,v.chargeDirection,v.predictedTarget);
         a(v.pendingCreep,v.charges,v.stops,v.creepPatches);
     }
@@ -947,11 +949,13 @@ struct SnapshotAccess {
         a(v.room,v.position,v.collected);
     }
     template<class A> static void fields(A &a,dw::KnightRuntime &v) {
+        a(static_cast<dw::AxisWanderRuntime &>(v));
         a(v.chargeDirection,v.predictedTarget,v.impactNormal,v.impactVelocity,v.pendingOrigin,v.pendingDirection);
         a(v.initialized,v.charging,v.blocked,v.pendingImpact,v.recovery,v.liftVelocity);
         a(v.charges,v.stops,v.impacts,v.impactBursts);
     }
     template<class A> static void fields(A &a,const dw::KnightRuntime &v) {
+        a(static_cast<const dw::AxisWanderRuntime &>(v));
         a(v.chargeDirection,v.predictedTarget,v.impactNormal,v.impactVelocity,v.pendingOrigin,v.pendingDirection);
         a(v.initialized,v.charging,v.blocked,v.pendingImpact,v.recovery,v.liftVelocity);
         a(v.charges,v.stops,v.impacts,v.impactBursts);
@@ -983,10 +987,12 @@ struct SnapshotAccess {
         a(v.progress,v.target,v.start,v.pending);
     }
     template<class A> static void fields(A &a,dw::LeechRuntime &v) {
+        a(static_cast<dw::AxisWanderRuntime &>(v));
         a(v.initialized,v.charging,v.blocked,v.chargeStuckTicks,v.chargeDirection,v.predictedTarget);
         a(v.lastPosition,v.charges,v.stops);
     }
     template<class A> static void fields(A &a,const dw::LeechRuntime &v) {
+        a(static_cast<const dw::AxisWanderRuntime &>(v));
         a(v.initialized,v.charging,v.blocked,v.chargeStuckTicks,v.chargeDirection,v.predictedTarget);
         a(v.lastPosition,v.charges,v.stops);
     }
@@ -1755,10 +1761,12 @@ struct SnapshotAccess {
         a(v.destination,v.momentum);
     }
     template<class A> static void fields(A &a,dw::SpittyRuntime &v) {
+        a(static_cast<dw::AxisWanderRuntime &>(v));
         a(v.attackDirection,v.fired,v.deathPending,v.attackFrame,v.pendingBurst,v.volleys);
         a(v.bursts);
     }
     template<class A> static void fields(A &a,const dw::SpittyRuntime &v) {
+        a(static_cast<const dw::AxisWanderRuntime &>(v));
         a(v.attackDirection,v.fired,v.deathPending,v.attackFrame,v.pendingBurst,v.volleys);
         a(v.bursts);
     }
@@ -1897,9 +1905,11 @@ struct SnapshotAccess {
         a(v.delivered);
     }
     template<class A> static void fields(A &a,dw::VisRuntime &v) {
+        a(static_cast<dw::AxisWanderRuntime &>(v));
         a(v.heading,v.attackFrame,v.initialized,v.fired,v.volleys);
     }
     template<class A> static void fields(A &a,const dw::VisRuntime &v) {
+        a(static_cast<const dw::AxisWanderRuntime &>(v));
         a(v.heading,v.attackFrame,v.initialized,v.fired,v.volleys);
     }
     template<class A> static void fields(A &a,dw::VisualEffect &v) {
@@ -1977,5 +1987,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="5777a2d179d2ad3748a6e56f2a3ecacc7b42c3672f31a726c6b4543a58e5201f";
+inline constexpr char SnapshotSchema[]="e3d11a1134afc00c5ff339e2a75bb08a287faa6eed5bbe0a6ce3e3b7bab22521";
 } // namespace dw

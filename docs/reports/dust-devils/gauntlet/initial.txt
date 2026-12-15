@@ -1,0 +1,23 @@
+linux
+Seed 42
+FAIL Canyon junction: reloaded input diverged at floor-5-entry-2 tick 143
+Seed 2
+FAIL Canyon junction: missing shell actor -sunder
+Seed 15
+FAIL Canyon junction: missing actor -shadowcoat
+win
+Seed 42
+FAIL Canyon junction: reloaded input diverged at floor-5-entry-2 tick 143
+Seed 2
+FAIL Canyon junction: missing shell actor -sunder
+Seed 15
+FAIL Canyon junction: missing actor -shadowcoat
+
+Linux diagnostic, first differences
+FIGHT 2 hp 1 threats 6 player -31.109571457,25.423587799
+loaded 1 checkpoint 1
+DIFF tick 1 first 81994 len 126037 126037 p -31.109571457,25.335588455 vs -31.109571457,25.335588455 hp 1,1 objects 3 3 enemies 6 6
+DIFF tick 3 first 75994 len 126037 126037 p -31.109571457,25.159589767 vs -31.109571457,25.159589767 hp 1,1 objects 3 3 enemies 6 6
+   actor 4 55.0 pos -50.243701935,29.106773376 vs -50.207576752,29.106773376 hp 80 80
+DIFF tick 4 first 77938 len 126037 126037 p -31.109571457,25.071590424 vs -31.109571457,25.071590424 hp 1,1 objects 3 3 enemies 6 6
+FAIL inherited movement lost on reload

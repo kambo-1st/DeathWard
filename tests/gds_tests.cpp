@@ -212,8 +212,10 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc>1 && std::string(argv[1])=="--canyon-completion") {
-            junction::completion::run(directory,argc>2 ? std::stoi(argv[2]) : 42,argc>3 ? argv[3] : "");
+        if((argc>1 && std::string_view(argv[1])=="--canyon-completion") ||
+           (argc==4 && std::string_view(argv[1])=="--canyon-pressure")) {
+            junction::completion::run(directory,argc>2 ? std::stoi(argv[2]) : 42,argc>3 ? argv[3] : "",
+                                      std::string_view(argv[1])=="--canyon-pressure");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
