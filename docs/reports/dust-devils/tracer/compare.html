@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Quick map at trail bends</title>
+<style>
+*{box-sizing:border-box}
+body{background:#161d1d;color:#f5ebd6;margin:0 auto;padding:clamp(16px,3vw,44px);max-width:1600px;font:16px/1.5 system-ui,sans-serif}
+a{color:#69ddc9}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:1.3rem 0 .6rem}
+nav,.controls{display:flex;align-items:end;flex-wrap:wrap;gap:14px}
+p{max-width:80ch}label{max-width:100%;min-width:0;color:#d6c6ab;font-size:14px}select,button{display:block;color:inherit;background:#253131;border:1px solid #6f7a73;border-radius:4px;padding:.55rem;font:inherit;max-width:100%}
+button{cursor:pointer}select:focus,button:focus{outline:2px solid #fbcd7d}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;margin-top:22px}
+figure{margin:0;padding:14px;background:#232c2a;border-top:3px solid #65726d}
+figure:last-child{border-color:#69ddc9}
+figcaption{font-size:18px;font-weight:bold}
+.image{display:grid;place-items:center;min-height:220px;margin:12px 0;background:#141a19}
+.image a{max-width:100%;min-width:0}img{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+small,footer{color:#d6c6ab;font-variant-numeric:tabular-nums}footer{margin-top:22px;font-size:14px}
+</style>
+<nav><a href="../review.html">Canyon playtest</a><a href="pairs.tsv">404 readings</a><a href="gameplay.tsv">Gameplay</a><a href="README.md">Method</a></nav>
+<h1>Quick map at trail bends</h1>
+<p>Follow the little gold dashes through a bend. Compare the native game with the browser drawing the same trail. The sample includes the largest gains and losses in colour error and pixel overlap.</p>
+<div class="controls">
+<label>Map sample<select id="sample"></select></label>
+<label>Magnification<select id="size"><option value="1">Actual size</option><option value="3" selected>3×, fit to column</option><option value="6">6×, fit to column</option></select></label>
+<button id="next">Next sample →</button>
+</div>
+<main>
+<figure><figcaption>Dust Devils</figcaption><div class="image"><img alt="Dust Devils browser reference"></div><small>Original SVG · Chromium</small></figure>
+<figure><figcaption>Spur</figcaption><div class="image"><img alt="Roughshod before the change"></div><small></small></figure>
+<figure><figcaption>Tracer</figcaption><div class="image"><img alt="Roughshod after the change"></div><small></small></figure>
+</main>
+<footer>Lower colour error and higher overlap are better. The link on each image opens the original PNG. The browser draws the public room graph supplied by Roughshod.</footer>
+<script src="pairs.js"></script>
+<script>
+const sample=document.querySelector('#sample'), size=document.querySelector('#size');
+const primary='42-9-110-upper-1111-sand';
+for(const key of [primary,...Object.keys(pairs).filter(k=>k!==primary)]){
+ const [seed,n,scale,view,width,bg]=key.split('-');
+ const label=bg ? 'Seed '+seed+' · '+n+' rooms · '+scale+'% · '+view+' · '+width+'px · '+bg : seed+' · '+n;
+ sample.add(new Option(label,key));
+}
+function update(){
+ const key=sample.value;
+ document.querySelectorAll('figure').forEach((card,i)=>{
+  const image=card.querySelector('img');
+  const path='views/'+key+'-'+['source','spur','tracer'][i]+'.png';
+  if(!image.closest('a')){
+   const link=document.createElement('a');
+   image.replaceWith(link);
+   link.append(image);
+  }
+  image.parentElement.href=path;
+  image.onload=()=>image.width=image.naturalWidth*Number(size.value);
+  image.src=path;
+  if(i){
+   const [err,overlap]=pairs[key][i-1];
+   card.querySelector('small').textContent=err.toFixed(3)+' mean error · '+(100*overlap).toFixed(3)+'% overlap';
+  }
+ });
+}
+sample.onchange=size.onchange=update;
+document.querySelector('#next').onclick=()=>{
+ sample.selectedIndex=(sample.selectedIndex+1)%sample.length;
+ update();
+};
+update();
+</script>
+</html>

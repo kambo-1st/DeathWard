@@ -34,7 +34,7 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Spur</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Tracer</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
@@ -68,7 +68,7 @@ const checks=[
  ['Characters','Two pursuers near the crossing','outlaw','Look for two pale hats coming from the upper right as you move across the trail. Can you follow both characters at playing speed? To check the eagle and its handler, open Play Tether.cmd.',[['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge.',[['Stair poses','actors'],['Camera','camera']]],
  ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Rail yards','rails'],['Moving cargo','freight']]],
- ['Map','Reveal, travel and hidden entrances','climb','Press M and export Map and Terrain. Check the stair fork on the numbered PNG. Select Bandit Bluff at the right end of the upper bridge. Press Enter or click Travel Here. Walk a few steps on top. Press M and choose Travel Here without selecting another room. Watch the return to Bandit Bluff’s centre, then return to Entrance. Watch the quick map on both trips. An undiscovered mine should stay hidden without the special item.',[['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
+ ['Map','Reveal, travel and hidden entrances','climb','Press M and export Map and Terrain. Check the stair fork on the numbered PNG. Select Bandit Bluff at the right end of the upper bridge. Press Enter or click Travel Here. Walk a few steps on top. Press M and choose Travel Here without selecting another room. Watch the return to Bandit Bluff’s centre, then return to Entrance. Watch the quick map on both trips. An undiscovered mine should stay hidden without the special item.',[['Map bends','tracer'],['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
  ['HUD','Read the boar’s attack and check the map','guardian','Watch for the boar to dip its head before the volley. Try a dodge. Can you tell when to move with visual helpers off? Click Canyon Trails and the minimap, closing each with Esc. Click your item at bottom left and press Tab to return.',[['Boar attack','sundown'],['Map access','compass'],['Earlier HUD','minimap']]]
 ];
 const el=id=>document.getElementById(id);

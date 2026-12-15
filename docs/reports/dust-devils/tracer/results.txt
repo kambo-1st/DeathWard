@@ -1,0 +1,10 @@
+All previous · 404 comparisons, 0 outside limits, mean ink error 1.221971, max 2.823142, min overlap 94.117647%, mean crop error 0.130053
+All current · 404 comparisons, 0 outside limits, mean ink error 1.148626, max 2.766187, min overlap 94.352941%, mean crop error 0.124893
+mean error min change 38-13-75-entry-640-dark -0.5352827
+mean error max change 72-10-75-upper-701-dark 0.0368629
+mean error lower 365 equal 30 higher 9
+overlap min change 879-15-150-entry-968-dark -0.0039834
+overlap max change 15-12-150-entry-1111-dark 0.0046776
+overlap lower 104 equal 112 higher 188
+Five gameplay views each on the control, Linux and Windows
+Five identical discovery masks and 20 full-map frames compared
