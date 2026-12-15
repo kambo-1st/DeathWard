@@ -1,0 +1,41 @@
+Tracer Linux 2900 samples, exact matching route, direction, input, tick, XYZ, dodge, phase and distance
+peak lift 0.625524044  peak tick change 0.398371540
+all        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+run        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+strafe     lowest signed board distance -0.120320618  route 1  sign  1  input 1  tick 22
+slide on   lowest signed board distance -0.107775211  route 1  sign  1  input 2  tick 14
+slide off  lowest signed board distance -0.106743872  route 0  sign -1  input 3  tick 64
+roll       lowest signed board distance -0.121543057  route 1  sign  1  input 4  tick 4
+
+Foothold linux 2900 samples, exact matching route, direction, input, tick, XYZ, dodge, phase and distance
+peak lift 0.585467577  peak tick change 0.271560192
+all        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+run        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+strafe     lowest signed board distance -0.120320618  route 1  sign  1  input 1  tick 22
+slide on   lowest signed board distance -0.119546592  route 1  sign  1  input 2  tick 5
+slide off  lowest signed board distance -0.103275061  route 0  sign -1  input 3  tick 62
+roll       lowest signed board distance -0.121543057  route 1  sign  1  input 4  tick 4
+
+Foothold win 2900 samples, exact matching route, direction, input, tick, XYZ, dodge, phase and distance
+peak lift 0.585467339  peak tick change 0.271560192
+all        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+run        lowest signed board distance -0.124732509  route 1  sign  1  input 0  tick 5
+strafe     lowest signed board distance -0.120320618  route 1  sign  1  input 1  tick 22
+slide on   lowest signed board distance -0.119546592  route 1  sign  1  input 2  tick 5
+slide off  lowest signed board distance -0.103274584  route 0  sign -1  input 3  tick 62
+roll       lowest signed board distance -0.121543057  route 1  sign  1  input 4  tick 4
+
+12 RGB crops per row, 256 x 192 at 512,300 from 1280 x 800
+route 0 slide  Linux vs before changed pixels  40280  mean absolute channel error  0.813505 / 255
+route 0 slide  Linux vs win    changed pixels 166308  mean absolute channel error  0.357603 / 255
+route 0 slide  Linux vs source changed pixels 585618  mean absolute channel error  21.654357 / 255
+route 0 run    Linux vs before changed pixels      0  mean absolute channel error  0.000000 / 255
+route 0 run    Linux vs win    changed pixels 157149  mean absolute channel error  0.331248 / 255
+route 0 run    Linux vs source changed pixels 586662  mean absolute channel error  21.626251 / 255
+route 2 slide  Linux vs before changed pixels  52535  mean absolute channel error  0.976227 / 255
+route 2 slide  Linux vs win    changed pixels 167777  mean absolute channel error  0.441487 / 255
+route 2 slide  Linux vs source changed pixels 588461  mean absolute channel error  15.066515 / 255
+route 2 run    Linux vs before changed pixels      0  mean absolute channel error  0.000000 / 255
+route 2 run    Linux vs win    changed pixels 159231  mean absolute channel error  0.432612 / 255
+route 2 run    Linux vs source changed pixels 588664  mean absolute channel error  15.489658 / 255
+PASS all 192 crops pixel-exact to the input images

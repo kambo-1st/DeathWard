@@ -1,0 +1,126 @@
+linux
+635a532706e97753e42b9c9c431858dd7a0eef7c5763c830ac29c1991705f39f  deathward
+
+ 1/13 Test #219: canyon_route_trip ................   Passed   21.64 sec
+ 2/13 Test #218: canyon_route_preview .............   Passed   16.96 sec
+ 3/13 Test #199: canyon_mines .....................   Passed   53.84 sec
+ 4/13 Test #214: canyon_river_turn ................   Passed   11.19 sec
+ 5/13 Test #220: canyon_floor .....................   Passed   52.72 sec
+ 6/13 Test #205: canyon_six_floor_replay ..........   Passed  100.28 sec
+ 7/13 Test #217: canyon_atlas .....................   Passed   46.16 sec
+ 8/13 Test #193: canyon_encounter .................   Passed   22.50 sec
+ 9/13 Test #213: canyon_river_stair ...............   Passed    5.64 sec
+10/13 Test #215: canyon_river_key .................   Passed    5.22 sec
+11/13 Test #208: canyon_fire_walk .................   Passed    3.71 sec
+12/13 Test #191: canyon_junction ..................   Passed   21.20 sec
+13/13 Test #192: canyon_crossing ..................   Passed    2.98 sec
+100% tests passed out of 13
+
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS two-key door, refused short payment, entered and returned
+PASS return trip seed 2 from 3 to 4 in 502 ticks
+PASS return trip seed 81 from 1 to 2 in 572 ticks
+PASS return trip seed 5 from 5 to 8 in 1182 ticks
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS arrival, sealed retreat, pursuit, dodge, no auto-fire and dormant neighbour
+PASS solid lip blocks sight and incoming and outgoing damage
+PASS entrance fire, immunity, dodge, enemy damage
+WALK seed 5 room 5 fire 6 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 6 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 7 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 7 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 8 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 8 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 10 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 10 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 12 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 12 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 13 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 13 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 14 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 14 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 12 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 12 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 13 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 13 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 14 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 14 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 16 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 16 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 18 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 18 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 19 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 19 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 20 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 20 spent half-hearts 6 -> 6
+PASS 14 lit and 14 spent fireplace approaches
+PASS map inputs, frozen state, fog, reveal, PNG exports and zoom
+
+Seed 42 14 EXIT rows equal Tracer   ae20024ef2d33605c8c8af408e7d729db40fba147f9a71a4c16c799bc5c8e743
+Seed 42 338 BODY rows equal Tracer   c16c60acc60ce4f7fc6fb08b2047dcf2112eb178b5b0bfb3632d9cb787b122ab
+PASS record seed 42 floors 7 fights 49 visits 84
+PASS replay seed 42 floors 7 fights 49 visits 84
+
+Seed 38 10 EXIT rows equal Tracer   ce735f9b345cb69db66e2e509e4fae678a7ca59bc94a5574bfedf535e764a564
+Seed 38 213 BODY rows equal Tracer   f472513a270323f3cdf0cb290056e1ce10a02260d4bac07653f1e6b36b0466dd
+PASS record seed 38 floors 5 fights 36 visits 61
+PASS replay seed 38 floors 5 fights 36 visits 61
+
+Seed 81 12 EXIT rows equal Tracer   fde4191162584fd3da13696ba04828f257f055d97ece7993a2d9f69e89f51683
+Seed 81 216 BODY rows equal Tracer   219817d86b9f0cf5152339f3f143cdfb5e505c132b7da4760321733d797ea9ec
+PASS record seed 81 floors 6 fights 43 visits 72
+PASS replay seed 81 floors 6 fights 43 visits 72
+
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+
+PASS inlet
+PASS ford
+PASS camp
+PASS fires
+PASS route
+PASS outlaw
+PASS dust
+PASS tether
+PASS rail-yard
+PASS guardian
+PASS landing
+PASS 42-9-110
+PASS 879-15-150

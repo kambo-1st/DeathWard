@@ -65,9 +65,12 @@ struct CanyonFooting {
         if(centre<=0)return {};
         const auto smooth=[](float x){x=std::clamp(x,0.f,1.f);return x*x*(3-2*x);};
         const float u=foot-dot(position,downhill);
-        const float contact=smooth(.5f+.5f*std::min(u,run-u)/SlideReach);
+        // The leading boot reaches the landing a full stride before the
+        // origin. Finish easing the pitch by the time the hips get there,
+        // then carry it down the whole flight, including the last board.
+        const float contact=smooth(1.f+std::min(u,run-u)/SlideReach);
         const float slide=smooth(phase*4)*smooth((1-phase)*3);
-        const float angle=.5f*std::atan2(height,run)*contact*slide;
+        const float angle=.55f*std::atan2(height,run)*contact*slide;
         if(angle<=0)return {};
         return MatrixRotate({downhill.z,0,-downhill.x},angle);
     }
@@ -87,6 +90,13 @@ struct CanyonFooting {
         // The standing dodge lifts the whole rig clear of the boards.
         // Carry the animation relative to the deck even without contact.
         float amount=dodge?height*stance:0;
+        if(dodge && centre>0) {
+            // While the legs tuck up, keep the same reference height as
+            // the tread centres under the hips. Both planes meet the flat
+            // ground beyond the first and last board.
+            const float ramp=height*(foot-dot(position,downhill))/run;
+            amount=std::clamp(ramp+centre,0.f,height)-std::clamp(ramp,0.f,height);
+        }
         for(int i=0;i<model.meshCount;++i) {
             const auto &m=model.meshes[i];
             const auto *v=m.animVertices?m.animVertices:m.vertices;

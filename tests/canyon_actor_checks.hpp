@@ -1573,7 +1573,7 @@ struct CanyonActorChecks {
                 PlayerModel actor;
                 actor.update(s);
                 float prev=actor.floorOffset_-actor.canyonFit_.floorOffset;
-                float low=100,high=-100,step=0,peak=0;
+                float low=100,high=-100,step=0,peak=0,dodgePeak=0;
                 int contacts=0,tilted=0,dodgeTicks=0;
                 bool fired=false;
                 const auto label=std::to_string(route)+(sign==1?"-up-":"-down-")+std::to_string(motion);
@@ -1598,6 +1598,7 @@ struct CanyonActorChecks {
                     if(p.dodge>0)++dodgeTicks;
                     const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
                     const auto transform=actor.drawTransform(p);
+                    if(p.dodge>0)dodgePeak=std::max(dodgePeak,lift);
                     const float gap=boots(actor.model_,transform,p.position.y+actor.floorOffset_-.85f,boards);
                     if(actor.stairTilt_) {
                         ++tilted;
@@ -1635,8 +1636,9 @@ struct CanyonActorChecks {
                 require(slide?tilted>0:tilted==0,"slide pitch outside its clip "+label);
                 const auto halfRiser=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps):
                     c.height(C::West)/(2*CanyonFooting::WestSteps);
-                require(low>=-halfRiser-.01f && peak<CanyonFooting::MaxLift && step<.42f,
+                require(low>=-halfRiser-.01f && peak<CanyonFooting::MaxLift && step<.30f,
                         "stair boot contact or discontinuity "+label);
+                require(!slide || dodgePeak<.54f,"excessive slide lift "+label);
             }
         }
         game.run=std::move(start);
