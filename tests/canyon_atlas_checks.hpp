@@ -343,7 +343,7 @@ struct CanyonAtlasChecks {
         std::cout<<"PASS "<<views<<" minimap states on two backgrounds"<<std::endl;
     }
 
-    static void run(const Path &directory,const Path &out) {
+    static void run(const Path &directory,const Path &out,bool routesOnly=false) {
         using junction::require;
         Game game(directory/"atlas-campaign.save");
         game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -362,6 +362,46 @@ struct CanyonAtlasChecks {
         };
         frame("game");
         const auto &road=arena.passages[C::Road];
+        if(routesOnly) {
+            // Same terrain and discovery for the selected and unselected
+            // frames. Only the presentation state changes between them.
+            for(int i:{road.rooms[0],road.rooms[1],int(C::West),int(C::East)})
+                sim.rooms[i].visited=sim.rooms[i].cleared=true;
+            sim.roomClear=true;
+            game.canyonMap.open=true;
+            const int south=road.rooms[0];
+            for(auto [width,height]:{std::pair{640,480},{1024,768},{1280,800},{1368,797},{1920,1080}}) {
+                resize(width,height);
+                auto pair=[&](std::string prefix,int from,int to,std::vector<int> links) {
+                    sim.room=from;
+                    require(Map::route(sim,to)==links,"route direction "+prefix);
+                    const auto name=prefix+"-"+std::to_string(width);
+                    if(!out.empty())exportState(out,name,sim,to);
+                    game.canyonMap.selected=to;
+                    frame(name+"-atlas");
+                    const auto &layer=renderer.surveyRoute_;
+                    require(layer.texture.id && layer.links==links && layer.from==from &&
+                            layer.width==width && layer.height==height,"wrong route layer "+name);
+                    const auto id=layer.texture.id;
+                    BeginDrawing();renderer.draw(game);EndDrawing();
+                    require(layer.texture.id==id,"unchanged route rebuilt");
+                    game.canyonMap.selected=from;
+                    frame(name+"-off");
+                    require(sim.room==from && sim.roomClear && Map::route(sim,from).empty() &&
+                            Map::route(sim,to)==links && !sim.moveDestination(),"preview changed travel");
+                };
+                pair("climb",south,C::East,{C::Road,C::Stairs,C::Deck});
+                pair("drop",C::East,south,{C::Chute});
+                pair("return",C::West,south,{C::Stairs,C::Road});
+            }
+            if(!out.empty()) {
+                auto land=renderer.captureSurvey(game,1,false);
+                require(ExportImage(land,(out/"land.png").string().c_str()),"route terrain");
+                UnloadImage(land);
+            }
+            std::cout<<"PASS 15 route previews and deselections at five viewport sizes"<<std::endl;
+            return;
+        }
         auto mini=[&](const std::string &name,int selected) {
             const auto before=renderer.miniKey_;
             captureMini(renderer,sim,out,name,selected);

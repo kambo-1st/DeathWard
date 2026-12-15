@@ -171,6 +171,12 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
+        if(argc>1 && std::string_view(argv[1])=="--canyon-travel-review") {
+            junction::completion::travelReview(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1 && std::string(argv[1])=="--canyon-completion") {
             junction::completion::run(directory,argc>2 ? std::stoi(argv[2]) : 42,argc>3 ? argv[3] : "");
             CloseWindow();
@@ -190,10 +196,11 @@ int main(int argc,char **argv) {
             return 0;
         }
         if(argc>1 && (std::string_view(argv[1])=="--canyon-atlas" ||
+                      std::string_view(argv[1])=="--canyon-routes" ||
                       std::string_view(argv[1])=="--canyon-map-range" ||
                       std::string_view(argv[1])=="--canyon-map-snap")) {
-            if(std::string_view(argv[1])=="--canyon-atlas")
-                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "");
+            if(std::string_view(argv[1])=="--canyon-atlas" || std::string_view(argv[1])=="--canyon-routes")
+                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "",std::string_view(argv[1])=="--canyon-routes");
             else CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "",
                                              std::string_view(argv[1])=="--canyon-map-snap");
             CloseWindow();
@@ -247,6 +254,10 @@ int main(int argc,char **argv) {
         if(argc>1&&std::string(argv[1])=="--catalog") {
             catalog(directory,argc>2?std::stoull(argv[2]):2,argc>3?std::stoull(argv[3]):2);CloseWindow();std::filesystem::remove_all(directory);return 0;
         }
+        // The default GDS check takes an optional output directory. Never
+        // mistake a misspelled test selector for a screenshot directory.
+        if(argc>1 && std::string_view(argv[1]).starts_with("--"))
+            throw std::invalid_argument("Unknown review option "+std::string(argv[1]));
         Game game(directory/"campaign.save");configure(game);
         check(!game.balancePreset.sourceSacrificeRooms&&!game.run->sacrificeTuning.enabled,"sacrifice generation and payment disabled");
         for(const auto &room:game.run->arena.rooms)check(!room.sacrifice,"no sacrifice rooms");

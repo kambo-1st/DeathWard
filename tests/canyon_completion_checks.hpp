@@ -286,6 +286,77 @@ inline void record(Simulation &s,FloorTape &tape,bool fixedStart) {
     walk(a.exit);
 }
 
+// A playable checkpoint after taking the one-way chute. Earn the cleared
+// rooms and equipment using the same recording as the campaign check.
+inline void travelReview(const std::filesystem::path &dir,const std::filesystem::path &out) {
+    using C=CanyonCrossing;
+    const auto path=dir/"route.save";
+    auto game=std::make_unique<Game>(path);
+    game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    game->rememberBalancePreset();
+    game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    game->seedText="42";
+    game->enableCanyonExpedition(false);
+    auto &s=*game->run;
+    require(!game->debug&&!s.godMode&&s.player.totalHealth()==6,"ordinary start for route review");
+    FloorTape tape;
+    auto trial=std::make_unique<Simulation>(s);
+    record(*trial,tape,true);
+    const int south=s.arena.passages[C::Road].rooms[0];
+    for(const auto &command:tape.commands) {
+        command.apply(s);
+        if(s.room==south && s.rooms[C::East].cleared && !s.moveDestination())break;
+    }
+    const auto climb=std::vector<int>{C::Road,C::Stairs,C::Deck};
+    require(s.room==south && !s.dead && !s.godMode && CanyonMap::route(s,C::East)==climb,"earned return trip");
+    const int clears=s.stats.rooms;
+    const auto hp=s.player.totalHealth();
+    game->perform(dw::Action::Quit);
+    if(!out.empty()) {
+        std::filesystem::create_directories(out);
+        std::filesystem::copy_file(path,out/"route.save",std::filesystem::copy_options::overwrite_existing);
+    }
+    game=std::make_unique<Game>(path);
+    require(game->paused && game->run && !game->run->godMode && game->run->player.totalHealth()==hp &&
+            CanyonMap::route(*game->run,C::East)==climb,"reopen earned climb");
+    game->enableCanyonExpedition(true);
+    game->perform(dw::Action::Resume);
+    auto renderer=std::make_unique<Renderer>();
+    auto frame=[&](const char *name=nullptr) {
+        game->update(Tick);
+        BeginDrawing();
+        const auto action=renderer->draw(*game);
+        if(name && !out.empty())CanyonCliffCapture::frame(out/name);else EndDrawing();
+        game->perform(action);
+        require(game->error.empty(),"map input "+game->error);
+    };
+    auto event=[](unsigned type,int code,int y=0) {PlayAutomationEvent({0,type,{code,y,0,0}});};
+    auto &live=*game->run;
+    auto &map=game->canyonMap;
+    const auto width=GetScreenWidth(),height=GetScreenHeight();
+    const auto view=CanyonMap::viewport(width,height);
+    const CanyonMap::Survey survey(live.arena);
+    game->updateCamera(10);
+    frame();
+    for(int to:{int(C::East),south}) {
+        event(2,KEY_M);frame();event(1,KEY_M);frame();
+        require(map.open && map.selected==live.room && !map.reveal,"open at current pin");
+        const auto p=survey.screen(live.arena.rooms[to].center,view);
+        event(7,int(p.x),int(p.y));frame();
+        event(6,MOUSE_BUTTON_LEFT);frame();event(5,MOUSE_BUTTON_LEFT);
+        frame(to==C::East?"climb.png":"descent.png");
+        require(map.selected==to && CanyonMap::route(live,to)==(to==C::East?climb:std::vector<int>{C::Chute}),
+                "select projected destination");
+        event(2,KEY_ENTER);frame();event(1,KEY_ENTER);frame();
+        require(!map.open && map.walkTo==to,"start travel");
+        for(int i=0;i<5000 && map.walkTo>=0;++i)game->update(Tick);
+        require(map.walkTo<0 && live.room==to && live.roomClear && live.stats.rooms==clears &&
+                !live.dead && !live.godMode && game->error.empty(),"complete travel without repeating encounters");
+        std::cout<<"PASS travel to room "<<to+1<<" using "<<(to==C::East?"stairs and deck":"chute")
+                 <<" with "<<clears<<" clears and "<<live.player.totalHealth()<<" half-hearts"<<std::endl;
+    }
+}
+
 inline void inspectRailYard(const Arena &arena) {
     const auto &yard=*arena.rails;
     const auto scene=buildCanyonAppearance(arena);

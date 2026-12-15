@@ -16,8 +16,8 @@ def main():
     parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
-    parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp'],
-                        help='Inspect the river, falls, a plateau, live fireplaces or the entrance fire in a private save')
+    parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins', 'fires', 'camp', 'route'],
+                        help='Inspect the river, falls, a plateau, fire or a cleared travel route in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
     parser.add_argument('--river', choices=('on', 'off'), help='Override river eligibility on a fresh --layout')
@@ -39,7 +39,7 @@ def main():
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('creek', 'bend', 'air', 'banks', 'river')
+        versions = ('wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for version in versions:
@@ -78,6 +78,8 @@ def main():
         saves[key] = root / 'sites' / (args.site + '.save')
         if not saves[key].is_file():
             flag = '--canyon-ford' if args.site in ('ford', 'falls', 'shore', 'inlet') else '--canyon-sites'
+            if args.site == 'route':
+                flag = '--canyon-travel-review'
             parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests {flag} {root / "sites"}.')
     elif args.layout:
         key = 'layout-' + args.layout

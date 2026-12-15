@@ -110,18 +110,19 @@ inline void plate(std::vector<Color> &pixels,const Mask &mask,float scale) {
     }
 }
 
-// Rasterize only when discovery, state, layout or pixel size changes. The
-// native canvas retains transparent margins for the CSS filter outside the SVG.
-class Mini {
+// Both map SVGs paint a path once, then cast a blurred shadow from its
+// combined alpha. Keep room for the shadow outside the geometry bounds.
+class Canvas {
+  protected:
     // One bit per subpixel. Union the pieces of one SVG path, then blend
     // its coverage once. The fill and stroke are separate paint operations.
     static constexpr int Samples=8;
     static_assert(Samples*Samples<=64);
-    const int stride;
-    const int size;
+    const int w,h;
     std::vector<uint64_t> samples;
     std::vector<Color> rgba;
     std::vector<int> touched;
+    Canvas(int width,int height):w(width),h(height),samples(w*h),rgba(w*h) {}
 
     void blend(int i,Color ink,float src) {
         const auto back=rgba[i];
@@ -140,12 +141,12 @@ class Mini {
     }
     template<class Inside>
     void fill(Vector2 origin,float dx,float dy,Inside inside) {
-        int left=std::max(0,int((origin.x-dx)*Samples)), right=std::min(stride,int((origin.x+dx)*Samples)+1);
-        int top=std::max(0,int((origin.y-dy)*Samples)),bottom=std::min(stride,int((origin.y+dy)*Samples)+1);
+        int left=std::max(0,int((origin.x-dx)*Samples)), right=std::min(w*Samples,int((origin.x+dx)*Samples)+1);
+        int top=std::max(0,int((origin.y-dy)*Samples)),bottom=std::min(h*Samples,int((origin.y+dy)*Samples)+1);
         for(int y=top;y<bottom;++y)for(int x=left;x<right;++x) {
             const float u=(x+.5f)/Samples-origin.x,v=(y+.5f)/Samples-origin.y;
             if(!inside(u,v))continue;
-            const int pixel=(y/Samples)*size+x/Samples;
+            const int pixel=(y/Samples)*w+x/Samples;
             auto &bits=samples[pixel];
             if(!bits)touched.push_back(pixel);
             bits|=uint64_t(1)<<((y%Samples)*Samples+x%Samples);
@@ -223,8 +224,8 @@ class Mini {
             const float weight=width*(hi-lo);
             for(int j:{0,1}) {
                 const int row=y+j;
-                if(row<0 || row>=size || x<0 || x>=size)continue;
-                blend(steep?x*size+row:row*size+x,color,weight*(j?fraction:1-fraction));
+                if(row<0 || row>=(steep?w:h) || x<0 || x>=(steep?h:w))continue;
+                blend(steep?x*w+row:row*w+x,color,weight*(j?fraction:1-fraction));
             }
         }
     }
@@ -256,9 +257,27 @@ class Mini {
             return std::abs(x*a.y-y*a.x)<=radius && std::abs(x*b.y-y*b.x)<=radius;
         });
     }
+    std::vector<Color> withShadow(float sigma,Color tint) const {
+        auto output=rgba;
+        Mask alpha(rgba.size());
+        for(size_t i=0;i<alpha.size();++i)alpha[i]=rgba[i].a;
+        blur(alpha,w,h,sigma);
+        // Both drop-shadow filters use a one-pixel vertical offset.
+        for(int i=w;i<w*h;++i) {
+            auto &p=output[i];
+            const float shadow=alpha[i-w]*(1-p.a/255.f);
+            const float a=p.a+shadow;
+            if(a>0) p={byte((p.r*p.a+tint.r*shadow)/a),byte((p.g*p.a+tint.g*shadow)/a),
+                       byte((p.b*p.a+tint.b*shadow)/a),byte(a)};
+        }
+        return output;
+    }
+};
+
+class Mini : private Canvas {
   public:
     static constexpr int Border=8;
-    explicit Mini(int side):stride((side+2*Border)*Samples),size(side+2*Border),samples(size*size),rgba(size*size) {}
+    explicit Mini(int side):Canvas(side+2*Border,side+2*Border) {}
     // ffc1a9f main.js mapView(). Project the public endpoints at their true
     // coordinates. An isolated mine cannot stretch or reveal the surface map.
     void draw(const Simulation &run,float side,bool mines=false) {
@@ -354,18 +373,7 @@ class Mini {
         paint(bridge);
     }
     std::vector<Color> pixels() const {
-        auto output=rgba;
-        Mask alpha(rgba.size());
-        for(size_t i=0;i<alpha.size();++i)alpha[i]=rgba[i].a;
-        blur(alpha,size,size,2);
-        for(int i=size;i<size*size;++i) {
-            auto &p=output[i];
-            const float shadow=alpha[i-size]*(1-p.a/255.f);
-            const float a=p.a+shadow;
-            if(a>0) p={byte((p.r*p.a+32*shadow)/a),byte((p.g*p.a+9*shadow)/a),
-                       byte((p.b*p.a+4*shadow)/a),byte(a)};
-        }
-        return output;
+        return withShadow(2,{32,9,4,255});
     }
 };
 } // namespace dw::canyonInk

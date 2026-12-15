@@ -26,7 +26,7 @@ try {
     $env:TEMP = $env:TMP = $scratch
     Push-Location -LiteralPath $release
     try {
-        foreach ($mode in @('--canyon-ford', '--canyon-sites')) {
+        foreach ($mode in @('--canyon-ford', '--canyon-sites', '--canyon-travel-review')) {
             & $tests $mode $sites
             if ($LASTEXITCODE) { throw "$mode failed with code $LASTEXITCODE" }
         }
@@ -39,6 +39,7 @@ try {
         'River' = 'ford'
         'Camp' = 'camp'
         'Fireplaces' = 'fires'
+        'Route' = 'route'
         'Falls' = 'falls'
         'Shore' = 'shore'
     }

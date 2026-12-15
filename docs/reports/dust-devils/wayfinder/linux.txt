@@ -1,0 +1,96 @@
+PASS camp
+PASS fires
+PASS ford
+PASS inlet
+PASS route
+Test project /home/kambo/workspace/DeathWard/build
+      Start 212: canyon_river_map
+      Start 196: canyon_camp
+ 1/14 Test #196: canyon_camp ......................   Passed   14.80 sec
+      Start 208: canyon_ford
+ 2/14 Test #212: canyon_river_map .................   Passed   21.48 sec
+      Start 210: canyon_river_turn
+ 3/14 Test #210: canyon_river_turn ................   Passed    6.01 sec
+      Start 211: canyon_river_key
+ 4/14 Test #211: canyon_river_key .................   Passed    2.72 sec
+      Start 209: canyon_river_stair
+ 5/14 Test #209: canyon_river_stair ...............   Passed    2.79 sec
+      Start 199: canyon_expedition
+ 6/14 Test #208: canyon_ford ......................   Passed   30.83 sec
+      Start 198: canyon_mines
+ 7/14 Test #198: canyon_mines .....................   Passed   19.50 sec
+      Start 213: canyon_atlas
+ 8/14 Test #199: canyon_expedition ................   Passed   34.34 sec
+      Start 207: canyon_fire_walk
+ 9/14 Test #207: canyon_fire_walk .................   Passed    1.74 sec
+      Start 191: canyon_junction
+10/14 Test #213: canyon_atlas .....................   Passed   10.88 sec
+      Start 192: canyon_crossing
+11/14 Test #192: canyon_crossing ..................   Passed    1.84 sec
+      Start 214: canyon_route_preview
+12/14 Test #191: canyon_junction ..................   Passed    8.91 sec
+      Start 215: canyon_route_trip
+13/14 Test #214: canyon_route_preview .............   Passed    6.02 sec
+14/14 Test #215: canyon_route_trip ................   Passed    7.59 sec
+
+100% tests passed out of 14
+
+Total Test time (real) =  85.61 sec
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+3364763aa6a203930978a1998bd4506a980ab067a9620b7165d2608ad7964059  deathward
+7b29f94c3c9c7c312759ef8e1e201b374150ec3f3e4f94a4d7a2cadd0c56d7bb  sites/ford.save
+63a765510be620e153aeb4280743031ff601e9ae528f27b18661a284d2078ed2  sites/inlet.save
+79dd1b930ca2d559118f4a0aa7fa9105df0f88aa24cb974c72556aca80860781  sites/fires.save
+8514f872a3cd25793062e1f912c1dbe1657489e1332584737ada71963cbb4ea3  sites/camp.save
+4326f846aac4e14831a2855ce2bc09cba3dd6d2220b862e49325395a33fc7660  sites/route.save
+atlas
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+max viewport error 0.0 projection 8.418038397249776e-05
+active ink MAE avg 1.7973588466644288 max 3.067164182662964 min IoU 0.9345955249569707 whole crop MAE 0.26646588146686556
+max alpha MAE 0.013688956387341022 min IoU 0.9984578718631711 max board MAE 1.768152117729187
+map-range
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 2.1261983554189405 max 3.9947712421417236 min IoU 0.9074858757062146 whole crop MAE 0.21724719185537347
+map-snap
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 2.08804065361619 max 3.793743848800659 min IoU 0.9074858757062146 whole crop MAE 0.20920680443911502
+routes
+PASS 15 route previews and deselections at five viewport sizes

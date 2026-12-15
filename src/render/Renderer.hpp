@@ -78,6 +78,8 @@ class Renderer {
         trailer_.stop();
         if (surveyTexture_.id) UnloadTexture(surveyTexture_);
         surveyTexture_={};
+        if (surveyRoute_.texture.id) UnloadTexture(surveyRoute_.texture);
+        surveyRoute_={};
         if(miniTexture_.id) UnloadTexture(miniTexture_);
         miniTexture_={};
         mainFont_.unload();
@@ -179,6 +181,11 @@ class Renderer {
     std::weak_ptr<const CanyonTerrain> surveyTerrain_;
     std::string surveyKey_, surveyMessage_, surveyPhotoKey_;
     std::vector<Color> surveyPhoto_;
+    struct SurveyRoute {
+        Texture2D texture{};
+        int x=0,y=0,width=0,height=0,from=-1;
+        std::vector<int> links;
+    } surveyRoute_;
     Action audioPanel(const Game &game);
     Action balancePanel(const Game &game);
 };

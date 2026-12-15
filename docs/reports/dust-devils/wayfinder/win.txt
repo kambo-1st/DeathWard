@@ -1,0 +1,113 @@
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Route, private route save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+Test project E:/Roughshod/canyon-transfer/work/cmake
+      Start 207: canyon_ford
+      Start 211: canyon_river_map
+ 1/14 Test #211: canyon_river_map .................   Passed   19.98 sec
+      Start 195: canyon_camp
+ 2/14 Test #195: canyon_camp ......................   Passed    9.66 sec
+      Start 209: canyon_river_turn
+ 3/14 Test #209: canyon_river_turn ................   Passed    9.58 sec
+      Start 208: canyon_river_stair
+ 4/14 Test #208: canyon_river_stair ...............   Passed    4.84 sec
+      Start 210: canyon_river_key
+ 5/14 Test #210: canyon_river_key .................   Passed    4.48 sec
+      Start 206: canyon_fire_walk
+ 6/14 Test #207: canyon_ford ......................   Passed   49.95 sec
+      Start 190: canyon_junction
+ 7/14 Test #206: canyon_fire_walk .................   Passed    3.24 sec
+      Start 191: canyon_crossing
+ 8/14 Test #191: canyon_crossing ..................   Passed    1.58 sec
+      Start 197: canyon_mines
+ 9/14 Test #190: canyon_junction ..................   Passed    9.55 sec
+      Start 198: canyon_expedition
+10/14 Test #197: canyon_mines .....................   Passed   21.49 sec
+      Start 212: canyon_atlas
+11/14 Test #212: canyon_atlas .....................   Passed    8.86 sec
+      Start 213: canyon_route_preview
+12/14 Test #213: canyon_route_preview .............   Passed    7.08 sec
+      Start 214: canyon_route_trip
+13/14 Test #214: canyon_route_trip ................   Passed    9.62 sec
+14/14 Test #198: canyon_expedition ................   Passed   42.89 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) = 102.47 sec
+WALK seed 183 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 183 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 183 floor 3 scale 0.750000 rooms 13 boss 20
+WALK seed 183 floor 4 scale 0.750000 rooms 15 boss 68
+PASS 183 scale 0.75 floors 4 visited 48 crossings 87 locked 8 keys 10
+WALK seed 160 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 160 floor 2 scale 0.750000 rooms 11 boss 68
+WALK seed 160 floor 3 scale 0.750000 rooms 13 boss 20
+WALK seed 160 floor 4 scale 0.750000 rooms 15 boss 20
+PASS 160 scale 0.75 floors 4 visited 48 crossings 92 locked 8 keys 10
+WALK seed 172 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 172 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 172 floor 3 scale 0.750000 rooms 12 boss 906
+WALK seed 172 floor 4 scale 0.750000 rooms 14 boss 69
+WALK seed 172 floor 5 scale 0.750000 rooms 15 boss 20
+PASS 172 scale 0.75 floors 5 visited 61 crossings 116 locked 11 keys 13
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+066fa12750e517c8b03bcb541eb7d936ac6a91dd3278ed2d4c157bbd94170e55  cmake/Release/deathward.exe
+5585b35cd1efeff90d467d98e31ea6efc33f23d0bad50c18a0dcf5c0bc1d25ad  sites/ford.save
+f520382f92e78d104bba8092421d4d219c03035609b73d67b85881edd8950b8b  sites/inlet.save
+297e1886868ad29b4f9a68b886ddb8c029c9a7dd0dd21c3c8dd94d534ef79857  sites/fires.save
+8edb659b3610bc4da8fbbe70ed17d71f34aa07d8a1826f345ee9accae9b48345  sites/camp.save
+172f1ef688113be984097bcda0bb40b04b99ceeaa717447f5c5adfcef1f4476f  sites/route.save
+atlas
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+max viewport error 0.0 projection 8.418038397249776e-05
+active ink MAE avg 1.7973588466644288 max 3.067164182662964 min IoU 0.9345955249569707 whole crop MAE 0.26646588146686556
+max alpha MAE 0.013688956387341022 min IoU 0.9984578718631711 max board MAE 1.769408941268921
+map-range
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 2.1261983554189405 max 3.9947712421417236 min IoU 0.9074858757062146 whole crop MAE 0.21724719185537347
+map-snap
+PASS 96 minimap states on two backgrounds
+max viewport error 0.0 projection None
+active ink MAE avg 2.08804065361619 max 3.793743848800659 min IoU 0.9074858757062146 whole crop MAE 0.20920680443911502
+routes
+PASS 15 route previews and deselections at five viewport sizes

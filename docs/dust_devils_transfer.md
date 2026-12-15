@@ -19,6 +19,12 @@
 
 ## Current playable review
 
+**15 December · [Rebuilt Windows launchers and travel checkpoint](reports/dust-devils/wayfinder/README.md)**
+
+Use `E:\Roughshod\canyon-transfer\wayfinder` for **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd** and **Play Fireplaces.cmd**. Each opens a fresh copy of the matching save. The earlier `creek` folder remains available.
+
+**Play Route.cmd** starts after six clears on seed 42. Press **Esc**, then **M**. Select **Bandit Bluff** at the right end of the high bridge and press **Enter**. Reopen the map there and select **Entrance** to return by the chute. Linux uses `python3 scripts/canyon-review.py --site route`. [The route comparisons](reports/dust-devils/wayfinder/README.md#matched-destinations) cover three paths at five resolutions. Pin edges, small shadows and visual acceptance remain open.
+
 **15 December · [Windows and Linux river review](reports/dust-devils/river-paths/README.md)**
 
 Open `E:\Roughshod\canyon-transfer\creek` on Windows. The five launchers listed below and **Play Stair.cmd** include the fixes for flooded stair approaches, the early turn into deep water and waterfall pools over guaranteed keys. Existing sessions in the earlier `bend` folder still use their original executable. [Compare the two desktop builds](reports/dust-devils/river-paths/desktop.tsv) or [see the bank before and after on seed 61](reports/dust-devils/river-paths/README.md).
@@ -478,7 +484,9 @@ Apply Roughshod's secret-room visibility rules to both maps. Hide concealed conn
 
 [Compare the minimap side by side](reports/dust-devils/sundial/compare.html) with Dust Devils at the same viewport size, first near the entrance and again after exploring the crossing. Check the footprint, trail curves and dashes, marker shapes, colour and readability against bright sand and dark cliffs.
 
-At the seed 42 crossing, enter room 3 and check the bridge symbol before climbing. Clear 20 and 21 and check that the symbol turns teal only after the second clear. Descend to 1 and select 21 on the full map. The route must go through 3 and 20, respecting the one-way descent.
+In the original 21-room crossing fixture, enter room 3 and check the bridge symbol before climbing. Clear 20 and 21 and check that the symbol turns teal only after the second clear. Descend to 1 and select 21 on the full map. The route must go through 3 and 20, respecting the one-way descent.
+
+On the current nine-room first floor, [Play Route.cmd](reports/dust-devils/wayfinder/README.md) tests the equivalent round trip between **Entrance** and **Bandit Bluff**. Both builds passed the automatic walk after reopening the save. The full map now applies one shadow to the dashed path. At 1280 × 800 the measured ascent overlap rose from 85.25% to 97.42%. The weakest result including shadows was 84.36% at 640 × 480. This comparison excludes pins and controls.
 
 Click the minimap and press M separately. Verify that neither action fires, moves the player or triggers rescue. Check that automatic walking respects locks and seals, never spends keys automatically and stops on combat or manual input. Toggle developer reveal on and off and confirm that discovery and secret-room visibility return to their previous state.
 

@@ -10,6 +10,7 @@ import {inspectSource,png} from './canyon-source-review.mjs';
 const out=path.resolve(process.argv[2]||'build/map-review');
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const range=process.argv[4]==='--range';
+const routes=process.argv[4]==='--routes';
 const read=name=>execFileSync('git',['show','ffc1a9f:'+name],{cwd:root,encoding:'utf8'});
 // The original task rows address three rooms on a 21-room map. Only their
 // objective indices are reassigned for this nine-room comparison.
@@ -92,7 +93,8 @@ window.review={
   }
 };
 `;
-const states=range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
+const states=routes ? [640,1024,1280,1368,1920].flatMap(w=>['climb','drop','return'].map(r=>r+'-'+w)) :
+  range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
   ['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
 if(range)assert.equal(new Set(states).size,96);
 await inspectSource(root,hook,async page=>{
@@ -107,6 +109,20 @@ await inspectSource(root,hook,async page=>{
     const model=await page.evaluate(([d,miniOnly])=>window.review.set(d,miniOnly),[data,range]);
     assert.ok(model.box.every((v,i)=>Math.abs(v-data.box[i])<.025),name+' viewport '+model.box);
     if(!range)assert.ok(model.delta<.002 && Math.abs(model.scale-data.scale)<.00001,name+' projection '+model.delta);
+    if(routes) {
+      const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,false),data);
+      const path=metadata.route.split(' ').map(p=>p.split(',').map(Number));
+      assert.equal(path.length,data.route.length);
+      const delta=Math.max(...path.map(([u,v],i)=>Math.hypot(u-data.route[i][0],v-data.route[i][1])));
+      assert.ok(delta<.002,name+' route projection '+delta);
+      await page.screenshot({path:out+'/'+name+'-atlas-source.png'});
+      const empty=await page.evaluate(async d=>(await window.review.atlas({...d,selected:d.level},false)).route,data);
+      assert.equal(empty.split(' ').length,1);
+      await page.screenshot({path:out+'/'+name+'-off-source.png'});
+      observed[name]={positions:metadata.positions,delta,points:path.length};
+      console.log(name,path.length,'route points max delta',delta);
+      continue;
+    }
     const [x,y,w,h]=data.box;
     const clip={x:Math.floor(x)-10,y:Math.floor(y)-10,width:Math.ceil(w)+21,height:Math.ceil(h)+21};
     for(const [suffix,colour] of [['sand','#f7b66f'],['dark','#3c1c28']]) {
@@ -132,7 +148,7 @@ await inspectSource(root,hook,async page=>{
   }
   // Overlay the actual HUD CSS on the same in-engine frame. Use native
   // ratios for both renderers, including the partially depleted boss.
-  const rows=range ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
+  const rows=range || routes ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
   for(const row of rows) {
     const [name,...numbers]=row.split('\t');
     const [width,height,ready,hp,fill,red]=numbers.map(Number);

@@ -1383,6 +1383,8 @@ if(BUILD_TESTING)
     add_test(NAME canyon_river_key COMMAND deathward_canyon_travel_tests --walk 123 75 10)
     add_test(NAME canyon_river_map COMMAND deathward_gds_tests --canyon-ford)
     add_test(NAME canyon_atlas COMMAND deathward_gds_tests --canyon-atlas)
+    add_test(NAME canyon_route_preview COMMAND deathward_gds_tests --canyon-routes)
+    add_test(NAME canyon_route_trip COMMAND deathward_gds_tests --canyon-travel-review)
     add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)
     add_test(NAME canyon_floor_sweep COMMAND deathward_gds_tests --canyon-floor-sweep)
     # The geometry regression runs locally. Only the optional reference script needs the donor checkout.

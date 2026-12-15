@@ -35,11 +35,10 @@ Legend legend(const Arena &arena,int index) {
     return {"",{255,240,201,255},"CLEARING "+number};
 }
 
-// Carry the dash phase through bends and passage boundaries. Draw round
-// caps at both ends of a dash, even when it spans several small segments.
-template<class Project>
-void dashed(const std::vector<Vector3> &points,Project project,float scale,float width,
-            Color color,float on,float gap) {
+// Carry dash phase through bends and passage boundaries. A sample in
+// the middle of a dash is a join, not another pair of rounded ends.
+template<class Project,class Stroke>
+void eachDash(const std::vector<Vector3> &points,Project project,float scale,float on,float gap,Stroke stroke) {
     float phase=0;
     for(size_t i=1;i<points.size();++i) {
         const auto a=project(points[i-1]),b=project(points[i]);
@@ -52,11 +51,8 @@ void dashed(const std::vector<Vector3> &points,Project project,float scale,float
             const float edge=drawing ? on : on+gap;
             const float length=std::min(span-cursor,edge-phase);
             if(drawing) {
-                auto p=at(cursor),q=at(cursor+length);
-                DrawLineEx(p,q,width,color);
-                if(phase==0)DrawCircleV(p,width*.5f,color);
-                if(phase+length>=on || (i+1==points.size() && cursor+length>=span))
-                    DrawCircleV(q,width*.5f,color);
+                const bool end=phase+length>=on || (i+1==points.size() && cursor+length>=span);
+                stroke(at(cursor),at(cursor+length),phase==0,end);
             }
             phase+=length;
             if(phase>=on+gap)phase=0;
@@ -64,6 +60,45 @@ void dashed(const std::vector<Vector3> &points,Project project,float scale,float
         }
     }
 }
+
+template<class Project>
+void dashed(const std::vector<Vector3> &points,Project project,float scale,float width,
+            Color color,float on,float gap) {
+    eachDash(points,project,scale,on,gap,[&](Vector2 p,Vector2 q,bool start,bool end) {
+        DrawLineEx(p,q,width,color);
+        if(start)DrawCircleV(p,width*.5f,color);
+        if(end)DrawCircleV(q,width*.5f,color);
+    });
+}
+
+// ffc1a9f index.html #valley svg. Stroke widths and dash lengths are
+// in the 1586 x 992 viewBox. The CSS filter is in display pixels.
+class RouteInk : private canyonInk::Canvas {
+  public:
+    RouteInk(int width,int height):Canvas(width,height) {}
+    template<class Project>
+    Texture2D render(const std::vector<Vector3> &points,Project project,float scale) {
+        constexpr Color cream{255,242,182,255};
+        const float radius=2.5f*scale;
+        auto cap=[&](Vector2 p) {
+            fill(p,radius,radius,[&](float x,float y){return x*x+y*y<=radius*radius;});
+        };
+        Vector2 previous{};
+        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,bool start,bool end) {
+            const float dx=b.x-a.x,dy=b.y-a.y,len=std::hypot(dx,dy);
+            if(len<=1e-6f)return;
+            const Vector2 direction{dx/len,dy/len};
+            if(start)cap(a);
+            else join(a,previous,direction,radius);
+            line(a,b,2*radius,cream);
+            if(end)cap(b);
+            previous=direction;
+        });
+        paint(cream);
+        auto pixels=withShadow(3,{55,25,16,255});
+        return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+    }
+};
 
 void drawPin(Vector2 p,float radius,bool selected,const Simulation &run,int index,bool mines) {
     const bool here=Map::location(run,mines)==index,cleared=Map::cleared(run,index);
@@ -225,6 +260,7 @@ void Renderer::drawCanyonMap(const Game &game) {
     }
     key+=std::to_string(view.width);
     if(!surveyTexture_.id || surveyTerrain_.lock()!=arena.canyon || key!=surveyKey_) {
+        surveyRoute_.links.clear();
         if(surveyTexture_.id)UnloadTexture(surveyTexture_);
         surveyTexture_={};
         if(surveyPhoto_.empty() || surveyTerrain_.lock()!=arena.canyon || photoKey!=surveyPhotoKey_) {
@@ -264,14 +300,40 @@ void Renderer::drawCanyonMap(const Game &game) {
     }
     ClearBackground({13,25,27,255});
     if(surveyTexture_.id) DrawTexturePro(surveyTexture_,{0,0,Map::Width,Map::Height},view,{},0,WHITE);
-    const auto project=[&](Vector3 p){return survey.screen(p,view);};
     const auto route=Map::route(run,map.selected);
     if(!route.empty()) {
-        auto thread=Map::thread(run,route);
-        const float k=view.width/Map::Width;
-        for(int i=3;i>0;--i)
-            dashed(thread,[&](Vector3 p){auto q=project(p);q.y+=1;return q;},k,5*k+2*i,{55,25,16,44},6,11);
-        dashed(thread,project,k,5*k,{255,242,182,255},6,11);
+        // A selection changes the route, never the underlying survey. Keep
+        // only its bounding rectangle and invalidate on travel or resize.
+        auto &layer=surveyRoute_;
+        if(!layer.texture.id || layer.from!=run.room || layer.links!=route ||
+           layer.width!=GetScreenWidth() || layer.height!=GetScreenHeight()) {
+            const auto thread=Map::thread(run,route);
+            const float scale=view.width/Map::Width;
+            const int pad=int(std::ceil(scale*2.5f))+11;
+            // Like #map, the browser snaps the positioned SVG's origin
+            // while preserving its fractional viewBox scale.
+            const Rectangle svg{std::round(view.x),std::round(view.y),view.width,view.height};
+            auto project=[&](Vector3 p){return survey.screen(p,svg);};
+            auto lo=project(thread.front()),hi=lo;
+            for(auto p:thread) {
+                const auto q=project(p);
+                lo={std::min(lo.x,q.x),std::min(lo.y,q.y)};
+                hi={std::max(hi.x,q.x),std::max(hi.y,q.y)};
+            }
+            if(layer.texture.id)UnloadTexture(layer.texture);
+            layer.x=int(std::floor(lo.x))-pad;
+            layer.y=int(std::floor(lo.y))-pad;
+            layer.from=run.room;
+            layer.links=route;
+            layer.width=GetScreenWidth();
+            layer.height=GetScreenHeight();
+            RouteInk ink(int(std::ceil(hi.x))+pad-layer.x,int(std::ceil(hi.y))+pad-layer.y);
+            layer.texture=ink.render(thread,[&](Vector3 p) {
+                auto q=project(p);
+                return Vector2{q.x-layer.x,q.y-layer.y};
+            },scale);
+        }
+        if(layer.texture.id)DrawTexture(layer.texture,layer.x,layer.y,WHITE);
     }
     const float radius=Map::pinRadius(GetScreenWidth(),GetScreenHeight());
     for(const auto &pin:Map::pins(arena,GetScreenWidth(),GetScreenHeight(),mines)) {
