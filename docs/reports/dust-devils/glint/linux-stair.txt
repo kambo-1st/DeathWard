@@ -1,0 +1,15 @@
+source changed pixels from Glint 0
+linux changed pixels from Glint 0
+sample                       pixels   source    native     delta   abs err
+tread interiors                6856     87.90     89.27      1.37      4.14
+rail and post interiors        6975     74.82     75.22      0.39      6.54
+visible stair footprint       16522     82.50     83.48      0.98      6.14
+near player on stair            954     71.88     75.05      3.17      8.64
+near player outside stair       566    138.95     61.14    -77.81     78.54
+source body 69.352, surround 93.854, gap 24.502, stair fraction 0.664
+linux body 63.882, surround 71.397, gap 7.516, stair fraction 0.615
+survey                       peak vertex gap  rock pixels   background mean
+west-110                     0.00000381        467/566       62.37
+floor-110-rooms9-seed42      0.00001548        459/566       62.36
+floor-111-rooms9-seed42      0.00002291        459/566       62.61
+floor-75-rooms14-seed42      0.00001004         75/566       138.96

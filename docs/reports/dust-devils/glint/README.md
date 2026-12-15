@@ -2,7 +2,7 @@
 
 15 December 2026 · [Transfer plan](../../../dust_devils_transfer.md) · [Ten matched comparisons](compare.html) · [Playtest](../review.html)
 
-On Windows open `E:\Roughshod\canyon-transfer\glint\Play Outlaws.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/glint --short-dev --site outlaw`. Press Esc, follow the trail to the bridge and compare the hat and coat in sun and shadow. Try **Play Stair** for the darker boards. The [four river and fire launchers](four.txt) share the same executable.
+On Windows open `E:\Roughshod\canyon-transfer\glint\Play Outlaws.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/glint --short-dev --site outlaw`. Press Esc, follow the trail to the bridge and compare the hat and coat in sun and shadow. Try **Play Stair** to check player visibility on the way up. The [four river and fire launchers](four.txt) share the same executable.
 
 [![Player and two pursuers on the trail](outlaw.png)](outlaw.png)
 
@@ -31,6 +31,16 @@ Results vary by location. On Linux, player contrast [below the bridge](compare.h
 For the bumblebee, the fixed bridge coordinates give a contrast of 30.13 against 51.59, up from 26.63. At the [same distance from each actual campfire](compare.html#bee-near), contrast rose from 55.78 to 59.30 against the same target. The two camps have [different offsets from the crossing](../firelight/README.md). Check the wings, dark boards and buffalo silhouette in motion. Visual approval remains open.
 
 [Measurements by animal](characters.txt) · [All 290 samples](contrast.tsv) · [Largest differences](summary.txt) · [Capture list](images.txt)
+
+## West stair background
+
+[![The original road and two fitted cliff profiles](stair-background.png)](stair-background.png)
+
+A follow-up check separated the steps from their surroundings. The original source groups 17 treads and 20 fittings before instancing. A copy of that group projected into the same view marks the timber. Excluding two pixels around both player masks and one pixel around tread edges leaves 6,856 samples. Their mean brightness is 87.90 in Dust Devils, 89.27 on [Linux](linux-stair.txt) and 89.21 on [Windows](win-stair.txt). Among 566 nearby pixels outside the stair, brightness is 138.95, 61.14 and 61.29 respectively. The earlier label “dark boards” misidentified the main difference.
+
+The lower pictures show the Dust Devils terrain renderer using Roughshod’s room dimensions and roads, with characters, scenery and stair timbers omitted. Its cliff mask covers 467 of those 566 pixels in the four-room crossing and 459 on the generated nine-room floor at 110%. On a different layout at 75% with fourteen rooms this drops to 75. All four fitted reference meshes were within 0.000023 world units of the corresponding uploaded Linux vertex sets in both directions. The fit changes the background. Brightening the boards would move them further from the reference. Keep the chosen room controls and materials. The silhouettes and shadows still need review in motion.
+
+To reproduce, use the same test executables and a fresh directory. Capture `--canyon-camera` in its `linux` and `win` subdirectories and `--cliff-floor-audit` in `audit` on Linux. Run [the source capture](../../../../scripts/canyon-stair-reference.mjs) with Node on the Linux directory, then copy `stairs-source.png`, `stairs-source-mask.png` and `stairs-steps.png` into the Windows directory. Run [the fitted surveys](../../../../scripts/canyon-stair-surveys.py) with Python on the parent directory and [the measurements](../../../../scripts/canyon-stair-metrics.py) on each platform subdirectory, passing `linux` or `win` as its second argument. All three original comparison crops reproduced exactly.
 
 ## Gameplay and build checks
 

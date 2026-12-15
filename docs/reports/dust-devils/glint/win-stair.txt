@@ -1,0 +1,10 @@
+source changed pixels from Glint 0
+win changed pixels from Glint 0
+sample                       pixels   source    native     delta   abs err
+tread interiors                6856     87.90     89.21      1.31      3.97
+rail and post interiors        6975     74.82     75.22      0.39      6.53
+visible stair footprint       16522     82.50     83.42      0.92      6.05
+near player on stair            954     71.88     74.98      3.10      8.56
+near player outside stair       566    138.95     61.29    -77.66     78.44
+source body 69.352, surround 93.854, gap 24.502, stair fraction 0.664
+win body 63.707, surround 71.467, gap 7.760, stair fraction 0.615
