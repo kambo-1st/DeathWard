@@ -3,6 +3,10 @@
 #include <numbers>
 
 namespace dw {
+// A surveyed rim is still in trail.js number precision. Rounding before
+// canyon.js subdivides a 1.45-unit span can add or remove a whole column.
+struct CanyonRimPoint { double x, y; };
+
 // Dust Devils trail.js generate(). canyon.js normally takes its cosmetic
 // variation from Math.random. Give each independent rock mesh a replayable
 // stream, without consuming any encounter or reward RNG.

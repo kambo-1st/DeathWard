@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smuggler’s Perch · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,34px);max-width:1180px;background:#101b1c;color:#f5e8d6;font:16px/1.45 system-ui,sans-serif}
+h1{font:700 clamp(29px,4vw,48px)/1.1 Georgia,serif;color:#ffca81;margin:.4em 0}
+a{color:#8ae0cf}p{margin:.65em 0}main{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:18px}
+nav,.row,.ends{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row{margin:14px 0}.ends{margin-top:5px;font-size:.95em}
+button,select{background:#203333;color:inherit;border:1px solid #6d8583;font:inherit;border-radius:4px;padding:.47em .73em;cursor:pointer}
+button:hover,select:hover{border-color:#ffca81}button[aria-pressed=true]{background:#ffca81;color:#142222}
+#frame{position:relative;overflow:hidden;aspect-ratio:8/5;border-radius:5px;background:#070d0e;isolation:isolate}
+#frame>div{position:absolute;inset:0;overflow:hidden}
+img{display:block;width:100%;height:auto;transform-origin:19% 88%}
+.zoom img{transform:scale(2.4)}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff0d9;box-shadow:0 0 4px #131716}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#frame:focus-within{outline:2px solid #8ae0cf;outline-offset:3px}
+#grip{position:absolute;top:50%;left:clamp(18px,var(--split),100% - 18px);translate:-50% -50%;background:#fff0d9;color:#152223;border-radius:50%;padding:5px 8px;box-shadow:1px 1px 5px #0005}
+aside{background:#1b2c2d;border-radius:6px;padding:18px}aside small{display:block;color:#b8caca;font-size:.91em}strong{font-size:1.28rem;display:block;margin:3px 0 13px}#detail{color:#ffcb86}
+summary{cursor:pointer}footer{color:#bac9c6;font-size:.93rem;margin-top:1em}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{padding:14px}.row{align-items:stretch}select{max-width:100%}}
+</style>
+<nav><a href="../review.html">← Canyon playtest</a><a href="perch.png">View the in-game screenshot ↗</a></nav>
+<h1>Smuggler’s Perch</h1>
+<p>Drag across the ledges to see where the old wall changed shape. Compare the repaired wall with Dust Devils using the first menu.</p>
+<div class="row">
+<select id="compare" aria-label="Left image">
+ <option value="before">Before · Linux</option><option value="source">Dust Devils</option>
+</select>
+<select id="seed" aria-label="Survey">
+ <option value="424">Seed 424 · 110%</option><option value="39216">Seed 39216 · 111%</option><option value="49314">Seed 49314 · 75%</option>
+</select>
+<select id="system" aria-label="Right image"><option value="linux">Strata · Linux</option><option value="win">Strata · Windows</option></select>
+<button id="zoom" aria-pressed="false">Near wall</button>
+</div>
+<main>
+<section>
+<div id="frame" style="--split:50%">
+ <div><img id="after" alt="Repaired sandstone"></div>
+ <div id="left"><img id="before" alt="Comparison sandstone"></div>
+ <span id="line"></span><span id="grip">↔</span>
+ <input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+</div>
+<div class="ends"><a id="openLeft"></a><a id="openRight"></a></div>
+<p id="detail"></p>
+</section>
+<aside aria-live="polite">
+<small>Wall columns across four plateaus</small><strong id="columns"></strong>
+<small>Vertices displaced after repair</small><strong id="positions"></strong>
+<small>Silhouette pixels differing from Dust Devils</small><strong id="pixels"></strong>
+<p>Open <b>Play Perch.cmd</b> for seed 424. Press Esc, walk to the stair lip and rotate the camera. This checkpoint starts on the cleared plateau.</p>
+</aside>
+</main>
+<footer>These are 1280 × 800 captures of 14-room floors. The comparison isolates the terrain. The playable scene includes the structures, character, plants and interface. The counts cover all six wall bands, including the bases below the camera’s view. The silhouette counts cover the full frame.</footer>
+<script src="measurements.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+ const id=el('seed').value, platform=el('system').value, source=el('compare').value;
+ const m=measures[id],r=m[platform],left=source==='source'?m.source:m.before;
+ const title=select=>el(select).selectedOptions[0].textContent;
+ for(const [image,link,name,label] of [['before','openLeft',source,title('compare')],['after','openRight',platform,title('system')]]){
+  el(link).textContent=label+' ↗';
+  el(link).href=el(image).src=id+'-'+name+'.webp';
+  el(image).alt=label+' on seed '+id;
+ }
+ el('columns').textContent=left.columns+' → '+r.columns;
+ el('positions').textContent=r.unequal+' of '+(r.columns*36).toLocaleString('en-US');
+ el('pixels').textContent=left.pixels.toLocaleString('en-US')+' → '+r.pixels;
+ el('detail').textContent=source==='source'?'The original has '+m.source.columns+' columns. Check the band edges and the line where rock meets sand.':
+   'Select Near wall and drag across the lower sandstone bands.'+
+   ' The previous build '+(id==='424'?'lost one column.':'added one column.');
+}
+for(const key of ['compare','system','seed'])el(key).onchange=update;
+el('split').oninput=e=>el('frame').style.setProperty('--split',e.target.value+'%');
+el('zoom').onclick=()=>el('zoom').setAttribute('aria-pressed',el('frame').classList.toggle('zoom'));
+update();
+</script>
+</html>

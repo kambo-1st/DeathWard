@@ -600,8 +600,8 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
             p=rise->world(0,.85f+rise->profile.height,0);
             w=0;h=0;
             for(const auto q:rise->profile.rim) {
-                w=std::max(w,std::abs(rise->turn()?q.y:q.x));
-                h=std::max(h,std::abs(rise->turn()?q.x:q.y));
+                w=std::max(w,float(std::abs(rise->turn()?q.y:q.x)));
+                h=std::max(h,float(std::abs(rise->turn()?q.x:q.y)));
             }
             r.sourceCombatTemplate=canyonEncounter::Template;
         } else if(upper(i)) {

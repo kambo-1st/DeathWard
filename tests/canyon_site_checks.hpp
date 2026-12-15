@@ -400,18 +400,19 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
 inline void review(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto renderer=std::make_unique<Renderer>();
-    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east","crowd"}) {
-        const bool fire=name=="fires",camp=name=="camp",crowd=name=="crowd";
+    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east","crowd","perch"}) {
+        const bool fire=name=="fires",camp=name=="camp",crowd=name=="crowd",perch=name=="perch";
         const auto path=directory/(name+".save");
         auto game=std::make_unique<Game>(path);
         game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
         game->rememberBalancePreset();
         game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-        game->seedText=fire?"5":"42";
+        game->seedText=fire?"5":perch?"424":"42";
         game->enableCanyonExpedition(true);
         if(!fire&&!camp&&!crowd) {
             auto profile=game->currentOverrides();
-            profile.setValue("canyon.rooms",15);
+            profile.setValue("canyon.rooms",perch?14:15);
+            if(perch) profile.setValue("canyon.river",0);
             game->applyOverrides(profile,game->overrideEditRevision());
         }
         auto &s=*game->run;
@@ -429,9 +430,14 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
             require(planarDistance(s.player.position,site)<3,"approach entrance fire");
         } else {
             const auto &rises=basin.crossing->rises;
-            require(rises.size()==3,"all three lookout orientations");
+            require(rises.size()==(perch?2:3),"expected lookout count");
             const int room=name=="west"?CanyonCrossing::West:name=="east"?CanyonCrossing::East:
-                           rises.at(name=="tower"?0:name=="cart"?1:2).room;
+                           rises.at(name=="tower"?0:(name=="cart"||perch)?1:2).room;
+            if(perch) {
+                require(rises[1].turn() && s.arena.visualSeed==424 && !basin.ford &&
+                        std::abs(s.roomSizeScale-1.10f)<.00001f,"seed 424 dry Perch survey");
+                checkMesaJoins(s.arena);
+            }
             s.jumpDebug(room,false);
             if(!s.roomClear)s.clearRoomDebug();
             const auto centre=s.arena.rooms.at(size_t(room)).center;
@@ -449,6 +455,12 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         reopened->enableCanyonExpedition(true);
         reopened->perform(Action::Resume);
         const auto &live=*reopened->run;
+        if(perch) {
+            const auto &crossing=live.arena.canyon->basin()->crossing.value();
+            require(crossing.rise(room) && crossing.rise(room)->turn() && live.roomClear &&
+                    crossing.onCombatSurface(room,live.player.position),"resume on cleared Perch");
+            checkMesaJoins(live.arena);
+        }
         if(fire) {
             int tested=0;
             for(const auto &e:live.enemies)if(e.monster==monsterId(33)) {

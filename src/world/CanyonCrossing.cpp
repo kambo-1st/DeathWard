@@ -16,7 +16,7 @@ Vector3 cross(Vector3 a,Vector3 b) {
 // The simple counterclockwise rings use the same ear order as
 // ShapeUtils.triangulateShape (Three r187). No holes or Steiner points.
 template<class Emit>
-void cap(const std::vector<Vector2> &rim, Emit emit) {
+void cap(const std::vector<CanyonRimPoint> &rim, Emit emit) {
     auto turn=[&](size_t i,size_t j,size_t k) {
         const auto a=rim[i],b=rim[j],c=rim[k];
         return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
@@ -42,13 +42,20 @@ void cap(const std::vector<Vector2> &rim, Emit emit) {
     }
 }
 
-Section mesa(const C::Profile &profile,int room,uint64_t seed,const C::Rise *rise=nullptr) {
+Section mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C::Rise *rise=nullptr) {
     constexpr double levels[]={0,.26,.38,.49,.78,.89,1};
     constexpr double widths[]={.67,.39,.42,.18,.24,.2,0};
     constexpr unsigned colors[]={0x9b402b,0xc55833,0x9d3925,0xc95f35,0xe17a40,0xf4914c};
     CliffRandom random{uint32_t(seed)^uint32_t(room)*0x4d455341U};
     const auto &rim=profile.rim;
-    const float height=profile.height;
+    const double height=profile.height;
+    // main.js lookout() uses a Three group with rotation.y = PI / 2.
+    // Keep the exact two entries from Three's Matrix4.compose in JS. Native
+    // sin(PI/4) rounds differently on Windows and moves halfway vertices.
+    const bool turn=rise && rise->turn();
+    const double diagonal=turn?0x1p-52:1.;
+    const double offAxis=turn?1.:0.;
+    const Vector3 origin=rise?rise->origin:Vector3{room==C::West?-C::Offset:C::Offset,0,0};
     std::vector<std::array<Vector3,7>> columns;
     std::vector<size_t> corners(rim.size());
     for (size_t i=0;i<rim.size();++i) {
@@ -56,14 +63,16 @@ Section mesa(const C::Profile &profile,int room,uint64_t seed,const C::Rise *ris
         const auto a=rim[i],b=rim[(i+1)%rim.size()];
         const int steps=int(std::ceil(std::hypot(a.x-b.x,a.y-b.y)/1.45));
         for (int j=0;j<steps;++j) {
-            const double u=a.x+(double(b.x)-a.x)*j/steps,v=a.y+(double(b.y)-a.y)*j/steps;
+            const double u=a.x+(b.x-a.x)*j/steps,v=a.y+(b.y-a.y)*j/steps;
             const double drift=.65+random()*.72,offset=(random()-.5)*.11;
             auto &column=columns.emplace_back();
             for(size_t k=0;k<column.size();++k) {
                 const double w=widths[k]*drift;
+                // Match Three's Float32BufferAttribute before the group transform.
                 const float x=float(u+w*((u>0)-(u<0))),z=float(v+w*((v>0)-(v<0)));
                 const float y=float(height*(levels[k]+(k>0 && k<6?offset:0)));
-                column[k]=rise?rise->world(x,y,z):Vector3{(room==C::West?-C::Offset:C::Offset)+x,y,z};
+                column[k]={float(diagonal*x+offAxis*z+origin.x),y,
+                           float(-offAxis*x+diagonal*z+origin.z)};
             }
         }
     }
@@ -110,8 +119,8 @@ void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout) {
     auto profiles=canyonPlan::formations(seed);
     for(int i=0;i<2;++i) {
         auto &m=profiles.mesas[i];
+        mesas[i]=mesa(m,West+i,seed);
         sides[i]={float(m.height),std::move(m.rim)};
-        mesas[i]=mesa(sides[i],West+i,seed);
     }
     walkways.clear();
     auto quad=[&](Vector3 a,Vector3 b,Vector3 c,Vector3 d) {
@@ -127,9 +136,9 @@ void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout) {
         r.room=id;
         r.parent=parent;
         r.kind=p.kind;
-        r.profile={float(p.height),std::move(p.rim)};
         r.origin={float(s.x+(r.turn()?0:p.lateral)),0,float(s.z+(r.turn()?p.lateral:0))};
-        r.mesh=mesa(r.profile,id,seed,&r);
+        r.mesh=mesa(p,id,seed,&r);
+        r.profile={float(p.height),std::move(p.rim)};
         const float h=r.profile.height,w=Rise::HalfWidth;
         quad(r.world(-w,h,Rise::Lip),r.world(w,h,Rise::Lip),r.world(w,0,Rise::Foot),r.world(-w,0,Rise::Foot));
     }
@@ -184,17 +193,17 @@ float CanyonCrossing::ramp(int room,float z) const {
     return height(room)*std::clamp((Foot-std::abs(z))/Run,0.f,1.f);
 }
 float CanyonCrossing::distanceToRim(int room,Vector3 p) const {
-    return sides.at(room-West).distance(p.x+(room==West?Offset:-Offset),p.z);
+    return float(sides.at(room-West).distance(p.x+(room==West?Offset:-Offset),p.z));
 }
-float CanyonCrossing::Profile::distance(float x,float z) const {
+double CanyonCrossing::Profile::distance(double x,double z) const {
     const auto &outline=rim;
-    float best=1e6f;
+    double best=1e6;
     bool inside=false;
     auto a=outline.back();
     for (auto b : outline) {
-        const float u=b.x-a.x,v=b.y-a.y;
-        const float t=std::clamp(((x-a.x)*u+(z-a.y)*v)/(u*u+v*v),0.f,1.f);
-        const float dx=x-a.x-u*t,dz=z-a.y-v*t;
+        const double u=b.x-a.x,v=b.y-a.y;
+        const double t=std::clamp(((x-a.x)*u+(z-a.y)*v)/(u*u+v*v),0.,1.);
+        const double dx=x-a.x-u*t,dz=z-a.y-v*t;
         best=std::min(best,dx*dx+dz*dz);
         if ((a.y>z)!=(b.y>z) && x<a.x+u*(z-a.y)/v) inside=!inside;
         a=b;
@@ -238,7 +247,7 @@ std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
         const auto local=r.local(p);
         const float u=std::abs(local.x),v=local.z;
         if(u>16 || v< -16 || v>Rise::Foot) continue;
-        const float d=r.profile.distance(local.x,v);
+        const float d=float(r.profile.distance(local.x,v));
         if(d<=-pad) return r.profile.height;
         if(u<=Rise::HalfWidth-pad && v>=0)
             return r.profile.height*std::min(1.f,(Rise::Foot-v)/Rise::Run);
@@ -322,7 +331,7 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
         }
         // Inner points at the rim bends connect the wings of concave caps.
         for(auto q:r.profile.rim)
-            nodes.push_back(r.world(q.x*.75f,.85f+r.profile.height,q.y*.75f));
+            nodes.push_back(r.world(float(q.x*.75),.85f+r.profile.height,float(q.y*.75)));
     }
     // Dijkstra on directed visibility edges. Defer the full terrain sweep
     // until an edge can actually settle its destination. Equal path costs

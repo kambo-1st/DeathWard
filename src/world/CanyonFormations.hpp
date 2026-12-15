@@ -93,7 +93,7 @@ inline CliffRandom formationStream(uint64_t seed) {
 struct Formation {
     int kind;
     double height,lateral;
-    std::vector<Vector2> rim;
+    std::vector<CanyonRimPoint> rim;
 };
 struct Formations {
     std::array<Formation,3> rises;
@@ -108,7 +108,7 @@ inline Formations formations(uint64_t seed) {
         for(auto [u,v]:rim) {
             u+=(random()-.5)*.45;
             if(v!=8) v+=(random()-.5)*.45;
-            result.rim.push_back({float(u),float(v)});
+            result.rim.push_back({u,v});
         }
         return result;
     };
@@ -133,7 +133,7 @@ inline Formations formations(uint64_t seed) {
         auto &m=result.mesas[side>0];
         for(auto [u,v]:outline) {
             if(u>4) u+=random()*1.3;
-            m.rim.push_back({float(side*u),float(v)});
+            m.rim.push_back({side*u,v});
         }
         if(side<0) std::reverse(m.rim.begin(),m.rim.end());
         m.kind=side;

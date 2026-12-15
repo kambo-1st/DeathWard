@@ -13,7 +13,9 @@ import {slice,fittedSurvey} from './canyon-survey-reference.mjs';
 const lighting = slice(main,'let light = new','const ink =')+
                  slice(main,'const climate = [','for (let j = 0; j < 68');
 const trail = source('trail.js');
-const {fixture,canyon,sequence}=fittedSurvey(trail,source('canyon.js'));
+const {fixture,canyon,sequence}=fittedSurvey(trail,source('canyon.js'),{
+  sourceTrails:process.argv.includes('--source-trails')
+});
 // Run main.js's actual trestle layout. Record top-level anchors while
 // letting its cactus and rock functions consume their normal random draws.
 const dressing=`
@@ -155,7 +157,7 @@ try {
   await page.goto('http://cliffs.local/');
   for(const view of JSON.parse(fs.readFileSync(path.join(output,'views.json')))) {
     // Repeat the same controlled road geometry with each seed's own mesa profiles.
-    const {photo,mask,points,anchors,plants}=await page.evaluate(async v=>{
+    const {photo,mask,points,walls,anchors,plants}=await page.evaluate(async v=>{
       const T=await import('three');
       const {isolate}=await import('/trail.js');
       const {add,seed}=await import('/lights.js');
@@ -163,10 +165,10 @@ try {
       const [x0,z0,w,h]=v.grid;
       Object.assign(window,{x0,z0,x1:x0+w,z1:z0+h});
       const sides=isolate(v);
-      const scene=new T.Scene(),P=new T.Vector3(...v.target);
+      const scene=new T.Scene(),P=new T.Vector3(...v.target.map(Math.fround));
       const sun=add(scene,P);
       const camera=new T.OrthographicCamera(-17.28,17.28,10.8,-10.8,.1,150);
-      camera.position.set(...v.eye); camera.lookAt(P);
+      camera.position.set(...v.eye.map(Math.fround)); camera.lookAt(P);
       const renderer=window.renderer??=new T.WebGLRenderer({preserveDrawingBuffer:true});
       if(!window.reported) {
         const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
@@ -179,27 +181,35 @@ try {
       renderer.shadowMap.type=T.PCFShadowMap;
       seed(v.seed);
       basin(scene);
+      const plateaus=new Map();
       sides.forEach((a,i)=>{
         const g=new T.Group();
         g.position.set(a.x,0,a.z);
         if(a.turn) g.rotation.y=Math.PI/2;
         seed(v.seed^Math.imul(a.nativeRoom??(i+2),0x4d455341));
         mesa(g,a);
+        plateaus.set(g,Math.fround(a.height));
         scene.add(g);
       });
-      let points;
+      let points,walls;
       if(!v.habitats && /^(mouth|west|ridge|floor)-/.test(v.name)) {
-        const xyz=[];
+        const xyz=[],ordered=[];
         scene.updateMatrixWorld(true);
         scene.traverse(m=>{
           if(!m.isMesh) return;
           const p=m.geometry.getAttribute('position'), world=new T.Vector3();
+          const height=plateaus.get(m.parent);
+          let wall=false;
           for(let i=0;i<p.count;i++) {
+            if(height!==undefined && i%3===0)
+              wall=p.getY(i)!==height || p.getY(i+1)!==height || p.getY(i+2)!==height;
             world.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);
             if(world.y>0) xyz.push(world.x,world.y,world.z);
+            if(wall) ordered.push(world.x,world.y,world.z);
           }
         });
         points=new Uint8Array(new Float32Array(xyz).buffer).toBase64();
+        if(ordered.length)walls=new Uint8Array(new Float32Array(ordered).buffer).toBase64();
       }
       // The ground is excluded from the error metrics. A plane clips the
       // source's buried sandstone triangles at the sand surface as in game.
@@ -221,11 +231,12 @@ try {
       scene.traverse(m=>{ if(m.isMesh) m.geometry.dispose(); });
       sun.shadow.dispose();
       const anchors=v.name==='west-110' ? (await import('/dressing.js')).anchors(sides) : null;
-      return {photo,mask,points,anchors,plants};
+      return {photo,mask,points,walls,anchors,plants};
     },view);
     if(anchors) fs.writeFileSync(path.join(output,'mesa-dust-devils.txt'),anchors.map(a=>a.join(' ')).join('\n')+'\n');
     if(plants) fs.writeFileSync(path.join(output,view.name+'-source.txt'),plants.map(a=>a.join(' ')).join('\n')+'\n');
     if(points) fs.writeFileSync(path.join(output,view.name+'-dust-devils.xyz'),Buffer.from(points,'base64'));
+    if(walls) fs.writeFileSync(path.join(output,view.name+'-dust-devils.walls'),Buffer.from(walls,'base64'));
     for(const [suffix,uri] of [['',photo],['-mask',mask]])
       fs.writeFileSync(path.join(output,view.name+'-dust-devils'+suffix+'.png'),Buffer.from(uri.split(',')[1],'base64'));
     console.log(view.name);

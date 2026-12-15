@@ -1,4 +1,5 @@
 #pragma once
+#include "canyon_junction_checks.hpp"
 #include "core/Game.hpp"
 #include "platform/Assets.hpp"
 #include "render/CanyonLight.hpp"
@@ -190,7 +191,10 @@ struct CanyonCliffCapture {
         if(floors)cases.insert(cases.end(),{
             {true,42,9,110},{true,42,9,111},{true,72,10,110,0},
             {true,13,11,110},{true,255,12,150},{true,5,13,111},
-            {true,42,14,75},{true,879,15,75,5},{true,879,15,150,10}});
+            {true,42,14,75},{true,879,15,75,5},{true,879,15,150,10},
+            // These three Perch edges lie on opposite sides of a multiple
+            // of 1.45 when rounded to float before computing the column count.
+            {true,424,14,110},{true,39216,14,111},{true,49314,14,75}});
         for(auto [elevated,seed,rooms,scale,halfTiles]:cases) {
             const bool generated=rooms>0;
             const std::string suffix=scale?"-rooms"+std::to_string(rooms)+"-seed"+std::to_string(seed):
@@ -250,6 +254,26 @@ struct CanyonCliffCapture {
                             points.write(reinterpret_cast<const char*>(m.vertices+3*i),3*sizeof(float));
                 }
                 if (!points) throw std::runtime_error("Cliff vertex export");
+                if (elevated) {
+                    junction::checkMesaJoins(arena);
+                    // Keep the emitted order, including repeated corners. The cap
+                    // has extra splits at the wall joins so only compare the six
+                    // wall bands here. checkMesaJoins tests the cap separately.
+                    std::ofstream walls(out/(id+"-roughshod.walls"),std::ios::binary);
+                    const auto &crossing=*arena.canyon->basin()->crossing;
+                    auto write=[&](const CanyonCrossing::Section &section,float height) {
+                        for(const auto &face:section.triangles) {
+                            if(face[0].y==height && face[1].y==height && face[2].y==height)continue;
+                            for(auto p:face) {
+                                const float xyz[]={p.x,p.y,p.z};
+                                walls.write(reinterpret_cast<const char*>(xyz),sizeof(xyz));
+                            }
+                        }
+                    };
+                    for(int i=0;i<2;++i)write(crossing.mesas[i],crossing.sides[i].height);
+                    for(const auto &rise:crossing.rises)write(rise.mesh,rise.profile.height);
+                    if(!walls)throw std::runtime_error("Plateau wall export");
+                }
                 }
                 const auto &surface=scene.canyonAppearance()->surface;
                 const auto &a=arena.rooms[0], &b=arena.rooms[1];

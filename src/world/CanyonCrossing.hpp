@@ -1,5 +1,5 @@
 #pragma once
-#include "core/Types.hpp"
+#include "world/CanyonCliff.hpp"
 #include <optional>
 #include <span>
 
@@ -14,8 +14,8 @@ struct CanyonCrossing {
     static constexpr float Ledge=6, Run=5.8f, Foot=Ledge+Run, Offset=15;
     struct Profile {
         float height;
-        std::vector<Vector2> rim;
-        float distance(float x,float z) const;
+        std::vector<CanyonRimPoint> rim;
+        double distance(double x,double z) const;
     };
     std::array<Profile,2> sides{};
     // trail.js buildCrossing keeps the mesa-to-fork branches for the
@@ -58,7 +58,7 @@ struct CanyonCrossing {
         float distanceToRim(Vector3 p) const {
             const auto q=local(p);
             if(std::abs(q.x)>16 || std::abs(q.z)>16) return 1e6f;
-            return profile.distance(q.x,q.z);
+            return float(profile.distance(q.x,q.z));
         }
     };
     std::vector<Rise> rises;

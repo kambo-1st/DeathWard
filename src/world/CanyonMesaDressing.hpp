@@ -36,7 +36,7 @@ float dressMesa(const CanyonCrossing &crossing, uint64_t seed, int room, Emit em
         if(std::abs(u)<2.7f || (side*u<-4 && std::abs(v)<2.1f)) continue;
         rock(MesaDetail::RimRock,u,v,range(.45,.84));
         if(random()<.4) {
-            emit(MesaAnchor{MesaDetail::Cactus,{u,0,v},.53f,3.8f*.53f,float(range(-.6,.6))});
+            emit(MesaAnchor{MesaDetail::Cactus,{float(u),0,float(v)},.53f,3.8f*.53f,float(range(-.6,.6))});
             // main.js cactus() consumes six flower draws, one colour, six
             // crown draws and 30 spine draws. Keep the next anchor stable
             // when the whole plant is drawn as a single Synty asset.

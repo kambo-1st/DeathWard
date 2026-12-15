@@ -65,5 +65,27 @@ else:
         print(f'| {label} | {here.sum()-plants} | {plants} | {d[:,:2].max():.8f} | {d[:,2].max():.8f} | {d[:,3].max():.8f} |')
     if change.max() > .00005:
         failures.append('mesa dressing')
+
+# One wall export per survey, regardless of secondary camera angles. This
+# comparison includes the base at sand height and preserves triangle order.
+if '--walls' in sys.argv:
+    print('\n| Survey | Source columns | Native columns | Unequal vertex entries |')
+    print('| --- | ---: | ---: | ---: |')
+    measured = 0
+    for v in views:
+        name = v['name']
+        if not name.startswith(('west-', 'ridge-', 'floor-')):
+            continue
+        a,b = [np.fromfile(root/f'{name}-{who}.walls', dtype='<f4').reshape(-1,3) for who in engines]
+        # Six bands, two triangles per band, three entries per triangle.
+        n = 6 * 2 * 3
+        assert all(len(x)>0 and len(x)%n == 0 and np.isfinite(x).all() for x in (a,b))
+        equal = a.shape == b.shape
+        misses = int(np.any(a!=b,axis=1).sum()) if equal else 'different lengths'
+        print(f'| {name} | {len(a)//n} | {len(b)//n} | {misses} |')
+        if misses:
+            failures.append(name+' ordered walls')
+        measured += 1
+    assert measured > 0
 if failures:
     sys.exit('Outside comparison tolerances: '+', '.join(failures))

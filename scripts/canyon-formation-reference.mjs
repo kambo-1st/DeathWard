@@ -9,31 +9,37 @@ const source=execFileSync('git',['show','ffc1a9f:trail.js'],{cwd:root,encoding:'
 const three=pathToFileURL(path.join(root,'node_modules/three/build/three.module.js'));
 const module=source.replace('from "three"', 'from "' + three.href + '"');
 const trail=await import('data:text/javascript;base64,'+Buffer.from(module).toString('base64'));
-const seeds=[...Array.from({length:256},(_,i)=>i),0x80000000,0xdeadbeef,0xffffffff];
-const rows=execFileSync(executable,[],{input:seeds.join('\n'),encoding:'utf8',maxBuffer:8000000}).trim().split('\n');
-let row=0, maxOffset=0, maxRim=0, vertices=0;
+const sweep=process.argv.includes('--sweep');
+const seeds=[...Array.from({length:sweep?60000:256},(_,i)=>i),
+             ...(sweep ? [] : [424,39216,49314]),0x80000000,0xdeadbeef,0xffffffff];
+function* formations() {
+  for(let i=0;i<seeds.length;i+=256) {
+    const input=seeds.slice(i,i+256).join('\n')+'\n';
+    yield* execFileSync(executable,[],{input,encoding:'utf8',maxBuffer:8000000}).trim().split(/\r?\n/);
+  }
+}
+const rows=formations();
+let row=0, maxOffset=0, vertices=0;
 for(const seed of seeds) {
   trail.generate(seed);
   for(const s of trail.rooms.filter(r=>r.type==='upper')) {
-    const [actualSeed,kind,height,offset,...rim]=rows[row++].split(' ').map(Number);
+    const [actualSeed,kind,height,offset,...rim]=rows.next().value.split(' ').map(Number);
+    ++row;
     assert.equal(actualSeed,seed);
     assert.equal(kind,s.mesaSide??s.kind);
     assert.equal(height,s.height,'height at seed '+seed);
     const parent=trail.rooms[s.parent];
     const lateral=s.mesaSide?0:s.turn?s.z-parent.z:s.x-parent.x;
     maxOffset=Math.max(maxOffset,Math.abs(offset-lateral));
-    const expected=s.rim.flat();
-    assert.equal(rim.length,expected.length);
-    for(let i=0;i<rim.length;i++) {
-      maxRim=Math.max(maxRim,Math.abs(rim[i]-expected[i]));
-      assert.equal(rim[i],Math.fround(expected[i]),'rim at seed '+seed);
-    }
+    // Rounding the expected rim to float conceals changes in the number
+    // of wall columns. Compare before the renderer builds any vertices.
+    assert.deepEqual(rim,s.rim.flat(),'rim at seed '+seed);
     vertices+=s.rim.length;
     if([0,42,72,255].includes(seed)&&s.mesaSide)
       console.log('seed',seed,kind===-1?'west':'east','height',height);
   }
 }
 assert.equal(row,5*seeds.length);
-assert.equal(rows.length,row);
+assert(rows.next().done);
 assert(maxOffset<1e-12);
-console.log('PASS',seeds.length,'seeds',row,'formations',vertices,'rim points, max float error',maxRim,'max lateral error',maxOffset);
+console.log('PASS',seeds.length,'seeds',row,'formations',vertices,'exact rim points, max lateral error',maxOffset);

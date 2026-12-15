@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--late', choices=list('1234567890'), help='Late floors menu number. '
                         '1–3 start floors 5–7, 4–6 start their bosses, 7–0 open close calls')
     parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
-                                          'fires', 'camp', 'route', 'pursuit', 'span', 'chute',
+                                          'fires', 'camp', 'route', 'pursuit', 'perch', 'span', 'chute',
                                           'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd', 'ambush'],
                         help='Inspect scenery, travel or a recorded fight in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
@@ -48,7 +48,7 @@ def main():
         bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('strata', 'gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):
