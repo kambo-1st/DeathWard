@@ -96,6 +96,8 @@ To start on floors 2–7 with earned health, money and upgrades, [copy one of th
 
 ### Changing the floor schedule
 
+To try a population change in a cleared room, use `E:\Roughshod\canyon-transfer\packing\Play Crowd.cmd` or `python3 scripts/canyon-review.py --root build/packing --site crowd`. Search Game Tuning for **Enemy population**, enter **4**, then select **Apply & rebuild floor**. The game places the full encounter before selecting the player's return point. See the [west plateau comparison](reports/dust-devils/packing/compare.html).
+
 ```sh
 ./build/deathward --canyon-expedition --short-dev --seed 42 --fps-cap 60 --save build/exp-play/campaign.save
 ```

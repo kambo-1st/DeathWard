@@ -42,6 +42,7 @@ try {
         'Boundary' = 'inlet'
         'River' = 'ford'
         'Camp' = 'camp'
+        'Crowd' = 'crowd'
         'Fireplaces' = 'fires'
         'Route' = 'route'
         'Falls' = 'falls'

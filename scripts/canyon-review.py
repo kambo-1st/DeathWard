@@ -17,7 +17,7 @@ def main():
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
     parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
-                                          'fires', 'camp', 'route', 'dust', 'guardian', 'rail-yard', 'tether', 'outlaw'],
+                                          'fires', 'camp', 'route', 'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd'],
                         help='Inspect scenery, travel or a recorded fight in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
@@ -43,7 +43,7 @@ def main():
         bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):

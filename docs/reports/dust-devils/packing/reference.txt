@@ -1,0 +1,13 @@
+scripts/canyon-encounter-reference.mjs with Dust Devils ffc1a9f
+linux  PASS 259 seeds 4403 authored positions, max world coordinate error 0.0000076293900015400595
+win  PASS 259 seeds 4403 authored positions, max world coordinate error 0.0000076293900015400595
+
+Before the fix, Linux generation only, 75%, 10 tiles, 15 rooms, 4x population
+366 floors, seeds 1 through 60, min/max resident count 77/117
+
+Initial Linux atlas test
+FAIL Canyon junction: map shortcut visible after collecting an item full-1920
+Unchanged Linux atlas binary on retry
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+Windows atlas rerun after adopting the existing framebuffer wait
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat

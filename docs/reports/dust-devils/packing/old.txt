@@ -1,0 +1,11 @@
+before room=2 position -18 4.63189 2.5 blocked=0 roomAt=2
+after room=2 position -18 4.63189 2.5 clear=0 enemies=8
+actor 3 separation 8.32166 require 2.1
+actor 4 separation 5.5 require 2.15
+actor 36 separation 0 require 2.1
+actor 37 separation 6.0208 require 2.15
+actor 38 separation 4.8597 require 2.1
+actor 39 separation 1.61027 require 2.15
+actor 40 separation 4.00923 require 2.1
+actor 41 separation 5.11522 require 2.15
+HP 6 -> 5

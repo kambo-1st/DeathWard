@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enemy population on the west plateau · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1580px;padding:clamp(16px,3vw,44px);margin:auto;background:#182221;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+h1{font:600 clamp(30px,5vw,54px)/1.1 Georgia,serif;margin:12px 0}
+a,small,output{color:#efbe73}p{max-width:76ch;color:#d4d7cb;margin:12px 0 18px}
+nav,footer{display:flex;flex-wrap:wrap;gap:12px}button{font:inherit;border:1px solid #587467;border-radius:6px;padding:8px 14px;cursor:pointer;background:#293834;color:inherit}
+button[aria-pressed=true]{color:#1a2222;background:#efbe73}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+figure{margin:0}img{width:100%;height:auto;display:block;border-radius:6px;margin-top:8px}
+@media(max-width:740px){main{grid-template-columns:100%}}
+</style>
+<small>ROUGHSHOD &nbsp; / &nbsp; WEST PLATEAU &nbsp; / &nbsp; SEED 42</small>
+<h1>Rebuilding an occupied room</h1>
+<p>Changing Enemy population from 1 to 4 adds six enemies here. Watch the cowboy near the barrel and the hearts in the upper left. Both views use the same camera. Open either picture at full size.</p>
+<nav aria-label="Simulation step">
+<button data-step="start">Before Apply</button>
+<button data-step="applied">After Apply</button>
+<button data-step="tick5">Five ticks later</button>
+</nav>
+<main>
+<figure><figcaption>Previous build · Sole</figcaption><a id="old"><img alt="Player and enemies before the fix" width="1280" height="800"></a></figure>
+<figure><figcaption>Current build · Packing</figcaption><a id="new"><img alt="Player and enemies after the fix" width="1280" height="800"></a></figure>
+</main>
+<output aria-live="polite"></output>
+<p>Open <strong>Play Crowd.cmd</strong>. In Game Tuning, search for <strong>Enemy population</strong>, type <strong>4</strong> and choose <strong>Apply &amp; rebuild floor</strong>. Resume the fight. The preview starts on a cleared plateau, with earlier encounters skipped.</p>
+<footer><a href="../review.html">Canyon playtest</a><a href="old.txt">Previous distances</a><a href="new.txt">Current distances</a></footer>
+<script>
+const notes={
+ start:'Both runs start on the third enemy position. This starting frame is shared.',
+ applied:'The old build put a new enemy on the cowboy. He now moves to clear ground, 2.69 units from the nearest enemy.',
+ tick5:'With no input, the previous build lost half a heart. All three hearts remain full in the current build.'
+};
+function show(step){
+ for(const button of document.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.step===step));
+ for(const side of ['old','new']){
+  const link=document.getElementById(side);
+  link.href=link.querySelector('img').src=step==='start'?'start.png':side+'-'+step+'.png';
+ }
+ document.querySelector('output').textContent=notes[step];
+}
+for(const button of document.querySelectorAll('button'))button.onclick=()=>show(button.dataset.step);
+show('tick5');
+</script>
+</html>

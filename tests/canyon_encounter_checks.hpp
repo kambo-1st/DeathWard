@@ -96,6 +96,49 @@ inline void encounter(const std::filesystem::path &directory,const std::filesyst
         std::cout<<"PASS 17 original positions and 23 native extra bodies across five upper encounters"<<std::endl;
     }
     configure(9,1);
+    // At one copy the third west slot is empty. The player can stand
+    // there, then ask Game Tuning to populate all four copies.
+    {
+        auto &s=*game.run;
+        s.jumpDebug(C::West);
+        s.clearRoomDebug();
+        const auto slot=canyonEncounter::position(*s.arena.canyon->basin()->crossing,C::West,2);
+        require(slot && !s.arena.blocked(*slot,.48f),"open west spawn before Apply");
+        s.player.position=*slot;
+        const auto original=game.currentOverrides();
+        const auto revision=game.overrideEditRevision();
+        auto profile=original;
+        profile.setValue("canyon.population",4);
+        const auto health=s.player.hp;
+        const auto snapshot=[&] {
+            return encodeExpedition(s,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
+        };
+        // Force a failed factory admission after the layout has been built.
+        // The same draft must still be applicable to the original room.
+        const auto limit=s.limits.enemies;
+        s.limits.enemies=2;
+        const auto before=snapshot();
+        bool rejected=false;
+        try {
+            game.applyOverrides(profile,revision);
+        } catch(const std::runtime_error &error) {
+            rejected=std::string(error.what()).starts_with("Cannot safely place exhibition enemies");
+        }
+        require(rejected && snapshot()==before && game.currentOverrides()==original &&
+                game.overrideEditRevision()==revision,"failed population rebuild changed the running game");
+        s.limits.enemies=limit;
+        game.applyOverrides(profile,revision);
+        require(s.room==C::West && !s.roomClear && s.enemies.size()==8 &&
+                s.arena.roomAt(s.player.position)==s.room && !s.arena.blocked(s.player.position,.48f),
+                "rebuild returns to an occupied west mesa");
+        require(distance(s.enemies[2].position,*slot)<.0001f,"third authored slot moved");
+        for(const auto &e:s.enemies)
+            require(distance(e.position,s.player.position)>=e.radius+1.5f,"player inside rebuilt population");
+        for(int tick=0;tick<5;++tick)s.step({});
+        require(s.player.hp==health,"immediate contact damage after population change");
+        std::cout<<"PASS population rollback, eight west enemies, player clearance and five damage-free ticks"<<std::endl;
+    }
+    configure(9,1);
     // Walk into a real encounter, retreat onto the incline, and press
     // against the seal. Neither the pursuer nor a dodge may cross it.
     {

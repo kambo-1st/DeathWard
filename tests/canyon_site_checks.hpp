@@ -4,6 +4,7 @@
 #include "canyon_atlas_checks.hpp"
 #include "canyon_actor_checks.hpp"
 #include "render/CanyonFordMesh.hpp"
+#include "world/CanyonEncounter.hpp"
 #include "world/CanyonAppearance.hpp"
 
 namespace junction::sites {
@@ -250,8 +251,8 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
 inline void review(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto renderer=std::make_unique<Renderer>();
-    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east"}) {
-        const bool fire=name=="fires",camp=name=="camp";
+    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east","crowd"}) {
+        const bool fire=name=="fires",camp=name=="camp",crowd=name=="crowd";
         const auto path=directory/(name+".save");
         auto game=std::make_unique<Game>(path);
         game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -259,7 +260,7 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
         game->seedText=fire?"5":"42";
         game->enableCanyonExpedition(true);
-        if(!fire&&!camp) {
+        if(!fire&&!camp&&!crowd) {
             auto profile=game->currentOverrides();
             profile.setValue("canyon.rooms",15);
             game->applyOverrides(profile,game->overrideEditRevision());
@@ -268,6 +269,10 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         const auto &basin=*s.arena.canyon->basin();
         if(fire) {
             s.jumpDebug(4,false);
+        } else if(crowd) {
+            s.jumpDebug(CanyonCrossing::West);
+            s.clearRoomDebug();
+            s.player.position=canyonEncounter::position(*basin.crossing,CanyonCrossing::West,2).value();
         } else if(camp) {
             const auto site=add(basin.camp.value().ring,{0,.85f,0});
             s.walkWithoutInteraction(add(site,{2.1f,0,-1.3f}));
@@ -310,6 +315,19 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         BeginDrawing();
         renderer->draw(*reopened);
         CanyonCliffCapture::frame(out/(name+".png"));
+        if(crowd) {
+            auto profile=reopened->currentOverrides();
+            profile.setValue("canyon.population",4);
+            reopened->applyOverrides(profile,reopened->overrideEditRevision());
+            require(live.enemies.size()==8 && distance(live.enemies[2].position,position)<.001f,
+                    "reopened west spawn slot");
+            for(const auto &e:live.enemies)
+                require(distance(e.position,live.player.position)>=e.radius+1.5f,"reopened player clearance");
+            reopened->updateCamera(10);
+            BeginDrawing();
+            renderer->draw(*reopened);
+            CanyonCliffCapture::frame(out/"crowd-applied.png");
+        }
         std::cout<<"PASS "<<name<<" seed "<<live.expedition.seed<<" room "<<room+1
                  <<" of "<<live.arena.roomCount()<<" saved, resumed and drawn"<<std::endl;
     }

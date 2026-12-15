@@ -54,8 +54,9 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoin
         run->coinClearRewards=preset.coinClearRewards;run->sourceWoodenChestLoot=preset.sourceWoodenChestLoot;
         run->sourceChestPoolHistory=preset.sourceChestPoolHistory;run->redHeartAppearanceSpeed=preset.redHeartAppearanceSpeed;
         run->wireCoatHanger=preset.wireCoatHanger;run->squeezy=preset.squeezy;run->latchKey=preset.latchKey;
+        const int copies=shortDevelopment()?(population?population:exhibition->population()):0;
         try {
-        run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents,canyonRooms,canyonRooms!=0,river);
+            run->resizeRooms(preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.shopLevelOverride,preset.sourceSecretRooms,preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents,canyonRooms,canyonRooms!=0,river,copies);
         } catch(...) {
             run->coinClearRewards=oldCoins;run->sourceWoodenChestLoot=oldWood;
             run->sourceChestPoolHistory=oldHistory;run->redHeartAppearanceSpeed=oldAppearance;
@@ -63,10 +64,7 @@ void Game::applyBalance(BalancePreset preset,bool refreshShop,bool saveCheckpoin
             throw;
         }
     }
-    if(resize&&shortDevelopment()) {
-        run->multiplyInitialRoomEnemies(population?population:exhibition->population());
-        canyonMap={};
-    }
+    if(resize&&shortDevelopment())canyonMap={};
     if(!run){preset.save(balanceDirectory/"next.json");nextBalancePreset=preset;}
     balancePreset=std::move(preset);balanceDraft.playerSpeed=balancePreset.playerSpeed;
     balanceDraft.tearsPerSecond=balancePreset.tearsPerSecond;balanceDraft.shotSpeed=balancePreset.shotSpeed;

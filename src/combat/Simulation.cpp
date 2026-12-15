@@ -127,7 +127,7 @@ bool Simulation::canUseFloorExit() const {
 bool Simulation::canResizeRooms() const {
     return !arena.rooms.empty(); // Explicit testing control; exploration/combat do not lock it.
 }
-void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScale,std::optional<bool> sourceRoom,std::optional<int> heartLayouts,std::optional<bool> roomLocks,std::optional<bool> treasureUpgrade, std::optional<bool> shopHeart, std::optional<bool> shopKey, std::optional<bool> shopVariation, std::optional<int> collectiblePool, std::optional<int> treasurePool, std::optional<MonstroTuning> monstro,std::optional<DukeTuning> duke,std::optional<bool> seeded,std::optional<int> reward,std::optional<RoomPropsTuning> props,std::optional<int> requestedShopLevel,std::optional<bool> secretRooms,std::optional<bool> superSecretRooms,std::optional<bool> sacrificeRooms,std::optional<bool> sourceFloor,int canyonRooms,bool forceRebuild,std::optional<bool> river) {
+void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScale,std::optional<bool> sourceRoom,std::optional<int> heartLayouts,std::optional<bool> roomLocks,std::optional<bool> treasureUpgrade, std::optional<bool> shopHeart, std::optional<bool> shopKey, std::optional<bool> shopVariation, std::optional<int> collectiblePool, std::optional<int> treasurePool, std::optional<MonstroTuning> monstro,std::optional<DukeTuning> duke,std::optional<bool> seeded,std::optional<int> reward,std::optional<RoomPropsTuning> props,std::optional<int> requestedShopLevel,std::optional<bool> secretRooms,std::optional<bool> superSecretRooms,std::optional<bool> sacrificeRooms,std::optional<bool> sourceFloor,int canyonRooms,bool forceRebuild,std::optional<bool> river,int enemyCopies) {
     if (!canyonRooms && arena.isCanyonFloor()) canyonRooms=arena.roomCount();
     const bool secretChoice=secretRooms.value_or(sourceSecretRooms);
     const bool superSecretChoice=superSecretRooms.value_or(sourceSuperSecretRooms);
@@ -177,6 +177,11 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.moneyCollected=moneyCollected;next.moneySpent=moneySpent;
     next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;
     next.surveyRecovered=surveyRecovered;
+    // The full encounter must exist before testing the player's return point.
+    // In particular, a previously empty mesa slot can receive a new enemy.
+    // A placement failure must also leave the running expedition intact.
+    next.limits=limits;
+    if(enemyCopies)next.multiplyInitialRoomEnemies(enemyCopies);
     const auto &oldBounds=arena.rooms[size_t(room)].bounds,&newBounds=next.arena.rooms[size_t(targetRoom)].bounds;
     const float targetY=next.arena.isCanyonCrossing() ? next.arena.rooms[size_t(targetRoom)].center.y : player.position.y;
     const Vector3 wanted{
@@ -252,7 +257,7 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     for(const auto &enemy:enemies)if(enemy.alive&&enemy.permanentCharmed)next.charmFollowers_.push_back(enemy);
     for(auto &enemy:next.charmFollowers_){enemy.id=next.nextEntity_++;enemy.summoner=enemy.componentOwner=0;}
     next.restoreCharmFollowers();next.dead=dead;next.finished=finished;
-    next.godMode=godMode;next.limits=limits;next.canonicalShooting=canonicalShooting;
+    next.godMode=godMode;next.canonicalShooting=canonicalShooting;
     next.gaperMovementMultiplier=gaperMovementMultiplier;next.frowningMovementMultiplier=frowningMovementMultiplier;next.attackFlyMovementMultiplier=attackFlyMovementMultiplier;
     next.spiderMovementMultiplier=spiderMovementMultiplier;
     next.pooterTuning=pooterTuning;

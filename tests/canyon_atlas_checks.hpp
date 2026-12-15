@@ -341,9 +341,7 @@ struct CanyonAtlasChecks {
         sim.player.soulHearts=6;
         sim.activeItem->charge=4;
         for(auto [width,height]:{std::pair{640,480},{1920,1080},{1280,800}}) {
-            SetWindowSize(width,height);
-            BeginDrawing();EndDrawing();
-            require(GetScreenWidth()==width && GetScreenHeight()==height,"resize HUD");
+            resize(width,height);
             check("full-"+std::to_string(width));
         }
         sim.jumpDebug(sim.finalRoom(),true);
