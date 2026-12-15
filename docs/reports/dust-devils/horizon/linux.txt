@@ -1,0 +1,177 @@
+linux
+c1d043d102cdf9aa3b8a5e4224725faf7764c86fbfd167600745f94d252e2845  build/deathward
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0453561 / 0.0211384
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 7.45058e-09 run step 0.045677 clearance -2.48849e-06 dodge travel error 1.2701e-06
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+RIVER MAP water % terrain 87 0 98 visible 53 0 67
+RIVER MAP water % terrain 87 0 98 visible 87 0 98
+RIVER MAP water % terrain 87 0 98 visible 53 0 67
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0453826 / 0.0168286
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 7.45058e-09 run step 0.0456347 clearance -1.12504e-06 dodge travel error 3.93391e-06
+
+Campaigns and combat checkpoints
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS replay seed 42 floors 7 fights 49 visits 84
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS record seed 38 floors 5 fights 36 visits 61
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS replay seed 38 floors 5 fights 36 visits 61
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS record seed 81 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS identical EXIT and campaign summaries across both platforms and the earlier Waterline build
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+ 1/21 Test #208: canyon_ford ......................   Passed   33.30 sec
+ 2/21 Test #197: canyon_actors ....................   Passed   57.69 sec
+ 3/21 Test #209: canyon_river_atlas ...............   Passed   41.20 sec
+ 4/21 Test #196: canyon_camp ......................   Passed   17.41 sec
+ 5/21 Test #218: canyon_floor_sweep ...............   Passed  105.60 sec
+ 6/21 Test #195: canyon_dust ......................   Passed   14.27 sec
+ 7/21 Test #213: canyon_river_map .................   Passed   54.53 sec
+ 8/21 Test #216: canyon_route_trip ................   Passed   13.28 sec
+ 9/21 Test #215: canyon_route_preview .............   Passed    8.86 sec
+10/21 Test #211: canyon_river_turn ................   Passed    6.86 sec
+11/21 Test #198: canyon_mines .....................   Passed   28.69 sec
+12/21 Test #210: canyon_river_stair ...............   Passed    3.81 sec
+13/21 Test #217: canyon_floor .....................   Passed   28.83 sec
+14/21 Test #212: canyon_river_key .................   Passed    3.48 sec
+15/21 Test #199: canyon_expedition ................   Passed   52.59 sec
+16/21 Test #214: canyon_atlas .....................   Passed   13.55 sec
+17/21 Test #191: canyon_junction ..................   Passed   11.26 sec
+18/21 Test #207: canyon_fire_walk .................   Passed    2.20 sec
+19/21 Test #192: canyon_crossing ..................   Passed    1.96 sec
+20/21 Test #193: canyon_encounter .................   Passed   15.40 sec
+21/21 Test #194: canyon_camera ....................   Passed   10.28 sec
+100% tests passed out of 21
+Total Test time (real) = 179.20 sec
+
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 7.45058e-09 run step 0.045677 clearance -2.48849e-06 dodge travel error 1.2701e-06
+PASS shore crossing after disk resume
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 7.45058e-09 run step 0.0456347 clearance -1.12504e-06 dodge travel error 3.93391e-06
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS inlet
+PASS ford
+PASS camp
+PASS fires
+PASS route
+PASS outlaw
+PASS dust
+PASS tether
+PASS rail-yard
+PASS guardian
+PASS landing
+PASS 42-9-110
+PASS 879-15-150
+build/horizon/sites/camp.save: OK
+build/horizon/sites/cart.save: OK
+build/horizon/sites/dust.save: OK
+build/horizon/sites/east.save: OK
+build/horizon/sites/falls.save: OK
+build/horizon/sites/fires.save: OK
+build/horizon/sites/ford.save: OK
+build/horizon/sites/guardian.save: OK
+build/horizon/sites/inlet.save: OK
+build/horizon/sites/outlaw.save: OK
+build/horizon/sites/rail-yard.save: OK
+build/horizon/sites/route.save: OK
+build/horizon/sites/ruins.save: OK
+build/horizon/sites/shore.save: OK
+build/horizon/sites/tether.save: OK
+build/horizon/sites/tower.save: OK
+build/horizon/sites/west.save: OK
+build/horizon/landing/landing.save: OK
+build/horizon/presets/13-11-110.json: OK
+build/horizon/presets/15-12-150.json: OK
+build/horizon/presets/38-13-75.json: OK
+build/horizon/presets/42-9-110.json: OK
+build/horizon/presets/42-9-111.json: OK
+build/horizon/presets/72-10-75.json: OK
+build/horizon/presets/83-14-111.json: OK
+build/horizon/presets/879-15-150.json: OK
+PASS 20 review steps, 2 exports and 54 map comparisons at desktop and mobile widths

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Map detail</title>
+<style>
+*{box-sizing:border-box}body{max-width:1640px;margin:auto;background:#101b1c;color:#f8eaca;font:16px/1.5 system-ui,sans-serif;padding:1.2rem 3vw}
+h1{font-size:clamp(24px,3vw,40px);margin:.3rem 0 1rem;line-height:1.15}
+a{color:#93e5d4}nav,header,section,label{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+nav,header,section{margin-bottom:1rem}header{justify-content:space-between;color:#efbc79}
+button,select{font:inherit;color:inherit;background:#203536;border:1px solid #546664;padding:.38em .74em;max-width:100%;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#102123;background:#f4bd6e;border-color:#f4bd6e}
+button:disabled{opacity:.42;cursor:default}button:enabled:hover,select:hover{border-color:white}
+input{accent-color:#f4bd6e;max-width:100%}output{min-width:2.5rem;font-variant-numeric:tabular-nums}
+p{margin:.5rem 0 1rem}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+figure{margin:0}figcaption{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;color:#efbc79;margin-bottom:.3rem}
+article{overflow:hidden;position:relative;cursor:crosshair;background:#081211;aspect-ratio:var(--ratio,1.6);touch-action:pan-y}
+img{position:absolute;width:100%;height:auto;transform-origin:var(--x) var(--y);transform:scale(var(--zoom));pointer-events:none}
+.mask img{filter:brightness(0) invert(1)}.pixel img{image-rendering:pixelated}
+footer{margin-top:1rem;max-width:94ch;color:#b1c8c0}
+@media(min-width:861px){select{margin-left:auto}}@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><span>Roughshod &nbsp; / &nbsp; Horizon</span><a href="../review.html">Canyon playtest</a></header>
+<h1>Map detail</h1>
+<nav aria-label="Scenes">
+<button id="west">West bank</button><button id="key">East bank</button><button id="wide">Large rooms</button>
+<button id="bend">Interior bend</button><button id="grid">640 × 480</button>
+<select aria-label="Compare" id="pair">
+<option value="old">Waterline and Horizon</option>
+<option value="source">Browser and Horizon</option>
+<option value="win">Linux and Windows</option>
+</select></nav>
+<section aria-label="View">
+<button id="game">Map</button><button id="fog">Discovery mask</button>
+<label>Zoom <input id="zoom" type="range" min="1" max="12" value="1"><output>1×</output></label>
+<button id="detail">Focus on detail</button><button id="reset">Fit</button>
+</section>
+<p id="info"></p>
+<main>
+<figure><figcaption><span></span><a target="_blank" rel="noopener">Original PNG</a></figcaption><article><img alt=""></article></figure>
+<figure><figcaption><span></span><a target="_blank" rel="noopener">Original PNG</a></figcaption><article><img alt=""></article></figure>
+</main>
+<footer>Zoom in, then move the pointer or tap either image to inspect the same location in both. The discovery view displays alpha as brightness. <span id="note"></span>
+<p><a href="../waterline/compare.html#key">Inspect the terrain and numbered exports</a></p></footer>
+<script>
+const sites={
+ west:[.009,.46,'Seed 14 · 110%. Check where the far bank meets the left edge. Fog overlap rose from 99.774% to 99.871%.'],
+ key:[.82,.38,'Seed 5 · 110%. Inspect the lower edge of the crossing. Fog overlap rose from 99.445% to 99.827%.'],
+ wide:[.009,.45,'Seed 14 · 150%. The far bank is close to the map edge here too. Fog overlap rose from 99.718% to 99.798%.'],
+ bend:[.38,.54,'Seed 42 · 110%. The angled span is a control. Fog overlap stayed at 99.791%.'],
+ grid:[.24,.21,'Seed 42 · 640 × 480. Compare the spacing and weight of the thin lines above the central bridge.']
+};
+const el=id=>document.getElementById(id),main=document.querySelector('main');
+const title={old:'Waterline · Linux',source:'Dust Devils · Browser',linux:'Horizon · Linux',win:'Horizon · Windows'};
+let site='west',fog=false;
+function focusAt(x,y,zoom){
+ main.style.setProperty('--x',100*Math.min(1,Math.max(x,0))+'%');
+ main.style.setProperty('--y',100*Math.min(1,Math.max(y,0))+'%');
+ el('zoom').value=zoom;
+ el('zoom').oninput();
+}
+el('zoom').oninput=()=>{
+ const v=Number(el('zoom').value);
+ main.style.setProperty('--zoom',v);
+ main.classList.toggle('pixel',v>2);
+ document.querySelector('output').value=v+'×';
+};
+function render(){
+ const mode=el('pair').value;
+ const keys=mode==='win'?['linux','win']:[mode,'linux'];
+ if(site==='grid')fog=false;
+ el('fog').disabled=site==='grid';
+ main.classList.toggle('mask',fog);
+ main.style.setProperty('--ratio',fog?'1586 / 992':site==='grid'?'4 / 3':'8 / 5');
+ for(const id of Object.keys(sites))el(id).setAttribute('aria-pressed',String(id===site));
+ el('game').setAttribute('aria-pressed',String(!fog));
+ el('fog').setAttribute('aria-pressed',String(fog));
+ el('info').textContent=sites[site][2];
+ document.querySelectorAll('figure').forEach((fig,i)=>{
+  const img=fig.querySelector('img'),label=title[keys[i]];
+  fig.querySelector('span').textContent=label;
+  img.alt=label+' · '+el(site).textContent+(fog?' · Discovery':' · Map');
+  fig.querySelector('a').href=img.src=site+'-'+keys[i]+(fog?'-mask.png':'-active.png');
+ });
+ el('note').textContent=mode==='source'
+  ?'Both maps use the same terrain photo. The reference keeps its own labels and log position. Its mask includes the alpha of the underlying photograph.'
+  :'Water reflections vary with the capture time. The FPS counter keeps running.';
+}
+function select(){
+ site=Object.hasOwn(sites,location.hash.slice(1))?location.hash.slice(1):'west';
+ render();focusAt(sites[site][0],sites[site][1],1);
+}
+for(const id of Object.keys(sites))el(id).onclick=()=>location.hash=id;
+el('pair').onchange=render;
+el('game').onclick=()=>{fog=false;render()};
+el('fog').onclick=()=>{fog=true;render()};
+el('detail').onclick=()=>focusAt(sites[site][0],sites[site][1],site==='grid'?3:7);
+el('reset').onclick=()=>focusAt(.5,.5,1);
+for(const a of document.querySelectorAll('article'))a.onpointermove=a.onpointerdown=e=>{
+ const b=a.getBoundingClientRect();
+ focusAt((e.clientX-b.x)/b.width,(e.clientY-b.y)/b.height,el('zoom').value);
+};
+addEventListener('hashchange',select);select();
+</script>
+</html>

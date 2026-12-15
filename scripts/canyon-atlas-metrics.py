@@ -14,6 +14,36 @@ def pixels(name,mode='RGB'):
 def iou(a,b):
     return float((a & b).sum()/max(1,(a | b).sum()))
 
+def discovery(name):
+    a,b=[pixels(name+suffix,'RGBA')[:,:,3] for suffix in ('-source-mask','-mask')]
+    assert a.shape==b.shape==(992,1586)
+    return a,b,(name,float(np.abs(a-b).mean()),iou(a>=128,b>=128),float(np.abs(a-b).max()))
+
+def check_fog(rows):
+    for name,err,overlap,_ in rows:
+        assert err<.03 and overlap>.997, f'{name} fog error {err} overlap {overlap}'
+
+if '--rivers' in sys.argv[2:]:
+    assert set(reference)=={'west','wide','key','bend'}
+    rows=[]
+    for name,source in reference.items():
+        target,mask,stats=discovery(name)
+        rows.append(stats)
+        # atlas.js returns the landscape after source-in. Keep the original
+        # raw mask metric as well, so older measurements remain comparable.
+        alpha=pixels(name+'-land','RGBA')[:,:,3]
+        composed=np.floor((mask*alpha+127)/255)
+        peak=float(np.abs(target-composed).max())
+        print(*stats,'composited peak',peak,'projection',source['delta'])
+        assert source['delta']<.002 and peak<=5, name
+        active,restored=[pixels(name+'-'+state) for state in ('active','restored')]
+        change=np.any(active!=restored,axis=2)
+        change[:22,:150]=False  # live FPS
+        assert not change.any(), name+' developer reveal leaked into discovery'
+    check_fog(rows)
+    (root/'metrics.json').write_text(json.dumps(dict(fog=rows),indent=2)+'\n')
+    sys.exit(0)
+
 sizes=[]
 inks=[]
 fog=[]
@@ -30,9 +60,7 @@ for name,source in reference.items():
         err=np.abs(a-b)
         inks.append((name,back,float(err[am|bm].mean()),iou(am,bm),float(err.mean())))
     if 'positions' in source:
-        a,b=[pixels(name+suffix,'RGBA')[:,:,3] for suffix in ('-source-mask','-mask')]
-        assert a.shape==b.shape==(992,1586)
-        fog.append((name,float(np.abs(a-b).mean()),iou(a>=128,b>=128),float(np.abs(a-b).max())))
+        fog.append(discovery(name)[2])
         a,b=[pixels(name+'-atlas-'+side) for side in ('source','roughshod')]
         # Retain actual world, route, pins and grid. Exclude localized panels,
         # developer FPS and the different title/control typefaces.
@@ -58,5 +86,5 @@ else:
 # edge differences are expected between Chromium and the native rasterizer.
 assert max(sizes)<.025
 assert all(err<8 and overlap>.9 and crop<.8 for _,_,err,overlap,crop in inks)
-assert all(err<.03 and overlap>.997 for _,err,overlap,_ in fog)
+check_fog(fog)
 assert all(err<2.5 and full<7 for _,err,full in boards)

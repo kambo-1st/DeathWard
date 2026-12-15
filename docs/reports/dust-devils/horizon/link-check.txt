@@ -1,0 +1,16 @@
+deathward isolated output differs in 2 timestamp bytes at 264 and 7420996
+deathward current SHA-256 12f725b1c32ce68d41addf48044fdbfce869451a53c87e7c62c7bbb522cda129
+PASS first link SHA-256 59123eac2a310d66afe114a6b308de66f0e0e918a402306c9c67a1d4bf7816ef at 2026-12-15 04:39:52 current 2026-12-15 04:47:10 COFF timestamp offset 264
+deathward_gds_tests isolated output differs in 2 timestamp bytes at 272 and 7901076
+deathward_gds_tests current SHA-256 440107bcf1cd93849769a89c8483bf3902b0bff91145917082c9b07e3c29ef70
+PASS first link SHA-256 3144e5fc6daf16553cef415b4b137aff7e1098747f2283ff596016f5f5787269 at 2026-12-15 04:40:34 current 2026-12-15 04:47:12 COFF timestamp offset 272
+deathward_canyon_travel_tests isolated output differs in 4 timestamp bytes at 264 and 2878132
+deathward_canyon_travel_tests current SHA-256 9a41c7e9e1735da644dff62cd1365fa6d1e8b0e9a3b9813a4f145b3ce1a47144
+PASS first link SHA-256 9a41c7e9e1735da644dff62cd1365fa6d1e8b0e9a3b9813a4f145b3ce1a47144 at 2026-12-15 04:40:45 current 2026-12-15 04:40:45 COFF timestamp offset 264
+PASS deathward Release x64 isolated output
+PASS deathward_gds_tests Release x64 isolated output
+PASS deathward_canyon_travel_tests Release x64 isolated output
+Scanned E:\Roughshod\canyon-transfer\work\horizon-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\horizon-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\horizon-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.

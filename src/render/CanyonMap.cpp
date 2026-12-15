@@ -371,7 +371,8 @@ void Renderer::drawCanyonMap(const Game &game) {
         ++total;
         if(Map::cleared(run,i))++cleared;
     }
-    key+=std::to_string(view.width);
+    // A one-pixel resize can change the grid phase even at the same scale.
+    key+="/"+std::to_string(GetScreenWidth())+"/"+std::to_string(GetScreenHeight());
     if(!surveyTexture_.id || surveyTerrain_.lock()!=arena.canyon || key!=surveyKey_) {
         surveyRoute_.links.clear();
         if(surveyTexture_.id)UnloadTexture(surveyTexture_);
@@ -389,7 +390,7 @@ void Renderer::drawCanyonMap(const Game &game) {
         }
         if(!surveyPhoto_.empty()) {
             auto rgba=surveyPhoto_;
-            canyonInk::plate(rgba,canyonInk::fog(run,map),view.width/Map::Width);
+            canyonInk::plate(rgba,canyonInk::fog(run,map),view);
             surveyTexture_=LoadTextureFromImage({rgba.data(),Map::Width,Map::Height,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
             SetTextureFilter(surveyTexture_,TEXTURE_FILTER_BILINEAR);
         }

@@ -11,25 +11,28 @@ using Mask=std::vector<unsigned char>;
 inline void blur(Mask &values,int w,int h,float sigma) {
     const int d=std::max(1,int(std::floor(sigma*3*std::sqrt(2*Pi)/4+.5f)));
     if(d==1)return;
-    const int left=d/2,right=(d-1)/2;
-    const int64_t area=int64_t(d)*d*(2*left+1);
+    const int last=2*(d/2)+1;
+    const int reach=d-1+last/2;
+    const int64_t area=int64_t(d)*d*last;
     Mask scratch(values.size());
-    std::vector<int64_t> first(std::max(w,h)),second(first.size());
+    std::vector<int64_t> first(std::max(w,h)+d-1),second(first.size()+d-1);
     auto axis=[&](const Mask &src,Mask &dest,int width,int height) {
-        auto slide=[&](const auto *line,int before,int after,auto emit) {
+        // Zero beyond the original canvas. Keep the two intermediate
+        // tails, which still contribute to the final pixels near a bank.
+        auto slide=[](const auto *line,int length,int size,auto emit) {
             int64_t sum=0;
-            for(int i=0;i<after && i<width;++i)sum+=line[i];
-            for(int x=0;x<width;++x) {
-                if(x+after<width)sum+=line[x+after];
-                if(x>before)sum-=line[x-before-1];
+            for(int x=0;x<length+size-1;++x) {
+                if(x<length)sum+=line[x];
+                if(x>=size)sum-=line[x-size];
                 emit(x,sum);
             }
         };
         for(int y=0;y<height;++y) {
-            slide(src.data()+y*width,left,right,[&](int x,int64_t sum){first[x]=sum;});
-            slide(first.data(),right,left,[&](int x,int64_t sum){second[x]=sum;});
-            slide(second.data(),left,left,[&](int x,int64_t sum){
-                dest[x*height+y]=static_cast<unsigned char>((sum+area/2)/area);
+            slide(src.data()+y*width,width,d,[&](int x,int64_t sum){first[x]=sum;});
+            slide(first.data(),width+d-1,d,[&](int x,int64_t sum){second[x]=sum;});
+            slide(second.data(),width+2*(d-1),last,[&](int x,int64_t sum){
+                if(x>=reach && x<reach+width)
+                    dest[(x-reach)*height+y]=static_cast<unsigned char>((sum+area/2)/area);
             });
         }
     };
@@ -38,6 +41,15 @@ inline void blur(Mask &values,int w,int h,float sigma) {
 }
 
 inline unsigned char byte(float x) {return static_cast<unsigned char>(std::clamp(x+.5f,0.f,255.f));}
+
+// Canvas scan conversion snaps horizontal stroke edges to quarter rows.
+// End caps and oblique strokes use the round distance coverage below.
+inline unsigned char horizontalCoverage(float centre,float radius,int row) {
+    const float top=std::floor((centre-radius)*4+.5f);
+    const float bottom=std::floor((centre+radius)*4+.5f);
+    const float coverage=std::min(bottom,4.f*(row+1))-std::max(top,4.f*row);
+    return byte(coverage*64);
+}
 
 // atlas.js revealTerrain(). Stroke the projected centreline with round
 // caps and joins before blurring the union of revealed rooms and trails.
@@ -59,6 +71,10 @@ inline Mask fog(const Simulation &run,const CanyonMap &map) {
             auto &ink=mask[y*w+x];
             if(ink==255)continue;
             const float u=x+.5f-a.x,v=y+.5f-a.y;
+            if(dy==0 && dx!=0 && u*(u-dx)<=0) {
+                ink=std::max(ink,horizontalCoverage(a.y,ry,y));
+                continue;
+            }
             const float t=len2>0?std::clamp((dx*u+dy*v)/len2,0.f,1.f):0.f;
             const float px=(u-dx*t)/rx,py=(v-dy*t)/ry;
             const float edge=(1-std::sqrt(px*px+py*py))*std::min(rx,ry);
@@ -89,13 +105,38 @@ inline Mask fog(const Simulation &run,const CanyonMap &map) {
     return mask;
 }
 
+// #valley repeats a one-CSS-pixel line at the start of each centered tile.
+// The background tiles span the snapped rectangle. Measure how much of
+// each survey texel the line covers before the GPU scales the map to fit.
+template<int N>
+inline auto gridLines(float origin,float extent,float fraction) {
+    std::array<float,N> alpha{};
+    const float span=std::round(origin+extent)-std::round(origin);
+    const float step=std::floor(span*fraction*64)/64;
+    if(step<=0 || extent<=0)return alpha;
+    const float start=extent-(span+step)*.5f;
+    const float scale=extent/N;
+    for(int i=0;i<N;++i) {
+        const float u=std::remainder((i+.5f)*scale-start,step);
+        const float overlap=std::min(1.f,u+.5f*scale)-std::max(0.f,u-.5f*scale);
+        alpha[i]=std::clamp(overlap/scale,0.f,1.f)*(13/255.f);
+    }
+    return alpha;
+}
+
 // index.html #valley, #landscape and #valley:after. Work on a copy of the
 // survey so a developer reveal, closing the map or exporting cannot bake
 // the fog, route, vignette or controls into the next survey.
-inline void plate(std::vector<Color> &pixels,const Mask &mask,float scale) {
+inline void plate(std::vector<Color> &pixels,Mask mask,Rectangle view) {
     constexpr int w=CanyonMap::Width,h=CanyonMap::Height;
+    // atlas.js composites the photograph into the blurred mask using
+    // source-in. Its translucent pixels affect the drop shadow as well.
+    for(size_t i=0;i<mask.size();++i)
+        mask[i]=static_cast<unsigned char>((mask[i]*pixels[i].a+127)/255);
     Mask halo=mask;
-    blur(halo,w,h,5/scale);
+    blur(halo,w,h,5*w/view.width);
+    const auto columns=gridLines<w>(view.x,view.width,.05f);
+    const auto rows=gridLines<h>(view.y,view.height,.08f);
     const auto radial=[](float u,float v,float center) {
         const float x=u-center,y=v-center;
         return std::sqrt((x*x+y*y)*.5f)/(1-center);
@@ -104,9 +145,7 @@ inline void plate(std::vector<Color> &pixels,const Mask &mask,float scale) {
         const int i=y*w+x;
         const float u=(x+.5f)/w,v=(y+.5f)/h;
         const float g=std::min(1.f,radial(u,v,.45f)/.78f);
-        const float gridX=std::abs(std::remainder(u-.475f,.05f))*w*scale;
-        const float gridY=std::abs(std::remainder(v-.46f,.08f))*h*scale;
-        const float grid=(gridX<.5f || gridY<.5f)?13/255.f:0.f;
+        const float grid=columns[x]+rows[y]*(1-columns[x]);
         const float alpha=mask[i]/255.f,glow=halo[i]*(170.f/(255*255));
         const float d=radial(u,v,.46f);
         const float a=std::clamp((d-.42f)/.37f,0.f,1.f)*85/255.f;

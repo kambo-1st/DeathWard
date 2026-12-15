@@ -86,7 +86,9 @@ struct CanyonAtlasChecks {
         constexpr int w=33,h=25;
         constexpr int kernel[]{1,3,6,10,13,14,13,10,6,3,1};
         canyonInk::Mask original(w*h);
-        for(int y=6;y<19;++y)for(int x=6;x<27;++x)
+        // Include all four edges. Cropping intermediate box passes used to
+        // conceal part of a crossing that reached the left edge.
+        for(int y=0;y<h;++y)for(int x=0;x<w;++x)
             original[y*w+x]=static_cast<unsigned char>((13*x+29*y+41*x*y)%256);
         auto mask=original;
         canyonInk::blur(mask,w,h,0);
@@ -101,6 +103,18 @@ struct CanyonAtlasChecks {
                 vertical+=kernel[j+5]*((horizontal+40)/80);
             }
             junction::require(mask[y*w+x]==(vertical+40)/80,"map shadow coverage");
+        }
+        // The odd widths 3, 3 and 3 give a 7/27 central weight. A
+        // one-pixel image needs both tails even though they fall outside it.
+        canyonInk::Mask impulse{255};
+        canyonInk::blur(impulse,1,1,1.6f);
+        junction::require(impulse[0]==17,"odd map kernel extends beyond canvas");
+        constexpr unsigned char steps[]{0,64,64,128,128,192,192,255,255};
+        for(int i=0;i<=8;++i) {
+            const float centre=84+i/8.f;
+            junction::require(canyonInk::horizontalCoverage(centre,16,100)==steps[i] &&
+                              canyonInk::horizontalCoverage(centre,16,68)==steps[std::max(0,7-i)],
+                              "horizontal map stroke coverage");
         }
     }
     // The survey uses world coordinates. Rotate the samples with each
