@@ -1532,6 +1532,53 @@ struct CanyonActorChecks {
         require(std::max(stepP,stepE)<.05f,"river landing discontinuity "+name);
         return riverStride(sim,planks,name) && samples>100 && std::min(minP,minE)>-.015f && std::max(maxP,maxE)<.11f;
     }
+    // Test each timber separately. A single ray through both rails would
+    // count the air between them as solid.
+    struct StairMesh {
+        const Section &mesh;
+        Section treads;
+        std::vector<std::pair<size_t,size_t>> rails;
+        StairMesh(const Section &boards,const crossingArt::Parts &parts,bool lookout):mesh(boards) {
+            const auto beam=parts.tread.triangles.size();
+            size_t end=(lookout?CanyonFooting::LookoutSteps+1:CanyonFooting::WestSteps)*beam;
+            junction::require(end<=mesh.triangles.size(),"missing stair treads");
+            treads.triangles.assign(mesh.triangles.begin(),mesh.triangles.begin()+end);
+            auto piece=[&](size_t size){rails.emplace_back(end,end+size);end+=size;};
+            for(int side=0;side<2;++side) {
+                for(int post=0;post<(lookout?3:4);++post) {
+                    piece(parts.post.triangles.size());
+                    if(!lookout)piece(beam); // post cap
+                }
+                piece(beam);
+                piece(beam);
+            }
+            junction::require(end==mesh.triangles.size(),"stair timber count");
+        }
+        bool clipped(const Model &model,Matrix transform,const CanyonCrossing::Rise *rise) const {
+            for(int i=0;i<model.meshCount;++i) {
+                const auto &m=model.meshes[i];
+                const auto *v=m.animVertices?m.animVertices:m.vertices;
+                for(int j=0;j<m.vertexCount;++j,v+=3) {
+                    const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
+                    const float x=rise?rise->local(p).x:p.x+CanyonCrossing::Offset;
+                    if(std::abs(std::abs(x)-(rise?CanyonCrossing::Rise::HalfWidth:1.62f))>.12f)continue;
+                    for(auto [first,last]:rails) {
+                        float low=100,high=-100;
+                        for(auto k=first;k<last;++k) {
+                            const auto &f=mesh.triangles[k];
+                            const auto hit=GetRayCollisionTriangle({{p.x,8,p.z},{0,-1,0}},f[0],f[1],f[2]);
+                            if(hit.hit) {
+                                low=std::min(low,hit.point.y);
+                                high=std::max(high,hit.point.y);
+                            }
+                        }
+                        if(low+.001f<p.y && p.y<high-.001f)return true;
+                    }
+                }
+            }
+            return false;
+        }
+    };
     // The fixed-pose survey below misses both ends of a stair. Walk through
     // them at gameplay speed with the original mixer and collision ramp.
     static void stairStrides(Game &game,const std::filesystem::path &out) {
@@ -1540,23 +1587,48 @@ struct CanyonActorChecks {
         auto start=std::move(game.run);
         const auto &c=*start->arena.canyon->basin()->crossing;
         const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",c,start->arena.visualSeed);
-        std::ofstream trace;
+        std::ofstream trace,diagonals;
         if(!out.empty()) {
             std::filesystem::create_directories(out);
             trace.open(out/"treads.tsv");
             trace<<"route\tsign\tinput\ttick\tx\ty\tz\tdodge\tphase\trun\tlift\tgap\n"<<std::setprecision(9);
+            diagonals.open(out/"diagonal.tsv");
+            diagonals<<"route\tsign\tinput\ttick\tx\ty\tz\tdodge\tphase\trun\tlift\tgap\tside\tlateral\tshift\n"
+                     <<std::setprecision(9);
         }
         enum Motion { Run, Strafe, SlideIn, SlideOut, Roll };
-        int samples=0;
+        int samples=0,angled=0,misses=0;
         for(int route=0;route<=int(c.rises.size());++route) {
             const auto *rise=route?&c.rises[route-1]:nullptr;
             const auto boards=rise?crossingArt::approach(parts,c,rise):parts.stairs;
+            const StairMesh timbers(boards,parts,rise!=nullptr);
             const auto foot=rise?rise->world(0,.85f,C::Rise::Foot):Vector3{-C::Offset,.85f,-C::Foot};
             const auto up=!rise?Vector3{0,0,1}:rise->turn()?Vector3{-1,0,0}:Vector3{0,0,-1};
             const auto length=rise?C::Rise::Run:C::Run;
             const auto bottom=rise?rise->parent:start->arena.passages.at(C::Stairs).rooms[0];
             const int top=rise?rise->room:C::West;
-            for(int sign:{1,-1})for(auto motion:{Run,Strafe,SlideIn,SlideOut,Roll}) {
+            // Slide on flat ground just past the last step. Exercise both
+            // sides of the broadened support region and reverse direction.
+            const Vector3 across{up.z,0,-up.x};
+            {
+                auto flat=std::make_unique<Simulation>(*start);
+                PlayerModel actor;
+                auto &p=flat->player;
+                for(int dir:{1,-1})for(int tick=0;tick<13;++tick) {
+                    p.position=add(add(foot,mul(up,-1.25f)),mul(across,dir*(tick-6)*.4f));
+                    p.dodgeMoving=true;
+                    p.dodge=.22f-(tick+1)*Tick;
+                    p.facing=p.dodgeDirection=mul(across,float(dir));
+                    flat->stats.duration+=Tick;
+                    actor.update(*flat);
+                    require(!actor.stairTilt_ && actor.floorOffset_==actor.canyonFit_.floorOffset &&
+                            actor.current_==PlayerAnimation::DodgeSlide,"flat slide caught a stair");
+                    ++misses;
+                }
+            }
+            for(int sign:{1,-1})for(auto [motion,side]:std::array<std::pair<Motion,int>,9>{{
+                {Run,0},{Strafe,0},{SlideIn,0},{SlideOut,0},{Roll,0},
+                {SlideIn,-1},{SlideIn,1},{SlideOut,-1},{SlideOut,1}}}) {
                 game.run=std::make_unique<Simulation>(*start);
                 auto &s=*game.run;
                 for(int room:{sign==1?top:bottom,sign==1?bottom:top}) {
@@ -1576,9 +1648,14 @@ struct CanyonActorChecks {
                 float low=100,high=-100,step=0,peak=0,dodgePeak=0;
                 int contacts=0,tilted=0,dodgeTicks=0;
                 bool fired=false;
-                const auto label=std::to_string(route)+(sign==1?"-up-":"-down-")+std::to_string(motion);
+                const auto label=std::to_string(route)+(sign==1?"-up-":"-down-")+std::to_string(motion)
+                    +(side==0?"":side>0?"-right":"-left");
+                float previousShift=0;
                 std::unique_ptr<Renderer> renderer;
-                if(!out.empty() && (route==0||route==2) && (motion==Run || (sign==1 && motion==SlideIn))) {
+                const bool capture=side?side==1 && ((route==0 && sign==1 && motion==SlideIn) ||
+                                                   (route==1 && sign==-1 && motion==SlideOut)):
+                    (route==0||route==2) && (motion==Run || (sign==1 && motion==SlideIn));
+                if(!out.empty() && capture) {
                     renderer=std::make_unique<Renderer>();
                     game.updateCamera(10);
                     BeginDrawing();renderer->draw(game);EndDrawing();
@@ -1592,6 +1669,7 @@ struct CanyonActorChecks {
                     if(!fired && motion>=SlideIn && progress()>(motion==SlideOut?length-2:-1.f)) {
                         in.dodge=fired=true;
                         if(motion==Roll)in.movement={};
+                        if(side)in.movement=unit(add(forward,mul(across,float(side*sign))));
                     }
                     s.step(in);
                     actor.update(s);
@@ -1599,7 +1677,14 @@ struct CanyonActorChecks {
                     const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
                     const auto transform=actor.drawTransform(p);
                     if(p.dodge>0)dodgePeak=std::max(dodgePeak,lift);
-                    const float gap=boots(actor.model_,transform,p.position.y+actor.floorOffset_-.85f,boards);
+                    const float gap=boots(actor.model_,transform,p.position.y+actor.floorOffset_-.85f,timbers.treads);
+                    const float shift=dot(sub({transform.m12,0,transform.m14},p.position),across);
+                    if(side) {
+                        ++angled;
+                        require(!timbers.clipped(actor.model_,transform,rise),"rail overlap "+label+" "+std::to_string(i));
+                        require(std::abs(shift)<=.551f && std::abs(shift-previousShift)<.30f,"rail shift "+label);
+                        previousShift=shift;
+                    }
                     if(actor.stairTilt_) {
                         ++tilted;
                         require(p.dodge>0 && p.dodgeMoving && actor.hand_>=0,"unexpected tilt "+label);
@@ -1613,14 +1698,19 @@ struct CanyonActorChecks {
                     }
                     step=std::max(step,std::abs(lift-prev));prev=lift;peak=std::max(peak,lift);
                     ++samples;
-                    if(trace.is_open())trace<<route<<'\t'<<sign<<'\t'<<motion<<'\t'<<i<<'\t'<<p.position.x<<'\t'
-                        <<p.position.y<<'\t'<<p.position.z<<'\t'<<p.dodge<<'\t'<<actor.animationTime()<<'\t'
-                        <<along()<<'\t'<<lift<<'\t'<<gap<<'\n';
+                    auto &log=side?diagonals:trace;
+                    if(log.is_open()) {
+                        log<<route<<'\t'<<sign<<'\t'<<motion<<'\t'<<i<<'\t'<<p.position.x<<'\t'
+                           <<p.position.y<<'\t'<<p.position.z<<'\t'<<p.dodge<<'\t'<<actor.animationTime()<<'\t'
+                           <<along()<<'\t'<<lift<<'\t'<<gap;
+                        if(side)log<<'\t'<<side<<'\t'<<dot(sub(p.position,foot),across)<<'\t'<<shift;
+                        log<<'\n';
+                    }
                     if(renderer) {
                         game.updateCamera(10);
                         BeginDrawing();renderer->draw(game);
                         if((motion==Run && (i==10||i==14||i==39||i==64||i==69||i==73)) ||
-                           (motion==SlideIn && i>=3 && i<=14))
+                           (motion==SlideIn && i>=3 && i<=14) || (motion==SlideOut && i>=60 && i<=71))
                             CanyonCliffCapture::frame(out/(label+"-"+std::to_string(i)+".png"));
                         else EndDrawing();
                     }
@@ -1642,6 +1732,7 @@ struct CanyonActorChecks {
             }
         }
         game.run=std::move(start);
+        std::cout<<"PASS diagonal stair poses "<<angled<<" flat passes "<<misses<<std::endl;
         std::cout<<"PASS stair inputs "<<samples<<" poses"<<std::endl;
     }
     static void footing(Simulation &sim,EnemyModels &models) {

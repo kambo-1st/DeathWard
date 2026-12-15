@@ -190,7 +190,13 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
             const bool sliding=current_==PlayerAnimation::DodgeSlide;
             const auto support=CanyonFooting::at(&*basin.crossing,run.player.position,
                                                  basin.ford?&*basin.ford:nullptr,sliding);
-            if(sliding)stairTilt_=support.slideTilt(at,phase_/duration(current_));
+            if(sliding && support.centre>0) {
+                const bool passing=std::abs(dot(run.player.dodgeDirection,support.downhill))<.4f;
+                const bool wide=std::abs(support.lateral(at))>support.halfWidth;
+                if((passing || wide) && dot(at,support.downhill)>support.foot &&
+                   !support.reachesTread(model_,drawTransform(run.player)))return;
+                stairTilt_=support.slideTilt(at,phase_/duration(current_),run.player.dodgeDirection,yaw_);
+            }
             if(support)floorOffset_+=support.lift(model_,at,drawTransform(run.player),run.player.dodge>0);
         }
     }

@@ -1,0 +1,20 @@
+The original Dust Devils code at ffc1a9f supplied floor heights at the logged local coordinates.
+Maximum local coordinate and timing difference between source input and Linux 3.999999975690116e-07
+World units at 60 simulation ticks per second. A negative vertical gap indicates overlap.
+Measured on seed 42, 15 rooms. The flat pass is a separate pose test.
+
+Build   path type   paths   poses   lowest gap   largest lift change   peak active lift   largest lateral shift   largest change in shift
+Foothold diagonal 32 2272 -0.26191178 0.284053028 0.454389095 0 0
+linux centreline 40 2900 -0.124732509 0.27156019200000003 0.518446922 0 0
+linux diagonal 32 2272 -0.124732509 0.282973469 0.463968039 0.550003052 0.2719736100000001
+linux maximum diagonal input, position, dodge and timing difference from Foothold on Linux 0.0
+linux maximum centreline input, position, dodge and timing difference from Foothold on same desktop 0.0
+linux maximum centreline lift difference on same desktop 0.0
+win centreline 40 2900 -0.124732509 0.27156019200000003 0.518446922 0 0
+win diagonal 32 2272 -0.124732509 0.28297358800000005 0.463968039 0.550003052 0.2719736100000001
+win maximum diagonal input, position, dodge and timing difference from Foothold on Linux 0.0
+win maximum centreline input, position, dodge and timing difference from Foothold on same desktop 0.0
+win maximum centreline lift difference on same desktop 0.0
+
+Foothold had 112 affected poses on Linux. Switchback had zero affected poses in the 2,272 diagonal checks on each desktop.
+The test checks posed vertices within individual rails and posts. Edge-only intersections remain possible.

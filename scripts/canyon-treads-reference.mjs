@@ -6,29 +6,32 @@ import {inspectSource,png} from './canyon-source-review.mjs';
 
 const out=path.resolve(process.argv[2]);
 const root=path.resolve(process.argv[3]||'../test-isaac');
-const rows=fs.readFileSync(path.join(out,'treads.tsv'),'utf8').trim().split(/\r?\n/);
+const diagonal=process.argv.includes('--diagonal');
+const rows=fs.readFileSync(path.join(out,diagonal?'diagonal.tsv':'treads.tsv'),'utf8').trim().split(/\r?\n/);
 const keys=rows.shift().split('\t');
 const samples=rows.map(row=>Object.fromEntries(row.split('\t').map((x,i)=>[keys[i],+x])));
 const hook=`
 import {rises as places} from './trail.js';
-function anchor({route,run:distance,sign}) {
+function anchor({route,run:distance,sign,lateral=0,side=0,dodge}) {
   const place=places[route-1];
   const dx=place?.turn?-1:0,dz=place?(place.turn?0:-1):1;
   const u=(place?half+run:ledge+spanRun)-distance;
-  const x=place?place.x-dx*u:crossing.x-mesaOffset;
-  const z=(place??crossing).z-dz*u;
-  return {x,z,floor:elevation(x,z),dx:dx*sign,dz:dz*sign};
+  const x=(place?place.x-dx*u:crossing.x-mesaOffset)+dz*lateral;
+  const z=(place??crossing).z-dz*u-dx*lateral;
+  const cross=dodge>0?side:0;
+  return {x,z,floor:elevation(x,z),dx:dx*sign,dz:dz*sign,
+          yaw:Math.atan2((dx+dz*cross)*sign,(dz-dx*cross)*sign)};
 }
 window.review={
   ready:()=>sand.image?.width>0,
   boot(){muted=true; start(); mode='paused'; ring.visible=false;},
   ground(rows){return rows.map(row=>anchor(row).floor);},
   view(row){
-    const {x,z,floor,dx,dz}=anchor(row);
+    const {x,z,floor,dx,dz,yaw}=anchor(row);
     P.set(x,floor,z);
     framing.set(x+.63*dx,floor+.85,z+.63*dz);
     level=cell(x,z)?.index??0;
-    player.p.rotation.y=Math.atan2(dx,dz);
+    player.p.rotation.y=yaw;
     pose(player,0,true,false,0);
     frame(lastFrame); frame(lastFrame);
     return R.domElement.toDataURL();
@@ -39,7 +42,8 @@ await inspectSource(root,hook,async page=>{
   const paths=new Map();
   let pictures=0;
   for(const [i,s] of samples.entries()) {
-    const id=[s.route,s.sign===1?'up':'down',s.input].join('-');
+    const id=[s.route,s.sign===1?'up':'down',s.input].join('-')+
+      (diagonal?(s.side>0?'-right':'-left'):'');
     const diff=Math.abs(floors[i]+.85-s.y);
     assert(Number.isFinite(floors[i]) && diff<.00005,id+' tick '+s.tick+' height error '+diff);
     paths.set(id,Math.max(paths.get(id)??0,diff));
@@ -50,7 +54,7 @@ await inspectSource(root,hook,async page=>{
     ++pictures;
   }
   for(const [id,error] of paths)console.log(id,'maximum floor error',error);
-  assert.equal(paths.size,40);
-  assert.equal(pictures,48);
+  assert.equal(paths.size,diagonal?32:40);
+  assert.equal(pictures,diagonal?24:48);
   console.log('PASS',samples.length,'heights',paths.size,'paths',pictures,'views, maximum error',Math.max(...paths.values()));
 });

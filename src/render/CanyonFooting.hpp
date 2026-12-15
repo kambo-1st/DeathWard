@@ -13,6 +13,7 @@ struct CanyonFooting {
     Vector3 downhill{};
     float foot=0,run=1,height=0,centre=0;
     const CanyonFord *ford=nullptr;
+    float lateralCentre=0,halfWidth=0;
     explicit operator bool() const { return height>0; }
 
     // main.js landmark(12) at ffc1a9f. The fitted river span changes the
@@ -37,18 +38,25 @@ struct CanyonFooting {
             return std::abs(x)<w && z>lip-reach && z<end+reach;
         };
         const float reach=slide?SlideReach:.8f;
-        if(near(position.x+C::Offset,-position.z,1.6f,C::Ledge,C::Foot,reach)) {
+        // A trailing leg can still be on the bottom board after the root
+        // has passed around the corner. Only extend onto the lower flat.
+        const auto touches=[&](float x,float z,float w,float lip,float end){
+            return near(x,z,w,lip,end,reach) ||
+                (slide && z>=end && z<end+reach && std::abs(x)<w+reach && std::abs(position.y-.85f)<.01f);
+        };
+        if(touches(position.x+C::Offset,-position.z,1.6f,C::Ledge,C::Foot)) {
             const float h=c->height(C::West);
-            return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f};
+            return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f,nullptr,-C::Offset,1.61f};
         }
         if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot,.8f))
             return {{0,0,1},C::Foot,C::Run,c->height(C::East),0};
         for(const auto &rise:c->rises) {
             const auto v=rise.local(position);
-            if(!near(v.x,v.z,C::Rise::HalfWidth,C::Rise::Lip,C::Rise::Foot,reach))continue;
+            if(!touches(v.x,v.z,C::Rise::HalfWidth,C::Rise::Lip,C::Rise::Foot))continue;
             const Vector3 dir=rise.turn()?Vector3{1,0,0}:Vector3{0,0,1};
             return {dir,C::Rise::Foot+dot(rise.origin,dir),C::Rise::Run,
-                    rise.profile.height,rise.profile.height/(2*LookoutSteps)};
+                    rise.profile.height,rise.profile.height/(2*LookoutSteps),nullptr,
+                    rise.turn()?rise.origin.z:rise.origin.x,C::Rise::HalfWidth};
         }
         if(bridge && std::abs(position.y-.85f)<.01f) {
             const auto v=sub(position,bridge->centre);
@@ -58,7 +66,23 @@ struct CanyonFooting {
         }
         return {};
     }
-    std::optional<Matrix> slideTilt(Vector3 position,float phase) const {
+    float lateral(Vector3 p) const {
+        return (downhill.x!=0?p.z:p.x)-lateralCentre;
+    }
+    bool reachesTread(const Model &model,const Matrix &transform) const {
+        // Test the uncorrected pose so a slide past the foot cannot
+        // manufacture its own contact by turning or leaning into a rail.
+        for(int i=0;i<model.meshCount;++i) {
+            const auto &m=model.meshes[i];
+            const auto *v=m.animVertices?m.animVertices:m.vertices;
+            for(int j=0;j<m.vertexCount;++j,v+=3) {
+                const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
+                if(p.y<.54f && dot(p,downhill)<=foot && std::abs(lateral(p))<=halfWidth)return true;
+            }
+        }
+        return false;
+    }
+    std::optional<Matrix> slideTilt(Vector3 position,float phase,Vector3 direction,float yaw) const {
         // Only the two tread profiles have a raised centre. Share the pitch
         // between the level torso and the stair to keep the extended boot
         // above the next riser without hoisting the entire actor.
@@ -68,11 +92,30 @@ struct CanyonFooting {
         // The leading boot reaches the landing a full stride before the
         // origin. Finish easing the pitch by the time the hips get there,
         // then carry it down the whole flight, including the last board.
-        const float contact=smooth(1.f+std::min(u,run-u)/SlideReach);
+        const float side=lateral(position);
+        const float overlap=halfWidth-std::abs(side);
+        const float contact=smooth(1.f+std::min({u,run-u,overlap})/SlideReach);
         const float slide=smooth(phase*4)*smooth((1-phase)*3);
         const float angle=.55f*std::atan2(height,run)*contact*slide;
         if(angle<=0)return {};
-        return MatrixRotate({downhill.z,0,-downhill.x},angle);
+        auto pose=MatrixRotate({downhill.z,0,-downhill.x},angle);
+        const float travel=dot(downhill,direction);
+        // The diagonal inputs are the only ones with a component along
+        // and across the flight. The slide clip leads with the left leg.
+        // Line up that leg during extension and relax as the torso rises.
+        if(std::abs(travel)>.4f && std::abs(travel)<.95f) {
+            const float turn=std::atan2(downhill.x*travel,downhill.z*travel);
+            const float reach=smooth((1.45f-overlap)/.96f)*smooth(1+std::min(u,run-u)/SlideReach);
+            const float weight=reach*smooth((1-phase)*4);
+            const float align=turn-.68f*smooth((.7f-phase)*6);
+            pose=MatrixMultiply(MatrixRotateY(weight*std::remainder(align-yaw,2*Pi)),pose);
+            // The posed leg needs more space than the opposite shoulder.
+            // Release the extra clearance before losing the last tread.
+            const bool left=side*(downhill.x!=0?-downhill.x:downhill.z)*travel<0;
+            const float tuck=left?.55f*smooth(1+u/.85f):.30f;
+            (downhill.x!=0?pose.m14:pose.m12)=-std::copysign(tuck*weight,side);
+        }
+        return pose;
     }
     float lift(const Model &model,Vector3 position,float yaw,float scale) const {
         if(!*this)return 0;
@@ -89,6 +132,7 @@ struct CanyonFooting {
         const float stance=ford?boardWeight(*ford,position,.15f,1.f):0;
         // The standing dodge lifts the whole rig clear of the boards.
         // Carry the animation relative to the deck even without contact.
+        const bool outside=dodge && halfWidth>0 && std::abs(lateral(position))>halfWidth;
         float amount=dodge?height*stance:0;
         if(dodge && centre>0) {
             // While the legs tuck up, keep the same reference height as
@@ -108,6 +152,7 @@ struct CanyonFooting {
                     if(p.y<height)amount=std::max(amount,(height-p.y)*std::max(stance,boardWeight(*ford,p,.03f)));
                     continue;
                 }
+                if(outside && std::abs(lateral(p))>halfWidth+.005f)continue;
                 const float y=std::clamp(height*(foot-dot(p,downhill))/run+centre,0.f,height);
                 amount=std::max(amount,y-p.y);
             }
