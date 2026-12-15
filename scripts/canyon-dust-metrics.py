@@ -19,6 +19,7 @@ print('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
 views={name:(1280,800) for name in ['start','breeze','wrap','shift','cover']}
 views.update({f'width-{w}':(w,h) for w,h in [(853,533),(1368,768),(1920,1080)]})
 failed=[]
+coverage=[]
 for name,size in views.items():
     a=load(ref,name+'-source',size)
     b=load(native,name+'-roughshod',size)
@@ -32,9 +33,21 @@ for name,size in views.items():
         return np.array(ndimage.center_of_mass(img,labels,ids))
     shift=np.linalg.norm(centres(a)-centres(b),axis=1).max()
     diff=abs(a-b)
+    # Equal counts can conceal a shifted footprint. Count each occupied
+    # location once, including pixels lit on only one side of the comparison.
+    lit=(a>0)|(b>0)
+    coverage.append((name,int(lit.sum()),int(np.count_nonzero((a>0)^(b>0))),
+                     int(np.count_nonzero(lit & (diff==0))),int((diff==1).sum()),int((diff>1).sum())))
     power=abs(b.sum()/a.sum()-1)
     print(f'| {name} | {n} | {(a>0).sum()} | {(b>0).sum()} | {a.sum()/255:.3f} | {b.sum()/255:.3f} | {shift:.4f} | {diff.max():.0f} | {diff.sum()/a.sum():.2%} |')
     if not (power<.01 and shift<.15 and diff.max()<12 and diff.sum()/a.sum()<.04):
         failed.append(name)
+print()
+print('| View | Lit on either side | Lit on one side only | Equal | Off by 1 | Off by more than 1 |')
+print('| --- | ---: | ---: | ---: | ---: | ---: |')
+for name,*counts in coverage:
+    print('|',name,'|',' | '.join(map(str,counts)),'|')
+totals=np.sum([row[1:] for row in coverage],axis=0)
+print('| All views |',' | '.join(map(str,totals)),'|')
 if failed:
     sys.exit('Outside dust tolerances: '+', '.join(failed))

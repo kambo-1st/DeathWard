@@ -19,6 +19,16 @@
 
 ## Current playable review
 
+**15 December · All 10 areas run together in Brim (`78fa7407`).** Start the expedition with `E:\Roughshod\canyon-transfer\brim\Play Canyon.cmd`. The current [Windows](reports/dust-devils/brim/win.txt) and [Linux](reports/dust-devils/brim/linux.txt) results each cover 22 selected tests and 24 floors with 171 fights. Both original Roughshod river types are in the game. The crossing tests cover 16 boundary and 20 interior examples per platform. Walking into a lit fire cost the player half a heart and a spider 10 HP. Spent fires did neither.
+
+| Priority | What remains | Quick check in the same folder |
+| --- | --- | --- |
+| 1 | Character visibility against the west cliff, on the deck and beside firelight | Open `Play Pursuit.cmd`, press Esc and turn as the outlaw approaches. Compare with `Play Camp.cmd`. |
+| 2 | Visual approval of river joins, waterfalls, bridges and movement at gameplay speed | Cross both banks in `Play River.cmd` and `Play Boundary.cmd`. Check the rock edge in `Play Falls.cmd`. |
+| 3 | Map strokes and shadows, HUD legibility and difficulty in the last three floors | Open `Play Route.cmd` and press M. Check `Play Guardian.cmd` and the full expedition. |
+
+Use `Review.html` beside the launchers to record feedback on all ten decisions. [The detailed list](#implementation-status) includes the remaining visual comparisons. The [four fitted cliff comparisons](reports/dust-devils/brim/geometry.md) measured at least 99.9957% overlap. That metric only covers the rock silhouette in those views. The [dust recheck](reports/dust-devils/brim/dust.md) found identical lit locations on the primary renderer, with five of 9,891 brightness values differing by more than one level. The alternate browser renderer still fails all eight comparisons. Exact visual parity and human approval remain open.
+
 **15 December · [Brim player visibility](reports/dust-devils/brim/README.md)**
 
 Open `E:\Roughshod\canyon-transfer\brim\Play Canyon.cmd` for seed 42. **Play Stair.cmd** starts at the lower landing. **Play Pursuit.cmd** opens a fight on the west stair. Press **Esc**, climb halfway and turn. On Linux run `python3 scripts/canyon-review.py --root build/brim --short-dev --landing` or replace `--landing` with `--site pursuit`. Open **Review.html** beside the Windows launchers for all ten areas. Decision 6 includes [the 17-view comparison](reports/dust-devils/brim/compare.html).
