@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stair landings · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1130px;background:#1a2222;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+a,small,output{color:#efbe73}h1{font:600 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:16px 0}
+p{max-width:78ch;margin:12px 0 22px;color:#d4d7cb}nav,section,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+label,button,select{font:inherit;color:inherit}select,button{padding:9px 13px;background:#293834;border:1px solid #587467;border-radius:6px;cursor:pointer}
+select{max-width:100%}button:hover,select:hover{border-color:#efbe73}input{flex:1;min-width:100px;accent-color:#efbe73}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}figure{margin:0}
+.frame{aspect-ratio:4/3;overflow:hidden;background:#3a3127;border-radius:6px}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption{margin-bottom:6px;font-weight:600}output{min-width:8em;font-variant-numeric:tabular-nums}
+footer{padding-top:16px;border-top:1px solid #587467}
+@media(max-width:680px){main{grid-template-columns:100%}nav{gap:6px}select{font-size:15px}section{gap:8px}}
+</style>
+<small>ROUGHSHOD &nbsp; / &nbsp; SEED 42 &nbsp; / &nbsp; 15 ROOMS</small>
+<h1>Boots on the stairs</h1>
+<p>Watch the leading boot as it clears the first board. Switch to the running samples to check both landings without a dodge.</p>
+<nav aria-label="Comparison">
+<select id="route" aria-label="Stair"><option value="0">West stair</option><option value="2">Smuggler’s Perch</option></select>
+<select id="mode" aria-label="Movement"><option value="slide">Moving dodge</option><option value="run">Running both ways</option></select>
+<select id="pair" aria-label="Right image"><option value="before">Sundown · Linux</option><option value="win">Footfall · Windows</option><option value="source">Dust Devils · ffc1a9f</option></select>
+</nav>
+<main>
+<figure><figcaption>Footfall · Linux</figcaption><div class="frame"><img id="left" alt="Current stair contact"></div></figure>
+<figure><figcaption id="caption"></figcaption><div class="frame"><img id="right" alt="Comparison at the same distance along the stair"></div></figure>
+</main>
+<section>
+<button id="prev" aria-label="Previous sample">←</button><button id="next" aria-label="Next sample">→</button>
+<input type="range" min="0" max="11" value="5" id="sample" aria-label="Sample">
+<output id="tick" for="sample"></output>
+</section>
+<p id="info"></p>
+<footer><a href="approach.png">Full game view</a><a href="../review.html">Canyon playtest</a><a href="README.md">Measurements</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function show(){
+  const index=Number(el('sample').value), running=el('mode').value==='run';
+  const file='-'+el('route').value+'-'+el('mode').value+'.webp';
+  for(const [side,build] of [['left','linux'],['right',el('pair').value]]){
+    const img=el(side);
+    if(img.getAttribute('src')!==build+file)img.src=build+file;
+    img.style.transform='translateY('+(-100*index/12)+'%)';
+  }
+  el('caption').textContent=el('pair').selectedOptions[0].textContent;
+  el('tick').value=(running&&index>=6?'Down':'Up')+' · Tick '+(running?[10,14,39,64,69,73][index%6]:index+3);
+  el('info').textContent=el('pair').value==='source'?
+    'Dust Devils shows the reference stair at the same local distance and facing. The source character holds a running pose. Roughshod keeps its own model, animation, rooms and lighting.':
+    (running?'Six samples uphill followed by six downhill. Each direction starts on level ground.':'Twelve consecutive simulation ticks at 60 Hz. The camera settles on each pose for comparison.');
+}
+for(const id of ['sample','route','mode','pair'])el(id).oninput=show;
+for(const [id,delta] of [['prev',-1],['next',1]])el(id).onclick=()=>{
+  el('sample').value=(Number(el('sample').value)+12+delta)%12;
+  show();
+};
+show();
+</script>
+</html>

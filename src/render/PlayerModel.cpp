@@ -187,9 +187,11 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
         if(loaded() && run.arena.isCanyonCrossing()) {
             const auto &basin=*run.arena.canyon->basin();
             const auto at=add(run.player.position,{0,floorOffset_-.85f,0});
+            const bool sliding=current_==PlayerAnimation::DodgeSlide;
             const auto support=CanyonFooting::at(&*basin.crossing,run.player.position,
-                                                 basin.ford?&*basin.ford:nullptr);
-            floorOffset_+=support.lift(model_,at,yaw_,scale_,run.player.dodge>0);
+                                                 basin.ford?&*basin.ford:nullptr,sliding);
+            if(sliding)stairTilt_=support.slideTilt(at,phase_/duration(current_));
+            if(support)floorOffset_+=support.lift(model_,at,drawTransform(run.player),run.player.dodge>0);
         }
     }
 }
@@ -198,6 +200,7 @@ void PlayerModel::update(const Player &player, double time, const void *context,
         load();
     scale_=ordinaryFit_.scale;
     floorOffset_=ordinaryFit_.floorOffset;
+    stairTilt_.reset();
     if (!loaded())
         return;
     const bool reset = lastRun_ != context || lastTime_ < 0 || time < lastTime_;
@@ -261,8 +264,9 @@ void PlayerModel::update(const Player &player, double time, const void *context,
     yaw_ += std::remainder(targetYaw - yaw_, 2 * Pi) * (firing || dodge ? 1.0f : 1 - std::exp(-18 * dt));
 }
 Vector3 PlayerModel::worldPoint(Vector3 point, const Player &player) const {
-    return add({player.position.x, player.position.y - .85f + floorOffset_, player.position.z},
-               rotateY(mul(point, scale_), yaw_));
+    auto local=rotateY(mul(point,scale_),yaw_);
+    if(stairTilt_)local=Vector3Transform(local,*stairTilt_);
+    return add({player.position.x, player.position.y - .85f + floorOffset_, player.position.z},local);
 }
 Vector3 PlayerModel::muzzlePosition(const Player &player) const {
     const auto direction = unit(sub(player.aim,player.position));
@@ -272,15 +276,16 @@ Vector3 PlayerModel::muzzlePosition(const Player &player) const {
 void PlayerModel::draw(const Simulation &run) const {
     draw(run.player, run.dead);
 }
+Matrix PlayerModel::drawTransform(const Player &player) const {
+    auto local=MatrixMultiply(MatrixScale(scale_,scale_,scale_),MatrixRotateY(yaw_));
+    if(stairTilt_)local=MatrixMultiply(local,*stairTilt_);
+    const auto p=player.position;
+    return MatrixMultiply(model_.transform,MatrixMultiply(local,MatrixTranslate(p.x,p.y-.85f+floorOffset_,p.z)));
+}
 void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D shadowMap) const {
     if (!loaded())
         return;
-    const auto position =
-        Vector3{player.position.x, player.position.y - .85f + floorOffset_, player.position.z};
-    const auto transform = MatrixMultiply(
-        model_.transform,
-        MatrixMultiply(MatrixMultiply(MatrixScale(scale_, scale_, scale_), MatrixRotateY(yaw_)),
-                       MatrixTranslate(position.x, position.y, position.z)));
+    const auto transform=drawTransform(player);
     for (int i = 0; i < model_.meshCount; ++i) {
         auto material = model_.materials[model_.meshMaterial[i]];
         // raylib 5.5 DrawMesh reads all 12 slots, including the reserved slot after BRDF.

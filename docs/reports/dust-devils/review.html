@@ -34,11 +34,11 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; Sundown build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; Footfall build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\sundown</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/sundown/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/sundown/review.save"</code>.</p>
+<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\footfall</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/footfall/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/footfall/review.save"</code>.</p>
 <p>Each step opens a different moment in this build. Press <b>Esc</b> to resume a private copy. Hover over a screenshot to see which build it came from. Export your notes before leaving.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
@@ -63,7 +63,7 @@ const checks=[
  ['Cliffs','Where the waterfall meets the cliff','shore-falls','Walk the bridge in both directions. Watch the feet near the last board. Check the join where the waterfall leaves the rock, then follow the rim and look for gaps at the plateau edge.',[['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Cliffs','cliffs'],['Generated floors','survey']]],
  ['Ground','Tracks, plants and fire contact','camp','Follow the wheel tracks past the wagon. Touch the lit campfire and check for a half-heart of damage. Then open Play Fireplaces.cmd and check that a burning fireplace hurts on contact and a doused one is safe.',[['Earlier fire check','beacon'],['Plants','plants'],['Wagon','camp']]],
  ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Layouts','minimap'],['Rail yards','rails']]],
- ['Elevation','Stairs and the underpass','approach','This stair checkpoint skips to floor 4. Walk left up the stairs and look where the boots meet the steps. In Play Crossing.cmd, try the road under the bridge as well.',[['Bridge','trestle'],['Landings','cliffs']]],
+ ['Elevation','Stairs and the underpass','approach','Play Stair opens on floor one beside the boundary river on seed 61. Press Esc, move toward the flag and dodge onto the steps. Check both landings. The photo shows the same stair on seed 42. Try the road beneath the bridge in Play Crossing.',[['Boot contact','footfall'],['Bridge','trestle'],['Landings','cliffs']]],
  ['Camera','Look ahead, shadows and weather','breeze','Change direction in the wind. Watch where the camera settles and how the player and rocks read against moving dust.',[['Camera','camera'],['Dust','dust'],['Lighting','lighting']]],
  ['Characters','Two pursuers near the crossing','outlaw','Look for two pale hats coming from the upper right as you move across the trail. Can you follow both characters at playing speed? To check the eagle and its handler, open Play Tether.cmd.',[['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge.',[['Stair poses','actors'],['Camera','camera']]],
@@ -89,7 +89,7 @@ function show(index){
  const [area,title,image,look,links]=checks[i];
  el('part').textContent='Decision '+(i+1)+' / 10';
  el('title').textContent=title;
- const build=area==='HUD'?'Sundown':area==='Routes'||area==='Cliffs'?'Bedrock':area==='Map'?'Ink':['camp','outlaw'].includes(image)?'Silhouette':'Markers';
+ const build=area==='Elevation'?'Footfall':area==='HUD'?'Sundown':area==='Routes'||area==='Cliffs'?'Bedrock':area==='Map'?'Ink':['camp','outlaw'].includes(image)?'Silhouette':'Markers';
  el('full').href=el('shot').src=build.toLowerCase()+'/'+image+'.png';
  el('full').title='Full screenshot from '+build;
  el('shot').alt=title+' in Roughshod';
@@ -99,8 +99,8 @@ function show(index){
  el('preview').open=false;
  el('preview-title').textContent='Play '+launcher+'.cmd · Show commands';
  const command='scripts/canyon-review.py '+key+' --short-dev --root ';
- el('powershell').textContent='& "E:\\Roughshod\\canyon-transfer\\sundown\\Play '+launcher+'.cmd"';
- el('linux').textContent='python3 '+command+'build/sundown';
+ el('powershell').textContent='& "E:\\Roughshod\\canyon-transfer\\footfall\\Play '+launcher+'.cmd"';
+ el('linux').textContent='python3 '+command+'build/footfall';
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder+'/compare.html';
   if(area==='HUD' && folder==='minimap')a.href='minimap/atlas.html#hud';
@@ -129,7 +129,7 @@ el('next').onclick=()=>show((i+1)%checks.length);
 el('export').onclick=()=>{
  save();
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Sundown',notes},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Footfall',notes},null,2)],{type:'application/json'}));
  a.download='roughshod-canyon-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
 show(0);

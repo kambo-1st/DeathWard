@@ -1,0 +1,48 @@
+TREAD 0-up-0 contacts 79 min -0.115107 max 0.0992975 change 0.109207 lift 0.582293 end 6.84601
+TREAD 0-up-1 contacts 72 min -0.103113 max 0.288652 change 0.14324 lift 0.29283 end 6.84601
+TREAD 0-up-2 contacts 40 min -0.233266 max 0.378709 change 0.435852 lift 0.65 end 6.85401
+TREAD 0-up-3 contacts 60 min -0.151028 max 0.334953 change 0.269976 lift 0.65 end 6.91401
+TREAD 0-up-4 contacts 37 min -0.114104 max 0.378709 change 0.204163 lift 0.585468 end 6.85401
+TREAD 0-down-0 contacts 79 min -0.105659 max 0.0902095 change 0.126354 lift 0.483558 end 6.84601
+TREAD 0-down-1 contacts 72 min -0.106711 max 0.511119 change 0.064572 lift 0.227523 end 6.84601
+TREAD 0-down-2 contacts 40 min -0.217382 max 0.249367 change 0.290453 lift 0.65 end 6.85401
+TREAD 0-down-3 contacts 60 min -0.202312 max 0.0902095 change 0.472485 lift 0.65 end 6.91401
+TREAD 0-down-4 contacts 37 min -0.0857292 max 0.156237 change 0.313426 lift 0.493764 end 6.85401
+TREAD 1-up-0 contacts 85 min -0.124732 max 0.231888 change 0.106603 lift 0.582617 end 7.02176
+TREAD 1-up-1 contacts 80 min -0.120321 max 0.268633 change 0.120493 lift 0.297326 end 7.02176
+TREAD 1-up-2 contacts 48 min -0.289762 max 0.0551571 change 0.433284 lift 0.65 end 7.02995
+TREAD 1-up-3 contacts 63 min -0.138524 max 0.073228 change 0.226965 lift 0.65 end 7.08988
+TREAD 1-up-4 contacts 45 min -0.121543 max 0.283735 change 0.199376 lift 0.581105 end 7.02995
+TREAD 1-down-0 contacts 83 min -0.12004 max 0.0803198 change 0.147463 lift 0.497146 end 7.02176
+TREAD 1-down-1 contacts 80 min -0.116576 max 0.424538 change 0.0731894 lift 0.238631 end 7.02176
+TREAD 1-down-2 contacts 41 min -0.196306 max 0.129836 change 0.284653 lift 0.65 end 7.02995
+TREAD 1-down-3 contacts 64 min -0.252314 max 0.0946646 change 0.487267 lift 0.65 end 7.08988
+TREAD 1-down-4 contacts 39 min -0.119363 max 0.136148 change 0.3175 lift 0.489548 end 7.02995
+TREAD 2-up-0 contacts 89 min -0.115059 max 0.0980034 change 0.108117 lift 0.530489 end 7.02176
+TREAD 2-up-1 contacts 80 min -0.106753 max 0.287383 change 0.137723 lift 0.274249 end 7.02176
+TREAD 2-up-2 contacts 51 min -0.212963 max 0.0695724 change 0.383615 lift 0.65 end 7.02995
+TREAD 2-up-3 contacts 63 min -0.115059 max 0.0838075 change 0.287355 lift 0.65 end 7.08988
+TREAD 2-up-4 contacts 48 min -0.111947 max 0.287285 change 0.186693 lift 0.529905 end 7.02995
+TREAD 2-down-0 contacts 83 min -0.108 max 0.0558565 change 0.134276 lift 0.455412 end 7.02176
+TREAD 2-down-1 contacts 80 min -0.107604 max 0.424538 change 0.0594367 lift 0.219289 end 7.02176
+TREAD 2-down-2 contacts 41 min -0.126604 max 0.129836 change 0.311972 lift 0.65 end 7.02995
+TREAD 2-down-3 contacts 64 min -0.172071 max 0.0867909 change 0.441893 lift 0.65 end 7.08988
+TREAD 2-down-4 contacts 39 min -0.110474 max 0.151349 change 0.286813 lift 0.43703 end 7.02995
+TREAD 3-up-0 contacts 89 min -0.102162 max 0.0911911 change 0.0916739 lift 0.464149 end 7.02176
+TREAD 3-up-1 contacts 80 min -0.0953535 max 0.312383 change 0.0753874 lift 0.238394 end 7.02176
+TREAD 3-up-2 contacts 51 min -0.110564 max 0.069572 change 0.31739 lift 0.65 end 7.02995
+TREAD 3-up-3 contacts 63 min -0.102162 max 0.0911911 change 0.303049 lift 0.613113 end 7.08988
+TREAD 3-up-4 contacts 48 min -0.0991538 max 0.292017 change 0.169539 lift 0.465409 end 7.02995
+TREAD 3-down-0 contacts 84 min -0.0971863 max 0.0621052 change 0.0928319 lift 0.388323 end 7.02176
+TREAD 3-down-1 contacts 79 min -0.0891258 max 0.424538 change 0.0634118 lift 0.191466 end 7.02176
+TREAD 3-down-2 contacts 42 min -0.094648 max 0.14122 change 0.337391 lift 0.638992 end 7.02995
+TREAD 3-down-3 contacts 64 min -0.0908201 max 0.0763025 change 0.381404 lift 0.634026 end 7.08988
+TREAD 3-down-4 contacts 40 min -0.0960606 max 0.171618 change 0.249732 lift 0.381886 end 7.02995
+PASS stair inputs 2900 poses
+SUPPORT 0 player -0.106313 / 0.0668606 enemy -0.106345 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 2 player -0.102834 / 0.0327729 enemy -0.106358 / 0.105392 largest lift change 0.0771233 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -0.11646 / 0.071682 enemy -0.119108 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -0.106709 / 0.0632293 enemy -0.109568 / 0.0964534 largest lift change 0.0411243 / 0.0685312
+SUPPORT 6 player -0.0933671 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918

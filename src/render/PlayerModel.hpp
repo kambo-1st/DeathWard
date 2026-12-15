@@ -2,6 +2,7 @@
 #include "combat/Simulation.hpp"
 #include "render/ArtWardrobe.hpp"
 #include <filesystem>
+#include <optional>
 
 namespace dw {
 enum class PlayerAnimation {
@@ -76,6 +77,8 @@ class PlayerModel {
     struct Fit { float scale=1, floorOffset=0; };
     Fit ordinaryFit_, canyonFit_;
     float scale_ = 1, floorOffset_ = 0, yaw_ = 0;
+    std::optional<Matrix> stairTilt_;
+    Matrix drawTransform(const Player &player) const;
     float accessoryScale() const { return scale_/ordinaryFit_.scale; }
     int hand_ = -1, finger_ = -1;
     bool attempted_ = false;

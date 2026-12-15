@@ -1,0 +1,8 @@
+Source input manifest
+101cc11bc6b64bee02f9f7c43f375b8345bd0f4dea96c984ad503c2c29ea225d  /mnt/e/Roughshod/canyon-transfer/checks/footfall/files.sha256
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.
+f21c75e257a57c834da66b0d5ddaf41c230aeaf5d4035662d60226c1c1a926cb  build/deathward
+cbd4ddae7fe4592025c0bc545df8f74d6a9b0122d54adc7680ab68299d25b4f8  /mnt/e/Roughshod/canyon-transfer/work/copper-build/Release/deathward.exe

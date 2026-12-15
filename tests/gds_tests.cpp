@@ -127,6 +127,12 @@ int main(int argc,char **argv) {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if((argc==2 || argc==3) && std::string_view(argv[1])=="--canyon-treads") {
+            junction::stairReview(directory,argc==3?argv[2]:"");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc==3 && std::string(argv[1])=="--canyon-light") {
             CanyonLightCheck::run(argv[2]);
             CloseWindow();

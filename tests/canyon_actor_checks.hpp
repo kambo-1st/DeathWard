@@ -1323,13 +1323,16 @@ struct CanyonActorChecks {
     static float boots(const Model &model,Vector3 position,float yaw,float scale,const Section &section) {
         const auto matrix=MatrixMultiply(model.transform,MatrixMultiply(MatrixMultiply(
             MatrixScale(scale,scale,scale),MatrixRotateY(yaw)),MatrixTranslate(position.x,position.y,position.z)));
+        return boots(model,matrix,position.y,section);
+    }
+    static float boots(const Model &model,const Matrix &matrix,float rootY,const Section &section) {
         float closest=100;
         for(int i=0;i<model.meshCount;++i) {
             const auto &m=model.meshes[i];
             const auto *v=m.animVertices?m.animVertices:m.vertices;
             for(int j=0;j<m.vertexCount;++j,v+=3) {
                 const auto p=Vector3Transform({v[0],v[1],v[2]},matrix);
-                if(p.y>position.y+.54f)continue;
+                if(p.y>rootY+.54f)continue;
                 float top=-100;
                 for(float offset:{0.f,-.02f,.02f}) {
                     Ray ray{{p.x+offset,8,p.z+offset},{0,-1,0}};
@@ -1517,6 +1520,116 @@ struct CanyonActorChecks {
         require(std::max(stepP,stepE)<.05f,"river landing discontinuity "+name);
         return riverStride(sim,planks,name) && samples>100 && std::min(minP,minE)>-.015f && std::max(maxP,maxE)<.11f;
     }
+    // The fixed-pose survey below misses both ends of a stair. Walk through
+    // them at gameplay speed with the original mixer and collision ramp.
+    static void stairStrides(Game &game,const std::filesystem::path &out) {
+        using junction::require;
+        using C=CanyonCrossing;
+        auto start=std::move(game.run);
+        const auto &c=*start->arena.canyon->basin()->crossing;
+        const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",c,start->arena.visualSeed);
+        std::ofstream trace;
+        if(!out.empty()) {
+            std::filesystem::create_directories(out);
+            trace.open(out/"treads.tsv");
+            trace<<"route\tsign\tinput\ttick\tx\ty\tz\tdodge\tphase\trun\tlift\tgap\n"<<std::setprecision(9);
+        }
+        enum Motion { Run, Strafe, SlideIn, SlideOut, Roll };
+        int samples=0;
+        for(int route=0;route<=int(c.rises.size());++route) {
+            const auto *rise=route?&c.rises[route-1]:nullptr;
+            const auto boards=rise?crossingArt::approach(parts,c,rise):parts.stairs;
+            const auto foot=rise?rise->world(0,.85f,C::Rise::Foot):Vector3{-C::Offset,.85f,-C::Foot};
+            const auto up=!rise?Vector3{0,0,1}:rise->turn()?Vector3{-1,0,0}:Vector3{0,0,-1};
+            const auto length=rise?C::Rise::Run:C::Run;
+            const auto bottom=rise?rise->parent:start->arena.passages.at(C::Stairs).rooms[0];
+            const int top=rise?rise->room:C::West;
+            for(int sign:{1,-1})for(auto motion:{Run,Strafe,SlideIn,SlideOut,Roll}) {
+                game.run=std::make_unique<Simulation>(*start);
+                auto &s=*game.run;
+                for(int room:{sign==1?top:bottom,sign==1?bottom:top}) {
+                    s.jumpDebug(room);
+                    if(!s.roomClear)s.clearRoomDebug();
+                }
+                const auto forward=mul(up,float(sign));
+                auto &p=s.player;
+                p.position=add(foot,mul(up,sign==1?-1.25f:length+1.25f));
+                p.position.y+=c.floor(p.position,0).value();
+                p.velocity={};p.facing=forward;
+                auto along=[&]{return dot(sub(p.position,foot),up);};
+                auto progress=[&]{return sign==1?along():length-along();};
+                PlayerModel actor;
+                actor.update(s);
+                float prev=actor.floorOffset_-actor.canyonFit_.floorOffset;
+                float low=100,high=-100,step=0,peak=0;
+                int contacts=0,tilted=0,dodgeTicks=0;
+                bool fired=false;
+                const auto label=std::to_string(route)+(sign==1?"-up-":"-down-")+std::to_string(motion);
+                std::unique_ptr<Renderer> renderer;
+                if(!out.empty() && (route==0||route==2) && (motion==Run || (sign==1 && motion==SlideIn))) {
+                    renderer=std::make_unique<Renderer>();
+                    game.updateCamera(10);
+                    BeginDrawing();renderer->draw(game);EndDrawing();
+                }
+                for(int i=0;i<180 && progress()<length+1;++i) {
+                    Input in;
+                    in.movement=forward;
+                    in.fire=motion==Strafe;
+                    in.aimDirection=in.fire?Vector3{forward.z,0,-forward.x}:forward;
+                    in.aim=add(p.position,mul(*in.aimDirection,4));
+                    if(!fired && motion>=SlideIn && progress()>(motion==SlideOut?length-2:-1.f)) {
+                        in.dodge=fired=true;
+                        if(motion==Roll)in.movement={};
+                    }
+                    s.step(in);
+                    actor.update(s);
+                    if(p.dodge>0)++dodgeTicks;
+                    const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
+                    const auto transform=actor.drawTransform(p);
+                    const float gap=boots(actor.model_,transform,p.position.y+actor.floorOffset_-.85f,boards);
+                    if(actor.stairTilt_) {
+                        ++tilted;
+                        require(p.dodge>0 && p.dodgeMoving && actor.hand_>=0,"unexpected tilt "+label);
+                        const auto hand=actor.worldPose_[size_t(actor.hand_)].translation;
+                        require(distance(Vector3Transform(hand,transform),actor.worldPoint(hand,p))<.0001f,
+                                "hand detached during stair slide "+label);
+                    }
+                    if(gap<10) {
+                        ++contacts;
+                        low=std::min(low,gap);high=std::max(high,gap);
+                    }
+                    step=std::max(step,std::abs(lift-prev));prev=lift;peak=std::max(peak,lift);
+                    ++samples;
+                    if(trace.is_open())trace<<route<<'\t'<<sign<<'\t'<<motion<<'\t'<<i<<'\t'<<p.position.x<<'\t'
+                        <<p.position.y<<'\t'<<p.position.z<<'\t'<<p.dodge<<'\t'<<actor.animationTime()<<'\t'
+                        <<along()<<'\t'<<lift<<'\t'<<gap<<'\n';
+                    if(renderer) {
+                        game.updateCamera(10);
+                        BeginDrawing();renderer->draw(game);
+                        if((motion==Run && (i==10||i==14||i==39||i==64||i==69||i==73)) ||
+                           (motion==SlideIn && i>=3 && i<=14))
+                            CanyonCliffCapture::frame(out/(label+"-"+std::to_string(i)+".png"));
+                        else EndDrawing();
+                    }
+                }
+                std::cout<<"TREAD "<<label<<" contacts "<<contacts<<" min "<<low<<" max "<<high
+                         <<" change "<<step<<" lift "<<peak<<" end "<<progress()<<std::endl;
+                // Room admission happens farther inside the gate than the
+                // landing. Check the physical height here in either direction.
+                const auto expected=sign==1?(rise?rise->profile.height:c.height(C::West)):0.f;
+                require(progress()>=length+1 && contacts>10 && std::abs(p.position.y-.85f-expected)<.001f &&
+                        (motion<SlideIn?dodgeTicks==0:dodgeTicks>=9),"stair traversal "+label);
+                const bool slide=motion==SlideIn || motion==SlideOut;
+                require(slide?tilted>0:tilted==0,"slide pitch outside its clip "+label);
+                const auto halfRiser=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps):
+                    c.height(C::West)/(2*CanyonFooting::WestSteps);
+                require(low>=-halfRiser-.01f && peak<CanyonFooting::MaxLift && step<.42f,
+                        "stair boot contact or discontinuity "+label);
+            }
+        }
+        game.run=std::move(start);
+        std::cout<<"PASS stair inputs "<<samples<<" poses"<<std::endl;
+    }
     static void footing(Simulation &sim,EnemyModels &models) {
         const auto &crossing=*sim.arena.canyon->basin()->crossing;
         const auto mesh=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,sim.arena.visualSeed);
@@ -1577,6 +1690,25 @@ struct CanyonActorChecks {
 } // namespace dw
 
 namespace junction {
+inline void stairReview(const std::filesystem::path &directory,const std::filesystem::path &out={}) {
+    Game floor(directory/"actors-floor.save");
+    floor.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    floor.rememberBalancePreset();
+    floor.visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    floor.seedText="42";
+    floor.enableExhibition(true,0,true,true,true);
+    auto draft=floor.currentOverrides();
+    draft.setValue("canyon.rooms",15);
+    floor.exhibition->overrides=draft;
+    floor.restartExhibition(false);
+    floor.update(Tick);
+    require(floor.run && floor.run->arena.roomCount()==15 &&
+            floor.run->arena.canyon->basin()->crossing->rises.size()==3,"all three lookouts");
+    CanyonActorChecks::stairStrides(floor,out);
+    EnemyModels models;
+    CanyonActorChecks::footing(*floor.run,models);
+    models.unload();
+}
 enum class CastReview { All, Visibility, Firelight, Outlaw };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
@@ -1980,19 +2112,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     CanyonActorChecks::canyonOutlaws(s,models);
     CanyonActorChecks::quarry(*s.content,models);
     CanyonActorChecks::poses(*s.content,models);
-    Game floor(directory/"actors-floor.save");
-    floor.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
-    floor.rememberBalancePreset();
-    floor.seedText="42";
-    floor.enableExhibition(true,0,true,true,true);
-    auto draft=floor.currentOverrides();
-    draft.setValue("canyon.rooms",15);
-    floor.exhibition->overrides=draft;
-    floor.restartExhibition(false);
-    floor.update(Tick);
-    require(floor.run && floor.run->arena.roomCount()==15 &&
-            floor.run->arena.canyon->basin()->crossing->rises.size()==3,"all three lookouts");
-    CanyonActorChecks::footing(*floor.run,models);
     models.unload();UnloadShader(white);
+    stairReview(directory);
 }
 } // namespace junction

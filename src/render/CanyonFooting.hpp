@@ -27,21 +27,25 @@ struct CanyonFooting {
         // between planks must not make the sole dip on every stride.
         return std::clamp((reach-gap)/(reach-pad),0.f,1.f);
     }
-    static CanyonFooting at(const CanyonCrossing *c,Vector3 position,const CanyonFord *bridge=nullptr) {
+    // The slide stretches a leg farther from the root than a walking stride.
+    static constexpr float SlideReach=1.3f;
+    static CanyonFooting at(const CanyonCrossing *c,Vector3 position,const CanyonFord *bridge=nullptr,
+                            bool slide=false) {
         if(!c)return {};
         using C=CanyonCrossing;
-        const auto near=[&](float x,float z,float w,float lip,float end){
-            return std::abs(x)<w && z>lip-.8f && z<end+.8f;
+        const auto near=[](float x,float z,float w,float lip,float end,float reach){
+            return std::abs(x)<w && z>lip-reach && z<end+reach;
         };
-        if(near(position.x+C::Offset,-position.z,1.6f,C::Ledge,C::Foot)) {
+        const float reach=slide?SlideReach:.8f;
+        if(near(position.x+C::Offset,-position.z,1.6f,C::Ledge,C::Foot,reach)) {
             const float h=c->height(C::West);
             return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f};
         }
-        if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot))
+        if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot,.8f))
             return {{0,0,1},C::Foot,C::Run,c->height(C::East),0};
         for(const auto &rise:c->rises) {
             const auto v=rise.local(position);
-            if(!near(v.x,v.z,C::Rise::HalfWidth,C::Rise::Lip,C::Rise::Foot))continue;
+            if(!near(v.x,v.z,C::Rise::HalfWidth,C::Rise::Lip,C::Rise::Foot,reach))continue;
             const Vector3 dir=rise.turn()?Vector3{1,0,0}:Vector3{0,0,1};
             return {dir,C::Rise::Foot+dot(rise.origin,dir),C::Rise::Run,
                     rise.profile.height,rise.profile.height/(2*LookoutSteps)};
@@ -54,10 +58,27 @@ struct CanyonFooting {
         }
         return {};
     }
-    float lift(const Model &model,Vector3 position,float yaw,float scale,bool dodge=false) const {
+    std::optional<Matrix> slideTilt(Vector3 position,float phase) const {
+        // Only the two tread profiles have a raised centre. Share the pitch
+        // between the level torso and the stair to keep the extended boot
+        // above the next riser without hoisting the entire actor.
+        if(centre<=0)return {};
+        const auto smooth=[](float x){x=std::clamp(x,0.f,1.f);return x*x*(3-2*x);};
+        const float u=foot-dot(position,downhill);
+        const float contact=smooth(.5f+.5f*std::min(u,run-u)/SlideReach);
+        const float slide=smooth(phase*4)*smooth((1-phase)*3);
+        const float angle=.5f*std::atan2(height,run)*contact*slide;
+        if(angle<=0)return {};
+        return MatrixRotate({downhill.z,0,-downhill.x},angle);
+    }
+    float lift(const Model &model,Vector3 position,float yaw,float scale) const {
         if(!*this)return 0;
         const auto transform=MatrixMultiply(model.transform,MatrixMultiply(MatrixMultiply(
             MatrixScale(scale,scale,scale),MatrixRotateY(yaw)),MatrixTranslate(position.x,position.y,position.z)));
+        return lift(model,position,transform,false);
+    }
+    float lift(const Model &model,Vector3 position,const Matrix &transform,bool dodge) const {
+        if(!*this)return 0;
         // Use the entire sole. Selecting a single lowest point makes the
         // origin jump when the boot rolls from heel to toe.
         // Ease the centre of the stance over the last stride on the bank.
