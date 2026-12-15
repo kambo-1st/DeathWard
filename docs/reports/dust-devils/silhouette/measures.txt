@@ -1,0 +1,15 @@
+PASS 178 original Head vertices, 80 complete triangles, 2048 atlas and source pigment
+PASS aligned poses, original masks, bee and status controls and neutral recovery
+Mean absolute difference by view body gap top middle bottom spread
+visibility before 8 2.288 9.295 79.977 18.618 20.902 17.129
+visibility linux 8 3.413 10.821 2.742 5.821 3.530 0.925
+visibility win 8 3.351 10.613 2.717 6.008 3.496 0.962
+firelight before 5 1.454 8.150 83.635 19.456 21.526 17.217
+firelight linux 5 2.342 7.781 5.071 7.142 2.588 0.810
+firelight win 5 2.304 7.844 4.823 7.345 2.669 0.955
+outlaw before 16 13.854 21.391 66.552 38.019 24.078 11.369
+outlaw linux 16 3.900 10.001 18.049 4.902 3.644 3.331
+outlaw win 16 3.877 9.487 18.003 4.951 3.618 3.268
+all before 29 8.525 15.771 73.201 29.467 22.762 13.966
+all linux 29 3.497 9.845 11.589 5.542 3.430 2.233
+all win 29 3.461 9.514 11.513 5.655 3.421 2.233

@@ -56,6 +56,9 @@ try {
             'Rail Yard' = '38-3-boss'
             'Tether' = '81-4-tether'
         }
+        if (Test-Path -LiteralPath "$moments\canyon-play-42\floor-1-outlaw.save" -PathType Leaf) {
+            $extra['Outlaws'] = '42-1-outlaw'
+        }
         $manifest = Join-Path $scratch 'moments.txt'
         $extra.Values | Set-Content -LiteralPath $manifest -Encoding ASCII
         Push-Location -LiteralPath $release
@@ -67,7 +70,9 @@ try {
             $seed, $floor, $scene = $extra[$name] -split '-', 3
             $source = if ($scene -eq 'drift') { 'canyon-play-air\wind.save' }
                       else { "canyon-play-$seed\floor-$floor-$scene.save" }
-            $key = $name.ToLowerInvariant().Replace(' ', '-')
+            # Play Outlaws uses the singular site ID shared by both launchers.
+            $key = if ($scene -eq 'outlaw') { 'outlaw' }
+                   else { $name.ToLowerInvariant().Replace(' ', '-') }
             Copy-Item -LiteralPath (Join-Path $moments $source) -Destination "$sites\$key.save"
             $scenes[$name] = $key
         }

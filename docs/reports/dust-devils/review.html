@@ -34,11 +34,11 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; Markers build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; Silhouette build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\markers</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/markers/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/markers/review.save"</code>.</p>
+<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\silhouette</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/silhouette/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/silhouette/review.save"</code>.</p>
 <p>Each step opens a different moment in this build. Press <b>Esc</b> to resume a private copy. Comparison links include earlier builds. Export your notes before leaving.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
@@ -65,7 +65,7 @@ const checks=[
  ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['Layouts','minimap'],['Rail yards','rails']]],
  ['Elevation','Stairs and the underpass','approach','This stair checkpoint skips to floor 4. Walk left up the stairs and look where the boots meet the steps. In Play Crossing.cmd, try the road under the bridge as well.',[['Bridge','trestle'],['Landings','cliffs']]],
  ['Camera','Look ahead, shadows and weather','breeze','Change direction in the wind. Watch where the camera settles and how the player and rocks read against moving dust.',[['Camera','camera'],['Dust','dust'],['Lighting','lighting']]],
- ['Characters','The eagle and its handler','tether','The eagle is already in flight when you resume. Follow it back to its handler and check the gap under the links. Look for an abrupt change in size or position as the bird returns.',[['Cast','outpost'],['Player','actors']]],
+ ['Characters','Two pursuers near the crossing','outlaw','Look for two pale hats coming from the upper right as you move across the trail. Can you follow both characters at playing speed? To check the eagle and its handler, open Play Tether.cmd.',[['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge.',[['Stair poses','actors'],['Camera','camera']]],
  ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Rail yards','rails'],['Moving cargo','freight']]],
  ['Map','Reveal, travel and hidden entrances','climb','Press M and select Bandit Bluff at the right end of the upper bridge. Press Enter or click Travel Here. Reopen the map there and return to Entrance. Watch the quick map on both trips. An undiscovered mine should stay hidden without the special item.',[['Map markers','markers'],['Quick map','sundial']]],
@@ -74,7 +74,7 @@ const checks=[
 const el=id=>document.getElementById(id);
 const moments={
  Cliffs:['Boundary','--site inlet'],Ground:['Camp','--site camp'],Routes:['River','--site ford'],
- Elevation:['Stair','--landing'],Camera:['Dust','--site dust'],Characters:['Tether','--site tether'],
+ Elevation:['Stair','--landing'],Camera:['Dust','--site dust'],Characters:['Outlaws','--site outlaw'],
  Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Route','--site route'],HUD:['Guardian','--site guardian']
 };
 const notes=checks.map(([area],i)=>({decision:i+1,area,status:'Unreviewed',notes:''}));
@@ -89,7 +89,9 @@ function show(index){
  const [area,title,image,look,links]=checks[i];
  el('part').textContent='Decision '+(i+1)+' / 10';
  el('title').textContent=title;
- el('full').href=el('shot').src='markers/'+image+'.png';
+ const current=['camp','outlaw','climb','guardian'].includes(image);
+ el('full').href=el('shot').src=(current?'silhouette/':'markers/')+image+'.png';
+ el('full').title='Full screenshot from '+(current?'Silhouette':'Markers');
  el('shot').alt=title+' in Roughshod';
  el('look').textContent=look;
  const [launcher,key]=moments[area];
@@ -97,8 +99,8 @@ function show(index){
  el('preview').open=false;
  el('preview-title').textContent='Play '+launcher+'.cmd · Show commands';
  const command='scripts/canyon-review.py '+key+' --short-dev --root ';
- el('powershell').textContent='py -3 '+command+'"E:\\Roughshod\\canyon-transfer\\markers"';
- el('linux').textContent='python3 '+command+'build/markers';
+ el('powershell').textContent='py -3 '+command+'"E:\\Roughshod\\canyon-transfer\\silhouette"';
+ el('linux').textContent='python3 '+command+'build/silhouette';
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder+'/compare.html';
   if(area==='HUD')a.href='minimap/atlas.html#hud';
@@ -123,7 +125,7 @@ el('next').onclick=()=>show((i+1)%checks.length);
 el('export').onclick=()=>{
  save();
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Markers',notes},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Silhouette',notes},null,2)],{type:'application/json'}));
  a.download='roughshod-canyon-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
 show(0);

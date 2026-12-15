@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Pursuer visibility</title>
+<style>
+*{box-sizing:border-box}
+body{background:#121c20;color:#f8ecd0;font:16px/1.5 system-ui,sans-serif;max-width:1270px;margin:auto;padding:clamp(12px,3vw,34px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.7em;flex-wrap:wrap}
+a{color:#ffca65;text-underline-offset:.2em}
+h1{font:normal clamp(1.7rem,3vw,2.4rem)/1.1 Georgia,serif;margin:1rem 0}
+p{max-width:82ch}
+button,select{background:#213638;border:1px solid #637675;border-radius:4px;padding:.45rem .7rem;font:inherit;color:inherit;cursor:pointer}
+button:hover,a:hover{color:white;border-color:white}
+:focus-visible{outline:2px solid #efb451;outline-offset:3px}
+nav{margin:1.6em 0;justify-content:start}
+select{max-width:100%}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+figure{margin:0;padding:0;background:#1f3031;border:1px solid #3b5050}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption{padding:.75rem}
+h2{font-size:1.05rem;margin:.1em 0 .45em;color:#74e0bd}
+dl{display:grid;grid-template-columns:1fr auto;margin:0;font-size:.95rem;gap:.2em;font-variant-numeric:tabular-nums}
+dt,dd{margin:0}
+footer{padding-top:1.3rem}
+#caption{color:#c6cfc9;min-height:3em}
+#ordered{color:#ffca65}
+@media (max-width:760px){section{grid-template-columns:1fr}figure{display:grid;grid-template-columns:1fr 1fr;align-items:center}dl{font-size:.77rem}h2{font-size:.95rem}figcaption{padding:.55rem}}
+@media (max-width:380px){figure{display:block}}
+</style>
+<header><h1>The outlaw on the trail</h1><a href="../review.html">Canyon playtest</a></header>
+<p>Follow the pale hat against timber, firelight and open ground. Each panel shows the same part of the full game frame. Click a picture to open its original pixels.</p>
+<nav aria-label="Choose a scene">
+<button id="prev">← Previous</button>
+<select id="view" aria-label="Location or heading"></select>
+<button id="next">Next →</button>
+<select id="system" aria-label="New build"><option value="linux">Linux</option><option value="win">Windows</option></select>
+</nav>
+<section id="pictures"></section>
+<p id="caption"></p>
+<p id="ordered"></p>
+<footer><span id="counter"></span><span>Open <b>Play Outlaws.cmd</b> to try the encounter.</span></footer>
+<script src="readings.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const labels={track:'Wagon track',open:'Open ground',lamp:'Bridge lantern',deck:'Upper deck',west:'West rim',step:'Stairs',camp:'Entrance road',sand:'Sand',near:'Fire · close',side:'Fire · to one side',middle:'Fire · middle',edge:'Fire · edge',far:'Fire · far'};
+const values={top:'Top quarter',middle:'Middle',bottom:'Lower body',spread:'Internal contrast',body:'Body mean',gap:'Surround − body'};
+for(const r of samples){
+ const [group,key]=r.name.split('-');
+ const name=labels[key]||((group==='walk'?'Walking':'Standing')+' · '+(45*Number(key))+'°');
+ el('view').add(new Option(name,r.name));
+}
+function draw(){
+ const i=Math.max(0,samples.findIndex(row=>row.name===el('view').value));
+ const r=samples[i],platform=el('system').value;
+ const keys=['source','before',platform],titles=['Dust Devils','Previous Linux','Roughshod · '+(platform==='win'?'Windows':'Linux')];
+ el('pictures').replaceChildren(...keys.map((key,j)=>{
+   const fig=document.createElement('figure'),link=document.createElement('a'),img=document.createElement('img');
+   link.href=img.src='views/'+r.name+'-'+key+'.webp';img.alt=titles[j]+' at '+el('view').selectedOptions[0].textContent;
+   link.target='_blank';link.rel='noopener';link.append(img);
+   const caption=document.createElement('figcaption'),title=document.createElement('h2'),list=document.createElement('dl');
+   title.textContent=titles[j];
+   for(const [metric,label] of Object.entries(values)){
+    const term=document.createElement('dt'),value=document.createElement('dd');
+    term.textContent=label;value.textContent=r[key][metric].toFixed(1);
+    list.append(term,value);
+   }
+   caption.append(title,list);fig.append(link,caption);return fig;
+ }));
+ el('counter').textContent=(i+1)+' of '+samples.length;
+ el('caption').textContent='Brightness runs from 0 to 255. Internal contrast measures the spread of brightness within the character. A positive final value means the character is darker than its surroundings.';
+ el('ordered').textContent=r.ordered?'The bridge is faded in both games here. The earlier reference kept the deck opaque. Its surround minus body reading was '+r.ordered.gap.toFixed(1)+'.':'';
+}
+function select(name){
+ el('view').value=samples.some(r=>r.name===name)?name:'coat-deck';
+ draw();
+}
+function move(n){
+ location.hash=samples[(el('view').selectedIndex+n+samples.length)%samples.length].name;
+}
+el('view').onchange=()=>{location.hash=el('view').value;draw()};
+el('system').onchange=draw;
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
+window.onhashchange=()=>select(location.hash.slice(1));
+select(location.hash.slice(1));
+</script>
+</html>

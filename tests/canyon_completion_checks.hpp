@@ -575,6 +575,7 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                         // Follow the same entity through the entire attack or regrowth.
                         struct ActorView { int seed,depth,room,tick; MonsterId kind; EntityId id; const char *name; };
                         static constexpr ActorView riders[]{
+                            {42,1,5,36,monsterId(10,0),7,"-outlaw"},
                             {5,4,2,1037,monsterId(40,2),1,"-rockwind"},
                             {10,2,6,733,monsterId(54,0),10,"-wildfire"},
                             {10,2,6,817,monsterId(54,0),10,"-scorch"},

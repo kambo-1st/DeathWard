@@ -1,0 +1,33 @@
+Intermediate test build, event details from Windows Defender
+
+InitialDetectionTime : 15.12.2026 2:14:49
+ActionSuccess        : True
+Resources            : {file:_E:\Roughshod\canyon-transfer\work\markers-build\Release\deathward_gds_tests.exe}
+
+2026-12-15 02:15:20
+Name: Trojan:Win64/Injector.LM!MTB
+Path: file:_E:\Roughshod\canyon-transfer\work\markers-build\Release\deathward_gds_tests.exe
+Action: Quarantine
+Error description: The operation completed successfully.
+2026-12-15 02:14:49
+Name: Trojan:Win64/Injector.LM!MTB
+Path: file:_E:\Roughshod\canyon-transfer\work\markers-build\Release\deathward_gds_tests.exe
+After the alert
+Checking E:\Roughshod\canyon-transfer\work\source\src
+Completed E:\Roughshod\canyon-transfer\work\source\src
+Checking E:\Roughshod\canyon-transfer\work\source\tests
+Completed E:\Roughshod\canyon-transfer\work\source\tests
+Checking E:\Roughshod\canyon-transfer\work\cmake\deathward_gds_tests.dir\Release
+Completed E:\Roughshod\canyon-transfer\work\cmake\deathward_gds_tests.dir\Release
+Checking E:\Roughshod\canyon-transfer\markers\cmake\Release\deathward.exe
+Completed E:\Roughshod\canyon-transfer\markers\cmake\Release\deathward.exe
+
+Clean Release build, custom scans
+Scanned E:\Roughshod\canyon-transfer\work\silhouette-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\silhouette-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\silhouette-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.
+b7f0add2a7213467e95806cb37b7ef713f9f7a4d29eeed06903a8c1183bff9a1  /mnt/e/Roughshod/canyon-transfer/work/silhouette-build/Release/deathward.exe
+0071697524576e76cbca1b320e0f19f52eaaee700c2cccf837e170c2ba49f22a  /mnt/e/Roughshod/canyon-transfer/work/silhouette-build/Release/deathward_gds_tests.exe
+72099a3dc09d6eefb8c3f3a17e37186439530efe66c6d625f56d962eaee988ad  /mnt/e/Roughshod/canyon-transfer/work/silhouette-build/Release/deathward_canyon_travel_tests.exe
+b7f0add2a7213467e95806cb37b7ef713f9f7a4d29eeed06903a8c1183bff9a1  /mnt/e/Roughshod/canyon-transfer/silhouette/cmake/Release/deathward.exe

@@ -1368,7 +1368,7 @@ struct CanyonActorChecks {
 } // namespace dw
 
 namespace junction {
-enum class CastReview { All, Visibility, Firelight };
+enum class CastReview { All, Visibility, Firelight, Outlaw };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -1593,7 +1593,18 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"coat-far",10,0,1,7.5f,z,4.5f,z+3}, {"bee-far",14,0,2,7.5f,z,4.5f,z+3},
     };
     const bool firelight=mode==CastReview::Firelight;
+    const bool outlaw=mode==CastReview::Outlaw;
+    // Same actor, lens and spot for every heading, then exercise the
+    // shared jacket mesh with flash, champion and status colours.
+    constexpr const char *turnNames[]{
+        "idle-0","idle-1","idle-2","idle-3","idle-4","idle-5","idle-6","idle-7",
+        "walk-0","walk-1","walk-2","walk-3","walk-4","walk-5","walk-6","walk-7",
+        "hit","champion","poison","restored"
+    };
+    std::array<CastView,std::size(turnNames)> turns{};
+    for(size_t i=0;i<turns.size();++i)turns[i]={turnNames[i],10,0,1,3,7,-1,9};
     std::span<const CastView> views=fullCast;
+    if(outlaw)views=turns;
     if(mode==CastReview::Visibility)views=contrastViews;
     if(firelight)views=fireViews;
     if(mode!=CastReview::All)require(!out.empty(),"comparison needs output");
@@ -1667,6 +1678,20 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
                 length(sub(b->max,fitted->max))==0,"switching presentation "+name);
         models.setCanyonPresentation(true,&crossing,s.content.get());
         std::cout<<"CAST "<<name<<" size "<<size.x<<","<<size.y<<","<<size.z<<" sole "<<bottom<<std::endl;
+        const auto turn=&v-views.data();
+        const float yaw=outlaw && turn<16 ? float(turn%8)*Pi/4 : 0;
+        const bool moving=outlaw && turn>=8 && turn<16;
+        if(outlaw) {
+            e.facing={std::sin(yaw),0,std::cos(yaw)};
+            if(moving) {
+                e.velocity=mul(e.facing,3);
+                e.gaper->eyeOpenness=1;
+                e.gaper->walkPhase=float(turn%8)/8;
+            }
+            if(name=="hit")e.flash=.1f;
+            if(name=="champion"){e.champion=3;e.championTint={98,145,197,255};}
+            if(name=="poison")e.statuses.emplace().poison.frames=30;
+        }
         const auto snapshot=[&]{
             const auto save=directory/"actors-state.save";
             saveCrossing(save,s,game.balancePreset);
@@ -1711,6 +1736,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         });
         if(&v!=views.data())manifest<<",\n";
         manifest<<"{\"name\":\""<<name<<"\"";
+        if(outlaw)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
         if(firelight)manifest<<",\"ring\":["<<origin.x<<','<<origin.z<<']';
         manifest<<",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
@@ -1721,7 +1747,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     if(mode!=CastReview::All) {
         require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
-        std::cout<<(firelight?"PASS two actors at five camp offsets, active and inactive\n":
+        std::cout<<(outlaw?"PASS eight idle and walking headings, three colour controls and recovery\n":
+                    firelight?"PASS two actors at five camp offsets, active and inactive\n":
                             "PASS two actors in eight locations each\n");
         return;
     }

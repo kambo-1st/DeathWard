@@ -667,8 +667,11 @@ class EnemyModels {
         // Multiplication alone cannot lift a nearly black hide. Mix the
         // variant pigment into the albedo before the normal canyon lighting.
         // Leave hit flashes, champion colours and status effects untouched.
-        const auto dye=choice.dye;
-        const int location=dye.a&&shader.id&&plain?GetShaderLocation(shader,"canyonDye"):-1;
+        // The pursuer in frontier.js has a pale head above a dark coat.
+        // Carry its bone pigment on the felt of the existing Synty hat.
+        const bool felt=canyon_ && e.monster==monsterId(10) && !e.returningBody && !casting;
+        const auto dye=felt?Color{246,216,161,214}:choice.dye;
+        const int location=dye.a&&shader.id&&plain?GetShaderLocation(shader,felt?"canyonHatDye":"canyonDye"):-1;
         if(location>=0) {
             const Vector4 palette=ColorNormalize(dye);
             SetShaderValue(shader,location,&palette,SHADER_UNIFORM_VEC4);
@@ -794,9 +797,6 @@ class EnemyModels {
         if(id.type==96)return .46f;
         if(id==monsterId(14,1))return -.49f;
         if(e.returningBody)return -.61f;
-        // The dark jacket and hat need the same exposure correction on
-        // sand, rock and timber. Preserve the separate returning-body tint.
-        if(id==monsterId(10))return 1.68f;
         if(CanyonEnemyProps::spurred(e)) {
             if(e.state==EnemyState::Windup)return 0;
             static constexpr float shell[]{-.79f,-.75f,-.84f,-.84f};

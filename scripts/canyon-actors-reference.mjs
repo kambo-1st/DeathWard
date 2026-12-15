@@ -13,7 +13,7 @@ window.review={
     muted=true; start(); mode='paused'; ring.visible=false;
     player.p.rotation.y=0; pose(player,0,false,false,0);
   },
-  view({x,z,playerX,playerZ,deck,role,ring}){
+  view({x,z,playerX,playerZ,deck,role,ring,yaw=0,moving=false}){
     // The entrance room can be farther from the bridge in Roughshod.
     // Read the donor flame group's actual world origin before framing.
     let anchor;
@@ -34,14 +34,17 @@ window.review={
     const e=actors.find(a=>a.type===role);
     for(const a of actors)a.p.visible=a===e;
     e.p.position.copy(place(x,z));
-    e.p.rotation.y=0;
-    pose(e,0,false,!!(e.boss||e.ranged),0);
+    e.p.rotation.y=yaw;
+    // Sample one eighth of each game's own walk cycle per heading.
+    if(moving)e.phase=yaw;
+    pose(e,0,moving,!!(e.boss||e.ranged),0);
     frame(lastFrame); frame(lastFrame);
     const photo=R.domElement.toDataURL();
     e.p.updateMatrixWorld(true);
     const box=new T.Box3().setFromObject(e.root,true);
     const pos=e.p.position.clone().project(cam);
     const metadata={role:e.type,scale:e.p.scale.x,height:box.max.y-box.min.y,sole:box.min.y-e.p.position.y,
+      alpha:spanMaterials[0].opacity,depthWrite:spanMaterials[0].depthWrite,
       floor:e.p.position.y,feet:[(pos.x+1)*innerWidth/2,(1-pos.y)*innerHeight/2]};
     let away;
     if(ring){
@@ -63,7 +66,7 @@ window.review={
       g.rotation.y=yaw;
       isolated.add(g);
     };
-    add(e.p.position,0);
+    add(e.p.position,yaw);
     R.render(isolated,cam);
     const mask=R.domElement.toDataURL();
     isolated.clear();
@@ -78,18 +81,20 @@ window.review={
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
+const under=[];
 await inspectSource(root,hook,async page=>{
   // Many Roughshod actors share a Dust Devils role at the same spot.
   // Render each distinct reference once in this browser session.
   const rows=[],frames=new Map();
   for(const v of views) {
-    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring]);
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring,v.yaw,v.moving]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
     const {photo,mask,turn,metadata,away}=frames.get(key);
     if(v.ring)png(path.join(out,v.name+'-source-away.png'),away);
     for(const [suffix,uri] of [['',photo],['-mask',mask],['-turn',turn]])
       png(path.join(out,v.name+'-source'+suffix+'.png'),uri);
     rows.push({name:v.name,...metadata});
+    if(metadata.alpha<1)under.push(v);
     console.log(v.name,metadata.height,metadata.sole,metadata.floor,'feet',metadata.feet);
   }
   fs.writeFileSync(path.join(out,'donor.json'),JSON.stringify(rows,null,2)+'\n');
@@ -101,5 +106,22 @@ await inspectSource(root,hook,async page=>{
       const delta=Math.max(...expected.map((x,j)=>Math.abs(x-got[j])));
       assert(delta<(field==='feet'?.003:.00005),v.name+' '+field+' delta '+delta);
     }
+  }
+});
+// Match the camera comparison. Three can keep an opaque span program
+// after its material switches to transparent. Retain the walkthrough
+// frame and also capture the same pose starting under the bridge.
+if(under.length)await inspectSource(root,hook,async page=>{
+  const frames=new Map();
+  for(const v of under) {
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,v.yaw,v.moving]);
+    if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
+    const {photo,metadata,mask}=frames.get(key);
+    assert.equal(metadata.alpha,.19);
+    assert.equal(metadata.depthWrite,false);
+    assert(Math.hypot(...metadata.feet.map((p,j)=>p-v.feet[j]))<.003);
+    assert(fs.readFileSync(path.join(out,v.name+'-source-mask.png'))
+        .equals(Buffer.from(mask.split(',')[1],'base64')),v.name+' changed pose');
+    png(path.join(out,v.name+'-source-under.png'),photo);
   }
 });

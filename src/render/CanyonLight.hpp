@@ -115,6 +115,7 @@ vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility)
 inline constexpr const char *CanyonActorMaterial = R"GLSL(
 uniform int canyonCharacter;
 uniform vec4 canyonDye;
+uniform vec4 canyonHatDye;
 uniform float canyonLightAdjustment;
 vec3 actorDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) {
     vec3 halfVector=normalize(l+cliffView);
@@ -153,8 +154,12 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     float single=.04*dfg.x+dfg.y, avg=.04+.96/21.;
     float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
     float comp=1.+.04*(1./ess-1.);
-    // A material tint for dark coat variants. Zero on other actors.
-    vec3 base=cliffLinear(mix(palette,canyonDye.rgb,canyonDye.a));
+    // The Frontier Thug 02 atlas puts all 80 felt triangles on one swatch.
+    // Keep the band, face and clothing on their original material samples.
+    vec3 dyed=mix(palette,canyonDye.rgb,canyonDye.a);
+    if(canyonHatDye.a>0. && distance(uv,vec2(.08031881,.7664458))<.5/2048.)
+        dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
+    vec3 base=cliffLinear(dyed);
     vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
     vec3 lit=base*sky/3.14159265*(1.-single-multi);
     vec3 fire=startCamp.xyz-position;
