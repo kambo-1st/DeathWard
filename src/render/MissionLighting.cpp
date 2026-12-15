@@ -11,6 +11,8 @@ constexpr const char *Vertex = R"GLSL(#version 330
 in vec3 vertexPosition;
 in vec3 vertexNormal;
 in vec2 vertexTexCoord;
+in vec2 vertexTexCoord2;
+flat out float hatPanel;
 in vec4 vertexColor;
 uniform mat4 mvp;
 uniform mat4 matModel;
@@ -26,6 +28,7 @@ out vec3 world;
 out vec3 normal;
 void main() {
     uv=vertexTexCoord;
+    hatPanel=vertexTexCoord2.x;
 #ifdef INSTANCED
     // Western atlas meshes have no vertex colors. DrawMeshInstanced does not
     // reset this absent VAO attribute; a stale alpha could discard every caster.

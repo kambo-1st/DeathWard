@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · West stair</title>
+<style>
+*{box-sizing:border-box}body{max-width:1090px;margin:0 auto;padding:24px;color:#f3e7d4;background:#181b1c;font:16px/1.5 system-ui}
+a,small{color:#f4bf80}nav,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(30px,5vw,46px) Georgia,serif;margin:16px 0}
+p{max-width:76ch}button,select{font:inherit;background:#262a2b;color:inherit;padding:8px 11px;border:1px solid #67574b;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#f4bf80}label{display:flex;align-items:center;gap:8px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:16px;margin:24px 0}
+figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 8px}img{background:#292520;width:100%;height:auto;display:block;image-rendering:pixelated}
+small{display:block;font-size:14px;margin-top:8px}footer{margin-top:24px;border-top:1px solid #574f47;padding-top:16px}
+@media(max-width:550px){body{padding:14px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figcaption{min-height:44px;font-size:14px}select{max-width:210px}}
+</style>
+<nav><a href="../review.html">Canyon playtest</a> / Decision 6</nav>
+<h1>The cowboy on the west stair</h1>
+<p>Watch the band on the hat against the rail. Switch views to compare the eight directions and see how the cliff changes the background.</p>
+<section><label>View <select id="scene"></select></label>
+<label>Build <select id="platform"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<button id="next">Next view →</button></section>
+<main id="frames"></main>
+<p id="note"></p>
+<footer>Open <b>Play Stair.cmd</b> and press Esc. Climb halfway, turn and walk down again. Try <b>Play Pursuit.cmd</b> to see the player beside an outlaw.
+<p><a href="win.tsv">Windows measurements</a> · <a href="linux.tsv">Linux measurements</a></p></footer>
+<script>
+const el=id=>document.getElementById(id);
+const choices=[['stairs','West stair'],['fit','Four room layouts'],...Array.from({length:8},(_,i)=>['turn-'+i,'Facing '+i*45+'°']),['sun','Sunlight'],['road','Under the deck'],['deck','On the deck'],['west','West landing'],['shade','Shadow edge'],['scrub','Brush'],['chute','One-way descent']];
+const scene=el('scene'),platform=el('platform');
+for(const [id,title] of choices)scene.add(new Option(title,id));
+function show(){
+ const n=scene.value,p=platform.value,desktop=platform.selectedOptions[0].text;
+ const tiles=[];
+ let note;
+ if(n==='fit'){
+  tiles.push(['Original route','stairs-source','+24.50'],['4 rooms · 110%','turn-0-source','−1.10'],['9 rooms · 110%','floor-110-rooms9-seed42','−1.13'],['9 rooms · 111%','floor-111-rooms9-seed42','−1.04'],['14 rooms · 75%','floor-75-rooms14-seed42','+20.51']);
+  note='All five images use the original Dust Devils cowboy and lighting. Only the cliff survey changes. Numbers show the average brightness of the seven-pixel surround minus the body. A negative value means the body is brighter.';
+ }else if(n.startsWith('turn-')){
+  tiles.push(['Dust Devils · fitted cliff',n+'-source'],[desktop+' · trim off',n+'-'+p+'-plain'],[desktop+' · trim on',n+'-'+p+'-trim']);
+  note='Both Roughshod pictures use the new coat response. Switching off the hat paint isolates its effect. The reference keeps Dust Devils’ character, stairs and camera, with the four-room cliff field.';
+ }else{
+  tiles.push(['Dust Devils · original',n+'-source']);
+  if(n==='stairs')tiles.push(['Dust Devils · fitted cliff','turn-0-source']);
+  tiles.push(['Footwork · Linux',n+'-before'],['Brim · '+desktop,n+'-'+p]);
+  note='The first view uses the original Dust Devils route. Roughshod keeps the Western model, proportions and animation. The earlier capture is from Linux.';
+  if(n==='stairs')note+=' The new band is warmer. The hat edge still gets lost against the rock from this angle.';
+ }
+ el('frames').replaceChildren(...tiles.map(([label,src,value])=>{
+   const fig=document.createElement('figure'),caption=document.createElement('figcaption'),img=new Image(212,162);
+   caption.textContent=label;img.src=src+'.webp';img.alt=label+' · '+scene.selectedOptions[0].text;
+   fig.append(caption,img);
+   if(value){const s=document.createElement('small');s.textContent='Brightness gap '+value;fig.append(s)}
+   return fig;
+ }));
+ el('note').textContent=note;
+ platform.disabled=n==='fit';
+}
+function read(){scene.value=choices.some(([id])=>id===location.hash.slice(1))?location.hash.slice(1):'stairs';show()}
+scene.onchange=()=>{location.hash=scene.value};
+platform.onchange=show;
+el('next').onclick=()=>{location.hash=choices[(scene.selectedIndex+1)%choices.length][0]};
+window.onhashchange=read;read();
+</script></html>

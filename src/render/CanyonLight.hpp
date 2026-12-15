@@ -123,6 +123,7 @@ vec3 canyonScenery(vec3 surface,vec3 world,vec3 n,float shade) {
 // Interpolate DFGLUTData.js columns 11 and 12 at .78*16-.5 (licenses/three.txt).
 inline constexpr const char *CanyonActorMaterial = R"GLSL(
 uniform int canyonCharacter;
+flat in float hatPanel;
 uniform vec4 canyonDye;
 uniform vec4 canyonHatDye;
 uniform float canyonLightAdjustment;
@@ -166,6 +167,13 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     // The Frontier Thug 02 atlas puts all 80 felt triangles on one swatch.
     // Keep the band, face and clothing on their original material samples.
     vec3 dyed=mix(palette,canyonDye.rgb,canyonDye.a);
+    // frontier.js model(0) at ffc1a9f, in tagCanyonHat panel order.
+    bool heroHat=canyonCharacter==2 && hatPanel>=2. && hatPanel<=6.;
+    if(heroHat) {
+        const vec3 paint[5]=vec3[5](vec3(66.,33.,41.),vec3(194.,123.,55.),
+            vec3(99.,52.,36.),vec3(33.,28.,40.),vec3(242.,171.,62.));
+        dyed=paint[int(hatPanel)-2]/255.;
+    }
     if(canyonHatDye.a>0. && distance(uv,vec2(.08031881,.7664458))<.5/2048.)
         dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
     vec3 base=cliffLinear(dyed);
@@ -183,7 +191,7 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     lit+=edge*vec3(.69,.31,.095)*smoothstep(-.45,.54,dot(n,up-right));
     lit+=base*(vec3(.19,.15,.13)+missionFireLight(position,n));
     // Character material response, applied before atmospheric scattering.
-    lit*=1.+canyonLightAdjustment;
+    if(!heroHat)lit*=1.+canyonLightAdjustment;
     if(basinSun!=2)lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
 }

@@ -9,6 +9,34 @@
 
 namespace dw {
 namespace {
+// The Western bandit shares a single atlas sample between the near-vertical
+// rim and the felt. Mark the existing facets once, in bind space. Using the
+// posed normals here would move the trim as the head tips during a roll.
+void tagCanyonHat(Mesh &mesh) {
+    constexpr int channel=RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2;
+    if(!mesh.texcoords2 || !mesh.texcoords || !mesh.normals || !mesh.vboId || !mesh.vboId[channel])return;
+    enum Panel { Underside=2, Edge, Felt, Band, Brass };
+    // UV1 is empty on the hat only. Reserve values 2..6 outside the atlas.
+    for(int i=0;i<mesh.vertexCount;++i) {
+        // The boots use the felt swatch too.
+        if(mesh.vertices[3*i+1]<1.65f || mesh.texcoords2[2*i]!=0 || mesh.texcoords2[2*i+1]!=1)continue;
+        const auto swatch=[&](float u,float v) {
+            return std::abs(mesh.texcoords[2*i]-u)<.5f/2048 && std::abs(mesh.texcoords[2*i+1]-v)<.5f/2048;
+        };
+        const float up=mesh.normals[3*i+1];
+        auto &panel=mesh.texcoords2[2*i];
+        if(swatch(.09099309f,.74549639f)) {
+            const float radius=std::hypot(mesh.vertices[3*i],mesh.vertices[3*i+2]);
+            if(up<-.75f)panel=Underside;
+            else if(radius>.2f && std::abs(up)<.6f)panel=Edge;
+            else panel=Felt;
+        } else if(swatch(.32332203f,.65445566f)) {
+            panel=up>.69f ? Brass : Band;
+        }
+    }
+    UpdateMeshBuffer(mesh,channel,mesh.texcoords2,2*mesh.vertexCount*int(sizeof(float)),0);
+}
+
 // The pinned raylib 5.5 glTF loader samples animation poses every 17 ms.
 constexpr float SampleSeconds = 0.017f;
 Transform localTransform(const Transform &parent, const Transform &world) {
@@ -123,6 +151,7 @@ bool PlayerModel::load(const std::filesystem::path &path) {
     for (int i = 0; valid && i < model_.meshCount; ++i)
         valid = model_.meshes[i].boneIds && model_.meshes[i].boneWeights && model_.meshes[i].animVertices;
     if(valid) {
+        for(int i=0;i<model_.meshCount;++i)tagCanyonHat(model_.meshes[i]);
         // Measure the skinned idle pose once. GetModelBoundingBox returns
         // the bind pose, whose hat and soles have a different separation.
         for(int i=0;i<count;++i) {

@@ -1,0 +1,69 @@
+Repository
+1290 01Cliffs Play Falls.cmd
+1290 02Ground Play Camp.cmd
+1290 03Routes Play River.cmd
+1290 04Elevation Play Span.cmd
+1290 05Camera Play Dust.cmd
+1290 06Characters Play Pursuit.cmd
+1290 07Combat Play Stair.cmd
+1290 08Progression Play Rail Yard.cmd
+1290 09Map Play Route.cmd
+1290 10HUD Play Guardian.cmd
+390 01Cliffs Play Falls.cmd
+390 02Ground Play Camp.cmd
+390 03Routes Play River.cmd
+390 04Elevation Play Span.cmd
+390 05Camera Play Dust.cmd
+390 06Characters Play Pursuit.cmd
+390 07Combat Play Stair.cmd
+390 08Progression Play Rail Yard.cmd
+390 09Map Play Route.cmd
+390 10HUD Play Guardian.cmd
+PASS two viewports, ten steps, all image and comparison links and notes
+PASS 17 views at 390 and 1290px, Windows and Linux toggles, all 75 image decodes and table links
+Portable
+1290 01Cliffs Play Falls.cmd
+1290 02Ground Play Camp.cmd
+1290 03Routes Play River.cmd
+1290 04Elevation Play Span.cmd
+1290 05Camera Play Dust.cmd
+1290 06Characters Play Pursuit.cmd
+1290 07Combat Play Stair.cmd
+1290 08Progression Play Rail Yard.cmd
+1290 09Map Play Route.cmd
+1290 10HUD Play Guardian.cmd
+390 01Cliffs Play Falls.cmd
+390 02Ground Play Camp.cmd
+390 03Routes Play River.cmd
+390 04Elevation Play Span.cmd
+390 05Camera Play Dust.cmd
+390 06Characters Play Pursuit.cmd
+390 07Combat Play Stair.cmd
+390 08Progression Play Rail Yard.cmd
+390 09Map Play Route.cmd
+390 10HUD Play Guardian.cmd
+PASS two viewports, ten steps, all image and comparison links and notes
+PASS 17 views at 390 and 1290px, Windows and Linux toggles, all 75 image decodes and table links
+PASS 75 decoded crops equal the original pixel windows at 534, 306, 212 × 162
+Snapshot schema: 236 records, 2457 fields
+original [ 640, 423.0240980139369 ] 1.825739895715539
+west-110 [ 640, 423.0240980139369 ] 1.825739895715539
+floor-110-rooms9-seed42 [ 640, 423.0240980139369 ] 1.825739895715539
+floor-111-rooms9-seed42 [ 640, 423.0240980139369 ] 1.825739895715539
+floor-75-rooms14-seed42 [ 640, 423.0240980139369 ] 1.825739895715539
+60 Hz 291 wraps
+30 Hz 580 wraps
+144 Hz 125 wraps
+uneven 353 wraps
+Compared 6882960 float values, changed 0 maximum error 0
+Captured start RGBA16F samples 4 subpixel bits 4
+Captured breeze RGBA16F samples 4 subpixel bits 4
+Captured wrap RGBA16F samples 4 subpixel bits 4
+Captured shift RGBA16F samples 4 subpixel bits 4
+Captured cover RGBA16F samples 4 subpixel bits 4
+Captured width-853 RGBA16F samples 4 subpixel bits 4
+Captured width-1368 RGBA16F samples 4 subpixel bits 4
+Captured width-1920 RGBA16F samples 4 subpixel bits 4
+Captured sun
+Captured road
+Texture offset in pixels {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","isolated":116,"medianX":0.0005910237775879068,"medianY":0.0017109579115981433}

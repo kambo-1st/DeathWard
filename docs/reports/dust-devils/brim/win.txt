@@ -1,0 +1,216 @@
+win
+002c595ec77e1a6414a4c988a638f9fd26da5f0802d3604bed3b468489fa425b  deathward.exe
+
+ 1/22 Test #211: canyon_river_atlas ...............   Passed   71.11 sec
+ 2/22 Test #204: canyon_six_floor_replay ..........   Passed   77.20 sec
+ 3/22 Test #209: canyon_river_seams ...............   Passed  114.17 sec
+ 4/22 Test #208: canyon_ford ......................   Passed   93.23 sec
+ 5/22 Test #219: canyon_floor .....................   Passed   65.09 sec
+ 6/22 Test #197: canyon_actors ....................   Passed  105.20 sec
+ 7/22 Test #216: canyon_atlas .....................   Passed   18.99 sec
+ 8/22 Test #198: canyon_mines .....................   Passed   39.06 sec
+ 9/22 Test #192: canyon_encounter .................   Passed   24.81 sec
+10/22 Test #196: canyon_camp ......................   Passed   16.32 sec
+11/22 Test #190: canyon_junction ..................   Passed   15.18 sec
+12/22 Test #213: canyon_river_turn ................   Passed   15.56 sec
+13/22 Test #217: canyon_route_preview .............   Passed    9.32 sec
+14/22 Test #210: canyon_river_coverage ............   Passed    8.77 sec
+15/22 Test #218: canyon_route_trip ................   Passed   12.67 sec
+16/22 Test #214: canyon_river_key .................   Passed    6.46 sec
+17/22 Test #212: canyon_river_stair ...............   Passed    6.92 sec
+18/22 Test #195: canyon_dust ......................   Passed    5.67 sec
+19/22 Test #194: canyon_soil ......................   Passed    3.25 sec
+20/22 Test #191: canyon_crossing ..................   Passed    2.37 sec
+21/22 Test #207: canyon_fire_walk .................   Passed    5.10 sec
+22/22 Test #193: canyon_camera ....................   Passed   10.74 sec
+22 selected suites passed
+
+HAT 0 changed=373
+HAT 1 changed=322
+HAT 2 changed=306
+HAT 3 changed=327
+HAT 4 changed=368
+HAT 5 changed=419
+HAT 6 changed=443
+HAT 7 changed=419
+HAT 8 changed=0
+HAT 9 changed=0
+PASS 116 hat facets, eight headings and two unpainted states
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+
+PASS 78 continuous surveys
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+SPILLWAY 8 rooms 9 size 75 wet 456 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 8 rooms 9 size 110 wet 721 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 8 rooms 9 size 111 wet 723 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 8 rooms 9 size 150 wet 1411 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 9 size 75 wet 575 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 9 size 110 wet 978 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 9 size 111 wet 989 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 9 size 150 wet 1664 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 11 size 75 wet 522 rocks 8 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 11 size 110 wet 832 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 11 size 111 wet 840 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 16 rooms 11 size 150 wet 1553 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 42 rooms 14 size 75 wet 541 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 42 rooms 14 size 110 wet 859 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 42 rooms 14 size 111 wet 869 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 42 rooms 14 size 150 wet 1593 rocks 0 exposed deep 0 shallow 0
+SPILLWAY 6 rooms 15 size 75 wet 606 rocks 13 exposed deep 0 shallow 3
+PASS 17 cliff joins and 3 shared channels
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+PASS population rollback, eight west enemies, player clearance and five damage-free ticks
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS two-key door, refused short payment, entered and returned
+PASS return trip seed 2 from 3 to 4 in 502 ticks
+PASS return trip seed 81 from 1 to 2 in 572 ticks
+PASS return trip seed 5 from 5 to 8 in 1182 ticks
+PASS arrival, sealed retreat, pursuit, dodge, no auto-fire and dormant neighbour
+PASS solid lip blocks sight and incoming and outgoing damage
+PASS map inputs, frozen state, fog, reveal, PNG exports and zoom
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS entrance fire, immunity, dodge, enemy damage
+WALK seed 5 room 5 fire 6 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 6 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 7 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 7 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 8 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 8 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 10 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 10 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 12 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 12 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 13 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 13 spent half-hearts 6 -> 6
+WALK seed 5 room 5 fire 14 lit half-hearts 6 -> 5
+WALK seed 5 room 5 fire 14 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 12 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 12 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 13 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 13 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 14 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 14 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 16 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 16 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 18 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 18 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 19 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 19 spent half-hearts 6 -> 6
+WALK seed 81 room 6 fire 20 lit half-hearts 6 -> 5
+WALK seed 81 room 6 fire 20 spent half-hearts 6 -> 6
+PASS 14 lit and 14 spent fireplace approaches
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+
+Seed 42 14 EXIT rows equal Footwork   ae20024ef2d33605c8c8af408e7d729db40fba147f9a71a4c16c799bc5c8e743
+Seed 42 338 BODY rows equal Footwork   c16c60acc60ce4f7fc6fb08b2047dcf2112eb178b5b0bfb3632d9cb787b122ab
+PASS record seed 42 floors 7 fights 49 visits 84
+PASS replay seed 42 floors 7 fights 49 visits 84
+
+Seed 38 10 EXIT rows equal Footwork   ce735f9b345cb69db66e2e509e4fae678a7ca59bc94a5574bfedf535e764a564
+Seed 38 213 BODY rows equal Footwork   f472513a270323f3cdf0cb290056e1ce10a02260d4bac07653f1e6b36b0466dd
+PASS record seed 38 floors 5 fights 36 visits 61
+PASS replay seed 38 floors 5 fights 36 visits 61
+
+Seed 81 12 EXIT rows equal Footwork   fde4191162584fd3da13696ba04828f257f055d97ece7993a2d9f69e89f51683
+Seed 81 216 BODY rows equal Footwork   219817d86b9f0cf5152339f3f143cdfb5e505c132b7da4760321733d797ea9ec
+PASS record seed 81 floors 6 fights 43 visits 72
+PASS replay seed 81 floors 6 fights 43 visits 72
+
+Window Span, responding True, memory 441774080
+Window Chute, responding True, memory 361611264
+Window Boundary, responding True, memory 389734400
+Window Falls, responding True, memory 355049472
+Window Camp, responding True, memory 344526848
+Window Crowd, responding True, memory 368992256
+Window River, responding True, memory 361791488
+Window Fireplaces, responding True, memory 339345408
+Window Route, responding True, memory 352792576
+Window Pursuit, responding True, memory 363458560
+Window Outlaws, responding True, memory 365215744
+Window Dust, responding True, memory 366936064
+Window Tether, responding True, memory 420425728
+Window Rail Yard, responding True, memory 371617792
+Window Guardian, responding True, memory 347877376
+Window Stair, responding True, memory 339795968
+Window Layout 1, responding True, memory 355504128
+Window Layout 8, responding True, memory 509763584
+
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+
+PASS Span, private span save, opened, closed successfully, original SHA-256 unchanged
+PASS Chute, private chute save, opened, closed successfully, original SHA-256 unchanged
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Falls, private falls save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS Crowd, private crowd save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Route, private route save, opened, closed successfully, original SHA-256 unchanged
+PASS Pursuit, private pursuit save, opened, closed successfully, original SHA-256 unchanged
+PASS Outlaws, private outlaw save, opened, closed successfully, original SHA-256 unchanged
+PASS Dust, private dust save, opened, closed successfully, original SHA-256 unchanged
+PASS Tether, private tether save, opened, closed successfully, original SHA-256 unchanged
+PASS Rail Yard, private rail-yard save, opened, closed successfully, original SHA-256 unchanged
+PASS Guardian, private guardian save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 1, private layout-42-9-110 save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+
+PASS Heights, isolated launcher, responsive game and renderer log, exit 0
+PASS Canyon, isolated launcher, responsive game and renderer log, exit 0
+PASS Wide Canyon, isolated launcher, responsive game and renderer log, exit 0
+PASS Crossing, isolated launcher, responsive game and renderer log, exit 0
+
+Build succeeded.
+    5 Warning(s)
+    0 Error(s)
+Time Elapsed 00:01:27.50
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.

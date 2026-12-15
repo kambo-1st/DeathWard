@@ -1847,9 +1847,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             shadow(run.player.position, 0.65f);
         if (visualHelpers && !run.dead)
             DrawCircle3D({run.player.position.x, 0.06f, run.player.position.z}, 0.65f, {1, 0, 0}, 90, Teal);
-        // The Western coat and hat absorb more light than the reference
-        // player across all eight stops. Keep the original hurt flash.
-        characterLighting(1,run.player.hurt>0 || run.dead ? 0.f : .38f);
+        // Fit the remaining Western material separately from the source hat.
+        // The original damage flash and death colours bypass both treatments.
+        const bool ordinary=run.player.hurt<=0 && !run.dead;
+        characterLighting(ordinary ? 2 : 1, ordinary ? .60f : 0.f);
         playerModel_.draw(run.player, run.dead, lighting.actorShader(), lighting.texture());
         characterLighting(0);
     } else {

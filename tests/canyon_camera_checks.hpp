@@ -454,6 +454,83 @@ struct CanyonCameraChecks {
         if(!out.empty())require(record.good(),"landmark measurements");
         std::cout<<"PASS west and east cargo, two fences and four flags on five sites\n";
     }
+    static void checkHat(Game &game,Renderer &renderer,const Path &out,Shader solid) {
+        using junction::require;
+        auto &actor=renderer.playerModel_;
+        require(actor.model_.meshCount==1,"Western player mesh");
+        const auto &m=actor.model_.meshes[0];
+        require(m.texcoords2 && m.indices,"hat panel stream");
+        std::array<int,6> faces{};
+        for(int i=0;i<3*m.triangleCount;i+=3) {
+            const auto part=[&](int j){return std::max(0.f,m.texcoords2[2*m.indices[i+j]]-1.f);};
+            const float p=part(0);
+            require(p==part(1) && p==part(2) && p>=0 && p<=5 && p==std::floor(p),"uniform hat facet");
+            if(p)for(int j=0;j<3;++j)require(m.vertices[3*m.indices[i+j]+1]>1.65f,"hat only");
+            ++faces[size_t(p)];
+        }
+        require(faces==std::array<int,6>{m.triangleCount-116,12,24,48,16,16},"felt, edge and hatband faces");
+        auto &sim=*game.run;
+        const auto previous=sim.player;
+        const auto camera=game.camera;
+        const auto &crossing=*sim.arena.canyon->basin()->crossing;
+        sim.player.position={-15,.85f+crossing.floor({-15,.85f,-9},0).value(),-9};
+        game.updateCamera(10);
+        // Settle the shadow and foreground passes after moving from the chute.
+        BeginDrawing();
+        renderer.drawContent(game);
+        EndDrawing();
+        std::vector<float> clear(2*m.vertexCount);
+        auto render=[&](bool painted,const std::string &name) {
+            actor.lastRun_=nullptr;
+            UpdateMeshBuffer(m,RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2,painted?m.texcoords2:clear.data(),
+                             int(clear.size()*sizeof(float)),0);
+            BeginDrawing();
+            // Draw the full game beneath the wall-clock FPS readout.
+            renderer.drawContent(game);
+            rlDrawRenderBatchActive();
+            Image image=LoadImageFromScreen();
+            require(image.format==PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 && image.width==1280 && image.height==800,
+                    "hat visibility frame");
+            if(!out.empty())require(ExportImage(image,(out/name).string().c_str()),"export hat turn");
+            const auto *pixels=static_cast<const unsigned char *>(image.data);
+            std::vector<unsigned char> data(pixels,pixels+image.width*image.height*4);
+            UnloadImage(image);
+            EndDrawing();
+            return data;
+        };
+        for(int i=0;i<10;++i) {
+            const float yaw=i%8*Pi*.25f;
+            sim.player.facing={std::sin(yaw),0,std::cos(yaw)};
+            sim.player.hurt=i==8?.1f:0;
+            sim.dead=i==9;
+            const auto name="turn-"+std::to_string(i);
+            const auto old=render(false,name+"-plain.png");
+            const auto now=render(true,name+"-trim.png");
+            if(!out.empty() && i<8) {
+                BeginDrawing();
+                ClearBackground(BLACK);
+                BeginMode3D(game.camera);
+                actor.draw(sim.player,true,solid);
+                EndMode3D();
+                CanyonCliffCapture::frame(out/(name+"-mask.png"));
+            }
+            int changed=0;
+            for(size_t j=0;j<old.size();j+=4) {
+                if(std::memcmp(&old[j],&now[j],4)==0)continue;
+                const int x=int((j/4)%1280),y=int((j/4)/1280);
+                require(x>=600&&x<680&&y>310&&y<391,"trim confined to the hat and bloom");
+                ++changed;
+            }
+            require(i<8 ? changed>100 : changed==0,"hat visible in eight headings, hurt and death unchanged");
+            std::cout<<"HAT "<<i<<" changed="<<changed<<'\n';
+        }
+        sim.dead=false;
+        sim.player=previous;
+        game.camera=camera;
+        actor.lastRun_=nullptr;
+        std::cout<<"PASS 116 hat facets, eight headings and two unpainted states\n";
+    }
+
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         Game game(directory/"camera.save");
@@ -552,6 +629,7 @@ struct CanyonCameraChecks {
                     <<",\"width\":"<<cam.fovy*GetScreenWidth()/GetScreenHeight()<<",\"eye\":["<<eye.x<<','<<eye.y<<','<<eye.z
                     <<"],\"feet\":["<<feet.x<<','<<feet.y<<"],\"alpha\":"<<(faded?.19f:1.f)<<",\"depthWrite\":"<<!faded<<"}";
         }
+        checkHat(game,renderer,out,solid);
         UnloadShader(solid);
         // The same foot projection should select the right surface at both
         // elevations, even when the camera is zoomed out and turned around.
