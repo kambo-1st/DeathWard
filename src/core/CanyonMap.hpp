@@ -10,6 +10,14 @@ namespace dw {
 struct CanyonMap {
     bool open=false, reveal=false, suppressInput=false;
     int selected=-1, walkTo=-1;
+    // A one-site itinerary has no passages but still walks to the pin.
+    // Keep the remaining survey corners local to this atlas command.
+    int legRoom=-1;
+    std::vector<Vector3> corners;
+    static bool canTravel(const Simulation &run,int goal,const std::vector<int> &links) {
+        return !links.empty() || (goal==run.room && run.roomClear && !run.arena.rooms[run.room].secret);
+    }
+    void advanceTravel(Simulation &run,bool manual);
     static constexpr int Width=CanyonSurvey::Width, Height=CanyonSurvey::Height;
     // CSS lengths in physical pixels. Game actions and active-item buttons
     // use the ordinary logical HUD grid, so convert only at that boundary.

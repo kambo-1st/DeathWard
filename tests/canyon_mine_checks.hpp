@@ -235,7 +235,10 @@ inline void mineReview(const std::filesystem::path &directory,const std::filesys
                 distance(before,game.run->player.position)<.2f,"reload inside");
         require(game.run->money()==money+value,"coin total restored");
         openMap();
-        require(map.selected==room && Map::route(*game.run,host).empty(),"inside uses entrance mark without surface travel");
+        require(map.selected==room && Map::route(*game.run,host).empty() && !Map::canTravel(*game.run,room,{}),
+                "inside uses entrance mark without surface travel or travel to the mine pin");
+        key(KEY_ENTER);
+        require(map.open && map.walkTo<0,"current mine stays on foot");
         frame(label+"-inside-map");closeMap();
         enter(1-side);
         tick(60);

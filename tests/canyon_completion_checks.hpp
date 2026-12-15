@@ -354,6 +354,27 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
                 !live.dead && !live.godMode && game->error.empty(),"complete travel without repeating encounters");
         std::cout<<"PASS travel to room "<<to+1<<" using "<<(to==C::East?"stairs and deck":"chute")
                  <<" with "<<clears<<" clears and "<<live.player.totalHealth()<<" half-hearts"<<std::endl;
+        if(to==C::East) {
+            // ffc1a9f itinerary(here,here) contains one site. Use the actual
+            // button from off-centre on a cleared cap with no passage to draw.
+            const auto center=live.arena.rooms[to].center;
+            event(2,KEY_W);
+            for(int i=0;i<16;++i)game->update(Tick);
+            event(1,KEY_W);frame();
+            require(distance(live.player.position,center)>.8f,"leave current pin");
+            event(2,KEY_M);frame();event(1,KEY_M);frame();
+            require(map.open && map.selected==to && CanyonMap::route(live,to).empty() &&
+                    CanyonMap::canTravel(live,to,{}),"current pin travel enabled");
+            const auto ride=CanyonMap::controls(live.arena,width,height).ride();
+            event(7,int(ride.x+ride.width/2),int(ride.y+ride.height/2));frame();
+            event(6,MOUSE_BUTTON_LEFT);frame();event(5,MOUSE_BUTTON_LEFT);frame();
+            require(!map.open && map.walkTo==to,"start current pin travel");
+            for(int i=0;i<150 && map.walkTo>=0;++i)game->update(Tick);
+            require(map.walkTo<0 && !live.moveDestination() && live.room==to &&
+                    distance(live.player.position,center)<.1f && live.stats.rooms==clears &&
+                    live.player.totalHealth()==hp,"return to current pin");
+            std::cout<<"PASS current pin via Travel Here after walking on the deck"<<std::endl;
+        }
     }
 }
 

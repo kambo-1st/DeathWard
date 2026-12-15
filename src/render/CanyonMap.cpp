@@ -596,6 +596,7 @@ void Renderer::drawCanyonMap(const Game &game) {
     const float column=ui.ride().x-left-loc;
     label(status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
     label(name,{left,top+.77f*1.48f*loc,column,1.1f*1.25f*loc},.97f*loc,Cream);
-    control(ui.ride(),mine?"ON FOOT":run.roomClear?"TRAVEL HERE":"IN COMBAT",.71f*loc,!route.empty(),true);
+    control(ui.ride(),mine?"ON FOOT":run.roomClear?"TRAVEL HERE":"IN COMBAT",.71f*loc,
+            Map::canTravel(run,map.selected,route),true);
 }
 }

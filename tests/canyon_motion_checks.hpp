@@ -1,6 +1,7 @@
 #pragma once
 #include "world/CanyonAppearance.hpp"
 #include "world/CanyonEncounter.hpp"
+#include "world/CanyonRoute.hpp"
 #include "world/Dungeon.hpp"
 #include <iomanip>
 #include <iostream>
@@ -45,6 +46,27 @@ inline void samples(bool emit) {
     };
     const float west=.85f+map.height(CanyonCrossing::West);
     const float east=.85f+map.height(CanyonCrossing::East);
+    auto route=[&](const std::string &name,Vector3 start,Vector3 target,bool reaches=true) {
+        const auto points=canyonRoute(mesh,start,target);
+        const auto arrival=points.empty()?start:points.back();
+        if(emit) {
+            std::cout<<"route "<<name;
+            auto print=[](Vector3 p){std::cout<<' '<<p.x<<' '<<p.y-.85f<<' '<<p.z;};
+            print(start);
+            print(target);
+            for(auto p:points)print(p);
+            std::cout<<'\n';
+        }
+        expect((distance(arrival,target)<.001f)==reaches,"route "+name);
+    };
+    route("underpass",{0,.85f,-7},{0,.85f,7});
+    route("climb",{-15,.85f,-12},{-15,west,0});
+    route("descend",{-15,west,0},{-15,.85f,-12});
+    route("deck",{-15,west,0},{15,east,0});
+    route("chute",{15,east,0},{15,.85f,12});
+    route("uphill",{15,.85f,12},{15,east,0},false);
+    route("near",{-14.75f,west,0},{-15,west,0});
+    route("here",{-15,west,0},{-15,west,0});
     expect(walk("road",{0,.85f,-7},0,.125f,112).z>6.99f,"walk under deck");
     expect(walk("stair",{-15,.85f,-12},0,.125f,64).y==west,"ascent");
     expect(walk("return",{-15,west,-4},0,-.125f,64).y<.86f,"return down stairs");
@@ -63,6 +85,9 @@ inline void samples(bool emit) {
         expect(walk("up"+key,start,r.turn()?-.125f:0,r.turn()?0:-.125f,60).y>3,"lookout stairs");
         const auto site=canyonEncounter::cover(r.kind).front();
         const auto centre=r.world(site.x,.85f+r.profile.height,site.y);
+        const auto top=r.world(0,.85f+r.profile.height,0);
+        route("lookout"+key,r.world(0,.85f,14.25f),top);
+        route("cover"+key,r.world(site.x-2,centre.y,site.y),r.world(site.x+2,centre.y,site.y));
         auto p=walk("cover"+key,add(centre,{2,0,.375f}),-.0625f,0,53);
         expect(p.z>centre.z+1.2f && planarDistance(p,centre)>=1.449f,"round cover slide");
     }

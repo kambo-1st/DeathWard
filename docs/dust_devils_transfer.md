@@ -19,6 +19,12 @@
 
 ## Current playable review
 
+**15 December · [Homing map travel](reports/dust-devils/homing/README.md)**
+
+On Windows open `E:\Roughshod\canyon-transfer\homing\Play Route.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/homing --short-dev --site route`. Resume with **Esc**, press **M**, select **Bandit Bluff** and press **Enter**. Walk a few steps across the top. Press **M** and click **Travel Here** without changing the selection. Check the return to the centre, then select **Entrance** for the descent.
+
+The [Linux game survey](reports/dust-devils/homing/arrivals.tsv) reached 2,268 destinations on 186 cleared floors. All 1,733 clear centres were reached. The other 535 had an obstruction at the centre. This is a navigation check with combat skipped. [All ten areas](reports/dust-devils/review.html) remain available for visual review. Use the matching older build for an existing save.
+
 **15 December · [Relay travel across cleared rooms](reports/dust-devils/relay/README.md)**
 
 On Windows open `E:\Roughshod\canyon-transfer\relay\Play Route.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/relay --short-dev --site route`. Resume with Esc, press M and select Bandit Bluff. Return to Entrance by the chute. Use the original build for any earlier live saves.
@@ -604,6 +610,8 @@ Use circles for ground rooms and triangles for elevated rooms. Highlight the cur
 Apply Roughshod's secret-room visibility rules to both maps. Hide concealed connections too, so a stray trail cannot give away a hidden mine. Keep the exhibition HUD and frozen GDS builds unchanged.
 
 ### Navigation check · automated checks passed, visual review open
+
+[Homing](reports/dust-devils/homing/README.md) adds the Dust Devils route search and the option to walk back to the current room’s pin. The [Linux](reports/dust-devils/homing/motion-linux.txt) and [Windows](reports/dust-devils/homing/motion-win.txt) samples compare 14 routes against the original JavaScript. Generated rooms can still need a native detour around obstacles, water or locked approaches. Check the turns and responsiveness at larger room sizes.
 
 [Relay](reports/dust-devils/relay/README.md) adds return trips for seeds 2, 81 and 5 to the generated floor checks. Each starts at a different position in an already cleared room and checks arrival without paying a lock or repeating a fight.
 

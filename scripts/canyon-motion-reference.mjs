@@ -37,6 +37,7 @@ const move=new Function('V','stepFloor','constrain','blocks',
 )(Vector3,trail.stepFloor,trail.constrain,blocks);
 let start,delta,group,total=0,max=0,rise=0;
 const metrics=new Map();
+let routes=0,waypoints=0,drift=0;
 for(const row of rows) {
     const [type,...args]=row.split(' ');
     const [x,y,z,h]=args.map(Number);
@@ -45,6 +46,21 @@ for(const row of rows) {
         const a=rises[rise++];
         Object.assign(a,{x,z:y});
         addCover(a,blocks,Vector3);
+    }
+    if(type==='route') {
+        const [name,...numbers]=args;
+        const points=[];
+        for(let i=0;i<numbers.length;i+=3)points.push(new Vector3(...numbers.slice(i,i+3).map(Number)));
+        const [start,end,...actual]=points;
+        const expected=trail.route(start,end,blocks);
+        assert.equal(actual.length,expected.length,name+' waypoint count');
+        let error=0;
+        for(const [i,p] of expected.entries())error=Math.max(error,p.distanceTo(actual[i]));
+        assert(error<.0002,name+' route error '+error);
+        console.log('route',name,actual.length,'maximum error',error);
+        drift=Math.max(error,drift);
+        ++routes;
+        waypoints+=actual.length;
     }
     if(type==='start') {
         const [name,px,py,pz,dx,dz]=args;
@@ -64,6 +80,8 @@ for(const row of rows) {
 }
 assert.equal(rise,3);
 assert.equal(blocks.length,8);
+assert.equal(routes,14);
+console.log('PASS',routes,'routes,',waypoints,'waypoints, maximum error',drift);
 assert.equal(metrics.size,15);
 assert(total>700);
 for(const {name,steps,error} of metrics.values())console.log(name,steps,'maximum displacement error',error);

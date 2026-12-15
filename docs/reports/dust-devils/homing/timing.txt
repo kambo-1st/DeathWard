@@ -1,0 +1,67 @@
+Seed 15, 150%, 20 tiles, Linux controller timing in milliseconds
+The first four runs measure a whole advanceTravel call, including native detours.
+The final run also lists individual calls at or above 8 ms. Room indices start at zero.
+
+second/15-150.log
+RIDE 15 scale=1.5 floor=8 routes=15 legs=44 steps=34373 centers=12 free=12 survey=39 adapted=5 summed=356.559 max=157.184
+
+check-1.log
+RIDE 15 scale=1.5 floor=8 routes=15 legs=44 steps=34373 centers=12 free=12 survey=39 adapted=5 summed=290.432 max=132.132
+
+check-2.log
+RIDE 15 scale=1.5 floor=8 routes=15 legs=44 steps=34373 centers=12 free=12 survey=39 adapted=5 summed=235.559 max=105.112
+
+check-3.log
+RIDE 15 scale=1.5 floor=8 routes=15 legs=44 steps=34373 centers=12 free=12 survey=39 adapted=5 summed=265.93 max=122.716
+
+timed.log
+WALK seed 15 floor 1 scale 1.500000 rooms 9 boss 20
+LONG survey start 5 dest 1 from 71.8559 -62.4521 ms 16.9739
+LONG center start 5 dest 1 from 71.8559 -62.4521 ms 13.4087
+LONG center start 0 dest 4 from 0.296947 36.4829 ms 8.10906
+LONG center start 4 dest 2 from -0.299873 -36.4836 ms 59.041
+LONG center start 2 dest 4 from -15 0 ms 34.8787
+LONG center start 5 dest 1 from 46.813 -36.0039 ms 12.2768
+LONG center start 0 dest 4 from 0.289278 36.4828 ms 8.01162
+RIDE 15 scale=1.5 floor=1 routes=9 legs=20 steps=14063 centers=5 free=5 survey=8 adapted=12 summed=180.194 max=63.8529
+WALK seed 15 floor 2 scale 1.500000 rooms 10 boss 20
+LONG center start 3 dest 0 from 15 9.09495e-13 ms 28.5959
+LONG center start 4 dest 5 from -73.4494 38.7 ms 8.88735
+LONG survey start 6 dest 4 from -70.9895 111.859 ms 8.44539
+RIDE 15 scale=1.5 floor=2 routes=10 legs=20 steps=14998 centers=8 free=8 survey=16 adapted=4 summed=74.8191 max=29.5944
+WALK seed 15 floor 3 scale 1.500000 rooms 11 boss 20
+LONG center start 2 dest 0 from -15 0 ms 32.8789
+RIDE 15 scale=1.5 floor=3 routes=11 legs=34 steps=26926 centers=9 free=9 survey=31 adapted=3 summed=71.2407 max=34.0045
+WALK seed 15 floor 4 scale 1.500000 rooms 12 boss 20
+LONG survey start 7 dest 5 from 145.06 106.076 ms 10.5486
+LONG center start 7 dest 5 from 145.06 106.076 ms 9.79051
+LONG center start 5 dest 4 from 147.768 34.5033 ms 8.97324
+LONG center start 3 dest 6 from 15 2.9499e-15 ms 53.0753
+LONG survey start 4 dest 5 from 74.8644 35.7897 ms 11.802
+LONG center start 4 dest 5 from 74.8644 35.7897 ms 10.4586
+LONG survey start 5 dest 4 from 147.767 34.4818 ms 8.62751
+LONG survey start 4 dest 5 from 74.8644 35.7897 ms 10.4464
+LONG center start 5 dest 7 from 147.767 34.4818 ms 9.47422
+LONG survey start 7 dest 5 from 145.039 106.075 ms 11.0011
+LONG center start 7 dest 5 from 145.039 106.075 ms 10.6337
+LONG survey start 5 dest 4 from 147.768 34.506 ms 8.02292
+LONG survey start 4 dest 5 from 74.8644 35.7897 ms 10.5617
+LONG center start 5 dest 7 from 147.767 34.4818 ms 9.80098
+RIDE 15 scale=1.5 floor=4 routes=12 legs=32 steps=25277 centers=9 free=9 survey=16 adapted=16 summed=273.078 max=55.1207
+WALK seed 15 floor 5 scale 1.500000 rooms 13 boss 20
+LONG center start 3 dest 1 from 15 0 ms 54.8988
+LONG survey start 5 dest 4 from -72.9535 109.152 ms 8.7584
+LONG survey start 5 dest 4 from -72.9535 109.152 ms 9.0785
+RIDE 15 scale=1.5 floor=5 routes=13 legs=30 steps=23102 centers=10 free=10 survey=26 adapted=4 summed=123.718 max=56.9395
+WALK seed 15 floor 6 scale 1.500000 rooms 14 boss 69
+LONG center start 3 dest 0 from 15 0 ms 49.1409
+RIDE 15 scale=1.5 floor=6 routes=14 legs=32 steps=23603 centers=11 free=11 survey=28 adapted=4 summed=89.9271 max=50.4296
+WALK seed 15 floor 7 scale 1.500000 rooms 15 boss 20
+LONG center start 1 dest 2 from 0.0457015 -37.4477 ms 58.8547
+LONG center start 2 dest 1 from -15 -4.7462e-15 ms 64.9897
+RIDE 15 scale=1.5 floor=7 routes=15 legs=46 steps=35827 centers=12 free=12 survey=41 adapted=5 summed=174.172 max=66.6285
+WALK seed 15 floor 8 scale 1.500000 rooms 15 boss 68
+LONG center start 5 dest 2 from -0.00991771 -37.3179 ms 97.2005
+LONG center start 3 dest 4 from 15 0 ms 83.3482
+RIDE 15 scale=1.5 floor=8 routes=15 legs=44 steps=34373 centers=12 free=12 survey=39 adapted=5 summed=240.688 max=104.129
+PASS 15 scale 1.5 floors 8 visited 99 crossings 193 locked 19 keys 21

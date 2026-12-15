@@ -239,7 +239,8 @@ inline void review(const std::filesystem::path &directory, const std::filesystem
             capture("encounter");
             key(KEY_M);
             require(state.open && state.visible(run,0) && state.visible(run,1) &&
-                    CanyonMap::route(run,0).empty(),"discovery on entry and no combat travel");
+                    CanyonMap::route(run,0).empty() && !CanyonMap::canTravel(run,run.room,{}),
+                    "discovery on entry and no combat travel, including current pin");
             key(KEY_ESCAPE);
         }
         // Clear through real movement and attacks. Step into range if knockback

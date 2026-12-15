@@ -1,0 +1,31 @@
+route underpass 1 maximum error 0
+route climb 1 maximum error 1.3148412136843035e-7
+route descend 1 maximum error 0
+route deck 1 maximum error 2.955552158567798e-8
+route chute 1 maximum error 0
+route uphill 5 maximum error 0
+route near 1 maximum error 1.3148412136843035e-7
+route here 1 maximum error 1.3148412136843035e-7
+route lookout0 1 maximum error 1.9073486345888568e-7
+route cover0 4 maximum error 1.9073486345888568e-7
+route lookout1 1 maximum error 0
+route cover1 3 maximum error 0
+route lookout2 1 maximum error 9.536743172944284e-8
+route cover2 3 maximum error 9.536743172944284e-8
+PASS 14 routes, 25 waypoints, maximum error 1.9073486345888568e-7
+road 112 maximum displacement error 0
+stair 64 maximum displacement error 1.7522328477070914e-7
+return 64 maximum displacement error 1.7522328477070914e-7
+deck 43 maximum displacement error 3.374401509326219e-7
+railing 66 maximum displacement error 3.5614008098150407e-7
+slide 22 maximum displacement error 3.063043871875948e-7
+reverse 22 maximum displacement error 0
+stair-edge 45 maximum displacement error 1.7522328477070914e-7
+basin 62 maximum displacement error 0.000001357440720921693
+up0 60 maximum displacement error 3.496805831559868e-7
+cover0 53 maximum displacement error 0.00003353511665813758
+up1 60 maximum displacement error 1.9868214939933182e-7
+cover1 53 maximum displacement error 0.00003431290853260264
+up2 60 maximum displacement error 3.1789143895011307e-7
+cover2 53 maximum displacement error 0.000018909641689184774
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264

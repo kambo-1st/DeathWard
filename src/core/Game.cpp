@@ -1,4 +1,6 @@
 #include "world/CanyonAppearance.hpp"
+#include "world/CanyonRoute.hpp"
+#include "world/PedestalGeometry.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
 #include "core/ExhibitionConfig.hpp"
@@ -1947,6 +1949,71 @@ void Game::updateHub(float dt) {
     }
     updateCamera(dt);
 }
+void CanyonMap::advanceTravel(Simulation &run,bool manual) {
+    auto stop=[&] {
+        run.stopClickMovement();
+        walkTo=legRoom=-1;
+        corners.clear();
+    };
+    if(manual || !run.roomClear) {stop();return;}
+    if(run.moveDestination())return;
+
+    const auto &arena=run.arena;
+    const auto links=route(run,walkTo);
+    if(!canTravel(run,walkTo,links)) {stop();return;}
+    const int passage=links.empty()?-1:links.front();
+    const int side=passage>=0 && arena.passages[passage].rooms[0]==run.room?1:0;
+    const int next=passage<0?run.room:arena.passages[passage].rooms[side];
+    auto follow=[&] {
+        const auto point=corners.back();
+        corners.pop_back();
+        run.walkWithoutInteraction(point);
+        return run.moveDestination().has_value();
+    };
+    if(!corners.empty() && (legRoom==next || legRoom==run.room) && follow())return;
+    corners.clear();
+    if(run.room==walkTo && legRoom==walkTo) {stop();return;}
+    legRoom=next;
+
+    // main.js toggleAtlas plans one route to each successive room centre.
+    // Check Roughshod's generated props, water and gates on every segment.
+    // A best-effort partial trail from the source isn't an arrival.
+    const auto center=arena.rooms[next].center;
+    const auto from=run.player.position;
+    constexpr float radius=pedestalGeometry::PlayerRadius;
+    const bool clearPin=!arena.blocked(center,radius);
+    if(clearPin) {
+        auto path=canyonRoute(*arena.canyon->basin(),from,center);
+        auto previous=from;
+        bool valid=!path.empty() && distance(path.back(),center)<.45f;
+        for(auto point:path) {
+            if(!valid || arena.blocked(point,radius) || !arena.clear(previous,point,radius)) {
+                valid=false;
+                break;
+            }
+            previous=point;
+        }
+        if(valid) {
+            corners.assign(path.rbegin(),path.rend());
+            if(follow())return;
+            corners.clear();
+        }
+    }
+
+    // Native obstacles can require a detour or occupy the pin. The physical
+    // approach used by manual crossings stays available in either case.
+    if(clearPin || passage<0 || !arena.isCanyonFloor() || passage<=CanyonCrossing::Chute)
+        run.walkWithoutInteraction(center);
+    if(passage>=0 && arena.isCanyonFloor() && !run.moveDestination()) {
+        run.walkWithoutInteraction(arena.doorApproach(passage,side));
+        if(!run.moveDestination()) {
+            const auto approach=arena.doorApproach(passage,1-side);
+            if(distance(from,approach)>.05f)run.walkWithoutInteraction(approach);
+        }
+    }
+    if(!run.moveDestination())stop();
+}
+
 bool Game::updateCanyonMap() {
     auto &map=canyonMap;
     const auto mouse=GetMousePosition();
@@ -1980,7 +2047,7 @@ bool Game::updateCanyonMap() {
         map.reveal=!map.reveal;
         if (!map.visible(*run,map.selected,mines)) map.selected=CanyonMap::location(*run,mines);
     } else if (pressed(controls.ride()) || IsKeyPressed(KEY_ENTER)) {
-        if (!CanyonMap::route(*run,map.selected).empty()) {
+        if (CanyonMap::canTravel(*run,map.selected,CanyonMap::route(*run,map.selected))) {
             const int goal=map.selected;
             map={};
             map.walkTo=goal;
@@ -2345,34 +2412,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
         if (canyonMap.walkTo>=0) {
             const bool manual=length(input.movement)>.01f || input.dodge || input.interact || input.fire ||
                               input.standStill || input.moveTarget || input.doorTarget || input.placeDynamite;
-            if (manual || !run->roomClear) {
-                run->stopClickMovement();
-                canyonMap.walkTo=-1;
-            } else if (!run->moveDestination()) {
-                const auto legs=CanyonMap::route(*run,canyonMap.walkTo);
-                if (legs.empty()) canyonMap.walkTo=-1;
-                else {
-                    const auto &arena=run->arena;
-                    const int passage=legs.front();
-                    const auto &link=arena.passages[size_t(passage)];
-                    const int side=link.rooms[0]==run->room ? 1 : 0;
-                    const int next=link.rooms[side];
-                    const bool centre=!arena.isCanyonFloor() || passage<=CanyonCrossing::Chute;
-                    if (centre) run->walkWithoutInteraction(arena.rooms[size_t(next)].center);
-                    // A generated room can have a solid centre. On large floors
-                    // the stair graph may also need the ground route to its foot.
-                    // Each stop returns here to recheck seals and manual input.
-                    if (arena.isCanyonFloor() && !run->moveDestination()) {
-                        run->walkWithoutInteraction(arena.doorApproach(passage,side));
-                        if (!run->moveDestination()) {
-                            const auto approach=arena.doorApproach(passage,1-side);
-                            if (distance(run->player.position,approach)>.05f)
-                                run->walkWithoutInteraction(approach);
-                        }
-                    }
-                    if (!run->moveDestination()) canyonMap.walkTo=-1;
-                }
-            }
+            canyonMap.advanceTravel(*run,manual);
         }
         advanceRun(dt,input);
     } catch (const std::exception &e) {
