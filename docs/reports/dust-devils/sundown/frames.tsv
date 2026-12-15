@@ -1,0 +1,9 @@
+frame	changed_rgb_pixels	changed_above_4	outside_view_above_4	max_channel_delta	linux_windows_mean_absolute_channel_delta
+0	3074	836	0	136	0.1339
+10	2997	839	0	137	0.1337
+20	3331	910	0	138	0.1253
+21	3262	925	0	137	0.1255
+35	2548	703	0	134	0.1304
+65	3173	833	0	139	0.1343
+10-helpers	1	0	0	1	0.1468
+35-helpers	0	0	0	0	0.1452

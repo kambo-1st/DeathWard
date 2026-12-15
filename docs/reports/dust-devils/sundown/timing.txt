@@ -1,0 +1,17 @@
+VOLLEY tick 96 frame 0 fired 0 live shots 0
+VOLLEY tick 116 frame 10 fired 0 live shots 0
+VOLLEY tick 136 frame 20 fired 0 live shots 0
+VOLLEY tick 138 frame 21 fired 1 live shots 13
+VOLLEY tick 166 frame 35 fired 1 live shots 8
+VOLLEY tick 226 frame 65 fired 1 live shots 2
+PASS identical timeline for Compass Linux, Sundown Linux and Sundown Windows
+linux
+BOAR frame 10 helpers 0 guide pixels 0
+BOAR frame 10 helpers 1 guide pixels 3173
+BOAR frame 35 helpers 0 guide pixels 0
+BOAR frame 35 helpers 1 guide pixels 2795
+win
+BOAR frame 10 helpers 0 guide pixels 0
+BOAR frame 10 helpers 1 guide pixels 2117
+BOAR frame 35 helpers 0 guide pixels 0
+BOAR frame 35 helpers 1 guide pixels 1845

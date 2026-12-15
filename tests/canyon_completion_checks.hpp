@@ -546,6 +546,7 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
             if(renderer&&depth>0)std::filesystem::copy_file(path,out/(label+".save"),
                                                            std::filesystem::copy_options::overwrite_existing);
             int bossTicks=0;
+            int volleyStart=0,volleyFrame=-1;
             std::map<int,int> orbitSamples,combatTicks;
             std::set<EntityId> splitChildren;
             std::set<std::string> seenViews;
@@ -1057,6 +1058,32 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                     if(++bossTicks==1)checkpointFight(label+"-boss");
                     if(!renderer)continue;
                     if(bossTicks==150)capture(label+"-boss");
+                    // Track the same volley in the opening fight, including the
+                    // recovery frames the controller still calls Windup.
+                    if(seed==42 && depth==0 && volleyFrame<65) {
+                        const auto *boar=s.boss();
+                        if(boar && boar->monstro && boar->monstro->action==MonstroAction::Spit &&
+                           boar->monstro->frame>volleyFrame) {
+                            const auto &r=*boar->monstro;
+                            if(!r.frame)volleyStart=bossTicks;
+                            require(!game.visualSettings.visualHelpers && boar->state==EnemyState::Windup &&
+                                    r.fired==(r.frame>=21) && bossTicks-volleyStart==2*r.frame,"volley timing");
+                            volleyFrame=r.frame;
+                            if(r.frame==0||r.frame==10||r.frame==20||r.frame==21||r.frame==35||r.frame==65) {
+                                const auto shots=std::count_if(s.projectiles.begin(),s.projectiles.end(),
+                                    [](const Projectile &p){return p.alive && p.hostile;});
+                                std::cout<<"VOLLEY tick "<<bossTicks<<" frame "<<r.frame<<" fired "<<r.fired
+                                         <<" live shots "<<shots<<std::endl;
+                                const auto name=label+"-volley-"+std::to_string(r.frame);
+                                capture(name);
+                                if(r.frame==10||r.frame==35) {
+                                    game.visualSettings.visualHelpers=true;
+                                    capture(name+"-helpers");
+                                    game.visualSettings.visualHelpers=false;
+                                }
+                            }
+                        }
+                    }
                     for(const auto &e:s.enemies)if(e.alive&&e.kind==EnemyKind::Boss) {
                         if(e.monster.type==906&&e.state!=EnemyState::Teleporting&&
                            planarDistance(s.player.position,e.position)<8) {
@@ -1070,6 +1097,7 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                     }
                 }
             }
+            if(renderer && seed==42 && depth==0)require(volleyFrame==65,"complete opening volley");
             if(renderer && seed==879 && depth==7)require(capturedCopper,"exposed copper checkpoint");
             if(renderer && seed==43 && depth==3)require(shellSamples==2,"both shell checkpoints");
             if(renderer && seed==43 && depth==5)

@@ -1704,7 +1704,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             if(visualHelpers&&e.friendly)DrawCircle3D({e.position.x,.07f,e.position.z},e.radius+.1f,{1,0,0},90,Teal);
             if (visualHelpers && e.id == hoveredEnemy && !(e.adultLeech&&e.adultLeech->intangible))
                 DrawCircle3D({e.position.x, 0.08f, e.position.z}, e.radius + 0.25f, {1, 0, 0}, 90, Rust);
-            if (room == run.room&&!e.friendly)
+            // The boar dips its head before the volley. The generic Windup
+            // circle would persist for 45 more frames after release.
+            if (room == run.room && !e.friendly && (visualHelpers || !enemyModels_.playsBoarVolley(e)))
                 enemyWarning(e, run, visualHelpers);
             const auto *partner = partnerOf(e);
             if (e.monster == monsterId(89) && e.partner) {

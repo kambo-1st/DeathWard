@@ -536,6 +536,13 @@ class EnemyModels {
         if(choice && choice->attached() && !props_.ready(e))return false;
         return choice && (choice->sentry ? sentry_.ready() : assets_[size_t(choice->slot)].model.loaded());
     }
+    bool playsBoarVolley(const Enemy &e) const {
+        if(!canyon_ || !e.monstro || e.monstro->action!=MonstroAction::Spit)return false;
+        const auto choice=appearance(e);
+        if(!choice || !choice->hoppingBoss)return false;
+        const auto &model=assets_[size_t(choice->slot)].model;
+        return model.loaded() && model.clipDuration("Idle")>0 && model.clipDuration("Attack")>0;
+    }
     std::optional<Box> conservativeBounds(const Enemy &e) const {
         const auto choice=appearance(e);
         if(!choice||choice->sentry||!ready(e))return {};

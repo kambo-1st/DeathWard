@@ -90,6 +90,45 @@ inline Enemy castMember(const MechanicsLibrary &content,const CastView &v) {
 namespace dw {
 struct CanyonActorChecks {
     using Section=CanyonCrossing::Section;
+    static void boarGuide(Game &game,Renderer &renderer,Enemy &e) {
+        using junction::require;
+        const auto original=e;
+        require(!game.visualSettings.visualHelpers,"default boar helpers");
+        e.bossKind=BossKind::Isaac;
+        e.bossAttack=1;
+        e.monstro->action=MonstroAction::Spit;
+        auto fallback=std::make_unique<EnemyModels>();
+        fallback->setCanyonPresentation(true);
+        require(!fallback->playsBoarVolley(e),"unloaded boar needs warning");
+        require(fallback->prepare(e) && fallback->playsBoarVolley(e),"animated canyon volley");
+        fallback->setCanyonPresentation(false);
+        require(!fallback->playsBoarVolley(e),"retain ordinary boss warning");
+        // The animation uses the controller frame. Vary only the generic
+        // warning state, so outlines and other enabled helpers cancel out.
+        auto render=[&](EnemyState state) {
+            e.state=state;
+            BeginDrawing();
+            renderer.draw(game);
+            rlDrawRenderBatchActive();
+            auto image=LoadImageFromScreen();
+            auto *pixels=LoadImageColors(image);
+            std::vector<Color> copy(pixels,pixels+image.width*image.height);
+            UnloadImageColors(pixels);UnloadImage(image);EndDrawing();
+            return copy;
+        };
+        for(int frame:{10,35})for(bool helpers:{false,true}) {
+            e.monstro->frame=frame;
+            e.monstro->fired=frame>=21;
+            game.visualSettings.visualHelpers=helpers;
+            const auto control=render(EnemyState::Ready),actual=render(EnemyState::Windup);
+            int drawn=0;
+            for(size_t i=0;i<actual.size();++i)if(ColorToInt(actual[i])!=ColorToInt(control[i]))++drawn;
+            std::cout<<"BOAR frame "<<frame<<" helpers "<<helpers<<" guide pixels "<<drawn<<std::endl;
+            require(helpers?drawn>20:drawn==0,"boar guide toggle");
+        }
+        e=original;
+        game.visualSettings.visualHelpers=false;
+    }
     static void guides(const Simulation &s,const Enemy &e,bool signalling=true) {
         using junction::require;
         const Camera3D camera{add(e.position,{10,20,10}),e.position,{0,1,0},32,CAMERA_ORTHOGRAPHIC};
@@ -1874,6 +1913,10 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         if(!out.empty())CanyonCliffCapture::frame(out/(name+"-roughshod.png"));
         else EndDrawing();
         require(snapshot()==before,"rendering changed simulation "+name);
+        if(name=="boar") {
+            CanyonActorChecks::boarGuide(game,renderer,e);
+            require(snapshot()==before,"boar guide control leaked");
+        }
         if(firelight) {
             // Inactive-room control at precisely the same pose and time.
             // No simulation step. The visible camp and halo must remain.

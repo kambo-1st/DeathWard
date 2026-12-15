@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Read the boar’s attack</title>
+<style>
+*{box-sizing:border-box}
+body{background:#121c1d;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1160px;margin:auto;padding:20px}
+a{color:#93e5d4}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-bottom:1px solid #405456;padding-bottom:16px;color:#edb667}
+h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;margin:26px 0 12px}
+nav{justify-content:flex-start;margin:22px 0 14px}
+button,select{background:#1c3133;color:inherit;border:1px solid #647675;border-radius:4px;padding:8px 11px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffcf74;color:#162120;border-color:#ffcf74}
+button:hover,select:hover{border-color:#ffcf74}
+button:focus-visible,select:focus-visible{outline:2px solid #8ce3cb}
+p{max-width:80ch;color:#d0d5c9}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}img{display:block;width:100%;height:auto;aspect-ratio:544/288}
+figcaption{padding:10px 0;color:#ffcf74}
+footer{margin-top:24px;color:#a6bab3;font-size:14px}
+@media(max-width:720px){body{padding:12px}main{grid-template-columns:1fr;gap:2px}button,select{font-size:14px;padding:7px 8px}}
+</style>
+<header>Roughshod &nbsp; / &nbsp; Seed 42 · First guardian<a href="../review.html">Canyon playtest ↗</a></header>
+<h1>Read the boar’s attack</h1>
+<p>Follow the head and front legs as the boar turns toward the player. The first volley leaves 0.70 seconds into the attack. Check whether the gesture gives you time to dodge.</p>
+<nav aria-label="Attack frame"></nav>
+<label>Compare with <select id="pair">
+<option value="before">Compass · Linux</option>
+<option value="win">Sundown · Windows</option>
+<option value="helpers">Helper guides on · Linux</option>
+<option value="win-helpers">Helper guides on · Windows</option>
+</select></label>
+<main>
+<figure><figcaption>Sundown · Linux · Helpers off</figcaption><img id="live" alt="Boar attack with helpers off"></figure>
+<figure><figcaption id="label"></figcaption><img id="other" alt="Same moment in the comparison build"></figure>
+</main>
+<p id="info" aria-live="polite"></p>
+<footer><a href="guardian.png">Full fight screenshot ↗</a><a href="README.md">Measurements ↗</a><span>Windows · Play Guardian.cmd · Esc to resume</span></footer>
+<script>
+const shots=[[0,'Start',0],[10,'Windup',0],[20,'Head down',0],[21,'Release',13],[35,'Recovery',8],[65,'Last frame',2]];
+const pair=document.getElementById('pair');
+const buttons=shots.map(([frame,label])=>{
+  const b=document.createElement('button');
+  b.id='frame-'+frame;b.textContent=label;b.onclick=()=>show(frame);
+  document.querySelector('nav').append(b);
+  return b;
+});
+let current=10;
+function show(frame) {
+  const helpers=pair.value.endsWith('helpers');
+  const available=f=>!helpers || f===10 || f===35;
+  if(!available(frame))frame=frame<21?10:35;
+  current=frame;
+  const win=pair.value.startsWith('win');
+  buttons.forEach((b,i)=>{
+    b.hidden=!available(shots[i][0]);
+    b.setAttribute('aria-pressed',String(shots[i][0]===frame));
+  });
+  document.getElementById('live').src='linux-'+frame+'.png';
+  document.getElementById('other').src=(win?'win':helpers?'linux':'before')+'-'+frame+(helpers?'-helpers':'')+'.png';
+  document.getElementById('label').textContent=pair.selectedOptions[0].textContent+(helpers?'':' · Helpers off');
+  const count=shots.find(row=>row[0]===frame)[2];
+  document.getElementById('info').textContent='Frame '+frame+' · '+(frame/30).toFixed(2)+' s · '+count+' hostile shots in play. '+
+    (frame===21?'At release the shots overlap each other under the boar.':frame>21?'The boar is recovering. The old ring stays visible until this animation ends.':'Watch the snout angle. The white flash marks damage from the player.');
+}
+pair.onchange=()=>show(current);
+show(current);
+</script>
+</html>
