@@ -34,13 +34,13 @@ inline void layoutDeck(const C &crossing,uint64_t seed,Emit emit) {
     const Color oak{102,52,37,255},pine{188,112,55,255},iron{56,34,42,255};
     CliffRandom random{uint32_t(seed)^0x4445434bU};
     const auto y=[&](float x){return crossing.deck(x);};
-    for(int i=0;i<30;++i) {
-        const float u=float(-6.3+(i+.5)*.42);
-        const float angle=std::atan2(y(u+.19f)-y(u-.19f),.38f);
-        emit(Member::Plank,i%4?pine:Color{155,83,39,255},Vector3{u,y(u)-.095f,0},
-             Vector3{.409f,.19f,float(3.28+random()*.26)},angle);
+    for(int i=0;i<canyonBoards::Count;++i) {
+        using namespace canyonBoards;
+        const auto [u,level,angle]=plank(crossing,i);
+        emit(Member::Plank,i%4?pine:Color{155,83,39,255},Vector3{u,level-HalfThickness,0},
+             Vector3{.409f,2*HalfThickness,float(3.28+random()*.26)},angle);
         for(int side:{-1,1})
-            emit(Member::Bolt,iron,Vector3{u,y(u)+.013f,side*1.28f},Vector3{.094f,.03f,.094f},0.f);
+            emit(Member::Bolt,iron,Vector3{u,level+BoltHeight,side*BoltZ},Vector3{2*BoltRadius,.03f,2*BoltRadius},0.f);
     }
     for(int side:{-1,1})for(int j=0;j<=6;++j) {
         const float u=float(-6+j*2), z=side*1.56f;
@@ -242,17 +242,18 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
     };
     const Color oak{102,52,37,255},pine=rise?Color{191,118,63,255}:Color{188,112,55,255};
     if(slide) {
+        using namespace canyonBoards;
         for(int k=-3;k<=3;++k)
-            timber(parts.tread,k%2?pine:Color{176,99,48,255},{k*.45f,h*.5f-.09f,lip+run*.5f},
-                   {.44f,.17f,length+.12f},true);
+            timber(parts.tread,k%2?pine:Color{176,99,48,255},{k*.45f,h*.5f-ChuteInset,lip+run*.5f},
+                   {.44f,ChuteThickness,length+.12f},true);
         for(int j=0;j<3;++j)for(int side:{-1,1}) {
             // Centre each raised chevron on the inclined boards.
             auto mark=[&](Vector3 q){
-                const float ca=std::cos(.6f),sa=side*std::sin(.6f);
-                const float u=q.x*.86f,v=q.y*.04f,w=q.z*.16f;
+                const float ca=std::cos(MarkAngle),sa=side*std::sin(MarkAngle);
+                const float u=q.x*MarkSize.x,v=q.y*MarkSize.y,w=q.z*MarkSize.z;
                 const float z=w*ca-u*sa;
-                return world({side*.34f+u*ca+w*sa,h*(.78f-.24f*j)+.05f+c*v-s*z,
-                              lip+run*(.22f+.24f*j)+s*v+c*z});
+                return world({side*MarkX+u*ca+w*sa,h*(.78f-.24f*j)+MarkHeight+c*v-s*z,
+                              markZ(j)+s*v+c*z});
             };
             for(const auto &f:parts.tread.triangles)
                 result.add(mark(f[0]),mark(f[1]),mark(f[2]),{255,207,110,255});

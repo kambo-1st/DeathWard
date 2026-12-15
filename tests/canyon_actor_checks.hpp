@@ -1332,12 +1332,12 @@ struct CanyonActorChecks {
     }
     // Cast straight down through all sole vertices. The raised leg can
     // leave the boards. Check the supporting foot against the actual mesh.
-    static float boots(const Model &model,Vector3 position,float yaw,float scale,const Section &section) {
+    static float boots(const Model &model,Vector3 position,float yaw,float scale,const Section &section,bool chute=false) {
         const auto matrix=MatrixMultiply(model.transform,MatrixMultiply(MatrixMultiply(
             MatrixScale(scale,scale,scale),MatrixRotateY(yaw)),MatrixTranslate(position.x,position.y,position.z)));
-        return boots(model,matrix,position.y,section);
+        return boots(model,matrix,position.y,section,chute);
     }
-    static float boots(const Model &model,const Matrix &matrix,float rootY,const Section &section) {
+    static float boots(const Model &model,const Matrix &matrix,float rootY,const Section &section,bool chute=false) {
         float closest=100;
         for(int i=0;i<model.meshCount;++i) {
             const auto &m=model.meshes[i];
@@ -1347,7 +1347,9 @@ struct CanyonActorChecks {
                 if(p.y>rootY+.54f)continue;
                 float top=-100;
                 for(float offset:{0.f,-.02f,.02f}) {
-                    Ray ray{{p.x+offset,8,p.z+offset},{0,-1,0}};
+                    // Across a longitudinal chute seam, the neighbouring
+                    // board is at the same z. A diagonal retry looks uphill.
+                    Ray ray{{p.x+offset,8,p.z+(chute?0:offset)},{0,-1,0}};
                     for(const auto &f:section.triangles) {
                         if((f[0].z>ray.position.z && f[1].z>ray.position.z && f[2].z>ray.position.z) ||
                            (f[0].z<ray.position.z && f[1].z<ray.position.z && f[2].z<ray.position.z) ||
@@ -1861,9 +1863,96 @@ struct CanyonActorChecks {
         std::cout<<"PASS enemy stair poses "<<samples<<" corrected "<<corrected<<" lowest "<<lowest
                  <<" change "<<peak<<" restores "<<restores<<" bones "<<bones<<" stretch "<<stretch<<std::endl;
     }
+    // Sample the mesh independently of the equations used to support a boot.
+    // Include both edges of each plank, the fastener caps and all six arms
+    // of the yellow markings. Omit the handrails and their supports.
+    static void inclinedBoards(const Simulation &sim,const crossingArt::Parts &mesh) {
+        using junction::require;
+        using C=CanyonCrossing;
+        const auto &c=*sim.arena.canyon->basin()->crossing;
+        auto deck=mesh.deck;
+        deck.triangles.resize(30*(mesh.tread.triangles.size()+2*mesh.bolt.triangles.size()));
+        crossingArt::Guards rails;
+        const auto chute=crossingArt::approach(mesh,c,nullptr,true,&rails);
+        const canyonBoards::DeckSurface fitted(c);
+        require(chute.triangles.size()==13*mesh.tread.triangles.size(),"slide timbers and marks");
+        for(bool bridge:{true,false}) {
+            const auto &wood=bridge?deck:chute;
+            float worst=0;
+            int samples=0;
+            for(const auto &f:wood.triangles)for(int i=0;i<=4;++i)for(int j=0;j<=4-i;++j) {
+                const auto p=add(f[0],add(mul(sub(f[1],f[0]),i*.25f),mul(sub(f[2],f[0]),j*.25f)));
+                const auto y=bridge?fitted.topAt(p):canyonBoards::chuteTop(p,c.height(C::East));
+                worst=std::max(worst,p.y-y);
+                ++samples;
+            }
+            std::cout<<"TIMBERS "<<(bridge?"deck":"chute")<<" samples "<<samples<<" penetration "<<worst<<std::endl;
+            require(worst<.00001f,"mesh above sole support");
+        }
+        for(int i=-60;i<=60;++i) {
+            const float x=i*.1f;
+            require(!CanyonFooting::at(&c,{x,.85f,0}) && CanyonFooting::at(&c,{x,c.deck(x)+.85f,0}).span==&c,
+                    "overlapping road and bridge");
+        }
+        // The chute is one-way. Only the span can be crossed in reverse.
+        for(int route:{1,-1,0})for(int mode=0;mode<4;++mode) {
+            auto trial=std::make_unique<Simulation>(sim);
+            auto &s=*trial;
+            const bool bridge=route!=0;
+            const int from=route==1?C::West:C::East;
+            const int to=bridge?(route==1?C::East:C::West):s.arena.passages[C::Chute].rooms[1];
+            for(int room:{to,from}) {
+                s.jumpDebug(room);
+                if(!s.roomClear)s.clearRoomDebug();
+            }
+            auto &p=s.player;
+            const Vector3 forward=bridge?Vector3{float(route),0,0}:Vector3{0,0,1};
+            const float side=mode==1?.8f:mode==2?-.8f:0;
+            p.position=bridge?Vector3{-6.6f*route,c.height(from)+.85f,side}:
+                              Vector3{C::Offset+side,c.height(from)+.85f,C::Ledge-.7f};
+            p.velocity={};
+            p.facing=forward;
+            s.stopClickMovement();
+            PlayerModel actor;
+            actor.update(s);
+            auto progress=[&]{return bridge?p.position.x*route:p.position.z-C::Ledge;};
+            const float end=bridge?6.6f:C::Run+.6f;
+            int hits=0,boosted=0;
+            float low=100,peak=0,step=0,previous=0;
+            for(int i=0;i<270 && progress()<end;++i) {
+                Input in;
+                in.movement=forward;
+                in.fire=mode==1;
+                in.aimDirection=in.fire?Vector3{forward.z,0,-forward.x}:forward;
+                in.aim=add(p.position,mul(*in.aimDirection,4));
+                if(mode>=2 && !boosted && progress()>(bridge?-2.f:.45f)) {
+                    in.dodge=true;
+                    if(mode==3)in.movement={};
+                }
+                s.step(in);
+                actor.update(s);
+                if(p.dodge>0)++boosted;
+                const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
+                const auto gap=boots(actor.model_,actor.drawTransform(p),p.position.y+actor.floorOffset_-.85f,
+                                     bridge?deck:chute,!bridge);
+                if(gap<10) {
+                    ++hits;
+                    low=std::min(low,gap);
+                }
+                peak=std::max(peak,lift);
+                if(i)step=std::max(step,std::abs(lift-previous));
+                previous=lift;
+            }
+            std::cout<<"SPAN "<<route<<" mode "<<mode<<" travel "<<progress()<<" poses "<<hits<<" lowest "<<low
+                     <<" peak "<<peak<<" change "<<step<<" dodge "<<boosted<<std::endl;
+            require(progress()>=end && hits>=20 && (mode<2?!boosted:boosted>=9),"span input or motion stopped");
+            require(low>=-.001f && peak<CanyonFooting::MaxLift,"boots through fitted boards");
+        }
+    }
     static void footing(Simulation &sim,EnemyModels &models) {
         const auto &crossing=*sim.arena.canyon->basin()->crossing;
         const auto mesh=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,sim.arena.visualSeed);
+        inclinedBoards(sim,mesh);
         auto e=junction::castMember(*sim.content,{"feet",10,1,1,0,0,0,0});
         const auto choice=*models.selection(e);
         auto &asset=models.assets_[size_t(choice.slot)];
@@ -1903,8 +1992,8 @@ struct CanyonActorChecks {
                 prevP=extraP;prevE=extraE;
                 const auto &skin=asset.model.asset_;
                 at.y+=skin.floor*scale;
-                const auto hero=boots(actor.model_,add(p.position,{0,actor.floorOffset_-.85f,0}),actor.yaw_,actor.scale_,surface);
-                const auto foe=boots(skin.model,at,std::atan2(e.facing.x,e.facing.z),scale,surface);
+                const auto hero=boots(actor.model_,add(p.position,{0,actor.floorOffset_-.85f,0}),actor.yaw_,actor.scale_,surface,route==3);
+                const auto foe=boots(skin.model,at,std::atan2(e.facing.x,e.facing.z),scale,surface,route==3);
                 minP=std::min(minP,hero);maxP=std::max(maxP,hero);
                 minE=std::min(minE,foe);maxE=std::max(maxE,foe);
             }
@@ -1913,9 +2002,9 @@ struct CanyonActorChecks {
             const float allowed=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps)+.01f:
                 route==1?.11f:route==3?.08f:crossing.height(CanyonCrossing::West)/(2*CanyonFooting::WestSteps)+.01f;
             junction::require(std::max({-minP,maxP,-minE,maxE})<allowed,"boot contact "+std::to_string(route));
-            if(route!=1 && route!=3)junction::require(std::min(minP,minE)>=-.001f,"boot below a stair tread");
             junction::require(std::max(stepP,stepE)<.10f,"boot discontinuity "+std::to_string(route));
             std::cout<<"SUPPORT "<<route<<" player "<<minP<<" / "<<maxP<<" enemy "<<minE<<" / "<<maxE<<" largest lift change "<<stepP<<" / "<<stepE<<std::endl;
+            junction::require(std::min(minP,minE)>=-.001f,"boot below fitted timber");
         }
     }
 };
@@ -1942,7 +2031,7 @@ inline void stairReview(const std::filesystem::path &directory,const std::filesy
     CanyonActorChecks::footing(*floor.run,models);
     models.unload();
 }
-enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife, Pursuit };
+enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife, Pursuit, Span };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -2169,6 +2258,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     const bool firelight=mode==CastReview::Firelight;
     const bool outlaw=mode==CastReview::Outlaw;
     const bool pursuit=mode==CastReview::Pursuit;
+    const bool span=mode==CastReview::Span;
     const bool wildlife=mode==CastReview::Wildlife;
     // Same actor, lens and spot for every heading, then exercise the
     // shared jacket mesh with flash, champion and status colours.
@@ -2210,6 +2300,15 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"return",10,1,1,-15,-9.2f,-15,-12.2f}, {"last",10,0,1,-15,-11.42f,-15,-14.42f}
     };
     if(pursuit)views=stairViews;
+    // Sample both slopes of the elevated span and the three raised marks
+    // on the one-way chute. The road below must never pick up deck support.
+    const CastView spanViews[]={
+        {"west-end",10,0,1,-5.24f,0,-2.24f,0,true}, {"west-span",10,1,1,-2.1f,0,.9f,0,true},
+        {"east-span",10,0,1,2.1f,0,-.9f,0,true}, {"east-end",10,1,1,5.24f,0,2.24f,0,true},
+        {"top-mark",10,0,1,15.28f,7.276f,15,10.276f}, {"mid-mark",10,1,1,15.34f,8.668f,15,11.668f},
+        {"low-mark",10,0,1,15.32f,10.06f,15,13.06f}, {"beneath",10,1,1,2.1f,0,-.9f,0}
+    };
+    if(span)views=spanViews;
     if(mode==CastReview::Visibility)views=contrastViews;
     if(firelight)views=fireViews;
     if(mode!=CastReview::All)require(!out.empty(),"comparison needs output");
@@ -2266,9 +2365,19 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             else require(std::abs(size.y-2.01292566f*factor)<.00005f,"guard height "+name);
         }
         if(v.type==10 || v.type==244 || v.type==278 || v.type==56 || v.type==39 || CanyonEnemyProps::thrower(e)) {
-            require(std::abs(size.y-(v.role==2?2.31468335f:2.01292566f))<.00005f,"upright height "+name);
-            const bool step=CanyonFooting::at(&crossing,e.position).treads>0;
-            require(step ? bottom>0 && bottom<.35f : std::abs(bottom-.000286425f)<.00005f,
+            const auto support=CanyonFooting::at(&crossing,e.position);
+            float upright=size.y;
+            if(support.chute) {
+                // Bending the supporting knee changes the head-to-boot span.
+                // Check the original rig's scale before posing it on the mark.
+                models.setCanyonPresentation(true,nullptr,s.content.get());
+                const auto flat=models.bounds(e);
+                require(bool(flat),"unadjusted slide pose "+name);
+                upright=flat->max.y-flat->min.y;
+                models.setCanyonPresentation(true,&crossing,s.content.get());
+            }
+            require(std::abs(upright-(v.role==2?2.31468335f:2.01292566f))<.00005f,"upright height "+name);
+            require(support ? bottom>0 && bottom<.35f : std::abs(bottom-.000286425f)<.00005f,
                     "upright sole "+name);
         }
         if(v.role==3)require(std::max({size.x,size.y,size.z})>4,"boss extent "+name);
@@ -2285,9 +2394,10 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         models.setCanyonPresentation(true,&crossing,s.content.get());
         std::cout<<"CAST "<<name<<" size "<<size.x<<","<<size.y<<","<<size.z<<" sole "<<bottom<<std::endl;
         const auto turn=&v-views.data();
-        const float yaw=pursuit ? (turn<4?0.f:Pi) : wildlife || (outlaw && turn<16) ? float(turn%8)*Pi/4 : 0;
-        const bool moving=pursuit || (outlaw && turn>=8 && turn<16);
-        if(outlaw || wildlife || pursuit) {
+        const float yaw=span ? (turn<2?Pi*.5f:turn<4?-Pi*.5f:0.f) :
+            pursuit ? (turn<4?0.f:Pi) : wildlife || (outlaw && turn<16) ? float(turn%8)*Pi/4 : 0;
+        const bool moving=pursuit || span || (outlaw && turn>=8 && turn<16);
+        if(outlaw || wildlife || pursuit || span) {
             e.facing={std::sin(yaw),0,std::cos(yaw)};
             if(moving) {
                 e.velocity=mul(e.facing,3);
@@ -2346,7 +2456,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         });
         if(&v!=views.data())manifest<<",\n";
         manifest<<"{\"name\":\""<<name<<"\"";
-        if(outlaw || wildlife || pursuit)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
+        if(outlaw || wildlife || pursuit || span)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
         if(firelight)manifest<<",\"ring\":["<<origin.x<<','<<origin.z<<']';
         manifest<<",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
@@ -2357,7 +2467,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     if(mode!=CastReview::All) {
         require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
-        std::cout<<(pursuit?"PASS two Western pursuers on stairs and flats\n":
+        std::cout<<(span?"PASS deck, chute and road under the span\n":
+                    pursuit?"PASS two Western pursuers on stairs and flats\n":
                     wildlife?"PASS five animals at eight locations and headings each\n":
                     outlaw?"PASS eight idle and walking headings, three colour controls and recovery\n":
                     firelight?"PASS two actors at five camp offsets, active and inactive\n":

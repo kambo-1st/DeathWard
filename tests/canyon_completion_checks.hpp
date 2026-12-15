@@ -335,6 +335,43 @@ inline void pursuitReview(Game &game,const std::filesystem::path &path,const std
     require(false,"outlaw never reached the stairs");
 }
 
+// Branch the real map trip at the two walking surfaces. Cancel only the
+// copy's pending walk so the reviewer can move immediately after resuming.
+inline void spanReview(Game &game,const std::filesystem::path &path,const std::filesystem::path &out,
+                       const std::string &name) {
+    auto branch=std::make_unique<Simulation>(*game.run);
+    auto &s=*branch;
+    s.stopClickMovement();
+    s.checkpointNeeded=false;
+    s.developmentOverrideProfile=game.currentOverrides().json();
+    auto summary=s.summary();
+    summary.mechanicsFingerprint=game.campaign.data().pending->mechanicsFingerprint;
+    const auto bytes=encodeExpedition(s,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
+    const auto save=out/(name+".save");
+    std::filesystem::copy_file(path,save,std::filesystem::copy_options::overwrite_existing);
+    CampaignStore(save).checkpoint(summary,bytes);
+    auto resumed=std::make_unique<Game>(save);
+    require(resumed->paused && resumed->run && !resumed->run->godMode && resumed->run->roomClear &&
+            !resumed->run->moveDestination() && resumed->run->stats.rooms==s.stats.rooms &&
+            resumed->run->player.totalHealth()==s.player.totalHealth() &&
+            distance(resumed->run->player.position,s.player.position)<.0001f,"resume "+name);
+    resumed->enableCanyonExpedition(true);
+    resumed->perform(dw::Action::Resume);
+    auto renderer=std::make_unique<Renderer>();
+    resumed->updateCamera(10);
+    BeginDrawing();
+    renderer->draw(*resumed);
+    CanyonCliffCapture::frame(out/(name+".png"));
+    Input walk;
+    const auto d=name=="span"?Vector3{1,0,0}:Vector3{0,0,1};
+    walk.movement=d;
+    for(int i=0;i<20;++i)resumed->run->step(walk);
+    const auto p=s.player.position;
+    const float progress=dot(d,sub(resumed->run->player.position,p));
+    require(!resumed->paused && !resumed->run->dead && progress>1,"walk from "+name);
+    std::cout<<"PASS timber save "<<name<<" at "<<p.x<<" "<<p.y<<" "<<p.z<<" walked "<<progress<<std::endl;
+}
+
 // A playable checkpoint after taking the one-way chute. Earn the cleared
 // rooms and equipment using the same recording as the campaign check.
 inline void travelReview(const std::filesystem::path &dir,const std::filesystem::path &out) {
@@ -404,7 +441,20 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
                 "select projected destination");
         event(2,KEY_ENTER);frame();event(1,KEY_ENTER);frame();
         require(!map.open && map.walkTo==to,"start travel");
-        for(int i=0;i<5000 && map.walkTo>=0;++i)game->update(Tick);
+        bool saved=false;
+        for(int i=0;i<5000 && map.walkTo>=0;++i) {
+            game->update(Tick);
+            if(saved || out.empty())continue;
+            const auto p=live.player.position;
+            const bool span=to==C::East;
+            const bool onWood=span ? std::abs(p.x+4)<.2f && std::abs(p.z)<1.64f && p.y>2.85f :
+                                    std::abs(p.x-C::Offset)<1.6f && std::abs(p.z-C::Ledge-.8f)<.2f;
+            if(onWood) {
+                spanReview(*game,path,out,span?"span":"chute");
+                saved=true;
+            }
+        }
+        require(out.empty() || saved,"both sections of the elevated route");
         require(map.walkTo<0 && live.room==to && live.roomClear && live.stats.rooms==clears &&
                 !live.dead && !live.godMode && game->error.empty(),"complete travel without repeating encounters");
         std::cout<<"PASS travel to room "<<to+1<<" using "<<(to==C::East?"stairs and deck":"chute")

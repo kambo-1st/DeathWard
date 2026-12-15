@@ -200,7 +200,7 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
             const bool sliding=current_==PlayerAnimation::DodgeSlide;
             const auto support=CanyonFooting::at(&*basin.crossing,run.player.position,
                                                  basin.ford?&*basin.ford:nullptr,sliding);
-            if(sliding && support.centre>0) {
+            if(sliding && support.fitsLegs()) {
                 const bool passing=std::abs(dot(run.player.dodgeDirection,support.downhill))<.4f;
                 const bool wide=std::abs(support.lateral(at))>support.halfWidth;
                 if((passing || wide) && dot(at,support.downhill)>support.foot &&
@@ -208,7 +208,7 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
                 stairTilt_=support.slideTilt(at,phase_/duration(current_),run.player.dodgeDirection,yaw_);
             }
             if(support)floorOffset_+=support.lift(model_,at,drawTransform(run.player),run.player.dodge>0);
-            if(support.treads && !run.dead)
+            if(support.fitsLegs() && !run.dead)
                 floorOffset_+=canyonRig::plantFeet(model_,worldPose_,support,drawTransform(run.player),skin);
         }
     }

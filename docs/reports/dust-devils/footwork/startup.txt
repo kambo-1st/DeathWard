@@ -1,0 +1,68 @@
+Window Span, responding False, memory 64757760
+Game not responsive Span
+Non-invasive debugger, thread 0, private muted Span launch
+ntdll!NtWriteFile+0x14
+KERNELBASE!WriteFile+0x8d
+Write request for 48 bytes, raylib DISPLAY initialization success message
+
+Windows launches with explicit log redirection and /B
+PASS Span, private span save, opened, closed successfully, original SHA-256 unchanged
+PASS Chute, private chute save, opened, closed successfully, original SHA-256 unchanged
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Falls, private falls save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS Crowd, private crowd save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Route, private route save, opened, closed successfully, original SHA-256 unchanged
+PASS Pursuit, private pursuit save, opened, closed successfully, original SHA-256 unchanged
+PASS Outlaws, private outlaw save, opened, closed successfully, original SHA-256 unchanged
+PASS Dust, private dust save, opened, closed successfully, original SHA-256 unchanged
+PASS Tether, private tether save, opened, closed successfully, original SHA-256 unchanged
+PASS Rail Yard, private rail-yard save, opened, closed successfully, original SHA-256 unchanged
+PASS Guardian, private guardian save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 1, private layout-42-9-110 save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+PASS Heights, isolated launcher, responsive game and renderer log, exit 0
+PASS Canyon, isolated launcher, responsive game and renderer log, exit 0
+PASS Wide Canyon, isolated launcher, responsive game and renderer log, exit 0
+PASS Crossing, isolated launcher, responsive game and renderer log, exit 0
+
+Repeated with stdout and stderr redirected to unread pipes
+PASS attempt 1, undrained cmd output, Span, private span save, opened, closed successfully, original SHA-256 unchanged
+PASS attempt 1, undrained cmd output, Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+PASS attempt 2, undrained cmd output, Span, private span save, opened, closed successfully, original SHA-256 unchanged
+PASS attempt 2, undrained cmd output, Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+PASS attempt 3, undrained cmd output, Span, private span save, opened, closed successfully, original SHA-256 unchanged
+PASS attempt 3, undrained cmd output, Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+
+Application outputs from each rerun, including final close
+canyon-crossing.log  53547 bytes  INFO: CANYON_RENDER: enabled=1 triangles=123642 chunks=48 instances=2047 vegetation=151 density=250
+canyon.log  78640 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+game.log  69799 bytes  INFO: CANYON_RENDER: enabled=1 triangles=507460 chunks=185 instances=11577 vegetation=858 density=250
+wide-canyon.log  84411 bytes  INFO: CANYON_RENDER: enabled=1 triangles=812899 chunks=219 instances=20947 vegetation=1633 density=250
+repeat-1-layout-879-15-150.log  71612 bytes  INFO: CANYON_RENDER: enabled=1 triangles=812899 chunks=219 instances=20947 vegetation=1633 density=250
+repeat-1-span.log  60398 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+repeat-2-layout-879-15-150.log  72052 bytes  INFO: CANYON_RENDER: enabled=1 triangles=812899 chunks=219 instances=20947 vegetation=1633 density=250
+repeat-2-span.log  60397 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+repeat-3-layout-879-15-150.log  72052 bytes  INFO: CANYON_RENDER: enabled=1 triangles=812899 chunks=219 instances=20947 vegetation=1633 density=250
+repeat-3-span.log  60397 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-camp.log  63626 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-chute.log  56703 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-crowd.log  65130 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-dust.log  63625 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-falls.log  63761 bytes  INFO: CANYON_RENDER: enabled=1 triangles=425797 chunks=161 instances=10110 vegetation=771 density=250
+stdout-fires.log  59933 bytes  INFO: CANYON_RENDER: enabled=1 triangles=406635 chunks=130 instances=8342 vegetation=649 density=250
+stdout-ford.log  64536 bytes  INFO: CANYON_RENDER: enabled=1 triangles=425797 chunks=161 instances=10110 vegetation=771 density=250
+stdout-guardian.log  50807 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-inlet.log  56040 bytes  INFO: CANYON_RENDER: enabled=1 triangles=408290 chunks=123 instances=7636 vegetation=575 density=250
+stdout-landing.log  60818 bytes  INFO: CANYON_RENDER: enabled=1 triangles=323707 chunks=116 instances=5008 vegetation=336 density=250
+stdout-layout-42-9-110.log  65880 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-layout-879-15-150.log  72052 bytes  INFO: CANYON_RENDER: enabled=1 triangles=812899 chunks=219 instances=20947 vegetation=1633 density=250
+stdout-outlaw.log  64389 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-pursuit.log  63208 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-rail-yard.log  66604 bytes  INFO: CANYON_RENDER: enabled=1 triangles=460200 chunks=168 instances=10180 vegetation=767 density=250
+stdout-route.log  56703 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-span.log  60397 bytes  INFO: CANYON_RENDER: enabled=1 triangles=377223 chunks=107 instances=7560 vegetation=586 density=250
+stdout-tether.log  81924 bytes  INFO: CANYON_RENDER: enabled=1 triangles=466469 chunks=154 instances=11090 vegetation=845 density=250

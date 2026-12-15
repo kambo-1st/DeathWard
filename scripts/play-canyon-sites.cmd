@@ -35,4 +35,5 @@ set "session=%~dp0review-site-%site%-%RANDOM%-%RANDOM%"
 mkdir "%session%" 2>nul || goto reserve
 set "save=%session%\campaign.save"
 copy /b "%source%" "%save%" >nul || exit /b 1
-start "" /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%" %audio%
+rem Keep the game independent of a calling terminal that stops reading its output.
+start "" /B /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%" %audio% >"%session%\game.log" 2>&1

@@ -90,6 +90,14 @@ if(process.argv.includes('--pursuit')){
     v.phase=i*Math.PI/4;
   }
 }
+if(process.argv.includes('--span')){
+  assert.deepEqual(views.map(v=>v.name),['west-end','west-span','east-span','east-end',
+    'top-mark','mid-mark','low-mark','beneath']);
+  for(const [i,v] of views.entries()){
+    assert(v.moving && v.deck===(i<4) && Math.abs(v.yaw-(i<2?Math.PI/2:i<4?-Math.PI/2:0))<1e-6);
+    v.phase=i*Math.PI/4;
+  }
+}
 const under=[];
 await inspectSource(root,hook,async page=>{
   // Many Roughshod actors share a Dust Devils role at the same spot.

@@ -487,6 +487,7 @@ struct CanyonCameraChecks {
         sim.player.facing={0,0,1};
         sim.player.velocity={};
         sim.stats.duration=0;
+        float levelSole=0;
         for(const auto &v:views) {
             const float floor=crossing.floor({v.x,v.deck?4.f:.85f,v.z},0.f).value();
             sim.player.position={v.x,floor+.85f,v.z};
@@ -526,9 +527,17 @@ struct CanyonCameraChecks {
             }
             require(decks==1 && faded==(v.name=="road"||v.name=="shade"),"bridge visibility "+v.name);
             const auto boardLift=actor.floorOffset_-actor.canyonFit_.floorOffset;
-            require(boardLift>=0 && boardLift<.35f && ((v.name=="stairs"||v.name=="chute") || boardLift==0),
-                    "boot support only on the inclined boards");
-            require(std::abs(height-2.399046f)<.00005f && std::abs(sole-boardLift-.000315f)<.00005f,"canyon player fit");
+            const bool inclined=v.name=="stairs" || v.name=="chute" || v.deck;
+            require(inclined ? boardLift>0 && boardLift<.35f : boardLift==0,
+                    "inclined timber support "+v.name);
+            // Same frame of the idle clip throughout. On a raised arrow
+            // the lowest boot can move relative to the hips as the knee bends.
+            if(v.name=="sun")levelSole=sole;
+            const float kneeLift=v.name=="chute"?sole-boardLift-levelSole:0;
+            require(kneeLift>=-.00001f && kneeLift<.09f &&
+                    std::abs(height+kneeLift-2.399046f)<.00005f &&
+                    std::abs(sole-boardLift-kneeLift-.000315f)<.00005f,"canyon player fit "+v.name);
+            if(inclined)std::cout<<"FIT "<<v.name<<" board "<<boardLift<<" knee "<<kneeLift<<std::endl;
             if(out.empty())continue;
             BeginDrawing();
             ClearBackground(BLACK);
@@ -538,7 +547,8 @@ struct CanyonCameraChecks {
             CanyonCliffCapture::frame(out/(v.name+"-roughshod-mask.png"));
             if(&v!=views)manifest<<",\n";
             manifest<<"{\"name\":\""<<v.name<<"\",\"x\":"<<v.x<<",\"z\":"<<v.z<<",\"deck\":"<<v.deck
-                    <<",\"height\":"<<height<<",\"sole\":"<<sole<<",\"boardLift\":"<<boardLift<<",\"floor\":"<<floor<<",\"span\":"<<cam.fovy
+                    <<",\"height\":"<<height<<",\"sole\":"<<sole<<",\"boardLift\":"<<boardLift<<",\"kneeLift\":"<<kneeLift
+                    <<",\"floor\":"<<floor<<",\"span\":"<<cam.fovy
                     <<",\"width\":"<<cam.fovy*GetScreenWidth()/GetScreenHeight()<<",\"eye\":["<<eye.x<<','<<eye.y<<','<<eye.z
                     <<"],\"feet\":["<<feet.x<<','<<feet.y<<"],\"alpha\":"<<(faded?.19f:1.f)<<",\"depthWrite\":"<<!faded<<"}";
         }

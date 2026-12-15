@@ -148,9 +148,11 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && (std::string(argv[1])=="--canyon-actors" || std::string(argv[1])=="--canyon-visibility" ||
                       std::string(argv[1])=="--canyon-firelight" || std::string(argv[1])=="--canyon-outlaw" ||
-                      std::string(argv[1])=="--canyon-wildlife" || std::string(argv[1])=="--canyon-pursuit")) {
+                      std::string(argv[1])=="--canyon-wildlife" || std::string(argv[1])=="--canyon-pursuit" ||
+                      std::string_view(argv[1])=="--canyon-span")) {
             const std::string_view command=argv[1];
             junction::castReview(directory,argc>2 ? argv[2] : "",
+                command=="--canyon-span"?junction::CastReview::Span:
                 command=="--canyon-pursuit"?junction::CastReview::Pursuit:
                 command=="--canyon-wildlife"?junction::CastReview::Wildlife:
                 command=="--canyon-outlaw"?junction::CastReview::Outlaw:

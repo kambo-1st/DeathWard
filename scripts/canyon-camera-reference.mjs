@@ -68,10 +68,13 @@ await inspectSource(root,hook,async page=>{
       assert.equal(expected.length,got.length);
       // The collision anchor still matches the donor. An incline can push
       // the drawn soles up to keep the boots above the raised Synty boards.
+      const knee=view.kneeLift??0;
+      assert(knee>=-.00001 && knee<.09 && (!knee||view.name==='chute'));
+      if(k==='height')got[0]+=knee;
       if(k==='sole') {
         const lift=view.boardLift??0;
-        assert(lift>=0 && lift<.35 && (!lift||['stairs','chute'].includes(view.name)));
-        got[0]-=lift;
+        assert(lift>=0 && lift<.35 && (!lift||['stairs','chute','deck'].includes(view.name)));
+        got[0]-=lift+knee;
       }
       const error=Math.max(...expected.map((x,j)=>Math.abs(x-got[j])));
       assert(error<(k==='feet'?.003:.00005),view.name+' '+k+' delta '+error);

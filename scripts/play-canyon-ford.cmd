@@ -12,6 +12,8 @@ if /i "%~n0"=="Play Crowd" set "site=crowd"
 if /i "%~n0"=="Play Fireplaces" set "site=fires"
 if /i "%~n0"=="Play Route" set "site=route"
 if /i "%~n0"=="Play Pursuit" set "site=pursuit"
+if /i "%~n0"=="Play Span" set "site=span"
+if /i "%~n0"=="Play Chute" set "site=chute"
 if /i "%~n0"=="Play Dust" set "site=dust"
 if /i "%~n0"=="Play Guardian" set "site=guardian"
 if /i "%~n0"=="Play Rail Yard" set "site=rail-yard"
@@ -29,4 +31,5 @@ set "session=%~dp0review-%site%-%RANDOM%-%RANDOM%"
 mkdir "%session%" 2>nul || goto reserve
 set "save=%session%\campaign.save"
 copy /b "%source%" "%save%" >nul || exit /b 1
-start "" /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%" %audio%
+rem Keep the game independent of a calling terminal that stops reading its output.
+start "" /B /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --short-dev --save "%save%" %audio% >"%session%\game.log" 2>&1

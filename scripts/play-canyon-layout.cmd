@@ -38,4 +38,5 @@ set /a tries+=1 >nul
 if %tries% GTR 10 exit /b 1
 set "session=%~dp0review-layout-%layout%-%RANDOM%-%RANDOM%"
 mkdir "%session%" 2>nul || goto reserve
-start "" /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --seed %seed% --short-dev --overrides "%profile%" --save "%session%\campaign.save" %audio%
+rem Keep the game independent of a calling terminal that stops reading its output.
+start "" /B /D "%bin%" "%bin%\deathward.exe" --canyon-expedition --seed %seed% --short-dev --overrides "%profile%" --save "%session%\campaign.save" %audio% >"%session%\game.log" 2>&1

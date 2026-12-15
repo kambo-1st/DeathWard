@@ -921,7 +921,7 @@ class EnemyModels {
         asset.treadLift=0;
         if(choice.humanoid && !choice.quarryActor && crossing_) {
             const auto stair=CanyonFooting::at(crossing_,e.position,ford_);
-            if(stair.treads) {
+            if(stair.fitsLegs()) {
                 // Start with the unmodified pose and stance. Pose once before
                 // caching so the shadow, attachments and colour use the same feet.
                 auto [at,scale]=placement(asset,e,choice);
@@ -1246,7 +1246,7 @@ class EnemyModels {
             const Vector3 origin=add(at,{0,skin.floor*scale,0});
             const auto facing=props_.facing(e);
             const auto floor=CanyonFooting::at(crossing_,e.position,ford_);
-            at.y+=floor.treads?asset.treadLift:floor.lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
+            at.y+=floor.fitsLegs()?asset.treadLift:floor.lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
         }
         if (choice.charger) {
             if(choice.carries)at=add(at,flankShift(e));

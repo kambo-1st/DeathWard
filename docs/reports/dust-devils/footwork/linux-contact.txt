@@ -1,0 +1,82 @@
+Footholds
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+
+Footwork
+SUPPORT 1 player -7.15256e-07 / 0.0535686 enemy -7.15256e-07 / 0.0212107 largest lift change 0.0452113 / 0.0118489
+SUPPORT 3 player -5.36442e-07 / 0.0332117 enemy -9.53674e-07 / 0.0622606 largest lift change 0.0658818 / 0.067095
+
+TIMBERS deck samples 20700 penetration 2.38419e-07
+TIMBERS chute samples 3900 penetration 1.19209e-06
+
+SPAN 1 mode 0 travel 6.68799 poses 151 lowest -0.000366449 peak 0.0865767 change 0.0374253 dodge 0
+SPAN 1 mode 1 travel 6.68799 poses 148 lowest -7.15256e-07 peak 0.0647376 change 0.0504048 dodge 0
+SPAN 1 mode 2 travel 6.60799 poses 110 lowest -4.76837e-07 peak 0.0865767 change 0.0646362 dodge 13
+SPAN 1 mode 3 travel 6.60799 poses 108 lowest -7.15256e-07 peak 0.106573 change 0.0605655 dodge 13
+SPAN -1 mode 0 travel 6.68799 poses 151 lowest -7.15256e-07 peak 0.089704 change 0.0378702 dodge 0
+SPAN -1 mode 1 travel 6.68799 poses 148 lowest -7.15256e-07 peak 0.0626075 change 0.0475676 dodge 0
+SPAN -1 mode 2 travel 6.60799 poses 110 lowest -4.76837e-07 peak 0.0939636 change 0.0531299 dodge 13
+SPAN -1 mode 3 travel 6.60799 poses 108 lowest -4.76837e-07 peak 0.13309 change 0.0925789 dodge 13
+SPAN 0 mode 0 travel 6.42801 poses 75 lowest 2.38419e-07 peak 0.322805 change 0.0929618 dodge 0
+SPAN 0 mode 1 travel 6.42801 poses 73 lowest -8.34465e-07 peak 0.10569 change 0.0604098 dodge 0
+SPAN 0 mode 2 travel 6.43601 poses 38 lowest -2.38419e-07 peak 0.293414 change 0.19758 dodge 13
+SPAN 0 mode 3 travel 6.43601 poses 36 lowest -4.76837e-07 peak 0.307251 change 0.237704 dodge 13
+bridge  1034 poses over the wood, minimum gap -0.000366449, peak lift 0.13309, largest lift change 0.0925789
+chute  222 poses over the wood, minimum gap -8.34465e-07, peak lift 0.322805, largest lift change 0.237704
+
+Unchanged checks
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS 840 exact actor poses and conservative camera/shadow bounds
+PASS enemy stair poses 2336 corrected 1742 lowest -7.15256e-07 change 0.125636 restores 288 bones 109792 stretch 1.49012e-07
+PASS stair bones 243084 max length change 9.23872e-07
+PASS diagonal stair poses 2272 flat passes 104
+PASS stair inputs 5172 poses
+SUPPORT 0 player -7.15256e-07 / 0.0668606 enemy -7.15256e-07 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 2 player -7.15256e-07 / 0.0327729 enemy -7.15256e-07 / 0.105392 largest lift change 0.0771234 / 0.0842283
+SUPPORT 4 player -7.15256e-07 / 0.071682 enemy -2.98023e-07 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -4.76837e-07 / 0.0632293 enemy -4.76837e-07 / 0.0964534 largest lift change 0.0411243 / 0.068531
+SUPPORT 6 player -4.76837e-07 / 0.0519593 enemy -4.76837e-07 / 0.0846014 largest lift change 0.0343112 / 0.0620918
+
+CAST west-end size 0.784728,2.01293,0.674069 sole 0.0394201
+CAST west-span size 0.75777,2.01293,0.741719 sole 0.0262136
+CAST east-span size 0.784728,2.01293,0.674069 sole 0.000896454
+CAST east-end size 0.75777,2.01293,0.741719 sole 0.00841975
+CAST top-mark size 0.784729,2.01286,0.670334 sole 0.0825317
+CAST mid-mark size 0.757771,2.0033,0.741719 sole 0.074958
+CAST low-mark size 0.784729,2.01286,0.670334 sole 0.0825322
+CAST beneath size 0.75777,2.01293,0.741719 sole 0.000286425
+PASS deck, chute and road under the span
+
+Footholds with lateral ray retry on the chute
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+
+Camera test after updating the inclined timber check
+FIT stairs board 0.247452 knee 0
+deck height=2.39905 sole=0.0165203 floor=3.21541 faded=0
+FIT deck board 0.0162063 knee 0
+chute height=2.34696 sole=0.137727 floor=1.58776 faded=0
+FIT chute board 0.0853286 knee 0.0520834
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+
+| View | Dust Devils bounds | Roughshod bounds | Source contrast | Native contrast |
+| --- | --- | --- | ---: | ---: |
+| sun | 38 × 80, 1921 px | 32 × 76, 1444 px | 51.3 | 56.3 |
+| road | 38 × 80, 1921 px | 32 × 76, 1444 px | 21.2 | 33.1 |
+| stairs | 38 × 80, 1921 px | 32 × 77, 1445 px | 24.5 | 7.5 |
+| deck | 38 × 80, 1921 px | 32 × 76, 1448 px | 19.3 | 22.2 |
+| west | 38 × 80, 1921 px | 32 × 76, 1444 px | 49.4 | 64.0 |
+| shade | 38 × 80, 1921 px | 32 × 76, 1444 px | 49.4 | 49.7 |
+| scrub | 38 × 80, 1921 px | 32 × 76, 1444 px | 53.6 | 45.9 |
+| chute | 38 × 80, 1921 px | 32 × 74, 1455 px | 14.8 | 24.4 |
+- Maximum absolute difference in height was 0.05208403.
+- Maximum absolute difference in sole was 0.24745140.
+  - stairs includes 0.247452 units of body lift and 0.000000 units of boot adjustment.
+  - deck includes 0.016206 units of body lift and 0.000000 units of boot adjustment.
+  - chute includes 0.085329 units of body lift and 0.052083 units of boot adjustment.
+- Maximum absolute difference in floor was 0.00000012.
+- Maximum absolute difference in eye was 0.00000175.
+- Maximum absolute difference in span was 0.00000038.
+- Maximum absolute difference in width was 0.00000137.
+- Maximum absolute difference in alpha was 0.00000000.
+- Maximum absolute difference in feet was 0.00013299.

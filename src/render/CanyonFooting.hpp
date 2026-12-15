@@ -5,6 +5,76 @@
 #include <cstring>
 
 namespace dw {
+// main.js buildTrestle(), ffc1a9f. The renderer and the soles use the same
+// plank centres, slopes and fittings. The continuous collision floor stays
+// separate so a fast actor can cross a gap between timbers.
+namespace canyonBoards {
+constexpr int Count=30;
+constexpr float HalfThickness=.095f,BoltZ=1.28f,BoltHeight=.013f,BoltRadius=.047f;
+constexpr float ChuteThickness=.17f,ChuteInset=.09f;
+constexpr float MarkHeight=.05f,MarkX=.34f,MarkAngle=.6f;
+constexpr Vector3 MarkSize{.86f,.04f,.16f};
+struct Board {float x,y,angle;};
+inline Board plank(const CanyonCrossing &crossing,int i) {
+    const float x=float(-6.3+(i+.5)*.42);
+    return {x,crossing.deck(x),std::atan2(crossing.deck(x+.19f)-crossing.deck(x-.19f),.38f)};
+}
+inline float markZ(int j) {
+    return CanyonCrossing::Ledge+CanyonCrossing::Run*(.22f+.24f*j);
+}
+// Compute each slope only once for the posed mesh. Ease off small fittings
+// over the sole instead of lifting and dropping the boot at a single pixel.
+struct DeckSurface {
+    struct Face {float x,y,s,c;};
+    std::array<Face,Count> boards;
+    explicit DeckSurface(const CanyonCrossing &crossing) {
+        for(int i=0;i<Count;++i) {
+            const auto [x,y,a]=plank(crossing,i);
+            boards[i]={x,y,std::sin(a),std::cos(a)};
+        }
+    }
+    float topAt(Vector3 p) const {
+        if(p.x< -6.34f)return boards.front().y;
+        if(p.x>6.34f)return boards.back().y;
+        const int nearest=std::clamp(int((p.x+6.3f)/.42f),0,Count-1);
+        float top=0;
+        for(int i=std::max(nearest-1,0);i<=std::min(nearest+1,Count-1);++i) {
+            const auto [x,y,s,c]=boards[i];
+            const float dx=p.x-x;
+            const float along=(dx+s*HalfThickness)/c;
+            if(i==nearest || std::abs(along)<=.225f)
+                top=std::max(top,y+along*s+(c-1)*HalfThickness);
+            const float gap=std::max(std::abs(dx),std::abs(std::abs(p.z)-BoltZ))-BoltRadius;
+            if(gap<.1f)top=std::max(top,y+BoltHeight+.015f-.5f*std::max(gap,0.f));
+        }
+        return top;
+    }
+};
+inline float chuteTop(Vector3 p,float height) {
+    using C=CanyonCrossing;
+    const float length=std::hypot(height,C::Run),s=height/length,c=C::Run/length;
+    const float slope=height*(C::Foot-p.z)/C::Run;
+    float top=std::clamp(slope,0.f,height);
+    if(p.z<C::Ledge-.1f || p.z>C::Foot+.12f)return top;
+    top=std::max(top,slope-ChuteInset+ChuteThickness*.5f/c);
+    const float lateral=std::abs(p.x-C::Offset);
+    if(lateral>.95f)return top;
+    for(int j=0;j<3;++j) {
+        // Undo the chute pitch, then the yaw of either arm of the V.
+        const float dz=p.z-markZ(j);
+        if(std::abs(dz)>.55f)continue;
+        const float z=(dz-s*MarkSize.y*.5f)/c;
+        const float ca=std::cos(MarkAngle),sa=std::sin(MarkAngle);
+        for(float x:{lateral-MarkX,-lateral-MarkX}) {
+            const float gap=std::max(std::abs(x*ca-z*sa)-MarkSize.x*.5f,
+                                     std::abs(x*sa+z*ca)-MarkSize.z*.5f);
+            top=std::max(top,slope+MarkHeight+MarkSize.y*.5f/c-.6f*std::max(gap,0.f));
+        }
+    }
+    return top;
+}
+} // namespace canyonBoards
+
 // The collision ramp runs continuously under individual horizontal treads.
 // Support the posed boots on the plane through the tread centres so that the
 // body doesn't snap up one riser every few frames. Only the draw origin moves.
@@ -18,6 +88,9 @@ struct CanyonFooting {
     const CanyonFord *ford=nullptr;
     float lateralCentre=0,halfWidth=0;
     int treads=0;
+    const CanyonCrossing *span=nullptr;
+    bool chute=false;
+    bool fitsLegs() const { return treads || chute; }
     explicit operator bool() const { return height>0; }
 
     // main.js landmark(12) at ffc1a9f. The fitted river span changes the
@@ -52,8 +125,21 @@ struct CanyonFooting {
             const float h=c->height(C::West);
             return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f,nullptr,-C::Offset,1.61f,WestSteps};
         }
-        if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot,.8f))
-            return {{0,0,1},C::Foot,C::Run,c->height(C::East),0};
+        if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot,reach)) {
+            CanyonFooting ramp{{0,0,1},C::Foot,C::Run,c->height(C::East)};
+            ramp.lateralCentre=C::Offset;
+            ramp.halfWidth=1.57f;
+            ramp.chute=true;
+            return ramp;
+        }
+        // Match floor()'s upper layer gate. Never snap an actor walking
+        // underneath to boards directly over its head.
+        if(position.y>2.85f && std::abs(position.x)<6.3f+reach && std::abs(position.z)<1.64f) {
+            CanyonFooting deck;
+            deck.height=std::max(c->height(C::West),c->height(C::East));
+            deck.span=c;
+            return deck;
+        }
         for(const auto &rise:c->rises) {
             const auto v=rise.local(position);
             // A lookout has a separate board across the top. Measure the
@@ -78,6 +164,7 @@ struct CanyonFooting {
     // Surface of the fitted boards in crossingArt::approach. Only the
     // rendering rig uses this height. Movement follows the continuous ramp.
     float treadSurface(Vector3 p) const {
+        if(chute)return canyonBoards::chuteTop(p,height);
         constexpr float edge=.02f;
         if(!treads || std::abs(lateral(p))>halfWidth+edge)return 0;
         const float x=foot-dot(p,downhill);
@@ -113,7 +200,7 @@ struct CanyonFooting {
         // Only the two tread profiles have a raised centre. Share the pitch
         // between the level torso and the stair to keep the extended boot
         // above the next riser without hoisting the entire actor.
-        if(centre<=0)return {};
+        if(!fitsLegs())return {};
         const auto smooth=[](float x){x=std::clamp(x,0.f,1.f);return x*x*(3-2*x);};
         const float u=foot-dot(position,downhill);
         // The leading boot reaches the landing a full stride before the
@@ -123,7 +210,7 @@ struct CanyonFooting {
         const float overlap=halfWidth-std::abs(side);
         const float contact=smooth(1.f+std::min({u,run-u,overlap})/SlideReach);
         const float slide=smooth(phase*4)*smooth((1-phase)*3);
-        const float angle=.55f*std::atan2(height,run)*contact*slide;
+        const float angle=(chute?.85f:.55f)*std::atan2(height,run)*contact*slide;
         if(angle<=0)return {};
         auto pose=MatrixRotate({downhill.z,0,-downhill.x},angle);
         const float travel=dot(downhill,direction);
@@ -157,6 +244,8 @@ struct CanyonFooting {
         // Ease the centre of the stance over the last stride on the bank.
         // A toe reaching the wood before the body takes precedence below.
         const float stance=ford?boardWeight(*ford,position,.15f,1.f):0;
+        std::optional<canyonBoards::DeckSurface> deck;
+        if(span)deck.emplace(*span);
         // The standing dodge lifts the whole rig clear of the boards.
         // Carry the animation relative to the deck even without contact.
         const bool outside=dodge && halfWidth>0 && std::abs(lateral(position))>halfWidth;
@@ -173,6 +262,11 @@ struct CanyonFooting {
             const auto *v=m.animVertices?m.animVertices:m.vertices;
             for(int j=0;j<m.vertexCount;++j,v+=3) {
                 const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
+                if(deck) {
+                    if(p.y<position.y+.54f && std::abs(p.z)<1.77f)
+                        amount=std::max(amount,deck->topAt(p)-p.y);
+                    continue;
+                }
                 if(ford) {
                     // Cover the end of the last fitted tread, including
                     // the offset from its nominal centreline endpoint.

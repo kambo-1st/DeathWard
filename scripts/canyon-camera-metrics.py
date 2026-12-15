@@ -45,8 +45,12 @@ for key in ["height","sole","floor","eye","span","width","alpha","feet"]:
     if key=="sole":
         for a,b in zip(source,native):
             lift=b.get("boardLift",0)
-            assert 0<=lift<.35 and (not lift or b["name"] in ("stairs","chute"))
-            assert abs(a[key]-(b[key]-lift))<.00005
-            if lift: print(f"  - {b['name']} includes a {lift:.6f} unit boot adjustment over the collision surface.")
+            knee=b.get("kneeLift",0)
+            assert 0<=lift<.35 and (not lift or b["name"] in ("stairs","chute","deck"))
+            assert -.00001<=knee<.09 and (not knee or b["name"]=="chute")
+            assert abs(a[key]-(b[key]-lift-knee))<.00005
+            if lift: print(f"  - {b['name']} includes {lift:.6f} units of body lift and {knee:.6f} units of boot adjustment.")
+    elif key=="height":
+        assert all(abs(a[key]-b[key]-b.get("kneeLift",0))<.00005 for a,b in zip(source,native))
     else:
         assert error < (.003 if key=="feet" else .00005)

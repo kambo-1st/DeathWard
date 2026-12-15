@@ -17,7 +17,8 @@ def main():
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
     parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
-                                          'fires', 'camp', 'route', 'pursuit', 'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd'],
+                                          'fires', 'camp', 'route', 'pursuit', 'span', 'chute',
+                                          'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd'],
                         help='Inspect scenery, travel or a recorded fight in a private save')
     parser.add_argument('--layout', metavar='SEED-ROOMS-SCALE',
                         help='Start a new expedition using an exported layout, e.g. 42-9-111. Enables Game Tuning.')
@@ -83,7 +84,7 @@ def main():
             if args.site in ('dust', 'guardian', 'rail-yard', 'tether', 'outlaw'):
                 parser.error(f'Missing {saves[key]}. See docs/reports/dust-devils/silhouette/README.md for the playtest recordings.')
             flag = '--canyon-ford' if args.site in ('ford', 'falls', 'shore', 'inlet') else '--canyon-sites'
-            if args.site in ('route', 'pursuit'):
+            if args.site in ('route', 'pursuit', 'span', 'chute'):
                 flag = '--canyon-travel-review'
             parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests {flag} {root / "sites"}.')
     elif args.layout:
