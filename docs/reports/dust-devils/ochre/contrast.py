@@ -12,6 +12,8 @@ platforms = sys.argv[2:] or ['linux', 'win']
 capture = runpy.run_path("scripts/canyon-visibility-report.py")["capture"]
 tags = ["source", "before", *platforms]
 sets = {"camera": 8, "visibility": 16, "outlaw": 20, "firelight": 10, "actors": 186}
+if (root / "before" / "wildlife").is_dir():
+    sets["wildlife"] = 40
 keys = ["body", "surround", "gap"]
 table = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
 table.writerow(["group", "view", *[tag+"_"+key for tag in tags for key in keys]])
@@ -32,6 +34,7 @@ for group, count in sets.items():
         for frames in [views,*comparisons]:
             sample = frames[i]
             assert name == sample["name"] and view.get("role")==sample.get("role")==ref.get("role")
+            assert view.get("yaw")==sample.get("yaw") and view.get("moving")==sample.get("moving")
             assert max(abs(p-q) for p,q in zip(ref["feet"],sample["feet"])) < .003
         def mask(tag):
             with Image.open(root / tag / group / (name+"-roughshod-mask.png")) as photo:

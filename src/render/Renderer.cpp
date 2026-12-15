@@ -1374,10 +1374,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawStoryProps(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());
-    const auto characterLighting=[&](int enabled){
+    const auto characterLighting=[&](int enabled,float adjustment=0.f){
         if(!lighting.basinSun() || !lighting.ready())return;
         const auto shader=lighting.actorShader();
         SetShaderValue(shader,GetShaderLocation(shader,"canyonCharacter"),&enabled,SHADER_UNIFORM_INT);
+        SetShaderValue(shader,GetShaderLocation(shader,"canyonLightAdjustment"),&adjustment,SHADER_UNIFORM_FLOAT);
     };
     characterLighting(1);
     drawAssetEnemies(lighting.actorShader(), lighting.texture());
@@ -1846,7 +1847,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             shadow(run.player.position, 0.65f);
         if (visualHelpers && !run.dead)
             DrawCircle3D({run.player.position.x, 0.06f, run.player.position.z}, 0.65f, {1, 0, 0}, 90, Teal);
-        characterLighting(1);
+        // The Western coat and hat absorb more light than the reference
+        // player across all eight stops. Keep the original hurt flash.
+        characterLighting(1,run.player.hurt>0 || run.dead ? 0.f : .38f);
         playerModel_.draw(run.player, run.dead, lighting.actorShader(), lighting.texture());
         characterLighting(0);
     } else {

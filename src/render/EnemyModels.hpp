@@ -759,6 +759,11 @@ class EnemyModels {
     static float lightAdjustment(const Enemy &e) {
         const auto id=e.monster;
         if(const auto *o=canyonCast::outfit(id))return o->light;
+        // The undyed hides share meshes with several tinted variants.
+        // Only these three had a consistent bias across the crossing.
+        if(id==monsterId(23))return .52f; // buffalo
+        if(id==monsterId(18))return .20f; // honeybee
+        if(id==monsterId(14))return -.145f; // bumblebee
         if(id.type==60)return -.704f;
         if(id.type==300)return -.426f;
         if(id.type==40)return id.variant?1.02f:.87f;

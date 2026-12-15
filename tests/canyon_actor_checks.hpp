@@ -7,7 +7,7 @@
 
 namespace junction {
 struct CastView {
-    const char *name;
+    std::string name;
     int type,variant,role;
     float x,z,playerX,playerZ;
     bool deck=false;
@@ -1721,7 +1721,7 @@ inline void stairReview(const std::filesystem::path &directory,const std::filesy
     CanyonActorChecks::footing(*floor.run,models);
     models.unload();
 }
-enum class CastReview { All, Visibility, Firelight, Outlaw };
+enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -1947,6 +1947,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     };
     const bool firelight=mode==CastReview::Firelight;
     const bool outlaw=mode==CastReview::Outlaw;
+    const bool wildlife=mode==CastReview::Wildlife;
     // Same actor, lens and spot for every heading, then exercise the
     // shared jacket mesh with flash, champion and status colours.
     constexpr const char *turnNames[]{
@@ -1957,6 +1958,26 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     std::array<CastView,std::size(turnNames)> turns{};
     for(size_t i=0;i<turns.size();++i)turns[i]={turnNames[i],10,0,1,3,7,-1,9};
     std::span<const CastView> views=fullCast;
+    // Sample all five undyed animals at the same eight spots, each with a
+    // different heading. The boar and queen serve as unchanged controls.
+    constexpr size_t spots=std::size(contrastViews)/2;
+    static_assert(spots==8);
+    std::vector<CastView> animals;
+    if(wildlife) {
+        for(const auto &model:fullCast) {
+            const auto &name=model.name;
+            if(name!="buffalo" && name!="honeybee" && name!="bumblebee" && name!="boar" && name!="queen")continue;
+            for(size_t i=0;i<spots;++i) {
+                auto v=contrastViews[i];
+                v.name=name+v.name.substr(v.name.find('-'));
+                v.type=model.type;
+                v.role=model.role;
+                animals.push_back(v);
+            }
+        }
+        require(animals.size()==5*spots,"wildlife cast");
+        views=animals;
+    }
     if(outlaw)views=turns;
     if(mode==CastReview::Visibility)views=contrastViews;
     if(firelight)views=fireViews;
@@ -2032,9 +2053,9 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         models.setCanyonPresentation(true,&crossing,s.content.get());
         std::cout<<"CAST "<<name<<" size "<<size.x<<","<<size.y<<","<<size.z<<" sole "<<bottom<<std::endl;
         const auto turn=&v-views.data();
-        const float yaw=outlaw && turn<16 ? float(turn%8)*Pi/4 : 0;
+        const float yaw=wildlife || (outlaw && turn<16) ? float(turn%8)*Pi/4 : 0;
         const bool moving=outlaw && turn>=8 && turn<16;
-        if(outlaw) {
+        if(outlaw || wildlife) {
             e.facing={std::sin(yaw),0,std::cos(yaw)};
             if(moving) {
                 e.velocity=mul(e.facing,3);
@@ -2093,7 +2114,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         });
         if(&v!=views.data())manifest<<",\n";
         manifest<<"{\"name\":\""<<name<<"\"";
-        if(outlaw)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
+        if(outlaw || wildlife)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
         if(firelight)manifest<<",\"ring\":["<<origin.x<<','<<origin.z<<']';
         manifest<<",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
@@ -2104,7 +2125,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     if(mode!=CastReview::All) {
         require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
-        std::cout<<(outlaw?"PASS eight idle and walking headings, three colour controls and recovery\n":
+        std::cout<<(wildlife?"PASS five animals at eight locations and headings each\n":
+                    outlaw?"PASS eight idle and walking headings, three colour controls and recovery\n":
                     firelight?"PASS two actors at five camp offsets, active and inactive\n":
                             "PASS two actors in eight locations each\n");
         return;

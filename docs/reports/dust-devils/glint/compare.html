@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canyon silhouettes · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1024px;background:#1a2222;color:#fff4d8;font:17px/1.5 system-ui,sans-serif;padding:clamp(16px,3vw,34px)}
+small,a{color:#efbe73}h1{font:600 clamp(34px,5vw,51px)/1.1 Georgia,serif;margin:14px 0}
+p{max-width:78ch;margin:12px 0 20px;color:#d4d7cb}nav,section,footer,header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;padding:8px 12px;background:#293834;border:1px solid #587467;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#efbe73}input{flex:1;min-width:100px;accent-color:#efbe73}
+main{width:100%;max-width:640px;margin:20px auto}
+figure{margin:0;position:relative;overflow:hidden;aspect-ratio:640/400;cursor:ew-resize;touch-action:pan-y}
+img{display:block;width:100%;position:absolute;inset:0;user-select:none;pointer-events:none}
+#bar{position:absolute;background:ivory;box-shadow:0 0 3px #162323;top:0;bottom:0;width:2px;pointer-events:none}
+header{justify-content:space-between;font-size:15px;margin-bottom:8px}section{margin-top:12px}#percent{font-variant-numeric:tabular-nums;min-width:3em}
+footer{padding-top:16px;border-top:1px solid #587467}
+@media(max-width:600px){nav,section,header{gap:6px}header{font-size:13px}select,button{font-size:14px}input{min-width:70px}}
+</style>
+<small>ROUGHSHOD &nbsp; / &nbsp; GLINT</small>
+<h1>Canyon silhouettes</h1>
+<p>Drag the divider to compare the same view. The left side shows Glint on Linux. For the right side, choose the previous build, Dust Devils or Glint on Windows.</p>
+<nav aria-label="Comparison"><select id="view" aria-label="Location"></select>
+<select id="pair" aria-label="Right image"><option value="before">Ochre · Linux</option><option value="source">Dust Devils · ffc1a9f</option><option value="win">Glint · Windows</option></select>
+<button id="next">Next view →</button></nav>
+<main>
+<header><b>Glint · Linux</b><span id="caption"></span></header>
+<figure><img id="right" alt="Reference"><img id="left" alt="New lighting"><div id="bar"></div></figure>
+<section><button id="now">New</button><input id="cut" type="range" min="0" max="100" value="50" aria-label="Percentage of new Linux view"><output id="percent"></output><button id="other">Other</button><button id="reset">Split</button></section>
+<p id="info"></p>
+<p><strong id="numbers"></strong><br>Brightness gap measures the light around a character minus the light on the character. Positive values mean a darker silhouette.</p>
+</main>
+<footer><a href="README.md">Measurements and playtest</a><a href="../review.html">Canyon playtest</a><a href="contrast.tsv">All readings</a></footer>
+<script src="readings.js"></script>
+<script>
+const scenes=[
+ ["road", "01 · Under the bridge", "Follow the player’s hat from the sunlit trail into the shadow. The timber fades at this position."],
+ ["stairs", "02 · On the stairs", "The boards are darker than in Dust Devils. Check whether the player separates from the steps."],
+ ["scrub", "03 · In the scrub", "Check the shoulders and hat against the bright track."],
+ ["buffalo", "04 · Buffalo on open sand", "Compare the outline around the horns. The Dust Devils counterpart is an upright pursuer."],
+ ["buffalo-deck", "05 · Buffalo on the deck", "Watch the back of the animal against the boards. The reference character stands taller."],
+ ["honeybee", "06 · Honeybee in daylight", "Look at the wings and the stripes over the sand. The reference uses its regular pursuit role."],
+ ["bumblebee-camp", "07 · Bumblebee facing west", "The two camps sit in different places relative to the bridge. Compare the ground behind the wings."],
+ ["bumblebee-step", "08 · Bumblebee above the steps", "Compare the darker boards under the wings. The reference actor is an upright ranged enemy."],
+ ["bee-near", "09 · Bumblebee in firelight", "Here both characters are at the same offset from the actual campfire. Check the firelit wings."],
+ ["bee-track", "10 · Bumblebee on the road", "The light on the sand remains the same between the two Roughshod builds."]
+];
+const el=id=>document.getElementById(id);
+for(const [id,title] of scenes)el('view').add(new Option(title,id));
+function show(){
+ const index=el('view').selectedIndex,[name,title,detail]=scenes[index];
+ const pair=el('pair');
+ el('left').src=name+'-linux.webp';el('right').src=name+'-'+pair.value+'.webp';
+ el('left').alt=title+' in Glint on Linux';
+ el('caption').textContent=pair.selectedOptions[0].textContent;
+ el('right').alt=title+' in '+el('caption').textContent;
+ el('info').textContent=detail+(pair.value==='source'?' The reference uses its own characters, terrain and props.':'');
+ const gap=readings[name];
+ el('numbers').textContent='Brightness gap · Linux '+gap.linux+' / '+pair.selectedOptions[0].textContent+' '+gap[pair.value];
+ history.replaceState(null,'','#'+name);
+}
+function split(n){
+ el('cut').value=n;
+ n=el('cut').value;
+ el('bar').style.left=n+'%';
+ el('bar').hidden=n==0||n==100;
+ el('left').style.clipPath='inset(0 '+(100-n)+'% 0 0)';
+ el('percent').value=n+'%';
+}
+const frame=document.querySelector('figure');
+function drag(e){const r=frame.getBoundingClientRect();split(100*(e.clientX-r.left)/r.width)}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)};
+el('next').onclick=()=>{el('view').selectedIndex=(el('view').selectedIndex+1)%scenes.length;show()};
+el('cut').oninput=e=>split(e.target.value);
+el('view').onchange=el('pair').onchange=show;
+for(const [key,n] of [['now',100],['other',0],['reset',50]])el(key).onclick=()=>split(n);
+el('view').selectedIndex=Math.max(0,scenes.findIndex(v=>v[0]===location.hash.slice(1)));
+show();split(50);
+</script>
+</html>

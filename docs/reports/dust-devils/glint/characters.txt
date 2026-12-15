@@ -1,0 +1,10 @@
+Sample               Count       Body MAE              Contrast MAE
+                             Ochre  Linux Windows    Ochre  Linux Windows
+player                   8   10.16    3.11    3.14   11.76    8.50    8.74
+buffalo                  8   24.43   13.72   13.60   18.68   17.67   17.70
+honeybee                 8    9.82    7.24    7.12   13.63   13.15   13.13
+bumblebee                8   12.81    9.62    9.70   24.83   20.84   20.44
+queen                    8    8.58    8.58    8.52    8.90    8.90    8.96
+boar                     8    8.94    8.94    8.96   11.75   11.75   11.82
+Other Linux cast views with changed body readings []
+PASS eight measurements per subject, reference role comparisons and unchanged Linux controls

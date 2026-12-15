@@ -6,7 +6,7 @@ import sys
 
 with (Path(sys.argv[1]) / sys.argv[2]).open() as stream:
     rows = list(csv.DictReader(stream, delimiter="\t"))
-for group in ["camera", "visibility", "outlaw", "firelight", "actors"]:
+for group in dict.fromkeys(row["group"] for row in rows):
     samples = [row for row in rows if row["group"] == group]
     for tag in ["before", "linux", "win"]:
         def difference(key):
