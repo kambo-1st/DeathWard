@@ -1,5 +1,6 @@
 #pragma once
 #include "combat/Simulation.hpp"
+#include "core/ExpeditionHud.hpp"
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonSurvey.hpp"
 #include <limits>
@@ -10,9 +11,22 @@ struct CanyonMap {
     bool open=false, reveal=false, suppressInput=false;
     int selected=-1, walkTo=-1;
     static constexpr int Width=CanyonSurvey::Width, Height=CanyonSurvey::Height;
-    static constexpr Rectangle Shortcut{1042,728,205,40};
     // CSS lengths in physical pixels. Game actions and active-item buttons
     // use the ordinary logical HUD grid, so convert only at that boundary.
+    static Rectangle shortcut(int width,int height,const Simulation &run) {
+        // ffc1a9f #openAtlas measures 186 x 40 with Bar loaded. The right
+        // and bottom insets are resolved to 1/64 of a CSS pixel.
+        const float right=width-(width*26*64/1000)/64.f;
+        const float y=height-(height*4*64/100)/64.f-40;
+        float left=right-186;
+        // On compact screens the original box can cover the end of the
+        // health bar or Roughshod's drop button. Keep the right edge fixed.
+        if(run.boss())left=std::max(left,width*.75f+6);
+        const auto charm=expeditionHud::Trinket;
+        if(run.heldTrinket && y<(charm.y+charm.height)*height/800+4)
+            left=std::max(left,(charm.x+charm.width)*width/1280+6);
+        return {left,y,right-left,40};
+    }
     static Rectangle dodge(int width,int height) {
         return {.03f*width+25,.035f*height+30,std::clamp(.11f*width,85.f,170.f),10};
     }

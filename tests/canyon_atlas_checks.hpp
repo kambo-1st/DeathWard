@@ -263,6 +263,8 @@ struct CanyonAtlasChecks {
         require(!game.visualSettings.visualHelpers && !sim.godMode,"unchanged play defaults");
         std::ofstream data;
         if(!out.empty())data.open(out/"hud.tsv");
+        std::ofstream controls;
+        if(!out.empty())controls.open(out/"hud-controls.tsv");
         auto check=[&](const std::string &name) {
             const int w=GetScreenWidth(),h=GetScreenHeight();
             game.updateCamera(10);
@@ -281,12 +283,32 @@ struct CanyonAtlasChecks {
                 return n;
             };
             const int gold=count(dash,{255,207,116,255}),red=count(bar,{209,50,32,255});
+            const auto shortcut=Map::shortcut(w,h,sim);
+            const auto physical=[&](Rectangle r) {
+                return Rectangle{r.x*w/1280,r.y*h/800,r.width*w/1280,r.height*h/800};
+            };
+            const auto strip=physical(expeditionHud::items(game.ownedItemTypes(),true));
+            require(game.ownedItemTypes()>0 && !CheckCollisionRecs(strip,shortcut) &&
+                    !CheckCollisionRecs(strip,bar) && (!hp||!CheckCollisionRecs(shortcut,bar)) &&
+                    (!sim.heldTrinket||!CheckCollisionRecs(shortcut,physical(expeditionHud::Trinket))),
+                    "separate map, inventory, charm and boss targets "+name);
+            int panel=0,letters=0;
+            for(int y=int(shortcut.y)+3;y<shortcut.y+shortcut.height-3;++y)
+                for(int x=int(shortcut.x)+3;x<shortcut.x+shortcut.width-3;++x) {
+                    const auto pixel=GetImageColor(image,x,y);
+                    panel+=pixel.r<40 && pixel.g<55 && pixel.b<55;
+                    letters+=pixel.r>200 && pixel.g>185 && pixel.b>150;
+                }
+            require(panel>shortcut.width*13 && letters>80,"map shortcut visible after collecting an item "+name);
             if(!out.empty()) {
                 require(ExportImage(image,(out/("hud-"+name+".png")).string().c_str()),"export HUD");
                 data<<name<<'\t'<<w<<'\t'<<h<<'\t'<<ready<<'\t'<<hp<<'\t'<<gold<<'\t'<<red<<'\n';
+                controls<<std::setprecision(10)<<name<<'\t'<<shortcut.x<<'\t'<<shortcut.y<<'\t'
+                        <<shortcut.width<<'\t'<<shortcut.height<<'\t'<<game.ownedItemTypes()
+                        <<'\t'<<panel<<'\t'<<letters<<'\n';
             }
             UnloadImage(image);
-            if(!out.empty() && (name=="damaged"||name=="cooldown"||name.starts_with("full-"))) {
+            if(!out.empty() && (name=="damaged"||name=="cooldown"||name.starts_with("full-")||name.starts_with("loaded-"))) {
                 exportState(out,"hud-"+name,sim,sim.room);
                 BeginDrawing();
                 renderer.drawWorld(sim,game.camera,false,0,game.deathTime,renderer.sandstormStrength_,false);
@@ -328,6 +350,52 @@ struct CanyonAtlasChecks {
         sim.messageTime=0;
         require(sim.boss() && sim.bossHealthFraction(*sim.boss())==1,"boss present");
         check("boss");
+        // Stress only presentation. Restore the original inventory before
+        // stepping combat. Press at the edges of the real, resized targets.
+        const auto items=sim.items;
+        const auto charm=sim.heldTrinket;
+        const auto duration=sim.stats.duration;
+        const auto shots=sim.stats.shots;
+        for(int i=0;i<ItemCount;++i)sim.items.emplace_back(ItemId(i));
+        sim.heldTrinket=WhipWormKey;
+        auto event=[](unsigned type,int code,int y=0){PlayAutomationEvent({0,type,{code,y,0,0}});};
+        auto hudFrame=[&] {
+            game.update(0);
+            BeginDrawing();
+            const auto action=renderer.draw(game);
+            EndDrawing();
+            game.perform(action);
+        };
+        auto click=[&](int x,int y) {
+            event(7,x,y);hudFrame();
+            require(game.pointerOverControls(),"HUD click reached the world");
+            event(6,MOUSE_BUTTON_LEFT);hudFrame();
+            event(5,MOUSE_BUTTON_LEFT);hudFrame();
+        };
+        for(auto [width,height]:{std::pair{640,480},{1024,768},{1368,797},{1920,1080},{1280,800}}) {
+            resize(width,height);
+            event(7,width/2,height/2);hudFrame();
+            check("loaded-"+std::to_string(width));
+            const auto shortcut=Map::shortcut(width,height,sim);
+            const auto mini=Map::mini(width,height);
+            for(auto target:{shortcut,mini}) {
+                click(int(target.x+3),int(target.y+3));
+                require(game.canyonMap.open && !game.buildOpen,"map opens in combat with inventory");
+                event(2,KEY_ESCAPE);hudFrame();event(1,KEY_ESCAPE);hudFrame();
+                require(!game.canyonMap.open && !game.paused,"Escape closes only the map");
+            }
+            const auto strip=expeditionHud::items(game.ownedItemTypes(),true);
+            click(int((strip.x+15)*width/1280),int((strip.y+15)*height/800));
+            require(game.buildOpen && !game.canyonMap.open,"inventory click opens build");
+            game.perform(Action::CloseBuild);
+            require(sim.stats.duration==duration && sim.stats.shots==shots && !sim.moveDestination() &&
+                    sim.boss() && sim.bossHealthFraction(*sim.boss())==1,"HUD input changed combat");
+            std::cout<<"PASS inventory and both map controls at "<<width<<" x "<<height
+                     <<" with "<<game.ownedItemTypes()<<" items, charm and live boss"<<std::endl;
+        }
+        event(7,640,400);
+        sim.items=items;
+        sim.heldTrinket=charm;
         sim.godMode=true;
         bool damaged=false;
         for(int tick=0;tick<15000 && !sim.roomClear;++tick) {

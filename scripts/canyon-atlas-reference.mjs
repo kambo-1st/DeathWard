@@ -263,14 +263,25 @@ await inspectSource(root,hook,async page=>{
   // Overlay the actual HUD CSS on the same in-engine frame. Use native
   // ratios for both renderers, including the partially depleted boss.
   const rows=range || routes || rivers ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
+  const targets=path.join(out,'hud-controls.tsv');
+  const buttons=new Map();
+  if(rows.length && fs.existsSync(targets)) {
+    for(const line of fs.readFileSync(targets,'utf8').trim().split('\n')) {
+      const [name,...values]=line.split('\t');
+      buttons.set(name,values.map(Number));
+    }
+    assert.equal(buttons.size,rows.length);
+  }
+  const controls=[];
   for(const row of rows) {
     const [name,...numbers]=row.split('\t');
     const [width,height,ready,hp,fill,red]=numbers.map(Number);
     await page.setViewportSize({width,height});
-    const ref=await page.evaluate(({width,height,ready,hp})=>{
+    const ref=await page.evaluate(async ({width,height,ready,hp})=>{
       const $=id=>document.getElementById(id);
       const style=document.querySelector('#proof');
-      style.textContent='body>:not(#hud):not(#boss), #stage {display:none!important} #hud{display:block!important} #dash div {transition:none!important}';
+      style.textContent='body>:not(#hud):not(#boss), #stage {display:none!important} #hud{display:block!important} #dash div, #openAtlas {transition:none!important}';
+      await document.fonts.load('17px Bar');
       $('boss').hidden=!hp;
       $('dash').firstElementChild.style.width=ready*100+'%';
       $('boss').firstElementChild.style.width=hp*100+'%';
@@ -287,6 +298,17 @@ await inspectSource(root,hook,async page=>{
     assert.ok(gap<.035 && Math.abs(bar[4]-fill)<1.1 && Math.abs(boss[4]-red)<1.1,
         name+' CSS '+JSON.stringify(ref)+' vs game '+JSON.stringify(expected));
     console.log('HUD',name,'dash',bar[4],fill,'boss',boss[4],red);
+    if(buttons.size) {
+      const css=await page.locator('#openAtlas').boundingBox();
+      const [x,y,w,h,items]=buttons.get(name);
+      // The unadapted button overlaps a live boss at 640. Keep the
+      // measured right/bottom anchor even in the compact layout.
+      const compact=name==='loaded-640';
+      const gap=Math.max(Math.abs(x+w-css.x-css.width),Math.abs(y-css.y),Math.abs(h-css.height),
+                         compact?0:Math.abs(w-css.width));
+      assert.ok(gap<.025 && items>0 && (!compact || (w<css.width && x>boss[0]+boss[2])),name+' '+gap);
+      controls.push([name,width,height,css.x,css.y,css.width,css.height,x,y,w,h,gap].join('\t'));
+    }
     const file=path.join(out,'scene-'+name+'.png');
     if(fs.existsSync(file)) {
       const scene='data:image/png;base64,'+fs.readFileSync(file).toString('base64');
@@ -299,5 +321,7 @@ await inspectSource(root,hook,async page=>{
       await page.screenshot({path:path.join(out,'hud-'+name+'-source.png')});
     }
   }
+  if(controls.length)fs.writeFileSync(path.join(out,'hud-reference.tsv'),
+      ['Scene\tWidth\tHeight\tSource x\tSource y\tSource width\tSource height\tNative x\tNative y\tNative width\tNative height\tAnchor error',...controls].join('\n')+'\n');
   fs.writeFileSync(path.join(out,keys?'keys.json':'reference.json'),JSON.stringify(observed,null,2)+'\n');
 });

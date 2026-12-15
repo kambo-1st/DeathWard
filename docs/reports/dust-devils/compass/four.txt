@@ -1,0 +1,13 @@
+8aed92afd40450f8b20f8e5e3df0ef2217c2d91e25acaa7ede26482e157d9acf  cmake/Release/deathward.exe
+ce9427dd445448624afe743eb38534fcda1dc4acc814e7ce6aba8cc8c626bda8  Play Boundary.cmd
+ce9427dd445448624afe743eb38534fcda1dc4acc814e7ce6aba8cc8c626bda8  Play River.cmd
+ce9427dd445448624afe743eb38534fcda1dc4acc814e7ce6aba8cc8c626bda8  Play Camp.cmd
+ce9427dd445448624afe743eb38534fcda1dc4acc814e7ce6aba8cc8c626bda8  Play Fireplaces.cmd
+e44fea7c4ce32c021727fe33850ea3b35953dbce8d3492a48b8c47d0cd24efac  sites/inlet.save
+41a7d6c8a0629c7b16636861eb1e9fb714ba9a1ab1ce340b9b74ed1e9b0cbf58  sites/ford.save
+3b3f6ef3ded212e1a9d86ad46cae044b446c15661cf8116c436dba9f433ce714  sites/camp.save
+23214930393bf07b93d0601246be627cf1748fd46e602f543c22853d361fd812  sites/fires.save
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged

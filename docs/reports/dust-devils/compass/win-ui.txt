@@ -1,0 +1,7 @@
+PASS inventory and both map controls at 640 x 480 with 12 items, charm and live boss
+PASS inventory and both map controls at 1024 x 768 with 12 items, charm and live boss
+PASS inventory and both map controls at 1368 x 797 with 12 items, charm and live boss
+PASS inventory and both map controls at 1920 x 1080 with 12 items, charm and live boss
+PASS inventory and both map controls at 1280 x 800 with 12 items, charm and live boss
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes

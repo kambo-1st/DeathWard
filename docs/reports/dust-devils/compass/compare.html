@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Map shortcut</title>
+<style>
+*{box-sizing:border-box}
+body{background:#121c1d;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1360px;margin:auto;padding:20px clamp(14px,3vw,40px)}
+a{color:#93e5d4}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-bottom:1px solid #405456;padding-bottom:16px;color:#edb667}
+h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;margin:26px 0 12px}
+nav{justify-content:flex-start;margin:22px 0 14px}
+button,select{background:#1c3133;color:inherit;border:1px solid #647675;border-radius:4px;padding:8px 11px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffcf74;color:#162120;border-color:#ffcf74}
+button:hover,select:hover{border-color:#ffcf74}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8ce3cb}
+main{max-width:100%;margin:auto}
+p{max-width:79ch;color:#d0d5c9}
+strong{color:#ffcf74}
+figure{position:relative;margin:15px 0 0;background:#1f302f;cursor:ew-resize;touch-action:pan-y;--split:50%;overflow:hidden}
+img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#right{clip-path:inset(0 0 0 var(--split))}
+figure:after{content:'';position:absolute;left:var(--split);top:0;bottom:0;border-left:2px solid #fff9db;box-shadow:0 0 6px #000b}
+input{width:100%;accent-color:#ffcf74;margin:16px 0}
+footer{margin-top:24px;color:#a6bab3;font-size:14px}
+@media(max-width:720px){button,select{font-size:14px;padding:7px 8px}main{overflow-wrap:anywhere}}
+</style>
+<header>Roughshod · Compass <a href="../review.html">Canyon playtest</a></header>
+<h1>Keep the map within reach</h1>
+<p>Open <strong>Play Guardian.cmd</strong>, resume with <strong>Esc</strong> and click <strong>Canyon Trails [M]</strong>. Close the map with Esc. Try the minimap and the inventory separately.</p>
+<nav aria-label="Scenes">
+  <button id="full-640">First item</button>
+  <button id="loaded-640">Compact boss fight</button>
+  <button id="loaded-1024">Full inventory</button>
+  <button id="damaged">Boss damage</button>
+</nav>
+<p id="note"></p>
+<main>
+  <div class="row"><label for="pair">Compare with Compass</label>
+  <select id="pair"><option value="before">Ledger · previous build</option><option value="source">Dust Devils</option><option value="win">Compass · Windows</option></select></div>
+  <figure><img id="left" alt=""><img id="right" alt=""></figure>
+  <input id="cut" type="range" min="0" max="100" aria-label="Amount of left image">
+  <div class="row"><button id="showLeft"></button><button id="reset">Split</button><button id="showRight">Compass · Linux</button></div>
+  <footer><span id="size"></span><a id="openA">Left PNG</a><a id="openB">Right PNG</a></footer>
+</main>
+<p>The browser draws Dust Devils’ HUD over the same scene. Roughshod keeps its own hearts, supplies, inventory and typeface. Only the reference shows a boss name. The two full-inventory views use a controlled loadout.</p>
+<script>
+const scenes={
+ 'full-640':[640,480,'At 640 × 480 with one item, the previous build hides the map button. Compass moves the inventory to the left and restores the button.'],
+ 'loaded-640':[640,480,'In the reference, the boss bar covers part of the button. With a trinket equipped, Compass keeps the right edge fixed and narrows the button to 120 pixels.'],
+ 'loaded-1024':[1024,168,'At 1024 × 768 the complete button fits alongside the health bar. All twelve item icons remain below the bar.'],
+ 'damaged':[1280,168,'At 1280 × 800 the boss still has 77.6% health. Compare the red fill and the space to its right.']
+};
+const $=id=>document.getElementById(id);
+const box=document.querySelector('figure');
+function slide(value){
+ $('cut').value=Math.min(100,Math.max(0,Math.round(value)));
+ box.style.setProperty('--split',$('cut').value+'%');
+}
+function show(){
+ const name=Object.hasOwn(scenes,location.hash.slice(1))?location.hash.slice(1):'full-640';
+ const [w,h,note]=scenes[name];
+ for(const key of Object.keys(scenes))$(key).setAttribute('aria-pressed',String(key===name));
+ $('pair').options[0].disabled=name.startsWith('loaded-');
+ if($('pair').selectedOptions[0].disabled)$('pair').value='source';
+ const pair=$('pair').value;
+ $('note').textContent=note;
+ $('size').textContent=w+' × '+h+(h===168?' · Lower HUD':' · Full frame');
+ document.querySelector('main').style.width=w+'px';
+ box.style.aspectRatio=w+'/'+h;
+ $('left').alt=$('showLeft').textContent=$('pair').selectedOptions[0].textContent;
+ $('right').alt=$('showRight').textContent;
+ $('left').src=$('openA').href=name+'-'+pair+'.png';
+ $('right').src=$('openB').href=name+'-linux.png';
+ slide(50);
+}
+for(const key of Object.keys(scenes))$(key).onclick=()=>location.hash=key;
+$('showLeft').onclick=()=>slide(100);
+$('showRight').onclick=()=>slide(0);
+$('reset').onclick=()=>slide(50);
+$('cut').oninput=e=>slide(e.target.value);
+$('pair').onchange=show;
+function drag(e){const r=box.getBoundingClientRect();slide((e.clientX-r.left)*100/r.width)}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)};
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)};
+onhashchange=show;
+show();
+</script>
+</html>

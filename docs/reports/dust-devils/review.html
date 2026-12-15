@@ -34,11 +34,11 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; Ledger build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; Compass build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\ledger</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/ledger/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/ledger/review.save"</code>.</p>
+<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\compass</code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/compass/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/compass/review.save"</code>.</p>
 <p>Each step opens a different moment in this build. Press <b>Esc</b> to resume a private copy. Hover over a screenshot to see which build it came from. Export your notes before leaving.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
@@ -69,7 +69,7 @@ const checks=[
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge.',[['Stair poses','actors'],['Camera','camera']]],
  ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Rail yards','rails'],['Moving cargo','freight']]],
  ['Map','Reveal, travel and hidden entrances','climb','Press M and export Map and Terrain. Check the stair fork on the numbered PNG. Select Bandit Bluff at the right end of the upper bridge. Press Enter or click Travel Here. Reopen the map there and return to Entrance. Watch the quick map on both trips. An undiscovered mine should stay hidden without the special item.',[['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
- ['HUD','Hearts, cooldown and boss bar','guardian','Dodge once and watch the meter refill. Check the hearts and the unnamed boss bar at your usual window size.',[['Earlier HUD','minimap']]]
+ ['HUD','Map access during a boss fight','guardian','Click Canyon Trails in the lower right, close the map with Esc and try the minimap too. Click the item at the lower left to inspect your build. Press Tab to return, then dodge and watch the gold meter refill.',[['Map access','compass'],['Earlier HUD','minimap']]]
 ];
 const el=id=>document.getElementById(id);
 const moments={
@@ -89,7 +89,7 @@ function show(index){
  const [area,title,image,look,links]=checks[i];
  el('part').textContent='Decision '+(i+1)+' / 10';
  el('title').textContent=title;
- const build=area==='Routes'||area==='Cliffs'?'Bedrock':area==='Map'?'Ink':['camp','outlaw','guardian'].includes(image)?'Silhouette':'Markers';
+ const build=area==='HUD'?'Compass':area==='Routes'||area==='Cliffs'?'Bedrock':area==='Map'?'Ink':['camp','outlaw'].includes(image)?'Silhouette':'Markers';
  el('full').href=el('shot').src=build.toLowerCase()+'/'+image+'.png';
  el('full').title='Full screenshot from '+build;
  el('shot').alt=title+' in Roughshod';
@@ -99,11 +99,11 @@ function show(index){
  el('preview').open=false;
  el('preview-title').textContent='Play '+launcher+'.cmd · Show commands';
  const command='scripts/canyon-review.py '+key+' --short-dev --root ';
- el('powershell').textContent='& "E:\\Roughshod\\canyon-transfer\\ledger\\Play '+launcher+'.cmd"';
- el('linux').textContent='python3 '+command+'build/ledger';
+ el('powershell').textContent='& "E:\\Roughshod\\canyon-transfer\\compass\\Play '+launcher+'.cmd"';
+ el('linux').textContent='python3 '+command+'build/compass';
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder+'/compare.html';
-  if(area==='HUD')a.href='minimap/atlas.html#hud';
+  if(area==='HUD' && folder==='minimap')a.href='minimap/atlas.html#hud';
   if(label==='Layouts')a.href+='#layouts';
   if(folder==='bedrock')a.href+=area==='Cliffs'?'#shore':'#ford';
   if(folder==='horizon')a.href+=area==='Routes'?'#grid':area==='Cliffs'?'#west':'#key';
@@ -129,7 +129,7 @@ el('next').onclick=()=>show((i+1)%checks.length);
 el('export').onclick=()=>{
  save();
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Ledger',notes},null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({review:'Roughshod canyon',build:'Compass',notes},null,2)],{type:'application/json'}));
  a.download='roughshod-canyon-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
 show(0);

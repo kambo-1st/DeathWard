@@ -195,7 +195,7 @@ inline void review(const std::filesystem::path &directory, const std::filesystem
             planarDistance(origin,start.player.position)<.001f,"Escape and click isolation");
     key(KEY_M);require(state.open&&!start.rescued,"M opens survey without rescue");
     key(KEY_M);require(!state.open&&!start.rescued,"M closes survey without rescue");
-    button(CanyonMap::Shortcut);
+    button(CanyonMap::shortcut(1280,800,start));
     require(state.open,"bottom shortcut");
     button(CanyonMap::controls(game.run->arena,1280,800).back);
     require(!state.open&&!start.moveDestination(),"button closes map");

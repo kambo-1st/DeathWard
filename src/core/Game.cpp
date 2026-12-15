@@ -1569,7 +1569,7 @@ bool Game::pointerOverControls() const {
     const bool live=run&&!paused&&!run->dead&&!run->rewardOpen&&!run->shopOpen;
     const bool basin=run&&run->arena.isCanyonJunction();
     if(live&&basin&&(CheckCollisionPointRec(mouse,CanyonMap::mini(GetScreenWidth(),GetScreenHeight())) ||
-                     (!ownedItemTypes() && over(CanyonMap::Shortcut))))return true;
+                     CheckCollisionPointRec(mouse,CanyonMap::shortcut(GetScreenWidth(),GetScreenHeight(),*run))))return true;
     return (!exhibition&&run&&(run->surveyTutorial||run->testimony())&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (exhibition&&!exhibition->canyonJunction&&run&&run->stats.duration<35&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (live&&(((reviewActives||reviewTrinkets)&&over(expeditionHud::categoryReview(reviewActives&&run->activeReviewCollected>=2&&run->roomClear)))||(run->powerupReview&&over(expeditionHud::categoryReview(run->roomClear&&run->powerupReview->collected==4)))||
@@ -1960,9 +1960,8 @@ bool Game::updateCanyonMap() {
         resetPointerInput();
         return true;
     }
-    const Vector2 cursor{mouse.x*1280/std::max(width,1),mouse.y*800/std::max(height,1)};
     if (!map.open) {
-        const bool shortcut=!ownedItemTypes() && CheckCollisionPointRec(cursor,CanyonMap::Shortcut);
+        const bool shortcut=CheckCollisionPointRec(mouse,CanyonMap::shortcut(width,height,*run));
         if (!toggle && !(click && (shortcut || CheckCollisionPointRec(mouse,CanyonMap::mini(width,height))))) return false;
         map={};
         map.open=true;

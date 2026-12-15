@@ -2384,23 +2384,27 @@ void Renderer::itemIcon(ItemId item,Rectangle rect) const {
 Action Renderer::buildStrip(const Game &game) {
     const int count=game.ownedItemTypes();
     if(!count)return Action::None;
-    const auto strip=expeditionHud::items(count,game.run->arena.isCanyonJunction());
+    const bool canyon=game.run->arena.isCanyonJunction();
+    const auto strip=expeditionHud::items(count,canyon);
+    const float stride=strip.width/count;
+    const float size=stride*expeditionHud::ItemSize/expeditionHud::ItemStride;
     const Vector2 mouse{GetMouseX()/sx_,GetMouseY()/sy_};
     const ItemDefinition *hovered=nullptr;
     int index=0;
     for(const auto &item:game.run->content->items()) {
         const auto stacks=game.run->itemStacks(item.id);if(!stacks)continue;
-        const Rectangle rect{strip.x+float(index++)*expeditionHud::ItemStride,strip.y,expeditionHud::ItemSize,expeditionHud::ItemSize};
+        const Rectangle rect{strip.x+float(index++)*stride,strip.y,size,size};
         const bool hover=CheckCollisionPointRec(mouse,rect);
         panel(rect.x,rect.y,rect.width,rect.height,hover?Border:Panel);
         itemIcon(item.id.legacy().value_or(ItemId::Count),rect);
-        if(stacks>1)text(std::to_string(stacks),rect.x+24,rect.y+25,10,Paper);
+        if(stacks>1)text(std::to_string(stacks),rect.x+size-12,rect.y+size-11,10,Paper);
         if(hover)hovered=&item;
     }
     if(hovered) {
-        const float x=std::clamp(mouse.x-120,24.f,1012.f);
-        panel(x,680,244,42,Panel);text(hovered->name,x+12,689,14,Gold);
-        text("Click or Tab to inspect build",x+12,709,10,Muted);
+        const float x=std::clamp(mouse.x-120,24.f,canyon?456.f:1012.f);
+        const float y=canyon?670.f:680.f;
+        panel(x,y,244,42,Panel);text(hovered->name,x+12,y+9,14,Gold);
+        text("Click or Tab to inspect build",x+12,y+29,10,Muted);
         if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT))return Action::InspectBuild;
     }
     return Action::None;
@@ -2584,11 +2588,14 @@ Action Renderer::expedition(const Game &game) {
     floorExitMarker(game);
     if (basin) {
         quickCanyonMap(run,game.mineMapActive());
-        if (!game.ownedItemTypes()) {
-            const auto r=CanyonMap::Shortcut;
-            panel(r.x,r.y,r.width,r.height,Panel);
-            text("CANYON TRAILS  [M]",r.x+16,r.y+13,18,Paper,r.width-32);
-        }
+        const auto r=CanyonMap::shortcut(GetScreenWidth(),GetScreenHeight(),run);
+        const bool hover=CheckCollisionPointRec(GetMousePosition(),r);
+        atlasStyle_.box(r,hover);
+        const char *label="CANYON TRAILS [M]";
+        const float cap=std::min(14.f,14*(r.width-20)/mainFont_.width(label,14));
+        const float x=r.x+(r.width-mainFont_.width(label,cap))*.5f;
+        mainFont_.draw(label,{std::round(x),std::round(r.y+(r.height-cap)*.5f)},cap,
+                       hover?Color{24,30,28,255}:Color{255,244,216,255});
         if (const auto *boss=run.boss()) {
             const auto bar=CanyonMap::boss(GetScreenWidth(),GetScreenHeight());
             DrawRectangleRec(bar,{53,24,25,255});
@@ -2711,8 +2718,9 @@ Action Renderer::expedition(const Game &game) {
             for(int i=0;i<capacity;++i)DrawRectangleRec({(r.x+3+i*(r.width-6)/capacity)*sx_,(r.y+r.height-4)*sy_,(r.width-10)*sx_/capacity,3*sy_},i<run.activeItem->charge?Teal:Border);
         }
         if(run.bookProtectionRemaining>1e-7) {
-            panel(452,716,128,40,Panel);text("PROTECTED",462,722,12,Gold);
-            text(TextFormat("%.1fs",run.bookProtectionRemaining),462,737,14,Paper);
+            const float x=basin?38.f:452.f;
+            panel(x,716,128,40,Panel);text("PROTECTED",x+10,722,12,Gold);
+            text(TextFormat("%.1fs",run.bookProtectionRemaining),x+10,737,14,Paper);
         }
         if(run.pills.held) {
             if(control(Action::UsePill,std::string(run.pillTuning.useKey())+" / "+run.heldPillName(),expeditionHud::PillUse))controls=Action::UsePill;
