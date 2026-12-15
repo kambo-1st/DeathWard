@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Footbridges</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101b1c;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1120px;padding:1rem;margin:auto}
+a{color:#8adbc9}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0}
+nav,header,section{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:1rem}
+nav{border-top:1px solid #625344;padding-top:.85rem}
+button,select{font:inherit;background:#203333;color:inherit;padding:.45rem .8rem;border:1px solid #75644b;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#211d19;background:#ffca66;border-color:#ffc660}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #8adbc9;outline-offset:3px}
+section{align-items:flex-start;gap:1rem}
+figure{flex:1;min-width:0;margin:0}img{display:block;width:100%;height:auto;border-radius:4px}
+.crop{image-rendering:pixelated;background:#192929}figcaption{padding:.35rem 0;color:#ffca66;font-weight:bold}
+p,summary{max-width:90ch;color:#dbd1bf}summary{cursor:pointer;color:#8adbc9}
+details{border-top:1px solid #625344;margin:1.25rem 0;padding-top:.6rem}
+details img{max-width:800px}code{overflow-wrap:anywhere}
+@media(max-width:580px){section{display:grid;grid-template-columns:1fr 1fr}.crop{aspect-ratio:4/5;object-fit:cover;object-position:44% 50%}figcaption{font-size:.87rem}}
+</style>
+<header><div><a href="../review.html">Canyon playtest</a><h1>Boots on the river planks</h1></div>
+<a href="README.md">Measurements</a></header>
+<nav aria-label="Crossing and platform">
+<button id="ford">Interior river</button><button id="shore">Boundary river</button>
+<select id="step" aria-label="Walking position"><option value="">Middle of bridge</option><option value="-start">Near bank</option><option value="-bank">Far bank</option></select>
+<select id="platform" aria-label="Operating system"><option value="windows">Windows</option><option value="linux">Linux</option></select>
+</nav>
+<p id="where" aria-live="polite"></p>
+<section aria-label="Before and after">
+<figure><img id="old" class="crop" alt="Boots on the deck before correction"><figcaption>Ink · before</figcaption><a id="openOld" target="_blank" rel="noopener"><img id="oldScene" alt="Open the full previous view"></a></figure>
+<figure><img id="new" class="crop" alt="Boots after correction"><figcaption>Planks · current</figcaption><a id="openNew" target="_blank" rel="noopener"><img id="newScene" alt="Open the full current view"></a></figure>
+</section>
+<p>Each pair uses the same camera and crop. Watch the soles and where the shadow begins. The two wider views show the middle of the bridge. Open either one at full size.</p>
+<details><summary>Dust Devils bridge reference</summary>
+<p>The original 21 boards span a straight river. Roughshod fits them to its two river courses. The Synty character, bridge length and scenery differ. The measurements compare the animated soles with the actual board surfaces in Roughshod.</p>
+<img src="../ford/deck-source.webp" alt="The original Dust Devils bridge at seed 42">
+</details>
+<script>
+const el=id=>document.getElementById(id);
+function paint(){
+  const scene=location.hash==='#shore'?'shore':'ford';
+  for(const id of ['ford','shore'])el(id).setAttribute('aria-pressed',String(id===scene));
+  el('where').textContent=scene==='ford'
+    ? 'Seed 42 · Play River.cmd opens beside the wagon. Walk to the centre of the bridge and turn back.'
+    : 'Seed 14 · Play Boundary.cmd opens on the sandbar. Walk back toward the lanterns and cross to the other bank.';
+  for(const [id,link,version] of [['old','openOld','before'],['new','openNew','after']]){
+    const stem=el('platform').value+'-'+scene+'-'+version;
+    el(id).src=stem+el('step').value+'.png';
+    el(link).href=el(id+'Scene').src=stem+'.webp';
+  }
+}
+for(const id of ['ford','shore'])el(id).onclick=()=>{location.hash=id};
+el('platform').onchange=paint;
+el('step').onchange=paint;
+window.onhashchange=paint;
+paint();
+</script>
+</html>

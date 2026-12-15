@@ -1,0 +1,15 @@
+Initial dry-floor fixture
+FAIL Canyon junction: dry landing
+Original renderer with calibrated dry-floor offsets
+RIVER BOOTS ford samples 192 player -0.166686 / -0.0818845 enemy -0.142118 / -0.109027 largest lift change 0 / 0
+RIVER BOOTS shore samples 324 player -0.166939 / -0.0818855 enemy -0.142117 / -0.109029 largest lift change 0 / 0
+FAIL Canyon junction: river boot contact
+First support pass
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0610046 / 0.0468187
+FAIL Canyon junction: river landing discontinuity ford
+Stance support
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0419544 / 0.0334235
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0419789 / 0.0311091
+Dust Devils component replay, after and before
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7

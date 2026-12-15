@@ -1,5 +1,6 @@
 #pragma once
 #include "world/CanyonCrossing.hpp"
+#include "world/CanyonFord.hpp"
 #include "raymath.h"
 
 namespace dw {
@@ -11,9 +12,22 @@ struct CanyonFooting {
     static constexpr float MaxLift=.65f;
     Vector3 downhill{};
     float foot=0,run=1,height=0,centre=0;
+    const CanyonFord *ford=nullptr;
     explicit operator bool() const { return height>0; }
 
-    static CanyonFooting at(const CanyonCrossing *c,Vector3 position) {
+    // main.js landmark(12) at ffc1a9f. The fitted river span changes the
+    // plank spacing along the channel crossing, never its vertical profile.
+    static constexpr float BoardCentre=.058f,BoardThickness=.13f;
+    static constexpr float BoardTop=BoardCentre+BoardThickness*.5f;
+    static float boardWeight(const CanyonFord &f,Vector3 p,float pad=0) {
+        const auto d=sub(p,f.centre);
+        const float gap=std::max(std::abs(dot(d,f.across))-f.halfSpan,
+                                 std::abs(dot(d,f.tangent()))-2.35f);
+        // Ease the step from sand over one foot length. The small gaps
+        // between planks must not make the sole dip on every stride.
+        return std::clamp(1-(gap-pad)/.4f,0.f,1.f);
+    }
+    static CanyonFooting at(const CanyonCrossing *c,Vector3 position,const CanyonFord *bridge=nullptr) {
         if(!c)return {};
         using C=CanyonCrossing;
         const auto near=[&](float x,float z,float w,float lip,float end){
@@ -32,6 +46,12 @@ struct CanyonFooting {
             return {dir,C::Rise::Foot+dot(rise.origin,dir),C::Rise::Run,
                     rise.profile.height,rise.profile.height/(2*LookoutSteps)};
         }
+        if(bridge && std::abs(position.y-.85f)<.01f) {
+            const auto v=sub(position,bridge->centre);
+            if(std::abs(dot(v,bridge->across))<bridge->halfSpan+1.4f &&
+               std::abs(dot(v,bridge->tangent()))<3.75f)
+                return {{},0,1,BoardTop,0,bridge};
+        }
         return {};
     }
     float lift(const Model &model,Vector3 position,float yaw,float scale) const {
@@ -40,12 +60,20 @@ struct CanyonFooting {
             MatrixScale(scale,scale,scale),MatrixRotateY(yaw)),MatrixTranslate(position.x,position.y,position.z)));
         // Use the entire sole. Selecting a single lowest point makes the
         // origin jump when the boot rolls from heel to toe.
+        // Keep support under the centre of the stance as the trailing
+        // boot leaves the last plank. A vertex of the leading foot can
+        // still raise the body earlier when stepping onto the bridge.
+        const float stance=ford?boardWeight(*ford,position,.15f):0;
         float amount=0;
         for(int i=0;i<model.meshCount;++i) {
             const auto &m=model.meshes[i];
             const auto *v=m.animVertices?m.animVertices:m.vertices;
             for(int j=0;j<m.vertexCount;++j,v+=3) {
                 const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
+                if(ford) {
+                    if(p.y<height)amount=std::max(amount,(height-p.y)*std::max(stance,boardWeight(*ford,p)));
+                    continue;
+                }
                 const float y=std::clamp(height*(foot-dot(p,downhill))/run+centre,0.f,height);
                 amount=std::max(amount,y-p.y);
             }

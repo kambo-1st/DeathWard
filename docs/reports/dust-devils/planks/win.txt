@@ -1,0 +1,139 @@
+win
+149a5f5caa073c3c8c53d6c13a9fae2b257dc6748ff2fda4ea1dda9814267433  /mnt/e/Roughshod/canyon-transfer/planks/cmake/Release/deathward.exe
+ 1/20 Test #191: canyon_crossing ..................   Passed    1.82 sec
+ 2/20 Test #193: canyon_camera ....................   Passed    6.52 sec
+ 3/20 Test #190: canyon_junction ..................   Passed    9.84 sec
+ 4/20 Test #194: canyon_dust ......................   Passed    4.01 sec
+ 5/20 Test #192: canyon_encounter .................   Passed   12.55 sec
+ 6/20 Test #195: canyon_camp ......................   Passed   11.70 sec
+ 7/20 Test #197: canyon_mines .....................   Passed   27.10 sec
+ 8/20 Test #196: canyon_actors ....................   Passed   27.75 sec
+ 9/20 Test #206: canyon_fire_walk .................   Passed    3.66 sec
+10/20 Test #208: canyon_river_stair ...............   Passed    6.27 sec
+11/20 Test #209: canyon_river_turn ................   Passed   13.43 sec
+12/20 Test #210: canyon_river_key .................   Passed    5.80 sec
+13/20 Test #198: canyon_expedition ................   Passed   49.57 sec
+14/20 Test #212: canyon_atlas .....................   Passed   11.00 sec
+15/20 Test #213: canyon_route_preview .............   Passed    7.54 sec
+16/20 Test #211: canyon_river_map .................   Passed   30.33 sec
+17/20 Test #214: canyon_route_trip ................   Passed   10.50 sec
+18/20 Test #207: canyon_ford ......................   Passed   66.78 sec
+19/20 Test #215: canyon_floor .....................   Passed   32.48 sec
+20/20 Test #216: canyon_floor_sweep ...............   Passed  145.93 sec
+100% tests passed, 0 tests failed out of 20
+Total Test time (real) = 246.13 sec
+
+Full campaigns and recording checks
+PASS record seed 42 floors 7 fights 49 visits 84
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS record seed 38 floors 5 fights 36 visits 61
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS record seed 81 floors 6 fights 43 visits 72
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS identical EXIT and campaign summaries across both platforms and the earlier Ink build
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+River crossings
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+ford room 1 at -4.25923,19.9504 span 4.52068 falls -62.9192,27.5319
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0419544 / 0.0334235
+shore room 8 at -73.6164,-26.9943 span 7.27749 falls -77.5238,-36.8737
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+RIVER MAP water % terrain 87 0 98 visible 87 0 98
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.49366e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0419789 / 0.0311091
+windows same 605 landmark components
+ford changed 1085 bounds (626, 340, 715, 458)
+ford-approach changed 0 bounds ()
+ford-map changed 0 bounds ()
+ford-hidden changed 0 bounds ()
+ford-falls changed 0 bounds ()
+ford-bank changed 649 bounds (623, 341, 708, 453)
+ford-deck changed 1278 bounds (623, 340, 708, 453)
+shore changed 1059 bounds (626, 340, 715, 458)
+shore-approach changed 0 bounds ()
+shore-map changed 0 bounds ()
+shore-hidden changed 0 bounds ()
+shore-falls changed 0 bounds ()
+shore-bank changed 594 bounds (622, 339, 711, 452)
+shore-deck changed 1221 bounds (623, 340, 710, 454)
+
+Saved sites and travel
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0419544 / 0.0334235
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.49366e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0419789 / 0.0311091
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS reopened 5 canyon previews
+
+Launcher checks
+PASS Boundary, private inlet save, opened, closed successfully, original SHA-256 unchanged
+PASS Camp, private camp save, opened, closed successfully, original SHA-256 unchanged
+PASS River, private ford save, opened, closed successfully, original SHA-256 unchanged
+PASS Fireplaces, private fires save, opened, closed successfully, original SHA-256 unchanged
+PASS Route, private route save, opened, closed successfully, original SHA-256 unchanged
+PASS Outlaws, private outlaw save, opened, closed successfully, original SHA-256 unchanged
+PASS Dust, private dust save, opened, closed successfully, original SHA-256 unchanged
+PASS Tether, private tether save, opened, closed successfully, original SHA-256 unchanged
+PASS Rail Yard, private rail-yard save, opened, closed successfully, original SHA-256 unchanged
+PASS Guardian, private guardian save, opened, closed successfully, original SHA-256 unchanged
+PASS Stair, private landing save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 1, private layout-42-9-110 save, opened, closed successfully, original SHA-256 unchanged
+PASS Layout 8, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+Scanned E:\Roughshod\canyon-transfer\work\planks-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\planks-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\planks-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.

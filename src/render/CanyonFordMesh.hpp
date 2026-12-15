@@ -66,7 +66,8 @@ void layoutFord(uint64_t seed,Emit emit) {
         for(double h:{.48,1.})piece(P::Rail,pine,x,h,0,.15,.17,8.25);
     }
     for(int i=-10;i<=10;++i) {
-        piece(P::Plank,i%3?pine:0x9e5731,0,.058,i*.46,range(4.7,5),.13,.435);
+        piece(P::Plank,i%3?pine:0x9e5731,0,CanyonFooting::BoardCentre,i*.46,
+              range(4.7,5),CanyonFooting::BoardThickness,.435);
         for(int x:{-2,2})piece(P::Bolt,iron,x,.13,i*.46,.11,.024,.11);
     }
 }

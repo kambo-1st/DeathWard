@@ -2,6 +2,7 @@
 #include "canyon_cliff_checks.hpp"
 #include "canyon_junction_checks.hpp"
 #include "canyon_atlas_checks.hpp"
+#include "canyon_actor_checks.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "world/CanyonAppearance.hpp"
 
@@ -58,6 +59,7 @@ inline void riverSettings(const std::filesystem::path &directory,const std::file
 inline void river(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto renderer=std::make_unique<Renderer>();
+    bool supported=true;
     for(bool coast:{false,true}) {
         const std::string name=coast?"shore":"ford";
         const auto path=directory/(name+".save");
@@ -160,7 +162,9 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         auto check=std::make_unique<Game>(falls);
         require(check->paused && check->run && !check->run->godMode &&
                 distance(check->run->player.position,live.player.position)<.08f,"reopen falls");
+        supported&=CanyonActorChecks::riverFooting(s,name);
     }
+    require(supported,"river boot contact");
 }
 // Compare the same contact with and without the flame. Keep the generated
 // actor (including elevation, radius and template), isolate other hazards,

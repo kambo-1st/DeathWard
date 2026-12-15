@@ -776,8 +776,9 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers,
                          const CanyonDust::Cloud *dust,double sceneTime) {
+    const auto *terrain=run.arena.isCanyonCrossing()?run.arena.canyon->basin():nullptr;
     enemyModels_.setCanyonPresentation(run.arena.isCanyonJunction(),
-        run.arena.isCanyonCrossing()?&*run.arena.canyon->basin()->crossing:nullptr,run.content.get());
+        terrain?&*terrain->crossing:nullptr,run.content.get(),terrain && terrain->ford?&*terrain->ford:nullptr);
     auto enemyPoseFrame=enemyModels_.beginPoseFrame();
     enemyVisibilityStats_={};
     collisions = collisions && visualHelpers;

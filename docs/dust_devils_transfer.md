@@ -19,6 +19,16 @@
 
 ## Current playable review
 
+**15 December · [River footbridge contact](reports/dust-devils/planks/README.md)**
+
+Open `E:\Roughshod\canyon-transfer\planks` on Windows. On Linux use `python3 scripts/canyon-review.py --root build/planks --site ford`. Press **Esc** to continue. Earlier review folders retain their original executable and saves.
+
+* **Play River.cmd** opens by the wagon on seed 42. Walk onto the planks and return to the fire. [Check both landings and the middle of the bridge](reports/dust-devils/planks/compare.html#ford).
+* **Play Boundary.cmd** opens across the water near the falls on seed 14. Walk back along the deck. [Compare the player’s feet at the two ends](reports/dust-devils/planks/compare.html#shore).
+* **Play Camp.cmd** and **Play Fireplaces.cmd** still open the entrance fire and the seven breakable fires. **Play Route.cmd** opens the same six-clear map review.
+
+The [ten-decision playtest](reports/dust-devils/review.html) uses this build. The close-ups show the actual Roughshod character. Both river courses keep the Dust Devils board dimensions across the span and fit the length to the native banks. Human review of the landing transition remains open.
+
 **15 December · [Ink review for Windows and Linux](reports/dust-devils/ink/README.md)**
 
 Open `E:\Roughshod\canyon-transfer\ink` on Windows or run `python3 scripts/canyon-review.py --root build/ink --site route` on Linux. Press **Esc** to continue. Each launcher uses a private copy of its own save. The earlier [Silhouette build](reports/dust-devils/silhouette/README.md) remains separate.
@@ -315,6 +325,8 @@ Keep the original Roughshod boundary and interior river algorithms on the genera
 | Combat and rewards on elevated platforms | Roughshod |
 
 ### Crossing check · tested on both desktop builds, visual review open
+
+The earlier foot-placement check covered the upper trestle, stairs and chute. It missed the river bridges, where the plank tops are 0.123 world units above the collision plane. The [river check](reports/dust-devils/planks/README.md#measurements) now casts rays from the actual animated boots against all 21 fitted planks on both types of river. It checks landings independently of on-deck contact, plus ground and airborne rig height and camera/shadow bounds. The correction only affects rendering.
 
 In Beacon, [inspect the two bridgeheads, tower, cart and stone arch](reports/dust-devils/beacon/compare.html#west). The comparison includes the original source layout and the earlier Roughshod build. Windows choices 1–5 in **Play Heights.cmd** open the same places with the current encounter cleared. Use the main expedition for the live fights.
 

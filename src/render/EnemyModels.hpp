@@ -28,7 +28,8 @@ class EnemyModels {
     PoseFrame beginPoseFrame(){return PoseFrame(*this);}
     void setPoseCacheEnabled(bool enabled){cacheEnabled_=enabled;}
     const PoseCacheStats &poseCacheStats() const{return cacheStats_;}
-    void setCanyonPresentation(bool enabled,const CanyonCrossing *crossing=nullptr,const MechanicsLibrary *rules=nullptr) {
+    void setCanyonPresentation(bool enabled,const CanyonCrossing *crossing=nullptr,const MechanicsLibrary *rules=nullptr,
+                               const CanyonFord *ford=nullptr) {
         props_.setRules(enabled?rules:nullptr);
         if(enabled && rules) {
             for(int i=0;i<5;++i)
@@ -39,6 +40,7 @@ class EnemyModels {
             }
         }
         crossing_=enabled?crossing:nullptr;
+        ford_=enabled?ford:nullptr;
         canyon_=enabled;
         sentry_.setDisplayScale(enabled?1.494245f:1.f);
     }
@@ -579,7 +581,8 @@ class EnemyModels {
             if(e.lump)b.min.y=std::min(0.f,b.min.y);
         }
         b.min=add(b.min,at);b.max=add(b.max,at);
-        if(choice->humanoid && CanyonFooting::at(crossing_,e.position))b.max.y+=CanyonFooting::MaxLift;
+        if(choice->humanoid && CanyonFooting::at(crossing_,e.position,ford_))b.max.y+=CanyonFooting::MaxLift;
+        else b.max.y+=boardLift(e,*choice);
         if(e.headless||e.monster==monsterId(10,2)) {
             const float pad=2*radius*e.championVisual*shrink+.1f*scale;
             b.min=sub(b.min,{pad,pad,pad});b.max=add(b.max,{pad,pad,pad});
@@ -654,7 +657,7 @@ class EnemyModels {
         poseActor(asset,e,choice);
         const auto [position,scale]=placement(asset,e,choice);
         std::optional<float> clip;
-        if(choice.burrower||e.adultLeech)clip=e.position.y-.85f;
+        if(choice.burrower||e.adultLeech)clip=e.position.y-.85f+boardLift(e,choice);
         if(choice.attached()) {
             const bool cue=casting&&(e.maw||e.lump)&&!midas;
             const auto render=props_.draw(shader,shadow,tint,e.flash>0||midas,choice.carries,-1,cue);
@@ -701,7 +704,7 @@ class EnemyModels {
             props_.attachments(e,asset.model,position,scale,props_.include(box));
         }
         if (choice.burrower||e.adultLeech) {
-            box.min.y = std::max(box.min.y,e.position.y-.85f);
+            box.min.y = std::max(box.min.y,e.position.y-.85f+boardLift(e,choice));
             if (box.max.y <= box.min.y) return {};
         }
         return box;
@@ -811,6 +814,7 @@ class EnemyModels {
     }
     CanyonEnemyProps props_;
     const CanyonCrossing *crossing_=nullptr;
+    const CanyonFord *ford_=nullptr;
     bool canyon_=false;
     struct Fit { float scale=1,offset=0; };
     struct Asset {
@@ -883,6 +887,7 @@ class EnemyModels {
         frameActive_=false;poseCache_.resize(cacheUsed_);installedPose_.fill(NoPose);
         cacheStats_.entries=cacheUsed_;
         crossing_=nullptr; // Borrowed from the arena for this drawWorld only.
+        ford_=nullptr;
     }
     void poseActor(Asset &asset,const Enemy &e,const Selection &choice) {
         ++cacheStats_.requests;
@@ -1149,12 +1154,21 @@ class EnemyModels {
     static Vector3 flankShift(const Enemy &e) {
         return mul(unit(horizontal(e.facing)),.48f*e.radius);
     }
+    float boardLift(const Enemy &e,const Selection &choice) const {
+        // Non-human rigs already solve their paw, hop or burrow pose relative
+        // to the floor. Translate that pose intact. Keep airborne actors and
+        // the independent rail system at their own elevations.
+        if(!ford_ || choice.humanoid || choice.flying || choice.quarryActor || std::abs(e.position.y-.85f)>.01f)
+            return 0;
+        return CanyonFooting::BoardTop*CanyonFooting::boardWeight(*ford_,e.position);
+    }
     std::pair<Vector3, float> placement(const Asset &asset, const Enemy &e, const Selection &choice) const {
         const float radius=fitRadius(e,choice.carries);
         const float shrink = e.statuses ? e.statuses->visualScale : 1;
         const auto fit=canyon_?asset.canyon:Fit{};
         const float scale = choice.span*radius*e.championVisual*shrink/asset.span*fit.scale;
-        auto at = add(e.position, {0, -.85f, 0});
+        const float deck=boardLift(e,choice);
+        auto at = add(e.position, {0, -.85f+deck, 0});
         if (choice.hoppingBoss) {
             // Keep the fixed-scale body centered over its planar collider and
             // ground the pose before adding the existing jump height exactly once.
@@ -1194,7 +1208,7 @@ class EnemyModels {
             const auto &skin=asset.model.asset_;
             const Vector3 origin=add(at,{0,skin.floor*scale,0});
             const auto facing=props_.facing(e);
-            at.y+=CanyonFooting::at(crossing_,e.position).lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
+            at.y+=CanyonFooting::at(crossing_,e.position,ford_).lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
         }
         if (choice.charger) {
             if(choice.carries)at=add(at,flankShift(e));
@@ -1205,7 +1219,7 @@ class EnemyModels {
         if(choice.burrower&&e.lump) {
             const auto box=asset.model.bounds({}, {0,0,1},scale);
             const float sole=.000286425f*(radius/.39f)*e.championVisual*shrink;
-            at.y=e.position.y-.85f+sole-box.min.y-(1-e.lump->visibility)*(box.max.y-box.min.y+sole);
+            at.y=e.position.y-.85f+deck+sole-box.min.y-(1-e.lump->visibility)*(box.max.y-box.min.y+sole);
         }
         if (choice.burrower && e.roundWorm) {
             const auto box=asset.model.bounds({}, {0,0,1}, scale);

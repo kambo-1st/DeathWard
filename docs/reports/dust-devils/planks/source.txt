@@ -1,0 +1,6 @@
+Dust Devils ffc1a9f, main.js via scripts/canyon-ford-reference.mjs
+PASS Linux test, 605/605 types and colours exact, maximum local transform difference 4.78155517e-07
+PASS Windows test, 605/605 types and colours exact, maximum local transform difference 4.78155517e-07
+PASS Linux checkpoints, 605/605 types and colours exact, maximum local transform difference 4.78155517e-07
+PASS Windows checkpoints, 605/605 types and colours exact, maximum local transform difference 4.78155517e-07
+PASS 1280 x 800 source frame, published ../ford/deck-source.webp and fresh render have identical RGB pixels

@@ -1,5 +1,6 @@
 #pragma once
 #include "persistence/ExpeditionSave.hpp"
+#include "render/CanyonFordMesh.hpp"
 #include <fstream>
 #include <cstring>
 #include <iomanip>
@@ -1307,6 +1308,97 @@ struct CanyonActorChecks {
             }
         }
         return closest;
+    }
+    // Sample both directions against the fitted Synty planks, independently
+    // of the player/monster render offsets and of the wading collision plane.
+    static bool riverFooting(Simulation &sim,const std::string &name) {
+        using junction::require;
+        const auto &basin=*sim.arena.canyon->basin();
+        const auto &crossing=*basin.crossing;
+        const auto &ford=*basin.ford;
+        const auto parts=crossingArt::load(sourceAssetDirectory()/"western/crossing.mesh",crossing,sim.arena.visualSeed);
+        const auto mesh=crossingArt::fordMesh(parts,{},basin,sim.arena.visualSeed,[](Vector3,float){});
+        Section planks;
+        for(size_t i=0;i<mesh.triangles.size();++i) {
+            const auto c=mesh.colors[i];
+            const int rgb=(c.r<<16)|(c.g<<8)|c.b;
+            if(rgb==0xbd733a || rgb==0x9e5731) {
+                const auto &face=mesh.triangles[i];
+                if(face[0].y<.2f)planks.triangles.push_back(face);
+            }
+        }
+        require(planks.triangles.size()==21*parts.tread.triangles.size(),"all fitted planks");
+        PlayerModel actor;
+        EnemyModels models;
+        // A ground rig keeps the same pose and relative hop height. An
+        // airborne rig and actors on a different level ignore the boards.
+        for(int type:{85,13})for(float y:{.85f,4.f}) {
+            auto walker=junction::castMember(*sim.content,{"ford",type,0,1,0,0,0,0});
+            walker.position=ford.centre;
+            walker.position.y=y;
+            walker.lift=.2f;
+            models.setCanyonPresentation(true,&crossing,sim.content.get());
+            const auto before=models.bounds(walker);
+            models.setCanyonPresentation(true,&crossing,sim.content.get(),&ford);
+            const auto after=models.bounds(walker),outer=models.conservativeBounds(walker);
+            const float dy=type==85 && y<1?.123f:0;
+            require(before && after && outer && std::abs(after->min.y-before->min.y-dy)<.00001f &&
+                    std::abs(after->max.y-before->max.y-dy)<.00001f &&
+                    after->min.y>=outer->min.y && after->max.y<=outer->max.y,"river rig and visibility");
+        }
+        models.setCanyonPresentation(true,&crossing,sim.content.get(),&ford);
+        auto e=junction::castMember(*sim.content,{"feet",10,1,1,0,0,0,0});
+        const auto choice=*models.selection(e);
+        auto &asset=models.assets_[size_t(choice.slot)];
+        auto &p=sim.player;
+        const auto original=p;
+        const double time=sim.stats.duration;
+        float minP=100,maxP=-100,minE=100,maxE=-100,stepP=0,stepE=0;
+        int samples=0;
+        for(float sign:{-1.f,1.f}) {
+            float prevP=0,prevE=0;
+            const int frames=int(std::ceil((ford.halfSpan+1)*2*60/5));
+            for(int i=0;i<=frames;++i) {
+                const float along=(ford.halfSpan+1)*(2.f*i/frames-1);
+                auto point=ford.at(0,along*sign);
+                point.y=.85f;
+                p.position=e.position=point;
+                p.facing=e.facing=mul(ford.across,sign);
+                p.velocity=e.velocity=mul(p.facing,5);
+                sim.stats.duration=e.age=i/60.f;
+                actor.update(sim);
+                e.gaper->walkPhase=(i%42)/42.f;
+                const auto bounds=models.bounds(e),outer=models.conservativeBounds(e);
+                require(bounds && outer && bounds->min.y>=outer->min.y && bounds->max.y<=outer->max.y,
+                        "river walker and visibility");
+                auto [at,scale]=models.placement(asset,e,choice);
+                const float extraP=actor.floorOffset_-actor.canyonFit_.floorOffset;
+                if(i) {
+                    stepP=std::max(stepP,std::abs(extraP-prevP));
+                    stepE=std::max(stepE,std::abs(at.y-prevE));
+                }
+                prevP=extraP;prevE=at.y;
+                if(i==0 || i==frames) {
+                    const float dry=asset.canyon.offset*e.radius;
+                    require(std::abs(extraP)<.001f&&std::abs(at.y-dry)<.001f,
+                            "dry landing "+std::to_string(extraP)+" / "+std::to_string(at.y-dry));
+                }
+                if(std::abs(along)>ford.halfSpan-.55f)continue;
+                const auto &skin=asset.model.asset_;
+                at.y+=skin.floor*scale;
+                const auto hero=boots(actor.model_,add(p.position,{0,actor.floorOffset_-.85f,0}),actor.yaw_,actor.scale_,planks);
+                const auto foe=boots(skin.model,at,std::atan2(e.facing.x,e.facing.z),scale,planks);
+                minP=std::min(minP,hero);maxP=std::max(maxP,hero);
+                minE=std::min(minE,foe);maxE=std::max(maxE,foe);
+                ++samples;
+            }
+        }
+        p=original;
+        sim.stats.duration=time;
+        std::cout<<"RIVER BOOTS "<<name<<" samples "<<samples<<" player "<<minP<<" / "<<maxP
+                 <<" enemy "<<minE<<" / "<<maxE<<" largest lift change "<<stepP<<" / "<<stepE<<std::endl;
+        require(std::max(stepP,stepE)<.05f,"river landing discontinuity "+name);
+        return samples>100 && std::min(minP,minE)>-.015f && std::max(maxP,maxE)<.11f;
     }
     static void footing(Simulation &sim,EnemyModels &models) {
         const auto &crossing=*sim.arena.canyon->basin()->crossing;

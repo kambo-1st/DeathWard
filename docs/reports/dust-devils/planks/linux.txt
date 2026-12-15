@@ -1,0 +1,165 @@
+linux
+803225c0f03ba247f640cfce109d4702b0c3757f816f0e58a32b03fc4ccbddb0  build/planks/deathward
+Initial seven completed tests, then all thirteen remaining tests after interruption
+ 1/20 Test #212: canyon_river_map .................   Passed   33.41 sec
+ 2/20 Test #197: canyon_actors ....................   Passed   64.40 sec
+ 3/20 Test #208: canyon_ford ......................   Passed   34.06 sec
+ 4/20 Test #196: canyon_camp ......................   Passed   13.99 sec
+ 5/20 Test #195: canyon_dust ......................   Passed   11.81 sec
+ 6/20 Test #215: canyon_route_trip ................   Passed    9.62 sec
+ 7/20 Test #217: canyon_floor_sweep ...............   Passed  103.02 sec
+ 1/13 Test #210: canyon_river_turn ................   Passed    5.88 sec
+ 2/13 Test #214: canyon_route_preview .............   Passed    7.18 sec
+ 3/13 Test #209: canyon_river_stair ...............   Passed    3.18 sec
+ 4/13 Test #211: canyon_river_key .................   Passed    3.06 sec
+ 5/13 Test #198: canyon_mines .....................   Passed   20.99 sec
+ 6/13 Test #216: canyon_floor .....................   Passed   21.92 sec
+ 7/13 Test #213: canyon_atlas .....................   Passed   13.18 sec
+ 8/13 Test #199: canyon_expedition ................   Passed   40.08 sec
+ 9/13 Test #207: canyon_fire_walk .................   Passed    2.03 sec
+10/13 Test #191: canyon_junction ..................   Passed   10.46 sec
+11/13 Test #192: canyon_crossing ..................   Passed    2.18 sec
+12/13 Test #193: canyon_encounter .................   Passed   10.62 sec
+13/13 Test #194: canyon_camera ....................   Passed   10.11 sec
+100% tests passed out of 13
+
+Full campaigns and recording checks
+PASS record seed 42 floors 7 fights 49 visits 84
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS record seed 38 floors 5 fights 36 visits 61
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS record seed 81 floors 6 fights 43 visits 72
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS identical EXIT and campaign summaries across both platforms and the earlier Ink build
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+PASS reopened 5 canyon previews
+
+River crossings
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+ford room 1 at -4.25923,19.9504 span 4.52068 falls -62.9192,27.5319
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+RIVER MAP water % terrain 98 0 94 visible 98 0 95
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0419544 / 0.0334235
+shore room 8 at -73.6164,-26.9943 span 7.27749 falls -77.5238,-36.8737
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+RIVER MAP water % terrain 87 0 98 visible 87 0 98
+RIVER MAP water % terrain 87 0 98 visible 0 0 0
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0419789 / 0.0311091
+linux same 605 landmark components
+ford changed 1107 bounds (621, 340, 715, 458)
+ford-approach changed 0 bounds ()
+ford-map changed 0 bounds ()
+ford-hidden changed 0 bounds ()
+ford-falls changed 0 bounds ()
+ford-bank changed 654 bounds (621, 341, 708, 453)
+ford-deck changed 1287 bounds (618, 340, 708, 453)
+shore changed 1073 bounds (621, 340, 715, 458)
+shore-approach changed 0 bounds ()
+shore-map changed 0 bounds ()
+shore-hidden changed 0 bounds ()
+shore-falls changed 0 bounds ()
+shore-bank changed 606 bounds (622, 339, 711, 452)
+shore-deck changed 1216 bounds (623, 340, 710, 454)
+
+Saved sites and travel
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.06381e-06 / 2.77907e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0419544 / 0.0334235
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.11014e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0419789 / 0.0311091
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+
+Launcher checks
+PASS inlet
+PASS ford
+PASS camp
+PASS fires
+PASS route
+PASS outlaw
+PASS dust
+PASS tether
+PASS rail-yard
+PASS guardian
+PASS landing
+PASS 42-9-110
+PASS 879-15-150
+build/planks/sites/camp.save: OK
+build/planks/sites/cart.save: OK
+build/planks/sites/dust.save: OK
+build/planks/sites/east.save: OK
+build/planks/sites/falls.save: OK
+build/planks/sites/fires.save: OK
+build/planks/sites/ford.save: OK
+build/planks/sites/guardian.save: OK
+build/planks/sites/inlet.save: OK
+build/planks/sites/outlaw.save: OK
+build/planks/sites/rail-yard.save: OK
+build/planks/sites/route.save: OK
+build/planks/sites/ruins.save: OK
+build/planks/sites/shore.save: OK
+build/planks/sites/tether.save: OK
+build/planks/sites/tower.save: OK
+build/planks/sites/west.save: OK
+build/planks/landing/landing.save: OK
+build/planks/presets/13-11-110.json: OK
+build/planks/presets/15-12-150.json: OK
+build/planks/presets/38-13-75.json: OK
+build/planks/presets/42-9-110.json: OK
+build/planks/presets/42-9-111.json: OK
+build/planks/presets/72-10-75.json: OK
+build/planks/presets/83-14-111.json: OK
+build/planks/presets/879-15-150.json: OK
+PASS 1290px, both river approaches, platforms and original bridge reference
+PASS 1290px, 101 gallery views including five gameplay cases and seven overlap losses
+PASS 390px, both river approaches, platforms and original bridge reference
+PASS 390px, 101 gallery views including five gameplay cases and seven overlap losses
+PASS 20 playtest steps, note retention and export, review links, two sizes and both comparison modes

@@ -185,9 +185,11 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
         scale_=canyonFit_.scale;
         floorOffset_=canyonFit_.floorOffset;
         if(loaded() && run.arena.isCanyonCrossing()) {
-            const auto *crossing=&*run.arena.canyon->basin()->crossing;
+            const auto &basin=*run.arena.canyon->basin();
             const auto at=add(run.player.position,{0,floorOffset_-.85f,0});
-            floorOffset_+=CanyonFooting::at(crossing,run.player.position).lift(model_,at,yaw_,scale_);
+            const auto support=CanyonFooting::at(&*basin.crossing,run.player.position,
+                                                 basin.ford?&*basin.ford:nullptr);
+            floorOffset_+=support.lift(model_,at,yaw_,scale_);
         }
     }
 }
