@@ -348,6 +348,8 @@ This decision covers the terrain at a passage mouth. Decision 3 covers the route
 
 ## 2. Ground surface, vegetation and environmental details
 
+The [Sunrise dark ground archive](reports/dust-devils/sunrise/DARK_GROUND.md) preserves the earlier red-brown sand, its playable build, comparison images and a tested source patch. The current daylight colour stays selected.
+
 **Daylight colour, 15 December.** [The material check](reports/dust-devils/ochre/README.md#what-the-tests-prove) compares Roughshod's ground swatch, soil texture and wagon wear in the two lighting paths. An inversion of the [reference earth response](reports/dust-devils/ochre/earth.json) recovers the original full-sun colour within one level in all 17 styles with detail on and off at the starting climate. Review the [interior river](reports/dust-devils/ochre/ford.png), [boundary river](reports/dust-devils/ochre/shore-falls.png) and [entrance fire](reports/dust-devils/ochre/camp.png) with shadows and the lens active.
 
 The [cart and cargo comparison](reports/dust-devils/beacon/compare.html#cart) shows the fitted Synty cart, its load, lantern and four barrels in the original lookout arrangement. The entrance ring is a persistent fire hazard. The earlier Beacon build had a cosmetic camp. [Fire contact checks](reports/dust-devils/beacon/README.md#fire-contact) cover both player damage and the exceptions for monsters.
