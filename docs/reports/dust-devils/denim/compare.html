@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · The teal jacket</title>
+<style>
+*{box-sizing:border-box}body{max-width:1230px;margin:0 auto;padding:24px;color:#f3e7d4;background:#181b1c;font:16px/1.5 system-ui}
+a,small{color:#f4bf80}nav,section{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(30px,5vw,46px) Georgia,serif;margin:16px 0}
+p{max-width:82ch}button,select{font:inherit;background:#262a2b;color:inherit;padding:8px 11px;border:1px solid #67574b;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#f4bf80}label{display:flex;align-items:center;gap:8px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+figure{margin:0}figcaption{font-size:15px;font-weight:600;margin:0 0 8px}img{background:#292520;width:100%;height:auto;display:block;image-rendering:pixelated}
+figure:last-child figcaption{color:#78d5ce}small{display:block;font-size:14px;margin-top:8px}footer{margin-top:24px;border-top:1px solid #574f47;padding-top:16px}
+@media(max-width:680px){body{padding:14px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure:first-child{grid-column:span 2;width:65%;justify-self:center}figcaption{font-size:14px}select{max-width:218px}}
+</style>
+<nav><a href="../review.html">Canyon playtest</a> / Decision 6</nav>
+<h1>The teal jacket</h1>
+<p>Follow the shoulders as the player turns against the dark rail. Then compare the same coat beside the campfire and underneath the bridge.</p>
+<section><label>View <select id="scene"></select></label>
+<label>Denim <select id="platform"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<button id="next">Next view →</button></section>
+<main id="frames"></main>
+<p id="note"></p>
+<footer>Open <b>Play Pursuit.cmd</b> for the stair fight, <b>Play Stair.cmd</b> for a quiet climb or <b>Play Camp.cmd</b> for firelight. Press Esc to resume.
+<p><a href="win.tsv">Windows measurements</a> · <a href="linux.tsv">Linux measurements</a></p></footer>
+<script>
+const el=id=>document.getElementById(id);
+const choices=[['turn-0','West stair · 0°'],['turn-4','West stair · 180°'],['fire-near','Fire · near'],['deck','On the deck'],['road','Under the deck'],['stairs','Original stair layout'],
+ ...[1,2,3,5,6,7].map(i=>['turn-'+i,'West stair · '+i*45+'°']),
+ ['fire-side','Fire · side'],['fire-middle','Fire · middle'],['fire-edge','Fire · edge'],['fire-far','Fire · far'],
+ ['sun','Sunlight'],['west','West plateau'],['shade','Shade'],['scrub','Brush'],['chute','One-way descent']];
+const scene=el('scene'),platform=el('platform');
+for(const [id,title] of choices)scene.add(new Option(title,id));
+function show(){
+ const n=scene.value,p=platform.value,desktop=platform.selectedOptions[0].text;
+ const fitted=n.startsWith('turn-');
+ const tiles=[['Dust Devils · '+(fitted?'fitted cliff':'original'),'source'],['Brim · Linux','before'],['Denim · '+desktop,p]];
+ el('frames').replaceChildren(...tiles.map(([caption,suffix])=>{
+   const fig=document.createElement('figure'), title=document.createElement('figcaption'), img=new Image(212,162);
+   title.textContent=caption;
+   img.alt=caption+' · '+scene.selectedOptions[0].text;
+   img.src=n+'-'+suffix+'.webp';
+   fig.append(title,img);
+   return fig;
+ }));
+ el('note').textContent=fitted?
+   'The first picture uses the original Dust Devils character and camera with the cliff fitted to Roughshod’s room dimensions. Select Original stair layout to see what the rock behind the hat changes.':
+   n.startsWith('fire-')?'The camera follows the same player offset from each fire. Both fires are at full brightness. The ground, plants and campsite props differ.':
+   'These pictures use the same camera and foot position. Roughshod keeps the Western body proportions and adjusts the feet to the boards. Brim is the previous Linux build.';
+}
+function read(){scene.value=choices.some(([id])=>id===location.hash.slice(1))?location.hash.slice(1):choices[0][0];show()}
+scene.onchange=()=>{location.hash=scene.value};
+platform.onchange=show;
+el('next').onclick=()=>{location.hash=choices[(scene.selectedIndex+1)%choices.length][0]};
+window.onhashchange=read;read();
+</script></html>

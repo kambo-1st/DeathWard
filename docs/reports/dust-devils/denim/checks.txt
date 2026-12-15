@@ -1,0 +1,70 @@
+PASS 84 lossless 212 x 162 crops and original pixels
+PASS linux camp and route camera fields
+PASS win camp and route camera fields
+PASS 21 unchanged Linux player masks
+Linux turn-8-plain.png changed pixels 0 peak 0
+Linux turn-8-trim.png changed pixels 0 peak 0
+Linux turn-9-plain.png changed pixels 0 peak 0
+Linux turn-9-trim.png changed pixels 0 peak 0
+before background drift at 156 249 [137  72  56] to [138  72  56]
+recheck-1 background drift at 156 249 [137  72  56] to [138  72  56]
+PASS linux 803 matching recorded actor and exit rows
+PASS win 803 matching recorded actor and exit rows
+prior cool torso pixels across eight headings, hurt and death 114 99 97 65 101 171 98 67 0 0
+linux-camera cool torso pixels across eight headings, hurt and death 416 451 439 338 456 581 489 349 0 0
+win-camera cool torso pixels across eight headings, hurt and death 416 451 439 339 454 582 490 349 0 0
+West pursuit Windows, altered pixels 1041 bounds 615 363 667 423
+Snapshot schema: 236 records, 2457 fields
+
+Second-pair check on the earlier variable capture and a fresh Linux pair
+CONTROL 2 transient background pixels=1
+PASS rejected persistent leak: trim confined to the hat and bloom
+PASS rejected changed hat: unstable hat pixels
+Final camera check linux
+JACKET 0 cool pixels=416
+HAT 0 changed=372
+JACKET 1 cool pixels=451
+HAT 1 changed=322
+JACKET 2 cool pixels=439
+HAT 2 changed=306
+JACKET 3 cool pixels=338
+HAT 3 changed=328
+JACKET 4 cool pixels=456
+HAT 4 changed=368
+JACKET 5 cool pixels=581
+HAT 5 changed=419
+JACKET 6 cool pixels=489
+HAT 6 changed=443
+JACKET 7 cool pixels=349
+HAT 7 changed=417
+JACKET 8 cool pixels=0
+HAT 8 changed=0
+JACKET 9 cool pixels=0
+HAT 9 changed=0
+PASS 116 hat facets, eight headings and two unpainted states
+PASS 570 jacket faces and five player views beside the active campfire
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+Final camera check win
+JACKET 0 cool pixels=416
+HAT 0 changed=372
+JACKET 1 cool pixels=451
+HAT 1 changed=322
+JACKET 2 cool pixels=439
+HAT 2 changed=306
+JACKET 3 cool pixels=339
+HAT 3 changed=327
+JACKET 4 cool pixels=454
+HAT 4 changed=368
+JACKET 5 cool pixels=582
+HAT 5 changed=419
+JACKET 6 cool pixels=490
+HAT 6 changed=443
+JACKET 7 cool pixels=349
+HAT 7 changed=417
+JACKET 8 cool pixels=0
+HAT 8 changed=0
+JACKET 9 cool pixels=0
+HAT 9 changed=0
+PASS 116 hat facets, eight headings and two unpainted states
+PASS 570 jacket faces and five player views beside the active campfire
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces

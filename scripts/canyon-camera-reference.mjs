@@ -18,14 +18,23 @@ window.review={
     player.p.rotation.y=0;
     pose(player,0,false,false,0);
   },
-  view({x,z,deck}) {
-    const px=x+crossing.x,pz=z+crossing.z;
+  view({x,z,deck},camp=false) {
+    let anchor=crossing;
+    if(camp) {
+      const start=terrain.find(o=>o.userData.burn && o.position.x===rooms[0].x && o.position.z===rooms[0].z);
+      anchor=start.children.find(o=>o.isGroup && o.children.length===28 && o.children[27].isSprite)
+        .getWorldPosition(new V());
+      time=0;
+    }
+    const px=x+anchor.x,pz=z+anchor.z;
     P.set(px,deck?bridgeY(px,pz):elevation(px,pz),pz);
     framing.set(px,P.y+.85,pz);
     level=(cell(px,pz)?.index??0);
     // Resolve any material state changes on entry into the underpass.
     frame(lastFrame);
     frame(lastFrame);
+    if(camp && (fireLight.intensity!==15 || Math.hypot(fireLight.position.x-anchor.x,fireLight.position.z-anchor.z)>1e-5))
+      throw Error('Expected the active entrance fire');
     const photo=R.domElement.toDataURL();
     const box=new T.Box3().setFromObject(player.root,true);
     const position=new V(px,P.y,pz).project(cam);
@@ -80,6 +89,19 @@ await inspectSource(root,hook,async page=>{
       assert(error<(k==='feet'?.003:.00005),view.name+' '+k+' delta '+error);
     }
     assert.equal(view.depthWrite,ref.depthWrite);
+  }
+  const fire=path.join(out,'camp-player.json');
+  if(fs.existsSync(fire)) {
+    const poses=JSON.parse(fs.readFileSync(fire,'utf8'));
+    assert.equal(poses.length,5);
+    for(const v of poses) {
+      const {photo,mask,metadata:m}=await page.evaluate(v=>window.review.view(v,true),v);
+      assert(Math.abs(m.floor-v.floor)<.00005 && Math.abs(m.span-21.6)<.00005);
+      assert(m.feet.every((x,i)=>Math.abs(x-v.feet[i])<.003));
+      png(path.join(out,v.name+'-source.png'),photo);
+      png(path.join(out,v.name+'-source-mask.png'),mask);
+      console.log(v.name,'feet',m.feet,'fire intensity',15);
+    }
   }
 });
 // Some Three builds reuse the opaque deck program after entering the shadow.

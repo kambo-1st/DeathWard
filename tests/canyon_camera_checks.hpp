@@ -459,9 +459,22 @@ struct CanyonCameraChecks {
         auto &actor=renderer.playerModel_;
         require(actor.model_.meshCount==1,"Western player mesh");
         const auto &m=actor.model_.meshes[0];
-        require(m.texcoords2 && m.indices,"hat panel stream");
+        require(m.texcoords && m.texcoords2 && m.indices,"player material streams");
         std::array<int,6> faces{};
+        int coatFaces=0;
         for(int i=0;i<3*m.triangleCount;i+=3) {
+            const auto coat=[&](int j) {
+                const auto k=2*m.indices[i+j];
+                return std::hypot(m.texcoords[k]-.30955023f,m.texcoords[k+1]-.65485513f)<.5f/2048;
+            };
+            require(coat(0)==coat(1) && coat(0)==coat(2),"uniform jacket swatch");
+            if(coat(0)) {
+                ++coatFaces;
+                for(int j=0;j<3;++j) {
+                    const auto y=m.vertices[3*m.indices[i+j]+1];
+                    require(y>.84f && y<1.55f,"jacket excludes face, hat and boots");
+                }
+            }
             const auto part=[&](int j){return std::max(0.f,m.texcoords2[2*m.indices[i+j]]-1.f);};
             const float p=part(0);
             require(p==part(1) && p==part(2) && p>=0 && p<=5 && p==std::floor(p),"uniform hat facet");
@@ -469,6 +482,7 @@ struct CanyonCameraChecks {
             ++faces[size_t(p)];
         }
         require(faces==std::array<int,6>{m.triangleCount-116,12,24,48,16,16},"felt, edge and hatband faces");
+        require(coatFaces==570,"Western jacket triangle count");
         auto &sim=*game.run;
         const auto previous=sim.player;
         const auto camera=game.camera;
@@ -506,6 +520,16 @@ struct CanyonCameraChecks {
             const auto name="turn-"+std::to_string(i);
             const auto old=render(false,name+"-plain.png");
             const auto now=render(true,name+"-trim.png");
+            // Count cool pixels in the projected torso at this fixed lens.
+            // The grey atlas can exceed blue minus red of 20 in shadow, but
+            // never covers a sixth of this rectangle in the eight headings.
+            int blue=0;
+            for(int y=361;y<395;++y)for(int x=619;x<661;++x) {
+                const auto *color=now.data()+4*(y*1280+x);
+                if(color[2]-color[0]>20)++blue;
+            }
+            require(i<8 ? blue>42*34/6 : blue==0,"jacket visible only during ordinary play");
+            std::cout<<"JACKET "<<i<<" cool pixels="<<blue<<'\n';
             if(!out.empty() && i<8) {
                 BeginDrawing();
                 ClearBackground(BLACK);
@@ -514,12 +538,32 @@ struct CanyonCameraChecks {
                 EndMode3D();
                 CanyonCliffCapture::frame(out/(name+"-mask.png"));
             }
-            int changed=0;
+            const auto insideHat=[](size_t j) {
+                const int x=int((j/4)%1280),y=int((j/4)/1280);
+                return x>=600 && x<680 && y>310 && y<391;
+            };
+            int changed=0,background=0;
             for(size_t j=0;j<old.size();j+=4) {
                 if(std::memcmp(&old[j],&now[j],4)==0)continue;
-                const int x=int((j/4)%1280),y=int((j/4)/1280);
-                require(x>=600&&x<680&&y>310&&y<391,"trim confined to the hat and bloom");
-                ++changed;
+                if(insideHat(j))++changed;
+                else ++background;
+            }
+            if(background) {
+                // A background texel can change between identical draws.
+                // Require a stable pair with the exact same hat pixels and
+                // at least one fully repeated frame. No colour tolerance.
+                const auto plainControl=render(false,name+"-plain-control.png");
+                const auto trimControl=render(true,name+"-trim-control.png");
+                require(plainControl==old || trimControl==now,"unstable player frames");
+                for(size_t j=0;j<old.size();j+=4) {
+                    if(insideHat(j))
+                        require(std::memcmp(&plainControl[j],&old[j],4)==0 &&
+                                std::memcmp(&trimControl[j],&now[j],4)==0,"unstable hat pixels");
+                    else
+                        require(std::memcmp(&plainControl[j],&trimControl[j],4)==0,
+                                "trim confined to the hat and bloom");
+                }
+                std::cout<<"CONTROL "<<i<<" transient background pixels="<<background<<'\n';
             }
             require(i<8 ? changed>100 : changed==0,"hat visible in eight headings, hurt and death unchanged");
             std::cout<<"HAT "<<i<<" changed="<<changed<<'\n';
@@ -529,6 +573,57 @@ struct CanyonCameraChecks {
         game.camera=camera;
         actor.lastRun_=nullptr;
         std::cout<<"PASS 116 hat facets, eight headings and two unpainted states\n";
+    }
+
+    static void campPlayer(Game &game,Renderer &renderer,const Path &out,Shader solid) {
+        using junction::require;
+        auto &sim=*game.run;
+        const auto player=sim.player;
+        const auto camera=game.camera;
+        const auto &camp=sim.arena.canyon->basin()->camp;
+        require(camp && sim.room==C::South && game.canyonSceneTime==0,"camera at active camp");
+        // Match the five distances used for the Western outlaw. The two
+        // games place the entrance at different distances from the bridge.
+        struct View { const char *name; float x,z; };
+        const View views[]={{"fire-near",1.546456f,-.550511f},{"fire-side",.6f,1.8f},
+                            {"fire-middle",3.2f,-.550511f},{"fire-edge",5.1f,-.550511f},
+                            {"fire-far",7.5f,-.550511f}};
+        std::ofstream record;
+        if(!out.empty()) {
+            record.open(out/"camp-player.json");
+            record<<std::setprecision(10)<<"[\n";
+        }
+        for(const auto &v:views) {
+            const auto feet=add(camp->ring,{v.x,0,v.z});
+            sim.player.position=add(feet,{0,.85f,0});
+            game.updateCamera(10);
+            const auto pixel=GetWorldToScreen(feet,game.camera);
+            require(crossingArt::referenceAngle(game.camera) && std::abs(game.camera.fovy-21.6f)<.00001f &&
+                    std::abs(pixel.y-423.0241f)<.003f && std::abs(pixel.x-640)<.003f,"camp player lens");
+            BeginDrawing();
+            renderer.drawContent(game);
+            if(out.empty())EndDrawing();
+            else CanyonCliffCapture::frame(out/(std::string(v.name)+"-roughshod.png"));
+            const auto lamp=renderer.westernScene_.lighting().campLight();
+            require(lamp.w==15 && lamp.x==camp->ring.x && lamp.z==camp->ring.z,"player beside lit fire");
+            if(out.empty())continue;
+            BeginDrawing();
+            ClearBackground(BLACK);
+            BeginMode3D(game.camera);
+            renderer.playerModel_.draw(sim.player,true,solid);
+            EndMode3D();
+            CanyonCliffCapture::frame(out/(std::string(v.name)+"-roughshod-mask.png"));
+            if(&v!=views)record<<",\n";
+            record<<"{\"name\":\""<<v.name<<"\",\"x\":"<<v.x<<",\"z\":"<<v.z
+                  <<",\"floor\":"<<feet.y<<",\"feet\":["<<pixel.x<<','<<pixel.y<<"]}";
+        }
+        if(!out.empty()) {
+            record<<"\n]\n";
+            require(record.good(),"camp player manifest");
+        }
+        sim.player=player;
+        game.camera=camera;
+        std::cout<<"PASS 570 jacket faces and five player views beside the active campfire\n";
     }
 
     static void run(const Path &directory,const Path &out) {
@@ -630,6 +725,7 @@ struct CanyonCameraChecks {
                     <<"],\"feet\":["<<feet.x<<','<<feet.y<<"],\"alpha\":"<<(faded?.19f:1.f)<<",\"depthWrite\":"<<!faded<<"}";
         }
         checkHat(game,renderer,out,solid);
+        campPlayer(game,renderer,out,solid);
         UnloadShader(solid);
         // The same foot projection should select the right surface at both
         // elevations, even when the camera is zoomed out and turned around.

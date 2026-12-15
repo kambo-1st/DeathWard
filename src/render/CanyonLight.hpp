@@ -164,8 +164,6 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     float single=.04*dfg.x+dfg.y, avg=.04+.96/21.;
     float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
     float comp=1.+.04*(1./ess-1.);
-    // The Frontier Thug 02 atlas puts all 80 felt triangles on one swatch.
-    // Keep the band, face and clothing on their original material samples.
     vec3 dyed=mix(palette,canyonDye.rgb,canyonDye.a);
     // frontier.js model(0) at ffc1a9f, in tagCanyonHat panel order.
     bool heroHat=canyonCharacter==2 && hatPanel>=2. && hatPanel<=6.;
@@ -174,6 +172,11 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
             vec3(99.,52.,36.),vec3(33.,28.,40.),vec3(242.,171.,62.));
         dyed=paint[int(hatPanel)-2]/255.;
     }
+    // The Synty jacket and sleeves share one Western atlas texel. Only the
+    // healthy canyon player wears frontier.js model(0)'s fabric (0x147a7d).
+    if(canyonCharacter==2 && distance(uv,vec2(.30955023,.65485513))<.5/2048.)
+        dyed=vec3(20.,122.,125.)/255.;
+    // Frontier Thug 02 uses a separate felt swatch.
     if(canyonHatDye.a>0. && distance(uv,vec2(.08031881,.7664458))<.5/2048.)
         dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
     vec3 base=cliffLinear(dyed);
@@ -190,8 +193,9 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     float edge=pow(1.-clamp(dot(n,normalize(cliffEye-position)),0.,1.),3.);
     lit+=edge*vec3(.69,.31,.095)*smoothstep(-.45,.54,dot(n,up-right));
     lit+=base*(vec3(.19,.15,.13)+missionFireLight(position,n));
-    // Character material response, applied before atmospheric scattering.
-    if(!heroHat)lit*=1.+canyonLightAdjustment;
+    // The hero now uses the source response throughout. Individual enemy
+    // materials still have their own adjustment before fog.
+    lit*=1.+canyonLightAdjustment;
     if(basinSun!=2)lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
 }
