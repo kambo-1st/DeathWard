@@ -19,7 +19,71 @@ struct CanyonLightCheck {
         scene.prepare(game.run->arena);
         if(!scene.loaded() || !scene.terrainReady() || !scene.lighting().basinSun())
             throw std::runtime_error("Missing canyon materials");
-        run(out,&scene);
+        if(out.empty())soil(scene);
+        else run(out,&scene);
+    }
+    // Compare the actual sand swatch, soil texture and wagon tracks using
+    // both game light paths before haze, shadows or the lens can alter them.
+    static void soil(WesternScene &scene) {
+        const float pitch=43*DEG2RAD;
+        const Vector3 view=unit({std::cos(pitch),std::sqrt(2.f)*std::sin(pitch),std::cos(pitch)});
+        const auto shader=scene.terrainShader_;
+        auto uniform=[&](const char *name,int value) {
+            const int slot=GetShaderLocation(shader,name);
+            if(slot<0)throw std::runtime_error(std::string("Missing terrain uniform ")+name);
+            SetShaderValue(shader,slot,&value,SHADER_UNIFORM_INT);
+        };
+        // The crossing's flat sand underlay carries the native floor UVs.
+        // The four-unit window remains entirely in front of the fog plane.
+        const Vector3 center{0,-.05f,0};
+        const Camera3D cam{add(center,mul(view,44.6f)),center,{0,1,0},4,CAMERA_ORTHOGRAPHIC};
+        scene.setPlayerOcclusion(cam,{},false);
+        scene.prepareLighting(cam);
+        auto render=[&](bool canyon) {
+            scene.lighting_.bind(shader);
+            scene.ground_.bind(shader);
+            uniform("shadowEnabled",0);
+            uniform("basinSun",int(canyon));
+            BeginDrawing();
+            ClearBackground(MAGENTA);
+            BeginMode3D(cam);
+            scene.lighting_.draw(scene.terrainBase_,scene.terrainMaterial_,MatrixIdentity());
+            EndMode3D();
+            rlDrawRenderBatchActive();
+            Image image=LoadImageFromScreen();
+            EndDrawing();
+            if(!image.data || image.width!=1280 || image.height!=800)
+                throw std::runtime_error("Missing soil image");
+            auto *pixels=LoadImageColors(image);
+            UnloadImage(image);
+            return pixels;
+        };
+        bool ok=true;
+        for(int style=0;style<int(VisualStyle::Count);++style) {
+            scene.setVisualStyle(VisualStyle(style));
+            for(bool detail:{false,true}) {
+                scene.setGroundDetail(detail);
+                auto *base=render(false),*lit=render(true);
+                constexpr int count=1280*800;
+                int low=255,high=0,peak=0,total=0;
+                for(int i=0;i<count;++i) {
+                    low=std::min(low,int(base[i].g));
+                    high=std::max(high,int(base[i].g));
+                    const auto a=base[i],b=lit[i];
+                    for(int delta:{a.r-b.r,a.g-b.g,a.b-b.b}) {
+                        total+=std::abs(delta);
+                        peak=std::max(peak,std::abs(delta));
+                    }
+                }
+                UnloadImageColors(base);
+                UnloadImageColors(lit);
+                std::cout<<"SOIL style "<<style<<" detail "<<detail<<" green "<<low<<".."<<high
+                         <<" peak "<<peak<<" mean "<<double(total)/(3*count)<<'\n';
+                ok=ok && low>0 && high-low>=5 && peak<=1;
+            }
+        }
+        if(!ok)throw std::runtime_error("Canyon soil differs from the original Roughshod ground");
+        std::cout<<"PASS native daylight soil and tracks with both ground detail settings\n";
     }
     static void run(const std::filesystem::path &out,WesternScene *scene=nullptr) {
         if(out.empty() || GetScreenWidth()!=1280 || GetScreenHeight()!=800)

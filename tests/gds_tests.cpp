@@ -133,6 +133,12 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
+        if(argc==2 && std::string_view(argv[1])=="--canyon-soil") {
+            CanyonLightCheck::scenery(directory,{});
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc==3 && (std::string_view(argv[1])=="--canyon-light" || std::string_view(argv[1])=="--canyon-daylight")) {
             if(std::string_view(argv[1])=="--canyon-daylight")CanyonLightCheck::scenery(directory,argv[2]);
             else CanyonLightCheck::run(argv[2]);

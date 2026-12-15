@@ -73,7 +73,18 @@ void main() {
     sediment *= .96 + .08*gravel;
     surface = mix(surface,sediment,bank);
     if(basinSun==1 && terracedCliffs==2) {
-        finalColor=playerOcclusionSurface(world,vec4(canyonScenery(surface,world,n,shade),1.));
+        // Preserve the Western daylight colour of the sand, including wear
+        // and tracks. Invert the flat earth response at the canyon origin
+        // once in material space, then light this albedo at the live angle,
+        // climate and visibility. See scripts/canyon-soil-reference.mjs.
+        const vec3 soilBlack   = vec3(.012603522,.010123316,.006935102);
+        const vec3 soilDiffuse = vec3(.905244886,.799007531,.754414039);
+        vec3 base=worldSurfaceColor(surface);
+        vec3 daylight=base*westernDaylight(vec3(0.,1.,0.),westernSun,1.);
+        vec3 soil=max((cliffLinear(daylight)-soilBlack)/soilDiffuse,vec3(0.));
+        vec3 albedo=mix(cliffLinear(base),soil,floorBlend);
+        vec3 lit=canyonLitAlbedo(n,world,albedo,shade)+base*missionFireLight(world,n);
+        finalColor=playerOcclusionSurface(world,vec4(lit,1.));
         return;
     }
     vec3 color = worldSurfaceColor(surface)*(westernDaylight(n,sun,shade)+missionFireLight(world,n));

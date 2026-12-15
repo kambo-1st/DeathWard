@@ -145,7 +145,8 @@ vec3 missionFireLight(vec3 position,vec3 n) {
     return light;
 }
 uniform int basinSun;
-#define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? normalize(vec3(-13.,16.,3.)) : normalize(vec3(-.55,.85,.38)))
+const vec3 westernSun = normalize(vec3(-.55,.85,.38));
+#define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? normalize(vec3(-13.,16.,3.)) : westernSun)
 float missionVisibility(vec3 position, vec3 n) {
     if (shadowEnabled==0) return 1.;
     vec4 projected=lightVP*vec4(position,1.);

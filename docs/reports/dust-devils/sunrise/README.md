@@ -2,7 +2,7 @@
 
 15 December 2026 · [Transfer plan](../../../dust_devils_transfer.md) · [Twelve scenes](compare.html) · [Ten-decision playtest](../review.html)
 
-On Windows open `E:\Roughshod\canyon-transfer\sunrise\Play Dust.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/sunrise --short-dev --site dust`. Resume with Esc and walk from the [windy entrance](breeze.png) toward the trees. Watch how the ground and distant shrubs fade into the sky. Then try `Play Outlaws.cmd` or `--site outlaw`. Check the moving coat against the dark track.
+On Windows open `E:\Roughshod\canyon-transfer\sunrise\Play Dust.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/sunrise --short-dev --site dust`. Resume with Esc and walk from the bridge toward the camp. The [dust mask](breeze.png) isolates particle coverage on black. The [Ochre preview](../ochre/breeze.png) shows this save in play with the updated soil. Watch how the ground and distant shrubs fade into the sky. Then try `Play Outlaws.cmd` or `--site outlaw`. Check the moving coat against the dark track.
 
 The [four requested Windows launchers](four.txt) start the same main game with private saves. Use **Play Boundary** for the shore, **Play River** for the interior crossing, **Play Camp** for the lit props and **Play Fireplaces** to check contact damage. The prior [Footfall build](../footfall/README.md) remains available.
 

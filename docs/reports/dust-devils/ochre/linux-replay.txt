@@ -1,0 +1,3 @@
+PASS linux seed 42 identical to Sunrise, 338 actor observations, 14 end-of-floor summaries
+PASS linux seed 38 identical to Sunrise, 213 actor observations, 10 end-of-floor summaries
+PASS linux seed 81 identical to Sunrise, 216 actor observations, 12 end-of-floor summaries

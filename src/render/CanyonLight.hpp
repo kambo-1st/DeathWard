@@ -70,7 +70,7 @@ vec3 cliffDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) 
     float F=.04+.96*exp2((-5.55473*vh-6.98316)*vh);
     return flux*nl/3.14159265*(base*(1.-F)+vec3(F*.5/max(nl+nv,1e-6)*compensation));
 }
-vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility) {
+vec3 canyonLitAlbedo(vec3 n,vec3 position,vec3 base,float visibility) {
     const vec2 lut[16]=vec2[16](
         vec2(0.85986328125,0.039031982421875),
         vec2(0.7548828125,0.0269775390625),
@@ -95,7 +95,6 @@ vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility)
     float single=.04*dfg.x+dfg.y, avg=.04+.96/21.;
     float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
     float comp=1.+.04*(1./ess-1.);
-    vec3 base=cliffLinear(palette)*gain;
     vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
     vec3 lit=base*sky/3.14159265*(1.-single-multi);
     vec3 fire=startCamp.xyz-position;
@@ -106,6 +105,9 @@ vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility)
     if(basinSun!=2) lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
     // The shared HDR target also contains Roughshod surfaces in display space.
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
+}
+vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility) {
+    return canyonLitAlbedo(n,position,cliffLinear(palette)*gain,visibility);
 }
 // main.js earth and mesh() use the same dielectric as the canyon walls.
 // The Western swatches, ground treatment, shadow field and gameplay fire

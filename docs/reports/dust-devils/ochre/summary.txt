@@ -1,0 +1,40 @@
+camera     before  8 views   mean absolute error in body 10.417, surround 18.210, contrast 14.295, within 3 levels 1, direction reversed 0
+   largest differences scrub 25.02, west 21.84, chute 16.20, shade 15.37, sun 15.01
+camera     linux   8 views   mean absolute error in body 10.157, surround 7.801, contrast 11.756, within 3 levels 1, direction reversed 0
+   largest differences west 21.84, road 16.26, chute 16.20, sun 12.31, deck 10.14
+camera     win     8 views   mean absolute error in body 10.167, surround 7.960, contrast 11.997, within 3 levels 1, direction reversed 0
+   largest differences west 22.20, chute 16.84, road 16.59, sun 12.74, deck 10.44
+visibility before  16 views   mean absolute error in body 3.522, surround 25.679, contrast 27.004, within 3 levels 0, direction reversed 7
+   largest differences coat-camp 43.51, bee-open 42.84, bee-camp 41.90, bee-track 40.86, bee-lamp 39.73
+   reversed coat-track, coat-open, coat-lamp, coat-deck, coat-camp, coat-sand, bee-lamp
+visibility linux   16 views   mean absolute error in body 3.817, surround 11.029, contrast 12.796, within 3 levels 0, direction reversed 1
+   largest differences bee-camp 24.95, coat-camp 23.67, bee-open 19.84, bee-lamp 19.12, bee-step 17.64
+   reversed coat-deck
+visibility win     16 views   mean absolute error in body 3.830, surround 10.647, contrast 12.447, within 3 levels 0, direction reversed 1
+   largest differences bee-camp 24.64, coat-camp 23.25, bee-open 19.29, bee-lamp 18.50, bee-step 17.46
+   reversed coat-deck
+outlaw     before  20 views   mean absolute error in body 10.414, surround 32.521, contrast 34.409, within 3 levels 0, direction reversed 13
+   largest differences hit 96.64, walk-4 41.66, walk-2 38.09, walk-0 37.85, idle-1 36.07
+   reversed idle-0, idle-1, idle-3, idle-7, walk-0, walk-1, walk-2, walk-3, walk-4, walk-6, walk-7, hit, restored
+outlaw     linux   20 views   mean absolute error in body 10.623, surround 5.790, contrast 13.787, within 3 levels 3, direction reversed 1
+   largest differences hit 70.54, champion 37.07, poison 31.04, walk-4 14.76, walk-2 12.61
+   reversed hit
+outlaw     win     20 views   mean absolute error in body 10.589, surround 5.296, contrast 13.397, within 3 levels 3, direction reversed 1
+   largest differences hit 69.96, champion 37.34, poison 31.56, walk-4 14.23, walk-2 12.20
+   reversed hit
+firelight  before  20 views   mean absolute error in body 2.282, surround 24.301, contrast 25.821, within 3 levels 0, direction reversed 2
+   largest differences bee-edge 36.96, bee-edge-away 36.85, bee-far-away 35.61, bee-far 35.61, coat-edge 34.79
+   reversed coat-edge, coat-edge-away
+firelight  linux   20 views   mean absolute error in body 2.950, surround 9.764, contrast 9.160, within 3 levels 4, direction reversed 0
+   largest differences coat-middle 24.16, coat-middle-away 23.86, bee-middle-away 13.73, bee-middle 13.03, bee-edge-away 12.62
+firelight  win     20 views   mean absolute error in body 3.029, surround 9.821, contrast 9.176, within 3 levels 4, direction reversed 0
+   largest differences coat-middle 24.70, coat-middle-away 24.40, bee-middle-away 14.35, bee-middle 13.62, bee-edge-away 12.10
+actors     before  186 views   mean absolute error in body 17.144, surround 38.594, contrast 21.594, within 3 levels 1, direction reversed 2
+   largest differences bumblebee 41.90, bandit 29.98, meerkat 29.82, rail-miner 28.68, adult 26.25
+   reversed outlaw, deck
+actors     linux   186 views   mean absolute error in body 16.525, surround 14.385, contrast 2.599, within 3 levels 158, direction reversed 1
+   largest differences bumblebee 24.95, buffalo 15.69, honeybee 13.18, queen 9.79, boar 8.32
+   reversed deck
+actors     win     186 views   mean absolute error in body 16.491, surround 13.844, contrast 3.090, within 3 levels 127, direction reversed 1
+   largest differences bumblebee 24.64, buffalo 16.00, honeybee 14.24, queen 10.31, boar 8.61
+   reversed deck
