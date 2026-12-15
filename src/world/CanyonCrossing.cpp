@@ -3,6 +3,7 @@
 #include "world/CanyonFormations.hpp"
 #include "world/CanyonPlan.hpp"
 #include <stdexcept>
+#include <queue>
 #include "world/Dungeon.hpp"
 
 namespace dw {
@@ -323,25 +324,35 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
         for(auto q:r.profile.rim)
             nodes.push_back(r.world(q.x*.75f,.85f+r.profile.height,q.y*.75f));
     }
+    // Dijkstra on directed visibility edges. Defer the full terrain sweep
+    // until an edge can actually settle its destination. Equal path costs
+    // keep the original node order and the first predecessor to reach it.
+    struct Edge { float cost; int to, order, from; };
+    auto later=[](const Edge &a,const Edge &b) {
+        if(a.cost!=b.cost)return a.cost>b.cost;
+        if(a.to!=b.to)return a.to>b.to;
+        return a.order>b.order;
+    };
+    std::priority_queue<Edge,std::vector<Edge>,decltype(later)> frontier(later);
     std::vector<int> previous(nodes.size(),-1);
-    std::vector<float> cost(nodes.size(),1e8f);
-    std::vector<bool> done(nodes.size());
-    cost[0]=0;
-    for (;;) {
-        int at=-1;
-        for (size_t i=0;i<nodes.size();++i)
-            if (!done[i] && cost[i]<1e8f && (at<0 || cost[i]<cost[size_t(at)])) at=int(i);
-        if (at<0) return {};
-        if (at==1) break;
-        done[size_t(at)]=true;
-        for (size_t i=1;i<nodes.size();++i) {
-            const float length=cost[size_t(at)]+distance(nodes[size_t(at)],nodes[i]);
-            if (done[i] || length>=cost[i] || arena.blocked(nodes[i],radius) ||
-                !arena.clear(nodes[size_t(at)],nodes[i],radius)) continue;
-            cost[i]=length;
-            previous[i]=at;
+    std::vector<bool> blocked(nodes.size());
+    for(size_t i=1;i<nodes.size();++i)blocked[i]=arena.blocked(nodes[i],radius);
+    frontier.push({0,0,0,0});
+    int order=0;
+    while(!frontier.empty()) {
+        const auto e=frontier.top();
+        frontier.pop();
+        if(previous[e.to]>=0)continue;
+        if(e.to && !arena.clear(nodes[e.from],nodes[e.to],radius))continue;
+        previous[e.to]=e.from;
+        if(e.to==1)break;
+        ++order;
+        for(int i=1;i<int(nodes.size());++i) {
+            if(previous[i]>=0 || blocked[i])continue;
+            frontier.push({e.cost+distance(nodes[e.to],nodes[i]),i,order,e.to});
         }
     }
+    if(previous[1]<0)return {};
     std::vector<Vector3> result;
     for (int i=1;i!=0;i=previous[size_t(i)]) result.push_back(nodes[size_t(i)]);
     std::reverse(result.begin(),result.end());

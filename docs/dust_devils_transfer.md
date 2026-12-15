@@ -19,6 +19,12 @@
 
 ## Current playable review
 
+**15 December · [Spur travel across elevations](reports/dust-devils/spur/README.md)**
+
+On Windows open `E:\Roughshod\canyon-transfer\spur\Play Canyon.cmd`. For the cleared bridge trip open **Play Route.cmd**. On Linux run `python3 scripts/canyon-review.py --root build/spur --short-dev --site route`. Resume with **Esc**, press **M**, select **Bandit Bluff** and press **Enter**. Try the return to **Entrance**. Check responsiveness at the stair foot and after the crossing. The [ten-area review](reports/dust-devils/review.html) now uses the same build name in the commands and exported notes.
+
+On seed 15 at 150% size, the longest measured floor-eight planning update fell from 93.8 to 9.9 ms. Two earlier floors still had updates above 16.7 ms. The [Linux movement traces](reports/dust-devils/spur/traces.tsv) matched Homing across 2,268 trips on 186 cleared floors. The [visual checks](#implementation-status) remain open.
+
 **15 December · [Homing map travel](reports/dust-devils/homing/README.md)**
 
 On Windows open `E:\Roughshod\canyon-transfer\homing\Play Route.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/homing --short-dev --site route`. Resume with **Esc**, press **M**, select **Bandit Bluff** and press **Enter**. Walk a few steps across the top. Press **M** and click **Travel Here** without changing the selection. Check the return to the centre, then select **Entrance** for the descent.
@@ -610,6 +616,8 @@ Use circles for ground rooms and triangles for elevated rooms. Highlight the cur
 Apply Roughshod's secret-room visibility rules to both maps. Hide concealed connections too, so a stray trail cannot give away a hidden mine. Keep the exhibition HUD and frozen GDS builds unchanged.
 
 ### Navigation check · automated checks passed, visual review open
+
+[Spur](reports/dust-devils/spur/README.md) reduces the cost of the native detour around obstacles on elevated routes. It retains the original Dust Devils route search, gate checks and tie order. Review the [repeat measurements](reports/dust-devils/spur/repeat.tsv) alongside [whole controller timings](reports/dust-devils/spur/timing.tsv).
 
 [Homing](reports/dust-devils/homing/README.md) adds the Dust Devils route search and the option to walk back to the current room’s pin. The [Linux](reports/dust-devils/homing/motion-linux.txt) and [Windows](reports/dust-devils/homing/motion-win.txt) samples compare 14 routes against the original JavaScript. Generated rooms can still need a native detour around obstacles, water or locked approaches. Check the turns and responsiveness at larger room sizes.
 

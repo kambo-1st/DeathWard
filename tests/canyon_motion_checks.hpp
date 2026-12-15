@@ -9,7 +9,35 @@
 
 namespace canyonMotion {
 using namespace dw;
+// Exercise the native detour independently of the Dust Devils grid.
+// Both ways around the centre cost exactly the same. The lower-index
+// landing wins until a gate cuts its approach without covering the node.
+inline void detour() {
+    Arena arena;
+    arena.bounds={{-5,0,-4},{5,3,4}};
+    arena.rooms.resize(2);
+    arena.rooms[0].center={0,.85f,2};
+    arena.rooms[1].center={0,.85f,-2};
+    arena.walls.push_back({{-.5f,0,-.5f},{.5f,2,.5f}});
+    const CanyonCrossing crossing{};
+    const Vector3 start{-4,.85f,0},end{4,.85f,0};
+    auto verify=[&](int side) {
+        const auto path=crossing.path(arena,start,end,.48f);
+        if(side<0 ? !path.empty() :
+           path.size()!=2 || distance(path.front(),arena.rooms[side].center)!=0 ||
+           distance(path.back(),end)!=0)
+            throw std::runtime_error("crossing detour order or seal");
+    };
+    verify(0);
+    arena.walls.push_back({{-2.1f,0,.9f},{-1.9f,2,1.1f}});
+    verify(1);
+    arena.walls.push_back({{-2.1f,0,-1.1f},{-1.9f,2,-.9f}});
+    verify(-1);
+    arena.walls.resize(1);
+    verify(0);
+}
 inline void samples(bool emit) {
+    detour();
     // Movement through the actual generated arena. ffc1a9f's survey is
     // translated to these clearings in canyon-motion-reference.mjs.
     constexpr uint32_t seed=42;
