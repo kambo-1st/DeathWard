@@ -833,6 +833,9 @@ class EnemyModels {
         SkinnedModel model;
         float span=1, centerY=0, groundY=0, halfHeight=0;
         Fit canyon;
+        // Part of the installed pose. Measuring the bent boots again would
+        // lower the hips and push the supporting foot back into the step.
+        float treadLift=0;
     };
     // main.js populate and frontier.js pose, ffc1a9f. Standing characters
     // use the actual posed height and sole clearance at spawn. Keep a single
@@ -883,6 +886,7 @@ class EnemyModels {
         const Enemy *actor=nullptr;
         EntityId id=0;
         int slot=-1;
+        float treadLift=0;
         SkinnedModel::PoseSnapshot pose;
     };
     static constexpr size_t NoPose=size_t(-1);
@@ -908,18 +912,39 @@ class EnemyModels {
             const auto &entry=poseCache_[i];
             if(entry.actor!=&e||entry.id!=e.id||entry.slot!=choice.slot)continue;
             if(installedPose_[slot]==i||asset.model.restorePose(entry.pose)) {
+                asset.treadLift=entry.treadLift;
                 installedPose_[slot]=i;++cacheStats_.hits;return;
             }
             break;
         }
         installedPose_[slot]=NoPose;pose(asset,e,choice);++cacheStats_.deformations;
+        asset.treadLift=0;
+        if(choice.humanoid && !choice.quarryActor && crossing_) {
+            const auto stair=CanyonFooting::at(crossing_,e.position,ford_);
+            if(stair.treads) {
+                // Start with the unmodified pose and stance. Pose once before
+                // caching so the shadow, attachments and colour use the same feet.
+                auto [at,scale]=placement(asset,e,choice);
+                auto &skin=asset.model.asset_;
+                at.y+=skin.floor*scale;
+                const auto facing=props_.facing(e);
+                auto transform=MatrixMultiply(skin.model.transform,MatrixMultiply(MatrixMultiply(
+                    MatrixScale(scale,scale,scale),MatrixRotateY(std::atan2(facing.x,facing.z))),
+                    MatrixTranslate(at.x,at.y,at.z)));
+                const float rise=stair.lift(skin.model,at,transform,false);
+                transform.m13+=rise;
+                const float extra=canyonRig::plantFeet(skin.model,skin.world,stair,transform,
+                    [](Model &model,const auto &bones){SkinnedModel::applyPose(model,bones.data());});
+                asset.treadLift=std::min(CanyonFooting::MaxLift,rise+extra);
+            }
+        }
         if(!frameActive_||!cacheEnabled_)return;
         const auto bytes=asset.model.poseByteSize();
         if(cacheUsed_>=MaxCachedActors||bytes>MaxCachedPoseBytes-cacheStats_.bytes)return;
         if(cacheUsed_==poseCache_.size())poseCache_.emplace_back();
         auto &entry=poseCache_[cacheUsed_];
         if(!asset.model.capturePose(entry.pose))return;
-        entry.actor=&e;entry.id=e.id;entry.slot=choice.slot;
+        entry.actor=&e;entry.id=e.id;entry.slot=choice.slot;entry.treadLift=asset.treadLift;
         installedPose_[slot]=cacheUsed_++;cacheStats_.bytes+=bytes;
     }
     static bool visible(const Enemy &e) {
@@ -1220,7 +1245,8 @@ class EnemyModels {
             const auto &skin=asset.model.asset_;
             const Vector3 origin=add(at,{0,skin.floor*scale,0});
             const auto facing=props_.facing(e);
-            at.y+=CanyonFooting::at(crossing_,e.position,ford_).lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
+            const auto floor=CanyonFooting::at(crossing_,e.position,ford_);
+            at.y+=floor.treads?asset.treadLift:floor.lift(skin.model,origin,std::atan2(facing.x,facing.z),scale);
         }
         if (choice.charger) {
             if(choice.carries)at=add(at,flankShift(e));

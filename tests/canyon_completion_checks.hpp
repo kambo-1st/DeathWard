@@ -286,6 +286,55 @@ inline void record(Simulation &s,FloorTape &tape,bool fixedStart) {
     walk(a.exit);
 }
 
+// Branch the earned seed 42 fight at the west gate. Walk backwards down
+// the stairs until a pursuing outlaw is on the treads, with room to react.
+inline void pursuitReview(Game &game,const std::filesystem::path &path,const std::filesystem::path &out) {
+    using C=CanyonCrossing;
+    auto branch=std::make_unique<Simulation>(*game.run);
+    auto &s=*branch;
+    s.stopClickMovement();
+    for(int tick=0;tick<300 && !s.dead && !s.roomClear;++tick) {
+        Input retreat;
+        retreat.movement={0,0,-1};
+        s.step(retreat);
+        for(const auto &e:s.enemies) {
+            if(!e.alive || e.monster.type!=10 || e.position.z>-C::Ledge-1 || e.position.z<=-C::Foot)continue;
+            require(s.room==C::West && !s.arena.passages[C::Stairs].open() && !s.godMode &&
+                    !s.dead && distance(e.position,s.player.position)>2,"live stair pursuit");
+            s.checkpointNeeded=false;
+            s.developmentOverrideProfile=game.currentOverrides().json();
+            auto summary=s.summary();
+            summary.mechanicsFingerprint=game.campaign.data().pending->mechanicsFingerprint;
+            const auto bytes=encodeExpedition(s,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
+            std::filesystem::create_directories(out);
+            const auto save=out/"pursuit.save";
+            std::filesystem::copy_file(path,save,std::filesystem::copy_options::overwrite_existing);
+            CampaignStore(save).checkpoint(summary,bytes);
+            auto reopened=std::make_unique<Game>(save);
+            require(reopened->paused && reopened->run && reopened->run->room==C::West &&
+                    !reopened->run->godMode && !reopened->run->roomClear &&
+                    distance(reopened->run->player.position,s.player.position)<.0001f,"resume stair pursuit");
+            reopened->enableCanyonExpedition(true);
+            reopened->perform(dw::Action::Resume);
+            auto renderer=std::make_unique<Renderer>();
+            reopened->updateCamera(10);
+            BeginDrawing();
+            renderer->draw(*reopened);
+            CanyonCliffCapture::frame(out/"pursuit.png");
+            const auto &actors=reopened->run->enemies;
+            auto find=[&]{return std::find_if(actors.begin(),actors.end(),[&](const Enemy &a){return a.id==e.id;});};
+            require(find()!=actors.end() && distance(find()->position,e.position)<.0001f,"pursuer restored");
+            for(int i=0;i<20;++i)reopened->update(Tick);
+            require(!reopened->paused && !reopened->run->dead && find()!=actors.end() &&
+                    find()->position.z<e.position.z-.05f,"outlaw descends after resume");
+            std::cout<<"PASS pursuit save tick "<<tick<<" health "<<s.player.totalHealth()
+                     <<" player z "<<s.player.position.z<<" enemy z "<<e.position.z<<" to "<<find()->position.z<<std::endl;
+            return;
+        }
+    }
+    require(false,"outlaw never reached the stairs");
+}
+
 // A playable checkpoint after taking the one-way chute. Earn the cleared
 // rooms and equipment using the same recording as the campaign check.
 inline void travelReview(const std::filesystem::path &dir,const std::filesystem::path &out) {
@@ -303,10 +352,16 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
     auto trial=std::make_unique<Simulation>(s);
     record(*trial,tape,true);
     const int south=s.arena.passages[C::Road].rooms[0];
+    bool pursuit=false;
     for(const auto &command:tape.commands) {
         command.apply(s);
+        if(!out.empty() && !pursuit && s.room==C::West && !s.roomClear) {
+            pursuitReview(*game,path,out);
+            pursuit=true;
+        }
         if(s.room==south && s.rooms[C::East].cleared && !s.moveDestination())break;
     }
+    require(out.empty() || pursuit,"west encounter on the travel route");
     const auto climb=std::vector<int>{C::Road,C::Stairs,C::Deck};
     require(s.room==south && !s.dead && !s.godMode && CanyonMap::route(s,C::East)==climb,"earned return trip");
     const int clears=s.stats.rooms;

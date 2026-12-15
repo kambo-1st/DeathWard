@@ -2,6 +2,7 @@
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonFord.hpp"
 #include "raymath.h"
+#include <cstring>
 
 namespace dw {
 // The collision ramp runs continuously under individual horizontal treads.
@@ -186,4 +187,85 @@ struct CanyonFooting {
         return std::min(amount,MaxLift);
     }
 };
+
+namespace canyonRig {
+// Keep the authored hip, knee bend direction and boot orientation. Solve
+// the triangle from hip to ankle using the lengths in this animation frame.
+struct Leg {
+    int thigh,shin,ankle,ball,toes;
+    static Leg find(const Model &model,const char *name) {
+        int toe=-1;
+        for(int i=0;i<model.boneCount;++i)
+            if(std::strcmp(model.bones[i].name,name)==0) {toe=i;break;}
+        auto parent=[&](int i){return i>=0?model.bones[i].parent:-1;};
+        const int ball=parent(toe),ankle=parent(ball),shin=parent(ankle);
+        return {parent(shin),shin,ankle,ball,toe};
+    }
+    bool supports(int bone) const {
+        return bone==shin || bone==ankle || bone==ball || bone==toes;
+    }
+    void raise(std::vector<Transform> &pose,Vector3 lift) const {
+        const auto hip=pose[thigh].translation,knee=pose[shin].translation,foot=pose[ankle].translation;
+        const auto upper=sub(knee,hip),lower=sub(foot,knee);
+        const float a=length(upper),b=length(lower);
+        const auto target=sub(add(foot,lift),hip);
+        if(std::min(a,b)<.0001f || length(target)<.0001f)return;
+        const auto original=unit(sub(foot,hip)),axis=unit(target);
+        const auto bend=sub(upper,mul(original,dot(upper,original)));
+        const auto pole=sub(bend,mul(axis,dot(bend,axis)));
+        if(length(pole)<.0001f)return;
+        const float span=std::clamp(length(target),std::abs(a-b)+.0001f,a+b-.0001f);
+        const float along=(a*a-b*b+span*span)/(2*span);
+        const float depth=std::sqrt(std::max(0.f,a*a-along*along));
+        const auto newKnee=add(hip,add(mul(axis,along),mul(unit(pole),depth)));
+        const auto end=add(hip,mul(axis,span));
+        auto swing=[](Vector3 from,Vector3 to,Transform &joint) {
+            const auto rotation=QuaternionFromVector3ToVector3(unit(from),unit(to));
+            joint.rotation=QuaternionMultiply(rotation,joint.rotation);
+        };
+        swing(upper,sub(newKnee,hip),pose[thigh]);
+        swing(lower,sub(end,newKnee),pose[shin]);
+        pose[shin].translation=newKnee;
+        for(int i:{ankle,ball,toes})pose[i].translation=add(pose[i].translation,sub(end,foot));
+    }
+};
+
+// Both Western rigs have the same joint chain. Each renderer supplies its
+// own CPU skinning function after mixing its original animation.
+template<class Skin>
+float plantFeet(Model &model,std::vector<Transform> &pose,const CanyonFooting &stairs,Matrix transform,Skin skin) {
+    const Leg legs[]={Leg::find(model,"Toes_L"),Leg::find(model,"Toes_R")};
+    if(legs[0].thigh<0 || legs[1].thigh<0)return 0;
+    float lift[2]{};
+    auto contact=[&](bool fit) {
+        float remaining=0;
+        for(int i=0;i<model.meshCount;++i) {
+            const auto &m=model.meshes[i];
+            for(int j=0;j<m.vertexCount;++j) {
+                const auto *v=m.animVertices+j*3;
+                const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
+                if(p.y>stairs.height+.04f)continue;
+                const float need=stairs.treadSurface(p)-p.y;
+                if(need<=0)continue;
+                remaining=std::max(remaining,need);
+                if(!fit)continue;
+                const auto *weights=m.boneWeights+4*j;
+                const int bone=m.boneIds[4*j+(std::max_element(weights,weights+4)-weights)];
+                for(int side:{0,1})if(legs[side].supports(bone))lift[side]=std::max(lift[side],need);
+            }
+        }
+        return remaining;
+    };
+    const float initial=contact(true);
+    if(lift[0]==0 && lift[1]==0)return initial;
+    auto linear=transform;
+    linear.m12=linear.m13=linear.m14=0;
+    const auto up=Vector3Transform({0,1,0},MatrixInvert(linear));
+    for(int side:{0,1})if(lift[side]>0)legs[side].raise(pose,mul(up,lift[side]));
+    skin(model,pose);
+    // A sliding knee or hand can still touch a higher tread. Only the
+    // remaining overlap after the leg moves needs a whole-body correction.
+    return contact(false);
+}
+} // namespace canyonRig
 } // namespace dw

@@ -1,0 +1,33 @@
+Linux before and after the shared leg adjustment
+Centre window x 520 through 759, y 290 through 509 at 1280 by 800
+The table excludes the first 24 rows when locating frame differences.
+
+PASS treads.tsv 2900 identical samples
+PASS diagonal.tsv 2272 identical samples
+0-down-0-39.png centre 0 total 1 bounds 296 41 296 41
+2-down-0-10.png centre 0 total 15995 bounds 1013 577 1279 799
+2-down-0-14.png centre 0 total 18108 bounds 996 564 1279 799
+2-down-0-39.png centre 0 total 40798 bounds 424 97 1279 799
+2-down-0-64.png centre 0 total 55865 bounds 773 348 1279 799
+2-down-0-69.png centre 0 total 58361 bounds 80 53 1279 799
+2-down-0-73.png centre 0 total 60508 bounds 752 309 1279 799
+2-up-0-10.png centre 0 total 58483 bounds 758 305 1279 799
+2-up-0-14.png centre 0 total 56359 bounds 768 318 1279 799
+2-up-0-39.png centre 0 total 42161 bounds 825 426 1279 799
+2-up-0-64.png centre 0 total 21463 bounds 969 535 1279 799
+2-up-0-69.png centre 0 total 17032 bounds 990 556 1279 799
+2-up-0-73.png centre 0 total 13832 bounds 1012 573 1279 799
+2-up-2-10.png centre 0 total 45418 bounds 811 406 1279 799
+2-up-2-11.png centre 0 total 43669 bounds 819 417 1279 799
+2-up-2-12.png centre 0 total 41497 bounds 829 433 1279 799
+2-up-2-13.png centre 0 total 39176 bounds 840 450 1279 799
+2-up-2-14.png centre 0 total 36644 bounds 850 464 1279 799
+2-up-2-3.png centre 0 total 54240 bounds 539 293 1279 799
+2-up-2-4.png centre 0 total 53700 bounds 758 304 1279 799
+2-up-2-5.png centre 0 total 53696 bounds 768 316 1279 799
+2-up-2-6.png centre 0 total 52227 bounds 776 333 1279 799
+2-up-2-7.png centre 0 total 50911 bounds 785 350 1279 799
+2-up-2-8.png centre 0 total 48967 bounds 794 372 1279 799
+2-up-2-9.png centre 0 total 47364 bounds 802 391 1279 799
+Linux gameplay images 78 total changed pixels 1056734
+Changed centre pixels 0

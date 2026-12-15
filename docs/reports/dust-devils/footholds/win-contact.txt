@@ -1,0 +1,36 @@
+PASS 840 exact actor poses and conservative camera/shadow bounds
+PURSUIT 0 thug_02 before -0.106705 overlap 91 after -7.15256e-07 outside 12 change 0.11845
+PURSUIT 0 thug before -0.107042 overlap 76 after -7.15256e-07 outside 16 change 0.110235
+PURSUIT 0 thug_headless before -0.109904 overlap 83 after -7.15256e-07 outside 10 change 0.122989
+PURSUIT 0 thug_02_headless before -0.106489 overlap 98 after -7.15256e-07 outside 8 change 0.125532
+PURSUIT 1 thug_02 before -0.119982 overlap 120 after -7.15256e-07 outside 6 change 0.117734
+PURSUIT 1 thug before -0.128033 overlap 111 after -7.15256e-07 outside 7 change 0.125636
+PURSUIT 1 thug_headless before -0.119859 overlap 110 after -7.15256e-07 outside 5 change 0.120365
+PURSUIT 1 thug_02_headless before -0.125244 overlap 123 after -7.15256e-07 outside 3 change 0.122781
+PURSUIT 2 thug_02 before -0.110509 overlap 120 after -4.76837e-07 outside 6 change 0.108552
+PURSUIT 2 thug before -0.117985 overlap 111 after -4.76837e-07 outside 7 change 0.114296
+PURSUIT 2 thug_headless before -0.110397 overlap 110 after -4.76837e-07 outside 5 change 0.108507
+PURSUIT 2 thug_02_headless before -0.115356 overlap 123 after -4.76837e-07 outside 3 change 0.110592
+PURSUIT 3 thug_02 before -0.0978808 overlap 120 after -4.76837e-07 outside 6 change 0.096309
+PURSUIT 3 thug before -0.104502 overlap 111 after -5.96046e-07 outside 7 change 0.0956562
+PURSUIT 3 thug_headless before -0.0977802 overlap 111 after -4.76837e-07 outside 5 change 0.0926962
+PURSUIT 3 thug_02_headless before -0.102173 overlap 124 after -4.76837e-07 outside 3 change 0.0943393
+PASS enemy stair poses 2336 corrected 1742 lowest -7.15256e-07 change 0.125636 restores 288 bones 109792 stretch 1.49012e-07
+PASS stair bones 243084 max length change 1.01328e-06
+PASS diagonal stair poses 2272 flat passes 104
+PASS stair inputs 5172 poses
+SUPPORT 0 player -7.15256e-07 / 0.0668606 enemy -7.15256e-07 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 2 player -7.15256e-07 / 0.0327729 enemy -7.15256e-07 / 0.105392 largest lift change 0.0771234 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -7.15256e-07 / 0.071682 enemy -2.98023e-07 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -4.76837e-07 / 0.0632293 enemy -4.76837e-07 / 0.0964534 largest lift change 0.0411243 / 0.068531
+SUPPORT 6 player -4.76837e-07 / 0.0519593 enemy -4.76837e-07 / 0.0846014 largest lift change 0.0343112 / 0.0620918
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+
+Overlapping poses by stair, with all four models and both directions combined
+0    538 over steps    348 overlaps before    0 after
+1    563 over steps    464 overlaps before    0 after
+2    563 over steps    464 overlaps before    0 after
+3    563 over steps    466 overlaps before    0 after

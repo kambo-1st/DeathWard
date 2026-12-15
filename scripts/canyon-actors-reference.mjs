@@ -13,7 +13,7 @@ window.review={
     muted=true; start(); mode='paused'; ring.visible=false;
     player.p.rotation.y=0; pose(player,0,false,false,0);
   },
-  view({x,z,playerX,playerZ,deck,role,ring,yaw=0,moving=false}){
+  view({x,z,playerX,playerZ,deck,role,ring,yaw=0,moving=false,phase=yaw}){
     // The entrance room can be farther from the bridge in Roughshod.
     // Read the donor flame group's actual world origin before framing.
     let anchor;
@@ -36,7 +36,7 @@ window.review={
     e.p.position.copy(place(x,z));
     e.p.rotation.y=yaw;
     // Sample one eighth of each game's own walk cycle per heading.
-    if(moving)e.phase=yaw;
+    if(moving)e.phase=phase;
     pose(e,0,moving,!!(e.boss||e.ranged),0);
     frame(lastFrame); frame(lastFrame);
     const photo=R.domElement.toDataURL();
@@ -81,13 +81,22 @@ window.review={
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
+// On stairs both actors look along the flight while the eight samples
+// advance by one eighth of a cycle. Heading alone cannot identify the pose.
+if(process.argv.includes('--pursuit')){
+  assert.deepEqual(views.map(v=>v.name),['lower','ascent','stride','turn','upper','descent','return','last']);
+  for(const [i,v] of views.entries()){
+    assert(v.moving && Math.abs(v.yaw-(i<4?0:Math.PI))<1e-6);
+    v.phase=i*Math.PI/4;
+  }
+}
 const under=[];
 await inspectSource(root,hook,async page=>{
   // Many Roughshod actors share a Dust Devils role at the same spot.
   // Render each distinct reference once in this browser session.
   const rows=[],frames=new Map();
   for(const v of views) {
-    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring,v.yaw,v.moving]);
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring,v.yaw,v.moving,v.phase]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
     const {photo,mask,turn,metadata,away}=frames.get(key);
     if(v.ring)png(path.join(out,v.name+'-source-away.png'),away);
@@ -114,7 +123,7 @@ await inspectSource(root,hook,async page=>{
 if(under.length)await inspectSource(root,hook,async page=>{
   const frames=new Map();
   for(const v of under) {
-    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,v.yaw,v.moving]);
+    const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,v.yaw,v.moving,v.phase]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
     const {photo,metadata,mask}=frames.get(key);
     assert.equal(metadata.alpha,.19);

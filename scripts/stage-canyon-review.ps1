@@ -45,6 +45,7 @@ try {
         'Crowd' = 'crowd'
         'Fireplaces' = 'fires'
         'Route' = 'route'
+        'Pursuit' = 'pursuit'
         'Falls' = 'falls'
         'Shore' = 'shore'
     }
