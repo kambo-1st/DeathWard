@@ -1,0 +1,42 @@
+Deck views outside the top 24 rows. Absolute maximum RGB channel differences.
+Linux, previous shader
+prior ford changed 71956 over one 36772 maximum 3
+prior shore changed 223395 over one 103753 maximum 3
+linux current shader
+linux-captures ford changed 1 over one 0 maximum 1
+linux-captures shore changed 2 over one 0 maximum 1
+Source coordinates, layout and colours before fitting
+PASS 605 pieces, largest difference 4.781555169586227e-07
+Four full-resolution headings compared against the corresponding independent site captures
+site   yaw   mean maximum absolute RGB channel error below row 24 (including HUD and poses)
+ford      0   0.11178
+ford     90   0.06937
+ford    180   0.07399
+ford    270   0.04964
+ford walk 113 frames
+ford orbit 120 frames
+shore     0   0.06105
+shore    90   0.03833
+shore   180   0.05945
+shore   270   0.06266
+shore walk 176 frames
+shore orbit 120 frames
+win current shader
+sites ford changed 0 over one 0 maximum 0
+sites shore changed 0 over one 0 maximum 0
+Source coordinates, layout and colours before fitting
+PASS 605 pieces, largest difference 4.781555169586227e-07
+Four full-resolution headings compared against the corresponding independent site captures
+site   yaw   mean maximum absolute RGB channel error below row 24 (including HUD and poses)
+ford      0   0.11112
+ford     90   0.06866
+ford    180   0.07222
+ford    270   0.04807
+ford walk 113 frames
+ford orbit 120 frames
+shore     0   0.05991
+shore    90   0.03723
+shore   180   0.05831
+shore   270   0.06119
+shore walk 176 frames
+shore orbit 120 frames

@@ -7,6 +7,13 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
+    static void surveyWater(const Renderer &renderer) {
+        using junction::require;
+        const auto &water=renderer.westernScene_.water_;
+        require(water.ready() && water.shader().id && water.shader().id!=rlGetShaderIdDefault(),
+                "survey water shader did not link");
+        require(GetShaderLocation(water.shader(),"riverTime")==-1,"survey water depends on desktop time");
+    }
     // Independently project the top of each source board onto X. A ray
     // through the gap can strike a tilted end face far below the walking
     // surface. Only the upper board faces count as support.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · River crossings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(12px,3vw,48px);max-width:1800px;background:#191e21;color:#f6ead5;font:16px/1.48 system-ui,sans-serif}
+header,.controls,nav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+a,small,output{color:#86daca}
+small{font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+h1{font:500 clamp(31px,4vw,55px)/1.08 Georgia,serif;margin:14px 0}
+p{max-width:78ch;margin:.8rem 0 1.1rem;color:#c5c6be}
+button,select{background:#272e33;color:inherit;border:1px solid #536566;padding:.62rem 1rem;border-radius:6px;font:inherit;cursor:pointer}
+button[aria-pressed=true],#run{background:#f7b467;color:#201f1d;border-color:#f7b467;font-weight:bold}
+button:hover,select:hover{border-color:#f7b467}
+.view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+figure{margin:0;min-width:0}
+figcaption{font-weight:bold;padding-bottom:7px}
+video{width:100%;display:block;aspect-ratio:8/5;background:#0d1010;border-radius:6px}
+.controls{margin:12px 0}
+input{flex:1;min-width:160px;accent-color:#86daca}
+output{min-width:6ch;font-variant-numeric:tabular-nums}
+[hidden]{display:none}
+@media(max-width:770px){.view{grid-template-columns:1fr}button,select{padding:.49rem .72rem}input{order:6;flex-basis:100%}}
+</style>
+<header><small>Roughshod / Current</small><a href="../review.html">Canyon playtest ↗</a></header>
+<h1>Where the water meets the rock</h1>
+<nav aria-label="Comparison">
+<button id="ford" aria-pressed="true">Interior river</button>
+<button id="shore" aria-pressed="false">Boundary river</button>
+<button id="walk" aria-pressed="false">Walk both bridges</button>
+</nav>
+<p id="note">Both cameras turn by 3° per frame around the lip. Watch the top edge and the foam below. Roughshod fits the waterfall to its own river course, so the surrounding cliffs and the bridge direction differ.</p>
+<div class="view">
+<figure><figcaption id="aLabel">Dust Devils · Original spillway</figcaption><video id="a" muted playsinline preload="auto"></video></figure>
+<figure><figcaption id="bLabel"></figcaption><video id="b" muted playsinline preload="auto"></video></figure>
+</div>
+<div class="controls">
+<button id="run">Play</button>
+<button id="back" aria-label="Previous frame">−1</button>
+<button id="next" aria-label="Next frame">+1</button>
+<input type="range" min="0" max="119" value="0" step="1" id="position" aria-label="Frame">
+<output id="reading" for="position"></output>
+<select aria-label="Playback speed" id="rate"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<p id="launch"></p>
+<script>
+const el=id=>document.getElementById(id);
+const pair=[el('a'),el('b')], modes=['ford','shore','walk'];
+const slider=el('position'), rate=el('rate'), run=el('run'), orbit=el('note').textContent;
+let mode,frame=0,playing=false,request=0;
+function show(i,seek=true){
+  frame=slider.value=Math.max(0,Math.min(+slider.max,i));
+  el('reading').value=mode==='walk'?(frame/30).toFixed(2)+' s':frame*3+'°';
+  if(seek)for(const v of pair)v.currentTime=(frame+.1)/30;
+}
+function stop(){
+  playing=false;run.textContent='Play';cancelAnimationFrame(request);
+  for(const v of pair)v.pause();
+}
+function load(key){
+  stop();mode=key;
+  for(const id of modes)el(id).setAttribute('aria-pressed',String(id===key));
+  const walking=mode==='walk',interior=mode==='ford';
+  el('note').textContent=walking?'Two round trips from the original approach saves at gameplay speed. The bridges have different lengths. The shorter trip holds its last frame while the longer one finishes.':orbit;
+  el('aLabel').textContent=walking?'Interior · Seed 42':'Dust Devils · Original spillway';
+  el('bLabel').textContent=interior?'Roughshod · Interior · Seed 42':'Roughshod · Boundary · Seed 14';
+  el('launch').textContent='Press Esc after opening '+(walking?'Play River.cmd or Play Shore.cmd.':interior?'Play Falls.cmd.':'Play Boundary.cmd.');
+  run.disabled=true;
+  pair[0].src=walking?'ford-walk.webm':'source-orbit.webm';
+  pair[1].src=walking?'shore-walk.webm':key+'-orbit.webm';
+  show(0,false);
+}
+for(const v of pair){
+  v.onloadedmetadata=()=>{
+    if(!pair.every(p=>Number.isFinite(p.duration)))return;
+    slider.max=Math.round(30*Math.max(...pair.map(p=>p.duration)))-1;
+    show(0);run.disabled=false;
+  };
+  v.onerror=()=>{stop();el('note').textContent='The browser could not load '+v.getAttribute('src')+'. Open the comparison in a browser with WebM support.'};
+}
+function follow(){
+  if(!playing)return;
+  const [master,other]=pair[0].duration>=pair[1].duration?pair:[pair[1],pair[0]];
+  if(master.ended){stop();show(0);return}
+  if(!other.ended && Math.abs(other.currentTime-master.currentTime)>1/30)other.currentTime=master.currentTime;
+  show(Math.floor(master.currentTime*30),false);
+  request=requestAnimationFrame(follow);
+}
+run.onclick=()=>{
+  if(playing){stop();show(frame);return}
+  if(frame>=+slider.max)show(0);
+  playing=true;run.textContent='Pause';
+  for(const v of pair)if(v.currentTime<v.duration){v.playbackRate=+rate.value;v.play().catch(e=>{if(e.name!=='AbortError')stop()})}
+  follow();
+};
+rate.onchange=()=>pair.forEach(v=>v.playbackRate=+rate.value);
+slider.oninput=()=>{stop();show(+slider.value)};
+el('next').onclick=()=>{stop();show(frame+1)};
+el('back').onclick=()=>{stop();show(frame-1)};
+for(const id of modes)el(id).onclick=()=>load(id);
+load(modes.includes(location.hash.slice(1))?location.hash.slice(1):'ford');
+</script>
+</html>

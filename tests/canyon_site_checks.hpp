@@ -1,5 +1,6 @@
 #pragma once
 #include "canyon_cliff_checks.hpp"
+#include "canyon_camera_checks.hpp"
 #include "canyon_junction_checks.hpp"
 #include "canyon_atlas_checks.hpp"
 #include "canyon_actor_checks.hpp"
@@ -8,6 +9,80 @@
 #include "world/CanyonAppearance.hpp"
 
 namespace junction::sites {
+// Use the original save on each bank and the ordinary movement controller.
+// Only the falls inspection overrides the camera, to match the source orbit.
+inline void riverMotion(const std::filesystem::path &directory,const std::filesystem::path &sites,
+                        const std::filesystem::path &out) {
+    std::filesystem::create_directories(directory);
+    std::filesystem::create_directories(out);
+    auto renderer=std::make_unique<Renderer>();
+    for(std::string name:{"ford","shore"}) {
+        auto resume=[&](std::string location) {
+            const auto file=directory/(location+".save");
+            std::filesystem::copy_file(sites/file.filename(),file);
+            auto game=std::make_unique<Game>(file);
+            require(game->paused && game->run && game->run->arena.isCanyonFloor() &&
+                    !game->run->godMode,"river motion checkpoint");
+            game->enableCanyonExpedition(false);
+            game->perform(Action::Resume);
+            game->updateCamera(10);
+            return game;
+        };
+        auto game=resume(name);
+        auto capture=[&](const std::string &kind,int frame) {
+            BeginDrawing();
+            renderer->draw(*game);
+            CanyonCliffCapture::frame(out/(name+"-"+kind+"-"+std::to_string(frame)+".png"));
+        };
+        {
+            auto &s=*game->run;
+            const auto &f=s.arena.canyon->basin()->ford.value();
+            const auto hp=s.player.totalHealth();
+            auto along=[&]{return dot(sub(s.player.position,f.centre),f.across);};
+            const float edge=f.halfSpan+.4f;
+            require(along()<-f.halfSpan && !f.onDeck(s.player.position),"expected near bank");
+            int tick=0;
+            capture("walk",0);
+            for(int sign:{1,-1}) {
+                int transitions=0;
+                bool deck=false;
+                const int start=tick;
+                while(sign*along()<edge-.04f && tick-start<600) {
+                    Input input;
+                    input.movement=mul(f.across,float(sign));
+                    input.aimDirection=input.movement;
+                    input.aim=add(s.player.position,mul(input.movement,4));
+                    s.step(input);
+                    game->canyonSceneTime+=Tick;
+                    game->canyonDust.advance(s.arena.visualSeed,Tick,false);
+                    game->updateCamera(Tick);
+                    if(++tick%2==0)capture("walk",tick/2);
+                    require(s.room==f.room && !s.dead && s.player.totalHealth()==hp,"unsafe crossing");
+                    if(f.onDeck(s.player.position)!=deck) {
+                        deck=!deck;
+                        ++transitions;
+                    }
+                }
+                require(sign*along()>=edge-.04f && transitions==2 && !deck,"bridge traversal interrupted");
+                std::cout<<"PASS "<<name<<(sign>0?" outbound":" return")<<" ticks "<<tick-start
+                         <<" deck transitions "<<transitions<<" end "<<along()<<std::endl;
+            }
+        }
+        game=resume(name=="ford"?"falls":"inlet");
+        const auto &f=game->run->arena.canyon->basin()->ford.value();
+        auto &view=game->camera;
+        const auto offset=sub(view.position,view.target);
+        view.target=add(f.fall,{0,1.3f,0});
+        for(int i=0;i<120;++i) {
+            view.position=add(view.target,rotateY(offset,i*Pi/60));
+            const auto p=GetWorldToScreen(view.target,view);
+            require(std::abs(p.x-640)<.1f && std::abs(p.y-400)<.1f,"spillway framing");
+            capture("orbit",i);
+        }
+        std::cout<<"PASS "<<name<<" spillway orbit 120 views"<<std::endl;
+    }
+}
+
 // Capture the whole mixer transition. Drawing just the apex on a freshly
 // loaded save samples the wrong pose, even with the same dodge clock.
 inline void strideFrames(const std::filesystem::path &directory,const std::filesystem::path &sites,
@@ -239,6 +314,10 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         reopened->canyonMap.open=false;
         walk(live,point(0));
         capture("-deck");
+        CanyonCameraChecks::surveyWater(*renderer);
+        // Hold the simulation, camera and dust steady while desktop time advances.
+        WaitTime(.6);
+        capture("-held");
         walk(live,point(f.halfSpan+.4f));
         capture("-bank");
         walk(live,start);

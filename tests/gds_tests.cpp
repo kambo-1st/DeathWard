@@ -168,8 +168,11 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc==4 && std::string_view(argv[1])=="--canyon-stride") {
-            junction::sites::strideFrames(directory,argv[2],argv[3]);
+        if(argc==4 && (std::string_view(argv[1])=="--canyon-stride" ||
+                       std::string_view(argv[1])=="--canyon-river-motion")) {
+            if(std::string_view(argv[1])=="--canyon-stride")
+                junction::sites::strideFrames(directory,argv[2],argv[3]);
+            else junction::sites::riverMotion(directory,argv[2],argv[3]);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

@@ -1,4 +1,4 @@
-// node scripts/canyon-ford-reference.mjs build/ford/sites ../test-isaac [other-sites-dir]
+// node scripts/canyon-ford-reference.mjs build/ford/sites ../test-isaac [other-sites-dir] [--orbit]
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -63,9 +63,11 @@ const rows=await inspectSource(root,hook,async page=>{
     const photo=await page.evaluate(z=>window.review.shot(z),z);
     png(path.join(out,name+'-source.png'),photo);
   }
-  for(let turn=0;turn<4;++turn){
-    const photo=await page.evaluate(i=>window.review.spillway(i),turn);
-    png(path.join(out,'spillway-'+turn+'-source.png'),photo);
+  const steps=process.argv.includes('--orbit')?30:1;
+  for(let i=0;i<4*steps;++i){
+    const photo=await page.evaluate(turn=>window.review.spillway(turn),i/steps);
+    if(i%steps===0)png(path.join(out,'spillway-'+i/steps+'-source.png'),photo);
+    if(steps>1)png(path.join(out,'orbit-'+i+'.png'),photo);
   }
   return page.evaluate(()=>window.riverRows);
 },42,undefined,files=>{
@@ -83,7 +85,7 @@ const rows=await inspectSource(root,hook,async page=>{
 });
 fs.writeFileSync(path.join(out,'ford-source.tsv'),rows.map(r=>r.join('\t')).join('\n')+'\n');
 assert.deepEqual(Array.from({length:8},(_,k)=>rows.filter(r=>r[0]===k).length),[343,171,21,42,10,10,4,4]);
-for(const dir of [out,...process.argv.slice(4)]){
+for(const dir of [out,...process.argv.slice(4).filter(arg=>arg!=='--orbit')]){
   const native=fs.readFileSync(path.join(dir,'ford.tsv'),'utf8').trim().split(/\r?\n/).map(line=>line.split('\t').map(Number));
   assert.equal(native.length,rows.length);
   const errors=rows.map((r,i)=>{

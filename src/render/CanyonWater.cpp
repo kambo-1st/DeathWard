@@ -24,10 +24,12 @@ void main() {
 )GLSL";
 constexpr const char *Fragment = R"GLSL(#version 330
 in vec3 world;
-in vec2 flow;
 in float depth;
-uniform float riverTime;
 out vec4 finalColor;
+)GLSL";
+constexpr const char *AnimatedFragment=R"GLSL(
+in vec2 flow;
+uniform float riverTime;
 float sandHash(vec2 p) {
     vec3 q=fract(vec3(p.xyx)*.1031);
     q+=dot(q,q.yzx+33.33);
@@ -63,16 +65,15 @@ void main() {
     gl_FragDepth = max(0.,gl_FragCoord.z-.00000012);
 }
 )GLSL";
-// Source landmark(12) uses deep turquoise, teal streaks and pale
-// reflections. Retain the lighter Roughshod indication of wading depth.
+// In landmark(12), the turquoise surface is constant. CanyonFordMesh
+// supplies the individual reflections. Keep the lighter wading cue here.
 constexpr const char *SurveyFragment=R"GLSL(
 void main() {
     vec3 n=vec3(0.,1.,0.);
     float deep=smoothstep(.03,.16,depth);
     vec3 palette=mix(vec3(78.,173.,165.),vec3(8.,119.,126.),deep)/255.;
-    float wave=sin(flow.x*2.6-riverTime*1.1+sin(flow.y*1.9)*.5);
     float lit=canyonVisibility(world,n);
-    finalColor=vec4(cliffSurface(n,world,palette,1.+wave*.035,lit),1.);
+    finalColor=vec4(cliffSurface(n,world,palette,1.,lit),1.);
     gl_FragDepth=max(0.,gl_FragCoord.z-.00000012);
 }
 )GLSL";
@@ -98,10 +99,7 @@ void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea,const Ca
     if (field.river.empty())
         return;
     std::string fragment=Fragment;
-    if(survey) {
-        fragment.resize(fragment.find("float sandHash"));
-        fragment+=SurveyFragment;
-    }
+    fragment+=survey?SurveyFragment:AnimatedFragment;
     fragment=MissionLighting::withShadows(fragment.c_str());
     if(survey)fragment.insert(fragment.find("void main()"),CanyonMaterial);
     shader_ = loadWorldShader(Vertex,fragment.c_str());
@@ -183,8 +181,10 @@ void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea,const Ca
 void CanyonWater::draw(Vector3 focus, const MissionLighting &lighting) const {
     if (chunks_.empty())
         return;
-    const float time = float(std::fmod(GetTime(), 4096.));
-    SetShaderValue(shader_, GetShaderLocation(shader_, "riverTime"), &time, SHADER_UNIFORM_FLOAT);
+    if (const int clock=GetShaderLocation(shader_, "riverTime"); clock>=0) {
+        const float time = float(std::fmod(GetTime(), 4096.));
+        SetShaderValue(shader_, clock, &time, SHADER_UNIFORM_FLOAT);
+    }
     lighting.bind(shader_);
     for (const auto &chunk : chunks_) {
         const Vector3 closest{std::clamp(focus.x, chunk.bounds.min.x, chunk.bounds.max.x), focus.y,
