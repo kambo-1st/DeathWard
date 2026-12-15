@@ -1,0 +1,7 @@
+Build	Paths	Trips	Poses	Poses above boards	Overlaps above 0.001	Deepest overlap	Largest lift change	Largest absolute motion or timing difference
+before	treads	40	2900	2482	1750	0.12473251	0.2715602	0
+before	diagonal	32	2272	2018	1433	0.12473251	0.2829735	0
+linux	treads	40	2900	2482	0	7.2e-07	0.2850822	0
+linux	diagonal	32	2272	2018	0	9.5e-07	0.2851614	0
+win	treads	40	2900	2482	0	7.2e-07	0.2850822	0
+win	diagonal	32	2272	2018	0	9.5e-07	0.2851614	0

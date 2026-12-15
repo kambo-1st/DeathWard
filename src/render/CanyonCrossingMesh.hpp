@@ -259,13 +259,15 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         }
     } else {
         const int steps=rise?CanyonFooting::LookoutSteps:CanyonFooting::WestSteps;
-        if(rise)timber(parts.tread,oak,{0,h-.045f,7.88f},{half*2,.15f,.68f});
+        if(rise)timber(parts.tread,oak,{0,h-.045f,CanyonFooting::LandingCentre},
+                       {half*2,.15f,CanyonFooting::LandingDepth});
         for(int j=0;j<steps;++j) {
             const float top=h*(1-float(j)/steps);
             const Color paint=temple?(j%2?Color{228,158,98,255}:Color{208,139,83,255}):
                 rise?(j%2?pine:Color{169,88,50,255}):(j%3?pine:Color{159,84,42,255});
             timber(parts.tread,paint,{0,temple?top*.5f:top-(rise?.09f:.11f),lip+(j+.5f)*run/steps},
-                   {rise?half*2:3.22f,temple?top:rise?.18f:.21f,rise?run/steps-.005f:.33f});
+                   {rise?half*2:3.22f,temple?top:rise?.18f:.21f,
+                    rise?run/steps-CanyonFooting::LookoutGap:CanyonFooting::WestDepth});
         }
     }
     for(int side:{-1,1}) {

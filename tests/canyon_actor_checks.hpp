@@ -1597,7 +1597,8 @@ struct CanyonActorChecks {
                      <<std::setprecision(9);
         }
         enum Motion { Run, Strafe, SlideIn, SlideOut, Roll };
-        int samples=0,angled=0,misses=0;
+        int samples=0,angled=0,misses=0,rigChecks=0;
+        float stretch=0;
         for(int route=0;route<=int(c.rises.size());++route) {
             const auto *rise=route?&c.rises[route-1]:nullptr;
             const auto boards=rise?crossingArt::approach(parts,c,rise):parts.stairs;
@@ -1676,6 +1677,18 @@ struct CanyonActorChecks {
                     if(p.dodge>0)++dodgeTicks;
                     const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
                     const auto transform=actor.drawTransform(p);
+                    // The procedural foot placement may bend knees, but
+                    // the animated skeleton must retain its authored lengths.
+                    for(int j=0;j<actor.model_.boneCount;++j) {
+                        const int parent=actor.model_.bones[j].parent;
+                        if(parent<0)continue;
+                        const auto &joint=actor.worldPose_[j],&base=actor.worldPose_[parent];
+                        const float authored=dw::length(Vector3Multiply(actor.pose_[j].translation,base.scale));
+                        const float posed=distance(joint.translation,base.translation);
+                        require(std::isfinite(posed) && std::abs(posed-authored)<.0001f,"leg stretch "+label);
+                        stretch=std::max(stretch,std::abs(posed-authored));
+                        ++rigChecks;
+                    }
                     if(p.dodge>0)dodgePeak=std::max(dodgePeak,lift);
                     const float gap=boots(actor.model_,transform,p.position.y+actor.floorOffset_-.85f,timbers.treads);
                     const float shift=dot(sub({transform.m12,0,transform.m14},p.position),across);
@@ -1713,6 +1726,19 @@ struct CanyonActorChecks {
                            (motion==SlideIn && i>=3 && i<=14) || (motion==SlideOut && i>=60 && i<=71))
                             CanyonCliffCapture::frame(out/(label+"-"+std::to_string(i)+".png"));
                         else EndDrawing();
+                        // Sample both sides of the rails at the same tick.
+                        // The normal camera resumes before the next input.
+                        if(side==1 && ((motion==SlideIn && i==10) || (motion==SlideOut && i==69))) {
+                            const auto camera=game.camera;
+                            const auto eye=sub(camera.position,camera.target);
+                            for(int turn:{1,2,3}) {
+                                game.camera.position=add(camera.target,rotateY(eye,turn*Pi*.5f));
+                                BeginDrawing();renderer->draw(game);
+                                CanyonCliffCapture::frame(out/(label+"-"+std::to_string(i)+"-turn"+
+                                                               std::to_string(turn)+".png"));
+                            }
+                            game.camera=camera;
+                        }
                     }
                 }
                 std::cout<<"TREAD "<<label<<" contacts "<<contacts<<" min "<<low<<" max "<<high
@@ -1724,14 +1750,14 @@ struct CanyonActorChecks {
                         (motion<SlideIn?dodgeTicks==0:dodgeTicks>=9),"stair traversal "+label);
                 const bool slide=motion==SlideIn || motion==SlideOut;
                 require(slide?tilted>0:tilted==0,"slide pitch outside its clip "+label);
-                const auto halfRiser=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps):
-                    c.height(C::West)/(2*CanyonFooting::WestSteps);
-                require(low>=-halfRiser-.01f && peak<CanyonFooting::MaxLift && step<.30f,
+                require(low>=-.001f && peak<CanyonFooting::MaxLift && step<.30f,
                         "stair boot contact or discontinuity "+label);
                 require(!slide || dodgePeak<.54f,"excessive slide lift "+label);
             }
         }
         game.run=std::move(start);
+        require(rigChecks>samples,"empty skeleton check");
+        std::cout<<"PASS stair bones "<<rigChecks<<" max length change "<<stretch<<std::endl;
         std::cout<<"PASS diagonal stair poses "<<angled<<" flat passes "<<misses<<std::endl;
         std::cout<<"PASS stair inputs "<<samples<<" poses"<<std::endl;
     }
@@ -1787,6 +1813,7 @@ struct CanyonActorChecks {
             const float allowed=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps)+.01f:
                 route==1?.11f:route==3?.08f:crossing.height(CanyonCrossing::West)/(2*CanyonFooting::WestSteps)+.01f;
             junction::require(std::max({-minP,maxP,-minE,maxE})<allowed,"boot contact "+std::to_string(route));
+            if(route!=1 && route!=3)junction::require(minP>=-.001f,"boot below a stair tread");
             junction::require(std::max(stepP,stepE)<.10f,"boot discontinuity "+std::to_string(route));
             std::cout<<"SUPPORT "<<route<<" player "<<minP<<" / "<<maxP<<" enemy "<<minE<<" / "<<maxE<<" largest lift change "<<stepP<<" / "<<stepE<<std::endl;
         }

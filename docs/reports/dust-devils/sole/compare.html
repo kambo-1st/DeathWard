@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stair contact · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1130px;background:#1a2222;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+a,small,output{color:#efbe73}h1{font:600 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:16px 0}
+p{max-width:78ch;margin:12px 0 22px;color:#d4d7cb}nav,section,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+label,button,select{font:inherit;color:inherit}select,button{padding:9px 13px;background:#293834;border:1px solid #587467;border-radius:6px;cursor:pointer}
+select{max-width:100%}button:hover,select:hover{border-color:#efbe73}input{flex:1;min-width:100px;accent-color:#efbe73}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}figure{margin:0}
+.frame{aspect-ratio:4/3;overflow:hidden;background:#3a3127;border-radius:6px}
+img{display:block;max-width:none;height:auto;image-rendering:pixelated}
+figcaption{margin-bottom:6px;font-weight:600}output{min-width:8em;font-variant-numeric:tabular-nums}
+footer{padding-top:16px;border-top:1px solid #587467}
+@media(max-width:680px){main{grid-template-columns:100%}nav{gap:6px}select{font-size:15px}section{gap:8px}}
+</style>
+<small>ROUGHSHOD &nbsp; / &nbsp; SEED 42 &nbsp; / &nbsp; 15 ROOMS</small>
+
+<h1>Boots on the stairs</h1>
+<p>Follow the uphill boot as it meets each board. Compare the same input on the previous build, then turn the camera to check the near rail.</p>
+<nav aria-label="Comparison">
+<select id="route" aria-label="Stair and movement">
+<option value="0-up-0">West · run up</option>
+<option value="0-up-2-right">West · diagonal ascent</option>
+<option value="1-down-3-right">Signal Ridge · diagonal descent</option>
+<option value="0-down-0">West · run down</option>
+<option value="0-up-2">West · slide up</option>
+<option value="2-up-0">Smuggler’s Perch · run up</option>
+<option value="2-down-0">Smuggler’s Perch · run down</option>
+<option value="2-up-2">Smuggler’s Perch · slide up</option>
+<option value="0-up-2-right-10-turns">West · turn camera</option>
+<option value="1-down-3-right-69-turns">Signal Ridge · turn camera</option>
+</select>
+<select id="pair" aria-label="Comparison"><option value="2">Thread · Linux</option><option value="1">Sole · Windows</option><option value="3">Dust Devils · ffc1a9f</option></select>
+</nav>
+<main>
+<figure><figcaption>Sole · Linux</figcaption><div class="frame"><img id="left" alt="New stair contact"></div></figure>
+<figure><figcaption id="caption"></figcaption><div class="frame"><img id="right" alt="Same location in the comparison"></div></figure>
+</main>
+<section>
+<button id="prev" aria-label="Previous sample">←</button><button id="next" aria-label="Next sample">→</button>
+<input type="range" min="0" max="11" value="1" id="sample" aria-label="Sample">
+<output id="tick" for="sample"></output>
+</section>
+<p id="info"></p>
+<footer><a href="approach.png">Full game view</a><a href="../review.html">Canyon playtest</a><a href="README.md">Measurements</a></footer>
+<script src="views.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+function describe(n){
+  if(n>50)return 'outside the treads';
+  if(Math.abs(n)<.001)return 'contact within 0.001';
+  return Math.abs(n).toFixed(3)+(n<0?' inside the board':' above the board');
+}
+function show(){
+  const route=el('route').value,turn=route.endsWith('-turns'),slider=el('sample');
+  const rows=turn?4:samples[route].length,cols=turn?2:4;
+  slider.max=rows-1;
+  const index=Number(slider.value),pair=el('pair');
+  pair.disabled=turn;
+  const other=turn?1:Number(pair.value);
+  for(const [which,col] of [['left',0],['right',other]]){
+    const img=el(which);
+    if(img.getAttribute('src')!==route+'.webp')img.src=route+'.webp';
+    img.style.width=(100*cols)+'%';
+    img.style.transform='translate('+(-100*col/cols)+'%,'+(-100*index/rows)+'%)';
+  }
+  el('caption').textContent=pair.querySelector('option[value="'+other+'"]').textContent;
+  if(turn){
+    el('tick').value='Turn '+(index*90)+'°';
+    el('info').textContent='Four views of one slide pose. Check the near handrail, boots and hat. Free camera rotation is specific to Roughshod.';
+  }else{
+    const [tick,...gap]=samples[route][index];
+    el('tick').value='Tick '+tick+' · '+(index+1)+'/'+rows;
+    el('info').textContent=other===3?
+      'Dust Devils uses a running pose at the matched coordinates. Roughshod keeps the Synty character and dodge.':
+      'Closest sampled point in world units. Left, '+describe(gap[0])+'. Right, '+describe(gap[other])+'.';
+  }
+}
+el('route').oninput=()=>{el('sample').value=0;show();};
+for(const id of ['sample','pair'])el(id).oninput=show;
+for(const [id,delta] of [['prev',-1],['next',1]])el(id).onclick=()=>{
+  const slider=el('sample'),count=Number(slider.max)+1;
+  slider.value=(Number(slider.value)+count+delta)%count;show();
+};
+show();
+</script>
+</html>

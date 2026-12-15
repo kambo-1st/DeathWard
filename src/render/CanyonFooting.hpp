@@ -9,11 +9,14 @@ namespace dw {
 // body doesn't snap up one riser every few frames. Only the draw origin moves.
 struct CanyonFooting {
     static constexpr int WestSteps=17, LookoutSteps=16;
+    static constexpr float WestDepth=.33f,LookoutGap=.005f;
+    static constexpr float LandingCentre=7.88f,LandingDepth=.68f;
     static constexpr float MaxLift=.65f;
     Vector3 downhill{};
     float foot=0,run=1,height=0,centre=0;
     const CanyonFord *ford=nullptr;
     float lateralCentre=0,halfWidth=0;
+    int treads=0;
     explicit operator bool() const { return height>0; }
 
     // main.js landmark(12) at ffc1a9f. The fitted river span changes the
@@ -46,17 +49,19 @@ struct CanyonFooting {
         };
         if(touches(position.x+C::Offset,-position.z,1.6f,C::Ledge,C::Foot)) {
             const float h=c->height(C::West);
-            return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f,nullptr,-C::Offset,1.61f};
+            return {{0,0,-1},C::Foot,C::Run,h,h/(2*WestSteps)-.005f,nullptr,-C::Offset,1.61f,WestSteps};
         }
         if(near(position.x-C::Offset,position.z,1.6f,C::Ledge,C::Foot,.8f))
             return {{0,0,1},C::Foot,C::Run,c->height(C::East),0};
         for(const auto &rise:c->rises) {
             const auto v=rise.local(position);
-            if(!touches(v.x,v.z,C::Rise::HalfWidth,C::Rise::Lip,C::Rise::Foot))continue;
+            // A lookout has a separate board across the top. Measure the
+            // reach of an approaching boot from its far edge.
+            if(!touches(v.x,v.z,C::Rise::HalfWidth,LandingCentre-LandingDepth*.5f,C::Rise::Foot))continue;
             const Vector3 dir=rise.turn()?Vector3{1,0,0}:Vector3{0,0,1};
             return {dir,C::Rise::Foot+dot(rise.origin,dir),C::Rise::Run,
                     rise.profile.height,rise.profile.height/(2*LookoutSteps),nullptr,
-                    rise.turn()?rise.origin.z:rise.origin.x,C::Rise::HalfWidth};
+                    rise.turn()?rise.origin.z:rise.origin.x,C::Rise::HalfWidth,LookoutSteps};
         }
         if(bridge && std::abs(position.y-.85f)<.01f) {
             const auto v=sub(position,bridge->centre);
@@ -68,6 +73,27 @@ struct CanyonFooting {
     }
     float lateral(Vector3 p) const {
         return (downhill.x!=0?p.z:p.x)-lateralCentre;
+    }
+    // Surface of the fitted boards in crossingArt::approach. Only the
+    // rendering rig uses this height. Movement follows the continuous ramp.
+    float treadSurface(Vector3 p) const {
+        constexpr float edge=.02f;
+        if(!treads || std::abs(lateral(p))>halfWidth+edge)return 0;
+        const float x=foot-dot(p,downhill);
+        const bool west=treads==WestSteps;
+        const float pitch=run/treads,step=height/treads;
+        const float inset=west?.005f:0;
+        if(std::abs(x)<edge)return step-inset;
+        if(!west) {
+            const float z=CanyonCrossing::Rise::Foot-x;
+            if(z>=LandingCentre-LandingDepth*.5f-edge && z<=LandingCentre+LandingDepth*.5f)
+                return height+.03f;
+        }
+        // The narrow gaps belong to the neighbouring board. Local +Z
+        // points in opposite directions on the west and lookout stairs.
+        const float seam=west?(WestDepth-pitch)*.5f:LookoutGap*.5f;
+        const float level=std::clamp(std::floor((x+seam)/pitch)+1.f,0.f,float(treads));
+        return std::max(0.f,level*step-inset);
     }
     bool reachesTread(const Model &model,const Matrix &transform) const {
         // Test the uncorrected pose so a slide past the foot cannot

@@ -1,0 +1,91 @@
+TREAD 0-up-0 contacts 79 min -7.15256e-07 max 0.0992975 change 0.109207 lift 0.582293 end 6.84601
+TREAD 0-up-1 contacts 72 min -5.96046e-07 max 0.288652 change 0.14324 lift 0.29283 end 6.84601
+TREAD 0-up-2 contacts 40 min -2.38419e-07 max 0.378709 change 0.210587 lift 0.585467 end 6.85401
+TREAD 0-up-3 contacts 60 min -7.15256e-07 max 0.110268 change 0.264405 lift 0.582293 end 6.91401
+TREAD 0-up-4 contacts 37 min -2.38419e-07 max 0.378709 change 0.204163 lift 0.585468 end 6.85401
+TREAD 0-up-2-left contacts 56 min -7.15256e-07 max 0.517453 change 0.208915 lift 0.588672 end 6.86784
+TREAD 0-up-2-right contacts 56 min -4.76837e-07 max 0.517453 change 0.168583 lift 0.580727 end 6.86784
+TREAD 0-up-3-left contacts 63 min -7.15256e-07 max 0.0892131 change 0.149035 lift 0.582293 end 6.97943
+TREAD 0-up-3-right contacts 63 min -7.15256e-07 max 0.0892131 change 0.248641 lift 0.582293 end 6.97943
+TREAD 0-down-0 contacts 79 min -7.15256e-07 max 0.0902095 change 0.126354 lift 0.483558 end 6.84601
+TREAD 0-down-1 contacts 72 min -7.15256e-07 max 0.511119 change 0.064572 lift 0.227523 end 6.84601
+TREAD 0-down-2 contacts 40 min -7.15256e-07 max 0.190473 change 0.285082 lift 0.511592 end 6.85401
+TREAD 0-down-3 contacts 60 min -7.15256e-07 max 0.113399 change 0.228107 lift 0.479271 end 6.91401
+TREAD 0-down-4 contacts 37 min -1.78814e-07 max 0.201158 change 0.27156 lift 0.493764 end 6.85401
+TREAD 0-down-2-left contacts 56 min -7.15256e-07 max 0.0694417 change 0.114792 lift 0.497664 end 6.86784
+TREAD 0-down-2-right contacts 56 min -9.53674e-07 max 0.0694422 change 0.206671 lift 0.479768 end 6.86784
+TREAD 0-down-3-left contacts 63 min -7.15256e-07 max 0.15343 change 0.285161 lift 0.507098 end 6.97943
+TREAD 0-down-3-right contacts 63 min -7.15256e-07 max 0.15343 change 0.185946 lift 0.511189 end 6.9649
+TREAD 1-up-0 contacts 85 min -3.27826e-07 max 0.231888 change 0.106603 lift 0.582617 end 7.02176
+TREAD 1-up-1 contacts 80 min -7.15256e-07 max 0.268633 change 0.120493 lift 0.297326 end 7.02176
+TREAD 1-up-2 contacts 48 min -2.38419e-07 max 0.0500273 change 0.213947 lift 0.581105 end 7.02995
+TREAD 1-up-3 contacts 63 min -3.27826e-07 max 0.073228 change 0.225163 lift 0.580552 end 7.08988
+TREAD 1-up-4 contacts 45 min -2.08616e-07 max 0.402485 change 0.199376 lift 0.581105 end 7.02995
+TREAD 1-up-2-left contacts 62 min -3.57628e-07 max 0.0898012 change 0.201548 lift 0.584217 end 7.0437
+TREAD 1-up-2-right contacts 62 min -7.15256e-07 max 0.0720191 change 0.189662 lift 0.5765 end 7.0437
+TREAD 1-up-3-left contacts 67 min -3.27826e-07 max 0.073228 change 0.120736 lift 0.580552 end 7.15527
+TREAD 1-up-3-right contacts 67 min -3.27826e-07 max 0.073228 change 0.120158 lift 0.580552 end 7.15527
+TREAD 1-down-0 contacts 83 min -5.96046e-07 max 0.115095 change 0.147463 lift 0.497146 end 7.02176
+TREAD 1-down-1 contacts 80 min -7.15256e-07 max 0.424538 change 0.0731894 lift 0.238631 end 7.02176
+TREAD 1-down-2 contacts 41 min -4.76837e-07 max 0.18058 change 0.265453 lift 0.509515 end 7.02995
+TREAD 1-down-3 contacts 64 min -5.96046e-07 max 0.133698 change 0.210871 lift 0.484122 end 7.08988
+TREAD 1-down-4 contacts 39 min -3.57628e-07 max 0.254899 change 0.264104 lift 0.489548 end 7.02995
+TREAD 1-down-2-left contacts 58 min -5.96046e-07 max 0.116049 change 0.138641 lift 0.493288 end 7.0437
+TREAD 1-down-2-right contacts 58 min -2.68221e-07 max 0.154088 change 0.20003 lift 0.48516 end 7.0437
+TREAD 1-down-3-left contacts 67 min -7.15256e-07 max 0.0668014 change 0.284402 lift 0.509068 end 7.15527
+TREAD 1-down-3-right contacts 67 min -5.96046e-07 max 0.057162 change 0.183054 lift 0.50952 end 7.15527
+TREAD 2-up-0 contacts 89 min -4.76837e-07 max 0.0980034 change 0.108117 lift 0.530489 end 7.02176
+TREAD 2-up-1 contacts 80 min -2.38419e-07 max 0.287383 change 0.137723 lift 0.274249 end 7.02176
+TREAD 2-up-2 contacts 51 min 0 max 0.0695724 change 0.180315 lift 0.529905 end 7.02995
+TREAD 2-up-3 contacts 63 min -4.76837e-07 max 0.0838075 change 0.210413 lift 0.530489 end 7.08988
+TREAD 2-up-4 contacts 48 min 1.19209e-07 max 0.39666 change 0.186693 lift 0.529905 end 7.02995
+TREAD 2-up-2-left contacts 66 min 0 max 0.080959 change 0.181888 lift 0.532178 end 7.0437
+TREAD 2-up-2-right contacts 66 min -4.76837e-07 max 0.0745969 change 0.17753 lift 0.52694 end 7.0437
+TREAD 2-up-3-left contacts 67 min -4.76837e-07 max 0.0838075 change 0.119555 lift 0.530489 end 7.15527
+TREAD 2-up-3-right contacts 67 min -4.76837e-07 max 0.0838075 change 0.13099 lift 0.530489 end 7.15527
+TREAD 2-down-0 contacts 83 min -4.76837e-07 max 0.0558565 change 0.134276 lift 0.455412 end 7.02176
+TREAD 2-down-1 contacts 80 min 0 max 0.424538 change 0.0594367 lift 0.219289 end 7.02176
+TREAD 2-down-2 contacts 41 min -1.19209e-07 max 0.113685 change 0.249315 lift 0.46083 end 7.02995
+TREAD 2-down-3 contacts 64 min -4.76837e-07 max 0.0884572 change 0.218508 lift 0.455412 end 7.08988
+TREAD 2-down-4 contacts 39 min -1.19209e-07 max 0.260724 change 0.244187 lift 0.43703 end 7.02995
+TREAD 2-down-2-left contacts 58 min -4.76837e-07 max 0.116944 change 0.131413 lift 0.440306 end 7.0437
+TREAD 2-down-2-right contacts 58 min 0 max 0.154769 change 0.176964 lift 0.435044 end 7.0437
+TREAD 2-down-3-left contacts 67 min -4.76837e-07 max 0.113654 change 0.258184 lift 0.46084 end 7.15527
+TREAD 2-down-3-right contacts 67 min -4.76837e-07 max 0.113655 change 0.214881 lift 0.45774 end 7.15527
+TREAD 3-up-0 contacts 89 min -2.38419e-07 max 0.0911911 change 0.0916739 lift 0.464149 end 7.02176
+TREAD 3-up-1 contacts 80 min -4.76837e-07 max 0.312383 change 0.0753874 lift 0.238394 end 7.02176
+TREAD 3-up-2 contacts 51 min -4.76837e-07 max 0.069572 change 0.154039 lift 0.465408 end 7.02995
+TREAD 3-up-3 contacts 63 min -2.38419e-07 max 0.0911911 change 0.18565 lift 0.464149 end 7.08988
+TREAD 3-up-4 contacts 48 min -2.38419e-07 max 0.388892 change 0.169539 lift 0.465409 end 7.02995
+TREAD 3-up-2-left contacts 66 min -2.38419e-07 max 0.0745609 change 0.155752 lift 0.46743 end 7.0437
+TREAD 3-up-2-right contacts 66 min -5.36442e-07 max 0.0745609 change 0.161953 lift 0.462766 end 7.0437
+TREAD 3-up-3-left contacts 67 min -2.38419e-07 max 0.0911911 change 0.113097 lift 0.464149 end 7.15527
+TREAD 3-up-3-right contacts 67 min -4.76837e-07 max 0.0911911 change 0.127948 lift 0.464149 end 7.15527
+TREAD 3-down-0 contacts 84 min -4.76837e-07 max 0.0621052 change 0.0928319 lift 0.388323 end 7.02176
+TREAD 3-down-1 contacts 79 min -3.57628e-07 max 0.424538 change 0.0634118 lift 0.191466 end 7.02176
+TREAD 3-down-2 contacts 42 min -4.76837e-07 max 0.14122 change 0.227594 lift 0.397608 end 7.02995
+TREAD 3-down-3 contacts 64 min -4.76837e-07 max 0.0934885 change 0.167878 lift 0.388323 end 7.08988
+TREAD 3-down-4 contacts 40 min -2.98023e-07 max 0.268492 change 0.217631 lift 0.381886 end 7.02995
+TREAD 3-down-2-left contacts 59 min -4.76837e-07 max 0.118197 change 0.122048 lift 0.38336 end 7.0437
+TREAD 3-down-2-right contacts 59 min -2.38419e-07 max 0.155722 change 0.146291 lift 0.380424 end 7.0437
+TREAD 3-down-3-left contacts 67 min -4.76837e-07 max 0.0775482 change 0.223547 lift 0.393324 end 7.15527
+TREAD 3-down-3-right contacts 67 min -4.76837e-07 max 0.0621052 change 0.156186 lift 0.390518 end 7.15527
+PASS stair bones 243084 max length change 9.23872e-07
+PASS diagonal stair poses 2272 flat passes 104
+PASS stair inputs 5172 poses
+SUPPORT 0 player -7.15256e-07 / 0.0668606 enemy -0.106345 / 0.0890139 largest lift change 0.0485669 / 0.075165
+SUPPORT 1 player -0.0947213 / 0.0535686 enemy -0.0334713 / 0.0212107 largest lift change 0 / 0
+SUPPORT 2 player -7.15256e-07 / 0.0327729 enemy -0.106358 / 0.105392 largest lift change 0.0771234 / 0.0842283
+SUPPORT 3 player -0.0729924 / -0.00771332 enemy -0.0729918 / -0.0077135 largest lift change 0.0658818 / 0.067095
+SUPPORT 4 player -7.15256e-07 / 0.071682 enemy -0.119108 / 0.105342 largest lift change 0.0465416 / 0.0733604
+SUPPORT 5 player -4.76837e-07 / 0.0632293 enemy -0.109568 / 0.0964534 largest lift change 0.0411243 / 0.0685312
+SUPPORT 6 player -4.76837e-07 / 0.0519593 enemy -0.0963662 / 0.0846014 largest lift change 0.0343112 / 0.0620918
+
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+
+PASS lanterns 3737 lit pixels, 3770 additive, opaque cover and reset
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
