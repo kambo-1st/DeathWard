@@ -23,7 +23,7 @@
 
 Open `E:\Roughshod\canyon-transfer\creek` on Windows. The five launchers listed below and **Play Stair.cmd** include the fixes for flooded stair approaches, the early turn into deep water and waterfall pools over guaranteed keys. Existing sessions in the earlier `bend` folder still use their original executable. [Compare the two desktop builds](reports/dust-devils/river-paths/desktop.tsv) or [see the bank before and after on seed 61](reports/dust-devils/river-paths/README.md).
 
-On the earlier terrain, the automated player finished 15 of 17 campaigns. The two failures on seeds 2 and 15 now pass with normal damage [on Linux and Windows](reports/dust-devils/river-paths/README.md#low-health-fights). Only the test player changed its dodge planning. Wider checks are still running.
+All [17 normal-damage campaigns](reports/dust-devils/river-paths/replays.tsv) now have successful Linux replays. The two initial failures on seeds 2 and 15 passed separately [on Linux and Windows](reports/dust-devils/river-paths/README.md#low-health-fights) after changing the test player's dodge planning. Both desktop builds passed the [36 dry-cliff views and 20 geometry comparisons](reports/dust-devils/river-paths/README.md#cliff-checks-after-the-river-changes) against Dust Devils at `ffc1a9f`. Wider route checks are still running.
 
 **15 December · [Roughshod rivers and fire contact](reports/dust-devils/bend/README.md)**
 

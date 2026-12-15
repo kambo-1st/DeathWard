@@ -1,0 +1,170 @@
+Identity	Mechanics name	Native selection	Observations	Active at entry	First seed	Floor	Room	First combat tick
+10.1.0	Gaper	thug	587	587	1	1	2	0
+11.1.0	Pacer	thug_02_headless	386	372	1	2	5	0
+12.0.0	Horf	mounted_gun	318	318	1	1	3	0
+11.0.0	Gusher	thug_headless	223	23	1	1	2	245
+217.0.0	Dip	cockroach	155	85	1	2	7	0
+85.0.0	Spider	spider_red	137	66	1	2	5	0
+21.0.0	Maggot	rat	109	109	1	3	8	0
+14.0.0	Pooter	bumblebee	106	104	1	2	6	1198
+10.0.0	Frowning Gaper	thug_02	104	104	1	2	5	0
+11.1.0	Pacer	thug_headless	101	0	1	1	5	210
+884.0.0	Swarm Spider	spider_yellow	100	100	1	4	7	0
+18.0.0	Attack Fly	honeybee	98	75	1	2	6	1198
+61.0.0	Sucker	bumblebee	86	0	1	3	11	533
+853.0.0	Small Maggot	rat	86	79	1	7	7	0
+20.0.0	Monstro	boar	63	63	1	1	9	0
+310.1.0	Leper Flesh	rock-ore	63	13	1	7	6	125
+25.0.0	Boom Fly	honeybee	57	37	1	5	6	0
+39.22.0	Chubber returning body	cart	52	0	1	3	7	39
+19.2.0	Tuff Twins	quarry	48	48	1	3	11	0
+227.0.0	Bony	thug_headless	44	44	1	3	6	0
+25.1.0	Red Boom Fly	bumblebee	37	30	1	5	2	0
+23.0.0	Charger	buffalo	36	24	1	3	7	0
+11.0.0	Gusher	thug_02_headless	35	0	1	2	7	77
+220.0.0	Squirt	cockroach	29	27	1	3	8	0
+68.11.0	Bloat Eye	quarry	28	28	1	6	14	0
+10.2.0	Flaming Gaper	thug	26	26	2	2	6	0
+61.3.0	Ink	bumblebee	26	0	1	3	11	299
+310.0.3	Leper	thug	25	9	1	7	6	124
+39.0.0	Vis	thug_02_headless	25	25	2	4	2	0
+23.1.0	Drowned Charger	buffalo	23	12	1	5	8	0
+15.1.0	Clot	spider_red	22	6	1	3	8	777
+33.0.0	Fire Place	campfire	21	21	5	1	5	0
+19.3.0	The Shell	quarry	20	20	42	3	11	0
+870.0.0	Drip	cockroach	20	12	2	3	5	0
+42.0.0	Stone Grimace	stone-wheel	19	19	1	3	6	0
+13.0.0	Fly	honeybee	18	12	1	2	6	1198
+217.2.0	Brownie Corn	cockroach	16	16	1	2	5	0
+30.1.0	Gut	flower-cactus	16	16	1	5	2	0
+819.0.0	Fly Bomb	bumblebee	16	2	10	3	2	0
+277.0.0	Black Bony	thug_02_headless	15	15	1	5	6	0
+30.2.0	Sack	nest	15	2	1	2	7	0
+41.0.0	Knight	thug_02	15	15	1	5	8	0
+88.1.0	Walking Gut	cockroach	15	15	1	5	2	0
+217.1.0	Corn	cockroach	14	14	1	4	7	0
+68.1.0	The Bloat	miner	14	14	1	6	14	0
+25.2.0	Drowned Boom Fly	honeybee	13	13	3	3	5	0
+310.0.2	Leper	thug	13	6	3	4	2	210
+55.0.0	Leech	vulture	13	13	1	5	8	0
+10.3.4	Rotten Gaper	thug	12	12	10	6	5	0
+41.2.0	Loose Knight	thug_02	12	12	1	5	8	0
+41.3.0	Brainless Knight	thug_02_headless	12	0	1	5	8	303
+809.0.0	Bomb Grimace	quarry	12	12	1	3	11	0
+814.0.0	Strider	spider_green	12	12	2	3	5	0
+840.0.0	Pon	rock-ore	12	0	1	5	8	303
+906.1.0	Hornfel Decoy	miner_01	12	0	10	3	11	1759
+10.3.3	Rotten Gaper	thug	10	10	1	7	6	0
+15.0.0	Clotty	spider_red	10	10	1	4	2	0
+31.0.0	Spitty	ore-cart	10	10	5	3	7	0
+68.10.0	Peep Eye	quarry	10	2	1	4	12	229
+87.0.0	Gurgle	thug	10	10	1	3	5	0
+10.3.1	Rotten Gaper	thug	9	9	1	7	7	0
+10.3.2	Rotten Gaper	thug_02	9	9	5	5	8	0
+202.10.0	Cross Stone Shooter	stone-wheel	9	9	1	6	5	0
+207.1.0	Small Crazy Long Legs	spider_green	9	9	1	6	6	0
+26.0.0	Maw	eagle	9	9	1	3	5	0
+27.0.0	Host	iron-hatch	9	9	2	4	5	0
+278.0.0	Black Globin	thug_02_headless	9	9	2	6	7	0
+279.0.0	Black Globin's Head	spider_green	9	0	2	6	7	180
+280.0.0	Black Globin's Body	thug_02_headless	9	0	2	6	7	180
+30.0.0	Boil	barrel-cactus	9	9	1	3	6	0
+39.2.0	Chubber	thug_02_headless	9	9	1	3	7	0
+55.1.0	Kamikaze Leech	vulture	9	9	5	4	2	0
+69.0.0	Loki	frontier_bandit	9	9	2	4	13	0
+818.0.3	Rock Spider	spider_red	9	9	3	2	6	0
+220.1.0	Dank Squirt	cockroach	8	8	1	3	8	0
+236.0.0	Broken Gaping Maw	stone-wheel	8	8	1	3	5	0
+238.0.0	Splasher	thug_02_headless	8	6	1	3	6	0
+292.0.0	Movable TNT	cart-crate	8	0	10	3	11	977
+202.0.0	Constant Stone Shooter	stone-wheel	7	7	3	3	2	0
+203.0.0	Brimstone Head	stone-wheel	7	7	2	4	2	0
+207.0.0	Crazy Long Legs	spider_green	7	7	3	2	7	0
+34.0.0	Leaper	rabbit_brown	7	7	2	4	5	0
+10.3.5	Rotten Gaper	thug_02	6	6	1	7	5	0
+244.0.0	Round Worm	meerkat	6	6	42	1	2	0
+247.0.0	Flesh Mobile Host	rolling-pot	6	6	1	6	6	0
+310.0.0	Leper	thug	6	6	1	7	6	0
+310.0.1	Leper	thug	6	4	3	4	2	0
+39.1.0	Double Vis	thug_02_headless	6	6	1	6	8	0
+42.2.0	Triple Grimace	stone-wheel	6	6	2	5	6	0
+818.0.1	Rock Spider	spider_red	6	6	2	3	5	0
+23.3.0	Carrion Princess	buffalo	5	5	10	3	5	0
+38.0.0	Baby	eagle	5	5	13	5	8	0
+42.1.0	Vomit Grimace	stone-wheel	5	5	3	3	8	0
+56.0.0	Lump	meerkat	5	5	2	6	2	0
+68.0.0	Peep	miner	5	5	1	4	12	0
+222.0.0	Ring Fly	honeybee	4	4	81	2	5	0
+23.2.0	Dank Charger	buffalo	4	4	2	5	8	0
+29.1.0	Trite	spider_yellow	4	4	2	3	5	0
+32.0.0	Brain	cockroach	4	2	41	5	6	0
+40.0.0	Guts	ore-wheel	4	0	1	6	6	429
+60.0.0	Eye	watch-lamp	4	4	2	6	2	0
+69.1.0	Lokii	frontier_bandit	4	4	3	4	15	0
+69.1.0	Lokii	thug_02	4	4	3	4	15	0
+808.0.0	Willo	bumblebee	4	4	5	3	6	0
+855.0.0	Level 2 Charger	buffalo	4	4	38	5	7	0
+871.0.0	Splurt	cockroach	4	4	14	4	8	0
+94.0.0	Big Spider	spider_green	4	3	1	2	5	6278
+96.0.0	Eternal Fly	honeybee	4	4	2	4	8	0
+201.0.0	Stone Eye	stone-wheel	3	3	15	7	2	0
+217.3.0	Big Corn	cockroach	3	3	15	3	7	0
+243.0.0	Conjoined Spitty	twin-cart	3	3	15	3	5	0
+300.0.0	Mushroom	stone-flower	3	3	1	3	5	0
+33.0.0	Fire Place	cart-fire	3	0	10	3	11	4891
+41.1.0	Selfless Knight	thug	3	3	5	5	2	0
+53.1.0	Evil Twin	thug_02	3	3	15	8	2	0
+818.0.2	Rock Spider	spider_red	3	3	2	3	5	0
+872.0.0	Cloggy	spider_red	3	3	10	3	7	0
+88.0.0	Walking Boil	cockroach	3	3	15	8	2	0
+14.1.0	Super Pooter	bumblebee	2	2	2	4	8	0
+16.0.0	Mulligan	thug	2	2	1	2	6	0
+16.2.0	Mulliboom	thug_02	2	2	1	4	7	0
+206.1.0	Small Baby Long Legs	spider_yellow	2	2	10	2	2	0
+25.3.1	Dragon Fly X	honeybee	2	2	81	3	2	0
+26.2.0	Psychic Maw	eagle	2	2	2	4	8	0
+27.1.0	Red Host	copper-pot	2	2	41	4	5	0
+29.0.0	Hopper	rabbit_brown	2	2	41	2	6	0
+38.3.0	Wrinkly Baby	eagle	2	2	15	8	6	0
+55.2.0	Holy Leech	vulture	2	2	10	6	2	0
+57.1.0	Mama Guts	ore-carrier	2	2	1	6	6	0
+804.0.1	Quake Grimace	stone-wheel	2	2	82	3	5	0
+859.0.0	Floast	floating-hatch	2	2	3	4	7	0
+906.0.0	Hornfel	miner_01	2	2	10	3	11	0
+15.3.0	Grilled Clotty	spider_red	1	1	43	2	2	0
+16.1.0	Mulligoon	thug	1	1	83	2	8	0
+202.10.1	Cross Stone Shooter	stone-wheel	1	1	14	3	6	0
+204.0.0	Mobile Host	rolling-hatch	1	1	38	3	5	0
+205.0.0	Nest	thug	1	1	1	2	5	0
+22.0.0	Hive	thug	1	1	879	2	7	0
+22.1.0	Drowned Hive	thug	1	1	3	2	6	0
+223.0.0	Dinga	buffalo	1	1	43	6	6	0
+235.0.0	Gaping Maw	stone-wheel	1	1	83	5	2	0
+25.3.0	Dragon Fly	honeybee	1	1	15	3	6	0
+25.4.0	Bone Fly	honeybee	1	1	43	3	5	0
+25.5.0	Sick Boom Fly	honeybee	1	1	83	5	6	0
+26.1.0	Red Maw	eagle	1	1	42	7	8	0
+27.3.0	Hard Host	stamp	1	1	15	3	6	0
+29.3.0	Tainted Hopper	rabbit_white	1	1	41	7	7	0
+31.1.0	Tainted Spitty	violet-cart	1	1	69	4	2	0
+33.11.1	Hot Coal	hot-coal	1	0	15	2	5	566
+33.11.2	Hot Coal	hot-coal	1	0	82	2	2	322
+33.11.3	Hot Coal	hot-coal	1	0	879	4	5	123
+34.1.0	Sticky Leaper	rabbit_white	1	1	82	4	8	0
+35.0.0	Mr. Maw	thug	1	1	81	4	7	0
+35.1.0	Mr. Maw Head	eagle	1	1	81	4	7	0
+38.1.0	Angelic Baby	eagle	1	1	41	7	2	0
+40.2.0	Slog	rush-wheel	1	1	5	4	2	0
+54.0.0	Flaming Hopper	rabbit_brown	1	1	10	2	6	0
+57.0.0	MemBrain	ore-carrier	1	1	43	4	8	0
+804.0.2	Quake Grimace	stone-wheel	1	1	13	3	6	0
+804.0.3	Quake Grimace	stone-wheel	1	1	14	4	5	0
+818.2.1	Coal Spider	spider_red	1	1	15	2	5	0
+818.2.2	Coal Spider	spider_red	1	1	82	2	2	0
+818.2.3	Coal Spider	spider_red	1	1	879	4	5	0
+823.0.0	Quakey	walking-rock	1	1	69	2	7	0
+827.0.0	Faceless	thug	1	1	82	3	8	0
+854.0.0	Adult Leech	vulture	1	1	42	7	7	0
+87.1.0	Crackle	thug_02	1	1	41	4	5	0
+874.0.0	Gas Dwarf	thug_02	1	1	14	3	6	0
+88.2.0	Walking Sack	cockroach	1	1	15	2	6	0

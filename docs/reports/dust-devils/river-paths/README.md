@@ -1,6 +1,6 @@
 # River approaches on small floors
 
-Open **`E:\Roughshod\canyon-transfer\creek`** for the rebuilt Windows game. **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd**, **Play Fireplaces.cmd** and **Play Stair.cmd** each open a private copy of a checkpoint. The first four use the [same starting scenes](../bend/README.md) as the previous review. Press **Esc** to resume. To play from the beginning with ordinary damage and progression, use **Play Canyon.cmd**.
+Open **`E:\Roughshod\canyon-transfer\creek`** for the rebuilt Windows game. **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd**, **Play Fireplaces.cmd** and **Play Stair.cmd** each open a private copy of a checkpoint. The first four use the [same starting scenes](../bend/README.md) as the previous review. Press **Esc** to resume. **Play Canyon.cmd** starts or resumes seed 42 with ordinary damage and progression.
 
 On Linux use `python3 scripts/canyon-review.py --site inlet` for the boundary river. The other three sites are `ford`, `camp` and `fires`. Use `python3 scripts/canyon-review.py --landing --short-dev` for the west stair. Click the top of the stairs on the left and check that the upper encounter starts. This checkpoint skips the previous fights.
 
@@ -16,6 +16,19 @@ These are main game captures at 1280 × 800. The first two share the same camera
 
 The [Windows tests](windows.txt) passed the turn, stair, both river courses and fire checks. The [approach](windows-approach.webp) and [ascent](windows-ascent.webp) each differed from Linux by less than 0.37 per channel on average on a 0–255 scale. Both desktop launchers opened the saved approach.
 
+## Cliff checks after the river changes
+
+The [source comparison](../survey/README.md#reproduce) ran again on both builds with `--cliff-floor-audit`. It generated fresh Dust Devils images from `ffc1a9f` for each platform's camera and room measurements. The two sets of 36 reference images were pixel-identical. The resulting [Linux](../survey/linux-metrics.txt) and [Windows](../survey/windows-metrics.txt) measurement tables were byte-identical to their archived counterparts.
+
+| Result across 36 views and 20 geometry comparisons | Linux | Windows |
+| --- | ---: | ---: |
+| Lowest cliff silhouette overlap | 99.991329% | 99.991329% |
+| Highest mean absolute RGB error out of 255 | 0.432 | 0.368 |
+| Highest 99th percentile channel error out of 255 | 7 | 6 |
+| Largest nearest-vertex distance in either direction | 0.00002291 | 0.00002291 |
+
+The dry terrain check disables river carving. Its RGB comparison excludes three pixels at the sand boundary. [Compared with the archived images](archived.tsv), 21 of the 22 Linux views in the [gallery](../survey/compare.html) matched exactly. In the 150% twelve-room view for seed 255, two adjacent pixels changed by one level in a single channel. A dash means the gallery did not archive that view. These checks cover dry cliffs. The river scenes above have their own captures and still need visual approval.
+
 ## What failed
 
 In the smallest 10-tile rooms the west stair can project past the room edge. The perimeter river cut through its foot. The survey already protected the additional lookout stairs from flooding. The bank now follows both original timber approaches too, using the surveyed 2.35-unit radius and easing back to the riverbed by four units. The river planner, room centres and trail samples are unchanged.
@@ -26,6 +39,8 @@ On seed 273 the player could stop in the shallows on a click route to a locked r
 
 The first [eight failing walks and reruns](walks.txt) cover seeds 18, 32, 45, 56, 61, 92 and 105 at 75% with ten tiles, plus seed 273 at 110% with 14–18 tiles. All eight reruns reached the final exit, covering 51 floors, 612 public room visits, 1,177 crossings and 114 lock payments. They walk the player with damage disabled and use a test command to clear fights. The [Linux tests](tests.txt) also exercised the 36 river layouts and fire contact.
 
+The full baseline sweep on `17ff0768` found [14 failures in 960 walks](repaired.tsv). Eleven approached the west stair, two tried to collect guaranteed keys and one turned early on the way to a lock. All 14 reached the final exit after the repairs, covering 79 floors, 950 public visits, 1,821 crossings and 173 payments. The intermediate run on `e185588a` stopped after 442 logs and is excluded.
+
 The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gameplay. Fifteen completed both recording and replay. On seeds 2 and 15 the automated player died during recording, on floors six and eight respectively.
 
 ### Low-health fights
@@ -33,6 +48,10 @@ The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gamepl
 The original controller reproduced both deaths on the repaired banks. It entered seed 2's sixth-floor fight in room 7 with two half-hearts and seed 15's eighth-floor fight in room 8 with one. After the three usual approaches fail on simulation copies, the test player now looks ahead 38 ticks instead of 20. It still makes decisions every seven ticks. The simulation receives a single sequence of ordinary controls. Health, damage, enemy counts, collision, fight duration limits and production code remain unchanged.
 
 [Linux and Windows both replayed the two expeditions](low-health.txt) from the start, covering 14 floors, 101 fights and 171 public room visits per platform. The test compares the full serialized state at each floor exit against that run's recording. The results show that both routes are playable with normal damage. They do not measure difficulty for a human player.
+
+The [17 Linux campaigns](replays.tsv) combine 15 successful runs from the first batch with those two separate reruns on the same gameplay build. The first batch returned a failure status for the two deaths. Across the completed replays, the player cleared 740 fights on 103 floors and visited 1,253 public rooms. Ten fights required an alternative approach. Only the two above required the longer forecast. Nine campaigns ended on the last half-heart.
+
+The [actor audit](cast.tsv) recorded 4,048 observations across 169 identities. Each observation had a model at its recorded tick. Visual quality and coverage of unobserved encounters remain open.
 
 ## Waterfall and guaranteed key
 
