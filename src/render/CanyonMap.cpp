@@ -100,48 +100,152 @@ class RouteInk : private canyonInk::Canvas {
     }
 };
 
-void drawPin(Vector2 p,float radius,bool selected,const Simulation &run,int index,bool mines) {
+// Dust Devils atlas.js symbols, using the existing Roughshod DejaVu Sans
+// glyphs. Shops and mine mouths keep their native symbols and visibility.
+constexpr int Symbols[]={0x2726,0x2713,0x25b2,0x2605,0x2620,0x2022};
+constexpr int Shop=-1,ClosedMine=-2,OpenMine=-3,InsideMine=-4;
+constexpr int GlyphSize=256;
+constexpr int Margin=16;
+
+class AtlasInk : private canyonInk::Canvas {
+    void shadow(float scale) {
+        canyonInk::Mask mask(rgba.size());
+        for(size_t i=0;i<mask.size();++i)mask[i]=rgba[i].a;
+        // CSS box-shadow: 0 3px 8px #190e0e55, scaled with the button.
+        canyonInk::blur(mask,w,h,4*scale);
+        const int offset=int(std::round(3*scale))*w;
+        for(int i=0;i<w*h;++i)
+            rgba[i]={25,14,14,i>=offset?canyonInk::byte(mask[i-offset]/3.f):static_cast<unsigned char>(0)};
+    }
+    Texture2D texture() {
+        return LoadTextureFromImage({rgba.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+    }
+    void glyph(Vector2 center,float em,const Image &image,Color color) {
+        // LoadFontData uses ascent minus descent for pixel height. The CSS
+        // font uses the em square, 2048 units to 2384 units for this face.
+        const float k=em*(2384.f/2048)/GlyphSize;
+        const float rx=.5f*k*image.width,ry=.5f*k*image.height;
+        const auto *pixels=static_cast<const unsigned char *>(image.data);
+        fill(center,rx,ry,[=](float x,float y) {
+            const int i=int(std::floor((x+rx)/k)),j=int(std::floor((y+ry)/k));
+            return i>=0 && i<image.width && j>=0 && j<image.height && pixels[j*image.width+i]>=128;
+        });
+        paint(color);
+    }
+  public:
+    explicit AtlasInk(int side):Canvas(side,side) {}
+    Texture2D panel(bool primary) {
+        const float half=w*.5f,edge=half-Margin;
+        auto rect=[&](Color color,bool border=false) {
+            fill({half,half},edge,edge,[=](float x,float y) {
+                const float dx=std::max(0.f,std::abs(x)-(edge-3)),dy=std::max(0.f,std::abs(y)-(edge-3));
+                const float rr=dx*dx+dy*dy;
+                return rr<=9 && (!border || rr>=4);
+            });
+            paint(color);
+        };
+        rect(WHITE);
+        shadow(1);
+        rect(primary?Here:Panel);
+        rect({230,185,104,153},true);
+        return texture();
+    }
+    Texture2D badge(Vector2 p,float radius,bool selected,float em,int symbol,const GlyphInfo *glyphs) {
+        const float scale=selected?1.15f:1.f;
+        // The CSS box paints between pixel-snapped edges before the
+        // translate(-50%, -50%) transform. Keep the fractional translation.
+        auto extent=[&](float &v) {
+            const float size=std::round(v+2*radius)-std::round(v);
+            v=std::round(v)+(size*.5f-radius);
+            return size*scale*.5f;
+        };
+        const float rx=extent(p.x),ry=extent(p.y);
+        auto oval=[&](float edge,Color tint,bool border=false) {
+            const float a=rx+edge*scale,b=ry+edge*scale;
+            fill(p,a,b,[=](float x,float y) {
+                auto inside=[&](float w,float h){return x*x/(w*w)+y*y/(h*h)<=1;};
+                return inside(a,b) && !(border && inside(a-2*scale,b-2*scale));
+            });
+            paint(tint);
+        };
+        const bool here=symbol==0x2726 || symbol==InsideMine;
+        const Color color=here?Ink:symbol==0x2713 || symbol==Shop || symbol==OpenMine?Teal:
+                          symbol==0x2605?Gold:Cream;
+        const Color face=here?Here:symbol==0x2620?Color{132,31,21,255}:Panel;
+        oval(0,WHITE);
+        shadow(scale);
+        if(selected)oval(6,WHITE,true);
+        oval(0,face);
+        oval(0,{255,223,167,255},true);
+        const float unit=em*scale;
+        if(symbol<0) {
+            fill(p,.36f*unit,.36f*unit,[&](float x,float y) {
+                x/=unit;y/=unit;
+                if(symbol==Shop)return std::abs(std::hypot(x,y)-.29f)<=.07f || (std::abs(y)<.13f && std::abs(x)<.06f);
+                return y<0 ? std::abs(std::hypot(x,y)-.29f)<=.07f :
+                             std::abs(std::abs(x)-.29f)<=.07f && y<.31f;
+            });
+            paint(color);
+        } else if(glyphs) {
+            for(auto i=0u;i<std::size(Symbols);++i)
+                if(Symbols[i]==symbol)glyph(p,unit,glyphs[i].image,color);
+        } else circle(p,.16f*unit,color);
+        return texture();
+    }
+};
+} // namespace
+
+void Renderer::AtlasStyle::unload() {
+    if(glyphs)UnloadFontData(glyphs,int(std::size(Symbols)));
+    glyphs=nullptr;
+    if(IsWindowReady()) {
+        for(auto &b:badges)if(b.texture.id)UnloadTexture(b.texture);
+        for(auto &t:panels)if(t.id)UnloadTexture(t);
+    }
+    badges.clear();
+    panels={};
+}
+
+void Renderer::AtlasStyle::box(Rectangle r,bool primary,bool enabled) {
+    // Stretch only the straight edges. Preserve the 3px corners and the
+    // shadow at native resolution on every panel and control.
+    constexpr int size=80,edge=Margin+17;
+    auto &tile=panels[primary];
+    if(!tile.id)tile=AtlasInk(size).panel(primary);
+    const Rectangle dest{std::round(r.x)-Margin,std::round(r.y)-Margin,
+                         std::round(r.width)+2*Margin,std::round(r.height)+2*Margin};
+    DrawTextureNPatch(tile,{{0,0,size,size},edge,edge,edge,edge,NPATCH_NINE_PATCH},dest,{},0,
+                      enabled?WHITE:Fade(WHITE,.6f));
+}
+
+void Renderer::AtlasStyle::pin(Vector2 p,float radius,bool selected,const Simulation &run,int index,bool mines) {
     const bool here=Map::location(run,mines)==index,cleared=Map::cleared(run,index);
     const auto &site=run.arena.rooms[index];
-    const float scale=selected?1.15f:1.f,r=radius*scale;
-    const auto fill=here?Here:!cleared && site.kind==RoomKind::Boss?Color{132,31,21,255}:Panel;
-    const float unit=scale*std::clamp(.015f*GetScreenWidth(),14.f,25.f);
-    auto point=[&](float x,float y){return Vector2{p.x+unit*x,p.y+unit*y};};
-    for(float a=0;a<6;++a)DrawCircleV({p.x,p.y+3},r+a,{25,14,14,14});
-    if(selected)DrawRing(p,r+4*scale,r+6*scale,0,360,64,WHITE);
-    DrawCircleV(p,r,{255,223,167,255});
-    DrawCircleV(p,r-2*scale,fill);
-    auto star=[&](int n,float f,Color color) {
-        auto vertex=[&](int j) {
-            const float a=j*Pi/n,k=(j%2?f:1.f)*.445f;
-            return point(k*std::sin(a),-k*std::cos(a));
-        };
-        for(int j=0;j<2*n;++j)DrawTriangle(p,vertex(j+1),vertex(j),color);
-    };
-    if(site.secret) {
-        const auto color=here?Ink:run.arena.roomRevealed(index)?Teal:Cream;
-        DrawRing(p,.22f*unit,.36f*unit,180,360,32,color);
-        for(float side:{-1.f,1.f})
-            DrawLineEx(point(side*.29f,0),point(side*.29f,.31f),unit*.14f,color);
-    } else if(here)star(4,.36f,Ink);
-    else if(cleared) {
-        DrawLineEx(point(-.32f,0),point(-.08f,.24f),.135f*unit,Teal);
-        DrawLineEx(point(-.15f,.25f),point(.34f,-.3f),.135f*unit,Teal);
-    } else if(!index)star(4,.36f,Cream);
-    else if(site.center.y>2.85f)DrawTriangle(point(0,-.39f),point(-.41f,.3f),point(.41f,.3f),Cream);
-    else if(site.kind==RoomKind::Power)star(5,.43f,Gold);
-    else if(site.kind==RoomKind::Shop) {
-        DrawRing(p,.22f*unit,.36f*unit,0,360,28,Teal);
-        DrawLineEx(point(0,-.13f),point(0,.13f),.12f*unit,Teal);
-    } else if(site.kind==RoomKind::Boss) {
-        DrawCircleV(point(0,-.14f),.29f*unit,Cream);
-        for(float sign:{-1.f,1.f}) {
-            DrawCircleV(point(sign*.12f,-.13f),.073f*unit,fill);
-            DrawLineEx(point(-sign*.31f,.12f),point(sign*.31f,.39f),.07f*unit,Cream);
+    const int symbol=site.secret?(here?InsideMine:run.arena.roomRevealed(index)?OpenMine:ClosedMine):
+                     here?0x2726:cleared?0x2713:site.center.y>2.85f?0x25b2:
+                     site.kind==RoomKind::Power?0x2605:site.kind==RoomKind::Shop?Shop:
+                     site.kind==RoomKind::Boss?0x2620:0x2022;
+    const float em=std::clamp(.015f*GetScreenWidth(),14.f,25.f);
+    if(index>=int(badges.size()))badges.resize(index+1);
+    auto &b=badges[index];
+    const int half=int(std::ceil((radius+Margin)*1.15f));
+    const int x=int(std::floor(p.x))-half,y=int(std::floor(p.y))-half;
+    if(!b.texture.id || b.x!=p.x || b.y!=p.y || b.radius!=radius || b.em!=em ||
+       b.symbol!=symbol || b.selected!=selected) {
+        if(!glyphs) {
+            int bytes=0;
+            auto data=LoadFileData((sourceAssetDirectory()/"ui/body.ttf").string().c_str(),&bytes);
+            if(data) {
+                auto codes=std::to_array(Symbols);
+                glyphs=LoadFontData(data,bytes,GlyphSize,codes.data(),int(codes.size()),FONT_DEFAULT);
+                UnloadFileData(data);
+            }
         }
-    } else DrawCircleV(p,.175f*unit,Cream);
+        if(b.texture.id)UnloadTexture(b.texture);
+        b={AtlasInk(2*half).badge({p.x-x,p.y-y},radius,selected,em,symbol,glyphs),p.x,p.y,radius,em,symbol,selected};
+    }
+    DrawTexture(b.texture,x,y,WHITE);
 }
-} // namespace
 
 void Renderer::quickCanyonMap(const Simulation &run,bool mines) {
     using Sprite=canyonInk::Mini;
@@ -247,7 +351,7 @@ void Renderer::drawCanyonMap(const Game &game) {
     const auto ui=Map::controls(arena,GetScreenWidth(),GetScreenHeight(),mines);
     const Map::Survey survey(arena);
     const Vector2 mouse=GetMousePosition();
-    const auto hover=[&](Rectangle r){return CheckCollisionPointRec({mouse.x/sx_,mouse.y/sy_},r);};
+    const auto hover=[&](Rectangle r){return CheckCollisionPointRec(mouse,r);};
     int cleared=0,total=0;
     std::string key=std::to_string(game.visualSettings.vegetation)+"/"+std::to_string(int(game.visualStyle))+
                     (game.visualSettings.groundDetail?"d":"p");
@@ -342,35 +446,42 @@ void Renderer::drawCanyonMap(const Game &game) {
             DrawLineEx(pin.anchor,pin.center,2,Cream);
             DrawCircleV(pin.anchor,3,Cream);
         }
-        drawPin(pin.center,radius,map.selected==pin.room || CheckCollisionPointCircle(mouse,pin.center,radius),
+        atlasStyle_.pin(pin.center,radius,map.selected==pin.room || CheckCollisionPointCircle(mouse,pin.center,radius),
                 run,pin.room,mines);
     }
-    auto box=[&](Rectangle r,Color fill) {
-        const Rectangle rect{r.x*sx_,r.y*sy_,r.width*sx_,r.height*sy_};
-        DrawRectangleRec({rect.x,rect.y+3,rect.width,rect.height},{25,14,14,85});
-        DrawRectangleRec(rect,fill);
-        DrawRectangleLinesEx(rect,1,{230,185,104,153});
+    // Keep Roughshod lettering, measured in physical cap heights. Compute
+    // the same line boxes and pointer targets at wide and compact sizes.
+    auto label=[&](const std::string &name,Rectangle bounds,float cap,Color color,bool center=false) {
+        const auto value=displayText(name);
+        const float width=mainFont_.width(value.c_str(),cap);
+        if(width>bounds.width)cap*=bounds.width/width;
+        const float dx=center?(bounds.width-std::min(width,bounds.width))*.5f:0;
+        mainFont_.draw(value.c_str(),{std::round(bounds.x+dx),std::round(bounds.y+(bounds.height-cap)*.5f)},cap,color);
     };
-    auto control=[&](Rectangle r,const std::string &name,bool enabled=true,bool primary=false,Color color=Cream) {
+    auto control=[&](Rectangle r,const std::string &name,float cap,bool enabled=true,bool primary=false,Color color=Cream) {
         const bool active=enabled && (hover(r)||primary);
-        box(r,active?Here:Panel);
-        text(name,r.x+10,r.y+(r.height-15)*.5f,15,active?Ink:enabled?color:Color{147,150,137,255},r.width-20);
+        atlasStyle_.box(r,active,enabled);
+        const float pad=cap*.6f;
+        label(name,{r.x+pad,r.y,r.width-2*pad,r.height},cap,active?Ink:enabled?color:Fade(color,.6f),true);
     };
-    const float x=ui.log.x,y=ui.log.y;
-    box(ui.log,Panel);
-    text("CANYON TRAILS",x+17,y+15,21,Gold,205);
+
+    atlasStyle_.box(ui.log);
+    const float em=ui.logEm,x=ui.log.x+em+1,w=ui.log.width-2*(em+1),lineHeight=1.48f*em;
+    label("CANYON TRAILS",{x,ui.headingTop(),w,1.25f*em},em,Gold);
     const Color sand{229,201,146,255};
     const auto floor="FLOOR "+std::to_string(run.floor+1)+" / "+std::to_string(run.expedition.floorCount);
-    text((game.canyonExpedition()?floor+"    #":"LAYOUT  #")+game.exhibition->seed,x+17,y+182,12,sand,203);
+    label((game.canyonExpedition()?floor+"    #":"LAYOUT  #")+game.exhibition->seed,
+          {x,ui.seedTop(),w,lineHeight},.62f*em,sand);
     int line=0;
     auto task=[&](const std::string &title,bool complete) {
-        const float cy=y+49+line++*27;
-        const Vector2 p{(x+24)*sx_,(cy+7)*sy_};
+        const float cy=ui.tasksTop()+line++*lineHeight;
+        const Vector2 p{x+.37f*em,cy+.5f*lineHeight};
         if(complete) {
-            DrawLineEx({p.x-5*sx_,p.y},{p.x-1*sx_,p.y+4*sy_},2*sx_,Teal);
-            DrawLineEx({p.x-2*sx_,p.y+4*sy_},{p.x+5*sx_,p.y-5*sy_},2*sx_,Teal);
-        } else DrawPolyLinesEx(p,4,6*sx_,0,1.3f*sx_,Cream);
-        text(title,x+40,cy,15,complete?Teal:Cream,182);
+            DrawLineEx({p.x-.28f*em,p.y},{p.x-.06f*em,p.y+.22f*em},.1f*em,Teal);
+            DrawLineEx({p.x-.11f*em,p.y+.22f*em},{p.x+.28f*em,p.y-.26f*em},.1f*em,Teal);
+        } else DrawPolyLinesEx(p,4,.32f*em,0,std::max(1.f,.075f*em),Cream);
+        const float indent=1.07f*em;
+        label(title,{x+indent,cy,w-indent,lineHeight},.8f*em,complete?Teal:Cream);
     };
     if(arena.isCanyonCrossing()) {
         task("Clear the bridge",Map::cleared(run,CanyonCrossing::West)&&Map::cleared(run,CanyonCrossing::East));
@@ -384,36 +495,39 @@ void Renderer::drawCanyonMap(const Game &game) {
             task("Reach the east side",Map::seen(run,CanyonCrossing::East));
         }
     } else task("Explore the canyon",Map::seen(run,1));
-    DrawRectangleRec({(x+17)*sx_,(y+130)*sy_,204*sx_,1},{255,255,255,68});
-    text(surveyMessage_.empty()?std::to_string(cleared)+" / "+std::to_string(total)+" CLEARED":surveyMessage_,
-         x+17,y+147,17,sand,204);
-    control(ui.back,"RETURN   [M]");
+    DrawRectangleRec({x,ui.progressTop(),w,1},{255,255,255,68});
+    label(surveyMessage_.empty()?std::to_string(cleared)+" / "+std::to_string(total)+" CLEARED":surveyMessage_,
+          {x,ui.progressTop()+1+.4f*em,w,lineHeight},.81f*em,sand);
+    control(ui.back,"RETURN   [M]",.68f*ui.em);
+    const auto reveal=ui.reveal();
     if(game.shortDevelopment()) {
-        control(ui.exportMap(),"SAVE MAP",true,false,Gold);
-        control(ui.exportTerrain(),"SAVE TERRAIN",true,false,Gold);
-        const auto reveal=ui.reveal();
-        const Rectangle check{reveal.x*sx_,(reveal.y+7)*sy_,14*sx_,14*sy_};
+        control(ui.exportMap(),"\xe2\x86\x93 MAP",.59f*em,true,false,Gold);
+        control(ui.exportTerrain(),"\xe2\x86\x93 TERRAIN",.59f*em,true,false,Gold);
+        const Rectangle check{reveal.x,reveal.y+(reveal.height-13)*.5f,13,13};
         DrawRectangleRec(check,map.reveal?Here:Cream);
         if(map.reveal) {
-            DrawLineEx({check.x+2*sx_,check.y+7*sy_},{check.x+6*sx_,check.y+11*sy_},2*sx_,Ink);
-            DrawLineEx({check.x+5*sx_,check.y+11*sy_},{check.x+12*sx_,check.y+3*sy_},2*sx_,Ink);
+            DrawLineEx({check.x+2,check.y+6},{check.x+5,check.y+10},2,Ink);
+            DrawLineEx({check.x+4,check.y+10},{check.x+11,check.y+2},2,Ink);
         }
-        text("DEV  /  REVEAL MAP",reveal.x+23,reveal.y+7,14,hover(reveal)?Here:sand,180);
+        const float inset=13+.45f*.76f*em;
+        label("DEV  /  REVEAL MAP",{reveal.x+inset,reveal.y,reveal.width-inset,reveal.height},
+              .64f*em,hover(reveal)?Here:sand);
     } else {
-        text(std::string(run.arena.profile.name),x+17,y+218,16,Gold,203);
-        text("SELECT A CLEARED ROOM",x+17,y+248,12,sand,203);
+        label(std::string(run.arena.profile.name),{x,ui.exportMap().y,w,ui.exportMap().height},.84f*em,Gold);
+        label("SELECT A CLEARED ROOM",reveal,.64f*em,sand);
     }
-    box(ui.location,Panel);
+    atlasStyle_.box(ui.location);
     const bool current=map.selected==Map::location(run,mines);
     const bool known=map.visible(run,map.selected,mines);
     const bool mine=known && arena.rooms[map.selected].secret;
     const std::string status=mine?(current?"INSIDE THE MINE":arena.roomRevealed(map.selected)?"OPEN / WALK IN":"SEALED / USE DYNAMITE"):
                              !run.roomClear?"TRAVEL LOCKED":current?"CURRENT LOCATION":
                              route.empty()?"NO EXPLORED ROUTE":"CLEARED";
-    text(status,ui.location.x+15,ui.location.y+13,13,Gold,205);
     const auto name=mine?"OLD MINE":known?legend(arena,map.selected).name:"UNDISCOVERED";
-    text(name,ui.location.x+15,ui.location.y+40,20,Cream,205);
-    control(ui.ride(),mine?"ON FOOT":run.roomClear?"TRAVEL HERE":"IN COMBAT",!route.empty(),true);
+    const float loc=ui.locationEm,left=ui.location.x+1+loc,top=ui.location.y+1+.7f*loc;
+    const float column=ui.ride().x-left-loc;
+    label(status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
+    label(name,{left,top+.77f*1.48f*loc,column,1.1f*1.25f*loc},.97f*loc,Cream);
+    control(ui.ride(),mine?"ON FOOT":run.roomClear?"TRAVEL HERE":"IN COMBAT",.71f*loc,!route.empty(),true);
 }
 }
-

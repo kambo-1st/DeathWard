@@ -19,11 +19,11 @@
 
 ## Current playable review
 
-**15 December · [Rebuilt Windows launchers and travel checkpoint](reports/dust-devils/wayfinder/README.md)**
+**15 December · [Current Windows and Linux review](reports/dust-devils/markers/README.md)**
 
-Use `E:\Roughshod\canyon-transfer\wayfinder` for **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd** and **Play Fireplaces.cmd**. Each opens a fresh copy of the matching save. The earlier `creek` folder remains available.
+Open `E:\Roughshod\canyon-transfer\markers` for **Play Boundary.cmd**, **Play River.cmd**, **Play Camp.cmd** and **Play Fireplaces.cmd**. On Linux use `python3 scripts/canyon-review.py --root build/markers --site inlet`. Press **Esc** to continue. Every launch uses a private copy. The previous [Wayfinder build](reports/dust-devils/wayfinder/README.md) remains separate.
 
-**Play Route.cmd** starts after six clears on seed 42. Press **Esc**, then **M**. Select **Bandit Bluff** at the right end of the high bridge and press **Enter**. Reopen the map there and select **Entrance** to return by the chute. Linux uses `python3 scripts/canyon-review.py --site route`. [The route comparisons](reports/dust-devils/wayfinder/README.md#matched-destinations) cover three paths at five resolutions. Pin edges, small shadows and visual acceptance remain open.
+[Review the ten decisions](reports/dust-devils/review.html) with the matching launchers, screenshots and exportable notes. **Play Route.cmd** starts after six clears on seed 42. Press **M**, select **Bandit Bluff** at the right end of the upper bridge and press **Enter**. Reopen the map there and select **Entrance**. [Compare the markers and controls](reports/dust-devils/markers/compare.html) at 640 × 480 and 1280 × 800. Marker error decreased in all 20 matched views. Fine outlines and shadows still differ. The 40-floor layout check now includes the previously obscured room on seed 43.
 
 **15 December · [Windows and Linux river review](reports/dust-devils/river-paths/README.md)**
 
@@ -486,7 +486,9 @@ Apply Roughshod's secret-room visibility rules to both maps. Hide concealed conn
 
 In the original 21-room crossing fixture, enter room 3 and check the bridge symbol before climbing. Clear 20 and 21 and check that the symbol turns teal only after the second clear. Descend to 1 and select 21 on the full map. The route must go through 3 and 20, respecting the one-way descent.
 
-On the current nine-room first floor, [Play Route.cmd](reports/dust-devils/wayfinder/README.md) tests the equivalent round trip between **Entrance** and **Bandit Bluff**. Both builds passed the automatic walk after reopening the save. The full map now applies one shadow to the dashed path. At 1280 × 800 the measured ascent overlap rose from 85.25% to 97.42%. The weakest result including shadows was 84.36% at 640 × 480. This comparison excludes pins and controls.
+[Full map controls and markers](reports/dust-devils/markers/README.md#measurements) now follow the source CSS sizes and use the same screen coordinates for drawing and clicks. Linux and Windows passed all 16 focused suites. The matched captures still show small differences around symbol edges and panel bounds. The lowest route overlap including shadows is slightly below the [previous result](reports/dust-devils/wayfinder/README.md). Visual acceptance is open.
+
+On the current nine-room first floor, [Play Route.cmd](reports/dust-devils/markers/README.md) tests the equivalent round trip between **Entrance** and **Bandit Bluff**. Both builds passed the automatic walk after reopening the save. The full map now applies one shadow to the dashed path. At 1280 × 800 the measured ascent overlap rose from 85.25% to 97.42%. The weakest result including shadows was 84.36% at 640 × 480. This comparison excludes pins and controls.
 
 Click the minimap and press M separately. Verify that neither action fires, moves the player or triggers rescue. Check that automatic walking respects locks and seals, never spends keys automatically and stops on combat or manual input. Toggle developer reveal on and off and confirm that discovery and secret-room visibility return to their previous state.
 

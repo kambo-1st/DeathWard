@@ -2,6 +2,7 @@
 #include "combat/Simulation.hpp"
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonSurvey.hpp"
+#include <limits>
 
 namespace dw {
 // Session-only presentation. Revealing the survey never writes to RoomProgress.
@@ -96,40 +97,101 @@ struct CanyonMap {
         }
         return result;
     }
+    // The full-screen atlas uses CSS pixels for both hit testing and paint.
+    // Keep the text column stable when Roughshod swaps objective or room names.
     struct Controls {
-        Rectangle log{1023,16,238,287}, location{26,702,379,74}, back{1130,731,124,45};
-        Rectangle ride() const { return {location.x+227,location.y+17,137,40}; }
-        Rectangle reveal() const { return {log.x+17,log.y+245,204,30}; }
-        Rectangle exportMap() const { return {log.x+17,log.y+204,88,32}; }
-        Rectangle exportTerrain() const { return {log.x+113,log.y+204,108,32}; }
+        Rectangle log{},location{},back{};
+        float em=0,logEm=0,locationEm=0;
+        float headingTop() const { return log.y+1+.7f*logEm; }
+        float tasksTop() const { return headingTop()+(1.25f+.3f)*logEm; }
+        float progressTop() const { return tasksTop()+(3*1.48f+.4f)*logEm; }
+        float seedTop() const { return progressTop()+1+(.4f+1.48f)*logEm; }
+        Rectangle exportMap() const {
+            // Reserve the original arrow and label advances, letter spacing,
+            // .55em horizontal padding and .44em vertical padding per side.
+            const float size=.73f*logEm;
+            return {log.x+1+logEm,seedTop()+(1.48f+.4f)*logEm,
+                    (2.166f+1.1f)*size+5+2,(1.48f+.88f)*size+2};
+        }
+        Rectangle exportTerrain() const {
+            auto r=exportMap();
+            r.x+=r.width+.45f*logEm;
+            r.width=(3.779f+1.1f)*.73f*logEm+9+2;
+            return r;
+        }
+        Rectangle reveal() const {
+            const auto r=exportMap();
+            return {r.x,r.y+r.height+.7f*.76f*logEm,log.width-2*(logEm+1),1.48f*.76f*logEm};
+        }
+        Rectangle ride() const {
+            const float size=.86f*locationEm;
+            const float w=(4.904f+1.4f)*size+22+2,h=(1.2f+1.04f)*size+2;
+            return {location.x+location.width-locationEm-1-w,location.y+(location.height-h)*.5f,w,h};
+        }
     };
     static Controls controls(const Arena &arena,int width,int height,bool mines=false) {
         Controls ui;
-        const float sx=width/1280.f,sy=height/800.f;
-        const float pad=pinRadius(width,height)*1.15f+8;
+        const bool compact=width<=850 || height<=490,portrait=width<=height;
+        ui.em=std::clamp(.0145f*width,15.f,24.f);
+        const float log=ui.logEm=portrait?13.f:compact?12.f:ui.em;
+        const float loc=ui.locationEm=compact?13.f:ui.em;
+        // ffc1a9f index.html #log, #location, #backAtlas. Reserve the source
+        // text advances in em plus the fixed letter spacing and border pixels.
+        const float logWidth=(2+8.02f+1.09f)*log+20+2;
+        ui.log={width*.985f-logWidth,height*(portrait?.01f:.02f),logWidth,0};
+        const auto reveal=ui.reveal();
+        ui.log.height=reveal.y+reveal.height+1+.7f*log-ui.log.y;
+        const float locWidth=(3+1.1f*5.326f)*loc+10+2+ui.ride().width;
+        const float locHeight=(1.4f+.77f*(1.2f+.28f)+1.1f*1.25f)*loc+2;
+        ui.location={.02f*width,(portrait?.92f:.97f)*height-locHeight,locWidth,locHeight};
+        const float backWidth=(3.899f+2)*.86f*ui.em+20+2,backHeight=(1.2f+1.4f)*.86f*ui.em+2;
+        ui.back={.98f*width-backWidth,(portrait?.99f:.97f)*height-backHeight,backWidth,backHeight};
+
+        const float pad=(pinRadius(width,height)+6)*1.15f+1;
         const auto markers=pins(arena,width,height,mines);
         auto free=[&](Rectangle r) {
-            const Rectangle screen{r.x*sx,r.y*sy,r.width*sx,r.height*sy};
             return std::none_of(markers.begin(),markers.end(),[&](const Pin &p) {
-                return CheckCollisionCircleRec(p.center,pad,screen);
+                return CheckCollisionCircleRec(p.center,pad,r);
             });
         };
-        // Keep the full log rectangle clear, including the export controls.
-        for(int dy=0;dy<=384;dy+=8) {
-            auto next=ui.log;
-            next.y+=dy;
-            if(free(next)) { ui.log=next;break; }
-        }
-        for(int dx=0;dx<=496;dx+=8) {
-            auto next=ui.location;
-            next.x+=dx;
-            if(free(next)) { ui.location=next;break; }
-        }
-        for(int dy=0;dy<=552;dy+=8) {
-            auto next=ui.back;
-            next.y-=dy;
-            if(free(next) && !CheckCollisionRecs(next,ui.log)) { ui.back=next;break; }
-        }
+        // Most maps keep all three source anchors. A branch can occupy an
+        // entire side on a compact screen. Try the adjoining edge as well.
+        auto place=[&](Rectangle &r,Rectangle other,Rectangle last) {
+            auto fits=[&](Rectangle q) {
+                return !CheckCollisionRecs(q,other) && !CheckCollisionRecs(q,last) && free(q);
+            };
+            if(fits(r))return;
+            auto next=r;
+            float best=std::numeric_limits<float>::max();
+            auto pick=[&](float x,float y) {
+                const float distance=(r.x-x)*(r.x-x)+(r.y-y)*(r.y-y);
+                if(distance<best && fits({x,y,r.width,r.height})) {
+                    best=distance;
+                    next={x,y,r.width,r.height};
+                }
+            };
+            auto edges=[&](float dx,float dy) {
+                const float farX=width-dx-r.width,farY=height-dy-r.height;
+                pick(dx,r.y);pick(farX,r.y);
+                pick(r.x,dy);pick(r.x,farY);
+                for(float y=dy;y<=farY;y+=2) {
+                    pick(dx,y);
+                    pick(farX,y);
+                }
+                for(float x=dx;x<=farX;x+=2) {
+                    pick(x,dy);
+                    pick(x,farY);
+                }
+            };
+            edges(std::min(r.x,width-r.x-r.width),std::min(r.y,height-r.y-r.height));
+            // Seed 43 at 640 x 480 needs the last few pixels of the right
+            // margin to leave the full white selection outline uncovered.
+            if(!fits(next))edges(1,1);
+            r=next;
+        };
+        place(ui.log,ui.location,ui.back);
+        place(ui.location,ui.log,ui.back);
+        place(ui.back,ui.log,ui.location);
         return ui;
     }
     static bool seen(const Simulation &run,int room) {

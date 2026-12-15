@@ -1,12 +1,16 @@
 param(
     [Parameter(Mandatory)][string]$ReleaseDirectory,
-    [Parameter(Mandatory)][string]$OutputDirectory
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [string]$PlaytestDirectory
 )
 
 # Package a matched game and saves. Never replace a previous run or its saves.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $release = (Resolve-Path -LiteralPath $ReleaseDirectory).ProviderPath
+if ($PlaytestDirectory) {
+    $moments = (Resolve-Path -LiteralPath $PlaytestDirectory).ProviderPath
+}
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $tests = Join-Path $release 'deathward_gds_tests.exe'
 foreach ($file in @('deathward.exe', 'deathward_gds_tests.exe', 'assets\gds\preset.json')) {
@@ -42,6 +46,31 @@ try {
         'Route' = 'route'
         'Falls' = 'falls'
         'Shore' = 'shore'
+    }
+    if ($PlaytestDirectory) {
+        # Check the on-disk files against this game build before including
+        # recordings from a different directory in the playable release.
+        $extra = [ordered]@{
+            'Dust' = '42-1-drift'
+            'Guardian' = '42-1-boss'
+            'Rail Yard' = '38-3-boss'
+            'Tether' = '81-4-tether'
+        }
+        $manifest = Join-Path $scratch 'moments.txt'
+        $extra.Values | Set-Content -LiteralPath $manifest -Encoding ASCII
+        Push-Location -LiteralPath $release
+        try {
+            & $tests --canyon-checkpoints $moments $manifest
+            if ($LASTEXITCODE) { throw "Saved encounter verification failed with code $LASTEXITCODE" }
+        } finally { Pop-Location }
+        foreach ($name in $extra.Keys) {
+            $seed, $floor, $scene = $extra[$name] -split '-', 3
+            $source = if ($scene -eq 'drift') { 'canyon-play-air\wind.save' }
+                      else { "canyon-play-$seed\floor-$floor-$scene.save" }
+            $key = $name.ToLowerInvariant().Replace(' ', '-')
+            Copy-Item -LiteralPath (Join-Path $moments $source) -Destination "$sites\$key.save"
+            $scenes[$name] = $key
+        }
     }
     foreach ($name in $scenes.Keys) {
         $save = Join-Path $sites ($scenes[$name] + '.save')

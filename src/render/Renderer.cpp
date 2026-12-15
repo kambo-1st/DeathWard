@@ -3871,8 +3871,9 @@ Action Renderer::exhibitionPanel(const Game &game) {
 Action Renderer::draw(const Game &game) {
     const auto action=drawContent(game);
     if(game.shortDevelopment()) {
-        panel(1160,2,96,18,Panel);
-        text(std::to_string(GetFPS())+" FPS",1170,5,12,Teal);
+        const float left=game.canyonMap.open?24.f:1160.f;
+        panel(left,2,96,18,Panel);
+        text(std::to_string(GetFPS())+" FPS",left+10,5,12,Teal);
     }
     return action;
 }

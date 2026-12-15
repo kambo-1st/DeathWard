@@ -134,7 +134,7 @@ class Canvas {
     }
     void paint(Color ink) {
         for(int i:touched) {
-            blend(i,ink,float(std::popcount(samples[i]))/(Samples*Samples));
+            blend(i,ink,float(std::popcount(samples[i]))/(Samples*Samples)*(ink.a/255.f));
             samples[i]=0;
         }
         touched.clear();

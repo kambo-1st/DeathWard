@@ -80,6 +80,7 @@ class Renderer {
         surveyTexture_={};
         if (surveyRoute_.texture.id) UnloadTexture(surveyRoute_.texture);
         surveyRoute_={};
+        atlasStyle_.unload();
         if(miniTexture_.id) UnloadTexture(miniTexture_);
         miniTexture_={};
         mainFont_.unload();
@@ -186,6 +187,24 @@ class Renderer {
         int x=0,y=0,width=0,height=0,from=-1;
         std::vector<int> links;
     } surveyRoute_;
+    struct AtlasStyle {
+        struct Badge {
+            Texture2D texture{};
+            float x=0,y=0,radius=0,em=0;
+            int symbol=0;
+            bool selected=false;
+        };
+        std::vector<Badge> badges;
+        std::array<Texture2D,2> panels{};
+        GlyphInfo *glyphs=nullptr;
+        AtlasStyle()=default;
+        AtlasStyle(const AtlasStyle&)=delete;
+        AtlasStyle &operator=(const AtlasStyle&)=delete;
+        ~AtlasStyle() { unload(); }
+        void unload();
+        void box(Rectangle bounds,bool primary=false,bool enabled=true);
+        void pin(Vector2 center,float radius,bool selected,const Simulation &run,int index,bool mines);
+    } atlasStyle_;
     Action audioPanel(const Game &game);
     Action balancePanel(const Game &game);
 };

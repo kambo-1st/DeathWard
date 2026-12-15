@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Map comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:1rem auto 3rem;width:min(95%,1280px);background:#101d20;color:#fff4d8;font:16px/1.5 system-ui,sans-serif}
+header,div{display:flex;gap:1em;justify-content:space-between;align-items:center;flex-wrap:wrap}
+a{color:#ffcb54}
+h1{font:normal clamp(1.7rem,3vw,2.4rem)/1.12 Georgia,serif;margin:1rem 0}
+select{font:inherit;color:inherit;background:#203335;padding:.45em}
+figure{margin:.5rem auto;position:relative;max-width:100%}
+img{display:block;width:100%}
+#actual{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#ffcb54;pointer-events:none}
+input{display:block;width:100%;margin:1.2em 0;accent-color:#ffcb54}
+</style>
+<header><h1>Map markers and travel controls</h1><a href="../review.html">Canyon playtest</a></header>
+<div><label>Window <select id="size"><option value="1280">1280 × 800</option><option value="640">640 × 480</option></select></label>
+<label>Compare with <select id="reference"><option value="source">Dust Devils</option><option value="previous">Earlier Roughshod</option></select></label></div>
+<p>Slide to compare the same destination on the same terrain. Check the edges of the selected circle, check marks, travel button and objective panel. Roughshod keeps its own text and typeface.</p>
+<main>
+<div><a id="left">Current Roughshod</a><a id="right"></a></div>
+<figure><img id="base" alt="Reference map"><img id="actual" alt="Current map"><i></i></figure>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Fraction of Roughshod visible">
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function choose(){
+ const prefix='climb-'+el('size').value+'-atlas-';
+ el('left').href=el('actual').src=prefix+'roughshod.png';
+ el('right').textContent=el('reference').selectedOptions[0].textContent;
+ el('right').href=el('base').src=prefix+el('reference').value+'.png';
+ const box=document.querySelector('main');
+ box.style.maxWidth=el('size').value+'px';
+ box.style.margin='0 auto';
+}
+el('reference').onchange=el('size').onchange=choose;
+el('split').oninput=()=>{
+ const x=Number(el('split').value);
+ el('actual').style.clipPath='inset(0 '+(100-x)+'% 0 0)';
+ document.querySelector('i').style.left=x+'%';
+};
+choose();
+</script>
+</html>

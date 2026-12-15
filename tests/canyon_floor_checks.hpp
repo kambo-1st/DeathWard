@@ -88,17 +88,19 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
                 require(y && std::abs(*y+.85f-p.y)<.0001f,"continuous stair profile");
             }
         }
-        for(auto [width,height]:{std::pair{800,450},{1024,768},{1280,800},{1440,900},{1920,1080},{2560,1080}}) {
+        for(auto [width,height]:{std::pair{640,480},{800,450},{1024,768},{768,1024},{1280,800},{1440,900},{1920,1080},{2560,1080}}) {
             for(bool mines:{false,true}) {
               const auto ui=CanyonMap::controls(arena,width,height,mines);
+              require(!CheckCollisionRecs(ui.log,ui.back) && !CheckCollisionRecs(ui.log,ui.location) &&
+                      !CheckCollisionRecs(ui.back,ui.location),"atlas panels overlap");
               const auto markers=CanyonMap::pins(arena,width,height,mines);
               for(const auto &[i,anchor,point]:markers) {
                 if(arena.rooms[i].secret)for(const auto &other:markers)if(other.room!=i)
                     require(!CheckCollisionPointCircle(point,other.center,2*CanyonMap::pinRadius(width,height)),"mine icon overlap");
-                for(const auto r:{ui.log,ui.location,ui.back}) {
-                    const float sx=width/1280.f,sy=height/800.f;
-                    const Rectangle panel{r.x*sx,r.y*sy,r.width*sx,r.height*sy};
-                    require(!CheckCollisionCircleRec(point,CanyonMap::pinRadius(width,height)*1.15f+6,panel),
+                for(const auto panel:{ui.log,ui.location,ui.back}) {
+                    require(panel.x>=0 && panel.y>=0 && panel.x+panel.width<=width && panel.y+panel.height<=height,
+                            "atlas panel outside viewport");
+                    require(!CheckCollisionCircleRec(point,(CanyonMap::pinRadius(width,height)+6)*1.15f,panel),
                             "atlas hides room "+std::to_string(i+1)+" at "+std::to_string(width));
                 }
               }

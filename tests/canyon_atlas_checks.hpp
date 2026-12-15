@@ -369,9 +369,23 @@ struct CanyonAtlasChecks {
                 sim.rooms[i].visited=sim.rooms[i].cleared=true;
             sim.roomClear=true;
             game.canyonMap.open=true;
+            // Let the exhibition startup release guard see a neutral frame
+            // before the first button press, just as a real visitor does.
+            game.update(0);
+            require(game.exhibition->inputReady && game.canyonMap.open,"atlas input ready");
             const int south=road.rooms[0];
             for(auto [width,height]:{std::pair{640,480},{1024,768},{1280,800},{1368,797},{1920,1080}}) {
                 resize(width,height);
+                const auto ui=Map::controls(arena,width,height);
+                if(!out.empty()) {
+                    std::ofstream data(out/("panels-"+std::to_string(width)+".tsv"));
+                    auto row=[&](const char *id,Rectangle r) {
+                        data<<std::setprecision(10)<<id<<'\t'<<r.x<<'\t'<<r.y<<'\t'<<r.width<<'\t'<<r.height<<'\n';
+                    };
+                    row("log",ui.log);row("location",ui.location);row("backAtlas",ui.back);
+                    row("exportMap",ui.exportMap());row("exportTerrain",ui.exportTerrain());
+                    row("devMap",ui.reveal());row("ride",ui.ride());
+                }
                 auto pair=[&](std::string prefix,int from,int to,std::vector<int> links) {
                     sim.room=from;
                     require(Map::route(sim,to)==links,"route direction "+prefix);
@@ -383,8 +397,12 @@ struct CanyonAtlasChecks {
                     require(layer.texture.id && layer.links==links && layer.from==from &&
                             layer.width==width && layer.height==height,"wrong route layer "+name);
                     const auto id=layer.texture.id;
+                    const auto &style=renderer.atlasStyle_;
+                    require(style.glyphs && style.badges.at(to).selected && style.badges.at(to).texture.id,
+                            "selected marker rendered "+name);
+                    const auto pin=style.badges.at(to).texture.id;
                     BeginDrawing();renderer.draw(game);EndDrawing();
-                    require(layer.texture.id==id,"unchanged route rebuilt");
+                    require(layer.texture.id==id && style.badges.at(to).texture.id==pin,"unchanged route rebuilt");
                     game.canyonMap.selected=from;
                     frame(name+"-off");
                     require(sim.room==from && sim.roomClear && Map::route(sim,from).empty() &&
@@ -393,6 +411,27 @@ struct CanyonAtlasChecks {
                 pair("climb",south,C::East,{C::Road,C::Stairs,C::Deck});
                 pair("drop",C::East,south,{C::Chute});
                 pair("return",C::West,south,{C::Stairs,C::Road});
+                // Use real pointer events, including the edges of the controls
+                // where a 1280 x 800 hit box can miss at another aspect ratio.
+                auto click=[&](Rectangle r) {
+                    PlayAutomationEvent({0,7,{int(r.x+3),int(r.y+3),0,0}});
+                    PlayAutomationEvent({0,6,{MOUSE_BUTTON_LEFT,0,0,0}});
+                    game.update(0);
+                    BeginDrawing();EndDrawing();
+                    PlayAutomationEvent({0,5,{MOUSE_BUTTON_LEFT,0,0,0}});
+                    BeginDrawing();EndDrawing();
+                };
+                auto &state=game.canyonMap;
+                click(ui.reveal());
+                require(state.open && state.reveal,"reveal target "+std::to_string(width));
+                click(ui.reveal());
+                require(state.open && !state.reveal,"hide target");
+                click(ui.back);
+                require(!state.open && state.walkTo<0,"return target");
+                state={};state.open=true;state.selected=south;
+                click(ui.ride());
+                require(!state.open && state.walkTo==south,"travel target");
+                state={};state.open=true;
             }
             if(!out.empty()) {
                 auto land=renderer.captureSurvey(game,1,false);

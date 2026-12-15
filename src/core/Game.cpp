@@ -1972,7 +1972,7 @@ bool Game::updateCanyonMap() {
         resetPointerInput();
         return true;
     }
-    const auto pressed=[&](Rectangle r){return click && CheckCollisionPointRec(cursor,r);};
+    const auto pressed=[&](Rectangle r){return click && CheckCollisionPointRec(mouse,r);};
     const auto controls=CanyonMap::controls(run->arena,width,height,mines);
     if (toggle || IsKeyPressed(KEY_ESCAPE) || pressed(controls.back)) {
         map={};

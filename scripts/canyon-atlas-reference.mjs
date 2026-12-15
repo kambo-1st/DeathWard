@@ -89,7 +89,12 @@ window.review={
     await document.fonts.ready;
     return {mask:$('landscape').src,route:$('thread').getAttribute('points'),
       positions:pins.map(p=>{const b=p.getBoundingClientRect();return [p.textContent,b.x+b.width/2,b.y+b.height/2,b.width];}),
-      log:$('log').getBoundingClientRect().toJSON()};
+      log:$('log').getBoundingClientRect().toJSON(),
+      panels:Object.fromEntries(['log','tasks','progress','seed','exportMap','exportTerrain','devMap',
+                                 'location','place','status','ride','backAtlas'].map(id=>{
+        const r=$(id).getBoundingClientRect();
+        return [id,[r.x,r.y,r.width,r.height]];
+      }))};
   }
 };
 `;
@@ -119,7 +124,7 @@ await inspectSource(root,hook,async page=>{
       const empty=await page.evaluate(async d=>(await window.review.atlas({...d,selected:d.level},false)).route,data);
       assert.equal(empty.split(' ').length,1);
       await page.screenshot({path:out+'/'+name+'-off-source.png'});
-      observed[name]={positions:metadata.positions,delta,points:path.length};
+      observed[name]={positions:metadata.positions,panels:metadata.panels,delta,points:path.length};
       console.log(name,path.length,'route points max delta',delta);
       continue;
     }

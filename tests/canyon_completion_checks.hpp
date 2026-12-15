@@ -519,22 +519,22 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
         auto checkpointFight=[&](const std::string &name) {
             // A copy of the earned encounter, never a warp or an
             // edited loadout. Keep recording and replay immutable.
-            auto checkpoint=s;
+            auto checkpoint=*game.run;
             // Match Game::checkpoint before encoding. A pending
             // write would change the save on a paused close.
             checkpoint.checkpointNeeded=false;
             const auto bytes=encodeExpedition(checkpoint,game.balancePreset,game.balanceDraft,
                                               game.nextBalancePreset,game.activeHub);
-            auto summary=s.summary();
+            auto summary=checkpoint.summary();
             summary.mechanicsFingerprint=game.campaign.data().pending->mechanicsFingerprint;
             if(renderer) {
                 auto battle=out/(name+".save");
                 std::filesystem::copy_file(path,battle,std::filesystem::copy_options::overwrite_existing);
                 CampaignStore(battle).checkpoint(summary,bytes);
             }
-            auto restored=decodeExpedition(bytes,summary,s.content);
+            auto restored=decodeExpedition(bytes,summary,checkpoint.content);
             const auto &copy=*restored.run;
-            require(copy.room==s.room && !copy.roomClear && copy.arena.isCanyonFloor() &&
+            require(copy.room==checkpoint.room && !copy.roomClear && copy.arena.isCanyonFloor() &&
                     encodeExpedition(copy,restored.applied,restored.draft,restored.next,restored.hub)==bytes,
                     "active checkpoint "+name);
         };
@@ -610,8 +610,8 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             {41,7,7,540,monsterId(29,3),20,"-snowdrop"},
                             {81,3,7,512,monsterId(29,0),22,"-cottontail"},
                             {81,3,7,528,monsterId(29,0),22,"-dustdown"},
-                            {81,4,7,376,monsterId(35,0),17,"-falconer"},
-                            {81,4,7,335,monsterId(35,1),31,"-tether"},
+                            {81,4,7,197,monsterId(35,0),17,"-falconer"},
+                            {81,4,7,152,monsterId(35,1),31,"-tether"},
                             {69,2,7,435,monsterId(823,0),36,"-slate"},
                             {69,2,7,629,monsterId(823,0),36,"-upheaval"},
                             {82,3,8,1329,monsterId(827,0),17,"-ivorymask"},
@@ -708,16 +708,13 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             sample(view.name,view.tick);
                         }
                         static constexpr ActorView freight[]{
-                            {38,3,12,11234,monsterId(292,0,0),1343,"-delivery"},
-                            {38,3,12,11252,monsterId(292,0,0),1343,"-freight"},
-                            {38,3,12,7010,monsterId(33,0,0),906,"-brazier"},
-                            {38,3,12,7034,monsterId(33,0,0),906,"-crosswind"},
-                            {38,3,12,7046,monsterId(33,0,0),906,"-lastglow"},
-                            {38,3,12,7081,monsterId(33,0,0),906,"-doused"},
-                            {38,3,12,7100,monsterId(33,0,0),906,"-ashes"},
-                            {38,3,12,7550,monsterId(292,0,0),977,"-bend"},
-                            {38,3,12,7558,monsterId(292,0,0),977,"-impact"},
-                            {38,3,12,7583,monsterId(292,0,0),977,"-damaged"},
+                            {38,3,12,5030,monsterId(292,0,0),793,"-delivery"},
+                            {38,3,12,5064,monsterId(292,0,0),793,"-freight"},
+                            {38,3,12,6518,monsterId(33,0,0),904,"-brazier"},
+                            {38,3,12,6526,monsterId(33,0,0),904,"-crosswind"},
+                            {38,3,12,6535,monsterId(33,0,0),904,"-lastglow"},
+                            {38,3,12,6575,monsterId(33,0,0),904,"-doused"},
+                            {38,3,12,6590,monsterId(33,0,0),904,"-ashes"},
                             {10,3,11,2271,monsterId(33,0,0),3420,"-kiln"},
                             {10,3,11,4772,monsterId(33,0,0),4035,"-firecart"},
                             {10,3,11,4034,monsterId(292,0,0),3837,"-shipment"},
@@ -733,28 +730,57 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             const auto *e=s.findEnemy(view.id);
                             require(e&&e->alive&&e->monster==view.kind&&e->environment&&
                                     bool(e->railCarrier)==(e->monster.variant==0),"missing cargo "+std::string(view.name));
+                            if(seed==38 && view.kind.type==33) {
+                                const bool spent=view.tick>=6566;
+                                require(e->environment->spent==spent && e->hp==(spent?1:5) && e->flash<=0,
+                                        "cart flame "+std::string(view.name));
+                            }
                             std::cout<<"FREIGHT "<<view.name<<" floor "<<depth+1<<" room "<<s.room+1
                                      <<" tick "<<tick-1<<" actor "<<e->id<<" type "<<monsterIdText(e->monster)
                                      <<" cart "<<e->railCarrier<<" hp "<<e->hp<<" spent "<<e->environment->spent
                                      <<" lift "<<e->lift<<" flash "<<(e->flash>0)<<std::endl;
                             sample(view.name,view.tick);
                         }
+                        // The winning route now passes the crate intact. Replay a short
+                        // alternate input on a copy, then resume the unmodified campaign.
+                        if(seed==38 && depth==2 && s.room==11 && tick-1==5024) {
+                            auto original=std::make_unique<Simulation>(s);
+                            game.run.swap(original);
+                            Input fire{};
+                            fire.fire=true;
+                            fire.aim=add(s.player.position,rotateY({9,0,0},6*Pi/4));
+                            for(int step=0;step<=51;++step) {
+                                if(step)game.run->step(fire);
+                                if(step!=0 && step!=42 && step!=51)continue;
+                                const auto *crate=game.run->findEnemy(793);
+                                const char *name=step==0?"-bend":step==42?"-impact":"-damaged";
+                                const int hp=step==0?4:step==42?3:2;
+                                require(!game.run->dead && !game.run->roomClear && crate && crate->alive &&
+                                        crate->railCarrier && crate->monster==monsterId(292,0,0) &&
+                                        crate->environment && !crate->environment->spent && crate->hp==hp &&
+                                        (crate->flash>0)==(step==42),"crate hit "+std::string(name));
+                                std::cout<<"FREIGHT "<<name<<" alternate input "<<step<<" actor "<<crate->id
+                                         <<" hp "<<crate->hp<<" flash "<<(crate->flash>0)<<std::endl;
+                                sample(name,tick-1);
+                            }
+                            game.run.swap(original);
+                        }
                         static constexpr ActorView leaps[]{
-                            {38,4,2,220,monsterId(34,0),2,"-crouch"},
-                            {38,4,2,245,monsterId(34,0),2,"-bound"},
+                            {38,4,2,116,monsterId(34,0),2,"-crouch"},
+                            {38,4,2,137,monsterId(34,0),2,"-bound"},
                             {15,6,2,286,monsterId(34,0),2,"-skyward"},
                             {15,6,2,316,monsterId(34,0),2,"-touchdown"},
                             {15,6,2,322,monsterId(34,0),2,"-landed"},
                             {42,5,6,34,monsterId(29,1),11,"-web"},
                             {42,5,6,58,monsterId(29,1),11,"-pounce"},
                             {42,5,6,89,monsterId(29,1),11,"-scuttleback"},
-                            {42,7,7,324,monsterId(855,0),17,"-stampede"},
-                            {42,7,7,342,monsterId(855,0),17,"-thunder"},
-                            {42,7,7,385,monsterId(855,0),17,"-graze"},
-                            {38,4,2,130,monsterId(87,0),1,"-pitcher"},
-                            {38,4,2,196,monsterId(87,0),1,"-hoist"},
-                            {38,4,2,208,monsterId(87,0),1,"-toss"},
-                            {38,4,2,262,monsterId(87,0),1,"-returning"},
+                            {42,7,7,211,monsterId(855,0),17,"-stampede"},
+                            {42,7,7,239,monsterId(855,0),17,"-thunder"},
+                            {42,7,7,276,monsterId(855,0),17,"-graze"},
+                            {38,4,2,238,monsterId(87,0),1,"-pitcher"},
+                            {38,4,2,255,monsterId(87,0),1,"-hoist"},
+                            {38,4,2,267,monsterId(87,0),1,"-toss"},
+                            {38,4,2,461,monsterId(87,0),1,"-returning"},
                             {15,4,8,473,monsterId(87,0),22,"-lastcast"},
                             {15,4,8,1246,monsterId(238,0),21,"-flask"},
                             {15,4,8,1261,monsterId(238,0),21,"-sluice"},
@@ -763,6 +789,21 @@ inline void play(const std::filesystem::path &path,int seed,std::vector<FloorTap
                             if(view.seed!=seed||view.depth!=depth+1||view.room!=s.room+1||view.tick!=tick-1)continue;
                             const auto *e=s.findEnemy(view.id);
                             require(e&&e->alive&&e->monster==view.kind,"missing actor "+std::string(view.name));
+                            if(seed==38 && view.kind.type==34) {
+                                const bool airborne=view.tick==137;
+                                require(e->state==(airborne?EnemyState::Jumping:EnemyState::Windup) &&
+                                        (airborne?e->position.y>2:e->position.y<.86f) && e->flash<=0,
+                                        "jump phase "+std::string(view.name));
+                            }
+                            if(seed==38 && view.kind.type==87) {
+                                const int frame=view.tick==238?-1:view.tick==255?4:view.tick==267?10:6;
+                                require((e->lob?int(e->lob->attackFrame):-1)==frame &&
+                                        (e->lob && e->lob->fired)==(frame>=5) && e->flash<=0,
+                                        "throw phase "+std::string(view.name));
+                            }
+                            if(view.kind.type==855)
+                                require(e->state==(view.tick==276?EnemyState::Ready:EnemyState::Charging) &&
+                                        e->flash<=0,"buffalo charge "+std::string(view.name));
                             std::cout<<"LEAP "<<view.name<<" floor "<<depth+1<<" room "<<s.room+1
                                      <<" tick "<<tick-1<<" actor "<<e->id<<" type "<<monsterIdText(e->monster)
                                      <<" state "<<int(e->state)<<" height "<<e->position.y
