@@ -1583,12 +1583,15 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         }
         while (!movePath_.empty() && (arena.isCanyonCrossing() ?
                planarDistance(player.position,movePath_[waypoint_]) : distance(player.position,movePath_[waypoint_])) < .04f) {
-            // A corner on a bank can be just clear of deep water. Finish
-            // the last fraction of the step if turning early would clip it.
-            if(arena.isCanyonFloor() && waypoint_+1<movePath_.size() &&
-               !arena.canyon->waterClear(player.position,movePath_[waypoint_+1],pedestalGeometry::PlayerRadius) &&
-               arena.canyon->waterClear(movePath_[waypoint_],movePath_[waypoint_+1],pedestalGeometry::PlayerRadius))
-                break;
+            // Turning a fraction early can clip a rock or a bank even when
+            // both planned segments are clear. Finish the corner in that case.
+            if(arena.isCanyonFloor() && waypoint_+1<movePath_.size()) {
+                const auto corner=movePath_[waypoint_], next=movePath_[waypoint_+1];
+                if(planarDistance(player.position,corner)>0 &&
+                   !arena.clear(player.position,next,pedestalGeometry::PlayerRadius) &&
+                   arena.clear(corner,next,pedestalGeometry::PlayerRadius))
+                    break;
+            }
             if (++waypoint_ == movePath_.size()) {
                 cancelMove();
                 // Click-to-move is a DeathWard control adaptation. Complete its

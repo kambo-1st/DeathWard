@@ -1,5 +1,57 @@
 #pragma once
 namespace junction {
+// Atlas travel starts from the player's actual position, which can be
+// well away from a stair or a door. Prepare cleared rooms with debug
+// commands, then let the live controller walk the whole selected route.
+inline void returnTrips(Game &game,const OverrideProfile &initial) {
+    using C=CanyonCrossing;
+    for(int seed:{2,81,5}) {
+        auto profile=initial;
+        profile.setValue("canyon.rooms",9);
+        profile.setValue("canyon.population",1);
+        if(seed==5)profile.balance->playerSpeed=1;
+        profile.balance->roomSizeScale=1.5f;
+        profile.balance->roomMinHalfTiles=profile.balance->roomMaxHalfTiles=10;
+        game.exhibition->overrides=profile;
+        game.exhibition->preset=*profile.balance;
+        game.exhibition->seed=std::to_string(seed);
+        game.restartExhibition(false);
+        game.update(Tick);
+        auto &s=*game.run;
+        const auto &a=s.arena;
+        const int north=a.passages[C::Stairs].rooms[0];
+        const int start=seed==2 ? C::East : seed==81 ? north : a.passages[8].rooms[1];
+        const int goal=seed==2 ? north : seed==81 ? C::West : s.finalRoom();
+        const auto context="return trip seed "+std::to_string(seed);
+        auto clear=[&](int room) {
+            s.jumpDebug(room);
+            if(!s.roomClear)s.clearRoomDebug();
+        };
+        clear(goal);
+        if(seed==2)clear(C::West);
+        clear(start);
+        // Stand on the east cap, across the wide lower room, or just
+        // inside the last clearing before the boss, respectively.
+        s.player.position=seed==2 ? a.rooms[start].center :
+                          seed==81 ? Vector3{3,.85f,-37} : a.doorApproach(8,1);
+        const auto route=CanyonMap::route(s,goal);
+        require(!a.blocked(s.player.position,.48f) && route.size()==(seed==2?2:1),context+" setup");
+        const int clears=s.stats.rooms,keys=s.keys;
+        std::vector<int> locks;
+        for(int i=0;i<int(a.passages.size());++i) if(a.passages[i].locked)locks.push_back(i);
+        game.canyonMap.walkTo=goal;
+        int ticks=0;
+        while(game.canyonMap.walkTo>=0 && ticks<3500) {
+            game.update(Tick);
+            ++ticks;
+        }
+        require(game.canyonMap.walkTo<0 && s.room==goal && s.roomClear && !s.moveDestination() &&
+                s.stats.rooms==clears && s.keys>=keys && !s.dead && game.error.empty(),context+" arrival");
+        for(int i:locks)require(a.passages[i].locked,context+" spent a key");
+        std::cout<<"PASS "<<context<<" from "<<start<<" to "<<goal<<" in "<<ticks<<" ticks"<<std::endl;
+    }
+}
+
 inline void floorReview(const std::filesystem::path &directory,const std::filesystem::path &captures,bool sweep) {
     using C=CanyonCrossing;
     Game game(directory/"canyon-floor.save");
@@ -142,8 +194,8 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
         }
         require(openRoads>=arena.roomCount()-1,"network");
     };
+    const auto initialProfile=game.currentOverrides();
     if(sweep) {
-        const auto initial=game.currentOverrides();
         int rejected=0;
         // Include two hidden mines, a single hidden mine and the sparse
         // three-lookout reservation that exhausted the previous search.
@@ -158,7 +210,7 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
                                       std::array<int,3>{13,12,879}[extra];
             std::cout<<"SWEEP seed="<<seed<<" rooms="<<count<<" scale="<<size<<" population="<<copies<<std::endl;
             try {
-                auto p=initial;
+                auto p=initialProfile;
                 p.setValue("canyon.rooms",count);
                 p.setValue("canyon.population",copies);
                 p.balance->roomSizeScale=size/100.f;
@@ -446,6 +498,7 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
     require(paid.useDoor(door,1),"return through paid gate");
     arrive(0);
     std::cout<<"PASS two-key door, refused short payment, entered and returned"<<std::endl;
+    returnTrips(game,initialProfile);
     std::cout<<"PASS generated floor, presentation, passage checks and tuning"<<std::endl;
 }
 }

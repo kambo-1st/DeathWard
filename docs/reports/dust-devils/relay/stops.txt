@@ -1,0 +1,4 @@
+BAD seed=2 scale=1.1 floor=1 start=3 at=14.999976,3.944461,-0.000000 target=4 now=2 at=-15.000000,4.563365,0.000000 ride=-1 ticks=377 error= reward=0 paused=0 legs=2,1,
+BAD seed=2 scale=1.5 floor=1 start=3 at=14.999976,3.944461,-0.000000 target=4 now=2 at=-15.000000,4.563365,0.000000 ride=-1 ticks=377 error= reward=0 paused=0 legs=2,1,
+BAD seed=5 scale=1.5 floor=1 start=7 at=-118.853157,0.850000,39.645733 target=8 now=5 at=-82.999672,0.850000,-24.115782 ride=8 ticks=10000 error= reward=0 paused=0 legs=7,8,9,
+BAD seed=81 scale=1.5 floor=1 start=1 at=3.000000,0.850000,-37.000000 target=2 now=1 at=3.000000,0.850000,-37.000000 ride=-1 ticks=1 error= reward=0 paused=0 legs=1,

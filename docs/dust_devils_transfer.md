@@ -19,6 +19,12 @@
 
 ## Current playable review
 
+**15 December · [Relay travel across cleared rooms](reports/dust-devils/relay/README.md)**
+
+On Windows open `E:\Roughshod\canyon-transfer\relay\Play Route.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/relay --short-dev --site route`. Resume with Esc, press M and select Bandit Bluff. Return to Entrance by the chute. Use the original build for any earlier live saves.
+
+Automatic travel now recovers when a room centre is blocked or the staircase is too far from the player for a direct approach. The movement controller finishes a tight turn when turning early would catch a solid obstacle. The [Linux survey](reports/dust-devils/relay/routes.tsv) found four stops on 186 floors before the fixes and reached 2,268 of 2,268 destinations afterward. Combat was skipped in this survey. Visual approval of the [ten playable areas](reports/dust-devils/review.html) remains open.
+
 **15 December · [Glint player and wildlife visibility](reports/dust-devils/glint/README.md)**
 
 On Windows open `E:\Roughshod\canyon-transfer\glint\Play Outlaws.cmd` or `Compare Characters.html` beside it. On Linux run `python3 scripts/canyon-review.py --root build/glint --short-dev --site outlaw`. The [four river and fire launchers](reports/dust-devils/glint/four.txt) use this build. The [earlier dark sand](reports/dust-devils/sunrise/DARK_GROUND.md) remains available.
@@ -598,6 +604,8 @@ Use circles for ground rooms and triangles for elevated rooms. Highlight the cur
 Apply Roughshod's secret-room visibility rules to both maps. Hide concealed connections too, so a stray trail cannot give away a hidden mine. Keep the exhibition HUD and frozen GDS builds unchanged.
 
 ### Navigation check · automated checks passed, visual review open
+
+[Relay](reports/dust-devils/relay/README.md) adds return trips for seeds 2, 81 and 5 to the generated floor checks. Each starts at a different position in an already cleared room and checks arrival without paying a lock or repeating a fight.
 
 **Numbered and clean maps, 15 December.** [Ledger](reports/dust-devils/ledger/README.md) uses the Dust Devils export branches, gold crossing and radial shading. On the four river layouts, the marked trail overlap against the browser rose from 67.52–82.08% to 95.90–96.40%. All 88 pin and legend numbers per desktop cleared the inner rim check. The comparison uses the same terrain photograph in each pair and excludes the custom lettering from the colour score. Check the [narrowest legend](reports/dust-devils/ledger/legend.png) and the [branch junctions](reports/dust-devils/ledger/compare.html#key).
 

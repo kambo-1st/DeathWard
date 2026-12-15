@@ -2352,12 +2352,24 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
                 const auto legs=CanyonMap::route(*run,canyonMap.walkTo);
                 if (legs.empty()) canyonMap.walkTo=-1;
                 else {
-                    const auto &link=run->arena.passages[size_t(legs.front())];
+                    const auto &arena=run->arena;
+                    const int passage=legs.front();
+                    const auto &link=arena.passages[size_t(passage)];
                     const int side=link.rooms[0]==run->room ? 1 : 0;
                     const int next=link.rooms[side];
-                    const auto destination=run->arena.isCanyonFloor() && legs.front()>CanyonCrossing::Chute ?
-                        run->arena.doorApproach(legs.front(),side) : run->arena.rooms[size_t(next)].center;
-                    run->walkWithoutInteraction(destination);
+                    const bool centre=!arena.isCanyonFloor() || passage<=CanyonCrossing::Chute;
+                    if (centre) run->walkWithoutInteraction(arena.rooms[size_t(next)].center);
+                    // A generated room can have a solid centre. On large floors
+                    // the stair graph may also need the ground route to its foot.
+                    // Each stop returns here to recheck seals and manual input.
+                    if (arena.isCanyonFloor() && !run->moveDestination()) {
+                        run->walkWithoutInteraction(arena.doorApproach(passage,side));
+                        if (!run->moveDestination()) {
+                            const auto approach=arena.doorApproach(passage,1-side);
+                            if (distance(run->player.position,approach)>.05f)
+                                run->walkWithoutInteraction(approach);
+                        }
+                    }
                     if (!run->moveDestination()) canyonMap.walkTo=-1;
                 }
             }
