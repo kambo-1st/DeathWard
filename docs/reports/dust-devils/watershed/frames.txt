@@ -1,0 +1,31 @@
+Pair   pixels changed   mean absolute RGB error   largest channel error
+ford-water-0  244993  5.548174  174
+ford-deck-0  76202  0.153614  5
+Linux/Windows ford-spillway-0.png  271126  0.289180  42
+shore-water-0  238519  0.340016  5
+shore-deck-0  240078  0.327300  4
+Linux/Windows shore-spillway-0.png  287044  0.241483  93
+ford-water-1  283229  7.290782  176
+ford-deck-1  68810  0.130262  5
+Linux/Windows ford-spillway-1.png  276195  0.288569  40
+shore-water-1  251682  0.370679  5
+shore-deck-1  246287  0.313681  4
+Linux/Windows shore-spillway-1.png  321195  0.267173  131
+ford-water-2  284093  7.361476  184
+ford-deck-2  70559  0.142974  5
+Linux/Windows ford-spillway-2.png  275543  0.284308  41
+shore-water-2  232460  0.328204  5
+shore-deck-2  234386  0.317807  4
+Linux/Windows shore-spillway-2.png  340729  0.299937  113
+ford-water-3  309937  8.284207  188
+ford-deck-3  67845  0.121348  5
+Linux/Windows ford-spillway-3.png  277804  0.322660  43
+shore-water-3  256700  0.354793  4
+shore-deck-3  236467  0.326054  4
+Linux/Windows shore-spillway-3.png  368877  0.300737  138
+All 16 decoded WebP frames match the original PNG RGB values.
+Pair differences omit the first 24 rows where the live FPS counter changes.
+win min over 36 silhouettes 99.991329%, largest of 20 vertex differences 0.00002291
+win 17 closed ends, 3 shared channels. Wet, rock hits, exposed deep, exposed shallow  [15732, 21, 0, 3]
+linux min over 36 silhouettes 99.991329%, largest of 20 vertex differences 0.00002291
+linux 17 closed ends, 3 shared channels. Wet, rock hits, exposed deep, exposed shallow  [15732, 21, 0, 3]

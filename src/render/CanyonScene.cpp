@@ -397,6 +397,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     }
     if (!loaded())
         return;
+    std::optional<Box> spillwayBounds;
     if (arena.isCanyonCrossing()) {
         using Approach=TerrainChunk::Approach;
         crossingArt::Guards stairs,chute;
@@ -419,7 +420,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
             for(const auto &side:sides)append(side,false,false,Approach::Guard);
         };
         const auto &crossing=*canyonAppearance_->crossing;
-        if(const auto &ford=canyonAppearance_->ford) {
+        if(canyonAppearance_->ford) {
+            const auto &cliff=canyonAppearance_->spillwayCliff;
+            if(!cliff.triangles.empty()) {
+                append(cliff,true);
+                spillwayBounds=terrain_.back().bounds;
+            }
             const auto &asset=assets_[size_t(WesternAsset::RockA)];
             const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
             append(crossingArt::fordMesh(parts,rock,*canyonAppearance_,arena.visualSeed,[&](Vector3 p,float size){
@@ -469,7 +475,19 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 const float spanScale=d.span/std::max(native.x,native.z);
                 const float scale=stone ? spanScale : d.height/native.y*(d.kind==Kind::Grass?1.32f:1.f);
                 const Vector3 size{scale*(native.x*c+native.z*s),scale*native.y,scale*(native.z*c+native.x*s)};
-                const float root=d.zone==CanyonZone::Floor || d.zone==CanyonZone::CliffBase ? 0 : d.position.y;
+                auto anchor=d.position;
+                const bool shelf=d.zone==CanyonZone::Terrace || d.zone==CanyonZone::Plateau;
+                if(shelf && spillwayBounds && anchor.x>=spillwayBounds->min.x && anchor.x<=spillwayBounds->max.x &&
+                   anchor.z>=spillwayBounds->min.z && anchor.z<=spillwayBounds->max.z) {
+                    // The native bed is below the rock here. Move the plant
+                    // and all its branch tips together on the same X/Z sample.
+                    const Ray down{{anchor.x,spillwayBounds->max.y+1,anchor.z},{0,-1,0}};
+                    for(const auto &face:canyonAppearance_->spillwayCliff.triangles) {
+                        const auto hit=GetRayCollisionTriangle(down,face[0],face[1],face[2]);
+                        if(hit.hit)anchor.y=std::max(anchor.y,hit.point.y);
+                    }
+                }
+                const float root=shelf ? anchor.y : 0;
                 const float base=root+(stone?d.height-size.y:-std::min(.06f,.08f*size.y));
                 const Vector3 lo{d.position.x-size.x*.5f,base,d.position.z-size.z*.5f};
                 placements_.push_back({asset,{lo,add(lo,size)},yaw,true,d.room,scale,stone?0:d.vegetationTier*100+1});
@@ -482,7 +500,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
                     scrubProfile(random,double(d.position.x)-arena.rooms[d.room].center.x,d.kind==Kind::Tree,
                         [&](double u,double v,double w,double radius,double angle) {
                             const float sc=1.84f*s*float(radius)/std::max(shape.x,shape.z);
-                            const auto p=add(d.position,mul({float(u),float(v),float(w)},s));
+                            const auto p=add(anchor,mul({float(u),float(v),float(w)},s));
                             const auto pad=mul(shape,.5f*sc);
                             placements_.push_back({crown,{sub(p,pad),add(p,pad)},float(angle),true,d.room,sc});
                         });

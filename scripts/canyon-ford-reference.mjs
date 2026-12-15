@@ -40,12 +40,32 @@ window.review={
     framing.set(P.x,.85,P.z);
     frame(lastFrame); frame(lastFrame);
     return R.domElement.toDataURL();
+  },
+  spillway(turn) {
+    // Same camera target as the native four-way river inspection, in
+    // landmark(12)'s local coordinates. The original course stays straight.
+    level=12;
+    const r=rooms[12];
+    P.set(r.x,0,r.z+13);
+    framing.set(r.x-14.5,1.3,r.z+13);
+    const base=cameraOffset.clone();
+    cameraOffset.applyAxisAngle(new V(0,1,0),turn*Math.PI/2);
+    cam.position.copy(framing).add(cameraOffset);
+    cam.lookAt(framing);
+    cam.updateMatrixWorld();
+    frame(lastFrame); frame(lastFrame);
+    cameraOffset.copy(base);
+    return R.domElement.toDataURL();
   }
 };`;
 const rows=await inspectSource(root,hook,async page=>{
   for(const [name,z] of [['ford',-7],['deck',0],['bank',8]]){
     const photo=await page.evaluate(z=>window.review.shot(z),z);
     png(path.join(out,name+'-source.png'),photo);
+  }
+  for(let turn=0;turn<4;++turn){
+    const photo=await page.evaluate(i=>window.review.spillway(i),turn);
+    png(path.join(out,'spillway-'+turn+'-source.png'),photo);
   }
   return page.evaluate(()=>window.riverRows);
 },42,undefined,files=>{

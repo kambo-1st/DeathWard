@@ -49,6 +49,9 @@ struct CanyonAppearance {
     CanyonTerrain surface;
     std::optional<CanyonCrossing> crossing;
     std::optional<CanyonFord> ford;
+    // The dry sandstone over the inaccessible head of an interior stream.
+    // Kept with the spillway art, outside the bed and its collision index.
+    CanyonCrossing::Section spillwayCliff;
     // Keep the native contact planes intact. The visual copy uses the same
     // bed with additional vertices along existing edges to close pixel gaps.
     std::shared_ptr<const CanyonSurfaceCuts> bankCuts;

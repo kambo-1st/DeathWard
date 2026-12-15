@@ -1,0 +1,18 @@
+Linux 2.5s draw clock control, same game with and without the overhang. First 24 rows omitted for the live FPS display.
+view   pixels changed    mean absolute RGB error    largest channel error
+ford-deck-0.png  0  0.000000  0
+ford-deck-1.png  0  0.000000  0
+ford-deck-2.png  1  0.000000  1
+ford-deck-3.png  0  0.000000  0
+ford-water-0.png  178759  5.488521  174
+ford-water-1.png  206491  7.173135  176
+ford-water-2.png  217801  7.286486  184
+ford-water-3.png  232028  8.151451  189
+shore-deck-0.png  2  0.000001  1
+shore-deck-1.png  0  0.000000  0
+shore-deck-2.png  0  0.000000  0
+shore-deck-3.png  0  0.000000  0
+shore-water-0.png  0  0.000000  0
+shore-water-1.png  0  0.000000  0
+shore-water-2.png  2  0.000001  1
+shore-water-3.png  5  0.000002  1

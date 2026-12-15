@@ -117,6 +117,15 @@ void riverTravel(std::ostream *samples) {
             const auto &mesh=*t.basin();
             check(mesh.ford.has_value(),"missing crossing");
             const auto &f=*mesh.ford;
+            const auto &roof=mesh.spillwayCliff;
+            check(roof.triangles.size()==roof.colors.size() && roof.colors.size()==roof.gains.size(),
+                  "spillway lost sandstone materials");
+            if(t.riverKind==CanyonRiverKind::Boundary)
+                check(roof.triangles.empty(),"headland over an open river");
+            for(const auto &face:roof.triangles)for(const auto &p:face) {
+                if(mesh.insideSurvey(p))
+                    check(p.y<=mesh.height(p.x,p.z)+.001f,"overhang raised a playable point");
+            }
             // Recompute the native planner on the dry survey, independently
             // of the rendering and the final footbridge placement.
             Arena dry(seed,MissionTheme::Canyon,false,false,StoryRoom::None,count,d);

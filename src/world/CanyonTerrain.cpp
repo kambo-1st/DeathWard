@@ -229,6 +229,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             d=std::min(d,lineDistance(p,route.a,route.b));
         return d;
     };
+    const RiverPoint *head=nullptr;
     if(boundary) {
         f.across=field.riverOutward;
         // Interpolate at the centre of the actual bank opening.
@@ -312,6 +313,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
                     if(score<cost) {
                         cost=score;f.flow=flow;f.fall=mouth;
                         f.fallWidth=std::clamp(site.width/3.f,.68f,1.f);
+                        head=side ? nullptr : &(end ? course.back() : course.front());
                     }
                 }
             }
@@ -381,11 +383,37 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         }
         return h;
     };
+    // main.js landmark(12) hides the source of the stream behind the falls.
+    // Roughshod extends its channel past the last basin. Retain the original
+    // survey facets as an overhang there, with the river still underneath.
+    // A lateral cascade, including one on a boundary river, must stay open.
+    if(head && mesh.insideSurvey(head->position))head=nullptr;
+    struct Vertex { Vector3 source,bed; };
+    auto spillway=[&](const CanyonSurfaceTriangle &face,const std::array<Vertex,3> &points) {
+        auto roof=face.vertices;
+        bool exposed=false;
+        for(int i=0;i<3;++i) {
+            auto &p=roof[i];
+            const float upstream=dot(sub(f.fall,p),f.flow);
+            const float bed=points[i].bed.y;
+            const float drop=p.y-bed;
+            float weight=0;
+            if(upstream>1.5f && drop>0) {
+                // Embed the front in the landmark's backing rocks. Beyond
+                // the stream blend back under the banks to avoid coplanar faces.
+                const float bank=lineDistance(p,f.fall,head->position)-head->width;
+                if(bank<6 && !mesh.insideSurvey(p))
+                    weight=smooth(1.5f,4.5f,upstream)*(1-smooth(2,6,bank))*smooth(0,.6f,drop);
+            }
+            p.y=std::lerp(bed-.25f,p.y,weight);
+            exposed|=p.y>bed;
+        }
+        if(exposed)mesh.spillwayCliff.add(roof[0],roof[1],roof[2],face.tint,face.gain);
+    };
     // Both incident faces resample an edge that crosses the waterline.
     // On the third edge only one face may refine. Save its linear midpoint
     // so the coarser neighbour can use that exact vertex as well.
     auto cuts=std::make_shared<CanyonSurfaceCuts>(field);
-    struct Vertex { Vector3 source,bed; };
     auto vertex=[&](Vector3 p) {return Vertex{p,{p.x,carve(p),p.z}};};
     auto original=std::move(mesh.triangles);
     mesh.triangles.reserve(original.size());
@@ -422,7 +450,9 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         for(size_t i=first;i<mesh.cellOffsets[cell+1];++i) {
             const auto &face=original[i];
             const auto &v=face.vertices;
-            emit(emit,cell,face,{vertex(v[0]),vertex(v[1]),vertex(v[2])},2);
+            const std::array<Vertex,3> points{vertex(v[0]),vertex(v[1]),vertex(v[2])};
+            if(head && face.rock)spillway(face,points);
+            emit(emit,cell,face,points,2);
         }
     }
     mesh.cellOffsets.back()=mesh.triangles.size();

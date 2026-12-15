@@ -97,9 +97,66 @@ inline void riverSettings(const std::filesystem::path &directory,const std::file
     }
     std::cout<<"PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice"<<std::endl;
 }
+// The upstream end of the stream must disappear under the sandstone or
+// the actual Synty boulders at the lip. Keep the native wading line visible
+// where an adjacent clearing reaches the same channel.
+inline void spillwayCoverage() {
+    WesternScene scene;
+    require(scene.load(),"load spillway rocks");
+    const auto stone=CanyonCliffCapture::fordRock(scene);
+    int covered=0,open=0;
+    for(auto [seed,count]:{std::pair{8,9},{16,9},{16,11},{42,14},{6,15}})for(int scale:{75,110,111,150}) {
+        FloorDimensions dims;
+        dims.canyonJunction=dims.canyonCrossing=dims.smallerRooms=true;
+        dims.canyonRooms=count;
+        dims.minHalfTiles=scale==75?5:scale==150?10:7;
+        dims.maxHalfTiles=scale==75?5:scale==150?10:9;
+        dims.roomSizeScale=scale/100.f;
+        Arena a(seed,MissionTheme::Canyon,true,false,StoryRoom::None,count,dims);
+        const auto &t=*a.canyon;
+        const auto &mesh=*t.basin();
+        require(t.riverKind==CanyonRiverKind::Interior && mesh.ford,"expected interior spillway");
+        const auto &f=*mesh.ford;
+        const auto &roof=mesh.spillwayCliff.triangles;
+        const auto &head=planarDistance(f.fall,t.river.front().position)<planarDistance(f.fall,t.river.back().position)
+                         ?t.river.front():t.river.back();
+        if(mesh.insideSurvey(head.position)) {
+            require(roof.empty(),"spillway over another clearing");
+            ++open;
+            continue;
+        }
+        // Include only the landmark rock geometry. Omit planks and glints.
+        const auto rocks=crossingArt::fordMesh({},stone,mesh,a.visualSeed,[](Vector3,float){});
+        const float reach=planarDistance(f.fall,head.position);
+        const Vector3 side{-f.flow.z,0,f.flow.x};
+        int wet=0,stones=0,deep=0,shallow=0;
+        for(float x=3;x<reach+head.width+1;x+=.3f)for(float z=-head.width-1;z<head.width+1;z+=.3f) {
+            const auto p=add(sub(f.fall,mul(f.flow,x)),mul(side,z));
+            const float bed=mesh.height(p.x,p.z);
+            if(bed>t.WaterLevel || mesh.insideSurvey(p))continue;
+            ++wet;
+            const Ray ray{{p.x,30,p.z},{0,-1,0}};
+            auto above=[&](const auto &face){
+                const auto hit=GetRayCollisionTriangle(ray,face[0],face[1],face[2]);
+                return hit.hit && hit.point.y>t.WaterLevel+.02f; // Glints are only .012 above water.
+            };
+            if(std::any_of(roof.begin(),roof.end(),above))continue;
+            if(std::any_of(rocks.triangles.begin(),rocks.triangles.end(),above))++stones;
+            else if(bed<t.WaterLevel-t.WadeDepth)++deep;
+            else ++shallow;
+        }
+        std::cout<<"SPILLWAY "<<seed<<" rooms "<<count<<" size "<<scale<<" wet "<<wet
+                 <<" rocks "<<stones<<" exposed deep "<<deep<<" shallow "<<shallow<<std::endl;
+        require(wet>0 && !roof.empty() && deep==0,"exposed deep river end behind falls");
+        ++covered;
+    }
+    require(covered && open,"closed and shared river heads");
+    std::cout<<"PASS "<<covered<<" cliff joins and "<<open<<" shared channels"<<std::endl;
+}
 inline void river(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto renderer=std::make_unique<Renderer>();
+    spillwayCoverage();
     bool supported=true;
     for(bool coast:{false,true}) {
         const std::string name=coast?"shore":"ford";
@@ -208,6 +265,19 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
             live.player.velocity={};
         }
         capture("-falls");
+        // The default camera can hide the channel behind the cascade. Inspect
+        // the actual cliff joint from all four angles before saving on shore.
+        const auto camera=reopened->camera;
+        const auto offset=sub(camera.position,camera.target);
+        for(int turn=0;turn<4;++turn) {
+            auto &view=reopened->camera;
+            view.target=add(f.fall,{0,1.3f,0});
+            view.position=add(view.target,rotateY(offset,turn*Pi*.5f));
+            BeginDrawing();
+            renderer->draw(*reopened);
+            CanyonCliffCapture::frame(out/(name+"-spillway-"+std::to_string(turn)+".png"));
+        }
+        reopened->camera=camera;
         reopened->perform(Action::Quit);
         const auto falls=out/(coast?"inlet.save":"falls.save");
         std::filesystem::copy_file(file,falls,std::filesystem::copy_options::overwrite_existing);

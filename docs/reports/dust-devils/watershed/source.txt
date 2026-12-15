@@ -1,0 +1,19 @@
+Dust Devils ffc1a9f, landmark(12), before fitting. Linux then Windows.
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7
+PASS 605 source components, maximum local transform difference 4.781555169586227e-7
+Both released component tables match the compared tables byte for byte.
+
+Initial sandstone-only test
+RIVER 16 rooms 11 size 75 spillway=778 wet=522 exposed=7 enclosed FAIL exposed river end behind the falls
+16/11/75 faces=778 bad=0 inside=0 all=522 gaps=7 end=0
+6/15/75 faces=669 bad=0 inside=0 all=606 gaps=16 end=2
+
+Second pass including backing rocks at the waterline. The final regression uses 0.02 above the waterline to exclude reflections.
+GAP 5.1 4.02897 head 8.71595 p -0.318394 94.2958 h -0.0715609 dry 0
+GAP 9 4.02897 head 8.71595 p -0.190785 98.1938 h -0.0671528 dry 0
+GAP 9.3 4.02897 head 8.71595 p -0.180969 98.4936 h -0.0553287 dry 0
+
+Last run with the full artwork and glint exclusion, Linux
+SPILLWAY 16 rooms 11 size 75 wet 522 rocks 8 exposed deep 0 shallow 0
+SPILLWAY 6 rooms 15 size 75 wet 606 rocks 13 exposed deep 0 shallow 3
+PASS 17 cliff joins and 3 shared channels

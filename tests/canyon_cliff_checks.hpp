@@ -2,6 +2,7 @@
 #include "core/Game.hpp"
 #include "platform/Assets.hpp"
 #include "render/CanyonLight.hpp"
+#include "render/CanyonFordMesh.hpp"
 #include "world/CanyonMesaDressing.hpp"
 #include "world/CanyonPlan.hpp"
 #include "render/PostProcess.hpp"
@@ -15,6 +16,10 @@ namespace dw {
 // Render the real terrain and lens, omitting only actors and prop geometry
 // which cannot be matched between asset libraries. No debug path in the game.
 struct CanyonCliffCapture {
+    static auto fordRock(const WesternScene &scene) {
+        const auto &rock=scene.assets_[size_t(WesternAsset::RockA)];
+        return crossingArt::fordRock(scene.model_,rock.firstMesh,rock.meshCount,rock.bounds);
+    }
     static void frame(const std::filesystem::path &file) {
         rlDrawRenderBatchActive();
         Image image=LoadImageFromScreen();

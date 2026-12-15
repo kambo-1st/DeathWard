@@ -34,7 +34,7 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Packing</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Watershed</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
@@ -60,9 +60,9 @@ Linux
 </main>
 <script>
 const checks=[
- ['Cliffs','Where the waterfall meets the cliff','shore-falls','Walk the bridge in both directions. Watch the feet near the last board. Check the join where the waterfall leaves the rock, then follow the rim and look for gaps at the plateau edge.',[['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Cliffs','cliffs'],['Generated floors','survey']]],
+ ['Cliffs','Where the waterfall meets the cliff','ford-falls','Resume with Esc. Turn the camera around the waterfall and check the upper edge where water meets sandstone. Walk the bridge both ways. Try Play Boundary.cmd to see the other river.',[['Spillway','watershed'],['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Cliffs','cliffs'],['Generated floors','survey']]],
  ['Ground','Tracks, plants and fire contact','camp','Follow the wheel tracks past the wagon. Touch the lit campfire and check for a half-heart of damage. Then open Play Fireplaces.cmd and check that a burning fireplace hurts on contact and a doused one is safe.',[['Soil and tracks','ochre'],['Earlier fire check','beacon'],['Plants','plants'],['Wagon','camp']]],
- ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Layouts','minimap'],['Rail yards','rails']]],
+ ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['Spillway','watershed'],['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Layouts','minimap'],['Rail yards','rails']]],
  ['Elevation','Stairs and the underpass','approach','Play Stair opens on floor one beside the boundary river on seed 61. Press Esc, move toward the flag and dodge onto the steps. Dodge diagonally along each rail. Turn the camera and watch the boots on the last step. The photo shows the same stair on seed 42. Try the road beneath the bridge in Play Crossing.',[['Boots on stairs','sole'],['Stair visibility','boardwalk'],['Diagonal slides','switchback'],['Sliding','foothold'],['Boot contact','footfall'],['Bridge','trestle'],['Landings','cliffs']]],
  ['Camera','Look ahead, shadows and weather','breeze','Change direction in the wind. Check the player against the road and watch how the distant ground, rocks and cacti fade into the haze. Try Play Boundary and Play River with the same zoom.',[['Under the bridge','glint'],['Trail visibility','ochre'],['Canyon light','sunrise'],['Camera','camera'],['Dust','dust'],['Lighting','lighting']]],
  ['Characters','Two pursuers near the crossing','outlaw','Look for two pale hats coming from the upper right as you move across the trail. Can you follow both characters at playing speed? To check the eagle and its handler, open Play Tether.cmd.',[['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
@@ -75,7 +75,7 @@ const el=id=>document.getElementById(id);
 const release=el('build').textContent,folder=release.toLowerCase();
 document.querySelectorAll('.folder').forEach(e=>e.textContent=folder);
 const moments={
- Cliffs:['Boundary','--site inlet'],Ground:['Camp','--site camp'],Routes:['River','--site ford'],
+ Cliffs:['Falls','--site falls'],Ground:['Camp','--site camp'],Routes:['River','--site ford'],
  Elevation:['Stair','--landing'],Camera:['Dust','--site dust'],Characters:['Outlaws','--site outlaw'],
  Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Route','--site route'],HUD:['Guardian','--site guardian']
 };
@@ -91,7 +91,7 @@ function show(index){
  const [area,title,image,look,links]=checks[i];
  el('part').textContent='Decision '+(i+1)+' / 10';
  el('title').textContent=title;
- const build=area==='Characters'?'Glint':['Camera','Ground','Cliffs','Routes'].includes(area)?'Ochre':area==='Elevation'?'Sole':area==='HUD'?'Sundown':area==='Map'?'Thread':'Markers';
+ const build=area==='Cliffs'?'Watershed':area==='Characters'?'Glint':['Camera','Ground','Routes'].includes(area)?'Ochre':area==='Elevation'?'Sole':area==='HUD'?'Sundown':area==='Map'?'Thread':'Markers';
  el('full').href=el('shot').src=build.toLowerCase()+'/'+image+'.png';
  el('full').title='Full screenshot from '+build;
  el('shot').alt=title+' in Roughshod';

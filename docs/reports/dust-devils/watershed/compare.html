@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the waterfall meets the cliff · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1536px;padding:clamp(12px,3vw,34px);background:#192323;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+header,footer,nav,.modes,.shots{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,nav{justify-content:space-between}
+header,a,strong{color:#f3be79}
+h1{font:600 clamp(28px,4vw,47px)/1.1 Georgia,serif;margin:12px 0}
+p{color:#d7dfd8;max-width:88ch}
+button,select{font:inherit;color:inherit;text-align:center;border:1px solid #546d68;background:#203433;border-radius:6px;cursor:pointer;padding:7px 12px}
+button[aria-pressed=true]{color:#1a2222;background:#efbe73;border-color:transparent}
+main{position:relative;overflow:hidden;background:#0b1413;aspect-ratio:8/5;width:100%;margin:16px auto 8px;isolation:isolate;border-radius:5px}
+img{display:block;width:100%;height:auto;position:absolute;inset:0}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:10px;background:#152425ea;padding:4px 11px;font-size:clamp(12px,1.3vw,16px);border-radius:4px}
+#caption{left:10px}#righttag{right:10px}
+#rule{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid #fff1bd;box-shadow:0 0 5px #000b}
+#rule::before{content:'↔';position:absolute;left:0;top:50%;transform:translate(-50%,-50%);background:#fff1bd;color:#172222;font-size:22px;text-align:center;line-height:38px;width:38px;border-radius:50%}
+input{display:block;width:100%;margin:0;accent-color:#efbe73;cursor:ew-resize;min-height:28px}
+main input{position:absolute;inset:0;height:100%;opacity:0}
+main:focus-within{outline:2px solid #efbe73}
+#tip{font-size:.92em;min-height:3em}
+@media(max-width:600px){.modes{gap:6px}button,select{font-size:15px;padding:6px 9px}.shots{width:100%}body{font-size:16px}}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; WATERSHED</small><a href="../review.html">Canyon playtest</a></header>
+<h1>Where the waterfall meets the cliff</h1>
+<p>Drag across the falls to compare the same view. Look upstream, behind the top row of boulders. Use the angle buttons to check the back of the rock.</p>
+<nav>
+<div class="modes" aria-label="Camera turn">
+<button data-angle="0">0°</button><button data-angle="1">90°</button><button data-angle="2">180°</button><button data-angle="3">270°</button>
+</div>
+<label>Left side <select id="mode">
+<option value="before">Previous build</option>
+<option value="source">Dust Devils</option>
+<option value="boundary">Boundary river</option>
+</select></label>
+</nav>
+<main id="viewer" style="--cut:50%">
+<img id="right" width="1280" height="800" alt="Interior river and restored upstream sandstone">
+<img id="left" width="1280" height="800" alt="Comparison view">
+<span class="tag" id="caption"></span><span class="tag" id="righttag">Interior · current</span>
+<div id="rule"></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Portion of previous or reference view">
+</main>
+<footer><div class="shots"><a id="open-left" target="_blank" rel="noopener">Open left image</a><a id="open-right" target="_blank" rel="noopener">Open right image</a></div>
+<div class="modes"><button id="now">Full current</button><button id="middle">Split</button><button id="then">Full left</button></div></footer>
+<p id="tip" aria-live="polite"></p>
+<p><strong>In the game</strong> &nbsp;Open Play Falls.cmd for the interior river or Play Boundary.cmd for the outer bank. Press Esc to resume.</p>
+<script>
+const el=id=>document.getElementById(id);
+let angle=0;
+const notes={
+ before:'Seed 42, 14 rooms at 110%. Both Linux frames share the same camera. The earlier river stopped in a rounded pool behind the cascade. The original cliffs now cover that stretch.',
+ source:'Dust Devils at ffc1a9f and Roughshod use the same camera angle and framing around the lip. The two river courses, banks, props and shadow systems differ. Only the default angle is native to Dust Devils.',
+ boundary:'Seed 14 on the left has an open boundary river. Water flows past the outcrop along the bank. Seed 42 on the right has an interior stream that starts under the rock.'
+};
+function split(value){
+ el('split').value=value;el('viewer').style.setProperty('--cut',value+'%');
+ el('caption').hidden=value<25;el('righttag').hidden=value>75;
+}
+function show(){
+ const mode=el('mode'),label=mode.selectedOptions[0].textContent;
+ for(const b of document.querySelectorAll('[data-angle]'))b.setAttribute('aria-pressed',String(+b.dataset.angle===angle));
+ el('open-left').href=el('left').src=mode.value+'-'+angle+'.webp';
+ el('open-right').href=el('right').src='after-'+angle+'.webp';
+ el('caption').textContent=label;el('left').alt=label+' at '+angle*90+'°';
+ el('tip').textContent=notes[mode.value];
+}
+el('mode').onchange=show;
+for(const b of document.querySelectorAll('[data-angle]'))b.onclick=()=>{angle=+b.dataset.angle;show()};
+el('split').oninput=e=>split(+e.target.value);
+el('now').onclick=()=>split(0);el('middle').onclick=()=>split(50);el('then').onclick=()=>split(100);
+show();
+</script>
+</html>
