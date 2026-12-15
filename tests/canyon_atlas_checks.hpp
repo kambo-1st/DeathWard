@@ -1,5 +1,6 @@
 #pragma once
 #include "core/CanyonMap.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "render/CanyonMapInk.hpp"
 #include <iomanip>
 
@@ -8,6 +9,77 @@ struct CanyonAtlasChecks {
     using Path=std::filesystem::path;
     using C=CanyonCrossing;
     using Map=CanyonMap;
+    // Export matching scenes for the actual atlas, clean survey and numbered
+    // key. Only the test controls discovery. The graph and assets come from
+    // the main game, including each generated river and its fitted span.
+    static void riverViews(const Path &directory,const Path &out) {
+        using junction::require;
+        std::filesystem::create_directories(out);
+        auto renderer=std::make_unique<Renderer>();
+        struct Case { const char *name; int seed,rooms,scale; };
+        for(auto v:{Case{"west",14,9,110},Case{"wide",14,9,150},Case{"key",5,12,110},Case{"bend",42,14,110}}) {
+            std::string name=v.name;
+            auto game=std::make_unique<Game>(directory/(name+".save"));
+            game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+            game->rememberBalancePreset();
+            game->seedText=std::to_string(v.seed);
+            game->enableCanyonExpedition(true);
+            auto profile=game->currentOverrides();
+            profile.setValue("canyon.rooms",v.rooms);
+            profile.balance->roomSizeScale=v.scale/100.f;
+            if(v.scale==150)profile.balance->roomMinHalfTiles=profile.balance->roomMaxHalfTiles=10;
+            game->applyOverrides(profile,game->overrideEditRevision());
+            auto &sim=*game->run;
+            const auto &a=sim.arena;
+            const auto &f=a.canyon->basin()->ford.value();
+            require(a.roomCount()==v.rooms && (f.room==0)==(name=="bend"),"river atlas room");
+            auto capture=[&](std::string suffix,bool reveal=false) {
+                game->canyonMap={};
+                game->canyonMap.open=true;
+                game->canyonMap.reveal=reveal;
+                game->canyonMap.selected=sim.room;
+                BeginDrawing();
+                renderer->draw(*game);
+                CanyonCliffCapture::frame(out/(name+suffix+".png"));
+                return canyonInk::fog(sim,game->canyonMap);
+            };
+            if(f.room!=0) {
+                capture("-unvisited");
+                sim.jumpDebug(f.room,false);
+            }
+            require(sim.room==f.room,"active crossing room");
+            const auto mask=capture("-active");
+            const auto full=capture("-reveal",true);
+            require(mask!=full && capture("-restored")==mask,"river reveal leaked into discovery");
+            exportState(out,name,sim,sim.room);
+            const Map::Survey survey(a);
+            auto save=[&](Image image,const char *suffix) {
+                if(image.data && std::string_view(suffix)=="-clean") {
+                    // This is the render target clear colour, visible when
+                    // the orthographic camera reaches beyond the terrain.
+                    const auto *pixels=static_cast<const Color*>(image.data);
+                    require(image.format==PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
+                        std::none_of(pixels,pixels+image.width*image.height,[](Color p) {
+                            return p.r==16 && p.g==30 && p.b==33;
+                        }),"bare background on river export "+name);
+                }
+                if(image.data && std::string_view(suffix)=="-key") {
+                    const Color border=GetImageColor(image,survey.keyLeft*2+1,20);
+                    require(border.r==255 && border.g==203 && border.b==84,"river key position "+name);
+                }
+                const bool ok=image.data && ExportImage(image,(out/(name+suffix+".png")).string().c_str());
+                UnloadImage(image);
+                require(ok,"river atlas export "+name);
+            };
+            auto bitmap=GenImageColor(Map::Width,Map::Height,WHITE);
+            for(size_t i=0;i<mask.size();++i)static_cast<Color*>(bitmap.data)[i].a=mask[i];
+            save(bitmap,"-mask");
+            save(renderer->captureSurvey(*game,1,false),"-land");
+            save(renderer->captureSurvey(*game,2,false),"-clean");
+            save(renderer->captureSurvey(*game,2,true),"-key");
+            std::cout<<"PASS river views "<<name<<" owner "<<f.room+1<<" scale "<<survey.scale<<std::endl;
+        }
+    }
     static void mapBlur() {
         // The SVG's 2px shadow has box widths 4, 4 and 5. Their
         // convolution is symmetric, with a single rounding per axis.
@@ -69,8 +141,9 @@ struct CanyonAtlasChecks {
                  <<" visible "<<left<<' '<<wood<<' '<<right<<std::endl;
         require(west>=50 && east>=50 && deck<10,"water and wooden bridge in terrain survey");
         if(game.canyonMap.reveal)require(left>=50 && right>=50 && wood<10,"water and planks on revealed map");
-        else if(arena.canyon->riverKind==CanyonRiverKind::Boundary)
-            require(left<10 && right<10,"undiscovered boundary water visible through fog");
+        else if(Map::seen(*game.run,f.room))
+            require(left>=25 && right>=25 && wood<10,"missing active river crossing");
+        else require(left<10 && right<10,"undiscovered water visible through fog");
         return copy;
     }
     static const char *role(int i,const RoomLayout &r) {
@@ -85,7 +158,15 @@ struct CanyonAtlasChecks {
         const int w=GetScreenWidth(),h=GetScreenHeight();
         const auto box=Map::mini(w,h);
         data<<"{\"width\":"<<w<<",\"height\":"<<h<<",\"box\":["<<box.x<<','<<box.y<<','<<box.width<<','<<box.height
-            <<"],\"level\":"<<sim.room<<",\"selected\":"<<selected<<",\"scale\":"<<survey.scale<<",\"rooms\":[";
+            <<"],\"level\":"<<sim.room<<",\"selected\":"<<selected<<",\"scale\":"<<survey.scale;
+        // The donor camera and discovery renderer need world geometry, even
+        // for the original atlas suite when its entrance contains a ford.
+        if(const auto *basin=arena.canyon->basin();basin && basin->ford) {
+            const auto &f=*basin->ford;
+            data<<",\"ford\":["<<f.room<<','<<f.centre.x<<','<<f.centre.z<<','<<f.across.x<<','
+                <<f.across.z<<','<<f.halfSpan<<','<<f.fall.x<<','<<f.fall.z<<']';
+        }
+        data<<",\"rooms\":[";
         auto location=[&](Vector3 p){
             auto q=survey.pixel(p);
             data<<"\"x\":"<<p.x<<",\"z\":"<<p.z<<",\"height\":"<<p.y-.85f<<",\"u\":"<<q.x<<",\"v\":"<<q.y;
@@ -98,6 +179,8 @@ struct CanyonAtlasChecks {
             data<<"{\"index\":"<<i<<",\"type\":\""<<role(i,room)<<"\",\"seen\":"<<Map::seen(sim,i)
                 <<",\"cleared\":"<<Map::cleared(sim,i)<<',';
             location(room.center);
+            data<<",\"bounds\":["<<room.bounds.min.x<<','<<room.bounds.min.z<<','
+                <<room.bounds.max.x<<','<<room.bounds.max.z<<']';
             data<<'}';
         }
         data<<"],\"links\":[";

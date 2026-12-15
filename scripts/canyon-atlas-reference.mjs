@@ -11,6 +11,7 @@ const out=path.resolve(process.argv[2]||'build/map-review');
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const range=process.argv[4]==='--range';
 const routes=process.argv[4]==='--routes';
+const rivers=process.argv[4]==='--rivers';
 const read=name=>execFileSync('git',['show','ffc1a9f:'+name],{cwd:root,encoding:'utf8'});
 // The original task rows address three rooms on a 21-room map. Only their
 // objective indices are reassigned for this nine-room comparison.
@@ -18,10 +19,40 @@ const panels=read('atlas.js').split('const symbols =')[1].split('export async fu
 const atlas='const symbols ='+panels.replace('export function showAtlas','function displayMap')
     .replaceAll('[7, 5, 15]','[2, 7, 8]');
 const main=read('main.js');
-const survey=main.slice(main.indexOf('  const xs = rooms.map',main.indexOf('function surveyMap(')),
+let survey=main.slice(main.indexOf('  const xs = rooms.map',main.indexOf('function surveyMap(')),
     main.indexOf('  const fog = scene.fog;',main.indexOf('function surveyMap(')))
     .replace('point.height || elevation(point.x, point.z)','point.height');
 assert.ok(survey.includes('new T.OrthographicCamera'));
+// Dust Devils has no detached sandbar. Supply the room bounds and western
+// bank limit from world space, independently of native scale and UVs.
+{
+  const centre='(left + right) / 2 + w * 0.071';
+  assert.ok(survey.includes('const w = Math.max(') && survey.includes(centre));
+  survey=survey.replace('const w = Math.max(', 'const w = Math.max(data.river?.minimum ?? 0,')
+    .replace(centre,'fitBank('+centre+',w,data.river)');
+}
+function crossing(data) {
+  const rows=data.rooms.map(r=>r.bounds);
+  const [room,x,z,dx,dz,span,fx,fz]=data.ford;
+  const owner=data.rooms.find(p=>p.index===room);
+  const midpoint=axis=>{
+    const values=data.rooms.map(p=>p[axis]);
+    return (Math.min(...values)+Math.max(...values))/2;
+  };
+  const cx=midpoint('x'),cz=midpoint('z');
+  const at=t=>[x+t*dx,z+t*dz];
+  const a=at(-span-1),b=at(span+1);
+  const edge=[b[0]-a[0],b[1]-a[1]];
+  const fraction=Math.max(0,Math.min(1,((owner.x-a[0])*edge[0]+(owner.z-a[1])*edge[1])/
+    (edge[0]**2+edge[1]**2)));
+  const foot=a.map((v,i)=>v+edge[i]*fraction);
+  const west=Math.min(a[0]-3.5,b[0]-3.5,fx-4);
+  const minimum=Math.max(...rows.flatMap(([l,n,r,s])=>[
+    (cx-l)/.429,(r-cx)/(1276/1586-.429),
+    (cz-n)*.73*1586/992/(.5-.065*.73),(s-cz)*.73*1586/992/(.5+.065*.73)
+  ]));
+  return {room,minimum,west,paths:[[[owner.x,owner.z],foot],[a,b]]};
+}
 const hook=`
 import {itinerary,runSeed} from './trail.js';
 ${atlas}
@@ -72,7 +103,18 @@ window.review={
     // it afresh with surveyMap's Three.js camera rather than trusting u,v.
     const all=[...rooms,...trails.flatMap(t=>t.points)];
     const original=all.map(p=>[p.u,p.v]);
+    const fitBank=(x,w,river)=>river ? x-Math.max(0,Math.ceil((x-w/2-river.west)*1586/w))*w/1586 : x;
     ${survey}
+    this.strokes=[];
+    if(data.river) {
+      // Supply two local strokes to the original revealTerrain(). Neither
+      // line has a destination or adds a neighbour to the travel graph.
+      const owner=sites.get(data.river.room);
+      this.strokes=data.river.paths.map(line=>({r:owner,n:owner,points:line.map(([x,z])=>{
+        const v=new V(x,0,z).project(camera);
+        return {u:(v.x+1)*793,v:(1-v.y)*496};
+      })}));
+    }
     this.scale=1586/w;
     const delta=Math.max(...all.map((p,i)=>Math.hypot(p.u-original[i][0],p.v-original[i][1])));
     mapView();
@@ -81,7 +123,11 @@ window.review={
   },
   async atlas(data,reveal) {
     $('revealMap').checked=reveal;
-    displayMap({canvas:this.canvas,pixelsPerUnit:this.scale},rooms[level],!rooms[level].cleared,()=>{});
+    const count=trails.length;
+    if(data.river)trails.push(...this.strokes);
+    try {
+      displayMap({canvas:this.canvas,pixelsPerUnit:this.scale},rooms[level],!rooms[level].cleared,()=>{});
+    } finally {trails.length=count}
     const pins=[...$('pins').children];
     const visible=rooms.filter(r=>reveal||r.seen);
     pins[visible.indexOf(rooms[data.selected])].click();
@@ -98,22 +144,37 @@ window.review={
   }
 };
 `;
-const states=routes ? [640,1024,1280,1368,1920].flatMap(w=>['climb','drop','return'].map(r=>r+'-'+w)) :
+const states=rivers ? ['west','wide','key','bend'] :
+  routes ? [640,1024,1280,1368,1920].flatMap(w=>['climb','drop','return'].map(r=>r+'-'+w)) :
   range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
   ['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
 if(range)assert.equal(new Set(states).size,96);
 await inspectSource(root,hook,async page=>{
-  if(!range){
+  if(!range && !rivers){
     const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,'land.png')).toString('base64');
     await page.evaluate(src=>window.review.terrain(src),terrain);
   }
   const observed={};
   for(const name of states) {
     const data=JSON.parse(fs.readFileSync(path.join(out,name+'.json'),'utf8'));
+    if(data.ford)data.river=crossing(data);
+    if(rivers){
+      assert.ok(data.river,name+' river survey record');
+      const terrain='data:image/png;base64,'+fs.readFileSync(path.join(out,name+'-land.png')).toString('base64');
+      await page.evaluate(src=>window.review.terrain(src),terrain);
+    }
     await page.setViewportSize({width:data.width,height:data.height});
     const model=await page.evaluate(([d,miniOnly])=>window.review.set(d,miniOnly),[data,range]);
     assert.ok(model.box.every((v,i)=>Math.abs(v-data.box[i])<.025),name+' viewport '+model.box);
     if(!range)assert.ok(model.delta<.002 && Math.abs(model.scale-data.scale)<.00001,name+' projection '+model.delta);
+    if(rivers) {
+      const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,false),data);
+      png(path.join(out,name+'-source-mask.png'),mask);
+      await page.screenshot({path:out+'/'+name+'-atlas-source.png'});
+      observed[name]={...metadata,delta:model.delta,scale:model.scale};
+      console.log(name,'river projection max delta',model.delta);
+      continue;
+    }
     if(routes) {
       const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,false),data);
       const path=metadata.route.split(' ').map(p=>p.split(',').map(Number));
@@ -153,7 +214,7 @@ await inspectSource(root,hook,async page=>{
   }
   // Overlay the actual HUD CSS on the same in-engine frame. Use native
   // ratios for both renderers, including the partially depleted boss.
-  const rows=range || routes ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
+  const rows=range || routes || rivers ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
   for(const row of rows) {
     const [name,...numbers]=row.split('\t');
     const [width,height,ready,hp,fill,red]=numbers.map(Number);

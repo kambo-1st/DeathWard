@@ -129,6 +129,16 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         require((field.riverKind==CanyonRiverKind::Boundary)==coast,"wrong native river course");
         std::cout<<name<<" room "<<f.room+1<<" at "<<f.centre.x<<","<<f.centre.z
                  <<" span "<<f.halfSpan<<" falls "<<f.fall.x<<","<<f.fall.z<<std::endl;
+        if(s.room!=f.room) {
+            require(!CanyonMap::seen(s,f.room),"unvisited boundary room");
+            game->canyonMap.open=true;
+            game->canyonMap.selected=s.room;
+            BeginDrawing();
+            renderer->draw(*game);
+            CanyonCliffCapture::frame(out/(name+"-unvisited.png"));
+            CanyonAtlasChecks::river(*renderer,*game);
+            game->canyonMap={};
+        }
         if(s.room!=f.room)s.jumpDebug(f.room,false);
         if(!s.roomClear)s.clearRoomDebug();
         auto walk=[](Simulation &live,Vector3 p) {
@@ -159,6 +169,7 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         auto &live=*reopened->run;
         capture("");
         reopened->canyonMap.open=true;
+        reopened->canyonMap.selected=live.room;
         capture("-approach");
         const auto fog=CanyonAtlasChecks::river(*renderer,*reopened);
         reopened->canyonMap.reveal=true;

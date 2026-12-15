@@ -19,6 +19,16 @@
 
 ## Current playable review
 
+**15 December · [River map and fire checks](reports/dust-devils/waterline/README.md)**
+
+Open `E:\Roughshod\canyon-transfer\waterline-four` on Windows. The four launchers use one rebuilt executable and separate copies of the saved scenes. Press **Esc** to play.
+
+* **Play Boundary.cmd** starts beside the waterfall. Press **M** and check the far end of the wooden bridge at the left edge of the map.
+* **Play River.cmd** opens the interior crossing beside the wagon. Compare the map with developer reveal on and off.
+* **Play Camp.cmd** starts by the entrance campfire. **Play Fireplaces.cmd** opens the room with seven breakable fires. Check contact before and after putting one out.
+
+The [map comparison](reports/dust-devils/waterline/compare.html) includes discovery, the numbered key and clean terrain exports. The [ten-decision playtest](reports/dust-devils/review.html) links to the larger Waterline build. The Stride build and its saves remain available.
+
 **15 December · [Stride on both rivers](reports/dust-devils/stride/README.md)**
 
 Open `E:\Roughshod\canyon-transfer\stride` on Windows. The four river and fire launchers retain their locations in the game. On Linux run `python3 scripts/canyon-review.py --root build/stride --site ford`. Press **Esc** to continue.
@@ -27,7 +37,7 @@ Open `E:\Roughshod\canyon-transfer\stride` on Windows. The four river and fire l
 * **Play Boundary.cmd** starts by the waterfall. **Play Shore.cmd** starts at the other end. [Compare the first running step](reports/dust-devils/stride/compare.html#shore) by selecting **Running start**.
 * **Play Camp.cmd** opens the entrance fire. **Play Fireplaces.cmd** opens the seven breakable fires.
 
-The [ten-decision playtest](reports/dust-devils/review.html) now uses Stride. The earlier Planks build and its saves remain available. Running, dodging and the fit of each landing still need visual approval.
+Running, dodging and the fit of each landing still need visual approval.
 
 **15 December · [River footbridge contact](reports/dust-devils/planks/README.md)**
 
@@ -512,7 +522,7 @@ Apply Roughshod's secret-room visibility rules to both maps. Hide concealed conn
 
 ### Navigation check · automated checks passed, visual review open
 
-**Open river map defect in Stride.** The [36-layout survey](reports/dust-devils/stride/atlas-before.txt) checks the fitted board corners, fog and waterfall centre with the bridge's room active. Three boundary bridges extend beyond the survey and six reach under the numbered export key. The centre has less than half visibility on all 16 boundary spans and two of the 20 interior spans. On seed 14 the current test expects both water samples to remain hidden even while the player stands at the crossing. Correct the survey bounds and reveal the span with the host room. Keep fog on unvisited areas, developer reveal temporary, secret entrances protected, and room counts and travel unchanged. Recheck both platforms, map exports and the existing Dust Devils reference comparisons.
+**River discovery and the export key, 15 December.** In [Stride](reports/dust-devils/stride/atlas-before.txt), three boundary bridges extended outside the map, six reached under the numbered key and fog hid the centre of 18 spans while their room was active. [Waterline](reports/dust-devils/waterline/README.md) reveals each crossing with its host room using the seven-unit trail width. It keeps the terrain scale, shifts the camera west in whole pixels when necessary and stacks the key labels where an eastern bank needs space. These are accommodations for Roughshod’s native rivers. They create no new room, connection or travel destination. The [side-by-side captures](reports/dust-devils/waterline/compare.html) still need review. The worst of four new fog comparisons has 99.445% overlap with the browser, below the original suite’s 99.7% threshold. Exact rendering parity remains open.
 
 [Compare the minimap side by side](reports/dust-devils/ink/compare.html) with Dust Devils at the same viewport size, first near the entrance and again after exploring the crossing. Check the footprint, trail curves and dashes, marker shapes, colour and readability against bright sand and dark cliffs.
 

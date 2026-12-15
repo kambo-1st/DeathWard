@@ -4,6 +4,8 @@
 #include "canyon_test_route.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/CanyonLandings.hpp"
+#include "world/CanyonAppearance.hpp"
+#include "render/CanyonMapInk.hpp"
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -15,10 +17,11 @@ using canyonTest::nextLink;
 void check(bool ok,const std::string &message) {
     if(!ok)throw std::runtime_error(message);
 }
+constexpr std::pair<int,int> riverCases[]={{8,9},{14,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}};
 void riverTravel(std::ostream *samples) {
     constexpr float radius=pedestalGeometry::PlayerRadius;
     int coast=0,bends=0,deep=0,wade=0;
-    for(auto [seed,count]:{std::pair{8,9},{14,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}}) {
+    for(auto [seed,count]:riverCases) {
         CanyonRiverKind kind=CanyonRiverKind::None;
         for(int percent:{75,110,111,150}) {
             std::cout<<"RIVER "<<seed<<" rooms "<<count<<" size "<<percent<<std::flush;
@@ -124,11 +127,79 @@ void edgeThrow(Arena arena) {
     arena.canyon.reset();
     check(!thrownStepClear(arena,start,start,radius,0),"other arenas retain original bounds");
 }
-Simulation canyon(int seed,float scale,int minimum,int maximum) {
+Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
     return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
-                 false,25,RoomPropsTuning{},true,true,false,true,true,true,9);
+                 false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
+}
+void riverAtlas() {
+    int clipped=0,underKey=0,covered=0,hidden=0,leaks=0,falls=0;
+    std::cout<<"seed rooms scale type room left_gap right_gap top_gap bottom_gap deck_alpha near_alpha far_alpha falls_x falls_y under_controls key_width\n";
+    for(auto [seed,count]:riverCases)for(int percent:{75,110,111,150}) {
+        auto s=canyon(seed,percent/100.f,percent==75?5:percent==150?10:7,percent==75?5:percent==150?10:9,count);
+        const auto &a=s.arena;
+        const auto &f=a.canyon->basin()->ford.value();
+        const bool coast=a.canyon->riverKind==CanyonRiverKind::Boundary;
+        const CanyonSurvey survey(a);
+        constexpr int w=CanyonSurvey::Width,h=CanyonSurvey::Height;
+        const auto &grid=a.canyon->basin()->surface;
+        const auto target=survey.camera.target;
+        const float extent=survey.camera.fovy*.5f*std::hypot(219.f,205.f)/219.f;
+        const float east=target.x+survey.width*.5f;
+        check(target.x-survey.width*.5f>=grid.x+3 && east<=grid.x+grid.step*(grid.width-1)-3 &&
+              target.z-extent>=grid.z+12 && target.z+extent<=grid.z+grid.step*(grid.depth-1)-3,
+              "atlas extends beyond generated terrain");
+        for(const auto &room:a.rooms)if(room.secret)
+            check(room.bounds.min.x>=east+10,"private mine entered terrain photo");
+        auto project=[&](Vector3 p){p.y=.85f;return survey.pixel(p);};
+        auto alpha=[&](const canyonInk::Mask &mask,float z) {
+            const auto p=project(f.at(0,z));
+            if(p.x<0||p.y<0||p.x>=w||p.y>=h)return -1;
+            return int(mask[int(p.y)*w+int(p.x)]);
+        };
+        check(a.roomCount()==count && a.roomShownOnMap(f.room),"bridge owner must be public");
+        const int start=s.room;
+        if(start!=f.room) {
+            check(!CanyonMap::seen(s,f.room),"unseen crossing fixture");
+            if(alpha(canyonInk::fog(s,{}),0)>0)++leaks;
+        }
+        // Test discovery before the room has been cleared or marked visited.
+        s.room=f.room;
+        const auto mask=canyonInk::fog(s,{});
+        const int centre=alpha(mask,0),nearBank=alpha(mask,-f.halfSpan),farBank=alpha(mask,f.halfSpan);
+        if(std::min({centre,nearBank,farBank})<240)++hidden;
+        if(start!=f.room) {
+            s.room=start;
+            s.rooms[f.room].visited=true;
+            check(mask==canyonInk::fog(s,{}),"crossing vanished after leaving the room");
+        }
+        float left=w,right=w,top=h,bottom=h;
+        for(float x:{-2.35f,2.35f})for(float z:{-f.halfSpan,f.halfSpan}) {
+            auto p=project(f.at(x,z));
+            left=std::min(left,p.x);right=std::min(right,w-p.x);
+            top=std::min(top,p.y);bottom=std::min(bottom,h-p.y);
+        }
+        if(std::min({left,right,top,bottom})<0)++clipped;
+        if(right<w-survey.keyLeft)++underKey;
+        const auto fall=project(f.fall);
+        if(fall.x<0||fall.x>=survey.keyLeft||fall.y<0||fall.y>=h)++falls;
+        int overlap=0;
+        for(auto [width,height]:{std::pair{640,480},{1024,768},{1280,800},{1920,1080}}) {
+            const auto ui=CanyonMap::controls(a,width,height);
+            const auto view=CanyonMap::viewport(width,height);
+            const float scale=view.width/w;
+            const Rectangle deck{view.x+left*scale,view.y+top*scale,(w-left-right)*scale,(h-top-bottom)*scale};
+            for(auto panel:{ui.log,ui.location,ui.back})if(CheckCollisionRecs(deck,panel))++overlap;
+        }
+        covered+=overlap;
+        std::cout<<seed<<' '<<count<<' '<<percent<<' '<<(coast?"boundary":"interior")<<' '<<f.room+1<<' '
+                 <<left<<' '<<right<<' '<<top<<' '<<bottom<<' '<<centre<<' '<<nearBank<<' '<<farBank<<' '
+                 <<fall.x<<' '<<fall.y<<' '<<overlap<<' '<<w-survey.keyLeft<<std::endl;
+    }
+    std::cout<<"ATLAS clipped "<<clipped<<" under key "<<underKey<<" obscured by controls "<<covered
+             <<" hidden "<<hidden<<" revealed early "<<leaks<<" missing falls "<<falls<<std::endl;
+    check(!(clipped||underKey||covered||hidden||leaks||falls),"river atlas");
 }
 void walkIntoCamp() {
     const auto original=canyon(42,1.1f,7,9);
@@ -290,6 +361,10 @@ int main(int argc,char **argv) {
             std::cerr<<"FAIL "<<e.what()<<'\n';
             return 1;
         }
+    }
+    if(argc==2 && std::string(argv[1])=="--river-atlas") {
+        try {riverAtlas();return 0;}
+        catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}
     }
     if((argc==2 || argc==3) && std::string(argv[1])=="--ford") {
         try {

@@ -70,12 +70,20 @@ inline Mask fog(const Simulation &run,const CanyonMap &map) {
         const auto p=survey.pixel(center);
         stamp(p,p,(center.y>2.85f?9:13)*s,(center.y>2.85f?6:8)*s);
     }
+    const float radius=CanyonSurvey::TrailRadius*s;
+    auto trail=[&](Vector3 a,Vector3 b){stamp(survey.pixel(a),survey.pixel(b),radius,radius);};
     for(size_t i=0;i<arena.passages.size();++i) {
         const auto &t=arena.passages[i];
         if(t.secret || !map.visible(run,t.rooms[0]) || !map.visible(run,t.rooms[1]))continue;
         const auto &points=arena.canyon->trails.at(i);
         for(size_t j=1;j<points.size();++j)
-            stamp(survey.pixel(points[j-1]),survey.pixel(points[j]),3.5f*s,3.5f*s);
+            trail(points[j-1],points[j]);
+    }
+    // The local path to the sandbar has one discovery owner. Use the same
+    // round caps and blur as public trails without unlocking another room.
+    if(const auto &span=survey.span;span && map.visible(run,span->room)) {
+        trail(arena.rooms[span->room].center,span->approach);
+        trail(span->start,span->end);
     }
     blur(mask,w,h,s*1.25f);
     return mask;

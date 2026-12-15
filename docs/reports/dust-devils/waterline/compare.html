@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · River crossings on the map</title>
+<style>
+*{box-sizing:border-box}body{max-width:1520px;margin:auto;background:#101b1c;color:#f8eaca;font:16px/1.5 system-ui,sans-serif;padding:1.2rem 3vw}
+h1{font-size:clamp(24px,3vw,40px);margin:.3rem 0 1rem;line-height:1.15}
+a{color:#93e5d4}nav,header{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1rem}
+header{justify-content:space-between;color:#efbc79}button,select{font:inherit;color:inherit;background:#203536;border:1px solid #546664;padding:.38em .74em;max-width:100%;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#102123;background:#f4bd6e;border-color:#f4bd6e}
+button:hover,select:hover{border-color:white}p{margin:.5rem 0 1rem}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}figure{margin:0}
+figcaption{color:#efbc79;margin-bottom:.3rem}img{width:100%;height:auto;display:block;background:#0d1414}
+footer{margin-top:1rem;max-width:82ch;color:#b1c8c0}select{margin-left:auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}select{margin-left:0}}
+</style>
+<header><span>Roughshod &nbsp; / &nbsp; Waterline</span><a href="../review.html">Canyon playtest</a></header>
+<h1>River crossings on the map</h1>
+<nav aria-label="River layouts">
+<button id="west">West bank</button><button id="wide">Large rooms</button>
+<button id="key">East bank</button><button id="bend">Interior bend</button>
+<select aria-label="Compare views" id="pair">
+<option value="active">Entering the room</option>
+<option value="key">Numbered export</option>
+<option value="clean">Terrain export</option>
+<option value="discovery">Before and after discovery</option>
+<option value="reveal">Active and full map</option>
+<option value="windows">Linux and Windows</option>
+<option value="source">Dust Devils and Roughshod</option>
+</select></nav>
+<p id="info"></p>
+<main>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+</main>
+<footer><p id="note"></p>Open either image for a larger view. The 2× exports are shown at map resolution. These views use the main game with the crossing room active. Developer reveal is temporary. Neither crossing creates a new travel destination.</footer>
+<script>
+const sites={
+ west:'Seed 14 · 9 rooms · 110%. Look at the left edge, beside the waterfall.',
+ wide:'Seed 14 · 9 rooms · 150%. The far end of the crossing used to extend past the left edge.',
+ key:'Seed 5 · 12 rooms · 110%. Check where the bridge meets the legend on the right.',
+ bend:'Seed 42 · 14 rooms · 110%. The entrance already contains this crossing. Check both landings.'
+};
+const buttons=[...document.querySelectorAll('button')],pair=document.querySelector('#pair');
+function render(){
+ const site=Object.hasOwn(sites,location.hash.slice(1))?location.hash.slice(1):'west';
+ if(site==='bend' && pair.value==='discovery')pair.value='active';
+ pair.querySelector('[value=discovery]').disabled=site==='bend';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.id===site)));
+ document.querySelector('#info').textContent=sites[site];
+ const mode=pair.value;
+ const views={
+  discovery:[['unvisited','Unvisited'],['active','Entered']],
+  reveal:[['active','Room discovered'],['reveal','Developer reveal']],
+  windows:[['active','Linux'],['windows','Windows']],
+  source:[['source','Dust Devils map renderer'],['active','Roughshod map renderer']]
+ }[mode]||[['old-'+mode,'Stride'],[mode,'Waterline']];
+ document.querySelectorAll('figure').forEach((el,i)=>{
+  const [file,label]=views[i],a=el.querySelector('a'),img=el.querySelector('img');
+  el.querySelector('figcaption').textContent=label;
+  img.alt=label+' · '+sites[site];
+  a.href=img.src=site+'-'+file+'.webp';
+ });
+ document.querySelector('#note').textContent=mode==='source'
+  ?'Both maps use the same Roughshod terrain photo and local river paths. Dust Devils supplies the browser projection and fog. Room labels and objectives differ.'
+  :'The paired captures use the same floor seed and room settings.';
+}
+buttons.forEach(b=>b.onclick=()=>{location.hash=b.id});
+pair.onchange=render;
+addEventListener('hashchange',render);
+if(location.hash==='#key')pair.value='key';
+render();
+</script>
+</html>

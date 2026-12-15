@@ -309,15 +309,18 @@ Image Renderer::captureSurvey(const Game &game,int resolution,bool numbered) {
             dashed(points,project,k,5*k,{87,39,10,136},2,7);
             dashed(points,project,k,2.6f*k,arena.isCanyonCrossing() && i==CanyonCrossing::Deck?Gold:Color{255,237,189,255},2,7);
         }
-        DrawRectangle(1276*resolution,0,310*resolution,992*resolution,dark);
-        DrawRectangle(1276*resolution,0,3*resolution,992*resolution,Gold);
+        const int edge=survey.keyLeft;
+        const int column=Map::Width-edge;
+        const bool stacked=edge>Map::Survey::KeyLeft;
+        DrawRectangle(edge*resolution,0,column*resolution,Map::Height*resolution,dark);
+        DrawRectangle(edge*resolution,0,3*resolution,Map::Height*resolution,Gold);
         auto label=[&](const std::string &line,float x,float y,float size,Color color,float align=0.f,float maxWidth=300.f) {
             const float length=mainFont_.width(line.c_str(),size*k);
             if(length>maxWidth*k)size*=maxWidth*k/length;
             mainFont_.draw(line.c_str(),{x*k-align*mainFont_.width(line.c_str(),size*k),(y-size*.5f)*k},size*k,color);
         };
-        label("ROUGHSHOD",1300,47,30,Gold);
-        label("CANYON TRAILS   /   "+game.exhibition->seed,1301,85,19,Cream,0,266);
+        label("ROUGHSHOD",edge+24,47,30,Gold,0,column-44);
+        label("CANYON TRAILS   /   "+game.exhibition->seed,edge+25,85,19,Cream,0,column-44);
         int row=0;
         for(int i=0;i<arena.roomCount();++i) {
             if(!arena.roomShownOnMap(i))continue;
@@ -330,9 +333,15 @@ Image Renderer::captureSurvey(const Game &game,int resolution,bool numbered) {
             };
             const float y=129+41.f*row++;
             badge(project(arena.rooms[i].center),16);
-            badge({1313*k,y*k},14);
-            label(info.name,1338,y+1,18,Cream,0,163);
-            label(info.role,1567,y+1,13,info.color,1,55);
+            if(stacked) {
+                badge({(edge+28)*k,y*k},14);
+                label(info.name,edge+50,y-7,18,Cream,0,column-60);
+                label(info.role,edge+50,y+10,13,info.color,0,column-60);
+            } else {
+                badge({1313*k,y*k},14);
+                label(info.name,1338,y+1,18,Cream,0,163);
+                label(info.role,1567,y+1,13,info.color,1,55);
+            }
         }
     }
     EndTextureMode();

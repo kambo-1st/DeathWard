@@ -1,0 +1,15 @@
+Initial width change, Linux 2x exports, uncovered pixels per 3172 x 1984 image
+bend-clean.png 0
+key-clean.png 451949
+west-clean.png 0
+wide-clean.png 280906
+Fractional pan with unmodified threshold
+linux
+RIVER MAP water % terrain 88 13 98 visible 0 0 0
+FAIL Canyon junction: water and wooden bridge in terrain survey
+win
+RIVER MAP water % terrain 88 13 98 visible 0 0 0
+FAIL Canyon junction: water and wooden bridge in terrain survey
+Seed 42 reference comparison without entrance bridge paths, Linux
+max alpha MAE 0.1345422863960266 min IoU 0.9453691848058046 max board MAE 1.6239475011825562
+AssertionError

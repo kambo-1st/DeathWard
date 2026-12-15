@@ -149,7 +149,19 @@ struct CanyonMap {
 
         const float pad=(pinRadius(width,height)+6)*1.15f+1;
         const auto markers=pins(arena,width,height,mines);
+        const CanyonSurvey survey(arena);
+        std::optional<Rectangle> bridge;
+        if(survey.span) {
+            // Reserve the entire crossing even before discovery, just like
+            // public pins. The panel must not move when fog is lifted.
+            const auto view=viewport(width,height);
+            const auto a=survey.screen(survey.span->start,view),b=survey.screen(survey.span->end,view);
+            const float edge=survey.scale*view.width/Width*CanyonSurvey::TrailRadius;
+            bridge=Rectangle{std::min(a.x,b.x)-edge,std::min(a.y,b.y)-edge,
+                             std::abs(a.x-b.x)+2*edge,std::abs(a.y-b.y)+2*edge};
+        }
         auto free=[&](Rectangle r) {
+            if(bridge && CheckCollisionRecs(r,*bridge))return false;
             return std::none_of(markers.begin(),markers.end(),[&](const Pin &p) {
                 return CheckCollisionCircleRec(p.center,pad,r);
             });

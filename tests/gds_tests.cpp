@@ -143,6 +143,12 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
+        if(argc==3 && std::string_view(argv[1])=="--canyon-bank-map") {
+            CanyonAtlasChecks::riverViews(directory,argv[2]);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc==4 && std::string_view(argv[1])=="--canyon-stride") {
             junction::sites::strideFrames(directory,argv[2],argv[3]);
             CloseWindow();
