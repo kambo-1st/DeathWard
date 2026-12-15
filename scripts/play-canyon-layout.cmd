@@ -6,6 +6,11 @@ if not exist "%bin%\deathward.exe" (
   exit /b 1
 )
 set "river="
+if /i "%~n0"=="Play Junction" (
+  set "layout=42-9-110"
+  set "river=--canyon-river off"
+  goto profile
+)
 if /i "%~n0"=="Play Cutbank" (
   set "layout=879-15-150"
   set "river=--canyon-river off"

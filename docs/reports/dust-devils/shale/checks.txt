@@ -1,0 +1,57 @@
+Cutbank Linux before the change, strict comparison exited 1
+Exact vertex sets: 12 of 23
+Outside comparison tolerances: ridge-110-floor vertices, floor-110-rooms9-seed42 vertices, floor-111-rooms9-seed42 vertices, floor-110-rooms10-seed72 vertices, floor-110-rooms11-seed13 vertices, floor-150-rooms12-seed255 vertices, floor-111-rooms13-seed5 vertices, floor-75-rooms15-seed879 vertices, floor-110-rooms14-seed424 vertices, floor-111-rooms14-seed39216 vertices, floor-75-rooms14-seed49314 vertices
+
+win Shale
+Exact vertex sets: 23 of 23
+PASS win geometry and matched views
+Survey	Plateaus	Wall joins	Source triangles	Native triangles	Max facet area change	Max edge offset
+Total	56	2637	840	2525	0.0000237076	0.0000090699
+
+linux Shale
+Exact vertex sets: 23 of 23
+PASS linux geometry and matched views
+Survey	Plateaus	Wall joins	Source triangles	Native triangles	Max facet area change	Max edge offset
+Total	56	2637	840	2525	0.0000237076	0.0000090699
+
+Comparison checks
+PASS identical camera and survey inputs, 23 layouts, Cutbank 12 exact and 11 misses, Shale 23 exact on both platforms
+linux PASS five campaign comparisons against Cutbank
+win PASS five campaign comparisons against Cutbank
+PASS rejected reversed cap
+PASS rejected diagonal cap
+PASS rejected missing cap
+
+Entry timing
+Identical entries 150 clears 8
+Idle hits 106 earliest ((42, 7, 5), 32)
+walk minimum 2 all directions 90
+dodge minimum 4 all directions 125
+42-5-entry-13 idle 0 walk 8 dodge 8 clear 534 1
+42-6-entry-14 idle 0 walk 8 dodge 8 clear 689 1
+42-7-entry-15 idle 0 walk 7 dodge 6 clear 893 1
+42-5-entry-2 idle 142 walk 7 dodge 6 clear 1772 1
+42-5-entry-8 idle 119 walk 8 dodge 8 clear 2320 1
+2-6-entry-7 idle 113 walk 8 dodge 8 clear 1849 2
+15-8-entry-8 idle 64 walk 4 dodge 6 clear 1005 1
+42-7-entry-5 idle 32 walk 2 dodge 7 clear 1538 1
+Idle frame 15 mean RGB difference 0.17867447916666668
+Idle frame 31 mean RGB difference 0.18811197916666667
+
+Matched views
+PASS docs/reports/dust-devils/shale 1290 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS docs/reports/dust-devils/shale 390 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS /mnt/e/Roughshod/canyon-transfer/shale/Review/shale 1290 4 pairs, keyboard controls, zoom, links, layout and stats
+PASS /mnt/e/Roughshod/canyon-transfer/shale/Review/shale 390 4 pairs, keyboard controls, zoom, links, layout and stats
+review PASS two viewports, ten steps, all image and comparison links and notes
+portable PASS two viewports, ten steps, all image and comparison links and notes
+
+linux dry launches
+PASS junction build/shale/review-layout-42-9-110-2tj3c3zv
+PASS shale build/shale/review-layout-879-15-150-6rd_d0j3
+
+win dry launches
+PASS Junction, private layout-42-9-110 save, opened, closed successfully, original SHA-256 unchanged
+PASS Cutbank, private layout-879-15-150 save, opened, closed successfully, original SHA-256 unchanged
+
+The initial staging controllers exited 143. Both CTest runs finished before the interruption. The interrupted Linux visitor checks and both staging steps ran again. The new launch checks used only the completed stages.

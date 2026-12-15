@@ -762,34 +762,42 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         const float x=side*C::Offset;
         // Join the last road sample on the room side of the foot. A hidden
         // mine no longer has a public road and must leave no visible stub.
-        std::vector<Vector3> approach;
+        // buildCrossing() uses the original road points for the twelve
+        // clearings up to the stair. The navigation path has lost precision.
+        std::vector<TrailPoint> approach;
         for(size_t j=0;j<roads.size();++j) {
             const auto &edge=plan.links[j];
             if(!edge.horizontal || (edge.from!=room && edge.to!=room))continue;
             const int other=edge.from==room?edge.to:edge.from;
             if(plan.sites[other].col!=plan.sites[room].col+side)continue;
-            for(auto p:terrain.trails[roads[j].passage])
-                if(side*(p.x-x)<=0)approach.push_back(p);
+            if(arena.passages[roads[j].passage].secret)continue;
+            for(const auto &p:roads[j].cuts)
+                if(side*(p.x-x)<=0)approach.push_back({p.x,p.z});
             if(edge.to==room)std::reverse(approach.begin(),approach.end());
             break;
         }
-        if(approach.empty())approach.push_back(arena.rooms[room].center);
+        if(approach.empty()) {
+            const auto center=arena.rooms[room].center;
+            approach.push_back({center.x,center.z});
+        }
         auto &path=terrain.trails[side<0?C::Stairs:C::Chute];
         path.push_back(arena.rooms[mesa].center);
         for(float d=C::Ledge;d<C::Foot;d+=.5f) {
             shapes.push_back({x,side*d,2.2,2.2});
             path.push_back({x,.85f+crossing.height(mesa)*(C::Foot-d)/C::Run,side*d});
         }
+        const auto junction=approach.back();
+        const double footZ=11.8*side;
         for(int j=0;j<12;++j) {
-            const double u=std::lerp(double(x),double(approach.back().x),j/12.);
-            const double v=std::lerp(11.8*side,double(approach.back().z),j/12.);
-            shapes.push_back({u,v,2.35,2.35});
-            path.push_back({float(u),.85f,float(v)});
+            const double t=j/12.;
+            const TrailPoint p{x+(junction.x-x)*t,footZ+(junction.z-footZ)*t};
+            shapes.push_back({p.x,p.z,2.35,2.35});
+            path.push_back(p.position());
         }
         auto &branch=crossing.branches[side<0?0:1];
         branch=path;
-        branch.push_back(approach.back());
-        path.insert(path.end(),approach.rbegin(),approach.rend());
+        branch.push_back(junction.position());
+        for(auto p=approach.rbegin();p!=approach.rend();++p)path.push_back(p->position());
         if(side<0)std::reverse(path.begin(),path.end());
     }
     triangulate(terrain,arena,shapes,rivers);

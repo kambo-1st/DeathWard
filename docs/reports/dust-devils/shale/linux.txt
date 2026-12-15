@@ -1,0 +1,252 @@
+linux
+f9634717aeeabc55a97f64be8d13ba30510702bbfed7ef8101f9f5523eb0b805  deathward
+
+ 1/23 Test #205: canyon_six_floor_replay ..........   Passed   42.15 sec
+ 2/23 Test #210: canyon_river_seams ...............   Passed   57.02 sec
+ 3/23 Test #212: canyon_river_atlas ...............   Passed   46.48 sec
+ 4/23 Test #209: canyon_ford ......................   Passed   43.23 sec
+ 5/23 Test #197: canyon_camp ......................   Passed   21.08 sec
+ 6/23 Test #222: canyon_resize ....................   Passed   14.38 sec
+ 7/23 Test #199: canyon_mines .....................   Passed   39.31 sec
+ 8/23 Test #220: canyon_floor .....................   Passed   50.84 sec
+ 9/23 Test #219: canyon_route_trip ................   Passed   17.65 sec
+10/23 Test #218: canyon_route_preview .............   Passed   13.56 sec
+11/23 Test #214: canyon_river_turn ................   Passed   12.16 sec
+12/23 Test #217: canyon_atlas .....................   Passed   42.59 sec
+13/23 Test #193: canyon_encounter .................   Passed   23.91 sec
+14/23 Test #191: canyon_junction ..................   Passed   21.04 sec
+15/23 Test #211: canyon_river_coverage ............   Passed    9.19 sec
+16/23 Test #213: canyon_river_stair ...............   Passed    6.25 sec
+17/23 Test #215: canyon_river_key .................   Passed    5.99 sec
+18/23 Test #195: canyon_soil ......................   Passed    4.99 sec
+19/23 Test #196: canyon_dust ......................   Passed   21.48 sec
+20/23 Test #208: canyon_fire_walk .................   Passed    3.60 sec
+21/23 Test #194: canyon_camera ....................   Passed   18.23 sec
+22/23 Test #192: canyon_crossing ..................   Passed    2.46 sec
+23/23 Test #198: canyon_actors ....................   Passed  146.39 sec
+100% tests passed out of 23
+
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+
+PASS 78 continuous surveys
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS entrance fire, immunity, dodge, enemy damage
+PASS 14 lit and 14 spent fireplace approaches
+BOAR frame 10 helpers 0 guide pixels 0
+BOAR frame 10 helpers 1 guide pixels 3221
+BOAR frame 35 helpers 0 guide pixels 0
+BOAR frame 35 helpers 1 guide pixels 2843
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+
+Seed 42
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+PLAN floor 5 room 2 choice 0 died remaining 2 starting hp 1 ticks 1068 at -50.0035,29.7356
+ALTERNATE floor 5 room 2 choice 1 ticks 1772
+PLAN floor 5 room 8 choice 0 died remaining 3 starting hp 1 ticks 702 at -41.8951,-62.0397
+PLAN floor 5 room 8 choice 1 died remaining 6 starting hp 1 ticks 622 at -37.5787,-65.9544
+ALTERNATE floor 5 room 8 choice 2 ticks 2320
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+CLEAR 42 floor-5-entry-2 ticks 1772 hp 1 equal save
+CLEAR 42 floor-5-entry-8 ticks 2320 hp 1 equal save
+CLEAR 42 floor-5-entry-13 ticks 534 hp 1 equal save
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+CLEAR 42 floor-6-entry-14 ticks 689 hp 1 equal save
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+CLEAR 42 floor-7-entry-5 ticks 1538 hp 1 equal save
+CLEAR 42 floor-7-entry-15 ticks 893 hp 1 equal save
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS 338 BODY rows match Cutbank exactly
+PASS 14 EXIT rows match Cutbank exactly
+PASS 49 ENTRY rows match Cutbank exactly
+PASS 6 CLEAR rows match Cutbank exactly
+
+Seed 2
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+PLAN floor 4 room 8 choice 0 died remaining 4 starting hp 4 ticks 532 at -16.308,-74.325
+ALTERNATE floor 4 room 8 choice 1 ticks 1065
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+PLAN floor 6 room 7 choice 0 died remaining 15 starting hp 2 ticks 217 at -29.4621,32.5166
+PLAN floor 6 room 7 choice 1 died remaining 13 starting hp 2 ticks 164 at -33.5466,12.6462
+PLAN floor 6 room 7 choice 2 died remaining 16 starting hp 2 ticks 242 at -39.2707,42.625
+PLAN floor 6 room 7 choice 3 died remaining 13 starting hp 2 ticks 227 at -36.7143,43.4342
+ALTERNATE floor 6 room 7 choice 4 ticks 1849
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+PASS record seed 2 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+SHELL -sunder floor 6 room 7 tick 180 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -parting floor 6 room 7 tick 180 actor 562 type 280.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -chase floor 6 room 7 tick 183 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 1
+CLEAR 2 floor-6-entry-7 ticks 1849 hp 2 equal save
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS 202 BODY rows match Cutbank exactly
+PASS 12 EXIT rows match Cutbank exactly
+PASS 43 ENTRY rows match Cutbank exactly
+PASS 1 CLEAR rows match Cutbank exactly
+
+Seed 15
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+PLAN floor 8 room 8 choice 0 died remaining 7 starting hp 1 ticks 96 at -34.5384,-30.2806
+PLAN floor 8 room 8 choice 1 died remaining 7 starting hp 1 ticks 133 at -39.624,-27.7294
+PLAN floor 8 room 8 choice 2 died remaining 6 starting hp 1 ticks 103 at -34.9506,-24.1138
+ALTERNATE floor 8 room 8 choice 3 ticks 1005
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174
+PASS record seed 15 floors 8 fights 58 visits 99
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+TRAIL -shadowcoat floor 8 room 2 tick 780 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 0 reveal 0
+TRAIL -countershot floor 8 room 2 tick 781 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 3 reveal 0
+TRAIL -rustwing floor 8 room 6 tick 192 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 5 reveal 0
+TRAIL -diveview floor 8 room 6 tick 198 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 8 reveal 0
+CLEAR 15 floor-8-entry-8 ticks 1005 hp 1 equal save
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS 329 BODY rows match Cutbank exactly
+PASS 16 EXIT rows match Cutbank exactly
+PASS 58 ENTRY rows match Cutbank exactly
+PASS 1 CLEAR rows match Cutbank exactly
+
+Seed 38
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS record seed 38 floors 5 fights 36 visits 61
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS 213 BODY rows match Cutbank exactly
+PASS 10 EXIT rows match Cutbank exactly
+
+Seed 81
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS record seed 81 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS 216 BODY rows match Cutbank exactly
+PASS 12 EXIT rows match Cutbank exactly
+
+PASS five campaigns, 32 floors, 229 fights, 388 public room visits
+
+RESUME 42-5-start room 1 hp 1 threats 0
+RESUME 42-6-start room 1 hp 1 threats 0
+RESUME 42-7-start room 1 hp 1 threats 0
+RESUME 42-5-entry-13 room 13 hp 1 threats 1
+RESUME 42-6-entry-14 room 14 hp 1 threats 1
+RESUME 42-7-entry-15 room 15 hp 1 threats 1
+RESUME 42-5-entry-2 room 2 hp 1 threats 6
+RESUME 42-5-entry-8 room 8 hp 1 threats 6
+RESUME 2-6-entry-7 room 7 hp 2 threats 13
+RESUME 15-8-entry-8 room 8 hp 1 threats 6
+RESUME 42-7-entry-5 room 5 hp 1 threats 10
+PASS reopened 11 canyon previews
+PASS 7
+PASS 0
+PASS 9
+PASS 1
+PASS 2
+PASS 3
+PASS 4
+PASS 5
+PASS 6
+PASS 8
+PASS perch
+PASS ford
+PASS inlet
+PASS camp
+PASS fires
+PASS ambush
+PASS junction
+PASS shale
+
+Verified private-copy sources
+88c7b42e0ed655da77ff1edb1c1e849cf87c28a651459f52f4bc1ce314b90a11  42-5-start
+630980662d15ffb5191de4044cc6597bc6d3971f323f63fb9862b4f20a5186aa  42-6-start
+8952dcf5001c605eee81fc5198087575fe7b3ef298a8573ff3e3f3f3fc3cf932  42-7-start
+f537517770f8e0d782ec10eb905fe843ff0c717b5b7ee36ba5ac42c83f8d3701  42-5-entry-13
+2aa00ca9ae0dfaa434627b5dfb2b7ef7297ba9a965d4f5383604b399f1a08039  42-6-entry-14
+988580307c32365d000754b605cdeb925db4c2682fe4520666013d7d8ee09766  42-7-entry-15
+209d1f8ea5181423647da8b669d47c52d43f792ca64f7b576ce4417c5def0f13  42-5-entry-2
+7e2246ce2bc2f23b8376db021b9a1b5d1f3237c2ea92eaae92b3a42d89f2f5d1  42-5-entry-8
+1ee12a9a18b8621dd859dfcba40ba4469faae60984d8d9db860dda0371eb64a3  2-6-entry-7
+07c318fa94f7745857afaad798907e3b9d10fcffa6fc8f78880fbd975eeccffd  15-8-entry-8
+d58601d6fed3170464bb7f5a71f9acde72f49386b7b5ac44901a3e355ecbf43b  42-7-entry-5
