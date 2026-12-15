@@ -84,14 +84,22 @@ void main() {
     // Keep undefined normals out of lighting and the downstream bloom blur.
     float normalLengthSquared=dot(rawNormal,rawNormal);
     vec3 n=normalLengthSquared>1e-12 ? rawNormal*inversesqrt(normalLengthSquared) : vec3(0.,1.,0.);
-    finalColor=vec4(worldSurfaceColor(surface.rgb)*(westernDaylight(n,missionSun,missionVisibility(world,n))+missionFireLight(world,n)),surface.a);
-    if(startCamp.w>0.)finalColor.rgb=campOnWestern(finalColor.rgb,surface.rgb,world,n);
 #ifndef PRIMITIVE
     if (basinSun!=0 && canyonCharacter!=0) {
         vec3 face=cross(dFdx(world),dFdy(world));
         if(dot(face,face)>1e-12)n=normalize(face);
-        finalColor.rgb=frontierSurface(world,surface.rgb,n);
-    } else if (basinSun!=0) {
+        finalColor=vec4(frontierSurface(world,surface.rgb,n),surface.a);
+        return;
+    }
+    if(basinSun==1) {
+        finalColor=vec4(canyonScenery(surface.rgb,world,n,missionVisibility(world,n)),surface.a);
+        return;
+    }
+#endif
+    finalColor=vec4(worldSurfaceColor(surface.rgb)*(westernDaylight(n,missionSun,missionVisibility(world,n))+missionFireLight(world,n)),surface.a);
+    if(startCamp.w>0.)finalColor.rgb=campOnWestern(finalColor.rgb,surface.rgb,world,n);
+#ifndef PRIMITIVE
+    if (basinSun!=0) {
         float rim=max(dot(n,normalize(vec3(.55,.45,-.8))),0.);
         finalColor.rgb+=vec3(.11,.065,.035)*rim*rim+.055*surface.rgb;
     }

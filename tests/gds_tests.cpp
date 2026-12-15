@@ -133,9 +133,11 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if(argc==3 && std::string(argv[1])=="--canyon-light") {
-            CanyonLightCheck::run(argv[2]);
+        if(argc==3 && (std::string_view(argv[1])=="--canyon-light" || std::string_view(argv[1])=="--canyon-daylight")) {
+            if(std::string_view(argv[1])=="--canyon-daylight")CanyonLightCheck::scenery(directory,argv[2]);
+            else CanyonLightCheck::run(argv[2]);
             CloseWindow();
+            std::filesystem::remove_all(directory);
             return 0;
         }
         if(argc>1 && (std::string(argv[1])=="--canyon-actors" || std::string(argv[1])=="--canyon-visibility" ||

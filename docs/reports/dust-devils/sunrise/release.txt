@@ -1,0 +1,8 @@
+Source input manifest
+b438dec9cebdbccbaada6e9c8dc6f2b5a16cfa5dd238ecd02b9bdc229420cfc1  /mnt/e/Roughshod/canyon-transfer/checks/sunrise/files.sha256
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_gds_tests.exe
+Scanned E:\Roughshod\canyon-transfer\work\copper-build\Release\deathward_canyon_travel_tests.exe
+No detection reported for the current build.
+eb58eebb888f76500c8762961a1b8ade45ada7bb06af03f1d887fac6ceadcbc2  build/deathward
+05c9951e281e8a9df72f2a0b48bcf6c4110b335ac5717a5c6b8739951765a064  /mnt/e/Roughshod/canyon-transfer/work/copper-build/Release/deathward.exe

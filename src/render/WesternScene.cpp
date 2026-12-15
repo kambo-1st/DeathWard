@@ -63,7 +63,12 @@ void main() {
     if (surface.a < 0.02) discard;
     surface = playerOcclusionSurface(world,surface);
     vec3 litNormal = gl_FrontFacing ? normalize(normal) : -normalize(normal);
-    finalColor = vec4(worldSurfaceColor(surface.rgb) * (westernDaylight(litNormal,missionSun,missionVisibility(world,litNormal))+missionFireLight(world,litNormal)), surface.a);
+    float shade=missionVisibility(world,litNormal);
+    if(basinSun==1) {
+        finalColor=vec4(canyonScenery(surface.rgb,world,litNormal,shade),surface.a);
+        return;
+    }
+    finalColor = vec4(worldSurfaceColor(surface.rgb) * (westernDaylight(litNormal,missionSun,shade)+missionFireLight(world,litNormal)), surface.a);
     finalColor.rgb=campOnWestern(finalColor.rgb,worldSurfaceColor(surface.rgb),world,litNormal);
 }
 )GLSL";
@@ -192,8 +197,9 @@ bool WesternScene::load(const std::filesystem::path &directory) {
                 distance(actual.max, asset.bounds.max) < 0.01f;
     }
     if (valid) {
-        const auto fragment = withPlayerOcclusion(
+        auto fragment = withPlayerOcclusion(
             MissionLighting::withShadows(GroundSurface::withDetail(FragmentShader).c_str()).c_str());
+        fragment.insert(fragment.find("void main()"),CanyonMaterial);
         shader_ = loadWorldShader(VertexShader, fragment.c_str());
         shader_.locs[SHADER_LOC_MAP_METALNESS] = GetShaderLocation(shader_, "shadowMap");
         shader_.locs[SHADER_LOC_MAP_OCCLUSION] = GetShaderLocation(shader_, "groundSoil");
@@ -995,6 +1001,7 @@ void WesternScene::prepareLighting(const Camera3D &camera,
         actors);
     lighting_.bind(shader_);
     lighting_.bind(terrainShader_);
+    bindClimate(shader_);
     bindClimate(terrainShader_);
     bindClimate(water_.shader());
     bindClimate(lighting_.actorShader());

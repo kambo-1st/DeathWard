@@ -72,6 +72,10 @@ void main() {
     vec3 sediment = surface*vec3(.88,.91,.89);
     sediment *= .96 + .08*gravel;
     surface = mix(surface,sediment,bank);
+    if(basinSun==1 && terracedCliffs==2) {
+        finalColor=playerOcclusionSurface(world,vec4(canyonScenery(surface,world,n,shade),1.));
+        return;
+    }
     vec3 color = worldSurfaceColor(surface)*(westernDaylight(n,sun,shade)+missionFireLight(world,n));
     if(terracedCliffs == 1 && world.y > .15 && n.y < .72)
         color += worldSurfaceColor(surface)*vec3(.14,.095,.045)*(1.-max(dot(n,sun),0.)*shade);

@@ -147,7 +147,14 @@ struct CanyonDustChecks {
         // Each resize recreates the actual world and depth targets.
         for(auto [width,height]:{std::pair{853,533},{1368,768},{1920,1080},{1280,800}}) {
             SetWindowSize(width,height);
-            BeginDrawing();EndDrawing();
+            // The desktop can deliver a framebuffer resize after the first
+            // frame. Keep pumping events and still require the exact size.
+            const double deadline=GetTime()+2.;
+            do {
+                BeginDrawing();EndDrawing();
+                if(GetRenderWidth()==width && GetRenderHeight()==height)break;
+                WaitTime(.005);
+            } while(GetTime()<deadline);
             require(GetRenderWidth()==width && GetRenderHeight()==height,"resize dust target");
             if(width!=1280)
                 mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));

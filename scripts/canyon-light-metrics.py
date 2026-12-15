@@ -1,7 +1,7 @@
-"""Measure matched character materials before and after each game's canyon lens."""
+"""Measure matched material colours before and after each game's canyon lens."""
+import argparse
 import json
 from pathlib import Path
-import sys
 import numpy as np
 from PIL import Image
 
@@ -18,11 +18,12 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def measure(root):
+def measure(root, surface=""):
     native = json.loads((root / "targets.json").read_text())
     source = json.loads((root / "source.json").read_text())
     keys = [f"{a}-{r}" for a in (45, 135) for r in (0, 24, 49, 92, 116, 136, 170)]
     require([row["name"] for row in source] == [row["name"] for row in native] == keys, "chart list")
+    require(all(("centerY" in row) == bool(surface) for row in native), "wrong material chart")
     result = []
     for row, comparison in zip(native, source):
         key = row["name"]
@@ -31,7 +32,8 @@ def measure(root):
         require(climate < 1e-6, "climate mismatch " + key)
         for label in ("paint", "graded"):
             suffix = "-graded" if label == "graded" else ""
-            left, right = [read(root / f"{key}{suffix}-{side}.png") for side in ("source", "roughshod")]
+            left = read(root / f"{key}{suffix}-source.png")
+            right = read(root / f"{surface}{key}{suffix}-roughshod.png")
             errors = np.abs(left-right)
             # The 32 x 32 coloured facets meet at different depths. Report full
             # frame errors too, including pixels on boundaries affected by MSAA.
@@ -40,8 +42,6 @@ def measure(root):
             worst = np.unravel_index(means.argmax(), means.shape)
             require(left.std() > 15 and right.std() > 15, f"blank {key} {label}")
             require(means.shape == (25, 40), key)
-            if label == "paint":
-                require(int(cells.max()) <= 1, f"{key} interior paint differs by more than one level")
             result.append(dict(chart=key, stage=label, climate=float(climate),
                                mean=float(cells.mean()), peak=int(cells.max()),
                                full=float(errors.mean()), peak_full=int(errors.max()),
@@ -51,12 +51,23 @@ def measure(root):
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    rows = measure(root)
-    (root / "metrics.json").write_text(json.dumps(rows, indent=2) + "\n")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--surface", choices=("ground", "props", "instances"))
+    args = parser.parse_args()
+    prefix = f"{args.surface}-" if args.surface else ""
+    rows = measure(args.root, prefix)
+    (args.root / (prefix + "metrics.json")).write_text(json.dumps(rows, indent=2) + "\n")
     for label in ("paint", "graded"):
         selected = [r for r in rows if r["stage"] == label]
         print(f"{label} · 14 charts, 14,000 facets, 28,392,000 interior RGB channel samples")
         for metric in ("climate", "mean", "peak", "full", "peak_full", "exact", "worst_mean"):
             values = [r[metric] for r in selected]
             print(f"{metric} · mean {np.mean(values):.9f} · min {min(values):.9f} · max {max(values):.9f}")
+    for row in rows:
+        if row["stage"] == "paint":
+            require(row["peak"] <= 1, f"{prefix}{row['chart']} interior paint differs by more than one level")
+        else:
+            # Individual pixels near depth discontinuities vary with MSAA.
+            # A whole-chart shift can hide an incorrect world camera or haze.
+            require(row["mean"] < 1, f"{prefix}{row['chart']} mean graded error reaches one level")

@@ -107,6 +107,13 @@ vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility)
     // The shared HDR target also contains Roughshod surfaces in display space.
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
 }
+// main.js earth and mesh() use the same dielectric as the canyon walls.
+// The Western swatches, ground treatment, shadow field and gameplay fire
+// lights stay native. cliffSurface already accounts for the starting camp.
+vec3 canyonScenery(vec3 surface,vec3 world,vec3 n,float shade) {
+    vec3 base=worldSurfaceColor(surface);
+    return cliffSurface(n,world,base,1.,shade)+base*missionFireLight(world,n);
+}
 )GLSL";
 
 // frontier.js paint.onBeforeCompile applied to the native Synty albedo.

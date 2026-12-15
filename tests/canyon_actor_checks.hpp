@@ -103,6 +103,10 @@ struct CanyonActorChecks {
         require(fallback->prepare(e) && fallback->playsBoarVolley(e),"animated canyon volley");
         fallback->setCanyonPresentation(false);
         require(!fallback->playsBoarVolley(e),"retain ordinary boss warning");
+        // Keep the frame comparison independent of the FPS number, which
+        // can change between draws of the exact same simulation tick.
+        const bool development=game.shortDevelopment();
+        game.exhibition->development=false;
         // The animation uses the controller frame. Vary only the generic
         // warning state, so outlines and other enabled helpers cancel out.
         auto render=[&](EnemyState state) {
@@ -121,11 +125,19 @@ struct CanyonActorChecks {
             e.monstro->fired=frame>=21;
             game.visualSettings.visualHelpers=helpers;
             const auto control=render(EnemyState::Ready),actual=render(EnemyState::Windup);
-            int drawn=0;
-            for(size_t i=0;i<actual.size();++i)if(ColorToInt(actual[i])!=ColorToInt(control[i]))++drawn;
+            require(control.size()==actual.size(),"boar guide frame dimensions");
+            int drawn=0,x0=GetRenderWidth(),y0=GetRenderHeight(),x1=0,y1=0;
+            for(size_t i=0;i<actual.size();++i)if(ColorToInt(actual[i])!=ColorToInt(control[i])) {
+                const int x=int(i)%GetRenderWidth(),y=int(i)/GetRenderWidth();
+                x0=std::min(x0,x);y0=std::min(y0,y);
+                x1=std::max(x1,x);y1=std::max(y1,y);
+                ++drawn;
+            }
             std::cout<<"BOAR frame "<<frame<<" helpers "<<helpers<<" guide pixels "<<drawn<<std::endl;
+            if(drawn)std::cout<<"BOAR bounds "<<x0<<","<<y0<<" to "<<x1<<","<<y1<<std::endl;
             require(helpers?drawn>20:drawn==0,"boar guide toggle");
         }
+        game.exhibition->development=development;
         e=original;
         game.visualSettings.visualHelpers=false;
     }

@@ -1,0 +1,45 @@
+scene	view	reference	previous_linux	linux	windows
+camera	sun	51.259	61.701	36.25	36.592
+camera	road	21.17	35.61	21.592	21.87
+camera	stairs	24.502	14.464	14.145	14.35
+camera	deck	19.327	29.465	29.465	29.768
+camera	west	49.428	71.404	71.27	71.627
+camera	shade	49.441	54.972	34.068	34.446
+camera	scrub	53.581	51.239	28.557	28.892
+camera	chute	14.766	30.961	30.961	31.604
+visibility	coat-track	32.629		-2.3	-1.993
+visibility	coat-open	34.17		-4.144	-3.725
+visibility	coat-lamp	4.665		-19.135	-18.566
+visibility	coat-deck	-2.207		0.855	1.253
+visibility	coat-west	43.923		51.076	51.832
+visibility	coat-step	-8.535		-20.719	-20.334
+visibility	coat-camp	32.435		-11.075	-10.701
+visibility	coat-sand	31.779		-1.59	-1.134
+visibility	bee-track	58.739		17.882	18.26
+visibility	bee-open	59.313		16.475	16.878
+visibility	bee-lamp	35.659		-4.071	-3.55
+visibility	bee-deck	24.909		16.47	16.926
+visibility	bee-west	65.861		60.619	61.321
+visibility	bee-step	23.177		5.174	5.338
+visibility	bee-camp	51.585		9.689	9.945
+visibility	bee-sand	56.926		18.194	18.672
+firelight	coat-near	32.435		12.355	12.791
+firelight	coat-near-away	28.048		4.961	5.336
+firelight	bee-near	51.585		31.67	32.046
+firelight	bee-near-away	45.734		26.653	27.006
+firelight	coat-side	36.47		11.462	11.939
+firelight	coat-side-away	28.285		2.529	2.983
+firelight	bee-side	64.266		32.353	32.824
+firelight	bee-side-away	58.679		23.937	24.352
+firelight	coat-middle	18.826		11.626	12.091
+firelight	coat-middle-away	15.84		8.813	9.264
+firelight	bee-middle	46.603		31.425	31.955
+firelight	bee-middle-away	43.372		28.703	29.191
+firelight	coat-edge	30.2		-4.588	-4.195
+firelight	coat-edge-away	29.71		-4.962	-4.575
+firelight	bee-edge	56.297		19.339	19.732
+firelight	bee-edge-away	55.701		18.855	19.238
+firelight	coat-far	37.635		8.499	8.964
+firelight	coat-far-away	37.635		8.499	8.964
+firelight	bee-far	61.979		26.372	26.857
+firelight	bee-far-away	61.979		26.367	26.851

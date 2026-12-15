@@ -73,6 +73,7 @@ struct WesternPlacement {
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
 class WesternScene {
     friend struct CanyonCliffCapture;
+    friend struct CanyonLightCheck;
   public:
     WesternScene() = default;
     ~WesternScene();

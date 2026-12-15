@@ -1,0 +1,7 @@
+MASK behind pixels 0 samples 2
+MASK cover pixels 1193 samples 2
+MASK width-853 pixels 1225 samples 2
+FAIL Canyon junction: resize dust target
+BOAR frame 10 helpers 0 guide pixels 458
+FAIL Canyon junction: boar guide toggle
+96% tests passed, 1 tests failed out of 23

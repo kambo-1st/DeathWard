@@ -1,4 +1,4 @@
-// Compare exactly the same triangles with the live Dust Devils character paint.
+// Compare the same triangles with Dust Devils character paint or earth lighting.
 // node scripts/canyon-light-reference.mjs build/ridge/light ../test-isaac
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +8,8 @@ import {inspectSource,png} from './canyon-source-review.mjs';
 const out=path.resolve(process.argv[2]||'build/ridge/light');
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const rows=JSON.parse(fs.readFileSync(path.join(out,'targets.json'),'utf8'));
+const scenery=rows[0].centerY!==undefined;
+assert(rows.every(row=>(row.centerY!==undefined)===scenery));
 const hook=`
 window.review={
   ready:()=>sand.image?.width>0,
@@ -24,6 +26,17 @@ window.review={
     });
     if(!paint || !paint.onBeforeCompile.toString().includes('outgoingLight+=edge'))
       throw Error('Expected frontier.js paint');
+    if(${scenery}){
+      // Isolate lighting from the two games' different dirt and tracks.
+      // MeshStandardMaterial.clone omits the custom albedo hook.
+      paint=earth.clone();
+      paint.map=null;
+      paint.color.set(0xffffff);
+      paint.vertexColors=true;
+      if(paint.roughness!==1 || paint.metalness!==0 ||
+         paint.onBeforeCompile.toString().includes('groundPos'))
+        throw Error('Expected plain earth with the original lighting');
+    }
     // Keep the original three light objects and the actual lighting() updates.
     chart.add(light,light.target,rim,hemi);
     const camera=new T.OrthographicCamera(-16,16,10,-10,.1,150);
@@ -67,7 +80,7 @@ window.review={
       P.set(row.radius,0,0);
       lighting();
       camera.position.fromArray(row.eye);
-      camera.lookAt(0,0,0);
+      camera.lookAt(0,row.centerY??0,0);
       renderChart(0,P);
       const graded=R.domElement.toDataURL();
       if(!target||target.texture.type!==T.HalfFloatType)throw Error('Missing linear HDR target');

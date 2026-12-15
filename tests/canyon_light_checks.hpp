@@ -9,7 +9,19 @@ namespace dw {
 // A controlled input to the real character shader. Vary surface angle, fog
 // depth, palette and climate without conflating them with the two sets of art.
 struct CanyonLightCheck {
-    static void run(const std::filesystem::path &out) {
+    static void scenery(const std::filesystem::path &directory,const std::filesystem::path &out) {
+        Game game(directory/"lighting.save");
+        game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game.rememberBalancePreset();
+        game.seedText="42";
+        game.enableExhibition(true,0,true,true);
+        WesternScene scene;
+        scene.prepare(game.run->arena);
+        if(!scene.loaded() || !scene.terrainReady() || !scene.lighting().basinSun())
+            throw std::runtime_error("Missing canyon materials");
+        run(out,&scene);
+    }
+    static void run(const std::filesystem::path &out,WesternScene *scene=nullptr) {
         if(out.empty() || GetScreenWidth()!=1280 || GetScreenHeight()!=800)
             throw std::runtime_error("Light comparison needs a folder and 1280 x 800");
         std::filesystem::create_directories(out);
@@ -29,6 +41,14 @@ struct CanyonLightCheck {
         lights.setBasinSun(true);
         PostProcess post;
         Material mat=LoadMaterialDefault();
+        // Western instances sample an atlas. Feed them the very same sRGB
+        // swatches the other two mesh paths receive as vertex colours.
+        Texture2D atlas{};
+        if(scene) {
+            std::array<Color,std::size(palette)> pixels{};
+            for(size_t i=0;i<pixels.size();++i)pixels[i]=GetColor((palette[i]<<8)|255);
+            atlas=LoadTextureFromImage({pixels.data(),int(pixels.size()),1,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+        }
         auto json3=[&](Vector3 v){manifest<<'['<<v.x<<','<<v.y<<','<<v.z<<']';};
         int index=0;
         for(float angle:{45.f,135.f}) {
@@ -37,12 +57,19 @@ struct CanyonLightCheck {
                                      std::cos(pitch)*std::sin(yaw)});
             const auto right=unit(Vector3CrossProduct({0,1,0},view));
             const auto up=Vector3CrossProduct(view,right);
-            Camera3D cam{mul(view,46),{}, {0,1,0},20,CAMERA_ORTHOGRAPHIC};
+            // Raise the chart above the bank and track colour masks. Preserve
+            // all five eye depths and the two camera orientations.
+            const Vector3 center{0,scene?32.f:0.f,0};
+            Camera3D cam{add(mul(view,46),center),center,{0,1,0},20,CAMERA_ORTHOGRAPHIC};
             Mesh mesh{};
             mesh.vertexCount=count;
             mesh.triangleCount=count/3;
             mesh.vertices=static_cast<float*>(MemAlloc(count*3*sizeof(float)));
             mesh.colors=static_cast<unsigned char*>(MemAlloc(count*4));
+            if(scene) {
+                mesh.normals=static_cast<float*>(MemAlloc(count*3*sizeof(float)));
+                mesh.texcoords=static_cast<float*>(MemAlloc(count*2*sizeof(float)));
+            }
             const auto file="facets-"+std::to_string(int(angle))+".bin";
             std::ofstream data(out/file,std::ios::binary);
             int i=0;
@@ -59,6 +86,12 @@ struct CanyonLightCheck {
                     const float xyz[]={p.x,p.y,p.z};
                     std::memcpy(&mesh.vertices[3*i],xyz,sizeof(xyz));
                     std::memcpy(&mesh.colors[4*i],&col,4);
+                    if(scene) {
+                        const auto normal=unit(sub(sub(view,mul(right,slope.x)),mul(up,slope.y)));
+                        std::memcpy(&mesh.normals[3*i],&normal,3*sizeof(float));
+                        mesh.texcoords[2*i]=(y+.5f)/float(std::size(palette));
+                        mesh.texcoords[2*i+1]=.5f;
+                    }
                     data.write(reinterpret_cast<const char*>(xyz),sizeof(xyz));
                     data.write(reinterpret_cast<const char*>(&col),4);
                     ++i;
@@ -87,28 +120,49 @@ struct CanyonLightCheck {
                 // the lens and once through the same world pass as the game.
                 set("shadowEnabled",0,SHADER_UNIFORM_INT);
                 const auto key=std::to_string(int(angle))+"-"+std::to_string(int(radius));
-                BeginDrawing();
-                ClearBackground(MAGENTA);
-                BeginMode3D(cam);
-                Material paint=mat;
-                paint.shader=shader;
-                lights.draw(mesh,paint,MatrixIdentity());
-                EndMode3D();
-                CanyonCliffCapture::frame(out/(key+"-roughshod.png"));
-                BeginDrawing();
-                ClearBackground(BLACK);
-                post.begin(BLACK,46.f,false,VisualStyle::Original,true);
-                if(!post.ready())throw std::runtime_error("Missing native lens");
-                BeginMode3D(cam);
-                post.sandstorm(0,0);
-                post.basinLight(lights.texture(),lights.shadowMatrix(),climate.sun);
-                lights.draw(mesh,paint,MatrixIdentity());
-                EndMode3D();
-                post.end();
-                CanyonCliffCapture::frame(out/(key+"-graded-roughshod.png"));
+                const auto capture=[&](Shader program,std::string prefix,bool instance=false){
+                    Material paint=mat;
+                    paint.shader=program;
+                    const auto previous=paint.maps[MATERIAL_MAP_ALBEDO].texture;
+                    if(instance)paint.maps[MATERIAL_MAP_ALBEDO].texture=atlas;
+                    // The scene owns the real climate uniforms. Only suppress
+                    // casters for this isolated material comparison.
+                    const int disabled=0;
+                    SetShaderValue(program,GetShaderLocation(program,"shadowEnabled"),&disabled,SHADER_UNIFORM_INT);
+                    for(bool graded:{false,true}) {
+                        BeginDrawing();
+                        ClearBackground(graded?BLACK:MAGENTA);
+                        if(graded) {
+                            post.begin(BLACK,46.f,false,VisualStyle::Original,true);
+                            if(!post.ready())throw std::runtime_error("Missing native lens");
+                        }
+                        BeginMode3D(cam);
+                        if(graded) {
+                            // sandstorm captures the inverse world camera even
+                            // at zero strength. The lens uses it for haze.
+                            post.sandstorm(0,0);
+                            post.basinLight(lights.texture(),lights.shadowMatrix(),climate.sun);
+                        }
+                        const auto identity=MatrixIdentity();
+                        if(instance)lights.drawInstanced(mesh,paint,&identity,1);
+                        else lights.draw(mesh,paint,identity);
+                        EndMode3D();
+                        if(graded)post.end();
+                        CanyonCliffCapture::frame(out/(prefix+key+(graded?"-graded":"")+"-roughshod.png"));
+                    }
+                    paint.maps[MATERIAL_MAP_ALBEDO].texture=previous;
+                };
+                if(scene) {
+                    scene->setPlayerOcclusion(cam,player,false);
+                    scene->prepareLighting(cam);
+                    capture(scene->terrainShader_,"ground-");
+                    capture(scene->lighting().actorShader(),"props-");
+                    capture(scene->shader_,"instances-",true);
+                } else capture(shader,"");
                 if(index++)manifest<<",\n";
                 manifest<<"{\"name\":\""<<key<<"\",\"geometry\":\""<<file<<"\",\"eye\":";
                 json3(cam.position);
+                if(scene)manifest<<",\"centerY\":"<<center.y;
                 manifest<<",\"radius\":"<<radius<<",\"sun\":";json3(climate.sun);
                 manifest<<",\"sky\":";json3(climate.sky);
                 manifest<<",\"fog\":";json3(climate.fog);
@@ -116,11 +170,12 @@ struct CanyonLightCheck {
             }
             UnloadMesh(mesh);
         }
+        if(atlas.id)UnloadTexture(atlas);
         UnloadMaterial(mat);
         manifest<<"\n]\n";
         manifest.close();
         if(!manifest||index!=14)throw std::runtime_error("Light comparison manifest");
-        std::cout<<"PASS 14 light charts, 14000 facets\n";
+        std::cout<<"PASS 14 light charts, 14000 facets"<<(scene?" each for ground, props and instances":"")<<"\n";
     }
 };
 }

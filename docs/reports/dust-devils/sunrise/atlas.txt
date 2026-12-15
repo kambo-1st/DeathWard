@@ -1,0 +1,15 @@
+ford (800, 1280, 3) 7669 changed RGB pixels between the two Linux map captures
+shore (800, 1280, 3) 28513 changed RGB pixels between the two Linux map captures
+
+Footfall and Sunrise, 1280 × 800 Linux screenshots. Absolute RGB differences in 8-bit levels.
+Excluding the top-left 121 × 22 FPS rectangle only
+Interior ford    7,200 changed pixels   mean 0.010999   maximum 6   x 140–513, y 194–467
+Boundary shore  27,968 changed pixels   mean 0.025517   maximum 4   x 0–1279, y 3–799
+
+6,638 and 26,583 of these pixels respectively had green and blue above red in the earlier image.
+The maximum difference in the full interior image was 164 inside the FPS area.
+CanyonMap::captureSurvey uses the separate survey lighting path with basinSun set to 2.
+CanyonWater::draw samples GetTime for riverTime, including in the survey. SurveyFragment varies
+the water brightness with that phase. The captures did not synchronize this clock. Most differences
+are consistent with animated water. The measurements do not establish pixel identity elsewhere.
+See the RIVER MAP channel and deck samples in linux.txt and win.txt for the gameplay checks.

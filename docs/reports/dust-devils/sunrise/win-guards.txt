@@ -1,0 +1,13 @@
+194: MASK width-853 pixels 1225 samples 2
+194: MASK width-1368 pixels 1223 samples 2
+194: MASK width-1920 pixels 1243 samples 2
+1/2 Test #194: canyon_dust ......................   Passed    4.54 sec
+196: BOAR frame 10 helpers 0 guide pixels 0
+196: BOAR frame 10 helpers 1 guide pixels 2007
+196: BOAR bounds 753,348 to 947,479
+196: BOAR frame 35 helpers 0 guide pixels 0
+196: BOAR frame 35 helpers 1 guide pixels 1780
+196: BOAR bounds 753,363 to 947,479
+196: PASS stair inputs 2900 poses
+2/2 Test #196: canyon_actors ....................   Passed   34.19 sec
+100% tests passed, 0 tests failed out of 2
