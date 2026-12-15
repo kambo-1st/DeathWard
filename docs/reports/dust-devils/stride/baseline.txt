@@ -1,0 +1,2 @@
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 0.123 run step 0.0650436 clearance -0.00720831 dodge travel error 1.2701e-06
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 0.123 run step 0.0650433 clearance -0.00223 dodge travel error 3.93391e-06

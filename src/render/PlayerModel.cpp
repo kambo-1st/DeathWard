@@ -189,7 +189,7 @@ void PlayerModel::update(const Simulation &run, float deathTime) {
             const auto at=add(run.player.position,{0,floorOffset_-.85f,0});
             const auto support=CanyonFooting::at(&*basin.crossing,run.player.position,
                                                  basin.ford?&*basin.ford:nullptr);
-            floorOffset_+=support.lift(model_,at,yaw_,scale_);
+            floorOffset_+=support.lift(model_,at,yaw_,scale_,run.player.dodge>0);
         }
     }
 }

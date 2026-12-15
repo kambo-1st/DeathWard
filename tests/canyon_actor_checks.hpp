@@ -1309,6 +1309,84 @@ struct CanyonActorChecks {
         }
         return closest;
     }
+    // Unlike the fixed-pose survey, drive the ordinary controller at its real
+    // pace. The dodge clips include both an airborne roll and a ground slide.
+    static bool riverStride(const Simulation &start,const Section &boards,const std::string &name) {
+        using junction::require;
+        const auto &ford=*start.arena.canyon->basin()->ford;
+        enum Motion { Run, Diagonal, Strafe, SlideOnto, SlideAcross, SlideOff, Roll };
+        int samples=0,air=0,dodges=0;
+        float step=0,clearance=1,airError=0,travelError=0;
+        PlayerModel actor;
+        for(float sign:{-1.f,1.f})for(auto motion:{Run,Diagonal,Strafe,SlideOnto,SlideAcross,SlideOff,Roll}) {
+            auto trial=std::make_unique<Simulation>(start);
+            auto &p=trial->player;
+            const auto forward=mul(ford.across,sign),side=ford.tangent();
+            const float edge=ford.halfSpan+1;
+            const float lane=motion==Diagonal?1.2f:0;
+            const auto direction=unit(add(forward,mul(side,lane/edge)));
+            p.position=ford.at(-lane,-sign*edge);
+            p.position.y=.85f;
+            p.facing=forward;
+            p.velocity={};
+            actor.update(*trial);
+            auto along=[&]{return dot(sub(p.position,ford.centre),forward);};
+            int boosted=0;
+            float previous=actor.floorOffset_-actor.canyonFit_.floorOffset;
+            for(int i=0;i<360 && along()<edge;++i) {
+                Input in;
+                in.movement=direction;
+                in.fire=motion==Strafe;
+                in.aimDirection=in.fire?side:forward;
+                in.aim=add(p.position,mul(*in.aimDirection,4));
+                if(!boosted && (motion==SlideOnto || motion==Roll ||
+                    (motion==SlideAcross && along()>-2.2f) || (motion==SlideOff && along()>ford.halfSpan-2))) {
+                    in.dodge=true;
+                    if(motion==Roll)in.movement={};
+                    ++dodges;
+                }
+                const bool dash=in.dodge || p.dodge>0;
+                const auto before=p.position;
+                trial->step(in);
+                actor.update(*trial);
+                if(dash) {
+                    ++boosted;
+                    const auto expected=mul(forward,6.f*3.4f*Tick);
+                    travelError=std::max(travelError,length(sub(sub(p.position,before),expected)));
+                }
+                const float lift=actor.floorOffset_-actor.canyonFit_.floorOffset;
+                if(motion<SlideOnto)step=std::max(step,std::abs(lift-previous));
+                previous=lift;
+                // During the standing dodge the entire rig clears the deck.
+                // Compare the translation of that pose with its dry origin.
+                if(motion==Roll && p.dodge>0 && std::abs(along())<ford.halfSpan-.55f) {
+                    float low=100;
+                    for(int j=0;j<actor.model_.meshCount;++j) {
+                        const auto &mesh=actor.model_.meshes[j];
+                        for(int k=0;k<mesh.vertexCount;++k)
+                            low=std::min(low,actor.canyonFit_.floorOffset+actor.scale_*mesh.animVertices[3*k+1]);
+                    }
+                    if(low>.123f) {
+                        ++air;
+                        airError=std::max(airError,std::abs(lift-.123f));
+                    }
+                }
+                // A sole may miss the wood entirely on the banks or in the air.
+                const float contact=boots(actor.model_,add(p.position,{0,actor.floorOffset_-.85f,0}),
+                                          actor.yaw_,actor.scale_,boards);
+                if(contact<10)clearance=std::min(clearance,contact);
+                ++samples;
+            }
+            require(along()>=edge && trial->room==start.room,"river motion stopped short "+name);
+            require((motion>=SlideOnto?boosted>=9:!boosted) && (motion!=Strafe || trial->stats.shots>start.stats.shots),
+                    "river input ignored "+name);
+        }
+        std::cout<<"RIVER STRIDE "<<name<<" poses "<<samples<<" dodges "<<dodges<<" air "<<air
+                 <<" lost height "<<airError<<" run step "<<step<<" clearance "<<clearance
+                 <<" dodge travel error "<<travelError<<std::endl;
+        return air>0 && dodges==8 && airError<.00001f && step<.05f &&
+               clearance>-.001f && clearance<.001f && travelError<.0001f;
+    }
     // Sample both directions against the fitted Synty planks, independently
     // of the player/monster render offsets and of the wading collision plane.
     static bool riverFooting(Simulation &sim,const std::string &name) {
@@ -1398,7 +1476,7 @@ struct CanyonActorChecks {
         std::cout<<"RIVER BOOTS "<<name<<" samples "<<samples<<" player "<<minP<<" / "<<maxP
                  <<" enemy "<<minE<<" / "<<maxE<<" largest lift change "<<stepP<<" / "<<stepE<<std::endl;
         require(std::max(stepP,stepE)<.05f,"river landing discontinuity "+name);
-        return samples>100 && std::min(minP,minE)>-.015f && std::max(maxP,maxE)<.11f;
+        return riverStride(sim,planks,name) && samples>100 && std::min(minP,minE)>-.015f && std::max(maxP,maxE)<.11f;
     }
     static void footing(Simulation &sim,EnemyModels &models) {
         const auto &crossing=*sim.arena.canyon->basin()->crossing;

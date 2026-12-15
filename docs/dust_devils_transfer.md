@@ -19,6 +19,16 @@
 
 ## Current playable review
 
+**15 December · [Stride on both rivers](reports/dust-devils/stride/README.md)**
+
+Open `E:\Roughshod\canyon-transfer\stride` on Windows. The four river and fire launchers retain their locations in the game. On Linux run `python3 scripts/canyon-review.py --root build/stride --site ford`. Press **Esc** to continue.
+
+* **Play River.cmd** starts beside the wagon. Stand still facing across the bridge, then press Space. [Watch the dodge frame by frame](reports/dust-devils/stride/compare.html#ford).
+* **Play Boundary.cmd** starts by the waterfall. **Play Shore.cmd** starts at the other end. [Compare the first running step](reports/dust-devils/stride/compare.html#shore) by selecting **Running start**.
+* **Play Camp.cmd** opens the entrance fire. **Play Fireplaces.cmd** opens the seven breakable fires.
+
+The [ten-decision playtest](reports/dust-devils/review.html) now uses Stride. The earlier Planks build and its saves remain available. Running, dodging and the fit of each landing still need visual approval.
+
 **15 December · [River footbridge contact](reports/dust-devils/planks/README.md)**
 
 Open `E:\Roughshod\canyon-transfer\planks` on Windows. On Linux use `python3 scripts/canyon-review.py --root build/planks --site ford`. Press **Esc** to continue. Earlier review folders retain their original executable and saves.
@@ -326,6 +336,8 @@ Keep the original Roughshod boundary and interior river algorithms on the genera
 
 ### Crossing check · tested on both desktop builds, visual review open
 
+The [movement check](reports/dust-devils/stride/README.md#measurements) adds 28 crossings with real simulation inputs to the fixed-speed survey. It exposed a heavy first step and a loss of the support height during a standing dodge. After the correction the largest running change in render offset was 0.045677 world units per tick. The [60 matched frames](reports/dust-devils/stride/pixels.txt) retain identical positions and dodge clocks. The underlying slide animation still changes pose abruptly.
+
 The earlier foot-placement check covered the upper trestle, stairs and chute. It missed the river bridges, where the plank tops are 0.123 world units above the collision plane. The [river check](reports/dust-devils/planks/README.md#measurements) now casts rays from the actual animated boots against all 21 fitted planks on both types of river. It checks landings independently of on-deck contact, plus ground and airborne rig height and camera/shadow bounds. The correction only affects rendering.
 
 In Beacon, [inspect the two bridgeheads, tower, cart and stone arch](reports/dust-devils/beacon/compare.html#west). The comparison includes the original source layout and the earlier Roughshod build. Windows choices 1–5 in **Play Heights.cmd** open the same places with the current encounter cleared. Use the main expedition for the live fights.
@@ -499,6 +511,8 @@ Use circles for ground rooms and triangles for elevated rooms. Highlight the cur
 Apply Roughshod's secret-room visibility rules to both maps. Hide concealed connections too, so a stray trail cannot give away a hidden mine. Keep the exhibition HUD and frozen GDS builds unchanged.
 
 ### Navigation check · automated checks passed, visual review open
+
+**Open river map defect in Stride.** The [36-layout survey](reports/dust-devils/stride/atlas-before.txt) checks the fitted board corners, fog and waterfall centre with the bridge's room active. Three boundary bridges extend beyond the survey and six reach under the numbered export key. The centre has less than half visibility on all 16 boundary spans and two of the 20 interior spans. On seed 14 the current test expects both water samples to remain hidden even while the player stands at the crossing. Correct the survey bounds and reveal the span with the host room. Keep fog on unvisited areas, developer reveal temporary, secret entrances protected, and room counts and travel unchanged. Recheck both platforms, map exports and the existing Dust Devils reference comparisons.
 
 [Compare the minimap side by side](reports/dust-devils/ink/compare.html) with Dust Devils at the same viewport size, first near the entrance and again after exploring the crossing. Check the footprint, trail curves and dashes, marker shapes, colour and readability against bright sand and dark cliffs.
 

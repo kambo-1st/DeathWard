@@ -7,6 +7,46 @@
 #include "world/CanyonAppearance.hpp"
 
 namespace junction::sites {
+// Capture the whole mixer transition. Drawing just the apex on a freshly
+// loaded save samples the wrong pose, even with the same dodge clock.
+inline void strideFrames(const std::filesystem::path &directory,const std::filesystem::path &sites,
+                         const std::filesystem::path &out) {
+    std::filesystem::create_directories(directory);
+    std::filesystem::create_directories(out);
+    auto renderer=std::make_unique<Renderer>();
+    for(std::string name:{"ford","shore"})for(bool roll:{false,true}) {
+        const auto label=name+(roll?"-roll":"-run");
+        const auto file=directory/(label+".save");
+        std::filesystem::copy_file(sites/(name+".save"),file);
+        auto game=std::make_unique<Game>(file);
+        require(game->paused && game->run && game->run->arena.isCanyonFloor(),"stride checkpoint");
+        game->enableCanyonExpedition(true);
+        game->perform(Action::Resume);
+        auto &s=*game->run;
+        const auto &f=s.arena.canyon->basin()->ford.value();
+        s.player.position=f.at(0,-f.halfSpan-1);
+        s.player.position.y=.85f;
+        s.player.facing=f.across;
+        s.player.velocity={};
+        for(int frame=0;frame<=14;++frame) {
+            if(frame) {
+                Input in;
+                in.dodge=roll && frame==1;
+                if(!in.dodge)in.movement=f.across;
+                in.aimDirection=f.across;
+                in.aim=add(s.player.position,mul(f.across,4));
+                s.step(in);
+            }
+            game->updateCamera(10);
+            BeginDrawing();
+            renderer->draw(*game);
+            CanyonCliffCapture::frame(out/(label+"-"+std::to_string(frame)+".png"));
+            const auto &p=s.player;
+            std::cout<<std::setprecision(9)<<"STRIDE "<<label<<" "<<frame<<" "<<p.position.x<<" "
+                     <<p.position.y<<" "<<p.position.z<<" "<<p.dodge<<" "<<p.dodgeCooldown<<'\n';
+        }
+    }
+}
 inline void riverSettings(const std::filesystem::path &directory,const std::filesystem::path &out,
                           const OverrideProfile &wet) {
     const auto file=directory/"dry.save";

@@ -19,13 +19,13 @@ struct CanyonFooting {
     // plank spacing along the channel crossing, never its vertical profile.
     static constexpr float BoardCentre=.058f,BoardThickness=.13f;
     static constexpr float BoardTop=BoardCentre+BoardThickness*.5f;
-    static float boardWeight(const CanyonFord &f,Vector3 p,float pad=0) {
+    static float boardWeight(const CanyonFord &f,Vector3 p,float pad=0,float reach=.4f) {
         const auto d=sub(p,f.centre);
         const float gap=std::max(std::abs(dot(d,f.across))-f.halfSpan,
                                  std::abs(dot(d,f.tangent()))-2.35f);
         // Ease the step from sand over one foot length. The small gaps
         // between planks must not make the sole dip on every stride.
-        return std::clamp(1-(gap-pad)/.4f,0.f,1.f);
+        return std::clamp((reach-gap)/(reach-pad),0.f,1.f);
     }
     static CanyonFooting at(const CanyonCrossing *c,Vector3 position,const CanyonFord *bridge=nullptr) {
         if(!c)return {};
@@ -54,24 +54,27 @@ struct CanyonFooting {
         }
         return {};
     }
-    float lift(const Model &model,Vector3 position,float yaw,float scale) const {
+    float lift(const Model &model,Vector3 position,float yaw,float scale,bool dodge=false) const {
         if(!*this)return 0;
         const auto transform=MatrixMultiply(model.transform,MatrixMultiply(MatrixMultiply(
             MatrixScale(scale,scale,scale),MatrixRotateY(yaw)),MatrixTranslate(position.x,position.y,position.z)));
         // Use the entire sole. Selecting a single lowest point makes the
         // origin jump when the boot rolls from heel to toe.
-        // Keep support under the centre of the stance as the trailing
-        // boot leaves the last plank. A vertex of the leading foot can
-        // still raise the body earlier when stepping onto the bridge.
-        const float stance=ford?boardWeight(*ford,position,.15f):0;
-        float amount=0;
+        // Ease the centre of the stance over the last stride on the bank.
+        // A toe reaching the wood before the body takes precedence below.
+        const float stance=ford?boardWeight(*ford,position,.15f,1.f):0;
+        // The standing dodge lifts the whole rig clear of the boards.
+        // Carry the animation relative to the deck even without contact.
+        float amount=dodge?height*stance:0;
         for(int i=0;i<model.meshCount;++i) {
             const auto &m=model.meshes[i];
             const auto *v=m.animVertices?m.animVertices:m.vertices;
             for(int j=0;j<m.vertexCount;++j,v+=3) {
                 const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
                 if(ford) {
-                    if(p.y<height)amount=std::max(amount,(height-p.y)*std::max(stance,boardWeight(*ford,p)));
+                    // Cover the end of the last fitted tread, including
+                    // the offset from its nominal centreline endpoint.
+                    if(p.y<height)amount=std::max(amount,(height-p.y)*std::max(stance,boardWeight(*ford,p,.03f)));
                     continue;
                 }
                 const float y=std::clamp(height*(foot-dot(p,downhill))/run+centre,0.f,height);

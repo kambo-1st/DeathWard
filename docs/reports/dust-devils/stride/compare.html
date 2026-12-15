@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Crossing the river</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101b1c;color:#fff4d8;font:16px/1.5 system-ui,sans-serif;max-width:1080px;padding:1rem;margin:auto}
+a{color:#8adbc9}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.45rem 0}
+nav,header,section,.play{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:1rem}
+nav{border-top:1px solid #625344;padding-top:.85rem}
+button,select{font:inherit;background:#203333;color:inherit;padding:.45rem .8rem;border:1px solid #75644b;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#211d19;background:#ffca66;border-color:#ffc660}
+:focus-visible{outline:2px solid #8adbc9;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+figure{margin:0}canvas{width:100%;display:block;border-radius:4px;image-rendering:pixelated;background:#192929}
+figcaption{padding:.35rem 0;color:#ffca66;font-weight:bold}
+p{max-width:90ch;color:#dbd1bf}output{color:#ffca66;font-variant-numeric:tabular-nums}
+input{flex:1;min-width:9rem;accent-color:#ffca66}
+@media(max-width:580px){section{gap:.4rem}figcaption{font-size:.87rem}input{flex-basis:100%}}
+</style>
+<header><div><a href="../review.html">Canyon playtest</a><h1>Crossing the river</h1></div>
+<a href="README.md">Measurements</a></header>
+<nav aria-label="View">
+<button id="ford">Interior river</button><button id="shore">Boundary river</button>
+<select id="action" aria-label="Move"><option value="roll">Standing dodge</option><option value="run">Running start</option></select>
+<select id="pair" aria-label="Comparison"><option value="before">Before and after · Linux</option><option value="windows">Linux and Windows · current</option></select>
+</nav>
+<p id="guide"></p>
+<section aria-label="Matched gameplay captures">
+<figure><canvas width="192" height="176" id="left"></canvas><figcaption id="lhs"></figcaption></figure>
+<figure><canvas width="192" height="176" id="right"></canvas><figcaption id="rhs"></figcaption></figure>
+</section>
+<div class="play">
+<button id="play">Play</button>
+<select id="rate" aria-label="Playback speed"><option value="6">1/10 speed</option><option value="15">1/4 speed</option><option value="60">Real time</option></select>
+<input id="frame" aria-label="Simulation step" type="range" min="0" max="14" value="8" step="1">
+<output id="time" for="frame"></output>
+</div>
+<p>Each view is a crop of 15 consecutive game frames. Drag the slider or use the arrow keys to step through them. Playback pauses briefly at the end of each pass.</p>
+<a href="../planks/compare.html">Compare walking on the boards</a>
+<script>
+const el=id=>document.getElementById(id);
+let images=[],serial=0,playing=false,origin=0;
+const step=()=>Number(el('frame').value);
+function paint(){
+  const i=step();
+  el('time').textContent='Step '+i+' / 14 · '+Math.round(1000*i/60)+' ms';
+  images.forEach((img,k)=>el(k?'right':'left').getContext('2d').drawImage(img,192*(i%5),176*Math.floor(i/5),192,176,0,0,192,176));
+}
+function setStep(i){el('frame').value=i;paint()}
+function stop(){playing=false;el('play').textContent='Play'}
+function animate(now){
+  if(!playing)return;
+  const speed=Number(el('rate').value);
+  const t=(now-origin)%(15000/speed+450);
+  setStep(Math.min(14,Math.floor(t*speed/1000)));
+  requestAnimationFrame(animate);
+}
+async function loadPair(){
+  stop();
+  const id=++serial;
+  const key=location.hash==='#shore'?'shore':'ford';
+  const action=el('action').value;
+  const windows=el('pair').value==='windows';
+  for(const x of ['ford','shore'])el(x).setAttribute('aria-pressed',String(x===key));
+  el('play').disabled=true;
+  const sheets=await Promise.all((windows?['linux','windows']:['before','linux']).map(async os=>{
+    const img=new Image();
+    img.src=key+'-'+action+'-'+os+'.webp';
+    await img.decode();
+    return img;
+  }));
+  if(id!==serial)return;
+  images=sheets;
+  el('lhs').textContent=windows?'Stride · Linux':'Planks · before';
+  el('rhs').textContent=windows?'Stride · Windows':'Stride · current';
+  el('guide').textContent=(key==='shore'?'Seed 14 · Play Shore.cmd. ':'Seed 42 · Play River.cmd. ')+
+    (action==='roll'?'Watch the character above the boards on steps 6–8, then the landing on step 9.':'Watch the leading boot on steps 2–5 as the character reaches the first plank.');
+  setStep(action==='roll'?8:3);
+  el('play').disabled=false;
+}
+for(const name of ['ford','shore'])el(name).onclick=()=>{location.hash=name};
+el('action').onchange=el('pair').onchange=window.onhashchange=loadPair;
+el('play').onclick=()=>{
+  if(playing)return stop();
+  origin=performance.now();playing=true;el('play').textContent='Pause';requestAnimationFrame(animate);
+};
+el('frame').oninput=()=>{stop();paint()};
+el('rate').onchange=()=>{origin=performance.now()};
+loadPair();
+</script>
+</html>
