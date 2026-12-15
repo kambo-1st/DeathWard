@@ -1,0 +1,4 @@
+case    combined error, light error, light area diff%, shadow area diff%, shadow er, shadow signed, peak light delta
+climb-3840 0.526 0.78 0.022 0.248 0.88 0.167 64.0
+return-3840 0.546 0.92 -0.275 0.372 0.898 -0.2 64.0
+drop-3840 0.535 0.772 -0.029 0.303 0.929 0.142 60.0

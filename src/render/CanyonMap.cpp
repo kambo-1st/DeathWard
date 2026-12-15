@@ -7,6 +7,32 @@ namespace {
 constexpr Color Panel{13,32,33,245}, Gold{255,203,84,255}, Ink{24,30,28,255};
 constexpr Color Teal{88,234,211,255}, Cream{255,244,216,255}, Here{255,191,55,255};
 using Map=CanyonMap;
+// #landscape paints into a pixel-aligned box. The SVG and pins keep
+// their own fractional scale and the exported survey stays full size.
+Rectangle landscapeBox(Rectangle view) {
+    const float x=std::round(view.x),y=std::round(view.y);
+    return {x,y,std::round(view.x+view.width)-x,std::round(view.y+view.height)-y};
+}
+
+Texture2D landscapeTexture(std::vector<Color> &plate,Rectangle view) {
+    int w=Map::Width,h=Map::Height;
+    // At less than half size the browser filters the next image level.
+    // Average each opaque 2x2 block in place on the disposable plate.
+    if(view.width<w*.5f) {
+        static_assert(Map::Width%2==0 && Map::Height%2==0);
+        for(int y=0;y<h;y+=2)for(int x=0;x<w;x+=2) {
+            const Color *p=&plate[y*w+x];
+            auto mean=[&](unsigned char Color::*c) {
+                return static_cast<unsigned char>((p[0].*c+p[1].*c+p[w].*c+p[w+1].*c+2)/4);
+            };
+            plate[(y/2)*(w/2)+x/2]={mean(&Color::r),mean(&Color::g),mean(&Color::b),255};
+        }
+        w/=2;
+        h/=2;
+    }
+    return LoadTextureFromImage({plate.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+}
+
 int labelFor(const Arena &arena,int index) {
     if(arena.isCanyonCrossing()&&!arena.isCanyonFloor()) return CanyonCrossing::labels[index];
     // Consecutive surface numbers never disclose a missing mine room.
@@ -69,11 +95,52 @@ void eachDash(const std::vector<Vector3> &points,Project project,float scale,flo
 // Each canvas stroke paints its union once, including the round ends.
 // Otherwise the export's translucent outline darkens at every join.
 class RouteInk : private canyonInk::Canvas {
+    // The full-map SVG rounds the two ends of each dash in the direction
+    // of travel. Flatten the quadratic arcs on the same raster grid as the
+    // stroke. A full disc at either end changes both coverage and shadow.
+    void svgCap(Vector2 p,Vector2 forward,float radius) {
+        auto mix=[](Vector2 a,Vector2 b,float t=.5f) {
+            return Vector2{std::lerp(a.x,b.x,t),std::lerp(a.y,b.y,t)};
+        };
+        auto segment=[&](Vector2 a,Vector2 b,Vector2 c) {
+            const auto e=mix(a,b),g=mix(b,c),m=mix(e,g);
+            const float dx=std::abs(a.x+c.x-2*b.x),dy=std::abs(a.y+c.y-2*b.y);
+            // Two chords suffice when their estimated sag is below 1/4 px.
+            if(std::max(dx,dy)+.5f*std::min(dx,dy)<4.f)quad(p,a,m,c);
+            else {
+                quad(p,a,mix(mix(a,e),mix(e,m)),m);
+                quad(p,m,mix(mix(m,g),mix(g,c)),c);
+            }
+        };
+        auto arc=[&](Vector2 a,Vector2 b,Vector2 c) {
+            // Split at the vertical extremum before rounding to scan rows.
+            if((a.y-b.y)*(c.y-b.y)>0) {
+                const float t=(a.y-b.y)/(a.y-2*b.y+c.y);
+                const auto e=mix(a,b,t),g=mix(b,c,t),m=mix(e,g,t);
+                segment(a,e,m);
+                segment(m,g,c);
+            } else segment(a,b,c);
+        };
+        auto at=[&](float u,float v) {
+            return Vector2{p.x+radius*(u*forward.x+v*forward.y),
+                           p.y+radius*(u*forward.y-v*forward.x)};
+        };
+        for(float side:{1.f,-1.f}) {
+            constexpr float h=.7071067812f;
+            if(radius*(1-h)>(1+h)*h) {
+                // Same conic subdivision as the quick-map rings at high DPI.
+                arc(at(0,side),at(2*h-1,side),at(h,h*side));
+                arc(at(h,h*side),at(1,(2*h-1)*side),at(1,0));
+            } else arc(at(0,side),at(1,side),at(1,0));
+        }
+    }
+    enum class Path {Canvas, Svg};
     template<class Project>
     void stroke(const std::vector<Vector3> &points,Project project,float scale,float width,
-                Color ink,float on,float gap) {
+                Color ink,float on,float gap,Path path=Path::Canvas) {
         const float radius=width*.5f*scale;
-        auto cap=[&](Vector2 p) {
+        auto cap=[&](Vector2 p,Vector2 direction) {
+            if(path==Path::Svg)return svgCap(p,direction,radius);
             fill(p,radius,radius,[&](float x,float y){return x*x+y*y<=radius*radius;});
         };
         Vector2 previous{};
@@ -81,10 +148,10 @@ class RouteInk : private canyonInk::Canvas {
             const float dx=b.x-a.x,dy=b.y-a.y,len=std::hypot(dx,dy);
             if(len<=1e-6f)return;
             const Vector2 direction{dx/len,dy/len};
-            if(start)cap(a);
+            if(start)cap(a,{-direction.x,-direction.y});
             else join(a,previous,direction,radius);
             line(a,b,2*radius,ink);
-            if(end)cap(b);
+            if(end)cap(b,direction);
             previous=direction;
         });
         paint(ink);
@@ -95,7 +162,7 @@ class RouteInk : private canyonInk::Canvas {
     // viewBox. The CSS filter uses display pixels.
     template<class Project>
     Texture2D render(const std::vector<Vector3> &points,Project project,float scale) {
-        stroke(points,project,scale,5,{255,242,182,255},6,11);
+        stroke(points,project,scale,5,{255,242,182,255},6,11,Path::Svg);
         auto pixels=withShadow(3,{55,25,16,255});
         return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
     }
@@ -449,7 +516,7 @@ void Renderer::drawCanyonMap(const Game &game) {
         if(!surveyPhoto_.empty()) {
             auto rgba=surveyPhoto_;
             canyonInk::plate(rgba,canyonInk::fog(run,map),view);
-            surveyTexture_=LoadTextureFromImage({rgba.data(),Map::Width,Map::Height,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
+            surveyTexture_=landscapeTexture(rgba,view);
             SetTextureFilter(surveyTexture_,TEXTURE_FILTER_BILINEAR);
         }
         surveyTerrain_=arena.canyon;
@@ -471,7 +538,9 @@ void Renderer::drawCanyonMap(const Game &game) {
         surveyMessage_=ok ? "SAVED  "+file.filename().string() : "EXPORT FAILED";
     }
     ClearBackground({13,25,27,255});
-    if(surveyTexture_.id) DrawTexturePro(surveyTexture_,{0,0,Map::Width,Map::Height},view,{},0,WHITE);
+    if(surveyTexture_.id)
+        DrawTexturePro(surveyTexture_,{0,0,float(surveyTexture_.width),float(surveyTexture_.height)},
+                       landscapeBox(view),{},0,WHITE);
     const auto route=Map::route(run,map.selected);
     if(!route.empty()) {
         // A selection changes the route, never the underlying survey. Keep

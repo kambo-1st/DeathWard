@@ -609,6 +609,11 @@ struct CanyonAtlasChecks {
                     if(!out.empty())exportState(out,name,sim,to);
                     game.canyonMap.selected=to;
                     frame(name+"-atlas");
+                    const int divisor=width==640?2:1;
+                    require(renderer.surveyTexture_.width==Map::Width/divisor &&
+                            renderer.surveyTexture_.height==Map::Height/divisor &&
+                            renderer.surveyPhoto_.size()==size_t(Map::Width)*Map::Height,
+                            "wrong survey texture level or changed source photograph "+name);
                     const auto &layer=renderer.surveyRoute_;
                     require(layer.texture.id && layer.links==links && layer.from==from &&
                             layer.width==width && layer.height==height,"wrong route layer "+name);
