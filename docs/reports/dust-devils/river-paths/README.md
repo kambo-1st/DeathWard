@@ -41,6 +41,18 @@ The first [eight failing walks and reruns](walks.txt) cover seeds 18, 32, 45, 56
 
 The full baseline sweep on `17ff0768` found [14 failures in 960 walks](repaired.tsv). Eleven approached the west stair, two tried to collect guaranteed keys and one turned early on the way to a lock. All 14 reached the final exit after the repairs, covering 79 floors, 950 public visits, 1,821 crossings and 173 payments. The intermediate run on `e185588a` stopped after 442 logs and is excluded.
 
+### Full route rerun
+
+The Linux travel test from `093dfd11` completed all 960 walks. The counts for every seed and size matched the earlier tables below byte for byte. These are counts of visits, crossings, lock payments and keys. The checks at adjacent sizes also compare each public room, passage and lock across the two newly generated layouts. They allow the world coordinates to change.
+
+| Seeds | Size and tile range | Walks | Floors | Visits | Crossings | Locks paid | Keys |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [1–240](../routes/walks.tsv) | 75% with 10 tiles and 150% with 20 tiles | 480 | 2,820 | 34,204 | 65,708 | 6,274 | 7,234 |
+| [241–480](../layouts/walks.tsv) | 110% and 111% with 14–18 tiles | 480 | 2,910 | 35,302 | 67,810 | 6,508 | 7,468 |
+| Total | | 960 | 5,730 | 69,506 | 133,518 | 12,782 | 14,702 |
+
+### Normal damage
+
 The [17 normal-damage campaigns](replays.txt) used the earlier `17ff0768` gameplay. Fifteen completed both recording and replay. On seeds 2 and 15 the automated player died during recording, on floors six and eight respectively.
 
 ### Low-health fights
@@ -68,4 +80,14 @@ cmake --build build --target deathward deathward_gds_tests deathward_canyon_trav
 ctest --test-dir build -R '^canyon_(river_key|river_stair|river_turn|ford|river_map|fire_walk|camp|six_floor_replay|eight_floor_replay)$' --output-on-failure
 ./build/deathward_gds_tests --canyon-bank build/landing
 python3 scripts/canyon-review.py --root build --landing --short-dev
+```
+
+For the full route check, choose a new output directory on a drive with spare space. The following commands use the E: mount under WSL. Each comparison checks the full per-seed table.
+
+```sh
+out=$(mktemp -d /mnt/e/Roughshod/canyon-transfer/checks/repeat.XXXXXXXX)
+python3 scripts/canyon-road-sweep.py "$out/extreme" --run build/deathward_canyon_travel_tests --jobs 4 > "$out/extreme.tsv"
+python3 scripts/canyon-road-sweep.py "$out/fine" --fine --run build/deathward_canyon_travel_tests --jobs 4 > "$out/fine.tsv"
+cmp "$out/extreme.tsv" docs/reports/dust-devils/routes/walks.tsv
+cmp "$out/fine.tsv" docs/reports/dust-devils/layouts/walks.tsv
 ```
