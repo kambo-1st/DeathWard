@@ -122,7 +122,8 @@ struct CanyonDustChecks {
             lens.sandstorm(0,0);
             require(!lens.hasContacts_,"stale contact layer");
             if(cover)DrawCube({0,3,0},4,.2f,4,RED);
-            const CanyonContact actors[]{{{},scale},{{},scale}};
+            const auto actor=CanyonContact::actor({},scale);
+            const CanyonContact actors[]{actor,actor};
             lens.drawContacts({actors,size_t(count)},glow,{});
             EndMode3D();
             lens.end();

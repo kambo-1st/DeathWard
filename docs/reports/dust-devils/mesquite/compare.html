@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadows along the trail · Roughshod</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1460px;margin:0 auto;padding:clamp(12px,3vw,34px);background:#192323;color:#fff4d8;font:17px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+a,small{color:#f2ca8b}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:12px 0 20px}
+p{color:#d7dfd8;max-width:81ch}
+button,select{font:inherit;color:inherit;border:1px solid #546d68;background:#203433;border-radius:6px;cursor:pointer;padding:7px 12px;max-width:100%}
+button[aria-pressed=true]{color:#1a2222;background:#efbe73;border-color:transparent}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+img{display:block;width:100%;height:auto;background:#0b1413;border-radius:5px}
+figure{margin:0}figcaption{margin-bottom:6px;font-weight:600}
+footer{padding-top:14px;border-top:1px solid #546d68;font-size:15px}
+@media(max-width:670px){main{grid-template-columns:1fr}body{font-size:15px}}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; MESQUITE</small><a href="../review.html">Canyon playtest</a></header>
+<h1>Shadows along the trail</h1>
+<nav aria-label="Comparison controls">
+<select id="scene" aria-label="Scene">
+<option value="edge-camp-110-floor">Camp clearing · 110%</option>
+<option value="edge-pass-110-floor">Passage · 110%</option>
+<option value="mouth-75">Small junction · 75%</option>
+<option value="coat-lamp">Outlaw under the lantern</option>
+<option value="bee-lamp">Bee under the lantern</option>
+</select>
+<select id="pair" aria-label="Comparison">
+<option value="source">Dust Devils and Roughshod</option>
+<option value="before">Roughshod before and after</option>
+<option value="control">Dust Devils control and original</option>
+</select>
+<select id="platform" aria-label="Roughshod platform"><option value="win">Windows</option><option value="linux">Linux</option></select>
+</nav>
+<main>
+<figure><figcaption id="original"></figcaption><a id="zoom-left"><img id="left" alt=""></a></figure>
+<figure><figcaption id="native"></figcaption><a id="zoom-right"><img id="right" alt=""></a></figure>
+</main>
+<p id="note" aria-live="polite"></p>
+<footer><span>Open either picture for full resolution.</span>
+<a href="sites.tsv">11 layouts</a><a href="views.tsv">22 cameras</a><a href="actors.tsv">46 actor views</a></footer>
+<script>
+const byId=id=>document.getElementById(id)
+const scene=byId('scene'),platform=byId('platform'),pair=byId('pair')
+const notes={
+ 'edge-camp-110-floor':'Look at the grass at the lower right and the rocks under the far cliff. Both games use the same fitted layout here. The props and actors are hidden to reveal the sand. The shadow is closer to the original, but the darker Roughshod ground increases the final brightness difference.',
+ 'edge-pass-110-floor':'Look along the two edges of the track. Roughshod keeps the wagon trail clear. Compare the source with its soft shadows turned off to distinguish them from the long sun shadows.',
+ 'mouth-75':'Two small connected rooms at 75% scale. Each rock group has one ground shadow. The background sand and the Synty plants remain Roughshod assets.',
+ 'coat-lamp':'Select the control to remove one Dust Devils shrub and its shadow beside the lantern. The outlaw still reads darker than his surroundings. In Roughshod the coat reads lighter. These are matched poses at the crossing, with different room sizes.',
+ 'bee-lamp':'The same shrub is beside the ranged enemy. Roughshod uses its animated bee for this role. The control affects the surroundings but leaves the body silhouette unchanged.'
+}
+function render(){
+ const name=scene.value,os=platform.value,ref=pair.value==='control'
+ platform.disabled=ref
+ const side=platform.selectedOptions[0].text, lamp=name.endsWith('-lamp')
+ const left=pair.value==='before'?['old-'+os,'Roughshod · Calico · '+side]:
+    ref?['control',lamp?'Dust Devils · shrub removed':'Dust Devils · ground shadows off']:['source','Dust Devils · original']
+ const right=ref?['source','Dust Devils · original']:[os,'Roughshod · Mesquite · '+side]
+ for(const [which,heading,[tag,label]] of [['left','original',left],['right','native',right]]){
+  byId(heading).textContent=label
+  byId(which).src=name+'-'+tag+'.webp'
+  byId('zoom-'+which).href=byId(which).src
+  byId(which).alt=label+' · '+scene.selectedOptions[0].text
+ }
+ byId('note').textContent=notes[name]
+}
+function select(){
+ const name=location.hash.slice(1)
+ scene.value=Object.hasOwn(notes,name)?name:'edge-camp-110-floor'
+ render()
+}
+scene.onchange=()=>{location.hash=scene.value}
+platform.onchange=pair.onchange=render
+addEventListener('hashchange',select)
+select()
+</script>
+</html>

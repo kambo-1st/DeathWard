@@ -981,8 +981,8 @@ void PostProcess::drawCamp(const CanyonCamp &camp,Texture2D glow) {
     rlEnd();
     EndShaderMode();
 }
-void PostProcess::drawContacts(std::span<const CanyonContact> actors,Texture2D soft,Vector3 fog) {
-    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !soft.id || actors.empty())return;
+void PostProcess::drawContacts(std::span<const CanyonContact> contacts,Texture2D soft,Vector3 fog) {
+    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !soft.id || contacts.empty())return;
     rlDrawRenderBatchActive();
     const auto &world=basinSamples_.id?basinSamples_:scene_;
     if(!contactTarget_) {
@@ -1026,8 +1026,8 @@ void PostProcess::drawContacts(std::span<const CanyonContact> actors,Texture2D s
     rlDisableDepthMask();
     rlSetTexture(soft.id);
     rlBegin(RL_QUADS);
-    for(const auto &[p,scale,opacity]:actors) {
-        const float h=5.4f*.5f*scale,y=p.y+.012f*scale;
+    for(const auto &[p,width,opacity]:contacts) {
+        const float h=width*.5f,y=p.y;
         rlColor4ub(255,255,255,static_cast<unsigned char>(std::lround(255*.85f*opacity)));
         rlTexCoord2f(0,0);rlVertex3f(p.x-h,y,p.z-h);
         rlTexCoord2f(0,1);rlVertex3f(p.x-h,y,p.z+h);

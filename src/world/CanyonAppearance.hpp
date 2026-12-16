@@ -37,6 +37,7 @@ struct CanyonDecoration {
     enum class Exclusion { None, Sandstone, Crossing, Track, Cargo };
     Exclusion excluded = Exclusion::None;
     uint32_t crownSeed = 0; // Replay the branch tips when the Synty pack loads.
+    float contactWidth = 0; // One source shadow per cluster, attached to its root.
 };
 // Cosmetic copy only. Arena::canyon remains the authoritative gameplay field.
 struct CanyonSurfaceTriangle {

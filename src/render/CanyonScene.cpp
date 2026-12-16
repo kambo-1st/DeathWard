@@ -491,6 +491,10 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 const float base=root+(stone?d.height-size.y:-std::min(.06f,.08f*size.y));
                 const Vector3 lo{d.position.x-size.x*.5f,base,d.position.z-size.z*.5f};
                 placements_.push_back({asset,{lo,add(lo,size)},yaw,true,d.room,scale,stone?0:d.vegetationTier*100+1});
+                // canyon.js attaches thicket and canyon shadows to the
+                // flat clearing, never to the partly buried prefab.
+                if(d.contactWidth>0)
+                    placements_.back().contact=CanyonContact::scenery({anchor.x,0,anchor.z},d.contactWidth);
                 if(d.kind==Kind::Tree || d.kind==Kind::Shrub) {
                     const auto crown=d.yaw<2*Pi/3 ? A::ScrubGold : d.yaw<4*Pi/3 ? A::Scrub : A::ScrubRust;
                     const auto box=assetBounds(crown);

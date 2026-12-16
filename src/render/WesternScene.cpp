@@ -301,6 +301,7 @@ void WesternScene::setVegetationDensity(int percent) {
     applyVegetationDensity();
 }
 void WesternScene::applyVegetationDensity() {
+    contacts_.clear();
     placements_.clear();
     for (const auto &p : allPlacements_)
         if (p.vegetationLevel <= vegetationDensity_)
@@ -386,6 +387,7 @@ void WesternScene::generate(const Arena &arena) {
                     for(auto site:canyonEncounter::cover(r.kind)) {
                         const auto asset=site.x>0?WesternAsset::Barrel:WesternAsset::RockA;
                         placements_.push_back({asset,canyonEncounter::coverBox(r,site),yaw,false,r.room});
+                        placements_.back().contact=CanyonContact::scenery(r.world(site.x,h,site.y),3.5f);
                     }
                     if(r.kind==0) {
                         // The tank is a four-sided cone of radius 2.25 with
@@ -405,6 +407,7 @@ void WesternScene::generate(const Arena &arena) {
                         auto at=[&](Vector3 p){return add(base,rotateY(p,heading));};
                         const float scale=1.68f,bed=.62f*scale;
                         place(WesternAsset::Cart,at({0,0,.56f*scale}),heading,scale,r.room);
+                        placements_.back().contact=CanyonContact::scenery(base,5);
                         place(WesternAsset::Barrel,at({0,bed,-.55f}),heading,1.15f,r.room);
                         place(WesternAsset::Crate,at({0,bed,.83f}),heading,1.32f,r.room);
                         lantern(at({.89f,2,1.59f}),1,r.room,heading);
@@ -452,6 +455,7 @@ void WesternScene::generate(const Arena &arena) {
                 p.y=0;
                 if (prop.kind==StoryPropKind::Cart) {
                     place(WesternAsset::Cart,p,Pi*.5f,1);
+                    placements_.back().contact=CanyonContact::scenery(p,5);
                     place(WesternAsset::Barrel,add(p,{-.46f,.55f,0}),0,.75f);
                     place(WesternAsset::Sacks,add(p,{.42f,0,1.14f}),-.18f,.93f);
                 } else if (prop.kind==StoryPropKind::Crate) {
@@ -852,6 +856,7 @@ void WesternScene::generateRoomDecorations(const Arena &arena) {
 void WesternScene::updateDrawState(Vector3 focus) {
     updateTerrainOcclusion();
     occluders_.clear();
+    contacts_.clear();
     if (!loaded())
         return;
     for (auto &batch : batches_)
@@ -880,8 +885,10 @@ void WesternScene::updateDrawState(Vector3 focus) {
                 blocked = occlusion_.blocks(modelFor(placement.asset).meshes[mesh], transform);
         if (blocked)
             occluders_.push_back(&placement);
-        else
+        else {
             batches_[index].push_back(transform);
+            if(placement.contact.width>0)contacts_.push_back(placement.contact);
+        }
     }
 }
 void WesternScene::draw(Vector3 focus) {

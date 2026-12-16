@@ -247,6 +247,7 @@ void plantWindows(const char *file) {
     std::ofstream out;
     if(file)out.open(file);
     int sites=0,passages=0,wideCamps=0;
+    int clusters=0,groundShrubs=0,extraShrubs=0;
     for(int seed:{42,1,2,3,5,10,13,22,36,52,72,73,76,129,255,879})
         for(int rooms:{0,9})for(int scale:{75,110,150}) {
             Arena a;
@@ -266,7 +267,30 @@ void plantWindows(const char *file) {
             if(file)out<<"room "<<seed<<" "<<rooms<<" "<<scale<<" "<<c.x<<" "<<c.z<<" "<<fire.x<<" "
                        <<fire.z<<" "<<site.bounds.max.x-c.x<<" "<<site.bounds.max.z-c.z<<"\n";
             int shrubs=0,grass=0,under=0;
+            int pebbles=0;
             for(const auto &p:m.decorations) {
+                using K=CanyonDecorationKind;
+                // canyon.js never shades a loose floor pebble or a plant
+                // on a shelf. thicket() emits four rocks per shared disc.
+                float width=0;
+                if(pebbles) {
+                    check(p.zone==CanyonZone::CliffBase && p.kind==K::Rock && !p.vegetationTier,
+                          "incomplete rock group");
+                    --pebbles;
+                } else if(p.zone==CanyonZone::CliffBase) {
+                    if(p.kind==K::Rock) {
+                        width=1.5f*p.span;
+                        pebbles=3;
+                        ++clusters;
+                    } else {
+                        check(p.kind==K::Shrub,"unexpected thicket root");
+                        width=p.span*3/(3.46f*.66f);
+                        if(p.vegetationTier)++extraShrubs;
+                        else ++groundShrubs;
+                    }
+                } else if(p.kind==K::Grass)width=1.3f;
+                else if(p.kind==K::Cactus)width=2.4f;
+                check(std::abs(p.contactWidth-width)<.000001f,"incorrect ground shadow diameter");
                 if(p.vegetationTier)continue;
                 const auto point=p.position;
                 const bool road=std::abs(point.x)<10 && std::abs(point.z)<9;
@@ -280,6 +304,7 @@ void plantWindows(const char *file) {
                 }
                 if(p.kind==CanyonDecorationKind::Grass && planarDistance(point,fire)<7)++grass;
             }
+            check(pebbles==0,"truncated rock group");
             if(seed==42 && rooms==0 && scale==110) {
                 std::cout<<"FIXED 42 passage "<<under<<" scrub "<<shrubs<<" camp grass "<<grass<<"\n";
                 check(under>0 && shrubs>0 && grass>0,"empty start or underpass at the review seed");
@@ -289,6 +314,9 @@ void plantWindows(const char *file) {
             if(scale==150 && grass)++wideCamps;
         }
     check(!file||out.good(),"plant audit export");
+    check(clusters && groundShrubs && extraShrubs,"missing ground shadow cases");
+    std::cout<<"SHADOW "<<clusters<<" four-rock groups, "<<groundShrubs<<" shrubs, "
+             <<extraShrubs<<" extra shrubs\n";
     std::cout<<"SAMPLE "<<sites<<" layouts, "<<passages<<" occupied passages, "
              <<wideCamps<<"/32 largest rooms with grass near camp\n";
     // Individual streams may legitimately leave a gap. Catch a whole

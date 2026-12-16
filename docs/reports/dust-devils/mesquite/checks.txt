@@ -1,0 +1,134 @@
+gallery-report
+All anchors 13799 shade requests 2925 by exclusion [2477  349    4   77   18]
+linux improved 22 of 22 pixels 664851 effect and colour errors [ 6.00476974  3.43661066 21.90143209 23.38732487]
+All anchors 13799 shade requests 2925 by exclusion [2477  349    4   77   18]
+win improved 22 of 22 pixels 664927 effect and colour errors [ 6.00403042  3.43610052 21.84738655 23.34433003]
+
+lamp
+Removed shrubs [x, z, diameter] [ [ 2.6264352033155647, -3.1587658112424712, 1.9277588304877282 ] ]
+
+actors-report
+Source shrub [x, z, width] [2.6264352033155647, -3.1587658112424712, 1.9277588304877282]
+linux mean whole-figure contrast errors [15.64716087 15.67590242]
+win mean whole-figure contrast errors [15.24812609 15.27708684]
+
+web-source
+PASS two viewports, ten steps, all image and comparison links and notes
+
+web-copy
+PASS two viewports, ten steps, all image and comparison links and notes
+
+gallery-repo
+PASS docs/reports/dust-devils/mesquite/compare.html 30 frames, five scenes, three comparisons, 390/1290 widths
+
+gallery-win
+PASS /mnt/e/Roughshod/canyon-transfer/mesquite/Review/scenery/compare.html 30 frames, five scenes, three comparisons, 390/1290 widths
+
+pressure
+Identical entries 150 clears 8
+Idle hits 106 earliest ((42, 7, 5), 32)
+walk minimum 2 all directions 90
+dodge minimum 4 all directions 125
+
+linux
+20: PASS canyon visual determinism, collision invariance, support, water/road clearance and reversible config
+1/2 Test #20: canyon_visual_geometry ...........   Passed   49.90 sec
+21: SHADOW 13103 four-rock groups, 9640 shrubs, 9623 extra shrubs
+21: SAMPLE 96 layouts, 96 occupied passages, 31/32 largest rooms with grass near camp
+2/2 Test #21: canyon_plant_windows .............   Passed   24.75 sec
+100% tests passed out of 2
+before-linux
+PASS mouth-110-native.txt 766 Synty roots
+PASS mouth-75-native.txt 438 Synty roots
+PASS mouth-111-native.txt 816 Synty roots
+PASS mouth-150-native.txt 1365 Synty roots
+PASS west-110-native.txt 630 Synty roots
+PASS west-75-native.txt 393 Synty roots
+PASS west-111-native.txt 664 Synty roots
+PASS west-150-native.txt 1169 Synty roots
+PASS west-110-seed72-native.txt 665 Synty roots
+PASS west-110-seed255-native.txt 683 Synty roots
+PASS ridge-110-floor-native.txt 4258 Synty roots
+after-linux
+PASS mouth-110-native.txt 766 Synty roots
+PASS mouth-75-native.txt 438 Synty roots
+PASS mouth-111-native.txt 816 Synty roots
+PASS mouth-150-native.txt 1365 Synty roots
+PASS west-110-native.txt 630 Synty roots
+PASS west-75-native.txt 393 Synty roots
+PASS west-111-native.txt 664 Synty roots
+PASS west-150-native.txt 1169 Synty roots
+PASS west-110-seed72-native.txt 665 Synty roots
+PASS west-110-seed255-native.txt 683 Synty roots
+PASS ridge-110-floor-native.txt 4258 Synty roots
+linux-focused
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK behind pixels 0 samples 2
+MASK cover pixels 1193 samples 2
+MASK width-853 pixels 1225 samples 2
+MASK width-1368 pixels 1223 samples 2
+MASK width-1920 pixels 1243 samples 2
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK start pixels 1213 samples 2
+MASK breeze pixels 1200 samples 2
+MASK wrap pixels 1266 samples 2
+MASK shift pixels 1328 samples 2
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+linux-actors
+PASS two actors in eight locations each
+PASS two actors at five camp offsets, active and inactive
+PASS eight idle and walking headings, three colour controls and recovery
+
+win
+No detection reported for the current build.
+19: PASS canyon visual determinism, collision invariance, support, water/road clearance and reversible config
+1/2 Test #19: canyon_visual_geometry ...........   Passed   93.35 sec
+20: SHADOW 13103 four-rock groups, 9640 shrubs, 9623 extra shrubs
+20: SAMPLE 96 layouts, 96 occupied passages, 31/32 largest rooms with grass near camp
+2/2 Test #20: canyon_plant_windows .............   Passed   40.95 sec
+100% tests passed, 0 tests failed out of 2
+before-win
+PASS mouth-110-native.txt 766 Synty roots
+PASS mouth-75-native.txt 438 Synty roots
+PASS mouth-111-native.txt 816 Synty roots
+PASS mouth-150-native.txt 1365 Synty roots
+PASS west-110-native.txt 630 Synty roots
+PASS west-75-native.txt 393 Synty roots
+PASS west-111-native.txt 664 Synty roots
+PASS west-150-native.txt 1169 Synty roots
+PASS west-110-seed72-native.txt 665 Synty roots
+PASS west-110-seed255-native.txt 683 Synty roots
+PASS ridge-110-floor-native.txt 4258 Synty roots
+after-win
+PASS mouth-110-native.txt 766 Synty roots
+PASS mouth-75-native.txt 438 Synty roots
+PASS mouth-111-native.txt 816 Synty roots
+PASS mouth-150-native.txt 1365 Synty roots
+PASS west-110-native.txt 630 Synty roots
+PASS west-75-native.txt 393 Synty roots
+PASS west-111-native.txt 664 Synty roots
+PASS west-150-native.txt 1169 Synty roots
+PASS west-110-seed72-native.txt 665 Synty roots
+PASS west-110-seed255-native.txt 683 Synty roots
+PASS ridge-110-floor-native.txt 4258 Synty roots
+win-focused
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK behind pixels 0 samples 2
+MASK cover pixels 1193 samples 2
+MASK width-853 pixels 1225 samples 2
+MASK width-1368 pixels 1223 samples 2
+MASK width-1920 pixels 1243 samples 2
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK start pixels 1213 samples 2
+MASK breeze pixels 1200 samples 2
+MASK wrap pixels 1266 samples 2
+MASK shift pixels 1328 samples 2
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+win-actors
+PASS two actors in eight locations each
+PASS two actors at five camp offsets, active and inactive
+PASS eight idle and walking headings, three colour controls and recovery

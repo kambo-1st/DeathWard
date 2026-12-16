@@ -394,12 +394,16 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
                 }
                 if(p.d<.08 && p.d> -1.55 && random()<.39) {
                     const double s=.24+random()*.64;
+                    const auto root=mesh.decorations.size();
                     if(random()<.42) scrub(Zone::CliffBase,p.x,p.z,s*.66,false);
                     else for(int k=0;k<4;++k) {
                         const double radius=k?s*random()*.54:s;
                         place(Kind::Rock,Zone::CliffBase,p.x+std::sin(k*4)*s,p.z+std::sin(k*2.1)*s,
                               radius*2,radius*.95,random()*tau);
                     }
+                    // thicket() uses the original s for both the shrub and
+                    // the four-stone group. The extra pass skips rocks.
+                    if(root<mesh.decorations.size())mesh.decorations[root].contactWidth=float(3*s);
                 }
             }
             // canyon.js canyon() samples the same central rectangle on
@@ -425,6 +429,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
                         }
                         place(Kind::Grass,Zone::Floor,cx+x,cz+z,.31+2*std::sin(.74)*height,
                               .24+std::cos(.74)*height,0);
+                        mesh.decorations.back().contactWidth=1.3f;
                     }
                 }
             };
@@ -435,6 +440,7 @@ void dressBasin(CanyonAppearance &mesh, const Arena &arena, const std::vector<Sa
                 if(approach(cx+x,cz+z)) continue;
                 const double s=.63+random()*.3;
                 place(Kind::Cactus,Zone::Floor,cx+x,cz+z,2.1*s,3.8*s,random()*1.2-.6);
+                mesh.decorations.back().contactWidth=2.4f;
                 for(int j=0;j<43;++j) random(); // main.js cactus() flowers, crowns, spines
             }
             // The low bank used to sit outside the donor clearing. Continue

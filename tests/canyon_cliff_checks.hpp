@@ -7,6 +7,7 @@
 #include "world/CanyonMesaDressing.hpp"
 #include "world/CanyonPlan.hpp"
 #include "render/PostProcess.hpp"
+#include "render/ParticleEffects.hpp"
 #include "render/WesternScene.hpp"
 #include "rlgl.h"
 #include <fstream>
@@ -119,15 +120,39 @@ struct CanyonCliffCapture {
     // real uploaded positions before removing landmarks for the matched view.
     static void exportScatter(WesternScene &scene,const Arena &arena,const std::filesystem::path &file) {
         const auto &mesh=*arena.canyon->basin();
+        // Test a live density change before isolating the source survey.
+        // A missing root must leave neither a floating crown nor a dark disc.
+        for(int density:{0,100,250,500,250}) {
+            scene.setVegetationDensity(density);
+            int plants=0;
+            for(const auto &p:scene.placements()) {
+                if(p.contact.width==0)continue;
+                if(isCrown(p.asset) || p.vegetationLevel>density ||
+                   p.contact.center.y<p.bounds.min.y-.00001f)
+                    throw std::runtime_error("Detached scenery shadow");
+                plants+=isVegetation(p.asset);
+            }
+            const auto expected=std::count_if(scene.allPlacements_.begin(),scene.allPlacements_.end(),
+                [&](const auto &p){return isVegetation(p.asset) && p.vegetationLevel<=density && p.contact.width>0;});
+            if(plants!=expected || (density==0 && plants) || (density>=250 && !plants))
+                throw std::runtime_error("Shadow density mismatch");
+        }
         std::ofstream out(file);
+        std::ofstream shade(file.parent_path()/(file.stem().string()+"-shade.txt"));
+        shade<<std::setprecision(10);
         out<<std::setprecision(10);
         size_t used=0,roots=0;
         for(const auto &d:mesh.decorations) {
             if(d.vegetationTier) continue;
             out<<d.room<<" "<<int(d.kind)<<" "<<int(d.zone)<<" "<<d.position.x<<" "<<d.position.z
                <<" "<<d.span<<" "<<d.height<<" "<<d.yaw<<" "<<int(d.excluded)<<"\n";
+            if(d.contactWidth>0)
+                shade<<d.room<<" "<<d.position.x<<" "<<d.position.z<<" "<<d.contactWidth<<" "<<int(d.excluded)<<"\n";
             if(d.excluded!=CanyonDecoration::Exclusion::None) continue;
             const auto &p=scene.placements_.at(used++);
+            if(p.contact.width!=d.contactWidth || (p.contact.width>0 &&
+               (p.contact.center.y!=.012f || planarDistance(p.contact.center,d.position)>.00001f)))
+                throw std::runtime_error("Incorrect scenery shadow");
             const auto root=mul(add(p.bounds.min,p.bounds.max),.5f);
             if(p.decorationRoom!=d.room || isVegetation(p.asset)!=(d.kind!=CanyonDecorationKind::Rock) ||
                planarDistance(root,d.position)>.00005f || p.bounds.min.y>d.position.y+.00001f ||
@@ -141,7 +166,7 @@ struct CanyonCliffCapture {
                     throw std::runtime_error("Crown lost its root");
             }
         }
-        if(!out || used==0) throw std::runtime_error("No native dressing");
+        if(!out || !shade || used==0) throw std::runtime_error("No native dressing");
         scene.placements_.resize(used);
         std::cout<<"PASS "<<file.filename().string()<<" "<<roots<<" Synty roots\n";
     }
@@ -177,6 +202,8 @@ struct CanyonCliffCapture {
         views<<std::setprecision(10)<<"[\n";
         bool first=true;
         PostProcess post;
+        ParticleEffects effects;
+        if(scatter && !effects.load()) throw std::runtime_error("Cannot load soft shadow texture");
         Shader solid=LoadShaderFromMemory(nullptr,"#version 330\nuniform float value; out vec4 finalColor; void main(){finalColor=vec4(vec3(value),1.);}");
         const int color=GetShaderLocation(solid,"value");
         const float white=1;
@@ -234,7 +261,11 @@ struct CanyonCliffCapture {
                     verifyDressing(scene,arena,locations);
                 }
                 const std::string id=(scale?"floor-":generated?"ridge-":elevated?"west-":"mouth-")+std::to_string(percent)+suffix;
-                if(scatter) exportScatter(scene,arena,out/(id+"-native.txt"));
+                if(scatter) {
+                    effects.prepareMission(*game.run,game.camera,{});
+                    if(!effects.canyonGlow().id)throw std::runtime_error("Missing soft shadow texture");
+                    exportScatter(scene,arena,out/(id+"-native.txt"));
+                }
                 else scene.placements_.clear();
                 auto &chunks=scene.terrain_;
                 std::erase_if(chunks,[](auto &part) {
@@ -295,7 +326,11 @@ struct CanyonCliffCapture {
                     BeginMode3D(camera);
                     post.sandstorm(0,0);
                     post.basinLight(sun.texture(),sun.shadowMatrix(),CanyonLight::at(target).sun);
-                    if(scatter) scene.draw(target);
+                    if(scatter) {
+                        scene.draw(target);
+                        if(scene.contacts().empty())throw std::runtime_error("Empty scenery shadow pass");
+                        post.drawContacts(scene.contacts(),effects.canyonGlow(),CanyonLight::at(target).fog);
+                    }
                     else scene.drawTerrain(target);
                     EndMode3D();
                     post.end();

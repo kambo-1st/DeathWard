@@ -834,7 +834,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             p.y+=CanyonFooting::BoardTop*CanyonFooting::boardWeight(*terrain->ford,p);
         const Vector3 extent{2.7f*scale,.012f*scale,2.7f*scale};
         if(actorVisibility.camera({sub(p,extent),add(p,extent)}))
-            contacts.push_back({p,scale,visibility});
+            contacts.push_back(CanyonContact::actor(p,scale,visibility));
     };
     if(canyonView && playerModel_.loaded()) {
         auto feet=run.player.position;
@@ -1332,8 +1332,14 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     lighting.beginPrimitives();
     DrawPlane({camera.target.x, canyon ? -3.f : -.5f, camera.target.z}, {220, 220}, theme.backdrop);
     lighting.endPrimitives();
-    if (westernScene_.loaded() || westernScene_.terrainReady())
+    if (westernScene_.loaded() || westernScene_.terrainReady()) {
         westernScene_.draw(run.player.position);
+        if(canyonView)for(const auto &spot:westernScene_.contacts()) {
+            const Vector3 extent{spot.width*.5f,0,spot.width*.5f};
+            if(actorVisibility.camera({sub(spot.center,extent),add(spot.center,extent)}))
+                contacts.push_back(spot);
+        }
+    }
     if(fireScene)postProcess_.drawCamp(*fireScene,missionEffects_.canyonGlow());
     lighting.beginPrimitives();
     auto floor = [&](Box box, Color color) {

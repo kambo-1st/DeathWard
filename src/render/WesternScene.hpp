@@ -1,5 +1,6 @@
 #pragma once
 #include "core/VisualSettings.hpp"
+#include "render/CanyonContact.hpp"
 #include "render/CanyonLantern.hpp"
 #include "render/CanyonWater.hpp"
 #include "render/GroundSurface.hpp"
@@ -68,6 +69,7 @@ struct WesternPlacement {
     int decorationRoom = -1; // Small cosmetic props: no collision or mouse-aim surface.
     float naturalScale = 0;  // Positive: preserve native proportions at any yaw.
     int vegetationLevel = 0; // Visible at this density percentage; 0 is non-vegetation.
+    CanyonContact contact{};
 };
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
@@ -112,6 +114,7 @@ class WesternScene {
         return canyonAppearance_ ? &*canyonAppearance_ : nullptr;
     }
     const auto &crossingLanterns() const { return crossingLanterns_; }
+    const auto &contacts() const { return contacts_; }
     const auto &terrainChunks() const {
         return terrain_;
     }
@@ -142,6 +145,7 @@ class WesternScene {
     std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches_;
     std::vector<WesternPlacement> placements_;
     std::vector<CanyonLantern> crossingLanterns_;
+    std::vector<CanyonContact> contacts_;
     std::vector<WesternPlacement> allPlacements_;
     int vegetationDensity_ = VisualSettings{}.vegetation;
     std::vector<const WesternPlacement *> occluders_;

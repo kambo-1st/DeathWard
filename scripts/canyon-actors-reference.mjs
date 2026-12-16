@@ -96,6 +96,52 @@ window.review={
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(input,'actors.json'),'utf8'));
+// In the original layout a low shrub is visible behind the pursuer at the
+// bridge. Isolate that shrub and its own shadow without moving either actor,
+// changing the generation stream or disturbing the transparent deck.
+if(process.argv.includes('--lamp-control')) {
+  assert.ok(!noContact && !process.argv.includes('--camp-control'));
+  const lamp=views.filter(v=>v.name==='coat-lamp'||v.name==='bee-lamp');
+  assert.equal(lamp.length,2);
+  const dropBush=files=>{
+    const call='if (random() < 0.42) scrub(g, x, 0, z, s * 0.66, false);';
+    const code=files.get('/canyon.js');
+    assert.equal(code.split(call).length,2);
+    files.set('/canyon.js',code.replace(call,`
+      if (random() < 0.42) {
+        const index=g.children.length-1;
+        scrub(g,x,0,z,s*.66,false);
+        const u=node.x+x-crossing.x, v=node.z+z-crossing.z;
+        if(Math.hypot(u-3,v+4)<2.5) {
+          const parts=g.children.slice(index);
+          if(parts.length!==13 || parts[0].position.y!==.012)throw Error('Unexpected root');
+          g.remove(...parts);
+          (window.lampRoots??=[]).push([u,v,s*3]);
+        }
+      }`));
+  };
+  for(const control of [false,true])await inspectSource(root,hook,async page=>{
+    if(control){
+      const roots=await page.evaluate(()=>window.lampRoots??[]);
+      console.log('Removed shrubs [x, z, diameter]',roots);
+      assert.equal(roots.length,1);
+      fs.writeFileSync(path.join(out,'lamp-root.json'),JSON.stringify(roots[0])+'\n');
+    }
+    for(const v of lamp) {
+      const {photo,metadata,mask,turn}=await page.evaluate(v=>window.review.view(v),v);
+      assert.equal(metadata.alpha,.19);
+      assert.equal(metadata.depthWrite,false);
+      assert(Math.hypot(...metadata.feet.map((p,j)=>p-v.feet[j]))<.003);
+      for(const [suffix,uri] of [['-mask',mask],['-turn',turn]]) {
+        const file=path.join(out,v.name+'-lamp'+suffix+'.png');
+        if(control)assert.ok(fs.readFileSync(file).equals(Buffer.from(uri.split(',')[1],'base64')));
+        else png(file,uri);
+      }
+      png(path.join(out,v.name+(control?'-lamp-control':'-lamp-full')+'.png'),photo);
+    }
+  },42,undefined,control?dropBush:undefined);
+  process.exit(0);
+}
 // A diagnostic second render of the entrance. Generate the same shrubs and
 // consume the same random draws before detaching them and their ground shade.
 // Never overwrite the original reference with the control.

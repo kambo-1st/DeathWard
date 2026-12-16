@@ -101,10 +101,13 @@ import {seed} from "./lights.js";
 import {canyon} from "./habitat.js";
 const pi=Math.PI, rand=()=>window.variation(), range=(a,b)=>a+rand()*(b-a);
 const cache={},geos={};
+${slice(main,'function paint(size, draw)','const timber = paint')}
+${slice(main,'const shade = new T.MeshBasicMaterial','const glows =')}
 ${slice(main,'function group(parent','let world = group()')}
 ${slice(main,'function mesh(g,','let light = new')}
 ${slice(main,'function cactus(g,','function grass(g,')}
 export function scatter(scene,v) {
+  const shadows=[], planes=[];
   const anchors=[], sites=v.habitats.map(([x,z,rx,rz,upper])=>({x,z,rx,rz,upper}));
   sites.forEach((site,id)=>{
     if(site.upper) return;
@@ -117,7 +120,13 @@ export function scatter(scene,v) {
       return row;
     };
     seed(v.seed^Math.imul(id,0x9e3779b9)^0x54484943);
-    canyon(g,{...site,sites,nx,nz},()=>{},(parent,x,z,s)=>{
+    canyon(g,{...site,sites,nx,nz},(parent,x,z,size)=>{
+      shadow(parent,x,z,size);
+      const plane=parent.children.at(-1);
+      if(plane.material!==shade || plane.position.y!==.012)throw Error('Unexpected root shade');
+      shadows.push([id,site.x+plane.position.x,site.z+plane.position.z,plane.scale.x]);
+      planes.push(plane);
+    },(parent,x,z,s)=>{
       cactus(parent,x,z,s);
       const plant=parent.children.at(-1);
       plant.traverse(m=>m.isPlant=true);
@@ -125,7 +134,7 @@ export function scatter(scene,v) {
       g.anchor(3,x,z,2.1*s,3.8*s,plant.rotation.y);
     });
   });
-  return anchors;
+  return {anchors,shadows,planes};
 }
 `;
 const files = new Map([
@@ -157,7 +166,7 @@ try {
   await page.goto('http://cliffs.local/');
   for(const view of JSON.parse(fs.readFileSync(path.join(output,'views.json')))) {
     // Repeat the same controlled road geometry with each seed's own mesa profiles.
-    const {photo,mask,points,walls,anchors,plants}=await page.evaluate(async v=>{
+    const {photo,mask,points,walls,anchors,plants,shadows,control}=await page.evaluate(async v=>{
       const T=await import('three');
       const {isolate}=await import('/trail.js');
       const {add,seed}=await import('/lights.js');
@@ -217,9 +226,19 @@ try {
       ground.rotation.x=-Math.PI/2;
       ground.receiveShadow=true;
       scene.add(ground);
-      const plants=v.habitats ? (await import('/plants.js')).scatter(scene,v) : null;
-      lens(renderer,scene,camera,sun)(0,P);
+      const dressing=v.habitats ? (await import('/plants.js')).scatter(scene,v) : null;
+      const plants=dressing?.anchors, shadows=dressing?.shadows;
+      const render=lens(renderer,scene,camera,sun);
+      render(0,P);
       const photo=renderer.domElement.toDataURL();
+      // Isolate main.js shadow() while retaining the same random draws,
+      // sunlight, camera and meshes. A plane must never join a plant mask.
+      let control;
+      if(dressing) {
+        for(const plane of dressing.planes) plane.removeFromParent();
+        render(0,P);
+        control=renderer.domElement.toDataURL();
+      }
       scene.fog=null;
       renderer.shadowMap.enabled=false;
       const white=new T.MeshBasicMaterial({side:T.DoubleSide});
@@ -231,10 +250,14 @@ try {
       scene.traverse(m=>{ if(m.isMesh) m.geometry.dispose(); });
       sun.shadow.dispose();
       const anchors=v.name==='west-110' ? (await import('/dressing.js')).anchors(sides) : null;
-      return {photo,mask,points,walls,anchors,plants};
+      return {photo,mask,points,walls,anchors,plants,shadows,control};
     },view);
     if(anchors) fs.writeFileSync(path.join(output,'mesa-dust-devils.txt'),anchors.map(a=>a.join(' ')).join('\n')+'\n');
     if(plants) fs.writeFileSync(path.join(output,view.name+'-source.txt'),plants.map(a=>a.join(' ')).join('\n')+'\n');
+    if(shadows) {
+      fs.writeFileSync(path.join(output,view.name+'-source-shade.txt'),shadows.map(a=>a.join(' ')).join('\n')+'\n');
+      fs.writeFileSync(path.join(output,view.name+'-dust-devils-control.png'),Buffer.from(control.split(',')[1],'base64'));
+    }
     if(points) fs.writeFileSync(path.join(output,view.name+'-dust-devils.xyz'),Buffer.from(points,'base64'));
     if(walls) fs.writeFileSync(path.join(output,view.name+'-dust-devils.walls'),Buffer.from(walls,'base64'));
     for(const [suffix,uri] of [['',photo],['-mask',mask]])
