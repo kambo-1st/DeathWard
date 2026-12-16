@@ -21,7 +21,7 @@
 
 **16 December · All ten areas are playable in [Rimrock](reports/dust-devils/rimrock/README.md).** Open `E:\Roughshod\canyon-transfer\rimrock\Play Canyon.cmd` for the integrated expedition. On Linux use `build/rimrock/deathward --canyon-expedition --seed 42 --short-dev`. Use the saves supplied with this build. **Review.html** in the Windows folder opens ten checks and exports notes. [Implementation and evidence by decision](#implementation-status).
 
-**Verified on Windows and Linux.** Each passed 26 selected canyon tests (two Windows timeouts passed on retry) and five campaign replays covering 32 floors, 229 fights and 388 room visits. The [Linux](reports/dust-devils/rimrock/linux.txt) and [Windows](reports/dust-devils/rimrock/win.txt) logs include crossings, navigation, HUD and fire damage. On each desktop three hits extinguished the entrance fire. All 14 other tested fires went out as well. Use **Play Camp.cmd** or **Play Fireplaces.cmd** to try it. Visual approval remains open.
+**Verified on Windows and Linux.** Each passed [all 40 canyon tests](reports/dust-devils/rimrock/acceptance.md#test-results) (two Windows timeouts passed on retry) and five campaign replays covering 32 floors, 229 fights and 388 room visits. The [Linux](reports/dust-devils/rimrock/linux.txt) and [Windows](reports/dust-devils/rimrock/win.txt) logs include crossings, navigation, HUD and fire damage. On each desktop three hits extinguished the entrance fire. All 14 other tested fires went out as well. Use **Play Camp.cmd** or **Play Fireplaces.cmd** to try it. Visual approval remains open.
 
 ### What remains
 
@@ -30,13 +30,25 @@
 - **Maps.** The [selected trail](reports/dust-devils/sepia/compare.html) is closer in colour in 114 of 120 views. Combined line and shadow overlap still drops to 88.31% at 640 × 480. The lowest [quick map overlap](reports/dust-devils/sepia/mini.tsv) is 94.353%. Edges, shadows and fog still differ at some window sizes.
 - **Play review.** The ten checks in **Review.html** cover scenery, both river types with bridges and waterfalls, stairs, movement, firing sound, HUD cues, map navigation and later fights. The automated replays cannot decide whether these look, sound or feel right.
 
+### What to check in one playthrough
+
+Start with **Play Canyon.cmd**. This starts the main executable in canyon expedition mode with a dedicated save. The regular hub and the GDS booth route still use their original layouts. The optional launchers below open specific situations without advancing that save. See the [checks by decision](reports/dust-devils/rimrock/acceptance.md) for what the tests already cover.
+
+1. Shoot the campfire and walk through its spent ring. Leave camp for the first fight. Check the firing sound, character visibility, controls and HUD while dodging.
+2. Follow the tracks through a passage and onto the stairs. Watch where the cliff meets the upper floor and how the character reads under the bridge. Check the waterfall and the approaches to the footbridge.
+3. After clearing a second room, press **M** and travel back. Look for an unreadable marker or path. Return to the cleared room and continue toward the boss.
+4. Collect the boss reward and descend. Check the pacing of the next fight and whether health, items and money carry over.
+
+<details>
+<summary>Optional focused checks and comparison images</summary>
+
 **Outlaws on the west stair.** Open **Play Pursuit.cmd**, press **Esc** and follow the red jacket from the rock to the boards. **Play Outlaws.cmd** opens the live encounter. [Compare the first and second outfits](reports/dust-devils/spurs/compare.html#stride). The two upper views show how the road behind the stairs changes when Dust Devils generates the cliffs using Roughshod’s room sizes. The lower views show Quill and Spurs in the same actual expedition.
 
 **Map lettering and travel.** Open **Play Northwest.cmd**, press **Esc**, then **M**. Select **Clearing 6** below the gold boss marker and press **Enter**. Try the return trip. [Compare the dashed trail at the bend](reports/dust-devils/sepia/compare.html#win-outbound-640x480). [Switch between Dust Devils, Felt and Quill](reports/dust-devils/quill/compare.html). The same six preview routes now have automated checks for the order of every room entered on foot.
 
 **Shoot the campfire.** Open **Play Camp.cmd**, press **Esc** and hold the right mouse button while aiming at the flames. In this save three hits put out the fire. Walk through the stones, leave the room and come back. The ring should remain safe. [See the Windows frames](reports/dust-devils/felt/win-camp.webp) or [the Linux frames](reports/dust-devils/felt/linux-camp.webp). **Play Fireplaces.cmd** opens seven ordinary fires. Earlier builds such as [Prism](reports/dust-devils/prism/README.md) left the entrance burning indefinitely.
 
-**Cliff lighting.** In **Play Junction.cmd** follow the bend, then inspect the stair lip in **Play Perch.cmd**. [Compare the screenshots](reports/dust-devils/relief/compare.html#mouth-110). The reference browser allocates four samples per pixel when Dust Devils requests two. The Original canyon view now uses that measured coverage where supported. The [sand boundary at the shelves](reports/dust-devils/relief/compare.html#shelves-110-outline) includes Roughshod’s textured ground. [Prism](reports/dust-devils/prism/compare.html) shows the earlier change to averaging light before lens filtering.
+**Cliff lighting.** In **Play Junction.cmd** follow the bend, then inspect the stair lip in **Play Perch.cmd**. [Compare the screenshots](reports/dust-devils/rimrock/compare.html#mouth-110). The reference browser allocates four samples per pixel when Dust Devils requests two. The Original canyon view now uses that measured coverage where supported. The [sand boundary at the shelves](reports/dust-devils/relief/compare.html#shelves-110-outline) includes Roughshod’s textured ground. [Prism](reports/dust-devils/prism/compare.html) shows the earlier change to averaging light before lens filtering.
 
 **Light at the trestle.** Open **Play Crossing.cmd** and walk underneath, then up the stairs. [Compare the four lanterns](reports/dust-devils/wick/compare.html). The housing and glass now fade with the deck, while their glow stays visible. The measured colour difference at the fixtures fell in all 21 matched views on each platform.
 
@@ -44,14 +56,16 @@
 
 **Plateau mesh.** [Switch between Dust Devils, Pocket and Cornice](reports/dust-devils/cornice/compare.html). Turn on **Mesh** to inspect the top faces and **Wall columns** to see where their edges meet the cliff. [All 840 source triangles](reports/dust-devils/cornice/caps.tsv) match in order on the 56 sampled plateaus. Cornice adds 1,685 narrow triangles along the outer edges to keep all 2,637 wall joins closed. The separate collision mesh retains the earlier subdivision.
 
-[Cliff rendering](reports/dust-devils/cornice/README.md) · [Character contrast](reports/dust-devils/felt/compare.html#west-span) · [Map shadows](reports/dust-devils/umber/compare.html) · [Quick map](reports/dust-devils/ink/compare.html) · [Compact HUD](reports/dust-devils/pocket/compare.html)
+[Cliff rendering](reports/dust-devils/rimrock/README.md) · [Character contrast](reports/dust-devils/spurs/compare.html#stride) · [Map shadows](reports/dust-devils/sepia/compare.html) · [Quick map](reports/dust-devils/tracer/compare.html) · [Compact HUD](reports/dust-devils/pocket/compare.html)
 
 | What still needs a decision in play | Start here |
 | --- | --- |
 | River joins, cliff edges and bridge visibility while moving | **Play Perch.cmd**, **Play Boundary.cmd**, **Play River.cmd**, **Play Span.cmd** |
 | Character contrast at the lantern, wagon and stair | **Play Crossing.cmd**, **Play Camp.cmd**, **Play Pursuit.cmd** |
-| Route readability and map shadows | **Play Outlaws.cmd**, **Play Northwest.cmd** and [the route comparison](reports/dust-devils/umber/compare.html) |
+| Route readability and map shadows | **Play Outlaws.cmd**, **Play Northwest.cmd** and [the route comparison](reports/dust-devils/sepia/compare.html) |
 | Compact HUD, attack cues and late combat | **Play Guardian.cmd**, **Play Ambush.cmd**, **Play Late Floors.cmd** |
+
+</details>
 
 <details>
 <summary>Previous playable builds and evidence, through Pocket</summary>

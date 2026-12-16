@@ -1,0 +1,80 @@
+13 scale 0.75 floors 5 visited 61 crossings 114 locked 11 keys 13
+13 scale 1.1 floors 5 visited 61 crossings 114 locked 11 keys 13
+13 scale 1.5 floors 5 visited 61 crossings 114 locked 11 keys 13
+15 scale 1.5 floors 8 visited 99 crossings 193 locked 19 keys 21
+2 scale 0.75 floors 6 visited 72 crossings 129 locked 13 keys 15
+2 scale 1.1 floors 6 visited 72 crossings 129 locked 13 keys 15
+2 scale 1.5 floors 6 visited 72 crossings 129 locked 13 keys 15
+3 scale 0.75 floors 4 visited 48 crossings 90 locked 8 keys 10
+3 scale 1.1 floors 4 visited 48 crossings 90 locked 8 keys 10
+3 scale 1.5 floors 4 visited 48 crossings 90 locked 8 keys 10
+42 scale 0.75 floors 7 visited 84 crossings 153 locked 16 keys 18
+42 scale 1.1 floors 7 visited 84 crossings 153 locked 16 keys 18
+42 scale 1.5 floors 7 visited 84 crossings 153 locked 16 keys 18
+879 scale 0.75 floors 8 visited 99 crossings 187 locked 19 keys 21
+879 scale 1.1 floors 8 visited 99 crossings 187 locked 19 keys 21
+879 scale 1.5 floors 8 visited 99 crossings 187 locked 19 keys 21
+FIT 10 floor 3 room 11 area 32 x 36 yard 32 x 36 scale 1,1
+FIT 19 floor 3 room 12 area 36 x 36 yard 32.4 x 32.4 scale 0.9,0.9
+FIT 38 floor 3 room 12 area 40 x 32 yard 36 x 28.8 scale 0.9,0.9
+FIT 44 floor 4 room 12 area 32 x 40 yard 32 x 40 scale 1,1
+FIT 57 floor 3 room 12 area 36 x 32 yard 28.8 x 25.6 scale 0.8,0.8
+FIT 58 floor 4 room 12 area 36 x 36 yard 27.9 x 27.9 scale 0.775,0.775
+FIT chute board 0.0853286 knee 0.0520834
+FIT deck board 0.0162063 knee 0
+FIT stairs board 0.247452 knee 0
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+PASS 116 hat facets, eight headings and two unpainted states
+PASS 14 lit and 14 spent fireplace approaches
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS 17 cliff joins and 3 shared channels
+PASS 17 original positions and 23 native extra bodies across five upper encounters
+PASS 20 actual generated fights, clearances and available descents
+PASS 30 canyon actors, 1440 poses, attachments, lanes and bounds
+PASS 3062 configured floors across 512 seeds; 8 supported boss identities
+PASS 4 preview routes, combat seals, key lock, one-way descent, disabled ride and discovery
+PASS 40 generated floors
+PASS 570 jacket faces and five player views beside the active campfire
+PASS 78 continuous surveys
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS Q discovery, automatic entry, no bounce, save/load, automatic return deep
+PASS Q discovery, automatic entry, no bounce, save/load, automatic return mine
+PASS arrival, sealed retreat, pursuit, dodge, no auto-fire and dormant neighbour
+PASS canyon motion 839 inputs
+PASS canyon visual determinism, collision invariance, support, water/road clearance and reversible config
+PASS custom boss retirement, supported replacement lifecycle and legacy entry guards
+PASS diagonal stair poses 2272 flat passes 104
+PASS extinguished entrance in 3 shots, partial and spent saves, light off
+PASS generated camp, disk resume, live and exported 0/1/3 half-hearts
+PASS inventory and both map controls at 1024 x 640 with 12 items, charm and live boss
+PASS inventory and both map controls at 1024 x 768 with 12 items, charm and live boss
+PASS inventory and both map controls at 1280 x 800 with 12 items, charm and live boss
+PASS inventory and both map controls at 1368 x 797 with 12 items, charm and live boss
+PASS inventory and both map controls at 1920 x 1080 with 12 items, charm and live boss
+PASS inventory and both map controls at 640 x 480 with 12 items, charm and live boss
+PASS map inputs, frozen state, fog, reveal, PNG exports and zoom
+PASS native daylight soil and tracks with both ground detail settings
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+PASS population rollback, eight west enemies, player clearance and five damage-free ticks
+PASS replay seed 10 floors 6 fights 43 visits 72
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS replay seed 5 floors 5 fights 36 visits 61
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS solid lip blocks sight and incoming and outgoing damage
+PASS stair inputs 5172 poses
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS two-key door, refused short payment, entered and returned
+PASS walked under bridge, ground encounter hp 5
+YARD hornfel_special_5224 pits 0 open centres 0 samples 11706 in rock at entrances 171
+YARD hornfel_special_5224 pits 0 open centres 0 samples 12096 in rock at entrances 198
+YARD hornfel_special_5225 pits 12 open centres 4 samples 11940 in rock at entrances 57
+YARD hornfel_special_5225 pits 12 open centres 4 samples 12684 in rock at entrances 108
+YARD hornfel_special_5228 pits 0 open centres 0 samples 12192 in rock at entrances 93
+YARD hornfel_special_5229 pits 7 open centres 7 samples 13344 in rock at entrances 90
+downhill RMB speed=8.4 range=11 dealt=11.2 received=1
+downhill direction speed=8.4 range=11 dealt=11.2 received=1
+uphill RMB speed=8.4 range=11 dealt=11.2 received=1
+uphill direction speed=8.4 range=11 dealt=11.2 received=1

@@ -1,0 +1,41 @@
+Suite	Linux pass (sec)	Windows pass (sec)	Notes
+canyon_actors	115.08	93.01	First pass
+canyon_atlas	22.40	17.58	First pass
+canyon_bosses	13.32	39.71	First pass
+canyon_camera	11.55	11.53	First pass
+canyon_camp	15.56	14.33	First pass
+canyon_completion	49.56	91.17	First pass
+canyon_crossing	2.37	2.45	First pass
+canyon_dust	10.75	4.69	First pass
+canyon_eight_floor_replay	66.95	106.55	First pass
+canyon_encounter	12.46	21.21	First pass
+canyon_expedition	direct	direct	Direct test executable, see settings.txt
+canyon_fire_walk	1.63	3.67	First pass
+canyon_firelight	5.34	2.95	First pass
+canyon_floor	29.20	48.61	First pass
+canyon_floor_sweep	83.63	126.69	First pass
+canyon_ford	47.59	56.59	First pass
+canyon_junction	9.60	13.07	First pass
+canyon_mines	28.38	32.42	First pass
+canyon_orbit_completion	37.77	74.51	First pass
+canyon_plant_windows	26.10	42.10	First pass
+canyon_rail_clearance	23.64	43.89	First pass
+canyon_rail_completion	56.12	107.13	First pass
+canyon_resize	8.10	23.71	First pass
+canyon_river_atlas	59.24	67.51	First pass
+canyon_river_coverage	3.07	7.39	First pass
+canyon_river_key	2.33	5.49	First pass
+canyon_river_map	57.35	49.78	First pass
+canyon_river_seams	105.05	107.95	Windows timed out initially, same executable passed on retry
+canyon_river_stair	2.63	6.25	First pass
+canyon_river_turn	4.76	12.97	First pass
+canyon_rivers	15.88	53.38	First pass
+canyon_roads	7.57	22.27	First pass
+canyon_route_perimeter	6.83	8.46	First pass
+canyon_route_preview	6.53	8.26	First pass
+canyon_route_trip	8.50	11.30	First pass
+canyon_six_floor_replay	69.76	68.17	Windows timed out initially, same executable passed on retry
+canyon_soil	2.54	2.59	First pass
+canyon_travel	90.10	140.43	First pass
+canyon_visibility	5.08	2.85	First pass
+canyon_visual_geometry	52.76	81.52	First pass

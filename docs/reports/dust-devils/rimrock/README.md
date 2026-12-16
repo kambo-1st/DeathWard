@@ -35,7 +35,7 @@ The scale runs from 0 to 255. The edge is the three-by-three neighbourhood of th
 
 [Windows logs](win.txt) · [Linux logs](linux.txt) · [Review all ten areas](../review.html)
 
-Each desktop passed 26 selected canyon tests. The first Windows run reported two timeouts after a gap of nearly nine hours. Both passed separately on the same executables. The five campaign replays covered 32 floors, 229 fights and 388 public room visits. The two Roughshod river types retained 16 boundary and 20 interior checks. Three shots put out the entrance fire. All 14 other fire targets went out in three or four shots. The first standalone checkpoint recheck could not open its list. Recreating the list from the ten late-floor slots and the ambush restored that check. Both systems reopened all 11 checkpoints. The visitor flow, tuning, private saves and late-floor launches are included in the logs.
+Each desktop passed [all 40 canyon tests](acceptance.md#test-results), including the original group of 26. The first Windows run reported two timeouts after a gap of nearly nine hours. Both passed separately on the same executables. The five campaign replays covered 32 floors, 229 fights and 388 public room visits. The two Roughshod river types retained 16 boundary and 20 interior checks. Three shots put out the entrance fire. All 14 other fire targets went out in three or four shots. The first standalone checkpoint recheck could not open its list. Recreating the list from the ten late-floor slots and the ambush restored that check. Both systems reopened all 11 checkpoints. The visitor flow, tuning, private saves and late-floor launches are included in the logs.
 
 ### Fresh experiment and resume
 
