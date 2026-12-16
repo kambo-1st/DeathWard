@@ -34,6 +34,10 @@ try {
         foreach ($mode in @('--canyon-ford', '--canyon-sites', '--canyon-travel-review')) {
             & $tests $mode $sites
             if ($LASTEXITCODE) { throw "$mode failed with code $LASTEXITCODE" }
+            if ($mode -eq '--canyon-sites') {
+                # The seed 42 trip also exports a descent.png map preview.
+                Rename-Item -LiteralPath "$sites\descent.png" -NewName 'descent-start.png'
+            }
         }
         & $tests --canyon-bank "$stage\landing"
         if ($LASTEXITCODE) { throw "Stair check failed with code $LASTEXITCODE" }
@@ -47,6 +51,7 @@ try {
         'Fireplaces' = 'fires'
         'Route' = 'route'
         'Northwest' = 'northwest'
+        'Descent' = 'descent'
         'Pursuit' = 'pursuit'
         'Perch' = 'perch'
         'Span' = 'span'

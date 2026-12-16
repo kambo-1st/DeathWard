@@ -34,7 +34,7 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Inkwell</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Switchyard</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
@@ -65,10 +65,10 @@ const checks=[
  ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['In motion','current'],['Spillway','watershed'],['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Layouts','minimap'],['Rail yards','rails']]],
  ['Elevation','The bridge and the one-way chute','span','Open Play Span and press Esc. Cross the bridge in both directions. Open Play Chute and dodge downhill over the yellow arrows. Play Stair still opens at the lower landing and Play Crossing shows the road underneath.',[['Bridge and chute','footwork'],['Boots on stairs','sole'],['Stair visibility','boardwalk'],['Diagonal slides','switchback'],['Sliding','foothold'],['Boot contact','footfall'],['Bridge','trestle'],['Landings','cliffs']]],
  ['Camera','Look ahead, shadows and weather','breeze','Change direction in the wind. Check the player against the road and watch how the distant ground, rocks and cacti fade into the haze. Try Play Boundary and Play River with the same zoom.',[['Under the bridge','glint'],['Trail visibility','ochre'],['Canyon light','sunrise'],['Camera','camera'],['Dust','dust'],['Lighting','lighting']]],
- ['Characters','The teal jacket on the west stair','pursuit','Open Play Pursuit and press Esc. Follow the player’s shoulders against the rail as the outlaw approaches. Turn beside the dark cliff. Try Play Camp to see the same coat in firelight.',[['Coat comparison','denim'],['Hat comparison','brim'],['Enemy steps','footholds'],['Bridge and camp','lamplight'],['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
+ ['Characters','The teal jacket on the west stair','pursuit','Open Play Pursuit and press Esc. Follow the player’s shoulders against the rail as the outlaw approaches. Turn beside the dark cliff. Try Play Camp to see the same coat in firelight.',[['Coat comparison','denim'],['Hat comparison','brim'],['Enemy steps','footholds'],['Bridge and camp','lanternlight'],['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge. For live tuning, open Play Crowd.cmd and change Enemy population to 4.',[['Population change','packing'],['Stair poses','actors'],['Camera','camera']]],
  ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Late floors','gauntlet'],['Rail yards','rails'],['Moving cargo','freight']]],
- ['Map','Northwest road after the boss','northwest-inbound','All nine rooms are clear. Press M and select Clearing 6 directly below the gold boss marker. Check the cream dashes near the top edge. Press Enter to walk there, then take the same road back. Play Route.cmd starts the stair and bridge trip. Try both exports there and check that unrevealed mines stay hidden.',[['Northwest comparison','inkwell'],['Route comparison','stencil'],['Map bends','tracer'],['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
+ ['Map','One selection to Clearing 5','descent-map','Play Descent opens a test save with the fights at both ends skipped. Press Esc, then M. Select Clearing 5, the lower checkmark, and press Enter once. Follow the cowboy past the landing to the gap between the rocks. Play Northwest starts the post-boss round trip. Play Route starts the stair and bridge trip.',[['Dust Devils map','switchyard/descent-source.png'],['Linux map','switchyard/descent-linux.png'],['Northwest comparison','inkwell'],['Route comparison','stencil'],['Map bends','tracer'],['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
  ['HUD','Read the boar’s attack and check the map','guardian','Watch for the boar to dip its head before the volley. Try a dodge. Can you tell when to move with visual helpers off? Click Canyon Trails and the minimap, closing each with Esc. Click your item at bottom left and press Tab to return.',[['Boar attack','sundown'],['Map access','compass'],['Earlier HUD','minimap']]]
 ];
 const el=id=>document.getElementById(id);
@@ -77,7 +77,7 @@ document.querySelectorAll('.folder').forEach(e=>e.textContent=folder);
 const moments={
  Cliffs:['Perch','--site perch'],Ground:['Camp','--site camp'],Routes:['River','--site ford'],
  Elevation:['Span','--site span'],Camera:['Dust','--site dust'],Characters:['Pursuit','--site pursuit'],
- Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Northwest','--site northwest'],HUD:['Guardian','--site guardian']
+ Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Descent','--site descent'],HUD:['Guardian','--site guardian']
 };
 const notes=checks.map(([area],i)=>({decision:i+1,area,status:'Unreviewed',notes:''}));
 let i=0;
@@ -91,7 +91,7 @@ function show(index){
  const [area,title,image,look,links]=checks[i];
  el('part').textContent='Decision '+(i+1)+' / 10';
  el('title').textContent=title;
- const build=area==='Cliffs'?'Strata':area==='Characters'?'Denim':['Camera','Ground','Routes'].includes(area)?'Ochre':area==='Elevation'?'Footwork':area==='HUD'?'Sundown':area==='Map'?'Inkwell':'Markers';
+ const build=area==='Cliffs'?'Strata':area==='Characters'?'Denim':['Camera','Ground','Routes'].includes(area)?'Ochre':area==='Elevation'?'Footwork':area==='HUD'?'Sundown':area==='Map'?'Switchyard':'Markers';
  el('full').href=el('shot').src=build.toLowerCase()+'/'+image+'.png';
  el('full').title='Full screenshot from '+build;
  el('shot').alt=title+' in Roughshod';
@@ -105,6 +105,7 @@ function show(index){
  el('linux').textContent='python3 '+command+'build/'+folder;
  el('links').replaceChildren(...links.map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder+'/compare.html';
+  if(folder.endsWith('.png'))a.href=folder;
   if(area==='HUD' && folder==='minimap')a.href='minimap/atlas.html#hud';
   if(label==='Layouts')a.href+='#layouts';
   if(folder==='bedrock')a.href+=area==='Cliffs'?'#shore':'#ford';

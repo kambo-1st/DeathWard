@@ -1,0 +1,49 @@
+Before the change
+FAIL Canyon junction: return trip seed 18 stopped short of the map pin by 26.647791
+SHORT 172 floor 1 from 3 at 14.999976,4.090715,0.000000 target 4 now 13.770730,0.850000,13.865598 error 26.682
+SHORT 18 floor 1 from 3 at 14.999982,4.113325,-0.000000 target 4 now 13.792155,0.850000,13.867514 error 26.6759
+PIN 0.473585,0.850000,36.980679 approach: 3 15.000000,4.113325,4.000000 13.789466,0.850000,13.898390
+TRACE 1 room 3 goal 4 leg 4 rem 0 xyz 14.993040,4.113325,0.079698 cmd 13.789466,0.850000,13.898390
+TRACE 150 room 3 goal 4 leg 4 rem 0 xyz 13.958747,0.850000,11.954748 cmd 13.789466,0.850000,13.898390
+TRACE 159 room 4 goal 4 leg 4 rem 0 xyz 13.896276,0.850000,12.672035 cmd 13.789466,0.850000,13.898390
+TRACE 175 room 4 goal 4 leg 4 rem 0 xyz 13.792155,0.850000,13.867514 cmd none
+TRACE 176 room 4 goal -1 leg -1 rem 0 xyz 13.792155,0.850000,13.867514 cmd none
+SECOND 350 ticks 0.473585,0.850000,36.980679 pin 0
+PIN 0.225150,0.850000,36.853550 approach: 3 15.000000,4.090715,4.000000 13.768763,0.850000,13.887795
+TRACE 1 room 3 goal 4 leg 4 rem 0 xyz 14.992911,4.090715,0.079687 cmd 13.768763,0.850000,13.887795
+TRACE 150 room 3 goal 4 leg 4 rem 0 xyz 13.940274,0.850000,11.953107 cmd 13.768763,0.850000,13.887795
+TRACE 159 room 4 goal 4 leg 4 rem 0 xyz 13.876695,0.850000,12.670291 cmd 13.768763,0.850000,13.887795
+TRACE 175 room 4 goal 4 leg 4 rem 0 xyz 13.770730,0.850000,13.865598 cmd none
+TRACE 176 room 4 goal -1 leg -1 rem 0 xyz 13.770730,0.850000,13.865598 cmd none
+SECOND 352 ticks 0.228207,0.850000,36.852364 pin 0.00327868
+
+linux
+First checkpoint attempt
+FAIL Canyon junction: open descent map
+Input after resume guard
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+Pinned movement reference
+PASS 14 routes, 25 waypoints, maximum error 1.9073486345888568e-7
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+
+win
+First checkpoint attempt
+FAIL Canyon junction: open descent map
+Input after resume guard
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+Pinned movement reference
+PASS 14 routes, 25 waypoints, maximum error 1.9073486345888568e-7
+PASS 839 moves, 15 paths, maximum displacement error 0.00003431290853260264
+
+Seed 18 route with 27 points
+('drop-1280', 27, 0.0001212, 657, 0.862, 0.975647, 0.956098)
+linux vs reopened Linux save excluding fps 0 0
+in route rect excluding panels 0
+win vs reopened Linux save excluding fps 6 501
+in route rect excluding panels 6
+
+Review pages
+source PASS two viewports, ten steps, all image and comparison links and notes
+copy PASS two viewports, ten steps, all image and comparison links and notes

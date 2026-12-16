@@ -5,7 +5,7 @@ namespace junction {
 // commands, then let the live controller walk the whole selected route.
 inline void returnTrips(Game &game,const OverrideProfile &initial) {
     using C=CanyonCrossing;
-    for(int seed:{2,81,5}) {
+    for(int seed:{2,81,5,18,172}) {
         auto profile=initial;
         profile.setValue("canyon.rooms",9);
         profile.setValue("canyon.population",1);
@@ -20,8 +20,10 @@ inline void returnTrips(Game &game,const OverrideProfile &initial) {
         auto &s=*game.run;
         const auto &a=s.arena;
         const int north=a.passages[C::Stairs].rooms[0];
-        const int start=seed==2 ? C::East : seed==81 ? north : a.passages[8].rooms[1];
-        const int goal=seed==2 ? north : seed==81 ? C::West : s.finalRoom();
+        const bool descent=seed==18 || seed==172;
+        const int start=seed==2 || descent ? C::East : seed==81 ? north : a.passages[8].rooms[1];
+        const int goal=descent ? a.passages[C::Chute].rooms[1] :
+                       seed==2 ? north : seed==81 ? C::West : s.finalRoom();
         const auto context="return trip seed "+std::to_string(seed);
         auto clear=[&](int room) {
             s.jumpDebug(room);
@@ -32,10 +34,18 @@ inline void returnTrips(Game &game,const OverrideProfile &initial) {
         clear(start);
         // Stand on the east cap, across the wide lower room, or just
         // inside the last clearing before the boss, respectively.
-        s.player.position=seed==2 ? a.rooms[start].center :
+        s.player.position=start==C::East ? a.rooms[start].center :
                           seed==81 ? Vector3{3,.85f,-37} : a.doorApproach(8,1);
         const auto route=CanyonMap::route(s,goal);
         require(!a.blocked(s.player.position,.48f) && route.size()==(seed==2?2:1),context+" setup");
+        if(descent) {
+            // The one-way landing is inside the room, well short of its
+            // unobstructed pin. The ground path has to go around cover.
+            const auto landing=a.doorApproach(C::Chute,1);
+            const auto pin=a.rooms[goal].center;
+            require(route.front()==C::Chute && !a.blocked(pin,.48f) && distance(landing,pin)>25 &&
+                    !a.path(landing,pin,.48f).empty(),context+" landing and pin");
+        }
         const int clears=s.stats.rooms,keys=s.keys;
         std::vector<int> locks;
         for(int i=0;i<int(a.passages.size());++i) if(a.passages[i].locked)locks.push_back(i);
@@ -47,6 +57,11 @@ inline void returnTrips(Game &game,const OverrideProfile &initial) {
         }
         require(game.canyonMap.walkTo<0 && s.room==goal && s.roomClear && !s.moveDestination() &&
                 s.stats.rooms==clears && s.keys>=keys && !s.dead && game.error.empty(),context+" arrival");
+        if(descent) {
+            const float gap=distance(s.player.position,a.rooms[goal].center);
+            require(gap<.1f,context+" stopped short of the map pin by "+std::to_string(gap));
+            std::cout<<"PIN seed "<<seed<<" after chute gap "<<gap<<std::endl;
+        }
         for(int i:locks)require(a.passages[i].locked,context+" spent a key");
         std::cout<<"PASS "<<context<<" from "<<start<<" to "<<goal<<" in "<<ticks<<" ticks"<<std::endl;
     }

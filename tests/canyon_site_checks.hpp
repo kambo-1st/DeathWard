@@ -397,27 +397,95 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
     }
 }
 
+// Reopen a copy so a checkpoint at the bottom cannot replace the playable
+// start. Use the actual map buttons to request the entire descent once.
+inline void descentReview(Game &game,Renderer &renderer,const std::filesystem::path &out) {
+    using C=CanyonCrossing;
+    auto &s=*game.run;
+    const int goal=s.arena.passages[C::Chute].rooms[1];
+    const auto centre=s.arena.rooms[goal].center;
+    const int clears=s.stats.rooms,keys=s.keys;
+    require(s.room==C::East && s.roomClear && s.expedition.seed==18 &&
+            CanyonMap::route(s,goal)==std::vector<int>{C::Chute},"cleared one-way map route");
+    auto frame=[&](const char *name=nullptr) {
+        BeginDrawing();
+        const auto action=renderer.draw(game);
+        if(name)CanyonCliffCapture::frame(out/name);else EndDrawing();
+        game.perform(action);
+    };
+    auto event=[&](unsigned type,int code,int y=0) {
+        PlayAutomationEvent({0,type,{code,y,0,0}});
+        game.update(Tick);
+        frame();
+    };
+    auto &map=game.canyonMap;
+    // Let the resume key release before the first map input.
+    game.update(Tick);
+    frame();
+    require(game.exhibition->inputReady,"descent input ready");
+    event(2,KEY_M);event(1,KEY_M);
+    require(map.open && !map.reveal,"open descent map");
+    const auto pins=CanyonMap::pins(s.arena,GetScreenWidth(),GetScreenHeight(),game.mineMapActive());
+    const auto pin=std::find_if(pins.begin(),pins.end(),[&](const auto &p){return p.room==goal;});
+    require(pin!=pins.end(),"missing descent pin");
+    event(7,int(pin->center.x),int(pin->center.y));
+    event(6,MOUSE_BUTTON_LEFT);event(5,MOUSE_BUTTON_LEFT);
+    require(map.selected==goal,"select descent pin");
+    frame("descent-map.png");
+    event(2,KEY_ENTER);event(1,KEY_ENTER);
+    require(!map.open && map.walkTo==goal,"start descent");
+    int ticks=0;
+    bool entered=false;
+    for(;ticks<2000 && map.walkTo>=0;++ticks) {
+        game.update(Tick);
+        if(!entered && s.room==goal) {
+            entered=true;
+            require(distance(s.player.position,centre)>25,"descent landing precedes pin");
+            frame("descent-landing.png");
+        }
+    }
+    const float gap=distance(s.player.position,centre);
+    require(entered && map.walkTo<0 && !s.moveDestination() && gap<.1f && s.room==goal &&
+            s.roomClear && !s.dead && s.stats.rooms==clears && s.keys>=keys &&
+            game.error.empty(),"descent arrival after one selection");
+    frame("descent-arrival.png");
+    std::cout<<"PASS descent to room "<<goal+1<<" ticks "<<ticks<<" pin gap "<<gap<<std::endl;
+}
+
 inline void review(const std::filesystem::path &directory,const std::filesystem::path &out) {
     std::filesystem::create_directories(out);
     auto renderer=std::make_unique<Renderer>();
-    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east","crowd","perch"}) {
+    for(const std::string name:{"fires","camp","tower","cart","ruins","west","east","crowd","perch","descent"}) {
         const bool fire=name=="fires",camp=name=="camp",crowd=name=="crowd",perch=name=="perch";
+        const bool descent=name=="descent";
         const auto path=directory/(name+".save");
         auto game=std::make_unique<Game>(path);
         game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
         game->rememberBalancePreset();
         game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-        game->seedText=fire?"5":perch?"424":"42";
+        game->seedText=fire?"5":perch?"424":descent?"18":"42";
         game->enableCanyonExpedition(true);
         if(!fire&&!camp&&!crowd) {
             auto profile=game->currentOverrides();
-            profile.setValue("canyon.rooms",perch?14:15);
+            profile.setValue("canyon.rooms",perch?14:descent?9:15);
+            if(descent) {
+                profile.setValue("canyon.population",1);
+                profile.balance->roomSizeScale=1.5f;
+                profile.balance->roomMinHalfTiles=profile.balance->roomMaxHalfTiles=10;
+            }
             if(perch) profile.setValue("canyon.river",0);
             game->applyOverrides(profile,game->overrideEditRevision());
         }
         auto &s=*game->run;
         const auto &basin=*s.arena.canyon->basin();
-        if(fire) {
+        if(descent) {
+            // Skip the fights on both ends of this one-way connection.
+            for(int id:{s.arena.passages[CanyonCrossing::Chute].rooms[1],int(CanyonCrossing::East)}) {
+                s.jumpDebug(id,false);
+                if(!s.roomClear)s.clearRoomDebug();
+            }
+            s.player.position=s.arena.rooms[s.room].center;
+        } else if(fire) {
             s.jumpDebug(4,false);
         } else if(crowd) {
             s.jumpDebug(CanyonCrossing::West);
@@ -448,7 +516,7 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         game->perform(Action::Quit);
         const auto file=out/path.filename();
         std::filesystem::copy_file(path,file,std::filesystem::copy_options::overwrite_existing);
-        auto reopened=std::make_unique<Game>(file);
+        auto reopened=std::make_unique<Game>(descent?path:file);
         require(reopened->paused && reopened->run && reopened->run->room==room &&
                 !reopened->run->godMode && distance(reopened->run->player.position,position)<.08f,
                 "reopen site "+name);
@@ -476,6 +544,7 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
         BeginDrawing();
         renderer->draw(*reopened);
         CanyonCliffCapture::frame(out/(name+".png"));
+        if(descent)descentReview(*reopened,*renderer,out);
         if(crowd) {
             auto profile=reopened->currentOverrides();
             profile.setValue("canyon.population",4);

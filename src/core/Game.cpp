@@ -2005,6 +2005,10 @@ void CanyonMap::advanceTravel(Simulation &run,bool manual) {
     if(clearPin || passage<0 || !arena.isCanyonFloor() || passage<=CanyonCrossing::Chute)
         run.walkWithoutInteraction(center);
     if(passage>=0 && arena.isCanyonFloor() && !run.moveDestination()) {
+        // A landing can be inside the destination room but far from its
+        // pin. Replan on the ground after this approach, even if the room
+        // changed on the way down. A blocked pin still ends at the landing.
+        if(clearPin)legRoom=-1;
         run.walkWithoutInteraction(arena.doorApproach(passage,side));
         if(!run.moveDestination()) {
             const auto approach=arena.doorApproach(passage,1-side);
