@@ -536,6 +536,16 @@ class EnemyModels {
         if(choice && choice->attached() && !props_.ready(e))return false;
         return choice && (choice->sentry ? sentry_.ready() : assets_[size_t(choice->slot)].model.loaded());
     }
+    // A ground shadow belongs to the actor's support, never to a held
+    // prop, a vehicle or the animated foot that happens to be lower.
+    std::optional<Vector3> contactFeet(const Enemy &e) const {
+        if(!canyon_ || !visible(e))return {};
+        const auto choice=appearance(e);
+        if(!choice || choice->propOnly || choice->sentry || props_.riding(e))return {};
+        Vector3 p=e.position;
+        p.y=choice->quarryActor ? props_.floorY(e) : p.y-.85f;
+        return p;
+    }
     bool playsBoarVolley(const Enemy &e) const {
         if(!canyon_ || !e.monstro || e.monstro->action!=MonstroAction::Spit)return false;
         const auto choice=appearance(e);

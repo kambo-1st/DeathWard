@@ -1,0 +1,48 @@
+Contact measurements
+linux contact layer [3.62328478 0.67187609] improved 45 whole surround [11.70356957 15.64716087]
+linux player [2.35749231 0.91424615] improved 13
+win contact layer [3.62328478 0.66957174] improved 45 whole surround [11.42176304 15.24812609]
+win player [2.35749231 0.9131    ] improved 13
+
+Source controls
+PASS visibility
+PASS firelight
+PASS outlaw
+
+linux
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK behind pixels 0 samples 2
+MASK cover pixels 1193 samples 2
+MASK width-853 pixels 1225 samples 2
+MASK width-1368 pixels 1223 samples 2
+MASK width-1920 pixels 1243 samples 2
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK start pixels 1213 samples 2
+MASK breeze pixels 1200 samples 2
+MASK wrap pixels 1266 samples 2
+MASK shift pixels 1328 samples 2
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+
+win
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK behind pixels 0 samples 2
+MASK cover pixels 1193 samples 2
+MASK width-853 pixels 1225 samples 2
+MASK width-1368 pixels 1223 samples 2
+MASK width-1920 pixels 1243 samples 2
+PASS contact falloff, overlap, upper deck and reset at 1280
+MASK start pixels 1213 samples 2
+MASK breeze pixels 1200 samples 2
+MASK wrap pixels 1266 samples 2
+MASK shift pixels 1328 samples 2
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+
+Review pages in repository and Windows folder
+PASS two viewports, ten steps, all image and comparison links and notes
+PASS two viewports, ten steps, all image and comparison links and notes
+PASS docs/reports/dust-devils/calico/compare.html 42 frames, seven locations, three comparisons, 390/1290 widths
+PASS /mnt/e/Roughshod/canyon-transfer/calico/Review/contacts/compare.html 42 frames, seven locations, three comparisons, 390/1290 widths

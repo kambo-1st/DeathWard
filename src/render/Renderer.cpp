@@ -826,12 +826,31 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     std::vector<const Enemy *> assetEnemies;
     std::vector<const Enemy *> skippedAssetEnemies;
+    std::vector<CanyonContact> contacts;
     const ActorVisibility actorVisibility(camera,GetRenderWidth(),GetRenderHeight());
+    const bool canyonView=run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC;
+    auto contact=[&](Vector3 p,float scale,float visibility) {
+        if(terrain && terrain->ford && std::abs(p.y)<.01f)
+            p.y+=CanyonFooting::BoardTop*CanyonFooting::boardWeight(*terrain->ford,p);
+        const Vector3 extent{2.7f*scale,.012f*scale,2.7f*scale};
+        if(actorVisibility.camera({sub(p,extent),add(p,extent)}))
+            contacts.push_back({p,scale,visibility});
+    };
+    if(canyonView && playerModel_.loaded()) {
+        auto feet=run.player.position;
+        if(run.player.launch)feet.y=run.player.launch->baseY;
+        feet.y-=.85f;
+        contact(feet,CanyonContact::Player,1);
+    }
     for (int room = 0; room < run.arena.roomCount(); ++room) {
         if (room != run.room && !visible(run.arena.rooms[size_t(room)].bounds)) continue;
         for (const auto &e : run.roomEnemies(room))
             if (e.alive && enemyModels_.prepare(e)) {
                 ++enemyVisibilityStats_.considered;
+                if(canyonView)if(const auto p=enemyModels_.contactFeet(e)) {
+                    const float scale=e.kind==EnemyKind::Boss ? CanyonContact::Boss : CanyonContact::Enemy;
+                    contact(*p,scale*e.championVisual*(e.statuses?e.statuses->visualScale:1),e.championVisibility());
+                }
                 const auto bound=enemyVisibilityEnabled_?enemyModels_.conservativeBounds(e):std::nullopt;
                 const bool onCamera=!bound||actorVisibility.camera(*bound);
                 const bool onShadow=!bound||actorVisibility.shadow(*bound,MissionLighting::sun(run.arena.isCanyonJunction()));
@@ -1983,9 +2002,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(!postProcess_.drawLanterns(lamps,missionEffects_.canyonGlow(),CanyonLight::at(run.player.position).fog))
             missionEffects_.drawLanterns(camera,lamps);
     }
-    if(run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC) {
+    if(canyonView) {
         const auto origin=horizontal(run.player.position);
         const auto glow=missionEffects_.canyonGlow();
+        postProcess_.drawContacts(contacts,glow,CanyonLight::at(run.player.position).fog);
         if(dust)postProcess_.drawDust(*dust,origin,glow);
         else postProcess_.drawDust(CanyonDust::initial(run.arena.visualSeed),origin,glow);
     }

@@ -9,6 +9,14 @@
 #include <span>
 
 namespace dw {
+// main.js cowboy() parents a 5.4-wide shadow plane to the scaled root.
+struct CanyonContact {
+    Vector3 feet;
+    float scale;
+    float opacity=1;
+    static constexpr float Player=.354f, Enemy=.322f, Boss=.57f;
+};
+
 // Owns the world-only render targets. UI is drawn after end(), in ordinary screen space.
 class PostProcess {
   public:
@@ -30,6 +38,7 @@ class PostProcess {
     // Last world pass, while the depth buffer and camera are still bound.
     void drawCamp(const CanyonCamp &camp,Texture2D glow);
     bool drawLanterns(std::span<const CanyonLantern> lamps,Texture2D glow,Vector3 fog);
+    void drawContacts(std::span<const CanyonContact> actors,Texture2D soft,Vector3 fog);
     void drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow);
     int dustCount() const { return dustCount_; }
     void end();
@@ -44,6 +53,10 @@ class PostProcess {
   private:
     friend struct CanyonDustChecks;
     RenderTexture2D scene_{}, bloom_[2]{}, basinSamples_{};
+    // Both mask targets borrow the scene depth. Only the colour is owned here.
+    Texture2D contacts_{};
+    unsigned contactTarget_=0, contactResolve_=0, contactSamples_=0;
+    bool hasContacts_=false;
     bool triedBasinSamples_ = false;
     Shader composite_{}, filter_{}, dustShader_{}, campShader_{};
     Vector4 campSprite_{};

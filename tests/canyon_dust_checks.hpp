@@ -110,6 +110,48 @@ struct CanyonDustChecks {
             require(touched>1190 && touched<1240,"reference dust coverage at 1280 by 800");
     }
 
+    // Sample the actual resolved shadow, independent of the character's
+    // silhouette and the lens. One world unit covers 100 pixels.
+    static void contacts(PostProcess &lens,Texture2D glow) {
+        using junction::require;
+        const Camera3D top{{0,12,0},{},{0,0,-1},GetRenderHeight()*.01f,CAMERA_ORTHOGRAPHIC};
+        auto draw=[&](float scale,int count,bool cover=false) {
+            BeginDrawing();
+            lens.begin(WHITE,0,false,VisualStyle::Original,true);
+            BeginMode3D(top);
+            lens.sandstorm(0,0);
+            require(!lens.hasContacts_,"stale contact layer");
+            if(cover)DrawCube({0,3,0},4,.2f,4,RED);
+            const CanyonContact actors[]{{{},scale},{{},scale}};
+            lens.drawContacts({actors,size_t(count)},glow,{});
+            EndMode3D();
+            lens.end();
+            EndDrawing();
+            require(lens.hasContacts_==(count>0),"contact target");
+            std::vector<Color> row(170);
+            if(count) {
+                glBindFramebuffer(GL_READ_FRAMEBUFFER,lens.contactResolve_?lens.contactResolve_:lens.contactTarget_);
+                glReadPixels(lens.width_/2,lens.height_/2,int(row.size()),1,GL_RGBA,GL_UNSIGNED_BYTE,row.data());
+                glBindFramebuffer(GL_READ_FRAMEBUFFER,0);
+            }
+            return row;
+        };
+        for(float scale:{CanyonContact::Player,CanyonContact::Enemy,CanyonContact::Boss}) {
+            const auto one=draw(scale,1),two=draw(scale,2);
+            for(int x=0;x<int(one.size());++x) {
+                const float r=std::min(1.f,std::hypot(x+.5f,.5f)/(270*scale));
+                const float alpha=.85f*(r<.26f?std::lerp(1.f,.68f,r/.26f):
+                    r<.58f?std::lerp(.68f,.22f,(r-.26f)/.32f):.22f*(1-r)/.42f);
+                require(std::abs(one[x].r-255*alpha)<3 &&
+                        std::abs(two[x].r-255*alpha*(2-alpha))<4,"contact gradient at "+std::to_string(x));
+            }
+        }
+        const auto covered=draw(CanyonContact::Boss,1,true);
+        require(std::none_of(covered.begin(),covered.end(),[](auto p){return p.r!=0;}),"shadow through deck");
+        draw(CanyonContact::Enemy,0);
+        std::cout<<"PASS contact falloff, overlap, upper deck and reset at "<<GetRenderWidth()<<'\n';
+    }
+
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         if(!out.empty())std::filesystem::create_directories(out);
@@ -140,6 +182,7 @@ struct CanyonDustChecks {
         cam.position=sub(cam.position,cam.target);
         cam.target={};
         cam.fovy=21.6f;
+        contacts(lens,glow);
         Cloud hidden{};
         mask(lens,cam,glow,hidden,{},out,"behind",true);
         mask(lens,cam,glow,start,{},out,"cover");
@@ -159,6 +202,7 @@ struct CanyonDustChecks {
             if(width!=1280)
                 mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));
         }
+        contacts(lens,glow);
         constexpr float steps[]={1.f/60,1.f/30,1.f/144,1.f/24,0,.2f,1.f/90,.007f,.019f};
         std::ofstream trace;
         if(!out.empty())trace.open(out/"motion.f32",std::ios::binary);

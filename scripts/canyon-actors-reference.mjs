@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {inspectSource,png} from './canyon-source-review.mjs';
 
-const out=path.resolve(process.argv[2]||'build/actors');
+const input=path.resolve(process.argv[2]||'build/actors');
+const noContact=process.argv.includes('--no-contact');
+const out=noContact?path.join(input,'no-contact'):input;
+if(noContact) {
+  assert.ok(!process.argv.includes('--camp-control'),'Use one control at a time');
+  fs.mkdirSync(out,{recursive:true});
+}
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const hook=`
 window.review={
@@ -35,6 +41,15 @@ window.review={
     for(const a of actors)a.p.visible=a===e;
     e.p.position.copy(place(x,z));
     e.p.rotation.y=yaw;
+    // Keep the sun shadow, contact geometry and all random draws intact.
+    // The control hides just the two scaled planes from main.js cowboy().
+    if(${noContact})for(const actor of [e,player]){
+      const planes=actor.p.children.filter(o=>o.material===shade);
+      if(planes.length!==1 || planes[0].scale.x!==5.4 || planes[0].position.y!==.012 ||
+         shade.opacity!==.85 || shade.depthWrite || shade.map!==soft || shade.color.getHex()!==0x230f18)
+        throw Error('Unexpected actor shadow');
+      planes[0].visible=false;
+    }
     // Sample one eighth of each game's own walk cycle per heading.
     if(moving)e.phase=phase;
     pose(e,0,moving,!!(e.boss||e.ranged),0);
@@ -80,7 +95,7 @@ window.review={
     return {photo,mask,turn,metadata,away};
   }
 }`;
-const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
+const views=JSON.parse(fs.readFileSync(path.join(input,'actors.json'),'utf8'));
 // A diagnostic second render of the entrance. Generate the same shrubs and
 // consume the same random draws before detaching them and their ground shade.
 // Never overwrite the original reference with the control.
@@ -133,6 +148,9 @@ await inspectSource(root,hook,async page=>{
     const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring,v.yaw,v.moving,v.phase]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
     const {photo,mask,turn,metadata,away}=frames.get(key);
+    if(noContact)for(const [suffix,uri] of [['-mask',mask],['-turn',turn]])
+      assert.ok(fs.readFileSync(path.join(input,v.name+'-source'+suffix+'.png'))
+          .equals(Buffer.from(uri.split(',')[1],'base64')),v.name+' changed pose');
     if(campControl){
       for(const [suffix,uri] of [['-mask',mask],['-turn',turn]])
         assert.ok(fs.readFileSync(path.join(out,v.name+'-source'+suffix+'.png'))
