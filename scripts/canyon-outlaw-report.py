@@ -47,6 +47,22 @@ def check_felt(asset, vertices, triangles, bottom):
     check(set(counts) == {0, 3} and positions[hat, 1].min() > bottom, "mixed or misplaced triangle")
     owners = joints[hat][np.arange(hat.sum()), np.argmax(weights[hat], axis=1)]
     check({doc["nodes"][doc["skins"][0]["joints"][i]]["name"] for i in owners} == {"Head"}, "felt joint")
+    # Check the whole texture-coordinate triangle, including interpolated
+    # values. A triangle with three unselected corners might span a swatch.
+    for label, lo, hi, count, height in [
+            ("jacket", [.3025658-.5/2048, .861], [.3025658+.5/2048, .896], 319, (.91, 1.48)),
+            ("scarf", [.086, .8849], [.217, .88555], 45, (1.21, 1.52))]:
+        selected = ((uv > lo) & (uv < hi)).all(axis=1)
+        inside = selected[faces].all(axis=1)
+        overlaps = ((uv[faces].max(axis=1) > lo) & (uv[faces].min(axis=1) < hi)).all(axis=1)
+        check(np.array_equal(inside, overlaps), label+" partial triangle")
+        check(inside.sum() == (count if asset == "thug_02.glb" else 0), label+" panel count")
+        if not inside.any():
+            continue
+        y = positions[selected, 1]
+        check(height[0] < y.min() and y.max() < height[1], label+" vertical extent")
+        check(not (hat & selected).any(), label+" touches hat")
+        print(f"PASS {asset} {label} {selected.sum()} vertices, {inside.sum()} complete triangles")
     with Image.open(io.BytesIO(buffer(doc["images"][0]["bufferView"]))) as atlas:
         check(atlas.size == (2048, 2048), "Frontier atlas")
     print(f"PASS {asset} {vertices} original Head vertices, {triangles} complete triangles, 2048 atlas")
@@ -57,6 +73,9 @@ def swatch(root):
     check_felt("thug.glb", 262, 110, 1.66)
     code = subprocess.check_output(["git", "show", "ffc1a9f:frontier.js"], cwd=root, text=True)
     check("bone = 0xf6d8a1" in code and "const skin = skull || boss ? bone" in code, "source head pigment")
+    for part, palette in (("fabric", "0x147a7d, 0xb33e1c"), ("trim", "0x083f49, 0x6a201a"),
+                          ("band", "red, 0x209c97")):
+        check(f"{part} = [{palette}," in code, "source "+part)
     print("PASS source head pigment")
 
 

@@ -2033,14 +2033,31 @@ inline void stairReview(const std::filesystem::path &directory,const std::filesy
     models.unload();
 }
 enum class CastReview { All, Visibility, Firelight, Outlaw, SecondOutlaw, Wildlife, Pursuit, Span, Underpass };
-inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
+inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode,
+                       bool expedition=false) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game.rememberBalancePreset();
     game.visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
     game.seedText="42";
-    game.enableExhibition(true,0,true,true);
+    if(expedition)game.enableCanyonExpedition(true,0);
+    else game.enableExhibition(true,0,true,true);
     auto &s=*game.run;
+    if(expedition) {
+        require(game.canyonExpedition() && s.arena.isCanyonFloor() && s.arena.roomCount()==9 &&
+                s.expedition.seed==42 && s.floor==0,"seed 42 opening expedition");
+        if(!out.empty()) {
+            std::filesystem::create_directories(out);
+            std::ofstream survey(out/"floor.json");
+            const auto &grid=s.arena.canyon->basin()->surface;
+            survey<<"{\"seed\":"<<s.arena.visualSeed<<",\"grid\":["
+                  <<std::lround(grid.x/grid.step)<<","<<std::lround(grid.z/grid.step)<<","
+                  <<grid.width-1<<","<<grid.depth-1<<"]";
+            CanyonCliffCapture::survey(survey,s);
+            survey<<"}\n";
+            require(survey.good(),"expedition survey inputs");
+        }
+    }
     const auto &crossing=*s.arena.canyon->basin()->crossing;
     Renderer renderer;
     EnemyModels models;

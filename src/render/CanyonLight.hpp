@@ -183,10 +183,19 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     // healthy canyon player wears frontier.js model(0)'s fabric (0x147a7d).
     if(canyonCharacter==2 && distance(uv,vec2(.30955023,.65485513))<.5/2048.)
         dyed=vec3(20.,122.,125.)/255.;
-    // The two Frontier outlaws have distinct, head-only felt swatches.
-    if(canyonHatDye.a>0. && (distance(uv,vec2(.08031881,.7664458))<.5/2048. ||
-                             distance(uv,vec2(.07876754,.7243533))<.5/2048.))
-        dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
+    // EnemyModels sets the felt pigment only on normal canyon pursuers.
+    // Both rigs have hat swatches. Only thug_02 has the tan coat and scarf.
+    if(canyonHatDye.a>0.) {
+        if(distance(uv,vec2(.08031881,.7664458))<.5/2048. ||
+           distance(uv,vec2(.07876754,.7243533))<.5/2048.)
+            dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
+        // frontier.js model(1) fabric, trim and band. Twelve triangles
+        // interpolate along the jacket's atlas column into the darker trim.
+        else if(abs(uv.x-.3025658)<.5/2048. && uv.y>.861 && uv.y<.896)
+            dyed=mix(vec3(179.,62.,28.),vec3(106.,32.,26.),smoothstep(.8613621,.8836428,uv.y))/255.;
+        else if(uv.x>.086 && uv.x<.217 && uv.y>.8849 && uv.y<.88555)
+            dyed=vec3(32.,156.,151.)/255.;
+    }
     vec3 base=cliffLinear(dyed);
     vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
     vec3 lit=base*sky/3.14159265*(1.-single-multi);

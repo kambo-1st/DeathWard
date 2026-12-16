@@ -3,10 +3,53 @@ import path from 'node:path';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {inspectSource,png} from './canyon-source-review.mjs';
+import {fittedSurvey} from './canyon-survey-reference.mjs';
 
 const input=path.resolve(process.argv[2]||'build/actors');
 const noContact=process.argv.includes('--no-contact');
-const out=noContact?path.join(input,'no-contact'):input;
+const fitBasin=process.argv.includes('--fit-basin');
+const out=fitBasin?path.join(input,'survey'):noContact?path.join(input,'no-contact'):input;
+if(fitBasin) {
+  assert.ok(!noContact && !['--camp-control','--lamp-control','--lanterns'].some(k=>process.argv.includes(k)),
+            'Use one control at a time');
+  fs.mkdirSync(out,{recursive:true});
+}
+
+// Keep the full donor game, including its original lighting, scenery and
+// actor poses. Change only the basin against which the actors are seen.
+// The second module owns a private survey so the donor's traversal,
+// population and room transforms still use its untouched trail.js.
+function fitBackdrop(files) {
+  const floor=JSON.parse(fs.readFileSync(path.join(input,'floor.json'),'utf8'));
+  assert.equal(floor.seed,42);
+  assert.ok(floor.survey && floor.grid.length===4 && floor.grid.every(Number.isInteger));
+  const trail=files.get('/trail.js');
+  const {fixture,canyon,sequence}=fittedSurvey(trail,files.get('/canyon.js'));
+  files.set('/actor-trail.js',trail+fixture);
+  const binding='from "./trail.js"';
+  assert.equal(canyon.split(binding).length,2);
+  files.set('/actor-canyon.js',canyon.replace(binding,'from "./actor-trail.js"'));
+  const call='  basin(cliffs);';
+  const main=files.get('/main.js');
+  assert.equal(main.split(call).length,2);
+  // Build the ordinary basin first. It consumes cosmetic random draws
+  // needed by the original rooms, trestle, decorations and moving dust.
+  files.set('/main.js',`
+    import {isolate as prepareBasin} from './actor-trail.js';
+    import {basin as fittedBasin} from './actor-canyon.js';
+    function replaceBasin() {
+      const v=${JSON.stringify(floor)},runSeed=v.seed;
+      const [x0,z0,w,h]=v.grid;
+      Object.assign(window,{x0,z0,x1:x0+w,z1:z0+h});
+      prepareBasin(v);
+      ${sequence}
+      for (const child of cliffs.children) child.geometry.dispose();
+      cliffs.clear();
+      cliffs.position.set(crossing.x,0,crossing.z);
+      fittedBasin(cliffs);
+    }
+  `+main.replace(call,call+'\n  replaceBasin();'));
+}
 if(noContact) {
   assert.ok(!process.argv.includes('--camp-control'),'Use one control at a time');
   fs.mkdirSync(out,{recursive:true});
@@ -239,7 +282,7 @@ await inspectSource(root,hook,async page=>{
       assert(delta<(field==='feet'?.003:.00005),v.name+' '+field+' delta '+delta);
     }
   }
-},42,undefined,campControl?withoutCampScrub:undefined);
+},42,undefined,fitBasin?fitBackdrop:campControl?withoutCampScrub:undefined);
 // Match the camera comparison. Three can keep an opaque span program
 // after its material switches to transparent. Retain the walkthrough
 // frame and also capture the same pose starting under the bridge.
@@ -256,4 +299,4 @@ if(under.length)await inspectSource(root,hook,async page=>{
         .equals(Buffer.from(mask.split(',')[1],'base64')),v.name+' changed pose');
     png(path.join(out,v.name+'-source-under.png'),photo);
   }
-});
+},42,undefined,fitBasin?fitBackdrop:undefined);

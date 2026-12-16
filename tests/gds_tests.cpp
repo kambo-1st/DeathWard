@@ -152,7 +152,8 @@ int main(int argc,char **argv) {
                       std::string(argv[1])=="--canyon-wildlife" || std::string(argv[1])=="--canyon-pursuit" ||
                       std::string_view(argv[1])=="--canyon-span" || std::string_view(argv[1])=="--canyon-underpass")) {
             const std::string_view command=argv[1];
-            junction::castReview(directory,argc>2 ? argv[2] : "",
+            const bool expedition=argc>2 && std::string_view(argv[argc-1])=="--expedition";
+            junction::castReview(directory,argc>(expedition?3:2) ? argv[2] : "",
                 command=="--canyon-underpass"?junction::CastReview::Underpass:
                 command=="--canyon-span"?junction::CastReview::Span:
                 command=="--canyon-pursuit"?junction::CastReview::Pursuit:
@@ -160,7 +161,7 @@ int main(int argc,char **argv) {
                 command=="--canyon-outlaw"?junction::CastReview::Outlaw:
                 command=="--canyon-outlaw-second"?junction::CastReview::SecondOutlaw:
                 command=="--canyon-visibility"?junction::CastReview::Visibility:
-                command=="--canyon-firelight"?junction::CastReview::Firelight:junction::CastReview::All);
+                command=="--canyon-firelight"?junction::CastReview::Firelight:junction::CastReview::All,expedition);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

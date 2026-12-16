@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Outlaws on the west stair</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:950px;padding:18px;margin:auto;background:#151c21;color:#f8edd8;font:16px/1.45 system-ui}
+header,nav,figcaption{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,figcaption{justify-content:space-between}
+h1{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:.2em 0}
+a{color:#7cdeca}nav{margin:1em 0;border-block:1px solid #57605e;padding:12px 0}
+button,select{color:inherit;background:#25323b;border:1px solid #657976;border-radius:4px;padding:.45em .7em;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffd07a;color:#161d22}#view{max-width:100%}#count{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+figure{margin:0}figcaption{font-weight:bold;color:#ffcb77;margin-bottom:6px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#222d33}
+output{color:#a7ead1;font-variant-numeric:tabular-nums}p{margin:10px 0}
+footer{padding-top:4px;border-top:1px solid #57605e;color:#b8c5c6;font-size:.94em}
+@media (max-width:730px){main{grid-template-columns:1fr;max-width:500px;margin:auto}body{padding:10px}nav{margin:.65em 0}button,select,figcaption{font-size:14px}footer{margin-top:16px}}
+</style>
+<header><h1>Outlaws on the west stair</h1><a href="../review.html">Canyon playtest ↗</a></header>
+<nav aria-label="Scenes">
+ <button id="prev" aria-label="Previous view">←</button>
+ <select id="view" aria-label="View"></select>
+ <button id="next" aria-label="Next view">→</button>
+ <button id="win" aria-pressed="true">Windows</button>
+ <button id="linux" aria-pressed="false">Linux</button>
+ <button id="zoom" aria-pressed="false">2×</button>
+ <output id="count"></output>
+</nav>
+<p id="note" aria-live="polite"></p>
+<main>
+ <figure><figcaption>Dust Devils · original</figcaption><canvas width="384" height="240"></canvas></figure>
+ <figure><figcaption>Dust Devils · fitted terrain <output></output></figcaption><canvas width="384" height="240"></canvas></figure>
+ <figure><figcaption>Roughshod · Quill <output></output></figcaption><canvas width="384" height="240"></canvas></figure>
+ <figure><figcaption>Roughshod · Spurs <output></output></figcaption><canvas width="384" height="240"></canvas></figure>
+</main>
+<footer>
+<p>The second view runs Dust Devils’ cliff generator with Roughshod’s room sizes and roads. Compare it with the original to see how much the rock behind the stair changes. Both Roughshod views use the same seed 42 expedition floor.</p>
+<p>The number shows the brightness of a seven-pixel strip around the figure minus the brightness of the figure, on a 0–255 scale. Positive means the outlaw is darker than the background. A value near zero means the average brightness is similar.</p>
+</footer>
+<script src="values.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const names=Object.keys(scenes),view=byId('view');
+const panels=document.querySelectorAll('canvas'),numbers=document.querySelectorAll('main output');
+for(const name of names)view.add(new Option(scenes[name].title,name));
+let platform='win', zoom=false, generation=0;
+async function draw(){
+  const ticket=++generation;
+  const key=view.value, row=scenes[key];
+  const image=new Image();
+  image.src=key+'.webp';
+  try{await image.decode();}
+  catch{if(ticket===generation)byId('note').textContent='Could not load '+key+'.webp';return;}
+  if(ticket!==generation)return;
+  const start=platform==='win'?2:4;
+  const width=zoom?192:384,height=zoom?120:240;
+  panels.forEach((canvas,i)=>{
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    const frame=[0,1,start,start+1][i];
+    ctx.drawImage(image,(384-width)/2,frame*240+(240-height)/2,width,height,0,0,384,240);
+  });
+  numbers.forEach((field,i)=>{
+    const gap=row[platform][i];
+    field.value=(gap>0?'+':'')+gap.toFixed(2);
+  });
+  byId('note').textContent=row.changed?
+    'First outlaw · Compare the jacket and scarf against the rock, boards and sand.':
+    'Second outlaw · The two Roughshod views keep the same outfit for comparison.';
+  byId('count').value=(names.indexOf(key)+1)+' / '+names.length;
+  document.querySelector('main').dataset.view=key+'-'+platform+'-'+Number(zoom);
+}
+function choose(){
+  view.value=names.includes(location.hash.slice(1))?location.hash.slice(1):names[0];
+  draw();
+}
+function move(step){location.hash=names[(view.selectedIndex+step+names.length)%names.length];}
+byId('prev').onclick=()=>move(-1);
+byId('next').onclick=()=>move(1);
+view.onchange=()=>{location.hash=view.value;};
+for(const id of ['win','linux'])byId(id).onclick=()=>{
+  platform=id;
+  for(const name of ['win','linux'])byId(name).setAttribute('aria-pressed',String(platform===name));
+  draw();
+};
+byId('zoom').onclick=()=>{
+  zoom=!zoom;
+  byId('zoom').setAttribute('aria-pressed',String(zoom));
+  draw();
+};
+window.addEventListener('hashchange',choose);
+choose();
+</script>
+</html>
