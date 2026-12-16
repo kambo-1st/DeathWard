@@ -196,6 +196,7 @@ class Renderer {
         };
         std::vector<Badge> badges;
         std::array<Texture2D,2> panels{};
+        Shader lettering{};
         GlyphInfo *glyphs=nullptr;
         AtlasStyle()=default;
         AtlasStyle(const AtlasStyle&)=delete;

@@ -586,6 +586,40 @@ struct CanyonAtlasChecks {
         std::cout<<"PASS "<<views<<" minimap states on two backgrounds"<<std::endl;
     }
 
+    // The preview frames below change the selected room without moving the
+    // player. Walk each displayed route on its own copy of the real floor.
+    static void walkPreview(const Simulation &start,const std::string &name,
+                            int from,int to,const std::vector<int> &links) {
+        using junction::require;
+        auto run=std::make_unique<Simulation>(start);
+        run->jumpDebug(from,false);
+        Map walker;
+        walker.selected=to;
+        const auto preview=walker.inspect(*run,false);
+        require(preview.walkable && preview.links==links,name+" walkable preview");
+        walker.walkTo=to;
+        size_t leg=0;
+        int ticks=0;
+        const int clears=run->stats.rooms;
+        while(walker.walkTo>=0 && ticks<5000) {
+            const int before=run->room;
+            walker.advanceTravel(*run,false);
+            run->step({});
+            ++ticks;
+            if(before==run->room)continue;
+            require(leg<links.size(),name+" unexpected extra room");
+            const auto &ends=run->arena.passages[links[leg]].rooms;
+            require((ends[0]==before && ends[1]==run->room) || (ends[1]==before && ends[0]==run->room),
+                    name+" left preview at leg "+std::to_string(leg)+" from "+std::to_string(before)+
+                    " to "+std::to_string(run->room));
+            ++leg;
+        }
+        require(walker.walkTo<0 && leg==links.size() && run->room==to && run->roomClear &&
+                run->stats.rooms==clears && !run->dead && !run->moveDestination(),
+                name+" stopped in room "+std::to_string(run->room)+" after "+std::to_string(ticks)+" ticks");
+        std::cout<<"PASS walked "<<name<<" through "<<leg<<" preview legs in "<<ticks<<" ticks"<<std::endl;
+    }
+
     static void run(const Path &directory,const Path &out,bool routesOnly=false,bool displays=false,
                     bool perimeter=false) {
         using junction::require;
@@ -617,13 +651,19 @@ struct CanyonAtlasChecks {
         frame("game");
         const auto &road=arena.passages[C::Road];
         if(routesOnly) {
+            auto cleared=std::make_unique<Simulation>(sim);
+            auto prepare=[&](int i) {
+                cleared->jumpDebug(i,false);
+                if(!cleared->roomClear)cleared->clearRoomDebug();
+                sim.rooms[i].visited=sim.rooms[i].cleared=true;
+            };
             // Same terrain and discovery for the selected and unselected
             // frames. Only the presentation state changes between them.
             for(int i:{road.rooms[0],road.rooms[1],int(C::West),int(C::East)})
-                sim.rooms[i].visited=sim.rooms[i].cleared=true;
+                prepare(i);
             // The stair, chute and trestle stay in the transparent center
             // of #valley:after. The northwest trail reaches its shaded rim.
-            if(perimeter)for(int i:{5,8})sim.rooms[i].visited=sim.rooms[i].cleared=true;
+            if(perimeter)for(int i:{5,8})prepare(i);
             sim.roomClear=true;
             game.canyonMap.open=true;
             // Let the exhibition startup release guard see a neutral frame
@@ -661,6 +701,8 @@ struct CanyonAtlasChecks {
                     if(!out.empty())exportState(out,name,sim,to);
                     game.canyonMap.selected=to;
                     frame(name+"-atlas");
+                    require(renderer.atlasStyle_.lettering.id &&
+                            renderer.atlasStyle_.lettering.id!=rlGetShaderIdDefault(),"map lettering shader");
                     const int divisor=width==640?2:1;
                     require(renderer.surveyTexture_.width==Map::Width/divisor &&
                             renderer.surveyTexture_.height==Map::Height/divisor &&
@@ -669,6 +711,8 @@ struct CanyonAtlasChecks {
                     const auto &layer=renderer.surveyRoute_;
                     require(layer.texture.id && layer.links==links && layer.from==from &&
                             layer.width==width && layer.height==height,"wrong route layer "+name);
+                    if(width==(displays?additional:reference).front().first)
+                        walkPreview(*cleared,prefix,from,to,layer.links);
                     if(perimeter) {
                         // Inspect the actual layer before the pins cover it. The
                         // inner dashes stay cream. The outer ones pass through

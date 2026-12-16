@@ -1,5 +1,6 @@
 #include "render/Renderer.hpp"
 #include "render/CanyonMapInk.hpp"
+#include "render/ShaderPlatform.hpp"
 #include <cmath>
 
 namespace dw {
@@ -7,6 +8,25 @@ namespace {
 constexpr Color Panel{13,32,33,245}, Gold{255,203,84,255}, Ink{24,30,28,255};
 constexpr Color Teal{88,234,211,255}, Cream{255,244,216,255}, Here{255,191,55,255};
 using Map=CanyonMap;
+// At 6–12 px the shared font's trilinear mip levels blur the two sides
+// of a narrow letter together. Integrate the original glyph over one
+// screen pixel instead. Keep the HUD and menu font sampler unchanged.
+constexpr auto MapLettering=R"GLSL(#version 330
+in vec2 fragTexCoord;
+in vec4 fragColor;
+uniform sampler2D texture0;
+out vec4 finalColor;
+void main() {
+    vec2 pixel=fwidth(fragTexCoord);
+    float ink=0.0;
+    for (int y=0;y<4;++y) for (int x=0;x<4;++x) {
+        vec2 uv=fragTexCoord+(vec2(x,y)-1.5)*pixel*0.25;
+        ink+=textureLod(texture0,uv,0.0).a;
+    }
+    float coverage=clamp((ink/16.0-0.5)*1.18+0.5,0.0,1.0);
+    finalColor=vec4(fragColor.rgb,fragColor.a*coverage);
+}
+)GLSL";
 // #landscape paints into a pixel-aligned box. The SVG and pins keep
 // their own fractional scale and the exported survey stays full size.
 Rectangle landscapeBox(Rectangle view) {
@@ -435,7 +455,9 @@ void Renderer::AtlasStyle::unload() {
     if(IsWindowReady()) {
         for(auto &b:badges)if(b.texture.id)UnloadTexture(b.texture);
         for(auto &t:panels)if(t.id)UnloadTexture(t);
+        if(lettering.id && lettering.id!=rlGetShaderIdDefault())UnloadShader(lettering);
     }
+    lettering={};
     badges.clear();
     panels={};
 }
@@ -655,7 +677,7 @@ void Renderer::drawCanyonMap(const Game &game) {
         for (int i=2; !ec && std::filesystem::exists(file,ec); ++i) file=directory/(stem+"-"+std::to_string(i)+".png");
         const bool ok=!ec && image.data && ExportImage(image,file.string().c_str());
         if (image.data) UnloadImage(image);
-        surveyMessage_=ok ? "SAVED  "+file.filename().string() : "EXPORT FAILED";
+        surveyMessage_=ok ? (numbered?"MAP SAVED":"TERRAIN SAVED") : "EXPORT FAILED";
     }
     ClearBackground({13,25,27,255});
     if(surveyTexture_.id)
@@ -707,12 +729,15 @@ void Renderer::drawCanyonMap(const Game &game) {
     }
     // Keep Roughshod lettering, measured in physical cap heights. Compute
     // the same line boxes and pointer targets at wide and compact sizes.
+    struct Label { std::string text; Vector2 position; float cap; Color color; };
+    std::vector<Label> labels;
+    labels.reserve(14);
     auto label=[&](const std::string &name,Rectangle bounds,float cap,Color color,bool center=false) {
-        const auto value=displayText(name);
+        auto value=displayText(name);
         const float width=mainFont_.width(value.c_str(),cap);
         if(width>bounds.width)cap*=bounds.width/width;
         const float dx=center?(bounds.width-std::min(width,bounds.width))*.5f:0;
-        mainFont_.draw(value.c_str(),{std::round(bounds.x+dx),std::round(bounds.y+(bounds.height-cap)*.5f)},cap,color);
+        labels.push_back({std::move(value),{std::round(bounds.x+dx),std::round(bounds.y+(bounds.height-cap)*.5f)},cap,color});
     };
     auto control=[&](Rectangle r,const std::string &name,float cap,bool enabled=true,bool primary=false,Color color=Cream) {
         const bool active=enabled && (hover(r)||primary);
@@ -782,5 +807,15 @@ void Renderer::drawCanyonMap(const Game &game) {
     label(name,{left,top+.77f*1.48f*loc,column,1.1f*1.25f*loc},.97f*loc,Cream);
     control(ui.ride(),mine?"ON FOOT":!run.roomClear?"IN COMBAT":
             !selection.walkable && !route.empty()?"PREVIEW ONLY":"TRAVEL HERE",.71f*loc,selection.walkable,true);
+
+    // One batch after all panels. If the shader is unavailable, the same
+    // positions and control bounds still work with the normal font.
+    auto &shader=atlasStyle_.lettering;
+    if(!shader.id)shader=loadWorldShader(nullptr,MapLettering);
+    const bool ready=shader.id && shader.id!=rlGetShaderIdDefault();
+    if(ready)BeginShaderMode(shader);
+    for(const auto &item:labels)
+        mainFont_.draw(item.text.c_str(),item.position,item.cap,item.color);
+    if(ready)EndShaderMode();
 }
 }

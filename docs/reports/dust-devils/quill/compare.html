@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Map lettering</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,34px);max-width:1450px;background:#101b1c;color:#fff4d8;font:16px/1.5 system-ui,sans-serif}
+header,nav,fieldset{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}
+small,a{color:#61dbc6}small{font-weight:bold;letter-spacing:.14em}
+h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;margin:14px 0}
+p{max-width:78ch;margin:12px 0 18px}
+fieldset{border:0;padding:0;margin:0}
+nav{justify-content:space-between}
+button,select{background:#1d3335;color:#fff4d8;border:1px solid #576d69;border-radius:4px;padding:8px;font:inherit;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:#ffbf37;color:#181e1c;border-color:#ffbf37}
+:focus-visible{outline:3px solid #61dbc6;outline-offset:3px}
+figure{margin:16px 0}
+#frame{border:1px solid #455551;background:#0d181b;max-height:70vh;overflow:auto}
+img{display:block;width:auto;max-width:100%;margin:auto}
+#frame.zoom img{max-width:none;width:calc(var(--width)*2px);image-rendering:pixelated}
+figcaption{color:#efc98c;margin:8px 0}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; QUILL</small><a href="../review.html">Canyon playtest</a></header>
+<h1>Map lettering</h1>
+<p>Read the goals in the upper right, then check the destination and Return key. Switch between the same route in both builds and Dust Devils. Roughshod keeps its own typeface, quests and room names.</p>
+<nav aria-label="Comparison controls">
+<select id="view" aria-label="Choose a route">
+<option value="outbound-640">Northwest · 640 × 480 · Windows</option>
+<option value="ridge-1024">Ridge · 1024 × 768 · Linux</option>
+<option value="climb-1280">Climb · 1280 × 800 · Windows</option>
+<option value="drop-1920">Descent · 1920 × 1080 · Linux</option>
+</select>
+<fieldset aria-label="Choose a render">
+<button data-mode="source">Dust Devils</button>
+<button data-mode="felt">Felt</button>
+<button data-mode="quill">Quill</button>
+</fieldset>
+<button id="zoom" aria-pressed="false">Inspect 2×</button>
+</nav>
+<figure>
+<div id="frame" tabindex="0" role="region" aria-label="Map screenshot"><img id="shot" alt=""></div>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<p>The 640 × 480 view tests a smaller window than normal play. The FPS counter varies during capture. These frames measure the map and its controls. They cannot establish game performance.</p>
+<script>
+const view=document.querySelector('#view'), frame=document.querySelector('#frame'), shot=document.querySelector('#shot');
+const buttons=[...document.querySelectorAll('[data-mode]')], zoom=document.querySelector('#zoom');
+let current=buttons[2];
+function show(button=current) {
+  current=button;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  const label=view.selectedOptions[0].textContent+' · '+button.textContent;
+  shot.alt=label+' map with travel controls';
+  document.querySelector('#caption').textContent=label;
+  frame.style.setProperty('--width',view.value.split('-')[1]);
+  shot.src=view.value+'-'+button.dataset.mode+'.webp';
+}
+function align(){frame.scrollTop=0;frame.scrollLeft=frame.scrollWidth;}
+buttons.forEach(b=>b.onclick=()=>show(b));
+view.onchange=()=>{show();align()};
+zoom.onclick=()=>{zoom.setAttribute('aria-pressed',String(frame.classList.toggle('zoom')));align()};
+show();
+</script>
+</html>
