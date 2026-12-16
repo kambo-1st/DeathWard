@@ -10,6 +10,11 @@
 #include "render/ParticleEffects.hpp"
 #include "render/WesternScene.hpp"
 #include "rlgl.h"
+#ifndef __EMSCRIPTEN__
+#include "external/glad.h"
+#else
+#include <GLES3/gl3.h>
+#endif
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
@@ -195,8 +200,106 @@ struct CanyonCliffCapture {
             }
         }
     }
+    // Control for the five dry basin views. Upload the complete original
+    // fan, including the first shelf's buried vertices, without re-cutting.
+    static Mesh sourceRock(const std::filesystem::path &file) {
+        std::ifstream input(file,std::ios::binary|std::ios::ate);
+        const auto size=std::streamoff(input.tellg());
+        junction::require(size>0 && size%36==0 && size<64*1024*1024,"uncut triangle stream");
+        Mesh mesh{};
+        mesh.triangleCount=int(size/36);
+        mesh.vertexCount=mesh.triangleCount*3;
+        mesh.vertices=static_cast<float*>(MemAlloc(unsigned(size)));
+        input.seekg(0);
+        if(!input.read(reinterpret_cast<char*>(mesh.vertices),size)) {
+            MemFree(mesh.vertices);
+            throw std::runtime_error("Incomplete uncut basin");
+        }
+        UploadMesh(&mesh,false);
+        return mesh;
+    }
+    // Keep the actual sand depth and the original sun map. Remove only the
+    // colour of the sand, first with lit stone, then with unit-white stone
+    // read directly from the multisample world target before the lens.
+    static void contours(WesternScene &scene,PostProcess &post,const Camera3D &camera,
+                         Material mask,const std::filesystem::path &out,const std::string &name,bool first,
+                         const std::filesystem::path &source,bool basinOnly) {
+        const auto &sun=scene.lighting();
+        const int w=GetScreenWidth(),h=GetScreenHeight();
+        RenderTexture2D flat=LoadRenderTexture(w,h);
+        enum Pass { Lit, Coverage, Uncut };
+        for(auto pass:{Lit,Coverage,Uncut}) {
+            if(pass==Uncut && !basinOnly) continue;
+            BeginDrawing();
+            ClearBackground(BLACK);
+            post.begin(BLACK,44.6f,false,VisualStyle::Original,true);
+            BeginMode3D(camera);
+            post.sandstorm(0,0);
+            post.basinLight(sun.texture(),sun.shadowMatrix(),CanyonLight::at(camera.target).sun);
+            if(pass==Uncut) {
+                Mesh basin=sourceRock(source/(name+"-uncut.xyz")), plane=GenMeshPlane(500,500,1,1);
+                rlDisableBackfaceCulling();
+                DrawMesh(basin,mask,MatrixIdentity());
+                const int value=GetShaderLocation(mask.shader,"value");
+                const float black=0,white=1;
+                SetShaderValue(mask.shader,value,&black,SHADER_UNIFORM_FLOAT);
+                DrawMesh(plane,mask,MatrixIdentity());
+                SetShaderValue(mask.shader,value,&white,SHADER_UNIFORM_FLOAT);
+                UnloadMesh(plane);
+                UnloadMesh(basin);
+            } else {
+                rlColorMask(false,false,false,false);
+                DrawMesh(scene.terrainBase_,mask,MatrixIdentity());
+                for(const auto &part:scene.terrain_)
+                    if(!part.sandstone) DrawMesh(part.mesh,mask,MatrixIdentity());
+                rlColorMask(true,true,true,true);
+                if(pass==Lit) {
+                    scene.lighting_.bind(scene.terrainShader_);
+                    scene.ground_.bind(scene.terrainShader_);
+                    scene.occlusion_.bind(scene.terrainShader_,false);
+                }
+                rlDisableBackfaceCulling();
+                for(const auto &part:scene.terrain_) if(part.sandstone && !part.faded) {
+                    if(pass==Coverage) DrawMesh(part.mesh,mask,MatrixIdentity());
+                    else scene.lighting_.draw(part.mesh,scene.terrainMaterial_,MatrixIdentity());
+                }
+            }
+            rlEnableBackfaceCulling();
+            EndMode3D();
+            if(pass!=Lit) {
+                GLint samples=0;
+                glGetIntegerv(GL_SAMPLES,&samples);
+                junction::require(samples==4 && flat.id && rlGetActiveFramebuffer(),"expected four-sample lens");
+                if(first && pass==Coverage) {
+                    std::cout<<"Rock coverage "<<samples<<" samples";
+#ifndef __EMSCRIPTEN__
+                    for(int i=0;i<samples;++i) {
+                        GLfloat p[2]{};
+                        glGetMultisamplefv(GL_SAMPLE_POSITION,i,p);
+                        std::cout<<" ("<<p[0]<<","<<1-p[1]<<")";
+                    }
+#endif
+                    std::cout<<" from upper left\n";
+                }
+                rlBindFramebuffer(RL_DRAW_FRAMEBUFFER,flat.id);
+                rlBlitFramebuffer(0,0,w,h,0,0,w,h,GL_COLOR_BUFFER_BIT);
+                post.end();
+                Image image=LoadImageFromTexture(flat.texture);
+                ImageFlipVertical(&image);
+                const auto suffix=pass==Uncut ? "-roughshod-uncut.png" : "-roughshod-coverage.png";
+                const bool ok=ExportImage(image,(out/(name+suffix)).string().c_str());
+                UnloadImage(image);
+                EndDrawing();
+                junction::require(ok,"coverage export");
+            } else {
+                post.end();
+                frame(out/(name+"-roughshod-stone.png"));
+            }
+        }
+        UnloadRenderTexture(flat);
+    }
     static void run(const std::filesystem::path &dir,const std::filesystem::path &out,
-                    bool scatter=false,bool floors=false) {
+                    bool scatter=false,bool floors=false,const std::filesystem::path &reference={}) {
         std::filesystem::create_directories(out);
         std::ofstream views(out/"views.json");
         views<<std::setprecision(10)<<"[\n";
@@ -381,6 +484,7 @@ struct CanyonCliffCapture {
                     rlEnableBackfaceCulling();
                     EndMode3D();
                     frame(out/(name+"-roughshod-mask.png"));
+                    if(!reference.empty()) contours(scene,post,camera,mask,out,name,first,reference,!elevated);
                     if(!first) views<<",\n";
                     first=false;
                     auto vec=[&](Vector3 v){views<<"["<<v.x<<","<<v.y<<","<<v.z<<"]";};

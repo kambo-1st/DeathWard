@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Where the cliffs meet the sand</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:clamp(12px,3vw,32px);background:#201f20;color:#f8efdf;font:16px/1.5 system-ui,sans-serif}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:clamp(22px,3vw,33px);margin:0}h2{width:100%;font-size:17px;color:#ffca88;margin:0}p{color:#d2c8bc;margin:8px 0 20px}
+a{color:#ffca88}select{font:inherit;background:#393435;color:#fff4de;padding:7px;max-width:100%;border:1px solid #857164;border-radius:4px}
+label{display:flex;align-items:center;gap:8px;max-width:100%}nav{padding:12px 0;border-block:1px solid #534940}section{margin-top:22px}
+figure{margin:0;width:calc(50% - 6px)}figcaption{font-size:14px;color:#d2c8bc}img{width:100%;height:auto;display:block;background:#131315;margin:4px 0}
+body.zoom img{image-rendering:pixelated}body.zoom figure{width:100%;max-width:896px}body.zoom section{justify-content:center}
+body.zoom h2{width:100%;max-width:896px}@media(max-width:680px){figure{width:100%}}
+</style>
+<header><h1>Where the cliffs meet the sand</h1><a href="win.tsv">Windows data</a><a href="linux.tsv">Linux data</a></header>
+<p>Same camera and room dimensions throughout. The crop follows the densest stretch of the Dust Devils outline.</p>
+<nav>
+<label>View <select id="scene">
+<option value="mouth-110">Passage · 110%</option>
+<option value="shelves-110">Shelves · 110%</option>
+<option value="bend-110-floor">Bend · 15 rooms</option>
+<option value="entrance-150-rooms15-seed879">Entrance · seed 879 · 150%</option>
+<option value="floor-75-rooms14-seed49314">High trail · seed 49314 · 75%</option>
+</select></label>
+<label>Desktop <select id="os"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<label><input id="zoom" type="checkbox"> Enlarge pixels</label>
+</nav>
+<main></main>
+<script>
+const select=document.querySelector('#scene'),os=document.querySelector('#os'),zoom=document.querySelector('#zoom');
+if(Array.from(select.options).some(o=>o.value===location.hash.slice(1)))select.value=location.hash.slice(1);
+function show(){
+ const main=document.querySelector('main');
+ main.replaceChildren();
+ for(const [suffix,caption] of [['','Normal ground and lighting'],['-stone','Same sand depth with black ground in each renderer'],['-coverage','Rock coverage before lighting and colour grading']]){
+  const section=document.createElement('section'),title=document.createElement('h2');
+  title.textContent=caption;section.append(title);main.append(section);
+  for(const [key,label] of [['source','Dust Devils'],[os.value,'Roughshod · '+os.selectedOptions[0].text]]){
+   const figure=document.createElement('figure'),image=new Image(448,224),text=document.createElement('figcaption');
+   text.textContent=label;image.alt=select.selectedOptions[0].text+' · '+label+' · '+caption;
+   image.src=select.value+'-'+key+suffix+'.webp';figure.append(text,image);section.append(figure);
+  }
+ }
+}
+select.onchange=()=>{location.hash=select.value;show()};
+os.onchange=show;zoom.onchange=()=>document.body.classList.toggle('zoom',zoom.checked);
+show();
+</script>
+<p>White means rock covers all four samples in a pixel. Grey shows partial coverage. Black means no rock. The normal views retain Roughshod’s ground and wagon tracks. The two controls only run in the comparison tools.</p>
+</html>

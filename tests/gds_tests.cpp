@@ -288,11 +288,12 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
-        if (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--cliff-floor-audit" ||
-                       std::string(argv[1])=="--canyon-dressing")) {
+        const bool contours=argc==4 && std::string(argv[1])=="--cliff-contours";
+        if (contours || (argc==3 && (std::string(argv[1])=="--cliff-audit" || std::string(argv[1])=="--cliff-floor-audit" ||
+                                    std::string(argv[1])=="--canyon-dressing"))) {
             SetTraceLogLevel(LOG_WARNING);
             CanyonCliffCapture::run(directory,argv[2],std::string(argv[1])=="--canyon-dressing",
-                                    std::string(argv[1])=="--cliff-floor-audit");
+                                    contours || std::string(argv[1])=="--cliff-floor-audit",contours ? argv[3] : "");
             CloseWindow();std::filesystem::remove_all(directory);return 0;
         }
         if (argc>1 && (std::string(argv[1])=="--canyon-junction" || std::string(argv[1])=="--canyon-crossing")) {

@@ -166,7 +166,7 @@ try {
   await page.goto('http://cliffs.local/');
   for(const view of JSON.parse(fs.readFileSync(path.join(output,'views.json')))) {
     // Repeat the same controlled road geometry with each seed's own mesa profiles.
-    const {photo,mask,points,walls,anchors,plants,shadows,control}=await page.evaluate(async v=>{
+    const {photo,mask,points,walls,anchors,plants,shadows,control,stone,coverage,uncut}=await page.evaluate(async v=>{
       const T=await import('three');
       const {isolate}=await import('/trail.js');
       const {add,seed}=await import('/lights.js');
@@ -200,9 +200,11 @@ try {
         plateaus.set(g,Math.fround(a.height));
         scene.add(g);
       });
-      let points,walls;
-      if(!v.habitats && /^(mouth|west|ridge|floor)-/.test(v.name)) {
-        const xyz=[],ordered=[];
+      let points,walls,uncut;
+      const survey=!v.habitats && /^(mouth|west|ridge|floor)-/.test(v.name);
+      const basinOnly=v.contours && !v.elevated;
+      if(survey || basinOnly) {
+        const xyz=[],ordered=[],all=[];
         scene.updateMatrixWorld(true);
         scene.traverse(m=>{
           if(!m.isMesh) return;
@@ -213,11 +215,13 @@ try {
             if(height!==undefined && i%3===0)
               wall=p.getY(i)!==height || p.getY(i+1)!==height || p.getY(i+2)!==height;
             world.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);
+            if(basinOnly) all.push(world.x,world.y,world.z);
             if(world.y>0) xyz.push(world.x,world.y,world.z);
             if(wall) ordered.push(world.x,world.y,world.z);
           }
         });
-        points=new Uint8Array(new Float32Array(xyz).buffer).toBase64();
+        if(survey) points=new Uint8Array(new Float32Array(xyz).buffer).toBase64();
+        if(basinOnly) uncut=new Uint8Array(new Float32Array(all).buffer).toBase64();
         if(ordered.length)walls=new Uint8Array(new Float32Array(ordered).buffer).toBase64();
       }
       // The ground is excluded from the error metrics. A plane clips the
@@ -231,7 +235,8 @@ try {
       const render=lens(renderer,scene,camera,sun);
       // The WebGL sample count is implementation dependent. Inspect the
       // actual lens framebuffer before Three renders the first scene.
-      if (!window.lensSamples) {
+      let world;
+      if (!window.lensSamples || v.contours) {
         const draw=renderer.render;
         renderer.render=function(scene,camera) {
           renderer.render=draw;
@@ -239,14 +244,26 @@ try {
           if(!target || !target.depthTexture ||
              gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)
             throw Error('Missing canyon lens framebuffer');
-          window.lensSamples={requested:target.samples,actual:gl.getParameter(gl.SAMPLES),
+          world=target;
+          const samples={requested:target.samples,actual:gl.getParameter(gl.SAMPLES),
                               halfFloat:target.texture.type===T.HalfFloatType};
-          console.log('Rasterizer lens '+JSON.stringify(window.lensSamples));
+          if(!window.lensSamples) console.log('Rasterizer lens '+JSON.stringify(samples));
+          if(v.contours && (samples.actual!==4 || !samples.halfFloat || dressing))
+            throw Error('Expected the four-sample half-float dry lens');
+          window.lensSamples=samples;
           return draw.call(this,scene,camera);
         };
       }
       render(0,P);
       const photo=renderer.domElement.toDataURL();
+      let stone,coverage;
+      if(v.contours) {
+        // Change just the colour of the floor. Keep the same depth,
+        // projection, fog on the rock, shadows and final lens.
+        ground.material=new T.MeshBasicMaterial({color:0,fog:false});
+        render(0,P);
+        stone=renderer.domElement.toDataURL();
+      }
       // Isolate main.js shadow() while retaining the same random draws,
       // sunlight, camera and meshes. A plane must never join a plant mask.
       let control;
@@ -263,11 +280,35 @@ try {
       ground.material=new T.MeshBasicMaterial({color:0x000000});
       renderer.render(scene,camera);
       const mask=renderer.domElement.toDataURL();
+      if(v.contours) {
+        // Read linear coverage from canyon.js's own resolved scene target.
+        // The default canvas would silently measure single-sample edges.
+        renderer.setRenderTarget(world);
+        renderer.render(scene,camera);
+        renderer.setRenderTarget(null);
+        const {width:w,height:h}=world, data=new Uint16Array(w*h*4);
+        renderer.readRenderTargetPixels(world,0,0,w,h,data);
+        const canvas=document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(w,h);
+        const values=new Map([0,.25,.5,.75,1].map(x=>[T.DataUtils.toHalfFloat(x),Math.round(255*x)]));
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+          const i=4*(y*w+x), shade=values.get(data[4*((h-1-y)*w+x)]);
+          if(shade===undefined) throw Error('Unexpected non-coverage value');
+          pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=shade;
+          pixels.data[i+3]=255;
+        }
+        ctx.putImageData(pixels,0,0);
+        coverage=canvas.toDataURL();
+      }
       scene.traverse(m=>{ if(m.isMesh) m.geometry.dispose(); });
       sun.shadow.dispose();
       const anchors=v.name==='west-110' ? (await import('/dressing.js')).anchors(sides) : null;
-      return {photo,mask,points,walls,anchors,plants,shadows,control};
-    },view);
+      return {photo,mask,points,walls,anchors,plants,shadows,control,stone,coverage,uncut};
+    },{...view,contours:process.argv.includes('--contours')});
+    if(stone) for(const [suffix,uri] of [['stone',stone],['coverage',coverage]])
+      fs.writeFileSync(path.join(output,view.name+'-dust-devils-'+suffix+'.png'),Buffer.from(uri.split(',')[1],'base64'));
+    if(uncut) fs.writeFileSync(path.join(output,view.name+'-uncut.xyz'),Buffer.from(uncut,'base64'));
     if(anchors) fs.writeFileSync(path.join(output,'mesa-dust-devils.txt'),anchors.map(a=>a.join(' ')).join('\n')+'\n');
     if(plants) fs.writeFileSync(path.join(output,view.name+'-source.txt'),plants.map(a=>a.join(' ')).join('\n')+'\n');
     if(shadows) {
