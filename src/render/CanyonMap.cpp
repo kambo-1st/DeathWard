@@ -131,151 +131,32 @@ Rectangle routeView(int width,int height) {
     return {float(x),float(y),float(scale*Map::Width),float(scale*Map::Height)};
 }
 
-// The light route is a single SVG stroke. Subdivide vertically, but keep
-// horizontal edge intersections fractional. Union overlapping intervals
-// before computing alpha so the shadow never doubles at a cap or a turn.
-class SvgDashes {
-    static constexpr int Rows=8;
-    struct Span {int row;float left,right;};
-    std::vector<Span> spans;
-
-    void quad(Vector2 a,Vector2 b,Vector2 c,Vector2 d) {
-        std::array corners{a,b,c,d};
-        for(auto &p:corners) {
-            p.x=std::floor(p.x*256)/256;
-            p.y=std::round(p.y*4)/4;
-        }
-        const auto bounds=std::minmax_element(corners.begin(),corners.end(),[](auto u,auto v){return u.y<v.y;});
-        for(int row=int(bounds.first->y*Rows);row<int(bounds.second->y*Rows);++row) {
-            const float y=(row+.5f)/Rows;
-            std::array<float,4> cuts{};
-            int count=0;
-            auto prev=corners.back();
-            for(auto p:corners) {
-                if((prev.y>y)!=(p.y>y)) {
-                    // Measure the edge from its upper endpoint. The browser
-                    // uses 1/64 px displacements for the scanline slope.
-                    const auto top=prev.y<p.y?prev:p,bottom=prev.y<p.y?p:prev;
-                    const float dx=std::floor((bottom.x-top.x)*64)/64;
-                    const float x=top.x+(y-top.y)*dx/(bottom.y-top.y);
-                    int k=count++;
-                    while(k>0 && cuts[k-1]>x) {cuts[k]=cuts[k-1];--k;}
-                    cuts[k]=x;
-                }
-                prev=p;
-            }
-            for(int i=1;i<count;i+=2)spans.push_back({row,cuts[i-1],cuts[i]});
-        }
-    }
-
-    // The full-map SVG rounds the two ends of each dash in the direction
-    // of travel. Flatten the quadratic arcs on the same raster grid as the
-    // stroke. A full disc at either end changes both coverage and shadow.
-    void cap(Vector2 p,Vector2 forward,float radius) {
-        auto mix=[](Vector2 a,Vector2 b,float t=.5f) {
-            return Vector2{std::lerp(a.x,b.x,t),std::lerp(a.y,b.y,t)};
-        };
-        auto segment=[&](Vector2 a,Vector2 b,Vector2 c) {
-            // Match Chromium's analytic quadratic grid. Start at the upper
-            // quarter row and keep the original curve's increments. Rounding
-            // the control point itself flattens one side of small dashes.
-            if(a.y>c.y)std::swap(a,c);
-            auto fixed=[](Vector2 z) {
-                return Vector2{std::floor(z.x*256)/256,std::floor(z.y*256)/256};
-            };
-            a=fixed(a);
-            b=fixed(b);
-            c=fixed(c);
-            const float offset=std::round(a.y*4)/4-a.y,end=std::round(c.y*4)/4;
-            auto sample=[&](float t) {
-                auto z=mix(mix(a,b,t),mix(b,c,t),t);
-                z.y=std::min(end,std::round((z.y+offset)*4)/4);
-                return z;
-            };
-            // Estimate curvature in 1/64 px units. When the estimate rounds
-            // to eight half-pixels, split each chord once more.
-            const float dx=std::abs(std::floor((2*b.x-a.x-c.x)*64));
-            const float dy=std::abs(std::floor((2*b.y-a.y-c.y)*64));
-            const auto m=sample(.5f);
-            if(std::max(dx,dy)+.5f*std::min(dx,dy)<7.5f*32)quad(p,a,m,c);
-            else {
-                quad(p,a,sample(.25f),m);
-                quad(p,m,sample(.75f),c);
-            }
-        };
-        auto arc=[&](Vector2 a,Vector2 b,Vector2 c) {
-            // Split at the vertical extremum before rounding to scan rows.
-            if((a.y-b.y)*(c.y-b.y)>0) {
-                const float t=(a.y-b.y)/(a.y-2*b.y+c.y);
-                const auto e=mix(a,b,t),g=mix(b,c,t),m=mix(e,g,t);
-                segment(a,e,m);
-                segment(m,g,c);
-            } else segment(a,b,c);
-        };
-        auto at=[&](float u,float v) {
-            return Vector2{p.x+radius*(u*forward.x+v*forward.y),
-                           p.y+radius*(u*forward.y-v*forward.x)};
-        };
-        for(float side:{1.f,-1.f}) {
-            constexpr float h=.7071067812f;
-            if(radius*(1-h)>(1+h)*h) {
-                // Same conic subdivision as the quick-map rings at high DPI.
-                arc(at(0,side),at(2*h-1,side),at(h,h*side));
-                arc(at(h,h*side),at(1,(2*h-1)*side),at(1,0));
-            } else arc(at(0,side),at(1,side),at(1,0));
-        }
-    }
-    std::optional<canyonInk::DashStrip> pending;
-    void flushStrip() {
-        if(!pending)return;
-        quad(pending->rightStart,pending->rightEnd,pending->leftEnd,pending->leftStart);
-        pending.reset();
-    }
+class SelectedTrail : private canyonInk::SvgInk {
   public:
-    void segment(Vector2 a,Vector2 b,Vector2 dir,float radius,bool start,bool end) {
-        // The next segment determines this segment's outer endpoint.
-        // Join only within a dash. Its two SVG round caps stay independent.
-        canyonInk::DashStrip next(a,b,dir,radius);
-        if(start)cap(a,{-dir.x,-dir.y},radius);
-        else if(pending && !pending->miter(next,a,radius)) {
-            const auto v=pending->direction;
-            const bool right=v.x*dir.y>v.y*dir.x;
-            quad(a,right?pending->rightEnd:pending->leftEnd,right?next.rightStart:next.leftStart,a);
-        }
-        flushStrip();
-        pending=next;
-        if(end) {
-            flushStrip();
-            cap(b,dir,radius);
-        }
-    }
-    void paint(std::vector<Color> &pixels,int w,int h) {
-        flushStrip();
-        std::sort(spans.begin(),spans.end(),[](const Span &a,const Span &b) {
-            return a.row!=b.row?a.row<b.row:a.left<b.left;
-        });
-        std::vector<float> coverage(w);
-        int row=-1;
-        float last=0;
-        auto finish=[&] {
-            if(row<0)return;
-            for(int x=0;x<w;++x)if(coverage[x]>0) {
-                // Accumulate in 1/256 coverage units. Fully covered pixels saturate at 255.
-                pixels[(row/Rows)*w+x]={255,242,182,canyonInk::byte(coverage[x]*256/Rows)};
-                coverage[x]=0;
+    SelectedTrail(int width,int height):SvgInk(width,height) {}
+    // index.html #valley svg. Stroke and dash lengths use the 1586 x 992
+    // viewBox. The CSS filter uses display pixels.
+    template<class Project>
+    Texture2D render(const std::vector<Vector3> &points,Project project,float scale,Rectangle valley) {
+        constexpr Color cream{255,242,182,255};
+        const float radius=2.5f*scale;
+        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,Vector2 dir,Vector2,bool start,bool end) {
+            if(start)cap(a,{-dir.x,-dir.y},radius,cream);
+            dash(a,b,dir,radius,cream);
+            if(end) {
+                finish(cream);
+                cap(b,dir,radius,cream);
             }
-        };
-        for(auto s:spans) {
-            if(s.row<0 || s.row>=h*Rows)continue;
-            if(row/Rows!=s.row/Rows)finish();
-            if(row!=s.row) {row=s.row;last=0;}
-            const float start=std::max(last,s.left),stop=std::min(float(w),s.right);
-            last=std::max(last,stop);
-            if(stop<=start)continue;
-            for(int x=int(start);x<stop;++x)
-                coverage[x]+=std::min(stop,x+1.f)-std::max(start,float(x));
+        });
+        finish(cream);
+        auto pixels=withShadow(3,{55,25,16,255});
+        for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
+            auto &p=pixels[y*w+x];
+            if(!p.a)continue;
+            const float u=(x+.5f-valley.x)/valley.width,v=(y+.5f-valley.y)/valley.height;
+            if(u>=0 && u<=1 && v>=0 && v<=1)p=canyonInk::ValleyShade(u,v).apply(p);
         }
-        finish();
+        return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
     }
 };
 
@@ -298,24 +179,6 @@ class RouteInk : private canyonInk::Canvas {
     }
   public:
     RouteInk(int width,int height):Canvas(width,height) {}
-    // index.html #valley svg. Stroke and dash lengths use the 1586 x 992
-    // viewBox. The CSS filter uses display pixels.
-    template<class Project>
-    Texture2D render(const std::vector<Vector3> &points,Project project,float scale,Rectangle valley) {
-        SvgDashes dashes;
-        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,Vector2 dir,Vector2,bool start,bool end) {
-            dashes.segment(a,b,dir,2.5f*scale,start,end);
-        });
-        dashes.paint(rgba,w,h);
-        auto pixels=withShadow(3,{55,25,16,255});
-        for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
-            auto &p=pixels[y*w+x];
-            if(!p.a)continue;
-            const float u=(x+.5f-valley.x)/valley.width,v=(y+.5f-valley.y)/valley.height;
-            if(u>=0 && u<=1 && v>=0 && v<=1)p=canyonInk::ValleyShade(u,v).apply(p);
-        }
-        return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
-    }
     // atlas.js drawKey at ffc1a9f. Canvas interpolates both colour and
     // opacity between the two circles and extends the final stop outward.
     template<class Project>
@@ -719,7 +582,7 @@ void Renderer::drawCanyonMap(const Game &game) {
             layer.links=route;
             layer.width=GetScreenWidth();
             layer.height=GetScreenHeight();
-            RouteInk ink(int(std::ceil(hi.x))+pad-layer.x,int(std::ceil(hi.y))+pad-layer.y);
+            SelectedTrail ink(int(std::ceil(hi.x))+pad-layer.x,int(std::ceil(hi.y))+pad-layer.y);
             layer.texture=ink.render(thread,[&](Vector3 p) {
                 auto q=project(p);
                 return Vector2{q.x-layer.x,q.y-layer.y};

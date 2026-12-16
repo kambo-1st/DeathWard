@@ -1,0 +1,42 @@
+No detection reported for the current build.
+win MSVC/19.41.34123.0//DWIN32 /D_WINDOWS /EHsc//Windows 1b9253cc6ab578a23dd8889f78847551732eb4d31be54f83146c8367685b7063
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+Test project E:/Roughshod/canyon-transfer/work/copper-cmake
+    Start 213: canyon_river_atlas
+    Start 217: canyon_river_map
+1/7 Test #217: canyon_river_map .................   Passed   79.26 sec
+    Start 200: canyon_mines
+2/7 Test #213: canyon_river_atlas ...............   Passed   88.10 sec
+    Start 224: canyon_resize
+3/7 Test #200: canyon_mines .....................   Passed   25.50 sec
+    Start 218: canyon_atlas
+4/7 Test #224: canyon_resize ....................   Passed   17.49 sec
+    Start 219: canyon_route_preview
+5/7 Test #219: canyon_route_preview .............   Passed    7.01 sec
+    Start 220: canyon_route_perimeter
+6/7 Test #218: canyon_atlas .....................   Passed   12.60 sec
+7/7 Test #220: canyon_route_perimeter ...........   Passed    5.50 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) = 118.15 sec
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+range
+PASS 96 minimap states on two backgrounds
+snap
+PASS 96 minimap states on two backgrounds
+rim
+PASS 15 route previews and deselections at five viewport sizes
+center
+PASS 15 route previews and deselections at five viewport sizes
+rim-extra
+PASS 15 route previews and deselections at five viewport sizes
+center-extra
+PASS 15 route previews and deselections at five viewport sizes

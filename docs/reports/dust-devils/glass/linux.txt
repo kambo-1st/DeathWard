@@ -1,0 +1,41 @@
+linux GNU/11.4.0//Release/Linux 0b282c136166ff56d41e8ff53006981fca8e9232e7640a5a1437a9fccaf2fa28
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+Test project /home/kambo/workspace/DeathWard/build
+    Start 214: canyon_river_atlas
+    Start 218: canyon_river_map
+1/7 Test #214: canyon_river_atlas ...............   Passed   58.72 sec
+    Start 201: canyon_mines
+2/7 Test #201: canyon_mines .....................   Passed   25.95 sec
+    Start 225: canyon_resize
+3/7 Test #218: canyon_river_map .................   Passed   89.20 sec
+    Start 219: canyon_atlas
+4/7 Test #225: canyon_resize ....................   Passed   10.78 sec
+    Start 220: canyon_route_preview
+5/7 Test #220: canyon_route_preview .............   Passed    8.33 sec
+    Start 221: canyon_route_perimeter
+6/7 Test #221: canyon_route_perimeter ...........   Passed    7.86 sec
+7/7 Test #219: canyon_atlas .....................   Passed   26.07 sec
+
+100% tests passed out of 7
+
+Total Test time (real) = 115.28 sec
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+range
+PASS 96 minimap states on two backgrounds
+snap
+PASS 96 minimap states on two backgrounds
+rim
+PASS 15 route previews and deselections at five viewport sizes
+center
+PASS 15 route previews and deselections at five viewport sizes
+rim-extra
+PASS 15 route previews and deselections at five viewport sizes
+center-extra
+PASS 15 route previews and deselections at five viewport sizes

@@ -109,6 +109,31 @@ struct CanyonAtlasChecks {
     static void mapBends() {
         using canyonInk::DashStrip;
         using junction::require;
+        // The SVG probe draws 1024 subpixel translations of each cap.
+        // Check the measured subdivisions from the smallest viewport to 4K.
+        struct Probe : canyonInk::SvgInk {
+            Probe():SvgInk(1,1) {}
+            using SvgInk::capSegments;
+            using SvgInk::line;
+            Color sample() const {return withShadow(2,BLACK).front();}
+        };
+        require(Probe::capSegments(1.01f)==3 && Probe::capSegments(1.61f)==3 &&
+                Probe::capSegments(2.01f)==4 && Probe::capSegments(2.72f)==4 &&
+                Probe::capSegments(3.63f)==5 && Probe::capSegments(5.45f)==6,
+                "desktop SVG round caps");
+        // Use the top row to isolate coverage from the one-pixel shadow.
+        Probe probe;
+        constexpr unsigned char levels[]{64,127,191,255};
+        constexpr float offsets[]{.375f,.875f,.125f,.625f};
+        for(int i=0;i<4;++i) {
+            const float x=offsets[i],y=(i+.5f)*.25f;
+            const Vector2 a{x-.0625f,y},b{x+.0625f,y};
+            probe.line(a,b,.125f,WHITE);
+            probe.line(a,b,.125f,WHITE);
+            const auto c=probe.sample();
+            require(c.a==levels[i] && c.r==255 && c.g==255 && c.b==255,
+                    "SVG paths resolve once per covered sample");
+        }
         // Both legs are shorter than the radius. Only the outside
         // endpoints should move, even for a turn in the other direction.
         for(float side:{1.f,-1.f}) {
@@ -128,7 +153,7 @@ struct CanyonAtlasChecks {
                 "four-radius miter limit is inclusive");
     }
     static void mapBlur() {
-        // The SVG's 2px shadow has box widths 4, 4 and 5. Their
+        // A 2px canvas mask blur has box widths 4, 4 and 5. Their
         // convolution is symmetric, with a single rounding per axis.
         constexpr int w=33,h=25;
         constexpr int kernel[]{1,3,6,10,13,14,13,10,6,3,1};

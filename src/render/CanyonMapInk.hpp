@@ -182,8 +182,7 @@ inline void plate(std::vector<Color> &pixels,Mask mask,Rectangle view) {
     }
 }
 
-// Both map SVGs paint a path once, then cast a blurred shadow from its
-// combined alpha. Keep room for the shadow outside the geometry bounds.
+// The numbered export and the HTML pin symbols use continuous coverage.
 class Canvas {
   protected:
     // One bit per subpixel. Union the pieces of one SVG path, then blend
@@ -246,24 +245,6 @@ class Canvas {
         fill(p,r,r,[=](float x,float y){return x*x+y*y<=r*r;});
         paint(color);
     }
-    void triangle(Vector2 p,float scale,float stroke,Color color) {
-        // M0 -6 L5 4 H-5 Z, with a centred one-unit miter stroke.
-        auto corners=[=](float inset) {
-            const float bottom=(4+inset)*scale,top=(-6-std::sqrt(5.f)*inset)*scale;
-            const float half=(bottom-top)*.5f;
-            return std::array{Vector2{p.x,p.y+top},Vector2{p.x+half,p.y+bottom},Vector2{p.x-half,p.y+bottom}};
-        };
-        if(stroke>0 && scale<1) {
-            const auto v=corners(0);
-            for(size_t i=0;i<v.size();++i)hairline(v[i],v[(i+1)%v.size()],scale,color);
-            return;
-        }
-        const auto outer=contour(corners(stroke)),inner=contour(corners(-stroke));
-        fill(p,7*scale,8*scale,[=](float x,float y){
-            return outer(p.x+x,p.y+y) && (stroke==0 || !inner(p.x+x,p.y+y));
-        });
-        paint(color);
-    }
     // Below one screen pixel, the SVG's antialiased hairline covers two
     // adjacent rows (columns for a steep segment). Weight the endpoint
     // pixels by the length inside each column to preserve the dash gaps.
@@ -318,29 +299,6 @@ class Canvas {
             return std::abs(x*a.y-y*a.x)<=radius && std::abs(x*b.y-y*b.x)<=radius;
         });
     }
-    std::vector<Color> withShadow(float sigma,Color tint) const {
-        auto output=rgba;
-        Mask alpha(rgba.size());
-        for(size_t i=0;i<alpha.size();++i)alpha[i]=rgba[i].a;
-        blur(alpha,w,h,sigma);
-        // Both drop-shadow filters use a one-pixel vertical offset.
-        for(int i=w;i<w*h;++i) {
-            auto &p=output[i];
-            const int shadow=alpha[i-w];
-            if(!shadow || p.a==255)continue;
-            // CSS multiplies the shadow tint by its own alpha *before*
-            // covering it with the path. Convert back to straight RGBA
-            // for raylib. Account for rounding in the final GL blend.
-            const int inverse=256-p.a;
-            const int a=p.a+shadow*inverse/256;
-            auto channel=[&](int front,int back) {
-                const int premul=(front*p.a+127)/255+(back*shadow+127)/255*inverse/256;
-                return byte((premul-.5f)*255/a+.5f);
-            };
-            p={channel(p.r,tint.r),channel(p.g,tint.g),channel(p.b,tint.b),static_cast<unsigned char>(a)};
-        }
-        return output;
-    }
 };
 
 // A dash crossing a polyline vertex has one outside corner. Extend both
@@ -371,59 +329,191 @@ struct DashStrip {
     }
 };
 
-class Mini : private Canvas {
-    void dash(std::optional<DashStrip> &last,Vector2 from,Vector2 to,Vector2 dir,float width,Color ink) {
-        if(width<1.f) {hairline(from,to,width,ink);return;}
-        const float r=width*.5f;
-        DashStrip next(from,to,dir,r);
-        if(last) {
-            if(!last->miter(next,from,r))join(from,last->direction,dir,r);
-            quad(last->rightStart,last->rightEnd,last->leftEnd,last->leftStart);
+// The two SVG overlays in ffc1a9f use opaque paints. Chrome's D3D11
+// rasterizer covers a rotated four-sample grid. Keep the premultiplied
+// samples separate until all paths and markers have been composited.
+// Canvas exports and the HTML pins use their own rasterization above.
+class SvgInk {
+    static constexpr std::array<Vector2,4> pattern{{
+        {.375f,.125f},{.875f,.375f},{.125f,.625f},{.625f,.875f}
+    }};
+    std::vector<std::array<Color,4>> pixels_;
+    std::optional<DashStrip> pending;
+
+    template<class Inside>
+    void fill(Vector2 origin,float dx,float dy,Color ink,Inside inside) {
+        const int left=std::max(0,int(std::floor(origin.x-dx)));
+        const int right=std::min(w,int(std::ceil(origin.x+dx)));
+        const int top=std::max(0,int(std::floor(origin.y-dy)));
+        const int bottom=std::min(h,int(std::ceil(origin.y+dy)));
+        for(int y=top;y<bottom;++y)for(int x=left;x<right;++x) {
+            auto &dst=pixels_[y*w+x];
+            for(size_t j=0;j<pattern.size();++j) {
+                const auto p=pattern[j];
+                if(inside(x+p.x-origin.x,y+p.y-origin.y))dst[j]=ink;
+            }
         }
-        last=next;
     }
 
-    // The source SVG circles keep their viewBox radii. Approximate the
-    // browser's quadratic subdivision *after* scaling to device pixels.
-    // A quarter circle has rational weight sqrt(1/2). Split at 45 degrees
-    // if replacing that weight by 1 would exceed 1/4 px conic error.
-    static std::array<Vector2,16> ring(Vector2 p,float radius,bool thin) {
-        constexpr float h=.7071067812f;
-        const bool split=radius*(1-h)>(1+h)*h;
-        const bool two=!split && (thin || radius<2.5f);
-        std::array<Vector2,16> points{};
-        points[0]={1,0};
-        points[2]=split?Vector2{h,h}:Vector2{.75f,.75f};
-        // Midpoints of the two 45 degree arcs, or the quarter points
-        // of a single quadratic with control point (1,1).
-        points[1]=split?Vector2{(3+h)*.25f,(5*h-2)*.25f}:Vector2{.9375f,.4375f};
-        points[3]={points[1].y,points[1].x};
-        for(int j=4;j<16;++j)points[j]={-points[j-4].y,points[j-4].x};
-        for(int j=0;j<16;++j) {
-            auto &q=points[j];
-            if(two && (j&1)) {q=points[j-1];continue;}
-            q={p.x+radius*q.x,p.y+radius*q.y};
-            if(thin)q={std::floor(q.x*64)/64,std::floor(q.y*64)/64};
+    void quad(Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color ink) {
+        // Rasterize the completed outline on the 1/256 device pixel grid.
+        // Dash lengths and miters stay in unrounded coordinates.
+        std::array corners{a,b,c,d};
+        for(auto &p:corners) {
+            p.x=std::round(p.x*256)/256;
+            p.y=std::round(p.y*256)/256;
         }
-        return points;
-    }
-    void markerDisc(Vector2 p,float radius,float width,Color color) {
-        if(width>0 && width<1) {
-            const auto v=ring(p,radius,true);
-            for(size_t j=0;j<v.size();++j)hairline(v[j],v[(j+1)%v.size()],width,color);
-            return;
-        }
-        const auto outer=contour(ring(p,radius+width*.5f,false));
-        const auto inner=contour(ring(p,radius-width*.5f,false));
-        const float extent=radius+width*.5f+.125f;
-        fill(p,extent,extent,[&](float x,float y) {
-            return outer(p.x+x,p.y+y) && (width==0 || !inner(p.x+x,p.y+y));
+        const float left=std::min({a.x,b.x,c.x,d.x}),right=std::max({a.x,b.x,c.x,d.x});
+        const float top=std::min({a.y,b.y,c.y,d.y}),bottom=std::max({a.y,b.y,c.y,d.y});
+        const Vector2 mid{(left+right)*.5f,(top+bottom)*.5f};
+        fill(mid,(right-left)*.5f,(bottom-top)*.5f,ink,[&](float u,float v) {
+            const float x=mid.x+u,y=mid.y+v;
+            bool inside=false;
+            auto prev=corners.back();
+            for(auto p:corners) {
+                if((prev.y>y)!=(p.y>y) && x<prev.x+(y-prev.y)*(p.x-prev.x)/(p.y-prev.y))
+                    inside=!inside;
+                prev=p;
+            }
+            return inside;
         });
-        paint(color);
     }
+
+    void strip(const DashStrip &s,Color ink) {
+        quad(s.rightStart,s.rightEnd,s.leftEnd,s.leftStart,ink);
+    }
+
+    // CSS drop-shadow is a separable Gaussian on the resolved alpha.
+    // The small SVG filters (2px and 3px) both fit at full resolution.
+    static void gaussian(Mask &alpha,int width,int height,int sigma) {
+        const int radius=3*sigma;
+        std::vector<float> weight(radius+1);
+        float sum=0;
+        for(int k=0;k<=radius;++k) {
+            weight[k]=std::exp(-.5f*k*k/(sigma*sigma));
+            sum+=weight[k]*(k?2:1);
+        }
+        for(auto &v:weight)v/=sum;
+        Mask scratch(alpha.size());
+        auto axis=[&](const Mask &source,Mask &target,int cols,int rows) {
+            for(int y=0;y<rows;++y) {
+                const auto *line=source.data()+y*cols;
+                for(int x=0;x<cols;++x) {
+                    float value=0;
+                    for(int k=std::max(-radius,-x);k<=std::min(radius,cols-1-x);++k)
+                        value+=line[x+k]*weight[std::abs(k)];
+                    target[x*rows+y]=byte(value);
+                }
+            }
+        };
+        axis(alpha,scratch,width,height);
+        axis(scratch,alpha,height,width);
+    }
+
+  protected:
+    const int w,h;
+    SvgInk(int width,int height):pixels_(width*height),w(width),h(height) {}
+
+    void line(Vector2 from,Vector2 to,float width,Color ink) {
+        const float x=to.x-from.x,y=to.y-from.y,len=std::hypot(x,y);
+        if(len>1e-6f)strip(DashStrip(from,to,{x/len,y/len},width*.5f),ink);
+    }
+    void circle(Vector2 p,float radius,Color ink) {
+        fill(p,radius,radius,ink,[=](float x,float y){return x*x+y*y<=radius*radius;});
+    }
+    // The full-map path has semicircular ends. Subdivide until the
+    // maximum distance from a chord to the arc is at most 1/4 px.
+    // In particular a 640-wide map uses three segments per cap.
+    static int capSegments(float radius) {
+        return radius<=.25f?1:int(std::ceil(Pi/(2*std::acos(1-.25f/radius))));
+    }
+    void cap(Vector2 p,Vector2 outward,float radius,Color ink) {
+        const int n=capSegments(radius);
+        const Vector2 tangent{outward.x*radius,outward.y*radius};
+        Vector2 a{p.x+tangent.y,p.y-tangent.x};
+        for(int i=1;i<=n;++i) {
+            const float s=std::sin(Pi*i/n),c=std::cos(Pi*i/n);
+            const Vector2 b{p.x+s*tangent.x+c*tangent.y,p.y+s*tangent.y-c*tangent.x};
+            quad(p,a,b,p,ink);
+            a=b;
+        }
+    }
+    void dash(Vector2 from,Vector2 to,Vector2 dir,float radius,Color ink) {
+        DashStrip next(from,to,dir,radius);
+        if(pending) {
+            if(!pending->miter(next,from,radius)) {
+                const auto v=pending->direction;
+                const bool right=v.x*dir.y>v.y*dir.x;
+                quad(from,right?pending->rightEnd:pending->leftEnd,
+                     right?next.rightStart:next.leftStart,from,ink);
+            }
+            strip(*pending,ink);
+        }
+        pending=next;
+    }
+    void finish(Color ink) {
+        if(pending)strip(*pending,ink);
+        pending.reset();
+    }
+    std::vector<Color> withShadow(int sigma,Color tint) const {
+        Mask shadow(pixels_.size());
+        std::vector<Color> result(pixels_.size());
+        for(size_t i=0;i<result.size();++i) {
+            int r=0,g=0,b=0,a=0;
+            for(auto c:pixels_[i]){r+=c.r;g+=c.g;b+=c.b;a+=c.a;}
+            auto resolve=[](int v){return static_cast<unsigned char>((v+1)/4);};
+            result[i]={resolve(r),resolve(g),resolve(b),resolve(a)};
+            shadow[i]=result[i].a;
+        }
+        gaussian(shadow,w,h,sigma);
+        for(size_t i=0;i<result.size();++i) {
+            auto &p=result[i];
+            if(p.a==255)continue;
+            // Shift the shadow down one pixel, then convert the combined
+            // premultiplied layers to the straight alpha raylib expects.
+            const float back=i>=size_t(w)?shadow[i-w]*(1-p.a/255.f):0.f;
+            const float alpha=p.a+back;
+            if(alpha==0)continue;
+            auto channel=[&](float front,float c){return byte((front*255+c*back)/alpha);};
+            p={channel(p.r,tint.r),channel(p.g,tint.g),channel(p.b,tint.b),byte(alpha)};
+        }
+        return result;
+    }
+
+    void markerDisc(Vector2 p,float radius,float width,Color color) {
+        // Chrome evaluates SVG circles analytically at the pixel centre.
+        // A subpixel outline retains a one-pixel footprint at reduced opacity.
+        const float extent=radius+std::max(1.f,width)*.5f+.5f;
+        for(int y=std::max(0,int(p.y-extent));y<std::min(h,int(p.y+extent)+1);++y)
+            for(int x=std::max(0,int(p.x-extent));x<std::min(w,int(p.x+extent)+1);++x) {
+                const float distance=std::hypot(x+.5f-p.x,y+.5f-p.y)-radius;
+                const float coverage=width==0?.5f-distance:
+                    width<1?width*(1-std::abs(distance)):.5f+width*.5f-std::abs(distance);
+                if(coverage<=0)continue;
+                for(auto &dst:pixels_[y*w+x]) {
+                    if(coverage>=1)dst=color;
+                    else {
+                        auto over=[&](float back,float front){return byte(std::lerp(back,front,coverage));};
+                        dst={over(dst.r,color.r),over(dst.g,color.g),over(dst.b,color.b),over(dst.a,255)};
+                    }
+                }
+            }
+    }
+    void triangle(Vector2 p,float scale,float stroke,Color color) {
+        // M0 -6 L5 4 H-5 Z and its centred one-unit miter stroke.
+        fill(p,7*scale,8*scale,color,[=](float x,float y){
+            auto inside=[&](float inset){
+                return y<(4+inset)*scale && 2*std::abs(x)<y+(6+std::sqrt(5.f)*inset)*scale;
+            };
+            return inside(stroke) && (!stroke || !inside(-stroke));
+        });
+    }
+};
+
+class Mini : private SvgInk {
   public:
     static constexpr int Border=8;
-    explicit Mini(int side):Canvas(side+2*Border,side+2*Border) {}
+    explicit Mini(int side):SvgInk(side+2*Border,side+2*Border) {}
     // ffc1a9f main.js mapView(). Project the public endpoints at their true
     // coordinates. An isolated mine cannot stretch or reveal the surface map.
     void draw(const Simulation &run,float side,bool mines=false) {
@@ -458,11 +548,6 @@ class Mini : private Canvas {
             if(!Map::linkShown(run,arena.passages[i]))continue;
             const auto &points=arena.canyon->trails.at(i);
             float offset=0;
-            std::optional<DashStrip> last;
-            auto finish=[&] {
-                if(last)quad(last->rightStart,last->rightEnd,last->leftEnd,last->leftStart);
-                last.reset();
-            };
             for(size_t j=1;j<points.size();++j) {
                 const auto a=project(points[j-1]),b=project(points[j]);
                 const float length=std::hypot(b.x-a.x,b.y-a.y);
@@ -472,13 +557,12 @@ class Mini : private Canvas {
                 // Split in viewBox coordinates so dash phase survives bends.
                 for(float start=-offset;start<length;start+=5.f) {
                     const float u=std::max(0.f,start),v=std::min(length,start+3);
-                    if(v>u)dash(last,at(u),at(v),direction,trailWidth,sand);
-                    if(start+3<=length)finish();
+                    if(v>u)dash(at(u),at(v),direction,trailWidth*.5f,sand);
+                    if(start+3<=length)finish(sand);
                 }
                 offset=std::fmod(offset+length,5.f);
             }
-            finish();
-            paint(sand);
+            finish(sand);
         }
         constexpr Color ink{69,37,27,255},teal{73,234,218,255},gold{255,205,85,255};
         for(int i:nodes) {
@@ -494,7 +578,6 @@ class Mini : private Canvas {
                 circle(p,3.35f*s,tint);
                 circle(p,1.8f*s,ink);
                 line(p,{p.x,p.y+3.1f*s},3.6f*s,ink);
-                paint(ink);
                 continue;
             }
             const bool upper=room.center.y>2.85f;
@@ -520,7 +603,6 @@ class Mini : private Canvas {
             line(at(-6,k*2),at(6,k*2),2*scale,bridge);
             line(at(k*4,-4),at(k*4,4),2*scale,bridge);
         }
-        paint(bridge);
     }
     std::vector<Color> pixels() const {
         return withShadow(2,{32,9,4,255});
