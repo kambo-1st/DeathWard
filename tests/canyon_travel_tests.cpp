@@ -318,6 +318,51 @@ void riverAtlas() {
              <<" hidden "<<hidden<<" revealed early "<<leaks<<" missing falls "<<falls<<std::endl;
     check(!(clipped||underKey||covered||hidden||leaks||falls),"river atlas");
 }
+// Test the whole shot path. Forcing the spent flag only checks the aftermath.
+void shootFire(Simulation &s,Vector3 position) {
+    bool placed=false;
+    for(int i=0;i<8;++i) {
+        const auto direction=rotateY({1,0,0},i*Pi/4);
+        const auto stand=add(position,mul(direction,3.f));
+        if(s.arena.roomAt(stand)!=s.room || s.arena.blocked(stand,.48f) ||
+           !s.arena.clear(stand,position,.25f))continue;
+        s.player.position=stand;
+        placed=true;
+        break;
+    }
+    check(placed,"no clear firing spot");
+    const auto fire=[&]() -> const Enemy * {
+        for(const auto &e:s.enemies)if(e.alive && e.monster==monsterId(33) &&
+            e.environment && distance(e.position,position)<.01f)return &e;
+        return nullptr;
+    };
+    const int room=s.room,initial=s.stats.shots;
+    Input shot;
+    shot.fire=true;
+    shot.aim=position;
+    shot.aimDirection=unit(horizontal(sub(position,s.player.position)));
+    for(int t=0;t<360;++t) {
+        s.step(shot);
+        if(fire() && fire()->environment->spent)break;
+    }
+    const int shots=s.stats.shots-initial;
+    std::cout<<"SHOOT room "<<room+1<<" shots "<<shots<<" spent "
+             <<(fire() && fire()->environment->spent)<<std::endl;
+    check(shots>=2 && shots<=5 && fire() && fire()->environment->spent && fire()->hp==1,
+          "normal shots did not put out the fire");
+    s.jumpDebug(room?0:1,false);
+    s.jumpDebug(room,false);
+    check(fire() && fire()->environment->spent,"fire relit on return");
+    const auto hp=s.player.hp;
+    s.walkWithoutInteraction(position);
+    for(int tick=0;s.moveDestination() && tick<1500;++tick)s.step({});
+    check(planarDistance(s.player.position,position)<.18f && s.player.hp==hp,"spent fire hurt player");
+    s.player.position=s.arena.rooms[room].entry;
+    const auto id=s.spawnMonster(monsterId(85),position);
+    const float spiderHp=s.findEnemy(id)->hp;
+    s.step({});
+    check(s.findEnemy(id)->hp==spiderHp,"spent fire hurt spider");
+}
 void walkIntoCamp() {
     const auto original=canyon(42,1.1f,7,9);
     const auto &camp=original.arena.canyon->basin()->camp;
@@ -345,12 +390,14 @@ void walkIntoCamp() {
     s->step({});
     check(s->findEnemy(id) && s->findEnemy(id)->hp==hp-10,"campfire did not hurt spider");
     std::cout<<"PASS entrance fire, immunity, dodge, enemy damage"<<std::endl;
+    auto shoot=std::make_unique<Simulation>(original);
+    shootFire(*shoot,camp->contact());
 }
 void walkIntoFires(int seed) {
     auto s=canyon(seed,1.1f,7,9);
     s.multiplyInitialRoomEnemies(4);
     int fires=0;
-    for(int room=0;room<s.arena.roomCount();++room) {
+    for(int room=1;room<s.arena.roomCount();++room) {
         for(const auto &fire:s.roomEnemies(room)) {
             if(fire.monster!=monsterId(33))continue;
             check(fire.alive && fire.environment && !fire.environment->spent && !fire.railCarrier,"floor fire");
@@ -362,7 +409,10 @@ void walkIntoFires(int seed) {
                 // on arrival. Preserve the room, player, path and one original fire.
                 std::erase_if(run->enemies,[&](const auto &other){return other.id!=fire.id;});
                 check(run->enemies.size()==1 && !run->godMode,"isolated fire");
-                run->enemies.front().environment->spent=spent;
+                if(spent) {
+                    shootFire(*run,fire.position);
+                    continue;
+                }
                 check(planarDistance(run->player.position,fire.position)>3,"start outside fire");
                 const int hp=run->player.hp;
                 run->walkWithoutInteraction(fire.position);
@@ -491,8 +541,8 @@ int main(int argc,char **argv) {
     }
     if(argc==2 && std::string(argv[1])=="--fires") {
         try {
-            walkIntoCamp();
             for(int seed:{5,81})walkIntoFires(seed);
+            walkIntoCamp();
             std::cout<<"PASS 14 lit and 14 spent fireplace approaches\n";
             return 0;
         } catch(const std::exception &e) {

@@ -1,4 +1,5 @@
 #pragma once
+#include "combat/CanyonCampfire.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include <fstream>
@@ -2031,7 +2032,7 @@ inline void stairReview(const std::filesystem::path &directory,const std::filesy
     CanyonActorChecks::footing(*floor.run,models);
     models.unload();
 }
-enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife, Pursuit, Span, Underpass };
+enum class CastReview { All, Visibility, Firelight, Outlaw, SecondOutlaw, Wildlife, Pursuit, Span, Underpass };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -2256,7 +2257,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"coat-far",10,0,1,7.5f,z,4.5f,z+3}, {"bee-far",14,0,2,7.5f,z,4.5f,z+3},
     };
     const bool firelight=mode==CastReview::Firelight;
-    const bool outlaw=mode==CastReview::Outlaw;
+    const bool secondOutlaw=mode==CastReview::SecondOutlaw;
+    const bool outlaw=mode==CastReview::Outlaw || secondOutlaw;
     const bool pursuit=mode==CastReview::Pursuit;
     const bool span=mode==CastReview::Span;
     const bool underpass=mode==CastReview::Underpass;
@@ -2269,7 +2271,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         "hit","champion","poison","restored"
     };
     std::array<CastView,std::size(turnNames)> turns{};
-    for(size_t i=0;i<turns.size();++i)turns[i]={turnNames[i],10,0,1,3,7,-1,9};
+    for(size_t i=0;i<turns.size();++i)turns[i]={turnNames[i],10,secondOutlaw?1:0,1,3,7,-1,9};
     std::span<const CastView> views=fullCast;
     // Sample all five undyed animals at the same eight spots, each with a
     // different heading. The boar and queen serve as unchanged controls.
@@ -2334,6 +2336,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     std::set<std::string> captureNames;
     for(const auto &view:views)
         require(captureNames.emplace(view.name).second,std::string("duplicate cast capture ")+view.name);
+    const auto *campActor=entranceFire(s);
+    const auto hearth=campActor ? std::make_optional(*campActor) : std::nullopt;
     for(auto &room:s.rooms)room.residents.clear();
     s.stats.duration=0;
     s.player.velocity={};s.player.facing={0,0,1};
@@ -2353,6 +2357,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             return Vector3{x,*h+.85f,z};
         };
         s.enemies={castMember(*s.content,v)};
+        if(hearth)s.enemies.push_back(*hearth);
         auto &e=s.enemies.front();
         s.player.position=at(v.playerX,v.playerZ);
         e.position=at(v.x,v.z);
@@ -2440,6 +2445,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             // Inactive-room control at precisely the same pose and time.
             // No simulation step. The visible camp and halo must remain.
             const auto start=s.room;
+            if(hearth)s.rooms[0].residents.push_back(*hearth);
             s.room=CanyonCrossing::North;
             const auto inactive=snapshot();
             BeginDrawing();
@@ -2448,6 +2454,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             else EndDrawing();
             require(snapshot()==inactive && game.canyonSceneTime==0,"inactive control changed state");
             s.room=start;
+            s.rooms[0].residents.clear();
             require(snapshot()==before,"room control leaked");
         }
         if(out.empty())continue;

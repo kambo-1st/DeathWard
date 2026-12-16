@@ -183,8 +183,9 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     // healthy canyon player wears frontier.js model(0)'s fabric (0x147a7d).
     if(canyonCharacter==2 && distance(uv,vec2(.30955023,.65485513))<.5/2048.)
         dyed=vec3(20.,122.,125.)/255.;
-    // Frontier Thug 02 uses a separate felt swatch.
-    if(canyonHatDye.a>0. && distance(uv,vec2(.08031881,.7664458))<.5/2048.)
+    // The two Frontier outlaws have distinct, head-only felt swatches.
+    if(canyonHatDye.a>0. && (distance(uv,vec2(.08031881,.7664458))<.5/2048. ||
+                             distance(uv,vec2(.07876754,.7243533))<.5/2048.))
         dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
     vec3 base=cliffLinear(dyed);
     vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;

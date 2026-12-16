@@ -63,9 +63,7 @@ bool Simulation::environmentActionsPending() const {
     });
 }
 
-// The entrance ring and breakable fireplaces share the same swept
-// contact, immunity, sight, monster reactions and cooldowns. Only actual
-// actors own health, destruction and reward state.
+// All lit fireplaces use the same swept contact and cooldowns.
 void Simulation::fireplaceContact(Vector3 position,float radius,const EnvironmentActorDefinition &rule,
                                   EntityId source,bool touchesGround) {
     if(touchesGround && segmentSphere(playerStepStart_,player.position,position,

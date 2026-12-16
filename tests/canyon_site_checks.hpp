@@ -1,4 +1,5 @@
 #pragma once
+#include "combat/CanyonCampfire.hpp"
 #include "canyon_cliff_checks.hpp"
 #include "canyon_camera_checks.hpp"
 #include "canyon_junction_checks.hpp"
@@ -370,12 +371,13 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
 // Compare the same contact with and without the flame. Keep the generated
 // actor (including elevation, radius and template), isolate other hazards,
 // and never write these damage experiments to the playable checkpoint.
-inline void contact(const Simulation &s,Vector3 position,int fireplace) {
+inline void contact(const Simulation &s,Vector3 position,EntityId fireplace) {
     for(bool spider:{false,true})for(bool spent:{false,true}) {
         auto trial=std::make_unique<Simulation>(s);
         std::erase_if(trial->enemies,[&](const auto &actor){return actor.id!=fireplace;});
-        if(fireplace)trial->findEnemy(fireplace)->environment->spent=spent;
-        else if(spent)continue; // The entrance ring is a persistent terrain feature.
+        auto *fire=trial->findEnemy(fireplace);
+        require(fire && fire->environment && !fire->environment->spent,"live fire on disk");
+        fire->environment->spent=spent;
         if(!spider)trial->player.position=position;
         const auto id=spider?trial->spawnMonster(monsterId(85),position):0;
         const auto health=[&] {
@@ -392,7 +394,7 @@ inline void contact(const Simulation &s,Vector3 position,int fireplace) {
         const float expected=!spent?(spider?10.f:1.f):0.f;
         require(std::abs(initial-after-expected)<.0001f,"fire contact damage");
         std::cout<<"CONTACT "<<s.expedition.seed<<" room "<<s.room+1<<" actor "<<fireplace
-                 <<(!fireplace?" entrance":spent?" spent":" lit")<<(spider?" spider HP ":" player half-hearts ")
+                 <<(fireplace==EntranceFireId?" entrance":"")<<(spent?" spent":" lit")<<(spider?" spider HP ":" player half-hearts ")
                  <<initial<<" -> "<<after<<std::endl;
     }
 }
@@ -538,7 +540,7 @@ inline void review(const std::filesystem::path &directory,const std::filesystem:
             }
             require(tested==7,"seven live fireplaces in fifth room");
         } else if(camp) {
-            contact(live,add(live.arena.canyon->basin()->camp.value().ring,{0,.85f,0}),0);
+            contact(live,live.arena.canyon->basin()->camp.value().contact(),EntranceFireId);
         }
         reopened->updateCamera(10);
         BeginDrawing();

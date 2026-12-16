@@ -2,6 +2,7 @@
 #include "render/CampfirePlacement.hpp"
 #include "platform/Assets.hpp"
 #include "combat/Simulation.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "world/CanyonAppearance.hpp"
 #include <set>
 #include "render/ShaderPlatform.hpp"
@@ -285,7 +286,7 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
     // flickering lights. Spent/dead fires have neither particles nor lights.
     std::vector<std::pair<float,const Enemy *>> fires;
     for(int room=0;room<int(run.rooms.size());++room)for(const auto &e:run.roomEnemies(room)) {
-        if(!e.alive||e.railCarrier||e.monster!=monsterId(33)||!e.environment||e.environment->spent||e.state==EnemyState::Teleporting)continue;
+        if(!e.alive||e.id==EntranceFireId||e.railCarrier||e.monster!=monsterId(33)||!e.environment||e.environment->spent||e.state==EnemyState::Teleporting)continue;
         const float distanceToView=distance(e.position,camera.target);
         if(distanceToView<65)fires.emplace_back(distanceToView,&e);
     }

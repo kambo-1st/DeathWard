@@ -1,4 +1,5 @@
 #include "core/ExhibitionText.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "render/CanyonLight.hpp"
 #include "world/DungGeometry.hpp"
 #include "world/SourceSecretRoom.hpp"
@@ -810,15 +811,17 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     std::vector<const Enemy *> campfires;
     for(int room=0;room<run.arena.roomCount();++room) {
         if(room!=run.room&&!visible(run.arena.rooms[size_t(room)].bounds))continue;
-        for(const auto &e:run.roomEnemies(room))if(e.alive&&CampfireModel::supports(e)&&e.state!=EnemyState::Teleporting)
+        for(const auto &e:run.roomEnemies(room))if(e.alive&&e.id!=EntranceFireId&&CampfireModel::supports(e)&&e.state!=EnemyState::Teleporting)
             campfires.push_back(&e);
     }
-    // The entrance fire uses Black Creek's stone ring. Its sparks and
-    // point light never occupy an enemy or particle-light slot.
+    // Keep Black Creek's stone ring after the last hit, but turn off the
+    // Dust Devils flame, halo and light together, even across room changes.
     const auto *basin=run.arena.isCanyonJunction()?westernScene_.canyonAppearance():nullptr;
     const auto *camp=basin && basin->camp && distance(basin->camp->ring,run.player.position)<65 ? &*basin->camp:nullptr;
     std::optional<CanyonCamp> fireScene;
-    if(camp && !run.arena.rooms.front().flooded)fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
+    if(camp && !run.arena.rooms.front().flooded)
+        if(const auto *fire=entranceFire(run);fire && !fire->environment->spent)
+            fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
     if(camp || !campfires.empty())campfireModel_.prepare();
     const auto drawCampfires=[&](Shader shader,Texture2D shadowMap) {
         if(camp) campfireModel_.draw(camp->contact(),camp->Radius,shader,shadowMap);

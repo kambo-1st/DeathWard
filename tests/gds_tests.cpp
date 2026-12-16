@@ -148,6 +148,7 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && (std::string(argv[1])=="--canyon-actors" || std::string(argv[1])=="--canyon-visibility" ||
                       std::string(argv[1])=="--canyon-firelight" || std::string(argv[1])=="--canyon-outlaw" ||
+                      std::string_view(argv[1])=="--canyon-outlaw-second" ||
                       std::string(argv[1])=="--canyon-wildlife" || std::string(argv[1])=="--canyon-pursuit" ||
                       std::string_view(argv[1])=="--canyon-span" || std::string_view(argv[1])=="--canyon-underpass")) {
             const std::string_view command=argv[1];
@@ -157,6 +158,7 @@ int main(int argc,char **argv) {
                 command=="--canyon-pursuit"?junction::CastReview::Pursuit:
                 command=="--canyon-wildlife"?junction::CastReview::Wildlife:
                 command=="--canyon-outlaw"?junction::CastReview::Outlaw:
+                command=="--canyon-outlaw-second"?junction::CastReview::SecondOutlaw:
                 command=="--canyon-visibility"?junction::CastReview::Visibility:
                 command=="--canyon-firelight"?junction::CastReview::Firelight:junction::CastReview::All);
             CloseWindow();

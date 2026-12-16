@@ -8,6 +8,7 @@
 #include "items/CricketHead.hpp"
 #include "world/SourceTreasureStock.hpp"
 #include "combat/Simulation.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/SourceSacrificeRoom.hpp"
 #include "combat/ChestGeometry.hpp"
@@ -106,6 +107,11 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
     prepareShop();
     prepareCoinDonation();
     prepareRoomHearts();
+    if(arena.isCanyonJunction()) {
+        const auto &camp=arena.canyon->basin()->camp;
+        if(camp && content->environmentActor(monsterId(33)))
+            enemies.push_back(entranceFire(*camp,*content,arena.profile.sourceStage));
+    }
     enterRoom(0);
     if(surveyTutorial)announce("THE LOST SURVEY / One floor. Recover Bell's records and return to Fort Mercy.",6);
     else if(testimony())announce(std::string(accountName(expedition.account))+" / Follow his route; examine what remains.",6);
@@ -2195,11 +2201,6 @@ void Simulation::step(const Input &input, float dt) {
     restoreCharmFollowers();
     prepareCharmContacts();
     updateEnemies(dt);
-    if(room==0 && arena.isCanyonJunction() && !arena.rooms.front().flooded) {
-        const auto &camp=arena.canyon->basin()->camp;
-        if(camp)if(const auto *rule=content->environmentActor(monsterId(33)))
-            fireplaceContact(camp->contact(),camp->Radius,*rule,0,true);
-    }
     updateHornfelDecoys(dt);
     spawnHornfelEscorts();
     updateCompanionContacts(dt);

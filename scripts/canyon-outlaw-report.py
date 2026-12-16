@@ -17,10 +17,10 @@ capture, export, check = tools["capture"], tools["export"], tools["check"]
 fields = ("body", "gap", "top", "middle", "bottom", "spread")
 
 
-def swatch(root):
+def check_felt(asset, vertices, triangles, bottom):
     # The shader chooses the original atlas coordinate, independent of the
     # deformed pose. Check the actual indexed mesh, including seam vertices.
-    glb = Path("assets/enemies/western/thug_02.glb").read_bytes()
+    glb = (Path("assets/enemies/western") / asset).read_bytes()
     size = struct.unpack_from("<I", glb, 12)[0]
     doc = json.loads(glb[20:20+size])
     binary = glb[28+size:]
@@ -39,18 +39,25 @@ def swatch(root):
 
     uv, positions, joints, weights = [array(part["attributes"][k])
                                       for k in ("TEXCOORD_0", "POSITION", "JOINTS_0", "WEIGHTS_0")]
-    hat = np.linalg.norm(uv-[.08031881, .7664458], axis=1) < .5/2048
+    hat = ((np.linalg.norm(uv-[.08031881, .7664458], axis=1) < .5/2048) |
+           (np.linalg.norm(uv-[.07876754, .7243533], axis=1) < .5/2048))
     faces = array(part["indices"]).reshape(-1, 3)
     counts = hat[faces].sum(axis=1)
-    check(int(hat.sum()) == 178 and int((counts == 3).sum()) == 80, "felt coverage")
-    check(set(counts) == {0, 3} and positions[hat, 1].min() > 1.68, "mixed or misplaced triangle")
+    check(int(hat.sum()) == vertices and int((counts == 3).sum()) == triangles, "felt coverage")
+    check(set(counts) == {0, 3} and positions[hat, 1].min() > bottom, "mixed or misplaced triangle")
     owners = joints[hat][np.arange(hat.sum()), np.argmax(weights[hat], axis=1)]
     check({doc["nodes"][doc["skins"][0]["joints"][i]]["name"] for i in owners} == {"Head"}, "felt joint")
     with Image.open(io.BytesIO(buffer(doc["images"][0]["bufferView"]))) as atlas:
         check(atlas.size == (2048, 2048), "Frontier atlas")
+    print(f"PASS {asset} {vertices} original Head vertices, {triangles} complete triangles, 2048 atlas")
+
+
+def swatch(root):
+    check_felt("thug_02.glb", 178, 80, 1.68)
+    check_felt("thug.glb", 262, 110, 1.66)
     code = subprocess.check_output(["git", "show", "ffc1a9f:frontier.js"], cwd=root, text=True)
     check("bone = 0xf6d8a1" in code and "const skin = skull || boss ? bone" in code, "source head pigment")
-    print("PASS 178 original Head vertices, 80 complete triangles, 2048 atlas and source pigment")
+    print("PASS source head pigment")
 
 
 def read(path):

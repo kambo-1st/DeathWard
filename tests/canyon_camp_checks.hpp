@@ -1,4 +1,5 @@
 #pragma once
+#include "combat/CanyonCampfire.hpp"
 #include "render/CanyonCamp.hpp"
 #include <fstream>
 
@@ -78,7 +79,10 @@ struct CanyonCampChecks {
             const auto lamp=renderer.westernScene_.lighting().campLight();
             const auto expected=CanyonCamp::at(point,g.canyonSceneTime,g.run->room==0);
             std::cout<<"VIEW "<<name<<" active "<<g.run->room<<" intensity "<<lamp.w<<" span "<<g.camera.fovy<<std::endl;
-            require(lamp.w==expected.light.w && lamp.x==point.x && lamp.z==point.z,"room light binding");
+            const auto *actor=entranceFire(*g.run);
+            require(actor,"camp resident");
+            if(actor->environment->spent)require(lamp.w==0,"spent camp still casts light");
+            else require(lamp.w==expected.light.w && lamp.x==point.x && lamp.z==point.z,"room light binding");
             require(renderer.campfireModel_.ready(),"Synty ring");
             require(before==snapshot(g),"render changed game");
         };
@@ -192,6 +196,35 @@ struct CanyonCampChecks {
             require(before-trial->player.hp==halves,"live fire contact setting");
         }
         std::cout<<"PASS generated camp, disk resume, live and exported 0/1/3 half-hearts"<<std::endl;
+        // Use the same spot as Play Camp. Shoot one round, reload mid-damage,
+        // finish the fire, then check the extinguished checkpoint in a new Game.
+        const auto initial=entranceFire(*live->run)->hp;
+        const auto shots=live->run->stats.shots;
+        auto reload=[&] {
+            live->perform(Action::Quit);
+            live.reset();
+            live=std::make_unique<Game>(path);
+            require(live->paused && live->run && entranceFire(*live->run),"reload damaged camp");
+            live->enableCanyonExpedition(true);
+            live->perform(Action::Resume);
+        };
+        Input input;
+        input.fire=true;
+        input.aim=entranceFire(*live->run)->position;
+        input.aimDirection=unit(Vector3{-1,0,1});
+        for(int i=0;i<120 && entranceFire(*live->run)->hp==initial;++i)live->run->step(input);
+        const auto partial=entranceFire(*live->run)->hp;
+        require(partial>1 && partial<initial && live->run->stats.shots==shots+1,"one shot damaged ring");
+        reload();
+        require(entranceFire(*live->run)->hp==partial,"first hit lost on disk");
+        for(int i=0;i<180 && !entranceFire(*live->run)->environment->spent;++i)live->run->step(input);
+        require(entranceFire(*live->run)->environment->spent,"player fire failed to extinguish camp");
+        for(int i=0;i<90;++i)live->run->step({});
+        reload();
+        require(entranceFire(*live->run)->environment->spent && live->run->roomClear,"spent camp on disk");
+        render(*live,"spent");
+        std::cout<<"PASS extinguished entrance in "<<live->run->stats.shots-shots
+                 <<" shots, partial and spent saves, light off"<<std::endl;
         // Check the whole opening scene after the same rebuild used by
         // Game Tuning. Keep the saved launch checkpoint at its usual scale.
         live=std::make_unique<Game>(directory/"camp-resize.save");

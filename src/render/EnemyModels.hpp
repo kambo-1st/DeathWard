@@ -689,7 +689,8 @@ class EnemyModels {
         // Leave hit flashes, champion colours and status effects untouched.
         // The pursuer in frontier.js has a pale head above a dark coat.
         // Carry its bone pigment on the felt of the existing Synty hat.
-        const bool felt=canyon_ && e.monster==monsterId(10) && !e.returningBody && !casting;
+        const bool felt=canyon_ && (e.monster==monsterId(10) || e.monster==monsterId(10,1)) &&
+                        !e.returningBody && !casting;
         const auto dye=felt?Color{246,216,161,214}:choice.dye;
         const int location=dye.a&&shader.id&&plain?GetShaderLocation(shader,felt?"canyonHatDye":"canyonDye"):-1;
         if(location>=0) {

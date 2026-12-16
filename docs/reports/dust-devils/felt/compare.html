@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Outlaws on the bridge</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1260px;padding:20px;margin:auto;background:#151c21;color:#f8edd8;font:16px/1.5 system-ui}
+header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:.2em 0}
+a{color:#7cdeca}nav{margin:1em 0;border-block:1px solid #57605e;padding:12px 0}
+button,select{color:inherit;background:#25323b;border:1px solid #657976;border-radius:4px;padding:.45em .75em;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:#ffd07a;color:#161d22}#view{max-width:100%}#count{margin-left:auto;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+figure{margin:0}figcaption{font-size:1.05rem;font-weight:bold;color:#ffcb77;margin-bottom:6px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#222d33}
+#measure{color:#a7ead1;font-variant-numeric:tabular-nums}p{max-width:82ch;margin:12px 0}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid #57605e;color:#b8c5c6;font-size:.92em}
+@media (max-width:840px){main{grid-template-columns:1fr;max-width:520px;margin:auto}body{padding:10px}nav,section{margin:.65em 0}button,select{font-size:14px}figcaption{font-size:16px}}
+</style>
+<header><h1>Outlaws on the bridge</h1><a href="../review.html">Canyon playtest ↗</a></header>
+<nav aria-label="Scenes">
+ <button id="prev" aria-label="Previous view">←</button>
+ <select id="view" aria-label="View"></select>
+ <button id="next" aria-label="Next view">→</button>
+ <span id="count"></span>
+</nav>
+<section aria-label="Display">
+ <select id="os" aria-label="Platform"><option value="win">Windows</option><option value="linux">Linux</option></select>
+ <button id="zoom" aria-pressed="false">Magnify 3×</button>
+ <button id="difference" aria-pressed="false">Show differences</button>
+</section>
+<main>
+ <figure><figcaption>Dust Devils</figcaption><canvas width="384" height="240"></canvas></figure>
+ <figure><figcaption>Prism · earlier</figcaption><canvas width="384" height="240"></canvas></figure>
+ <figure><figcaption>Felt · current</figcaption><canvas width="384" height="240"></canvas></figure>
+</main>
+<p id="measure" aria-live="polite"></p>
+<p id="caption"></p>
+<footer>
+<p id="note"></p>
+<p>Use ← and → to move between views. Each crop is a 384 × 240 window into an original 1280 × 800 frame.</p>
+<a href="win-poses.tsv">Windows measurements</a> · <a href="linux-poses.tsv">Linux measurements</a> · <a href="win-camp.webp">Camp on Windows</a> · <a href="linux-camp.webp">Camp on Linux</a>
+</footer>
+<script src="values.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const keys=Object.keys(values);
+const names=['West span','East landing','Middle of chute','Road below','Stair approach','Turn','Upper landing','Return','Standing by lamp','Walking by lamp','Top of chute'];
+keys.forEach((key,i)=>$('view').add(new Option(names[i],key)));
+const enabled=key=>$(key).getAttribute('aria-pressed')==='true';
+let serial=0;
+async function draw(){
+ const key=$('view').value,os=$('os').value,entry=values[key],turn=++serial;
+ const frame=new Image();
+ frame.src=key+'.webp';await frame.decode();if(turn!==serial)return;
+ const scale=enabled('zoom')?3:1,diff=enabled('difference'),w=384/scale,h=240/scale;
+ const row=os==='win'?1:3;
+ document.querySelectorAll('canvas').forEach((canvas,i)=>{
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+  const layer=n=>ctx.drawImage(frame,(384-w)/2,n*240+(240-h)/2,w,h,0,0,384,240);
+  ctx.globalCompositeOperation='copy';layer(i?row+i-1:0);
+  if(i && diff){ctx.globalCompositeOperation='difference';layer(0)}
+  canvas.style.filter=i && diff?'brightness(6)':'none';
+ });
+ $('count').textContent=(keys.indexOf(key)+1)+' / '+keys.length;
+ const [a,b]=entry[os];
+   const gap=x=>(x>=0?'+':'')+x.toFixed(2);
+   $('measure').textContent='Brightness gap · Dust Devils '+gap(entry.reference)+' · Prism '+gap(a)+' · Felt '+gap(b);
+ $('caption').textContent='Positive means the character is darker than the immediate background. '+(keys.indexOf(key)<8?'The second outlaw now wears the pale felt.':'The first outlaw is unchanged. This view still has opposite contrast.');
+ $('note').textContent=diff?'The middle and right panels show absolute differences from Dust Devils at six times brightness. Black means an exact match.':'Show differences to isolate the edges. Crop origin ('+entry.x+', '+entry.y+').';
+ if(location.hash!=='#'+key)location.replace('#'+key);
+ document.body.dataset.ready=[key,os,scale,+diff].join('/');
+}
+function step(n){$('view').selectedIndex=($('view').selectedIndex+n+keys.length)%keys.length;draw()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+for(const id of ['zoom','difference'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!enabled(id));draw()};
+$('view').onchange=$('os').onchange=draw;
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){step(e.key==='ArrowRight'?1:-1);e.preventDefault()}
+});
+function restore(){
+ const key=location.hash.slice(1);
+ if(keys.includes(key))$('view').value=key;
+ draw();
+}
+addEventListener('hashchange',()=>{if(location.hash!=='#'+$('view').value)restore()});restore();
+</script>
+</html>
