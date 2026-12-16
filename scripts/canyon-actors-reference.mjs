@@ -81,6 +81,27 @@ window.review={
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(out,'actors.json'),'utf8'));
+// A diagnostic second render of the entrance. Generate the same shrubs and
+// consume the same random draws before detaching them and their ground shade.
+// Never overwrite the original reference with the control.
+const campControl=process.argv.includes('--camp-control');
+function withoutCampScrub(files){
+  const code=files.get('/canyon.js');
+  const call='if (random() < 0.42) scrub(g, x, 0, z, s * 0.66, false);';
+  assert.equal(code.split(call).length,2);
+  files.set('/canyon.js',code.replace(call,`
+    if (random() < 0.42) {
+      const shade=g.children.length-1;
+      scrub(g, x, 0, z, s * 0.66, false);
+      if(node===rooms[0] && Math.hypot(x+4,z+5.7)<7){
+        const parts=g.children.slice(shade);
+        if(parts.length!==13 || parts[0].position.y!==.012)throw Error('Unexpected shrub');
+        g.remove(...parts);
+        (window.removedScrub??=[]).push([x,z]);
+      }
+    }`));
+}
+if(campControl)assert.ok(views.length===10 && views.every(v=>v.ring));
 // On stairs both actors look along the flight while the eight samples
 // advance by one eighth of a cycle. Heading alone cannot identify the pose.
 if(process.argv.includes('--pursuit')){
@@ -103,10 +124,23 @@ await inspectSource(root,hook,async page=>{
   // Many Roughshod actors share a Dust Devils role at the same spot.
   // Render each distinct reference once in this browser session.
   const rows=[],frames=new Map();
+  if(campControl){
+    const roots=await page.evaluate(()=>window.removedScrub);
+    assert.equal(roots.length,2);
+    console.log('Removed two entrance shrubs',roots);
+  }
   for(const v of views) {
     const key=JSON.stringify([v.x,v.z,v.playerX,v.playerZ,v.deck,v.role,!!v.ring,v.yaw,v.moving,v.phase]);
     if(!frames.has(key))frames.set(key,await page.evaluate(v=>window.review.view(v),v));
     const {photo,mask,turn,metadata,away}=frames.get(key);
+    if(campControl){
+      for(const [suffix,uri] of [['-mask',mask],['-turn',turn]])
+        assert.ok(fs.readFileSync(path.join(out,v.name+'-source'+suffix+'.png'))
+            .equals(Buffer.from(uri.split(',')[1],'base64')),v.name+' changed pose');
+      png(path.join(out,v.name+'-control.png'),photo);
+      png(path.join(out,v.name+'-control-away.png'),away);
+      continue;
+    }
     if(v.ring)png(path.join(out,v.name+'-source-away.png'),away);
     for(const [suffix,uri] of [['',photo],['-mask',mask],['-turn',turn]])
       png(path.join(out,v.name+'-source'+suffix+'.png'),uri);
@@ -114,6 +148,7 @@ await inspectSource(root,hook,async page=>{
     if(metadata.alpha<1)under.push(v);
     console.log(v.name,metadata.height,metadata.sole,metadata.floor,'feet',metadata.feet);
   }
+  if(campControl)return;
   fs.writeFileSync(path.join(out,'donor.json'),JSON.stringify(rows,null,2)+'\n');
   for(const [i,v] of views.entries()) {
     assert.equal(rows[i].role,v.role);
@@ -124,7 +159,7 @@ await inspectSource(root,hook,async page=>{
       assert(delta<(field==='feet'?.003:.00005),v.name+' '+field+' delta '+delta);
     }
   }
-});
+},42,undefined,campControl?withoutCampScrub:undefined);
 // Match the camera comparison. Three can keep an opaque span program
 // after its material switches to transparent. Retain the walkthrough
 // frame and also capture the same pose starting under the bridge.

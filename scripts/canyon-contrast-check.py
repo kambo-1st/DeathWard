@@ -1,10 +1,10 @@
 """Separate actor brightness, background and firelight on matched crossing views."""
+import argparse
 import csv
 import json
 import math
 from pathlib import Path
 import runpy
-import sys
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -18,7 +18,7 @@ def load(folder, manifest):
     return {row["name"]: row for row in rows}
 
 
-def measure(root, group, count):
+def measure(root, group, count, camp_control=False):
     dirs = [root / os / group for os in ("linux", "linux", "win")]
     manifest = "camera" if group == "camera" else "actors"
     source, linux, win = [load(d, m) for d, m in zip(dirs, ("donor", manifest, manifest))]
@@ -59,12 +59,19 @@ def measure(root, group, count):
                 for field in ("body", "surround", "gap"):
                     row[f"{tag}_{field}"] = values[field]
                 row[f"{tag}_shared"] = round(float(shared), 3)
+            if camp_control and group == "firelight":
+                suffix = "-away" if away else ""
+                with Image.open(dirs[0] / f"{name}-control{suffix}.png") as im:
+                    assert im.size == frame.size, name
+                    rgb = np.asarray(im.convert("RGB").crop(window))[outside]
+                shared = (rgb @ np.array([.2126, .7152, .0722])).mean()
+                row["source_without_scrub_shared"] = round(float(shared), 3)
             yield row
 
 
-def check(root, output):
+def check(root, output, camp_control=False):
     rows = [r for g, n in (("camera", 8), ("visibility", 16), ("firelight", 10))
-            for r in measure(root, g, n)]
+            for r in measure(root, g, n, camp_control)]
     assert len(rows) == 44
     for r in rows:
         if r["view"].endswith("-far-away"):
@@ -76,11 +83,19 @@ def check(root, output):
             for tag in platforms:
                 assert lit[tag+"_body"] > r[tag+"_body"]
     with output.open("w", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=rows[0], delimiter="\t", lineterminator="\n")
+        fields = list(rows[0])
+        if camp_control:
+            fields.insert(fields.index("source_shared") + 1, "source_without_scrub_shared")
+        writer = csv.DictWriter(out, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print("PASS 44 views per renderer, matched roles, heights, projected feet and firelight controls")
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]), Path(sys.argv[2]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--camp-control", action="store_true",
+                        help="include the Dust Devils entrance rendered without nearby shrubs")
+    check(**vars(parser.parse_args()))

@@ -1,0 +1,43 @@
+linux
+Before the test correction
+FAIL Canyon junction: upright height coat-step
+CAST coat-lamp size 0.784728,2.01293,0.67407 sole 0.000286424
+CAST coat-step size 0.784729,1.92951,0.669001 sole 0.293684
+PASS two actors in eight locations each
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+PASS two actors at five camp offsets, active and inactive
+1/5 Test #197: canyon_camp ......................   Passed   17.99 sec
+2/5 Test #198: canyon_actors ....................   Passed  108.33 sec
+3/5 Test #199: canyon_visibility ................   Passed    4.10 sec
+4/5 Test #200: canyon_firelight .................   Passed    4.31 sec
+5/5 Test #210: canyon_fire_walk .................   Passed    1.46 sec
+100% tests passed out of 5
+
+win
+Before the test correction
+FAIL Canyon junction: upright height coat-step
+CAST coat-lamp size 0.784728,2.01293,0.67407 sole 0.000286424
+CAST coat-step size 0.784729,1.92951,0.669001 sole 0.293684
+PASS two actors in eight locations each
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+PASS two actors at five camp offsets, active and inactive
+1/5 Test #196: canyon_camp ......................   Passed    9.89 sec
+2/5 Test #197: canyon_actors ....................   Passed   61.58 sec
+3/5 Test #198: canyon_visibility ................   Passed    2.54 sec
+4/5 Test #199: canyon_firelight .................   Passed    2.98 sec
+5/5 Test #209: canyon_fire_walk .................   Passed    3.80 sec
+100% tests passed, 0 tests failed out of 5
+
+Removed two entrance shrubs [
+  [ -8.357880522285377, -5.899084344097777 ],
+  [ -2.086702306224164, -7.599970439269648 ]
+]
+PASS 44 views per renderer, matched roles, heights, projected feet and firelight controls
+PASS docs/reports/dust-devils/lanternlight/compare.html 390 20 images and links
+PASS docs/reports/dust-devils/lanternlight/compare.html 1280 20 images and links
+PASS /mnt/e/Roughshod/canyon-transfer/lanternlight/compare.html 390 20 images and links
+PASS /mnt/e/Roughshod/canyon-transfer/lanternlight/compare.html 1280 20 images and links

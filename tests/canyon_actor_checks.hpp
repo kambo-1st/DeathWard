@@ -2311,7 +2311,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     if(span)views=spanViews;
     if(mode==CastReview::Visibility)views=contrastViews;
     if(firelight)views=fireViews;
-    if(mode!=CastReview::All)require(!out.empty(),"comparison needs output");
+    if(mode!=CastReview::All && mode!=CastReview::Visibility && !firelight)
+        require(!out.empty(),"comparison needs output");
     Vector3 origin{};
     if(firelight) {
         const auto &camp=s.arena.canyon->basin()->camp;
@@ -2367,12 +2368,12 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         if(v.type==10 || v.type==244 || v.type==278 || v.type==56 || v.type==39 || CanyonEnemyProps::thrower(e)) {
             const auto support=CanyonFooting::at(&crossing,e.position);
             float upright=size.y;
-            if(support.chute) {
-                // Bending the supporting knee changes the head-to-boot span.
-                // Check the original rig's scale before posing it on the mark.
+            if(support.fitsLegs()) {
+                // Both stairs and chute marks bend the supporting knee.
+                // Check the upright rig independently of the fitted pose.
                 models.setCanyonPresentation(true,nullptr,s.content.get());
                 const auto flat=models.bounds(e);
-                require(bool(flat),"unadjusted slide pose "+name);
+                require(bool(flat),"unadjusted standing pose "+name);
                 upright=flat->max.y-flat->min.y;
                 models.setCanyonPresentation(true,&crossing,s.content.get());
             }
@@ -2432,7 +2433,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
             const auto inactive=snapshot();
             BeginDrawing();
             renderer.draw(game);
-            CanyonCliffCapture::frame(out/(name+"-roughshod-away.png"));
+            if(!out.empty())CanyonCliffCapture::frame(out/(name+"-roughshod-away.png"));
+            else EndDrawing();
             require(snapshot()==inactive && game.canyonSceneTime==0,"inactive control changed state");
             s.room=start;
             require(snapshot()==before,"room control leaked");
@@ -2465,7 +2467,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     }
     if(!out.empty())manifest<<"\n]\n";
     if(mode!=CastReview::All) {
-        require(manifest.good(),"visibility capture failed");
+        if(!out.empty())require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
         std::cout<<(span?"PASS deck, chute and road under the span\n":
                     pursuit?"PASS two Western pursuers on stairs and flats\n":
