@@ -9,6 +9,14 @@ const root = path.resolve(process.argv[3] || '../test-isaac');
 const {chromium} = createRequire(path.join(root,'package.json'))('playwright');
 const source = name => execFileSync('git',['show','ffc1a9f:'+name],{cwd:root,encoding:'utf8'});
 const main = source('main.js');
+// Keep the fitted y=0 fixture reproducible for earlier reports. Compare the
+// actual dry cliff contact against main.js's ground box with --source-ground.
+const sourceGround=process.argv.includes('--source-ground');
+const groundCall=main.match(/const ground = box\(room, ([^;]+)\);/);
+if(!groundCall) throw Error('Missing main.js ground');
+const groundArgs=groundCall[1].split(',').map(Number);
+if(groundArgs.length!==7 || !groundArgs.every(Number.isFinite)) throw Error('Unexpected ground box');
+console.log(sourceGround?'main.js ground box '+groundArgs.join(' '):'Fitted Roughshod contact plane y=0');
 import {slice,fittedSurvey} from './canyon-survey-reference.mjs';
 const lighting = slice(main,'let light = new','const ink =')+
                  slice(main,'const climate = [','for (let j = 0; j < 68');
@@ -228,10 +236,14 @@ try {
         if(basinOnly) uncut=new Uint8Array(new Float32Array(all).buffer).toBase64();
         if(ordered.length)walls=new Uint8Array(new Float32Array(ordered).buffer).toBase64();
       }
-      // The ground is excluded from the error metrics. A plane clips the
-      // source's buried sandstone triangles at the sand surface as in game.
-      const ground=new T.Mesh(new T.PlaneGeometry(500,500),new T.MeshStandardMaterial({color:0xd9a16a}));
-      ground.rotation.x=-Math.PI/2;
+      // Only the depth of the ground contributes to the rock coverage.
+      const ground=new T.Mesh(v.groundArgs?new T.BoxGeometry():new T.PlaneGeometry(500,500),
+                              new T.MeshStandardMaterial({color:0xd9a16a}));
+      if(v.groundArgs) {
+        const [,x,y,z,w,h,d]=v.groundArgs;
+        ground.position.set(x,y,z);
+        ground.scale.set(w,h,d);
+      } else ground.rotation.x=-Math.PI/2;
       ground.receiveShadow=true;
       scene.add(ground);
       const dressing=v.habitats ? (await import('/plants.js')).scatter(scene,v) : null;
@@ -312,7 +324,7 @@ try {
       sun.shadow.dispose();
       const anchors=v.name==='west-110' ? (await import('/dressing.js')).anchors(sides) : null;
       return {photo,mask,points,walls,anchors,plants,shadows,control,stone,coverage,uncut};
-    },{...view,expectedSamples,contours:process.argv.includes('--contours')});
+    },{...view,expectedSamples,contours:process.argv.includes('--contours'),groundArgs:sourceGround?groundArgs:null});
     if(stone) for(const [suffix,uri] of [['stone',stone],['coverage',coverage]])
       fs.writeFileSync(path.join(output,view.name+'-dust-devils-'+suffix+'.png'),Buffer.from(uri.split(',')[1],'base64'));
     if(uncut) fs.writeFileSync(path.join(output,view.name+'-uncut.xyz'),Buffer.from(uncut,'base64'));

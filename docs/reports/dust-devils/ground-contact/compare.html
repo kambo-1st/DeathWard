@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Dry cliff contact</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1320px;margin:1.6rem auto;padding:0 20px;background:#1a1819;color:#f6eee3;font:17px/1.45 system-ui,sans-serif}
+h1{font-size:1.55rem;margin:0}p{margin:.5rem 0 1rem}
+fieldset{display:flex;flex-wrap:wrap;border:0;padding:0;gap:.45rem;margin:1rem 0}
+label{background:#39302d;color:inherit;padding:.45rem .8rem;border-radius:.2rem;cursor:pointer}
+label:has(:checked){background:#ffc470;color:#2d231a}
+input{accent-color:#974526}
+figure{margin:0;position:relative;isolation:isolate}img{display:block;width:100%;height:auto}
+#mount{position:absolute;inset:0;mix-blend-mode:difference}
+img[hidden]{display:none}
+a{color:#ffc470}
+</style>
+<h1>Where the dry cliff meets the sand</h1>
+<p>East landing · Seed 72 · 110% room scale · 1280 × 800. The largest difference across 42 views.</p>
+<fieldset aria-label="Rock coverage">
+<label><input name="view" type="radio" value="0"> Dust Devils</label>
+<label><input name="view" type="radio" value="1"> Roughshod</label>
+<label><input name="view" type="radio" value="2" checked> Difference</label>
+<label><input name="view" type="radio" value="3"> Difference with fitted sand</label>
+</fieldset>
+<p id="status" aria-live="polite"></p>
+<figure>
+<img id="base" width="1280" height="800" src="source.png" alt="Rock coverage in the selected comparison">
+<img id="mount" width="1280" height="800" src="before-win.png" alt="">
+</figure>
+<p>White means two covered samples, grey means one. In either difference view, black means the two games agree. These comparisons isolate rock outlines. They exclude colour, animation and gameplay. <a href="coverage.tsv">All 42 views</a></p>
+<script>
+const statusText = [
+  'Dust Devils places the top of the sand at −0.05. White shows exposed rock.',
+  'Roughshod places sand at 0. Both native builds show the same coverage.',
+  '4,594 pixels differ. Dust Devils exposes more rock along the bottom edge.',
+  '2 pixels differ when the browser also uses a sand height of 0. This was the earlier test.'
+];
+function update(){
+ const i=Number(document.querySelector('input:checked').value);
+ document.querySelector('#base').src=['source.png','before-win.png','source.png','hardware.png'][i];
+ document.querySelector('#mount').hidden=i<2;
+ document.querySelector('#status').textContent=statusText[i];
+}
+document.addEventListener('change',update);
+update();
+</script>
+</html>

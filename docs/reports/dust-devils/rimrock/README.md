@@ -1,5 +1,7 @@
 # Desktop cliff comparison
 
+**Correction, 16 December.** This report uses a fitted sand plane at 0. The [original Dust Devils ground box](../ground-contact/README.md) exposes more of the lowest shelf. The 101-pixel figure applies only to the fitted comparison.
+
 16 December 2026 · [Switch browsers and builds](compare.html) · [Measured results](checks.txt) · [Windows](win.tsv) · [Linux](linux.tsv)
 
 **Recommended for playtesting.** On Windows open `E:\Roughshod\canyon-transfer\rimrock\Play Canyon.cmd`. On Linux run `build/rimrock/deathward --canyon-expedition --seed 42 --short-dev`. Use the saves supplied with this build. **Review.html** in the Windows folder has ten optional checks and exports notes.
