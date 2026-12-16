@@ -1,0 +1,312 @@
+linux
+2d9b3ebb3cc5c2692c2eaa4195bb2c544da48f089f52435710252659d077afb6  deathward
+
+ 1/26 Test #207: canyon_six_floor_replay ..........   Passed   87.89 sec
+ 2/26 Test #212: canyon_river_seams ...............   Passed  130.91 sec
+ 3/26 Test #214: canyon_river_atlas ...............   Passed   82.37 sec
+ 4/26 Test #211: canyon_ford ......................   Passed   78.05 sec
+ 5/26 Test #201: canyon_mines .....................   Passed   44.05 sec
+ 6/26 Test #225: canyon_resize ....................   Passed   16.14 sec
+ 7/26 Test #222: canyon_route_trip ................   Passed   13.37 sec
+ 8/26 Test #223: canyon_floor .....................   Passed   42.46 sec
+ 9/26 Test #219: canyon_atlas .....................   Passed   26.66 sec
+10/26 Test #220: canyon_route_preview .............   Passed    8.80 sec
+11/26 Test #216: canyon_river_turn ................   Passed    7.34 sec
+12/26 Test #193: canyon_encounter .................   Passed   15.41 sec
+13/26 Test #221: canyon_route_perimeter ...........   Passed    9.46 sec
+14/26 Test #191: canyon_junction ..................   Passed   13.76 sec
+15/26 Test #200: canyon_firelight .................   Passed    7.56 sec
+16/26 Test #199: canyon_visibility ................   Passed    6.93 sec
+17/26 Test #213: canyon_river_coverage ............   Passed    5.40 sec
+18/26 Test #196: canyon_dust ......................   Passed   20.91 sec
+19/26 Test #215: canyon_river_stair ...............   Passed    5.11 sec
+20/26 Test #217: canyon_river_key .................   Passed    4.79 sec
+21/26 Test #195: canyon_soil ......................   Passed    4.88 sec
+22/26 Test #194: canyon_camera ....................   Passed   19.20 sec
+23/26 Test #197: canyon_camp ......................   Passed   19.67 sec
+24/26 Test #192: canyon_crossing ..................   Passed    2.40 sec
+25/26 Test #210: canyon_fire_walk .................   Passed    2.58 sec
+26/26 Test #198: canyon_actors ....................   Passed  145.65 sec
+100% tests passed out of 26
+
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS 78 continuous surveys
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS entrance fire, immunity, dodge, enemy damage
+PASS 14 lit and 14 spent fireplace approaches
+BOAR frame 10 helpers 0 guide pixels 0
+BOAR frame 10 helpers 1 guide pixels 3221
+BOAR frame 35 helpers 0 guide pixels 0
+BOAR frame 35 helpers 1 guide pixels 2842
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+CONTACT 42 room 1 actor 0 entrance player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 0 entrance spider HP 20.8 -> 10.8
+PASS return trip seed 2 from 3 to 4 in 502 ticks
+PASS return trip seed 81 from 1 to 2 in 572 ticks
+PASS return trip seed 5 from 5 to 8 in 1182 ticks
+PIN seed 18 after chute gap 0.0127836
+PASS return trip seed 18 from 3 to 4 in 478 ticks
+PIN seed 172 after chute gap 0.0300142
+PASS return trip seed 172 from 3 to 4 in 479 ticks
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+064933ad649b44fe7d70e0d0a3a8f6da083c700f537d78a96dcf84ec4148528e  descent.save
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+7606576b8aeda8b4903b008b4a467d587bf1bcd709cf016901dc3c6093fa2b38  northwest.save
+
+Seed 42
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+PLAN floor 5 room 2 choice 0 died remaining 2 starting hp 1 ticks 1068 at -50.0035,29.7356
+ALTERNATE floor 5 room 2 choice 1 ticks 1772
+PLAN floor 5 room 8 choice 0 died remaining 3 starting hp 1 ticks 702 at -41.8951,-62.0397
+PLAN floor 5 room 8 choice 1 died remaining 6 starting hp 1 ticks 622 at -37.5787,-65.9544
+ALTERNATE floor 5 room 8 choice 2 ticks 2320
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 93875
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 78255
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 93152
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 98490
+CLEAR 42 floor-5-entry-2 ticks 1772 hp 1 equal save
+CLEAR 42 floor-5-entry-8 ticks 2320 hp 1 equal save
+CLEAR 42 floor-5-entry-13 ticks 534 hp 1 equal save
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 102252
+CLEAR 42 floor-6-entry-14 ticks 689 hp 1 equal save
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 103270
+CLEAR 42 floor-7-entry-5 ticks 1538 hp 1 equal save
+CLEAR 42 floor-7-entry-15 ticks 893 hp 1 equal save
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 113148
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS 338 BODY rows match Umber exactly
+PASS 14 EXIT rows match Umber exactly
+PASS 49 ENTRY rows match Umber exactly
+PASS 6 CLEAR rows match Umber exactly
+
+Seed 2
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+PLAN floor 4 room 8 choice 0 died remaining 4 starting hp 4 ticks 532 at -16.308,-74.325
+ALTERNATE floor 4 room 8 choice 1 ticks 1065
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+PLAN floor 6 room 7 choice 0 died remaining 15 starting hp 2 ticks 217 at -29.4621,32.5166
+PLAN floor 6 room 7 choice 1 died remaining 13 starting hp 2 ticks 164 at -33.5466,12.6462
+PLAN floor 6 room 7 choice 2 died remaining 16 starting hp 2 ticks 242 at -39.2707,42.625
+PLAN floor 6 room 7 choice 3 died remaining 13 starting hp 2 ticks 227 at -36.7143,43.4342
+ALTERNATE floor 6 room 7 choice 4 ticks 1849
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+PASS record seed 2 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 77963
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 80061
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 89992
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 102862
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 101833
+SHELL -sunder floor 6 room 7 tick 180 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -parting floor 6 room 7 tick 180 actor 562 type 280.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -chase floor 6 room 7 tick 183 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 1
+CLEAR 2 floor-6-entry-7 ticks 1849 hp 2 equal save
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 102484
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS 202 BODY rows match Umber exactly
+PASS 12 EXIT rows match Umber exactly
+PASS 43 ENTRY rows match Umber exactly
+PASS 1 CLEAR rows match Umber exactly
+
+Seed 15
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+PLAN floor 8 room 8 choice 0 died remaining 7 starting hp 1 ticks 96 at -34.5384,-30.2806
+PLAN floor 8 room 8 choice 1 died remaining 7 starting hp 1 ticks 133 at -39.624,-27.7294
+PLAN floor 8 room 8 choice 2 died remaining 6 starting hp 1 ticks 103 at -34.9506,-24.1138
+ALTERNATE floor 8 room 8 choice 3 ticks 1005
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174
+PASS record seed 15 floors 8 fights 58 visits 99
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 84587
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 81320
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 88088
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 97102
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 98886
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 136583
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 112567
+TRAIL -shadowcoat floor 8 room 2 tick 780 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 0 reveal 0
+TRAIL -countershot floor 8 room 2 tick 781 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 3 reveal 0
+TRAIL -rustwing floor 8 room 6 tick 192 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 5 reveal 0
+TRAIL -diveview floor 8 room 6 tick 198 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 8 reveal 0
+CLEAR 15 floor-8-entry-8 ticks 1005 hp 1 equal save
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 173174
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS 329 BODY rows match Umber exactly
+PASS 16 EXIT rows match Umber exactly
+PASS 58 ENTRY rows match Umber exactly
+PASS 1 CLEAR rows match Umber exactly
+
+Seed 38
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS record seed 38 floors 5 fights 36 visits 61
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 77760
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 85888
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 113935
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 102409
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 98499
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS 213 BODY rows match Umber exactly
+PASS 10 EXIT rows match Umber exactly
+
+Seed 81
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS record seed 81 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 94219
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 78503
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 87347
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 98989
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 104370
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 123633
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS 216 BODY rows match Umber exactly
+PASS 12 EXIT rows match Umber exactly
+
+PASS five campaigns, 32 floors, 229 fights, 388 public room visits
+
+RESUME 42-5-start room 1 hp 1 threats 0
+RESUME 42-6-start room 1 hp 1 threats 0
+RESUME 42-7-start room 1 hp 1 threats 0
+RESUME 42-5-entry-13 room 13 hp 1 threats 1
+RESUME 42-6-entry-14 room 14 hp 1 threats 1
+RESUME 42-7-entry-15 room 15 hp 1 threats 1
+RESUME 42-5-entry-2 room 2 hp 1 threats 6
+RESUME 42-5-entry-8 room 8 hp 1 threats 6
+RESUME 2-6-entry-7 room 7 hp 2 threats 13
+RESUME 15-8-entry-8 room 8 hp 1 threats 6
+RESUME 42-7-entry-5 room 5 hp 1 threats 10
+PASS reopened 11 canyon previews
+PASS 7
+PASS 0
+PASS 9
+PASS 1
+PASS 2
+PASS 3
+PASS 4
+PASS 5
+PASS 6
+PASS 8
+PASS descent
+PASS perch
+PASS ford
+PASS inlet
+PASS camp
+PASS fires
+PASS ambush
+PASS northwest
+PASS route
+PASS junction
+PASS eddy
+PASS pursuit
+PASS span
+PASS outlaw
+
+Verified private-copy sources
+5042457f670f38be9bbaf959dd88ed184a36d26673de1f45d08a190373ec17e4  42-5-start
+f506d1786c0c004479b89e3354e2c32d01ebb0866d35a1bf22279d57c2256c74  42-6-start
+b21dc8b512a12a0dc307b2a94c29db2907202451a7f93d20cf0ebf3754843e99  42-7-start
+c7ada80ce14ae393ac97c29db07742973166cdb1b2cc9e2ff3437bf6f209101f  42-5-entry-13
+b5106bb2e89160a490745b09c66a26f000ee158c6c23f29765433ace9f98840b  42-6-entry-14
+58eea196132783ece0456be5742b0dc498a873a53ddb205cb11d0e0c04f2b0cc  42-7-entry-15
+2594d7ab5c43cfcae7e093f5dc67e788a34c8fb232d907a4fdb82aab023f330b  42-5-entry-2
+d13987547b5b3b7f3802daffe79c6fdab1ac9a40c96674c425ea4abb38cda533  42-5-entry-8
+4d8d5cd9a7a9516a9f718f8b736e2bed0fdd5ac15bc5862f64941b78a2776ed7  2-6-entry-7
+0c0a5feb84c3a5375a63df57af4d9227a169e1cb3ca36a109d9e8f30902ba87a  15-8-entry-8
+7e3b2c36d286bca1855f0ca1d13b4bf4733df0e70c6daf477bbd494c422c8116  42-7-entry-5
+
+Bank material checks and round trips
+BANK sandstone 4891 sand 6252
+BANK sandstone 5539 sand 6863
+BANK sandstone 5719 sand 6960
+BANK sandstone 6249 sand 9228
+BANK sandstone 4795 sand 5303
+BANK sandstone 4633 sand 6727
+BANK sandstone 4956 sand 6378
+BANK sandstone 6914 sand 8995
+BANK sandstone 4250 sand 5087
+BANK sandstone 4853 sand 6076
+BANK sandstone 4745 sand 6354
+BANK sandstone 6340 sand 8318
+BANK sandstone 4621 sand 5598
+BANK sandstone 5176 sand 6613
+BANK sandstone 5108 sand 6905
+BANK sandstone 6782 sand 8908
+BANK sandstone 6142 sand 8415
+BANK sandstone 7544 sand 9631
+BANK sandstone 5814 sand 8258
+PASS ford outbound ticks 112 deck transitions 2 end 4.93535
+PASS ford return ticks 112 deck transitions 2 end -4.92068
+PASS ford spillway orbit 120 views
+PASS shore outbound ticks 175 deck transitions 2 end 7.72206
+PASS shore return ticks 175 deck transitions 2 end -7.67749
+PASS shore spillway orbit 120 views
+
+Geometry and plant checks
+20: PASS canyon visual determinism, collision invariance, support, water/road clearance and reversible config
+1/2 Test #20: canyon_visual_geometry ...........   Passed   59.79 sec
+21: FIXED 42 passage 9 scrub 4 camp grass 3
+21: SHADOW 13103 four-rock groups, 9640 shrubs, 9623 extra shrubs
+21: SAMPLE 96 layouts, 96 occupied passages, 31/32 largest rooms with grass near camp
+2/2 Test #21: canyon_plant_windows .............   Passed   27.39 sec
+100% tests passed out of 2

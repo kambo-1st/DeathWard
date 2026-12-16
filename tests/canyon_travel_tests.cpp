@@ -20,6 +20,34 @@ void check(bool ok,const std::string &message) {
     if(!ok)throw std::runtime_error(message);
 }
 constexpr std::pair<int,int> riverCases[]={{8,9},{14,9},{16,9},{93,10},{16,11},{5,12},{5,13},{42,14},{6,15}};
+// Probe the final stitched faces on both sides of the winding channel.
+// At seed 14 the bridge axis runs straight through the opposite headland.
+// Faces below the water and mixed faces on the edge are not witnesses.
+void bankMaterials(const CanyonAppearance &mesh) {
+    size_t sandstone=0,sand=0;
+    for(const auto &face:mesh.triangles) {
+        const auto &[a,b,c]=face.vertices;
+        const float high=std::max({a.y,b.y,c.y});
+        // The tint survives carving and identifies the original cliff.
+        if(high<.05f || high>1.4f || ColorIsEqual(face.tint,WHITE))continue;
+        bool inner=true,outer=true;
+        for(const auto &p:face.vertices) {
+            const auto water=mesh.surface.riverSample(p);
+            inner&=water.side>0 && water.side<water.width+2;
+            outer&=water.side<0 && -water.side<water.width+5;
+        }
+        if(inner) {
+            check(face.rock,"sand triangle on the raised river cliff");
+            ++sandstone;
+        }
+        if(outer) {
+            check(!face.rock,"cliff triangle on the low outer riverbank");
+            ++sand;
+        }
+    }
+    check(sandstone && sand,"missing bank material samples");
+    std::cout<<"BANK sandstone "<<sandstone<<" sand "<<sand<<std::endl;
+}
 // Screenshots can miss a T-junction at a bank or a subpixel shelf. Count
 // the actual directed edges of the entire survey, without snapping points.
 void surveySeams(int seed,int count,int percent,bool river) {
@@ -35,6 +63,7 @@ void surveySeams(int seed,int count,int percent,bool river) {
     auto mesh=*t.basin();
     mesh.stitchBanks();
     check(mesh.ford.has_value()==river,"unexpected river state");
+    if(t.riverKind==CanyonRiverKind::Boundary)bankMaterials(mesh);
     using Point=std::array<float,3>;
     struct Edge { Point a,b; bool forward; };
     std::vector<Edge> edges;

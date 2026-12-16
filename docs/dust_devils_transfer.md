@@ -19,7 +19,9 @@
 
 ## Current playable review
 
-**16 December · Current status.** All ten areas are playable together in [Umber](reports/dust-devils/umber/README.md). Open `E:\Roughshod\canyon-transfer\umber\Play Canyon.cmd` for the campaign. **Review.html** in the same folder opens the ten checks and exports notes. Keep existing saves with their own build. Windows and Linux each passed 28 selected canyon tests, 24 launch checks and five campaign replays covering 32 floors and 229 fights. Exact visual parity and human approval remain open.
+**16 December · Current status.** All ten areas are playable together in [Eddy](reports/dust-devils/eddy/README.md). Open `E:\Roughshod\canyon-transfer\eddy\Play Canyon.cmd` to play. Open **Review.html** in the same folder for ten checks and notes. Keep previous saves with their own build. Windows and Linux each passed 28 selected canyon tests, 24 launch checks and five campaign replays covering 32 floors and 229 fights. Exact visual parity and human approval remain open.
+
+**Boundary river correction.** [Slide between the matched renders](reports/dust-devils/eddy/compare.html). The bridge axis previously cut through the winding cliff and painted sand triangles on the rock. The renderer now uses the bank that shaped each vertex. The sampled material errors fell from 73,253 to zero on 16 boundary layouts. All 36 [terrain fingerprints](reports/dust-devils/eddy/surveys.tsv) match Umber. On Windows, **Review\water\compare.html** compares the current spillways with Dust Devils and replays both bridge walks at gameplay speed.
 
 | What still needs a decision in play | Start here |
 | --- | --- |
@@ -547,6 +549,8 @@ Keep the original Roughshod boundary and interior river algorithms on the genera
 | Combat and rewards on elevated platforms | Roughshod |
 
 ### Crossing check · tested on both desktop builds, visual review open
+
+[Eddy](reports/dust-devils/eddy/README.md) keeps the boundary cliffs above the waterline in sandstone as the channel bends. The regression checks raised and low faces independently, with the original 78 seam surveys, wading, bridge and navigation tests. Both courses retain their Roughshod beds and movement profiles and the fitted Dust Devils waterfall, bridge and foam. Inspect [the view from behind the waterfall](reports/dust-devils/eddy/compare.html) and both banks in motion.
 
 [Footwork](reports/dust-devils/footwork/compare.html) uses the fitted plank and bolt positions, raised arrow faces and the original upper-layer rule from Dust Devils. At 121 centre positions each, player and pursuer overlap fell below 0.000001 world units. The separate movement test measured up to 0.000366449 units of overlap. Both [Windows](reports/dust-devils/footwork/win-contact.txt) and [Linux](reports/dust-devils/footwork/linux-contact.txt) passed the 0.001 limit. The earlier test sampled uphill when a ray fell through a chute seam. A repeat with the earlier Linux renderer and the corrected lateral ray confirmed the original maxima.
 

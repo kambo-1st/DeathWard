@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · The bend in the river</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1170px;margin:auto;padding:clamp(14px,3vw,34px);background:#101b1c;color:#fff4db;font:16px/1.5 system-ui,sans-serif}
+a,small,output{color:#8ce5ce}
+a{font-size:.92em}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font:650 clamp(30px,5vw,47px)/1.1 Georgia,serif;color:#ffcd83;margin:22px 0 8px}
+p{max-width:80ch;color:#d1d6c6;margin:0 0 18px}
+select,button{background:#203333;border:1px solid #536359;color:inherit;padding:.45em .75em;font:inherit;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#ffcd83}
+figure{margin:12px 0;position:relative;overflow:hidden;border-radius:6px;--split:50%;background:#000;aspect-ratio:8/5}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--split);width:2px;box-shadow:0 0 5px #111;background:#ffe6bf}
+#rule::after{content:'↔';position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border-radius:50%;background:#ffe6bf;color:#222;padding:4px 8px;font-size:20px}
+input{position:absolute;inset:0;cursor:ew-resize;width:100%;height:100%;opacity:0;margin:0}
+figure:focus-within{outline:2px solid #ffcd83;outline-offset:3px}
+footer{justify-content:center;margin:10px 0 20px}
+output{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+@media(max-width:550px){body{font-size:15px}nav,footer{gap:6px}button{padding:.5em}label{width:100%}}
+</style>
+<header><a href="../review.html">← Canyon playtest</a><a href="surveys.tsv">Terrain measurements</a></header>
+<h1>The bend in the river</h1>
+<p>Look at the sandstone along the waterline in the upper left. Drag the divider to compare the same view before and after the bank correction. The cliff now keeps its colour as the river turns away from the bridge.</p>
+<nav>
+<label>Camera <select id="angle"><option value="80">240° · Behind the waterfall</option><option value="90">270° · Across the bend</option><option value="0">0° · From the bridge</option></select></label>
+<label>Platform <select id="os"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+</nav>
+<figure>
+<img id="now" width="1280" height="800" alt="Eddy, with the original sandstone on the winding bank">
+<img id="old" width="1280" height="800" alt="Umber, with sand triangles on the cliff">
+<span id="rule"></span><input id="position" type="range" min="0" max="100" value="50" aria-label="Percentage of previous build shown">
+</figure>
+<footer><button id="before">Umber · Before</button><button id="both">Split</button><button id="after">Eddy · After</button><output for="position" id="reading"></output></footer>
+<p>Open <b>Play Boundary.cmd</b> and press Esc. Rotate around the waterfall and follow the bank upstream. For the interior river, use <b>Play River.cmd</b> and cross the bridge both ways.</p>
+<a id="motion" href="../current/compare.html#shore">Earlier comparison with Dust Devils ↗</a>
+<script>
+const el=id=>document.getElementById(id);
+function split(n){
+  el('position').value=n;
+  document.querySelector('figure').style.setProperty('--split',n+'%');
+  el('rule').hidden=+n===0 || +n===100;
+  el('reading').value=n+'% old';
+}
+function select(){
+  const name=el('os').value+'-'+el('angle').value;
+  el('old').src=name+'-before.webp';
+  el('now').src=name+'-after.webp';
+}
+el('position').oninput=e=>split(e.target.value);
+el('before').onclick=()=>split(100);
+el('after').onclick=()=>split(0);
+el('both').onclick=()=>split(50);
+el('os').onchange=el('angle').onchange=select;
+select();split(50);
+</script>
+</html>

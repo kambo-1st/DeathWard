@@ -36,8 +36,7 @@ struct TrailSegment {
 
 // Both Roughshod terrain representations use the same bed, bank and
 // shallow crossing profiles. The survey evaluates them on its own facets.
-float boundaryHeight(const Arena &arena,const CanyonTerrain &field,Vector3 p,float height) {
-    const auto water = field.riverSample(p);
+float boundaryHeight(const Arena &arena,const CanyonTerrain &field,Vector3 p,float height,const RiverSample &water) {
     const float outward = -water.side;
     if (outward >= 0) {
         // The opposite landscape stays low all the way to the field
@@ -331,7 +330,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     auto near=[&](Vector3 p) {
         return p.x>=minX-13 && p.x<=maxX+13 && p.z>=minZ-13 && p.z<=maxZ+13;
     };
-    auto carve=[&](Vector3 p) {
+    auto carve=[&](Vector3 p,bool &lowland) {
         const auto d=sub(p,f.centre);
         const float u=std::abs(dot(d,f.tangent())),v=dot(d,f.across);
         float h=p.y;
@@ -340,13 +339,15 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             const auto &b=arena.rooms[id].bounds;
             if(p.x>b.min.x-12 && p.x<b.max.x+12 && p.z>b.min.z-12 && p.z<b.max.z+12)return h;
         }
-        h=boundary?boundaryHeight(arena,field,p,h):interiorHeight(field,p,h,reserved);
         if(boundary) {
+            const auto water=field.riverSample(p);
+            lowland=water.side<=0;
+            h=boundaryHeight(arena,field,p,h,water);
             // Ease the low far shore into a firm landing and leave the
             // rest of the deep boundary impassable.
             const float dist=planarDistance(p,f.at(0,f.halfSpan+2.6f));
             h=std::lerp(0.f,h,smooth(3.9f,5.6f,dist));
-        }
+        } else h=interiorHeight(field,p,h,reserved);
         // Lower only the spillway mouth, retaining the cliff at its back.
         const auto offset=sub(p,f.fall);
         const float x=dot(offset,f.flow);
@@ -388,7 +389,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     // survey facets as an overhang there, with the river still underneath.
     // A lateral cascade, including one on a boundary river, must stay open.
     if(head && mesh.insideSurvey(head->position))head=nullptr;
-    struct Vertex { Vector3 source,bed; };
+    struct Vertex { Vector3 source,bed; bool lowland=false; };
     auto spillway=[&](const CanyonSurfaceTriangle &face,const std::array<Vertex,3> &points) {
         auto roof=face.vertices;
         bool exposed=false;
@@ -414,7 +415,11 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     // On the third edge only one face may refine. Save its linear midpoint
     // so the coarser neighbour can use that exact vertex as well.
     auto cuts=std::make_shared<CanyonSurfaceCuts>(field);
-    auto vertex=[&](Vector3 p) {return Vertex{p,{p.x,carve(p),p.z}};};
+    auto vertex=[&](Vector3 p) {
+        Vertex v{p,p};
+        v.bed.y=carve(p,v.lowland);
+        return v;
+    };
     auto original=std::move(mesh.triangles);
     mesh.triangles.reserve(original.size());
     auto emit=[&](auto &&self,size_t cell,const CanyonSurfaceTriangle &face,std::array<Vertex,3> v,int levels)->void {
@@ -426,7 +431,7 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
                 if((a.bed.y<water)!=(b.bed.y<water))return vertex(p);
                 const auto mid=mul(add(a.bed,b.bed),.5f);
                 cuts->insert(cell,a.bed,b.bed,mid);
-                return Vertex{p,mid};
+                return Vertex{p,mid,a.lowland && b.lowland};
             };
             const auto ab=midpoint(v[0],v[1]),bc=midpoint(v[1],v[2]),ca=midpoint(v[2],v[0]);
             self(self,cell,face,{v[0],ab,ca},levels-1);
@@ -437,10 +442,10 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         }
         auto part=face;
         for(int i=0;i<3;++i)part.vertices[i]=v[i].bed;
-        // The opposite landscape is now a low sandbank. Remove the
-        // old cliff strata wherever the underlying mesa was levelled.
-        if(part.rock && std::all_of(part.vertices.begin(),part.vertices.end(),[&](Vector3 p){
-            return p.y<=.01f || (boundary && p.y<1.4f && dot(sub(p,f.centre),f.across)>0);
+        // Use the bank that carved each vertex. The channel bends past the
+        // bridge, so its straight cross-section can cut across a headland.
+        if(part.rock && std::all_of(v.begin(),v.end(),[](const Vertex &p){
+            return p.bed.y<=.01f || p.lowland;
         }))part.rock=false;
         if(cuts->keep(cell,part.vertices[0],part.vertices[1],part.vertices[2]))mesh.triangles.push_back(part);
     };
@@ -664,7 +669,7 @@ void buildCanyon(Arena &arena, bool river) {
             // than a broad ramp. The foot still starts outside the reserved floor.
             float height = plateau * smooth(.35f, 2.8f + crag, d);
             if (!hiddenPocket&&field->riverKind == CanyonRiverKind::Boundary) {
-                height=boundaryHeight(arena,*field,p,height);
+                height=boundaryHeight(arena,*field,p,height,field->riverSample(p));
             }
             field->boundaryHeights[size_t(z * field->width + x)] = height;
             for (const auto &r : rocks) {
