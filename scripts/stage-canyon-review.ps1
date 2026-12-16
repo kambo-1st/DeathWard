@@ -126,6 +126,9 @@ try {
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-layout.cmd" -Destination "$stage\Play Cutbank.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-layout.cmd" -Destination "$stage\Play Junction.cmd"
     Copy-Item -LiteralPath "$PSScriptRoot\play-wide-canyon.cmd" -Destination "$stage\Play Wide Canyon.cmd"
+    if ($PlaytestDirectory -and $LateDirectory) {
+        Copy-Item -LiteralPath "$PSScriptRoot\play-canyon-review.cmd" -Destination "$stage\Play Review.cmd"
+    }
     Copy-Item -LiteralPath "$release\deathward.exe" -Destination $bin
     Copy-Item -LiteralPath "$release\assets" -Destination $bin -Recurse
     Remove-Item -LiteralPath $scratch -Recurse -Force

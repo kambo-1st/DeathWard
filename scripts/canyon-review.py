@@ -9,11 +9,18 @@ import subprocess
 import tempfile
 
 
+# Order follows the ten decisions in docs/dust_devils_transfer.md.
+STEPS = ('perch', 'camp', 'ford', 'span', 'dust', 'pursuit', 'landing', 'rail-yard', 'northwest', 'guardian')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('fight', nargs='?', help='A unique name like carrier, or a full key like 42-3-boss')
     parser.add_argument('--root', type=Path, help='Directory containing review saves and their matching build')
     parser.add_argument('--list', action='store_true', help='Show available fight keys or staged review options')
+    parser.add_argument('--step', type=int, choices=range(1, len(STEPS)+1),
+                        help='Open a transfer decision by number. ' +
+                             ', '.join(f'{n} {name}' for n, name in enumerate(STEPS, 1)))
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
     parser.add_argument('--late', choices=list('1234567890'), help='Late floors menu number. '
@@ -28,6 +35,14 @@ def main():
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+    if args.step is not None:
+        if args.fight or args.list or args.site or args.landing or args.layout or args.late:
+            parser.error('Choose a single --step without another scene or --list')
+        target = STEPS[args.step - 1]
+        if target == 'landing':
+            args.landing = True
+        else:
+            args.site = target
 
     def staged_options(folder):
         # Portable builds publish selected checkpoints instead of full recordings.
@@ -64,6 +79,7 @@ def main():
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
         versions = ('rimrock', 'sepia', 'relief', 'spurs', 'quill', 'felt', 'prism', 'wick', 'parchment', 'cornice', 'pocket', 'kindling', 'eddy', 'umber', 'mesquite', 'calico', 'switchyard', 'inkwell', 'shale', 'cutbank', 'strata', 'gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('waypoint', 'duster', 'projection', 'glass') + versions
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):
@@ -159,7 +175,7 @@ def main():
     print(f'Playing {key} with a private save in {session}', flush=True)
     if args.mute:
         command.append('--mute')
-    if args.short_dev or args.layout or args.site or args.late:
+    if args.short_dev or args.layout or args.site or args.late or args.step:
         command.append('--short-dev')
     if os.name == 'posix':
         os.chdir(game.parent)

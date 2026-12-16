@@ -1,0 +1,121 @@
+linux game 881268103b6c560e1f8a00cacaa09447784cd93ec8125a4e74aa5b7c17942034
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS replay seed 3 floors 4 fights 29 visits 48
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS replay seed 81 floors 6 fights 43 visits 72
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-7-entry-5 room 5 hp 1 threats 10
+RESUME 42-5-start room 1 hp 1 threats 0
+RESUME 42-6-start room 1 hp 1 threats 0
+RESUME 42-7-start room 1 hp 1 threats 0
+RESUME 42-5-entry-13 room 13 hp 1 threats 1
+RESUME 42-6-entry-14 room 14 hp 1 threats 1
+RESUME 42-7-entry-15 room 15 hp 1 threats 1
+RESUME 42-5-entry-2 room 2 hp 1 threats 6
+RESUME 42-5-entry-8 room 8 hp 1 threats 6
+RESUME 2-6-entry-7 room 7 hp 2 threats 13
+RESUME 15-8-entry-8 room 8 hp 1 threats 6
+PASS reopened 16 canyon previews
+PASS all 20 original checkpoint hashes unchanged
+PASS repeated stage added zero files
+1/3 Test #205: canyon_rail_clearance ............   Passed   27.13 sec
+2/3 Test #199: canyon_visibility ................   Passed    5.18 sec
+3/3 Test #202: canyon_expedition ................   Passed   39.84 sec
+
+win game 6aee7f32137a88301fc18097b7bce357ad105c437cadd9cf1afc327dbf0b8ac9
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS replay seed 3 floors 4 fights 29 visits 48
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS replay seed 81 floors 6 fights 43 visits 72
+RESUME 42-1-drift room 1 hp 6 threats 0
+RESUME 42-1-boss room 9 hp 6 threats 1
+RESUME 38-3-boss room 12 hp 9 threats 1
+RESUME 81-4-tether room 7 hp 7 threats 9
+RESUME 42-1-outlaw room 5 hp 6 threats 2
+RESUME 42-7-entry-5 room 5 hp 1 threats 10
+RESUME 42-5-start room 1 hp 1 threats 0
+RESUME 42-6-start room 1 hp 1 threats 0
+RESUME 42-7-start room 1 hp 1 threats 0
+RESUME 42-5-entry-13 room 13 hp 1 threats 1
+RESUME 42-6-entry-14 room 14 hp 1 threats 1
+RESUME 42-7-entry-15 room 15 hp 1 threats 1
+RESUME 42-5-entry-2 room 2 hp 1 threats 6
+RESUME 42-5-entry-8 room 8 hp 1 threats 6
+RESUME 2-6-entry-7 room 7 hp 2 threats 13
+RESUME 15-8-entry-8 room 8 hp 1 threats 6
+PASS reopened 16 canyon previews
+PASS all 20 original checkpoint hashes unchanged
+PASS repeated stage added zero files
+1/3 Test #201: canyon_expedition ................   Passed   38.81 sec
+2/3 Test #198: canyon_visibility ................   Passed    2.18 sec
+3/3 Test #204: canyon_rail_clearance ............   Passed   44.30 sec
+
+Comparison of 150 entries on Windows and Linux
+Identical entries 150 clears 8
+Idle hits 106 earliest ((42, 7, 5), 32)
+walk minimum 2 all directions 90
+dodge minimum 4 all directions 125
+42-5-entry-13 idle 0 walk 8 dodge 8 clear 534 1
+42-6-entry-14 idle 0 walk 8 dodge 8 clear 689 1
+42-7-entry-15 idle 0 walk 7 dodge 6 clear 893 1
+42-5-entry-2 idle 142 walk 7 dodge 6 clear 1772 1
+42-5-entry-8 idle 119 walk 8 dodge 8 clear 2320 1
+2-6-entry-7 idle 113 walk 8 dodge 8 clear 1849 2
+15-8-entry-8 idle 64 walk 4 dodge 6 clear 1005 1
+42-7-entry-5 idle 32 walk 2 dodge 7 clear 1538 1
+Idle frame 15 mean RGB difference 0.1824817708333333
+Idle frame 31 mean RGB difference 0.19128092447916667
+
+Linux CLI selection with both process launch calls intercepted
+PASS --step 1 sites/perch.save
+PASS --step 2 sites/camp.save
+PASS --step 3 sites/ford.save
+PASS --step 4 sites/span.save
+PASS --step 5 sites/dust.save
+PASS --step 6 sites/pursuit.save
+PASS --step 7 landing/landing.save
+PASS --step 8 sites/rail-yard.save
+PASS --step 9 sites/northwest.save
+PASS --step 10 sites/guardian.save
+PASS --late 1 late/1.save
+PASS --late 2 late/2.save
+PASS --late 3 late/3.save
+PASS --late 4 late/4.save
+PASS --late 5 late/5.save
+PASS --late 6 late/6.save
+PASS --late 7 late/7.save
+PASS --late 8 late/8.save
+PASS --late 9 late/9.save
+PASS --late 0 late/0.save
+PASS --site ambush sites/ambush.save
+PASS invalid and conflicting arguments
+
+Windows menu with launcher names recorded in a temporary directory
+PASS 1 ['SELECTED Play Perch --mute']
+PASS 2 ['SELECTED Play Camp --mute']
+PASS 3 ['SELECTED Play River --mute']
+PASS 4 ['SELECTED Play Span --mute']
+PASS 5 ['SELECTED Play Dust --mute']
+PASS 6 ['SELECTED Play Pursuit --mute']
+PASS 7 ['SELECTED Play Stair --mute']
+PASS 8 ['SELECTED Play Rail Yard --mute']
+PASS 9 ['SELECTED Play Northwest --mute']
+PASS 0 ['SELECTED Play Guardian --mute']
+PASS L ['SELECTED Play Late Floors --mute']
+PASS X exit
+
+Chromium checks of the local review pages
+PASS windows 1290 10 pages, notes export and 30 links
+PASS windows 390 10 pages, notes export and 30 links
+PASS linux 1290 10 pages, notes export and 30 links
+PASS linux 390 10 pages, notes export and 30 links
+PASS repo 1290 10 pages, notes export and 101 links
+PASS repo 390 10 pages, notes export and 101 links

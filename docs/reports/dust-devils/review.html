@@ -34,12 +34,12 @@ footer{padding-top:.6rem;font-size:.9em;color:#d5d9cd}
 #count{font-variant-numeric:tabular-nums}
 @media(max-width:780px){main{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;gap:4px}nav button{font-size:14px;padding:.35rem;gap:.45em}main>div{display:contents}aside{font-size:.85em;grid-row:3}img{max-height:45vh}}
 </style>
-<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Rimrock</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
+<header><div><small>Roughshod &nbsp; / &nbsp; <span id="build">Waypoint</span> build and recorded fights</small><h1>Canyon playtest</h1></div>
 <div class="row"><span id="count"></span><button id="export">Export notes</button></div></header>
 <main>
 <div><nav aria-label="Design decisions"></nav>
-<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\<span class="folder"></span></code> and double-click <b>Play Canyon.cmd</b>.<p>On Linux, run <code>./build/<span class="folder"></span>/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/<span class="folder"></span>/review.save"</code>.</p>
-<p>Each step opens a different moment in this build. Press <b>Esc</b> to resume a private copy. Hover over a screenshot to see which build it came from. Export your notes before leaving.</p></aside></div>
+<aside>On Windows, open <code>E:\Roughshod\canyon-transfer\<span class="folder"></span></code> and double-click <b>Play Review.cmd</b>. Use <b>0</b> for the HUD or <b>L</b> for later floors. <b>Play Canyon.cmd</b> starts the expedition.<p>On Linux, run <code>./build/<span class="folder"></span>/deathward --canyon-expedition --seed 42 --short-dev --save "$PWD/build/<span class="folder"></span>/review.save"</code>.</p>
+<p>Press <b>Esc</b> to resume a private copy. Each screenshot identifies its build on hover. Export your notes before leaving.</p></aside></div>
 <section aria-label="Playtest step">
 <div class="row"><small id="part"></small><div id="links"></div></div>
 <h2 id="title"></h2>
@@ -59,16 +59,18 @@ Linux
 </section>
 </main>
 <script>
+// The portable review includes native captures next to the executable.
+const staged=null;
 const checks=[
  ['Cliffs','Smuggler’s Perch','perch','Press Esc. Walk to the stair lip and rotate the camera to check the sandstone bands where the stairs enter the ledge. Try Play Junction.cmd for dry seed 42 at 110% or Play Cutbank.cmd for seed 879 at 150%. Try Play Falls.cmd and Play Boundary.cmd for the two rivers.',[['Desktop GPU','rimrock'],['Sand and rock','contour'],['Cliff edges','relief'],['Earlier edge lighting','prism'],['Plateau mesh','cornice'],['Seed 42','shale'],['Seed 879','cutbank'],['Earlier wall repairs','strata'],['Bank correction','eddy'],['Earlier motion','current'],['Spillway','watershed'],['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Cliffs','cliffs'],['Generated floors','survey']]],
  ['Ground','Tracks, plants and fire contact','camp','Watch the shadows under the wagon and the plants along the tracks. Shoot the entrance fire until it goes out. Walk through the stone ring, leave and return. The fire should stay out. Play Fireplaces.cmd has seven more fires.',[['Extinguished camp','felt/win-camp.webp'],['Shadows by the trail','mesquite'],['Soil and tracks','ochre'],['Earlier fire check','beacon'],['Plants','plants'],['Wagon','camp']]],
  ['Routes','Interior river and room connections','ford','Cross the stream near the wagon. Open the map with M to see how the path bends. To try the same floor at 110% and 111%, use Play Layout.cmd or adjust the size in Game Tuning → Rooms and apply the rebuild.',[['Bank correction','eddy'],['Earlier motion','current'],['Spillway','watershed'],['Bank joins','bedrock'],['Map edges','horizon'],['River map','waterline'],['Dodge and run','stride'],['Walk','planks'],['Layouts','minimap'],['Rail yards','rails']]],
  ['Elevation','The bridge and the one-way chute','span','Open Play Span and press Esc. Cross the bridge in both directions. Open Play Chute and dodge downhill over the yellow arrows. Play Stair still opens at the lower landing and Play Crossing shows the road underneath.',[['Under the trestle','kindling'],['Bridge and chute','footwork'],['Boots on stairs','sole'],['Stair visibility','boardwalk'],['Diagonal slides','switchback'],['Sliding','foothold'],['Boot contact','footfall'],['Bridge','trestle'],['Landings','cliffs']]],
  ['Camera','Look ahead, shadows and weather','breeze','Change direction in the wind. Check the player against the road and watch how the distant ground, rocks and cacti fade into the haze. Try Play Boundary and Play River with the same zoom.',[['Bridge light','kindling'],['Earlier bridge','glint'],['Trail visibility','ochre'],['Canyon light','sunrise'],['Camera','camera'],['Dust','dust'],['Lighting','lighting']]],
- ['Characters','Outlaws on the west stair','pursuit','Open Play Pursuit and press Esc. Watch the red jacket against the rocks, then the boots and shadow on the boards as the outlaw approaches. Play Outlaws opens a live encounter. Turn beside the dark cliff. Try Play Camp to see the same coat in firelight. In Play Crossing compare the lanterns from the low road and the deck.',[['Jacket and stairs','spurs'],['Outlaw hats','felt'],['Lantern fixtures','wick'],['Lantern walk','kindling'],['Contact shadows','calico'],['Coat comparison','denim'],['Hat comparison','brim'],['Enemy steps','footholds'],['Bridge and camp','lanternlight'],['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
+ ['Characters','Outlaws on the west stair','pursuit','Open Play Pursuit and press Esc. Watch the red jacket against the rocks, then the boots and shadow on the boards as the outlaw approaches. Play Outlaws opens a live encounter. Turn beside the dark cliff. Try Play Camp to see the same coat in firelight. In Play Crossing compare the lanterns from the low road and the deck.',[['Current outfits','duster/people-review.png'],['Jacket and stairs','spurs'],['Outlaw hats','felt'],['Lantern fixtures','wick'],['Lantern walk','kindling'],['Contact shadows','calico'],['Coat comparison','denim'],['Hat comparison','brim'],['Enemy steps','footholds'],['Bridge and camp','lanternlight'],['Player and animals','glint'],['Coat and bees','ochre'],['Pursuer','silhouette'],['Cast','outpost'],['Player','actors']]],
  ['Combat','Movement and firing on a slope','ascent','Climb the stair to start the encounter and back down a few steps. Test firing in both directions, listen for the firing cue and try a dodge. For live tuning, open Play Crowd.cmd and change Enemy population to 4.',[['Population change','packing'],['Stair poses','actors'],['Camera','camera']]],
- ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor.',[['Late floors','gauntlet'],['Rail yards','rails'],['Moving cargo','freight']]],
- ['Map','One selection to Clearing 5','descent-map','Play Descent opens a test save with the fights at both ends skipped. Press Esc, then M. Select Clearing 5, the lower checkmark, and press Enter once. Follow the cowboy past the landing to the gap between the rocks. For a combat preview open Play Outlaws, then press Esc and M. Select a cleared pin. Check the route and try the disabled button.',[['Trail bends','sepia'],['Map lettering','quill'],['Route previews','parchment'],['Dust Devils map','switchyard/descent-source.png'],['Linux map','switchyard/descent-linux.png'],['Route shadows','umber'],['Earlier gradient','inkwell'],['Route comparison','stencil'],['Map bends','tracer'],['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
+ ['Progression','Rail yard, reward and next floor','rail-yard','This save opens at the start of the floor 3 rail fight. Watch the moving cart. Take the reward, return to the exit and check health and inventory on the next floor. Use L in Play Review for floors 5–8, or open Play Ambush for the riverside fight.',[['Late floors','gauntlet'],['Rail yards','rails'],['Moving cargo','freight']]],
+ ['Map','Return to Clearing 6','waypoint','Press Esc and M. Select Clearing 6, the check mark below your gold star. Follow the dotted line and press Enter once to walk back. For a combat preview open Play Outlaws, then press Esc and M. Select a cleared pin. Check the route and try the disabled button.',[['Marker comparison','waypoint'],['Quick map','glass'],['Trail bends','sepia'],['Map lettering','quill'],['Route previews','parchment'],['Dust Devils map','switchyard/descent-source.png'],['Linux map','switchyard/descent-linux.png'],['Route shadows','umber'],['Earlier gradient','inkwell'],['Route comparison','stencil'],['Map bends','tracer'],['PNG exports','ledger'],['Map edges','horizon'],['River map','waterline'],['Map markers','markers'],['Quick map','ink']]],
  ['HUD','Read the boar’s attack and check the map','guardian','Watch for the boar to dip its head before the volley. Try a dodge. Can you tell when to move with visual helpers off? Click Canyon Trails and the minimap, closing each with Esc. Click your item at bottom left and press Tab to return.',[['Compact HUD','pocket'],['Boar attack','sundown'],['Map access','compass'],['Earlier HUD','minimap']]]
 ];
 const el=id=>document.getElementById(id);
@@ -77,9 +79,9 @@ document.querySelectorAll('.folder').forEach(e=>e.textContent=folder);
 const moments={
  Cliffs:['Perch','--site perch'],Ground:['Camp','--site camp'],Routes:['River','--site ford'],
  Elevation:['Span','--site span'],Camera:['Dust','--site dust'],Characters:['Pursuit','--site pursuit'],
- Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Descent','--site descent'],HUD:['Guardian','--site guardian']
+ Combat:['Stair','--landing'],Progression:['Rail Yard','--site rail-yard'],Map:['Northwest','--site northwest'],HUD:['Guardian','--site guardian']
 };
-const notes=checks.map(([area],i)=>({decision:i+1,area,status:'Unreviewed',notes:''}));
+const notes=checks.map(([area],i)=>({decision:i+1,area,checkpoint:moments[area][1],status:'Unreviewed',notes:''}));
 let i=0;
 function save(){
  notes[i].status=el('status').value;
@@ -89,25 +91,26 @@ function save(){
 function show(index){
  i=index;
  const [area,title,image,look,links]=checks[i];
- el('part').textContent='Decision '+(i+1)+' / 10';
+ el('part').textContent='Decision '+(i+1)+' / 10 · Press '+((i+1)%10)+' in Play Review';
  el('title').textContent=title;
- const build=area==='Cliffs'?'Strata':area==='Characters'?'Calico':area==='Ground'?'Mesquite':['Camera','Routes'].includes(area)?'Ochre':area==='Elevation'?'Footwork':area==='HUD'?'Sundown':area==='Map'?'Switchyard':'Markers';
- el('full').href=el('shot').src=build.toLowerCase()+'/'+image+'.png';
- el('full').title='Full screenshot from '+build;
+ const build=area==='Cliffs'?'Strata':area==='Characters'?'Calico':area==='Ground'?'Mesquite':['Camera','Routes'].includes(area)?'Ochre':area==='Elevation'?'Footwork':area==='HUD'?'Sundown':area==='Map'?'Waypoint':'Markers';
+ const local=staged?.[area];
+ el('full').href=el('shot').src=local?local.image:build.toLowerCase()+'/'+image+'.png';
+ el('full').title='Full screenshot from '+(local?release:build);
  el('shot').alt=title+' in Roughshod';
  el('look').textContent=look;
- const [launcher,key]=moments[area];
+ const [launcher]=moments[area];
  el('preview').hidden=false;
  el('preview').open=false;
  el('preview-title').textContent='Play '+launcher+'.cmd · Show commands';
- const command='scripts/canyon-review.py '+key+' --short-dev --root ';
+ const command='scripts/canyon-review.py --step '+(i+1)+' --root ';
  el('powershell').textContent='& "E:\\Roughshod\\canyon-transfer\\'+folder+'\\Play '+launcher+'.cmd"';
  el('linux').textContent='python3 '+command+'build/'+folder;
- el('links').replaceChildren(...links.map(([label,folder])=>{
+ el('links').replaceChildren(...(local?local.links:links).map(([label,folder])=>{
   const a=document.createElement('a');a.textContent=label+' ↗';a.href=folder+'/compare.html';
-  if(/\.(png|webp)$/.test(folder))a.href=folder;
+  if(local || /\.(png|webp)$/.test(folder))a.href=folder;
   if(area==='HUD' && folder==='minimap')a.href='minimap/atlas.html#hud';
-  if(label==='Layouts')a.href+='#layouts';
+  if(!local && label==='Layouts')a.href+='#layouts';
   if(folder==='bedrock')a.href+=area==='Cliffs'?'#shore':'#ford';
   if(folder==='horizon')a.href+=area==='Routes'?'#grid':area==='Cliffs'?'#west':'#key';
   if(folder==='waterline')a.href+=area==='Routes'?'#bend':area==='Cliffs'?'#west':'#key';

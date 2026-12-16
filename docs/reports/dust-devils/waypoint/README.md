@@ -2,6 +2,8 @@
 
 16 December 2026 · [Switch between three matched views](compare.html) · [Transfer plan](../../../dust_devils_transfer.md) · [Previous build](../duster/README.md)
 
+For the [complete playtest](review.md) open **Play Review.cmd** in the same folder and choose **9** for the map. The added checkpoints use this same executable.
+
 On Windows open `E:\Roughshod\canyon-transfer\waypoint\Play Northwest.cmd`. On Linux run `python3 scripts/canyon-review.py --root build/waypoint --site northwest`. Resume with Esc, press M and select Clearing 6. The white ring should surround the check mark. Press Enter to walk back. **Compare Maps.html** in the build folder works offline. Use 1, 2 and 3 to switch between Dust Devils in Chrome, Duster and Waypoint.
 
 For a fresh run, open **Play Canyon.cmd** or use `build/waypoint/deathward --canyon-expedition --seed 42 --short-dev`. Use the checkpoints supplied with this build. The transfer is available in the main game's canyon expedition. The hub and the GDS exhibition route keep their existing layouts.
