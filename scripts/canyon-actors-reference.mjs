@@ -96,13 +96,24 @@ window.review={
   }
 }`;
 const views=JSON.parse(fs.readFileSync(path.join(input,'actors.json'),'utf8'));
+const underpass=process.argv.includes('--underpass');
+if(underpass){
+  assert.equal(views.length,10);
+  for(const [i,v] of views.entries()){
+    assert(v.moving && !v.deck && v.yaw===0 && v.name==='pass-'+i);
+    assert.deepEqual([v.x,v.z,v.playerX,v.playerZ],[3,i-7-(i>=8 ? .5 : 0),-1,i-6-(i>=8 ? .5 : 0)]);
+    v.phase=(i%8)*Math.PI/4;
+  }
+}
 // In the original layout a low shrub is visible behind the pursuer at the
 // bridge. Isolate that shrub and its own shadow without moving either actor,
 // changing the generation stream or disturbing the transparent deck.
 if(process.argv.includes('--lamp-control')) {
   assert.ok(!noContact && !process.argv.includes('--camp-control'));
-  const lamp=views.filter(v=>v.name==='coat-lamp'||v.name==='bee-lamp');
-  assert.equal(lamp.length,2);
+  // The first and last walking views have an opaque deck. Enter directly
+  // under the span in both runs to avoid inheriting the opaque program.
+  const lamp=underpass?views.slice(1,-1):views.filter(v=>v.name==='coat-lamp'||v.name==='bee-lamp');
+  assert.equal(lamp.length,underpass?8:2);
   const dropBush=files=>{
     const call='if (random() < 0.42) scrub(g, x, 0, z, s * 0.66, false);';
     const code=files.get('/canyon.js');

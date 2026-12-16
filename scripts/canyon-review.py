@@ -12,13 +12,13 @@ import tempfile
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('fight', nargs='?', help='A unique name like carrier, or a full key like 42-3-boss')
-    parser.add_argument('--root', type=Path, help='Directory containing canyon-play-SEED folders and the matching build')
-    parser.add_argument('--list', action='store_true', help='Show the available seed-floor-fight keys')
+    parser.add_argument('--root', type=Path, help='Directory containing review saves and their matching build')
+    parser.add_argument('--list', action='store_true', help='Show available fight keys or staged review options')
     parser.add_argument('--landing', action='store_true',
                         help='Open the stair checkpoint with the earlier fights skipped')
     parser.add_argument('--late', choices=list('1234567890'), help='Late floors menu number. '
                         '1–3 start floors 5–7, 4–6 start their bosses, 7–0 open close calls')
-    parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
+    site = parser.add_argument('--site', choices=['ford', 'falls', 'shore', 'inlet', 'west', 'east', 'tower', 'cart', 'ruins',
                                           'fires', 'camp', 'route', 'northwest', 'descent', 'pursuit', 'perch', 'span', 'chute',
                                           'dust', 'guardian', 'rail-yard', 'tether', 'outlaw', 'crowd', 'ambush'],
                         help='Inspect scenery, travel or a recorded fight in a private save')
@@ -28,6 +28,21 @@ def main():
     parser.add_argument('--mute', action='store_true')
     parser.add_argument('--short-dev', action='store_true', help='Enable Game Tuning')
     args = parser.parse_args()
+
+    def staged_options(folder):
+        # Portable builds publish selected checkpoints instead of full recordings.
+        for name in site.choices:
+            if (folder / 'sites' / (name + '.save')).is_file():
+                yield '--site ' + name
+        if (folder / 'landing' / 'landing.save').is_file():
+            yield '--landing'
+        for number in '1234567890':
+            if (folder / 'late' / (number + '.save')).is_file():
+                yield '--late ' + number
+        for profile in sorted((folder / 'presets').glob('*.json')):
+            if profile.is_file() and re.fullmatch(r'[0-9]+-[0-9]+-[0-9]+', profile.stem):
+                yield '--layout ' + profile.stem
+
     if args.late and (args.site or args.layout or args.landing or args.fight or args.list):
         parser.error('Choose a single --late checkpoint')
     if args.river and not args.layout:
@@ -48,7 +63,7 @@ def main():
         bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
-        versions = ('eddy', 'umber', 'mesquite', 'calico', 'switchyard', 'inkwell', 'shale', 'cutbank', 'strata', 'gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
+        versions = ('kindling', 'eddy', 'umber', 'mesquite', 'calico', 'switchyard', 'inkwell', 'shale', 'cutbank', 'strata', 'gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):
@@ -68,6 +83,8 @@ def main():
                 ready = (candidate / 'canyon-play-air' / 'wind.save').is_file()
             else:
                 ready = report.is_file() and 'PASS reopened ' in report.read_text(errors='replace')
+                if args.list and not ready:
+                    ready = any(staged_options(candidate))
             if ready:
                 root = candidate
                 break
@@ -112,11 +129,14 @@ def main():
         saves[key] = root / 'landing' / 'landing.save'
         if not saves[key].is_file():
             parser.error(f'No landing test under {root}. Use --root with a matching review build.')
-    elif not saves:
-        parser.error(f'No review saves under {root}. See docs/reports/dust-devils/shells/README.md to generate them.')
     elif args.list:
-        print('\n'.join(sorted(saves)))
+        options = sorted(saves) or list(staged_options(root))
+        if not options:
+            parser.error(f'No review saves under {root}.')
+        print('\n'.join(options))
         return
+    elif not saves:
+        parser.error(f'No fight recordings under {root}. Use --list to check for staged reviews.')
     elif args.fight in saves:
         key = args.fight
     else:

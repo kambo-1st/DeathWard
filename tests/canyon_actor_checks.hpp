@@ -2031,7 +2031,7 @@ inline void stairReview(const std::filesystem::path &directory,const std::filesy
     CanyonActorChecks::footing(*floor.run,models);
     models.unload();
 }
-enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife, Pursuit, Span };
+enum class CastReview { All, Visibility, Firelight, Outlaw, Wildlife, Pursuit, Span, Underpass };
 inline void castReview(const std::filesystem::path &directory,const std::filesystem::path &out,CastReview mode) {
     Game game(directory/"actors.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -2259,6 +2259,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     const bool outlaw=mode==CastReview::Outlaw;
     const bool pursuit=mode==CastReview::Pursuit;
     const bool span=mode==CastReview::Span;
+    const bool underpass=mode==CastReview::Underpass;
     const bool wildlife=mode==CastReview::Wildlife;
     // Same actor, lens and spot for every heading, then exercise the
     // shared jacket mesh with flash, champion and status colours.
@@ -2309,6 +2310,16 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         {"low-mark",10,0,1,15.32f,10.06f,15,13.06f}, {"beneath",10,1,1,2.1f,0,-.9f,0}
     };
     if(span)views=spanViews;
+    // Both sides of the fade interval with eight walking poses in between.
+    // Stop at the original lantern offset (3,-4) on the fourth exposure.
+    std::array<CastView,10> road{};
+    if(underpass) {
+        for(int i=0;i<10;++i) {
+            const float z=float(i)-7-(i>=8?.5f:0.f);
+            road[i]={"pass-"+std::to_string(i),10,0,1,3,z,-1,z+1};
+        }
+        views=road;
+    }
     if(mode==CastReview::Visibility)views=contrastViews;
     if(firelight)views=fireViews;
     if(mode!=CastReview::All && mode!=CastReview::Visibility && !firelight)
@@ -2397,8 +2408,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         const auto turn=&v-views.data();
         const float yaw=span ? (turn<2?Pi*.5f:turn<4?-Pi*.5f:0.f) :
             pursuit ? (turn<4?0.f:Pi) : wildlife || (outlaw && turn<16) ? float(turn%8)*Pi/4 : 0;
-        const bool moving=pursuit || span || (outlaw && turn>=8 && turn<16);
-        if(outlaw || wildlife || pursuit || span) {
+        const bool moving=pursuit || span || underpass || (outlaw && turn>=8 && turn<16);
+        if(outlaw || wildlife || moving) {
             e.facing={std::sin(yaw),0,std::cos(yaw)};
             if(moving) {
                 e.velocity=mul(e.facing,3);
@@ -2458,7 +2469,7 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
         });
         if(&v!=views.data())manifest<<",\n";
         manifest<<"{\"name\":\""<<name<<"\"";
-        if(outlaw || wildlife || pursuit || span)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
+        if(outlaw || wildlife || moving)manifest<<",\"yaw\":"<<yaw<<",\"moving\":"<<moving;
         if(firelight)manifest<<",\"ring\":["<<origin.x<<','<<origin.z<<']';
         manifest<<",\"role\":"<<v.role<<",\"x\":"<<v.x<<",\"z\":"<<v.z
                 <<",\"playerX\":"<<v.playerX<<",\"playerZ\":"<<v.playerZ<<",\"deck\":"<<v.deck
@@ -2469,7 +2480,8 @@ inline void castReview(const std::filesystem::path &directory,const std::filesys
     if(mode!=CastReview::All) {
         if(!out.empty())require(manifest.good(),"visibility capture failed");
         models.unload();UnloadShader(white);
-        std::cout<<(span?"PASS deck, chute and road under the span\n":
+        std::cout<<(underpass?"PASS ten underpass poses including the lantern\n":
+                    span?"PASS deck, chute and road under the span\n":
                     pursuit?"PASS two Western pursuers on stairs and flats\n":
                     wildlife?"PASS five animals at eight locations and headings each\n":
                     outlaw?"PASS eight idle and walking headings, three colour controls and recovery\n":

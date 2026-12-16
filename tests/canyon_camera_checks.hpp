@@ -705,6 +705,7 @@ struct CanyonCameraChecks {
                 })==1,"endpoint light position");
             }
             require(decks==1 && faded==(v.name=="road"||v.name=="shade"),"bridge visibility "+v.name);
+            require(renderer.postProcess_.trestle_.visible==faded,"linear span layer "+v.name);
             const auto boardLift=actor.floorOffset_-actor.canyonFit_.floorOffset;
             const bool inclined=v.name=="stairs" || v.name=="chute" || v.deck;
             require(inclined ? boardLift>0 && boardLift<.35f : boardLift==0,
@@ -764,6 +765,7 @@ struct CanyonCameraChecks {
             require(renderer.postProcess_.dustCount()==140 && (effects.count("sandstorm")>0)==storm,"ambient dust and storm independent");
             const auto &chunks=renderer.westernScene_.terrainChunks();
             require(std::any_of(chunks.begin(),chunks.end(),[](const auto &c){return c.deck&&c.faded;}),"bridge re-entry");
+            require(renderer.postProcess_.trestle_.visible,"missing span on return to road");
         }
         if(!out.empty())manifest<<"\n]\n";
         checkLanterns(renderer,game.camera);

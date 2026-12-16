@@ -31,6 +31,8 @@ class PostProcess {
     // Last world pass, while the depth buffer and camera are still bound.
     void drawCamp(const CanyonCamp &camp,Texture2D glow);
     bool drawLanterns(std::span<const CanyonLantern> lamps,Texture2D glow,Vector3 fog);
+    // Returns false when drawing directly or using an alternate style.
+    bool drawTrestle(const std::function<void()> &draw);
     void drawContacts(std::span<const CanyonContact> contacts,Texture2D soft,Vector3 fog);
     void drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow);
     int dustCount() const { return dustCount_; }
@@ -45,11 +47,18 @@ class PostProcess {
 
   private:
     friend struct CanyonDustChecks;
+    friend struct CanyonCameraChecks;
     RenderTexture2D scene_{}, bloom_[2]{}, basinSamples_{};
-    // Both mask targets borrow the scene depth. Only the colour is owned here.
-    Texture2D contacts_{};
-    unsigned contactTarget_=0, contactResolve_=0, contactSamples_=0;
-    bool hasContacts_=false;
+    // Both layers borrow opaque scene depth, including each MSAA sample.
+    struct Layer {
+        Texture2D texture{};
+        unsigned target=0, resolve=0, samples=0;
+        bool visible=false;
+        void unload();
+        bool begin(const RenderTexture2D &world, bool multisampled, int format);
+        void end(const RenderTexture2D &world);
+    };
+    Layer contacts_, trestle_;
     bool triedBasinSamples_ = false;
     Shader composite_{}, filter_{}, dustShader_{}, campShader_{};
     Vector4 campSprite_{};

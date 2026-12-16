@@ -1,5 +1,6 @@
 #include "render/WesternScene.hpp"
 #include "render/CanyonLight.hpp"
+#include "render/PostProcess.hpp"
 #include "world/CanyonEncounter.hpp"
 #include "world/CanyonMesaDressing.hpp"
 #include "platform/Assets.hpp"
@@ -1052,7 +1053,7 @@ void WesternScene::drawBatches(bool transparent) {
             rlEnableBackfaceCulling();
     }
 }
-void WesternScene::drawOccluders() {
+void WesternScene::drawOccluders(PostProcess *lens) {
     if (!occlusion_.enabled)
         return;
     struct Surface {
@@ -1085,7 +1086,17 @@ void WesternScene::drawOccluders() {
     for (const auto &surface : surfaces) {
         if (surface.terrain) {
             occlusion_.bind(terrainShader_,true,surface.terrain->deck);
-            lighting_.draw(surface.terrain->mesh, terrainMaterial_, MatrixIdentity());
+            auto draw=[&]{lighting_.draw(surface.terrain->mesh, terrainMaterial_, MatrixIdentity());};
+            // Only the trestle uses main.js fadeTrestle. Keep rotated
+            // stair guards, ordinary occluders and direct rendering intact.
+            if(surface.terrain->deck && lens && lens->drawTrestle([&]{
+                const int location=GetShaderLocation(terrainShader_,"linearTrestle");
+                const int on=1,off=0;
+                SetShaderValue(terrainShader_,location,&on,SHADER_UNIFORM_INT);
+                draw();
+                SetShaderValue(terrainShader_,location,&off,SHADER_UNIFORM_INT);
+            }))continue;
+            draw();
         } else {
             const auto *placement = surface.placement;
             const auto &asset = assets_[size_t(placement->asset)];

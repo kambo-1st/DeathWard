@@ -2001,7 +2001,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     rlDisableDepthMask();
     drawBreakableModels(lighting.actorShader(),lighting.texture(),false,true);
     rlEnableDepthMask();
-    westernScene_.drawOccluders();
+    westernScene_.drawOccluders(&postProcess_);
     westernScene_.drawGlass();
     if(run.arena.isCanyonCrossing()) {
         const auto &lamps=westernScene_.crossingLanterns();

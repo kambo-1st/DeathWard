@@ -43,6 +43,7 @@ in float shore;
 uniform sampler2D texture0;
 uniform int terrainUnderlay;
 uniform int terracedCliffs;
+uniform int linearTrestle;
 out vec4 finalColor;
 void main() {
     vec3 n = normalize(normal);
@@ -53,6 +54,7 @@ void main() {
         float gain = uv.x < -1.5 ? uv.y : 1.;
         vec3 lit = cliffSurface(face,world,tint,gain,canyonVisibility(world,n));
         finalColor = playerOcclusionSurface(world,vec4(lit,1.));
+        if(linearTrestle!=0)finalColor.rgb=cliffLinear(lit)*finalColor.a;
         return;
     }
     vec3 sun = missionSun;

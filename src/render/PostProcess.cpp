@@ -144,6 +144,8 @@ in vec2 fragTexCoord;
 uniform sampler2D texture0;
 uniform sampler2D bloomMap;
 uniform int hasContacts;
+uniform int hasTrestle;
+uniform sampler2D trestle;
 uniform sampler2D depthMap;
 uniform vec2 texel;
 uniform vec2 nearFar;
@@ -185,6 +187,12 @@ vec3 basinLinear(vec2 v,int lamps) {
             float fog=smoothstep(48.,65.,mix(nearFar.x,nearFar.y,textureLod(depthMap,v,0.).r));
             base=mix(base,mix(vec3(.016807376,.004776953,.009134059),lanternFog,fog),coverage);
         }
+    }
+    // main.js fadeTrestle at the crossing. Three draws the character
+    // shadows first, then the translucent span, then the lantern sprites.
+    if(hasTrestle!=0) {
+        vec4 deck=texture(trestle,v);
+        base=base*(1.-deck.a)+deck.rgb;
     }
     // Add the depth-tested billboard before the lens and bloom taps.
     if(campSprite.w>0.) {
@@ -820,13 +828,8 @@ PostProcess::~PostProcess() {
     unload();
 }
 void PostProcess::unload() {
-    // rlUnloadFramebuffer also deletes the depth attachment, owned by scene_.
-    if(contactTarget_)glDeleteFramebuffers(1,&contactTarget_);
-    if(contactResolve_)glDeleteFramebuffers(1,&contactResolve_);
-    if(contactSamples_)glDeleteRenderbuffers(1,&contactSamples_);
-    if(contacts_.id)UnloadTexture(contacts_);
-    contactTarget_=contactResolve_=contactSamples_=0;
-    contacts_={};
+    contacts_.unload();
+    trestle_.unload();
     releaseSamples(basinSamples_);
     triedBasinSamples_=false;
     for (auto texture : {scene_, bloom_[0], bloom_[1], silhouette_})
@@ -874,7 +877,7 @@ void PostProcess::resize(int width, int height) {
 }
 void PostProcess::begin(Color background, float focusDistance, bool artPoc, VisualStyle visualStyle, bool basin) {
     basin_=basin;
-    hasContacts_=false;
+    contacts_.visible=trestle_.visible=false;
     dustCount_=0;
     campSprite_={};
     campGlow_={};
@@ -981,48 +984,84 @@ void PostProcess::drawCamp(const CanyonCamp &camp,Texture2D glow) {
     rlEnd();
     EndShaderMode();
 }
-void PostProcess::drawContacts(std::span<const CanyonContact> contacts,Texture2D soft,Vector3 fog) {
-    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !soft.id || contacts.empty())return;
+void PostProcess::Layer::unload() {
+    // rlUnloadFramebuffer would also delete the depth attachment owned by the scene.
+    if(target)glDeleteFramebuffers(1,&target);
+    if(resolve)glDeleteFramebuffers(1,&resolve);
+    if(samples)glDeleteRenderbuffers(1,&samples);
+    if(texture.id)UnloadTexture(texture);
+    *this={};
+}
+bool PostProcess::Layer::begin(const RenderTexture2D &world,bool multisampled,int format) {
     rlDrawRenderBatchActive();
-    const auto &world=basinSamples_.id?basinSamples_:scene_;
-    if(!contactTarget_) {
+    if(!target) {
+        const int width=world.texture.width,height=world.texture.height;
         // Share the actual opaque depth including individual MSAA samples.
         // Coverage has its own channel so dust can still use the scene alpha.
-        constexpr int format=PIXELFORMAT_UNCOMPRESSED_GRAYSCALE;
-        contacts_={rlLoadTexture(nullptr,width_,height_,format,1),width_,height_,1,format};
-        SetTextureFilter(contacts_,TEXTURE_FILTER_BILINEAR);
-        SetTextureWrap(contacts_,TEXTURE_WRAP_CLAMP);
-        glGenFramebuffers(1,&contactTarget_);
-        glBindFramebuffer(GL_FRAMEBUFFER,contactTarget_);
-        if(basinSamples_.id) {
-            glGenRenderbuffers(1,&contactSamples_);
-            glBindRenderbuffer(GL_RENDERBUFFER,contactSamples_);
-            glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,GL_R8,width_,height_);
+        texture={rlLoadTexture(nullptr,width,height,format,1),width,height,1,format};
+        SetTextureFilter(texture,TEXTURE_FILTER_BILINEAR);
+        SetTextureWrap(texture,TEXTURE_WRAP_CLAMP);
+        glGenFramebuffers(1,&target);
+        glBindFramebuffer(GL_FRAMEBUFFER,target);
+        if(multisampled) {
+            glGenRenderbuffers(1,&samples);
+            glBindRenderbuffer(GL_RENDERBUFFER,samples);
+            const auto storage=format==PIXELFORMAT_UNCOMPRESSED_GRAYSCALE ? GL_R8 :
+                format==PIXELFORMAT_UNCOMPRESSED_R16G16B16A16 ? GL_RGBA16F : GL_RGBA8;
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,storage,width,height);
             glBindRenderbuffer(GL_RENDERBUFFER,0);
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,contactSamples_);
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,samples);
             glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,world.depth.id);
         } else {
-            glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,contacts_.id,0);
+            glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,texture.id,0);
             glFramebufferTexture2D(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_TEXTURE_2D,world.depth.id,0);
         }
-        bool ready=glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
-        if(basinSamples_.id) {
-            glGenFramebuffers(1,&contactResolve_);
-            glBindFramebuffer(GL_FRAMEBUFFER,contactResolve_);
-            glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,contacts_.id,0);
-            ready=ready && glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
+        bool ready=texture.id && target && glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
+        if(multisampled) {
+            glGenFramebuffers(1,&resolve);
+            glBindFramebuffer(GL_FRAMEBUFFER,resolve);
+            glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,texture.id,0);
+            ready=ready && resolve && glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE;
         }
         glBindFramebuffer(GL_FRAMEBUFFER,world.id);
         if(!ready) {
-            TraceLog(LOG_WARNING,"CANYON: contact shadow buffer unavailable");
-            UnloadTexture(contacts_);
-            contacts_={};
+            TraceLog(LOG_WARNING,"CANYON: transparent layer unavailable (format %d)",format);
+            UnloadTexture(texture);
+            texture={};
         }
     }
-    if(!contacts_.id)return;
-    glBindFramebuffer(GL_FRAMEBUFFER,contactTarget_);
+    if(!texture.id)return false;
+    glBindFramebuffer(GL_FRAMEBUFFER,target);
     const float zero[4]={};
     glClearBufferfv(GL_COLOR,0,zero);
+    return true;
+}
+void PostProcess::Layer::end(const RenderTexture2D &world) {
+    rlDrawRenderBatchActive();
+    const int width=world.texture.width,height=world.texture.height;
+    if(resolve) {
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,resolve);
+        rlBlitFramebuffer(0,0,width,height,0,0,width,height,GL_COLOR_BUFFER_BIT);
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER,world.id);
+    visible=true;
+}
+bool PostProcess::drawTrestle(const std::function<void()> &draw) {
+    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original)return false;
+    const auto &world=basinSamples_.id?basinSamples_:scene_;
+    if(!trestle_.begin(world,basinSamples_.id!=0,scene_.texture.format))return false;
+    // The occluder pass disables depth writes. Accumulate both premultiplied
+    // radiance and total coverage as the planks overlap the supports.
+    rlSetBlendMode(RL_BLEND_ALPHA_PREMULTIPLY);
+    draw();
+    trestle_.end(world);
+    rlSetBlendMode(RL_BLEND_ALPHA);
+    return true;
+}
+void PostProcess::drawContacts(std::span<const CanyonContact> contacts,Texture2D soft,Vector3 fog) {
+    if(!active_ || !basin_ || visualStyle_!=VisualStyle::Original || !soft.id || contacts.empty())return;
+    const auto &world=basinSamples_.id?basinSamples_:scene_;
+    if(!contacts_.begin(world,basinSamples_.id!=0,PIXELFORMAT_UNCOMPRESSED_GRAYSCALE))return;
     rlDisableDepthMask();
     rlSetTexture(soft.id);
     rlBegin(RL_QUADS);
@@ -1038,13 +1077,8 @@ void PostProcess::drawContacts(std::span<const CanyonContact> contacts,Texture2D
     rlSetTexture(0);
     rlDrawRenderBatchActive();
     rlEnableDepthMask();
-    if(contactResolve_) {
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,contactResolve_);
-        rlBlitFramebuffer(0,0,width_,height_,0,0,width_,height_,GL_COLOR_BUFFER_BIT);
-    }
-    glBindFramebuffer(GL_FRAMEBUFFER,world.id);
+    contacts_.end(world);
     SetShaderValue(composite_,GetShaderLocation(composite_,"lanternFog"),&fog,SHADER_UNIFORM_VEC3);
-    hasContacts_=true;
 }
 void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow) {
     if(!active_ || !basin_ || !glow.id)return;
@@ -1122,22 +1156,37 @@ void PostProcess::end() {
     if (basin_) {
         SetShaderValue(composite_,GetShaderLocation(composite_,"campSprite"),&campSprite_,SHADER_UNIFORM_VEC4);
         const int hasDust=dustCount_>0;
-        const int contact=hasContacts_;
+        const int contact=contacts_.visible,deck=trestle_.visible;
+        SetShaderValue(composite_, GetShaderLocation(composite_, "hasTrestle"), &deck, SHADER_UNIFORM_INT);
         SetShaderValue(composite_, GetShaderLocation(composite_, "hasContacts"), &contact, SHADER_UNIFORM_INT);
         SetShaderValue(composite_, GetShaderLocation(composite_, "hasDust"), &hasDust, SHADER_UNIFORM_INT);
         const Vector3 sun=basinDepth_.id ? basinSun_ : Vector3{};
         SetShaderValue(composite_, GetShaderLocation(composite_, "canyonSun"), &sun, SHADER_UNIFORM_VEC3);
         SetShaderValueMatrix(composite_, GetShaderLocation(composite_, "canyonProjection"), basinProjection_);
     }
+    // The four rlgl batch slots can already contain the glow, shadow map,
+    // contact mask and scene depth. Reserve the next unit for this draw only.
+    constexpr int deckUnit=RL_DEFAULT_BATCH_MAX_TEXTURE_UNITS+1;
+    if(trestle_.visible) {
+        SetShaderValue(composite_,GetShaderLocation(composite_,"trestle"),&deckUnit,SHADER_UNIFORM_INT);
+        rlActiveTextureSlot(deckUnit);
+        rlEnableTexture(trestle_.texture.id);
+        rlActiveTextureSlot(0);
+    }
     BeginShaderMode(composite_);
     if(basin_ && campGlow_.id)
         SetShaderValueTexture(composite_,GetShaderLocation(composite_,"campGlow"),campGlow_);
     if (basin_ && basinDepth_.id)
         SetShaderValueTexture(composite_,GetShaderLocation(composite_,"canyonShadow"),basinDepth_);
-    SetShaderValueTexture(composite_, GetShaderLocation(composite_, "bloomMap"), hasContacts_?contacts_:bloom_[0].texture);
+    SetShaderValueTexture(composite_, GetShaderLocation(composite_, "bloomMap"), contacts_.visible?contacts_.texture:bloom_[0].texture);
     SetShaderValueTexture(composite_, GetShaderLocation(composite_, "depthMap"), scene_.depth);
     screenQuad(scene_.texture, GetScreenWidth(), GetScreenHeight());
     EndShaderMode();
+    if(trestle_.visible) {
+        rlActiveTextureSlot(deckUnit);
+        rlDisableTexture();
+        rlActiveTextureSlot(0);
+    }
     active_ = false;
 }
 void PostProcess::outlineOccluded(const Camera3D &camera, const std::function<void()> &drawModels,

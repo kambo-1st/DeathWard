@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the trestle · Roughshod</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#191718;color:#f8ecd5;max-width:1280px;padding:4vw 3vw;margin:auto}
+a{color:#fac880}header,nav,footer,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px}small{text-transform:uppercase;letter-spacing:.18em;color:#e2af7b}
+h1{font:600 clamp(2rem,4vw,3.8rem) Georgia,serif;margin:20px 0 7px}p{color:#d6c8b7;max-width:74ch;margin:6px 0 22px}
+select,button{background:#30292a;color:inherit;padding:9px 13px;border:1px solid #82614a;border-radius:4px;font:inherit;cursor:pointer}
+label{display:flex;align-items:center;gap:8px}button:hover{border-color:#faad55}
+figure{margin:0;min-width:0}figcaption{padding:10px 0 6px;font-weight:600}img{width:100%;display:block;aspect-ratio:368/240;background:#241e1b}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+section.walk{grid-template-columns:repeat(2,minmax(0,1fr));max-width:950px}
+.controls{margin:20px 0 6px}input{accent-color:#eaa25b;max-width:100%}output{color:#edc583}
+footer{border-top:1px solid #745442;padding-top:16px;margin-top:22px}
+[hidden]{display:none}
+@media(max-width:740px){section,section.walk{grid-template-columns:1fr;gap:0}figure{max-width:460px}nav{gap:7px}button,select{padding:6px}label{flex-wrap:wrap}}
+</style>
+<header><small>Roughshod · Kindling</small><a href="../review.html">Canyon playtest</a></header>
+<h1>Under the trestle</h1>
+<p>Watch the planks across the hat and coat, and the light around the boots. All three views use the same camera offset. Roughshod keeps its own models and ground.</p>
+<nav>
+<label>View <select id="scene">
+<option value="road">Player under the planks</option>
+<option value="shade">Player by the railing</option>
+<option value="coat-lamp">Outlaw by the lantern</option>
+<option value="bee-lamp">Bee by the lantern</option>
+<option value="beneath">Outlaw on the road</option>
+<option value="pass">Walk past the lantern</option></select></label>
+<label>Build <select id="platform"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<button id="walk">Walking sequence</button>
+</nav>
+<div class="controls" hidden id="controls">
+<button id="prev" aria-label="Previous pose">←</button><button id="next" aria-label="Next pose">→</button>
+<input id="step" type="range" min="0" max="9" value="3" aria-label="Walking pose">
+<output id="pose"></output>
+<label id="leaf" hidden><input type="checkbox" id="remove">Hide the reference shrub</label>
+</div>
+<section id="frames">
+<figure><figcaption>Dust Devils</figcaption><img id="reference" alt="Original game"></figure>
+<figure id="previous"><figcaption>Roughshod · Eddy</figcaption><img id="before" alt="Earlier bridge"></figure>
+<figure><figcaption>Roughshod · Kindling</figcaption><img id="after" alt="Current bridge"></figure>
+</section>
+<p id="note"></p>
+<footer><span>Seed 42 · Original style · 368 × 240 crops</span><a href="frames.tsv">Frame measurements</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const scene=el('scene'), platform=el('platform'), step=el('step');
+function render(){
+ const walk=scene.value==='pass', i=Number(step.value);
+ const leaf=walk && i>0 && i<9;
+ el('leaf').hidden=!leaf;
+ const control=leaf && el('remove').checked;
+ el('reference').previousElementSibling.textContent=control?'Dust Devils · shrub hidden':'Dust Devils';
+ const name=walk?'pass-'+i:scene.value;
+ el('controls').hidden=!walk;
+ el('previous').hidden=walk;
+ el('walk').hidden=walk;
+ el('frames').classList.toggle('walk',walk);
+ el('pose').textContent=(i+1)+' / 10 · '+(i===0||i===9?'Solid deck':'19% opacity');
+ el('reference').src=name+(control?'-control.webp':'-source.webp');
+ el('after').src=name+'-'+platform.value+'-after.webp';
+ if(!walk)el('before').src=name+'-'+platform.value+'-before.webp';
+ el('note').textContent=control?'Only the Dust Devils shrub and its ground shadow are hidden. At pose 6 the coat goes from lighter to darker than the ground. The two games still differ in background and character shape.':walk?'These ten poses sample the two walk cycles at matching phases. Step through the approach, the faded span and the exit. The two games use different animations.':
+ 'The bridge now blends in linear light after the contact shadow. At the lantern the outlaw still appears lighter than his immediate surroundings in Roughshod.';
+ history.replaceState(null,'','#'+name);
+}
+function move(n){step.value=(Number(step.value)+10+n)%10;render()}
+function fromHash(){
+ const name=location.hash.slice(1);
+ if(/^pass-[0-9]$/.test(name)){scene.value='pass';step.value=name.slice(-1)}
+ else if([...scene.options].some(o=>o.value===name))scene.value=name;
+ render()
+}
+el('walk').onclick=()=>{scene.value='pass';render()};
+el('prev').onclick=()=>move(-1);
+el('next').onclick=()=>move(1);
+el('remove').onchange=step.oninput=scene.onchange=platform.onchange=render;
+addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</html>

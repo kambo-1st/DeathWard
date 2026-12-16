@@ -120,7 +120,7 @@ struct CanyonDustChecks {
             lens.begin(WHITE,0,false,VisualStyle::Original,true);
             BeginMode3D(top);
             lens.sandstorm(0,0);
-            require(!lens.hasContacts_,"stale contact layer");
+            require(!lens.contacts_.visible,"stale contact layer");
             if(cover)DrawCube({0,3,0},4,.2f,4,RED);
             const auto actor=CanyonContact::actor({},scale);
             const CanyonContact actors[]{actor,actor};
@@ -128,10 +128,10 @@ struct CanyonDustChecks {
             EndMode3D();
             lens.end();
             EndDrawing();
-            require(lens.hasContacts_==(count>0),"contact target");
+            require(lens.contacts_.visible==(count>0),"contact target");
             std::vector<Color> row(170);
             if(count) {
-                glBindFramebuffer(GL_READ_FRAMEBUFFER,lens.contactResolve_?lens.contactResolve_:lens.contactTarget_);
+                glBindFramebuffer(GL_READ_FRAMEBUFFER,lens.contacts_.resolve?lens.contacts_.resolve:lens.contacts_.target);
                 glReadPixels(lens.width_/2,lens.height_/2,int(row.size()),1,GL_RGBA,GL_UNSIGNED_BYTE,row.data());
                 glBindFramebuffer(GL_READ_FRAMEBUFFER,0);
             }
@@ -151,6 +151,58 @@ struct CanyonDustChecks {
         require(std::none_of(covered.begin(),covered.end(),[](auto p){return p.r!=0;}),"shadow through deck");
         draw(CanyonContact::Enemy,0);
         std::cout<<"PASS contact falloff, overlap, upper deck and reset at "<<GetRenderWidth()<<'\n';
+    }
+
+    // Through the complete lens, white boards over a black road should match
+    // an opaque swatch encoding the same *linear* radiance. Check overlapping
+    // planks, depth rejection and the first frame after leaving the span.
+    static void trestle(PostProcess &lens) {
+        using junction::require;
+        const Camera3D top{{0,12,0},{},{0,0,-1},12,CAMERA_ORTHOGRAPHIC};
+        const auto src=withPlayerOcclusion("#version 330\nout vec4 color; void main(){"
+            "color=vec4(playerOcclusionSurface(vec3(0.),vec4(1.)).a);}");
+        auto board=LoadShaderFromMemory(nullptr,src.c_str());
+        PlayerOcclusion fade;
+        fade.enabled=true;
+        fade.bind(board,true,true);
+        auto capture=[&](int count,Color base,bool cover=false) {
+            BeginDrawing();
+            lens.begin(base,0,false,VisualStyle::Original,true);
+            BeginMode3D(top);
+            lens.sandstorm(0,0);
+            require(!lens.trestle_.visible,"stale trestle layer");
+            if(cover)DrawPlane({0,2,0},{8,8},BLACK);
+            if(count) {
+                // Submit the opaque surface while it can still write depth,
+                // just as WesternScene::drawOccluders does before the span.
+                rlDrawRenderBatchActive();
+                rlDisableDepthMask();
+                require(lens.drawTrestle([&]{
+                    BeginShaderMode(board);
+                    for(int i=0;i<count;++i)DrawPlane({0,float(i),0},{8,8},WHITE);
+                    EndShaderMode();
+                }),"missing trestle buffer");
+                rlEnableDepthMask();
+            }
+            EndMode3D();
+            lens.end();
+            auto image=LoadImageFromScreen();
+            auto color=GetImageColor(image,image.width/2,image.height/2);
+            UnloadImage(image);
+            EndDrawing();
+            return color;
+        };
+        for(int count:{1,2}) {
+            const float light=1-std::pow(.81f,float(count));
+            const auto v=static_cast<unsigned char>(std::lround(255*(1.055f*std::pow(light,1.f/2.4f)-.055f)));
+            const auto actual=capture(count,BLACK),expected=capture(0,{v,v,v,255});
+            require(std::abs(actual.r-expected.r)<=2 && std::abs(actual.g-expected.g)<=2 &&
+                    std::abs(actual.b-expected.b)<=2,"linear trestle coverage "+std::to_string(count));
+        }
+        const auto covered=capture(2,BLACK,true);
+        require(ColorIsEqual(covered,capture(0,BLACK,true)),"trestle through opaque cover");
+        UnloadShader(board);
+        std::cout<<"PASS trestle linear light, overlap, cover and reset at "<<GetRenderWidth()<<'\n';
     }
 
     static void run(const Path &directory,const Path &out) {
@@ -184,6 +236,7 @@ struct CanyonDustChecks {
         cam.target={};
         cam.fovy=21.6f;
         contacts(lens,glow);
+        trestle(lens);
         Cloud hidden{};
         mask(lens,cam,glow,hidden,{},out,"behind",true);
         mask(lens,cam,glow,start,{},out,"cover");
@@ -204,6 +257,7 @@ struct CanyonDustChecks {
                 mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));
         }
         contacts(lens,glow);
+        trestle(lens);
         constexpr float steps[]={1.f/60,1.f/30,1.f/144,1.f/24,0,.2f,1.f/90,.007f,.019f};
         std::ofstream trace;
         if(!out.empty())trace.open(out/"motion.f32",std::ios::binary);

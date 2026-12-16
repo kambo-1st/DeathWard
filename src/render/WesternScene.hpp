@@ -11,6 +11,7 @@
 #include <filesystem>
 
 namespace dw {
+class PostProcess;
 enum class WesternAsset {
     Crate,
     Barrel,
@@ -103,7 +104,7 @@ class WesternScene {
         occlusion_.set(camera, player);
         occlusion_.enabled = enabled;
     }
-    void drawOccluders();
+    void drawOccluders(PostProcess *lens=nullptr);
     bool loaded() const {
         return model_.meshCount > 0;
     }
