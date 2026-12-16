@@ -1,0 +1,26 @@
+linux
+initial.save fresh CANYON_RENDER: enabled=1 triangles=357110 chunks=127 instances=8340 vegetation=587 density=173
+campaign.save resumed CANYON_RENDER: enabled=1 triangles=357110 chunks=127 instances=8340 vegetation=587 density=173
+PASS matching settings on both starts 78f1942d0fcdf3d0e447d90b2e72fd99862dc97a9e19cb34afe9a8471c2f7258
+PASS survival, native reward and descent to floor 2 with 8 half-hearts
+PASS survival, native reward and descent to floor 3 with 1 half-hearts
+PASS reload purchase floor 1 bytes 144871 exact vertices 944190
+PASS reload plateau floor 1 bytes 145189 exact vertices 944190
+PASS later shop price 15 initial 33 remaining 18
+PASS reload third floor 3 bytes 169302 exact vertices 888162
+PASS reload last floor 7 bytes 182218 exact vertices 1260666
+PASS victory and bank 42 spent 22
+PASS saved growth policy, fixed-count descent, two enemy copies and death retry
+win
+initial.save fresh CANYON_RENDER: enabled=1 triangles=357110 chunks=127 instances=8340 vegetation=587 density=173
+campaign.save resumed CANYON_RENDER: enabled=1 triangles=357110 chunks=127 instances=8340 vegetation=587 density=173
+PASS matching settings on both starts 78f1942d0fcdf3d0e447d90b2e72fd99862dc97a9e19cb34afe9a8471c2f7258
+PASS survival, native reward and descent to floor 2 with 8 half-hearts
+PASS survival, native reward and descent to floor 3 with 1 half-hearts
+PASS reload purchase floor 1 bytes 144871 exact vertices 944190
+PASS reload plateau floor 1 bytes 145189 exact vertices 944190
+PASS later shop price 15 initial 33 remaining 18
+PASS reload third floor 3 bytes 169302 exact vertices 888162
+PASS reload last floor 7 bytes 182218 exact vertices 1260666
+PASS victory and bank 42 spent 22
+PASS saved growth policy, fixed-count descent, two enemy copies and death retry

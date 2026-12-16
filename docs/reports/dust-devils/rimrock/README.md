@@ -37,6 +37,23 @@ The scale runs from 0 to 255. The edge is the three-by-three neighbourhood of th
 
 Each desktop passed 26 selected canyon tests. The first Windows run reported two timeouts after a gap of nearly nine hours. Both passed separately on the same executables. The five campaign replays covered 32 floors, 229 fights and 388 public room visits. The two Roughshod river types retained 16 boundary and 20 interior checks. Three shots put out the entrance fire. All 14 other fire targets went out in three or four shots. The first standalone checkpoint recheck could not open its list. Recreating the list from the ten late-floor slots and the ambush restored that check. Both systems reopened all 11 checkpoints. The visitor flow, tuning, private saves and late-floor launches are included in the logs.
 
+### Fresh experiment and resume
+
+The [startup checks](settings.txt) used the staged game executables on both systems. A fresh seed 42 campaign loaded a version 3 experiment with an 11-room fixed schedule, 111% room size, two enemy copies, the river and mine mapping off, an extra dynamite chance of 17.25%, 165% zoom and 173% vegetation. The second process passed seed 879 and its 15-room preset with the same save. All four saved profiles equalled the original experiment. Both starts on each platform produced 357,110 terrain triangles, 127 chunks, 8,340 instances and 587 plants. Changing the expected population to one made the check fail as intended.
+
+To repeat on Linux run these commands from the repository with a fresh empty directory in `RUN`. Close each game normally after the scene appears. The second startup should say that it resumed the saved canyon. On Windows use the matching `cmake\Release\deathward.exe`, build folder and paths. Keep the two standard output logs in plain text.
+
+```bash
+check=docs/reports/dust-devils/rimrock/settings.py
+python3 "$check" build/rimrock --write "$RUN/experiment.json"
+build/rimrock/deathward --canyon-expedition --short-dev --mute --seed 42 --overrides "$RUN/experiment.json" --save "$RUN/campaign.save" >"$RUN/log0.txt"
+cp "$RUN/campaign.save" "$RUN/initial.save"
+build/rimrock/deathward --canyon-expedition --short-dev --mute --seed 879 --overrides build/rimrock/presets/879-15-150.json --save "$RUN/campaign.save" >"$RUN/log1.txt"
+python3 "$check" build/rimrock --check "$RUN"
+```
+
+The separate `deathward_gds_tests --canyon-expedition` run on each system exercises live Apply, JSON save and reload, a fixed-count descent and retry after death. These tests do not simulate typing in the desktop editor.
+
 ## Reproduce
 
 Use the Sepia test binary at `d863c959` and the current test binary beside their respective game assets. Set `ROOT` to an absolute, fresh output directory. Generate a camera manifest, then run both references. The second command that invokes Node uses the installed Windows Chrome through Windows Node and Playwright. Check the renderer and sample lines before comparing results.

@@ -513,6 +513,8 @@ References include the [canyon pass](../../test-isaac/Canyon-pass.png), [plateau
 - Apply the existing 75–150% room scale in one percentage point steps after choosing nominal dimensions. Preserve fractional canyon dimensions, the minimum span and separate boss sizing rules. The current [GDS preset](../assets/gds/preset.json) selects 14–18 nominal tiles and 110% scale.
 - Keep typed edits pending until **Apply & rebuild floor**. Rebuild in the running game and retain the settings through retry, Save/Open and `--overrides`.
 
+[Rimrock startup and retry checks](reports/dust-devils/rimrock/README.md#fresh-experiment-and-resume) passed on Windows and Linux. A fresh campaign loads the requested experiment. A resumed campaign keeps the settings applied at its last save. Use a fresh save path to try a different preset from the command line.
+
 ### First visual check · sampled wall and cap positions passed, extra edge closure and visual review open
 
 **16 December · [Desktop GPU check](reports/dust-devils/rimrock/README.md).** The earlier reference used SwiftShader. Dust Devils requests two samples. SwiftShader grants four while desktop Chrome grants two on the review GPU. Rimrock uses the actual source request and resolves the count granted by the driver. Against desktop Chrome the number of pixels with unequal coverage fell from 42,322 to 101. Colour error fell in all 42 views on both platforms. Against SwiftShader the number rose from 23,004 to 42,794. The [comparison](reports/dust-devils/rimrock/compare.html) preserves both references. Keep the existing sealed plateau edges for the playtest. Visual acceptance remains open.
