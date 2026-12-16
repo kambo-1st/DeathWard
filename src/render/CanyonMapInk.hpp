@@ -343,30 +343,41 @@ class Canvas {
     }
 };
 
+// A dash crossing a polyline vertex has one outside corner. Extend both
+// outer edges to it before quantizing the contour. Keep both inner corners
+// in place, since a turn can be closer to a dash end than the stroke radius.
+struct DashStrip {
+    Vector2 rightStart,rightEnd,leftEnd,leftStart,direction;
+
+    DashStrip(Vector2 from,Vector2 to,Vector2 dir,float radius):direction(dir) {
+        const Vector2 n{dir.y*radius,-dir.x*radius};
+        rightStart={from.x+n.x,from.y+n.y};
+        rightEnd={to.x+n.x,to.y+n.y};
+        leftEnd={to.x-n.x,to.y-n.y};
+        leftStart={from.x-n.x,from.y-n.y};
+    }
+
+    bool miter(DashStrip &next,Vector2 at,float radius) {
+        const auto v=direction,u=next.direction;
+        const float cosine=v.x*u.x+v.y*u.y;
+        // The SVG default miter limit is four radii. Beyond that point
+        // the caller fills a bevel between the original offsets.
+        if(cosine<-.875f)return false;
+        const float k=std::copysign(radius/(1+cosine),v.x*u.y-v.y*u.x);
+        const Vector2 corner{at.x+(v.y+u.y)*k,at.y-(v.x+u.x)*k};
+        if(k>0)rightEnd=next.rightStart=corner;
+        else leftEnd=next.leftStart=corner;
+        return true;
+    }
+};
+
 class Mini : private Canvas {
-    // Each SVG dash has butt caps and one outer miter at each bend. Keep
-    // both inner corners in place. A turn can be closer to a dash end than
-    // the stroke radius, so extending the inner edge can invert a segment.
-    struct Strip {
-        Vector2 rightStart,rightEnd,leftEnd,leftStart,direction;
-    };
-    void dash(std::optional<Strip> &last,Vector2 from,Vector2 to,Vector2 dir,float width,Color ink) {
+    void dash(std::optional<DashStrip> &last,Vector2 from,Vector2 to,Vector2 dir,float width,Color ink) {
         if(width<1.f) {hairline(from,to,width,ink);return;}
         const float r=width*.5f;
-        const Vector2 n{dir.y*r,-dir.x*r};
-        Strip next{{from.x+n.x,from.y+n.y},{to.x+n.x,to.y+n.y},
-                   {to.x-n.x,to.y-n.y},{from.x-n.x,from.y-n.y},dir};
+        DashStrip next(from,to,dir,r);
         if(last) {
-            const auto v=last->direction;
-            const float cosine=v.x*dir.x+v.y*dir.y;
-            if(cosine>=-.875f) {
-                // Intersection of the two outer offsets. A miter longer
-                // than four radii becomes a bevel at the SVG default limit.
-                const float k=std::copysign(r/(1+cosine),v.x*dir.y-v.y*dir.x);
-                const Vector2 corner{from.x+(v.y+dir.y)*k,from.y-(v.x+dir.x)*k};
-                if(k>0)last->rightEnd=next.rightStart=corner;
-                else last->leftEnd=next.leftStart=corner;
-            } else join(from,v,dir,r);
+            if(!last->miter(next,from,r))join(from,last->direction,dir,r);
             quad(last->rightStart,last->rightEnd,last->leftEnd,last->leftStart);
         }
         last=next;
@@ -447,7 +458,7 @@ class Mini : private Canvas {
             if(!Map::linkShown(run,arena.passages[i]))continue;
             const auto &points=arena.canyon->trails.at(i);
             float offset=0;
-            std::optional<Strip> last;
+            std::optional<DashStrip> last;
             auto finish=[&] {
                 if(last)quad(last->rightStart,last->rightEnd,last->leftEnd,last->leftStart);
                 last.reset();

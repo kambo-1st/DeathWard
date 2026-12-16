@@ -225,22 +225,32 @@ class SvgDashes {
             } else arc(at(0,side),at(1,side),at(1,0));
         }
     }
+    std::optional<canyonInk::DashStrip> pending;
+    void flushStrip() {
+        if(!pending)return;
+        quad(pending->rightStart,pending->rightEnd,pending->leftEnd,pending->leftStart);
+        pending.reset();
+    }
   public:
-    void segment(Vector2 a,Vector2 b,Vector2 dir,Vector2 prev,float radius,bool start,bool end) {
-        const Vector2 n{radius*dir.y,-radius*dir.x};
-        quad({a.x+n.x,a.y+n.y},{b.x+n.x,b.y+n.y},{b.x-n.x,b.y-n.y},{a.x-n.x,a.y-n.y});
+    void segment(Vector2 a,Vector2 b,Vector2 dir,float radius,bool start,bool end) {
+        // The next segment determines this segment's outer endpoint.
+        // Join only within a dash. Its two SVG round caps stay independent.
+        canyonInk::DashStrip next(a,b,dir,radius);
         if(start)cap(a,{-dir.x,-dir.y},radius);
-        else {
-            // Complete the outside of a bend with the SVG miter limit of 4.
-            const float side=prev.x*dir.y>prev.y*dir.x?1.f:-1.f;
-            const Vector2 u{side*radius*prev.y,-side*radius*prev.x},v{side*n.x,side*n.y};
-            const float cosine=prev.x*dir.x+prev.y*dir.y;
-            const float factor=cosine<-.875f?.5f:1/(1+cosine);
-            quad(a,{a.x+u.x,a.y+u.y},{a.x+(u.x+v.x)*factor,a.y+(u.y+v.y)*factor},{a.x+v.x,a.y+v.y});
+        else if(pending && !pending->miter(next,a,radius)) {
+            const auto v=pending->direction;
+            const bool right=v.x*dir.y>v.y*dir.x;
+            quad(a,right?pending->rightEnd:pending->leftEnd,right?next.rightStart:next.leftStart,a);
         }
-        if(end)cap(b,dir,radius);
+        flushStrip();
+        pending=next;
+        if(end) {
+            flushStrip();
+            cap(b,dir,radius);
+        }
     }
     void paint(std::vector<Color> &pixels,int w,int h) {
+        flushStrip();
         std::sort(spans.begin(),spans.end(),[](const Span &a,const Span &b) {
             return a.row!=b.row?a.row<b.row:a.left<b.left;
         });
@@ -293,8 +303,8 @@ class RouteInk : private canyonInk::Canvas {
     template<class Project>
     Texture2D render(const std::vector<Vector3> &points,Project project,float scale,Rectangle valley) {
         SvgDashes dashes;
-        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,Vector2 dir,Vector2 prev,bool start,bool end) {
-            dashes.segment(a,b,dir,prev,2.5f*scale,start,end);
+        eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,Vector2 dir,Vector2,bool start,bool end) {
+            dashes.segment(a,b,dir,2.5f*scale,start,end);
         });
         dashes.paint(rgba,w,h);
         auto pixels=withShadow(3,{55,25,16,255});

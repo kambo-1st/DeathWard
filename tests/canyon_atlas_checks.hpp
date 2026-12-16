@@ -106,6 +106,27 @@ struct CanyonAtlasChecks {
             std::cout<<"PASS river views "<<name<<" owner "<<f.room+1<<" scale "<<survey.scale<<std::endl;
         }
     }
+    static void mapBends() {
+        using canyonInk::DashStrip;
+        using junction::require;
+        // Both legs are shorter than the radius. Only the outside
+        // endpoints should move, even for a turn in the other direction.
+        for(float side:{1.f,-1.f}) {
+            DashStrip a({0,0},{1,0},{1,0},2),b({1,0},{1,side},{0,side},2);
+            require(a.miter(b,{1,0},2),"right-angle route join");
+            auto along=side>0?a.rightEnd:a.leftEnd,across=side>0?b.rightStart:b.leftStart;
+            require(along.x==3 && along.y==-2*side && across.x==along.x && across.y==along.y,
+                    "shared outer endpoint");
+            auto u=side>0?a.leftEnd:a.rightEnd,v=side>0?b.leftStart:b.rightStart;
+            require(u.x==1 && u.y==2*side && v.x==-1 && v.y==0,"short inside edges stay in place");
+        }
+        DashStrip in({0,0},{1,0},{1,0},1),back({1,0},{0,0},{-1,0},1);
+        require(!in.miter(back,{1,0},1) && in.rightEnd.x==1 && back.rightStart.x==1,
+                "reversing path falls back to a bevel");
+        DashStrip limit({1,0},{.125f,std::sqrt(15.f)/8},{-.875f,std::sqrt(15.f)/8},1);
+        require(in.miter(limit,{1,0},1) && std::abs(std::hypot(in.rightEnd.x-1,in.rightEnd.y)-4)<.00001f,
+                "four-radius miter limit is inclusive");
+    }
     static void mapBlur() {
         // The SVG's 2px shadow has box widths 4, 4 and 5. Their
         // convolution is symmetric, with a single rounding per axis.
@@ -623,6 +644,7 @@ struct CanyonAtlasChecks {
     static void run(const Path &directory,const Path &out,bool routesOnly=false,bool displays=false,
                     bool perimeter=false) {
         using junction::require;
+        mapBends();
         mapBlur();
         Game game(directory/"atlas-campaign.save");
         game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
