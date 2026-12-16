@@ -190,7 +190,8 @@ struct CanyonAtlasChecks {
         return !i?"start":r.center.y>2.85f?"upper":r.kind==RoomKind::Boss?"boss":
                r.kind==RoomKind::Power?"treasure":r.kind==RoomKind::Shop?"rest":"fight";
     }
-    static void exportState(const Path &out,const std::string &name,const Simulation &sim,int selected) {
+    static void exportState(const Path &out,const std::string &name,const Simulation &sim,int selected,
+                            const Map *preview=nullptr) {
         const auto &arena=sim.arena;
         const Map::Survey survey(arena);
         std::ofstream data(out/(name+".json"));
@@ -231,7 +232,7 @@ struct CanyonAtlasChecks {
             if(comma)data<<',';
             comma=true;
             data<<"{\"id\":"<<i<<",\"from\":"<<link.rooms[0]<<",\"to\":"<<link.rooms[1]
-                <<",\"open\":"<<link.open()<<",\"points\":[";
+                <<",\"open\":"<<link.open()<<",\"locked\":"<<link.locked<<",\"points\":[";
             bool sep=false;
             for(auto p:arena.canyon->trails.at(i)) {
                 if(sep)data<<',';
@@ -240,9 +241,9 @@ struct CanyonAtlasChecks {
             }
             data<<"]}";
         }
-        data<<"],\"route\":[";
+        data<<"],\"reveal\":"<<(preview && preview->reveal)<<",\"route\":[";
         comma=false;
-        for(auto p:Map::thread(sim,Map::route(sim,selected))) {
+        for(auto p:Map::thread(sim,preview?preview->inspect(sim,false).links:Map::route(sim,selected))) {
             if(comma)data<<',';
             comma=true;
             const auto v=survey.pixel(p);
@@ -605,6 +606,14 @@ struct CanyonAtlasChecks {
             BeginDrawing();renderer.draw(game);
             if(!out.empty())CanyonCliffCapture::frame(out/(name+"-roughshod.png"));else EndDrawing();
         };
+        auto click=[&](Rectangle r) {
+            PlayAutomationEvent({0,7,{int(r.x+3),int(r.y+3),0,0}});
+            PlayAutomationEvent({0,6,{MOUSE_BUTTON_LEFT,0,0,0}});
+            game.update(0);
+            BeginDrawing();EndDrawing();
+            PlayAutomationEvent({0,5,{MOUSE_BUTTON_LEFT,0,0,0}});
+            BeginDrawing();EndDrawing();
+        };
         frame("game");
         const auto &road=arena.passages[C::Road];
         if(routesOnly) {
@@ -708,14 +717,6 @@ struct CanyonAtlasChecks {
                 }
                 // Use real pointer events, including the edges of the controls
                 // where a 1280 x 800 hit box can miss at another aspect ratio.
-                auto click=[&](Rectangle r) {
-                    PlayAutomationEvent({0,7,{int(r.x+3),int(r.y+3),0,0}});
-                    PlayAutomationEvent({0,6,{MOUSE_BUTTON_LEFT,0,0,0}});
-                    game.update(0);
-                    BeginDrawing();EndDrawing();
-                    PlayAutomationEvent({0,5,{MOUSE_BUTTON_LEFT,0,0,0}});
-                    BeginDrawing();EndDrawing();
-                };
                 auto &state=game.canyonMap;
                 click(ui.reveal());
                 require(state.open && state.reveal,"reveal target "+std::to_string(width));
@@ -771,11 +772,61 @@ struct CanyonAtlasChecks {
             sim.rooms[size_t(i)].visited=true;
             sim.rooms[size_t(i)].cleared=sim.roomClear=clear;
         };
+        const auto ui=Map::controls(arena,GetScreenWidth(),GetScreenHeight(),false);
+        auto preview=[&](const std::string &name,int to,bool reveal,const std::vector<int> &links,
+                         std::string_view status) {
+            auto &state=game.canyonMap;
+            const auto from=sim.room;
+            const auto pos=sim.player.position;
+            const bool seen=Map::seen(sim,to);
+            const auto fog=canyonInk::fog(sim,state);
+            state.open=true;state.selected=from;
+            game.update(0); // Exhibition startup requires a neutral input frame.
+            require(game.exhibition->inputReady && state.open,"preview input ready");
+            require(state.inspect(sim,false).status==std::string_view("CURRENT LOCATION"),"combat location");
+            if(reveal) {
+                require(!seen && !state.visible(sim,to),"hidden before reveal");
+                click(ui.reveal());
+            }
+            for(const auto &pin:Map::pins(arena,GetScreenWidth(),GetScreenHeight(),false))
+                if(pin.room==to)click({pin.center.x-3,pin.center.y-3,6,6});
+            const auto choice=state.inspect(sim,false);
+            require(state.selected==to && state.reveal==reveal,"select "+name);
+            require(choice.links==links && !choice.walkable,"preview path "+name);
+            require(choice.status==status,"inspect "+name+" received "+choice.status);
+            frame(name+"-atlas");
+            require(renderer.surveyRoute_.links==links && Map::route(sim,to).empty(),"preview only "+name);
+            if(!out.empty())exportState(out,name,sim,to,&state);
+            click(ui.ride());
+            require(state.open && state.selected==to && state.walkTo==-1 && !sim.moveDestination() &&
+                    sim.room==from && distance(pos,sim.player.position)==0,"ride blocked "+name);
+            if(reveal) {
+                click(ui.reveal());
+                require(!state.reveal && state.selected==from && !state.visible(sim,to),"pin hidden again");
+            }
+            require(Map::seen(sim,to)==seen && canyonInk::fog(sim,state)==fog,"discovery intact "+name);
+            state={};
+        };
+        // The two three-link routes tie. The road appears first in trail.js.
+        preview("boss",8,true,{C::Road,8,9},"BOSS ENCOUNTER");
+        preview("descent",C::East,true,{C::Road,C::Stairs,C::Deck},"ONE-WAY DESCENT");
         visit(road.rooms[0],true);visit(road.rooms[1],true);
         mini("road",sim.room);
         visit(C::West,false);
+        sim.arena.sealRoom(sim.room);
+        preview("combat",road.rooms[0],false,{C::Stairs,C::Road},"CLEARED");
+        sim.arena.passages[C::Stairs].locked=true;
+        game.canyonMap.selected=road.rooms[0];
+        require(game.canyonMap.inspect(sim,false).links.empty(),"preview respects key lock");
+        sim.arena.passages[C::Stairs].locked=false;
+        game.canyonMap={};
+        sim.arena.sealRoom(-1);
         mini("climb",C::West);atlas("climb",C::West);
         visit(C::West,true);visit(C::East,false);
+        sim.arena.sealRoom(sim.room);
+        preview("chute",road.rooms[0],false,{C::Chute},"CLEARED");
+        sim.arena.sealRoom(-1);
+        std::cout<<"PASS 4 preview routes, combat seals, key lock, one-way descent, disabled ride and discovery"<<std::endl;
         mini("half",C::East);atlas("half",C::East,true);
         visit(C::East,true);visit(road.rooms[0],true);
         require(Map::route(sim,C::East)==std::vector<int>{C::Road,C::Stairs,C::Deck},"approach route");

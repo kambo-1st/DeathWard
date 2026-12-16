@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Map previews</title>
+<style>
+*{box-sizing:border-box}html{background:#101a1c;color:#fceacc;font:16px/1.4 system-ui}body{max-width:1320px;margin:auto;padding:16px}
+header,nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:12px}a{color:#74dacc}h1{font-size:clamp(20px,3vw,30px);margin:0}
+button{color:#ffebc1;font:inherit;font-weight:600;background:#203135;border:1px solid #536364;padding:7px 12px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#102023;background:#ffcd55;border-color:#ffcd55}
+section button[aria-pressed=true]{background:#74dacc;border-color:#74dacc}
+nav{padding-bottom:10px;border-bottom:1px solid #384648}section{margin-top:10px}
+p{margin:10px 0}figure{margin:0;position:relative}img{width:100%;height:auto;display:block}
+figcaption,footer{font-size:.92em;color:#d4be9e;margin:8px 0}
+#info{margin-left:auto;color:#ffcd55}
+@media(max-width:620px){button{font-size:.85em;padding:8px 9px}#info{margin-left:0}body{padding:10px}}
+</style>
+<header><h1>Canyon trails · Route previews</h1><a href="../review.html">Canyon playtest ↗</a></header>
+<nav aria-label="Destination"></nav>
+<section aria-label="Renderer"><span id="info"></span></section>
+<p id="note" aria-live="polite"></p>
+<figure><img alt="" width="1280" height="800"><figcaption></figcaption></figure>
+<footer>Seed 42 · Original frames at 1280 × 800. Each Dust Devils comparison uses the same Roughshod survey, graph and discovery state as its desktop counterpart. Switch with the arrow keys. <a href="outlaws.png">Live fight</a> · <a href="routes.tsv">Route measurements</a></footer>
+<script>
+const views=[
+ ['combat','West stair','The fight is active. Select the entrance. The route runs down the stairs and along the low road. The travel button stays disabled.'],
+ ['chute','East chute','The descent leads straight back to the entrance. The fight must finish before the cowboy can follow it.'],
+ ['descent','Reverse trip','Developer reveal shows the east mesa. From the entrance, take the low road, stairs and deck. The chute only works downhill.'],
+ ['boss','Guardian','Developer reveal shows the boss room. When two routes tie, the original search picks the road first.'],
+ ['climb','Current location','The location card identifies where the player stands. The button below the map shows why travel is unavailable.']
+];
+const modes=[['win','Windows'],['win-source','Dust Devils · Win survey'],['linux','Linux'],['linux-source','Dust Devils · Linux survey']];
+const find=q=>document.querySelector(q);
+let v=Math.max(0,views.findIndex(([key])=>key===location.hash.slice(1))),m=0;
+function tabs(selector,rows,pick){
+ return rows.map(([,text],i)=>{
+  const b=document.createElement('button');b.textContent=text;b.onclick=()=>{pick(i);show()};
+  find(selector).insertBefore(b,selector==='section'?find('#info'):null);return b;
+ });
+}
+const sites=tabs('nav',views,i=>v=i),renders=tabs('section',modes,i=>m=i);
+function show(){
+ const [key,title,note]=views[v], [os,label]=modes[m];
+ sites.forEach((b,i)=>b.setAttribute('aria-pressed',v===i));
+ renders.forEach((b,i)=>b.setAttribute('aria-pressed',m===i));
+ find('#info').textContent=title+'  /  '+label;
+ find('#note').textContent=note;
+ find('img').src=key+'-'+os+'.webp';find('img').alt=title+' on '+label;
+ find('figcaption').textContent=v===2||v===3?'Roughshod keeps travel to unvisited rooms disabled. Dust Devils enables it in developer reveal.':'Roughshod keeps its own objectives, place names, lettering and FPS display.';
+ if(location.hash!=='#'+key)location.replace('#'+key);
+}
+window.addEventListener('hashchange',()=>{
+ const index=views.findIndex(([key])=>key===location.hash.slice(1));
+ if(index>=0 && index!==v){v=index;show()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')m=(m+(e.key==='ArrowRight'?1:-1)+modes.length)%modes.length;
+ else if(e.key==='ArrowUp'||e.key==='ArrowDown')v=(v+(e.key==='ArrowDown'?1:-1)+views.length)%views.length;
+ else return;
+ e.preventDefault();show();
+});
+show();
+</script>
+</html>

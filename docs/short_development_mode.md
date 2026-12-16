@@ -74,11 +74,11 @@ The frozen GDS release packages do not contain this new development option.
 
 ## Persistent canyon expedition
 
-Open `E:\Roughshod\canyon-transfer\cornice\Play Canyon.cmd` to start or resume seed 42. **Play Junction.cmd** opens [seed 42 at 110%](reports/dust-devils/shale/compare.html) and **Play Cutbank.cmd** opens [seed 879 at 150%](reports/dust-devils/cutbank/compare.html). Both disable the river only in that session. **Play Perch.cmd** opens a cleared plateau on seed 424. [Inspect the plateau mesh](reports/dust-devils/cornice/compare.html) on the same layout. Press **Esc**, walk to the stair lip and rotate the camera. [Compare the walls with Dust Devils](reports/dust-devils/strata/compare.html). **Play Ambush.cmd** opens a riverside fight with half a heart. **Play Late Floors.cmd** offers [ten later starts](reports/dust-devils/gauntlet/README.md#play).
+Open `E:\Roughshod\canyon-transfer\parchment\Play Canyon.cmd` to start or resume seed 42. **Play Junction.cmd** opens [seed 42 at 110%](reports/dust-devils/shale/compare.html) and **Play Cutbank.cmd** opens [seed 879 at 150%](reports/dust-devils/cutbank/compare.html). Both disable the river only in that session. **Play Perch.cmd** opens a cleared plateau on seed 424. [Inspect the plateau mesh](reports/dust-devils/cornice/compare.html) on the same layout. Press **Esc**, walk to the stair lip and rotate the camera. [Compare the walls with Dust Devils](reports/dust-devils/strata/compare.html). **Play Ambush.cmd** opens a riverside fight with half a heart. **Play Late Floors.cmd** offers [ten later starts](reports/dust-devils/gauntlet/README.md#play).
 
 Run `python3 scripts/canyon-review.py --list` to see the available starting points. Use an option from the list with the same command, for example `python3 scripts/canyon-review.py --site span`. Pass `--root` to select a specific build. Directories with full fight recordings still list the original fight keys.
 
-**Play Crossing.cmd** opens the seed 42 crossing. Walk the low road beneath the wooden span. Watch the hat and coat as you move through the rail shadows. [Compare the walk past the lantern](reports/dust-devils/kindling/compare.html#pass-3) on the same road. On Linux use `build/cornice/deathward --short-dev --canyon-crossing --seed 42`.
+**Play Crossing.cmd** opens the seed 42 crossing. Walk the low road beneath the wooden span. Watch the hat and coat as you move through the rail shadows. [Compare the walk past the lantern](reports/dust-devils/kindling/compare.html#pass-3) on the same road. On Linux use `build/parchment/deathward --short-dev --canyon-crossing --seed 42`.
 
 **Play Boundary.cmd** starts beside the boundary waterfall. Rotate upstream and check the sandstone at the bend. [Compare the corrected bank](reports/dust-devils/eddy/compare.html). **Play Shore.cmd** and **Play River.cmd** start the boundary and interior bridge walks.
 
@@ -92,7 +92,7 @@ Run `python3 scripts/canyon-review.py --list` to see the available starting poin
 
 **Play Northwest.cmd** opens the cleared seed 42 boss room. Press **Esc**, then **M**. Select Clearing 6 below the gold boss marker, press **Enter** to walk there, then return to the boss room. [Compare the dashed road with Dust Devils](reports/dust-devils/inkwell/compare.html).
 
-On Linux use `python3 scripts/canyon-review.py --root build/cornice --site perch`. Replace `--site perch` with `--site northwest` for the post-boss trip. For the two dry floors replace `--site perch` with `--layout 42-9-110 --river off` or `--layout 879-15-150 --river off`. Use `--site ambush` or `--late 7` for the fights. Each checkpoint opens a private copy. Keep earlier saves with their original executables because each archive checks its build identity.
+On Linux use `python3 scripts/canyon-review.py --root build/parchment --site perch`. Replace `--site perch` with `--site northwest` for the post-boss trip. For the two dry floors replace `--site perch` with `--layout 42-9-110 --river off` or `--layout 879-15-150 --river off`. Use `--site ambush` or `--late 7` for the fights. Each checkpoint opens a private copy. Keep earlier saves with their original executables because each archive checks its build identity.
 
 To check movement, try the [short crossing, three lookouts and first two floors](reports/dust-devils/motion/README.md). The three routes share the same player controls and firing cue. The 15-room experiment doubles ordinary groups. The default expedition uses one copy.
 
@@ -144,6 +144,8 @@ This is the first playable generated floor. It uses seed 42 by default. Change i
 4. Take the branch from **6** into **9**. Defeat the boss, collect the physical reward and use the exit to finish the review. For a faster inspection use **F2** for invulnerability and **Shift+F3** to clear a fight.
 
 ### Canyon map and HUD
+
+**Route previews during a fight.** Start **Play Outlaws.cmd**. On Linux use `python3 scripts/canyon-review.py --site outlaw`. Press **Esc**, then **M**. Select the rightmost teal checkmark, **Treasure 8**. A dashed route should run through the entrance while **In Combat** stays disabled. Pressing Enter should leave [this view](reports/dust-devils/parchment/outlaws.png) open. In a quiet room, **Dev Reveal Map** can show routes to unvisited public rooms. **Preview Only** keeps those rooms out of automatic travel. [Compare the four previews](reports/dust-devils/parchment/compare.html).
 
 [Compare the map and HUD with Dust Devils](reports/dust-devils/atlas/compare.html) or [open the numbered seed 42 export](reports/dust-devils/atlas/legend.png).
 

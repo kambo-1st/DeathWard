@@ -661,7 +661,8 @@ void Renderer::drawCanyonMap(const Game &game) {
     if(surveyTexture_.id)
         DrawTexturePro(surveyTexture_,{0,0,float(surveyTexture_.width),float(surveyTexture_.height)},
                        landscapeBox(view),{},0,WHITE);
-    const auto route=Map::route(run,map.selected);
+    const auto selection=map.inspect(run,mines);
+    const auto &route=selection.links;
     if(!route.empty()) {
         // A selection changes the route, never the underlying survey. Keep
         // only its bounding rectangle and invalidate on travel or resize.
@@ -772,18 +773,14 @@ void Renderer::drawCanyonMap(const Game &game) {
         label("SELECT A CLEARED ROOM",reveal,.64f*em,sand);
     }
     atlasStyle_.box(ui.location);
-    const bool current=map.selected==Map::location(run,mines);
     const bool known=map.visible(run,map.selected,mines);
     const bool mine=known && arena.rooms[map.selected].secret;
-    const std::string status=mine?(current?"INSIDE THE MINE":arena.roomRevealed(map.selected)?"OPEN / WALK IN":"SEALED / USE DYNAMITE"):
-                             !run.roomClear?"TRAVEL LOCKED":current?"CURRENT LOCATION":
-                             route.empty()?"NO EXPLORED ROUTE":"CLEARED";
     const auto name=mine?"OLD MINE":known?legend(arena,map.selected).name:"UNDISCOVERED";
     const float loc=ui.locationEm,left=ui.location.x+1+loc,top=ui.location.y+1+.7f*loc;
     const float column=ui.ride().x-left-loc;
-    label(status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
+    label(selection.status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
     label(name,{left,top+.77f*1.48f*loc,column,1.1f*1.25f*loc},.97f*loc,Cream);
-    control(ui.ride(),mine?"ON FOOT":run.roomClear?"TRAVEL HERE":"IN COMBAT",.71f*loc,
-            Map::canTravel(run,map.selected,route),true);
+    control(ui.ride(),mine?"ON FOOT":!run.roomClear?"IN COMBAT":
+            !selection.walkable && !route.empty()?"PREVIEW ONLY":"TRAVEL HERE",.71f*loc,selection.walkable,true);
 }
 }

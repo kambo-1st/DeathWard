@@ -132,7 +132,9 @@ inline void mineReview(const std::filesystem::path &directory,const std::filesys
             const int side=arena.passages[link].rooms[0]==pin.room?1:0;
             require(distance(*Map::marker(arena,pin.room,true),arena.doorPosition(link,side))<.001f,"real cliff coordinates");
             click(pin.center);
-            require(map.selected==pin.room && Map::route(run,pin.room).empty(),"mapped mine inspected only");
+            const auto view=map.inspect(run,true);
+            require(map.selected==pin.room && Map::route(run,pin.room).empty() && view.links.empty() &&
+                    !view.walkable && !map.visible(run,pin.room,false),"mapped mine inspected only");
             key(KEY_ENTER);
             require(map.open && map.walkTo<0 && !run.rooms[pin.room].visited && !arena.roomRevealed(pin.room),"no instant access");
             frame(pin.room==first?"selected":"other");

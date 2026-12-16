@@ -1,0 +1,9 @@
+System	Case	Dust Devils status	Source ride disabled	Native ride disabled	Points	Max offset px	Map RGB MAE
+linux	boss	Boss encounter	False	True	172	0.000082666	0.713788
+linux	descent	Ambush · one-way descent	False	True	159	0.000072599	0.738171
+linux	combat	Cleared	True	True	102	0.000072599	0.526435
+linux	chute	Cleared	True	True	43	0.000076074	0.543330
+win	boss	Boss encounter	False	True	172	0.000082666	0.713807
+win	descent	Ambush · one-way descent	False	True	159	0.000072599	0.738182
+win	combat	Cleared	True	True	102	0.000072599	0.526433
+win	chute	Cleared	True	True	43	0.000076074	0.543327

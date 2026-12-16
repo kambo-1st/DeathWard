@@ -255,11 +255,14 @@ struct CanyonMap {
                run.arena.roomShownOnMap(link.rooms[1]) &&
                (seen(run,link.rooms[0]) || seen(run,link.rooms[1]));
     }
-    // Return passage indices, ordered from the current room. Recheck every
-    // seal and lock even when a developer has revealed the whole survey.
-    static std::vector<int> route(const Simulation &run,int goal) {
+  private:
+    enum class Search { Walk, Seen, Survey };
+    // trail.js itinerary(): search in neighbour order. Only the drawing
+    // may look past an encounter seal. Never cross a lock or a mine.
+    static std::vector<int> itinerary(const Simulation &run,int goal,Search mode) {
         const auto &arena=run.arena;
-        if (goal<0 || goal>=arena.roomCount() || !run.roomClear || goal==run.room) return {};
+        const bool walk=mode==Search::Walk;
+        if (goal<0 || goal>=arena.roomCount() || (walk && !run.roomClear) || goal==run.room) return {};
         if(arena.rooms[run.room].secret || arena.rooms[goal].secret)return {};
         std::vector<int> parent(arena.rooms.size(),-1), pending{run.room};
         parent[size_t(run.room)]=-2;
@@ -267,10 +270,11 @@ struct CanyonMap {
             const int r=pending[cursor];
             for (int index : arena.rooms[size_t(r)].passages) {
                 const auto &link=arena.passages.at(size_t(index));
-                if (!link.open() || !linkShown(run,link) ||
+                if (link.secret || link.locked || (walk && !link.open()) ||
                     (arena.isCanyonCrossing() && !CanyonCrossing::permits(index,r))) continue;
                 const int next=link.rooms[link.rooms[0]==r ? 1 : 0];
-                if (parent[size_t(next)]!=-1 || !seen(run,next) || !cleared(run,next)) continue;
+                if (parent[size_t(next)]!=-1 || !arena.roomShownOnMap(next) ||
+                    (mode!=Search::Survey && !seen(run,next)) || (walk && !cleared(run,next))) continue;
                 parent[size_t(next)]=index;
                 pending.push_back(next);
             }
@@ -285,6 +289,42 @@ struct CanyonMap {
         }
         std::reverse(result.begin(),result.end());
         return result;
+    }
+
+  public:
+    // Game input and every leg of automatic walking use this entry point.
+    static std::vector<int> route(const Simulation &run,int goal) {
+        return itinerary(run,goal,Search::Walk);
+    }
+
+    struct Selection {
+        std::vector<int> links;
+        bool walkable;
+        const char *status;
+    };
+    Selection inspect(const Simulation &run,bool mines) const {
+        const auto &arena=run.arena;
+        if(!visible(run,selected,mines))return {{},false,"NO EXPLORED ROUTE"};
+        const auto &site=arena.rooms[selected];
+        const bool current=selected==location(run,mines);
+        if(site.secret)return {{},false,current?"INSIDE THE MINE":
+            arena.roomRevealed(selected)?"OPEN / WALK IN":"SEALED / USE DYNAMITE"};
+
+        // atlas.js select() reports the site independently of the ride
+        // button. Prefer the actual walk when a shortcut is still unseen.
+        auto links=route(run,selected);
+        const bool walkable=canTravel(run,selected,links);
+        if(current)return {{},walkable,"CURRENT LOCATION"};
+        if(!walkable)links=itinerary(run,selected,reveal?Search::Survey:Search::Seen);
+        if(links.empty())return {{},false,"NO EXPLORED ROUTE"};
+        const char *status=cleared(run,selected)?"CLEARED":
+            arena.isCanyonCrossing() && selected==CanyonCrossing::East?"ONE-WAY DESCENT":
+            site.center.y>2.85f?"UPPER AMBUSH":
+            site.kind==RoomKind::Boss?"BOSS ENCOUNTER":
+            site.kind==RoomKind::Power?"TREASURE CACHE":
+            site.kind==RoomKind::Shop?"TRADING POST":
+            site.kind==RoomKind::Combat?"OUTLAW TERRITORY":"CLEARING";
+        return {std::move(links),walkable,status};
     }
 
     // atlas.js select() starts at the current pin and reverses the trail

@@ -10,6 +10,7 @@ import {inspectSource,png} from './canyon-source-review.mjs';
 const out=path.resolve(process.argv[2]||'build/map-review');
 const root=path.resolve(process.argv[3]||'../test-isaac');
 const range=process.argv[4]==='--range';
+const inspect=process.argv[4]==='--inspect';
 const routes=process.argv[4]==='--routes';
 const keys=process.argv[4]==='--keys';
 const rivers=process.argv[4]==='--rivers'||keys;
@@ -98,7 +99,11 @@ window.review={
     trails.splice(0,trails.length,...data.links.map(t=>{
       const r=sites.get(t.from),n=sites.get(t.to);
       if(!r || !n)throw Error('Missing public endpoint '+t.id);
-      if(t.open) {r.neighbors.push(n);if(t.id!==3)n.neighbors.push(r);}
+      // The survey can show the way out of the active encounter, even
+      // though Roughshod seals it until clear. Keep key locks in force.
+      if(t.open || (data.preview && !t.locked)) {
+        r.neighbors.push(n);if(t.id!==3)n.neighbors.push(r);
+      }
       return {...t,r,n};
     }));
     Object.assign(crossing,{x:0,z:0,north:trails[0].r,south:trails[0].n,sides:[rooms[2],rooms[3]]});
@@ -174,6 +179,7 @@ window.review={
     await $('landscape').decode();
     await document.fonts.ready;
     return {mask:$('landscape').src,route:$('thread').getAttribute('points'),
+      status:$('status').textContent,disabled:$('ride').disabled,
       positions:pins.map(p=>{const b=p.getBoundingClientRect();return [p.textContent,b.x+b.width/2,b.y+b.height/2,b.width];}),
       log:$('log').getBoundingClientRect().toJSON(),
       panels:Object.fromEntries(['log','tasks','progress','seed','exportMap','exportTerrain','devMap',
@@ -186,7 +192,8 @@ window.review={
 `;
 const routeWidths=process.argv.includes('--displays')?[1280,1366,1440,2560,3840]:[640,1024,1280,1368,1920];
 const trips=process.argv.includes('--perimeter')?['outbound','inbound','ridge']:['climb','drop','return'];
-const states=rivers ? ['west','wide','key','bend'] :
+const states=inspect ? ['boss','descent','combat','chute'] :
+  rivers ? ['west','wide','key','bend'] :
   routes ? routeWidths.flatMap(w=>trips.map(r=>r+'-'+w)) :
   range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
   ['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
@@ -199,6 +206,11 @@ await inspectSource(root,hook,async page=>{
   const observed={};
   for(const name of states) {
     const data=JSON.parse(fs.readFileSync(path.join(out,name+'.json'),'utf8'));
+    if(inspect) {
+      data.preview=true;
+      // The public eastern mesa is the upper endpoint of the one-way chute.
+      data.rooms.find(r=>r.index===data.links.find(t=>t.id===3).from).mesaSide=1;
+    }
     if(data.ford)data.river=crossing(data);
     if(rivers){
       assert.ok(data.river,name+' river survey record');
@@ -225,13 +237,21 @@ await inspectSource(root,hook,async page=>{
       console.log(name,'river projection max delta',model.delta);
       continue;
     }
-    if(routes) {
-      const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,false),data);
+    if(routes || inspect) {
+      const {mask,...metadata}=await page.evaluate(d=>window.review.atlas(d,!!d.reveal),data);
       const path=metadata.route.split(' ').map(p=>p.split(',').map(Number));
       assert.equal(path.length,data.route.length);
       const delta=Math.max(...path.map(([u,v],i)=>Math.hypot(u-data.route[i][0],v-data.route[i][1])));
       assert.ok(delta<.002,name+' route projection '+delta);
       await page.screenshot({path:out+'/'+name+'-atlas-source.png'});
+      if(inspect) {
+        assert.equal(metadata.disabled,!data.rooms[data.level].cleared);
+        assert.equal(metadata.status,({boss:'Boss encounter',descent:'Ambush · one-way descent',
+                                       combat:'Cleared',chute:'Cleared'})[name]);
+        observed[name]={status:metadata.status,disabled:metadata.disabled,delta,points:path.length};
+        console.log(name,path.length,'preview points max delta',delta,metadata.status);
+        continue;
+      }
       const empty=await page.evaluate(async d=>(await window.review.atlas({...d,selected:d.level},false)).route,data);
       assert.equal(empty.split(' ').length,1);
       await page.screenshot({path:out+'/'+name+'-off-source.png'});
@@ -264,7 +284,7 @@ await inspectSource(root,hook,async page=>{
   }
   // Overlay the actual HUD CSS on the same in-engine frame. Use native
   // ratios for both renderers, including the partially depleted boss.
-  const rows=range || routes || rivers ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
+  const rows=range || routes || rivers || inspect ? [] : fs.readFileSync(path.join(out,'hud.tsv'),'utf8').trim().split('\n');
   const targets=path.join(out,'hud-controls.tsv');
   const buttons=new Map();
   if(rows.length && fs.existsSync(targets)) {
@@ -325,5 +345,5 @@ await inspectSource(root,hook,async page=>{
   }
   if(controls.length)fs.writeFileSync(path.join(out,'hud-reference.tsv'),
       ['Scene\tWidth\tHeight\tSource x\tSource y\tSource width\tSource height\tNative x\tNative y\tNative width\tNative height\tAnchor error',...controls].join('\n')+'\n');
-  fs.writeFileSync(path.join(out,keys?'keys.json':'reference.json'),JSON.stringify(observed,null,2)+'\n');
+  fs.writeFileSync(path.join(out,keys?'keys.json':inspect?'inspect.json':'reference.json'),JSON.stringify(observed,null,2)+'\n');
 });
