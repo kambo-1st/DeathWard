@@ -1,9 +1,9 @@
 """Verify matching full-map captures and assemble the offline route comparison."""
 
 from pathlib import Path
+import argparse
 import csv
 import json
-import sys
 
 from PIL import Image, ImageChops
 
@@ -46,7 +46,7 @@ def save_crops(out, key, inputs, dims):
         assert group.tobytes() == check.convert("RGB").tobytes()
 
 
-def compare(root, out):
+def compare(root, out, *, umber=False):
     gallery = {}
     rows = []
     for system in ("linux", "win"):
@@ -72,7 +72,7 @@ def compare(root, out):
                     ]
                     if part == "all":
                         same(a / (view + "-off-roughshod.png"), b / (view + "-off-roughshod.png"))
-                        if not edge:
+                        if not edge and not umber:
                             same(pictures[0], pictures[2])
                             assert values == before
                     else:
@@ -85,12 +85,18 @@ def compare(root, out):
         fields = ["changed pixels", "RGB error", "overlap", "light overlap"]
         writer.writerow(
             ["View", "Region", "Points", "Projection error"]
-            + [build + " " + field for build in ("Shale", "Inkwell") for field in fields]
+            + [build + " " + field for build in
+               (("Mesquite", "Umber") if umber else ("Shale", "Inkwell")) for field in fields]
         )
         writer.writerows(rows)
     (out / "metrics.js").write_text("const measurements=" + json.dumps(gallery, indent=1) + ";\n")
-    for group in ("all", "shaded"):
-        pairs = [row for row in rows if row[1] == group and row[0] in gallery]
+    regions = ["all", "shaded"]
+    if umber:
+        regions.append("center")
+    for group in regions:
+        part = "all" if group == "center" else group
+        pairs = [row for row in rows if row[1] == part and (row[0] in gallery) == (group != "center")]
+        assert len(pairs) == 60
         print(group, len(pairs), "comparisons")
         for i, label in enumerate(("RGB error", "combined overlap", "light overlap"), 5):
             a, b = ([float(r[j]) for r in pairs] for j in (i, i + 4))
@@ -106,11 +112,17 @@ def compare(root, out):
                 min(b),
                 pairs[b.index(min(b))][0],
             )
-    print(
-        "PASS 60 center routes and 120 unselected views unchanged outside the FPS panel, "
-        "eight matching terrain photographs"
-    )
+    if not umber:
+        print("PASS 60 center routes unchanged outside the FPS panel")
+    print("PASS 120 unselected views unchanged outside the FPS panel, eight matching terrain photographs")
 
 
 if __name__ == "__main__":
-    compare(Path(sys.argv[1]), Path(__file__).parent)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--umber", action="store_true", help="Compare dash coverage on both center and rim routes")
+    args = parser.parse_args()
+    destination = Path(__file__).parent
+    if args.umber:
+        destination = destination.parent / "umber"
+    compare(args.root, destination, umber=args.umber)

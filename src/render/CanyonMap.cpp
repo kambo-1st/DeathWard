@@ -133,7 +133,11 @@ class SvgDashes {
             auto prev=corners.back();
             for(auto p:corners) {
                 if((prev.y>y)!=(p.y>y)) {
-                    const float x=prev.x+(y-prev.y)*(p.x-prev.x)/(p.y-prev.y);
+                    // Measure the edge from its upper endpoint. The browser
+                    // uses 1/64 px displacements for the scanline slope.
+                    const auto top=prev.y<p.y?prev:p,bottom=prev.y<p.y?p:prev;
+                    const float dx=std::floor((bottom.x-top.x)*64)/64;
+                    const float x=top.x+(y-top.y)*dx/(bottom.y-top.y);
                     int k=count++;
                     while(k>0 && cuts[k-1]>x) {cuts[k]=cuts[k-1];--k;}
                     cuts[k]=x;
@@ -152,20 +156,31 @@ class SvgDashes {
             return Vector2{std::lerp(a.x,b.x,t),std::lerp(a.y,b.y,t)};
         };
         auto segment=[&](Vector2 a,Vector2 b,Vector2 c) {
-            // A subpixel arc can collapse if its control points are snapped
-            // before subdivision. Round only the final chords in that case.
-            if(std::abs(a.y-c.y)>=1) {
-                a.y=std::round(a.y*4)/4;
-                b.y=std::round(b.y*4)/4;
-                c.y=std::round(c.y*4)/4;
-            }
-            const auto e=mix(a,b),g=mix(b,c),m=mix(e,g);
-            const float dx=std::abs(a.x+c.x-2*b.x),dy=std::abs(a.y+c.y-2*b.y);
-            // Two chords suffice when their estimated sag is below 1/4 px.
-            if(std::max(dx,dy)+.5f*std::min(dx,dy)<4.f)quad(p,a,m,c);
+            // Match Chromium's analytic quadratic grid. Start at the upper
+            // quarter row and keep the original curve's increments. Rounding
+            // the control point itself flattens one side of small dashes.
+            if(a.y>c.y)std::swap(a,c);
+            auto fixed=[](Vector2 z) {
+                return Vector2{std::floor(z.x*256)/256,std::floor(z.y*256)/256};
+            };
+            a=fixed(a);
+            b=fixed(b);
+            c=fixed(c);
+            const float offset=std::round(a.y*4)/4-a.y,end=std::round(c.y*4)/4;
+            auto sample=[&](float t) {
+                auto z=mix(mix(a,b,t),mix(b,c,t),t);
+                z.y=std::min(end,std::round((z.y+offset)*4)/4);
+                return z;
+            };
+            // Estimate curvature in 1/64 px units. When the estimate rounds
+            // to eight half-pixels, split each chord once more.
+            const float dx=std::abs(std::floor((2*b.x-a.x-c.x)*64));
+            const float dy=std::abs(std::floor((2*b.y-a.y-c.y)*64));
+            const auto m=sample(.5f);
+            if(std::max(dx,dy)+.5f*std::min(dx,dy)<7.5f*32)quad(p,a,m,c);
             else {
-                quad(p,a,mix(mix(a,e),mix(e,m)),m);
-                quad(p,m,mix(mix(m,g),mix(g,c)),c);
+                quad(p,a,sample(.25f),m);
+                quad(p,m,sample(.75f),c);
             }
         };
         auto arc=[&](Vector2 a,Vector2 b,Vector2 c) {

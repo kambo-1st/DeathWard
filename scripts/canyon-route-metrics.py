@@ -14,7 +14,7 @@ ROUTES = {"climb": 159, "drop": 43, "return": 102}
 PERIMETER = {"outbound": 57, "inbound": 57, "ridge": 155}
 
 
-def measure(root, ref, name, model, sizes=SIZES, shaded=False):
+def measure(root, ref, name, model, sizes=SIZES, shaded=False, components=False):
     data = json.loads((root / (name + ".json")).read_text())
     assert data == json.loads((ref / (name + ".json")).read_text())
     assert model["delta"] < .002 and len(data["route"]) == model["points"]
@@ -55,6 +55,14 @@ def measure(root, ref, name, model, sizes=SIZES, shaded=False):
     # faint dark shadow pixels. Keep the two-sided measurement above.
     a, b = [field & (layer.max(axis=2) > 12) for layer in (source, game)]
     assert a.any() and b.any(), f"missing light stroke {name}"
+    if components:
+        # Use fixed source pixels for both builds. A dark sample has no
+        # channel brightened by the stroke, even at a partially covered edge.
+        dark = field & (source.min(axis=2) < -12) & (source.max(axis=2) <= 0)
+        assert dark.any(), f"missing source shadow {name}"
+        error = np.abs(game - source)
+        return (name, int(a.sum()), int(dark.sum()),
+                f"{error[a].mean():.5f}", f"{error[dark].mean():.5f}")
     return (name, model["points"], round(model["delta"], 7), int(drawn.sum()),
             round(float(np.abs(game - source)[drawn].mean()), 4),
             round(float(shared.sum() / drawn.sum()), 6),
@@ -69,7 +77,10 @@ if __name__ == "__main__":
     parser.add_argument("--displays", action="store_true", help="Use the additional 720p through 4K viewport set")
     parser.add_argument("--perimeter", action="store_true", help="Measure the northwest trail in both directions")
     parser.add_argument("--shaded", action="store_true", help="Measure only the part under the edge gradient")
+    parser.add_argument("--components", action="store_true", help="Measure light and shadow error on fixed source pixels")
     args = parser.parse_args()
+    if args.components and args.baseline:
+        parser.error("--baseline checks whole routes and requires the standard columns")
     if args.shaded and not args.perimeter:
         parser.error("--shaded requires --perimeter")
     ref = args.reference or args.root
@@ -82,9 +93,12 @@ if __name__ == "__main__":
             baseline = {r["View"]: r for r in csv.DictReader(file, delimiter="\t")}
         assert baseline.keys() == observed.keys()
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    writer.writerow(["View", "Points", "Projection error", "Changed pixels", "Mean RGB error", "Overlap", "Light overlap"])
+    if args.components:
+        writer.writerow(["View", "Lighter pixels", "Darker pixels", "Light error", "Shadow error"])
+    else:
+        writer.writerow(["View", "Points", "Projection error", "Changed pixels", "Mean RGB error", "Overlap", "Light overlap"])
     for case, values in observed.items():
-        row = measure(args.root, ref, case, values, sizes, args.shaded)
+        row = measure(args.root, ref, case, values, sizes, args.shaded, args.components)
         writer.writerow(row)
         if args.baseline:
             assert row[4] < float(baseline[case]["Mean RGB error"]), f"colour error {case}"

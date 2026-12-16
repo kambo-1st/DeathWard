@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Northwest road</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1060px;background:#101b1c;color:#fff4db;font:16px/1.45 system-ui,sans-serif;padding:clamp(12px,3vw,32px)}
+a{color:#8ce5ce}
+nav,section{display:flex;flex-wrap:wrap;gap:12px}
+nav{justify-content:space-between;font-size:14px}
+h1{color:#ffcd83;font:700 clamp(28px,5vw,47px)/1.1 Georgia,serif;margin:28px 0 12px}
+p{color:#c4c9ba;max-width:80ch}
+label{flex:1 1 152px;font-size:13px;color:#c4c9ba}
+select{display:block;width:100%;margin-top:5px;border:1px solid #536359;background:#203333;color:#fff4db;font-size:16px;border-radius:4px;padding:8px 4px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px auto}
+figure{margin:0;text-align:center;border:1px solid #39504d;background:#0b1415}
+figcaption{background:#192929;color:#ffcd83;border-bottom:1px solid #39504d;padding:8px;font-weight:600}
+canvas{display:block;margin:auto;max-width:100%;height:auto;image-rendering:pixelated}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #39504d;padding:9px 5px}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:#ffcd83}
+#status{color:#8ce5ce}
+@media(max-width:600px){main{gap:4px}figcaption{font-size:13px;padding:8px 0}th,td{font-size:13px;padding:7px 3px}label{min-width:40%}}
+</style>
+<nav><a href="../review.html">← Canyon playtest</a><a href="routes.tsv">All measurements</a></nav>
+<h1>Route edges and shadows</h1>
+<p>Follow the trail from the boss room. The two outer panels show the previous and current Roughshod builds. The center panel shows the same trail drawn by Dust Devils. Switch to differences to see where each build departs from the center image.</p>
+<section>
+<label>Trip<select id="trip"><option value="inbound">From the boss</option><option value="outbound">To the boss</option><option value="ridge">From the ridge</option></select></label>
+<label>Window<select id="size"></select></label>
+<label>Platform<select id="os"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+<label>Zoom<select id="zoom"><option value="2">2× if space allows</option><option value="1">Actual size</option><option value="4">4× if space allows</option></select></label>
+<label>Comparison<select id="display"><option value="photo">Original crops</option><option value="error">Differences × 6</option></select></label>
+</section>
+<main>
+<figure><figcaption>Mesquite</figcaption><canvas></canvas></figure>
+<figure><figcaption>Dust Devils</figcaption><canvas></canvas></figure>
+<figure><figcaption>Umber</figcaption><canvas></canvas></figure>
+</main>
+<p id="status" aria-live="polite"></p>
+<table><thead><tr><th>Build</th><th>RGB error</th><th>Line with shadow</th><th>Light stroke</th></tr></thead><tbody></tbody></table>
+<p><a href="shadows.tsv">Light and shadow data</a> · Each row measures the shaded part of the full trip, excluding room markers. Lower RGB error means a closer colour match. Higher percentages mean more of the same pixels changed when the route appeared.</p>
+<p>Open <b>Play Northwest.cmd</b>, press Esc and then M. Select the pin just below the gold boss marker. Press Enter to walk there, then select the boss room to go back.</p>
+<script src="metrics.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const sizes=[...new Set(Object.keys(measurements).map(k=>k.split('-')[2]))];
+for(const size of sizes)el('size').add(new Option(size.replace('x',' × '),size));
+el('size').value='1280x800';
+let version=0;
+async function draw(){
+  const rev=++version;
+  const key=['os','trip','size'].map(name=>el(name).value).join('-');
+  const img=new Image();
+  img.src=key+'.webp';
+  await img.decode();
+  if(rev!==version)return;
+  const w=img.naturalWidth/3,h=img.naturalHeight;
+  const delta=el('display').value==='error';
+  const panes=document.querySelectorAll('canvas');
+  panes.forEach((canvas,i)=>{
+    canvas.width=w;canvas.height=h;
+    canvas.style.width=w*Number(el('zoom').value)+'px';
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,i*w,0,w,h,0,0,w,h);
+    canvas.style.filter=delta && i!==1?'brightness(6)':'none';
+    if(delta && i!==1){
+      // A file:// gallery can composite images without reading pixels back.
+      ctx.globalCompositeOperation='difference';
+      ctx.drawImage(img,w,0,w,h,0,0,w,h);
+    }
+  });
+  const body=document.querySelector('tbody');
+  body.replaceChildren();
+  measurements[key].forEach(([error,shadow,light],i)=>{
+    const row=body.insertRow();
+    for(const text of [i?'Umber':'Mesquite',error.toFixed(3),(shadow*100).toFixed(2)+'%',(light*100).toFixed(2)+'%'])
+      row.insertCell().textContent=text;
+  });
+  el('status').textContent=w+' × '+h+' pixel crops · Seed 42'+(delta?' · Black means identical. Each RGB difference is magnified six times. The crops include the pins.':'');
+  document.body.dataset.view=key;
+  history.replaceState(null,'','#'+key);
+}
+function openView(){
+  const key=location.hash.slice(1);
+  if(Object.hasOwn(measurements,key))[el('os').value,el('trip').value,el('size').value]=key.split('-');
+  draw();
+}
+document.querySelectorAll('select').forEach(node=>node.addEventListener('change',draw));
+window.addEventListener('hashchange',openView);
+openView();
+</script>
+</html>
