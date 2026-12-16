@@ -59,6 +59,11 @@ window.review={
 };
 `;
 const views=JSON.parse(fs.readFileSync(path.join(out,'camera.json'),'utf8'));
+if(process.argv.includes('--lanterns')){
+  const {inspectLamps}=await import('./canyon-lantern-control.mjs');
+  await inspectLamps(root,out,hook,views);
+  process.exit(0);
+}
 await inspectSource(root,hook,async page=>{
   const rows=[];
   for(const view of views) {

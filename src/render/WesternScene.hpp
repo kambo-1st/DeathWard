@@ -9,6 +9,7 @@
 #include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
 #include <filesystem>
+#include <span>
 
 namespace dw {
 class PostProcess;
@@ -63,6 +64,7 @@ inline bool isVegetation(WesternAsset asset) {
            asset == WesternAsset::DesertTree || asset == WesternAsset::FlowerCactus;
 }
 struct WesternPlacement {
+    enum class Lamp { Unlit, Fixed, Deck };
     WesternAsset asset;
     Box bounds;
     float yaw = 0;
@@ -71,6 +73,7 @@ struct WesternPlacement {
     float naturalScale = 0;  // Positive: preserve native proportions at any yaw.
     int vegetationLevel = 0; // Visible at this density percentage; 0 is non-vegetation.
     CanyonContact contact{};
+    Lamp lamp=Lamp::Unlit;
 };
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
@@ -144,6 +147,7 @@ class WesternScene {
     Shader shader_{};
     std::array<Asset, size_t(WesternAsset::Count)> assets_{};
     std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches_;
+    std::vector<Matrix> litLamps_, deckLamps_;
     std::vector<WesternPlacement> placements_;
     std::vector<CanyonLantern> crossingLanterns_;
     std::vector<CanyonContact> contacts_;
@@ -183,5 +187,6 @@ class WesternScene {
     void generateRoomDecorations(const Arena &arena);
     void applyVegetationDensity();
     void drawBatches(bool transparent);
+    void drawLitLamps(std::span<const Matrix> instances,bool faded,bool deck,bool linear);
 };
 } // namespace dw

@@ -46,6 +46,7 @@ class MissionLighting {
     static std::string withShadows(const char *fragment);
     static Vector3 sun(bool basin=false);
     bool basinSun() const { return basinSun_; }
+    bool originalCanyonView() const { return basinSun_ && !survey() && visualStyle_==VisualStyle::Original; }
     bool survey() const { return basinSun_ && surveyWidth_>0; }
     void setBasinFocus(Vector3 player,float surveyWidth=0) {
         basinFocus_={player.x,0,player.z};

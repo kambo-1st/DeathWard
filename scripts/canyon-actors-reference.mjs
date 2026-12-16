@@ -191,6 +191,11 @@ if(process.argv.includes('--span')){
     v.phase=i*Math.PI/4;
   }
 }
+if(process.argv.includes('--lanterns')){
+  const {inspectLamps}=await import('./canyon-lantern-control.mjs');
+  await inspectLamps(root,out,hook,views.filter(v=>underpass || v.name.endsWith('-lamp') || v.name==='beneath'));
+  process.exit(0);
+}
 const under=[];
 await inspectSource(root,hook,async page=>{
   // Many Roughshod actors share a Dust Devils role at the same spot.

@@ -309,14 +309,35 @@ struct CanyonCameraChecks {
                 }
         }
         require(guards>0 && former>0,"stair camera sweep missed obstructing rails");
+        const auto &lamp=scene.assets_[size_t(WesternAsset::Lantern)];
+        int glass=0;
+        for(int j=lamp.firstMesh;j<lamp.firstMesh+lamp.meshCount;++j)
+            glass+=scene.model_.materials[scene.model_.meshMaterial[j]].maps[MATERIAL_MAP_ALBEDO].color.a<255;
+        require(lamp.meshCount==2 && glass==1,"one glass and one housing mesh in Western lantern");
+        auto checkLamps=[&](bool faded) {
+            require(scene.deckLamps_.size()==(faded?4u:0u),"only deck lamps in the span layer");
+            for(float x:{-6.f,6.f})for(float z:{-1.56f,1.56f}) {
+                auto atPost=[&](const Matrix &m) {
+                    return std::abs(m.m12-x)<.001f && std::abs(m.m14-z)<.001f;
+                };
+                require(std::count_if(scene.deckLamps_.begin(),scene.deckLamps_.end(),atPost)==int(faded) &&
+                        std::count_if(scene.litLamps_.begin(),scene.litLamps_.end(),atPost)==int(!faded),
+                        "every post must have exactly one lamp in the same layer as its boards");
+            }
+        };
         int roads=0;
         for(int turn=0;turn<4;++turn)for(float span:{15.f,21.6f,30.f}) {
             observe({0,.85f+crossing.deck(0),0},turn,span);
+            scene.updateDrawState({0,.85f+crossing.deck(0),0});
             require(!deck->faded,"deck faded from above");
+            checkLamps(false);
             observe({0,.85f,0},turn,span);
+            scene.updateDrawState({0,.85f,0});
             require(deck->faded,"bridge hides road");
+            checkLamps(true);
             ++roads;
         }
+        std::cout<<"PASS four Synty lamp housings and glass cores in "<<roads<<" deck/road pairs"<<std::endl;
         scene.setPlayerOcclusion(game.camera,sim.player.position);
         scene.updateTerrainOcclusion();
         std::cout<<"PASS stair visibility "<<samples<<" views, "<<triangles<<" triangles, "<<former

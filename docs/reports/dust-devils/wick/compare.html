@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughshod · Lanterns at the crossing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:18px;max-width:1170px;background:#161c20;color:#fcefd7;font:16px/1.45 system-ui}
+a{color:#7be0cd}header,nav,section{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:4px 0}
+nav{margin:16px 0;padding:12px 0;border-block:1px solid #495052}section{margin-bottom:14px}
+button,select{font:inherit;font-weight:600;background:#273236;color:inherit;padding:.45rem .8rem;border:1px solid #616662;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#1b2226;background:#ffc763;border-color:#ffc763}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}
+canvas{display:block;width:100%;height:auto;background:#202529;image-rendering:pixelated}
+figcaption{font-weight:bold;font-size:1.1em;margin:0 0 .4rem;color:#ffc763}
+small{display:block;color:#dbcbaf;line-height:1.5;margin:6px 0}
+aside{padding:10px 0;color:#9be0d0}footer{margin-top:12px;border-top:1px solid #495052;padding-top:12px;font-size:.95em}
+#scene{max-width:100%}#count{margin-left:auto;font-variant-numeric:tabular-nums}p{margin:.5rem 0}
+@media(max-width:700px){body{padding:10px}main{grid-template-columns:1fr;gap:6px}button,select{font-size:14px;padding:.35rem .5rem}nav{margin:.5rem 0}figcaption{font-size:1em}}
+</style>
+<header><h1>Lanterns at the crossing</h1><a href="../review.html">Canyon playtest ↗</a></header>
+<nav aria-label="View">
+ <button id="prev" aria-label="Previous view">←</button>
+ <select id="scene" aria-label="Scene"></select>
+ <button id="next" aria-label="Next view">→</button>
+ <span id="count"></span>
+</nav>
+<section aria-label="Comparison">
+ <button id="previous" aria-pressed="false">Earlier build</button>
+ <button id="control" aria-pressed="false">Hide source fixtures</button>
+ <button id="zoom" aria-pressed="false">Magnify lamp</button>
+ <select id="os" aria-label="Platform"><option>Windows</option><option>Linux</option></select>
+</section>
+<main>
+ <figure><figcaption id="source"></figcaption><canvas width="384" height="224"></canvas></figure>
+ <figure><figcaption id="native"></figcaption><canvas width="384" height="224"></canvas></figure>
+</main>
+<aside aria-live="polite" id="caption"></aside>
+<small id="explain"></small>
+<details><summary>Five views with reversed character contrast</summary>
+<p>From left to right, Dust Devils, Linux and Windows. The rows show the stationary outlaw, the sixth walking pose, the west span, the east landing and the top of the chute. All five already differed in Parchment.</p>
+<a href="contrast.webp"><img style="display:block;width:100%;max-width:864px" src="contrast.webp" loading="lazy" alt="Five matched rows with the same character location across three renders"></a>
+</details>
+<footer>Seed 42 · Use ← and → to step between views. The ten walking poses compare the characters at fixed locations. Their animations and the plants along the road differ. <a href="frames.tsv">Frame measurements</a></footer>
+<script src="lights.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const titles={'coat-lamp':'Outlaw at the lantern','bee-lamp':'Bee beside the post',beneath:'Moving under the bridge',
+ road:'Road from below',shade:'Player by the railing',deck:'Player on the deck',sun:'Approach',stairs:'Stair landing',west:'West mesa',scrub:'Southern approach',chute:'One-way descent'};
+const keys=['coat-lamp',...Array.from({length:10},(_,i)=>'pass-'+i),'bee-lamp','beneath','road','shade','deck','sun','stairs','west','scrub','chute'];
+keys.forEach((key,i)=>$('scene').add(new Option(titles[key]||'Walk · '+i+' of 10',key)));
+const images=document.querySelectorAll('canvas');
+const enabled=id=>$(id).getAttribute('aria-pressed')==='true';
+let ticket=0;
+async function draw(){
+ const key=$('scene').value, i=keys.indexOf(key), [x,y]=lights[key], turn=++ticket;
+ const pic=new Image(); pic.src=key+'.webp';await pic.decode();if(turn!==ticket)return;
+ const win=$('os').value==='Windows', previous=enabled('previous'), control=enabled('control');
+ const small=enabled('zoom'),w=small?96:384,h=small?56:224;
+ const l=small?Math.max(0,Math.min(x-48,384-w)):0,t=small?Math.max(0,Math.min(y-28,224-h)):0;
+ const layers=[control?1:0,(win?4:2)+(previous?0:1)];
+ for(let j=0;j<2;j++){
+   const ctx=images[j].getContext('2d');ctx.imageSmoothingEnabled=false;
+   ctx.drawImage(pic,l,t+layers[j]*224,w,h,0,0,384,224);
+ }
+ $('source').textContent=control?'Dust Devils · glow only':'Dust Devils';
+ $('native').textContent=(previous?'Parchment':'Wick')+' · '+$('os').value;
+ const faded=(i>=2&&i<=9)||[0,11,12,13,14].includes(i);
+ $('count').textContent=(i+1)+' / 21 · '+(faded?'19% deck opacity':'Solid deck');
+ $('caption').textContent=key==='pass-5'?'The source shrub darkens the ground at the outlaw’s feet. The sign of the brightness difference still reverses here.':
+  key==='coat-lamp'?'Check the pale hat against the lantern. The stationary outlaw is still slightly brighter than his surroundings in Roughshod.':
+  faded?'The lamp frame and core fade with the boards. The orange glow stays visible.':'The Synty lamp keeps its own shape. Compare the cap and the glass against the original.';
+ $('explain').textContent=control?'This diagnostic hides the original lamp meshes and their shadows. The glowing sprites are still active.':
+  'Magnify lamp shows a 96 × 56 pixel area around the closest unobstructed post. Earlier build switches the right view to Parchment.';
+ if(location.hash!=='#'+key)location.replace('#'+key);
+ document.body.dataset.ready=key;
+}
+function step(n){$('scene').selectedIndex=($('scene').selectedIndex+n+keys.length)%keys.length;draw()}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+for(const id of ['previous','control','zoom'])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',!enabled(id));draw()};
+$('scene').onchange=$('os').onchange=draw;
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){step(e.key==='ArrowRight'?1:-1);e.preventDefault()}
+});
+function restore(){
+ const hash=location.hash.slice(1);
+ if(keys.includes(hash))$('scene').value=hash;
+ draw();
+}
+addEventListener('hashchange',()=>{if(location.hash!=='#'+$('scene').value)restore()});restore();
+</script>
+</html>

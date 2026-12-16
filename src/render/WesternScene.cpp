@@ -46,8 +46,21 @@ in vec3 world;
 uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 uniform int canyonAccent;
+uniform int lanternPass;
 out vec4 finalColor;
 void main() {
+    if(lanternPass!=0) {
+        // main.js lantern(): dark housing, a lit core, then the two
+        // independent glow sprites. Reuse the Synty glass submesh.
+        bool glass=colDiffuse.a<1.;
+        vec3 base=glass?vec3(255.,207.,104.):vec3(36.,23.,29.);
+        vec3 emission=glass?cliffLinear(vec3(255.,190.,65.)/255.):vec3(0.);
+        vec3 n=normalize(normal);
+        vec3 lit=canyonRadiance(n,world,cliffLinear(base/255.),canyonVisibility(world,n),emission);
+        float alpha=playerOcclusionSurface(world,vec4(1.)).a;
+        finalColor=vec4(lanternPass==2?lit*alpha:canyonDisplay(lit),alpha);
+        return;
+    }
     vec4 surface = texture(texture0, uv) * colDiffuse;
     if(canyonAccent == 1) surface.rgb=mix(surface.rgb,vec3(.70,.56,.16),.8);
     if(canyonAccent == 2) surface.rgb=mix(surface.rgb,vec3(.33,.43,.12),.35);
@@ -337,12 +350,15 @@ void WesternScene::generate(const Arena &arena) {
                 const auto lamp=assetBounds(WesternAsset::Lantern);
                 // generateCanyon registered the four river lights alongside
                 // their supports. The trestle and mesa lamps follow below.
-                for(const auto &light:crossingLanterns_)
+                for(const auto &light:crossingLanterns_) {
                     place(WesternAsset::Lantern,sub(light.center,{0,.31f*light.size,0}),0,
                           .69f*light.size/(lamp.max.y-lamp.min.y),-1);
+                    placements_.back().lamp=WesternPlacement::Lamp::Fixed;
+                }
                 auto lantern=[&](Vector3 center,float size,int owner,float yaw) {
                     const float height=.69f*size;
                     place(WesternAsset::Lantern,sub(center,{0,.31f*size,0}),yaw,height/(lamp.max.y-lamp.min.y),owner);
+                    placements_.back().lamp=WesternPlacement::Lamp::Fixed;
                     crossingLanterns_.push_back({center,size,yaw});
                 };
                 // The source centres each light 1.4 above the bridge at
@@ -350,6 +366,7 @@ void WesternScene::generate(const Arena &arena) {
                 for(float x:{-6.f,6.f}) for(float z:{-1.56f,1.56f}) {
                     const float y=crossing.deck(x);
                     place(WesternAsset::Lantern,{x,y+1.13f,z},0,.69f*.78f/(lamp.max.y-lamp.min.y),-1);
+                    placements_.back().lamp=WesternPlacement::Lamp::Deck;
                     crossingLanterns_.push_back({{x,y+1.4f,z},.78f});
                 }
                 auto detail=[&](int room,Vector3 p,float yaw,const MesaAnchor &anchor) {
@@ -858,16 +875,28 @@ void WesternScene::updateDrawState(Vector3 focus) {
     updateTerrainOcclusion();
     occluders_.clear();
     contacts_.clear();
+    litLamps_.clear();
+    deckLamps_.clear();
     if (!loaded())
         return;
     for (auto &batch : batches_)
         batch.clear();
+    const bool fadedDeck=std::any_of(terrain_.begin(),terrain_.end(),[](const auto &chunk) {
+        return chunk.deck && chunk.faded;
+    });
     for (const auto &placement : placements_) {
         const auto &box = placement.bounds;
         const Vector3 nearest{std::clamp(focus.x, box.min.x, box.max.x), focus.y,
                               std::clamp(focus.z, box.min.z, box.max.z)};
         if (!lighting_.survey() && distance(nearest, focus) > 75)
             continue;
+        // The four trestle fixtures are children of the deck. Looking for
+        // a plank under each post can miss one at an edge or a board gap.
+        if(placement.lamp==WesternPlacement::Lamp::Deck && lighting_.originalCanyonView()) {
+            const auto &asset=assets_[size_t(placement.asset)];
+            (fadedDeck?deckLamps_:litLamps_).push_back(placementTransform(asset.bounds,placement));
+            continue;
+        }
         bool blocked = false;
         if (lastTheme_ == MissionTheme::Canyon) {
             const Vector3 base{(box.min.x + box.max.x) * .5f, 32, (box.min.z + box.max.z) * .5f};
@@ -886,6 +915,8 @@ void WesternScene::updateDrawState(Vector3 focus) {
                 blocked = occlusion_.blocks(modelFor(placement.asset).meshes[mesh], transform);
         if (blocked)
             occluders_.push_back(&placement);
+        else if(placement.lamp==WesternPlacement::Lamp::Fixed && lighting_.originalCanyonView())
+            litLamps_.push_back(transform);
         else {
             batches_[index].push_back(transform);
             if(placement.contact.width>0)contacts_.push_back(placement.contact);
@@ -896,8 +927,10 @@ void WesternScene::draw(Vector3 focus) {
     updateDrawState(focus);
     drawTerrain(focus);
     water_.draw(focus, lighting_);
-    if (loaded())
+    if (loaded()) {
         drawBatches(false);
+        drawLitLamps(litLamps_,false,false,false);
+    }
 }
 RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
     // Classify with the caller's current camera/player, including a rotation
@@ -1053,6 +1086,20 @@ void WesternScene::drawBatches(bool transparent) {
             rlEnableBackfaceCulling();
     }
 }
+void WesternScene::drawLitLamps(std::span<const Matrix> instances,bool faded,bool deck,bool linear) {
+    if(instances.empty())return;
+    const auto &asset=assets_[size_t(WesternAsset::Lantern)];
+    const int pass=linear?2:1,off=0;
+    const int location=GetShaderLocation(shader_,"lanternPass");
+    SetShaderValue(shader_,location,&pass,SHADER_UNIFORM_INT);
+    occlusion_.bind(shader_,faded,deck);
+    for(int j=asset.firstMesh;j<asset.firstMesh+asset.meshCount;++j) {
+        const auto &material=model_.materials[model_.meshMaterial[j]];
+        lighting_.drawInstanced(model_.meshes[j],material,instances.data(),int(instances.size()));
+    }
+    SetShaderValue(shader_,location,&off,SHADER_UNIFORM_INT);
+    occlusion_.bind(shader_,faded);
+}
 void WesternScene::drawOccluders(PostProcess *lens) {
     if (!occlusion_.enabled)
         return;
@@ -1095,8 +1142,10 @@ void WesternScene::drawOccluders(PostProcess *lens) {
                 SetShaderValue(terrainShader_,location,&on,SHADER_UNIFORM_INT);
                 draw();
                 SetShaderValue(terrainShader_,location,&off,SHADER_UNIFORM_INT);
+                drawLitLamps(deckLamps_,true,true,true);
             }))continue;
             draw();
+            if(surface.terrain->deck)drawLitLamps(deckLamps_,true,true,false);
         } else {
             const auto *placement = surface.placement;
             const auto &asset = assets_[size_t(placement->asset)];
@@ -1105,6 +1154,10 @@ void WesternScene::drawOccluders(PostProcess *lens) {
                              : 0;
             SetShaderValue(shader_, GetShaderLocation(shader_, "canyonAccent"), &accent, SHADER_UNIFORM_INT);
             const auto transform = placementTransform(asset.bounds, *placement);
+            if(placement->lamp==WesternPlacement::Lamp::Fixed && lighting_.originalCanyonView()) {
+                drawLitLamps({&transform,1},true,false,false);
+                continue;
+            }
             const bool cliff =
                 placement->asset == WesternAsset::CliffWall || placement->asset == WesternAsset::CliffCap ||
                 placement->asset == WesternAsset::CliffPillar || placement->asset == WesternAsset::GrassA ||

@@ -70,7 +70,7 @@ vec3 cliffDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) 
     float F=.04+.96*exp2((-5.55473*vh-6.98316)*vh);
     return flux*nl/3.14159265*(base*(1.-F)+vec3(F*.5/max(nl+nv,1e-6)*compensation));
 }
-vec3 canyonLitAlbedo(vec3 n,vec3 position,vec3 base,float visibility) {
+vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emission) {
     const vec2 lut[16]=vec2[16](
         vec2(0.85986328125,0.039031982421875),
         vec2(0.7548828125,0.0269775390625),
@@ -102,9 +102,16 @@ vec3 canyonLitAlbedo(vec3 n,vec3 position,vec3 base,float visibility) {
         lit+=cliffDirect(n,normalize(fire),campFlux(fire),base,nv,comp);
     lit+=cliffDirect(n,missionSun,cliffSun*cliffIntensity.x*visibility,base,nv,comp);
     lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
+    lit+=emission;
     if(basinSun!=2) lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
+    return lit;
+}
+vec3 canyonDisplay(vec3 lit) {
     // The shared HDR target also contains Roughshod surfaces in display space.
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
+}
+vec3 canyonLitAlbedo(vec3 n,vec3 position,vec3 base,float visibility) {
+    return canyonDisplay(canyonRadiance(n,position,base,visibility,vec3(0.)));
 }
 vec3 cliffSurface(vec3 n,vec3 position,vec3 palette,float gain,float visibility) {
     return canyonLitAlbedo(n,position,cliffLinear(palette)*gain,visibility);
