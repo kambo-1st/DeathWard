@@ -202,11 +202,24 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     if(canyonCharacter==2 && distance(uv,vec2(.30955023,.65485513))<.5/2048.)
         dyed=vec3(20.,122.,125.)/255.;
     // EnemyModels sets the felt pigment only on normal canyon pursuers.
-    // Both rigs have hat swatches. Only thug_02 has the tan coat and scarf.
+    // Use the full bone colour on the narrower hat. The broader brim
+    // retains some of the original felt. The swatches belong to whole
+    // triangles on the two Western rigs (scripts/canyon-outlaw-report.py).
     if(canyonHatDye.a>0.) {
-        if(distance(uv,vec2(.08031881,.7664458))<.5/2048. ||
-           distance(uv,vec2(.07876754,.7243533))<.5/2048.)
+        if(distance(uv,vec2(.07876754,.7243533))<.5/2048.)
+            dyed=canyonHatDye.rgb;
+        else if(distance(uv,vec2(.08031881,.7664458))<.5/2048.)
             dyed=mix(dyed,canyonHatDye.rgb,canyonHatDye.a);
+        // frontier.js ink gloves and tan sleeve trim. The hands share a
+        // swatch but each model has its own cuffs. Only thug_02 has the
+        // long hair panel, which takes the source palette's warm russet.
+        else if(distance(uv,vec2(.024981,.811093))<.5/2048.)
+            dyed=vec3(33.,28.,40.)/255.;
+        else if(distance(uv,vec2(.304507,.886781))<.5/2048. ||
+                distance(uv,vec2(.202841,.528625))<.5/2048.)
+            dyed=vec3(211.,152.,101.)/255.;
+        else if(distance(uv,vec2(.050436,.802644))<.5/2048.)
+            dyed=vec3(156.,74.,36.)/255.;
         // frontier.js model(1) fabric, trim and band. Twelve triangles
         // interpolate along the jacket's atlas column into the darker trim.
         else if(abs(uv.x-.3025658)<.5/2048. && uv.y>.861 && uv.y<.896)

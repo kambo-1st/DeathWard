@@ -1,0 +1,82 @@
+linux game SHA-256 915cc559f621b9f4be0b729991d6dee5b1105b372ad13e6762caa73e35fd0ec6
+PASS staged game matches build, 19 room saves and landing present
+linux GNU/11.4.0//Release/Linux e631dcb4a2713d6447f00343ba6f448404e7b7de2f328ae3eede21cdbdc9bbbd
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+PASS 17 cliff joins and 3 shared channels
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.10106e-06 / 2.74181e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0453561 / 0.0211384
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 7.45058e-09 run step 0.045677 clearance -2.5481e-06 dodge travel error 1.2701e-06
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.14739e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0453826 / 0.0168286
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 7.45058e-09 run step 0.0456347 clearance -1.13994e-06 dodge travel error 3.93391e-06
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS crowd seed 42 room 3 of 9 saved, resumed and drawn
+PASS perch seed 424 room 10 of 14 saved, resumed and drawn
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS two Western pursuers on stairs and flats
+PASS deck, chute and road under the span
+PASS ten underpass poses including the lantern
+PASS two actors in eight locations each
+PASS eight idle and walking headings, three colour controls and recovery
+PASS eight idle and walking headings, three colour controls and recovery
+PASS two actors at five camp offsets, active and inactive
+linux 92 poses and 10 repeated with the campfire out
+before original layout, mean absolute gap error 9.971 opposite signs ['ascent', 'stride', 'return', 'east-end', 'top-mark', 'pass-5', 'coat-lamp']
+after original layout, mean absolute gap error 9.806 opposite signs ['ascent', 'stride', 'return', 'pass-5']
+Expedition 42 samples, 34 changed
+before mean absolute errors {'body': 3.404, 'gap': 7.737, 'edge': 3.954, 'top': 10.745, 'middle': 7.42, 'bottom': 7.081}
+Opposite signs ['east-end', 'top-mark', 'coat-lamp']
+after mean absolute errors {'body': 2.66, 'gap': 7.325, 'edge': 4.635, 'top': 9.165, 'middle': 8.29, 'bottom': 5.288}
+Opposite signs []
+Expedition outlaws 34 samples, 34 changed
+before mean absolute errors {'body': 3.183, 'gap': 5.865, 'edge': 3.679, 'top': 8.081, 'middle': 7.034, 'bottom': 7.064}
+Opposite signs ['east-end', 'top-mark', 'coat-lamp']
+after mean absolute errors {'body': 2.264, 'gap': 5.356, 'edge': 4.52, 'top': 6.128, 'middle': 8.11, 'bottom': 4.849}
+Opposite signs []
+Additional outlaws 44 samples, 44 changed
+before mean absolute errors {'body': 3.491, 'gap': 13.438, 'edge': 4.36, 'top': 10.794, 'middle': 7.597, 'bottom': 5.203}
+Opposite signs []
+after mean absolute errors {'body': 2.836, 'gap': 13.114, 'edge': 6.154, 'top': 10.263, 'middle': 8.284, 'bottom': 4.372}
+Opposite signs []
+All affected samples 78 samples, 78 changed
+before mean absolute errors {'body': 3.356, 'gap': 10.137, 'edge': 4.063, 'top': 9.612, 'middle': 7.352, 'bottom': 6.014}
+Opposite signs ['east-end', 'top-mark', 'coat-lamp']
+after mean absolute errors {'body': 2.587, 'gap': 9.733, 'edge': 5.442, 'top': 8.461, 'middle': 8.208, 'bottom': 4.58}
+Opposite signs []
+outlaw 17 samples, 17 changed
+before mean absolute errors {'body': 4.071, 'gap': 12.976, 'edge': 3.009, 'top': 16.17, 'middle': 7.078, 'bottom': 4.289}
+Opposite signs []
+after mean absolute errors {'body': 3.294, 'gap': 12.426, 'edge': 4.499, 'top': 14.607, 'middle': 7.797, 'bottom': 2.957}
+Opposite signs []
+outlaw-second 17 samples, 17 changed
+before mean absolute errors {'body': 3.899, 'gap': 14.035, 'edge': 2.947, 'top': 10.769, 'middle': 6.05, 'bottom': 7.607}
+Opposite signs []
+after mean absolute errors {'body': 3.239, 'gap': 13.802, 'edge': 6.196, 'top': 10.751, 'middle': 7.115, 'bottom': 4.948}
+Opposite signs []
+firelight 10 samples, 10 changed
+before mean absolute errors {'body': 1.812, 'gap': 13.208, 'edge': 9.059, 'top': 1.7, 'middle': 11.108, 'bottom': 2.673}
+Opposite signs []
+after mean absolute errors {'body': 1.373, 'gap': 13.116, 'edge': 8.897, 'top': 2.049, 'middle': 11.1, 'bottom': 5.8}
+Opposite signs []

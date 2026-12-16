@@ -1,0 +1,13 @@
+Test	Linux pass (sec)	Windows pass (sec)
+canyon_actors	124.27	74.95
+canyon_atlas	22.67	15.91
+canyon_camera	11.49	11.51
+canyon_camp	17.09	15.99
+canyon_completion	69.80	105.64
+canyon_crossing	1.74	1.87
+canyon_dust	12.97	5.19
+canyon_encounter	11.70	18.49
+canyon_expedition	39.98	39.89
+canyon_fire_walk	1.58	3.83
+canyon_firelight	5.11	3.24
+canyon_visibility	4.83	2.96

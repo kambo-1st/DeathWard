@@ -1,0 +1,10 @@
+PASS thug_02.glb gloves 612 vertices, 280 complete triangles
+PASS thug_02.glb jacket cuff 82 vertices, 50 complete triangles
+PASS thug_02.glb hair 410 vertices, 182 complete triangles
+PASS thug_02.glb jacket 669 vertices, 319 complete triangles
+PASS thug_02.glb scarf 103 vertices, 45 complete triangles
+PASS thug_02.glb 178 original Head vertices, 80 complete triangles, 2048 atlas
+PASS thug.glb gloves 572 vertices, 260 complete triangles
+PASS thug.glb coat cuff 224 vertices, 112 complete triangles
+PASS thug.glb 262 original Head vertices, 110 complete triangles, 2048 atlas
+PASS source head, sleeve, ink, russet, fabric, trim and scarf pigments

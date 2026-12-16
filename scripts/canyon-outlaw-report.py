@@ -47,6 +47,27 @@ def check_felt(asset, vertices, triangles, bottom):
     check(set(counts) == {0, 3} and positions[hat, 1].min() > bottom, "mixed or misplaced triangle")
     owners = joints[hat][np.arange(hat.sum()), np.argmax(weights[hat], axis=1)]
     check({doc["nodes"][doc["skins"][0]["joints"][i]]["name"] for i in owners} == {"Head"}, "felt joint")
+    # Both Western rigs share one hand swatch. Each has a separate cuff.
+    # Check every indexed triangle, including any that could interpolate
+    # through a selected texel without having a vertex inside its radius.
+    jacket = asset == "thug_02.glb"
+    arms = ("Hand_", "Elbow_", "Finger_", "IndexFinger_", "Thumb_")
+    for label, center, count, bones in [
+            ("gloves", [.024981, .811093], 280 if jacket else 260, arms),
+            ("jacket cuff", [.304507, .886781], 50 if jacket else 0, arms),
+            ("coat cuff", [.202841, .528625], 0 if jacket else 112, arms),
+            ("hair", [.050436, .802644], 182 if jacket else 0, ("Head", "Clavicle_", "Neck", "Spine_03"))]:
+        delta = uv[faces] - center
+        inside = (np.linalg.norm(delta, axis=2) < .5/2048).all(axis=1)
+        overlaps = ((delta.max(axis=1) > -.5/2048) & (delta.min(axis=1) < .5/2048)).all(axis=1)
+        check(np.array_equal(inside, overlaps), label+" partial triangle")
+        check(inside.sum() == count, label+" panel count")
+        if count:
+            ids = np.unique(faces[inside])
+            joint = joints[ids, weights[ids].argmax(axis=1)]
+            names = {doc["nodes"][doc["skins"][0]["joints"][i]]["name"] for i in joint}
+            check(all(n.startswith(bones) for n in names), label+" joint")
+            print(f"PASS {asset} {label} {len(ids)} vertices, {count} complete triangles")
     # Check the whole texture-coordinate triangle, including interpolated
     # values. A triangle with three unselected corners might span a swatch.
     for label, lo, hi, count, height in [
@@ -73,10 +94,13 @@ def swatch(root):
     check_felt("thug.glb", 262, 110, 1.66)
     code = subprocess.check_output(["git", "show", "ffc1a9f:frontier.js"], cwd=root, text=True)
     check("bone = 0xf6d8a1" in code and "const skin = skull || boss ? bone" in code, "source head pigment")
+    check("ink = 0x211c28" in code and 'part(elbow, "glove"' in code and
+          "[trim, bone, 0xd39865, fabric, fabric, trim]" in code and
+          "0x9c4a24" in code, "source ink, sleeve and russet pigments")
     for part, palette in (("fabric", "0x147a7d, 0xb33e1c"), ("trim", "0x083f49, 0x6a201a"),
                           ("band", "red, 0x209c97")):
         check(f"{part} = [{palette}," in code, "source "+part)
-    print("PASS source head pigment")
+    print("PASS source head, sleeve, ink, russet, fabric, trim and scarf pigments")
 
 
 def read(path):
