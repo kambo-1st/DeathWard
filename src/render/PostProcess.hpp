@@ -60,6 +60,9 @@ class PostProcess {
     };
     Layer contacts_, trestle_;
     bool triedBasinSamples_ = false;
+    Shader lightResolve_{};
+    int colorSamples_ = 0;
+    void resolveLight();
     Shader composite_{}, filter_{}, dustShader_{}, campShader_{};
     Vector4 campSprite_{};
     Texture2D campGlow_{};

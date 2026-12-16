@@ -139,6 +139,25 @@ void main() {
     finalColor = vec4(c,1.);
 }
 )GLSL";
+#ifndef __EMSCRIPTEN__
+// canyon.js lens() takes a linearly filtered, resolved half-float scene.
+// The shared Roughshod shaders write display RGB. Decode each covered
+// sample before resolve and filtering. Alpha holds linear dust coverage.
+constexpr const char *LightResolve = R"GLSL(#version 330
+uniform sampler2DMS texture0;
+uniform int count;
+out vec4 finalColor;
+void main() {
+    vec4 sum=vec4(0.);
+    for(int i=0;i<count;++i) {
+        vec4 s=texelFetch(texture0,ivec2(gl_FragCoord.xy),i);
+        vec3 c=max(s.rgb,vec3(0.));
+        sum+=vec4(mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045))),s.a);
+    }
+    finalColor=sum/float(count);
+}
+)GLSL";
+#endif
 constexpr const char *Composite = R"GLSL(#version 330
 in vec2 fragTexCoord;
 uniform sampler2D texture0;
@@ -150,6 +169,7 @@ uniform sampler2D depthMap;
 uniform vec2 texel;
 uniform vec2 nearFar;
 uniform int basinView;
+uniform int linearScene;
 uniform sampler2D canyonShadow;
 uniform mat4 canyonProjection;
 uniform vec3 canyonSun;
@@ -178,7 +198,7 @@ int lanternMask(vec2 uv) {
 vec3 basinLinear(vec2 v,int lamps) {
     vec4 raw=texture(texture0,v);
     vec3 c=max(raw.rgb,vec3(0.));
-    vec3 base=mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
+    vec3 base=linearScene!=0?c:mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
     // main.js shade (0x230f18) blends in linear light before the lens.
     // The canyon path computes its own bloom, leaving this sampler free.
     if(hasContacts!=0) {
@@ -790,12 +810,15 @@ RenderTexture2D target(int width, int height, bool depth) {
 }
 // Dust Devils resolves its two-sample scene target before the lens pass.
 // rlgl exposes the blit and attachment APIs but only single-sample allocation.
-void releaseSamples(RenderTexture2D &target) {
-    if (target.texture.id) glDeleteRenderbuffers(1,&target.texture.id);
+void releaseSamples(RenderTexture2D &target,bool sampled) {
+    if (target.texture.id) {
+        if(sampled) glDeleteTextures(1,&target.texture.id);
+        else glDeleteRenderbuffers(1,&target.texture.id);
+    }
     if (target.id) rlUnloadFramebuffer(target.id); // also releases the depth attachment
     target={};
 }
-RenderTexture2D basinSamples(RenderTexture2D scene) {
+RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
     auto width=scene.texture.width,height=scene.texture.height;
     RenderTexture2D result{};
     result.id=rlLoadFramebuffer();
@@ -809,11 +832,40 @@ RenderTexture2D basinSamples(RenderTexture2D scene) {
         rlFramebufferAttach(result.id,id,slot,RL_ATTACHMENT_RENDERBUFFER,0);
         return Texture2D{id,width,height,1,0};
     };
-    result.texture=attach(scene.texture.format==PIXELFORMAT_UNCOMPRESSED_R16G16B16A16 ? GL_RGBA16F : GL_RGBA8,
-                          RL_ATTACHMENT_COLOR_CHANNEL0);
+    const bool hdr=scene.texture.format==PIXELFORMAT_UNCOMPRESSED_R16G16B16A16;
     result.depth=attach(GL_DEPTH_COMPONENT24,RL_ATTACHMENT_DEPTH);
+#ifndef __EMSCRIPTEN__
+    if(hdr && glTexImage2DMultisample) {
+        // Drivers can round two requested samples up to four. Match the
+        // actual depth storage shared with the deck and contact layers.
+        glBindRenderbuffer(GL_RENDERBUFFER,result.depth.id);
+        glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_SAMPLES,&count);
+        glBindRenderbuffer(GL_RENDERBUFFER,0);
+        if(count>0) {
+            unsigned id=0;
+            glGenTextures(1,&id);
+            glBindTexture(GL_TEXTURE_2D_MULTISAMPLE,id);
+            glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE,count,GL_RGBA16F,width,height,GL_TRUE);
+            glBindTexture(GL_TEXTURE_2D_MULTISAMPLE,0);
+            glBindFramebuffer(GL_FRAMEBUFFER,result.id);
+            glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D_MULTISAMPLE,id,0);
+            glBindFramebuffer(GL_FRAMEBUFFER,0);
+            if(id && rlFramebufferComplete(result.id))resolve=loadWorldShader(nullptr,LightResolve);
+            if(resolve.id && resolve.id!=rlGetShaderIdDefault()) {
+                result.texture={id,width,height,1,scene.texture.format};
+                SetShaderValue(resolve,GetShaderLocation(resolve,"count"),&count,SHADER_UNIFORM_INT);
+                return result;
+            }
+            glDeleteTextures(1,&id);
+            resolve={};
+            count=0;
+            TraceLog(LOG_WARNING,"CANYON: per-sample light resolve unavailable, using framebuffer blit");
+        }
+    }
+#endif
+    result.texture=attach(hdr ? GL_RGBA16F : GL_RGBA8,RL_ATTACHMENT_COLOR_CHANNEL0);
     if (!rlFramebufferComplete(result.id)) {
-        releaseSamples(result);
+        releaseSamples(result,false);
         TraceLog(LOG_WARNING,"CANYON: Two-sample target unavailable, using single-sample rendering");
     }
     return result;
@@ -830,7 +882,8 @@ PostProcess::~PostProcess() {
 void PostProcess::unload() {
     contacts_.unload();
     trestle_.unload();
-    releaseSamples(basinSamples_);
+    releaseSamples(basinSamples_,colorSamples_>0);
+    colorSamples_=0;
     triedBasinSamples_=false;
     for (auto texture : {scene_, bloom_[0], bloom_[1], silhouette_})
         if (texture.id)
@@ -838,11 +891,11 @@ void PostProcess::unload() {
     if(dustArray_)rlUnloadVertexArray(dustArray_);
     dustArray_=0;
     dustCount_=0;
-    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_})
+    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_, lightResolve_})
         if (shader.id && shader.id != rlGetShaderIdDefault())
             UnloadShader(shader);
     scene_ = bloom_[0] = bloom_[1] = {};
-    composite_ = filter_ = dustShader_ = campShader_ = {};
+    composite_ = filter_ = dustShader_ = campShader_ = lightResolve_ = {};
     silhouette_ = {};
     silhouetteShader_ = outlineShader_ = {};
     width_ = height_ = 0;
@@ -894,7 +947,7 @@ void PostProcess::begin(Color background, float focusDistance, bool artPoc, Visu
     }
     if (active_ && basin_ && !triedBasinSamples_) {
         triedBasinSamples_=true;
-        basinSamples_=basinSamples(scene_);
+        basinSamples_=basinSamples(scene_,lightResolve_,colorSamples_);
     }
     if (active_)
         BeginTextureMode(basin_ && basinSamples_.id ? basinSamples_ : scene_);
@@ -1119,16 +1172,35 @@ void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Textu
     rlColorMask(true,true,true,true);
     dustCount_=int(cloud.size());
 }
+void PostProcess::resolveLight() {
+#ifndef __EMSCRIPTEN__
+    BeginTextureMode(scene_);
+    rlDisableColorBlend();
+    rlDisableDepthMask();
+    rlActiveTextureSlot(0);
+    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE,basinSamples_.texture.id);
+    BeginShaderMode(lightResolve_);
+    DrawRectangle(0,0,width_,height_,WHITE);
+    EndShaderMode();
+    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE,0);
+    rlEnableDepthMask();
+    rlEnableColorBlend();
+    EndTextureMode();
+#endif
+}
 void PostProcess::end() {
     if (!active_)
         return;
+    const int linear=basin_ && colorSamples_>0 && visualStyle_==VisualStyle::Original && !artPoc_;
     if (basin_ && basinSamples_.id) {
         rlDrawRenderBatchActive();
         rlBindFramebuffer(RL_READ_FRAMEBUFFER,basinSamples_.id);
         rlBindFramebuffer(RL_DRAW_FRAMEBUFFER,scene_.id);
-        rlBlitFramebuffer(0,0,width_,height_,0,0,width_,height_,GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        rlBlitFramebuffer(0,0,width_,height_,0,0,width_,height_,linear?GL_DEPTH_BUFFER_BIT:GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
     }
     EndTextureMode();
+    if(linear)resolveLight();
+    SetShaderValue(composite_,GetShaderLocation(composite_,"linearScene"),&linear,SHADER_UNIFORM_INT);
     if (visualStyle_ == VisualStyle::Original && !basin_) {
         filter(scene_.texture, bloom_[0], 1, {});
         filter(bloom_[0].texture, bloom_[1], 0, {2.0f, 0});

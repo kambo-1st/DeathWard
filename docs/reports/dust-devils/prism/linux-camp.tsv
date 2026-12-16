@@ -1,0 +1,6 @@
+group	name	source_body	source_gap	before_body	before_gap	after_body	after_gap
+camera	fire-near	75.798	45.934	74.241	53.897	75.554	53.067
+camera	fire-side	77.23	61.556	75.367	54.222	76.662	53.348
+camera	fire-middle	71.901	39.834	71.473	58.468	72.654	57.519
+camera	fire-edge	69.84	49.853	69.634	39.049	70.653	38.181
+camera	fire-far	69.794	55.258	69.108	52.592	70.234	51.679

@@ -205,6 +205,55 @@ struct CanyonDustChecks {
         std::cout<<"PASS trestle linear light, overlap, cover and reset at "<<GetRenderWidth()<<'\n';
     }
 
+#ifndef __EMSCRIPTEN__
+    static void lightResolve(PostProcess &lens,const Camera3D &cam) {
+        using junction::require;
+        // Make an edge with exactly one covered sample in every pixel.
+        // The GL sample grid can differ on the two desktops.
+        const Color a{24,144,72,255},b{240,56,208,255};
+        auto capture=[&](VisualStyle style,bool basin) {
+            BeginDrawing();
+            lens.begin(a,0,false,style,basin);
+            int samples=0;
+            glGetIntegerv(GL_SAMPLES,&samples);
+            if(basin) {
+                require(samples>=2 && samples==lens.colorSamples_,"sampled HDR target");
+                glEnable(GL_SAMPLE_MASK);
+                glSampleMaski(0,1);
+                DrawRectangle(0,0,GetRenderWidth(),GetRenderHeight(),b);
+                rlDrawRenderBatchActive();
+                glSampleMaski(0,~0u);
+                glDisable(GL_SAMPLE_MASK);
+            }
+            BeginMode3D(cam);
+            lens.sandstorm(0,0);
+            EndMode3D();
+            lens.end();
+            EndDrawing();
+            float rgb[4]{};
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,lens.scene_.id);
+            glReadPixels(GetRenderWidth()/2,GetRenderHeight()/2,1,1,GL_RGBA,GL_FLOAT,rgb);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER,0);
+            const bool linear=style==VisualStyle::Original && basin;
+            auto channel=[&](float v) {
+                v/=255.f;
+                return linear?std::pow((v+.055f)/1.055f,2.4f):v;
+            };
+            const float coverage=basin?1.f/samples:0.f;
+            auto expected=[&](float x,float y) {return std::lerp(channel(x),channel(y),coverage);};
+            require(std::abs(rgb[0]-expected(a.r,b.r))<.002f &&
+                    std::abs(rgb[1]-expected(a.g,b.g))<.002f &&
+                    std::abs(rgb[2]-expected(a.b,b.b))<.002f,"per-sample light and alternate style isolation");
+        };
+        capture(VisualStyle::Original,true);
+        capture(VisualStyle::Cel,true);
+        capture(VisualStyle::Original,false);
+        capture(VisualStyle::Original,true);
+        std::cout<<"PASS linear resolve "<<lens.colorSamples_<<" samples, style and ordinary reset at "
+                 <<GetRenderWidth()<<'\n';
+    }
+#endif
+
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         if(!out.empty())std::filesystem::create_directories(out);
@@ -235,6 +284,9 @@ struct CanyonDustChecks {
         cam.position=sub(cam.position,cam.target);
         cam.target={};
         cam.fovy=21.6f;
+#ifndef __EMSCRIPTEN__
+        lightResolve(lens,cam);
+#endif
         contacts(lens,glow);
         trestle(lens);
         Cloud hidden{};
@@ -256,6 +308,9 @@ struct CanyonDustChecks {
             if(width!=1280)
                 mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));
         }
+#ifndef __EMSCRIPTEN__
+        lightResolve(lens,cam);
+#endif
         contacts(lens,glow);
         trestle(lens);
         constexpr float steps[]={1.f/60,1.f/30,1.f/144,1.f/24,0,.2f,1.f/90,.007f,.019f};
