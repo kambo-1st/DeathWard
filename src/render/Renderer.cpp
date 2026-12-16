@@ -2654,7 +2654,8 @@ Action Renderer::expedition(const Game &game) {
     if(!basin && game.exhibition)
         text("COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+(run.goldenKey?" + GOLD":""),130,686,11,Gold,221);
     const auto &hp=run.player;
-    const float heartXScale=basin?std::min({sx_,sy_,1.15f}):sx_;
+    const float inventoryScale=CanyonMap::inventoryScale(GetScreenWidth(),GetScreenHeight());
+    const float heartXScale=basin?std::min(inventoryScale,1.15f):sx_;
     const float heartYScale=basin?heartXScale:sy_;
     const float heartY=basin?(GetScreenHeight()*.035f+3)/heartYScale:705.f;
     const int redSlots=int(std::ceil(hp.maxHp/2));
@@ -2702,9 +2703,12 @@ Action Renderer::expedition(const Game &game) {
         }
         const std::string stock="COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+
             (run.goldenKey?" + GOLD":"")+"   DYNAMITE "+std::to_string(run.dynamite);
-        const float y=CanyonMap::stockY(GetScreenHeight());
-        text(stock,40,y+2,15,{51,24,17,255});
-        text(stock,39,y,15,{255,235,193,255});
+        const auto at=CanyonMap::stock(GetScreenWidth(),GetScreenHeight());
+        const float size=std::round(15*inventoryScale);
+        // Keep the counters legible against both sunlit sand and red rock.
+        for(auto offset:{Vector2{-1,0},Vector2{1,0},Vector2{0,-1},Vector2{0,1},Vector2{1,2}})
+            mainFont_.draw(stock.c_str(),{at.x+offset.x,at.y+offset.y},size,{33,9,19,205});
+        mainFont_.draw(stock.c_str(),at,size,{255,244,220,255});
     } else {
     DrawRectangleRec({41*sx_,734*sy_,310*sx_,sy_},Border);
     text("DYNAMITE",41,744,12,Muted);
@@ -2742,12 +2746,36 @@ Action Renderer::expedition(const Game &game) {
             }
         }
         if(run.activeItem) {
-            const auto r=basin ? CanyonMap::active(GetScreenHeight()) : expeditionHud::Active;
             const int capacity=activeCapacity(run.activeItem->item);
             const bool portable=run.activeItem->item==IvBagKey;
             const std::string status=portable?(run.ivBagCooldown<=1e-7?" READY":" WAIT"):" "+std::to_string(run.activeItem->charge)+"/"+std::to_string(capacity);
-            if(control(Action::UseActiveItem,std::string(run.yumHeart.keyName())+" / "+activeName(run.activeItem->item)+status,r,portable?run.ivBagCooldown<=1e-7:run.activeItem->charge==capacity))controls=Action::UseActiveItem;
-            for(int i=0;i<capacity;++i)DrawRectangleRec({(r.x+3+i*(r.width-6)/capacity)*sx_,(r.y+r.height-4)*sy_,(r.width-10)*sx_/capacity,3*sy_},i<run.activeItem->charge?Teal:Border);
+            const auto label=std::string(run.yumHeart.keyName())+" / "+activeName(run.activeItem->item)+status;
+            const bool ready=portable?run.ivBagCooldown<=1e-7:run.activeItem->charge==capacity;
+            if(basin) {
+                const auto r=CanyonMap::active(GetScreenWidth(),GetScreenHeight());
+                const auto title=displayText(label);
+                const bool hover=CheckCollisionPointRec(GetMousePosition(),r);
+                DrawRectangleRec(r,ready?(hover?Paper:Gold):(hover?Color{49,63,63,255}:Panel));
+                DrawRectangleLinesEx(r,1,ready?Gold:Border);
+                if(keyboardFocus_==Action::UseActiveItem)
+                    DrawRectangleLinesEx({r.x-3,r.y-3,r.width+6,r.height+6},2,Teal);
+                float size=std::round(16*inventoryScale);
+                while(size>10 && mainFont_.width(title.c_str(),size)>r.width-16)--size;
+                const float y=r.y+std::round((r.height-size-(capacity?4:0))/2);
+                mainFont_.draw(title.c_str(),{r.x+8,y},size,ready?Ink:Paper);
+                // Reserve whole pixels for the gap even at the smallest size.
+                for(int i=0;i<capacity;++i) {
+                    const int start=i*(int(r.width)-4)/capacity;
+                    const int end=(i+1)*(int(r.width)-4)/capacity;
+                    DrawRectangle(int(r.x)+3+start,int(r.y+r.height)-5,end-start-2,3,
+                                  i<run.activeItem->charge?Teal:Border);
+                }
+                if(hover && IsMouseButtonReleased(MOUSE_BUTTON_LEFT))controls=Action::UseActiveItem;
+            } else {
+                const auto r=expeditionHud::Active;
+                if(control(Action::UseActiveItem,label,r,ready))controls=Action::UseActiveItem;
+                for(int i=0;i<capacity;++i)DrawRectangleRec({(r.x+3+i*(r.width-6)/capacity)*sx_,(r.y+r.height-4)*sy_,(r.width-10)*sx_/capacity,3*sy_},i<run.activeItem->charge?Teal:Border);
+            }
         }
         if(run.bookProtectionRemaining>1e-7) {
             const float x=basin?38.f:452.f;

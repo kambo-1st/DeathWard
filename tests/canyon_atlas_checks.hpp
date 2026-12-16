@@ -283,6 +283,26 @@ struct CanyonAtlasChecks {
                 return n;
             };
             const int gold=count(dash,{255,207,116,255}),red=count(bar,{209,50,32,255});
+            const auto active=Map::active(w,h);
+            const auto stock=Map::stock(w,h);
+            require(stock.y>dash.y+dash.height && active.y>=stock.y+18 && active.height>=27 &&
+                    !CheckCollisionRecs(active,Map::mini(w,h)),"inventory spacing "+name);
+            int segments=0,lettersHigh=0;
+            bool previous=false;
+            for(int x=int(active.x);x<active.x+active.width;++x) {
+                const auto p=GetImageColor(image,x,int(active.y+active.height)-4);
+                const bool lit=p.r==112 && p.g==204 && p.b==180;
+                if(lit&&!previous)++segments;
+                previous=lit;
+            }
+            for(int y=int(active.y)+2;y<active.y+active.height-5;++y) {
+                for(int x=int(active.x)+4;x<active.x+active.width-4;++x) {
+                    const auto p=GetImageColor(image,x,y);
+                    if(sim.activeItem->charge==4 ? p.r<90 : p.r>175) {++lettersHigh;break;}
+                }
+            }
+            require(segments==sim.activeItem->charge && lettersHigh>=11,"readable flask label and distinct charges "+name);
+            std::cout<<"INVENTORY "<<name<<" "<<w<<" "<<h<<" label rows "<<lettersHigh<<" charges "<<segments<<std::endl;
             const auto shortcut=Map::shortcut(w,h,sim);
             const auto physical=[&](Rectangle r) {
                 return Rectangle{r.x*w/1280,r.y*h/800,r.width*w/1280,r.height*h/800};
@@ -370,10 +390,10 @@ struct CanyonAtlasChecks {
             event(6,MOUSE_BUTTON_LEFT);hudFrame();
             event(5,MOUSE_BUTTON_LEFT);hudFrame();
         };
-        for(auto [width,height]:{std::pair{640,480},{1024,768},{1368,797},{1920,1080},{1280,800}}) {
+        for(auto [width,height]:{std::pair{640,480},{1024,640},{1024,768},{1368,797},{1920,1080},{1280,800}}) {
             resize(width,height);
             event(7,width/2,height/2);hudFrame();
-            check("loaded-"+std::to_string(width));
+            check(height==640?"loaded-minimum":"loaded-"+std::to_string(width));
             const auto shortcut=Map::shortcut(width,height,sim);
             const auto mini=Map::mini(width,height);
             for(auto target:{shortcut,mini}) {
@@ -412,6 +432,15 @@ struct CanyonAtlasChecks {
         }
         require(damaged && !sim.boss() && sim.bossKilled && sim.roomClear,"actual fight and boss disappearance");
         check("defeated");
+        resize(640,480);
+        const auto flask=Map::active(640,480);
+        const auto previousShots=sim.stats.shots;
+        require(sim.activeItem->charge==YumHeartCharges,"charged after boss");
+        click(int(flask.x+flask.width)-2,int(flask.y+flask.height)-2);
+        game.update(Tick);
+        require(sim.activeItem->charge==0 && sim.stats.shots==previousShots && !sim.moveDestination(),
+                "resized flask edge uses item without world input");
+        resize(1280,800);
         std::cout<<"PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat"<<std::endl;
     }
 

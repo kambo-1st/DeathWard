@@ -19,8 +19,7 @@ struct CanyonMap {
     }
     void advanceTravel(Simulation &run,bool manual);
     static constexpr int Width=CanyonSurvey::Width, Height=CanyonSurvey::Height;
-    // CSS lengths in physical pixels. Game actions and active-item buttons
-    // use the ordinary logical HUD grid, so convert only at that boundary.
+    // CSS lengths in physical pixels, shared by drawing and pointer input.
     static Rectangle shortcut(int width,int height,const Simulation &run) {
         // ffc1a9f #openAtlas measures 186 x 40 with Bar loaded. The right
         // and bottom insets are resolved to 1/64 of a CSS pixel.
@@ -41,8 +40,20 @@ struct CanyonMap {
     static Rectangle boss(int width,int height) {
         return {.25f*width,.94f*height-14,.5f*width,14};
     }
-    static float stockY(int height) {return 28+50*800.f/std::max(1,height);}
-    static Rectangle active(int height) {return {38,stockY(height)+26,248,32};}
+    // Roughshod's inventory sits under the fixed-height Dust Devils meter.
+    // Keep at least the 1024 x 640 layout when the viewport gets smaller.
+    static float inventoryScale(int width,int height) {
+        return std::clamp(std::min(width/1280.f,height/800.f),.8f,1.5f);
+    }
+    static Vector2 stock(int width,int height) {
+        const auto bar=dodge(width,height);
+        return {std::round(width*.03f),std::round(bar.y+bar.height+10)};
+    }
+    static Rectangle active(int width,int height) {
+        const auto at=stock(width,height);
+        const float scale=inventoryScale(width,height);
+        return {at.x,at.y+std::round(25*scale),std::round(248*scale),std::round(34*scale)};
+    }
     static Rectangle mini(int width,int height) {
         // index.html #map. Resolve each CSS length to a 1/64 px layout
         // unit before positioning the right-aligned SVG. At 1368 px this

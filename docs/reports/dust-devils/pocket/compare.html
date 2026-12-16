@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Hearts and supplies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(16px,3vw,44px);max-width:1450px;background:#161d1e;color:#ffe9cd;font:16px/1.5 system-ui,sans-serif}
+header,nav,form{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+header{justify-content:space-between}
+a,small,figcaption b{color:#f9be70}
+a{text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.5em 0 .1em;line-height:1.13}
+p{margin:.65em 0 1.3em;max-width:76ch;color:#dddad2}
+label{display:grid;gap:5px;font-weight:600}
+select{font:inherit;font-weight:500;max-width:100%;padding:7px 10px;border:1px solid #718182;border-radius:4px;color:inherit;background:#253333}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+figure{margin:0}
+figcaption{margin-bottom:8px}
+img{display:block;width:auto;max-width:100%;outline:1px solid #514738}
+#note{padding-left:12px;border-left:3px solid #94cdba;margin:1.4em 0 1em}
+@media(max-width:850px){section{grid-template-columns:1fr}form{align-items:flex-start}}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; 10 &nbsp; / &nbsp; POCKET</small>
+<nav><a href="../review.html">Playtest</a><a href="inventory.tsv">Pixel measurements</a></nav></header>
+<h1>Hearts and supplies</h1>
+<p>Check the charges beneath the flask, then look for the gold dodge meter. Click a capture to inspect its original pixels.</p>
+<form>
+<label>Scene<select id="scene">
+<option value="loaded-640">640 × 480 · Stress test</option>
+<option value="loaded-minimum">1024 × 640 · Minimum window</option>
+<option value="loaded-1024">1024 × 768 · Boss fight</option>
+<option value="loaded-1280">1280 × 800 · Boss fight</option>
+<option value="loaded-1920">1920 × 1080 · Boss fight</option>
+<option value="hit">1280 × 800 · Half heart lost</option>
+<option value="cooldown">1280 × 800 · Flask spent</option>
+</select></label>
+<label>Compare with<select id="other"><option value="before">Kindling</option><option value="source">Dust Devils</option></select></label>
+<label>Desktop<select id="os"><option value="win">Windows</option><option value="linux">Linux</option></select></label>
+</form>
+<section>
+<figure><figcaption><b>Pocket</b> · Current</figcaption><a id="open"><img id="current" alt="Current Roughshod inventory"></a></figure>
+<figure><figcaption id="caption"></figcaption><a id="enlarge"><img id="reference" alt="Comparison inventory"></a></figure>
+</section>
+<p id="note" role="status"></p>
+<p>The 640 × 480 test shows the whole frame. Larger views show the upper left at native resolution. The reference uses the original Dust Devils HTML and CSS over the same Roughshod scene. Its life bar stays full for the layout test. Roughshod keeps hearts, inventory, item charge and its own font.</p>
+<script>
+const el=id=>document.getElementById(id);
+const scene=el('scene'),other=el('other'),os=el('os');
+function update(){
+ const s=scene.value;
+ other.options[0].disabled=s==='loaded-minimum';
+ other.options[1].disabled=s==='hit';
+ if(other.selectedOptions[0].disabled)other.selectedIndex=1-other.selectedIndex;
+ const prefix=os.value+'-'+s+'-';
+ el('open').href=el('current').src=prefix+'after.png';
+ el('enlarge').href=el('reference').src=prefix+other.value+'.png';
+ const source=other.value==='source';
+ el('caption').textContent=source?'Dust Devils · Original layout':'Kindling · Previous build';
+ el('reference').alt=el('caption').textContent;
+ el('note').textContent=s==='hit'?'The third heart is half empty. All four charges are available.':
+  s==='cooldown'?'After use, the third heart is full. The item has zero charges and the gold meter is halfway through its refill.':
+  'Nine red hearts and three ward hearts share a row. The flask has four charges. '+
+  (s==='loaded-640'&&!source?'In Kindling, two charges ran together.':'The meter remains below the hearts.');
+}
+document.querySelector('form').addEventListener('change',update);
+update();
+</script>
+</html>

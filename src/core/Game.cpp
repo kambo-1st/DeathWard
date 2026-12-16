@@ -1571,11 +1571,12 @@ bool Game::pointerOverControls() const {
     const bool live=run&&!paused&&!run->dead&&!run->rewardOpen&&!run->shopOpen;
     const bool basin=run&&run->arena.isCanyonJunction();
     if(live&&basin&&(CheckCollisionPointRec(mouse,CanyonMap::mini(GetScreenWidth(),GetScreenHeight())) ||
+                     (run->activeItem&&CheckCollisionPointRec(mouse,CanyonMap::active(GetScreenWidth(),GetScreenHeight()))) ||
                      CheckCollisionPointRec(mouse,CanyonMap::shortcut(GetScreenWidth(),GetScreenHeight(),*run))))return true;
     return (!exhibition&&run&&(run->surveyTutorial||run->testimony())&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (exhibition&&!exhibition->canyonJunction&&run&&run->stats.duration<35&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (live&&(((reviewActives||reviewTrinkets)&&over(expeditionHud::categoryReview(reviewActives&&run->activeReviewCollected>=2&&run->roomClear)))||(run->powerupReview&&over(expeditionHud::categoryReview(run->roomClear&&run->powerupReview->collected==4)))||
-               (run->pills.held&&(over(expeditionHud::PillUse)||over(expeditionHud::PillDrop)))||(run->heldTrinket&&over(expeditionHud::Trinket))||(run->activeItem&&over(basin?CanyonMap::active(GetScreenHeight()):expeditionHud::Active))||
+               (run->pills.held&&(over(expeditionHud::PillUse)||over(expeditionHud::PillDrop)))||(run->heldTrinket&&over(expeditionHud::Trinket))||(!basin&&run->activeItem&&over(expeditionHud::Active))||
                (basin?CheckCollisionPointRec(mouse,CanyonMap::dodge(GetScreenWidth(),GetScreenHeight())):over(expeditionHud::Dodge))||
                (ownedItemTypes()>0&&over(expeditionHud::items(ownedItemTypes(),basin)))))||
            (!exhibition && x >= 1040 && x <= 1256 && y >= 170 && y <= 362) ||
