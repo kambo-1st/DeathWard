@@ -41,5 +41,5 @@ out=/mnt/e/Roughshod/canyon-transfer/checks/my-shale-comparison
 build/deathward_gds_tests --cliff-floor-audit "$out"
 node scripts/canyon-cliff-reference.mjs "$out" ../test-isaac
 python3 scripts/canyon-cliff-metrics.py "$out" --exact
-python3 scripts/canyon-cliff-caps.py "$out"
+python3 scripts/canyon-cliff-caps.py "$out" --split
 ```

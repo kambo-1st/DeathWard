@@ -50,7 +50,9 @@ void main() {
     if (terracedCliffs == 2 && uv.x < 0.) {
         // main.js mesh() uses the same flat StandardMaterial as the stone.
         // Trestle timber and hardware use the Synty swatches at unit gain.
-        vec3 face = gl_FrontFacing ? n : -n;
+        // The narrow rim stitches have no stable winding after projection.
+        // Use the same upward lighting as the adjacent plateau.
+        vec3 face = (gl_FrontFacing || uv.x < -2.5) ? n : -n;
         float gain = uv.x < -1.5 ? uv.y : 1.;
         vec3 lit = cliffSurface(face,world,tint,gain,canyonVisibility(world,n));
         finalColor = playerOcclusionSurface(world,vec4(lit,1.));
@@ -285,7 +287,8 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 shores[size_t(z * field.width + x)] = static_cast<unsigned char>(weight * 255);
             }
     auto makeMesh = [&](const std::vector<Triangle> &input,bool cutUnderlay=false,
-                        const std::vector<Color> *palette=nullptr, const std::vector<float> *gain=nullptr) {
+                        const std::vector<Color> *palette=nullptr, const std::vector<float> *gain=nullptr,
+                        size_t stitches=0) {
         std::vector<Triangle> clipped;
         if(cutUnderlay)for(const auto &t:input){auto pieces=cutPits(t,openings);clipped.insert(clipped.end(),pieces.begin(),pieces.end());}
         const auto &triangles=cutUnderlay?clipped:input;
@@ -299,10 +302,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
         int vertex = 0;
         for (const auto &triangle : triangles) {
             const auto a = triangle[0], b = triangle[1], c = triangle[2];
-            const auto normal = Vector3Normalize(Vector3CrossProduct(sub(b, a), sub(c, a)));
+            const bool stitch=size_t(vertex/3)>=triangles.size()-stitches;
+            const auto normal = stitch ? Vector3{0,1,0} : Vector3Normalize(Vector3CrossProduct(sub(b, a), sub(c, a)));
             const bool rock = std::max({a.y, b.y, c.y}) > .15f;
             const bool cap = normal.y > .72f;
-            const auto uv = gain ? Vector2{-2,gain->at(size_t(vertex/3))} : palette ? Vector2{-1,0} : rock ? (cap ? capUv : wallUv) : sandUv;
+            const auto uv = gain ? Vector2{stitch?-3.f:-2.f,gain->at(size_t(vertex/3))} :
+                            palette ? Vector2{-1,0} : rock ? (cap ? capUv : wallUv) : sandUv;
             const auto center=mul(add(add(a,b),c),1.f/3);
             const bool pitFace=std::min({a.y,b.y,c.y}) < -1.f&&std::any_of(openings.begin(),openings.end(),[&](const auto &pit){return center.x>=pit.min.x-.001f&&center.x<=pit.max.x+.001f&&center.z>=pit.min.z-.001f&&center.z<=pit.max.z+.001f;});
             const Color tint = palette ? palette->at(size_t(vertex/3)) : pitFace ? Color{95,73,62,255} : WHITE;
@@ -406,10 +411,10 @@ void WesternScene::generateCanyon(const Arena &arena) {
         auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,
                                      arena.visualSeed,&stairs,&chute);
         auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false,
-                        Approach approach=Approach::None) {
+                        Approach approach=Approach::None,size_t stitches=0) {
             TerrainChunk chunk;
             chunk.sandstone=mesa;
-            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr);
+            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr,stitches);
             const auto bounds=GetMeshBoundingBox(chunk.mesh);
             chunk.bounds={bounds.min,bounds.max};
             chunk.rock=chunk.elevated=true;
@@ -434,9 +439,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 crossingLanterns_.push_back({p,size});
             }),false);
         }
-        for (const auto &mesa:crossing.mesas) append(mesa,true);
+        auto plateau=[&](const CanyonCrossing::Mesa &mesa){
+            append(mesa.surface,true,false,Approach::None,mesa.stitches);
+        };
+        for (const auto &mesa:crossing.mesas) plateau(mesa);
         for (const auto &rise:crossing.rises) {
-            append(rise.mesh,true);
+            plateau(rise.mesh);
             crossingArt::Guards guards;
             const auto boards=crossingArt::approach(parts,crossing,&rise,false,&guards);
             incline(boards,guards);

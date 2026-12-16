@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Plateau joins</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1360px;margin:auto;padding:clamp(14px,3vw,40px);background:#121b1c;color:#fff0d9;font:16px/1.48 system-ui,sans-serif}
+header,nav,form,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+header,footer{justify-content:space-between}
+a,small{color:#fabe72;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:.45em 0 .24em}
+p{max-width:78ch;margin:.5em 0 1em;color:#d9dad5}
+label{display:flex;align-items:center;gap:8px;cursor:pointer}
+select{font:inherit;font-weight:600;background:#223234;border:1px solid #718182;border-radius:4px;color:inherit;padding:7px;max-width:100%}
+input{accent-color:#ffc15c;width:18px;height:18px}
+figure{margin:18px 0 8px;position:relative;line-height:0}
+img{display:block;width:100%;height:auto;outline:1px solid #586362}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#info{font-weight:600;color:#f5bf7c}
+#readout{color:#a7e4d3}
+footer{padding-top:12px;border-top:1px solid #48524e;margin-top:24px}
+@media(max-width:560px){form{gap:12px}select{font-size:14px}}
+</style>
+<header><small>ROUGHSHOD &nbsp; / &nbsp; 01 &nbsp; / &nbsp; CORNICE</small>
+<nav><a href="../review.html">Playtest</a><a href="caps.tsv">Mesh audit</a><a href="win-rim.tsv">Windows sweep</a><a href="linux-rim.tsv">Linux sweep</a></nav></header>
+<h1>Where the plateau meets the wall</h1>
+<p>Switch between the three builds to compare their actual top triangles. The small dots mark the wall columns. Turn off the mesh to see the original screenshot.</p>
+<form>
+<select id="scene" aria-label="Plateau"></select>
+<select id="version" aria-label="Build">
+<option value="win">Cornice · Windows</option><option value="linux">Cornice · Linux</option>
+<option value="source">Dust Devils</option><option value="previous">Pocket · Windows</option>
+</select>
+<label><input id="mesh" type="checkbox" checked>Mesh</label>
+<label><input id="dots" type="checkbox" checked>Wall columns</label>
+</form>
+<figure><a id="open"><img alt="" id="photo" width="1280" height="800"></a>
+<svg viewBox="0 0 1280 800" aria-hidden="true">
+<path id="shadow" fill="none" stroke="#351619" stroke-width="3.5" opacity=".8"/>
+<path id="lines" fill="none" stroke="#fff1d2" stroke-width="1.7"/>
+<g id="columns" fill="#95f0db" stroke="#162b30" stroke-width="1.25"></g>
+</svg></figure>
+<div id="info" role="status"></div>
+<div id="readout"></div>
+<p id="note"></p>
+<footer><span>Seeded dry floors · 1280 × 800 · Props hidden</span><a id="full">Open full-size capture</a></footer>
+<script src="geometry.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+scenes.forEach((s,i)=>el('scene').add(new Option(s.title,i)));
+function show(){
+ const scene=scenes[el('scene').selectedIndex],v=el('version').value;
+ const source=v==='source',previous=v==='previous';
+ const faces=previous?scene.previous:scene[v].slice(0,scene.source.length);
+ const p=scene.rim;
+ const edges=new Set();
+ for(const [a,b,c] of faces)for(const [i,j] of [[a,b],[b,c],[c,a]])
+   edges.add('M'+p[Math.min(i,j)]+'L'+p[Math.max(i,j)]);
+ for(const path of [el('shadow'),el('lines')])path.setAttribute('d',el('mesh').checked?[...edges].join(''):'');
+ el('columns').replaceChildren();
+ if(el('dots').checked)for(const [x,y] of p){
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',3.3);
+  el('columns').appendChild(dot);
+ }
+ el('photo').alt=scene.title+' in '+el('version').selectedOptions[0].text;
+ el('full').href=el('open').href=el('photo').src=scene.name+'-'+v+'.webp';
+ const [,scale,rooms,seed]=scene.name.match(/^floor-(\d+)-rooms(\d+)-seed(\d+)$/);
+ el('info').textContent='Seed '+seed+' · '+rooms+' rooms · '+scale+'%';
+ el('readout').textContent=faces.length+' top triangles · '+p.length+' wall columns'+
+  (previous||source?'':' · '+(scene[v].length-faces.length)+' rim stitches');
+ el('note').textContent=previous?'Pocket split the top faces at every intermediate wall column.':
+  source?'Dust Devils uses the original rim corners for the top. Each long edge meets several short wall sections.':
+  'Cornice keeps the original faces. The extra triangles lie along their outside edges and seal gaps caused by pixel rounding. At this scale their edges coincide with the outline.';
+}
+document.querySelector('form').addEventListener('change',show);
+show();
+</script>
+</html>

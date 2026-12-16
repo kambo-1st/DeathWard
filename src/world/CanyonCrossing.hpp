@@ -36,14 +36,22 @@ struct CanyonCrossing {
             gains.push_back(gain);
         }
     };
-    // Mesa faces are shared by rendering and contact tests. Walkways have
-    // continuous collision faces so gaps between boards never snag a shot.
+    struct Mesa {
+        // The visible top uses the original rim corners. A final strip at
+        // the perimeter joins each long edge to the shorter wall edges.
+        Section surface;
+        size_t stitches=0;
+        // Collision uses only positive-area faces, split at every column.
+        std::vector<Triangle> contacts;
+    };
+    // Walkways have continuous collision faces so gaps between boards
+    // never snag a shot.
     struct Rise {
         static constexpr float Lip=8, Run=6, Foot=Lip+Run, HalfWidth=1.9f;
         int room,parent,kind;
         Vector3 origin;
         Profile profile;
-        Section mesh;
+        Mesa mesh;
         const char *name() const {
             return kind==0?"SIGNAL RIDGE":kind==13?"SMUGGLER'S PERCH":"SUN TEMPLE";
         }
@@ -66,7 +74,7 @@ struct CanyonCrossing {
         for(const auto &r:rises) if(r.room==room) return &r;
         return nullptr;
     }
-    std::array<Section,2> mesas;
+    std::array<Mesa,2> mesas;
     std::vector<Triangle> walkways;
     void build(uint64_t seed,const canyonPlan::Layout *layout=nullptr);
     SegmentHit trace(Vector3 from,Vector3 to,float radius) const;

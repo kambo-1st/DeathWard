@@ -320,7 +320,7 @@ inline void checkMesaJoins(const Arena &arena) {
     using Point=std::array<float,3>;
     struct Edge { int count=0,balance=0,caps=0; };
     const auto &crossing=arena.canyon->basin()->crossing.value();
-    auto check=[&](int room,const C::Section &section,const C::Profile &profile) {
+    auto check=[&](int room,const C::Mesa &mesa,const C::Profile &profile) {
         const auto &rim=profile.rim;
         const float height=profile.height;
         double area=0,expected=0;
@@ -328,39 +328,63 @@ inline void checkMesaJoins(const Arena &arena) {
             const auto a=rim[i],b=rim[(i+1)%rim.size()];
             expected+=double(a.x)*b.y-double(b.x)*a.y;
         }
-        std::map<std::pair<Point,Point>,Edge> edges;
-        for (const auto &t:section.triangles) {
-            const bool cap=t[0].y==height && t[1].y==height && t[2].y==height;
-            if (cap) {
-                auto p=sub(t[1],t[0]), q=sub(t[2],t[0]);
-                const double up=double(p.z)*q.x-double(p.x)*q.z;
-                require(up>0,"upward cap facet");
-                area+=up;
+        const auto &surface=mesa.surface;
+        require(surface.triangles.size()==mesa.contacts.size() &&
+                surface.gains.size()==surface.triangles.size() && surface.colors.size()==surface.gains.size(),
+                "matching mesh and palette sizes");
+        auto topology=[&](const std::vector<C::Triangle> &faces,size_t stitches) {
+            std::map<std::pair<Point,Point>,Edge> edges;
+            size_t caps=0;
+            area=0;
+            for (size_t j=0;j<faces.size();++j) {
+                const auto &t=faces[j];
+                const bool cap=t[0].y==height && t[1].y==height && t[2].y==height;
+                const bool stitch=j>=faces.size()-stitches;
+                require(!stitch || (cap && surface.gains[j]>0),"rim closure on top");
+                if (cap) {
+                    auto p=sub(t[1],t[0]), q=sub(t[2],t[0]);
+                    const double up=double(p.z)*q.x-double(p.x)*q.z;
+                    if(stitch) {
+                        // Bound the perpendicular distance to the rim, including
+                        // the rounding of Float32 positions far from the origin.
+                        require(std::abs(up)<.0001*std::hypot(p.x,p.z),"stitch outside rim");
+                    } else {
+                        require(up>0,"upward cap facet");
+                        ++caps;
+                    }
+                    area+=up;
+                }
+                for (size_t i=0;i<3;++i) {
+                    auto a=t[i],b=t[(i+1)%3];
+                    Point p{a.x,a.y,a.z},q{b.x,b.y,b.z};
+                    require(p!=q && a.y>=0 && a.y<=height,"finite mesa facet");
+                    auto &e=edges[std::minmax(p,q)];
+                    ++e.count;
+                    e.balance+=p<q ? 1 : -1;
+                    e.caps+=cap;
+                }
             }
-            for (size_t i=0;i<3;++i) {
-                auto a=t[i],b=t[(i+1)%3];
-                Point p{a.x,a.y,a.z},q{b.x,b.y,b.z};
-                require(p!=q && a.y>=0 && a.y<=height,"finite mesa facet");
-                auto &e=edges[std::minmax(p,q)];
-                ++e.count;
-                e.balance+=p<q ? 1 : -1;
-                e.caps+=cap;
+            int joins=0,base=0;
+            for (auto &[pair,e]:edges) {
+                if (pair.first[1]==0 && pair.second[1]==0) {
+                    require(e.count==1,"one base edge");
+                    ++base;
+                } else {
+                    require(e.count==2 && !e.balance,"unpaired mesa edge");
+                    if(e.caps==1) ++joins;
+                }
             }
-        }
-        int joins=0,base=0;
-        for (auto &[pair,e]:edges) {
-            if (pair.first[1]==0 && pair.second[1]==0) {
-                require(e.count==1,"one base edge");
-                ++base;
-            } else {
-                require(e.count==2 && !e.balance,"unpaired mesa edge");
-                if(e.caps==1) ++joins;
-            }
-        }
-        require(joins==base && joins>16,"one wall/cap join per column");
-        require(std::abs(area-expected)<.0001+std::abs(expected)*.000004,"cap area equals rim area");
+            require(joins==base && joins>16,"one wall/cap join per column");
+            require(std::abs(area-expected)<.0001+std::abs(expected)*.000004,"cap area equals rim area");
+            require(caps+stitches==size_t(joins)-2,"cap face count");
+            return joins;
+        };
+        const int joins=topology(mesa.contacts,0);
+        require(mesa.stitches+rim.size()==size_t(joins) &&
+                topology(surface.triangles,mesa.stitches)==joins,"visible and contact joins");
         std::cout<<"plateau "<<(arena.isCanyonFloor()?room+1:C::labels[room])
-                 <<" wall/cap joins="<<joins<<" area="<<area*.5<<'\n';
+                 <<" wall/cap joins="<<joins<<" area="<<area*.5<<" original faces="<<rim.size()-2
+                 <<" stitches="<<mesa.stitches<<'\n';
     };
     for(int i=0;i<2;++i) check(C::West+i,crossing.mesas[i],crossing.sides[i]);
     for(const auto &r:crossing.rises) check(r.room,r.mesh,r.profile);

@@ -287,9 +287,9 @@ struct CanyonCliffCapture {
                 if (!points) throw std::runtime_error("Cliff vertex export");
                 if (elevated) {
                     junction::checkMesaJoins(arena);
-                    // Keep the emitted order, including repeated corners. The cap
-                    // has extra splits at the wall joins so only compare the six
-                    // wall bands here. checkMesaJoins tests the cap separately.
+                    // Export all wall vertices including the buried base.
+                    // The xyz stream above contains the original top faces
+                    // followed by the complete strip that closes the rim.
                     std::ofstream walls(out/(id+"-roughshod.walls"),std::ios::binary);
                     const auto &crossing=*arena.canyon->basin()->crossing;
                     auto write=[&](const CanyonCrossing::Section &section,float height) {
@@ -301,9 +301,45 @@ struct CanyonCliffCapture {
                             }
                         }
                     };
-                    for(int i=0;i<2;++i)write(crossing.mesas[i],crossing.sides[i].height);
-                    for(const auto &rise:crossing.rises)write(rise.mesh,rise.profile.height);
+                    for(int i=0;i<2;++i)write(crossing.mesas[i].surface,crossing.sides[i].height);
+                    for(const auto &rise:crossing.rises)write(rise.mesh.surface,rise.profile.height);
                     if(!walls)throw std::runtime_error("Plateau wall export");
+                    // Draw just the plateaus. A lower cliff behind the wall
+                    // can otherwise hide cracks. Vary only the count of
+                    // uploaded vertices, never the projected positions.
+                    if(floors && !generated && seed==42 && percent==110) {
+                        for(int step=0;step<24;++step) {
+                            const float angle=step*PI/12;
+                            const Vector3 target{-CanyonCrossing::Offset,crossing.height(CanyonCrossing::West),0};
+                            const Camera3D camera{add(target,{32*std::sin(angle),30,32*std::cos(angle)}),
+                                                  target,{0,1,0},16,CAMERA_ORTHOGRAPHIC};
+                            for(bool sealed:{false,true}) {
+                                BeginDrawing();
+                                ClearBackground(BLACK);
+                                BeginMode3D(camera);
+                                rlDisableBackfaceCulling();
+                                for(const auto &chunk:chunks)if(chunk.elevated && chunk.sandstone) {
+                                    Mesh mesh=chunk.mesh;
+                                    junction::require(!mesh.indices,"unindexed plateau");
+                                    const auto full=mesh.vertexCount;
+                                    while(mesh.vertexCount && mesh.texcoords[(mesh.vertexCount-1)*2]==-3) {
+                                        const int i=mesh.vertexCount-1;
+                                        junction::require(mesh.normals[3*i+1]==1 && mesh.texcoords[2*i+1]>0,
+                                                          "stitch normal and gain");
+                                        --mesh.vertexCount;
+                                    }
+                                    junction::require(mesh.vertexCount>0 && mesh.vertexCount<full &&
+                                                      mesh.vertexCount%3==0,"separate rim strip");
+                                    if(sealed)mesh.vertexCount=full;
+                                    mesh.triangleCount=mesh.vertexCount/3;
+                                    DrawMesh(mesh,mask,MatrixIdentity());
+                                }
+                                rlEnableBackfaceCulling();
+                                EndMode3D();
+                                frame(out/("rim-"+std::to_string(step)+(sealed?"-sealed.png":"-bare.png")));
+                            }
+                        }
+                    }
                 }
                 }
                 const auto &surface=scene.canyonAppearance()->surface;

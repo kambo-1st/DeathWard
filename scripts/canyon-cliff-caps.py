@@ -29,7 +29,7 @@ def edges(face):
     return zip(face, [*face[1:], face[0]])
 
 
-def check(ring, source, native):
+def check_split(ring, source, native):
     # Local indices follow the top of the wall. Source triangles wind
     # backwards around that ring. Only their outside edges may be split.
     index = {tuple(p): i for i, p in enumerate(ring)}
@@ -82,9 +82,47 @@ def check(ring, source, native):
     return worst, offset
 
 
-def measure(root):
+def check_render(ring, source, native):
+    """Compare every original triangle, then account for every extra vertex."""
+    assert np.array_equal(native[:len(source)], source), "source cap order or positions changed"
+    index = {tuple(p): i for i, p in enumerate(ring)}
+    assert len(index) == len(ring)
+    faces = [[index[tuple(p)] for p in tri] for tri in native]
+    original = faces[:len(source)]
+    corners = sorted({i for face in original for i in face})
+    assert corners[0] == 0 and len(corners) == len(original) + 2
+    expected = []
+    offset = 0
+    positions = ring[:, [0, 2]].astype(float)
+    for a, end in zip(corners, corners[1:] + [len(ring)]):
+        if end == a + 1:
+            continue
+        # A fan only along this donor edge. All intermediate vertices must
+        # be the actual wall positions, in monotone order along the edge.
+        b = end % len(ring)
+        expected.extend([a, (i + 1) % len(ring), i] for i in range(a + 1, end))
+        u = positions[b] - positions[a]
+        v = positions[a + 1:end] - positions[a]
+        t = (v @ u) / (u @ u)
+        assert np.all(np.diff([0, *t, 1]) > 0)
+        offset = max(offset, np.linalg.norm(v - np.outer(t, u), axis=1).max())
+    assert offset < .0001
+    assert faces[len(source):] == expected, "missing or extraneous rim closure"
+    # Each long edge of the source cap cancels with the strip. Only the
+    # short edges opposed to the upper wall are allowed to remain.
+    counts = Counter(e for face in faces for e in edges(face))
+    assert all(n == 1 for n in counts.values())
+    assert counts - Counter((b, a) for a, b in counts) == Counter(
+        (i, (i - 1) % len(ring)) for i in range(len(ring))
+    )
+    return len(expected), offset
+
+
+def measure(root, split=False):
+    check = check_split if split else check_render
+    detail = "Max facet area change" if split else "Rim stitches"
     print(
-        "Survey\tPlateaus\tWall joins\tSource triangles\tNative triangles\tMax facet area change\tMax edge offset"
+        f"Survey\tPlateaus\tWall joins\tSource triangles\tNative triangles\t{detail}\tMax edge offset"
     )
     total = np.zeros(4, dtype=int)
     largest = np.zeros(2)
@@ -100,17 +138,17 @@ def measure(root):
         source, native = [
             list(caps(root / f"{name}-{tag}.xyz", sections)) for tag in ("dust-devils", "roughshod")
         ]
-        change = np.max(
-            [check(s[:, 31], a, b) for s, a, b in zip(sections, source, native, strict=True)],
-            axis=0,
-        )
+        results = [check(s[:, 31], a, b) for s, a, b in zip(sections, source, native, strict=True)]
+        change = np.max(results, axis=0)
+        if not split:
+            change[0] = sum(count for count, _ in results)
         values = [len(sections), len(wall), sum(map(len, source)), sum(map(len, native))]
-        print(name, *values, *(f"{x:.10f}" for x in change), sep="\t")
+        print(name, *values, f"{change[0]:.10f}" if split else int(change[0]), f"{change[1]:.10f}", sep="\t")
         total += values
         largest = np.maximum(largest, change)
-    assert tuple(total[:2]) == (56, 2637)
-    print("Total", *total, *(f"{x:.10f}" for x in largest), sep="\t")
+    assert tuple(total) == (56, 2637, 840, 2525)
+    print("Total", *total, f"{largest[0]:.10f}" if split else total[3]-total[2], f"{largest[1]:.10f}", sep="\t")
 
 
 if __name__ == "__main__":
-    measure(Path(sys.argv[1]))
+    measure(Path(sys.argv[1]), "--split" in sys.argv[2:])

@@ -9,7 +9,6 @@
 namespace dw {
 namespace {
 using C=CanyonCrossing;
-using Section=C::Section;
 Vector3 cross(Vector3 a,Vector3 b) {
     return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};
 }
@@ -42,7 +41,7 @@ void cap(const std::vector<CanyonRimPoint> &rim, Emit emit) {
     }
 }
 
-Section mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C::Rise *rise=nullptr) {
+C::Mesa mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C::Rise *rise=nullptr) {
     constexpr double levels[]={0,.26,.38,.49,.78,.89,1};
     constexpr double widths[]={.67,.39,.42,.18,.24,.2,0};
     constexpr unsigned colors[]={0x9b402b,0xc55833,0x9d3925,0xc95f35,0xe17a40,0xf4914c};
@@ -76,24 +75,32 @@ Section mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C
             }
         }
     }
-    Section result;
+    C::Mesa result;
+    auto &surface=result.surface;
     for (size_t i=0;i<columns.size();++i) {
         const auto &a=columns[i],&b=columns[(i+1)%columns.size()];
         for (int k=0;k<6;++k) {
             const double gain=.88+random()*.19;
-            result.add(a[k],a[k+1],b[k+1],cliffPalette(colors[k]),float(gain));
-            result.add(a[k],b[k+1],b[k],cliffPalette(colors[k]),float(gain+.025));
+            surface.add(a[k],a[k+1],b[k+1],cliffPalette(colors[k]),float(gain));
+            surface.add(a[k],b[k+1],b[k],cliffPalette(colors[k]),float(gain+.025));
         }
     }
+    result.contacts=surface.triangles;
+    const auto sandstone=cliffPalette(0xf4a559);
+    std::vector<float> edgeGains(rim.size());
     cap(rim,[&](size_t i,size_t j,size_t k) {
+        // canyon.js mesa() uses floor[k], floor[j], floor[i] and a single
+        // colour draw per ear, independent of the wall subdivision count.
         const float gain=float(.986+.025*random());
-        // Retain every original cap facet and colour, subdividing its outside
-        // edges at the exact wall vertices to keep the surface watertight.
+        surface.add(columns[corners[k]].back(),columns[corners[j]].back(),
+                    columns[corners[i]].back(),sandstone,gain);
+        // Keep the continuous contact mesh and its traversal order.
         using Face=std::array<size_t,3>;
         std::vector<Face> faces{{corners[i],corners[j],corners[k]}};
         for(auto corner:{i,j,k}) {
             const size_t next=(corner+1)%rim.size(),end=corners[next];
             if (next!=i && next!=j && next!=k) continue;
+            edgeGains[corner]=gain;
             for (size_t p=corners[corner]+1;p<(next?end:columns.size());++p) {
                 for (auto &face:faces) {
                     const auto a=std::find(face.begin(),face.end(),p-1);
@@ -107,9 +114,20 @@ Section mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C
                 }
             }
         }
-        for (auto [a,b,c]:faces) result.add(columns[c].back(),columns[b].back(),columns[a].back(),
-                                             cliffPalette(0xf4a559),gain);
+        for (auto [a,b,c]:faces)
+            result.contacts.push_back({columns[c].back(),columns[b].back(),columns[a].back()});
     });
+    // A long edge and the same edge rasterized in short pieces can round
+    // to opposite sides of a sample. Close each T-junction with a fan
+    // confined to that edge. No displaced vertices or extra random draws.
+    for(size_t i=0;i<corners.size();++i) {
+        const auto start=corners[i],end=i+1<corners.size()?corners[i+1]:columns.size();
+        for(size_t p=start+1;p<end;++p) {
+            surface.add(columns[start].back(),columns[(p+1)%columns.size()].back(),
+                        columns[p].back(),sandstone,edgeGains[i]);
+            ++result.stitches;
+        }
+    }
     return result;
 }
 
@@ -173,12 +191,12 @@ SegmentHit CanyonCrossing::trace(Vector3 from,Vector3 to,float radius) const {
     for (int i=0;i<2;++i) {
         const float x=i ? Offset : -Offset;
         if (segmentBox(from,to,{{x-10.3f,-.1f,-7.f},{x+10.3f,height(West+i),7.f}},radius).hit)
-            for(const auto &face:mesas[size_t(i)].triangles) test(face);
+            for(const auto &face:mesas[size_t(i)].contacts) test(face);
     }
     for(const auto &r:rises) {
         const auto bounds=Box{sub(r.origin,{15,.1f,15}),add(r.origin,{15,r.profile.height,15})};
         if(segmentBox(from,to,bounds,radius).hit)
-            for(const auto &face:r.mesh.triangles) test(face);
+            for(const auto &face:r.mesh.contacts) test(face);
     }
     if (std::min(from.y,to.y)<=std::max(3.8f,height(West))+radius)
         for(const auto &face:walkways) test(face);

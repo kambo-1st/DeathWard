@@ -47,7 +47,7 @@ for v in views:
         continue
     a,b = [np.fromfile(root/f'{name}-{who}.xyz', dtype='<f4').reshape(-1,3) for who in engines]
     # Multiplicity varies with native clip triangles at the sand and the
-    # watertight cap fan. A vertex must have a counterpart in both directions.
+    # rim closure. A vertex must have a counterpart in both directions.
     def max_nearest(x,y):
         return cKDTree(x).query(y)[0].max()
     maximum=max(max_nearest(a,b),max_nearest(b,a))
@@ -81,6 +81,7 @@ else:
 
 # One wall export per survey, regardless of secondary camera angles. This
 # comparison includes the base at sand height and preserves triangle order.
+# canyon-cliff-caps.py separately checks the original faces and rim closure.
 if exact or '--walls' in sys.argv:
     print('\n| Survey | Source columns | Native columns | Unequal vertex entries |')
     print('| --- | ---: | ---: | ---: |')
