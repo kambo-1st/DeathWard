@@ -71,7 +71,36 @@ struct CanyonMap {
     // terrain framing identical to the export. Slide a panel along its edge
     // only when the generated layout would put a pin under it. Use all public
     // sites so that revealing a new room never moves a button under the mouse.
-    static float pinRadius(int width,int height) { return width<=850||height<=490 ? 10.f : std::clamp(.011f*width,10.5f,20.f); }
+    // The CSS aspect ratio is a preferred size. A single line of text plus
+    // both 2px borders can make the button taller, especially at 640x480.
+    static constexpr int ShopPin=-1,ClosedMine=-2,OpenMine=-3,InsideMine=-4;
+    static constexpr float SelectedScale=1.15f;
+    static float pinRadius(int width,int height) {
+        return width<=850 || height<=490 ? 10.f : std::clamp(width*22*64/1000,21*64,40*64)/128.f;
+    }
+    static float pinFont(int width) {return std::clamp(.015f*width,14.f,25.f);}
+    static Vector2 pinRadii(int width,int height,int symbol) {
+        const float x=pinRadius(width,height);
+        if(symbol<0)return {x,x}; // Native shop and mine artwork has no text line.
+        // Chrome on Windows lays out the triangle and dot in Arial Bold.
+        // Check marks, stars and skulls use the taller Segoe UI Symbol
+        // fallback. Use their 2048-unit metrics for the box only. The game
+        // keeps its own glyphs and needs neither font installed.
+        const float em=pinFont(width);
+        const bool fallback=symbol!=0x25b2 && symbol!=0x2022;
+        const float ascent=std::round(em*(fallback?2210:1854)/2048);
+        const float descent=std::round(em*434/2048);
+        const float leading=fallback?1.f:std::round(em*67/2048);
+        return {x,std::max(x,(ascent+descent+leading+4)*.5f)};
+    }
+    static float pinClearance(int width,int height) {
+        // Reserve room for the check mark even before a room is discovered.
+        return pinRadii(width,height,0x2713).y;
+    }
+    static bool pinContains(Vector2 point,Vector2 center,Vector2 radii,bool selected) {
+        const float x=(point.x-center.x)/radii.x,y=(point.y-center.y)/radii.y;
+        return x*x+y*y <= (selected?SelectedScale*SelectedScale:1.f);
+    }
     // The Prospector's Key is collectible 343 in the existing chest pool.
     // Key inventory, demolition, developer reveal and discovery are separate.
     static inline const ItemKey ProspectorKey{"isaac",ItemKind::Collectible,343};
@@ -96,25 +125,46 @@ struct CanyonMap {
         const auto &ends=run.arena.passages[site.passages.front()].rooms;
         return ends[ends[0]==run.room?1:0];
     }
+    static int pinSymbol(const Simulation &run,int index,bool mines) {
+        const bool here=location(run,mines)==index;
+        const auto &site=run.arena.rooms[index];
+        if(site.secret)return here?InsideMine:run.arena.roomRevealed(index)?OpenMine:ClosedMine;
+        if(here)return 0x2726;
+        if(cleared(run,index))return 0x2713;
+        if(site.center.y>2.85f)return 0x25b2;
+        if(site.kind==RoomKind::Power)return 0x2605;
+        if(site.kind==RoomKind::Shop)return ShopPin;
+        return site.kind==RoomKind::Boss?0x2620:0x2022;
+    }
+    // #valley's containing block and the percentage offsets of each button
+    // resolve separately to CSS layout units before the button is centred.
+    static Vector2 pinCenter(Vector2 pixel,int width,int height) {
+        const int w=std::min(width*64,int(int64_t(height)*15988*64/10000));
+        const int h=int(int64_t(w)*Height/Width);
+        const auto axis=[](int screen,int extent,double unit){
+            return float((screen*64-extent)/2+std::floor(unit*extent))/64;
+        };
+        return {axis(width,w,double(pixel.x)/Width),axis(height,h,double(pixel.y)/Height)};
+    }
     struct Pin {
         int room;
         Vector2 anchor,center;
     };
     static std::vector<Pin> pins(const Arena &arena,int width,int height,bool mines) {
         const CanyonSurvey survey(arena);
-        const auto view=viewport(width,height);
+        auto center=[&](Vector3 point){return pinCenter(survey.pixel(point),width,height);};
         std::vector<Pin> result;
         for(int i=0;i<arena.roomCount();++i) if(!arena.rooms[i].secret) {
-            const auto p=survey.screen(arena.rooms[i].center,view);
+            const auto p=center(arena.rooms[i].center);
             result.push_back({i,p,p});
         }
         // Only displace a mine symbol if it would block a regular room on a
         // small display. A leader ends at the exact projected cliff location.
         if(mines)for(int i:{arena.secretRoom,arena.superSecretRoom}) {
             if(auto spot=marker(arena,i,true)) {
-                const auto p=survey.screen(*spot,view);
+                const auto p=center(*spot);
                 auto q=p;
-                const float space=2*pinRadius(width,height)+4;
+                const float space=2*pinClearance(width,height)+4;
                 auto clear=[&](Vector2 v) {
                     if(v.x<space*.5f||v.y<space*.5f||v.x>width-space*.5f||v.y>height-space*.5f)return false;
                     return std::none_of(result.begin(),result.end(),[&](const Pin &pin){
@@ -180,7 +230,7 @@ struct CanyonMap {
         const float backWidth=(3.899f+2)*.86f*ui.em+20+2,backHeight=(1.2f+1.4f)*.86f*ui.em+2;
         ui.back={.98f*width-backWidth,(portrait?.99f:.97f)*height-backHeight,backWidth,backHeight};
 
-        const float pad=(pinRadius(width,height)+6)*1.15f+1;
+        const float pad=(pinClearance(width,height)+6)*SelectedScale+1;
         const auto markers=pins(arena,width,height,mines);
         const CanyonSurvey survey(arena);
         std::optional<Rectangle> bridge;

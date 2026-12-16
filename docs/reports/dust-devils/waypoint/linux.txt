@@ -1,0 +1,80 @@
+linux game SHA-256 881268103b6c560e1f8a00cacaa09447784cd93ec8125a4e74aa5b7c17942034
+PASS standalone map comparison matches the page tested in Chrome
+PASS staged game matches build, 19 room saves and landing present
+linux GNU/11.4.0//Release/Linux 552ea572dcbfa4c0adbf24b98ef64f774d58bbcc57ee8c4a220875678686f013
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+PASS 17 cliff joins and 3 shared channels
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.10106e-06 / 2.74181e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0453561 / 0.0211384
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 7.45058e-09 run step 0.045677 clearance -2.5481e-06 dodge travel error 1.2701e-06
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.14739e-06 / 8.41916e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0453826 / 0.0168286
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 7.45058e-09 run step 0.0456347 clearance -1.13994e-06 dodge travel error 3.93391e-06
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent player half-hearts 6 -> 6
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit spider HP 20.8 -> 10.8
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent spider HP 20.8 -> 20.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS crowd seed 42 room 3 of 9 saved, resumed and drawn
+PASS perch seed 424 room 10 of 14 saved, resumed and drawn
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS 15 route previews and deselections at five viewport sizes
+PASS 15 route previews and deselections at five viewport sizes
+PASS 15 route previews and deselections at five viewport sizes
+PASS 15 route previews and deselections at five viewport sizes
+PASS 96 minimap states on two backgrounds
+PASS 96 minimap states on two backgrounds
+PASS 4096 frames, 782336 flame, ember, halo and light values
+PASS two directions, ring contact and cooldown, pause and map clock
+PASS generated camp, disk resume, live and exported 0/1/3 half-hearts
+PASS extinguished entrance in 3 shots, partial and spent saves, light off

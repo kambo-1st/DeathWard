@@ -163,11 +163,11 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
               const auto markers=CanyonMap::pins(arena,width,height,mines);
               for(const auto &[i,anchor,point]:markers) {
                 if(arena.rooms[i].secret)for(const auto &other:markers)if(other.room!=i)
-                    require(!CheckCollisionPointCircle(point,other.center,2*CanyonMap::pinRadius(width,height)),"mine icon overlap");
+                    require(!CheckCollisionPointCircle(point,other.center,2*CanyonMap::pinClearance(width,height)),"mine icon overlap");
                 for(const auto panel:{ui.log,ui.location,ui.back}) {
                     require(panel.x>=0 && panel.y>=0 && panel.x+panel.width<=width && panel.y+panel.height<=height,
                             "atlas panel outside viewport");
-                    require(!CheckCollisionCircleRec(point,(CanyonMap::pinRadius(width,height)+6)*1.15f,panel),
+                    require(!CheckCollisionCircleRec(point,(CanyonMap::pinClearance(width,height)+6)*1.15f,panel),
                             "atlas hides room "+std::to_string(i+1)+" at "+std::to_string(width));
                 }
               }

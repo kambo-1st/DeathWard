@@ -2059,9 +2059,13 @@ bool Game::updateCanyonMap() {
             map.suppressInput=true;
         }
     } else if (click) {
-        for(const auto &pin:CanyonMap::pins(run->arena,width,height,mines))
-            if(map.visible(*run,pin.room,mines) && CheckCollisionPointCircle(mouse,pin.center,CanyonMap::pinRadius(width,height)))
-                map.selected=pin.room;
+        const int selected=map.selected;
+        for(const auto &pin:CanyonMap::pins(run->arena,width,height,mines)) {
+            if(!map.visible(*run,pin.room,mines))continue;
+            const auto symbol=CanyonMap::pinSymbol(*run,pin.room,mines);
+            const auto radii=CanyonMap::pinRadii(width,height,symbol);
+            if(CanyonMap::pinContains(mouse,pin.center,radii,pin.room==selected))map.selected=pin.room;
+        }
     }
     return true;
 }

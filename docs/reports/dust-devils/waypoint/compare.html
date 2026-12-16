@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Northwest trail</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101b1e;color:#fff4d8;font:17px/1.5 system-ui;margin:0 auto;padding:24px;max-width:1180px}
+header{color:#8edaca;font-weight:600;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:.3em 0}
+p{max-width:79ch;color:#c3d4cf;margin:.7em 0 1.2em}
+nav,main{display:flex;flex-wrap:wrap;gap:12px}
+main{align-items:flex-start;gap:28px;margin-top:1.2em}
+button{color:inherit;background:#253c3e;border:1px solid #827253;font:inherit;border-radius:4px;padding:.42em .76em;cursor:pointer}
+button[aria-pressed=true]{background:#ffcf77;color:#1b2323}
+button:focus-visible{outline:3px solid #49eada;outline-offset:3px}
+figure{margin:0;max-width:100%}
+figcaption{margin-bottom:10px;font-weight:600}
+canvas,img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+small{display:block;color:#9bb6af;margin:1.3em 0}
+</style>
+<header>Roughshod · Seed 42 · Windows</header>
+<h1>The northwest trail</h1>
+<p>Follow the trail from the gold star to the white ring. Watch the ends of the ring and the edges of each button as you switch versions. The close-up shows the same pixels at four times their size.</p>
+<nav aria-label="Map version">
+<button>1 · Dust Devils in Chrome</button>
+<button>2 · Duster</button>
+<button>3 · Waypoint</button>
+</nav>
+<main>
+<figure><figcaption id="caption" aria-live="polite"></figcaption><img width="640" height="480" alt="The full terrain map at 640 × 480"></figure>
+<figure><figcaption>Marker detail · 4×</figcaption><canvas width="96" height="144" style="width:384px" aria-label="Enlarged detail of the selected route"></canvas></figure>
+</main>
+<small>Use 1, 2 and 3 to switch. In the game, open Play Northwest.cmd, press Esc and M, then select Clearing 6. Enter starts the return walk.</small>
+<script>
+const frames=['source.png','duster.png','waypoint.png'];
+const buttons=[...document.querySelectorAll('button')];
+const image=document.querySelector('img');
+image.onload=()=>document.querySelector('canvas').getContext('2d').drawImage(image,108,58,96,144,0,0,96,144);
+function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  document.querySelector('#caption').textContent=buttons[i].textContent.slice(4)+' · 640 × 480';
+  image.src=frames[i];
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+addEventListener('keydown',e=>{if(/^[123]$/.test(e.key))select(+e.key-1)});
+select(2);
+</script>
+</html>

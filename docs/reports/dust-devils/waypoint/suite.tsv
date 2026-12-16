@@ -1,0 +1,16 @@
+Test	Linux pass (sec)	Windows pass (sec)
+canyon_atlas	22.50	15.98
+canyon_camera	10.56	9.94
+canyon_crossing	1.92	1.99
+canyon_encounter	12.01	20.67
+canyon_fire_walk	1.69	3.65
+canyon_floor	33.26	53.27
+canyon_mines	29.10	31.20
+canyon_resize	11.35	22.91
+canyon_river_atlas	49.63	71.85
+canyon_river_key	2.41	5.26
+canyon_river_map	83.03	82.05
+canyon_route_perimeter	6.08	6.65
+canyon_route_preview	6.02	8.10
+canyon_route_trip	8.48	10.71
+canyon_travel	76.18	210.50

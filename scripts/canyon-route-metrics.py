@@ -14,7 +14,7 @@ ROUTES = {"climb": 159, "drop": 43, "return": 102}
 PERIMETER = {"outbound": 57, "inbound": 57, "ridge": 155}
 
 
-def measure(root, ref, name, model, sizes=SIZES, shaded=False, components=False):
+def measure(root, ref, name, model, sizes=SIZES, shaded=False, components=False, isolate_trail=False):
     data = json.loads((root / (name + ".json")).read_text())
     assert data == json.loads((ref / (name + ".json")).read_text())
     assert model["delta"] < .002 and len(data["route"]) == model["points"]
@@ -35,9 +35,20 @@ def measure(root, ref, name, model, sizes=SIZES, shaded=False, components=False)
         u = (x - width / 2) / (1586 * scale) + .5
         v = (y - height / 2) / (992 * scale) + .5
         field &= (u - .46)**2 + (v - .46)**2 > 2 * (.54 * .42)**2
-    for _, u, v, diameter in model["positions"]:
-        r = (diameter / 2 + 6) * 1.15 + 1
-        field &= (x - u)**2 + (y - v)**2 > r*r
+    if isolate_trail:
+        # Chrome returns transformed rectangles. The active button is already
+        # scaled by 1.15 and its outline adds 4px offset and 2px thickness.
+        # Include the outline at *both* ends and a pixel for antialiasing.
+        for box in model["pinBoxes"] + model["offPinBoxes"]:
+            rx, ry = box["width"] / 2, box["height"] / 2
+            u, v = box["x"] + rx, box["y"] + ry
+            margin = (6 * 1.15 if box["selected"] else 0) + 1
+            field &= ((x - u) / (rx + margin))**2 + ((y - v) / (ry + margin))**2 > 1
+    else:
+        # Retain the original circular exclusion for historical comparisons.
+        for _, u, v, diameter in model["positions"]:
+            r = (diameter / 2 + 6) * 1.15 + 1
+            field &= (x - u)**2 + (y - v)**2 > r*r
 
     def frame(folder, view, side):
         with Image.open(folder / f"{name}-{view}-{side}.png") as image:
@@ -78,6 +89,8 @@ if __name__ == "__main__":
     parser.add_argument("--perimeter", action="store_true", help="Measure the northwest trail in both directions")
     parser.add_argument("--shaded", action="store_true", help="Measure only the part under the edge gradient")
     parser.add_argument("--components", action="store_true", help="Measure light and shadow error on fixed source pixels")
+    parser.add_argument("--isolate-trail", action="store_true",
+                        help="Exclude measured marker ellipses and both selection outlines, requires pin box captures")
     args = parser.parse_args()
     if args.components and args.baseline:
         parser.error("--baseline checks whole routes and requires the standard columns")
@@ -98,7 +111,7 @@ if __name__ == "__main__":
     else:
         writer.writerow(["View", "Points", "Projection error", "Changed pixels", "Mean RGB error", "Overlap", "Light overlap"])
     for case, values in observed.items():
-        row = measure(args.root, ref, case, values, sizes, args.shaded, args.components)
+        row = measure(args.root, ref, case, values, sizes, args.shaded, args.components, args.isolate_trail)
         writer.writerow(row)
         if args.baseline:
             assert row[4] < float(baseline[case]["Mean RGB error"]), f"colour error {case}"

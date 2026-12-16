@@ -181,6 +181,12 @@ window.review={
     return {mask:$('landscape').src,route:$('thread').getAttribute('points'),
       status:$('status').textContent,disabled:$('ride').disabled,
       positions:pins.map(p=>{const b=p.getBoundingClientRect();return [p.textContent,b.x+b.width/2,b.y+b.height/2,b.width];}),
+      // The symbol's line box can be taller than its CSS width. Measure
+      // both states so the route comparison can exclude both focus rings.
+      pinBoxes:pins.map(p=>{
+        const {x,y,width,height}=p.getBoundingClientRect();
+        return {x,y,width,height,selected:p.classList.contains('selected')};
+      }),
       log:$('log').getBoundingClientRect().toJSON(),
       panels:Object.fromEntries(['log','tasks','progress','seed','exportMap','exportTerrain','devMap',
                                  'location','place','status','ride','backAtlas'].map(id=>{
@@ -252,10 +258,14 @@ await inspectSource(root,hook,async page=>{
         console.log(name,path.length,'preview points max delta',delta,metadata.status);
         continue;
       }
-      const empty=await page.evaluate(async d=>(await window.review.atlas({...d,selected:d.level},false)).route,data);
-      assert.equal(empty.split(' ').length,1);
+      const empty=await page.evaluate(async d=>{
+        const {route,pinBoxes}=await window.review.atlas({...d,selected:d.level},false);
+        return {route,pinBoxes};
+      },data);
+      assert.equal(empty.route.split(' ').length,1);
       await page.screenshot({path:out+'/'+name+'-off-source.png'});
-      observed[name]={positions:metadata.positions,panels:metadata.panels,delta,points:path.length};
+      observed[name]={positions:metadata.positions,pinBoxes:metadata.pinBoxes,offPinBoxes:empty.pinBoxes,
+                      panels:metadata.panels,delta,points:path.length};
       console.log(name,path.length,'route points max delta',delta);
       continue;
     }

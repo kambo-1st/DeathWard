@@ -109,6 +109,25 @@ struct CanyonAtlasChecks {
     static void mapBends() {
         using canyonInk::DashStrip;
         using junction::require;
+        // Measured #valley room buttons in desktop Chrome. The compact CSS
+        // rule caps width even when a short landscape window has large type.
+        struct Button { int w,h; float width,tall,shortLine; };
+        for(const auto sample:std::array<Button,10>{{
+            {640,480,20,23,20},{850,600,20,23,20},{851,600,21,23,21},
+            {1024,768,22.515625f,25,22.515625f},{1280,480,20,30,26},
+            {1280,800,28.15625f,30,28.15625f},{1366,768,30.046875f,31,30.046875f},
+            {1440,900,31.671875f,33,31.671875f},{1920,1080,40,40,40},{3840,2160,40,40,40}}}) {
+            for(int symbol:{0x2726,0x2713,0x2605,0x2620,0x25b2,0x2022,Map::ShopPin,Map::InsideMine}) {
+                const auto r=Map::pinRadii(sample.w,sample.h,symbol);
+                const float h=symbol<0?sample.width:
+                    (symbol==0x25b2 || symbol==0x2022)?sample.shortLine:sample.tall;
+                require(2*r.x==sample.width && 2*r.y==h,"room marker dimensions "+std::to_string(sample.w));
+            }
+        }
+        const auto check=Map::pinRadii(640,480,0x2713);
+        require(Map::pinContains({0,11},{},check,false) && !Map::pinContains({11,0},{},check,false) &&
+                !Map::pinContains({8,8},{},check,false) && Map::pinContains({11,0},{},check,true) &&
+                !Map::pinContains({12,0},{},check,true),"marker ellipse and selected hit target");
         // The SVG probe draws 1024 subpixel translations of each cap.
         // Check the measured subdivisions from the smallest viewport to 4K.
         struct Probe : canyonInk::SvgInk {
@@ -747,7 +766,20 @@ struct CanyonAtlasChecks {
                     const auto name=prefix+"-"+std::to_string(width);
                     if(!out.empty())exportState(out,name,sim,to);
                     game.canyonMap.selected=to;
+                    auto exportPins=[&](const char *view) {
+                        if(out.empty())return;
+                        std::ofstream file(out/(name+view+"-pins.tsv"));
+                        file<<"room\tx\ty\twidth\theight\tsymbol\tactive\n"<<std::setprecision(10);
+                        for(const auto &marker:Map::pins(arena,width,height,false)) {
+                            if(!game.canyonMap.visible(sim,marker.room,false))continue;
+                            const auto &b=renderer.atlasStyle_.badges.at(marker.room);
+                            const float scale=b.selected?Map::SelectedScale:1.f;
+                            file<<marker.room<<'\t'<<b.x<<'\t'<<b.y<<'\t'<<2*scale*b.rx<<'\t'
+                                <<2*scale*b.ry<<'\t'<<b.symbol<<'\t'<<b.selected<<'\n';
+                        }
+                    };
                     frame(name+"-atlas");
+                    exportPins("-atlas");
                     require(renderer.atlasStyle_.lettering.id &&
                             renderer.atlasStyle_.lettering.id!=rlGetShaderIdDefault(),"map lettering shader");
                     const int divisor=width==640?2:1;
@@ -794,6 +826,7 @@ struct CanyonAtlasChecks {
                     require(layer.texture.id==id && style.badges.at(to).texture.id==pin,"unchanged route rebuilt");
                     game.canyonMap.selected=from;
                     frame(name+"-off");
+                    exportPins("-off");
                     require(sim.room==from && sim.roomClear && Map::route(sim,from).empty() &&
                             Map::route(sim,to)==links && !sim.moveDestination(),"preview changed travel");
                 };
@@ -809,6 +842,14 @@ struct CanyonAtlasChecks {
                 // Use real pointer events, including the edges of the controls
                 // where a 1280 x 800 hit box can miss at another aspect ratio.
                 auto &state=game.canyonMap;
+                if(perimeter && width==640) {
+                    // This pixel is in the cleared button but outside the old
+                    // ten-pixel circle. Exercise the real map input path.
+                    for(const auto &pin:Map::pins(arena,width,height,false))if(pin.room==8) {
+                        click({std::round(pin.center.x)-3,std::round(pin.center.y)+8,6,6});
+                        require(state.selected==8,"compact marker vertical edge");
+                    }
+                }
                 click(ui.reveal());
                 require(state.open && state.reveal,"reveal target "+std::to_string(width));
                 click(ui.reveal());

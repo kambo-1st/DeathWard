@@ -190,7 +190,7 @@ class Renderer {
     struct AtlasStyle {
         struct Badge {
             Texture2D texture{};
-            float x=0,y=0,radius=0,em=0;
+            float x=0,y=0,rx=0,ry=0,em=0;
             int symbol=0;
             bool selected=false;
         };
@@ -204,7 +204,7 @@ class Renderer {
         ~AtlasStyle() { unload(); }
         void unload();
         void box(Rectangle bounds,bool primary=false,bool enabled=true);
-        void pin(Vector2 center,float radius,bool selected,const Simulation &run,int index,bool mines);
+        void pin(Vector2 center,Vector2 radii,bool selected,int index,int symbol);
     } atlasStyle_;
     Action audioPanel(const Game &game);
     Action balancePanel(const Game &game);

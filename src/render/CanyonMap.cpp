@@ -230,7 +230,6 @@ class RouteInk : private canyonInk::Canvas {
 // Dust Devils atlas.js symbols, using the existing Roughshod DejaVu Sans
 // glyphs. Shops and mine mouths keep their native symbols and visibility.
 constexpr int Symbols[]={0x2726,0x2713,0x25b2,0x2605,0x2620,0x2022};
-constexpr int Shop=-1,ClosedMine=-2,OpenMine=-3,InsideMine=-4;
 constexpr int GlyphSize=256;
 constexpr int Margin=16;
 
@@ -277,16 +276,16 @@ class AtlasInk : private canyonInk::Canvas {
         rect({230,185,104,153},true);
         return texture();
     }
-    Texture2D badge(Vector2 p,float radius,bool selected,float em,int symbol,const GlyphInfo *glyphs) {
-        const float scale=selected?1.15f:1.f;
+    Texture2D badge(Vector2 p,Vector2 radii,bool selected,float em,int symbol,const GlyphInfo *glyphs) {
+        const float scale=selected?Map::SelectedScale:1.f;
         // The CSS box paints between pixel-snapped edges before the
         // translate(-50%, -50%) transform. Keep the fractional translation.
-        auto extent=[&](float &v) {
+        auto extent=[&](float &v,float radius) {
             const float size=std::round(v+2*radius)-std::round(v);
-            v=std::round(v)+(size*.5f-radius);
+            v+=scale*(std::round(v)-v+size*.5f-radius);
             return size*scale*.5f;
         };
-        const float rx=extent(p.x),ry=extent(p.y);
+        const float rx=extent(p.x,radii.x),ry=extent(p.y,radii.y);
         auto oval=[&](float edge,Color tint,bool border=false) {
             const float a=rx+edge*scale,b=ry+edge*scale;
             fill(p,a,b,[=](float x,float y) {
@@ -295,8 +294,8 @@ class AtlasInk : private canyonInk::Canvas {
             });
             paint(tint);
         };
-        const bool here=symbol==0x2726 || symbol==InsideMine;
-        const Color color=here?Ink:symbol==0x2713 || symbol==Shop || symbol==OpenMine?Teal:
+        const bool here=symbol==0x2726 || symbol==Map::InsideMine;
+        const Color color=here?Ink:symbol==0x2713 || symbol==Map::ShopPin || symbol==Map::OpenMine?Teal:
                           symbol==0x2605?Gold:Cream;
         const Color face=here?Here:symbol==0x2620?Color{132,31,21,255}:Panel;
         oval(0,WHITE);
@@ -308,7 +307,7 @@ class AtlasInk : private canyonInk::Canvas {
         if(symbol<0) {
             fill(p,.36f*unit,.36f*unit,[&](float x,float y) {
                 x/=unit;y/=unit;
-                if(symbol==Shop)return std::abs(std::hypot(x,y)-.29f)<=.07f || (std::abs(y)<.13f && std::abs(x)<.06f);
+                if(symbol==Map::ShopPin)return std::abs(std::hypot(x,y)-.29f)<=.07f || (std::abs(y)<.13f && std::abs(x)<.06f);
                 return y<0 ? std::abs(std::hypot(x,y)-.29f)<=.07f :
                              std::abs(std::abs(x)-.29f)<=.07f && y<.31f;
             });
@@ -347,19 +346,13 @@ void Renderer::AtlasStyle::box(Rectangle r,bool primary,bool enabled) {
                       enabled?WHITE:Fade(WHITE,.6f));
 }
 
-void Renderer::AtlasStyle::pin(Vector2 p,float radius,bool selected,const Simulation &run,int index,bool mines) {
-    const bool here=Map::location(run,mines)==index,cleared=Map::cleared(run,index);
-    const auto &site=run.arena.rooms[index];
-    const int symbol=site.secret?(here?InsideMine:run.arena.roomRevealed(index)?OpenMine:ClosedMine):
-                     here?0x2726:cleared?0x2713:site.center.y>2.85f?0x25b2:
-                     site.kind==RoomKind::Power?0x2605:site.kind==RoomKind::Shop?Shop:
-                     site.kind==RoomKind::Boss?0x2620:0x2022;
-    const float em=std::clamp(.015f*GetScreenWidth(),14.f,25.f);
+void Renderer::AtlasStyle::pin(Vector2 p,Vector2 radii,bool selected,int index,int symbol) {
+    const float em=Map::pinFont(GetScreenWidth());
     if(index>=int(badges.size()))badges.resize(index+1);
     auto &b=badges[index];
-    const int half=int(std::ceil((radius+Margin)*1.15f));
+    const int half=int(std::ceil((radii.y+Margin)*Map::SelectedScale));
     const int x=int(std::floor(p.x))-half,y=int(std::floor(p.y))-half;
-    if(!b.texture.id || b.x!=p.x || b.y!=p.y || b.radius!=radius || b.em!=em ||
+    if(!b.texture.id || b.x!=p.x || b.y!=p.y || b.rx!=radii.x || b.ry!=radii.y || b.em!=em ||
        b.symbol!=symbol || b.selected!=selected) {
         if(!glyphs) {
             int bytes=0;
@@ -371,7 +364,7 @@ void Renderer::AtlasStyle::pin(Vector2 p,float radius,bool selected,const Simula
             }
         }
         if(b.texture.id)UnloadTexture(b.texture);
-        b={AtlasInk(2*half).badge({p.x-x,p.y-y},radius,selected,em,symbol,glyphs),p.x,p.y,radius,em,symbol,selected};
+        b={AtlasInk(2*half).badge({p.x-x,p.y-y},radii,selected,em,symbol,glyphs),p.x,p.y,radii.x,radii.y,em,symbol,selected};
     }
     DrawTexture(b.texture,x,y,WHITE);
 }
@@ -590,15 +583,16 @@ void Renderer::drawCanyonMap(const Game &game) {
         }
         if(layer.texture.id)DrawTexture(layer.texture,layer.x,layer.y,WHITE);
     }
-    const float radius=Map::pinRadius(GetScreenWidth(),GetScreenHeight());
     for(const auto &pin:Map::pins(arena,GetScreenWidth(),GetScreenHeight(),mines)) {
         if(!map.visible(run,pin.room,mines))continue;
         if(pin.center.x!=pin.anchor.x || pin.center.y!=pin.anchor.y) {
             DrawLineEx(pin.anchor,pin.center,2,Cream);
             DrawCircleV(pin.anchor,3,Cream);
         }
-        atlasStyle_.pin(pin.center,radius,map.selected==pin.room || CheckCollisionPointCircle(mouse,pin.center,radius),
-                run,pin.room,mines);
+        const int symbol=Map::pinSymbol(run,pin.room,mines);
+        const auto radii=Map::pinRadii(GetScreenWidth(),GetScreenHeight(),symbol);
+        const bool active=map.selected==pin.room || Map::pinContains(mouse,pin.center,radii,false);
+        atlasStyle_.pin(pin.center,radii,active,pin.room,symbol);
     }
     // Keep Roughshod lettering, measured in physical cap heights. Compute
     // the same line boxes and pointer targets at wide and compact sizes.
