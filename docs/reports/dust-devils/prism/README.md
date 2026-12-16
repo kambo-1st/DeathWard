@@ -6,7 +6,7 @@ Open `E:\Roughshod\canyon-transfer\prism\Play Junction.cmd`. Walk the entrance b
 
 ## Why some edges were dark
 
-Dust Devils at `ffc1a9f` renders into a two-sample linear scene in `canyon.js lens()`. The camera effect reads that result with bilinear filtering. Roughshod shares a display-colour render target across art styles. Wick averaged and filtered the encoded values and decoded the result on each lens tap. At a half-black, half-white edge that gives about 0.214 units of light. Dust Devils expects 0.5.
+Dust Devils at `ffc1a9f` requests two samples in `canyon.js lens()`. The [later framebuffer measurement](../relief/README.md) found that the reference browser allocated four. The camera effect reads that result with bilinear filtering. Roughshod shares a display-colour render target across art styles. Wick averaged and filtered the encoded values and decoded the result on each lens tap. At a half-black, half-white edge that gives about 0.214 units of light. Dust Devils expects 0.5.
 
 [PostProcess](../../../../src/render/PostProcess.cpp) now reads the actual sample count of the shared depth buffer, decodes each colour sample, averages the light into a half-float target and feeds it directly to the lens. The dust coverage channel is already linear. The depth resolve, contact shadows, translucent deck and lantern layers retain their own paths. The original ground, assets, controls, gameplay, presets and layout generator are unchanged. The new path uses the existing Original style selection and has no separate tuning value.
 

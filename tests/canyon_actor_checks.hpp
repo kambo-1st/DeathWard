@@ -1,4 +1,8 @@
 #pragma once
+#include "canyon_frame_checks.hpp"
+#ifndef __EMSCRIPTEN__
+#include "external/glad.h"
+#endif
 #include "combat/CanyonCampfire.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "render/CanyonFordMesh.hpp"
@@ -110,11 +114,23 @@ struct CanyonActorChecks {
         game.exhibition->development=false;
         // The animation uses the controller frame. Vary only the generic
         // warning state, so outlines and other enabled helpers cancel out.
+        unsigned primitives=0;
         auto render=[&](EnemyState state) {
             e.state=state;
             BeginDrawing();
+#ifndef __EMSCRIPTEN__
+            unsigned query=0;
+            glGenQueries(1,&query);
+            glBeginQuery(GL_PRIMITIVES_GENERATED,query);
+#endif
             renderer.draw(game);
             rlDrawRenderBatchActive();
+#ifndef __EMSCRIPTEN__
+            glEndQuery(GL_PRIMITIVES_GENERATED);
+            glGetQueryObjectuiv(query,GL_QUERY_RESULT,&primitives);
+            glDeleteQueries(1,&query);
+            require(primitives>0,"world primitive query");
+#endif
             auto image=LoadImageFromScreen();
             auto *pixels=LoadImageColors(image);
             std::vector<Color> copy(pixels,pixels+image.width*image.height);
@@ -125,7 +141,13 @@ struct CanyonActorChecks {
             e.monstro->frame=frame;
             e.monstro->fired=frame>=21;
             game.visualSettings.visualHelpers=helpers;
-            const auto control=render(EnemyState::Ready),actual=render(EnemyState::Windup);
+            const auto control=render(EnemyState::Ready);
+            const auto readyCount=primitives;
+            const auto actual=render(EnemyState::Windup);
+#ifndef __EMSCRIPTEN__
+            std::cout<<"BOAR primitives "<<readyCount<<" -> "<<primitives<<std::endl;
+            require(helpers?primitives>readyCount:primitives==readyCount,"boar guide geometry");
+#endif
             require(control.size()==actual.size(),"boar guide frame dimensions");
             int drawn=0,x0=GetRenderWidth(),y0=GetRenderHeight(),x1=0,y1=0;
             for(size_t i=0;i<actual.size();++i)if(ColorToInt(actual[i])!=ColorToInt(control[i])) {
@@ -134,9 +156,17 @@ struct CanyonActorChecks {
                 x1=std::max(x1,x);y1=std::max(y1,y);
                 ++drawn;
             }
-            std::cout<<"BOAR frame "<<frame<<" helpers "<<helpers<<" guide pixels "<<drawn<<std::endl;
+            if(!helpers && drawn) {
+                std::cout<<"BOAR verifying "<<drawn<<" disputed pixels"<<std::endl;
+                junction::verifyBackground(control,actual,[&](bool warning,int){
+                    auto pixels=render(warning?EnemyState::Windup:EnemyState::Ready);
+                    require(primitives==readyCount,"boar control geometry");
+                    return pixels;
+                },[](size_t){return false;});
+            }
+            std::cout<<"BOAR frame "<<frame<<" helpers "<<helpers<<" different pixels "<<drawn<<std::endl;
             if(drawn)std::cout<<"BOAR bounds "<<x0<<","<<y0<<" to "<<x1<<","<<y1<<std::endl;
-            require(helpers?drawn>20:drawn==0,"boar guide toggle");
+            if(helpers)require(drawn>20,"visible boar guide");
         }
         game.exhibition->development=development;
         e=original;

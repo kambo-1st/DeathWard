@@ -808,7 +808,8 @@ RenderTexture2D target(int width, int height, bool depth) {
     SetTextureWrap(result.texture, TEXTURE_WRAP_CLAMP);
     return result;
 }
-// Dust Devils resolves its two-sample scene target before the lens pass.
+// canyon.js requests two samples. The reference browser allocates four
+// for the lens target (measured in canyon-cliff-reference.mjs).
 // rlgl exposes the blit and attachment APIs but only single-sample allocation.
 void releaseSamples(RenderTexture2D &target,bool sampled) {
     if (target.texture.id) {
@@ -818,8 +819,12 @@ void releaseSamples(RenderTexture2D &target,bool sampled) {
     if (target.id) rlUnloadFramebuffer(target.id); // also releases the depth attachment
     target={};
 }
-RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
+RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count,int requested) {
     auto width=scene.texture.width,height=scene.texture.height;
+    int limit=0;
+    glGetIntegerv(GL_MAX_SAMPLES,&limit);
+    if(limit<2)return {};
+    const int samples=requested<=limit?requested:2;
     RenderTexture2D result{};
     result.id=rlLoadFramebuffer();
     if (!result.id) return {};
@@ -827,7 +832,7 @@ RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
         unsigned id=0;
         glGenRenderbuffers(1,&id);
         glBindRenderbuffer(GL_RENDERBUFFER,id);
-        glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,format,width,height);
+        glRenderbufferStorageMultisample(GL_RENDERBUFFER,samples,format,width,height);
         glBindRenderbuffer(GL_RENDERBUFFER,0);
         rlFramebufferAttach(result.id,id,slot,RL_ATTACHMENT_RENDERBUFFER,0);
         return Texture2D{id,width,height,1,0};
@@ -836,7 +841,7 @@ RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
     result.depth=attach(GL_DEPTH_COMPONENT24,RL_ATTACHMENT_DEPTH);
 #ifndef __EMSCRIPTEN__
     if(hdr && glTexImage2DMultisample) {
-        // Drivers can round two requested samples up to four. Match the
+        // Drivers can round requested samples up. Match the
         // actual depth storage shared with the deck and contact layers.
         glBindRenderbuffer(GL_RENDERBUFFER,result.depth.id);
         glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_SAMPLES,&count);
@@ -866,7 +871,8 @@ RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
     result.texture=attach(hdr ? GL_RGBA16F : GL_RGBA8,RL_ATTACHMENT_COLOR_CHANNEL0);
     if (!rlFramebufferComplete(result.id)) {
         releaseSamples(result,false);
-        TraceLog(LOG_WARNING,"CANYON: Two-sample target unavailable, using single-sample rendering");
+        TraceLog(LOG_WARNING,"CANYON: %d-sample target unavailable",samples);
+        if(samples>2)return basinSamples(scene,resolve,count,2);
     }
     return result;
 }
@@ -879,23 +885,28 @@ void screenQuad(Texture2D texture, int width, int height) {
 PostProcess::~PostProcess() {
     unload();
 }
-void PostProcess::unload() {
+void PostProcess::releaseBasinSamples() {
     contacts_.unload();
     trestle_.unload();
     releaseSamples(basinSamples_,colorSamples_>0);
     colorSamples_=0;
-    triedBasinSamples_=false;
+    basinSampleRequest_=0;
+    if(lightResolve_.id && lightResolve_.id!=rlGetShaderIdDefault())UnloadShader(lightResolve_);
+    lightResolve_={};
+}
+void PostProcess::unload() {
+    releaseBasinSamples();
     for (auto texture : {scene_, bloom_[0], bloom_[1], silhouette_})
         if (texture.id)
             UnloadRenderTexture(texture);
     if(dustArray_)rlUnloadVertexArray(dustArray_);
     dustArray_=0;
     dustCount_=0;
-    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_, lightResolve_})
+    for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_})
         if (shader.id && shader.id != rlGetShaderIdDefault())
             UnloadShader(shader);
     scene_ = bloom_[0] = bloom_[1] = {};
-    composite_ = filter_ = dustShader_ = campShader_ = lightResolve_ = {};
+    composite_ = filter_ = dustShader_ = campShader_ = {};
     silhouette_ = {};
     silhouetteShader_ = outlineShader_ = {};
     width_ = height_ = 0;
@@ -945,9 +956,11 @@ void PostProcess::begin(Color background, float focusDistance, bool artPoc, Visu
         const int none=0;
         SetShaderValue(composite_,GetShaderLocation(composite_,"lanternCount"),&none,SHADER_UNIFORM_INT);
     }
-    if (active_ && basin_ && !triedBasinSamples_) {
-        triedBasinSamples_=true;
-        basinSamples_=basinSamples(scene_,lightResolve_,colorSamples_);
+    const int requested=visualStyle==VisualStyle::Original && !artPoc?4:2;
+    if (active_ && basin_ && basinSampleRequest_!=requested) {
+        releaseBasinSamples();
+        basinSampleRequest_=requested;
+        basinSamples_=basinSamples(scene_,lightResolve_,colorSamples_,requested);
     }
     if (active_)
         BeginTextureMode(basin_ && basinSamples_.id ? basinSamples_ : scene_);
@@ -1057,11 +1070,14 @@ bool PostProcess::Layer::begin(const RenderTexture2D &world,bool multisampled,in
         glGenFramebuffers(1,&target);
         glBindFramebuffer(GL_FRAMEBUFFER,target);
         if(multisampled) {
+            int count=0;
+            glBindRenderbuffer(GL_RENDERBUFFER,world.depth.id);
+            glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_SAMPLES,&count);
             glGenRenderbuffers(1,&samples);
             glBindRenderbuffer(GL_RENDERBUFFER,samples);
             const auto storage=format==PIXELFORMAT_UNCOMPRESSED_GRAYSCALE ? GL_R8 :
                 format==PIXELFORMAT_UNCOMPRESSED_R16G16B16A16 ? GL_RGBA16F : GL_RGBA8;
-            glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,storage,width,height);
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER,count,storage,width,height);
             glBindRenderbuffer(GL_RENDERBUFFER,0);
             glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,samples);
             glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,world.depth.id);

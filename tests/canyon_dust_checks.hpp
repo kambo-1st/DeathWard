@@ -209,8 +209,10 @@ struct CanyonDustChecks {
     static void lightResolve(PostProcess &lens,const Camera3D &cam) {
         using junction::require;
         // Make an edge with exactly one covered sample in every pixel.
-        // The GL sample grid can differ on the two desktops.
+        // The reference WebGL lens actually gets four samples for a request of two.
         const Color a{24,144,72,255},b{240,56,208,255};
+        int limit=0;
+        glGetIntegerv(GL_MAX_SAMPLES,&limit);
         auto capture=[&](VisualStyle style,bool basin) {
             BeginDrawing();
             lens.begin(a,0,false,style,basin);
@@ -218,6 +220,9 @@ struct CanyonDustChecks {
             glGetIntegerv(GL_SAMPLES,&samples);
             if(basin) {
                 require(samples>=2 && samples==lens.colorSamples_,"sampled HDR target");
+                const int request=style==VisualStyle::Original ? 4 : 2;
+                require(lens.basinSampleRequest_==request && samples>=std::min(request,limit),
+                        "canyon lens coverage and alternate style isolation");
                 glEnable(GL_SAMPLE_MASK);
                 glSampleMaski(0,1);
                 DrawRectangle(0,0,GetRenderWidth(),GetRenderHeight(),b);
@@ -246,9 +251,13 @@ struct CanyonDustChecks {
                     std::abs(rgb[2]-expected(a.b,b.b))<.002f,"per-sample light and alternate style isolation");
         };
         capture(VisualStyle::Original,true);
+        const int original=lens.colorSamples_;
         capture(VisualStyle::Cel,true);
+        const int cel=lens.colorSamples_;
         capture(VisualStyle::Original,false);
         capture(VisualStyle::Original,true);
+        require(original==lens.colorSamples_,"restore canyon samples");
+        std::cout<<"PASS coverage Original "<<original<<" Cel "<<cel<<" Original "<<lens.colorSamples_<<'\n';
         std::cout<<"PASS linear resolve "<<lens.colorSamples_<<" samples, style and ordinary reset at "
                  <<GetRenderWidth()<<'\n';
     }

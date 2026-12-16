@@ -1,4 +1,5 @@
 #pragma once
+#include "canyon_frame_checks.hpp"
 #include "render/CanyonCrossingMesh.hpp"
 #include "render/PlayerOcclusion.hpp"
 #include "world/CanyonPlan.hpp"
@@ -577,20 +578,10 @@ struct CanyonCameraChecks {
                 else ++background;
             }
             if(background) {
-                // A background texel can change between identical draws.
-                // Require a stable pair with the exact same hat pixels and
-                // at least one fully repeated frame. No colour tolerance.
-                const auto plainControl=render(false,name+"-plain-control.png");
-                const auto trimControl=render(true,name+"-trim-control.png");
-                require(plainControl==old || trimControl==now,"unstable player frames");
-                for(size_t j=0;j<old.size();j+=4) {
-                    if(insideHat(j))
-                        require(std::memcmp(&plainControl[j],&old[j],4)==0 &&
-                                std::memcmp(&trimControl[j],&now[j],4)==0,"unstable hat pixels");
-                    else
-                        require(std::memcmp(&plainControl[j],&trimControl[j],4)==0,
-                                "trim confined to the hat and bloom");
-                }
+                junction::verifyBackground(old,now,[&](bool painted,int repeat){
+                    const auto suffix=repeat?"-"+std::to_string(repeat):"";
+                    return render(painted,name+(painted?"-trim":"-plain")+"-control"+suffix+".png");
+                },insideHat);
                 std::cout<<"CONTROL "<<i<<" transient background pixels="<<background<<'\n';
             }
             require(i<8 ? changed>100 : changed==0,"hat visible in eight headings, hurt and death unchanged");

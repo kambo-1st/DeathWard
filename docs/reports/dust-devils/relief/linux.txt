@@ -1,0 +1,344 @@
+linux
+fdc92cba443afb0fa5ebbf62e1924c279808f8e9ecfee7d21c8bb9dc353200d7  deathward
+
+Initial 26 suites
+ 1/26 Test #207: canyon_six_floor_replay ..........   Passed  107.36 sec
+ 2/26 Test #212: canyon_river_seams ...............   Passed  159.00 sec
+ 3/26 Test #214: canyon_river_atlas ...............   Passed   74.49 sec
+ 4/26 Test #198: canyon_actors ....................***Failed   11.47 sec
+BOAR frame 10 helpers 0 guide pixels 5
+FAIL Canyon junction: boar guide toggle
+ 5/26 Test #211: canyon_ford ......................   Passed   57.76 sec
+ 6/26 Test #201: canyon_mines .....................   Passed   39.64 sec
+ 7/26 Test #225: canyon_resize ....................   Passed   12.88 sec
+ 8/26 Test #223: canyon_floor .....................   Passed   41.21 sec
+ 9/26 Test #222: canyon_route_trip ................   Passed   11.22 sec
+10/26 Test #219: canyon_atlas .....................   Passed   30.39 sec
+11/26 Test #220: canyon_route_preview .............   Passed    8.59 sec
+12/26 Test #216: canyon_river_turn ................   Passed    7.51 sec
+13/26 Test #193: canyon_encounter .................   Passed   14.72 sec
+14/26 Test #221: canyon_route_perimeter ...........   Passed    8.39 sec
+15/26 Test #200: canyon_firelight .................   Passed    6.13 sec
+16/26 Test #191: canyon_junction ..................   Passed   11.33 sec
+17/26 Test #199: canyon_visibility ................   Passed    6.35 sec
+18/26 Test #213: canyon_river_coverage ............   Passed    4.06 sec
+19/26 Test #196: canyon_dust ......................   Passed   13.89 sec
+20/26 Test #215: canyon_river_stair ...............   Passed    2.76 sec
+21/26 Test #217: canyon_river_key .................   Passed    2.74 sec
+22/26 Test #194: canyon_camera ....................***Failed    4.86 sec
+FAIL Canyon junction: unstable player frames
+23/26 Test #195: canyon_soil ......................   Passed    2.57 sec
+24/26 Test #192: canyon_crossing ..................   Passed    1.96 sec
+25/26 Test #210: canyon_fire_walk .................   Passed    1.91 sec
+26/26 Test #197: canyon_camp ......................   Passed   15.29 sec
+92% tests passed, 2 tests failed out of 26
+
+Camera and actor controls after test corrections
+1/2 Test #194: canyon_camera ....................   Passed   14.51 sec
+2/2 Test #198: canyon_actors ....................   Passed   95.42 sec
+100% tests passed out of 2
+CONTROL 0 transient background pixels=6
+HAT 0 changed=384
+CONTROL 1 transient background pixels=8
+HAT 1 changed=334
+CONTROL 2 transient background pixels=10
+HAT 2 changed=319
+CONTROL 3 transient background pixels=5
+HAT 3 changed=333
+CONTROL 4 transient background pixels=4
+HAT 4 changed=384
+CONTROL 5 transient background pixels=14
+HAT 5 changed=425
+CONTROL 6 transient background pixels=7
+HAT 6 changed=441
+CONTROL 7 transient background pixels=18
+HAT 7 changed=423
+CONTROL 8 transient background pixels=10
+HAT 8 changed=0
+HAT 9 changed=0
+PASS 116 hat facets, eight headings and two unpainted states
+BOAR primitives 484628 -> 484628
+BOAR frame 10 helpers 0 different pixels 0
+BOAR primitives 486738 -> 486774
+BOAR frame 10 helpers 1 different pixels 3379
+BOAR primitives 484628 -> 484628
+BOAR frame 35 helpers 0 different pixels 0
+BOAR primitives 486738 -> 486774
+BOAR frame 35 helpers 1 different pixels 3006
+
+All 26 suites passed across both runs.
+PASS one-byte negative controls (bytes and Color), foreground stability and repeated background matches
+PASS T05 actual renderer vegetation cache/shot/style, helper/weather/detail owners and exact simulation equality; plants=1046
+PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS 78 continuous surveys
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS entrance fire, immunity, dodge, enemy damage
+PASS 14 lit and 14 spent fireplace approaches
+PASS extinguished entrance in 3 shots, partial and spent saves, light off
+PASS linear resolve 4 samples, style and ordinary reset at 1280
+PASS linear resolve 4 samples, style and ordinary reset at 1280
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 5 shots 4 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 6 shots 3 spent 1
+SHOOT room 1 shots 3 spent 1
+PASS walked climb through 3 preview legs in 1306 ticks
+PASS walked drop through 1 preview legs in 371 ticks
+PASS walked return through 2 preview legs in 964 ticks
+PASS walked outbound through 1 preview legs in 723 ticks
+PASS walked inbound through 1 preview legs in 134 ticks
+PASS walked ridge through 3 preview legs in 1437 ticks
+PASS coverage Original 4 Cel 2 Original 4
+PASS coverage Original 4 Cel 2 Original 4
+PASS trestle linear light, overlap, cover and reset at 1280
+PASS trestle linear light, overlap, cover and reset at 1280
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+Exact vertex sets: 23 of 23
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent player half-hearts 6 -> 6
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit spider HP 20.8 -> 10.8
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent spider HP 20.8 -> 20.8
+PASS return trip seed 2 from 3 to 4 in 502 ticks
+PASS return trip seed 81 from 1 to 2 in 572 ticks
+PASS return trip seed 5 from 5 to 8 in 1182 ticks
+PIN seed 18 after chute gap 0.0127836
+PASS return trip seed 18 from 3 to 4 in 478 ticks
+PIN seed 172 after chute gap 0.0300142
+PASS return trip seed 172 from 3 to 4 in 479 ticks
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+1dcada8e2d2bb04d53d66d781364535fa78465048fcbb46b44ae8b6617281b27  descent.save
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+f235bca2e1569ef46334e538fe8212b72f85a4602fda9f8dffa319052ce65e77  northwest.save
+
+Seed 42
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 95531
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 79911
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 94808
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 100146
+PLAN floor 5 room 2 choice 0 died remaining 2 starting hp 1 ticks 1068 at -50.0035,29.7356
+ALTERNATE floor 5 room 2 choice 1 ticks 1772
+PLAN floor 5 room 8 choice 0 died remaining 3 starting hp 1 ticks 702 at -41.8951,-62.0397
+PLAN floor 5 room 8 choice 1 died remaining 6 starting hp 1 ticks 622 at -37.5787,-65.9544
+ALTERNATE floor 5 room 8 choice 2 ticks 2320
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 103908
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 104926
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 114804
+PASS record seed 42 floors 7 fights 49 visits 84
+EXIT floor-1 fights 6 visits 9 commands 12595 dodges 0 items 2 hp 8 funds 3 snapshot 95531
+EXIT floor-2 fights 6 visits 10 commands 16978 dodges 0 items 4 hp 8 funds 24 snapshot 79911
+EXIT floor-3 fights 7 visits 11 commands 12152 dodges 6 items 6 hp 3 funds 39 snapshot 94808
+EXIT floor-4 fights 6 visits 12 commands 19127 dodges 7 items 9 hp 1 funds 59 snapshot 100146
+CLEAR 42 floor-5-entry-2 ticks 1772 hp 1 equal save
+CLEAR 42 floor-5-entry-8 ticks 2320 hp 1 equal save
+CLEAR 42 floor-5-entry-13 ticks 534 hp 1 equal save
+EXIT floor-5 fights 7 visits 13 commands 17677 dodges 1 items 12 hp 1 funds 78 snapshot 103908
+CLEAR 42 floor-6-entry-14 ticks 689 hp 1 equal save
+EXIT floor-6 fights 8 visits 14 commands 17630 dodges 4 items 15 hp 1 funds 91 snapshot 104926
+CLEAR 42 floor-7-entry-5 ticks 1538 hp 1 equal save
+CLEAR 42 floor-7-entry-15 ticks 893 hp 1 equal save
+EXIT floor-7 fights 9 visits 15 commands 18082 dodges 9 items 18 hp 1 funds 129 snapshot 114804
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS 338 BODY rows match Spurs exactly
+PASS 14 EXIT rows match Spurs exactly
+PASS 49 ENTRY rows match Spurs exactly
+PASS 6 CLEAR rows match Spurs exactly
+
+Seed 2
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 79619
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 81717
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 91648
+PLAN floor 4 room 8 choice 0 died remaining 4 starting hp 4 ticks 532 at -16.308,-74.325
+ALTERNATE floor 4 room 8 choice 1 ticks 1065
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 104518
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 103489
+PLAN floor 6 room 7 choice 0 died remaining 15 starting hp 2 ticks 217 at -29.4621,32.5166
+PLAN floor 6 room 7 choice 1 died remaining 13 starting hp 2 ticks 164 at -33.5466,12.6462
+PLAN floor 6 room 7 choice 2 died remaining 16 starting hp 2 ticks 242 at -39.2707,42.625
+PLAN floor 6 room 7 choice 3 died remaining 13 starting hp 2 ticks 227 at -36.7143,43.4342
+ALTERNATE floor 6 room 7 choice 4 ticks 1849
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 104140
+PASS record seed 2 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 11564 dodges 1 items 2 hp 8 funds 2 snapshot 79619
+EXIT floor-2 fights 6 visits 10 commands 20137 dodges 3 items 4 hp 7 funds 31 snapshot 81717
+EXIT floor-3 fights 7 visits 11 commands 18198 dodges 8 items 6 hp 5 funds 56 snapshot 91648
+EXIT floor-4 fights 7 visits 13 commands 23616 dodges 3 items 9 hp 2 funds 66 snapshot 104518
+EXIT floor-5 fights 8 visits 14 commands 17952 dodges 5 items 12 hp 2 funds 76 snapshot 103489
+SHELL -sunder floor 6 room 7 tick 180 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -parting floor 6 room 7 tick 180 actor 562 type 280.0 frame -1 exposed 0 fired 0 flash 0
+SHELL -chase floor 6 room 7 tick 183 actor 563 type 279.0 frame -1 exposed 0 fired 0 flash 1
+CLEAR 2 floor-6-entry-7 ticks 1849 hp 2 equal save
+EXIT floor-6 fights 9 visits 15 commands 18859 dodges 6 items 15 hp 2 funds 105 snapshot 104140
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS 202 BODY rows match Spurs exactly
+PASS 12 EXIT rows match Spurs exactly
+PASS 43 ENTRY rows match Spurs exactly
+PASS 1 CLEAR rows match Spurs exactly
+
+Seed 15
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 86243
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 82976
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 89744
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 98758
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 100542
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 138239
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 114223
+PLAN floor 8 room 8 choice 0 died remaining 7 starting hp 1 ticks 96 at -34.5384,-30.2806
+PLAN floor 8 room 8 choice 1 died remaining 7 starting hp 1 ticks 133 at -39.624,-27.7294
+PLAN floor 8 room 8 choice 2 died remaining 6 starting hp 1 ticks 103 at -34.9506,-24.1138
+ALTERNATE floor 8 room 8 choice 3 ticks 1005
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 174830
+PASS record seed 15 floors 8 fights 58 visits 99
+EXIT floor-1 fights 6 visits 9 commands 17517 dodges 1 items 2 hp 8 funds 1 snapshot 86243
+EXIT floor-2 fights 6 visits 10 commands 19416 dodges 3 items 4 hp 8 funds 23 snapshot 82976
+EXIT floor-3 fights 7 visits 11 commands 29733 dodges 9 items 6 hp 6 funds 45 snapshot 89744
+EXIT floor-4 fights 6 visits 12 commands 25456 dodges 9 items 9 hp 3 funds 68 snapshot 98758
+EXIT floor-5 fights 7 visits 13 commands 20617 dodges 7 items 12 hp 2 funds 91 snapshot 100542
+EXIT floor-6 fights 8 visits 14 commands 22375 dodges 4 items 15 hp 2 funds 119 snapshot 138239
+EXIT floor-7 fights 9 visits 15 commands 20797 dodges 1 items 18 hp 1 funds 154 snapshot 114223
+TRAIL -shadowcoat floor 8 room 2 tick 780 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 0 reveal 0
+TRAIL -countershot floor 8 room 2 tick 781 actor 5 type 53.1 state 0 flash 0 height 85 roll 0 attack 3 reveal 0
+TRAIL -rustwing floor 8 room 6 tick 192 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 5 reveal 0
+TRAIL -diveview floor 8 room 6 tick 198 actor 15 type 38.3 state 1 flash 0 height 85 roll 0 attack 8 reveal 0
+CLEAR 15 floor-8-entry-8 ticks 1005 hp 1 equal save
+EXIT floor-8 fights 9 visits 15 commands 18055 dodges 10 items 21 hp 1 funds 180 snapshot 174830
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS 329 BODY rows match Spurs exactly
+PASS 16 EXIT rows match Spurs exactly
+PASS 58 ENTRY rows match Spurs exactly
+PASS 1 CLEAR rows match Spurs exactly
+
+Seed 38
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 79416
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 87544
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 115591
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 104065
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 100155
+PASS record seed 38 floors 5 fights 36 visits 61
+EXIT floor-1 fights 6 visits 9 commands 15951 dodges 2 items 2 hp 8 funds 1 snapshot 79416
+EXIT floor-2 fights 7 visits 11 commands 26278 dodges 4 items 4 hp 7 funds 30 snapshot 87544
+EXIT floor-3 fights 6 visits 12 commands 32971 dodges 14 items 7 hp 9 funds 77 snapshot 115591
+EXIT floor-4 fights 8 visits 14 commands 24282 dodges 9 items 10 hp 7 funds 97 snapshot 104065
+EXIT floor-5 fights 9 visits 15 commands 25734 dodges 5 items 13 hp 6 funds 121 snapshot 100155
+PASS replay seed 38 floors 5 fights 36 visits 61
+PASS 213 BODY rows match Spurs exactly
+PASS 10 EXIT rows match Spurs exactly
+
+Seed 81
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 95875
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 80159
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 89003
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 100645
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 106026
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 125289
+PASS record seed 81 floors 6 fights 43 visits 72
+EXIT floor-1 fights 6 visits 9 commands 10713 dodges 0 items 2 hp 8 funds 0 snapshot 95875
+EXIT floor-2 fights 6 visits 10 commands 12328 dodges 0 items 4 hp 8 funds 22 snapshot 80159
+EXIT floor-3 fights 7 visits 11 commands 21599 dodges 2 items 6 hp 8 funds 55 snapshot 89003
+EXIT floor-4 fights 7 visits 13 commands 15454 dodges 1 items 9 hp 7 funds 68 snapshot 100645
+EXIT floor-5 fights 8 visits 14 commands 15656 dodges 3 items 12 hp 6 funds 88 snapshot 106026
+EXIT floor-6 fights 9 visits 15 commands 18478 dodges 0 items 15 hp 6 funds 104 snapshot 125289
+PASS replay seed 81 floors 6 fights 43 visits 72
+PASS 216 BODY rows match Spurs exactly
+PASS 12 EXIT rows match Spurs exactly
+
+PASS five campaigns, 32 floors, 229 fights, 388 public room visits
+
+RESUME 42-5-start room 1 hp 1 threats 0
+RESUME 42-6-start room 1 hp 1 threats 0
+RESUME 42-7-start room 1 hp 1 threats 0
+RESUME 42-5-entry-13 room 13 hp 1 threats 1
+RESUME 42-6-entry-14 room 14 hp 1 threats 1
+RESUME 42-7-entry-15 room 15 hp 1 threats 1
+RESUME 42-5-entry-2 room 2 hp 1 threats 6
+RESUME 42-5-entry-8 room 8 hp 1 threats 6
+RESUME 2-6-entry-7 room 7 hp 2 threats 13
+RESUME 15-8-entry-8 room 8 hp 1 threats 6
+RESUME 42-7-entry-5 room 5 hp 1 threats 10
+PASS reopened 11 canyon previews
+PASS 7
+PASS 0
+PASS 9
+PASS 1
+PASS 2
+PASS 3
+PASS 4
+PASS 5
+PASS 6
+PASS 8
+PASS descent
+PASS perch
+PASS ford
+PASS inlet
+PASS camp
+PASS fires
+PASS ambush
+PASS northwest
+PASS route
+PASS junction
+PASS relief
+PASS pursuit
+PASS span
+PASS outlaw
+
+Verified private-copy sources
+8bace902e8c74d7b0c9965c620153f9560d52fed665e90a78db1c573b454027d  42-5-start
+3a2be317b431dddadfc3512b98a0da6d654f278c29ca82e677418dc6b2827962  42-6-start
+6c5053e5d376d51b550564e8c5ee99238309868d0ffa19fb34eb5685d6352ff9  42-7-start
+f0d23ab143272efbb0b948ca419c1aa17817249dc7526a75b6c81687cd2b830d  42-5-entry-13
+132b64f884a51124d566a005967bef015d0b1dad77e69fd2a7a5b9a24d99cfe0  42-6-entry-14
+5638310cd4d29dfee47f21c3c6115ba28f8cf3e267c804f56d764da49a8d6a3d  42-7-entry-15
+10477ca23c4c6c8f06c13dd7069839974ad5020c1798f8236dcdd26cfb39a295  42-5-entry-2
+1de771888116c4c5a1f069ded25b9ca9171647289c243c09a0f7a8d72a200869  42-5-entry-8
+c620edf7ea90d121e5c26d78ed0e08be6852d678f08610de8213ad8c5195047d  2-6-entry-7
+62057ac73c0c10101b5cf293936cc83ee0f6a06f4a197a8755fe157ec1f4fe4d  15-8-entry-8
+6160d25dba02aebdf40eba6426d9d9dbe6b63abb0a2e87e85588e2228bc62552  42-7-entry-5

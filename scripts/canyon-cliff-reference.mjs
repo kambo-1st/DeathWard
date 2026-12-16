@@ -229,6 +229,22 @@ try {
       const dressing=v.habitats ? (await import('/plants.js')).scatter(scene,v) : null;
       const plants=dressing?.anchors, shadows=dressing?.shadows;
       const render=lens(renderer,scene,camera,sun);
+      // The WebGL sample count is implementation dependent. Inspect the
+      // actual lens framebuffer before Three renders the first scene.
+      if (!window.lensSamples) {
+        const draw=renderer.render;
+        renderer.render=function(scene,camera) {
+          renderer.render=draw;
+          const gl=renderer.getContext(), target=renderer.getRenderTarget();
+          if(!target || !target.depthTexture ||
+             gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)
+            throw Error('Missing canyon lens framebuffer');
+          window.lensSamples={requested:target.samples,actual:gl.getParameter(gl.SAMPLES),
+                              halfFloat:target.texture.type===T.HalfFloatType};
+          console.log('Rasterizer lens '+JSON.stringify(window.lensSamples));
+          return draw.call(this,scene,camera);
+        };
+      }
       render(0,P);
       const photo=renderer.domElement.toDataURL();
       // Isolate main.js shadow() while retaining the same random draws,
