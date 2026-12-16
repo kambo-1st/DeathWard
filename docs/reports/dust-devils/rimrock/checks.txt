@@ -1,0 +1,40 @@
+Chrome 158.0.8127.108
+Rasterizer ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11), subpixel bits 4
+Rasterizer lens {"requested":2,"actual":2,"halfFloat":true}
+Rasterizer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), subpixel bits 4
+Rasterizer lens {"requested":2,"actual":4,"halfFloat":true}
+Rock coverage 2 samples (0.75,0.25) (0.25,0.75) from upper left
+28 xyz files identical between browsers
+19 walls files identical between browsers
+win hardware 42 views
+before_ pixels, quarters, full flips, outside 42322 48916 0 35 overall 99.9554395 minimum (0.9989645035, 'bend-110-floor')
+flat basins / uncut 5363 5365
+result_ pixels, quarters, full flips, outside 101 202 0 10 overall 99.9998159 minimum (0.9999928217, 'mouth-111')
+flat basins / uncut 34 14
+normal 11.51905 10.805056 improved 42 worse 0
+stone 4.05505 1.38668 improved 42 worse 0
+interior 0.368858 0.222754 improved 42 worse 0
+quarters 1305.497231 5.396439 improved 42 worse 0
+win reference 42 views
+before_ pixels, quarters, full flips, outside 23004 23273 0 677 overall 99.9787964 minimum (0.999488991, 'bend-110-floor')
+result_ pixels, quarters, full flips, outside 42794 49161 0 693 overall 99.9552157 minimum (0.9989893989, 'bend-110-floor')
+normal 9.843043 10.193804 improved 1 worse 41
+stone 2.209003 3.512492 improved 0 worse 42
+interior 0.150083 0.296119 improved 0 worse 42
+quarters 615.325473 1311.674635 improved 0 worse 42
+linux hardware 42 views
+before_ pixels, quarters, full flips, outside 42322 48916 0 35 overall 99.9554395 minimum (0.9989645035, 'bend-110-floor')
+flat basins / uncut 5363 5365
+result_ pixels, quarters, full flips, outside 101 202 0 10 overall 99.9998159 minimum (0.9999928217, 'mouth-111')
+flat basins / uncut 34 14
+normal 10.717568 9.936885 improved 42 worse 0
+stone 3.565031 0.480427 improved 42 worse 0
+interior 0.284618 0.135946 improved 42 worse 0
+quarters 1305.497231 5.396439 improved 42 worse 0
+linux reference 42 views
+before_ pixels, quarters, full flips, outside 23004 23273 0 677 overall 99.9787964 minimum (0.999488991, 'bend-110-floor')
+result_ pixels, quarters, full flips, outside 42794 49161 0 693 overall 99.9552157 minimum (0.9989893989, 'bend-110-floor')
+normal 10.461682 10.624941 improved 7 worse 35
+stone 3.218515 4.077443 improved 1 worse 41
+interior 0.237928 0.338418 improved 0 worse 42
+quarters 615.325473 1311.674635 improved 0 worse 42

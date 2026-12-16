@@ -269,7 +269,8 @@ struct CanyonCliffCapture {
             if(pass!=Lit) {
                 GLint samples=0;
                 glGetIntegerv(GL_SAMPLES,&samples);
-                junction::require(samples==4 && flat.id && rlGetActiveFramebuffer(),"expected four-sample lens");
+                junction::require((samples==2 || samples==4) && flat.id && rlGetActiveFramebuffer(),
+                                  "expected two samples or driver rounding to four");
                 if(first && pass==Coverage) {
                     std::cout<<"Rock coverage "<<samples<<" samples";
 #ifndef __EMSCRIPTEN__

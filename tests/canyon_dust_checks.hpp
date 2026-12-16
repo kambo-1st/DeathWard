@@ -209,10 +209,19 @@ struct CanyonDustChecks {
     static void lightResolve(PostProcess &lens,const Camera3D &cam) {
         using junction::require;
         // Make an edge with exactly one covered sample in every pixel.
-        // The reference WebGL lens actually gets four samples for a request of two.
+        // Check the source request independently. Some drivers only expose
+        // four samples for this format, even when the game requests two.
         const Color a{24,144,72,255},b{240,56,208,255};
-        int limit=0;
-        glGetIntegerv(GL_MAX_SAMPLES,&limit);
+        GLuint probe=0;
+        GLint previous=0,expectedSamples=0;
+        glGetIntegerv(GL_RENDERBUFFER_BINDING,&previous);
+        glGenRenderbuffers(1,&probe);
+        glBindRenderbuffer(GL_RENDERBUFFER,probe);
+        glRenderbufferStorageMultisample(GL_RENDERBUFFER,2,GL_DEPTH_COMPONENT24,16,16);
+        glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_SAMPLES,&expectedSamples);
+        glBindRenderbuffer(GL_RENDERBUFFER,previous);
+        glDeleteRenderbuffers(1,&probe);
+        require(expectedSamples>=2,"reference two-sample depth allocation");
         auto capture=[&](VisualStyle style,bool basin) {
             BeginDrawing();
             lens.begin(a,0,false,style,basin);
@@ -220,9 +229,7 @@ struct CanyonDustChecks {
             glGetIntegerv(GL_SAMPLES,&samples);
             if(basin) {
                 require(samples>=2 && samples==lens.colorSamples_,"sampled HDR target");
-                const int request=style==VisualStyle::Original ? 4 : 2;
-                require(lens.basinSampleRequest_==request && samples>=std::min(request,limit),
-                        "canyon lens coverage and alternate style isolation");
+                require(samples==expectedSamples,"canyon lens must follow the source request");
                 glEnable(GL_SAMPLE_MASK);
                 glSampleMaski(0,1);
                 DrawRectangle(0,0,GetRenderWidth(),GetRenderHeight(),b);

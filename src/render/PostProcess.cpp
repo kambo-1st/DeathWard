@@ -808,8 +808,8 @@ RenderTexture2D target(int width, int height, bool depth) {
     SetTextureWrap(result.texture, TEXTURE_WRAP_CLAMP);
     return result;
 }
-// canyon.js requests two samples. The reference browser allocates four
-// for the lens target (measured in canyon-cliff-reference.mjs).
+// canyon.js requests two samples. Chrome on the desktop GPU grants two,
+// while SwiftShader rounds up to four. Resolve the actual allocation.
 // rlgl exposes the blit and attachment APIs but only single-sample allocation.
 void releaseSamples(RenderTexture2D &target,bool sampled) {
     if (target.texture.id) {
@@ -819,12 +819,12 @@ void releaseSamples(RenderTexture2D &target,bool sampled) {
     if (target.id) rlUnloadFramebuffer(target.id); // also releases the depth attachment
     target={};
 }
-RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count,int requested) {
+RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count) {
     auto width=scene.texture.width,height=scene.texture.height;
     int limit=0;
     glGetIntegerv(GL_MAX_SAMPLES,&limit);
     if(limit<2)return {};
-    const int samples=requested<=limit?requested:2;
+    constexpr int samples=2;
     RenderTexture2D result{};
     result.id=rlLoadFramebuffer();
     if (!result.id) return {};
@@ -872,7 +872,6 @@ RenderTexture2D basinSamples(RenderTexture2D scene,Shader &resolve,int &count,in
     if (!rlFramebufferComplete(result.id)) {
         releaseSamples(result,false);
         TraceLog(LOG_WARNING,"CANYON: %d-sample target unavailable",samples);
-        if(samples>2)return basinSamples(scene,resolve,count,2);
     }
     return result;
 }
@@ -890,7 +889,7 @@ void PostProcess::releaseBasinSamples() {
     trestle_.unload();
     releaseSamples(basinSamples_,colorSamples_>0);
     colorSamples_=0;
-    basinSampleRequest_=0;
+    triedBasinSamples_=false;
     if(lightResolve_.id && lightResolve_.id!=rlGetShaderIdDefault())UnloadShader(lightResolve_);
     lightResolve_={};
 }
@@ -956,11 +955,9 @@ void PostProcess::begin(Color background, float focusDistance, bool artPoc, Visu
         const int none=0;
         SetShaderValue(composite_,GetShaderLocation(composite_,"lanternCount"),&none,SHADER_UNIFORM_INT);
     }
-    const int requested=visualStyle==VisualStyle::Original && !artPoc?4:2;
-    if (active_ && basin_ && basinSampleRequest_!=requested) {
-        releaseBasinSamples();
-        basinSampleRequest_=requested;
-        basinSamples_=basinSamples(scene_,lightResolve_,colorSamples_,requested);
+    if (active_ && basin_ && !triedBasinSamples_) {
+        triedBasinSamples_=true;
+        basinSamples_=basinSamples(scene_,lightResolve_,colorSamples_);
     }
     if (active_)
         BeginTextureMode(basin_ && basinSamples_.id ? basinSamples_ : scene_);

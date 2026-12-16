@@ -59,7 +59,7 @@ class PostProcess {
         void end(const RenderTexture2D &world);
     };
     Layer contacts_, trestle_;
-    int basinSampleRequest_ = 0;
+    bool triedBasinSamples_ = false;
     void releaseBasinSamples();
     Shader lightResolve_{};
     int colorSamples_ = 0;

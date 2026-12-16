@@ -147,10 +147,14 @@ const files = new Map([
 ]);
 // SwiftShader exposes 4 subpixel bits here. An optional second pass with
 // ANGLE's Vulkan backend measures raster precision on the same fixtures.
-const args=['--enable-unsafe-swiftshader'];
+const native=process.argv.includes('--chrome');
+const expectedSamples=process.argv.includes('--two-samples') ? 2 : 4;
+if(native && process.argv.includes('--vulkan')) throw new Error('Choose a single browser backend');
+const args=native?['--enable-gpu']:['--enable-unsafe-swiftshader'];
 if(process.argv.includes('--vulkan'))args.push('--ignore-gpu-blocklist','--use-gl=angle','--use-angle=vulkan');
-const browser=await chromium.launch({args});
+const browser=await chromium.launch({args,...(native?{channel:'chrome'}:{})});
 try {
+  if(native) console.log('Chrome '+browser.version());
   const page=await browser.newPage({viewport:{width:1280,height:800}});
   page.on('console',m=>{
     if(m.type()==='error')console.error(m.text());
@@ -248,8 +252,8 @@ try {
           const samples={requested:target.samples,actual:gl.getParameter(gl.SAMPLES),
                               halfFloat:target.texture.type===T.HalfFloatType};
           if(!window.lensSamples) console.log('Rasterizer lens '+JSON.stringify(samples));
-          if(v.contours && (samples.actual!==4 || !samples.halfFloat || dressing))
-            throw Error('Expected the four-sample half-float dry lens');
+          if(v.contours && (samples.requested!==2 || samples.actual!==v.expectedSamples || !samples.halfFloat || dressing))
+            throw Error('Expected the dry half-float lens with '+v.expectedSamples+' samples');
           window.lensSamples=samples;
           return draw.call(this,scene,camera);
         };
@@ -291,7 +295,10 @@ try {
         const canvas=document.createElement('canvas');
         canvas.width=w; canvas.height=h;
         const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(w,h);
-        const values=new Map([0,.25,.5,.75,1].map(x=>[T.DataUtils.toHalfFloat(x),Math.round(255*x)]));
+        const values=new Map(Array.from({length:v.expectedSamples+1},(_,i)=>{
+          const x=i/v.expectedSamples;
+          return [T.DataUtils.toHalfFloat(x),Math.round(255*x)];
+        }));
         for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
           const i=4*(y*w+x), shade=values.get(data[4*((h-1-y)*w+x)]);
           if(shade===undefined) throw Error('Unexpected non-coverage value');
@@ -305,7 +312,7 @@ try {
       sun.shadow.dispose();
       const anchors=v.name==='west-110' ? (await import('/dressing.js')).anchors(sides) : null;
       return {photo,mask,points,walls,anchors,plants,shadows,control,stone,coverage,uncut};
-    },{...view,contours:process.argv.includes('--contours')});
+    },{...view,expectedSamples,contours:process.argv.includes('--contours')});
     if(stone) for(const [suffix,uri] of [['stone',stone],['coverage',coverage]])
       fs.writeFileSync(path.join(output,view.name+'-dust-devils-'+suffix+'.png'),Buffer.from(uri.split(',')[1],'base64'));
     if(uncut) fs.writeFileSync(path.join(output,view.name+'-uncut.xyz'),Buffer.from(uncut,'base64'));
