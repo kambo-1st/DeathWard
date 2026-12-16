@@ -14,7 +14,7 @@ Use **Play Canyon.cmd** in `E:\Roughshod\canyon-transfer\rimrock` for a normal r
 | 6. Characters | 30 actor cases, 1,440 poses, [earlier paired contrast measurements](../spurs/README.md) | The earlier outfit check found contrast reversals near the lantern and landings. Check these with the current lighting. |
 | 7. Combat | Uphill and downhill shooting within a fight, sealed encounters, cover, movement, dodge, [firing audio](audio.txt) | Listen while moving and firing. Check whether enemies are easy to hit on the stairs. |
 | 8. Progression | Normal-damage replays, shops, six rail yards, save, reward, exit and retry | Check difficulty and gate placement in later fights. **Play Late Floors.cmd** offers ten starting points. |
-| 9. Maps | Discovery, hidden mines, locks, travel and PNG exports. [Full map](../sepia/compare.html) and [quick map](../tracer/compare.html) comparisons predate Rimrock. | The route shadows, fog and quick map edges still differ. Check the map at your preferred window size. |
+| 9. Maps | Discovery, hidden mines, locks, travel and PNG exports. [Rimrock compared with Chrome](maps/README.md) on the same routes. | The GPU browser comparison failed 155 of 384 minimap crops per platform. Check small dashes, shadows and fog, especially when the window is small. |
 | 10. HUD | Half-heart damage, pickups, item charge, dodge, boss damage and both map controls | Check whether the attack gesture and counters are legible with helpers off. |
 
 The browser comparisons use the selected Dust Devils source at `ffc1a9f`. The hub and booth modes have separate layouts. A high rock overlap measures the silhouette only. It cannot certify identical shading, animation, maps or gameplay.

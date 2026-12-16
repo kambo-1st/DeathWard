@@ -20,9 +20,16 @@ export async function inspectSource(root,hook,inspect,seed=42,viewport={width:12
   files.set('/main.js','const requestAnimationFrame=()=>{};\n'+source('main.js')
      .replace('import sandURL from "./public/sand.png?inline";','const sandURL="/sand.png";')+'\n'+hook);
   if(observe)observe(files);
-  const args=['--enable-unsafe-swiftshader'];
+  const native=process.argv.includes('--chrome');
+  if(native&&process.argv.includes('--vulkan')) throw new Error('Choose a single browser backend');
+  const args=native?['--enable-gpu']:['--enable-unsafe-swiftshader'];
+  // Compare SVG rasterizers in the same Chrome build, leaving WebGL enabled.
+  if(process.argv.includes('--cpu-raster')) {
+    if(!native)throw new Error('--cpu-raster requires --chrome');
+    args.push('--disable-gpu-rasterization');
+  }
   if(process.argv.includes('--vulkan'))args.push('--ignore-gpu-blocklist','--use-gl=angle','--use-angle=vulkan');
-  const browser=await chromium.launch({args});
+  const browser=await chromium.launch({args,...(native?{channel:'chrome'}:{})});
   try {
     const page=await browser.newPage({viewport});
     page.on('pageerror',e=>console.error('Donor',e.message));
@@ -43,6 +50,13 @@ export async function inspectSource(root,hook,inspect,seed=42,viewport={width:12
     },seed);
     await page.goto('http://review.local/index.html?seed='+seed);
     await page.waitForFunction(()=>window.review?.ready(),null,{timeout:30000,polling:50});
+    if(native) {
+      const session=await browser.newBrowserCDPSession();
+      const {gpu}=await session.send('SystemInfo.getInfo');
+      console.log('Chrome',browser.version(),gpu.auxAttributes.glRenderer,
+                  'rasterization',gpu.featureStatus.rasterization,'compositing',gpu.featureStatus.gpu_compositing);
+      await session.detach();
+    }
     await page.evaluate(()=>window.review.boot());
     return await inspect(page);
   } finally {await browser.close();}
