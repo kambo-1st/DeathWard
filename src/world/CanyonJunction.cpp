@@ -156,16 +156,22 @@ void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom 
         const double h=rock ? base.height+(top.height-base.height)*((p.d-base.distance)/(top.distance-base.distance)) : 0;
         return Vector3{float(p.x), float(h*p.h), float(p.z)};
     };
-    auto addFacet=[&](Vector3 a,Vector3 b,Vector3 c,bool above) {
+    auto addFacet=[&](Vector3 a,Vector3 b,Vector3 c,bool above,uint32_t shelf=0) {
         if (!cuts.keep(cell,a,b,c)) return;
-        mesh.triangles.push_back({{a,b,c},above,above?color:WHITE,above?gain:1.f});
+        mesh.triangles.push_back({{a,b,c},above,above?color:WHITE,above?gain:1.f,shelf});
     };
     const auto a=vertex(poly.points[0]);
     for (size_t i=2;i<poly.count;++i) {
         const auto b=vertex(poly.points[i-1]),c=vertex(poly.points[i]);
         if (band!=1) { addFacet(a,b,c,rock); continue; }
-        // Split each original triangle *after* the source fan triangulation.
-        // Project its buried half onto y=0 for a single closed native floor.
+        // Keep canyon.js's original fan for drawing, including faces that
+        // lie between main.js's sand (-.05) and the logical floor (0).
+        // Split after the fan for the closed native contact surface only.
+        uint32_t shelf=0;
+        if (std::min({a.y,b.y,c.y})<0) {
+            mesh.shelves.push_back({{a,b,c},color,gain});
+            shelf=uint32_t(mesh.shelves.size());
+        }
         std::array<Vector3,4> upper{},lower{};
         size_t nu=0,nl=0;
         auto edge=[&](Vector3 p,Vector3 q) {
@@ -180,8 +186,8 @@ void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom 
             }
         };
         edge(a,b);edge(b,c);edge(c,a);
-        for(size_t j=2;j<nu;++j) addFacet(upper[0],upper[j-1],upper[j],true);
-        for(size_t j=2;j<nl;++j) addFacet(lower[0],lower[j-1],lower[j],false);
+        for(size_t j=2;j<nu;++j) addFacet(upper[0],upper[j-1],upper[j],true,shelf);
+        for(size_t j=2;j<nl;++j) addFacet(lower[0],lower[j-1],lower[j],false,shelf);
     }
 }
 

@@ -1,9 +1,27 @@
 #pragma once
 #include "raylib.h"
+#include "rlgl.h"
 #include <algorithm>
 #include <cmath>
 
 namespace dw {
+// main.js uses these clip distances for play. The atlas and perspective
+// cameras need their own larger ranges, including after a canyon frame.
+class CanyonClipPlanes {
+    double previousNear, previousFar;
+    bool enabled;
+public:
+    explicit CanyonClipPlanes(bool active)
+        : previousNear(rlGetCullDistanceNear()), previousFar(rlGetCullDistanceFar()), enabled(active) {
+        if(enabled)rlSetClipPlanes(.1,150);
+    }
+    CanyonClipPlanes(const CanyonClipPlanes &)=delete;
+    CanyonClipPlanes &operator=(const CanyonClipPlanes &)=delete;
+    ~CanyonClipPlanes() {
+        if(enabled)rlSetClipPlanes(previousNear,previousFar);
+    }
+};
+
 // Dust Devils main.js, lighting(). Interpolate Three Color values in linear space.
 struct CanyonLight {
     Vector3 sun, sky, fog;

@@ -830,8 +830,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     std::vector<const Enemy *> assetEnemies;
     std::vector<const Enemy *> skippedAssetEnemies;
     std::vector<CanyonContact> contacts;
-    const ActorVisibility actorVisibility(camera,GetRenderWidth(),GetRenderHeight());
     const bool canyonView=run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC;
+    const CanyonClipPlanes clipPlanes(canyonView);
+    const ActorVisibility actorVisibility(camera,GetRenderWidth(),GetRenderHeight());
     auto contact=[&](Vector3 p,float scale,float visibility) {
         if(terrain && terrain->ford && std::abs(p.y)<.01f)
             p.y+=CanyonFooting::BoardTop*CanyonFooting::boardWeight(*terrain->ford,p);
@@ -1326,8 +1327,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawChests(meshDepth,{});
         drawBatteries(meshDepth,{});drawKeys(meshDepth,{});drawDonations(meshDepth,{});
     });
-    postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle,
-                       run.arena.isCanyonJunction() && camera.projection==CAMERA_ORTHOGRAPHIC);
+    postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle,canyonView);
     BeginMode3D(camera);
     postProcess_.sandstorm(sandstorm, float(run.stats.duration));
     if (run.arena.isCanyonJunction())

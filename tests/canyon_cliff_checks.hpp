@@ -188,6 +188,7 @@ struct CanyonCliffCapture {
     static void scatterMask(const WesternScene &scene,Material mask,int color) {
         const float black=0,white=1;
         SetShaderValue(mask.shader,color,&black,SHADER_UNIFORM_FLOAT);
+        DrawMesh(scene.terrainBase_,mask,MatrixIdentity());
         for(const auto &chunk:scene.terrain_) DrawMesh(chunk.mesh,mask,MatrixIdentity());
         for(bool plant:{false,true}) {
             if(plant) SetShaderValue(mask.shader,color,&white,SHADER_UNIFORM_FLOAT);
@@ -218,6 +219,27 @@ struct CanyonCliffCapture {
         UploadMesh(&mesh,false);
         return mesh;
     }
+    // Compare the buried fan as triangles. Comparing only the set of
+    // positive vertices misses both the sand cut and duplicated children.
+    static void shelfFaces(const WesternScene &scene,const Mesh &source) {
+        using Face=std::array<float,9>;
+        std::vector<Face> expected,actual;
+        auto collect=[](const Mesh &mesh,std::vector<Face> &faces) {
+            junction::require(!mesh.indices && mesh.vertices,"unindexed cliff stream");
+            for(int i=0;i<mesh.triangleCount;++i) {
+                const auto *v=mesh.vertices+9*i;
+                if(std::min({v[1],v[4],v[7]})>=0)continue;
+                std::copy_n(v,9,faces.emplace_back().begin());
+            }
+        };
+        collect(source,expected);
+        for(const auto &part:scene.terrain_)
+            if(part.sandstone && !part.elevated)collect(part.mesh,actual);
+        std::sort(expected.begin(),expected.end());
+        std::sort(actual.begin(),actual.end());
+        junction::require(!expected.empty() && actual==expected,"original first shelf triangle stream");
+        std::cout<<"PASS original first shelf faces="<<actual.size()<<'\n';
+    }
     // Keep the actual sand depth and the original sun map. Remove only the
     // colour of the sand, first with lit stone, then with unit-white stone
     // read directly from the multisample world target before the lens.
@@ -238,6 +260,7 @@ struct CanyonCliffCapture {
             post.basinLight(sun.texture(),sun.shadowMatrix(),CanyonLight::at(camera.target).sun);
             if(pass==Uncut) {
                 Mesh basin=sourceRock(source/(name+"-uncut.xyz")), plane=GenMeshPlane(500,500,1,1);
+                shelfFaces(scene,basin);
                 rlDisableBackfaceCulling();
                 DrawMesh(basin,mask,MatrixIdentity());
                 const int value=GetShaderLocation(mask.shader,"value");
@@ -301,6 +324,7 @@ struct CanyonCliffCapture {
     }
     static void run(const std::filesystem::path &dir,const std::filesystem::path &out,
                     bool scatter=false,bool floors=false,const std::filesystem::path &reference={}) {
+        const CanyonClipPlanes clipPlanes(true);
         std::filesystem::create_directories(out);
         std::ofstream views(out/"views.json");
         views<<std::setprecision(10)<<"[\n";
@@ -480,8 +504,13 @@ struct CanyonCliffCapture {
                     BeginMode3D(camera);
                     rlDisableBackfaceCulling();
                     if(scatter) scatterMask(scene,mask,color);
-                    else for(const auto &chunk:chunks)
-                        if(chunk.sandstone) DrawMesh(chunk.mesh,mask,MatrixIdentity());
+                    else {
+                        rlColorMask(false,false,false,false);
+                        DrawMesh(scene.terrainBase_,mask,MatrixIdentity());
+                        for(const auto &chunk:chunks)if(!chunk.sandstone)DrawMesh(chunk.mesh,mask,MatrixIdentity());
+                        rlColorMask(true,true,true,true);
+                        for(const auto &chunk:chunks)if(chunk.sandstone)DrawMesh(chunk.mesh,mask,MatrixIdentity());
+                    }
                     rlEnableBackfaceCulling();
                     EndMode3D();
                     frame(out/(name+"-roughshod-mask.png"));

@@ -9,6 +9,7 @@
 #include "rlgl.h"
 #include <cstdlib>
 #include <map>
+#include <set>
 #include <stdexcept>
 
 namespace dw {
@@ -219,6 +220,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
     terrainShader_.locs[SHADER_LOC_MAP_METALNESS] = GetShaderLocation(terrainShader_, "shadowMap");
     terrainShader_.locs[SHADER_LOC_MAP_OCCLUSION] = GetShaderLocation(terrainShader_, "groundSoil");
     using Triangle = std::array<Vector3, 3>;
+    constexpr float sandHeight=-.05f;
     std::vector<Box> outcrops;
     for (const auto &room : arena.rooms)
         outcrops.insert(outcrops.end(), room.obstacles.begin(), room.obstacles.end());
@@ -251,16 +253,64 @@ void WesternScene::generateCanyon(const Arena &arena) {
         const int key = rock ? sectionFor(mul(add(add(triangle[0], triangle[1]), triangle[2]), 1.f / 3))
                              : -1 - (z / 24) * ((field.width + 22) / 24) - x / 24;
         sections[key].push_back(triangle);
-        terrainSections_.push_back(key);
+        return key;
     };
     if (parameters.enabled) {
+        // main.js puts the top of a unit-thick ground box at -.55 + .5.
+        // Only the visual sand uses that height. Keep the closed y=0 mesh
+        // for movement, aiming, prop placement and the occlusion queries.
+        auto &basin=*canyonAppearance_;
+        std::vector<int> shelfSection(basin.shelves.size(),-1);
+        for(auto &shelf:basin.shelves) {
+            const auto &[a,b,c]=shelf.vertices;
+            if(basin.nearWater(a) || basin.nearWater(b) || basin.nearWater(c) ||
+               std::any_of(openings.begin(),openings.end(),[&](const Box &pit) {
+                   return std::max({a.x,b.x,c.x})>=pit.min.x && std::min({a.x,b.x,c.x})<=pit.max.x &&
+                          std::max({a.z,b.z,c.z})>=pit.min.z && std::min({a.z,b.z,c.z})<=pit.max.z;
+               }))shelf.carved=true;
+        }
+        // Pin both sides of the shared edges around carved banks and pit
+        // walls. Their neighbouring flat triangles meet the sand plane.
+        std::set<std::pair<float,float>> pinned;
+        if(junction && (!field.river.empty() || !openings.empty())) {
+            for(const auto &face:basin.triangles) {
+                if(face.shelf && !basin.shelves[face.shelf-1].carved)continue;
+                if(face.rock || std::any_of(face.vertices.begin(),face.vertices.end(),
+                                            [](Vector3 v){return v.y!=0;}))
+                    for(auto p:face.vertices)if(p.y==0)pinned.emplace(p.x,p.z);
+            }
+        }
         for (int z = 0; z + 1 < field.depth; ++z)
             for (int x = 0; x + 1 < field.width; ++x) {
                 size_t cell = size_t(z * (field.width - 1) + x);
                 for (size_t i = canyonAppearance_->cellOffsets[cell];
                      i < canyonAppearance_->cellOffsets[cell + 1]; ++i) {
                     const auto &face = canyonAppearance_->triangles[i];
-                    addTriangle(face.vertices, face.rock, x, z);
+                    if(face.shelf && !basin.shelves[face.shelf-1].carved) {
+                        // Upload the source triangle once. All clipped rock
+                        // children must fade together, sand never owns a hit.
+                        const auto &shelf=basin.shelves[face.shelf-1];
+                        auto &key=shelfSection[face.shelf-1];
+                        if(key<0) {
+                            key=addTriangle(shelf.vertices,true,x,z);
+                            sandstone[key].push_back(shelf.tint);
+                            gains[key].push_back(shelf.gain);
+                        }
+                        if(face.rock) {
+                            terrainSections_.push_back(key);
+                            continue;
+                        }
+                    }
+                    auto points=face.vertices;
+                    if(junction && !face.rock) {
+                        for(auto &p:points)
+                            if(p.y==0 && !basin.nearWater(p) && !pinned.contains({p.x,p.z}))p.y=sandHeight;
+                        if(std::all_of(points.begin(),points.end(),[&](Vector3 p){return p.y==sandHeight;})) {
+                            terrainSections_.push_back(-1);
+                            continue;
+                        }
+                    }
+                    terrainSections_.push_back(addTriangle(points, face.rock, x, z));
                     if (junction && face.rock) {
                         sandstone[terrainSections_.back()].push_back(face.tint);
                         gains[terrainSections_.back()].push_back(face.gain);
@@ -273,10 +323,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 auto a = field.vertex(x, z), b = field.vertex(x + 1, z), c = field.vertex(x, z + 1),
                      d = field.vertex(x + 1, z + 1);
                 for (const auto &t : std::array<Triangle, 2>{Triangle{a, d, b}, Triangle{a, c, d}})
-                    for(const auto &piece:cutPits(t,openings))addTriangle(piece, std::max({t[0].y, t[1].y, t[2].y}) > .001f, x, z);
+                    for(const auto &piece:cutPits(t,openings))
+                        terrainSections_.push_back(addTriangle(piece, std::max({t[0].y, t[1].y, t[2].y}) > .001f, x, z));
             }
     }
-    if(!parameters.enabled)for(const auto &pit:openings)for(const auto &t:pitInterior(pit))addTriangle(t,false,0,0);
+    if(!parameters.enabled)for(const auto &pit:openings)for(const auto &t:pitInterior(pit))
+        terrainSections_.push_back(addTriangle(t,false,0,0));
     std::vector<unsigned char> shores(size_t(field.width * field.depth), 0);
     if (!field.river.empty())
         for (int z = 0; z < field.depth; ++z)
@@ -367,8 +419,13 @@ void WesternScene::generateCanyon(const Arena &arena) {
     for (auto &key : terrainSections_)
         key = key < 0 ? -1 : sectionIndices.at(key);
     // Sand remains visible through faded mesas; the original floor and physics stay intact.
-    const Vector3 a{field.x, -.05f, field.z}, b{field.x + (field.width - 1) * field.step, -.05f, field.z},
-        c{field.x, -.05f, field.z + (field.depth - 1) * field.step}, d{b.x, -.05f, c.z};
+    // main.js uses a 410 x 410 box. Extend the top only if a configured
+    // floor needs more room than the original survey.
+    const auto left=junction?std::min(-205.f,field.x):field.x;
+    const auto back=junction?std::min(-205.f,field.z):field.z;
+    const auto right=field.x+(field.width-1)*field.step,front=field.z+(field.depth-1)*field.step;
+    const Vector3 a{left,sandHeight,back}, b{junction?std::max(205.f,right):right,sandHeight,back},
+        c{left,sandHeight,junction?std::max(205.f,front):front}, d{b.x,sandHeight,c.z};
     if (field.river.empty() || junction) {
         terrainBase_ = makeMesh({Triangle{a, d, b}, Triangle{a, c, d}},true);
     } else {
@@ -763,8 +820,9 @@ void WesternScene::drawTerrain(Vector3 focus) {
     lighting_.bind(terrainShader_);
     ground_.bind(terrainShader_);
     occlusion_.bind(terrainShader_, false);
-    // The buried base must not self-shadow against the translucent rock above it.
-    int underlay = 1;
+    // The basin sand is the visible shadow receiver. Older scenes only
+    // expose the buried base underneath their translucent rock.
+    int underlay = terrainField_->basin() ? 0 : 1;
     SetShaderValue(terrainShader_, GetShaderLocation(terrainShader_, "terrainUnderlay"), &underlay,
                    SHADER_UNIFORM_INT);
     lighting_.draw(terrainBase_, terrainMaterial_, MatrixIdentity());

@@ -1,0 +1,254 @@
+win game SHA-256 a787bbe2cea8e883123b93813f1da65e326ef79fc18ca475a7e7e653511abf12
+win MSVC/19.41.34123.0//DWIN32 /D_WINDOWS /EHsc//Windows a8e9c971f667d7f26765c486112939ef9e20bcd605b373c527312931770916ea
+PASS five controllers retain all eight inherited movement fields
+PASS source=414 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1081814
+PASS source=51 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1117558
+PASS source=505 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=1019385
+PASS source=47 exact state + continued combat, RNG, bombs, familiars, injury, pickups; bytes=994990
+PASS atomic campaign, corruption/truncation/incompatibility/identity/write failures, slot resume, retreat, legacy recovery
+Rock coverage 2 samples (0.75,0.25) (0.25,0.75) from upper left
+PASS original first shelf faces=820
+PASS original first shelf faces=820
+PASS original first shelf faces=576
+PASS original first shelf faces=850
+PASS original first shelf faces=1123
+PASS 78 continuous surveys
+PASS 16 boundary and 20 interior crossings, 5482 deep samples, 1622 shallow samples
+PASS survival, native reward and descent to floor 2 with 8 half-hearts
+PASS survival, native reward and descent to floor 3 with 1 half-hearts
+PASS reload purchase floor 1 bytes 144871 exact vertices 944190
+PASS reload plateau floor 1 bytes 145189 exact vertices 944190
+PASS later shop price 15 initial 33 remaining 18
+PASS reload third floor 3 bytes 169302 exact vertices 888162
+PASS reload last floor 7 bytes 182218 exact vertices 1260666
+PASS victory and bank 42 spent 22
+PASS saved growth policy, fixed-count descent, two enemy copies and death retry
+PASS cleared room 4 shots 27
+PASS cleared room 2 shots 6
+PASS cleared room 3 shots 16
+PASS cleared room 1 shots 20
+PASS cleared room 5 shots 53
+PASS cleared room 8 shots 93
+PASS size=75
+PASS size=111
+PASS size=150
+PASS count=10
+PASS count=11
+PASS count=12
+PASS count=13
+PASS count=14
+PASS count=15
+PASS cleared room 8 shots 17
+PASS cleared room 9 shots 31
+PASS cleared room 10 shots 24
+PASS two-key door, refused short payment, entered and returned
+PASS return trip seed 2 from 3 to 4 in 502 ticks
+PASS return trip seed 81 from 1 to 2 in 572 ticks
+PASS return trip seed 5 from 5 to 8 in 1182 ticks
+PASS return trip seed 18 from 3 to 4 in 478 ticks
+PASS return trip seed 172 from 3 to 4 in 479 ticks
+PASS generated floor, presentation, passage checks and tuning
+PASS 17 cliff joins and 3 shared channels
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+PASS shore crossing after disk resume
+PASS 9 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 10 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 11 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 12 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 13 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 14 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 15 rooms, 401 seeds at 110%, 111%, minimum and maximum size
+PASS 36 pit and 16 adjacent surface samples
+PASS 11 rooms, test chest seed 2048, two mine symbols, fog, reveal, key, live switch
+PASS Q discovery, automatic entry, no bounce, save/load, automatic return mine
+PASS Q discovery, automatic entry, no bounce, save/load, automatic return deep
+PASS retry clears items, discovery and map marks
+PASS Shift+I grants the real collectible only once
+PASS 24 click routes around eight solid lookout props
+PASS 17 original positions and 23 native extra bodies across five upper encounters
+PASS population rollback, eight west enemies, player clearance and five damage-free ticks
+PASS walked under bridge, ground encounter hp 5
+PASS arrival, sealed retreat, pursuit, dodge, no auto-fire and dormant neighbour
+PASS active slope save, reload and 20 further ticks
+PASS spectral attacks cross ordinary cover but stop at solid lips and seals
+PASS solid lip blocks sight and incoming and outgoing damage
+PASS 4 preview routes, combat seals, key lock, one-way descent, disabled ride and discovery
+PASS inventory and both map controls at 640 x 480 with 12 items, charm and live boss
+PASS inventory and both map controls at 1024 x 640 with 12 items, charm and live boss
+PASS inventory and both map controls at 1024 x 768 with 12 items, charm and live boss
+PASS inventory and both map controls at 1368 x 797 with 12 items, charm and live boss
+PASS inventory and both map controls at 1920 x 1080 with 12 items, charm and live boss
+PASS inventory and both map controls at 1280 x 800 with 12 items, charm and live boss
+PASS HUD half-heart hit, pickups, active use, dodge, 12 hearts at 3 sizes, boss damage and defeat
+PASS 10 minimap views, two backgrounds, five discovery/route/atlas modes
+PASS orthographic camera, shadows, vegetation=165
+PASS opaque export canyon-map-42 3172 x 1984
+PASS opaque export canyon-terrain-42 3172 x 1984
+PASS map inputs, frozen state, fog, reveal, PNG exports and zoom
+PASS minimum size and retry
+WALK seed 273 floor 1 scale 1.100000 rooms 9 boss 20
+WALK seed 273 floor 2 scale 1.100000 rooms 10 boss 20
+WALK seed 273 floor 3 scale 1.100000 rooms 11 boss 68
+WALK seed 273 floor 4 scale 1.100000 rooms 12 boss 20
+WALK seed 273 floor 5 scale 1.100000 rooms 13 boss 69
+WALK seed 273 floor 6 scale 1.100000 rooms 14 boss 68
+WALK seed 273 floor 7 scale 1.100000 rooms 15 boss 20
+PASS 273 scale 1.1 floors 7 visited 84 crossings 168 locked 16 keys 18
+PASS 116 hat facets, eight headings and two unpainted states
+PASS 570 jacket faces and five player views beside the active campfire
+PASS lanterns 3728 lit pixels, 3758 additive, opaque cover and reset
+PASS four Synty lamp housings and glass cores in 12 deck/road pairs
+PASS stair visibility 900 views, 3948 triangles, 15 reference rail hits, 135 rotated fades, 12 deck/road pairs
+PASS west and east cargo, two fences and four flags on five sites
+PASS paired lens, bridge opacity, native animation mixer and walkable surfaces
+WALK seed 18 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 18 floor 2 scale 0.750000 rooms 10 boss 20
+WALK seed 18 floor 3 scale 0.750000 rooms 11 boss 19
+WALK seed 18 floor 4 scale 0.750000 rooms 13 boss 68
+WALK seed 18 floor 5 scale 0.750000 rooms 14 boss 20
+WALK seed 18 floor 6 scale 0.750000 rooms 15 boss 68
+PASS 18 scale 0.75 floors 6 visited 72 crossings 138 locked 13 keys 15
+WALK seed 123 floor 1 scale 0.750000 rooms 9 boss 20
+WALK seed 123 floor 2 scale 0.750000 rooms 11 boss 20
+WALK seed 123 floor 3 scale 0.750000 rooms 12 boss 906
+WALK seed 123 floor 4 scale 0.750000 rooms 14 boss 68
+WALK seed 123 floor 5 scale 0.750000 rooms 15 boss 20
+PASS 123 scale 0.75 floors 5 visited 61 crossings 118 locked 11 keys 13
+PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG
+PASS coverage Original 2 Cel 2 Original 2
+PASS linear resolve 2 samples, style and ordinary reset at 1280
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS trestle linear light, overlap, cover and reset at 1280
+PASS coverage Original 2 Cel 2 Original 2
+PASS linear resolve 2 samples, style and ordinary reset at 1280
+PASS contact falloff, overlap, upper deck and reset at 1280
+PASS trestle linear light, overlap, cover and reset at 1280
+PASS 16388 samples of all 140 positions, 1349 wraps
+PASS gameplay views and repeated draw without advancing
+PASS 4096 frames, 782336 flame, ember, halo and light values
+PASS two directions, ring contact and cooldown, pause and map clock
+PASS generated camp, disk resume, live and exported 0/1/3 half-hearts
+PASS extinguished entrance in 3 shots, partial and spent saves, light off
+PASS two actors at five camp offsets, active and inactive
+PASS native daylight soil and tracks with both ground detail settings
+PASS crossing
+PASS two actors in eight locations each
+WALK seed 5 room 5 fire 6 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 7 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 8 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 10 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 12 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 13 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 5 room 5 fire 14 lit half-hearts 6 -> 5
+SHOOT room 5 shots 4 spent 1
+WALK seed 81 room 6 fire 12 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 13 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 14 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 16 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 18 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 19 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+WALK seed 81 room 6 fire 20 lit half-hearts 6 -> 5
+SHOOT room 6 shots 3 spent 1
+PASS entrance fire, immunity, dodge, enemy damage
+SHOOT room 1 shots 3 spent 1
+PASS 14 lit and 14 spent fireplace approaches
+PASS 17 cliff joins and 3 shared channels
+PASS river toggle, live-only, rebuild, export, fresh run, CLI priority and saved choice
+PASS ford crossing after disk resume
+RIVER BOOTS ford samples 192 player -2.10106e-06 / 2.74181e-06 enemy -1.57952e-06 / 2.72691e-06 largest lift change 0.0453561 / 0.0211384
+RIVER STRIDE ford poses 1480 dodges 8 air 6 lost height 7.45058e-09 run step 0.045677 clearance -2.5481e-06 dodge travel error 1.2701e-06
+PASS shore crossing after disk resume
+RIVER BOOTS shore samples 324 player -1.14739e-06 / 8.49366e-07 enemy -1.10269e-06 / 8.04663e-07 largest lift change 0.0453826 / 0.0168286
+RIVER STRIDE shore poses 2360 dodges 8 air 6 lost height 7.45058e-09 run step 0.0456347 clearance -1.13994e-06 dodge travel error 3.93391e-06
+CONTACT 5 room 5 actor 6 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 6 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 6 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 6 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 7 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 7 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 7 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 7 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 8 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 8 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 8 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 8 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 10 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 10 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 10 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 10 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 12 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 12 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 12 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 12 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 13 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 13 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 13 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 13 spent spider HP 20.8 -> 20.8
+CONTACT 5 room 5 actor 14 lit player half-hearts 6 -> 5
+CONTACT 5 room 5 actor 14 spent player half-hearts 6 -> 6
+CONTACT 5 room 5 actor 14 lit spider HP 20.8 -> 10.8
+CONTACT 5 room 5 actor 14 spent spider HP 20.8 -> 20.8
+PASS fires seed 5 room 5 of 9 saved, resumed and drawn
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit player half-hearts 6 -> 5
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent player half-hearts 6 -> 6
+CONTACT 42 room 1 actor 4611686018427387904 entrance lit spider HP 20.8 -> 10.8
+CONTACT 42 room 1 actor 4611686018427387904 entrance spent spider HP 20.8 -> 20.8
+PASS camp seed 42 room 1 of 9 saved, resumed and drawn
+PASS tower seed 42 room 9 of 15 saved, resumed and drawn
+PASS cart seed 42 room 10 of 15 saved, resumed and drawn
+PASS ruins seed 42 room 11 of 15 saved, resumed and drawn
+PASS west seed 42 room 3 of 15 saved, resumed and drawn
+PASS east seed 42 room 4 of 15 saved, resumed and drawn
+PASS crowd seed 42 room 3 of 9 saved, resumed and drawn
+PASS perch seed 424 room 10 of 14 saved, resumed and drawn
+PASS descent to room 5 ticks 478 pin gap 0.0127836
+PASS descent seed 18 room 4 of 9 saved, resumed and drawn
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+PASS pursuit save tick 223 health 6 player z -11.0345 enemy z -7.02388 to -7.5931
+PASS timber save span at -4.17565 4.40985 -0.00892479 walked 1.76
+PASS travel to room 4 using stairs and deck with 6 clears and 6 half-hearts
+PASS current pin via Travel Here after walking on the deck
+PASS timber save chute at 15 3.7488 6.688 walked 1.76
+PASS travel to room 1 using chute with 6 clears and 6 half-hearts
+PASS test setup, landing save, ascent and upper encounter
+PASS record seed 42 floors 7 fights 49 visits 84
+PASS replay seed 42 floors 7 fights 49 visits 84
+PASS record seed 15 floors 8 fights 58 visits 99
+PASS replay seed 15 floors 8 fights 58 visits 99
+PASS 40 generated floors
+PASS record seed 5 floors 5 fights 36 visits 61
+PASS replay seed 5 floors 5 fights 36 visits 61
+PASS record seed 10 floors 6 fights 43 visits 72
+PASS replay seed 10 floors 6 fights 43 visits 72
+PASS record seed 2 floors 6 fights 43 visits 72
+PASS replay seed 2 floors 6 fights 43 visits 72
+PASS 3 scale 1.1 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 3 scale 0.75 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 3 scale 1.5 floors 4 visited 48 crossings 90 locked 8 keys 10
+PASS 13 scale 1.1 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 13 scale 0.75 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 13 scale 1.5 floors 5 visited 61 crossings 114 locked 11 keys 13
+PASS 2 scale 1.1 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 2 scale 0.75 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 2 scale 1.5 floors 6 visited 72 crossings 129 locked 13 keys 15
+PASS 42 scale 1.1 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 42 scale 0.75 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 42 scale 1.5 floors 7 visited 84 crossings 153 locked 16 keys 18
+PASS 879 scale 1.1 floors 8 visited 99 crossings 187 locked 19 keys 21
+PASS 879 scale 0.75 floors 8 visited 99 crossings 187 locked 19 keys 21
+PASS 879 scale 1.5 floors 8 visited 99 crossings 187 locked 19 keys 21
+PASS 15 scale 1.5 floors 8 visited 99 crossings 193 locked 19 keys 21

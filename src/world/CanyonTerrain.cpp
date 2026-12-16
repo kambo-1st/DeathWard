@@ -447,6 +447,11 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         if(part.rock && std::all_of(v.begin(),v.end(),[](const Vertex &p){
             return p.bed.y<=.01f || p.lowland;
         }))part.rock=false;
+        // A cut on either half invalidates the entire original visual face.
+        // Never put buried rock back across the native banks or spillway.
+        if(face.shelf && (levels!=2 || part.rock!=face.rock ||
+           std::any_of(v.begin(),v.end(),[](const Vertex &p){return p.bed.y!=p.source.y;})))
+            mesh.shelves[face.shelf-1].carved=true;
         if(cuts->keep(cell,part.vertices[0],part.vertices[1],part.vertices[2]))mesh.triangles.push_back(part);
     };
     for(size_t cell=0;cell+1<mesh.cellOffsets.size();++cell) {

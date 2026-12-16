@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Dry cliffs</title>
+<style>
+*{box-sizing:border-box}body{max-width:1320px;padding:0 20px;margin:18px auto;background:#1a1918;color:#f2eade;font:16px/1.4 system-ui,sans-serif}
+h1{font-size:1.55rem;margin:0}p{margin:.5rem 0 1rem}
+header,nav{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+select,button{background:#39312e;color:inherit;padding:.45rem .8rem;border:1px solid #6b5851;border-radius:4px;cursor:pointer;font:inherit}
+select{max-width:100%}button[aria-pressed=true]{background:#ffc470;color:#2d231a}
+figure{margin:0;position:relative;isolation:isolate}img{display:block;width:100%;height:auto}
+#ref{position:absolute;inset:0;mix-blend-mode:difference}
+[hidden]{display:none}
+strong{color:#ffc470}
+</style>
+<header><h1>Dry cliff contact</h1>
+<select id="view" aria-label="Location">
+<option value="east-110-seed72">East landing · Seed 72 · 110%</option>
+<option value="west-111">West landing · Seed 42 · 111%</option>
+<option value="floor-110-rooms9-seed42">Nine rooms · Seed 42 · 110%</option>
+</select>
+<select id="mode" aria-label="Rendering" hidden>
+<option value="-coverage">Rock outline</option>
+<option value="">Shaded terrain</option>
+<option value="-stone">Stone on black</option>
+</select>
+</header>
+<p id="info"></p>
+<nav aria-label="Comparison">
+<button>1 · Dust Devils</button><button>2 · Previous Windows</button>
+<button>3 · New Windows</button><button>4 · New Linux</button>
+<label><input id="diff" type="checkbox"> Show difference from Dust Devils</label>
+</nav>
+<p id="notes" aria-live="polite"></p>
+<figure>
+<img id="base" width="1280" height="800" alt="Selected terrain capture">
+<img id="ref" width="1280" height="800" alt="" hidden>
+</figure>
+<p>All views use the original ground box in desktop Chrome and the same camera in Roughshod. Rock outlines use two samples per pixel. The comparison excludes props, characters, water and UI.</p>
+<script>
+const $=id=>document.getElementById(id);
+const builds=['source','before-win','result-win','result-linux'];
+const counts=[[4594,4,3],[3640,6,7],[4133,5,5]];
+const buttons=[...document.querySelectorAll('button')];
+const full=decodeURIComponent(location.pathname).endsWith('/Compare Cliffs.html');
+$('mode').hidden=!full;
+if(full)$('mode').value='';
+let index=2;
+function update(){
+ const view=$('view'),mode=$('mode').value,ref='captures/';
+ const src=i=>ref+view.value+'-'+builds[i]+mode+'.png';
+ const [n,w,l]=counts[view.selectedIndex];
+ $('info').innerHTML='Pixels with different rock coverage per frame of 1,024,000 pixels · Before <strong>'+n+'</strong> · New Windows <strong>'+w+'</strong> · New Linux <strong>'+l+'</strong>';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ $('base').src=src(index);
+ $('ref').src=src(0);
+ $('diff').disabled=index===0;
+ $('ref').hidden=index===0 || !$('diff').checked;
+ $('notes').textContent=mode==='-coverage'?($('ref').hidden?'White shows rock. Grey means only one of two samples lies on rock.':'Black means agreement. White or grey marks a coverage change.'):(mode==='-stone'?'Black ground isolates the lighting on the stone.':'The sand colour and tracks follow Roughshod. The reference uses plain sand.')+($('ref').hidden?'':' Brighter areas differ more.');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{index=i;update()});
+document.addEventListener('keydown',e=>{if(/^[1-4]$/.test(e.key))buttons[Number(e.key)-1].click()});
+document.addEventListener('change',update);
+update();
+</script>
+</html>

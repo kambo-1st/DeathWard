@@ -432,7 +432,9 @@ static void cutFloorPits(CanyonAppearance &out,const std::vector<Box> &pits,bool
                std::max({a.z,b.z,c.z})<=extent.min.z || std::min({a.z,b.z,c.z})>=extent.max.z)
                 cut.push_back(face);
             else for(const auto &t:cutPits(face.vertices,pits))
-                cut.push_back({t,face.rock,face.tint,face.gain});
+                // This range also includes untouched faces between pits.
+                // The renderer checks each original shelf against each hole.
+                cut.push_back({t,face.rock,face.tint,face.gain,face.shelf});
         }
         for(const auto &[index,pit]:openings)if(cell==index)
             for(const auto &t:pitInterior(pit))cut.push_back({t,false});

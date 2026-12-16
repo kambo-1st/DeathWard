@@ -45,6 +45,9 @@ struct CanyonSurfaceTriangle {
     bool rock = false;
     Color tint = WHITE;
     float gain = 1; // Linear-light multiplier, kept separate from the sRGB palette.
+    // Both halves of a shelf split at the walking plane refer to one visual
+    // face. Zero leaves the native facet in charge of both surfaces.
+    uint32_t shelf = 0;
 };
 struct CanyonAppearance {
     CanyonTerrain surface;
@@ -80,6 +83,13 @@ struct CanyonAppearance {
     std::vector<CanyonDecoration> decorations;
     // Separate polygon caps and extruded walls, indexed by original source cell.
     std::vector<CanyonSurfaceTriangle> triangles;
+    struct Shelf {
+        std::array<Vector3,3> vertices;
+        Color tint;
+        float gain;
+        bool carved = false;
+    };
+    std::vector<Shelf> shelves;
     std::vector<size_t> cellOffsets;
     // Render order stays stable; these bins index the actual displaced triangles.
     std::vector<size_t> spatialOffsets, spatialTriangles;

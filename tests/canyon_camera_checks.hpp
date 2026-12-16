@@ -126,6 +126,7 @@ struct CanyonCameraChecks {
     // Isolate linear sprite blending from the lamp model and dust. A covered
     // lamp must contribute nothing, even through the surrounding bloom taps.
     static void checkLanterns(Renderer &renderer,const Camera3D &cam) {
+        const CanyonClipPlanes clipPlanes(true);
         using junction::require;
         const auto p=cam.target;
         const CanyonLantern lamp{p,.78f};
@@ -695,11 +696,38 @@ struct CanyonCameraChecks {
                 return std::string(std::istreambuf_iterator<char>(bytes),{});
             };
             const auto before=snapshot();
+            const auto previousNear=rlGetCullDistanceNear(),previousFar=rlGetCullDistanceFar();
             BeginDrawing();
             renderer.draw(game);
             if(!out.empty())CanyonCliffCapture::frame(out/(v.name+"-roughshod.png"));
             else EndDrawing();
             require(before==snapshot(),"rendering leaves simulation unchanged");
+            require(rlGetCullDistanceNear()==previousNear && rlGetCullDistanceFar()==previousFar,
+                    "play camera depth does not leak into atlas or menus");
+            const auto &scene=renderer.westernScene_;
+            const auto &surface=*scene.canyonAppearance_;
+            require(scene.terrainSections_.size()==surface.triangles.size(),"one occlusion entry per contact triangle");
+            if(v.name=="sun") {
+                std::vector<int> owners(surface.shelves.size(),-1);
+                for(size_t i=0;i<surface.triangles.size();++i) {
+                    const auto &face=surface.triangles[i];
+                    const int section=scene.terrainSections_[i];
+                    if(!face.rock)require(section<0,"sand owns an occluding face");
+                    if(!face.shelf || !face.rock)continue;
+                    auto &owner=owners.at(face.shelf-1);
+                    if(owner<0)owner=section;
+                    require(section>=0 && section==owner && scene.terrain_.at(section).sandstone,
+                            "first shelf children must fade together");
+                }
+                require(!owners.empty() && std::count_if(owners.begin(),owners.end(),[](int i){return i>=0;})>100,
+                        "missing dry cliff feet");
+                const Mesh &sand=scene.terrainBase_;
+                require(sand.vertexCount>=6,"dry sand surface");
+                for(int i=0;i<sand.vertexCount;++i)
+                    require(sand.vertices[3*i+1]==-.05f,"main.js sand height");
+                for(const auto &chunk:scene.terrain_)if(!chunk.sandstone && !chunk.elevated)
+                    throw std::runtime_error("Duplicate dry contact plane");
+            }
             const auto [height,sole]=bounds(actor);
             int decks=0;
             bool faded=false;
