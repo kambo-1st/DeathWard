@@ -236,10 +236,19 @@ int main(int argc,char **argv) {
                       std::string_view(argv[1])=="--canyon-routes" ||
                       std::string_view(argv[1])=="--canyon-map-range" ||
                       std::string_view(argv[1])=="--canyon-map-snap")) {
-            if(std::string_view(argv[1])=="--canyon-atlas" || std::string_view(argv[1])=="--canyon-routes")
-                CanyonAtlasChecks::run(directory,argc>2 ? argv[2] : "",std::string_view(argv[1])=="--canyon-routes",
-                                       argc==4 && std::string_view(argv[3])=="--displays");
-            else CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "",
+            if(std::string_view(argv[1])=="--canyon-atlas" || std::string_view(argv[1])=="--canyon-routes") {
+                bool displays=false,perimeter=false;
+                std::filesystem::path output;
+                for(int i=2;i<argc;++i) {
+                    const std::string_view arg=argv[i];
+                    if(arg=="--displays")displays=true;
+                    else if(arg=="--perimeter")perimeter=true;
+                    else if(!arg.starts_with("--") && output.empty())output=argv[i];
+                    else throw std::invalid_argument("Unknown canyon atlas test option");
+                }
+                CanyonAtlasChecks::run(directory,output,std::string_view(argv[1])=="--canyon-routes",
+                                       displays,perimeter);
+            } else CanyonAtlasChecks::mapRange(directory,argc>2 ? argv[2] : "",
                                              std::string_view(argv[1])=="--canyon-map-snap");
             CloseWindow();
             std::filesystem::remove_all(directory);

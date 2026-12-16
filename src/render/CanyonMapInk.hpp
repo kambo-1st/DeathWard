@@ -125,6 +125,30 @@ inline auto gridLines(float origin,float extent,float fraction) {
     return alpha;
 }
 
+// CSS radial-gradient(ellipse at ...). Both axes use the farthest corner.
+inline float valleyRadius(float u,float v,float center) {
+    const float x=u-center,y=v-center;
+    return std::sqrt((x*x+y*y)*.5f)/(1-center);
+}
+
+// #valley:after covers the photograph and the selected SVG route, below
+// the pins. Applying this same affine colour transform to both layers
+// before blending preserves the route's alpha and the cached photograph.
+struct ValleyShade {
+    float edge,corner;
+    ValleyShade(float u,float v) {
+        const float d=valleyRadius(u,v,.46f);
+        edge=std::clamp((d-.42f)/.37f,0.f,1.f)*85/255.f;
+        corner=std::clamp((d-.79f)/.21f,0.f,1.f);
+    }
+    unsigned char channel(float color,float middle,float outer) const {
+        return byte(std::lerp(std::lerp(color,middle,edge),std::lerp(color,outer,163/255.f),corner));
+    }
+    Color apply(Color p) const {
+        return {channel(p.r,57,25),channel(p.g,26,14),channel(p.b,22,16),p.a};
+    }
+};
+
 // index.html #valley, #landscape and #valley:after. Work on a copy of the
 // survey so a developer reveal, closing the map or exporting cannot bake
 // the fog, route, vignette or controls into the next survey.
@@ -138,26 +162,20 @@ inline void plate(std::vector<Color> &pixels,Mask mask,Rectangle view) {
     blur(halo,w,h,5*w/view.width);
     const auto columns=gridLines<w>(view.x,view.width,.05f);
     const auto rows=gridLines<h>(view.y,view.height,.08f);
-    const auto radial=[](float u,float v,float center) {
-        const float x=u-center,y=v-center;
-        return std::sqrt((x*x+y*y)*.5f)/(1-center);
-    };
     for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
         const int i=y*w+x;
         const float u=(x+.5f)/w,v=(y+.5f)/h;
-        const float g=std::min(1.f,radial(u,v,.45f)/.78f);
+        const float g=std::min(1.f,valleyRadius(u,v,.45f)/.78f);
         const float grid=columns[x]+rows[y]*(1-columns[x]);
         const float alpha=mask[i]/255.f,glow=halo[i]*(170.f/(255*255));
-        const float d=radial(u,v,.46f);
-        const float a=std::clamp((d-.42f)/.37f,0.f,1.f)*85/255.f;
-        const float b=std::clamp((d-.79f)/.21f,0.f,1.f);
+        const ValleyShade shade(u,v);
         const auto p=pixels[i];
         const float luma=p.r*.213f+p.g*.715f+p.b*.072f;
         const auto channel=[&](float c,float inner,float outer,float line,float gold,float edge,float corner) {
             const float backdrop=std::lerp(std::lerp(inner,outer,g),line,grid);
             const float filtered=std::clamp((c*1.16f-luma*.16f-127.5f)*1.06f+127.5f,0.f,255.f);
             const float color=std::lerp(std::lerp(backdrop,gold,glow),filtered,alpha);
-            return byte(std::lerp(std::lerp(color,edge,a),std::lerp(color,corner,163/255.f),b));
+            return shade.channel(color,edge,corner);
         };
         pixels[i]={channel(p.r,50,16,255,247,57,25),channel(p.g,65,30,216,189,26,14),
                    channel(p.b,64,33,153,101,22,16),255};

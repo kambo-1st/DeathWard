@@ -556,7 +556,8 @@ struct CanyonAtlasChecks {
         std::cout<<"PASS "<<views<<" minimap states on two backgrounds"<<std::endl;
     }
 
-    static void run(const Path &directory,const Path &out,bool routesOnly=false,bool displays=false) {
+    static void run(const Path &directory,const Path &out,bool routesOnly=false,bool displays=false,
+                    bool perimeter=false) {
         using junction::require;
         mapBlur();
         Game game(directory/"atlas-campaign.save");
@@ -582,6 +583,9 @@ struct CanyonAtlasChecks {
             // frames. Only the presentation state changes between them.
             for(int i:{road.rooms[0],road.rooms[1],int(C::West),int(C::East)})
                 sim.rooms[i].visited=sim.rooms[i].cleared=true;
+            // The stair, chute and trestle stay in the transparent center
+            // of #valley:after. The northwest trail reaches its shaded rim.
+            if(perimeter)for(int i:{5,8})sim.rooms[i].visited=sim.rooms[i].cleared=true;
             sim.roomClear=true;
             game.canyonMap.open=true;
             // Let the exhibition startup release guard see a neutral frame
@@ -627,6 +631,31 @@ struct CanyonAtlasChecks {
                     const auto &layer=renderer.surveyRoute_;
                     require(layer.texture.id && layer.links==links && layer.from==from &&
                             layer.width==width && layer.height==height,"wrong route layer "+name);
+                    if(perimeter) {
+                        // Inspect the actual layer before the pins cover it. The
+                        // inner dashes stay cream. The outer ones pass through
+                        // the first interval of the original CSS gradient.
+                        auto ink=LoadImageFromTexture(layer.texture);
+                        require(ink.data,"missing perimeter route "+name);
+                        const auto box=Map::viewport(width,height);
+                        std::array<int,3> solid{};
+                        for(int y=0;y<ink.height;++y)for(int x=0;x<ink.width;++x) {
+                            const auto p=GetImageColor(ink,x,y);
+                            if(p.a!=255)continue;
+                            const double u=(layer.x+x+.5-box.x)/box.width-.46;
+                            const double v=(layer.y+y+.5-box.y)/box.height-.46;
+                            const double d=std::hypot(u,v)/(.54*std::sqrt(2.));
+                            const double a=std::clamp((d-.42)/.37,0.,1.)/3.;
+                            // Partial coverage over the blurred shadow can also
+                            // reach alpha 255. It must stay below the solid ink.
+                            const int r=int(std::round(255-198*a)),g=int(std::round(242-216*a));
+                            const int b=int(std::round(182-160*a));
+                            require(p.r<=r && p.g<=g && p.b<=b,"route brighter than solid ink "+name);
+                            if(p.r==r && p.g==g && p.b==b)++solid[d<=.42?0:d<.49?1:2];
+                        }
+                        UnloadImage(ink);
+                        require(solid[0] && solid[1] && solid[2],"missing solid route colour "+name);
+                    }
                     const auto id=layer.texture.id;
                     const auto &style=renderer.atlasStyle_;
                     require(style.glyphs && style.badges.at(to).selected && style.badges.at(to).texture.id,
@@ -639,9 +668,15 @@ struct CanyonAtlasChecks {
                     require(sim.room==from && sim.roomClear && Map::route(sim,from).empty() &&
                             Map::route(sim,to)==links && !sim.moveDestination(),"preview changed travel");
                 };
-                pair("climb",south,C::East,{C::Road,C::Stairs,C::Deck});
-                pair("drop",C::East,south,{C::Chute});
-                pair("return",C::West,south,{C::Stairs,C::Road});
+                if(perimeter) {
+                    pair("outbound",5,8,{9});
+                    pair("inbound",8,5,{9});
+                    pair("ridge",C::West,8,{C::Stairs,8,9});
+                } else {
+                    pair("climb",south,C::East,{C::Road,C::Stairs,C::Deck});
+                    pair("drop",C::East,south,{C::Chute});
+                    pair("return",C::West,south,{C::Stairs,C::Road});
+                }
                 // Use real pointer events, including the edges of the controls
                 // where a 1280 x 800 hit box can miss at another aspect ratio.
                 auto click=[&](Rectangle r) {

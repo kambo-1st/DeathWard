@@ -256,13 +256,19 @@ class RouteInk : private canyonInk::Canvas {
     // index.html #valley svg. Stroke and dash lengths use the 1586 x 992
     // viewBox. The CSS filter uses display pixels.
     template<class Project>
-    Texture2D render(const std::vector<Vector3> &points,Project project,float scale) {
+    Texture2D render(const std::vector<Vector3> &points,Project project,float scale,Rectangle valley) {
         SvgDashes dashes;
         eachDash(points,project,scale,6,11,[&](Vector2 a,Vector2 b,Vector2 dir,Vector2 prev,bool start,bool end) {
             dashes.segment(a,b,dir,prev,2.5f*scale,start,end);
         });
         dashes.paint(rgba,w,h);
         auto pixels=withShadow(3,{55,25,16,255});
+        for(int y=0;y<h;++y)for(int x=0;x<w;++x) {
+            auto &p=pixels[y*w+x];
+            if(!p.a)continue;
+            const float u=(x+.5f-valley.x)/valley.width,v=(y+.5f-valley.y)/valley.height;
+            if(u>=0 && u<=1 && v>=0 && v<=1)p=canyonInk::ValleyShade(u,v).apply(p);
+        }
         return LoadTextureFromImage({pixels.data(),w,h,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8});
     }
     // atlas.js drawKey at ffc1a9f. Canvas interpolates both colour and
@@ -669,7 +675,7 @@ void Renderer::drawCanyonMap(const Game &game) {
             layer.texture=ink.render(thread,[&](Vector3 p) {
                 auto q=project(p);
                 return Vector2{q.x-layer.x,q.y-layer.y};
-            },scale);
+            },scale,{view.x-layer.x,view.y-layer.y,view.width,view.height});
         }
         if(layer.texture.id)DrawTexture(layer.texture,layer.x,layer.y,WHITE);
     }

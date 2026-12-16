@@ -185,8 +185,9 @@ window.review={
 };
 `;
 const routeWidths=process.argv.includes('--displays')?[1280,1366,1440,2560,3840]:[640,1024,1280,1368,1920];
+const trips=process.argv.includes('--perimeter')?['outbound','inbound','ridge']:['climb','drop','return'];
 const states=rivers ? ['west','wide','key','bend'] :
-  routes ? routeWidths.flatMap(w=>['climb','drop','return'].map(r=>r+'-'+w)) :
+  routes ? routeWidths.flatMap(w=>trips.map(r=>r+'-'+w)) :
   range ? fs.readFileSync(path.join(out,'states.txt'),'utf8').trim().split(/\r?\n/) :
   ['start','road','climb','half','clear','all','w640','w1024','w1440','w1920'];
 if(range)assert.equal(new Set(states).size,96);

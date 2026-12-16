@@ -1,0 +1,74 @@
+Full map test with Shale game code and new test trips, followed by Inkwell
+
+win
+before rim PASS 15 route previews and deselections at five viewport sizes
+before rim-extra PASS 15 route previews and deselections at five viewport sizes
+before center PASS 15 route previews and deselections at five viewport sizes
+before center-extra PASS 15 route previews and deselections at five viewport sizes
+after rim PASS 15 route previews and deselections at five viewport sizes
+after rim-extra PASS 15 route previews and deselections at five viewport sizes
+after center PASS 15 route previews and deselections at five viewport sizes
+after center-extra PASS 15 route previews and deselections at five viewport sizes
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+Initial opacity check
+FAIL Canyon junction: route edge colour inbound-1920
+
+linux
+before rim PASS 15 route previews and deselections at five viewport sizes
+before rim-extra PASS 15 route previews and deselections at five viewport sizes
+before center PASS 15 route previews and deselections at five viewport sizes
+before center-extra PASS 15 route previews and deselections at five viewport sizes
+after rim PASS 15 route previews and deselections at five viewport sizes
+after rim-extra PASS 15 route previews and deselections at five viewport sizes
+after center PASS 15 route previews and deselections at five viewport sizes
+after center-extra PASS 15 route previews and deselections at five viewport sizes
+PASS northwest travel to room 6 after boss reward, 9 clears and 8 half-hearts
+PASS northwest travel to room 9 after boss reward, 9 clears and 8 half-hearts
+Initial opacity check
+FAIL Canyon junction: route edge colour inbound-1920
+
+Native alpha probe, showing pixels with incomplete coverage that became opaque after adding the shadow
+inbound-1920 483 252 254 254 241 181 ; 1 opaque from mixing, out of 546
+outbound-3840 1029 253 253 253 240 181 ; 1031 255 254 254 241 181 ; 18 opaque from mixing, out of 2660
+
+The initial trip test omitted the mine visibility argument to CanyonMap::pins. Rebuilt on both platforms with the actual setting.
+
+Pixel checks, from compare.py
+all 60 comparisons
+shaded 60 comparisons
+RGB error 1.765827 1.064557 lower 60 higher 0 minimum 0.7928 linux-ridge-1440x900
+RGB error 2.633627 1.162478 lower 60 higher 0 minimum 0.8533 linux-outbound-1366x768
+combined overlap 0.96262 0.963129 lower 18 higher 34 minimum 0.852941 linux-outbound-640x480
+combined overlap 0.948371 0.949185 lower 18 higher 34 minimum 0.797203 linux-outbound-640x480
+light overlap 0.986179 0.986223 lower 16 higher 22 minimum 0.962567 linux-outbound-1368x797
+light overlap 0.985133 0.98512 lower 16 higher 22 minimum 0.942308 linux-ridge-640x480
+PASS 60 center routes and 120 unselected views unchanged outside the FPS panel, eight matching terrain photographs
+Mean errors [6.08157713 2.16314028 0.5757631  0.56752221]
+
+Identical campaign records across systems
+Identical entries 150 clears 8
+Idle hits 106 earliest ((42, 7, 5), 32)
+walk minimum 2 all directions 90
+dodge minimum 4 all directions 125
+42-5-entry-13 idle 0 walk 8 dodge 8 clear 534 1
+42-6-entry-14 idle 0 walk 8 dodge 8 clear 689 1
+42-7-entry-15 idle 0 walk 7 dodge 6 clear 893 1
+42-5-entry-2 idle 142 walk 7 dodge 6 clear 1772 1
+42-5-entry-8 idle 119 walk 8 dodge 8 clear 2320 1
+2-6-entry-7 idle 113 walk 8 dodge 8 clear 1849 2
+15-8-entry-8 idle 64 walk 4 dodge 6 clear 1005 1
+42-7-entry-5 idle 32 walk 2 dodge 7 clear 1538 1
+Idle frame 15 mean RGB difference 0.17867447916666668
+Idle frame 31 mean RGB difference 0.18811197916666667
+
+Offline gallery checks
+The first local file probe attempted to read canvas data across file origins. The offline checks used normal image decoding, rendered screenshots and direct lossless file verification. Browser protections stayed enabled.
+gallery PASS docs/reports/dust-devils/inkwell 1290 60 trip, screen and platform combinations, zoom, links, metrics and layout
+gallery PASS docs/reports/dust-devils/inkwell 390 60 trip, screen and platform combinations, zoom, links, metrics and layout
+portable-gallery PASS /mnt/e/Roughshod/canyon-transfer/inkwell/Review/inkwell 1290 60 trip, screen and platform combinations, zoom, links, metrics and layout
+portable-gallery PASS /mnt/e/Roughshod/canyon-transfer/inkwell/Review/inkwell 390 60 trip, screen and platform combinations, zoom, links, metrics and layout
+review PASS two viewports, ten steps, all image and comparison links and notes
+portable PASS two viewports, ten steps, all image and comparison links and notes
+
+The first staging controller exited 143. The completed Linux ford and save checks were retained. Staging continued from the site tests on Linux and a new destination on Windows. The interrupted Windows staging files were discarded after matching saves against the completed folder.

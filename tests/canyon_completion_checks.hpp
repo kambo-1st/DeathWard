@@ -335,11 +335,11 @@ inline void pursuitReview(Game &game,const std::filesystem::path &path,const std
     require(false,"outlaw never reached the stairs");
 }
 
-// Branch the real map trip at the two walking surfaces. Cancel only the
-// copy's pending walk so the reviewer can move immediately after resuming.
-inline void spanReview(Game &game,const std::filesystem::path &path,const std::filesystem::path &out,
-                       const std::string &name) {
-    auto branch=std::make_unique<Simulation>(*game.run);
+// Cancel only the copy's pending walk so the reviewer can move immediately
+// after resuming. Keep the earned inventory, health and exploration state.
+inline std::unique_ptr<Game> travelBranch(Game &game,const Simulation &source,
+        const std::filesystem::path &path,const std::filesystem::path &out,const std::string &name) {
+    auto branch=std::make_unique<Simulation>(source);
     auto &s=*branch;
     s.stopClickMovement();
     s.checkpointNeeded=false;
@@ -348,6 +348,7 @@ inline void spanReview(Game &game,const std::filesystem::path &path,const std::f
     summary.mechanicsFingerprint=game.campaign.data().pending->mechanicsFingerprint;
     const auto bytes=encodeExpedition(s,game.balancePreset,game.balanceDraft,game.nextBalancePreset,game.activeHub);
     const auto save=out/(name+".save");
+    std::filesystem::create_directories(out);
     std::filesystem::copy_file(path,save,std::filesystem::copy_options::overwrite_existing);
     CampaignStore(save).checkpoint(summary,bytes);
     auto resumed=std::make_unique<Game>(save);
@@ -357,6 +358,12 @@ inline void spanReview(Game &game,const std::filesystem::path &path,const std::f
             distance(resumed->run->player.position,s.player.position)<.0001f,"resume "+name);
     resumed->enableCanyonExpedition(true);
     resumed->perform(dw::Action::Resume);
+    return resumed;
+}
+
+inline void spanReview(Game &game,const std::filesystem::path &path,const std::filesystem::path &out,
+                       const std::string &name) {
+    auto resumed=travelBranch(game,*game.run,path,out,name);
     auto renderer=std::make_unique<Renderer>();
     resumed->updateCamera(10);
     BeginDrawing();
@@ -366,10 +373,54 @@ inline void spanReview(Game &game,const std::filesystem::path &path,const std::f
     const auto d=name=="span"?Vector3{1,0,0}:Vector3{0,0,1};
     walk.movement=d;
     for(int i=0;i<20;++i)resumed->run->step(walk);
-    const auto p=s.player.position;
+    const auto p=game.run->player.position;
     const float progress=dot(d,sub(resumed->run->player.position,p));
     require(!resumed->paused && !resumed->run->dead && progress>1,"walk from "+name);
     std::cout<<"PASS timber save "<<name<<" at "<<p.x<<" "<<p.y<<" "<<p.z<<" walked "<<progress<<std::endl;
+}
+
+// On seed 42 the last road runs into the shaded northwest edge of the
+// atlas. Walk out and back from the earned post-boss save using M and Enter.
+inline void northwestReview(Game &game,const Simulation &source,const std::filesystem::path &path,
+                            const std::filesystem::path &out) {
+    auto resumed=travelBranch(game,source,path,out,"northwest");
+    auto &live=*resumed->run;
+    auto &map=resumed->canyonMap;
+    require(live.room==8 && live.bossKilled && live.rooms[8].rewardTaken,"earned northwest start");
+    auto renderer=std::make_unique<Renderer>();
+    auto frame=[&](const char *capture=nullptr) {
+        resumed->update(Tick);
+        BeginDrawing();
+        const auto action=renderer->draw(*resumed);
+        if(capture)CanyonCliffCapture::frame(out/capture);else EndDrawing();
+        resumed->perform(action);
+        require(resumed->error.empty(),"northwest travel "+resumed->error);
+    };
+    auto event=[&](unsigned type,int code,int y=0) {
+        PlayAutomationEvent({0,type,{code,y,0,0}});
+        frame();
+    };
+    resumed->updateCamera(10);
+    frame();
+    for(int to:{5,8}) {
+        event(2,KEY_M);event(1,KEY_M);
+        require(map.open && !map.reveal,"open northwest map without reveal");
+        const auto pins=CanyonMap::pins(live.arena,GetScreenWidth(),GetScreenHeight(),resumed->mineMapActive());
+        const auto pin=std::find_if(pins.begin(),pins.end(),[&](const auto &p){return p.room==to;});
+        require(pin!=pins.end(),"missing northwest pin");
+        event(7,int(pin->center.x),int(pin->center.y));
+        event(6,MOUSE_BUTTON_LEFT);event(5,MOUSE_BUTTON_LEFT);
+        require(map.selected==to && CanyonMap::route(live,to)==std::vector<int>{9},"northwest selection");
+        frame(to==5?"northwest-inbound.png":"northwest-outbound.png");
+        event(2,KEY_ENTER);event(1,KEY_ENTER);
+        require(!map.open && map.walkTo==to,"start northwest travel");
+        for(int i=0;i<5000 && map.walkTo>=0;++i)resumed->update(Tick);
+        require(map.walkTo<0 && live.room==to && live.roomClear && live.stats.rooms==source.stats.rooms &&
+                live.player.totalHealth()==source.player.totalHealth() && !live.dead && !live.godMode &&
+                resumed->error.empty(),"complete northwest travel");
+        std::cout<<"PASS northwest travel to room "<<to+1<<" after boss reward, "
+                 <<live.stats.rooms<<" clears and "<<live.player.totalHealth()<<" half-hearts"<<std::endl;
+    }
 }
 
 // A playable checkpoint after taking the one-way chute. Earn the cleared
@@ -388,6 +439,7 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
     FloorTape tape;
     auto trial=std::make_unique<Simulation>(s);
     record(*trial,tape,true);
+    if(!out.empty())northwestReview(*game,*trial,path,out);
     const int south=s.arena.passages[C::Road].rooms[0];
     bool pursuit=false;
     for(const auto &command:tape.commands) {

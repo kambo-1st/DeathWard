@@ -11,15 +11,17 @@ from PIL import Image
 SIZES = {640: 480, 1024: 768, 1280: 800, 1368: 797, 1920: 1080}
 DISPLAYS = {1280: 720, 1366: 768, 1440: 900, 2560: 1440, 3840: 2160}
 ROUTES = {"climb": 159, "drop": 43, "return": 102}
+PERIMETER = {"outbound": 57, "inbound": 57, "ridge": 155}
 
 
-def measure(root, ref, name, model, sizes=SIZES):
+def measure(root, ref, name, model, sizes=SIZES, shaded=False):
     data = json.loads((root / (name + ".json")).read_text())
     assert data == json.loads((ref / (name + ".json")).read_text())
     assert model["delta"] < .002 and len(data["route"]) == model["points"]
     width, height = data["width"], data["height"]
     route, size = name.split("-")
-    assert width == int(size) and height == sizes[width] and model["points"] == ROUTES[route]
+    trips = PERIMETER if route in PERIMETER else ROUTES
+    assert width == int(size) and height == sizes[width] and model["points"] == trips[route]
     scale = min(width / 1586, height / 992)
     points = (np.array(data["route"]) - [793, 496]) * scale + [width / 2, height / 2]
     left, top = np.floor(points.min(axis=0)).astype(int) - 16
@@ -28,6 +30,11 @@ def measure(root, ref, name, model, sizes=SIZES):
     # The route runs behind the pins. Selection transfers a white outline
     # between two pins. Exclude both possible outlines in both images.
     field = np.ones(x.shape, dtype=bool)
+    if shaded:
+        # #valley:after is transparent inside 42% of the farthest-corner ellipse.
+        u = (x - width / 2) / (1586 * scale) + .5
+        v = (y - height / 2) / (992 * scale) + .5
+        field &= (u - .46)**2 + (v - .46)**2 > 2 * (.54 * .42)**2
     for _, u, v, diameter in model["positions"]:
         r = (diameter / 2 + 6) * 1.15 + 1
         field &= (x - u)**2 + (y - v)**2 > r*r
@@ -60,11 +67,16 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, help="Reuse a capture with the same room and camera inputs")
     parser.add_argument("--baseline", type=Path, help="Require lower mean error and higher overlap than this TSV")
     parser.add_argument("--displays", action="store_true", help="Use the additional 720p through 4K viewport set")
+    parser.add_argument("--perimeter", action="store_true", help="Measure the northwest trail in both directions")
+    parser.add_argument("--shaded", action="store_true", help="Measure only the part under the edge gradient")
     args = parser.parse_args()
+    if args.shaded and not args.perimeter:
+        parser.error("--shaded requires --perimeter")
     ref = args.reference or args.root
     observed = json.loads((ref / "reference.json").read_text())
     sizes = DISPLAYS if args.displays else SIZES
-    assert set(observed) == {f"{route}-{size}" for size in sizes for route in ROUTES}
+    trips = PERIMETER if args.perimeter else ROUTES
+    assert set(observed) == {f"{route}-{size}" for size in sizes for route in trips}
     if args.baseline:
         with args.baseline.open(newline="") as file:
             baseline = {r["View"]: r for r in csv.DictReader(file, delimiter="\t")}
@@ -72,7 +84,7 @@ if __name__ == "__main__":
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     writer.writerow(["View", "Points", "Projection error", "Changed pixels", "Mean RGB error", "Overlap", "Light overlap"])
     for case, values in observed.items():
-        row = measure(args.root, ref, case, values, sizes)
+        row = measure(args.root, ref, case, values, sizes, args.shaded)
         writer.writerow(row)
         if args.baseline:
             assert row[4] < float(baseline[case]["Mean RGB error"]), f"colour error {case}"
