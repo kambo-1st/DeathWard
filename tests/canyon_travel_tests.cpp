@@ -250,6 +250,108 @@ Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
 }
+void canoeTravel() {
+    int total=0;
+    for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
+        const int lo=scale==75?5:scale==150?10:7,hi=scale==110?9:lo;
+        auto s=canyon(seed,scale*.01f,lo,hi);
+        const auto &field=*s.arena.canyon;
+        const auto &survey=*field.basin();
+        std::cout<<"seed "<<seed<<" scale "<<scale<<" river rooms "<<field.riverRooms.size()
+                 <<" routes "<<survey.canoes.size()<<std::endl;
+        check(survey.canoes.size()+1==field.riverRooms.size(),"missing river connection");
+        for(const auto &route:survey.canoes) {
+            ++total;
+            for(const auto &p:route.course) {
+                check(field.height(p.position.x,p.position.z)<CanyonTerrain::WaterLevel &&
+                      !survey.ford->onDeck(p.position),"canoe leaves water or crosses bridge");
+            }
+            for(int from:{0,1}) {
+                const auto &bank=route.stops[from];
+                const auto &far=route.stops[1-from];
+                auto trial=std::make_unique<Simulation>(s);
+                trial->jumpDebug(bank.room,false);
+                if(!trial->roomClear)trial->clearRoomDebug();
+                trial->player.position=bank.shore;
+                check(!trial->arena.blocked(bank.shore,.48f),"departure obstructed");
+                check(!trial->canoePrompt().empty(),"no boarding prompt");
+                const auto original=trial->player.position;
+                Input press;press.interact=true;
+                trial->roomClear=false;
+                trial->step(press);
+                check(!trial->canoeTrip,"escape during combat");
+                trial->roomClear=true;
+                if(route.passage>=0) {
+                    auto &p=trial->arena.passages[route.passage];
+                    p.sealed[from]=true;
+                    trial->step(press);
+                    check(!trial->canoeTrip,"escaped through a seal");
+                    p.sealed[from]=false;
+                    p.locked=true;
+                    trial->arena.rebuildWalls();
+                    trial->keys=0;trial->keyedDoorCost=2;
+                    trial->step(press);
+                    check(!trial->canoeTrip && p.locked && trial->keys==0,"keyless canoe unlock");
+                    trial->goldenKey=from==1;
+                    trial->keys=3;
+                }
+                trial->step(press);
+                check(trial->canoeTrip && trial->validCanoeTrip(),"boarding denied");
+                if(route.passage>=0)check(!trial->arena.passages[route.passage].locked &&
+                    trial->keys==(from?3:1),"shared door cost or golden key");
+                const auto shots=trial->stats.shots;
+                Input busy;busy.dodge=busy.fire=busy.interact=busy.placeDynamite=true;
+                busy.movement={1,0,0};
+                for(int tick=0;trial->canoeTrip && tick<1800;++tick) {
+                    const auto old=trial->player.position;
+                    trial->step(busy);
+                    check(distance(old,trial->player.position)<.5f,"non-continuous canoe trip");
+                }
+                check(!trial->canoeTrip && trial->room==far.room &&
+                      distance(trial->player.position,far.shore)<.01f &&
+                      !trial->arena.blocked(trial->player.position,.48f) &&
+                      distance(original,trial->player.position)>5,"bad disembarkation");
+                check(trial->rooms[far.room].visited && trial->stats.shots==shots && trial->player.dodge<=0,
+                      "room activation or input leaked during passage");
+            }
+        }
+    }
+    // Both sides of the hairpin need a route. A room rock overlaps one
+    // surveyed landing after room contents are populated.
+    auto bend=canyon(59,1.1f,7,9);
+    const auto &links=bend.arena.canyon->basin()->canoes;
+    check(links.size()==2,"hairpin blocked by bridge");
+    bool adjusted=false;
+    for(const auto &route:links) {
+        const int from=route.side(0);
+        check(from>=0,"interior river skips the entrance");
+        const auto &far=route.stops[1-from];
+        auto trip=std::make_unique<Simulation>(bend);
+        trip->player.position=route.stops[from].shore;
+        const auto cross=[&](int target) {
+            if(!trip->roomClear)trip->clearRoomDebug();
+            Input press;press.interact=true;
+            trip->step(press);
+            check(trip->canoeTrip && trip->validCanoeTrip(),"hairpin boarding failed");
+            for(int i=0;trip->canoeTrip && i<900;++i)trip->step({});
+            check(!trip->canoeTrip && trip->room==target &&
+                  !trip->arena.blocked(trip->player.position,.48f),"rock at hairpin landing");
+        };
+        cross(far.room);
+        const float delta=distance(trip->player.position,far.shore);
+        check(delta<=1.201f,"landed too far from the canoe");
+        adjusted|=delta>.01f;
+        cross(0);
+        ++total;
+    }
+    check(adjusted,"missing rock obstruction witness");
+    FloorDimensions d;
+    d.canyonJunction=d.canyonCrossing=d.smallerRooms=true;
+    d.canyonRooms=9;
+    Arena dry(72,MissionTheme::Canyon,false,false,StoryRoom::None,9,d);
+    check(dry.canyon->basin()->canoes.empty(),"canoe generated on dry ground");
+    std::cout<<"PASS "<<total<<" canoe routes both ways, scales, locks, seals, dry floor and combat entry\n";
+}
 void riverAtlas() {
     int clipped=0,underKey=0,covered=0,hidden=0,leaks=0,falls=0;
     std::cout<<"seed rooms scale type room left_gap right_gap top_gap bottom_gap deck_alpha near_alpha far_alpha falls_x falls_y under_controls key_width\n";
@@ -518,6 +620,10 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--canoes") {
+        try {canoeTravel();return 0;}
+        catch(const std::exception &e) {std::cerr<<" FAIL "<<e.what()<<std::endl;return 1;}
+    }
     if(argc==2 && std::string(argv[1])=="--river-coverage") {
         SetTraceLogLevel(LOG_WARNING);
         SetConfigFlags(FLAG_WINDOW_HIDDEN);

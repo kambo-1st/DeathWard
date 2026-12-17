@@ -792,6 +792,30 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
     const auto &lighting = westernScene_.lighting();
+    // Both banks share one route. Keep the canoe on the player's bank,
+    // including the return trip after entering the far room.
+    const auto drawCanoes=[&](Shader shader,Texture2D shadowMap) {
+        if(!terrain || terrain->canoes.empty() ||
+           !canoeModel_.prepare("props/actor-models/canoe.glb"))return;
+        for(size_t i=0;i<terrain->canoes.size();++i) {
+            const auto &route=terrain->canoes[i];
+            const auto *ride=run.canoeTrip && run.canoeTrip->route==int(i)?&*run.canoeTrip:nullptr;
+            int side=route.side(run.room);
+            if(side<0)side=planarDistance(run.player.position,route.stops[1].shore) <
+                           planarDistance(run.player.position,route.stops[0].shore);
+            const auto pose=route.pose(side,ride?ride->elapsed:0);
+            if(planarDistance(camera.target,pose.position)>65)continue;
+            auto p=pose.position;
+            const float phase=float(run.stats.duration)*2.1f+float(i);
+            p.y+=-.22f+.026f*std::sin(phase);
+            constexpr float k=CanoeRoute::Scale;
+            auto model=MatrixMultiply(MatrixScale(k,k,k),MatrixRotateZ(.018f*std::sin(phase+.6f)));
+            // The canoe travels in both directions without turning on the spot.
+            const auto axis=side?mul(pose.forward,-1):pose.forward;
+            model=MatrixMultiply(model,MatrixRotateY(std::atan2(axis.x,axis.z)));
+            canoeModel_.draw(MatrixMultiply(model,MatrixTranslate(p.x,p.y,p.z)),shader,shadowMap);
+        }
+    };
     if(run.surveyTutorial)storyPropModels_.prepareSurvey();
     for(const auto &site:run.arena.rooms)if(site.story!=StoryRoom::None&&distance(run.player.position,site.objective)<60)
         storyPropModels_.prepareEvidence(site.story);
@@ -1314,6 +1338,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawFloorHazards(meshDepth,{});
         drawPedestalsAndBombs(meshDepth,{});
         drawLanternPosts(meshDepth,{});
+        drawCanoes(meshDepth,{});
         drawStoryProps(meshDepth,{});
         drawPickupModels(meshDepth,{});
         drawPillModels(meshDepth,{});
@@ -1399,6 +1424,30 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     drawFloorHazards(lighting.actorShader(),lighting.texture());
     drawPedestalsAndBombs(lighting.actorShader(),lighting.texture());
     drawLanternPosts(lighting.actorShader(),lighting.texture());
+    drawCanoes(lighting.actorShader(),lighting.texture());
+    if(run.canoeTrip) {
+        const auto &ride=*run.canoeTrip;
+        const auto &route=terrain->canoes[ride.route];
+        const float travel=(ride.elapsed-CanoeRoute::BoardTime)*CanoeRoute::Speed;
+        // Small breaking crests follow the travelled bend and fade at the shore.
+        const float fade=std::clamp((route.length()-travel)/3.f,0.f,1.f);
+        for(int i=0;i<20 && fade>0;++i) {
+            const float behind=.4f+std::fmod(travel+i*.31f,6.2f);
+            if(behind>travel)continue;
+            const auto pose=route.pose(ride.from,ride.elapsed-behind/CanoeRoute::Speed);
+            const Vector3 right{pose.forward.z,0,-pose.forward.x};
+            const float strength=(1.f-behind/7)*fade;
+            for(float side:{-1.f,1.f}) {
+                auto p=add(pose.position,mul(right,side*(.56f+.12f*behind+.07f*std::sin(i*7.f+side))));
+                if(run.arena.canyon->height(p.x,p.z)>=p.y)continue;
+                p.y+=.022f;
+                const auto radius=mul(pose.forward,.16f*strength);
+                const auto width=mul(right,.065f*strength);
+                DrawTriangle3D(sub(p,radius),add(p,radius),add(p,width),{198,245,219,185});
+                DrawTriangle3D(add(p,radius),sub(p,radius),sub(p,width),{175,235,216,185});
+            }
+        }
+    }
     drawStoryProps(lighting.actorShader(),lighting.texture());
     drawPickupModels(lighting.actorShader(),lighting.texture());
     drawPillModels(lighting.actorShader(),lighting.texture());

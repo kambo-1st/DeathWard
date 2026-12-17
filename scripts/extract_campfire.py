@@ -5,11 +5,10 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'assets/town/town.glb'
 OUT=ROOT/'assets/props/campfire'
-def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    raw=SOURCE.read_bytes();length=struct.unpack_from('<I',raw,12)[0]
+def extract_mesh(source,node_name,label,generator):
+    raw=source.read_bytes();length=struct.unpack_from('<I',raw,12)[0]
     src=json.loads(raw[20:20+length]);binary=raw[28+length:]
-    node=next(n for n in src['nodes'] if n.get('name')=='part_0362');assert set(node)=={'name','mesh'}
+    node=next(n for n in src['nodes'] if n.get('name')==node_name);assert set(node)=={'name','mesh'}
     mesh=copy.deepcopy(src['meshes'][node['mesh']]);blob=bytearray();views=[];accessors=[];materials=[];textures=[];images=[]
     vm={};am={};mm={}
     def view(index):
@@ -28,10 +27,16 @@ def main():
             m=copy.deepcopy(src['materials'][index]);t=m['pbrMetallicRoughness']['baseColorTexture'];tex=copy.deepcopy(src['textures'][t['index']]);im=copy.deepcopy(src['images'][tex['source']]);im['bufferView']=view(im['bufferView'])
             t['index']=len(textures);tex['source']=len(images);images.append(im);textures.append(tex);mm[index]=len(materials);materials.append(m)
         p['material']=mm[index]
-    doc=dict(asset=dict(version='2.0',generator='DeathWard unchanged Black Creek campfire extraction'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name='SM_Env_CampFire_01',mesh=0)],meshes=[mesh],accessors=accessors,bufferViews=views,buffers=[dict(byteLength=len(blob))],materials=materials,textures=textures,images=images,samplers=src.get('samplers',[]))
+    doc=dict(asset=dict(version='2.0',generator=generator),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(name=label,mesh=0)],meshes=[mesh],accessors=accessors,bufferViews=views,buffers=[dict(byteLength=len(blob))],materials=materials,textures=textures,images=images,samplers=src.get('samplers',[]))
     js=json.dumps(doc,separators=(',',':')).encode();js+=b' '*(-len(js)%4);blob+=b'\0'*(-len(blob)%4)
     result=struct.pack('<III',0x46546c67,2,28+len(js)+len(blob))+struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(blob),0x004e4942)+blob
-    manifest=dict(source='assets/town/town.glb',source_sha256=hashlib.sha256(raw).hexdigest(),source_node='part_0362',label='SM_Env_CampFire_01',town_instance='fireplace-poc',output_sha256=hashlib.sha256(result).hexdigest(),triangles=sum(accessors[p['indices']]['count']//3 for p in mesh['primitives']),adaptation='Unchanged positions, normals, UVs, indices, original material and embedded atlas. Runtime uniform scale fits existing fire radius; particles read the same town.attachments entries.')
+    return result, sum(accessors[p['indices']]['count']//3 for p in mesh['primitives'])
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    raw=SOURCE.read_bytes()
+    result,triangles=extract_mesh(SOURCE,'part_0362','SM_Env_CampFire_01','DeathWard unchanged Black Creek campfire extraction')
+    manifest=dict(source='assets/town/town.glb',source_sha256=hashlib.sha256(raw).hexdigest(),source_node='part_0362',label='SM_Env_CampFire_01',town_instance='fireplace-poc',output_sha256=hashlib.sha256(result).hexdigest(),triangles=triangles,adaptation='Unchanged positions, normals, UVs, indices, original material and embedded atlas. Runtime uniform scale fits existing fire radius; particles read the same town.attachments entries.')
     outputs={'campfire.glb':result,'manifest.json':(json.dumps(manifest,indent=2)+'\n').encode()}
     if not args.check:OUT.mkdir(parents=True,exist_ok=True)
     for name,data in outputs.items():

@@ -188,6 +188,12 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### Canyon rivers and fire
 
+**Canoe on seed 72** — Start `E:\Roughshod\canyon-transfer\canoe\Play Canoe.cmd` for a private copy of a cleared room 2. Press **Esc** to resume, then **E** at the canoe beside the bridge. The camera follows the river to room 8. Step into the room or press **E** again at the shore to go back. **Play Seed 72.cmd** starts at the entrance. On Linux, `python3 scripts/canyon-review.py --site canoe` opens the staged checkpoint. Use `build/deathward --canyon-expedition --short-dev --seed 72 --save "$HOME/roughshod-canoe-72.save"` for a separate run.
+
+Boundary and interior rivers can have canoes between successive rooms with safe landings and a continuous stretch of water. A single river room gets no canoe. Clear the departure room first. Seals stop boarding and a locked passage costs the usual keys once, shared with the walking route. If there is no direct passage, visit the far room on foot first. Quitting during the ride saves your progress. Changing the room size or rebuilding the river recalculates both landings.
+
+Run `ctest --test-dir build -R '^canyon_canoe(s|_game)$' --output-on-failure` with a graphics display. For the seed 72 checkpoint and four camera views use `build/deathward_gds_tests --canoe <output-directory>` with the matching build.
+
 On Windows open `E:\Roughshod\canyon-transfer\bend`. Start **Play Boundary.cmd** for the far bank and waterfall or **Play River.cmd** for the three-room stream. **Play Falls.cmd** starts next to the interior cascade. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site inlet --short-dev`, substituting `ford` or `falls` for the other two views. Each opens a private copy. These [review checkpoints](reports/dust-devils/bend/README.md) skip the approach fights.
 
 Start a fresh campaign with `python3 scripts/canyon-review.py --layout 42-14-110`. **Canyon river** in **Rooms → Size and routes** enables the seeded native course. Light water permits wading. Deep water blocks movement outside the bridge. Use **Apply & rebuild floor** to change the setting and **Save** to export. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice.

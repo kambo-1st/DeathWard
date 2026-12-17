@@ -998,5 +998,14 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
             if(arena.contains(at)) arena.floorCells.insert({x,z});
         }
     arena.rebuildWalls();
+    terrain->mesh.canoes=planCanoes(arena);
+    // Keep the original scattering sequence and clear only the foot of
+    // each landing, including vegetation added at higher density settings.
+    for(const auto &route:terrain->mesh.canoes)
+        for(const auto &landing:route.stops)
+            for(auto &d:terrain->mesh.decorations)
+                if(d.excluded==CanyonDecoration::Exclusion::None &&
+                   planarDistance(d.position,landing.shore)<1.15f+.5f*d.span)
+                    d.excluded=CanyonDecoration::Exclusion::Crossing;
 }
 } // namespace dw

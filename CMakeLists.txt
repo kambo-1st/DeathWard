@@ -195,6 +195,7 @@ add_library(deathward_core
     src/world/CliffWallTopology.cpp
     src/world/CliffFacetRefinement.cpp
     src/world/CanyonRiver.cpp
+    src/world/CanyonCanoe.cpp
     src/world/CanyonRoad.cpp
     src/world/RoomGraph.cpp
     src/combat/PowerupReview.cpp
@@ -214,6 +215,7 @@ add_library(deathward_core
     src/combat/RoomHearts.cpp
     src/combat/PlayerHealth.cpp
     src/combat/Simulation.cpp
+    src/combat/CanoeTravel.cpp
     src/combat/Loot.cpp
     src/combat/ShopProgress.cpp
     src/combat/GrabBags.cpp
@@ -353,6 +355,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/canoe.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/skull.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/bone.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/lantern.glb"
@@ -461,6 +464,7 @@ if(EMSCRIPTEN)
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
         assets/npcs/coin-beggar/miner_01.glb assets/props/actor-models/crate.glb
+        assets/props/actor-models/canoe.glb
         assets/props/actor-models/skull.glb assets/props/actor-models/bone.glb assets/props/actor-models/lantern.glb
         assets/props/actor-models/wheel.glb
         assets/props/actor-models/barrel-cactus.glb assets/props/actor-models/flower-cactus.glb
@@ -1358,6 +1362,7 @@ if(BUILD_TESTING)
     add_test(NAME canyon_crossing COMMAND deathward_gds_tests --canyon-crossing)
     add_test(NAME canyon_encounter COMMAND deathward_gds_tests --canyon-encounter)
     add_test(NAME combat_effects COMMAND deathward_gds_tests --combat-effects)
+    add_test(NAME canyon_canoe_game COMMAND deathward_gds_tests --canoe)
     add_test(NAME canyon_camera COMMAND deathward_gds_tests --canyon-camera)
     add_test(NAME canyon_soil COMMAND deathward_gds_tests --canyon-soil)
     add_test(NAME canyon_dust COMMAND deathward_gds_tests --canyon-dust)
@@ -1379,6 +1384,7 @@ if(BUILD_TESTING)
     target_link_libraries(deathward_canyon_travel_tests PRIVATE deathward_core)
     add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)
     add_test(NAME canyon_fire_walk COMMAND deathward_canyon_travel_tests --fires)
+    add_test(NAME canyon_canoes COMMAND deathward_canyon_travel_tests --canoes)
     add_test(NAME canyon_ford COMMAND deathward_canyon_travel_tests --ford)
     add_test(NAME canyon_river_seams COMMAND deathward_canyon_travel_tests --river-seams)
     add_test(NAME canyon_river_coverage COMMAND deathward_canyon_travel_tests --river-coverage)

@@ -131,6 +131,18 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
                     result.add(sub(l,dz),add(r,dz),sub(r,dz),color);
                 } else {
                     if(ground>1.3f || (mesh.insideSurvey(p) && ground>-.12f))continue;
+                    // Decorative bank stones have no collision. Keep the
+                    // hull clear at both moorings and along each bend.
+                    const float radius=.9f+.5f*std::hypot(size.x,size.z);
+                    if(std::any_of(mesh.canoes.begin(),mesh.canoes.end(),[&](const CanoeRoute &route){
+                        for(const auto &k:route.course)
+                            if(planarDistance(k.position,p)<radius)return true;
+                        for(int side:{0,1}) {
+                            const auto pose=route.pose(side,0);
+                            if(planarDistance(sub(pose.position,mul(pose.forward,1.65f)),p)<radius)return true;
+                        }
+                        return false;
+                    }))continue;
                     auto location=p;location.y=std::max(ground,-.16f);
                     auto fit=[&](Vector3 q) {
                         return add(location,rotateY({q.x*size.x,q.y*size.y,q.z*size.z},yaw));

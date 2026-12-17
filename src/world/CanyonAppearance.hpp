@@ -2,6 +2,7 @@
 #include "world/CanyonTerrain.hpp"
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonFord.hpp"
+#include "world/CanyonCanoe.hpp"
 #include <filesystem>
 #include <memory>
 namespace dw {
@@ -53,6 +54,7 @@ struct CanyonAppearance {
     CanyonTerrain surface;
     std::optional<CanyonCrossing> crossing;
     std::optional<CanyonFord> ford;
+    std::vector<CanoeRoute> canoes;
     // The dry sandstone over the inaccessible head of an interior stream.
     // Kept with the spillway art, outside the bed and its collision index.
     CanyonCrossing::Section spillwayCliff;

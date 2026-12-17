@@ -1,0 +1,8 @@
+{
+  "source": "assets/frontier/town.glb",
+  "source_node": "part_0127",
+  "label": "SM_Prop_Canoe_01",
+  "source_sha256": "3d55bed81ff81654d82bb8126d13d3b734a477a12e7527f3b12c8a5bbb411c19",
+  "output_sha256": "9d87139bad876ff9a1e2619fbb8cda54e3121d168457fd3856bfb413181b935b",
+  "triangles": 586
+}

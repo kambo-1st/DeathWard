@@ -112,6 +112,7 @@ std::unique_ptr<Simulation> loadCrossing(const std::filesystem::path &file,const
     // Reattach the same immutable geometry. Only mutable simulation state comes
     // from disk, including seals, inactive residents and the reward decisions.
     run->arena.canyon=current.arena.canyon;
+    snapshot::require(run->validCanoeTrip(),"Invalid canoe trip");
     SnapshotAccess::rebuild(*run);
     run->arena.profile.name=current.arena.profile.name;
     if(dust)dust->restore(restored);
@@ -146,6 +147,7 @@ ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pendi
     result.run->content=mechanics->withRegularHealthMultiplier(health);
     validate(*result.run,pending);
     if(generated)restoreCanyon(*result.run);
+    snapshot::require(result.run->validCanoeTrip(),"Invalid canoe trip");
     SnapshotAccess::rebuild(*result.run);
     // The derived name is not part of the archive. Match Simulation's
     // floor variant instead of displaying the unmodified region name.

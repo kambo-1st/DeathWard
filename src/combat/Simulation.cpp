@@ -656,6 +656,7 @@ void Simulation::chooseReward(int index) {
     rewardOpen = shopOpen = false;
 }
 void Simulation::enterRoom(int index) {
+    canoeTrip.reset();
     mineArrivalPassage_=-1;
     beggarPool.seen=0;
     chestCollectiblePool.newRoom();
@@ -1081,6 +1082,7 @@ void Simulation::startStress() {
     debugNotice("STRESS / 100 enemies, 600 shots, all five effects", 6);
 }
 void Simulation::interact() {
+    if(canoeTrip || boardCanoe())return;
     cancelMove();
     const auto &site=arena.rooms[size_t(room)];
     if(site.story!=StoryRoom::None&&roomClear&&distance(player.position,site.objective)<2.6f&&arena.sight(player.position,site.objective)) {
@@ -2131,6 +2133,11 @@ void Simulation::updateProjectiles(float dt) {
 void Simulation::step(const Input &input, float dt) {
     if (rewardOpen || shopOpen || letterOpen || storyOpen!=StoryRoom::None || floorExitRequested || finished || dead)
         return;
+    if(canoeTrip) {
+        advanceCanoe(dt);
+        return;
+    }
+    if(input.interact && boardCanoe())return;
     const bool takePill=input.usePill&&!pillUseHeld_;pillUseHeld_=input.usePill;
     const bool leavePill=input.dropPill&&!pillDropHeld_;pillDropHeld_=input.dropPill;
     if(leavePill)dropPill();else if(takePill)usePill();

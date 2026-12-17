@@ -95,6 +95,7 @@ class Renderer {
         floorHazardModels_.unload();
         pedestalModel_.unload();
         lanternPostModel_.unload();
+        canoeModel_.unload();
         shopDebrisModel_.unload();
         storyPropModels_.unload();
         bombModels_.unload();
@@ -142,6 +143,7 @@ class Renderer {
     FloorHazardModels floorHazardModels_;
     PedestalModel pedestalModel_;
     StaticPropModel lanternPostModel_;
+    StaticPropModel canoeModel_;
     StaticPropModel shopDebrisModel_;
     StoryPropModels storyPropModels_;
     BombModels bombModels_;

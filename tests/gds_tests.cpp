@@ -42,6 +42,87 @@ void configure(Game &game,std::optional<uint64_t> seed=std::nullopt,bool develop
     game.seedText=seed?std::to_string(*seed):exhibitionSeed();game.enableExhibition(development);
     check(game.run&&game.error.empty(),"demo starts an ordinary expedition: "+game.error);
 }
+void canoeGame(const std::filesystem::path &directory,const std::filesystem::path &captures) {
+    const auto path=directory/"canoe.save";
+    auto game=std::make_unique<Game>(path);
+    game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    game->rememberBalancePreset();
+    game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    game->seedText="72";
+    game->enableCanyonExpedition(true);
+    auto &run=*game->run;
+    const auto &routes=run.arena.canyon->basin()->canoes;
+    check(routes.size()==1,"one canoe on seed 72");
+    const auto &route=routes.front();
+    const int from=route.side(1);
+    check(from>=0 && route.stops[1-from].room==7,"river connects rooms 2 and 8");
+    const auto departure=route.stops[from].shore,arrival=route.stops[1-from].shore;
+    run.jumpDebug(1,false);
+    if(!run.roomClear)run.clearRoomDebug();
+    run.walkWithoutInteraction(departure);
+    for(int tick=0;tick<600 && run.moveDestination();++tick)run.step({});
+    check(distance(run.player.position,departure)<.6f && run.canoePrompt().starts_with("E / CANOE"),
+          "walk from room centre to a reachable boarding point");
+    game->perform(Action::Quit);
+    if(!captures.empty()) {
+        std::filesystem::create_directories(captures);
+        std::filesystem::copy_file(path,captures/"canoe.save",std::filesystem::copy_options::overwrite_existing);
+    }
+    game=std::make_unique<Game>(path);
+    check(game->paused && game->run && !game->run->godMode,"reopen playable landing");
+    game->enableCanyonExpedition(true);
+    game->perform(Action::Resume);
+    auto renderer=std::make_unique<Renderer>();
+    auto frame=[&](const std::string &name) {
+        if(captures.empty())return;
+        game->updateCamera(10);
+        BeginDrawing();
+        renderer->draw(*game);
+        CanyonCliffCapture::frame(captures/(name+".png"));
+    };
+    frame("departure");
+    Input board;
+    board.interact=true;
+    game->advanceRun(Tick,board);
+    check(game->run->canoeTrip.has_value(),"board using interact");
+    for(int i=0;i<80;++i)game->advanceRun(Tick,{});
+    frame("falls");
+    const auto position=game->run->player.position;
+    const auto elapsed=game->run->canoeTrip.value().elapsed;
+    const auto keys=game->run->keys;
+    game->perform(Action::Quit);
+    game=std::make_unique<Game>(path);
+    check(game->paused && game->run && game->run->canoeTrip &&
+          game->run->canoeTrip->elapsed==elapsed && distance(position,game->run->player.position)<.001f,
+          "exact midstream save and reload");
+    game->enableCanyonExpedition(true);
+    game->perform(Action::Resume);
+    for(int i=0;i<75;++i)game->advanceRun(Tick,{});
+    frame("midstream");
+    const auto finish=[&]() {
+        for(int i=0;i<500 && game->run->canoeTrip;++i)game->advanceRun(Tick,{});
+        check(!game->run->canoeTrip && game->error.empty(),"finish trip");
+    };
+    finish();
+    auto &s=*game->run;
+    check(s.room==7 && s.rooms[7].visited && distance(s.player.position,arrival)<.01f &&
+          s.canoePrompt().starts_with("E / CANOE"),"arrive on the other shore");
+    frame("arrival");
+    const auto target=add(s.arena.rooms[7].center,mul(unit(sub(arrival,s.arena.rooms[7].center)),3.f));
+    const auto walk=[&](Vector3 p) {
+        s.walkWithoutInteraction(p);
+        for(int i=0;i<600 && s.moveDestination();++i)s.step({});
+        check(distance(s.player.position,p)<.65f,"walk to and from far room");
+    };
+    walk(target);
+    walk(arrival);
+    game->advanceRun(Tick,board);
+    check(s.canoeTrip.has_value(),"return trip available");
+    finish();
+    check(s.room==1 && s.keys==keys && !s.godMode && distance(s.player.position,departure)<.01f,
+          "return with ordinary room state and no duplicate charge");
+    std::cout<<"PASS seed 72, both banks reachable, boarding, midstream save and return\n";
+}
 void combatEffects(const std::filesystem::path &directory,const std::filesystem::path &captures) {
     Game game(directory/"combat-effects.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -226,6 +307,12 @@ int main(int argc,char **argv) {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if(argc>1 && std::string_view(argv[1])=="--canoe") {
+            canoeGame(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1 && std::string_view(argv[1])=="--combat-effects") {
             combatEffects(directory,argc>2 ? argv[2] : "");
             CloseWindow();

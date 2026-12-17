@@ -1591,6 +1591,7 @@ std::string Game::expeditionNotice() const {
     if(!run)return {};
     if(run->carriedBomb())return "LIT BOMB / THROW OR PLACE";
     if(const auto warning=run->demolitionWarning();!warning.empty())return warning;
+    if(const auto prompt=run->canoePrompt();!prompt.empty())return prompt;
     const bool visible=run->messageTime>0&&
         (run->messageKind==MessageKind::Notice||
          (run->messageKind==MessageKind::Debug&&debug&&debugPanelOpen));

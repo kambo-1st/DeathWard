@@ -930,6 +930,11 @@ struct ChainLog {
     std::string reason;
     uint64_t suppressed = 1;
 };
+struct CanoeTrip {
+    int route, from;
+    float elapsed;
+    Vector3 departure;
+};
 struct Input {
     Vector3 movement{}, aim{0, 0.85f, 0};
     // Directional controls keep their world-space heading while the player moves.
@@ -1530,6 +1535,9 @@ class Simulation {
     bool hasSourceBoss(int index) const;
     void admitBossPedestal();
     void startStress();
+    std::optional<CanoeTrip> canoeTrip;
+    std::string canoePrompt() const;
+    bool validCanoeTrip() const;
     void interact();
     void openShop();
     void closeShop();
@@ -1836,6 +1844,9 @@ class Simulation {
     void resolveMonsterBodies(float dt);
     void requestMove(Vector3 target, bool interactAtDestination = true);
     void cancelMove();
+    int nearbyCanoe() const;
+    bool boardCanoe();
+    void advanceCanoe(float dt);
     bool accept(Event event);
     void process(const Event &event);
     void createProjectile(const Event &event);
