@@ -42,6 +42,105 @@ void configure(Game &game,std::optional<uint64_t> seed=std::nullopt,bool develop
     game.seedText=seed?std::to_string(*seed):exhibitionSeed();game.enableExhibition(development);
     check(game.run&&game.error.empty(),"demo starts an ordinary expedition: "+game.error);
 }
+void combatEffects(const std::filesystem::path &directory,const std::filesystem::path &captures) {
+    Game game(directory/"combat-effects.save");
+    game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+    game.rememberBalancePreset();
+    game.visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+    game.seedText="72";
+    game.enableExhibition(true,60,true,true,true);
+    check(game.run && game.run->arena.isCanyonFloor() && !game.paused,"seed 72 start "+game.error);
+    Renderer renderer;
+    const auto compare=[&](const std::string &name) {
+        game.updateCamera(10);
+        auto &settings=game.visualSettings.combatEffects;
+        const auto on=settings;
+        const auto before=snapshot(game);
+        const auto render=[&](const std::string &suffix) {
+            BeginDrawing();
+            renderer.draw(game);
+            rlDrawRenderBatchActive();
+            Image image=LoadImageFromScreen();
+            EndDrawing();
+            if(!captures.empty()) {
+                std::filesystem::create_directories(captures);
+                check(ExportImage(image,(captures/(name+suffix+".png")).string().c_str()),"export "+name);
+            }
+            return image;
+        };
+        settings.dodge.intensity=settings.hit.intensity=settings.death.intensity=0;
+        auto off=render("-off");
+        settings=on;
+        auto active=render("");
+        const auto a=LoadImageColors(off),b=LoadImageColors(active);
+        size_t changed=0;
+        for(int i=0;i<off.width*off.height;++i)
+            if(std::abs(a[i].r-b[i].r)+std::abs(a[i].g-b[i].g)+std::abs(a[i].b-b[i].b)>20) ++changed;
+        UnloadImageColors(a);UnloadImageColors(b);UnloadImage(off);UnloadImage(active);
+        std::cout<<name<<" changed pixels "<<changed<<std::endl;
+        check(changed>12 && snapshot(game)==before,"visible effect with unchanged simulation for "+name);
+    };
+    for(bool moving:{false,true}) {
+        game.restartExhibition(false);
+        game.update(Tick);
+        auto &s=*game.run;
+        Input in;
+        in.aimDirection=Vector3{1,0,0};
+        if(moving)in.movement=*in.aimDirection;
+        auto coarse=std::make_unique<Simulation>(s);
+        for(int i=0;i<12;++i) {
+            in.dodge=i==0;
+            s.step(in);
+            if(i%2==0)coarse->step(in,2*Tick);
+        }
+        check(s.player.dodgeMoving==moving && s.combatBursts.size()==12 &&
+              coarse->combatBursts.size()==s.combatBursts.size(),"fixed dodge emission");
+        for(size_t i=0;i<s.combatBursts.size();++i) {
+            const auto &b=s.combatBursts[i];
+            check(b.kind==CombatBurst::Dodge && b.dust==(i%4==0) &&
+                  std::abs(b.age-coarse->combatBursts[i].age)<1e-5f,"dodge pulse age and dust cadence");
+        }
+        compare(moving?"slide":"standing");
+        for(int i=0;i<70;++i)s.step({});
+        check(s.combatBursts.empty(),"dodge effects expire");
+    }
+    game.restartExhibition(false);
+    game.update(Tick);
+    auto &s=*game.run;
+    // Isolate one real shooter on the quiet starting pad. Use the actual gun,
+    // projectile collision and ordinary damage/kill path for both frames.
+    const auto target=s.spawnMonster(monsterId(12),add(s.player.position,{4,0,0}));
+    auto *enemy=s.findEnemy(target);
+    check(enemy && enemy->alive,"spawn a target");
+    enemy->cooldown=10;
+    Event blocked;
+    blocked.type=EventType::Damage;blocked.damage=0;blocked.target=target;blocked.position=enemy->position;
+    s.queueRoot(blocked);s.drainEvents();
+    check(s.combatBursts.empty(),"zero damage produces no hit");
+    const auto kills=s.stats.kills;
+    bool hit=false;
+    for(int i=0;i<240 && s.stats.kills==kills;++i) {
+        const auto *body=s.findEnemy(target);
+        check(body && body->alive,"live target");
+        Input shot;shot.aim=body->position;shot.fire=true;
+        s.step(shot);
+        if(!hit && !s.combatBursts.empty() && s.stats.kills==kills) {
+            check(s.combatBursts.size()==1 && s.combatBursts.front().kind==CombatBurst::Hit,"one hit");
+            hit=true;
+            for(int j=0;j<4;++j)s.step({});
+            compare("hit");
+        }
+    }
+    check(hit && s.stats.kills==kills+1 && s.combatBursts.size()>=2 &&
+          s.combatBursts[s.combatBursts.size()-2].kind==CombatBurst::Hit &&
+          s.combatBursts.back().kind==CombatBurst::Death,"lethal hit adds a kill burst");
+    for(int j=0;j<6;++j)s.step({});
+    compare("kill");
+    auto saved=snapshot(game);
+    s.combatBursts.clear();
+    check(snapshot(game)==saved,"transient effects do not enter a save");
+    std::cout<<"PASS combat effects, both dodges, fixed clock, real projectile hit and kill, rendering and saves\n";
+}
 void catalog(const std::filesystem::path &directory,uint64_t first=2,uint64_t last=2) {
     for(uint64_t seed=first;seed<=last;++seed) {
         Game game(directory/("seed-"+std::to_string(seed)+".save"));configure(game,seed);
@@ -127,6 +226,12 @@ int main(int argc,char **argv) {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if(argc>1 && std::string_view(argv[1])=="--combat-effects") {
+            combatEffects(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if((argc==2 || argc==3) && std::string_view(argv[1])=="--canyon-treads") {
             junction::stairReview(directory,argc==3?argv[2]:"");
             CloseWindow();

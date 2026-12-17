@@ -1350,6 +1350,9 @@ class Simulation {
     std::vector<Projectile> projectiles;
     std::vector<VisualEffect> visuals;
     std::vector<ParticleBurst> particleBursts;
+    // Transient only. Recording these must never evict muzzle/explosion bursts
+    // or advance either the gameplay RNG or the saved particle counter.
+    std::vector<CombatBurst> combatBursts;
     std::vector<Hazard> hazards;
     std::vector<SuppliedBomb> suppliedBombs;
     std::vector<EnemyBomb> enemyBombs,pendingEnemyBombs;
@@ -1616,6 +1619,8 @@ class Simulation {
     void spawnFloorStatue(const EncounterPlan &plan);
     uint64_t seed_, runId_, nextEntity_ = 1, nextChain_ = 1;
     uint32_t nextParticle_ = 1; // Cosmetic stream: never consumes gameplay RNG.
+    uint32_t nextCombatBurst_ = 1;
+    void combatBurst(CombatBurst::Kind kind, Vector3 position, bool dust = false);
     bool canyonRiver_ = true, debugVictory_ = false;
     WorldState startingWorld_;
     std::deque<Event> queue_;

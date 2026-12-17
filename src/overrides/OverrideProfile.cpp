@@ -30,6 +30,16 @@ double displayPercent(float value) {
     std::from_chars(buf,result.ptr,decimal);
     return std::round(decimal*100000000.)/1000000.;
 }
+template<BurstStyle CombatEffects::*group, int BurstStyle::*field>
+constexpr OverrideSetting effectField(const char *id, const char *label, const char *section,
+                                      const char *help, int low, int high) {
+    return {id, "View", label, "combat particles sparks dust glow flecks debris", help,
+        field == &BurstStyle::count ? "cubes" : "%", "After Apply, visuals only",
+        OverrideValueKind::Integer, double(low), double(high), 1, nullptr, nullptr, nullptr,
+        section, "", false, false, 0, nullptr,
+        +[](const OverrideView &v) -> double { return (v.combatEffects.*group).*field; },
+        +[](OverrideView &v, double x) { (v.combatEffects.*group).*field = int(x); }};
+}
 constexpr std::array registry{
     OverrideSetting{"player_speed","Player & weapons","Movement speed","walk move speed player", "Base walking speed. Higher values move faster; owned-item modifiers still apply. Eight-direction controls and dodge are unchanged.","stat","Next movement step",decimal,.1,2,.01,&BalancePreset::playerSpeed,nullptr,nullptr,"Movement and shooting"},
     OverrideSetting{"tears_per_second","Player & weapons","Fire rate","tears shooting frequency attacks", "Base shots per second. Higher values fire more often. Owned items still modify the rate; the current cooldown finishes normally.","shots/sec","Next firing cooldown",decimal,.1,10,.01,&BalancePreset::tearsPerSecond,nullptr,nullptr,"Movement and shooting"},
@@ -185,7 +195,43 @@ constexpr std::array registry{
     OverrideSetting{"view.style","View","Visual style","style rendering presentation","Selects the existing rendering treatment. Some styles alter color, lighting or post-processing. Scene assets, collision and gameplay values stay unchanged.","","After Apply; rendering only",OverrideValueKind::Choice,0,16,1,nullptr,nullptr,nullptr,"Style and weather","Original|Cel-shaded|Western comic|Painted frontier|Wanted poster|Western noir|Retro 3D|Woodcut - linocut|Watercolor|Colored pencil|Ink wash|Miniature diorama|Spaghetti Western|CRT arcade|Spectral frontier|Sumi-e frontier|Matte frontier",false,false,0,nullptr,+[](const OverrideView&v)->double{return int(v.style);},+[](OverrideView&v,double x){v.style=VisualStyle(int(x));}},
     OverrideSetting{"view.sandstorm","View","Sandstorm","sandstorm rendering presentation","Enables the existing visual dust storm. It blends in or out while the renderer advances. This does not change enemy AI, room contents or collision.","","After Apply; rendering only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Style and weather","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.sandstorm;},+[](OverrideView&v,double x){v.sandstorm=bool(x);}},
     OverrideSetting{"view.fps_mode","View","Frame limit","fps_mode rendering presentation","Limited uses the typed rendering cap. Uncapped removes the requested limiter; driver, display and scene cost can still limit actual FPS. Simulation timing stays fixed.","","After Apply; rendering only",OverrideValueKind::Choice,0,1,1,nullptr,nullptr,nullptr,"Performance","Limited|Uncapped",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.frameCap==0?1:0;},+[](OverrideView&v,double x){if(x==1)v.frameCap=0;else if(v.frameCap==0)v.frameCap=60;}},
-    OverrideSetting{"view.fps_cap","View","FPS cap","fps_cap rendering presentation","Maximum requested rendered frames per second in Limited mode, from 1 to 1000. Lower can save rendering work; higher cannot guarantee that rate. Use Uncapped for performance testing.","frames/sec","After Apply; rendering only",OverrideValueKind::Integer,1,1000,1,nullptr,nullptr,nullptr,"Performance","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.frameCap;},+[](OverrideView&v,double x){v.frameCap=int(x);}}
+    OverrideSetting{"view.fps_cap","View","FPS cap","fps_cap rendering presentation","Maximum requested rendered frames per second in Limited mode, from 1 to 1000. Lower can save rendering work; higher cannot guarantee that rate. Use Uncapped for performance testing.","frames/sec","After Apply; rendering only",OverrideValueKind::Integer,1,1000,1,nullptr,nullptr,nullptr,"Performance","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.frameCap;},+[](OverrideView&v,double x){v.frameCap=int(x);}},
+    effectField<&CombatEffects::dodge, &BurstStyle::count>(
+        "view.dodge_count", "Dodge particle count", "Dodge effects",
+        "Sandy flecks per 60 Hz dodge pulse, moving or standing. Zero leaves just the dust.", 0, 8),
+    effectField<&CombatEffects::dodge, &BurstStyle::intensity>(
+        "view.dodge_intensity_percent", "Dodge intensity", "Dodge effects",
+        "Opacity of the dust and flecks. Set to zero to switch this effect off.", 0, 100),
+    effectField<&CombatEffects::dodge, &BurstStyle::size>(
+        "view.dodge_size_percent", "Dodge size", "Dodge effects",
+        "Visual size of the dust and flecks. Collision and damage stay unchanged.", 25, 200),
+    effectField<&CombatEffects::dodge, &BurstStyle::lifetime>(
+        "view.dodge_lifetime_percent", "Dodge lifetime", "Dodge effects",
+        "Dust lasts 480 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200),
+    effectField<&CombatEffects::hit, &BurstStyle::count>(
+        "view.hit_count", "Enemy hit particle count", "Enemy hit effects",
+        "Sparks on each damaging hit, including a killing blow. Zero leaves the flash.", 0, 48),
+    effectField<&CombatEffects::hit, &BurstStyle::intensity>(
+        "view.hit_intensity_percent", "Enemy hit intensity", "Enemy hit effects",
+        "Opacity of the impact flash and sparks. Set to zero to switch this effect off.", 0, 100),
+    effectField<&CombatEffects::hit, &BurstStyle::size>(
+        "view.hit_size_percent", "Enemy hit size", "Enemy hit effects",
+        "Visual size of the impact flash and sparks. Collision and damage stay unchanged.", 25, 200),
+    effectField<&CombatEffects::hit, &BurstStyle::lifetime>(
+        "view.hit_lifetime_percent", "Enemy hit lifetime", "Enemy hit effects",
+        "The hit flash lasts 180 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200),
+    effectField<&CombatEffects::death, &BurstStyle::count>(
+        "view.death_count", "Enemy death particle count", "Enemy death effects",
+        "Extra debris when a kill is confirmed. Zero keeps the larger flash.", 0, 48),
+    effectField<&CombatEffects::death, &BurstStyle::intensity>(
+        "view.death_intensity_percent", "Enemy death intensity", "Enemy death effects",
+        "Opacity of the extra flash and debris. Set to zero to switch this effect off.", 0, 100),
+    effectField<&CombatEffects::death, &BurstStyle::size>(
+        "view.death_size_percent", "Enemy death size", "Enemy death effects",
+        "Visual size of the extra flash and debris. Collision and damage stay unchanged.", 25, 200),
+    effectField<&CombatEffects::death, &BurstStyle::lifetime>(
+        "view.death_lifetime_percent", "Enemy death lifetime", "Enemy death effects",
+        "The death flash lasts 340 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200)
 };
 void require(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
 void keys(const Json &j,std::initializer_list<const char*> names) {
@@ -193,15 +239,39 @@ void keys(const Json &j,std::initializer_list<const char*> names) {
     for(auto n:names)require(j.contains(n),"Missing override field");
 }
 Json viewJson(const OverrideView &v) {
-    return {{"vegetation_percent",v.vegetation},{"shot_size_percent",v.shotSize},{"fps_cap",v.frameCap},
+    Json result={{"vegetation_percent",v.vegetation},{"shot_size_percent",v.shotSize},{"fps_cap",v.frameCap},
         {"ground_detail",v.groundDetail},{"visual_helpers",v.visualHelpers},{"sandstorm",v.sandstorm},{"style",visualStyleSlug(v.style)}};
+    // Keep exports with the default effects readable by earlier View builds.
+    if(v.combatEffects != CombatEffects{}) {
+        const auto encode=[](const BurstStyle &s) {
+            return Json{{"count",s.count},{"intensity_percent",s.intensity},
+                        {"size_percent",s.size},{"lifetime_percent",s.lifetime}};
+        };
+        const auto &fx=v.combatEffects;
+        result["combat_effects"]={{"dodge",encode(fx.dodge)},{"hit",encode(fx.hit)},{"death",encode(fx.death)}};
+    }
+    return result;
 }
 OverrideView readView(const Json &j) {
-    keys(j,{"vegetation_percent","shot_size_percent","fps_cap","ground_detail","visual_helpers","sandstorm","style"});
+    OverrideView v;
+    if(j.contains("combat_effects")) {
+        keys(j,{"vegetation_percent","shot_size_percent","fps_cap","ground_detail","visual_helpers","sandstorm","style","combat_effects"});
+        const auto &fx=j.at("combat_effects");
+        keys(fx,{"dodge","hit","death"});
+        const auto decode=[](const Json &s) {
+            keys(s,{"count","intensity_percent","size_percent","lifetime_percent"});
+            for(const auto &n:s)
+                require(n.is_number_integer() && n.get<double>()>=0 && n.get<double>()<=200,
+                        "Combat effect values must be whole numbers in range");
+            return BurstStyle{s.at("count").get<int>(),s.at("intensity_percent").get<int>(),
+                              s.at("size_percent").get<int>(),s.at("lifetime_percent").get<int>()};
+        };
+        v.combatEffects={decode(fx.at("dodge")),decode(fx.at("hit")),decode(fx.at("death"))};
+    } else keys(j,{"vegetation_percent","shot_size_percent","fps_cap","ground_detail","visual_helpers","sandstorm","style"});
     for(auto key:{"vegetation_percent","shot_size_percent","fps_cap"})require(j.at(key).is_number_integer()&&j.at(key).get<double>()>=0&&j.at(key).get<double>()<=1000,"View counts must be whole numbers in range");
     for(auto key:{"ground_detail","visual_helpers","sandstorm"})require(j.at(key).is_boolean(),"View switches must be true or false");
     require(j.at("style").is_string(),"View style must be a named style");const auto style=parseVisualStyle(j.at("style").get<std::string>());require(style.has_value(),"Unsupported View style");
-    OverrideView v;v.vegetation=j.at("vegetation_percent").get<int>();v.shotSize=j.at("shot_size_percent").get<int>();v.frameCap=j.at("fps_cap").get<int>();
+    v.vegetation=j.at("vegetation_percent").get<int>();v.shotSize=j.at("shot_size_percent").get<int>();v.frameCap=j.at("fps_cap").get<int>();
     v.groundDetail=j.at("ground_detail").get<bool>();v.visualHelpers=j.at("visual_helpers").get<bool>();v.sandstorm=j.at("sandstorm").get<bool>();v.style=*style;v.validate();return v;
 }
 std::string number(double v){char b[64];auto r=std::to_chars(b,b+64,v);return {b,r.ptr};}

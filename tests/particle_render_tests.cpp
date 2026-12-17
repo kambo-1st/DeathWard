@@ -109,9 +109,44 @@ int main() {
         check(effects.count("woodchip")>0 && effects.count("spark")>0 && effects.count("flesh")>0,
               "Wood atlas, sparks and enemy hit puffs render");
         ExportImage(impacts,"artifacts/particle-impacts.png");
-        for(auto picture:{plain,blast,blastRepeat,coverOff,coverOn,impacts})UnloadImage(picture);
+        for(auto picture:{blast,blastRepeat,coverOff,coverOn,impacts})UnloadImage(picture);
         mission.particleBursts.clear();effects.prepareMission(mission,combatCamera,{0,1,0});
         check(effects.count("canyondust")==0,"Mine has no canyon weather");
+        const Vector3 at{0,.85f,0},contact{.3f,.85f,0};
+        mission.combatBursts={{CombatBurst::Dodge,at,at,1,.08f,true},
+                              {CombatBurst::Hit,contact,contact,2,.08f},
+                              {CombatBurst::Death,at,contact,3,.08f}};
+        auto visible=combatRender(true,false),again=combatRender(true,false);
+        check(changed(visible,again)==0,"Effects render deterministically");
+        check(changed(visible,plain)>100,"Combat effects are visible");
+        check(effects.count("dodge-dust")==1 && effects.count("dodge-fleck")==2 &&
+              effects.count("hit-glow")==1 && effects.count("hit-spark")==6 &&
+              effects.count("death-glow")==1 && effects.count("death-debris")==16,"Combat burst counts");
+        check(distance(effects.bounds("hit-glow")->min,{.3f,1.25f,0})<1e-5f &&
+              distance(effects.bounds("death-glow")->min,effects.bounds("hit-glow")->min)<1e-5f,
+              "Killing blow keeps both flashes at the contact point");
+        auto hidden=combatRender(true,true),wall=combatRender(false,true);
+        check(changed(hidden,wall)==0,"Wall occludes all combat effects");
+        effects.combatSettings.dodge.intensity=effects.combatSettings.hit.intensity=effects.combatSettings.death.intensity=0;
+        auto disabled=combatRender(true,false);
+        check(changed(plain,disabled)==0 && !effects.particleCount(),"Zero intensity removes all three layers");
+        for(auto image:{plain,visible,again,hidden,wall,disabled})UnloadImage(image);
+        effects.combatSettings={};
+        const auto prepareAge=[&](float age){
+            for(auto &b:mission.combatBursts)b.age=age;
+            effects.prepareMission(mission,combatCamera,{0,1,0});
+        };
+        prepareAge(.181f);
+        check(!effects.count("hit-glow") && effects.count("death-glow")==1,"Short hit flash expires first");
+        prepareAge(.341f);
+        check(!effects.count("death-glow") && effects.count("dodge-dust")==1,"Dust outlives death flash");
+        prepareAge(.481f);
+        check(!effects.particleCount(),"All standard bursts have expired");
+        effects.combatSettings.hit={12,100,150,200};
+        prepareAge(.22f);
+        check(effects.count("hit-glow")==1 && effects.count("hit-spark")==12,"Live count and lifetime changes");
+        effects.combatSettings={};
+        mission.combatBursts.clear();
         Simulation canyon(1866,1,{},MissionTheme::Canyon);
         auto canyonCamera=combatCamera;canyonCamera.target=canyon.player.position;
         canyonCamera.position=add(canyon.player.position,{9,10,14});

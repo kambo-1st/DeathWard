@@ -3954,6 +3954,7 @@ Action Renderer::drawContent(const Game &game) {
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
     shotSize = game.visualSettings.shotSize;
+    missionEffects_.combatSettings = game.visualSettings.combatEffects;
     if (game.screen == Screen::Hub || game.screen == Screen::Expedition) {
         const float step = std::clamp(GetFrameTime(), 0.f, .1f) * .65f;
         sandstormStrength_ += std::clamp((game.sandstorm ? 1.f : 0.f) - sandstormStrength_, -step, step);

@@ -8,6 +8,7 @@ namespace dw {
 OverrideView Game::currentOverrideView() const {
     OverrideView v;v.vegetation=visualSettings.vegetation;v.shotSize=visualSettings.shotSize;
     v.groundDetail=visualSettings.groundDetail;v.visualHelpers=visualSettings.visualHelpers;
+    v.combatEffects=visualSettings.combatEffects;
     v.style=visualStyle;v.sandstorm=sandstorm;v.frameCap=exhibition?exhibition->frameCap:60;return v;
 }
 void Game::applyOverrideView(const OverrideView &v) {

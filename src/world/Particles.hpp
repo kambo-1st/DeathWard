@@ -9,6 +9,15 @@ struct ParticleBurst {
     float age = 0, scale = 1;
     uint32_t seed = 1;
 };
+// Short-lived presentation cues, independent of the saved particle stream.
+// Positions use the same body centre convention as the simulation.
+struct CombatBurst {
+    enum Kind { Dodge, Hit, Death } kind;
+    Vector3 position, impact;
+    uint32_t seed;
+    float age = 0;
+    bool dust = false;
+};
 enum class ParticleKind { Mesh, Billboard, Additive };
 struct ParticleKey {
     float time = 0, value = 0, inSlope = 0, outSlope = 0;

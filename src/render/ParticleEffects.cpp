@@ -234,18 +234,60 @@ void ParticleEffects::append(size_t emitter, const ParticleSample &p, Vector3 po
 }
 size_t ParticleEffects::count(const std::string &emitter) const {
     return size_t(std::count_if(particles_.begin(),particles_.end(),[&](const auto &p) {
-        return library_.emitters[p.emitter].name == emitter;
+        return p.effect ? emitter == p.effect : library_.emitters[p.emitter].name == emitter;
     }));
 }
 std::optional<Box> ParticleEffects::bounds(const std::string &emitter) const {
     std::optional<Box> result;
     for (const auto &p : particles_) {
-        if (library_.emitters[p.emitter].name != emitter) continue;
+        if (p.effect ? emitter != p.effect : library_.emitters[p.emitter].name != emitter) continue;
         if (!result) result = Box{p.position,p.position};
         result->min = Vector3Min(result->min,p.position);
         result->max = Vector3Max(result->max,p.position);
     }
     return result;
+}
+void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
+    const bool dodge = burst.kind == CombatBurst::Dodge, death = burst.kind == CombatBurst::Death;
+    const auto &style = dodge ? combatSettings.dodge : death ? combatSettings.death : combatSettings.hit;
+    if (!style.intensity) return;
+    const float t = burst.age * 100.f / style.lifetime;
+    if (t >= .48f) return;
+    const auto emit = [&](DrawParticle::Kind kind, const char *name, Vector3 pos, float size, Color tint) {
+        if (particles_.size() >= 4096) return;
+        tint.a = static_cast<unsigned char>((int(tint.a)*style.intensity + 50)/100);
+        particles_.push_back({0, {}, pos, tint, size * style.size * .01f, 10.f*t*RAD2DEG,
+                              -Vector3Transform(pos,view).z, kind, name});
+    };
+    // Sample Dust Devils' smoke, burst and effect trajectories from age.
+    // A redraw (including while paused) cannot advance the cosmetic stream.
+    Random rng(burst.seed);
+    constexpr float body = .85f; // relative to the local walk surface, including raised decks
+    if (dodge && burst.dust) {
+        const Vector3 drift{rng.real(-1,1),.6f,rng.real(-1,1)};
+        auto pos = add(burst.position,mul(drift,t));
+        pos.y += .23f - body;
+        emit(DrawParticle::Dust, "dodge-dust", pos, 1.6f*(1.f-t/.48f), {255,207,147,97});
+    } else if (!dodge) {
+        const float life = death ? .34f : .18f;
+        auto pos = burst.impact;
+        pos.y += 1.25f - body;
+        if (t < life)
+            emit(DrawParticle::Glow, death ? "death-glow" : "hit-glow", pos,
+                 (death ? 4.8f : 3.f)*(1.f-t/life), death ? Color{255,83,12,205} : Color{255,189,76,200});
+    }
+    constexpr Color sand[] = {{252,211,142,255},{209,145,78,255},{164,94,47,255}};
+    constexpr Color sparks[] = {{255,245,196,255},{255,199,62,255},{255,140,38,255}};
+    constexpr Color debris[] = {{166,65,21,255},{111,33,26,255},{73,42,30,255}};
+    for (int i=0; i<style.count && particles_.size()<4096; ++i) {
+        const Vector3 velocity{rng.real(-4,4),rng.real(0,5),rng.real(-4,4)};
+        if (t >= rng.real(.14f,.42f)) continue;
+        auto pos = add(burst.position,mul(velocity,t));
+        // Closed form of the source's velocity-first gravity step at 60 Hz.
+        pos.y += 1.f - body - 7.f*t*(t+Tick);
+        emit(DrawParticle::Cube, dodge ? "dodge-fleck" : death ? "death-debris" : "hit-spark",
+             pos, .13f, (dodge ? sand : death ? debris : sparks)[i%3]);
+    }
 }
 void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle,
                                      float sandstorm, const std::vector<AttachedFire> &burning) {
@@ -312,26 +354,28 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
                 appendBound({0,a,transform,seedFor(identity,a),{}},view);
         }
     }
-    if (run.arena.isCanyonJunction()) {
-        if(!soft_.id) {
-            // The shared radial alpha stops used by main.js paint(128).
-            Image glow=GenImageColor(128,128,WHITE);
-            auto *pixels=static_cast<Color *>(glow.data);
-            for(int y=0;y<128;++y) for(int x=0;x<128;++x) {
-                const float r=std::min(1.f,std::hypot(x-63.5f,y-63.5f)/64.f);
-                const float a=r<.26f?std::lerp(1.f,.68f,r/.26f):
-                    r<.58f?std::lerp(.68f,.22f,(r-.26f)/.32f):std::lerp(.22f,0.f,(r-.58f)/.42f);
-                // CanvasTexture returns transparent black outside the disc.
-                // RGB and alpha are filtered independently in its mip chain.
-                const auto opacity=static_cast<unsigned char>(std::lround(255*a));
-                pixels[y*128+x]=opacity?Color{255,255,255,opacity}:BLANK;
-            }
-            soft_=LoadTextureFromImage(glow);
-            UnloadImage(glow);
-            SetTextureWrap(soft_,TEXTURE_WRAP_CLAMP);
-            GenTextureMipmaps(&soft_);
-            SetTextureFilter(soft_,TEXTURE_FILTER_TRILINEAR);
+    if (!soft_.id && (run.arena.isCanyonJunction() || !run.combatBursts.empty())) {
+        // The shared radial alpha stops used by main.js paint(128).
+        Image glow=GenImageColor(128,128,WHITE);
+        auto *pixels=static_cast<Color *>(glow.data);
+        for(int y=0;y<128;++y) for(int x=0;x<128;++x) {
+            const float r=std::min(1.f,std::hypot(x-63.5f,y-63.5f)/64.f);
+            const float a=r<.26f?std::lerp(1.f,.68f,r/.26f):
+                r<.58f?std::lerp(.68f,.22f,(r-.26f)/.32f):std::lerp(.22f,0.f,(r-.58f)/.42f);
+            // CanvasTexture returns transparent black outside the disc.
+            // RGB and alpha are filtered independently in its mip chain.
+            const auto opacity=static_cast<unsigned char>(std::lround(255*a));
+            pixels[y*128+x]=opacity?Color{255,255,255,opacity}:BLANK;
         }
+        soft_=LoadTextureFromImage(glow);
+        UnloadImage(glow);
+        SetTextureWrap(soft_,TEXTURE_WRAP_CLAMP);
+        GenTextureMipmaps(&soft_);
+        SetTextureFilter(soft_,TEXTURE_FILTER_TRILINEAR);
+    }
+    for (auto it=run.combatBursts.rbegin(); it!=run.combatBursts.rend() && particles_.size()<4096; ++it)
+        if (distance(it->position,camera.target) <= 80) appendCombat(*it,view);
+    if (run.arena.isCanyonJunction()) {
         dustReady_=false;
     } else if (run.arena.theme == MissionTheme::Canyon && run.arena.canyon) {
         if (!dustReady_ || dustSeed_ != run.arena.visualSeed || dustRoomCount_ != run.arena.roomCount()) {
@@ -442,12 +486,28 @@ void ParticleEffects::drawLanterns(const Camera3D &camera,const std::vector<Cany
 }
 void ParticleEffects::draw(const Camera3D &camera) {
     if (particles_.empty()) return;
+    const auto view = GetCameraMatrix(camera);
+    const Vector3 screenUp{view.m1, view.m5, view.m9};
     rlDrawRenderBatchActive();
     rlDisableDepthMask(); // Keep depth testing: walls, logs and characters still cover the fire.
     rlDisableBackfaceCulling();
     for (bool additive : {false, true}) {
         BeginBlendMode(additive ? BLEND_ADDITIVE : BLEND_ALPHA);
         for (const auto &p : particles_) {
+            if (p.kind != DrawParticle::Library) {
+                if ((p.kind == DrawParticle::Glow) != additive) continue;
+                if (p.kind == DrawParticle::Cube) {
+                    rlPushMatrix();
+                    rlTranslatef(p.position.x,p.position.y,p.position.z);
+                    rlRotatef(p.rotation,1,0,0);
+                    DrawCube({},p.size,p.size,p.size,p.color);
+                    rlPopMatrix();
+                } else {
+                    DrawBillboardPro(camera,soft_,{0,0,float(soft_.width),float(soft_.height)},
+                        p.position,screenUp,{p.size,p.size},{p.size*.5f,p.size*.5f},0,p.color);
+                }
+                continue;
+            }
             const auto &e = library_.emitters[p.emitter];
             if ((e.kind == ParticleKind::Additive) != additive) continue;
             const auto &r = resources_[p.emitter];

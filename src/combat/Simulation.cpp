@@ -700,6 +700,7 @@ void Simulation::enterRoom(int index) {
     chains=std::move(progress.adaptiveChains);
     visuals.clear();
     particleBursts.clear();
+    combatBursts.clear();
     const auto kind = arena.rooms[size_t(room)].kind;
     // Source ordinary exits are not keyed from inside a shop/treasure room.
     // DW retains multi-connection shops: entering admits all their exits once,
@@ -932,6 +933,7 @@ void Simulation::clearRoomDebug() {
     chains.clear();
     visuals.clear();
     particleBursts.clear();
+    combatBursts.clear();
     rewardOpen = shopOpen = debugScenario = false;
     if (arena.rooms[size_t(room)].kind == RoomKind::Boss && !surveyTutorial)
         bossKilled = true;
@@ -1287,6 +1289,10 @@ void Simulation::createProjectile(const Event &event) {
     ++stats.projectiles;
     stats.maxProjectiles = std::max(stats.maxProjectiles, uint64_t(projectiles.size()));
 }
+void Simulation::combatBurst(CombatBurst::Kind kind, Vector3 position, bool dust) {
+    if (combatBursts.size() >= 128) combatBursts.erase(combatBursts.begin());
+    combatBursts.push_back({kind, position, position, uint32_t(seed_) ^ (nextCombatBurst_++ * 0x9e3779b9u), 0, dust});
+}
 void Simulation::particleEffect(ParticleEffect kind, Vector3 position, Vector3 direction, float scale) {
     if (particleBursts.size() >= 128) particleBursts.erase(particleBursts.begin());
     particleBursts.push_back({kind, position, direction, 0, std::clamp(scale,.3f,2.f),
@@ -1380,6 +1386,10 @@ void Simulation::process(const Event &e) {
         }
         if(damage>0&&!e.execution)championHurt(*target);
         target->flash = 0.12f;
+        // A blast's origin can be well away from its victims.
+        const auto impact = e.projectileImpact && !e.areaDamage ? e.position : target->position;
+        if (!target->friendly && !e.debugExecution && !e.execution)
+            combatBurst(CombatBurst::Hit, impact);
         Event hit = e;
         hit.position = target->position;
         hit.type = target->friendly?EventType::CompanionDamaged:EventType::EnemyDamaged;
@@ -1474,6 +1484,10 @@ void Simulation::process(const Event &e) {
                 hazard.damage = 24;
                 hazard.context = e.context;
                 addHazard(hazard);
+            }
+            if (!e.debugExecution) {
+                combatBurst(CombatBurst::Death, target->position);
+                combatBursts.back().impact = impact;
             }
             ++stats.kills;
             auto &chain = chains[e.context.chainId];
@@ -1617,10 +1631,11 @@ void Simulation::updatePlayer(const Input &input, float dt) {
             movement = walkSpeed > 0 ? mul(unit(offset), std::min(1.0f, length(offset) / (walkSpeed * dt))) : Vector3{};
         }
     }
+    constexpr float dodgeDuration = .22f;
     if (input.dodge && player.dodgeCooldown <= 0) {
         audioCues.push(AudioCueKind::Dodge, player.position);
         player.dodgeMoving = length(movement) > 0.1f;
-        player.dodge = 0.22f;
+        player.dodge = dodgeDuration;
         player.dodgeCooldown = 1.1f;
         player.dodgeDirection =
             length(movement) > 0.1f ? unit(movement) : unit(horizontal(sub(player.aim, player.position)));
@@ -1628,6 +1643,7 @@ void Simulation::updatePlayer(const Input &input, float dt) {
     if (length(movement) > 1)
         movement = unit(movement);
     const bool dodgeFrame = player.dodge > 0;
+    const float dodgeElapsed = dodgeDuration - player.dodge;
     if (dodgeFrame) {
         movement = mul(player.dodgeDirection, 3.4f);
         player.dodge -= dt;
@@ -1678,6 +1694,18 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         }
         player.position.y=hop.baseY+std::max(0.f,hop.height);
         if(hop.height<=0&&hop.up<=0)resetPlayerLaunch();
+    }
+    // Emit on the fixed simulation clock, never once per rendered frame.
+    // Both dodge animations leave flecks, with a softer cloud every fourth tick.
+    if (dodgeFrame && dt > 0) {
+        const auto pulses = [](float t) { return int(std::floor(t / Tick + .0001f)); };
+        const int end = pulses(std::min(dodgeDuration, dodgeElapsed + dt));
+        for (int i = pulses(dodgeElapsed); i < end; ++i) {
+            const float offset = std::clamp((i + 1) * Tick - dodgeElapsed, 0.f, dt);
+            const auto travel = sub(player.position, previousPosition);
+            combatBurst(CombatBurst::Dodge, add(previousPosition, mul(travel, offset / dt)), i % 4 == 0);
+            combatBursts.back().age = dt - offset;
+        }
     }
     // Keep directional aim attached to the player through movement, dodges and pulls.
     if (input.aimDirection) {
@@ -2116,6 +2144,9 @@ void Simulation::step(const Input &input, float dt) {
     syncMovementBodies();
     refreshStatueAttraction(dt);
     for (auto &burst : particleBursts) burst.age += dt;
+    for (auto &burst : combatBursts) burst.age += dt;
+    // Longest effect is 480 ms of dust at up to 200% lifetime.
+    std::erase_if(combatBursts, [](const auto &burst) { return burst.age >= .96f; });
     std::erase_if(particleBursts, [](const auto &burst) { return burst.age >= 3; });
     if (boss() || (arena.theme == MissionTheme::Canyon && arena.rooms[size_t(room)].kind == RoomKind::Boss && !roomClear))
         stats.bossDuration += dt;

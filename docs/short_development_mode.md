@@ -463,6 +463,21 @@ bullet appearance size, helper guides, visual style, sandstorm and the FPS cap
 limits, small steps and the exact application timing. Search results navigate to
 the actual field; Changed from baseline only filters across tabs.
 
+Under **Game Tuning → View**, choose one of the three combat effects groups.
+
+| Group | Standard particles | Additional effect |
+|---|---|---|
+| Dodge effects | 2 sand flecks per 60 Hz pulse | A soft 480 ms puff every fourth pulse, standing or moving |
+| Enemy hit effects | 6 sparks per damaging hit | A 180 ms gold flash at the point of impact |
+| Enemy death effects | 16 extra fragments per kill | A 340 ms orange flash on top of the hit |
+
+Use **Intensity** from 0 to 100% to fade a group or turn it off. A **particle count**
+of zero keeps its dust or flash. Dodge allows up to 8 flecks per pulse and each
+enemy group allows up to 48 per event. **Size** and **lifetime** each range from
+25 to 200%. Apply changes live, then use **Save as** to export the experiment.
+Load it with `--overrides FILE` on a fresh run. The effects follow simulation time
+and freeze on pause. They add no recoil, damage or collision.
+
 Dynamite help shows the resulting fuse, radius in floor tiles and self-damage in
 hearts. Automatic injury follows blast damage; Override allows half-heart steps.
 Already lit charges retain their fuse, radius, damage and shielding. Enemy health
@@ -510,9 +525,10 @@ Imported originals are never overwritten automatically; Save asks for a destinat
 changes are pending. Version 2 embeds the selected baseline and sparse differences,
 including all migrated balance controls. The baseline stays
 fixed when values change, making Reset predictable. Saving does not alter shipped
-defaults. Version-3 experiments also contain the seven selected View preferences and their
+defaults. Version-3 experiments also contain the selected View preferences and their
 immutable reset baseline. View Apply changes rendering without regenerating the
-floor or editing combat. Older files preserve current View values. Audio,
+floor or editing combat. Files without a View section preserve current View values.
+Older View sections without `combat_effects` use the standard effects above. Audio,
 fullscreen and river generation keep their existing controls. Explicit CLI
 `--fps-cap`, `--style` and `--sandstorm` take precedence over a loaded file.
 

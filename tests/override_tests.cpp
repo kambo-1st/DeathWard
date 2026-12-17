@@ -271,6 +271,20 @@ int main(int argc,char**argv){
  Game viewGame(dir/"t05-view.save");configure(viewGame);auto original=viewGame.currentOverrides();
  const auto before=snapshot(viewGame);const auto viewBefore=viewGame.currentOverrideView();
  auto v=original;for(const auto &[id,value]:std::vector<std::pair<std::string,double>>{{"view.vegetation_percent",351},{"view.ground_detail",0},{"view.shot_size_percent",22},{"view.visual_helpers",1},{"view.style",7},{"view.sandstorm",1},{"view.fps_cap",73}})v.setValue(id,value);
+ check(original.json().find("combat_effects")==std::string::npos && OverrideProfile::parse(original.json())==original,
+       "older View files use the standard combat effects");
+ for(const std::string group:{"dodge","hit","death"}) {
+     const auto key="view."+group+"_";
+     v.setValue(key+"count",group=="dodge"?3:group=="hit"?9:22);
+     v.setValue(key+"intensity_percent",group=="dodge"?0:group=="hit"?65:90);
+     v.setValue(key+"size_percent",group=="dodge"?50:group=="hit"?101:180);
+     v.setValue(key+"lifetime_percent",group=="dodge"?200:group=="hit"?90:25);
+     rejects([&]{v.setValue(key+"count",group=="dodge"?9:49);},"effect count limit");
+     rejects([&]{v.setValue(key+"intensity_percent",101);},"effect opacity limit");
+     rejects([&]{v.setValue(key+"size_percent",24);},"effect size limit");
+     rejects([&]{v.setValue(key+"lifetime_percent",25.5);},"whole lifetime percent");
+ }
+ check(v.view->combatEffects==CombatEffects{{3,0,50,200},{9,65,101,90},{22,90,180,25}},"independent controls");
  check(snapshot(viewGame)==before&&viewGame.currentOverrideView()==viewBefore&&!viewGame.overridesNeedRebuild(v),"View editing stays pure and never rebuilds geometry");
  for(const auto &[id,value]:std::vector<std::pair<std::string,double>>{{"view.vegetation_percent",501},{"view.vegetation_percent",30.5},{"view.shot_size_percent",14},{"view.fps_cap",0},{"view.fps_cap",1001},{"view.style",17}})rejects([&]{v.setValue(id,value);},"View numeric bounds");
  for(const auto &row:overrideSettings())if(row.viewRead&&row.kind==OverrideValueKind::Choice)check(std::string(row.choices).find('/')==std::string::npos,"flat named choices must not create FLTK submenus");
@@ -281,6 +295,18 @@ int main(int argc,char**argv){
  check(viewGame.currentOverrides().viewBaseline==original.viewBaseline,"View Reset baseline remains immutable");
  auto bytes=nlohmann::json::parse(v.json());check(bytes["schema_version"]==3&&bytes["settings"]["view"]["style"]=="woodcut"&&bytes["settings"]["view"]["fps_cap"]==73,"v3 separate View section uses named style and explicit FPS");
  check(OverrideProfile::parse(v.json())==v,"v3 exact file roundtrip");
+ const auto prefs=dir/"effects.cfg";
+ check(saveVisualSettings(prefs,viewGame.visualSettings)&&loadVisualSettings(prefs)==viewGame.visualSettings,
+       "visual preferences retain combat effects");
+ for(const auto &value:{nlohmann::json(9),nlohmann::json(0.5),nlohmann::json(4294967297ULL)}) {
+     auto bad=bytes;
+     bad["settings"]["view"]["combat_effects"]["dodge"]["count"]=value;
+     rejects([&]{OverrideProfile::parse(bad.dump());},"bad effect count");
+ }
+ auto customBase=v;
+ customBase.viewBaseline=v.view;
+ customBase.view=original.view;
+ check(OverrideProfile::parse(customBase.json())==customBase,"custom effect baseline survives a reset and export");
  for(const auto &badValue:{nlohmann::json(-1),nlohmann::json(1001),nlohmann::json(4294967356ULL),nlohmann::json(60.5),nlohmann::json("60")}){auto bad=bytes;bad["settings"]["view"]["fps_cap"]=badValue;rejects([&]{OverrideProfile::parse(bad.dump());},"strict FPS JSON rejects overflow, fractional and string input");}
  {auto bad=bytes;bad["settings"]["view"]["ground_detail"]=1;rejects([&]{OverrideProfile::parse(bad.dump());},"strict boolean View parse");bad=bytes;bad["base"]["view"]["style"]="unknown";rejects([&]{OverrideProfile::parse(bad.dump());},"unknown baseline style");bad=bytes;bad["settings"]["view"]["unknown"]=1;rejects([&]{OverrideProfile::parse(bad.dump());},"unknown View field");}
  const auto file=dir/"t05-view-experiment.json";v.save(file);Game fresh(dir/"t05-fresh.save");configure(fresh);fresh.loadOverrides(file);check(fresh.currentOverrides()==v,"fresh game loads one v3 file");fresh.restartExhibition(false);check(fresh.currentOverrides()==v&&fresh.currentOverrideView()==*v.view,"retry retains all selected View settings and baseline");

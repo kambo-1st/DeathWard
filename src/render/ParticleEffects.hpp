@@ -1,4 +1,5 @@
 #pragma once
+#include "core/CombatEffects.hpp"
 #include "render/CanyonLantern.hpp"
 #include "world/ObjectAnimation.hpp"
 #include "world/Particles.hpp"
@@ -25,6 +26,7 @@ class ParticleEffects {
     void animate(const ObjectAnimationSystem &animation);
     void prepare(const Camera3D &camera);
     bool artDust = false;
+    CombatEffects combatSettings;
     struct AttachedFire { Vector3 position; float scale; uint32_t id; };
     void prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle, float sandstorm = 0,
                         const std::vector<AttachedFire> &burning = {});
@@ -55,6 +57,8 @@ class ParticleEffects {
         Vector3 position{};
         Color color{};
         float size = 1, rotation = 0, depth = 0;
+        enum Kind { Library, Cube, Dust, Glow } kind = Library;
+        const char *effect = nullptr;
     };
     ParticleLibrary library_;
     std::vector<Resource> resources_;
@@ -72,6 +76,7 @@ class ParticleEffects {
     void append(size_t emitter, const ParticleSample &sample, Vector3 position, float scale,
                 Matrix view, Vector3 direction = {0,1,0});
     void appendBound(const Bound &bound,Matrix view);
+    void appendCombat(const CombatBurst &burst, Matrix view);
     void sort();
 };
 } // namespace dw
