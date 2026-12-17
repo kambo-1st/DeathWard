@@ -2072,6 +2072,12 @@ bool Game::updateCanyonMap() {
 }
 
 void Game::update(float dt, const SceneryPicker &pickScenery) {
+    // The death screen stops simulation ticks. Finish the last hit behind
+    // the menu without advancing the player or the encounter.
+    if(run && run->dead && dt>0)
+        for(auto &burst:run->combatBursts)
+            if(burst.kind==CombatBurst::PlayerHurt && burst.age<CombatBurst::HurtLifetime)
+                burst.age+=dt;
     // The source advances scene time before the atlas early return. The
     // campsite uses absolute time, unlike the incremental airborne dust.
     if(run && run->arena.isCanyonJunction() && dt>0)

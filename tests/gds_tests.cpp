@@ -123,6 +123,81 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
           "return with ordinary room state and no duplicate charge");
     std::cout<<"PASS seed 72, both banks reachable, boarding, midstream save and return\n";
 }
+void playerDamageEffects(Game &game,Renderer &renderer,const std::filesystem::path &captures) {
+    game.restartExhibition(false);
+    game.update(Tick);
+    auto &s=*game.run;
+    const auto hp=s.player.totalHealth();
+    s.godMode=true;
+    check(!s.takeHeartDamage(1),"god mode");
+    s.godMode=false;
+    s.bookProtectionRemaining=1;
+    check(!s.takeHeartDamage(1),"protection");
+    s.bookProtectionRemaining=0;
+    s.player.dodge=.1f;
+    check(!s.takeHeartDamage(1),"dodge protection");
+    s.player.dodge=0;
+    check(!s.takeHeartDamage(0) && s.combatBursts.empty() && s.player.totalHealth()==hp,
+          "blocked hits produced feedback or changed hearts");
+    check(s.takeHeartDamage(1) && s.player.totalHealth()==hp-1,"lose half a heart");
+    s.drainEvents();
+    check(!s.takeHeartDamage(1) && s.combatBursts.size()==1 &&
+          s.combatBursts.front().kind==CombatBurst::PlayerHurt &&
+          distance(s.combatBursts.front().position,s.player.position)<1e-5f,
+          "one injury effect despite repeated contact");
+    const auto cue=s.combatBursts.front();
+    const auto state=snapshot(game);
+    for(int width:{1280,800}) {
+        CanyonAtlasChecks::resize(width,width*5/8);
+        game.updateCamera(10);
+        const auto frame=[&](const std::string &name) {
+            BeginDrawing();
+            renderer.draw(game);
+            rlDrawRenderBatchActive();
+            Image image=LoadImageFromScreen();
+            EndDrawing();
+            if(!captures.empty())
+                check(ExportImage(image,(captures/("hurt-"+std::to_string(width)+"-"+name+".png")).string().c_str()),
+                      "export injury effect");
+            return image;
+        };
+        s.combatBursts.clear();
+        auto base=frame("off");
+        s.combatBursts.push_back(cue);
+        const int w=base.width,h=base.height;
+        for(float t:{0.f,.1f,.21f,.42f}) {
+            s.combatBursts.front().age=t;
+            auto image=frame(std::to_string(int(std::lround(1000*t))));
+            // Recover blend opacity against the actual canyon background.
+            const auto opacity=[&](int x,int y) {
+                const auto a=GetImageColor(base,x,y),b=GetImageColor(image,x,y);
+                const Vector3 tint{248.f-a.r,34.f-a.g,14.f-a.b};
+                const Vector3 change{float(b.r-a.r),float(b.g-a.g),float(b.b-a.b)};
+                return dot(tint,change)/std::max(1.f,dot(tint,tint));
+            };
+            const float fade=1.f-t/.42f;
+            for(int d:{1,h/16}) {
+                const float expected=fade>0?.5f*fade*std::erfc((d+.5f)*16/(h*fade*std::sqrt(2.f))):0.f;
+                for(float a:{opacity(d,h/2),opacity(w-1-d,h/2),opacity(w/2,d),opacity(w/2,h-1-d)})
+                    check(std::abs(a-expected)<.04f,"all four damage edges scale and fade at "+std::to_string(t));
+            }
+            check(std::abs(opacity(w/3,h/2))<.01f,"injury tint leaked into central field");
+            UnloadImage(image);
+        }
+        UnloadImage(base);
+        check(snapshot(game)==state,"rendering changed saved gameplay");
+    }
+    s.player.hurt=0;
+    check(s.collectHeart(HeartKind::Soul,1) && s.takeHeartDamage(1) && s.combatBursts.size()==2,
+          "a new soul-heart hit triggers once");
+    s.player.hurt=0;
+    check(s.takeHeartDamage(20),"fatal hit");
+    s.step({});
+    check(s.dead && s.combatBursts.size()==3,"fatal injury produces one cue");
+    for(int i=0;i<30;++i)game.update(Tick);
+    check(s.combatBursts.back().age>=.42f,"death menu froze the vignette");
+    std::cout<<"PASS player damage, blocked hits, invulnerability, four edges at two sizes and fatal fade\n";
+}
 void combatEffects(const std::filesystem::path &directory,const std::filesystem::path &captures) {
     Game game(directory/"combat-effects.save");
     game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -220,6 +295,7 @@ void combatEffects(const std::filesystem::path &directory,const std::filesystem:
     auto saved=snapshot(game);
     s.combatBursts.clear();
     check(snapshot(game)==saved,"transient effects do not enter a save");
+    playerDamageEffects(game,renderer,captures);
     std::cout<<"PASS combat effects, both dodges, fixed clock, real projectile hit and kill, rendering and saves\n";
 }
 void catalog(const std::filesystem::path &directory,uint64_t first=2,uint64_t last=2) {

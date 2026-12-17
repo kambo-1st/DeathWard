@@ -708,6 +708,34 @@ void drawHazard(const Hazard &hazard,const BombModels *bombModels=nullptr,bool v
     } else if (hazard.kind == HazardKind::Ring)
         DrawCircle3D(add(ground, {0, 0.18f, 0}), radius, {1, 0, 0}, 90, Rust);
 }
+void playerHurtVignette(const Simulation &run) {
+    const auto hit=std::find_if(run.combatBursts.rbegin(),run.combatBursts.rend(),
+        [](const CombatBurst &b){return b.kind==CombatBurst::PlayerHurt;});
+    if(hit==run.combatBursts.rend() || hit->age>=CombatBurst::HurtLifetime)return;
+    const int w=GetScreenWidth(),h=GetScreenHeight();
+    const float fade=1.f-hit->age/CombatBurst::HurtLifetime;
+    // Dust Devils' CSS inset shadow animates both opacity and blur to zero.
+    // Sample the Gaussian tail of each straight edge out to three sigma.
+    const float sigma=50.f*std::min(w/1280.f,h/800.f)*fade;
+    if(sigma<.25f)return;
+    const auto red=[&](int inset) {
+        const float alpha=.5f*fade*std::erfc(inset/(sigma*std::sqrt(2.f)));
+        return Color{248,34,14,static_cast<unsigned char>(std::lround(255*alpha))};
+    };
+    int lo=0;
+    auto outer=red(lo);
+    for(int i=1;i<=16;++i) {
+        const int hi=int(std::lround(3*sigma*i/16));
+        if(hi==lo)continue;
+        const auto inner=red(hi);
+        DrawRectangleGradientH(lo,0,hi-lo,h,outer,inner);
+        DrawRectangleGradientH(w-hi,0,hi-lo,h,inner,outer);
+        DrawRectangleGradientV(0,lo,w,hi-lo,outer,inner);
+        DrawRectangleGradientV(0,h-hi,w,hi-lo,inner,outer);
+        lo=hi;
+        outer=inner;
+    }
+}
 } // namespace
 std::string Renderer::displayText(const std::string &value) const {
     return exhibitionPresentation_?exhibitionText(value):value;
@@ -2091,6 +2119,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             drawSupportModels(shader,{},true);
             drawFlyHelpers(shader,{});
         });
+    // After world grading and outlines, beneath health bars and the HUD.
+    playerHurtVignette(run);
     for (const auto &e : run.enemies)
         if (e.alive && e.maxHp>0 && !e.dyingEggy() && !(e.adultLeech&&e.adultLeech->intangible) && (e.hp < e.maxHp || e.id == hoveredEnemy) && e.kind != EnemyKind::Boss) {
             const auto *environment=run.content->environmentActor(e.monster);

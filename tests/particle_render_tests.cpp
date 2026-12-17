@@ -146,6 +146,33 @@ int main() {
         prepareAge(.22f);
         check(effects.count("hit-glow")==1 && effects.count("hit-spark")==12,"Live count and lifetime changes");
         effects.combatSettings={};
+        // Player injury is independent of the enemy spark and glow styles.
+        effects.combatSettings.hit.intensity=0;
+        mission.combatBursts={{CombatBurst::PlayerHurt,at,at,731,0}};
+        prepareAge(0);
+        const auto torso=effects.bounds("player-hurt");
+        check(torso && distance(torso->min,{0,1,0})<1e-5f && distance(torso->max,torso->min)<1e-5f,
+              "Player fragments originate at the torso");
+        for(float t:{.1f,.14f,.22f,.34f,.42f}) {
+            prepareAge(t);
+            Random rng(731);
+            size_t alive=0;
+            Vector3 lo{9,9,9},hi{-9,-9,-9};
+            for(int i=0;i<13;++i) {
+                Vector3 p{0,1,0},v{rng.real(-4,4),rng.real(0,5),rng.real(-4,4)};
+                if(t>=rng.real(.14f,.42f))continue;
+                ++alive;
+                p=add(p,mul(v,t));
+                p.y-=7*t*(t+Tick);
+                lo=Vector3Min(lo,p);hi=Vector3Max(hi,p);
+            }
+            const auto box=effects.bounds("player-hurt");
+            check(effects.particleCount()==alive && effects.count("player-hurt")==alive,
+                  "Only the 13 injury fragments, no glow or ring");
+            if(alive)check(box && distance(box->min,lo)<1e-5f && distance(box->max,hi)<1e-5f,
+                           "Player fragment velocity, gravity and lifetime");
+        }
+        effects.combatSettings={};
         mission.combatBursts.clear();
         Simulation canyon(1866,1,{},MissionTheme::Canyon);
         auto canyonCamera=combatCamera;canyonCamera.target=canyon.player.position;

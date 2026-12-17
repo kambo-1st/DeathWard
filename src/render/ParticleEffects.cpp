@@ -249,7 +249,9 @@ std::optional<Box> ParticleEffects::bounds(const std::string &emitter) const {
 }
 void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
     const bool dodge = burst.kind == CombatBurst::Dodge, death = burst.kind == CombatBurst::Death;
-    const auto &style = dodge ? combatSettings.dodge : death ? combatSettings.death : combatSettings.hit;
+    const bool hurt = burst.kind == CombatBurst::PlayerHurt;
+    constexpr BurstStyle playerHurt{13};
+    const auto &style = hurt ? playerHurt : dodge ? combatSettings.dodge : death ? combatSettings.death : combatSettings.hit;
     if (!style.intensity) return;
     const float t = burst.age * 100.f / style.lifetime;
     if (t >= .48f) return;
@@ -268,7 +270,7 @@ void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
         auto pos = add(burst.position,mul(drift,t));
         pos.y += .23f - body;
         emit(DrawParticle::Dust, "dodge-dust", pos, 1.6f*(1.f-t/.48f), {255,207,147,97});
-    } else if (!dodge) {
+    } else if (!dodge && !hurt) {
         const float life = death ? .34f : .18f;
         auto pos = burst.impact;
         pos.y += 1.25f - body;
@@ -279,14 +281,15 @@ void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
     constexpr Color sand[] = {{252,211,142,255},{209,145,78,255},{164,94,47,255}};
     constexpr Color sparks[] = {{255,245,196,255},{255,199,62,255},{255,140,38,255}};
     constexpr Color debris[] = {{166,65,21,255},{111,33,26,255},{73,42,30,255}};
+    constexpr Color crimson[] = {{198,27,19,255},{231,45,24,255},{163,18,22,255}};
     for (int i=0; i<style.count && particles_.size()<4096; ++i) {
         const Vector3 velocity{rng.real(-4,4),rng.real(0,5),rng.real(-4,4)};
-        if (t >= rng.real(.14f,.42f)) continue;
+        if (t >= rng.real(.14f,CombatBurst::HurtLifetime)) continue;
         auto pos = add(burst.position,mul(velocity,t));
         // Closed form of the source's velocity-first gravity step at 60 Hz.
         pos.y += 1.f - body - 7.f*t*(t+Tick);
-        emit(DrawParticle::Cube, dodge ? "dodge-fleck" : death ? "death-debris" : "hit-spark",
-             pos, .13f, (dodge ? sand : death ? debris : sparks)[i%3]);
+        emit(DrawParticle::Cube, hurt ? "player-hurt" : dodge ? "dodge-fleck" : death ? "death-debris" : "hit-spark",
+             pos, .13f, (hurt ? crimson : dodge ? sand : death ? debris : sparks)[i%3]);
     }
 }
 void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle,
@@ -294,6 +297,9 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
     particles_.clear(); lights_.clear();
     time_ = run.stats.duration;
     const auto view = GetCameraMatrix(camera);
+    // Reserve room for player feedback even on a frame full of explosions.
+    for (const auto &burst : run.combatBursts)
+        if (burst.kind==CombatBurst::PlayerHurt) appendCombat(burst,view);
     const auto find = [&](const std::string &name) {
         return std::find_if(library_.emitters.begin(),library_.emitters.end(),
                             [&](const auto &e) { return e.name == name; });
@@ -374,7 +380,8 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
         SetTextureFilter(soft_,TEXTURE_FILTER_TRILINEAR);
     }
     for (auto it=run.combatBursts.rbegin(); it!=run.combatBursts.rend() && particles_.size()<4096; ++it)
-        if (distance(it->position,camera.target) <= 80) appendCombat(*it,view);
+        if (it->kind!=CombatBurst::PlayerHurt && distance(it->position,camera.target) <= 80)
+            appendCombat(*it,view);
     if (run.arena.isCanyonJunction()) {
         dustReady_=false;
     } else if (run.arena.theme == MissionTheme::Canyon && run.arena.canyon) {

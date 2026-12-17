@@ -12,7 +12,8 @@ struct ParticleBurst {
 // Short-lived presentation cues, independent of the saved particle stream.
 // Positions use the same body centre convention as the simulation.
 struct CombatBurst {
-    enum Kind { Dodge, Hit, Death } kind;
+    enum Kind { Dodge, Hit, Death, PlayerHurt } kind;
+    static constexpr float HurtLifetime = .42f;
     Vector3 position, impact;
     uint32_t seed;
     float age = 0;

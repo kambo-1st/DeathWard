@@ -27,8 +27,12 @@ bool Simulation::takeHeartDamage(float halves,bool redFirst,const Context &conte
     if(pendingHealthEvents_.size()+enemies.size()*12>65536)return false;
     const int original=sourcePlayerRoundedDamage(halves);
     if(original<=0)return false;
-    auto health=player.sourceHealth();health.damage(original,redFirst);
+    auto health=player.sourceHealth();
+    const int before=health.red+health.soul+health.bone+health.eternal;
+    health.damage(original,redFirst);
+    const bool lostHealth=health.red+health.soul+health.bone+health.eternal<before;
     applyPlayerHealth(std::move(health));
+    if(lostHealth)combatBurst(CombatBurst::PlayerHurt,player.position);
     const float damage=float(original);
     const auto *attacker=findEnemy(context.sourceEntity);
     if(hostile&&damage>0&&(context.championCoinLoss||(attacker&&attacker->champion==3))&&money()>0) {
