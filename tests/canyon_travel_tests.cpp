@@ -7,6 +7,7 @@
 #include "world/CanyonLandings.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "render/CanyonMapInk.hpp"
+#include "render/GroundSurface.hpp"
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -249,6 +250,84 @@ Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
+}
+void wagonTracks() {
+    size_t painted=0,wet=0,joins=0;
+    for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
+        const int lo=scale==75?5:scale==150?10:7,hi=scale==110?9:lo;
+        auto s=canyon(seed,scale*.01f,lo,hi);
+        const auto &a=s.arena;
+        const auto &survey=*a.canyon;
+        const auto &mesh=*survey.basin();
+        const auto &visual=mesh.surface;
+        const auto &road=visual.road;
+        size_t cursor=0;
+        for(int link:survey.roadPassages) {
+            const auto &trail=survey.trails[link];
+            check(!a.passages[link].secret && trail.size()>12,"ordinary ground passage");
+            for(size_t i=0;i<trail.size();++i) {
+                const auto &sample=survey.road.at(cursor++);
+                check((sample.along==0)==(i==0) && planarDistance(sample.position,trail[i])<.0001f,
+                      "gameplay road changed");
+            }
+            check(visual.roadSample(trail[trail.size()/2]).distance<.001f,"lost passage");
+        }
+        check(cursor==survey.road.size(),"extra gameplay tracks");
+        size_t paths=0;
+        for(size_t i=0;i<road.size();++i) {
+            const auto &p=road[i];
+            if(p.along==0) {++paths;continue;}
+            const auto &previous=road[i-1];
+            const float step=distance(previous.position,p.position);
+            check(step>0 && step<1.5f && std::abs(previous.along+step-p.along)<.001f,
+                  "broken wagon path");
+            if(survey.roadSample(p.position).distance>.01f)
+                check(mesh.supports(p.position,1.75f,.04f),"bend crosses bank or rock");
+        }
+        check(paths<=survey.roadPassages.size(),"unexpected spur");
+        joins+=survey.roadPassages.size()-paths;
+        if(mesh.camp)for(auto p:{mesh.camp->ring,mesh.camp->wood}) {
+            const auto sample=visual.roadSample(p);
+            check(sample.distance>sample.width+.79f,"track through camp");
+        }
+
+        GroundSurface ground;
+        ground.prepare(a,{});
+        Image atlas=LoadImageFromTexture(ground.texture());
+        const float x=a.bounds.min.x-8,z=a.bounds.min.z-8;
+        constexpr float pitch=.25f;
+        check(atlas.data && atlas.width==1+int(std::ceil((a.bounds.max.x+8-x)/pitch)),"ground atlas scale");
+        for(int row=0;row<atlas.height;++row)for(int col=0;col<atlas.width;++col) {
+            const auto mark=GetImageColor(atlas,col,row);
+            if(!mark.b&&!mark.g)continue;
+            const auto h=mesh.height(x+col*pitch,z+row*pitch);
+            check(h>CanyonTerrain::WaterLevel && h<.18f,"painted water or cliff");
+            ++painted;
+        }
+        for(const auto &p:road)
+            if(mesh.height(p.position.x,p.position.z)<CanyonTerrain::WaterLevel)++wet;
+        if(seed==72 && scale==110) {
+            const auto center=a.rooms.front().center;
+            const auto turn=std::min_element(road.begin(),road.end(),[&](const auto &l,const auto &r) {
+                return planarDistance(center,l.position)<planarDistance(center,r.position);
+            });
+            check(turn!=road.begin() && turn+1!=road.end() && turn->along>5 &&
+                  planarDistance(center,turn->position)>1 && planarDistance(center,turn->position)<2.5f,
+                  "missing entrance bend");
+            const auto tangent=unit(sub((turn+1)->position,(turn-1)->position));
+            auto mark=[&](float side) {
+                const auto p=add(turn->position,mul({-tangent.z,0,tangent.x},side));
+                return GetImageColor(atlas,int(std::round((p.x-x)/pitch)),int(std::round((p.z-z)/pitch)));
+            };
+            const float wheel=.68f+.055f*std::sin(turn->along*.31f);
+            check(mark(0).g>220 && mark(0).b==0 && mark(-wheel).b>100 && mark(wheel).b>100,
+                  "missing paired wheel marks through the bend");
+        }
+        UnloadImage(atlas);
+    }
+    check(joins && wet && painted,"missing dry or wet track coverage");
+    std::cout<<"PASS 12 floors, "<<joins<<" joins, "<<painted<<" painted texels, "
+             <<wet<<" submerged survey points\n";
 }
 void canoeTravel() {
     int total=0;
@@ -620,6 +699,13 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--wagon-tracks") {
+        SetTraceLogLevel(LOG_WARNING);
+        SetConfigFlags(FLAG_WINDOW_HIDDEN);
+        InitWindow(320,180,"Wagon tracks");
+        try {wagonTracks();CloseWindow();return 0;}
+        catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;CloseWindow();return 1;}
+    }
     if(argc==2 && std::string(argv[1])=="--canoes") {
         try {canoeTravel();return 0;}
         catch(const std::exception &e) {std::cerr<<" FAIL "<<e.what()<<std::endl;return 1;}

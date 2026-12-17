@@ -77,6 +77,8 @@ struct CanyonAppearance {
         Vector3 contact() const { return add(ring,{0,.85f,0}); }
     };
     std::optional<Camp> camp;
+    // Only the visual surface joins the surveyed roads through clearings.
+    void joinWagonTracks(const Arena &arena, float phase);
     CanyonVisualParameters parameters;
     uint64_t seed = 0;
     size_t cliffTopologyPatches=0, cliffTopologyFallbacks=0;

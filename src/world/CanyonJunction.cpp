@@ -191,9 +191,7 @@ void emit(CanyonAppearance &mesh, const Polygon &poly, size_t band, CliffRandom 
     }
 }
 
-void wagonTrail(CanyonTerrain &grid, uint64_t seed,const Arena &arena) {
-    Random rng(seed ^ 0x43414e594f4e5244ULL);
-    const float phase = rng.real(0,2*Pi);
+void wagonTrail(CanyonTerrain &grid, float phase,const Arena &arena) {
     if(arena.isCanyonFloor()) {
         for(size_t i=0;i<grid.trails.size();++i) {
             const auto &passage=arena.passages[i];
@@ -589,11 +587,16 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
             grid.heights[size_t(j*grid.width+i)] = mesh.height(grid.x+i*grid.step,grid.z+j*grid.step);
     grid.boundaryHeights = grid.heights;
     if(rivers) carveSurveyRiver(arena,mesh);
-    wagonTrail(grid,seed,arena);
+    Random roadRandom(seed ^ 0x43414e594f4e5244ULL);
+    const float phase=roadRandom.real(0,2*Pi);
+    wagonTrail(grid,phase,arena);
     if(arena.isCanyonFloor()) dressEntrance(arena,mesh);
     else dressCamp(mesh,arena);
-    dressBasin(mesh,arena,samples,left,top);
+    // Keep the original passage clearances for gameplay and the entrance camp.
+    // Cosmetic vegetation and the ground atlas follow the same rounded tracks.
     static_cast<CanyonTerrain &>(terrain) = grid;
+    if(arena.isCanyonFloor()) mesh.joinWagonTracks(arena,phase);
+    dressBasin(mesh,arena,samples,left,top);
 }
 // Every rendered path is indexed by the same passage used for gates,
 // discovery, navigation and rewards. The underpass is link zero, followed

@@ -1,4 +1,5 @@
 #include "render/GroundSurface.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "rlgl.h"
 
 namespace dw {
@@ -89,18 +90,31 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
     const float x = arena.bounds.min.x - 8, z = arena.bounds.min.z - 8;
     const float spanX = std::max(1.f, arena.bounds.max.x - x + 8);
     const float spanZ = std::max(1.f, arena.bounds.max.z - z + 8);
-    roads_ = arena.canyon && !arena.canyon->road.empty();
+    const auto *tracks = arena.isCanyonFloor() ? &arena.canyon->basin()->surface : arena.canyon.get();
+    roads_ = tracks && !tracks->road.empty();
     const float step =
         roads_ ? std::max(.25f, std::max(spanX, spanZ) / 2047) : std::max(.5f, std::max(spanX, spanZ) / 1023);
     const int width = int(std::ceil(spanX / step)) + 1, depth = int(std::ceil(spanZ / step)) + 1;
     // Texel centres correspond to field samples, avoiding a half-texel offset at contacts.
     rectangle_ = {x - step / 2, z - step / 2, width * step, depth * step};
     std::vector<float> distances(size_t(width) * depth, 1000.f);
+    std::vector<unsigned char> pixels(distances.size() * 4, 0);
+    auto smooth = [](float lo, float hi, float v) {
+        const float t = std::clamp((v - lo) / (hi - lo), 0.f, 1.f);
+        return t * t * (3 - 2 * t);
+    };
+    const bool maskBanks = roads_ && arena.isCanyonFloor();
     if (arena.canyon)
         for (int row = 0; row < depth; ++row)
-            for (int col = 0; col < width; ++col)
-                if (arena.canyon->height(x + col * step, z + row * step) > .18f)
-                    distances[size_t(row) * width + col] = 0;
+            for (int col = 0; col < width; ++col) {
+                const size_t index = size_t(row) * width + col;
+                const float h = arena.canyon->height(x + col * step, z + row * step);
+                if (h > .18f) distances[index] = 0;
+                // Cache dry ground in alpha while the exact survey height is available.
+                if (maskBanks)
+                    pixels[index * 4 + 3] = static_cast<unsigned char>(
+                        255 * smooth(CanyonTerrain::WaterLevel, 0, h) * (1 - smooth(.03f, .18f, h)));
+            }
     auto mark = [&](Box box) {
         const int x0 = std::clamp(int(std::floor((box.min.x - x) / step)), 0, width - 1);
         const int x1 = std::clamp(int(std::ceil((box.max.x - x) / step)), 0, width - 1);
@@ -139,27 +153,26 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
             relax(col, row, -1, 1, 1.414214f);
         }
     // One shared atlas: soil accumulation (R), worn road (G), wagon ruts (B).
-    std::vector<unsigned char> pixels(distances.size() * 4, 0);
     for (size_t i = 0; i < distances.size(); ++i) {
         pixels[i * 4] = static_cast<unsigned char>(255 * std::exp(-distances[i] / .8f));
-        pixels[i * 4 + 3] = 255;
+        if (!maskBanks) pixels[i * 4 + 3] = 255;
     }
     if (roads_) {
         std::fill(distances.begin(), distances.end(), 1000.f);
-        const auto &road = arena.canyon->road;
-        auto smooth = [](float lo, float hi, float v) {
-            const float t = std::clamp((v - lo) / (hi - lo), 0.f, 1.f);
-            return t * t * (3 - 2 * t);
-        };
+        const auto &road = tracks->road;
+        std::vector<unsigned char> ruts(distances.size());
+        std::vector<size_t> touched;
         // Rasterize only the small boxes touched by each segment, rather than
         // searching the whole polyline at every texel of a large dungeon.
         size_t end=0;
+        bool closed=false;
         for (size_t i = 1; i < road.size(); ++i) {
             const auto &a = road[i - 1], &b = road[i];
             if(b.along==0) continue;
             if(end<i) {
                 end=i;
                 while(end+1<road.size() && road[end+1].along>0) ++end;
+                closed=distance(a.position,road[end].position)<.001f;
             }
             const auto edge = sub(b.position, a.position);
             const float span = std::max(.001f, dot(edge, edge));
@@ -179,22 +192,36 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
                     const auto offset = sub(p, add(a.position, mul(edge, t)));
                     const float side = length(offset), halfWidth = std::lerp(a.width, b.width, t);
                     const float along = std::lerp(a.along, b.along, t);
-                    const float fade = smooth(0, 5, along) * smooth(0, 5, road[end].along - along);
+                    const auto index = size_t(row) * width + col;
+                    const float fade = (closed ? 1.f : smooth(0, 5, along) * smooth(0, 5, road[end].along - along))
+                                     * (pixels[index * 4 + 3] / 255.f);
                     const float ragged =
                         .12f * std::sin(p.x * .91f + p.z * .72f) + .06f * std::sin(p.z * 2.1f - p.x * 1.3f);
                     const float wear = (1 - smooth(halfWidth * .55f, halfWidth + .2f, side + ragged)) * fade;
                     const float wheel = .68f + .055f * std::sin(along * .31f);
-                    const float ruts = (1 - smooth(.09f, .31f, std::abs(side - wheel))) * wear;
-                    const auto index = size_t(row * width + col) * 4;
-                    pixels[index + 1] = std::max(pixels[index + 1], static_cast<unsigned char>(wear * 255));
+                    const float rut = (1 - smooth(.09f, .31f, std::abs(side - wheel))) * wear;
+                    auto &dirt = pixels[index * 4 + 1];
+                    dirt = std::max(dirt, static_cast<unsigned char>(wear * 255));
                     // The closest segment supplies rut coordinates. Taking the
                     // maximum over rounded end caps would fill the road centre.
-                    if (side < distances[index / 4]) {
-                        distances[index / 4] = side;
-                        pixels[index + 2] = static_cast<unsigned char>(ruts * 255);
+                    if (side < distances[index]) {
+                        if (distances[index] == 1000.f) touched.push_back(index);
+                        distances[index] = side;
+                        ruts[index] = static_cast<unsigned char>(rut * 255);
                     }
                 }
+            // Merge whole paths so a fading side road cannot erase the main pair.
+            if (i == end) {
+                for (auto index : touched) {
+                    auto &mark = pixels[index * 4 + 2];
+                    mark = std::max(mark, ruts[index]);
+                    distances[index] = 1000.f;
+                }
+                touched.clear();
+            }
         }
+        if (maskBanks)
+            for (size_t i = 0; i < distances.size(); ++i) pixels[i * 4 + 3] = 255;
     }
     Image image{pixels.data(), width, depth, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
     soil_ = LoadTextureFromImage(image);
