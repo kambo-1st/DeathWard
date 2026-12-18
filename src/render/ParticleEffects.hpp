@@ -1,6 +1,7 @@
 #pragma once
 #include "core/CombatEffects.hpp"
 #include "render/CanyonLantern.hpp"
+#include "render/PlayerGunfire.hpp"
 #include "world/ObjectAnimation.hpp"
 #include "world/Particles.hpp"
 #include <deque>
@@ -33,6 +34,7 @@ class ParticleEffects {
     void addSandstorm(const Camera3D &camera, float strength, uint64_t seed,
                       const std::function<float(Vector3)> &ground);
     void draw(const Camera3D &camera);
+    const PlayerGunfire &gunfire() const { return gunfire_; }
     Texture2D canyonGlow() const { return soft_; }
     void drawLanterns(const Camera3D &camera,const std::vector<CanyonLantern> &lamps);
     size_t attachmentCount() const { return bound_.size(); }
@@ -60,6 +62,7 @@ class ParticleEffects {
         enum Kind { Library, Cube, Dust, Glow } kind = Library;
         const char *effect = nullptr;
     };
+    PlayerGunfire gunfire_;
     ParticleLibrary library_;
     std::vector<Resource> resources_;
     std::vector<Bound> bound_;

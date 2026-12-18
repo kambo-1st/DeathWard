@@ -1738,8 +1738,13 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         placeDynamite();
     else if (!holdingBomb&&input.dynamiteTarget)
         throwDynamite(*input.dynamiteTarget);
-    if (!holdingBomb&&input.fire && player.fireCooldown <= (canonicalShooting?1e-6f:0.f) &&
-        (!canonicalShooting||shooting.enabled()) && !input.dynamiteTarget && !input.placeDynamite) {
+    const bool primaryHeld = input.fire && !holdingBomb && !input.dynamiteTarget && !input.placeDynamite &&
+                             (!canonicalShooting || shooting.enabled());
+    // Keep aiming through long cooldowns. Only a real shot starts the full
+    // follow-through, so releasing between shots doesn't restart the pose.
+    if (primaryHeld)
+        player.shootPose = std::max(player.shootPose, dt);
+    if (primaryHeld && player.fireCooldown <= (canonicalShooting ? 1e-6f : 0.f)) {
         player.shootPose = 0.32f;
         const float fireOvershoot=canonicalShooting?std::min(0.f,player.fireCooldown):0.f;
         player.fireCooldown = primaryCadence(*this);

@@ -1968,8 +1968,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         DrawSphereWires(run.player.position, 0.9f, 5, 8, Teal);
     for (const auto &projectile : run.projectiles) {
         const auto &p=projectile;
-        auto drawPosition=p.position;
-        if(p.playerFlight)drawPosition.y=reviewTearVisualY(*p.playerFlight,p.position.y);
+        const bool bullet = !p.hostile && p.kind == ProjectileKind::Bullet;
+        const auto tracer = bullet ? missionEffects_.gunfire().tracer(p, shotSize) : PlayerGunfire::Tracer{};
+        if (!tracer.visible) continue;
+        auto drawPosition = bullet ? tracer.position : p.position;
+        if(!bullet && p.playerFlight)drawPosition.y=reviewTearVisualY(*p.playerFlight,p.position.y);
         if(p.pooterFlight)drawPosition.y=std::max(p.radius,p.position.y+(-p.pooterFlight->height-23)*.03f);
         const float visualRadius=p.playerFlight?p.radius*2:p.radius;
         if(p.flightRetention>0||p.pooterFlight)shadow(p.position,p.radius*1.4f);
@@ -1989,12 +1992,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if (p.kind == ProjectileKind::DarkBone) color={92,86,70,255};
         if(p.tint.a)color=p.tint;
         if(!p.hostile&&p.attack.capDamage>0&&!p.capSpent)color={248,166,75,255};
-        if(!p.hostile&&p.kind==ProjectileKind::Bullet) {
-            // A slim directional tracer, independent of its gameplay collider.
-            // Keep item tint/size cues and the existing logical flight intact.
-            const auto axis=unit(p.velocity);
-            const float radius=visualRadius*std::clamp(shotSize,15,100)*.01f;
-            const float stretch=p.attack.rail?3.5f:2.4f;
+        if (bullet) {
+            const auto axis = tracer.axis;
+            const float radius = tracer.radius, stretch = tracer.stretch;
             projectileMesh(drawPosition,radius,color,axis,stretch);
             const Color tip{static_cast<unsigned char>((int(color.r)+255)/2),
                             static_cast<unsigned char>((int(color.g)+249)/2),
@@ -2022,12 +2022,16 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if (p.kind == ProjectileKind::Bone) color={229,214,176,255};
         if (p.kind == ProjectileKind::DarkBone) color={92,86,70,255};
         if(p.tint.a)color=p.tint;
-        auto drawPosition=p.position;
-        if(p.playerFlight)drawPosition.y=reviewTearVisualY(*p.playerFlight,p.position.y);
-        if(p.pooterFlight)drawPosition.y=std::max(p.radius,p.position.y+(-p.pooterFlight->height-23)*.03f);
-        const float trailScale=!p.hostile&&p.kind==ProjectileKind::Bullet?std::clamp(shotSize,15,100)*.01f:1.f;
-        Vector3 tail = sub(drawPosition, mul(unit(p.velocity), (p.hostile ? 0.35f : p.attack.rail?1.f:0.6f)*trailScale));
-        DrawLine3D(tail, drawPosition, color);
+        if (!p.hostile && p.kind == ProjectileKind::Bullet) {
+            const auto tracer = missionEffects_.gunfire().tracer(p, shotSize);
+            if (tracer.visible) DrawLine3D(tracer.tail, tracer.position, color);
+        } else {
+            auto drawPosition=p.position;
+            if(p.playerFlight)drawPosition.y=reviewTearVisualY(*p.playerFlight,p.position.y);
+            if(p.pooterFlight)drawPosition.y=std::max(p.radius,p.position.y+(-p.pooterFlight->height-23)*.03f);
+            const auto tail = sub(drawPosition, mul(unit(p.velocity), p.hostile ? .35f : p.attack.rail ? 1.f : .6f));
+            DrawLine3D(tail, drawPosition, color);
+        }
         if (p.kind == ProjectileKind::Hook) {
             DrawLine3D(p.origin, p.position, Gold);
             DrawSphereWires(p.position, 0.3f, 4, 6, Paper);

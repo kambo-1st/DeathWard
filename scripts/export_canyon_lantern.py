@@ -10,6 +10,7 @@ town_prefabs = {
     'wheel': 'Prefabs/Props/SM_Prop_CartWheel_01.prefab',
     'barrel-cactus': 'Prefabs/Environments/SM_Env_Cactus_09.prefab',
     'flower-cactus': 'Prefabs/Environments/SM_Env_Cactus_08.prefab',
+    'rifle': 'Prefabs/Weapons/SM_Wep_Rifle_01.prefab',
 }
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('part', nargs='?', choices=['lantern', *town_prefabs], default='lantern')
@@ -19,7 +20,8 @@ if args.part in town_prefabs:
     src = root / 'assets/town/town.glb'
     manifest = json.loads(src.with_suffix('.manifest.json').read_text())
     prefab = town_prefabs[args.part]
-    name, = {p['asset'] for p in manifest['placements'] if p.get('prefab') == prefab}
+    placements = [p for p in manifest['placements'] if p.get('prefab') == prefab]
+    name, = {p['asset'] for p in placements if args.part != 'rifle' or p['name'] == Path(prefab).stem}
     count = 1
 else:
     src = root / 'assets/western/western.glb'
@@ -60,9 +62,39 @@ def copy_accessor(index):
     return len(accessors)-1
 
 
+offsets = {}
+if args.part == 'rifle':
+    # All five pieces share the receiver's orthonormal basis. Bake their
+    # relative translations, without carrying the Town instance's rotation.
+    receiver, = [p['transform'] for p in placements if p['asset'] == name]
+    assert len(placements) == 5
+    for placement in placements:
+        if placement['asset'] == name:
+            continue
+        m = placement['transform']
+        assert all(m[i] == receiver[i] for i in range(12) if i % 4 != 3)
+        delta = [sum(receiver[i+j] * (m[i+3] - receiver[i+3]) for i in (0, 4, 8)) for j in range(3)]
+        child, = [n for n in doc['nodes'] if n['name'] == placement['asset']]
+        part, = doc['meshes'][child['mesh']]['primitives']
+        assert part['material'] == 0
+        offsets[part['attributes']['POSITION']] = delta
+        mesh['primitives'].append(part)
+
 for part in mesh['primitives']:
+    delta = offsets.get(part['attributes']['POSITION'])
     part['indices'] = copy_accessor(part['indices'])
     part['attributes'] = {key: copy_accessor(value) for key, value in part['attributes'].items()}
+    if delta is not None:
+        positions = accessors[part['attributes']['POSITION']]
+        view = views[positions['bufferView']]
+        assert positions['componentType'] == 5126 and positions['type'] == 'VEC3'
+        assert not positions.get('byteOffset') and view['byteLength'] == positions['count'] * 12
+        for i in range(positions['count']):
+            start = view['byteOffset'] + 12 * i
+            point = struct.unpack_from('<3f', binary, start)
+            struct.pack_into('<3f', binary, start, *(a+b for a, b in zip(point, delta)))
+        for key in ('min', 'max'):
+            positions[key] = [a+b for a, b in zip(positions[key], delta)]
 image = doc['images'][0]
 image['bufferView'] = copy_view(image['bufferView'])
 export = dict(asset={'version': '2.0'}, scene=0, scenes=[{'nodes': [0]}], nodes=[node],
@@ -77,4 +109,6 @@ report = dict(source=str(src.relative_to(root)), source_sha256=hashlib.sha256(or
               triangles=sum(accessors[p['indices']]['count']//3 for p in mesh['primitives']))
 if args.part in town_prefabs:
     report['prefab'] = prefab
+if args.part == 'rifle':
+    report['parts'] = {p['name']: p['asset'] for p in placements}
 target.with_suffix('.manifest.json').write_text(json.dumps(report, indent=2)+'\n')

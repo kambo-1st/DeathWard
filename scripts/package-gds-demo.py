@@ -20,7 +20,7 @@ executable = "deathward.exe" if args.platform == "windows" else "deathward"
 cache = runtime.parent / "CMakeCache.txt" if args.platform == "windows" else runtime / "CMakeCache.txt"
 if "DEATHWARD_PACKAGED_ASSETS:BOOL=ON" not in cache.read_text():
     raise SystemExit("Refusing a build that can load assets from the developer checkout.")
-for path in (runtime / executable, runtime / "assets/props/actor-models/revolver.glb",
+for path in (runtime / executable, runtime / "assets/props/actor-models/rifle.glb",
              runtime / "assets/gds/preset.json", runtime / "assets/gds/visual.cfg", runtime / "assets/gds/demo.cfg", runtime / "assets/gds/presentation.txt",
              runtime / "assets/gds/attract.cfg", runtime / "assets/gds/attract/trailer.mpg", runtime / "assets/gds/attract/trailer.ogg"):
     if not path.is_file():
@@ -36,6 +36,7 @@ shutil.copy2(runtime / executable, game / executable)
 retired = {"enemies/western/frontier_bandit.glb", "enemies/western/miner.glb",
            "props/actor-models/README.md", "props/actor-models/manifest.json",
            "props/actor-models/revolver-manifest.json",
+           "props/actor-models/revolver.glb", "props/actor-models/rifle.manifest.json",
            "props/actor-models/skull.glb", "npcs/surgeon"}
 def ignore_runtime(directory, names):
     relative = Path(directory).relative_to(runtime / "assets")

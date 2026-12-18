@@ -68,7 +68,7 @@ class PlayerModel {
         float duration = 0;
     };
     Model model_{};
-    StaticPropModel revolver_;
+    StaticPropModel rifle_;
     mutable ArtWardrobe wardrobe_;
     std::array<Clip, size_t(PlayerAnimation::Count)> clips_;
     std::vector<Transform> pose_, worldPose_, blendFrom_;
@@ -82,11 +82,20 @@ class PlayerModel {
     float scale_ = 1, floorOffset_ = 0, yaw_ = 0;
     std::optional<Matrix> stairTilt_;
     Matrix drawTransform(const Player &player) const;
-    Matrix revolverTransform(const Player &player) const;
-    void fitRevolver();
-    Matrix gunInHand_{};
-    Quaternion firingWrist_{};
-    int hand_ = -1;
+    struct Arm {
+        int shoulder = -1, elbow = -1, hand = -1;
+        Quaternion wristRotation{};
+        Vector3 wristOffset{};
+    };
+    Arm right_, left_;
+    int head_ = -1;
+    Quaternion idleHead_{};
+    std::vector<std::pair<int, Transform>> fingers_;
+    float carryBlend_ = 0;
+    Matrix riflePose_{};
+    Matrix rifleTransform(const Player &player) const;
+    void fitRifle();
+    void poseRifle(const Player &player, bool firing, bool dodge, float targetYaw);
     bool attempted_ = false;
     Transform sample(PlayerAnimation animation, float seconds, int bone, bool loop) const;
     Vector3 worldPoint(Vector3 point, const Player &player) const;

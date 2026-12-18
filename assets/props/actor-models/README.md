@@ -1,5 +1,9 @@
 # Western and Town actor props
 
+## Player weapons
+
+The player uses `rifle.glb`, the complete 820-triangle Western `SM_Wep_Rifle_01`. The [weapon catalogue](../../../docs/synty_weapons.md) lists the available rifles, shotguns and revolvers with source paths, a same-scale comparison and the export command.
+
 ## Canyon armor and mask
 
 The [canyon hatches](../../../docs/reports/dust-devils/shells/README.md) combine the existing crate and spoked wheels with the iron plate, clay pot and ore from the hazard and breakable sets. The lid stone marks the current armor state. The same Western skull used by the throwers also moves from the split pursuer’s collar to the green spider. All attachments are cosmetic.

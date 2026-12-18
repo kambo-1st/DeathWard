@@ -1733,10 +1733,13 @@ struct CanyonActorChecks {
                     }
                     if(actor.stairTilt_) {
                         ++tilted;
-                        require(p.dodge>0 && p.dodgeMoving && actor.hand_>=0,"unexpected tilt "+label);
-                        const auto hand=actor.worldPose_[size_t(actor.hand_)].translation;
-                        require(distance(Vector3Transform(hand,transform),actor.worldPoint(hand,p))<.0001f,
-                                "hand detached during stair slide "+label);
+                        require(p.dodge>0 && p.dodgeMoving,"unexpected tilt "+label);
+                        for (int wrist : {actor.right_.hand, actor.left_.hand}) {
+                            require(wrist>=0,"missing rifle hand "+label);
+                            const auto hand=actor.worldPose_[size_t(wrist)].translation;
+                            require(distance(Vector3Transform(hand,transform),actor.worldPoint(hand,p))<.0001f,
+                                    "hand detached during stair slide "+label);
+                        }
                     }
                     if(gap<10) {
                         ++contacts;

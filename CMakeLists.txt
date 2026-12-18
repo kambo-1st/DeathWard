@@ -356,7 +356,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/canoe.glb"
-            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/revolver.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/rifle.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/skull.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/bone.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/lantern.glb"
@@ -465,7 +465,7 @@ if(EMSCRIPTEN)
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
         assets/npcs/coin-beggar/miner_01.glb assets/props/actor-models/crate.glb
-        assets/props/actor-models/canoe.glb assets/props/actor-models/revolver.glb
+        assets/props/actor-models/canoe.glb assets/props/actor-models/rifle.glb
         assets/props/actor-models/skull.glb assets/props/actor-models/bone.glb assets/props/actor-models/lantern.glb
         assets/props/actor-models/wheel.glb
         assets/props/actor-models/barrel-cactus.glb assets/props/actor-models/flower-cactus.glb

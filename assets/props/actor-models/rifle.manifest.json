@@ -1,0 +1,16 @@
+{
+  "source": "assets/town/town.glb",
+  "source_sha256": "b931bd09b0873de30ff2aefd674aec1a609c83bfa30b4a16b31c6df423c8b8a8",
+  "node": "part_0257",
+  "output": "rifle.glb",
+  "sha256": "e54142cfed016b2b7563030601f2765583718f6fec07d9f131f2794a62d958a4",
+  "triangles": 820,
+  "prefab": "Prefabs/Weapons/SM_Wep_Rifle_01.prefab",
+  "parts": {
+    "SM_Wep_Rifle_01_Trigger": "part_0255",
+    "SM_Wep_Rifle_01_Lever": "part_0256",
+    "SM_Wep_Rifle_01": "part_0257",
+    "SM_Wep_Rifle_01_Slide": "part_0258",
+    "SM_Wep_Rifle_01_Hammer": "part_0259"
+  }
+}

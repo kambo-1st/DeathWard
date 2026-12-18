@@ -103,6 +103,7 @@ void ParticleEffects::unload() {
     if (shader_.id) UnloadShader(shader_);
     shader_ = {};
     resources_.clear(); bound_.clear(); particles_.clear(); lights_.clear();
+    gunfire_ = {};
     library_ = {};
     dustAnchors_.clear();
     townDustAnchors_.clear();
@@ -296,6 +297,7 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
                                      float sandstorm, const std::vector<AttachedFire> &burning) {
     particles_.clear(); lights_.clear();
     time_ = run.stats.duration;
+    gunfire_.prepare(run, muzzle);
     const auto view = GetCameraMatrix(camera);
     // Reserve room for player feedback even on a frame full of explosions.
     for (const auto &burst : run.combatBursts)
@@ -306,6 +308,7 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
     };
     for (const auto &burst : run.particleBursts) {
         if (distance(burst.position,camera.target) > 80) continue;
+        const auto origin = gunfire_.emission(burst);
         std::vector<std::string> layers;
         switch (burst.kind) {
         case ParticleEffect::PlayerMuzzle: case ParticleEffect::Muzzle: layers={"muzzle","gunsmoke"}; break;
@@ -320,8 +323,6 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
             const auto e = find(name);
             if (e == library_.emitters.end()) continue;
             const auto index = size_t(e-library_.emitters.begin());
-            // Keep the very short flash on the animated revolver's actual muzzle.
-            const auto origin = name == "muzzle" && burst.kind == ParticleEffect::PlayerMuzzle ? muzzle : burst.position;
             const float scale = burst.scale * (burst.kind == ParticleEffect::PlayerMuzzle ? .7f : 1.f);
             for (const auto &p : ParticleLibrary::burst(*e,burst.age,burst.seed ^ uint32_t(index*97),burst.direction)) {
                 const auto position = add(origin,mul(p.position,scale));

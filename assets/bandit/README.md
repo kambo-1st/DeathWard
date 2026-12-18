@@ -14,7 +14,7 @@ The original FBX files in this folder are the supplied character and animation s
 | Death.fbx | Death | Natural death |
 | Rifle Death.fbx | DeathRifle | Natural death while firing |
 
-The right hand holds the [Synty POLYGON Western revolver](../props/actor-models/revolver-manifest.json) from the town scene. The game loads the complete `SM_Wep_Revolver_01` prefab from `props/actor-models/revolver.glb` and displays it at 116% scale relative to the character. The firing clip supplies the finger grip and reference wrist orientation. The muzzle flash follows the tip of the rendered barrel.
+The player carries the [Synty Western lever-action rifle](../props/actor-models/rifle.manifest.json) in both hands. The firing clip supplies the finger poses and wrist orientations. The muzzle flash follows the upper barrel. See the [weapon catalogue](../../docs/synty_weapons.md) for all four candidates, the previous revolver and the rifle export command.
 
 Clip names do not change weapon stats or controls. Slide and jump clips fit the existing 0.22-second dodge. Death clips fit a two-second presentation before the result screen. The F9 shortcut skips that presentation.
 
