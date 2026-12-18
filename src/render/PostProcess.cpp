@@ -1,5 +1,7 @@
 #include "render/PostProcess.hpp"
 #include "render/ShaderPlatform.hpp"
+#include "world/CanyonAppearance.hpp"
+#include "world/Dungeon.hpp"
 #include "raymath.h"
 #include "rlgl.h"
 #include <algorithm>
@@ -14,12 +16,13 @@ namespace {
 // Resolve it with the scene, then add the linear radiance in basinLinear().
 constexpr const char *DustVertex = R"GLSL(#version 330
 uniform mat4 mvp;
-uniform vec3 origin;
-uniform vec3 offsets[140];
+layout(location=0) in vec4 vertexPosition;
 uniform vec2 viewport;
 flat out vec2 particleCenter;
+flat out float opacity;
 void main() {
-    gl_Position=mvp*vec4(origin+offsets[gl_VertexID],1.);
+    gl_Position=mvp*vec4(vertexPosition.xyz,1.);
+    opacity=vertexPosition.w;
     // Conservative raster bounds only. Include pixels touched by one
     // corner sample and leave depth testing to the scene framebuffer.
     particleCenter=floor((gl_Position.xy/gl_Position.w*.5+.5)*viewport*16.+.5)/16.;
@@ -29,6 +32,7 @@ void main() {
 constexpr const char *DustFragment = R"GLSL(#version 330
 uniform sampler2D texture0;
 flat in vec2 particleCenter;
+flat in float opacity;
 out vec4 finalColor;
 void main() {
     // main.js uses 2.5 pixel points. The reference browser resolves
@@ -45,7 +49,7 @@ void main() {
         if(all(greaterThanEqual(q,vec2(-size*.5))) && all(lessThan(q,vec2(size*.5))))
             coverage+=.25;
     }
-    finalColor=vec4(0.,0.,0.,texel.r*texel.a*coverage);
+    finalColor=vec4(0.,0.,0.,texel.r*texel.a*coverage*opacity);
 }
 )GLSL";
 // The world stores display-space colour. Encode the source linear
@@ -899,7 +903,10 @@ void PostProcess::unload() {
         if (texture.id)
             UnloadRenderTexture(texture);
     if(dustArray_)rlUnloadVertexArray(dustArray_);
-    dustArray_=0;
+    if(dustBuffer_)rlUnloadVertexBuffer(dustBuffer_);
+    dustArray_=dustBuffer_=0;
+    dustCapacity_=0;
+    dustPoints_.clear();
     dustCount_=0;
     for (auto shader : {composite_, filter_, silhouetteShader_, outlineShader_, dustShader_, campShader_})
         if (shader.id && shader.id != rlGetShaderIdDefault())
@@ -1146,15 +1153,50 @@ void PostProcess::drawContacts(std::span<const CanyonContact> contacts,Texture2D
     contacts_.end(world);
     SetShaderValue(composite_,GetShaderLocation(composite_,"lanternFog"),&fog,SHADER_UNIFORM_VEC3);
 }
-void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow) {
-    if(!active_ || !basin_ || !glow.id)return;
+float PostProcess::dustFloor(const CanyonAppearance &mesh, float x, float z) {
+    // Sample the land under the trestle regardless of which layer the player
+    // occupies. Ease the wind over a mesa edge instead of snapping up its face.
+    auto ground = [&](float at) {
+        const float h = mesh.surface.height(at,z);
+        if (!mesh.crossing) return h;
+        return std::max(h,mesh.crossing->floor({at,0,z},0).value_or(0.f));
+    };
+    constexpr float step=3.f;
+    const float left=step*std::floor(x/step);
+    const float t=(x-left)/step;
+    return std::lerp(ground(left),ground(left+step),t*t*(3-2*t));
+}
+void PostProcess::drawDust(const Arena &arena, const Camera3D &camera, double time, Texture2D glow) {
+    if(!active_ || !basin_ || !glow.id || !arena.isCanyonJunction())return;
+    const auto &mesh=*arena.canyon->basin();
+    CanyonDust::collect(CanyonDust::patch(arena.visualSeed),time,camera,float(width_)/height_,
+                       [&](float x,float z){return dustFloor(mesh,x,z);},dustPoints_);
+    drawDustPoints(dustPoints_,glow);
+}
+void PostProcess::drawDustPoints(std::span<const Vector4> points, Texture2D glow) {
+    if(points.empty())return;
     if(!dustShader_.id) {
         dustShader_=loadWorldShader(DustVertex,DustFragment);
         dustArray_=rlLoadVertexArray();
     }
     if(!dustArray_ || !dustShader_.id || dustShader_.id==rlGetShaderIdDefault())return;
-    static_assert(sizeof(Vector3)==3*sizeof(float) && std::tuple_size_v<CanyonDust::Cloud> == 140);
+    static_assert(sizeof(Vector4)==4*sizeof(float));
     rlDrawRenderBatchActive();
+    if(points.size()>dustCapacity_) {
+        if(dustBuffer_)rlUnloadVertexBuffer(dustBuffer_);
+        const size_t capacity=std::max(points.size(),2*dustCapacity_);
+        dustBuffer_=rlLoadVertexBuffer(nullptr,int(capacity*sizeof(Vector4)),true);
+        if(!dustBuffer_) {dustCapacity_=0;return;}
+        dustCapacity_=capacity;
+        rlEnableVertexArray(dustArray_);
+        rlEnableVertexBuffer(dustBuffer_);
+        rlSetVertexAttribute(0,4,RL_FLOAT,false,sizeof(Vector4),0);
+        rlEnableVertexAttribute(0);
+        rlDisableVertexArray();
+        rlDisableVertexBuffer();
+    }
+    rlUpdateVertexBuffer(dustBuffer_,points.data(),int(points.size_bytes()),0);
+    rlDisableVertexBuffer();
     rlColorMask(false,false,false,true);
     const float zero[4]={};
     glClearBufferfv(GL_COLOR,0,zero);
@@ -1165,15 +1207,13 @@ void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Textu
                        MatrixMultiply(rlGetMatrixModelview(),rlGetMatrixProjection()));
     const Vector2 viewport{float(width_),float(height_)};
     rlSetUniform(GetShaderLocation(dustShader_,"viewport"),&viewport,SHADER_UNIFORM_VEC2,1);
-    rlSetUniform(GetShaderLocation(dustShader_,"origin"),&origin,SHADER_UNIFORM_VEC3,1);
-    rlSetUniform(GetShaderLocation(dustShader_,"offsets[0]"),cloud.data(),SHADER_UNIFORM_VEC3,int(cloud.size()));
     rlActiveTextureSlot(0);
     rlEnableTexture(glow.id);
     rlEnableVertexArray(dustArray_);
 #ifndef __EMSCRIPTEN__
     glEnable(GL_PROGRAM_POINT_SIZE);
 #endif
-    glDrawArrays(GL_POINTS,0,int(cloud.size()));
+    glDrawArrays(GL_POINTS,0,int(points.size()));
 #ifndef __EMSCRIPTEN__
     glDisable(GL_PROGRAM_POINT_SIZE);
 #endif
@@ -1183,7 +1223,7 @@ void PostProcess::drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Textu
     EndBlendMode();
     rlEnableDepthMask();
     rlColorMask(true,true,true,true);
-    dustCount_=int(cloud.size());
+    dustCount_=int(points.size());
 }
 void PostProcess::resolveLight() {
 #ifndef __EMSCRIPTEN__

@@ -1,5 +1,6 @@
 #include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
+#include <tuple>
 
 namespace dw {
 namespace {
@@ -9,22 +10,57 @@ Vector3 wagonBend(Vector3 start, Vector3 corner, Vector3 end, float t) {
 } // namespace
 
 void CanyonAppearance::joinWagonTracks(const Arena &arena, float phase) {
-    // Each passage has two ends. Look into its surveyed curve from either room
-    // without changing the original samples used for gates, the map and walking.
-    struct Join {
-        int next = -1;
-        size_t trim = 0;
+    // The survey reserves all passages for walking. Only one of the old
+    // three-room wagon routes should leave tracks in the sand.
+    struct Arm {
+        int link, other;
+        bool reverse;
     };
-    std::vector<Join> joins(surface.trails.size() * 2);
-    std::vector<std::vector<int>> ends(arena.rooms.size());
-    for (int link : surface.roadPassages)
-        for (int side : {0, 1})
-            ends[arena.passages[link].rooms[side]].push_back(2 * link + side);
-    auto point = [&](int end, size_t offset) {
-        const auto &trail = surface.trails[end / 2];
-        auto p = trail[end % 2 ? trail.size() - 1 - offset : offset];
+    auto point = [&](Arm arm, size_t offset) {
+        const auto &trail = surface.trails[arm.link];
+        auto p = trail[arm.reverse ? trail.size() - 1 - offset : offset];
         p.y = 0;
         return p;
+    };
+    // A river can run along a passage. Keep both wheels on dry land and
+    // remember a single uninterrupted stretch if no through road fits.
+    struct Stretch {
+        int link = -1;
+        size_t first = 0, count = 0;
+        bool complete = false;
+    } fallback;
+    std::vector<std::vector<Arm>> ends(arena.rooms.size());
+    for (int link : surface.roadPassages) {
+        const auto &trail = surface.trails[link];
+        const auto [a, b] = arena.passages[link].rooms;
+        size_t first = 0;
+        for (size_t i = 0; i < trail.size(); ++i) {
+            const auto dir = unit(sub(trail[std::min(i + 1, trail.size() - 1)], trail[i ? i - 1 : 0]));
+            for (float side : {-1.f, 0.f, 1.f}) {
+                const float h = height(trail[i].x - side * dir.z, trail[i].z + side * dir.x);
+                if (h < -.015f || h > .05f) {
+                    first = i + 1;
+                    break;
+                }
+            }
+            const size_t count = i + 1 - first;
+            const bool complete = count == trail.size();
+            if (std::tie(complete, count) > std::tie(fallback.complete, fallback.count))
+                fallback = {link, first, count, complete};
+        }
+        if (first == 0) {
+            ends[a].push_back({link, b, false});
+            ends[b].push_back({link, a, true});
+        }
+    }
+
+    auto &road = surface.road;
+    road.clear();
+    surface.roadPassages.clear();
+    surface.roadRooms.clear();
+    auto append = [&](Vector3 p) {
+        const float along = road.empty() ? 0 : road.back().along + distance(road.back().position, p);
+        road.push_back({p, 1.4f + .13f * std::sin(along * .08f + phase), along});
     };
     auto clear = [&](Vector3 p) {
         constexpr float shoulder = 1.75f;
@@ -34,65 +70,48 @@ void CanyonAppearance::joinWagonTracks(const Arena &arena, float phase) {
             if (sphereBox(p, shoulder, prop.bounds)) return false;
         return supports(p, shoulder, .04f) && std::abs(height(p.x, p.z)) < .015f;
     };
-    // At forks continue the straightest safe pair first. Leave any spare
-    // approach as a fading spur. Six survey intervals give the old ~5 m turn.
-    constexpr int steps = 12;
-    for (const auto &room : ends) {
-        struct Pair { int a, b; size_t trim; float alignment; };
-        std::vector<Pair> pairs;
-        for (int a : room) for (int b : room) {
-            if (b <= a) continue;
-            const size_t trim = std::min<size_t>({6, surface.trails[a/2].size()/3, surface.trails[b/2].size()/3});
-            if (!trim) continue;
+    // Prefer a bend beside the starting wagon, then a nearby route. At
+    // forks prefer the straighter continuation without consuming run RNG.
+    struct Route { int middle; Arm a, b; size_t trim; float alignment; };
+    std::vector<Route> routes;
+    for (int middle = 0; middle < arena.roomCount(); ++middle) {
+        for (auto a : ends[middle]) for (auto b : ends[middle]) {
+            if (b.link <= a.link || a.other == b.other) continue;
+            const size_t trim = std::min<size_t>({6, surface.trails[a.link].size()/3, surface.trails[b.link].size()/3});
+            if (trim < 2) continue;
             const auto corner = point(a, 0);
             const auto incoming = unit(sub(corner, point(a, trim)));
             const auto outgoing = unit(sub(point(b, trim), corner));
-            pairs.push_back({a, b, trim, dot(incoming, outgoing)});
-        }
-        std::stable_sort(pairs.begin(), pairs.end(), [](auto a, auto b) { return a.alignment > b.alignment; });
-        for (auto [a, b, trim, alignment] : pairs) {
-            if (joins[a].next >= 0 || joins[b].next >= 0) continue;
-            for (; trim >= 2; trim /= 2) {
-                bool safe = true;
-                for (int n = 0; n <= steps && safe; ++n)
-                    safe = clear(wagonBend(point(a, trim), point(a, 0), point(b, trim), float(n) / steps));
-                if (!safe) continue;
-                joins[a] = {b, trim};
-                joins[b] = {a, trim};
-                break;
-            }
+            routes.push_back({middle, a, b, trim, dot(incoming, outgoing)});
         }
     }
-
-    // Walk from loose ends first, then close any remaining circuits. Distance
-    // and wheel spacing run continuously through every matched pair.
-    auto &road = surface.road;
-    road.clear();
-    std::vector<bool> used(surface.trails.size());
-    auto traceTrack = [&](int start) {
-        if (used[start / 2]) return;
-        const size_t first = road.size();
-        auto append = [&](Vector3 p) {
-            const float along = road.size() == first ? 0 : road.back().along + distance(road.back().position, p);
-            road.push_back({p, 1.4f + .13f * std::sin(along * .08f + phase), along});
-        };
-        int end = start;
-        do {
-            used[end / 2] = true;
-            const auto [next, trim] = joins[end ^ 1];
-            const auto count = surface.trails[end / 2].size() - trim;
-            for (size_t i = joins[end].trim; i < count; ++i) append(point(end, i));
-            if (next < 0) break;
-            const auto from = road.back().position, corner = point(end ^ 1, 0), to = point(next, trim);
-            for (int n = 1; n < steps; ++n) append(wagonBend(from, corner, to, float(n) / steps));
-            end = next;
-        } while (end != start);
-        if (end == start && joins[start].next >= 0) append(road[first].position);
+    auto priority = [&](const Route &r) {
+        return std::tuple{arena.rooms[r.middle].depth, r.a.other != 0 && r.b.other != 0, -r.alignment};
     };
-    for (int link : surface.roadPassages)
-        for (int end : {2 * link, 2 * link + 1})
-            if (joins[end].next < 0) traceTrack(end);
-    for (int link : surface.roadPassages) traceTrack(2 * link);
+    std::stable_sort(routes.begin(), routes.end(), [&](const Route &a, const Route &b) {
+        return priority(a) < priority(b);
+    });
+    constexpr int steps = 12;
+    for (auto [middle, a, b, trim, alignment] : routes) {
+        for (; trim >= 2; trim /= 2) {
+            const auto from = point(a, trim), corner = point(a, 0), to = point(b, trim);
+            auto bend = [&](int n) { return wagonBend(from, corner, to, float(n) / steps); };
+            bool safe = true;
+            for (int n = 0; n <= steps && safe; ++n) safe = clear(bend(n));
+            if (!safe) continue;
+            surface.roadRooms = {a.other, middle, b.other};
+            surface.roadPassages = {a.link, b.link};
+            for (size_t i = surface.trails[a.link].size(); i > trim; --i) append(point(a, i - 1));
+            for (int n = 1; n < steps; ++n) append(bend(n));
+            for (size_t i = trim; i < surface.trails[b.link].size(); ++i) append(point(b, i));
+            return;
+        }
+    }
+    if (fallback.count < 2) return;
+    const auto [a, b] = arena.passages[fallback.link].rooms;
+    surface.roadRooms = {a, b};
+    surface.roadPassages = {fallback.link};
+    for (size_t i = 0; i < fallback.count; ++i) append(point({fallback.link, b, false}, fallback.first + i));
 }
 
 RoadSample CanyonTerrain::roadSample(Vector3 p) const {

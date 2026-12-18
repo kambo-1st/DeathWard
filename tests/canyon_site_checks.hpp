@@ -55,7 +55,7 @@ inline void riverMotion(const std::filesystem::path &directory,const std::filesy
                     input.aim=add(s.player.position,mul(input.movement,4));
                     s.step(input);
                     game->canyonSceneTime+=Tick;
-                    game->canyonDust.advance(s.arena.visualSeed,Tick,false);
+                    game->canyonDust.advance(Tick,false);
                     game->updateCamera(Tick);
                     if(++tick%2==0)capture("walk",tick/2);
                     require(s.room==f.room && !s.dead && s.player.totalHealth()==hp,"unsafe crossing");

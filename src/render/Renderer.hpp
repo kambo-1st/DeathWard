@@ -73,7 +73,7 @@ class Renderer {
     }
     void drawWorld(const Simulation &run, const Camera3D &camera, bool collisions, EntityId hoveredEnemy = 0,
                    float deathTime = 0, float sandstorm = 0, bool visualHelpers = false,
-                   const CanyonDust::Cloud *dust = nullptr, double sceneTime = 0);
+                   double dustTime = 0, double sceneTime = 0);
     void unload() {
         trailer_.stop();
         if (surveyTexture_.id) UnloadTexture(surveyTexture_);
@@ -114,6 +114,7 @@ class Renderer {
 
   private:
     friend struct CanyonCameraChecks;
+    friend struct CanyonDustChecks;
     friend struct CanyonCampChecks;
     friend struct CanyonAtlasChecks;
     Action drawContent(const Game &game);

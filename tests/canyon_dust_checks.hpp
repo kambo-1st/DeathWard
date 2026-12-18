@@ -10,8 +10,7 @@
 namespace dw {
 struct CanyonDustChecks {
     using Path=std::filesystem::path;
-    using Cloud=CanyonDust::Cloud;
-    static bool same(const Cloud &a,const Cloud &b) {return std::memcmp(a.data(),b.data(),sizeof(a))==0;}
+    using Points=std::vector<Vector4>;
 
     static void state(const Path &directory,const Path &out) {
         using junction::require;
@@ -22,12 +21,11 @@ struct CanyonDustChecks {
         game->seedText="42";
         game->enableCanyonExpedition(true,0);
         auto &s=*game->run;
-        auto cloud=CanyonDust::initial(s.arena.visualSeed);
+        double time=.05;
         const auto before=encodeExpedition(s,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub);
         game->perform(Action::Pause);
         game->update(.125f);
-        CanyonDust::step(cloud,.05);
-        require(game->paused && game->canyonDust.visible && same(*game->canyonDust.visible,cloud) &&
+        require(game->paused && game->canyonDust.visible==time &&
                 !game->canyonDust.checkpoint,"pause animation, 50 ms cap, no stored motion");
         require(before==encodeExpedition(s,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub),
                 "pause motion changed gameplay or RNG");
@@ -38,32 +36,31 @@ struct CanyonDustChecks {
         BeginDrawing();EndDrawing();
         PlayAutomationEvent({0,1,{KEY_M,0,0,0}});
         game->update(.03f);
-        require(game->canyonMap.open && same(*game->canyonDust.visible,cloud),"atlas pauses on opening frame");
+        require(game->canyonMap.open && game->canyonDust.visible==time,"atlas pauses on opening frame");
         game->canyonMap={};
         game->update(.02f);
-        CanyonDust::step(cloud,.02f);
-        require(game->canyonDust.checkpoint && same(*game->canyonDust.checkpoint,cloud),"live frame after atlas");
+        time+=.02f;
+        require(game->canyonDust.checkpoint==time,"live frame after atlas");
         saveCrossing(crossing,s,game->balancePreset,game->canyonDust.checkpoint);
         CanyonDust again;
         auto reloaded=loadCrossing(crossing,s,game->balancePreset,&again);
-        require(again.visible && same(*again.visible,cloud) && again.checkpoint && same(*again.checkpoint,cloud),
+        require(again.visible==time && again.checkpoint==time,
                 "crossing restored presentation");
         game->perform(Action::Quit);
         const auto snapshot=game->campaign.data().liveExpedition;
         require(!snapshot.empty(),"save before fresh Game");
-        auto invalid=cloud;
-        invalid[0].y=std::numeric_limits<float>::infinity();
+        const auto invalid=std::numeric_limits<double>::infinity();
         auto bad=encodeExpedition(s,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub,invalid);
         bool rejected=false;
         try {decodeExpedition(bad,*game->campaign.data().pending);}
-        catch(const std::runtime_error &e) {rejected=std::string(e.what())=="Invalid canyon dust sample";}
-        require(rejected,"infinite particle height accepted");
+        catch(const std::runtime_error &e) {rejected=std::string(e.what())=="Invalid canyon dust time";}
+        require(rejected,"infinite dust time accepted");
         if(!out.empty())std::filesystem::copy_file(save,out/"wind.save",std::filesystem::copy_options::overwrite_existing);
         game.reset();
         game=std::make_unique<Game>(save);
-        require(game->paused && game->canyonDust.visible && same(*game->canyonDust.visible,cloud),"restored cloud");
+        require(game->paused && game->canyonDust.visible==time,"restored cloud");
         game->update(.025f);
-        require(!same(*game->canyonDust.visible,cloud) && same(*game->canyonDust.checkpoint,cloud),"moving pause");
+        require(game->canyonDust.visible!=time && game->canyonDust.checkpoint==time,"moving pause");
         game->perform(Action::Quit);
         require(game->campaign.data().liveExpedition==snapshot,"closing pause rewrote snapshot");
         std::cout<<"PASS pause, atlas, crossing, saved expedition, finite checks, unchanged gameplay and RNG\n";
@@ -71,8 +68,8 @@ struct CanyonDustChecks {
 
     // Read the resolved dust contribution before tone mapping. All points
     // share one colour, with alpha carrying their additive brightness.
-    static void mask(PostProcess &lens,const Camera3D &cam,Texture2D glow,const Cloud &cloud,
-                     Vector3 origin,const Path &out,const std::string &name,bool block=false) {
+    static void mask(PostProcess &lens,const Camera3D &cam,Texture2D glow,const Points &points,
+                     const Path &out,const std::string &name,bool block=false) {
         using junction::require;
         BeginDrawing();
         lens.begin(BLACK,0,false,VisualStyle::Original,true);
@@ -81,11 +78,11 @@ struct CanyonDustChecks {
         if(block || name=="cover") DrawCube(cam.target,6,6,6,RED);
         int samples=0;
         glGetIntegerv(GL_SAMPLES,&samples);
-        lens.drawDust(cloud,origin,glow);
+        lens.drawDustPoints(points,glow);
         EndMode3D();
         lens.end();
         EndDrawing();
-        require(lens.dustCount()==140,"draw all 140 points");
+        require(lens.dustCount()==int(points.size()),"draw all selected copies");
         auto image=LoadImageFromTexture(lens.scene_.texture);
         require(image.data!=nullptr,"resolved target");
         ImageFlipVertical(&image);
@@ -105,9 +102,8 @@ struct CanyonDustChecks {
         std::cout<<"MASK "<<name<<" pixels "<<touched<<" samples "<<samples<<std::endl;
         // A 2.5-pixel sprite can touch four columns and four rows with
         // coverage sampling. The actual count depends on the sample grid.
-        require(block?touched==0:(touched>150&&touched<=140*4*4),"point coverage or occlusion "+name);
-        if(name=="start")
-            require(touched>1190 && touched<1240,"reference dust coverage at 1280 by 800");
+        require(block?touched==0:(touched>150&&touched<=int(points.size())*4*4),"point coverage or occlusion "+name);
+
     }
 
     // Sample the actual resolved shadow, independent of the character's
@@ -270,18 +266,130 @@ struct CanyonDustChecks {
     }
 #endif
 
+    static void worldCopies(Camera3D camera,const Path &out) {
+        using junction::require;
+        const auto patch=CanyonDust::patch(42);
+        const auto eye=sub(camera.position,camera.target);
+        auto sample=[&](double time, Vector3 target, float span) {
+            camera.target=target;
+            camera.position=add(target,eye);
+            camera.fovy=span;
+            Points p;
+            CanyonDust::collect(patch,time,camera,1.6f,[](float,float){return 0.f;},p);
+            for(auto v:p)
+                require(v.y>0 && v.y<8 && v.w>=.7f && v.w<=1,"airborne height and opacity");
+            return p;
+        };
+        auto tile=[](const Points &points) {
+            Points result;
+            for(auto p:points)if(p.x>=0 && p.x<36 && p.z>=0 && p.z<22)result.push_back(p);
+            return result;
+        };
+        const auto start=tile(sample(0,{18,0,11},21.6f));
+        require(start.size()==140,"one complete world patch");
+        sample(0,{160,1,190},36);
+        for(auto position:{Vector3{22,0,8},{22,5,8},{4,-5,2},{18,0,11}}) {
+            auto points=tile(sample(0,position,42));
+            require(points.size()==start.size() &&
+                    !std::memcmp(points.data(),start.data(),points.size()*sizeof(Vector4)),
+                    "camera motion translated the world patch");
+        }
+        std::ofstream trace;
+        if(!out.empty())trace.open(out/"world-dust.f32",std::ios::binary);
+        for(double time:{0.,.05,1.5,26.,36.,73.,600.,3600.}) {
+            const auto next=tile(sample(time,{18,0,11},21.6f));
+            require(next.size()==patch.size(),"wind lost a copy at a tile edge");
+            for(size_t i=0;i<next.size();++i) {
+                const auto &m=patch[i];
+                const auto &p=next[i];
+                require(std::abs(p.x-std::fmod(m.x+m.speed*time,36.))<.000003 && p.z==start[i].z &&
+                        std::abs(p.y-m.height-.19*std::sin(m.phase+time*m.speed))<.000001 && p.w==start[i].w,
+                        "independent wind, bob and opacity");
+            }
+            if(!out.empty())trace.write(reinterpret_cast<const char*>(next.data()),next.size()*sizeof(Vector4));
+        }
+        require(out.empty() || bool(trace),"write source comparison samples");
+        std::cout<<"PASS 140 world copies through wind, tile changes, zoom, elevation and teleport\n";
+    }
+
+    static void movement(Game &game, Renderer &renderer) {
+        using junction::require;
+        auto &sim=*game.run;
+        const auto &mesh=*sim.arena.canyon->basin();
+        const auto patch=CanyonDust::patch(sim.arena.visualSeed);
+        auto frame=[&](const char *name) {
+            const double time=game.canyonDust.visible.value();
+            BeginDrawing();
+            renderer.draw(game);
+            EndDrawing();
+            const auto &points=renderer.postProcess_.dustPoints_;
+            // Find the closest periodic copy of each individual mote by its
+            // absolute wind phase, independent of the renderer's culling box.
+            for(const auto &m:patch) {
+                const double wind=m.x+time*m.speed;
+                const float x=float(wind+36*std::round((game.camera.target.x-wind)/36));
+                const float z=float(m.z+22*std::round((game.camera.target.z-m.z)/22));
+                const float y=float(PostProcess::dustFloor(mesh,x,z)+m.height+.19*std::sin(m.phase+time*m.speed));
+                require(std::any_of(points.begin(),points.end(),[&](Vector4 p) {
+                    return std::abs(x-p.x)<.00001f && std::abs(y-p.y)<.00001f && z==p.z && p.w==float(m.opacity);
+                }),std::string("mote moved with ")+name);
+            }
+            std::cout<<"PASS "<<name<<" 140 individual motes in "<<points.size()<<" copies\n";
+        };
+        auto advance=[&](Input input,int frames) {
+            for(int i=0;i<frames;++i) {
+                sim.step(input);
+                input.dodge=false;
+                game.canyonDust.advance(Tick,false);
+                game.updateCamera(Tick);
+            }
+        };
+        using C=CanyonCrossing;
+        sim.jumpDebug(C::North);
+        game.updateCamera(10);
+        const auto start=sim.player.position;
+        Input move;
+        move.movement={1,0,0};
+        move.aimDirection=move.movement;
+        advance(move,12);
+        require(distance(start,sim.player.position)>.05f,"walk witness");
+        frame("walking");
+        advance({},20);
+        require(length(sim.player.velocity)<.01f,"stop witness");
+        frame("stopping");
+        move.dodge=true;
+        advance(move,4);
+        require(sim.player.dodge>0 && sim.player.dodgeMoving,"dodge witness");
+        frame("dodging");
+        advance({},48);
+        sim.player.position={-C::Offset,.85f,-C::Foot-.2f};
+        game.updateCamera(10);
+        move.movement={0,0,1};
+        move.dodge=false;
+        for(int i=0;i<240 && sim.player.position.y<1.6f;++i)advance(move,1);
+        require(sim.player.position.y>=1.6f,"stair climb witness");
+        frame("climbing");
+        const auto focus=game.camera.target;
+        game.updateCamera(.05f);
+        require(distance(focus,game.camera.target)>.001f,"camera smoothing witness");
+        frame("camera smoothing");
+        game.camera.fovy=42;
+        frame("zooming out");
+        game.camera.fovy=14;
+        frame("zooming in");
+        const auto here=sim.player.position;
+        sim.player.position=add(here,{160,0,190});
+        game.updateCamera(Tick);
+        frame("teleport");
+        sim.player.position=here;
+        game.updateCamera(Tick);
+        frame("return");
+    }
+
     static void run(const Path &directory,const Path &out) {
         using junction::require;
         if(!out.empty())std::filesystem::create_directories(out);
         state(directory,out);
-        const auto start=CanyonDust::initial(42);
-        auto test=start;
-        test[0]={18,1,1};
-        CanyonDust::step(test,0);
-        require(test[0].x==18,"strictly greater boundary");
-        CanyonDust::step(test,.1);
-        require(test[0].x==-18 && test[0].y==float(1+.05*std::sin(double(float(18+.05*1.1)))*.21),
-                "vertical step before horizontal reset");
         Game game(directory/"wind-camera.save");
         game.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
         game.rememberBalancePreset();
@@ -305,9 +413,14 @@ struct CanyonDustChecks {
 #endif
         contacts(lens,glow);
         trestle(lens);
-        Cloud hidden{};
-        mask(lens,cam,glow,hidden,{},out,"behind",true);
-        mask(lens,cam,glow,start,{},out,"cover");
+        auto samples=[&](const Camera3D &view,double time) {
+            Points points;
+            CanyonDust::collect(CanyonDust::patch(42),time,view,float(GetRenderWidth())/GetRenderHeight(),
+                                [](float,float){return 0.f;},points);
+            return points;
+        };
+        mask(lens,cam,glow,{{0,0,0,1}},out,"behind",true);
+        mask(lens,cam,glow,samples(cam,0),out,"cover");
         // A half-pixel origin, a wide display and a higher resolution.
         // Each resize recreates the actual world and depth targets.
         for(auto [width,height]:{std::pair{853,533},{1368,768},{1920,1080},{1280,800}}) {
@@ -322,48 +435,24 @@ struct CanyonDustChecks {
             } while(GetTime()<deadline);
             require(GetRenderWidth()==width && GetRenderHeight()==height,"resize dust target");
             if(width!=1280)
-                mask(lens,cam,glow,start,{},out,"width-"+std::to_string(width));
+                mask(lens,cam,glow,samples(cam,0),out,"width-"+std::to_string(width));
         }
 #ifndef __EMSCRIPTEN__
         lightResolve(lens,cam);
 #endif
         contacts(lens,glow);
         trestle(lens);
-        constexpr float steps[]={1.f/60,1.f/30,1.f/144,1.f/24,0,.2f,1.f/90,.007f,.019f};
-        std::ofstream trace;
-        if(!out.empty())trace.open(out/"motion.f32",std::ios::binary);
-        int wraps=0;
-        const Vector3 offset{3,0,-4};
-        for(int run=0;run<4;++run) {
-            auto cloud=start;
-            for(int i=0;i<=4096;++i) {
-                const float dt=i==0?0:steps[run==3?size_t(i-1)%std::size(steps):size_t(run)];
-                const auto old=cloud;
-                CanyonDust::step(cloud,dt);
-                if(!out.empty()) {
-                    trace.write(reinterpret_cast<const char*>(&dt),sizeof(dt));
-                    trace.write(reinterpret_cast<const char*>(cloud.data()),sizeof(cloud));
-                }
-                for(size_t j=0;j<cloud.size();++j) {
-                    const auto &p=cloud[j];
-                    if(p.x<old[j].x) {require(p.x==-18,"wrap discards overshoot");++wraps;}
-                    require(std::abs(p.x)<=18 && p.z==start[j].z,"extents and stable depth");
-                }
-                if(run!=3)continue;
-                if(i==0)mask(lens,cam,glow,cloud,{},out,"start");
-                if(i==64)mask(lens,cam,glow,cloud,{},out,"breeze");
-                if(i==2000)mask(lens,cam,glow,cloud,{},out,"wrap");
-                if(i==4096) {
-                    auto zoomed=cam;
-                    zoomed.fovy=30;
-                    mask(lens,zoomed,glow,cloud,offset,out,"shift");
-                    game.canyonDust.visible=cloud;
-                }
-            }
-        }
-        require(wraps>1000&&(!trace.is_open()||bool(trace)),"coverage across wraps");
-        std::cout<<"PASS 16388 samples of all 140 positions, "<<wraps<<" wraps\n";
+        mask(lens,cam,glow,samples(cam,0),out,"start");
+        mask(lens,cam,glow,samples(cam,1.5),out,"breeze");
+        mask(lens,cam,glow,samples(cam,73),out,"wrap");
+        auto zoomed=cam;
+        zoomed.fovy=42;
+        zoomed.position=add(cam.position,{4,5,-3});
+        zoomed.target={4,5,-3};
+        mask(lens,zoomed,glow,samples(zoomed,73),out,"shift");
+        worldCopies(cam,out);
         Renderer renderer;
+        game.canyonDust.visible=73;
         sim.player.facing={0,0,1};
         sim.player.velocity={};
         for(bool bridge:{false,true}) {
@@ -376,8 +465,9 @@ struct CanyonDustChecks {
             renderer.draw(game);
             if(!out.empty()) CanyonCliffCapture::frame(out/(bridge?"road-roughshod.png":"sun-roughshod.png"));
             else EndDrawing();
-            require(same(before,*game.canyonDust.visible),"rendering advanced positions");
+            require(before==game.canyonDust.visible,"rendering advanced positions");
         }
+        movement(game,renderer);
         std::cout<<"PASS gameplay views and repeated draw without advancing\n";
     }
 };

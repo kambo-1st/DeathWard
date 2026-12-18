@@ -804,7 +804,7 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
 }
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers,
-                         const CanyonDust::Cloud *dust,double sceneTime) {
+                         double dustTime,double sceneTime) {
     const auto *terrain=run.arena.isCanyonCrossing()?run.arena.canyon->basin():nullptr;
     enemyModels_.setCanyonPresentation(run.arena.isCanyonJunction(),
         terrain?&*terrain->crossing:nullptr,run.content.get(),terrain && terrain->ford?&*terrain->ford:nullptr);
@@ -2089,11 +2089,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             missionEffects_.drawLanterns(camera,lamps);
     }
     if(canyonView) {
-        const auto origin=horizontal(run.player.position);
         const auto glow=missionEffects_.canyonGlow();
         postProcess_.drawContacts(contacts,glow,CanyonLight::at(run.player.position).fog);
-        if(dust)postProcess_.drawDust(*dust,origin,glow);
-        else postProcess_.drawDust(CanyonDust::initial(run.arena.visualSeed),origin,glow);
+        postProcess_.drawDust(run.arena,camera,dustTime,glow);
     }
     EndMode3D();
     postProcess_.end();
@@ -2549,7 +2547,7 @@ Action Renderer::expedition(const Game &game) {
     const auto &run = *game.run;
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_, game.visualSettings.visualHelpers,
-              game.canyonDust.visible ? &*game.canyonDust.visible : nullptr,game.canyonSceneTime);
+              game.canyonDust.visible.value_or(0.),game.canyonSceneTime);
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
         if(game.reviewSceneModels)for(const auto &b:run.suppliedBombs)if(b.room==run.room&&b.state==SuppliedBombState::Pickup){
             const auto at=GetWorldToScreen(b.charge.position,game.camera);const float x=at.x/sx_-85,y=at.y/sy_+12;
@@ -3911,7 +3909,7 @@ Action Renderer::balancePanel(const Game &game) {
 }
 Action Renderer::exhibitionPanel(const Game &game) {
     if(game.run)drawWorld(*game.run,game.camera,false,0,game.deathTime,0,false,
-                          game.canyonDust.visible ? &*game.canyonDust.visible : nullptr,game.canyonSceneTime);
+                          game.canyonDust.visible.value_or(0.),game.canyonSceneTime);
     panel(0,0,1280,800,{12,15,19,220});
     text("ROUGHSHOD",80,64,76,Paper);
     if(game.canyonExpedition()) {

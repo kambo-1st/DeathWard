@@ -252,7 +252,7 @@ Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
 }
 void wagonTracks() {
-    size_t painted=0,wet=0,joins=0;
+    size_t painted=0,skipped=0,through=0,shorter=0;
     for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
         const int lo=scale==75?5:scale==150?10:7,hi=scale==110?9:lo;
         auto s=canyon(seed,scale*.01f,lo,hi);
@@ -261,6 +261,19 @@ void wagonTracks() {
         const auto &mesh=*survey.basin();
         const auto &visual=mesh.surface;
         const auto &road=visual.road;
+        const auto &links=visual.roadPassages;
+        check((links.size()==1 || links.size()==2) && visual.roadRooms.size()==links.size()+1,
+              "expected one two- or three-room wagon road");
+        check(!road.empty() && road.front().along==0 && road.back().along>10,"missing continuous road");
+        if(links.size()==2)++through;
+        else ++shorter;
+        for(size_t i=0;i<links.size();++i) {
+            const auto [u,v]=a.passages.at(links[i]).rooms;
+            const int from=visual.roadRooms[i],to=visual.roadRooms[i+1];
+            check(((from==u && to==v) || (from==v && to==u)) &&
+                  std::find(survey.roadPassages.begin(),survey.roadPassages.end(),links[i])!=survey.roadPassages.end(),
+                  "wagon road left the ground route");
+        }
         size_t cursor=0;
         for(int link:survey.roadPassages) {
             const auto &trail=survey.trails[link];
@@ -270,13 +283,13 @@ void wagonTracks() {
                 check((sample.along==0)==(i==0) && planarDistance(sample.position,trail[i])<.0001f,
                       "gameplay road changed");
             }
-            check(visual.roadSample(trail[trail.size()/2]).distance<.001f,"lost passage");
+            const bool selected=std::find(links.begin(),links.end(),link)!=links.end();
+            const float distanceToRoad=visual.roadSample(trail[trail.size()/2]).distance;
+            check(selected ? distanceToRoad<.001f : distanceToRoad>2,"extra or missing wagon trail");
         }
         check(cursor==survey.road.size(),"extra gameplay tracks");
-        size_t paths=0;
-        for(size_t i=0;i<road.size();++i) {
+        for(size_t i=1;i<road.size();++i) {
             const auto &p=road[i];
-            if(p.along==0) {++paths;continue;}
             const auto &previous=road[i-1];
             const float step=distance(previous.position,p.position);
             check(step>0 && step<1.5f && std::abs(previous.along+step-p.along)<.001f,
@@ -284,8 +297,6 @@ void wagonTracks() {
             if(survey.roadSample(p.position).distance>.01f)
                 check(mesh.supports(p.position,1.75f,.04f),"bend crosses bank or rock");
         }
-        check(paths<=survey.roadPassages.size(),"unexpected spur");
-        joins+=survey.roadPassages.size()-paths;
         if(mesh.camp)for(auto p:{mesh.camp->ring,mesh.camp->wood}) {
             const auto sample=visual.roadSample(p);
             check(sample.distance>sample.width+.79f,"track through camp");
@@ -297,6 +308,19 @@ void wagonTracks() {
         const float x=a.bounds.min.x-8,z=a.bounds.min.z-8;
         constexpr float pitch=.25f;
         check(atlas.data && atlas.width==1+int(std::ceil((a.bounds.max.x+8-x)/pitch)),"ground atlas scale");
+        auto markAt=[&](Vector3 p) {
+            return GetImageColor(atlas,int(std::round((p.x-x)/pitch)),int(std::round((p.z-z)/pitch)));
+        };
+        for(int link:survey.roadPassages) {
+            const auto &trail=survey.trails[link];
+            const auto mark=markAt(trail[trail.size()/2]);
+            if(std::find(links.begin(),links.end(),link)!=links.end())
+                check(mark.g>220,"selected passage has no road");
+            else {
+                check(mark.g==0 && mark.b==0,"unselected passage still painted");
+                ++skipped;
+            }
+        }
         for(int row=0;row<atlas.height;++row)for(int col=0;col<atlas.width;++col) {
             const auto mark=GetImageColor(atlas,col,row);
             if(!mark.b&&!mark.g)continue;
@@ -304,9 +328,13 @@ void wagonTracks() {
             check(h>CanyonTerrain::WaterLevel && h<.18f,"painted water or cliff");
             ++painted;
         }
-        for(const auto &p:road)
-            if(mesh.height(p.position.x,p.position.z)<CanyonTerrain::WaterLevel)++wet;
+        for(const auto &p:road) {
+            check(mesh.height(p.position.x,p.position.z)>CanyonTerrain::WaterLevel,"road divided by water");
+            if(p.along>=5 && p.along<=road.back().along-5)
+                check(markAt(p.position).g>190,"gap in the painted road");
+        }
         if(seed==72 && scale==110) {
+            check(visual.roadRooms==std::vector<int>{4,0,1},"seed 72 keeps only the wagon bend");
             const auto center=a.rooms.front().center;
             const auto turn=std::min_element(road.begin(),road.end(),[&](const auto &l,const auto &r) {
                 return planarDistance(center,l.position)<planarDistance(center,r.position);
@@ -317,7 +345,7 @@ void wagonTracks() {
             const auto tangent=unit(sub((turn+1)->position,(turn-1)->position));
             auto mark=[&](float side) {
                 const auto p=add(turn->position,mul({-tangent.z,0,tangent.x},side));
-                return GetImageColor(atlas,int(std::round((p.x-x)/pitch)),int(std::round((p.z-z)/pitch)));
+                return markAt(p);
             };
             const float wheel=.68f+.055f*std::sin(turn->along*.31f);
             check(mark(0).g>220 && mark(0).b==0 && mark(-wheel).b>100 && mark(wheel).b>100,
@@ -325,9 +353,9 @@ void wagonTracks() {
         }
         UnloadImage(atlas);
     }
-    check(joins && wet && painted,"missing dry or wet track coverage");
-    std::cout<<"PASS 12 floors, "<<joins<<" joins, "<<painted<<" painted texels, "
-             <<wet<<" submerged survey points\n";
+    check(through && shorter && skipped && painted,"missing route coverage");
+    std::cout<<"PASS 12 floors, "<<through<<" through roads, "<<shorter<<" shorter roads, "
+             <<skipped<<" unmarked passages, "<<painted<<" painted texels\n";
 }
 void canoeTravel() {
     int total=0;

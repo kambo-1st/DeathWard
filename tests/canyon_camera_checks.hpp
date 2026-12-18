@@ -802,7 +802,7 @@ struct CanyonCameraChecks {
             else EndDrawing();
             const auto &effects=renderer.missionEffects_;
             std::cout<<"storm="<<storm<<" motes="<<renderer.postProcess_.dustCount()<<" gusts="<<effects.count("sandstorm")<<std::endl;
-            require(renderer.postProcess_.dustCount()==140 && (effects.count("sandstorm")>0)==storm,"ambient dust and storm independent");
+            require(renderer.postProcess_.dustCount()>140 && (effects.count("sandstorm")>0)==storm,"ambient dust and storm independent");
             const auto &chunks=renderer.westernScene_.terrainChunks();
             require(std::any_of(chunks.begin(),chunks.end(),[](const auto &c){return c.deck&&c.faded;}),"bridge re-entry");
             require(renderer.postProcess_.trestle_.visible,"missing span on return to road");

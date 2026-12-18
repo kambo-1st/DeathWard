@@ -2079,7 +2079,7 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
             if(burst.kind==CombatBurst::PlayerHurt && burst.age<CombatBurst::HurtLifetime)
                 burst.age+=dt;
     // The source advances scene time before the atlas early return. The
-    // campsite uses absolute time, unlike the incremental airborne dust.
+    // campsite clock keeps running while the airborne dust is hidden.
     if(run && run->arena.isCanyonJunction() && dt>0)
         canyonSceneTime+=std::min(.05,double(dt));
     updateFrame(dt,pickScenery);
@@ -2087,7 +2087,7 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
     // atlas, on the title screen and during trailer playback.
     if(!quit && run && screen==Screen::Expedition && run->arena.isCanyonJunction() &&
        !canyonMap.open && !(exhibition && (exhibition->title || exhibition->attract)))
-        canyonDust.advance(run->arena.visualSeed,dt,paused);
+        canyonDust.advance(dt,paused);
 }
 void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
     try {

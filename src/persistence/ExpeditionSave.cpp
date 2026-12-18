@@ -54,24 +54,22 @@ void restoreCanyon(Simulation &s) {
 }
 // Presentation data is outside the gameplay archive. Cameras, replays and
 // combat snapshots never own a render clock.
-std::optional<CanyonDust::Cloud> readDust(snapshot::Reader &in) {
-    std::optional<CanyonDust::Cloud> dust;
+std::optional<double> readDust(snapshot::Reader &in) {
+    std::optional<double> dust;
     in(dust);
-    if(dust)for(const auto &p:*dust)
-        snapshot::require(std::abs(p.x)<=18 && std::abs(p.z)<=11 && std::isfinite(p.y),
-                          "Invalid canyon dust sample");
+    if(dust) snapshot::require(std::isfinite(*dust) && *dust>=0, "Invalid canyon dust time");
     return dust;
 }
 std::string crossingHeader(const Simulation &s,const BalancePreset &preset) {
     snapshot::require(s.arena.isCanyonCrossing() && (s.arena.roomCount()==4 || s.arena.isCanyonFloor()));
     snapshot::Writer header;
-    header(std::string("ROUGHSHOD CROSSING 3"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+    header(std::string("ROUGHSHOD CROSSING 4"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
            s.content->fingerprint(),s.expedition.seed,s.arena.visualSeed,s.arena.roomCount(),s.developmentOverrideProfile,preset);
     return std::move(header.bytes);
 }
 }
 void saveCrossing(const std::filesystem::path &file,const Simulation &run,const BalancePreset &preset,
-                  const std::optional<CanyonDust::Cloud> &dust) {
+                  std::optional<double> dust) {
     snapshot::Writer out;
     out.bytes=crossingHeader(run,preset);
     out(run,dust);
@@ -119,20 +117,20 @@ std::unique_ptr<Simulation> loadCrossing(const std::filesystem::path &file,const
     return run;
 }
 std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub,
-                             const std::optional<CanyonDust::Cloud> &dust) {
+                             std::optional<double> dust) {
     const bool generated=run.arena.isCanyonFloor();
     snapshot::require(generated||!run.arena.isCanyonJunction(),"Fixed canyon reviews support session saves only");
     applied.validate();draft.validate();if(next)next->validate();
     snapshot::Writer out;
     out.regenerateCanyon=generated;
-    out(std::string(generated?"ROUGHSHOD CANYON 2":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+    out(std::string(generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
         run.content->fingerprint(),run.content->regularHealthMultiplier(),hub,applied,draft,next,run);
     if(generated)out(dust);
     return std::move(out.bytes);
 }
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,std::shared_ptr<const MechanicsLibrary> mechanics) {
     snapshot::Reader in(bytes);std::string magic,schema,build,fingerprint;in(magic,schema,build,fingerprint);
-    const bool generated=magic=="ROUGHSHOD CANYON 2";
+    const bool generated=magic=="ROUGHSHOD CANYON 3";
     snapshot::require((generated||magic=="DEATHWARD LIVE 1")&&schema==SnapshotSchema&&build==ExpeditionBuild,
         "Expedition was saved by an incompatible game build. Save preserved; use its original build to continue.");
     snapshot::require(fingerprint==mechanics->fingerprint(),"Expedition mechanics have changed. Save preserved.");

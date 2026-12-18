@@ -1,12 +1,44 @@
 // node scripts/canyon-dust-reference.mjs build/dust-check ../test-isaac
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import {inspectSource,png} from './canyon-source-review.mjs';
 
 const out=path.resolve(process.argv[2]||'build/dust-check');
 const root=path.resolve(process.argv[3]||'../test-isaac');
+// Compare the actual airborneDust() loop, with a reproducible stream and
+// flat ground in both games. Roughshod tests its own mesa heights in-game.
+const worldFile=path.join(out,'world-dust.f32');
+if(fs.existsSync(worldFile)) {
+  const source=execFileSync('git',['show','4437289:dust.js'],{cwd:root,encoding:'utf8'});
+  const T=createRequire(path.join(root,'package.json'))('three');
+  const body=source.slice(source.indexOf('const width =')).replace('export function','function');
+  const math=Object.assign(Object.create(Math),{random:random(42)});
+  const {cloud,update}=new Function('T','rockFloor','Math',body+'\nreturn airborneDust(null);')(T,()=>0,math);
+  const records=fs.readFileSync(worldFile);
+  let offset=0;
+  for(const time of [0,.05,1.5,26,36,73,600,3600]) {
+    update(time,{x:18,y:0,z:11},24);
+    const {position:p,color:c}=cloud.geometry.attributes;
+    let count=0;
+    for(let i=0;i<cloud.geometry.drawRange.count;i++) {
+      const x=p.getX(i),z=p.getZ(i);
+      if(x<0 || x>=36 || z<0 || z>=22)continue;
+      for(const value of [x,p.getY(i),z,c.getW(i)]) {
+        assert.equal(records.readFloatLE(offset),value,`world mote ${count} at ${time}s, byte ${offset}`);
+        offset+=4;
+      }
+      count++;
+    }
+    assert.equal(count,140);
+  }
+  assert.equal(offset,records.length);
+  console.log('PASS 4437289 dust.js,',offset/4,'matching world coordinates and opacities');
+  process.exit(0);
+}
+// Archived player-relative recordings use the original reference loop.
 const main=execFileSync('git',['show','ffc1a9f:main.js'],{cwd:root,encoding:'utf8'});
 function block(from,to,start=0) {
   const i=main.indexOf(from,start),j=main.indexOf(to,i);

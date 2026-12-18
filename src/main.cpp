@@ -16,6 +16,7 @@
 #include <numeric>
 
 #ifdef __EMSCRIPTEN__
+#include "world/CanyonAppearance.hpp"
 EM_ASYNC_JS(void, nextBrowserFrame, (), { await new Promise(requestAnimationFrame); });
 #endif
 
@@ -1820,6 +1821,9 @@ int main(int argc, char **argv) {
                 Module.state.visualStyle = $0;
                 Module.state.visualStyleName = UTF8ToString($1);
             } }, int(game.visualStyle), dw::visualStyleName(game.visualStyle));
+            const auto *visibleRoad = game.run ? game.run->arena.canyon.get() : nullptr;
+            if (game.run && game.run->arena.isCanyonFloor())
+                visibleRoad = &visibleRoad->basin()->surface;
             EM_ASM(
                 {
                     if (Module.state) {
@@ -1862,8 +1866,7 @@ int main(int argc, char **argv) {
                     ? game.run->arena.canyon->riverRooms.front()
                     : -1,
                 game.run && game.run->arena.canyon ? int(game.run->arena.canyon->riverKind) : 0,
-                game.run && game.run->arena.canyon && !game.run->arena.canyon->roadRooms.empty()
-                    ? game.run->arena.canyon->roadRooms[1] : -1);
+                visibleRoad && visibleRoad->roadRooms.size() >= 2 ? visibleRoad->roadRooms[1] : -1);
             EM_ASM({ if (Module.state) Module.state.sandstorm = !!$0; }, game.sandstorm);
             const auto exitMarker=game.floorExitMarker();
             EM_ASM({if(Module.verify)Module.navigation=({focus:$0,help:!!$1,floor:$2,exitReady:!!$3,exitX:$4,exitY:$5,build:!!$6});},

@@ -160,20 +160,10 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
     if (roads_) {
         std::fill(distances.begin(), distances.end(), 1000.f);
         const auto &road = tracks->road;
-        std::vector<unsigned char> ruts(distances.size());
-        std::vector<size_t> touched;
         // Rasterize only the small boxes touched by each segment, rather than
         // searching the whole polyline at every texel of a large dungeon.
-        size_t end=0;
-        bool closed=false;
         for (size_t i = 1; i < road.size(); ++i) {
             const auto &a = road[i - 1], &b = road[i];
-            if(b.along==0) continue;
-            if(end<i) {
-                end=i;
-                while(end+1<road.size() && road[end+1].along>0) ++end;
-                closed=distance(a.position,road[end].position)<.001f;
-            }
             const auto edge = sub(b.position, a.position);
             const float span = std::max(.001f, dot(edge, edge));
             const float radius = std::max(a.width, b.width) + .4f;
@@ -193,7 +183,7 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
                     const float side = length(offset), halfWidth = std::lerp(a.width, b.width, t);
                     const float along = std::lerp(a.along, b.along, t);
                     const auto index = size_t(row) * width + col;
-                    const float fade = (closed ? 1.f : smooth(0, 5, along) * smooth(0, 5, road[end].along - along))
+                    const float fade = smooth(0, 5, along) * smooth(0, 5, road.back().along - along)
                                      * (pixels[index * 4 + 3] / 255.f);
                     const float ragged =
                         .12f * std::sin(p.x * .91f + p.z * .72f) + .06f * std::sin(p.z * 2.1f - p.x * 1.3f);
@@ -205,20 +195,10 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
                     // The closest segment supplies rut coordinates. Taking the
                     // maximum over rounded end caps would fill the road centre.
                     if (side < distances[index]) {
-                        if (distances[index] == 1000.f) touched.push_back(index);
                         distances[index] = side;
-                        ruts[index] = static_cast<unsigned char>(rut * 255);
+                        pixels[index * 4 + 2] = static_cast<unsigned char>(rut * 255);
                     }
                 }
-            // Merge whole paths so a fading side road cannot erase the main pair.
-            if (i == end) {
-                for (auto index : touched) {
-                    auto &mark = pixels[index * 4 + 2];
-                    mark = std::max(mark, ruts[index]);
-                    distances[index] = 1000.f;
-                }
-                touched.clear();
-            }
         }
         if (maskBanks)
             for (size_t i = 0; i < distances.size(); ++i) pixels[i * 4 + 3] = 255;

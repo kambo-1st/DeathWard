@@ -10,6 +10,8 @@
 #include <span>
 
 namespace dw {
+struct Arena;
+struct CanyonAppearance;
 // Owns the world-only render targets. UI is drawn after end(), in ordinary screen space.
 class PostProcess {
   public:
@@ -34,7 +36,7 @@ class PostProcess {
     // Returns false when drawing directly or using an alternate style.
     bool drawTrestle(const std::function<void()> &draw);
     void drawContacts(std::span<const CanyonContact> contacts,Texture2D soft,Vector3 fog);
-    void drawDust(const CanyonDust::Cloud &cloud, Vector3 origin, Texture2D glow);
+    void drawDust(const Arena &arena, const Camera3D &camera, double time, Texture2D glow);
     int dustCount() const { return dustCount_; }
     void end();
     // After end(): outline only silhouette edges hidden behind the rendered world depth.
@@ -67,7 +69,11 @@ class PostProcess {
     Shader composite_{}, filter_{}, dustShader_{}, campShader_{};
     Vector4 campSprite_{};
     Texture2D campGlow_{};
-    unsigned int dustArray_=0;
+    static float dustFloor(const CanyonAppearance &mesh, float x, float z);
+    void drawDustPoints(std::span<const Vector4> points, Texture2D glow);
+    std::vector<Vector4> dustPoints_;
+    unsigned int dustArray_=0, dustBuffer_=0;
+    size_t dustCapacity_=0;
     int dustCount_=0;
     RenderTexture2D silhouette_{};
     Shader silhouetteShader_{}, outlineShader_{};
