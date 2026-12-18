@@ -9,6 +9,28 @@
 
 namespace dw {
 namespace {
+// Hand_R is at the wrist. Seat the Town revolver's grip inside the closed
+// palm and use the actual end of its +Z bore for the muzzle flash.
+constexpr Vector3 Palm = {-.090f, .026f, .011f};
+constexpr Vector3 Grip = {0, -.043f, .006f};
+constexpr Vector3 BarrelTip = {0, .0642f, .3329843f};
+constexpr float RevolverScale = 1.16f;
+constexpr float GripTime = .15f;
+
+// During a slide the right wrist skims the ground. Pitch it just enough
+// to clear the local floor, keeping the grip and every bone length intact.
+void clearSlideFloor(Transform &wrist, Vector3 tipInHand) {
+    const auto offset = Vector3RotateByQuaternion(tipInHand, wrist.rotation);
+    const float minimumY = .055f - wrist.translation.y;
+    if (offset.y >= minimumY)
+        return;
+    const float reach = std::sqrt(std::max(0.f, dot(offset, offset) - minimumY * minimumY));
+    auto raised = mul(unit(horizontal(offset)), reach);
+    raised.y = minimumY;
+    const auto tilt = QuaternionFromVector3ToVector3(unit(offset), unit(raised));
+    wrist.rotation = QuaternionMultiply(tilt, wrist.rotation);
+}
+
 // The Western bandit shares a single atlas sample between the near-vertical
 // rim and the felt. Mark the existing facets once, in bind space. Using the
 // posed normals here would move the trim as the head tips during a roll.
@@ -84,6 +106,7 @@ PlayerModel::~PlayerModel() {
     unload();
 }
 void PlayerModel::unload() {
+    revolver_.unload();
     wardrobe_.unload();
     // raylib's UnloadModel deliberately leaves textures owned by the caller.
     std::set<unsigned int> textures;
@@ -104,7 +127,7 @@ void PlayerModel::unload() {
     lastRun_ = nullptr;
     lastTime_ = -1;
     attempted_ = false;
-    hand_ = finger_ = -1;
+    hand_ = -1;
 }
 bool PlayerModel::load(const std::filesystem::path &path) {
     unload();
@@ -194,9 +217,11 @@ bool PlayerModel::load(const std::filesystem::path &path) {
             std::strcmp(model_.bones[i].name, "Spine_01") == 0 || (parent >= 0 && upperBody_[size_t(parent)]);
         if (std::strcmp(model_.bones[i].name, "Hand_R") == 0)
             hand_ = i;
-        if (std::strcmp(model_.bones[i].name, "IndexFinger_01_1") == 0)
-            finger_ = i;
     }
+    if (hand_ >= 0 && revolver_.prepare("props/actor-models/revolver.glb"))
+        fitRevolver();
+    else
+        TraceLog(LOG_WARNING, "BANDIT: Missing right hand or revolver model");
     for (int material = 0; material < model_.materialCount; ++material) {
         const auto texture = model_.materials[material].maps[MATERIAL_MAP_DIFFUSE].texture;
         if (texture.id && texture.id != rlGetTextureIdDefault())
@@ -205,6 +230,39 @@ bool PlayerModel::load(const std::filesystem::path &path) {
     TraceLog(LOG_INFO, "BANDIT: Ready, %d bones and %d animation clips", model_.boneCount,
              int(clips_.size()));
     return true;
+}
+void PlayerModel::fitRevolver() {
+    // Sample the closed hand once. Keep each finger in the same local pose
+    // throughout locomotion and dodges, including transitions into a shot.
+    firingWrist_ = QuaternionIdentity();
+    for (int bone = hand_; bone >= 0; bone = model_.bones[bone].parent)
+        firingWrist_ = QuaternionMultiply(sample(PlayerAnimation::Fire, GripTime, bone, false).rotation,
+                                          firingWrist_);
+    gunInHand_ = MatrixMultiply(MatrixTranslate(-Grip.x, -Grip.y, -Grip.z),
+                                MatrixScale(RevolverScale, RevolverScale, RevolverScale));
+    gunInHand_ = MatrixMultiply(gunInHand_, QuaternionToMatrix(QuaternionInvert(firingWrist_)));
+    gunInHand_ = MatrixMultiply(gunInHand_, MatrixTranslate(Palm.x, Palm.y, Palm.z));
+    for (int i = 0; i < model_.boneCount; ++i) {
+        for (int joint = i; joint >= 0; joint = model_.bones[joint].parent) {
+            if (model_.bones[joint].parent == hand_) {
+                const auto closed = sample(PlayerAnimation::Fire, GripTime, i, false);
+                for (auto action : {PlayerAnimation::Idle, PlayerAnimation::Walk, PlayerAnimation::Run,
+                                    PlayerAnimation::Fire, PlayerAnimation::DodgeSlide,
+                                    PlayerAnimation::DodgeForward, PlayerAnimation::DodgeStanding})
+                    for (auto &frame : clips_[size_t(action)].frames)
+                        frame[size_t(i)] = closed;
+                break;
+            }
+            // The source clip supports a rifle with the left arm. Let it rest
+            // or swing with locomotion instead of reaching in front of the bore.
+            if (std::strcmp(model_.bones[joint].name, "Clavicle_L") == 0) {
+                upperBody_[size_t(i)] = false;
+                for (auto &frame : clips_[size_t(PlayerAnimation::Fire)].frames)
+                    frame[size_t(i)] = pose_[size_t(i)];
+                break;
+            }
+        }
+    }
 }
 float PlayerModel::duration(PlayerAnimation animation) const {
     return clips_.at(size_t(animation)).duration;
@@ -290,6 +348,7 @@ void PlayerModel::update(const Player &player, double time, const void *context,
     firePhase_ = firing ? firePhase_ + dt : 0;
     firingBlend_ = std::clamp(firingBlend_ + (firing ? 1 : -1) * dt / 0.10f, 0.0f, 1.0f);
     const bool movingShot = !dodge && !dead && current_ != PlayerAnimation::Fire && firingBlend_ > 0;
+    const float targetYaw = std::atan2(player.facing.x, player.facing.z);
     for (int bone = 0; bone < model_.boneCount; ++bone) {
         Transform target = sample(current_, phase_, bone, !dodge && !dead);
         if (movingShot && upperBody_[size_t(bone)])
@@ -299,9 +358,18 @@ void PlayerModel::update(const Player &player, double time, const void *context,
         worldPose_[size_t(bone)] = parent < 0
                                        ? pose_[size_t(bone)]
                                        : worldTransform(worldPose_[size_t(parent)], pose_[size_t(bone)]);
+        if (bone != hand_ || !revolver_.ready() || dead)
+            continue;
+        auto &wrist = worldPose_[size_t(bone)];
+        if (firing && !dodge) {
+            const auto aim = sub(player.aim, player.position);
+            const auto bearing = QuaternionFromEuler(-std::atan2(aim.y, std::hypot(aim.x, aim.z)),
+                                                     std::atan2(aim.x, aim.z) - targetYaw, 0);
+            wrist.rotation = QuaternionMultiply(bearing, firingWrist_);
+        } else if (current_ == PlayerAnimation::DodgeSlide)
+            clearSlideFloor(wrist, Vector3Transform(BarrelTip, gunInHand_));
     }
     skin(model_,worldPose_);
-    const float targetYaw = std::atan2(player.facing.x, player.facing.z);
     yaw_ += std::remainder(targetYaw - yaw_, 2 * Pi) * (firing || dodge ? 1.0f : 1 - std::exp(-18 * dt));
 }
 Vector3 PlayerModel::worldPoint(Vector3 point, const Player &player) const {
@@ -309,10 +377,17 @@ Vector3 PlayerModel::worldPoint(Vector3 point, const Player &player) const {
     if(stairTilt_)local=Vector3Transform(local,*stairTilt_);
     return add({player.position.x, player.position.y - .85f + floorOffset_, player.position.z},local);
 }
+Matrix PlayerModel::revolverTransform(const Player &player) const {
+    const auto &wrist = worldPose_[size_t(hand_)];
+    const auto at = wrist.translation;
+    auto gun = MatrixMultiply(gunInHand_, QuaternionToMatrix(wrist.rotation));
+    gun = MatrixMultiply(gun, MatrixTranslate(at.x, at.y, at.z));
+    return MatrixMultiply(gun, drawTransform(player));
+}
 Vector3 PlayerModel::muzzlePosition(const Player &player) const {
-    const auto direction = unit(sub(player.aim,player.position));
-    if (hand_ < 0 || !loaded()) return add(player.position,mul(direction,.7f));
-    return add(worldPoint(worldPose_[size_t(hand_)].translation,player),mul(direction,.48f*accessoryScale()));
+    if (!revolver_.ready())
+        return add(player.position, mul(unit(sub(player.aim, player.position)), .7f));
+    return Vector3Transform(BarrelTip, revolverTransform(player));
 }
 void PlayerModel::draw(const Simulation &run) const {
     draw(run.player, run.dead);
@@ -345,16 +420,7 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
     }
     if (artPoc)
         wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, 1);
-    if (hand_ < 0 || dead)
-        return;
-    const Vector3 hand = worldPoint(worldPose_[size_t(hand_)].translation, player);
-    Vector3 forward = player.shootPose > 0 ? unit(sub(player.aim, player.position))
-                      : finger_ >= 0
-                          ? unit(sub(worldPoint(worldPose_[size_t(finger_)].translation, player), hand))
-                          : Vector3{0, -1, 0};
-    const float s=accessoryScale();
-    const Vector3 muzzle = add(hand, mul(forward, 0.48f*s));
-    DrawCylinderEx(hand, muzzle, 0.055f*s, 0.045f*s, 6, Color{160, 167, 169, 255});
-    DrawSphereEx(add(hand, mul(forward, 0.12f*s)), 0.09f*s, 4, 6, Color{75, 78, 80, 255});
+    if (!dead && revolver_.ready())
+        revolver_.draw(revolverTransform(player), shader, shadowMap);
 }
 } // namespace dw

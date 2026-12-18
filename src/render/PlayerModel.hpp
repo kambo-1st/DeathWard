@@ -1,6 +1,7 @@
 #pragma once
 #include "combat/Simulation.hpp"
 #include "render/ArtWardrobe.hpp"
+#include "render/StaticPropModel.hpp"
 #include <filesystem>
 #include <optional>
 
@@ -24,6 +25,7 @@ inline constexpr float PlayerDeathSeconds = 2.0f;
 class PlayerModel {
     friend struct CanyonCameraChecks;
     friend struct CanyonActorChecks;
+    friend struct PlayerModelChecks;
   public:
     PlayerModel() = default;
     bool artPoc = false;
@@ -66,6 +68,7 @@ class PlayerModel {
         float duration = 0;
     };
     Model model_{};
+    StaticPropModel revolver_;
     mutable ArtWardrobe wardrobe_;
     std::array<Clip, size_t(PlayerAnimation::Count)> clips_;
     std::vector<Transform> pose_, worldPose_, blendFrom_;
@@ -79,8 +82,11 @@ class PlayerModel {
     float scale_ = 1, floorOffset_ = 0, yaw_ = 0;
     std::optional<Matrix> stairTilt_;
     Matrix drawTransform(const Player &player) const;
-    float accessoryScale() const { return scale_/ordinaryFit_.scale; }
-    int hand_ = -1, finger_ = -1;
+    Matrix revolverTransform(const Player &player) const;
+    void fitRevolver();
+    Matrix gunInHand_{};
+    Quaternion firingWrist_{};
+    int hand_ = -1;
     bool attempted_ = false;
     Transform sample(PlayerAnimation animation, float seconds, int bone, bool loop) const;
     Vector3 worldPoint(Vector3 point, const Player &player) const;

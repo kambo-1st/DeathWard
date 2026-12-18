@@ -2,6 +2,27 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace dw {
+struct PlayerModelChecks {
+    static bool armed(const PlayerModel &model) {
+        return model.hand_ >= 0 && model.revolver_.ready();
+    }
+    static bool attached(const PlayerModel &model, const Player &player) {
+        const auto gun = model.revolverTransform(player);
+        const auto &wrist = model.pose()[size_t(model.hand_)];
+        const auto palm = add(wrist.translation, Vector3RotateByQuaternion({-.090f, .026f, .011f}, wrist.rotation));
+        const auto grip = Vector3Transform({0, -.043f, .006f}, gun);
+        const auto tip = Vector3Transform({0, .0642f, .3329843f}, gun);
+        return distance(grip, model.worldPoint(palm, player)) < .0001f &&
+               distance(tip, model.muzzlePosition(player)) < .0001f;
+    }
+    static Vector3 barrel(const PlayerModel &model, const Player &player) {
+        const auto gun = model.revolverTransform(player);
+        return unit(sub(model.muzzlePosition(player), Vector3Transform({0, .0642f, 0}, gun)));
+    }
+};
+} // namespace dw
+
 namespace {
 using namespace dw;
 void check(bool condition, const char *message) {
@@ -30,6 +51,45 @@ float poseDifference(const std::vector<Transform> &a, const std::vector<Transfor
         difference += distance(a[i].translation, b[i].translation);
     return difference;
 }
+void verifyRevolver(PlayerModel &model) {
+    check(PlayerModelChecks::armed(model), "packaged Synty revolver loads on the right hand");
+    Player p;
+    p.position = {7, 2.85f, -4};
+    double time = 0;
+    const auto step = [&] {
+        model.update(p, time, &p);
+        time += Tick;
+        check(PlayerModelChecks::attached(model, p), "grip stays in the palm and flash stays at barrel tip");
+    };
+    p.facing = {0, 0, 1};
+    step();
+    check(model.muzzlePosition(p).y < p.position.y, "idle revolver hangs down");
+    for (float speed : {0.f, 2.f, 6.f}) {
+        p.velocity.z = speed;
+        p.shootPose = 0;
+        for (int i = 0; i < 20; ++i) step();
+        p.shootPose = .32f;
+        for (int i = 0; i < 8; ++i) {
+            p.facing = rotateY({0, 0, 1}, i * Pi / 4);
+            for (float height : {0.f, 2.f, -2.f}) {
+                p.aim = add(p.position, mul(p.facing, 8));
+                p.aim.y += height;
+                step();
+                check(distance(PlayerModelChecks::barrel(model, p), unit(sub(p.aim, p.position))) < .0001f,
+                      "barrel follows all eight firing directions and target elevation");
+            }
+        }
+    }
+    p.shootPose = 0;
+    for (bool moving : {true, false}) {
+        p.dodgeMoving = moving;
+        for (int i = 0; i < 48; ++i) {
+            p.dodge = .22f * (1 - i / 48.f);
+            step();
+            check(model.muzzlePosition(p).y > p.position.y - .85f, "barrel clears the flat floor during dodge");
+        }
+    }
+}
 void verifyModel() {
     PlayerModel model;
     const auto path = PlayerModel::assetPath();
@@ -40,6 +100,7 @@ void verifyModel() {
     std::filesystem::current_path(std::filesystem::temp_directory_path());
     check(model.load(), "model loads independently of the current working directory");
     std::filesystem::current_path(previousDirectory);
+    verifyRevolver(model);
     check(model.model().boneCount == 48 && model.model().meshCount == 1,
           "converted asset has one mesh and the original 48-bone skeleton");
     bool textured = false;
@@ -141,8 +202,10 @@ void verifyModel() {
     check(!model.load(path.parent_path() / "missing.glb") && !model.loaded(),
           "missing asset fails safely for the procedural fallback");
     check(model.load(path), "asset can be reloaded after cleanup or failure");
+    check(PlayerModelChecks::armed(model), "reloading restores the revolver");
     model.update(next);
     model.unload();
+    check(!PlayerModelChecks::armed(model), "cleanup releases the revolver");
     model.unload();
 }
 } // namespace
@@ -156,7 +219,7 @@ int main() {
         verifyModel();
         CloseWindow();
         std::cout
-            << "PASS packaged bandit mesh, texture, nine clips, blending, timing, root motion and cleanup\n";
+            << "PASS packaged bandit and revolver, grip, aim, muzzle, nine clips, blending, timing and cleanup\n";
         return 0;
     } catch (const std::exception &error) {
         std::cerr << "FAIL: " << error.what() << '\n';
