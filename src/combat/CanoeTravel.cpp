@@ -22,8 +22,7 @@ std::string destination(const Arena &arena,int room) {
     return "ROOM "+std::to_string(number);
 }
 
-// Never let a river bypass a key or a sealed fight. Separated banks without
-// a connecting door can serve as a return shortcut once both are visited.
+// The canoe can discover a new room. A shared passage still enforces its locks and seals.
 std::string restriction(const Simulation &s,const CanoeRoute &route,int to) {
     if(!s.roomClear)return "CLEAR THE ROOM TO BOARD";
     if(s.carriedBomb() || s.player.dodge>0 || s.player.launch || s.player.pullTime>0)
@@ -33,8 +32,7 @@ std::string restriction(const Simulation &s,const CanoeRoute &route,int to) {
         if(p.sealed[0] || p.sealed[1] || p.concealed())return "CANOE / PASSAGE SEALED";
         if(p.locked && !s.goldenKey && s.keys<s.keyedDoorCost)
             return "CANOE / NEED "+std::to_string(s.keyedDoorCost)+(s.keyedDoorCost==1?" KEY":" KEYS");
-    } else if(!s.rooms[route.stops[to].room].visited)
-        return "CANOE / DISCOVER THE FAR LANDING FIRST";
+    }
     const auto &landing=route.stops[to];
     const auto shore=footing(s.arena,landing);
     if(s.arena.blocked(shore,.48f) || s.arena.roomAt(shore)!=landing.room)

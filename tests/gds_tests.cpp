@@ -112,23 +112,29 @@ void hubPalette(const std::filesystem::path &directory,const std::filesystem::pa
     }
     renderer->unload();
 }
-void canoeGame(const std::filesystem::path &directory,const std::filesystem::path &captures) {
-    const auto path=directory/"canoe.save";
+void canoeGame(const std::filesystem::path &directory,const std::filesystem::path &captures,
+               int seed,int origin) {
+    const auto path=directory/("canoe-"+std::to_string(seed)+".save");
     auto game=std::make_unique<Game>(path);
     game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
     game->rememberBalancePreset();
     game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
-    game->seedText="72";
+    game->seedText=std::to_string(seed);
     game->enableCanyonExpedition(true);
     auto &run=*game->run;
     const auto &routes=run.arena.canyon->basin()->canoes;
-    check(routes.size()==1,"one canoe on seed 72");
+    check(routes.size()==1,"one canoe on test seed");
     const auto &route=routes.front();
-    const int from=route.side(1);
-    check(from>=0 && route.stops[1-from].room==7,"river connects rooms 2 and 8");
+    const int from=route.side(origin);
+    check(from>=0 && route.stops[1-from].room==7,"river connects departure to room 8");
     const auto departure=route.stops[from].shore,arrival=route.stops[1-from].shore;
-    run.jumpDebug(1,false);
-    if(!run.roomClear)run.clearRoomDebug();
+    if(seed==715) {
+        check(route.passage<0 && run.room==origin && run.roomClear,"river-only route from the entrance");
+    } else {
+        run.jumpDebug(origin,false);
+        if(!run.roomClear)run.clearRoomDebug();
+    }
+    check(!run.rooms[7].visited,"far bank starts undiscovered");
     run.walkWithoutInteraction(departure);
     for(int tick=0;tick<600 && run.moveDestination();++tick)run.step({});
     check(distance(run.player.position,departure)<.6f && run.canoePrompt().starts_with("E / CANOE"),
@@ -154,7 +160,7 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     Input board;
     board.interact=true;
     game->advanceRun(Tick,board);
-    check(game->run->canoeTrip.has_value(),"board using interact");
+    check(game->run->canoeTrip && !game->run->rooms[7].visited,"boarding does not discover the far bank");
     for(int i=0;i<80;++i)game->advanceRun(Tick,{});
     frame("falls");
     const auto position=game->run->player.position;
@@ -162,7 +168,7 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     const auto keys=game->run->keys;
     game->perform(Action::Quit);
     game=std::make_unique<Game>(path);
-    check(game->paused && game->run && game->run->canoeTrip &&
+    check(game->paused && game->run && game->run->canoeTrip && !game->run->rooms[7].visited &&
           game->run->canoeTrip->elapsed==elapsed && distance(position,game->run->player.position)<.001f,
           "exact midstream save and reload");
     game->enableCanyonExpedition(true);
@@ -170,7 +176,7 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     for(int i=0;i<75;++i)game->advanceRun(Tick,{});
     frame("midstream");
     const auto finish=[&]() {
-        for(int i=0;i<500 && game->run->canoeTrip;++i)game->advanceRun(Tick,{});
+        for(int i=0;i<900 && game->run->canoeTrip;++i)game->advanceRun(Tick,{});
         check(!game->run->canoeTrip && game->error.empty(),"finish trip");
     };
     finish();
@@ -189,9 +195,9 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     game->advanceRun(Tick,board);
     check(s.canoeTrip.has_value(),"return trip available");
     finish();
-    check(s.room==1 && s.keys==keys && !s.godMode && distance(s.player.position,departure)<.01f,
+    check(s.room==origin && s.keys==keys && !s.godMode && distance(s.player.position,departure)<.01f,
           "return with ordinary room state and no duplicate charge");
-    std::cout<<"PASS seed 72, both banks reachable, boarding, midstream save and return\n";
+    std::cout<<"PASS seed "<<seed<<", first visit by canoe, midstream save and return\n";
 }
 void playerDamageEffects(Game &game,Renderer &renderer,const std::filesystem::path &captures) {
     game.restartExhibition(false);
@@ -466,7 +472,9 @@ int main(int argc,char **argv) {
             return 0;
         }
         if(argc>1 && std::string_view(argv[1])=="--canoe") {
-            canoeGame(directory,argc>2 ? argv[2] : "");
+            const std::filesystem::path captures=argc>2 ? argv[2] : "";
+            canoeGame(directory,captures,72,1);
+            canoeGame(directory,captures.empty() ? captures : captures/"seed-715",715,0);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
