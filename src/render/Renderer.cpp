@@ -7,6 +7,7 @@
 #include "world/MinePortalGeometry.hpp"
 #include "render/Renderer.hpp"
 #include "render/ActorVisibility.hpp"
+#include "render/HudIcons.hpp"
 #include "core/ExpeditionHud.hpp"
 #include "core/BreakableModelReview.hpp"
 #include "core/MedicineModelReview.hpp"
@@ -38,17 +39,16 @@ void redHeart(float x,float y,float health,float sx,float sy,Color fill={222,65,
         if(width>0)DrawRectangleRec({pixel.x,pixel.y,pixel.width*width,pixel.height},fill);
     }
 }
-void dynamiteIcon(float x,float y,float sx,float sy,bool filled=true) {
-    // Same 8-by-6, three-pixel grid as the heart icons: red stick, paper bands
-    // and an unlit curved fuse.
-    constexpr std::array<const char *,6> rows{{"000000ff","00000ff0","0rprpr00",
-                                              "rrprpr00","rrprpr00","0ddddd00"}};
-    for(size_t row=0;row<rows.size();++row)for(int col=0;col<8;++col) {
-        const char pixel=rows[row][col];if(pixel=='0')continue;
-        const Color color=!filled?Border:pixel=='p'?Paper:pixel=='f'?Gold:
-            pixel=='d'?Color{136,44,42,255}:Color{222,65,62,255};
-        DrawRectangleRec({(x+float(col)*3)*sx,(y+float(row)*3)*sy,3*sx,3*sy},color);
+void hudIcon(const hudIcons::Icon &icon,float x,float y,float sx,float sy,Color tint={}) {
+    for(int row=0;row<6;++row)for(int col=0;col<8;++col) {
+        const auto color=icon.pixel(col,row);
+        if(color.a)DrawRectangleRec({x+col*3*sx,y+row*3*sy,3*sx,3*sy},tint.a?tint:color);
     }
+}
+void canyonIcon(const hudIcons::Icon &icon,float x,float centerY,float scale) {
+    const float y=std::round(centerY-9*scale);
+    hudIcon(icon,x+scale,y+2*scale,scale,scale,hudIcons::Shadow);
+    hudIcon(icon,x,y,scale,scale);
 }
 std::string timeLabel(double seconds) {
     int s = int(seconds);
@@ -2784,7 +2784,7 @@ Action Renderer::expedition(const Game &game) {
                 empty={34,43,59,255};filled=std::min(2,soul);soul-=std::min(2,soul);
             }
         } else {color={121,68,74,255};empty=color;filled=2;}
-        if (basin) redHeart(x+1,heartY+2,2,heartXScale,heartYScale,{56,19,14,191},empty);
+        if (basin) redHeart(x+1,heartY+2,2,heartXScale,heartYScale,hudIcons::Shadow,empty);
         redHeart(x,heartY,filled,heartXScale,heartYScale,color,empty);
         if(slot>=redSlots+protectiveSlots)DrawLine(int((x+12)*heartXScale),int((heartY+1)*heartYScale),int((x+8)*heartXScale),int((heartY+17)*heartYScale),Ink);
         const int occupiedRed=int(std::ceil(std::min(hp.hp,hp.maxHp)/2));
@@ -2800,27 +2800,30 @@ Action Renderer::expedition(const Game &game) {
         for(float d=1;d<=4;++d)DrawRectangleRec({bar.x-d,bar.y+1-d,bar.width+2*d,bar.height+2*d},{54,21,12,23});
         DrawRectangleRec(bar,{33,19,20,156});
         DrawRectangleRec({bar.x,bar.y,bar.width*fraction,bar.height},{255,207,116,255});
-        for(int pass=0;pass<2;++pass) {
-            const float x=bar.x-15+(1-pass),y=bar.y+5+(1-pass)*2;
-            const auto c=pass?Color{255,244,220,255}:Color{33,9,19,170};
-            DrawTriangle({x+3,y-8},{x-5,y+1},{x+1,y+1},c);
-            DrawTriangle({x-1,y-1},{x-3,y+8},{x+5,y-1},c);
-        }
-        const std::string stock="COINS "+number(run.money())+"   KEYS "+std::to_string(run.keys)+
-            (run.goldenKey?" + GOLD":"")+"   DYNAMITE "+std::to_string(run.dynamite);
         const auto at=CanyonMap::stock(GetScreenWidth(),GetScreenHeight());
+        // The dash meter has a fixed 25 px inset even on large displays.
+        canyonIcon(hudIcons::Dash,at.x,bar.y+bar.height*.5f,.8f);
         const float size=std::round(15*inventoryScale);
-        // Keep the counters legible against both sunlit sand and red rock.
-        for(auto offset:{Vector2{-1,0},Vector2{1,0},Vector2{0,-1},Vector2{0,1},Vector2{1,2}})
-            mainFont_.draw(stock.c_str(),{at.x+offset.x,at.y+offset.y},size,{33,9,19,205});
-        mainFont_.draw(stock.c_str(),at,size,{255,244,220,255});
+        float x=at.x;
+        auto counter=[&](const hudIcons::Icon &icon,const std::string &value) {
+            canyonIcon(icon,x,at.y+size*.5f,heartXScale);
+            const float label=x+std::round(29*heartXScale);
+            for(auto offset:{Vector2{-1,0},Vector2{1,0},Vector2{0,-1},Vector2{0,1},Vector2{1,2}})
+                mainFont_.draw(value.c_str(),{label+offset.x,at.y+offset.y},size,{33,9,19,205});
+            mainFont_.draw(value.c_str(),{label,at.y},size,{255,244,220,255});
+            // Stable slots for ordinary counts. Allow extra room for the gold key and large purses.
+            x=std::round(std::max(x+60*heartXScale,label+mainFont_.width(value.c_str(),size)+10*heartXScale));
+        };
+        counter(hudIcons::Coin,number(run.money()));
+        counter(run.goldenKey?hudIcons::GoldenKey:hudIcons::Key,std::to_string(run.keys)+(run.goldenKey?" + GOLD":""));
+        counter(hudIcons::Dynamite,std::to_string(run.dynamite));
     } else {
     DrawRectangleRec({41*sx_,734*sy_,310*sx_,sy_},Border);
     text("DYNAMITE",41,744,12,Muted);
     constexpr int visibleDynamite=10;
     const int charges=std::clamp(run.dynamite,0,MaxDynamite);
     for(int i=0;i<std::max(1,std::min(charges,visibleDynamite));++i)
-        dynamiteIcon(41+i*26,765,sx_,sy_,charges>0);
+        hudIcon(hudIcons::Dynamite,(41+i*26)*sx_,765*sy_,sx_,sy_,charges>0?Color{}:Border);
     if(charges>visibleDynamite)text("+"+std::to_string(charges-visibleDynamite),309,765,14,Paper);
     }
     Action controls = Action::None;

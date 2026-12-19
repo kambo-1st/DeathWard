@@ -2,6 +2,7 @@
 #include "core/CanyonMap.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "render/CanyonMapInk.hpp"
+#include "render/HudIcons.hpp"
 #include <iomanip>
 
 namespace dw {
@@ -353,6 +354,22 @@ struct CanyonAtlasChecks {
             const auto stock=Map::stock(w,h);
             require(stock.y>dash.y+dash.height && active.y>=stock.y+18 && active.height>=27 &&
                     !CheckCollisionRecs(active,Map::mini(w,h)),"inventory spacing "+name);
+            // Look for opaque sprite pixels in the actual HUD. The golden key
+            // shares the coin palette, so check the two slots separately.
+            const float scale=std::min(Map::inventoryScale(w,h),1.15f);
+            auto iconPixels=[&](float x,float right,float top,float bottom,Color color) {
+                int n=0;
+                for(int y=int(top);y<bottom;++y)for(int col=int(x);col<right;++col)
+                    n+=ColorIsEqual(GetImageColor(image,col,y),color);
+                return n;
+            };
+            const auto &key=sim.goldenKey?hudIcons::GoldenKey:hudIcons::Key;
+            require(iconPixels(stock.x,dash.x,dash.y-3,stock.y,hudIcons::Dash.palette[1])>=12 &&
+                    iconPixels(stock.x,stock.x+32*scale,stock.y-2,active.y,hudIcons::Coin.palette[1])>=12 &&
+                    iconPixels(stock.x+56*scale,stock.x+104*scale,stock.y-2,active.y,key.palette[1])>=12 &&
+                    iconPixels(stock.x+115*scale,active.x+active.width,stock.y-2,active.y,hudIcons::Dynamite.palette[1])>=12 &&
+                    iconPixels(stock.x+115*scale,active.x+active.width,stock.y-2,active.y,hudIcons::Dynamite.palette[3])>=12,
+                    "visible dash, coin, key and dynamite icons "+name);
             int segments=0,lettersHigh=0;
             bool previous=false;
             for(int x=int(active.x);x<active.x+active.width;++x) {
@@ -429,6 +446,17 @@ struct CanyonAtlasChecks {
         for(auto [width,height]:{std::pair{640,480},{1920,1080},{1280,800}}) {
             resize(width,height);
             check("full-"+std::to_string(width));
+            if(width==640) {
+                const auto collected=sim.moneyCollected;
+                const int oldKeys=sim.keys,oldCharges=sim.dynamite;
+                const bool golden=sim.goldenKey;
+                sim.moneyCollected+=99-sim.money();
+                sim.keys=sim.dynamite=99;
+                sim.goldenKey=true;
+                check("gold-640");
+                sim.moneyCollected=collected;
+                sim.keys=oldKeys;sim.dynamite=oldCharges;sim.goldenKey=golden;
+            }
         }
         sim.jumpDebug(sim.finalRoom(),true);
         sim.messageTime=0;

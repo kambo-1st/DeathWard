@@ -536,6 +536,17 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
+        if(argc>1 && std::string_view(argv[1])=="--canyon-hud") {
+            const std::filesystem::path out=argc>2 ? argv[2] : "";
+            if(!out.empty())std::filesystem::create_directories(out);
+            {
+                Renderer renderer;
+                CanyonAtlasChecks::hud(directory,out,renderer);
+            }
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1 && std::string_view(argv[1])=="--canoe") {
             const std::filesystem::path captures=argc>2 ? argv[2] : "";
             const bool preview=argc==4 && std::string_view(argv[3])=="--preview" && !captures.empty();
