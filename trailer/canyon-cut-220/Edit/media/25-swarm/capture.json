@@ -1,0 +1,20 @@
+{
+  "name": "swarm",
+  "first": 178,
+  "stop": 220,
+  "options": {
+    "mode": "dodge",
+    "seed": 42,
+    "room": 4,
+    "frames": 220,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 175,
+    "yaw": -0.37,
+    "dx": 0,
+    "dz": 0,
+    "first": 178,
+    "stride": 1
+  },
+  "code": 0
+}

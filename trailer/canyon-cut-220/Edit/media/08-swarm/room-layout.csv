@@ -1,0 +1,9 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,-5.84084,-21.0081,6,.48,bandit
+rock,0,0,-0.840843,-19.0081,1,0.85,owned_prop
+barrel,0,0,-3.84084,-27.0081,30,0.6,owned_prop
+rock,0,0,3.15916,-22.0081,1,0.85,owned_prop
+enemy,67,0,1.15916,-25.0081,352,1.61538,bumblebee
+enemy,18,0,-1.84084,-26.0081,16,0.45,honeybee
+enemy,13,0,2.15916,-19.0081,9.6,0.45,honeybee
+enemy,13,0,-3.84084,-18.0081,9.6,0.45,honeybee

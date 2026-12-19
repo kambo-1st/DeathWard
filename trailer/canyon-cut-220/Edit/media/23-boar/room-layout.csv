@@ -1,0 +1,12 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,-5.47456,24.9552,6,.48,bandit
+rock,0,0,-1.47456,26.9552,1,0.85,owned_prop
+rock,0,0,3.52544,23.9552,1,0.85,owned_prop
+tnt,0,0,-4.47456,20.9552,4,0.6,owned_prop
+barrel,0,0,4.52544,18.9552,30,0.6,owned_prop
+enemy,20,0,1.52544,20.9552,800,1.84615,boar
+enemy,244,0,-4.47456,17.9552,32,0.39,meerkat
+enemy,244,0,5.52544,25.9552,32,0.39,meerkat
+enemy,13,0,-1.47456,17.9552,9.6,0.45,honeybee
+enemy,13,0,4.52544,21.9552,9.6,0.45,honeybee
+enemy,13,0,-0.474563,28.9552,9.6,0.45,honeybee

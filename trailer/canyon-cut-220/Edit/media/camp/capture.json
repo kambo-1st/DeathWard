@@ -1,0 +1,34 @@
+{
+  "shot": {
+    "description": "Cross the wagon camp beside its lit cookfire",
+    "start": [
+      -19,
+      -48
+    ],
+    "goal": [
+      -25,
+      -50
+    ],
+    "focus": [
+      -27,
+      1.6,
+      -50
+    ],
+    "offset": [
+      9.019607843137255,
+      11.764705882352942,
+      9.019607843137255
+    ],
+    "travel": [
+      0,
+      0,
+      0
+    ],
+    "wait": 0,
+    "preroll": 4.2
+  },
+  "frames": 60,
+  "capture_returncode": 0,
+  "encoder_returncode": 0,
+  "elapsed_seconds": 8.083483577996958
+}

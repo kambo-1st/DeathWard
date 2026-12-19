@@ -1,0 +1,7 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,-44.4788,-19.6283,6,.48,bandit
+enemy,14,0,-39.4788,-22.6283,25.6,0.45,bumblebee
+enemy,14,0,-36.4788,-24.6283,25.6,0.45,bumblebee
+enemy,14,0,-39.4788,-17.6283,25.6,0.45,bumblebee
+enemy,249,0,-43.4788,-25.6283,32,0.39,bumblebee
+enemy,249,0,-36.4788,-21.6283,32,0.39,bumblebee

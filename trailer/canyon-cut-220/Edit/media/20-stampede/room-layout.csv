@@ -1,0 +1,13 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,-6.852,-21.3564,6,.48,bandit
+rock,0,0,-0.851997,-18.3564,1,0.85,owned_prop
+rock,0,0,0.148003,-24.3564,1,0.85,owned_prop
+barrel,0,0,3.148,-17.3564,30,0.6,owned_prop
+tnt,0,0,-3.852,-25.3564,4,0.6,owned_prop
+enemy,23,0,0.148003,-21.3564,64,0.6,buffalo
+enemy,23,0,3.148,-25.3564,64,0.6,buffalo
+enemy,10,1,-1.852,-26.3564,32,0.6,thug
+enemy,10,0,1.148,-16.3564,32,0.6,thug_02
+enemy,10,1,4.148,-19.3564,32,0.6,thug
+enemy,14,0,-3.852,-16.3564,25.6,0.45,bumblebee
+enemy,14,0,1.148,-27.3564,25.6,0.45,bumblebee

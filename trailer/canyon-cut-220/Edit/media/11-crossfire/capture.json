@@ -1,0 +1,23 @@
+{
+  "name": "crossfire",
+  "first": 157,
+  "stop": 199,
+  "options": {
+    "mode": "combat",
+    "seed": 42,
+    "room": 1,
+    "frames": 199,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 205,
+    "yaw": 0.23,
+    "dx": 0,
+    "dz": 0,
+    "first": 157,
+    "stride": 1,
+    "storm": 0.85,
+    "storm-start": 8.083333333333334,
+    "storm-end": 9.516666666666667
+  },
+  "code": 0
+}

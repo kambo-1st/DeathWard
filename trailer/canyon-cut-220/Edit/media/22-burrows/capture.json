@@ -1,0 +1,20 @@
+{
+  "name": "burrows",
+  "first": 141,
+  "stop": 182,
+  "options": {
+    "mode": "dodge",
+    "seed": 72,
+    "room": 4,
+    "frames": 182,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 238,
+    "yaw": -0.55,
+    "dx": 0,
+    "dz": 0,
+    "first": 141,
+    "stride": 1
+  },
+  "code": 0
+}

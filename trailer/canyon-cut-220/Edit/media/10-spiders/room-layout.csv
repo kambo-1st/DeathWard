@@ -1,0 +1,12 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,37.7283,24.5247,6,.48,bandit
+rock,0,0,40.7283,20.5247,1,0.85,owned_prop
+rock,0,0,43.7283,25.5247,1,0.85,owned_prop
+barrel,0,0,45.7283,19.5247,30,0.6,owned_prop
+enemy,85,0,41.7283,22.5247,20.8,0.4,spider_red
+enemy,85,0,43.7283,21.5247,20.8,0.4,spider_red
+enemy,85,0,44.7283,23.5247,20.8,0.4,spider_red
+enemy,85,0,41.7283,26.5247,20.8,0.4,spider_red
+enemy,85,0,39.7283,18.5247,20.8,0.4,spider_red
+enemy,85,0,45.7283,26.5247,20.8,0.4,spider_red
+enemy,85,0,37.7283,20.5247,20.8,0.4,spider_red
