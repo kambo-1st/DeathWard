@@ -2152,6 +2152,8 @@ Action Renderer::hub(const Game &game) {
     }
     townScene_.setArtPoc(artPoc);
     townScene_.setVisualStyle(visualStyle);
+    const bool canyonPalette = visualStyle == VisualStyle::Original && !townScene_.artPoc();
+    townScene_.setExpeditionPalette(canyonPalette);
     townScene_.setDaylight(game.arrivalActive()?(ArrivalQuest::morning(game.campaign.data().world)?2:1):0);
     playerModel_.artPoc = characterModels_.artPoc = townScene_.artPoc();
     const auto &town = game.town;
@@ -2172,14 +2174,24 @@ Action Renderer::hub(const Game &game) {
         if(storyPropModels_.boardReady())storyPropModels_.board(town.mission,depth);
     });
     townScene_.prepareSandstorm(game.camera, sandstormStrength_, [&](Vector3 p) { return town.height(p); });
-    postProcess_.begin(game.arrivalActive()&&!ArrivalQuest::morning(world)?Color{158,127,115,255}:WorldSky,
-                       distance(game.camera.position, game.camera.target), townScene_.artPoc(), visualStyle);
+    const bool sunset = game.arrivalActive() && !ArrivalQuest::morning(world);
+    postProcess_.begin(sunset ? Color{158,127,115,255} : WorldSky,
+                       distance(game.camera.position, game.camera.target), townScene_.artPoc(), visualStyle, canyonPalette);
+    if (canyonPalette)
+        postProcess_.basinLight(townScene_.shadowTexture(), townScene_.shadowMatrix(), CanyonLight::hub(sunset).sun);
     BeginMode3D(game.camera);
     postProcess_.sandstorm(sandstormStrength_, float(town.time));
     townScene_.draw(town.player.position);
+    const auto characterLighting = [&](int mode) {
+        const auto shader = townScene_.actorShader();
+        if (canyonPalette && shader.id)
+            SetShaderValue(shader, GetShaderLocation(shader,"canyonCharacter"), &mode, SHADER_UNIFORM_INT);
+    };
+    characterLighting(1);
     animalModels_.draw(game.animals, townScene_.actorShader(), townScene_.shadowTexture());
     characterModels_.draw(game.characters, townScene_.actorShader(), townScene_.shadowTexture());
     characterModels_.draw(game.questCharacters, townScene_.actorShader(), townScene_.shadowTexture());
+    characterLighting(0);
     if(const auto marker=game.questMarker();game.visualSettings.visualHelpers&&marker&&!game.questDialogueOpen())
         DrawCircle3D(add(marker->approach,{0,.08f,0}),.85f,{1,0,0},90,Gold);
     const auto board = town.mission;
@@ -2190,9 +2202,11 @@ Action Renderer::hub(const Game &game) {
     DrawCube({board.x, board.y + 1.6f, board.z + .075f}, 1.05f, .65f, .025f, Paper);
     }
     if(game.visualSettings.visualHelpers) DrawCircle3D({board.x, board.y + .06f, board.z}, 1.2f, {1, 0, 0}, 90, Gold);
-    if (playerModel_.loaded())
+    if (playerModel_.loaded()) {
+        characterLighting(2);
         playerModel_.draw(town.player, false, townScene_.actorShader(), townScene_.shadowTexture());
-    else
+        characterLighting(0);
+    } else
         cowboy(town.player.position, town.player.facing, Teal, 1);
     if (auto target = town.destination(); game.visualSettings.visualHelpers && target)
         DrawCircle3D(add(*target, {0, .06f, 0}), .4f, {1, 0, 0}, 90, Teal);

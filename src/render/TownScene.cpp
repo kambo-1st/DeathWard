@@ -2,7 +2,8 @@
 #include "platform/Assets.hpp"
 #include "raymath.h"
 #include "render/ShaderPlatform.hpp"
-#include "render/WorldPalette.hpp"
+#include "render/CanyonLight.hpp"
+#include "render/MissionLighting.hpp"
 #include "rlgl.h"
 #include "world/TownBuildings.hpp"
 #include <set>
@@ -41,6 +42,8 @@ in vec4 vertexColor;
 uniform mat4 mvp;
 uniform mat4 matModel;
 uniform mat4 matNormal;
+in vec2 vertexTexCoord2;
+flat out float hatPanel;
 uniform int artCloth;
 uniform float artTime;
 out vec2 uv;
@@ -52,6 +55,7 @@ void main() {
     uv = vertexTexCoord;
     color = vertexColor;
     paletteVariation = 0.;
+    hatPanel = vertexTexCoord2.x;
     vec3 position=vertexPosition;
     if (artCloth != 0) {
         float pinned=sin(vertexTexCoord.x*3.14159265)*sin(vertexTexCoord.y*3.14159265);
@@ -80,8 +84,8 @@ in vec3 world;
 in vec4 color;
 in float paletteVariation;
 uniform sampler2D texture0;
-uniform sampler2D shadowMap;
-uniform mat4 lightVP;
+#define TOWN_LIGHTS
+uniform vec2 hubLens;
 uniform vec4 colDiffuse;
 uniform int unlit;
 uniform int autumnFoliage;
@@ -93,43 +97,11 @@ uniform vec3 interiorMax;
 uniform float interiorFloor;
 uniform int lightCount;
 uniform int sunIndex;
-uniform int shadowEnabled;
-uniform float shadowTexelDepth;
 uniform vec3 lightPositions[8];
 uniform vec3 lightDirections[8];
 uniform vec3 lightColors[8];
 uniform float lightRanges[8];
-uniform int fireCount;
-uniform vec3 firePositions[4];
-uniform vec3 fireColors[4];
-uniform float fireRanges[4];
 out vec4 finalColor;
-float visibility(vec3 n, vec3 sun) {
-    if (shadowEnabled == 0) return 1.;
-    vec4 projected = lightVP * vec4(world,1.);
-    vec3 p = projected.xyz / projected.w * .5 + .5;
-    if (p.z <= 0. || p.z >= 1. || any(lessThan(p.xy,vec2(0.))) ||
-        any(greaterThan(p.xy,vec2(1.)))) return 1.;
-    // Account for the receiver's slope across the entire PCF footprint, including at wide zoom.
-    float cosine = max(dot(n,sun),.15);
-    float slope = sqrt(max(0.,1.-cosine*cosine))/cosine;
-    float bias = shadowTexelDepth*(1.25+2.*slope);
-    vec2 size = vec2(textureSize(shadowMap,0));
-    vec2 at = p.xy*size-.5;
-    vec2 fraction = fract(at);
-    vec2 center = floor(at)+.5;
-    float lit = 0.;
-    // Interpolate comparisons across texels; interpolating depth itself would
-    // invent occluders. Keep the 3x3 PCF footprint without its stepped edges.
-    for (int x=-1; x<=2; ++x)
-        for (int y=-1; y<=2; ++y) {
-            float wx = x == -1 ? 1.-fraction.x : (x == 2 ? fraction.x : 1.);
-            float wy = y == -1 ? 1.-fraction.y : (y == 2 ? fraction.y : 1.);
-            lit += wx*wy*(p.z-bias <= texture(shadowMap,(center+vec2(x,y))/size).r ? 1. : 0.);
-        }
-    float edge = max(abs(p.x*2.-1.),abs(p.y*2.-1.));
-    return mix(lit/9.,1.,smoothstep(.86,1.,edge));
-}
 void main() {
     if (interiorEnabled != 0) {
         vec3 local = (interiorInverse * vec4(world,1.)).xyz;
@@ -151,6 +123,32 @@ void main() {
     if(unlit != 0) { finalColor = surface; return; }
     vec3 n = normalize(normal);
     surface.rgb = artFinish(surface.rgb,world,n);
+    if (basinSun != 0) {
+        vec3 lit;
+#ifdef TOWN_ACTOR
+        if(canyonCharacter != 0) {
+            vec3 face=cross(dFdx(world),dFdy(world));
+            if(dot(face,face)>1e-12)n=normalize(face);
+            lit=frontierSurface(world,surface.rgb,n);
+        } else
+#endif
+        if (artSurface == 1 || artSurface == 6) {
+            vec3 base=surface.rgb*canyonSandTint;
+            vec3 soil=canyonSoil(base,smoothstep(.6,.95,n.y));
+            lit=canyonLitAlbedo(n,world,soil,missionVisibility(world,n))+base*missionFireLight(world,n);
+        } else {
+            lit=canyonScenery(surface.rgb,world,n,missionVisibility(world,n));
+        }
+        // Canyon daylight replaces both directional lights. Keep local lamps.
+        for(int i=0;i<lightCount;i++) {
+            if(lightRanges[i]<=0.)continue;
+            vec3 delta=lightPositions[i]-world;
+            float falloff=max(0.,1.-length(delta)/lightRanges[i]);
+            lit+=surface.rgb*lightColors[i]*falloff*falloff*max(dot(n,delta/max(length(delta),.001)),0.);
+        }
+        finalColor=vec4(lit,surface.a);
+        return;
+    }
     surface.rgb = worldSurfaceColor(surface.rgb);
     // Warm ground bounce and a cool sky fill keep shaded porches readable.
     vec3 light = worldAmbient(n);
@@ -164,7 +162,7 @@ void main() {
             attenuation = pow(max(0.0,1.0-length(delta)/lightRanges[i]),2.0);
         }
         float direct = max(dot(n,d),0.0);
-        float shade = i == sunIndex && direct > 0. ? visibility(n,d) : 1.;
+        float shade = i == sunIndex && direct > 0. ? missionVisibility(world,n) : 1.;
         if (visualStyle != 0) { direct = worldDiffuse(direct,shade); shade = 1.; }
         if (visualStyle == 16 && lightRanges[i] > 0.) attenuation *= 1.18;
         light += direct*lightColors[i]*attenuation*shade;
@@ -211,6 +209,8 @@ void TownScene::unload() {
     effects_.unload();
     art_.unload();
     artEnabled_ = false;
+    expeditionPalette_ = false;
+    lightVP_ = {};
     std::set<unsigned> textures;
     for (int i = 0; i < model_.materialCount; ++i)
         for (int j = MATERIAL_MAP_ALBEDO; j <= MATERIAL_MAP_BRDF; ++j) {
@@ -271,10 +271,10 @@ bool TownScene::load(const std::filesystem::path &directory) {
         if (model_.meshCount != meshCount)
             throw std::runtime_error("Town model/catalog mismatch");
         bindFlags();
-        auto source = withWorldPalette(Fragment);
-        source.insert(source.find("float visibility"), RedstoneArt::shaderFunctions());
-        const auto fragment = withPlayerOcclusion(source.c_str());
+        auto fragment = MissionLighting::withShadows(withPlayerOcclusion(Fragment).c_str());
+        fragment.insert(fragment.find("void main()"), RedstoneArt::shaderFunctions()+CanyonMaterial);
         shader_ = loadWorldShader(Vertex, fragment.c_str());
+        fragment.insert(fragment.find("void main()"), std::string("#define TOWN_ACTOR\n")+CanyonActorMaterial);
         actorShader_ = loadWorldShader(ActorVertex, fragment.c_str());
         shadowShader_ = loadWorldShader(Vertex, DepthFragment);
         actorShadowShader_ = loadWorldShader(ActorVertex, DepthFragment);
@@ -404,6 +404,11 @@ void TownScene::setArtPoc(bool enabled) {
         art_.build(document_, model_);
     updateLights();
 }
+void TownScene::setExpeditionPalette(bool enabled) {
+    if (expeditionPalette_ == enabled) return;
+    expeditionPalette_ = enabled;
+    if (loaded()) updateLights();
+}
 void TownScene::updateLights() {
     shadowsDirty_ = true;
     auto lights = document_.lights;
@@ -424,6 +429,8 @@ void TownScene::updateLights() {
             lights.front().color = {1.f, .94f, .81f};
             lights.front().intensity = 1.22f;
         }
+        if (expeditionPalette_)
+            lights.front().direction = MissionLighting::sun(true);
         if(daylight_==1) {
             lights.front().direction=Vector3Normalize({-.85f,.24f,.47f});
             lights.front().color={1.f,.66f,.40f};lights.front().intensity=1.05f;
@@ -487,9 +494,18 @@ void TownScene::updateEffectLights(const Camera3D &camera) {
 }
 void TownScene::prepareLighting(const Camera3D &camera, const std::function<void(Shader)> &actors) {
     const int style = int(visualStyle_);
-    for (auto shader : {shader_, actorShader_})
-        if (shader.id)
-            SetShaderValue(shader, GetShaderLocation(shader, "visualStyle"), &style, SHADER_UNIFORM_INT);
+    const int canyon = expeditionPalette_;
+    const auto climate = CanyonLight::hub(daylight_ == 1);
+    const Vector2 lens{distance(camera.position, camera.target), 2.f*std::tan(camera.fovy*DEG2RAD*.5f)};
+    for (auto shader : {shader_, actorShader_}) {
+        if (!shader.id) continue;
+        SetShaderValue(shader, GetShaderLocation(shader, "visualStyle"), &style, SHADER_UNIFORM_INT);
+        SetShaderValue(shader, GetShaderLocation(shader, "basinSun"), &canyon, SHADER_UNIFORM_INT);
+        if (canyon) {
+            climate.bind(shader, camera);
+            SetShaderValue(shader, GetShaderLocation(shader, "hubLens"), &lens, SHADER_UNIFORM_VEC2);
+        }
+    }
     updateEffectLights(camera);
     if (!shadowsReady())
         return;
@@ -510,7 +526,7 @@ void TownScene::prepareLighting(const Camera3D &camera, const std::function<void
     }
     Camera3D lightCamera{add(focus, mul(sunDirection_, 180)), focus, up, span, CAMERA_ORTHOGRAPHIC};
     const auto projection = MatrixOrtho(-span * .5, span * .5, -span * .5, span * .5, 1, 360);
-    const auto lightVP = MatrixMultiply(GetCameraMatrix(lightCamera), projection);
+    lightVP_ = MatrixMultiply(GetCameraMatrix(lightCamera), projection);
     // Reuse the expensive town depth pass until the camera leaves its central area.
     // Moving objects and the character are redrawn separately; edits invalidate the cache.
     if (rebuild) {
@@ -591,7 +607,7 @@ void TownScene::prepareLighting(const Camera3D &camera, const std::function<void
     const int enabled = 1;
     const float texelDepth = texel / 359;
     for (auto shader : {shader_, actorShader_}) {
-        SetShaderValueMatrix(shader, GetShaderLocation(shader, "lightVP"), lightVP);
+        SetShaderValueMatrix(shader, GetShaderLocation(shader, "lightVP"), lightVP_);
         SetShaderValue(shader, GetShaderLocation(shader, "shadowEnabled"), &enabled, SHADER_UNIFORM_INT);
         SetShaderValue(shader, GetShaderLocation(shader, "shadowTexelDepth"), &texelDepth,
                        SHADER_UNIFORM_FLOAT);

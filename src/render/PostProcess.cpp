@@ -252,7 +252,7 @@ float scatterVisibility(vec3 q) {
     return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
 }
 float eyeDepth(float depth) {
-    if (basinView!=0) return mix(nearFar.x,nearFar.y,depth);
+    if (basinView==1) return mix(nearFar.x,nearFar.y,depth);
     return nearFar.x*nearFar.y/(nearFar.y-depth*(nearFar.y-nearFar.x));
 }
 uniform float fogStart;
@@ -720,11 +720,17 @@ void main() {
         return;
     }
     if (basinView!=0) {
-        // canyon.js lens. Reconstruct orthographic world positions with the
-        // actual raylib clip planes, then use the reference's world distances.
+        // The canyon lens serves both orthographic expeditions and perspective
+        // hubs. Perspective rays diverge and need the homogeneous divide.
         float depth=texture(depthMap,uv).r;
-        vec3 pos=(inverseViewProjection*vec4(uv*2.-1.,depth*2.-1.,1.)).xyz;
+        vec4 point=inverseViewProjection*vec4(uv*2.-1.,depth*2.-1.,1.);
+        vec3 pos=point.xyz;
         vec3 ray=normalize(inverseViewProjection[2].xyz);
+        if (basinView==2) {
+            vec4 nearPoint=inverseViewProjection*vec4(uv*2.-1.,-1.,1.);
+            pos/=point.w;
+            ray=normalize(pos-nearPoint.xyz/nearPoint.w);
+        }
         float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
         vec2 ratio=vec2(texel.x/texel.y,1.);
         float coc=smoothstep(.29,.54,abs(uv.y-.51))*.17;
@@ -947,6 +953,7 @@ void PostProcess::resize(int width, int height) {
 }
 void PostProcess::begin(Color background, float focusDistance, bool artPoc, VisualStyle visualStyle, bool basin) {
     basin_=basin;
+    perspective_=false;
     contacts_.visible=trestle_.visible=false;
     dustCount_=0;
     campSprite_={};
@@ -975,6 +982,7 @@ void PostProcess::sandstorm(float strength, float time) {
     if (sandstorm_ <= 0 && !basin_)
         return;
     weatherTime_ = time;
+    perspective_ = rlGetMatrixProjection().m15 == 0;
     inverseViewProjection_ = MatrixInvert(MatrixMultiply(rlGetMatrixModelview(), rlGetMatrixProjection()));
 }
 void PostProcess::filter(Texture2D source, RenderTexture2D destination, int extract, Vector2 direction) {
@@ -1266,7 +1274,7 @@ void PostProcess::end() {
     SetShaderValue(composite_, GetShaderLocation(composite_, "focusDistance"), &focusDistance_, SHADER_UNIFORM_FLOAT);
     const int fogEnabled = focusDistance_ > 0, artEnabled = artPoc_;
     const int style = int(visualStyle_);
-    const int basin = basin_;
+    const int basin = basin_ ? (perspective_ ? 2 : 1) : 0;
     SetShaderValue(composite_, GetShaderLocation(composite_, "basinView"), &basin, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "visualStyle"), &style, SHADER_UNIFORM_INT);
     SetShaderValue(composite_, GetShaderLocation(composite_, "artEnabled"), &artEnabled, SHADER_UNIFORM_INT);

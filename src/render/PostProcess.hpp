@@ -83,7 +83,7 @@ class PostProcess {
     Matrix inverseViewProjection_{}, basinProjection_{};
     Texture2D basinDepth_{};
     Vector3 basinSun_{};
-    bool active_ = false, artPoc_ = false, basin_ = false;
+    bool active_ = false, artPoc_ = false, basin_ = false, perspective_ = false;
     VisualStyle visualStyle_ = VisualStyle::Original;
     bool outlineAttempted_ = false;
     void resize(int width, int height);

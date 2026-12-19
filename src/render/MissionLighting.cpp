@@ -149,7 +149,11 @@ vec3 missionFireLight(vec3 position,vec3 n) {
 }
 uniform int basinSun;
 const vec3 westernSun = normalize(vec3(-.55,.85,.38));
+#ifdef TOWN_LIGHTS
+#define missionSun lightDirections[0]
+#else
 #define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? normalize(vec3(-13.,16.,3.)) : westernSun)
+#endif
 float missionVisibility(vec3 position, vec3 n) {
     if (shadowEnabled==0) return 1.;
     vec4 projected=lightVP*vec4(position,1.);
@@ -158,7 +162,12 @@ float missionVisibility(vec3 position, vec3 n) {
         any(greaterThan(p.xy,vec2(1.)))) return 1.;
     float cosine=clamp(dot(n,missionSun),.15,1.);
     float slope=sqrt(max(0.,1.-cosine*cosine))/cosine;
+#ifdef TOWN_LIGHTS
+    // Towns cache a wider patch with a longer shadow depth range.
+    float bias=shadowTexelDepth*(1.25+2.*slope);
+#else
     float bias=shadowTexelDepth*(.65+1.5*slope);
+#endif
     vec2 size=vec2(textureSize(shadowMap,0));
     vec2 at=p.xy*size-.5;
     vec2 fraction=fract(at), center=floor(at)+.5;

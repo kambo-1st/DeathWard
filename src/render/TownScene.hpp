@@ -23,6 +23,9 @@ class TownScene {
     void unload();
     void draw(Vector3 focus, bool glass = false);
     void setArtPoc(bool enabled);
+    // Only the playable hubs opt in. Editors and alternate styles retain authored light.
+    void setExpeditionPalette(bool enabled);
+    Matrix shadowMatrix() const { return lightVP_; }
     void setVisualStyle(VisualStyle style) { visualStyle_ = style; }
     // Runtime story lighting: 0 authored, 1 sunset, 2 morning. Does not edit the map.
     void setDaylight(int phase);
@@ -98,6 +101,8 @@ class TownScene {
     Vector3 sunDirection_{0, 1, 0};
     int sunIndex_ = -1;
     int daylight_ = 0;
+    bool expeditionPalette_ = false;
+    Matrix lightVP_{};
     std::vector<Asset> assets_;
     std::vector<Instance> instances_;
     std::vector<const Instance *> occluders_;

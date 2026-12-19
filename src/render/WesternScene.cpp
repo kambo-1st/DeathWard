@@ -986,17 +986,7 @@ void WesternScene::prepareLighting(const Camera3D &camera,
     }
     const auto bindClimate=[&](Shader shader) {
         if(!lighting_.basinSun() || !shader.id)return;
-        const auto climate = CanyonLight::at(occlusion_.player);
-        auto set = [&](const char *name, Vector3 v) {
-            SetShaderValue(shader,GetShaderLocation(shader,name),&v,SHADER_UNIFORM_VEC3);
-        };
-        set("cliffEye",camera.position);
-        set("cliffView",unit(sub(camera.position,camera.target)));
-        set("cliffSun",climate.sun);
-        set("cliffSky",climate.sky);
-        set("cliffFog",climate.fog);
-        Vector2 intensity{climate.intensity,climate.fill};
-        SetShaderValue(shader,GetShaderLocation(shader,"cliffIntensity"),&intensity,SHADER_UNIFORM_VEC2);
+        CanyonLight::at(occlusion_.player).bind(shader,camera);
     };
     lighting_.prepare(
         camera,

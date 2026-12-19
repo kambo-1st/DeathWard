@@ -42,6 +42,75 @@ void configure(Game &game,std::optional<uint64_t> seed=std::nullopt,bool develop
     game.seedText=seed?std::to_string(*seed):exhibitionSeed();game.enableExhibition(development);
     check(game.run&&game.error.empty(),"demo starts an ordinary expedition: "+game.error);
 }
+void hubPalette(const std::filesystem::path &directory,const std::filesystem::path &captures) {
+    if(!captures.empty())std::filesystem::create_directories(captures);
+    auto renderer=std::make_unique<Renderer>();
+    for(auto kind:{HubKind::BlackCreek,HubKind::Redstone,HubKind::Frontier}) {
+        const std::string name=hubFolder(kind);
+        auto game=std::make_unique<Game>(directory/(name+".save"),kind);
+        check(game->error.empty(),name+" loads: "+game->error);
+        game->updateCamera(1);
+        const auto camera=game->camera;
+        const auto position=game->town.player.position;
+        const auto time=game->town.time;
+        // Fort Mercy fades its storm in over real frame time. Compare styles
+        // in still air, then exercise the fully developed storm separately.
+        game->sandstorm=false;
+        renderer->setSandstormStrength(0);
+        auto draw=[&](const std::string &label) {
+            BeginDrawing();
+            renderer->draw(*game);
+            rlDrawRenderBatchActive();
+            auto image=LoadImageFromScreen();
+            EndDrawing();
+            if(!captures.empty() && !label.empty())
+                check(ExportImage(image,(captures/(label+".png")).string().c_str()),"export "+label);
+            // Sample the world around the player, excluding the HUD and FPS counter.
+            ImageCrop(&image,{430,245,420,355});
+            auto pixels=LoadImageColors(image);
+            std::vector<Color> result(pixels,pixels+image.width*image.height);
+            UnloadImageColors(pixels);
+            UnloadImage(image);
+            return result;
+        };
+        const auto original=draw(name);
+        auto changed=[&](const std::vector<Color> &frame) {
+            int count=0;
+            for(size_t i=0;i<original.size();++i) {
+                const auto a=original[i], b=frame[i];
+                if(std::abs(a.r-b.r)+std::abs(a.g-b.g)+std::abs(a.b-b.b)>6)++count;
+            }
+            return count;
+        };
+        game->visualStyle=VisualStyle::Matte;
+        check(changed(draw(""))>10000,name+" retains the separate Matte style");
+        game->visualStyle=VisualStyle::Original;
+        check(changed(draw(""))<150,name+" restores expedition lighting after Matte");
+        game->camera.target=position;
+        game->camera.position=add(position,{3.4f,3.8f,5.1f});
+        const auto close=draw(name+"-close");
+        int teal=0;
+        for(int y=300;y<405;++y)for(int x=590;x<690;++x) {
+            const auto c=close[(y-245)*420+x-430];
+            if(c.g>c.r+12 && c.b>c.r+10 && c.b>55)++teal;
+        }
+        check(teal>500,name+" shows the expedition coat at close range");
+        game->camera=camera;
+        if(kind==HubKind::Redstone) {
+            game->sandstorm=true;
+            renderer->setSandstormStrength(1);
+            check(changed(draw("arrival"))>10000,"Fort Mercy retains the arrival sandstorm");
+            game->sandstorm=false;
+            renderer->setSandstormStrength(0);
+            ArrivalQuest::advance(game->campaign,ArrivalStage::Conductor);
+            ArrivalQuest::advance(game->campaign,ArrivalStage::Tent);
+            check(changed(draw("morning"))>10000,"Fort Mercy still changes from sunset to morning");
+        }
+        check(game->town.time==time && distance(position,game->town.player.position)==0,name+" rendering leaves player and clock unchanged");
+        std::cout<<"PASS hub palette "<<name<<" coat pixels="<<teal<<'\n';
+    }
+    renderer->unload();
+}
 void canoeGame(const std::filesystem::path &directory,const std::filesystem::path &captures) {
     const auto path=directory/"canoe.save";
     auto game=std::make_unique<Game>(path);
@@ -383,6 +452,12 @@ int main(int argc,char **argv) {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
+        if(argc>1 && std::string_view(argv[1])=="--hub-palette") {
+            hubPalette(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1 && std::string_view(argv[1])=="--canoe") {
             canoeGame(directory,argc>2 ? argv[2] : "");
             CloseWindow();

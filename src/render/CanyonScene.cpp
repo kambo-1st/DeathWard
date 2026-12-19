@@ -68,7 +68,7 @@ void main() {
         float cap = smoothstep(.65,.96,n.y);
         surface = mix(surface,mix(vec3(.73,.46,.32),vec3(.74,.45,.31),cap),.96);
     }
-    if(terracedCliffs != 0 && world.y < .15) surface *= vec3(.96,.88,.85);
+    if(terracedCliffs != 0 && world.y < .15) surface *= canyonSandTint;
     surface *= tint;
     float floorBlend = (1.-smoothstep(.03,.45,world.y))*smoothstep(.6,.95,n.y);
     if (floorBlend > 0.) surface = mix(surface,groundSurface(surface,world),floorBlend);
@@ -78,16 +78,8 @@ void main() {
     sediment *= .96 + .08*gravel;
     surface = mix(surface,sediment,bank);
     if(basinSun==1 && terracedCliffs==2) {
-        // Preserve the Western daylight colour of the sand, including wear
-        // and tracks. Invert the flat earth response at the canyon origin
-        // once in material space, then light this albedo at the live angle,
-        // climate and visibility. See scripts/canyon-soil-reference.mjs.
-        const vec3 soilBlack   = vec3(.012603522,.010123316,.006935102);
-        const vec3 soilDiffuse = vec3(.905244886,.799007531,.754414039);
         vec3 base=worldSurfaceColor(surface);
-        vec3 daylight=base*westernDaylight(vec3(0.,1.,0.),westernSun,1.);
-        vec3 soil=max((cliffLinear(daylight)-soilBlack)/soilDiffuse,vec3(0.));
-        vec3 albedo=mix(cliffLinear(base),soil,floorBlend);
+        vec3 albedo=canyonSoil(base,floorBlend);
         vec3 lit=canyonLitAlbedo(n,world,albedo,shade)+base*missionFireLight(world,n);
         finalColor=playerOcclusionSurface(world,vec4(lit,1.));
         return;

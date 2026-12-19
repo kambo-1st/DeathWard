@@ -1,5 +1,5 @@
 #pragma once
-#include "raylib.h"
+#include "core/Types.hpp"
 #include "rlgl.h"
 #include <algorithm>
 #include <cmath>
@@ -27,12 +27,33 @@ struct CanyonLight {
     Vector3 sun, sky, fog;
     float intensity, fill;
 
+    void bind(Shader shader, const Camera3D &camera) const {
+        auto set = [&](const char *name, Vector3 v) {
+            SetShaderValue(shader,GetShaderLocation(shader,name),&v,SHADER_UNIFORM_VEC3);
+        };
+        set("cliffEye",camera.position);
+        set("cliffView",unit(sub(camera.position,camera.target)));
+        set("cliffSun",sun);
+        set("cliffSky",sky);
+        set("cliffFog",fog);
+        const Vector2 powers{intensity,fill};
+        SetShaderValue(shader,GetShaderLocation(shader,"cliffIntensity"),&powers,SHADER_UNIFORM_VEC2);
+    }
+
     static CanyonLight at(Vector3 player) {
+        return sample(std::min(1.f,std::hypot(player.x,player.z)/136.f)*2.8f);
+    }
+
+    // Town coordinates are unrelated to progress through the canyon. Hold
+    // the opening stretch's midtone, or its warm end for Fort Mercy at sunset.
+    static CanyonLight hub(bool sunset) { return sample(sunset ? 1.f : .5f); }
+
+  private:
+    static CanyonLight sample(float t) {
         struct Stop { unsigned sun, sky, fog; float intensity, fill; };
         static constexpr Stop stops[]{
             {0xffedcb,0xa2b4ee,0xf89f61,3.05f,1.20f}, {0xffcf9a,0xa1b1ef,0xfc9751,3.92f,1.22f},
             {0xffe6bc,0x99cafc,0xfdd293,4.35f,1.37f}, {0x93dafa,0x9ca5fc,0x7d8bcc,2.1f,1.01f}};
-        const float t = std::min(1.f,std::hypot(player.x,player.z)/136.f)*2.8f;
         const auto &a=stops[int(t)], &b=stops[int(t)+1];
         auto mix=[f=t-int(t)](float x,float y){return x+(y-x)*f;};
         auto channel=[](unsigned n) {
@@ -54,6 +75,15 @@ struct CanyonLight {
 inline constexpr const char *CanyonMaterial = R"GLSL(
 uniform vec3 cliffEye, cliffView, cliffSun, cliffSky, cliffFog;
 uniform vec2 cliffIntensity;
+float canyonHaze(vec3 position) {
+    float depth=dot(cliffEye-position,cliffView);
+#ifdef TOWN_LIGHTS
+    // Match the expedition's 44.6 eye distance and 21.6 vertical span.
+    // Farther geometry occupies fewer pixels in the hub's perspective view.
+    depth=44.6+(depth-hubLens.x)*min(1.,21.6/max(.001,depth*hubLens.y));
+#endif
+    return smoothstep(48.,65.,depth);
+}
 // Match Three's 5-sample Vogel disk PCF. The shared depth texture is
 // also read as raw depth, so perform each bilinear comparison explicitly.
 float canyonCompare(vec2 uv, float z) {
@@ -81,6 +111,18 @@ float canyonVisibility(vec3 position,vec3 n) {
 }
 vec3 cliffLinear(vec3 c) {
     return mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
+}
+const vec3 canyonSandTint = vec3(.96,.88,.85);
+vec3 canyonSoil(vec3 base,float floorBlend) {
+    // Preserve the Western daylight colour of the sand, including wear
+    // and tracks. Invert the flat earth response at the canyon origin
+    // once in material space, then light this albedo at the live angle,
+    // climate and visibility. See scripts/canyon-soil-reference.mjs.
+    const vec3 soilBlack   = vec3(.012603522,.010123316,.006935102);
+    const vec3 soilDiffuse = vec3(.905244886,.799007531,.754414039);
+    vec3 daylight=base*westernDaylight(vec3(0.,1.,0.),westernSun,1.);
+    vec3 soil=max((cliffLinear(daylight)-soilBlack)/soilDiffuse,vec3(0.));
+    return mix(cliffLinear(base),soil,floorBlend);
 }
 vec3 cliffDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) {
     float nl=max(dot(n,l),0.);
@@ -121,7 +163,7 @@ vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emissio
     lit+=cliffDirect(n,missionSun,cliffSun*cliffIntensity.x*visibility,base,nv,comp);
     lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
     lit+=emission;
-    if(basinSun!=2) lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
+    if(basinSun!=2) lit=mix(lit,cliffFog,canyonHaze(position));
     return lit;
 }
 vec3 canyonDisplay(vec3 lit) {
@@ -244,7 +286,7 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     // The hero now uses the source response throughout. Individual enemy
     // materials still have their own adjustment before fog.
     lit*=1.+canyonLightAdjustment;
-    if(basinSun!=2)lit=mix(lit,cliffFog,smoothstep(48.,65.,dot(cliffEye-position,cliffView)));
+    if(basinSun!=2)lit=mix(lit,cliffFog,canyonHaze(position));
     return mix(1.055*pow(lit,vec3(1./2.4))-.055,lit*12.92,lessThanEqual(lit,vec3(.0031308)));
 }
 )GLSL";
