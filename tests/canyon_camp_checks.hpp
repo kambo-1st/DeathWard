@@ -77,12 +77,12 @@ struct CanyonCampChecks {
             renderer.draw(g);
             capture(name);
             const auto lamp=renderer.westernScene_.lighting().campLight();
-            const auto expected=CanyonCamp::at(point,g.canyonSceneTime,g.run->room==0);
             std::cout<<"VIEW "<<name<<" active "<<g.run->room<<" intensity "<<lamp.w<<" span "<<g.camera.fovy<<std::endl;
             const auto *actor=entranceFire(*g.run);
             require(actor,"camp resident");
+            const auto expected=CanyonCamp::at(point,g.canyonSceneTime,g.run->room==0);
             if(actor->environment->spent)require(lamp.w==0,"spent camp still casts light");
-            else require(lamp.w==expected.light.w && lamp.x==point.x && lamp.z==point.z,"room light binding");
+            else require(lamp.w==expected.light.w*campfireHeat(*actor) && lamp.x==point.x && lamp.z==point.z,"room light binding");
             require(renderer.campfireModel_.ready(),"Synty ring");
             require(before==snapshot(g),"render changed game");
         };
@@ -198,7 +198,6 @@ struct CanyonCampChecks {
         std::cout<<"PASS generated camp, disk resume, live and exported 0/1/3 half-hearts"<<std::endl;
         // Use the same spot as Play Camp. Shoot one round, reload mid-damage,
         // finish the fire, then check the extinguished checkpoint in a new Game.
-        const auto initial=entranceFire(*live->run)->hp;
         const auto shots=live->run->stats.shots;
         auto reload=[&] {
             live->perform(Action::Quit);
@@ -212,17 +211,36 @@ struct CanyonCampChecks {
         input.fire=true;
         input.aim=entranceFire(*live->run)->position;
         input.aimDirection=unit(Vector3{-1,0,1});
-        for(int i=0;i<120 && entranceFire(*live->run)->hp==initial;++i)live->run->step(input);
-        const auto partial=entranceFire(*live->run)->hp;
-        require(partial>1 && partial<initial && live->run->stats.shots==shots+1,"one shot damaged ring");
-        reload();
-        require(entranceFire(*live->run)->hp==partial,"first hit lost on disk");
-        for(int i=0;i<180 && !entranceFire(*live->run)->environment->spent;++i)live->run->step(input);
-        require(entranceFire(*live->run)->environment->spent,"player fire failed to extinguish camp");
-        for(int i=0;i<90;++i)live->run->step({});
+        const auto full=nearbyFireHeat(*live->run);
+        require(full>.5f,"camp within earshot");
+        render(*live,"lit",true);
+        for(int left=2;left>=0;--left) {
+            for(int i=0;i<120 && campfireSteps(*entranceFire(*live->run))>left;++i)live->run->step(input);
+            require(campfireSteps(*entranceFire(*live->run))==left && live->run->stats.shots==shots+3-left,
+                    "one heat step per projectile");
+            require(std::abs(nearbyFireHeat(*live->run)-full*left/3)<1.e-5f,"crackle follows heat");
+            reload();
+            const auto *actor=entranceFire(*live->run);
+            require(campfireSteps(*actor)==left,"fire heat survived disk");
+            const auto pose=CampfirePose::sample(*live->run,*actor);
+            if(left)require(dot(pose.recoil,*input.aimDirection)>.2f && pose.height<pose.heat,"directional recoil");
+            for(int i=0;i<6;++i)live->run->step({});
+            render(*live,"hit-"+std::to_string(3-left),true);
+            const auto &effects=renderer.missionEffects();
+            require(effects.count("fire-spark")==16,"impact spark count");
+            const auto bounds=effects.bounds("fire-spark").value();
+            require(dot(sub(mul(add(bounds.min,bounds.max),.5f),actor->position),*input.aimDirection)>0,
+                    "sparks follow the projectile");
+            for(int i=0;i<35;++i)live->run->step({});
+            render(*live,left?"heat-"+std::to_string(left):"smoke",true);
+            require(!effects.count("fire-spark") && (left?!effects.count("fire-wisp"):effects.count("fire-wisp")>=6),
+                    "final plume persists after sparks");
+        }
+        for(int i=0;i<110;++i)live->run->step({});
         reload();
         require(entranceFire(*live->run)->environment->spent && live->run->roomClear,"spent camp on disk");
-        render(*live,"spent");
+        render(*live,"spent",true);
+        require(!renderer.missionEffects().count("fire-wisp") && nearbyFireHeat(*live->run)==0,"cold ash");
         std::cout<<"PASS extinguished entrance in "<<live->run->stats.shots-shots
                  <<" shots, partial and spent saves, light off"<<std::endl;
         // Check the whole opening scene after the same rebuild used by
@@ -230,6 +248,7 @@ struct CanyonCampChecks {
         live=std::make_unique<Game>(directory/"camp-resize.save");
         setup(*live);
         live->enableCanyonExpedition(true,0);
+        require(campfireSteps(*entranceFire(*live->run))==3,"fresh run relights fire");
         for(const int percent:{75,150,110}) {
             auto profile=live->currentOverrides();
             profile.balance->roomSizeScale=percent/100.f;
@@ -260,6 +279,65 @@ struct CanyonCampChecks {
                      <<" wood distance "<<planarDistance(wood,centre)<<std::endl;
             render(*live,"resize-"+std::to_string(percent));
         }
+        // Generated room fires use the town attachment renderer, separate
+        // from the entrance flame. Keep all seven residents in this test.
+        const auto roomPath=directory/"fires.save";
+        live=std::make_unique<Game>(roomPath);
+        setup(*live);
+        live->seedText="5";
+        live->enableCanyonExpedition(true);
+        live->run->jumpDebug(4,false);
+        live->perform(Action::Quit);
+        if(!out.empty())std::filesystem::copy_file(roomPath,out/"fires.save",std::filesystem::copy_options::overwrite_existing);
+        live=std::make_unique<Game>(roomPath);
+        live->enableCanyonExpedition(true);
+        live->perform(Action::Resume);
+        auto &room=*live->run;
+        const auto lit=[&] {
+            return std::count_if(room.enemies.begin(),room.enemies.end(),[](const auto &e){
+                return groundCampfire(e) && campfireSteps(e)==3;
+            });
+        };
+        require(lit()==7,"seven independent fires");
+        const auto target=std::find_if(room.enemies.begin(),room.enemies.end(),groundCampfire)->id;
+        const auto centerFire=room.findEnemy(target)->position;
+        bool ready=false;
+        for(int i=0;i<8 && !ready;++i) {
+            const auto dir=rotateY({1,0,0},Pi*i/4);
+            const auto stand=add(centerFire,mul(dir,2.4f));
+            if(room.arena.roomAt(stand)!=4 || room.arena.blocked(stand,.48f) ||
+               !room.arena.clear(stand,centerFire,.25f))continue;
+            room.player.position=stand;
+            input.aim=centerFire;
+            input.aimDirection=mul(dir,-1);
+            ready=true;
+        }
+        require(ready,"room fire approach");
+        auto viewFire=[&](int left) {
+            live->updateCamera(10);
+            BeginDrawing();
+            renderer.draw(*live);
+            capture("room-"+std::to_string(left));
+            const auto &lights=renderer.missionEffects().lights();
+            const auto light=std::find_if(lights.begin(),lights.end(),[&](const auto &lamp){
+                return planarDistance(lamp.position,centerFire)<.75f;
+            });
+            if(!left)require(light==lights.end(),"spent fireplace casts light");
+            else require(light!=lights.end() && light->color.x>=1.35f*left/3 && light->color.x<=1.95f*left/3,
+                         "town flame light follows heat");
+        };
+        viewFire(3);
+        for(int left=2;left>=0;--left) {
+            for(int i=0;i<120 && campfireSteps(*room.findEnemy(target))>left;++i)room.step(input);
+            require(campfireSteps(*room.findEnemy(target))==left && lit()==6,"only selected fire struck");
+            for(int i=0;i<12;++i)room.step({});
+            viewFire(left);
+        }
+        live->perform(Action::Quit);
+        const auto restored=std::make_unique<Game>(roomPath);
+        require(restored->run && restored->run->findEnemy(target)->environment->spent,
+                "room fire stayed cold on disk");
+        std::cout<<"PASS seven fires, one extinguished, independent light, room save"<<std::endl;
     }
 };
 } // namespace dw

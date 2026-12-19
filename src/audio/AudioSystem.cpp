@@ -158,6 +158,14 @@ AudioStatus AudioSystem::initialize(bool enabled, const std::filesystem::path &d
             sounds_[size_t(AudioCueKind::Shot)].push_back(sound);
         else
             complete = false;
+        // Dust Devils ambience(): short noise pops with a 68 ms
+        // exponential decay. Keep this stream separate from combat audio.
+        std::vector<float> noise(rate*80/1000);
+        for(auto &pop:embers_) {
+            for(size_t n=0;n<noise.size();++n)
+                noise[n]=fireRandom_.real(-1,1)*std::pow(.0001f/.017f,float(n)/(.068f*rate));
+            pop=LoadSoundFromWave({unsigned(noise.size()),rate,32,1,noise.data()});
+        }
     }
     // Two-second stream halves cover brief scene-loading stalls. This only prebuffers
     // ambient PCM; it does not change the playback device or one-shot sound latency.
@@ -252,6 +260,24 @@ void AudioSystem::update(const AudioFrame &frame, const AudioSettings &settings,
     }
     SetMasterVolume(muted ? 0 : volume(settings.master));
     music_.update(frame.music, frame.context, dt, frame.paused, settings);
+    const float heat=muted || frame.paused ? 0 : frame.fireHeat*volume(settings.ambience);
+    if(changed || heat<=0)fireClock_=0;
+    if(heat>0)fireClock_+=dt;
+    // Sample at the reference 60 Hz even on uncapped development builds.
+    while(fireClock_>=Tick) {
+        fireClock_-=Tick;
+        if(fireRandom_.real(0,1)<.14f) {
+            auto &pop=embers_[fireRandom_.bounded(embers_.size())];
+            if(IsSoundValid(pop)) {
+                SetSoundVolume(pop,.06f*heat);
+                PlaySound(pop);
+            }
+        }
+    }
+    for(auto pop:embers_)if(IsSoundValid(pop)&&IsSoundPlaying(pop)) {
+        if(heat<=0)StopSound(pop);
+        else SetSoundVolume(pop,.06f*heat);
+    }
     for (size_t i = 0; i < ambience_.size(); ++i) {
         const float target = i == size_t(frame.environment) && !muted ? 1.f : 0.f;
         ambienceGain_[i] += (target - ambienceGain_[i]) * (1 - std::exp(-dt * 2.5f));
@@ -309,6 +335,7 @@ void AudioSystem::update(const AudioFrame &frame, const AudioSettings &settings,
 void AudioSystem::unload() {
     if (ready_) {
         music_.unload();
+        for(auto pop:embers_)if(IsSoundValid(pop))UnloadSound(pop);
         stopVoices();
         for (auto &voice : voices_)
             if (voice.source)
@@ -327,6 +354,8 @@ void AudioSystem::unload() {
     voices_ = {};
     ambience_ = {};
     ambienceGain_ = {};
+    embers_={};
+    fireClock_=0;
     nextCue_ = {};
     ready_ = attempted_ = haveFrame_ = paused_ = muted_ = false;
     stepDistance_ = 0;

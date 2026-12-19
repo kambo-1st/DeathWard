@@ -82,6 +82,45 @@ inline void compare(const Samples &mix, const Samples &source, float gain) {
     require(peakError < 1e-6f, "source oscillator or mixer mismatch");
 }
 
+inline void campfire() {
+    // Measure real PCM without the environmental bed or score. Replay
+    // the same noise seed and compare its peak at each heat step.
+    float baseline=0;
+    for(int steps:{3,2,1,0}) {
+        AudioSystem system;
+        require(system.initialize(true)==AudioStatus::Ready,"campfire audio device");
+        AudioSettings settings;
+        settings.music=settings.effects=0;
+        settings.master=settings.ambience=1;
+        AudioFrame frame;
+        frame.environment=AudioEnvironment::Count;
+        frame.music=MusicScene::Silent;
+        frame.footsteps=false;
+        frame.dt=Tick;
+        frame.fireHeat=steps/3.f;
+        framesSeen=0;
+        AttachAudioMixedProcessor(record);
+        for(int i=0;i<60;++i) {
+            system.update(frame,settings,{});
+            std::this_thread::sleep_for(std::chrono::milliseconds(17));
+        }
+        frame.fireHeat=0;
+        system.update(frame,settings,{});
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        DetachAudioMixedProcessor(record);
+        const auto count=2*framesSeen.load();
+        require(count>40000,"campfire mixer frames");
+        float peak=0;
+        for(size_t i=0;i<count;++i)peak=std::max(peak,std::abs(buffer[i]));
+        if(steps==3)baseline=peak;
+        std::cout<<"CRACKLE steps="<<steps<<" peak="<<peak<<std::endl;
+        require(baseline>.001f && (steps?std::abs(peak/baseline-steps/3.f)<.09f:peak==0),
+                "crackle volume and silence");
+        for(size_t i=count-2000;i<count;++i)require(buffer[i]==0,"no trailing crackle");
+    }
+    std::cout<<"PASS campfire heat, crackle and silence"<<std::endl;
+}
+
 inline void review() {
     std::vector<Samples> original;
     for (bool fromHub : {false, true}) {

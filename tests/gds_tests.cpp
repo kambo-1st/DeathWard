@@ -135,10 +135,30 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
         if(!run.roomClear)run.clearRoomDebug();
     }
     check(!run.rooms[7].visited,"far bank starts undiscovered");
+    const auto bridge=*run.arena.canyon->basin()->ford;
+    check(bridge.room==origin && bridge.onLanding(departure) && run.arena.roomAt(departure)==origin,
+          "depart from a pier across the boundary bridge");
+    check(run.canoePrompt().empty(),"cannot board across the river");
+    const auto start=run.player.position;
+    bool crossed=false;
     run.walkWithoutInteraction(departure);
-    for(int tick=0;tick<600 && run.moveDestination();++tick)run.step({});
-    check(distance(run.player.position,departure)<.6f && run.canoePrompt().starts_with("E / CANOE"),
-          "walk from room centre to a reachable boarding point");
+    for(int tick=0;tick<1000 && run.moveDestination();++tick) {
+        run.step({});
+        if(!crossed && bridge.onDeck(run.player.position)) {
+            crossed=true;
+            if(!captures.empty()) {
+                std::filesystem::create_directories(captures);
+                run.checkpointNeeded=true;
+                game->advanceRun(Tick,{});
+                std::filesystem::copy_file(path,captures/"bridge.save",std::filesystem::copy_options::overwrite_existing);
+                const auto saved=std::make_unique<Game>(captures/"bridge.save");
+                check(saved->paused && saved->run && bridge.onDeck(saved->run->player.position) &&
+                      distance(saved->run->player.position,run.player.position)<.001f,"resume on the approach");
+            }
+        }
+    }
+    check(crossed && run.room==origin && distance(run.player.position,departure)<.6f &&
+          run.canoePrompt().starts_with("E / CANOE"),"walk from room centre over bridge to canoe");
     game->perform(Action::Quit);
     if(!captures.empty()) {
         std::filesystem::create_directories(captures);
@@ -182,6 +202,16 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
         CanyonCliffCapture::frame(captures/(name+".png"));
     };
     frame("departure");
+    if(!captures.empty()) {
+        const auto camera=game->camera;
+        const auto target=bridge.at(0,bridge.halfSpan*.43f);
+        game->camera.position=add(target,sub(camera.position,camera.target));
+        game->camera.target=target;
+        BeginDrawing();
+        renderer->draw(*game);
+        CanyonCliffCapture::frame(captures/"bridge.png");
+        game->camera=camera;
+    }
     Input board;
     board.interact=true;
     game->advanceRun(Tick,board);
@@ -222,7 +252,10 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     finish();
     check(s.room==origin && s.keys==keys && !s.godMode && distance(s.player.position,departure)<.01f,
           "return with ordinary room state and no duplicate charge");
-    std::cout<<"PASS seed "<<seed<<", first visit by canoe, midstream save and return\n";
+    s.walkWithoutInteraction(start);
+    for(int tick=0;tick<1000 && s.moveDestination();++tick)s.step({});
+    check(s.room==origin && distance(s.player.position,start)<.65f,"walk back across bridge after return trip");
+    std::cout<<"PASS seed "<<seed<<", bridge, pier, first visit by canoe, midstream save and return\n";
 }
 void playerDamageEffects(Game &game,Renderer &renderer,const std::filesystem::path &captures) {
     game.restartExhibition(false);

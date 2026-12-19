@@ -1,4 +1,5 @@
 #include "audio/AudioSystem.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "core/Game.hpp"
 #include "core/FrontEnd.hpp"
 #include "core/ExhibitionConfig.hpp"
@@ -1622,6 +1623,7 @@ int main(int argc, char **argv) {
                                              ? dw::AudioEnvironment::Canyon
                                              : dw::AudioEnvironment::Mine;
                 audioFrame.player = game.run->player.position;
+                audioFrame.fireHeat = dw::nearbyFireHeat(*game.run);
                 audioFrame.room = game.run->audioEpoch;
                 audioFrame.paused =
                     audioFrame.paused || game.run->rewardOpen || game.run->shopOpen || game.run->dead;

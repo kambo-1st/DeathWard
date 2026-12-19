@@ -670,6 +670,15 @@ void Arena::rebuildWalls() {
     for(const auto &prop:storyProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:floorProps)if(prop.bounds.max.y>.45f)walls.push_back(prop.bounds);
     for(const auto &prop:breakables)if(prop.solid())walls.push_back(prop.bounds);
+    if(isCanyonFloor())if(const auto &f=canyon->basin()->ford;f && f->landing()) {
+        for(const auto &load:CanyonFord::cargo) {
+            const auto base=f->at(load.x,f->halfSpan+load.z);
+            const Vector3 pad{load.halfWidth,0,load.halfWidth};
+            const Box box{sub(base,pad),add(add(base,pad),{0,load.height,0})};
+            walls.push_back(box);
+            flightCover.push_back(box);
+        }
+    }
     if(isCanyonCrossing()) for(const auto &rise:canyon->basin()->crossing->rises)
         for(auto site:canyonEncounter::cover(rise.kind)) {
             const auto body=canyonEncounter::coverBox(rise,site);
@@ -839,6 +848,13 @@ int Arena::roomAt(Vector3 p) const {
     for (int i = 0; i < roomCount(); ++i)
         if ((!isCanyonFloor() || rooms[i].center.y<2.85f) && inside(p, rooms[size_t(i)].bounds) && contains(p))
             return i;
+    // The small loading apron is part of the room on this bridge. Do not
+    // extend the room rectangle across the river or into another opening.
+    if(isCanyonFloor()) {
+        const auto &mesh=*canyon->basin();
+        if(mesh.ford && mesh.ford->onLanding(p) && mesh.insideSurvey(p) && contains(p))
+            return mesh.ford->room;
+    }
     return -1;
 }
 bool Arena::contains(Vector3 p) const {

@@ -187,6 +187,36 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
             for(const auto &f:faces)part.faces.push_back({fit(f[0]),fit(f[1]),fit(f[2])});
         } else for(const auto &f:faces)result.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
     });
+    if(ford.landing()) {
+        // Continue the fitted Synty planks into the loading platform. Keep
+        // the rope posts outside the walking line and the boarding point.
+        auto timber=[&](const Section &source,float x,float y,float z,Vector3 scale,unsigned tint) {
+            auto fit=[&](Vector3 q) {
+                auto p=ford.at(x+q.x*scale.x,ford.halfSpan+z+q.z*scale.z);
+                p.y=y+q.y*scale.y;
+                return p;
+            };
+            for(const auto &f:source.triangles)
+                result.add(fit(f[0]),fit(f[1]),fit(f[2]),cliffPalette(tint));
+        };
+        for(int side:{-1,0,1}) {
+            if(side && !ford.pier(side))continue;
+            const float length=side?ford.PierEnd-2.35f:4.7f;
+            for(int j=0;j<6;++j) {
+                const float z=.225f+j*.45f;
+                timber(parts.tread,side*(2.35f+length*.5f),CanyonFooting::BoardCentre,z,
+                       {length-.025f,CanyonFooting::BoardThickness,.428f},(j+side)%3?0xbd733a:0x9e5731);
+                for(int end:{-1,1})
+                    timber(parts.bolt,side*(2.35f+length*.5f)+end*(length*.5f-.25f),.13f,z,
+                           {.11f,.024f,.11f},0x34232a);
+            }
+            if(!side)continue;
+            for(float z:{.05f,2.65f}) {
+                timber(parts.upright,side*ford.PierEnd,.15f,z,{.29f,1.56f,.29f},0x77412b);
+                timber(parts.upright,side*ford.PierEnd,.72f,z,{.32f,.11f,.32f},0x34232a);
+            }
+        }
+    }
     return result;
 }
 } // namespace dw::crossingArt

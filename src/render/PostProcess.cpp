@@ -1026,7 +1026,7 @@ void PostProcess::drawCamp(const CanyonCamp &camp,Texture2D glow) {
     if(!campShader_.id || campShader_.id==rlGetShaderIdDefault())return;
     const auto p=camp.ring;
     const auto projection=rlGetMatrixProjection();
-    const auto center=Vector3Transform({p.x,p.y+.89f,p.z},MatrixMultiply(rlGetMatrixModelview(),projection));
+    const auto center=Vector3Transform(camp.glow,MatrixMultiply(rlGetMatrixModelview(),projection));
     campSprite_={.5f+.5f*center.x,.5f+.5f*center.y,.5f+.5f*center.z,camp.halo*height_*.5f*projection.m5};
     campGlow_=glow;
     rlDrawRenderBatchActive();

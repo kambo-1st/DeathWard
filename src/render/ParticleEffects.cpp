@@ -1,5 +1,6 @@
 #include "render/ParticleEffects.hpp"
 #include "render/CampfirePlacement.hpp"
+#include "render/CanyonCamp.hpp"
 #include "platform/Assets.hpp"
 #include "combat/Simulation.hpp"
 #include "combat/CanyonCampfire.hpp"
@@ -141,7 +142,7 @@ void ParticleEffects::animate(const ObjectAnimationSystem &animation) {
     }
     time_ = nextTime;
 }
-void ParticleEffects::appendBound(const Bound &b,Matrix view) {
+void ParticleEffects::appendBound(const Bound &b,Matrix view,float heat) {
     const auto &a = library_.attachments[b.attachment];
     const auto center = Vector3Transform(a.offset, b.transform);
     const float worldScale = scaleOf(b.transform);
@@ -149,7 +150,7 @@ void ParticleEffects::appendBound(const Bound &b,Matrix view) {
         const float phase = float(b.seed % 1024);
         const float flicker = 1.65f + .18f * std::sin(float(time_ * 7.1) + phase) +
                               .11f * std::sin(float(time_ * 13.7) + phase * .37f);
-        lights_.push_back({add(center,{0,.32f*worldScale,0}), mul({1,.32f,.065f},flicker),
+        lights_.push_back({add(center,{0,.32f*worldScale,0}), mul({1,.32f,.065f},flicker*heat),
                            a.lightRange * worldScale});
     }
     const auto &e = library_.emitters[a.emitter];
@@ -293,6 +294,32 @@ void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
              pos, .13f, (hurt ? crimson : dodge ? sand : death ? debris : sparks)[i%3]);
     }
 }
+void ParticleEffects::appendFireHit(const ParticleBurst &burst,Matrix view) {
+    // Sample Dust Devils' campsite spray from saved simulation age. The
+    // spray is independent of the flame, including the last volley.
+    const bool out=burst.kind==ParticleEffect::FireOut;
+    const float age=burst.age;
+    if(age>=(out?2.4f:.6f))return;
+    const auto origin=add(burst.position,{0,-.85f+.45f*burst.scale,0});
+    auto emit=[&](DrawParticle::Kind kind,const char *label,Vector3 local,float size,Color color) {
+        if(particles_.size()>=4096)return;
+        const auto pos=add(origin,mul(local,burst.scale));
+        particles_.push_back({0,{},pos,color,size*burst.scale,age*480,-Vector3Transform(pos,view).z,kind,label});
+    };
+    for(int i=0;i<16;++i) {
+        const float a=i*2.4f,f=age/(.32f+(i%5)*.065f);
+        if(f>=1)continue;
+        const Vector3 p{(burst.direction.x+std::cos(a)*1.24f)*f,.15f+(3+i%4)*f*(1-f),
+                        (burst.direction.z+std::sin(a)*1.24f)*f};
+        emit(DrawParticle::Cube,"fire-spark",p,.095f*(1-f),i%3?Color{255,117,25,255}:Color{255,229,118,255});
+    }
+    for(int i=0;i<(out?10:3);++i) {
+        const float f=out?(age-.1f*i)/1.5f:age/.6f;
+        if(f<=0 || f>=1)continue;
+        const Vector3 p{std::sin(i*4+f*3)*.32f+f*f,f*(out?2.6f:1.2f),std::cos(i*2.f)*.31f};
+        emit(DrawParticle::Dust,"fire-wisp",p,(out?2.3f:1.2f)*std::sin(Pi*std::sqrt(f)),{132,127,126,108});
+    }
+}
 void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle,
                                      float sandstorm, const std::vector<AttachedFire> &burning) {
     particles_.clear(); lights_.clear();
@@ -311,6 +338,7 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
         const auto origin = gunfire_.emission(burst);
         std::vector<std::string> layers;
         switch (burst.kind) {
+        case ParticleEffect::FireHit: case ParticleEffect::FireOut: appendFireHit(burst,view);continue;
         case ParticleEffect::PlayerMuzzle: case ParticleEffect::Muzzle: layers={"muzzle","gunsmoke"}; break;
         case ParticleEffect::Stone: layers={"stonechip","stonedust"}; break;
         case ParticleEffect::Wood: layers={"woodchip","wooddust"}; break;
@@ -341,10 +369,15 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
     }
     std::stable_sort(fires.begin(),fires.end(),[](const auto &a,const auto &b){return a.first<b.first;});
     for(const auto &[d,enemy]:fires) {
-        (void)d;const auto transform=campfireTransform(enemy->position,enemy->radius);
+        (void)d;
+        const auto pose=CampfirePose::sample(run,*enemy);
+        const float width=std::sqrt(pose.height);
+        auto transform=campfireTransform(add(enemy->position,pose.recoil),enemy->radius);
+        transform.m13+=.2f*transform.m5*(1-pose.height);
+        transform=MatrixMultiply(MatrixScale(width,pose.height,width),transform);
         const auto identity="expedition-fire-"+std::to_string(enemy->id);
         for(size_t a=0;a<library_.attachments.size();++a)if(library_.attachments[a].label==TownCampfireLabel)
-            appendBound({0,a,transform,seedFor(identity,a),{}},view);
+            appendBound({0,a,transform,seedFor(identity,a),{}},view,pose.heat);
     }
     // Reuse the town flame and embers on moving collars, fire carts and coals.
     // Ground fires retain priority for the four available point lights.
@@ -361,7 +394,7 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
                 appendBound({0,a,transform,seedFor(identity,a),{}},view);
         }
     }
-    if (!soft_.id && (run.arena.isCanyonJunction() || !run.combatBursts.empty())) {
+    if (!soft_.id && (run.arena.isCanyonJunction() || !run.combatBursts.empty() || !run.particleBursts.empty())) {
         // The shared radial alpha stops used by main.js paint(128).
         Image glow=GenImageColor(128,128,WHITE);
         auto *pixels=static_cast<Color *>(glow.data);

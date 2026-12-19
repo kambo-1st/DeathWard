@@ -1492,7 +1492,8 @@ struct CanyonActorChecks {
                 if(face[0].y<.2f)planks.triangles.push_back(face);
             }
         }
-        require(planks.triangles.size()==21*parts.tread.triangles.size(),"all fitted planks");
+        const size_t boards=21+6*(int(ford.landing())+int(ford.leftPier)+int(ford.rightPier));
+        require(planks.triangles.size()==boards*parts.tread.triangles.size(),"all fitted bridge and pier planks");
         PlayerModel actor;
         EnemyModels models;
         // A ground rig keeps the same pose and relative hop height. An
@@ -1522,10 +1523,11 @@ struct CanyonActorChecks {
         int samples=0;
         for(float sign:{-1.f,1.f}) {
             float prevP=0,prevE=0;
-            const int frames=int(std::ceil((ford.halfSpan+1)*2*60/5));
+            const float near=-ford.halfSpan-1, far=ford.halfSpan+1+(ford.landing()?2.7f:0);
+            const int frames=int(std::ceil((far-near)*60/5));
             for(int i=0;i<=frames;++i) {
-                const float along=(ford.halfSpan+1)*(2.f*i/frames-1);
-                auto point=ford.at(0,along*sign);
+                const float along=std::lerp(near,far,float(sign>0?i:frames-i)/frames);
+                auto point=ford.at(0,along);
                 point.y=.85f;
                 p.position=e.position=point;
                 p.facing=e.facing=mul(ford.across,sign);
@@ -1548,7 +1550,7 @@ struct CanyonActorChecks {
                     require(std::abs(extraP)<.001f&&std::abs(at.y-dry)<.001f,
                             "dry landing "+std::to_string(extraP)+" / "+std::to_string(at.y-dry));
                 }
-                if(std::abs(along)>ford.halfSpan-.55f)continue;
+                if(along<near+1.55f || along>far-1.55f)continue;
                 const auto &skin=asset.model.asset_;
                 at.y+=skin.floor*scale;
                 const auto hero=boots(actor.model_,add(p.position,{0,actor.floorOffset_-.85f,0}),actor.yaw_,actor.scale_,planks);

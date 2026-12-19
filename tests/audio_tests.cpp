@@ -306,6 +306,10 @@ int main(int argc, char **argv) {
     }
     try {
         SetTraceLogLevel(LOG_INFO);
+        if (argc == 2 && std::string(argv[1]) == "--campfire") {
+            canyon_audio::campfire();
+            return 0;
+        }
         if (argc == 2 && std::string(argv[1]) == "--canyon-shot") {
             canyon_audio::review();
             return 0;

@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "canyon_motion_checks.hpp"
 #include "canyon_road_checks.hpp"
 #include "canyon_surface_coverage.hpp"
@@ -185,6 +186,18 @@ void riverTravel(std::ostream *samples) {
                 }
             }
             const bool boundary=kind==CanyonRiverKind::Boundary;
+            check(f.landing()==boundary,"boundary bridge must lead to a loading platform");
+            if(boundary) {
+                for(int side:{-1,1})if(f.pier(side)) {
+                    const auto berth=f.berth(side);
+                    const auto corner=add(f.at(0,f.halfSpan+1.3f),{0,.85f,0});
+                    check(a.roomAt(berth)==f.room && !a.blocked(berth,radius) && a.clear(corner,berth,radius),
+                          "loading platform unreachable");
+                    check(!mesh.insideSurvey(f.at(side*(f.PierEnd+2),f.halfSpan+1)),"opened outer bank bypass");
+                }
+                for(const auto &item:CanyonFord::cargo)
+                    check(a.blocked(add(f.at(item.x,f.halfSpan+item.z),{0,.85f,0}),radius),"cargo has no collision");
+            }
             if(boundary)++coast;
             else {++bends;check(t.riverRooms.size()==3 && t.riverRooms[1]==0,"three basins");}
             check(f.halfSpan>4 && length(f.flow)>.99f && length(f.across)>.99f,"degenerate crossing");
@@ -359,14 +372,17 @@ void wagonTracks() {
 }
 void canoeTravel() {
     int total=0;
-    for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
+    for(int seed:{715,72,42,8,14})for(int scale:{75,110,150}) {
         const int lo=scale==75?5:scale==150?10:7,hi=scale==110?9:lo;
         auto s=canyon(seed,scale*.01f,lo,hi);
         const auto &field=*s.arena.canyon;
         const auto &survey=*field.basin();
         std::cout<<"seed "<<seed<<" scale "<<scale<<" river rooms "<<field.riverRooms.size()
                  <<" routes "<<survey.canoes.size()<<std::endl;
-        check(survey.canoes.size()+1==field.riverRooms.size(),"missing river connection");
+        // The original 715 beaches admit zero, one and two routes as the
+        // rooms grow. A new pier must not create another connection.
+        const size_t expected=seed==715 ? (scale==75?0:scale==110?1:2) : field.riverRooms.size()-1;
+        check(survey.canoes.size()==expected,"river connections changed");
         for(const auto &route:survey.canoes) {
             ++total;
             for(const auto &p:route.course) {
@@ -376,6 +392,15 @@ void canoeTravel() {
             for(int from:{0,1}) {
                 const auto &bank=route.stops[from];
                 const auto &far=route.stops[1-from];
+                if(survey.ford->landing() && survey.ford->room==bank.room) {
+                    check(survey.ford->onLanding(bank.shore),"canoe skipped the bridge landing");
+                    const auto pose=route.pose(from,0);
+                    for(float end:{-2.25f,0.f,2.25f}) {
+                        const auto tip=add(pose.position,mul(pose.forward,end));
+                        check(!survey.ford->onDeck(tip) && field.height(tip.x,tip.z)<CanyonTerrain::WaterLevel,
+                              "canoe grounded at pier");
+                    }
+                }
                 auto trial=std::make_unique<Simulation>(s);
                 trial->jumpDebug(bank.room,false);
                 if(!trial->roomClear)trial->clearRoomDebug();
@@ -557,7 +582,7 @@ void shootFire(Simulation &s,Vector3 position) {
     const int shots=s.stats.shots-initial;
     std::cout<<"SHOOT room "<<room+1<<" shots "<<shots<<" spent "
              <<(fire() && fire()->environment->spent)<<std::endl;
-    check(shots>=2 && shots<=5 && fire() && fire()->environment->spent && fire()->hp==1,
+    check(shots==3 && fire() && fire()->environment->spent && fire()->hp==1,
           "normal shots did not put out the fire");
     s.jumpDebug(room?0:1,false);
     s.jumpDebug(room,false);
@@ -601,6 +626,34 @@ void walkIntoCamp() {
     std::cout<<"PASS entrance fire, immunity, dodge, enemy damage"<<std::endl;
     auto shoot=std::make_unique<Simulation>(original);
     shootFire(*shoot,camp->contact());
+    // A hostile shot that normally damages other bodies still ignores fire.
+    // The fourth player pellet in one volley must clear the spent ring.
+    auto volley=std::make_unique<Simulation>(original);
+    auto &v=*volley;
+    const auto other=v.spawnMonster(monsterId(33),v.arena.rooms[0].center);
+    Event bullet;
+    bullet.position=bullet.origin=add(camp->contact(),{-1.2f,0,0});
+    bullet.direction={1,0,0};
+    bullet.projectileHitsEnemies=true;
+    bullet.hostile=true;
+    auto fireShot=[&](){check(v.queueRoot(bullet),"queue camp shot");v.drainEvents();};
+    fireShot();
+    for(int i=0;i<5;++i)v.step({});
+    check(campfireSteps(*entranceFire(v))==3 && v.projectiles.size()==1 &&
+          v.projectiles.front().position.x>camp->ring.x,"enemy bullet stopped at camp");
+    bullet.hostile=false;
+    for(float damage:{.1f,4000.f,3.5f,20.f}) {bullet.damage=damage;fireShot();}
+    for(int i=0;i<5;++i)v.step({});
+    int struck=0,spent=0;
+    for(const auto &burst:v.particleBursts) {
+        struck+=burst.kind==ParticleEffect::FireHit;
+        spent+=burst.kind==ParticleEffect::FireOut;
+    }
+    check(struck==2 && spent==1 && !campfireSteps(*entranceFire(v)) && v.projectiles.size()==2 &&
+          v.projectiles.back().position.x>camp->ring.x,"exact three hits and pass-through");
+    check(campfireSteps(*v.findEnemy(other))==3 && campfireSteps(*entranceFire(original))==3,
+          "independent campfires and runs");
+    std::cout<<"PASS hostile pass-through, same-step volley, independent fires and ash"<<std::endl;
 }
 void walkIntoFires(int seed) {
     auto s=canyon(seed,1.1f,7,9);

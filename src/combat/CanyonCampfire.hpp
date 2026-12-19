@@ -8,6 +8,28 @@ namespace dw {
 // and the save archive all see the same fireplace and its remaining health.
 inline constexpr EntityId EntranceFireId = EntityId{1} << 62;
 
+inline bool groundCampfire(const Enemy &e) {
+    return e.environment && !e.railCarrier && e.monster==monsterId(33);
+}
+
+// Keep the native resident's health as the only saved durability. The
+// original full value and 1 (spent ash) bound three equal hit steps.
+inline int campfireSteps(const Enemy &fire) {
+    if(!fire.alive || fire.environment->spent)return 0;
+    return std::clamp(int(std::lround(3*(fire.hp-1)/std::max(.001f,fire.maxHp-1))),1,3);
+}
+inline float campfireHeat(const Enemy &fire) { return campfireSteps(fire)/3.f; }
+
+inline float nearbyFireHeat(const Simulation &run) {
+    float energy=0;
+    for(const auto &fire:run.enemies) {
+        if(!groundCampfire(fire) || fire.state==EnemyState::Teleporting)continue;
+        const float gain=campfireHeat(fire)*std::max(0.f,1-distance(run.player.position,fire.position)/11);
+        energy+=gain*gain;
+    }
+    return std::sqrt(energy);
+}
+
 inline Enemy entranceFire(const CanyonAppearance::Camp &camp, const MechanicsLibrary &content, int stage) {
     Enemy fire;
     fire.id=EntranceFireId;

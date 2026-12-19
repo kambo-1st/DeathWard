@@ -82,6 +82,8 @@ def main():
         versions = ('waypoint', 'duster', 'projection', 'glass') + versions
         if args.site == 'canoe':
             versions = ('canoe',) + versions
+        if args.site in ('camp', 'fires'):
+            versions = ('campfire',) + versions
         if not args.river:
             versions += ('ford', 'beacon', 'sundial', 'timber', 'ridge')
         for candidate in (base / version for version in versions for base in bases):
@@ -134,6 +136,8 @@ def main():
             flag = '--canyon-ford' if args.site in ('ford', 'falls', 'shore', 'inlet') else '--canyon-sites'
             if args.site == 'canoe':
                 flag = '--canoe'
+            if args.site in ('camp', 'fires'):
+                flag = '--canyon-camp'
             if args.site in ('route', 'northwest', 'pursuit', 'span', 'chute'):
                 flag = '--canyon-travel-review'
             parser.error(f'Missing {saves[key]}. Generate the sites with deathward_gds_tests {flag} {root / "sites"}.')

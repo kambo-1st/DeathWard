@@ -99,8 +99,13 @@ struct CanyonFooting {
     static constexpr float BoardTop=BoardCentre+BoardThickness*.5f;
     static float boardWeight(const CanyonFord &f,Vector3 p,float pad=0,float reach=.4f) {
         const auto d=sub(p,f.centre);
-        const float gap=std::max(std::abs(dot(d,f.across))-f.halfSpan,
-                                 std::abs(dot(d,f.tangent()))-2.35f);
+        const float x=dot(d,f.tangent()),z=dot(d,f.across);
+        float gap=std::max(std::abs(z)-f.halfSpan,std::abs(x)-2.35f);
+        if(f.landing() && z>0) {
+            gap=std::max(z-f.halfSpan-2.7f,std::abs(x)-2.35f);
+            if(f.pier(x<0?-1:1))
+                gap=std::min(gap,std::max(std::abs(z-f.halfSpan-1.35f)-1.35f,std::abs(x)-f.PierEnd));
+        }
         // Ease the step from sand over one foot length. The small gaps
         // between planks must not make the sole dip on every stride.
         return std::clamp((reach-gap)/(reach-pad),0.f,1.f);
@@ -152,8 +157,8 @@ struct CanyonFooting {
         }
         if(bridge && std::abs(position.y-.85f)<.01f) {
             const auto v=sub(position,bridge->centre);
-            if(std::abs(dot(v,bridge->across))<bridge->halfSpan+1.4f &&
-               std::abs(dot(v,bridge->tangent()))<3.75f)
+            if((std::abs(dot(v,bridge->across))<bridge->halfSpan+1.4f &&
+                std::abs(dot(v,bridge->tangent()))<3.75f) || bridge->onLanding(position,1.4f))
                 return {{},0,1,BoardTop,0,bridge};
         }
         return {};

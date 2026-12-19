@@ -2,7 +2,7 @@
 #include "world/TownDocument.hpp"
 
 namespace dw {
-enum class ParticleEffect { PlayerMuzzle, Muzzle, Stone, Wood, Metal, Dirt, Flesh, Explosion };
+enum class ParticleEffect { PlayerMuzzle, Muzzle, Stone, Wood, Metal, Dirt, Flesh, Explosion, FireHit, FireOut };
 struct ParticleBurst {
     ParticleEffect kind = ParticleEffect::Stone;
     Vector3 position{}, direction{0, 1, 0};

@@ -3,6 +3,7 @@
 #include "world/PedestalGeometry.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
+#include "combat/CanyonCampfire.hpp"
 #include "core/ExhibitionConfig.hpp"
 #include "platform/WindowMode.hpp"
 #include "core/ExpeditionHud.hpp"
@@ -109,7 +110,7 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
     // Only the camera ray ignores cover; the fired projectile still collides.
     nearest = std::numeric_limits<float>::infinity();
     for (const auto &enemy : run.enemies) {
-        if (enemy.alive && !enemy.friendly && !(enemy.adultLeech&&enemy.adultLeech->intangible) && !(enemy.environment&&enemy.environment->spent) && enemy.state != EnemyState::Buried &&
+        if (enemy.alive && !enemy.friendly && !groundCampfire(enemy) && !(enemy.adultLeech&&enemy.adultLeech->intangible) && !(enemy.environment&&enemy.environment->spent) && enemy.state != EnemyState::Buried &&
             hits(enemy.position, enemy.radius, enemy.kind == EnemyKind::Boss ? 3.4f : 2.5f,enemy.position.y-.85f)) {
             result.enemy = enemy.id;
             result.objective.reset();

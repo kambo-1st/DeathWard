@@ -1033,6 +1033,18 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
             if(arena.contains(at)) arena.floorCells.insert({x,z});
         }
     arena.rebuildWalls();
+    // The survey bounds stop just beyond the rooms. Include the bridge
+    // and pier cells for click-to-walk without opening the whole far shore.
+    if(const auto &f=terrain->mesh.ford;f && f->landing()) {
+        const auto corner=f->at(-f->PierEnd,-f->halfSpan-2);
+        const auto opposite=f->at(f->PierEnd,f->halfSpan+6);
+        for(int x=int(std::floor(std::min(corner.x,opposite.x)/FloorTile));x*FloorTile<=std::max(corner.x,opposite.x);++x)
+            for(int z=int(std::floor(std::min(corner.z,opposite.z)/FloorTile));z*FloorTile<=std::max(corner.z,opposite.z);++z) {
+                const Vector3 p{(x+.5f)*FloorTile,.85f,(z+.5f)*FloorTile};
+                if((f->onDeck(p) || f->onLanding(p)) && !arena.blocked(p,.48f))
+                    arena.floorCells.insert({x,z});
+            }
+    }
     terrain->mesh.canoes=planCanoes(arena);
     // Keep the original scattering sequence and clear only the foot of
     // each landing, including vegetation added at higher density settings.

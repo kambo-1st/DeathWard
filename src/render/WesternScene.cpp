@@ -361,6 +361,23 @@ void WesternScene::generate(const Arena &arena) {
                     placements_.back().lamp=WesternPlacement::Lamp::Fixed;
                     crossingLanterns_.push_back({center,size,yaw});
                 };
+                if(const auto &pier=canyonAppearance_->ford;pier && pier->landing()) {
+                    // A small freight stop against the back of the landing.
+                    // The turning apron and both moorings remain unobstructed.
+                    const auto &f=*pier;
+                    const float yaw=std::atan2(f.across.x,f.across.z);
+                    for(const auto &load:CanyonFord::cargo) {
+                        using Cargo=CanyonFord::Cargo;
+                        const auto asset=load.kind==Cargo::Barrel?WesternAsset::Barrel:
+                                         load.kind==Cargo::Sacks?WesternAsset::Sacks:WesternAsset::Crate;
+                        auto at=f.at(load.x,f.halfSpan+load.z);
+                        at.y=canyonAppearance_->height(at.x,at.z);
+                        const auto bounds=assetBounds(asset);
+                        place(asset,at,yaw+load.yaw,load.height/(bounds.max.y-bounds.min.y),f.room);
+                        placements_.back().contact=CanyonContact::scenery(at,load.height*1.35f);
+                        if(load.lantern)lantern(add(at,{0,load.height+.31f*.88f,0}),.88f,f.room,yaw+.3f);
+                    }
+                }
                 // The source centres each light 1.4 above the bridge at
                 // the outer posts. Fit the existing lantern to the flat cut.
                 for(float x:{-6.f,6.f}) for(float z:{-1.56f,1.56f}) {

@@ -19,8 +19,34 @@ struct Dock {
     float along, score;
 };
 
-// The two kinds of river have different beaches. Along the perimeter the
-// accessible bank always faces inward. On a meander either side may work.
+// A pier can relocate an existing stop, but cannot create a new route.
+std::vector<Dock> pierDocks(const Arena &arena,int room,int sign) {
+    const auto &t=*arena.canyon;
+    const auto &f=*t.basin()->ford;
+    std::vector<Dock> result;
+    if(f.room==room && f.pier(-sign)) {
+        // The channel is sampled in the opposite direction to f.tangent().
+        const auto shore=f.berth(-sign);
+        auto turn=f.at(0,f.halfSpan+1.3f);
+        turn.y=.85f;
+        if(arena.roomAt(shore)==room && !arena.blocked(shore,.48f) &&
+           arena.clear(turn,shore,.48f) && arena.clear(turn,add(f.at(0,-f.halfSpan),{0,.85f,0}),.48f)) {
+            for(float x:{5.8f,5.3f,6.35f}) {
+                auto boat=f.at(-sign*x,f.halfSpan-1.6f);
+                boat.y=CanyonTerrain::WaterLevel;
+                if(planarDistance(boat,f.fall)<4*f.fallWidth)continue;
+                bool wet=true;
+                for(float dx:{-2.25f,0.f,2.25f}) {
+                    const auto p=add(boat,mul(f.tangent(),dx));
+                    if(t.height(p.x,p.z)>=CanyonTerrain::WaterLevel)wet=false;
+                }
+                if(wet)result.push_back({shore,boat,t.riverSample(boat).along,0});
+            }
+        }
+    }
+    return result;
+}
+
 std::vector<Dock> docks(const Arena &arena,int room,float at,float toward) {
     const auto &t=*arena.canyon;
     const auto &f=*t.basin()->ford;
@@ -128,6 +154,16 @@ std::vector<CanoeRoute> planCanoes(const Arena &arena) {
             for(const auto &b:right) {
                 if(!trace(route,t,a,b))continue;
                 route.stops={CanoeRoute::Landing{first,a.shore},CanoeRoute::Landing{last,b.shore}};
+                // Keep the other shore, destination and passage exactly as
+                // surveyed. If the pier turn is blocked, retain the beach.
+                const bool depart=t.basin()->ford->room==first;
+                for(const auto &pier:pierDocks(arena,depart?first:last,depart?1:-1)) {
+                    CanoeRoute alternative;
+                    if(!trace(alternative,t,depart?pier:a,depart?b:pier))continue;
+                    route.course=std::move(alternative.course);
+                    route.stops[depart?0:1].shore=pier.shore;
+                    break;
+                }
                 routes.push_back(std::move(route));
                 break;
             }

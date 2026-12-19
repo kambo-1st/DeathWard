@@ -229,30 +229,74 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         return d;
     };
     const RiverPoint *head=nullptr;
+    // Prefer a crossing that continues an existing path. Penalize a trail
+    // running alongside the river, which would require a sharp turn.
+    auto approachCost=[&](Vector3 p,Vector3 across) {
+        float best=8;
+        for(const auto &trail:reserved) {
+            const auto dir=unit(horizontal(sub(trail.b,trail.a)));
+            best=std::min(best,lineDistance(p,trail.a,trail.b)+4*(1-std::abs(dot(dir,across))));
+        }
+        return best;
+    };
     if(boundary) {
         f.across=field.riverOutward;
-        // Interpolate at the centre of the actual bank opening.
-        for(size_t i=1;i<course.size();++i) {
-            const auto &a=course[i-1],&b=course[i];
-            const float u=dot(sub(a.position,room.center),f.tangent());
-            const float v=dot(sub(b.position,room.center),f.tangent());
-            if(u*v>0)continue;
-            const float t=u/(u-v);
-            f.centre=add(a.position,mul(sub(b.position,a.position),t));
-            f.halfSpan=std::lerp(a.width,b.width,t)+1.55f;
-            break;
+        const float span=std::abs(dot(sub(room.bounds.max,room.bounds.min),f.tangent()));
+        for(int other:field.riverRooms)if(other!=f.room) {
+            const auto d=sub(arena.rooms[other].center,room.center);
+            (dot(d,f.tangent())<0?f.leftPier:f.rightPier)=true;
         }
-        // End on a sand bar above the opposite waterline. The isolated
-        // landing connects only to this room, never to another passage.
+        // A river with only one accessible room gets an unloading wharf
+        // facing away from the headland, without inventing a boat route.
+        if(!f.landing())(dot(f.tangent(),{1,0,1})>0?f.rightPier:f.leftPier)=true;
+        // Stay within the actual opening. Evaluate both shoulders of the
+        // approach and keep room for the wharf before cutting the bank.
+        float best=1.e9f;
+        for(float offset:{0.f,-1.f,1.f,-2.f,2.f,-3.f,3.f}) {
+            if(std::abs(offset)>.14f*span)continue;
+            const auto axis=add(room.center,mul(f.tangent(),offset));
+            for(size_t i=1;i<course.size();++i) {
+                const auto &a=course[i-1],&b=course[i];
+                const float u=dot(sub(a.position,axis),f.tangent());
+                const float v=dot(sub(b.position,axis),f.tangent());
+                if(u*v>0)continue;
+                const float t=u/(u-v);
+                const auto centre=add(a.position,mul(sub(b.position,a.position),t));
+                const float half=std::lerp(a.width,b.width,t)+1.55f;
+                const auto near=sub(centre,mul(f.across,half+1.5f));
+                float cost=std::abs(offset)*.45f+approachCost(near,f.across);
+                for(int sign:{-1,1}) {
+                    if(!mesh.insideSurvey(add(near,mul(f.tangent(),sign*1.65f))))cost+=100;
+                    if(f.pier(sign)) {
+                        const auto end=add(centre,add(mul(f.across,half+1),mul(f.tangent(),sign*f.PierEnd)));
+                        if(mesh.insideSurvey(end) || clearance(end)<4)cost+=1000;
+                    }
+                }
+                if(keyClearance(near)<2.5f)cost+=30;
+                if(cost<best) {best=cost;f.centre=centre;f.halfSpan=half;}
+                break;
+            }
+        }
+        // A single walkable apron links the bridge and its loading piers.
+        // Leave the rest of the outer bank outside the navigation surface.
         for(float d=-f.halfSpan-2;d<f.halfSpan+3;d+=.6f) {
             auto p=f.at(0,d);
             const float r=d>=f.halfSpan?3.5f:2.08f;
             mesh.clearings.push_back({p.x,p.z,r,r});
         }
-        const float span=std::abs(dot(sub(room.bounds.max,room.bounds.min),f.tangent()));
+        for(int sign:{-1,1})if(f.pier(sign))
+            for(float x=2;x<6.2f;x+=.5f) {
+                const auto p=f.at(sign*x,f.halfSpan+1.3f);
+                mesh.clearings.push_back({p.x,p.z,1.18,1.18});
+            }
         // Feed the river from the sandstone headland beside the opening.
-        const float sign=dot(f.tangent(),{1,0,1})>0?-1.f:1.f;
-        const float offset=dot(f.across,{1,0,1})>0?std::max(10.f,.43f*span):9.8f;
+        const bool lowBank=dot(f.across,{1,0,1})<=0;
+        float sign=dot(f.tangent(),{1,0,1})>0?-1.f:1.f;
+        // A low-bank waterfall must not sit in the boat's turn out of
+        // the pier. Use the other shoulder, or leave a full turn if both
+        // directions have a berth.
+        if(lowBank && f.pier(int(sign)) && !f.pier(int(-sign)))sign=-sign;
+        const float offset=lowBank?(f.pier(int(sign))?17.f:9.8f):std::max(10.f,.43f*span);
         const auto target=f.at(sign*offset,0);
         const auto it=std::min_element(course.begin(),course.end(),[&](const auto &a,const auto &b) {
             return std::abs(dot(sub(a.position,target),f.tangent()))<
@@ -276,6 +320,8 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             for(float sign:{-1.f,1.f}) {
                 const auto p=add(a.position,mul(across,sign*(half+.5f)));
                 if(!mesh.insideSurvey(p) || mesh.height(p.x,p.z)>.1f)score+=1000;
+                if(!mesh.insideSurvey(add(p,mul(across,sign*1.5f))))score+=100;
+                score+=approachCost(p,across);
                 const auto sample=field.riverSample(p);
                 score+=15*std::max(0.f,sample.width+1-sample.distance);
                 if(planarDistance(p,room.objective)<2.f)score+=20;
@@ -347,6 +393,15 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             // rest of the deep boundary impassable.
             const float dist=planarDistance(p,f.at(0,f.halfSpan+2.6f));
             h=std::lerp(0.f,h,smooth(3.9f,5.6f,dist));
+            // Hold the loading platform level and give the entire canoe
+            // hull a strip of water in front of it, including on bends.
+            if(v>f.halfSpan-4 && f.pier(dot(d,f.tangent())<0?-1:1)) {
+                const float edge=v-f.halfSpan;
+                const float apron=smooth(2,3.3f,u)*(1-smooth(f.PierEnd+.25f,f.PierEnd+1.7f,u));
+                const float weight=apron*smooth(-4,-2,edge)*(1-smooth(3.2f,4.7f,edge));
+                const float lip=std::lerp(std::min(h,-.68f),0.f,smooth(-1.25f,-.1f,edge));
+                h=std::lerp(h,lip,weight);
+            }
         } else h=interiorHeight(field,p,h,reserved);
         // Lower only the spillway mouth, retaining the cliff at its back.
         const auto offset=sub(p,f.fall);

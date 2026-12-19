@@ -873,11 +873,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     std::optional<CanyonCamp> fireScene;
     if(camp && !run.arena.rooms.front().flooded)
         if(const auto *fire=entranceFire(run);fire && !fire->environment->spent)
-            fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0);
+            fireScene=CanyonCamp::at(camp->ring,sceneTime,run.room==0,CampfirePose::sample(run,*fire));
     if(camp || !campfires.empty())campfireModel_.prepare();
     const auto drawCampfires=[&](Shader shader,Texture2D shadowMap) {
-        if(camp) campfireModel_.draw(camp->contact(),camp->Radius,shader,shadowMap);
-        for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap);
+        if(camp) campfireModel_.draw(camp->contact(),camp->Radius,shader,shadowMap,!fireScene);
+        for(const auto *e:campfires)campfireModel_.draw(e->position,e->radius,shader,shadowMap,e->environment->spent);
     };
     std::vector<const Enemy *> assetEnemies;
     std::vector<const Enemy *> skippedAssetEnemies;

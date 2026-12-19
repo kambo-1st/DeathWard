@@ -1720,7 +1720,7 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         for(const auto &enemy:enemies) {
             if(!enemy.alive||enemy.dyingEggy()||(enemy.adultLeech&&enemy.adultLeech->intangible)||enemy.friendly||enemy.state==EnemyState::Buried||enemy.state==EnemyState::Teleporting||
                 (enemy.leaper&&enemy.leaper->phase&&enemy.targetHop->airborne)||
-                (enemy.environment&&enemy.environment->spent))continue;
+                groundCampfire(enemy)||(enemy.environment&&enemy.environment->spent))continue;
             const auto offset=horizontal(sub(enemy.position,player.position));
             const float along=dot(offset,forward);
             if(along<=.1f||along>=nearest||length(sub(offset,mul(forward,along)))>enemy.radius+.12f||
@@ -1938,6 +1938,8 @@ void Simulation::updateProjectiles(float dt) {
             if(p.hostile||!p.phaseSpent)
                 for (size_t index : candidates(p.position, end, 1.5f)) {
                     const Enemy &enemy = enemies[index];
+                    if(groundCampfire(enemy) && (p.hostile || p.context.familiarAttack ||
+                       p.context.sourceEntity || p.context.damageSource==DamageSource::Enemy))continue;
                     const bool eligible=p.hostile?(enemy.friendly?!p.ignoresPlayer:p.hitsEnemies):!enemy.friendly;
                     if (!eligible || (p.hostile&&enemy.id==p.context.sourceEntity) || !enemy.alive || enemy.returningBody || enemy.thrownOffspring || enemy.state == EnemyState::Buried ||
                         (enemy.leaper&&enemy.leaper->phase&&enemy.targetHop->airborne) ||
@@ -2053,6 +2055,21 @@ void Simulation::updateProjectiles(float dt) {
                     }
                 }
                 p.alive = false;
+            } else if(auto *fire=findEnemy(target);fire && groundCampfire(*fire)) {
+                // Resolve on contact so the fourth pellet in the same step
+                // can travel through the ashes. A fire isn't an enemy hit.
+                const int left=campfireSteps(*fire)-1;
+                fire->hp=1+(fire->maxHp-1)*(left/3.f);
+                auto &state=*fire->environment;
+                if(!left) {
+                    state.spent=true;
+                    fire->phase=1;
+                    resolvePropReward(state.propReward,state.dropSeed?state.dropSeed:uint32_t(fire->id)^0x46495245u,true);
+                }
+                particleEffect(left?ParticleEffect::FireHit:ParticleEffect::FireOut,fire->position,
+                               unit(horizontal(event.direction)),fire->radius/.82f);
+                checkpointNeeded=true;
+                p.alive=false;
             } else if(const auto *body=findEnemy(target);body&&body->returningBody) {
                 p.alive=false;
                 audioCues.push(AudioCueKind::FleshHit,p.position);

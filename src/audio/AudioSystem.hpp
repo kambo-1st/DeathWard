@@ -11,7 +11,7 @@ struct AudioFrame {
     MusicScene music = MusicScene::Town;
     uint64_t context = 0, room = 0;
     bool paused = false, footsteps = true;
-    float dt = 0;
+    float dt = 0, fireHeat = 0;
 };
 struct AudioSpatial {
     float gain = 0, pan = .5f;
@@ -62,6 +62,9 @@ class AudioSystem {
     std::array<Voice, VoiceLimit> voices_{};
     std::array<Music, size_t(AudioEnvironment::Count)> ambience_{};
     std::array<float, size_t(AudioEnvironment::Count)> ambienceGain_{};
+    std::array<Sound,4> embers_{};
+    Random fireRandom_{0x454d424552ULL};
+    float fireClock_=0;
     std::array<double, size_t(AudioCueKind::Count)> nextCue_{};
     MusicDirector music_;
     Random random_{0x415544494fULL};

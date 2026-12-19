@@ -202,6 +202,10 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### Canyon rivers and fire
 
+**Bridge landing** — Open `E:\Roughshod\canyon-transfer\bridge-715\Play Bridge 715.cmd` on Windows. Press **Esc** to resume the walk across the bridge. Follow the boards to the canoe and press **E** to reach undiscovered room 8. Press **E** at the other shore to return, then walk back over the bridge. **Play Bridge 72.cmd** starts at a second crossing in cleared room 2. Each launcher copies a private checkpoint. Use **Play Seed 715.cmd** to start at the entrance.
+
+Interior crossings favour existing trails with space to walk off both ends. On the canyon boundary, the bridge leads to a timber freight landing with a lantern, crates, sacks and a barrel. The landing belongs to the departure room. A valid canoe route can board there when the hull and turn have clearance. Otherwise it keeps its beach. A single river room gets a freight stop without a new route or reward.
+
 **Animated rivers** — Open `E:\Roughshod\canyon-transfer\river-motion` on Windows. Watch `River Motion.mp4` or run **Play Canoe 715.cmd** and press **Esc**. Look for the current passing the canoe towards the bridge, slower highlights at the banks, descending streaks and foam at the cascade. **Play Canoe 72.cmd** shows the opposite flow direction. **Play River.cmd** and **Play Falls.cmd** show the interior river. **Play Boundary.cmd** opens the side inlet. Each checkpoint launcher uses a private save.
 
 The animation uses the scene clock and the existing river course. The camera only selects visible stretches. The riverbed, wading limits, bridge and canoe travel use the same gameplay geometry. For a fixed-camera preview, add `--preview` after the output directory in the canoe test below. Each seed writes 72 frames of uncompressed RGBA in `river.rgba` at 1280 × 800 and 24 fps. Only the water animation advances in these frames.
@@ -210,21 +214,23 @@ The animation uses the scene clock and the existing river course. The camera onl
 
 Boundary and interior rivers can have canoes between successive rooms with safe landings and a continuous stretch of water. A single river room gets no canoe. Clear the departure room first. Seals stop boarding and a locked passage costs the usual keys once, shared with the walking route. You can sail to an undiscovered room even without a direct passage. The room counts as visited when you land. Quitting during the ride saves your progress. Changing the room size or rebuilding the river recalculates both landings.
 
-**First visit by canoe on seed 715** — In the Windows **river-motion** folder, **Play Seed 715.cmd** starts at the entrance. On Linux, start with `build/deathward --canyon-expedition --short-dev --seed 715 --save "$HOME/roughshod-canoe-715.save"`. Press **E** at the canoe by the room 1 bridge to reach room 8 directly.
+**First visit by canoe on seed 715** — On Linux, start with `build/deathward --canyon-expedition --short-dev --seed 715 --save "$HOME/roughshod-bridge-715.save"`. Cross the room 1 bridge and press **E** beside the moored canoe to reach room 8 directly.
 
-Run `ctest --test-dir build -R '^canyon_canoe(s|_game)$' --output-on-failure` with a graphics display. Use `build/deathward_gds_tests --canoe <output-directory>` for a checkpoint and four camera views per seed. Seed 72 uses the output directory and seed 715 uses its `seed-715` subdirectory.
+Run `ctest --test-dir build -R '^canyon_canoe(s|_game)$' --output-on-failure` with a graphics display. Use `build/deathward_gds_tests --canoe <output-directory>` for the approach and boarding checkpoints (`bridge.save` and `canoe.save`) and five camera views per seed. Seed 72 uses the output directory and seed 715 uses its `seed-715` subdirectory.
 
 On Windows open `E:\Roughshod\canyon-transfer\bend`. Start **Play Boundary.cmd** for the far bank and waterfall or **Play River.cmd** for the three-room stream. **Play Falls.cmd** starts next to the interior cascade. Press **Esc** to play. On Linux run `python3 scripts/canyon-review.py --site inlet --short-dev`, substituting `ford` or `falls` for the other two views. Each opens a private copy. These [review checkpoints](reports/dust-devils/bend/README.md) skip the approach fights.
 
 Start a fresh campaign with `python3 scripts/canyon-review.py --layout 42-14-110`. **Canyon river** in **Rooms → Size and routes** enables the seeded native course. Light water permits wading. Deep water blocks movement outside the bridge. Use **Apply & rebuild floor** to change the setting and **Save** to export. Compare with `python3 scripts/canyon-review.py --layout 42-14-110 --river off`. The game accepts `--canyon-river on|off` for fresh expeditions and one-floor runs. An existing save keeps its own choice.
 
-**Play Camp.cmd** starts near the lit entrance ring. **Play Fireplaces.cmd** opens a room with breakable fireplaces. On Linux use `--site camp` or `--site fires`. Both kinds of flame cost half a heart by default. Change **Rooms → Doors and breakables → Fire contact damage** to adjust the amount. Setting zero protects the player. Enemy damage follows the fireplace rules. Shoot either fire until the flame disappears. The empty ring is safe to cross. Leaving the room and reloading the same run preserve damage and extinguished fires.
+**Three-hit campfires** — Open `E:\Roughshod\canyon-transfer\campfire\Play Camp.cmd` for the entrance ring or **Play Fireplaces.cmd** for seven independent fires in room 5. Press **Esc**, point at the fire and shoot with the **right mouse button**. Each projectile knocks the flame back, scatters sparks and reduces its heat, light and crackle. The third leaves a brief grey plume and charred logs. Enemy bullets travel through lit campfires. After the last hit you can walk and shoot through the ring. Enemy targeting stays on enemies. The **Ambience** volume controls the crackle.
+
+On Linux use `python3 scripts/canyon-review.py --site camp --short-dev` or substitute `fires`. Both kinds of flame cost half a heart by default. Change **Rooms → Doors and breakables → Fire contact damage** to adjust the amount. Setting zero protects the player. Enemy damage follows the fireplace rules. Room changes and saving preserve each fire's progress. A new run starts with fresh fires. Use `build/deathward_gds_tests --canyon-camp <output-directory>` to capture both checkpoints and the heat stages, and `build/deathward_audio_tests --campfire` to check the mixer.
 
 For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `Play Dust.cmd` in the earlier **air** folder or run `python3 scripts/canyon-review.py drift --short-dev`.
 
 ### Generated cliffs and stair forks
 
-The current Windows build is in the **bend** folder on E:. Earlier builds use different save formats. The older C: review directory is no longer available on this machine.
+The earlier cliff review uses the **bend** folder on E:. Keep each review's saves with its own build. The older C: review directory is no longer available on this machine.
 
 To [compare the plateau scenes and the two types of fire](reports/dust-devils/beacon/compare.html), open `E:\Roughshod\canyon-transfer\bend\Play Heights.cmd`. Choices **1–5** visit the two ends of the bridge, the water tower, the loaded cart and the stone arch. **6** opens seed 5 in room 5 with seven active fireplaces. **7** opens the lit entrance fire, the same checkpoint as **Play Camp.cmd**. Each choice opens a private copy. Press **Esc** to play. On Linux use `python3 scripts/canyon-review.py --site fires` or substitute `camp`, `cart`, `tower`, `ruins`, `west` or `east`. The two fire checks use normal health. The five overlooks use test travel and clear their encounters for inspection.
 
