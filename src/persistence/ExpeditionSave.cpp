@@ -20,8 +20,10 @@ void validate(const Simulation &s,const RunSummary &pending) {
 void restoreCanyon(Simulation &s) {
     auto &saved=s.arena;
     using snapshot::require;
-    require(!saved.canyon && saved.theme==MissionTheme::Canyon && !s.surveyTutorial &&
-            s.expedition.account==WitnessAccount::None && saved.roomCount()>=9 && saved.roomCount()<=15 &&
+    require(!saved.canyon && saved.theme==MissionTheme::Canyon &&
+            (s.surveyTutorial ? saved.roomCount()==5 && s.expedition.floorCount==1 :
+             saved.roomCount()>=9 && saved.roomCount()<=15) &&
+            (s.expedition.account==WitnessAccount::None || s.expedition.account==WitnessAccount::Rourke) &&
             saved.visualSeed==s.expedition.floorSeed(s.floor),"Invalid generated canyon identity");
     auto d=s.expedition.dimensionsOnFloor(s.floor);
     d.canyonJunction=d.canyonCrossing=true;
@@ -38,7 +40,8 @@ void restoreCanyon(Simulation &s) {
     layout.visualSeed=saved.visualSeed;
     layout.theme=saved.theme;
     layout.profile=saved.profile;
-    buildCanyonJunction(layout,d,!s.floor&&s.sourceSecretRooms,!s.floor&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
+    const bool secrets=!s.surveyTutorial&&!s.floor;
+    buildCanyonJunction(layout,d,secrets&&s.sourceSecretRooms,secrets&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
     require(saved.rooms.size()==layout.rooms.size() && saved.passages.size()==layout.passages.size() &&
             saved.secretRoom==layout.secretRoom && saved.superSecretRoom==layout.superSecretRoom &&
             saved.floorCells==layout.floorCells,"Generated surface does not match the saved floor");
@@ -117,25 +120,27 @@ std::unique_ptr<Simulation> loadCrossing(const std::filesystem::path &file,const
     return run;
 }
 std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub,
-                             std::optional<double> dust) {
+                             std::optional<double> dust,bool fromHub) {
     const bool generated=run.arena.isCanyonFloor();
+    snapshot::require(!fromHub||generated);
     snapshot::require(generated||!run.arena.isCanyonJunction(),"Fixed canyon reviews support session saves only");
     applied.validate();draft.validate();if(next)next->validate();
     snapshot::Writer out;
     out.regenerateCanyon=generated;
-    out(std::string(generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+    out(std::string(fromHub?"ROUGHSHOD HUB CANYON 1":generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
         run.content->fingerprint(),run.content->regularHealthMultiplier(),hub,applied,draft,next,run);
     if(generated)out(dust);
     return std::move(out.bytes);
 }
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,std::shared_ptr<const MechanicsLibrary> mechanics) {
     snapshot::Reader in(bytes);std::string magic,schema,build,fingerprint;in(magic,schema,build,fingerprint);
-    const bool generated=magic=="ROUGHSHOD CANYON 3";
+    const bool fromHub=magic=="ROUGHSHOD HUB CANYON 1";
+    const bool generated=fromHub||magic=="ROUGHSHOD CANYON 3";
     snapshot::require((generated||magic=="DEATHWARD LIVE 1")&&schema==SnapshotSchema&&build==ExpeditionBuild,
         "Expedition was saved by an incompatible game build. Save preserved; use its original build to continue.");
     snapshot::require(fingerprint==mechanics->fingerprint(),"Expedition mechanics have changed. Save preserved.");
     float health=1;in(health);snapshot::require(std::isfinite(health)&&health>=.05f&&health<=4);
-    ExpeditionSave result;in(result.hub,result.applied,result.draft,result.next);
+    ExpeditionSave result;result.fromHub=fromHub;in(result.hub,result.applied,result.draft,result.next);
     snapshot::require(int(result.hub)>=0&&int(result.hub)<=int(HubKind::Redstone));
     result.applied.validate();result.draft.validate();if(result.next)result.next->validate();
     snapshot::require(result.applied.mechanicsFingerprint==fingerprint&&result.draft.mechanicsFingerprint==fingerprint);

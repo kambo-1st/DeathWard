@@ -143,7 +143,9 @@ struct Arena {
     std::shared_ptr<CanyonTerrain> canyon;
     bool isCanyonJunction() const { return canyon && canyon->basin(); }
     bool isCanyonCrossing() const { return canyon && canyon->crossing(); }
-    bool isCanyonFloor() const { return isCanyonCrossing() && roomCount()>=9; }
+    // The four-site crossing is a standalone review. The Lost Survey has
+    // five sites and ordinary campaign floors have nine to fifteen.
+    bool isCanyonFloor() const { return isCanyonCrossing() && roomCount()>4; }
     std::optional<RailNetwork> rails;
     // Default construction provides an empty test arena; expeditions always supply a seed.
     Box bounds{{-15, -1, -15}, {15, 4, 15}};

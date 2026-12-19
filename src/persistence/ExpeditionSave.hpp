@@ -17,11 +17,12 @@ struct ExpeditionSave {
     BalancePreset applied, draft;
     std::optional<BalancePreset> next;
     bool canyonRiver=true;
+    bool fromHub=false;
     HubKind hub=HubKind::BlackCreek;
 };
 std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,
                              const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub=HubKind::BlackCreek,
-                             std::optional<double> dust={});
+                             std::optional<double> dust={},bool fromHub=false);
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,
                                std::shared_ptr<const MechanicsLibrary> mechanics=defaultMechanics());
 }

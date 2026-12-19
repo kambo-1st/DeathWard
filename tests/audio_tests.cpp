@@ -169,7 +169,7 @@ void verify(bool noDevice) {
     }
     check(peak > .001f && peak <= .951f && nonzeroFrames > 0, "real mixer produces nonzero limited PCM");
     settings.ambience = 0;
-    const std::array<AudioCue, 1> positional{{{AudioCueKind::Shot, {10, 0, 0}}}};
+    const std::array<AudioCue, 1> positional{{{AudioCueKind::EnemyShot, {10, 0, 0}}}};
     for (float cameraZ : {20.f, -20.f}) {
         frame.camera.position.z = cameraZ;
         ++frame.context;
@@ -180,7 +180,7 @@ void verify(bool noDevice) {
             wait();
         }
         check(cameraZ > 0 ? rightEnergy > leftEnergy * 2 : leftEnergy > rightEnergy * 2,
-              "actual PCM channels follow source position and camera orbit");
+              "enemy gunfire follows source position and camera orbit");
     }
     settings.ambience = .45f;
     AudioCueQueue flood;
@@ -266,7 +266,7 @@ void verify(bool noDevice) {
           "missing music is optional and cannot disable the existing audio device");
     missing.unload();
     audio.unload();
-    check(audio.initialize(true,AudioSystem::assetDirectory(),true)==AudioStatus::Ready,"junction audio");
+    check(audio.initialize(true)==AudioStatus::Ready,"reopen game audio");
     frame.paused=false;
     frame.music=MusicScene::Silent;
     frame.camera.projection=CAMERA_ORTHOGRAPHIC;
@@ -274,7 +274,7 @@ void verify(bool noDevice) {
     const auto playedBefore=audio.played();
     std::array<AudioCue,2> pair{{{AudioCueKind::Shot},{AudioCueKind::EnemyShot}}};
     audio.update(frame,AudioSettings{},pair);
-    check(audio.played()==playedBefore+2,"junction tone and ordinary enemy shot play independently");
+    check(audio.played()==playedBefore+2,"player tone and ordinary enemy shot play independently");
     audio.unload();
 
     const auto file =

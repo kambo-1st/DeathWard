@@ -80,6 +80,8 @@ Legend legend(const Arena &arena,int index) {
         if(const auto *rise=arena.canyon->basin()->crossing->rise(index))
             return {"RIDGE",{143,224,220,255},rise->name()};
     if(!index)return {"START",Gold,"ENTRANCE"};
+    if(r.story!=StoryRoom::None)return {"CLUE",Gold,storyRoomName(r.story)};
+    if(arena.isCanyonFloor() && arena.roomCount()==5 && index==4)return {"CLUE",Gold,"SURVEY CAMP"};
     if(r.kind==RoomKind::Power)return {"CACHE",Gold,"TREASURE "+number};
     if(r.kind==RoomKind::Shop)return {"SHOP",{94,231,203,255},"TRADING POST"};
     if(r.kind==RoomKind::Boss)return {"BOSS",{255,115,91,255},"GUARDIAN"};
@@ -631,12 +633,17 @@ void Renderer::drawCanyonMap(const Game &game) {
         const float indent=1.07f*em;
         label(title,{x+indent,cy,w-indent,lineHeight},.8f*em,complete?Teal:Cream);
     };
-    if(arena.isCanyonCrossing()) {
+    if(run.surveyTutorial) {
+        task("Reach the survey camp",Map::seen(run,run.finalRoom()));
+        task("Recover the records",run.surveyRecovered);
+        task("Return to Fort Mercy",run.finished);
+    } else if(arena.isCanyonCrossing()) {
         task("Clear the bridge",Map::cleared(run,CanyonCrossing::West)&&Map::cleared(run,CanyonCrossing::East));
         if(arena.isCanyonFloor()) {
             bool found=false;
             for(int i=0;i<arena.roomCount();++i) if(arena.rooms[i].kind==RoomKind::Power) found|=Map::seen(run,i);
-            task("Find the treasure",found);
+            if(run.storyRoomIndex()>=0)task("Examine the evidence",run.storySeen());
+            else task("Find the treasure",found);
             task("Defeat the guardian",run.bossKilled);
         } else {
             task("Climb the west side",Map::seen(run,CanyonCrossing::West));
@@ -651,6 +658,11 @@ void Renderer::drawCanyonMap(const Game &game) {
     if(game.shortDevelopment()) {
         control(ui.exportMap(),"\xe2\x86\x93 MAP",.59f*em,true,false,Gold);
         control(ui.exportTerrain(),"\xe2\x86\x93 TERRAIN",.59f*em,true,false,Gold);
+    } else {
+        label(run.surveyTutorial?"The Lost Survey":std::string(run.arena.profile.name),{x,ui.exportMap().y,w,ui.exportMap().height},.84f*em,Gold);
+    }
+    const bool tools=game.mapToolsEnabled();
+    if(tools) {
         const Rectangle check{reveal.x,reveal.y+(reveal.height-13)*.5f,13,13};
         DrawRectangleRec(check,map.reveal?Here:Cream);
         if(map.reveal) {
@@ -661,7 +673,6 @@ void Renderer::drawCanyonMap(const Game &game) {
         label("DEV  /  REVEAL MAP",{reveal.x+inset,reveal.y,reveal.width-inset,reveal.height},
               .64f*em,hover(reveal)?Here:sand);
     } else {
-        label(std::string(run.arena.profile.name),{x,ui.exportMap().y,w,ui.exportMap().height},.84f*em,Gold);
         label("SELECT A CLEARED ROOM",reveal,.64f*em,sand);
     }
     atlasStyle_.box(ui.location);
@@ -672,8 +683,10 @@ void Renderer::drawCanyonMap(const Game &game) {
     const float column=ui.ride().x-left-loc;
     label(selection.status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
     label(name,{left,top+.77f*1.48f*loc,column,1.1f*1.25f*loc},.97f*loc,Cream);
-    control(ui.ride(),mine?"ON FOOT":!run.roomClear?"IN COMBAT":
+    control(ui.ride(tools),mine?"ON FOOT":!run.roomClear?"IN COMBAT":
             !selection.walkable && !route.empty()?"PREVIEW ONLY":"TRAVEL HERE",.71f*loc,selection.walkable,true);
+    if(tools)control(ui.teleport(),map.landingBlocked?"NO SAFE LANDING":"TELEPORT  [T]",
+                     .62f*loc,game.canTeleportOnMap(),false,Gold);
 
     // One batch after all panels. If the shader is unavailable, the same
     // positions and control bounds still work with the normal font.

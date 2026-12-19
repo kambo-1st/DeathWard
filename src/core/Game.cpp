@@ -146,11 +146,12 @@ Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(sav
         balancePreset=std::move(restored.applied);balanceDraft=std::move(restored.draft);
         nextBalancePreset=std::move(restored.next);run=std::move(restored.run);
         retrySetup_=RetrySetup{run->expedition.seed,run->arena.theme,restored.canyonRiver,
-                              run->surveyTutorial,run->expedition.account,run->expedition.pacing};
+                              run->surveyTutorial,run->expedition.account,run->expedition.pacing,restored.fromHub};
         seedText=std::to_string(run->expedition.seed);expeditionPacing=run->expedition.pacing;
         screen=Screen::Expedition;paused=true;lastLiveCheckpoint_=run->stats.duration;
         if(run->arena.isCanyonFloor()) {
-            enableCanyonExpedition(false);
+            if(restored.fromHub)beginCanyonMode(true);
+            else enableCanyonExpedition(false);
             canyonDust.restore(restored.dust);
         }
         useDefaultZoom();resetPointerInput();snapCamera();
@@ -177,27 +178,37 @@ void Game::enableExhibition(bool development,int frameCap,bool canyonJunction,bo
     restartExhibition(!canyonJunction);
     if(development)setDevelopmentFrameCap(frameCap);
 }
-// Use the canyon controls, camera and inventory HUD with native campaign
-// checkpoints. Never run a visitor reset against an expedition store.
-void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,const OverrideProfile *start,std::optional<bool> river) {
-    if(run&&!run->arena.isCanyonFloor())throw std::runtime_error("This campaign already has a different expedition in progress.");
-    if(frameCap&&(*frameCap<0||*frameCap>1000))throw std::invalid_argument("Invalid expedition frame limit");
-    if(run) {
-        seedText=std::to_string(run->expedition.seed);
-        expeditionPacing=run->expedition.pacing;
-    }
+// Campaign and standalone runs share the camera, atlas, controls and HUD.
+// Only a standalone run owns a development profile and its launch options.
+void Game::beginCanyonMode(bool fromHub) {
     exhibition.emplace();
     auto &mode=*exhibition;
-    mode.development=debug=development;
+    if(fromHub)mode.returnView=Exhibition::HubView{cameraYaw_,cameraPitch_,cameraZoom_,cameraZoomTarget_};
     mode.canyonExpedition=mode.canyonFloor=mode.canyonCrossing=mode.canyonJunction=true;
     mode.title=false;
     mode.attractAfter=0;
-    mode.enemyCopies=exhibitionConfig().enemyCopies;
     mode.visuals=visualSettings;
     mode.audio=audioSettings;
     mode.seed=seedText;
     mode.lastPointer=GetMousePosition();
     mode.preset=run?balancePreset:nextBalancePreset.value_or(balancePreset);
+    camera.projection=CAMERA_ORTHOGRAPHIC;
+    cameraYaw_=45*DEG2RAD;
+    cameraPitch_=43*DEG2RAD;
+    canyonMap={};
+    canyonSceneTime=0;
+}
+void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,const OverrideProfile *start,std::optional<bool> river) {
+    if(hubCanyon() || (run&&!run->arena.isCanyonFloor()))throw std::runtime_error("This campaign already has a different expedition in progress.");
+    if(frameCap&&(*frameCap<0||*frameCap>1000))throw std::invalid_argument("Invalid expedition frame limit");
+    if(run) {
+        seedText=std::to_string(run->expedition.seed);
+        expeditionPacing=run->expedition.pacing;
+    }
+    beginCanyonMode(false);
+    auto &mode=*exhibition;
+    mode.development=debug=development;
+    mode.enemyCopies=exhibitionConfig().enemyCopies;
     mode.preset.sourceSacrificeRooms=false;
     mode.preset.sacrifice.enabled=false;
     mode.overrideBaseline=mode.preset;
@@ -221,9 +232,6 @@ void Game::enableCanyonExpedition(bool development,std::optional<int> frameCap,c
     mode.frameCap=p.view->frameCap;
     applyOverrideView(*p.view);
     themeChoice=ThemeChoice::Canyon;
-    camera.projection=CAMERA_ORTHOGRAPHIC;
-    cameraYaw_=45*DEG2RAD;
-    cameraPitch_=43*DEG2RAD;
     if(!run) {
         nextBalancePreset=mode.preset;
         launch(true);
@@ -371,38 +379,42 @@ void Game::launch(bool freeMission) {
         for(int i=0;i<plan.floorCount;++i)if(int(plan.storyAt(i))==reviewStoryModel){firstFloor=i;break;}
     }
     const auto theme = search||account?MissionTheme::Canyon:resolveTheme(themeChoice, seed);
+    // The story and mission board keep their own seeds, campaign flags, river
+    // switch and pacing. Fixed reviews and the Western Mine use their own maps.
+    const bool fromHub=!freeMission && !storyReview && !exhibition && theme==MissionTheme::Canyon;
+    const int hubRooms=fromHub?ExpeditionPlan(seed,search,account?WitnessAccount::Rourke:WitnessAccount::None,expeditionPacing).roomsOnFloor(0):0;
     // The booth preset controls legacy boundary rivers. Generated floors
     // use their own exported choice, also when restarting a visitor run.
     if(exhibition && exhibition->canyonFloor)
         visualSettings.canyonRiver=!exhibition->overrides || exhibition->overrides->canyonRiver;
-    auto candidate = std::make_unique<Simulation>(seed, campaign.data().nextRunId, campaign.data().world,
-                                                  theme, visualSettings.canyonRiver,search,
-                                                  account?WitnessAccount::Rourke:WitnessAccount::None,firstFloor,expeditionPacing,defaultMechanics(),
-                                                  nextBalancePreset?nextBalancePreset->roomSizeScale:1,
-                                                  nextBalancePreset?nextBalancePreset->roomMinHalfTiles:0,
-                                                  nextBalancePreset?nextBalancePreset->roomMaxHalfTiles:0,
-                                                  nextBalancePreset?nextBalancePreset->routeLengthScale:1,
-                                                  nextBalancePreset?nextBalancePreset->sourceCombatRoom:true,
-                                                  nextBalancePreset?nextBalancePreset->roomHeartLayouts:1,
-                                                  nextBalancePreset?nextBalancePreset->coinClearRewards:true,
-                                                  nextBalancePreset?nextBalancePreset->sourceRoomLocks:true,
-                                                  nextBalancePreset?nextBalancePreset->sourceTreasureUpgrade:true,
-                                                  nextBalancePreset?nextBalancePreset->sourceShopHeart:true,
-                                                  nextBalancePreset?nextBalancePreset->sourceShopKey:true,
-                                                  nextBalancePreset?nextBalancePreset->sourceShopVariation:true,
-                                                  nextBalancePreset?nextBalancePreset->shopCollectiblePool:1,
-                                                  nextBalancePreset?nextBalancePreset->treasureCollectiblePool:1,
-                                                  nextBalancePreset?nextBalancePreset->monstro:MonstroTuning{},
-                                                  nextBalancePreset?nextBalancePreset->duke:DukeTuning{},nextBalancePreset?nextBalancePreset->seededBosses:true,nextBalancePreset?nextBalancePreset->bossRewardItem:25,nextBalancePreset?nextBalancePreset->roomProps:RoomPropsTuning{},nextBalancePreset?nextBalancePreset->sourceSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSuperSecretRooms:true,nextBalancePreset?nextBalancePreset->sourceSacrificeRooms:true,nextBalancePreset?nextBalancePreset->sourceFloorContents:true,
-                                                  exhibition && exhibition->canyonJunction,exhibition && exhibition->canyonCrossing,
-                                                  exhibition && exhibition->canyonFloor ? (exhibition->overrides ? exhibition->overrides->canyonRooms : OverrideProfile::DefaultCanyonRooms) : 0);
+    auto preset=nextBalancePreset.value_or(BalancePreset{1,defaultMechanics()->fingerprint()});
+    if(fromHub && !nextBalancePreset) {
+        // Match the shipped canyon framing and room sizes without importing
+        // booth combat balance, visitor resets or a fixed demonstration seed.
+        const auto defaults=BalancePreset::load(sourceAssetDirectory()/"gds/preset.json",preset.mechanicsFingerprint);
+        preset.defaultZoomPercent=defaults.defaultZoomPercent;
+        preset.roomSizeScale=defaults.roomSizeScale;
+        preset.roomMinHalfTiles=defaults.roomMinHalfTiles;
+        preset.roomMaxHalfTiles=defaults.roomMaxHalfTiles;
+    }
+    const int canyonRooms=exhibition && exhibition->canyonFloor ?
+        (exhibition->overrides ? exhibition->overrides->canyonRooms : OverrideProfile::DefaultCanyonRooms) : hubRooms;
+    auto candidate = std::make_unique<Simulation>(seed,campaign.data().nextRunId,campaign.data().world,
+        theme,visualSettings.canyonRiver,search,account?WitnessAccount::Rourke:WitnessAccount::None,firstFloor,
+        expeditionPacing,defaultMechanics(),preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,
+        preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.coinClearRewards,
+        preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,
+        preset.sourceShopVariation,preset.shopCollectiblePool,preset.treasureCollectiblePool,preset.monstro,
+        preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.sourceSecretRooms,
+        preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents,
+        exhibition && exhibition->canyonJunction,exhibition && exhibition->canyonCrossing,canyonRooms);
     if(canyonExpedition()) {
         candidate->multiplyInitialRoomEnemies(exhibition->population());
         candidate->setExtraDynamiteChance(exhibition->overrides->extraDynamiteChance);
         canyonMap={};
         exhibition->inputReady=false;
     }
-    startExpedition(std::move(candidate));
+    startExpedition(std::move(candidate),std::move(preset));
     if(search&&arrivalStage()==ArrivalStage::Trail)ArrivalQuest::advance(campaign,ArrivalStage::Trail);
     if(account&&arrivalStage()==ArrivalStage::RourkeTrail)ArrivalQuest::advance(campaign,ArrivalStage::RourkeTrail);
     if(search)run->announce("THE LOST SURVEY / Recover Bell's records from the near camp.",6);
@@ -412,8 +424,8 @@ void Game::checkpoint() {
     if(run&&(run->checkpointNeeded||run->stats.duration-lastLiveCheckpoint_>=10)) {
         const bool needed=run->checkpointNeeded;run->checkpointNeeded=false;
         try {
-            if(canyonExpedition())run->developmentOverrideProfile=currentOverrides().json();
-            auto live=run->dead||run->finished?std::string{}:encodeExpedition(*run,balancePreset,balanceDraft,nextBalancePreset,activeHub,canyonDust.checkpoint);
+            if(canyonExpedition()&&!hubCanyon())run->developmentOverrideProfile=currentOverrides().json();
+            auto live=run->dead||run->finished?std::string{}:encodeExpedition(*run,balancePreset,balanceDraft,nextBalancePreset,activeHub,canyonDust.checkpoint,hubCanyon());
             campaign.checkpoint(configuredSummary(),std::move(live));
             lastLiveCheckpoint_=run->stats.duration;
         } catch(...) {run->checkpointNeeded=needed;throw;}
@@ -424,6 +436,16 @@ void Game::finish(EndReason reason) {
         return;
     lastSummary = campaign.resolve(configuredSummary(), reason);
     run.reset();
+    if(hubCanyon()) {
+        const auto view=*exhibition->returnView;
+        camera.projection=CAMERA_PERSPECTIVE;
+        camera.fovy=45;
+        cameraYaw_=view.yaw;cameraPitch_=view.pitch;
+        cameraZoom_=view.zoom;cameraZoomTarget_=view.targetZoom;
+        exhibition.reset();
+        canyonMap={};
+        canyonDust={};
+    }
     buildOpen=balanceOpen=balancePathEditing=false;
     ++audioContext;
     audioCues.clear();
@@ -461,10 +483,16 @@ void Game::perform(Action action) {
                    action==Action::ExhibitionCancel||action==Action::ExhibitionTrailer)return;
                 if(action==Action::ExhibitionRestart||action==Action::RetryExpedition) {
                     if(run&&!run->dead)return;
+                    if(hubCanyon()){retryExpedition();return;}
                     if(run)finish(EndReason::Death);
                     seedText=exhibition->seed;
                     nextBalancePreset=exhibition->preset;
                     launch(true);
+                    return;
+                }
+                if(hubCanyon()&&action==Action::Hub&&run&&run->dead) {
+                    finish(EndReason::Death);
+                    perform(Action::Hub);
                     return;
                 }
             }
@@ -480,6 +508,11 @@ void Game::perform(Action action) {
             case Action::Reward0: case Action::Reward1: case Action::CloseShop:
             case Action::BuyShop0: case Action::BuyShop1: case Action::BuyShop2: case Action::BuyShop3:
             case Action::AudioMute: break;
+            case Action::Retreat:
+            case Action::ReadJournal: case Action::CloseJournal: case Action::JournalPrevious: case Action::JournalNext:
+            case Action::ReadLetter: case Action::CloseLetter:
+                if(!hubCanyon()&&!shortDevelopment())return;
+                break;
             case Action::ExhibitionPlay:
                 exhibition->title=false;exhibition->inputReady=false;paused=false;resetPointerInput();return;
             case Action::ExhibitionTrailer:
@@ -1595,7 +1628,16 @@ std::string Game::expeditionNotice() const {
     const bool visible=run->messageTime>0&&
         (run->messageKind==MessageKind::Notice||
          (run->messageKind==MessageKind::Debug&&debug&&debugPanelOpen));
-    return visible?run->message:run->demolitionHint();
+    if(visible)return run->message;
+    if(hubCanyon() && run->surveyTutorial) {
+        if(run->surveyRecovered)return "Return to Fort Mercy at the lantern. Press L to reread the letter.";
+        if(run->room==run->finalRoom())return "Approach the leather case and press E to recover the records.";
+        if(!run->roomClear)return "Hold the right mouse button to shoot. Press Space to dodge.";
+        return "Use WASD to move. Follow the trail to the survey camp. Press M for the map.";
+    }
+    if(hubCanyon() && !run->storySeen())
+        return std::string("Press E near the evidence at ")+storyRoomName(run->expedition.storyAt(run->floor))+"   /   J  Journal";
+    return run->demolitionHint();
 }
 Game::Menu Game::menuContext() const {
     if(exhibition&&(exhibition->title||exhibition->confirmRestart))return Menu::Summary;
@@ -1622,12 +1664,14 @@ std::vector<Action> Game::menuActions() const {
         if(exhibition->confirmRestart)return {Action::ExhibitionCancel,Action::ExhibitionTitle};
         if(exhibition->title)return {Action::ExhibitionPlay,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionTrailer};
         if((run&&run->dead)||screen==Screen::Summary) {
+            if(hubCanyon())return {Action::ExhibitionRestart,Action::Hub,Action::Quit};
             if(canyonExpedition())return {Action::ExhibitionRestart,Action::Quit};
             return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
         }
         if(paused) {
             std::vector<Action> actions{Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
             if(canyonExpedition())actions={Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::Quit};
+            if(hubCanyon())actions.push_back(Action::Retreat);
             if(shortDevelopment())actions.insert(actions.end(),{Action::OpenOverridesEditor,Action::DevelopmentFpsDown,Action::DevelopmentFpsUp,Action::DevelopmentFpsUncapped});
             return actions;
         }
@@ -2020,6 +2064,64 @@ void CanyonMap::advanceTravel(Simulation &run,bool manual) {
     if(!run.moveDestination())stop();
 }
 
+bool Game::canTeleportOnMap() const {
+    return mapToolsEnabled() && canyonMap.open && run && run->arena.isCanyonJunction() &&
+           !run->dead && !run->finished && !run->floorExitRequested &&
+           !run->canoeTrip && !run->carriedBomb() && !run->player.launch && run->player.dodge<=0 &&
+           canyonMap.selected!=run->room && canyonMap.visible(*run,canyonMap.selected,false);
+}
+
+void Game::teleportOnMap() {
+    if(!canTeleportOnMap())return;
+    const int goal=canyonMap.selected;
+    const auto &arena=run->arena;
+    const auto &site=arena.rooms[goal];
+    // Use the room's own elevation. A bridge and the trail beneath it may
+    // occupy the same XZ position. Stay clear of gates that seal on arrival.
+    const auto safe=[&](Vector3 p) {
+        constexpr float radius=pedestalGeometry::PlayerRadius;
+        if(arena.roomAt(p)!=goal || arena.blocked(p,radius))return false;
+        for(int index:site.passages) {
+            const auto &passage=arena.passages[index];
+            const int side=passage.rooms[0]==goal?0:1;
+            if(!passage.secret && sphereBox(p,radius+.12f,passage.gates[side]))return false;
+        }
+        for(const auto &enemy:run->roomEnemies(goal))
+            if(enemy.alive && distance(p,enemy.position)<enemy.radius+1.5f)return false;
+        return true;
+    };
+    auto landing=site.entry;
+    landing.y=site.center.y;
+    if(!safe(landing)) {
+        float nearest=std::numeric_limits<float>::max();
+        for(float x=site.bounds.min.x+.75f;x<site.bounds.max.x;x+=.5f)
+            for(float z=site.bounds.min.z+.75f;z<site.bounds.max.z;z+=.5f) {
+                const Vector3 candidate{x,site.center.y,z};
+                const float d=distance(candidate,site.entry);
+                if(d<nearest && safe(candidate)) { nearest=d;landing=candidate; }
+            }
+        if(nearest==std::numeric_limits<float>::max()) {
+            canyonMap.landingBlocked=true;
+            return;
+        }
+    }
+
+    // jumpDebug also restores health and cooldowns. Enter the room normally
+    // so the encounter, residents, inventory and campaign objectives persist.
+    run->stopClickMovement();
+    run->player.position=landing;
+    run->player.aim=site.center;
+    run->enterRoom(goal);
+    canyonMap={};
+    canyonMap.suppressInput=true;
+    resetPointerInput();
+    accumulator=0;
+    ++audioContext;
+    audioCues.clear();
+    snapCamera();
+    checkpoint();
+}
+
 bool Game::updateCanyonMap() {
     auto &map=canyonMap;
     const auto mouse=GetMousePosition();
@@ -2029,7 +2131,7 @@ bool Game::updateCanyonMap() {
     const bool mines=mineMapActive();
     if (map.suppressInput) {
         map.suppressInput=IsMouseButtonDown(MOUSE_BUTTON_LEFT)||IsMouseButtonDown(MOUSE_BUTTON_RIGHT)||
-                          IsKeyDown(KEY_ENTER)||IsKeyDown(KEY_SPACE);
+                          IsKeyDown(KEY_ENTER)||IsKeyDown(KEY_SPACE)||(mapToolsEnabled() && IsKeyDown(KEY_T));
         resetPointerInput();
         return true;
     }
@@ -2049,10 +2151,13 @@ bool Game::updateCanyonMap() {
     if (toggle || IsKeyPressed(KEY_ESCAPE) || pressed(controls.back)) {
         map={};
         map.suppressInput=true;
-    } else if (shortDevelopment() && pressed(controls.reveal())) {
+    } else if (mapToolsEnabled() && pressed(controls.reveal())) {
         map.reveal=!map.reveal;
+        map.landingBlocked=false;
         if (!map.visible(*run,map.selected,mines)) map.selected=CanyonMap::location(*run,mines);
-    } else if (pressed(controls.ride()) || IsKeyPressed(KEY_ENTER)) {
+    } else if (mapToolsEnabled() && (pressed(controls.teleport()) || IsKeyPressed(KEY_T))) {
+        teleportOnMap();
+    } else if (pressed(controls.ride(mapToolsEnabled())) || IsKeyPressed(KEY_ENTER)) {
         if (CanyonMap::canTravel(*run,map.selected,CanyonMap::route(*run,map.selected))) {
             const int goal=map.selected;
             map={};
@@ -2060,6 +2165,7 @@ bool Game::updateCanyonMap() {
             map.suppressInput=true;
         }
     } else if (click) {
+        map.landingBlocked=false;
         const int selected=map.selected;
         for(const auto &pin:CanyonMap::pins(run->arena,width,height,mines)) {
             if(!map.visible(*run,pin.room,mines))continue;
@@ -2158,7 +2264,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
                 resetPointerInput();accumulator=0;return;
             }
         }
-        if (run && run->arena.isCanyonJunction() && !buildOpen && !run->shopOpen && !run->rewardOpen &&
+        if (run && run->arena.isCanyonJunction() && !buildOpen && !journalVisible() && !letterVisible() && !run->shopOpen && !run->rewardOpen &&
             updateCanyonMap()) return;
         if (shortDevelopment() && run && run->arena.isCanyonCrossing() && !paused && !buildOpen &&
             (IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL)) &&
@@ -2467,7 +2573,7 @@ void Game::advanceRun(float dt,Input input) {
             run->announce("Collect the boss reward before finishing the demo.",4);
         }
         if(run->floorExitRequested&&!run->lastFloor()) {
-            const int rooms=canyonExpedition()?exhibition->overrides->roomsOnFloor(run->expedition,run->floor+1):0;
+            const int rooms=canyonExpedition()&&exhibition->overrides?exhibition->overrides->roomsOnFloor(run->expedition,run->floor+1):0;
             if(run->advanceFloor(rooms,canyonExpedition()?exhibition->population():1)) {
                 if(canyonExpedition()) {
                     canyonMap={};

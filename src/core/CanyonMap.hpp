@@ -9,6 +9,7 @@ namespace dw {
 // Session-only presentation. Revealing the survey never writes to RoomProgress.
 struct CanyonMap {
     bool open=false, reveal=false, suppressInput=false;
+    bool landingBlocked=false;
     int selected=-1, walkTo=-1;
     // A one-site itinerary has no passages but still walks to the pin.
     // Keep the remaining survey corners local to this atlas command.
@@ -206,10 +207,18 @@ struct CanyonMap {
             const auto r=exportMap();
             return {r.x,r.y+r.height+.7f*.76f*logEm,log.width-2*(logEm+1),1.48f*.76f*logEm};
         }
-        Rectangle ride() const {
+        Rectangle ride(bool developer=false) const {
             const float size=.86f*locationEm;
             const float w=(4.904f+1.4f)*size+22+2,h=(1.2f+1.04f)*size+2;
+            // Stack both actions inside the existing card. Growing it can
+            // cover a pin on small maps or shift the route preview.
+            if(developer)return {location.x+location.width-locationEm-1-w,
+                                 location.y+.06f*location.height,w,.45f*location.height};
             return {location.x+location.width-locationEm-1-w,location.y+(location.height-h)*.5f,w,h};
+        }
+        Rectangle teleport() const {
+            const auto upper=ride(true);
+            return {upper.x,location.y+.56f*location.height,upper.width,.38f*location.height};
         }
     };
     static Controls controls(const Arena &arena,int width,int height,bool mines=false) {

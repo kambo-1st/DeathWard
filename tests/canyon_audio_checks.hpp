@@ -38,7 +38,9 @@ inline Samples capture(AudioSystem &system, AudioFrame &frame, AudioCueKind kind
     system.update(frame, settings, {});
     framesSeen = 0;
     AttachAudioMixedProcessor(record);
-    const std::array<AudioCue, 1> event{{{kind, {}}}};
+    // A shot stays centred even when the listener is away from the muzzle.
+    const Vector3 position = kind == AudioCueKind::Shot ? Vector3{8, 0, 0} : Vector3{};
+    const std::array<AudioCue, 1> event{{{kind, position}}};
     const auto before = system.played();
     system.update(frame, settings, event);
     // Move the listener during the decay. The source player tone is centred.
@@ -82,45 +84,50 @@ inline void compare(const Samples &mix, const Samples &source, float gain) {
 
 inline void review() {
     std::vector<Samples> original;
-    for (bool canyon : {false, true}) {
+    for (bool fromHub : {false, true}) {
         AudioSystem system;
         const auto dir = AudioSystem::assetDirectory();
-        require(system.initialize(true, dir, canyon) == AudioStatus::Ready, "device and full sound pack required");
+        require(system.initialize(true) == AudioStatus::Ready, "device and full sound pack required");
         auto probe = LoadSound((dir / "pickup.wav").string().c_str());
         const auto rate = probe.stream.sampleRate;
         UnloadSound(probe);
         require(rate == 44100 || rate == 48000, "comparison needs a 44100 or 48000 Hz device");
-        std::cout << "DEVICE " << rate << " canyon=" << canyon << std::endl;
+        std::cout << "DEVICE " << rate << " fromHub=" << fromHub << std::endl;
         AudioFrame frame;
         frame.camera = {{0, 20, 20}, {}, {0, 1, 0}, 21.6f, CAMERA_ORTHOGRAPHIC};
         frame.dt = .02f;
         frame.music = MusicScene::Silent;
-        frame.environment = AudioEnvironment::Canyon;
         frame.footsteps = false;
+        if (fromHub) {
+            frame.environment = AudioEnvironment::Town;
+            AudioSettings quiet;
+            quiet.ambience = quiet.music = 0;
+            system.update(frame, quiet, {});
+        }
+        frame.environment = AudioEnvironment::Canyon;
         Samples source(rate * 11 / 100);
         std::ifstream file(dir / ("canyon-shot-" + std::to_string(rate) + ".f32"), std::ios::binary);
         require(bool(file.read(reinterpret_cast<char *>(source.data()), source.size() * sizeof(float))),
                 "missing source PCM");
-        size_t different = 0;
         // Interleave control cues after the player shot so changed pitch or
         // variant RNG also changes the following recorded effects.
         for (size_t i = 0; i < size_t(AudioCueKind::Count); ++i) {
             const auto kind = AudioCueKind(i);
             const auto mix = capture(system, frame, kind, rate, 1);
-            if (!canyon) original.push_back(mix);
-            else if (kind == AudioCueKind::Shot) {
-                require(original[i] != mix, "ordinary player cue changed");
-                ++different;
-                compare(mix, source, 1);
-            } else {
+            if (kind == AudioCueKind::Shot) compare(mix, source, 1);
+            if (!fromHub) original.push_back(mix);
+            else {
                 if (original[i] != mix) std::cerr << "DIVERGENCE cue=" << i << std::endl;
-                require(original[i] == mix, "unrelated mixer output changed");
+                require(original[i] == mix, "hub and direct playback differ");
             }
         }
-        if (canyon) {
+        compare(capture(system, frame, AudioCueKind::Shot, rate, .35f), source, .35f);
+        if (fromHub) {
+            frame.camera.projection = CAMERA_PERSPECTIVE;
+            frame.environment = AudioEnvironment::Mine;
+            compare(capture(system, frame, AudioCueKind::Shot, rate, 1), source, 1);
             compare(capture(system, frame, AudioCueKind::Shot, rate, .35f), source, .35f);
-            require(different == 1, "shot override");
-            std::cout << "PASS reference player cue, fixed pitch, decay, stereo, effects gain and "
+            std::cout << "PASS direct, hub and mine player cue, fixed pitch, decay, stereo, effects gain and "
                       << original.size() - 1 << " identical control cues" << std::endl;
         }
     }

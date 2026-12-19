@@ -116,6 +116,20 @@ To start on floors 2–7 with earned health, money and upgrades, [copy one of th
 
 **Esc → Save and Quit** saves the active expedition. Repeat the command to resume in pause. The Linux default is `~/.local/share/deathward/canyon-expedition/campaign.save` with the usual data-directory overrides. Use a distinct `--save PATH` for a second run. Keep the executable that created the file. The build compatibility check protects an unfinished run from being loaded into a different simulation. Seed, preset and experiment arguments only initialize new expeditions.
 
+### Developer map in a campaign
+
+Add `--dev-map` to a hub or `--canyon-expedition` launch. A campaign keeps its story, mission board and return to town. This flag enables only the canyon atlas tools. Short development already includes them. Ordinary launches and the public GDS demo keep them off.
+
+```sh
+./build/deathward --hub black-creek --seed 715 --dev-map --save build/map-review/town.save
+```
+
+1. Leave for Redstone Canyon and press **M**. Tick **Dev / Reveal Map** to preview unvisited surface rooms. Closing the atlas restores normal fog. Hidden mine entrances still follow the Prospector’s Key rules.
+2. Select another surface pin. **Teleport [T]** jumps straight to that room, including during combat. **Travel Here** or **Enter** still walks an eligible cleared route.
+3. Teleporting uses normal room entry and saves the result. It leaves unfinished fights alive and preserves health, inventory and cooldowns. While riding the canoe, carrying a lit bomb, dodging or airborne, finish the action before teleporting.
+
+Use a separate save to keep testing progress independent. Relaunching without `--dev-map` removes both tools even when resuming a save made in development.
+
 ### Changing the floor schedule
 
 To try a population change in a cleared room, use `E:\Roughshod\canyon-transfer\packing\Play Crowd.cmd` or `python3 scripts/canyon-review.py --root build/packing --site crowd`. Search Game Tuning for **Enemy population**, enter **4**, then select **Apply & rebuild floor**. The game places the full encounter before selecting the player's return point. See the [west plateau comparison](reports/dust-devils/packing/compare.html).

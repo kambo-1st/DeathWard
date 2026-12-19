@@ -2302,7 +2302,7 @@ Action Renderer::hub(const Game &game) {
             return Action::ThemeSeeded;
         if (button(Action::ThemeMine, "WESTERN MINE", 510, 354, 239, 34, game.themeChoice == ThemeChoice::Mine))
             return Action::ThemeMine;
-        if (button(Action::ThemeCanyon, "ISAAC CANYON", 759, 354, 249, 34, game.themeChoice == ThemeChoice::Canyon))
+        if (button(Action::ThemeCanyon, "REDSTONE CANYON", 759, 354, 249, 34, game.themeChoice == ThemeChoice::Canyon))
             return Action::ThemeCanyon;
         panel(270, 402, 460, 65, Ink);
         text("MISSION SEED", 287, 413, 12, Muted);
@@ -2463,7 +2463,9 @@ void Renderer::floorExitMarker(const Game &game) {
     const bool ready=run.canUseFloorExit();
     const auto color=ready?Teal:Gold;
     const float x=marker->x,y=marker->y;
-    const std::string label=!ready?"EXIT LOCKED":game.canyonExpedition()?(run.lastFloor()?"FINISH RUN":"NEXT FLOOR"):
+    const std::string label=!ready?"EXIT LOCKED":game.hubCanyon()&&run.lastFloor()?
+        (run.surveyTutorial||run.testimony()?"RETURN TO FORT":"RETURN TO HUB"):
+        game.canyonExpedition()?(run.lastFloor()?"FINISH RUN":"NEXT FLOOR"):
         game.exhibition?"FINISH DEMO":!run.lastFloor()?"NEXT FLOOR":
         run.surveyTutorial||run.testimony()?"RETURN TO FORT":"RETURN TO HUB";
     const auto rect=expeditionHud::exit(*marker);
@@ -2474,7 +2476,7 @@ void Renderer::floorExitMarker(const Game &game) {
         const int meters=int(std::round(distance(run.player.position,run.arena.exit)));
         text(distance(run.player.position,run.arena.exit)<2.8f?"E or Enter to continue":std::to_string(meters)+" m / click to approach",x-103,y+9,12,Paper);
     } else {
-        text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the ? story site first",x-103,y+10,12,Paper);
+        text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
     }
     if(!game.visualSettings.visualHelpers)return; // Keep the visible exit button usable.
     // A screen-space arrow remains readable through rock and at the view edge.
@@ -3993,7 +3995,10 @@ Action Renderer::exhibitionPanel(const Game &game) {
         const auto &stats=game.run?game.run->stats:game.lastSummary.stats;
         text("TIME "+timeLabel(stats.duration)+"  /  KILLS "+number(stats.kills),84,400,20,Gold);
         choose(Action::ExhibitionRestart,demo.canyonExpedition?"RETRY SEED  [ENTER]":"PLAY AGAIN  [ENTER]",480,true);
-        if(demo.canyonExpedition)choose(Action::Quit,"QUIT",550);
+        if(game.hubCanyon()) {
+            choose(Action::Hub,"RETURN TO TOWN",550);
+            choose(Action::Quit,"QUIT",620);
+        } else if(demo.canyonExpedition)choose(Action::Quit,"QUIT",550);
         else {
             choose(Action::ExhibitionTitle,"NEXT VISITOR / TITLE",550);
             choose(Action::ExhibitionTrailer,"PLAY TRAILER",620);
@@ -4006,7 +4011,10 @@ Action Renderer::exhibitionPanel(const Game &game) {
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
         if(demo.canyonExpedition) {
             choose(Action::Quit,"SAVE AND QUIT",592);
-            text("Reopen the same save to resume.",84,665,16,Muted);
+            if(game.hubCanyon()) {
+                choose(Action::Retreat,"RETREAT TO TOWN",660);
+                text("Retreat ends this expedition.",84,730,16,Muted);
+            } else text("Reopen the same save to resume.",84,665,16,Muted);
         } else {
             choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
             choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);

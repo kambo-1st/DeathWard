@@ -1,6 +1,8 @@
 # Player firing cue
 
-Run `./build/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. Stand on the road and fire, then strafe while firing. The report stays centred. Enemy fire remains positional. Effects volume, master volume, pause and mute still use the Roughshod mixer. The standard GDS route keeps the recorded player sound.
+Every player shot uses the Dust Devils sound, including expeditions launched from town, Western Mine, GDS and short development. The game loads the same cue at startup for every route. Enemy gunfire still uses the recorded revolver and follows the shooter's position.
+
+Start from town or run `./build/deathward --short-dev --canyon-crossing --seed 42 --fps-cap 60`. Fire while standing still, then strafe while firing. The player shot stays centred. Effects volume, master volume, pause and mute still use the Roughshod mixer.
 
 ## Original oscillator
 
@@ -19,7 +21,7 @@ A fresh source render produced [identical bytes](source.txt) at both rates. The 
 
 The [first playback checks](before-padding.txt) caught a lost last frame. The pitch converter needs one frame of lookahead even at unity. The 48 kHz result still lost its last frame with a single additional zero on a device block boundary. The native loader now pads to an even frame count with at least one silent frame. The source files themselves end at 110 ms. We forced a Windows audio rebuild to rule out a stale object. A Windows asset copy also overlapped a test reading the streamed audio. Rebuilds and playback now run in separate steps.
 
-For every other cue the test compares 140 ms of output between ordinary and canyon playback with the same sequence of random draws. No changes were observed in the sampled stereo data, including enemy fire, monster attacks, footsteps and impacts. Existing cue priority, music, ambience, pause and cleanup tests passed. Other device rates resample the 48 kHz render. We have not measured those devices, speaker response or human preference.
+The [all-mode mixer checks](all-modes.txt) cover direct canyon audio, a transition from town into the canyon and a switch to the mine, with a moving listener and off-centre muzzle. The test compares 140 ms of output for each of the 18 other cues between the direct and town routes. A separate Linux comparison against the previous build found identical samples for all 18, including enemy fire, monster attacks, footsteps and impacts. Other device rates resample the 48 kHz render. We have not measured those devices, speaker response or human preference.
 
 ## Repeat
 

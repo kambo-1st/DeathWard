@@ -598,13 +598,41 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
     if(arena.isCanyonFloor()) mesh.joinWagonTracks(arena,phase);
     dressBasin(mesh,arena,samples,left,top);
 }
+// Fort Mercy's introductory mission has three ground clearings and two
+// bridge landings. Keep its five objectives without adding a shop or boss.
+canyonPlan::Layout surveyTrail(uint64_t seed,const FloorDimensions &dimensions) {
+    using namespace canyonPlan;
+    Layout plan;
+    plan.north=0;plan.south=1;
+    plan.sites.resize(5);
+    CliffRandom random{uint32_t(seed)};
+    auto extent=[&] {
+        const int lo=dimensions.smallerRooms?dimensions.minHalfTiles:6;
+        const int hi=dimensions.smallerRooms?dimensions.maxHalfTiles:10;
+        return 2.*std::max(5.f,(lo+int(random()*(hi-lo+1)))*dimensions.roomSizeScale);
+    };
+    for(int id:{0,1,4}) {
+        auto &s=plan.sites[id];
+        s.width=extent();s.height=extent();s.angle=random()*2*Pi;
+        s.depth=id;
+    }
+    auto &start=plan.sites[0],&hollow=plan.sites[1],&camp=plan.sites[4];
+    start.z=-6.55-start.height;
+    hollow.z=6.55+hollow.height;
+    camp.z=hollow.z+hollow.height+12+camp.height;
+    plan.links={{0,1,.7,false},{1,4,random()*4-2,false}};
+    return plan;
+}
+
 // Every rendered path is indexed by the same passage used for gates,
 // discovery, navigation and rewards. The underpass is link zero, followed
 // by stairs, deck and descent. Additional links are ordinary ground trails.
 void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dimensions,
                 bool secrets,bool superSecrets,bool rivers) {
     using C=CanyonCrossing;
-    const auto plan=canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions);
+    const bool tutorial=dimensions.canyonRooms==5;
+    const auto plan=tutorial?surveyTrail(arena.visualSeed,dimensions):
+        canyonPlan::generate(arena.visualSeed,dimensions.canyonRooms,dimensions);
     const int northID=plan.north,southID=plan.south;
     terrain.elevated=true;
     auto &crossing=terrain.mesh.crossing.emplace();
@@ -641,6 +669,10 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         r.depth=(i==C::West||i==C::East)?plan.sites[northID].depth+1+(i==C::East):s.depth;
         r.kind=i==0?RoomKind::Empty:i==boss?RoomKind::Boss:i==plan.shop?RoomKind::Shop:
                i>plan.shop?RoomKind::Power:RoomKind::Combat;
+        if(tutorial) {
+            r.kind=i==1||i==C::East?RoomKind::Combat:RoomKind::Empty;
+            r.sourceCombatTemplate=-1;
+        }
         if(!upper(i)||rise) {
             arena.bounds.min.x=std::min(arena.bounds.min.x,p.x-w-6);
             arena.bounds.max.x=std::max(arena.bounds.max.x,p.x+w+6);
@@ -748,7 +780,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     std::stable_sort(candidates.begin(),candidates.end(),[&](int a,int b){
         return arena.rooms[a].passages.size()>1 && arena.rooms[b].passages.size()==1;
     });
-    for(int i=0;i<boss-plan.shop;++i) {
+    for(int i=0;!tutorial && i<boss-plan.shop;++i) {
         const int room=candidates.at(i);
         arena.keys.push_back({room,arena.rooms[room].objective,false});
     }

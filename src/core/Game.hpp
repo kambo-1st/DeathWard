@@ -152,6 +152,9 @@ enum class Action {
 class Game {
   public:
     struct Exhibition {
+        struct HubView {
+            float yaw,pitch,zoom,targetZoom;
+        };
         int population() const {
             if(!canyonFloor) return enemyCopies;
             return overrides?overrides->canyonPopulation:OverrideProfile::DefaultCanyonPopulation;
@@ -173,12 +176,19 @@ class Game {
         std::optional<OverrideView> overrideViewBaseline;
         OverrideView viewDefaults;
         uint64_t overrideEpoch=0;
+        std::optional<HubView> returnView;
     };
     std::optional<Exhibition> exhibition;
     void enableExhibition(bool development=false,int frameCap=60,bool canyonJunction=false,bool canyonCrossing=false,bool canyonFloor=false);
     bool canyonExpedition() const { return exhibition && exhibition->canyonExpedition; }
+    bool hubCanyon() const { return canyonExpedition() && exhibition->returnView.has_value(); }
     void enableCanyonExpedition(bool development,std::optional<int> frameCap={},const OverrideProfile *start=nullptr,std::optional<bool> river={});
     bool shortDevelopment() const { return exhibition && exhibition->development; }
+    // A campaign can opt into just the atlas tools for this process. The
+    // regular debug overlay and the saved expedition never grant access.
+    bool developerMap = false;
+    bool mapToolsEnabled() const { return shortDevelopment() || (developerMap && canyonExpedition()); }
+    bool canTeleportOnMap() const;
     void setDevelopmentFrameCap(int cap);
     void restartExhibition(bool title);
     std::shared_ptr<OverridesEditor> overridesEditor;
@@ -388,6 +398,7 @@ class Game {
     void updateCameraInput(float dt);
     void updateFrame(float dt,const SceneryPicker &pickScenery);
     void snapCamera();
+    void teleportOnMap();
     void resetPointerInput();
     void debugInput();
     void checkpoint();
@@ -400,14 +411,16 @@ class Game {
         bool river, tutorial;
         WitnessAccount account;
         ExpeditionPacing pacing;
+        bool hubCanyon = false;
     };
     std::optional<RetrySetup> retrySetup_;
     std::string balanceRestoreError_, balancePathBeforeEdit_;
     void initializeBalance();
+    void beginCanyonMode(bool fromHub);
     void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0,std::optional<bool> river={});
     void useDefaultZoom();
     void archiveBalance(const BalancePreset &preset) const;
-    void startExpedition(std::unique_ptr<Simulation> candidate, bool retry = false);
+    void startExpedition(std::unique_ptr<Simulation> candidate, BalancePreset preset, bool retry = false);
     RunSummary configuredSummary() const;
     bool updateBalanceInput();
     ArrivalQuest arrival_;

@@ -50,6 +50,7 @@ bool upgradeTownNavigation(dw::HubKind hub) {
 int main(int argc, char **argv) {
     std::filesystem::path save = dw::CampaignStore::defaultPath();
     bool smoke = false, benchmark = false, startEditor = false, artPoc = false, startExpedition = false;
+    bool developerMap = false;
     int practiceBatch=0;
     std::optional<dw::VisualStyle> styleChoice;
     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
@@ -109,6 +110,7 @@ int main(int argc, char **argv) {
         std::string arg = argv[i];
         if(arg=="--gds-demo")gdsDemo=true;
         else if(arg=="--short-dev")shortDev=true;
+        else if(arg=="--dev-map")developerMap=true;
         else if(arg=="--canyon-expedition")canyonExpedition=true;
         else if(arg=="--canyon-floor")canyonFloor=true;
         else if(arg=="--canyon-junction")canyonJunction=true;
@@ -399,6 +401,7 @@ int main(int argc, char **argv) {
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
+                         "  --dev-map           Developer atlas reveal and teleport in campaign or standalone canyons\n"
                          "  --canyon-expedition   Persistent multi-floor canyon. Add --short-dev for Game Tuning.\n"
                          "  --canyon-floor      Generated canyon, bridge, shop, upgrades and boss with --short-dev\n"
                          "  --canyon-junction   Playable canyon and atlas review with --short-dev\n"
@@ -515,6 +518,7 @@ int main(int argc, char **argv) {
         for(int i=1;i<argc;++i) {
             const std::string option=argv[i];
             if(canyonExpedition&&option=="--canyon-expedition")continue;
+            if((canyonExpedition||shortDev)&&option=="--dev-map")continue;
             if(canyonExpedition&&option=="--save"){++i;continue;}
             if((canyonExpedition||canyonFloor)&&option=="--canyon-river"){++i;continue;}
             if(canyonExpedition&&option=="--gds-data-dir"){
@@ -635,8 +639,7 @@ int main(int argc, char **argv) {
         if(gdsDemo)visualSettings=dw::loadVisualSettings(dw::sourceAssetDirectory()/"gds"/"visual.cfg");
         if (canyonRiver)
             visualSettings.canyonRiver = *canyonRiver;
-        const auto audioStatus = audio.initialize(!mute && (!(smoke || benchmark) || explicitAudio),
-                                                  dw::AudioSystem::assetDirectory(), canyonJunction||canyonExpedition);
+        const auto audioStatus = audio.initialize(!mute && (!(smoke || benchmark) || explicitAudio));
         bool menuExit = false;
         if (fullExperience) {
             dw::FrontEnd frontEnd(slotsDirectory.empty() ? save.parent_path() / "slots" : slotsDirectory,
@@ -680,9 +683,12 @@ int main(int argc, char **argv) {
             return 0;
         }
         dw::Game game(save, initialHub);
+        game.developerMap=developerMap;
         const bool resumedCanyon=game.canyonExpedition();
-        if(resumedCanyon&&!canyonExpedition)
+        if(resumedCanyon&&!game.hubCanyon()&&!canyonExpedition)
             throw std::runtime_error("Resume this file with --canyon-expedition and the same --save path");
+        if(game.hubCanyon() && gdsDemo)
+            throw std::runtime_error("Resume this hub mission with the same --save path and no demo or expedition flag.");
         if(canyonExpedition&&game.run&&!resumedCanyon)
             throw std::runtime_error("The selected save has another expedition in progress. Choose a separate --save path.");
         if(!resumedCanyon&&!balancePresetPath.empty()) {
@@ -691,7 +697,7 @@ int main(int argc, char **argv) {
         }
         game.sandstorm = sandstorm || game.arrivalActive();
         game.themeChoice = themeChoice;
-        game.expeditionPacing = expeditionPacing;
+        if(!game.run)game.expeditionPacing = expeditionPacing;
         game.reviewSupportDetails=reviewSupportDetails;
         if (smoke || benchmark) game.seedText = "1866";
         if(!expeditionSeedText.empty())game.seedText=expeditionSeedText;

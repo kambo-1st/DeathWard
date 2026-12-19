@@ -104,10 +104,28 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
     if(!std::isfinite(dimensions.roomSizeScale)||dimensions.roomSizeScale<.75f||dimensions.roomSizeScale>1.5f)
         throw std::invalid_argument("Room size must be between 75% and 150%");
     if (dimensions.canyonJunction) {
-        if (theme != MissionTheme::Canyon || tutorial || story != StoryRoom::None)
-            throw std::invalid_argument("Canyon junction requires an ordinary canyon floor");
-        buildCanyonJunction(*this, dimensions,secretRooms&&profile.floor==0,superSecretRooms&&profile.floor==0,canyonRiver);
+        if (theme != MissionTheme::Canyon || tutorial!=(dimensions.canyonRooms==5) ||
+            (story!=StoryRoom::None && !dimensions.canyonRooms))
+            throw std::invalid_argument("Invalid canyon mission layout");
+        buildCanyonJunction(*this, dimensions,!tutorial&&secretRooms&&profile.floor==0,!tutorial&&superSecretRooms&&profile.floor==0,canyonRiver);
         if (!dimensions.canyonRooms) return;
+        if(story!=StoryRoom::None) {
+            // Evidence must be accessible without opening a mine or spending
+            // a key. The final Dry Creek clue belongs in the guardian room.
+            int chosen=roomCount()-1;
+            if(story!=StoryRoom::DryCreek) {
+                std::vector<int> sites;
+                for(int i=1;i<roomCount()-1;++i) {
+                    const auto &r=rooms[size_t(i)];
+                    if(r.kind==RoomKind::Combat && !r.secret && !r.superSecret && r.center.y<2.85f)
+                        sites.push_back(i);
+                }
+                if(sites.empty())throw std::runtime_error("No public clearing for the evidence");
+                Random placement(seed^0x53544f5259524f4fULL);
+                chosen=sites[placement.bounded(uint32_t(sites.size()))];
+            }
+            rooms[size_t(chosen)].story=story;
+        }
         if(profile.active()&&profile.floor>0)allocateServices();
     }
     if (!dimensions.canyonRooms) {

@@ -27,8 +27,7 @@ class AudioSystem {
     ~AudioSystem();
     AudioSystem(const AudioSystem &) = delete;
     AudioSystem &operator=(const AudioSystem &) = delete;
-    AudioStatus initialize(bool enabled, const std::filesystem::path &directory = assetDirectory(),
-                           bool basinShot = false);
+    AudioStatus initialize(bool enabled, const std::filesystem::path &directory = assetDirectory());
     void update(const AudioFrame &frame, const AudioSettings &settings, std::span<const AudioCue> world,
                 std::span<const AudioCue> ui = {});
     void unload();
@@ -70,7 +69,6 @@ class AudioSystem {
     float stepDistance_ = 0;
     Vector3 lastPosition_{};
     uint64_t context_ = 0, room_ = 0, played_ = 0, suppressed_ = 0;
-    bool basinShot_ = false;
     bool ready_ = false, attempted_ = false, haveFrame_ = false, paused_ = false, muted_ = false;
     void play(AudioCue cue, bool positional, const AudioFrame &frame, const AudioSettings &settings);
     void stopVoices();

@@ -270,9 +270,8 @@ RunSummary Game::configuredSummary() const {
     summary.mechanicsFingerprint+="/balance-v13:"+balancePreset.revision();
     return summary;
 }
-void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
+void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset preset,bool retry) {
     if(!balanceRestoreError_.empty())throw std::runtime_error(balanceRestoreError_);
-    const auto preset=retry?balancePreset:nextBalancePreset.value_or(BalancePreset{1,candidate->content->fingerprint()});
     preset.validate();archiveBalance(preset);
     candidate->tunePlayer(playerHealth,playerDamage);
     candidate->applyCombatBalance(preset.playerDamage,preset.regularHealthMultiplier);
@@ -589,11 +588,15 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,bool retry) {
             candidate->announce("MODEL REVIEW / Encounter cleared for inspection. Walk to the records and interact. NEXT SCENE visits the next prop.",25);
         }
     }
-    const RetrySetup setup{candidate->expedition.seed,candidate->arena.theme,visualSettings.canyonRiver,
-                           candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing};
+    // A resumed expedition can have a different river setting from the town.
+    const bool river=retry?retrySetup_->river:visualSettings.canyonRiver;
+    const RetrySetup setup{candidate->expedition.seed,candidate->arena.theme,river,
+                           candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing,
+                           !exhibition && candidate->arena.isCanyonFloor()};
     campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);
     balancePreset=balanceDraft=preset;retrySetup_=setup;seedText=std::to_string(setup.seed);
     run=std::move(candidate);canyonDust={};
+    if(setup.hubCanyon)beginCanyonMode(true);
     buildOpen=balanceOpen=balancePathEditing=false;
     run->checkpointNeeded=true;checkpoint();
     walkingToQuest_=false;++audioContext;audioCues.clear();
@@ -683,9 +686,11 @@ void Game::retryExpedition() {
     if(reviewStoryModel>=0&&reviewStoryModel<5){nextBalancePreset=balancePreset;showStoryModelReview(reviewStoryModel);return;}
     const auto setup=*retrySetup_;
     if(run)finish(EndReason::Death); // Resolve consequences once; never reset the campaign.
+    const int canyonRooms=setup.hubCanyon?
+        ExpeditionPlan(setup.seed,setup.tutorial,setup.account,setup.pacing).roomsOnFloor(0):0;
     auto candidate=std::make_unique<Simulation>(setup.seed,campaign.data().nextRunId,campaign.data().world,
-        setup.theme,setup.river,setup.tutorial,setup.account,0,setup.pacing,defaultMechanics(),balancePreset.roomSizeScale,balancePreset.roomMinHalfTiles,balancePreset.roomMaxHalfTiles,balancePreset.routeLengthScale,balancePreset.sourceCombatRoom,balancePreset.roomHeartLayouts,balancePreset.coinClearRewards,balancePreset.sourceRoomLocks,balancePreset.sourceTreasureUpgrade,balancePreset.sourceShopHeart,balancePreset.sourceShopKey,balancePreset.sourceShopVariation,balancePreset.shopCollectiblePool,balancePreset.treasureCollectiblePool,balancePreset.monstro,balancePreset.duke,balancePreset.seededBosses,balancePreset.bossRewardItem,balancePreset.roomProps,balancePreset.sourceSecretRooms,balancePreset.sourceSuperSecretRooms,balancePreset.sourceSacrificeRooms,balancePreset.sourceFloorContents);
-    startExpedition(std::move(candidate),true);
+        setup.theme,setup.river,setup.tutorial,setup.account,0,setup.pacing,defaultMechanics(),balancePreset.roomSizeScale,balancePreset.roomMinHalfTiles,balancePreset.roomMaxHalfTiles,balancePreset.routeLengthScale,balancePreset.sourceCombatRoom,balancePreset.roomHeartLayouts,balancePreset.coinClearRewards,balancePreset.sourceRoomLocks,balancePreset.sourceTreasureUpgrade,balancePreset.sourceShopHeart,balancePreset.sourceShopKey,balancePreset.sourceShopVariation,balancePreset.shopCollectiblePool,balancePreset.treasureCollectiblePool,balancePreset.monstro,balancePreset.duke,balancePreset.seededBosses,balancePreset.bossRewardItem,balancePreset.roomProps,balancePreset.sourceSecretRooms,balancePreset.sourceSuperSecretRooms,balancePreset.sourceSacrificeRooms,balancePreset.sourceFloorContents,false,false,canyonRooms);
+    startExpedition(std::move(candidate),balancePreset,true);
     balanceNotice="Retried the same expedition seed with the applied player, enemy, view and map settings.";
 }
 bool Game::updateBalanceInput() {
