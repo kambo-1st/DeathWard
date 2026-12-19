@@ -76,6 +76,7 @@ inline void riverMotion(const std::filesystem::path &directory,const std::filesy
         view.target=add(f.fall,{0,1.3f,0});
         for(int i=0;i<120;++i) {
             view.position=add(view.target,rotateY(offset,i*Pi/60));
+            game->canyonSceneTime=i/30.;
             const auto p=GetWorldToScreen(view.target,view);
             require(std::abs(p.x-640)<.1f && std::abs(p.y-400)<.1f,"spillway framing");
             capture("orbit",i);
@@ -253,6 +254,10 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
             std::ofstream pieces(out/"ford.tsv");
             pieces<<std::setprecision(10);
             crossingArt::layoutFord(s.arena.visualSeed,[&](auto kind,Color color,Vector3 c,Vector3 size,float yaw,float roll){
+                // The original reference file groups foam with rock and all water pieces together.
+                using P=crossingArt::FordPiece;
+                if(kind==P::Foam)kind=P::Rock;
+                if(kind==P::Glint || kind==P::Cascade)kind=P::Water;
                 pieces<<int(kind)<<'\t'<<((color.r<<16)|(color.g<<8)|color.b);
                 for(auto v:{c.x,c.y,c.z,size.x,size.y,size.z,yaw,roll})pieces<<'\t'<<v;
                 pieces<<'\n';
@@ -315,7 +320,7 @@ inline void river(const std::filesystem::path &directory,const std::filesystem::
         reopened->canyonMap.open=false;
         walk(live,point(0));
         capture("-deck");
-        CanyonCameraChecks::surveyWater(*renderer);
+        CanyonCameraChecks::riverMotion(*reopened,*renderer);
         // Hold the simulation, camera and dust steady while desktop time advances.
         WaitTime(.6);
         capture("-held");

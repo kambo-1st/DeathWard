@@ -1389,7 +1389,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     DrawPlane({camera.target.x, canyon ? -3.f : -.5f, camera.target.z}, {220, 220}, theme.backdrop);
     lighting.endPrimitives();
     if (westernScene_.loaded() || westernScene_.terrainReady()) {
-        westernScene_.draw(run.player.position);
+        westernScene_.draw(run.player.position,sceneTime);
         if(canyonView)for(const auto &spot:westernScene_.contacts()) {
             const Vector3 extent{spot.width*.5f,0,spot.width*.5f};
             if(actorVisibility.camera({sub(spot.center,extent),add(spot.center,extent)}))

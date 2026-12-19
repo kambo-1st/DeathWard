@@ -923,9 +923,9 @@ void WesternScene::updateDrawState(Vector3 focus) {
         }
     }
 }
-void WesternScene::draw(Vector3 focus) {
+void WesternScene::draw(Vector3 focus,double sceneTime) {
     updateDrawState(focus);
-    drawTerrain(focus);
+    drawTerrain(focus,sceneTime);
     water_.draw(focus, lighting_);
     if (loaded()) {
         drawBatches(false);

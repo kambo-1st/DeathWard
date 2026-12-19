@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "render/ActorVisibility.hpp"
 #include "render/CanyonLight.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "world/PitGeometry.hpp"
@@ -95,6 +96,10 @@ void main() {
 void WesternScene::clearTerrain() {
     crossingLanterns_.clear();
     water_.unload();
+    if(riverDetails_.vertexCount)UnloadMesh(riverDetails_);
+    riverDetails_={};
+    riverMotion_={};
+    riverTime_=-1;
     for (auto &chunk : terrain_)
         UnloadMesh(chunk.mesh);
     terrain_.clear();
@@ -332,7 +337,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
             }
     auto makeMesh = [&](const std::vector<Triangle> &input,bool cutUnderlay=false,
                         const std::vector<Color> *palette=nullptr, const std::vector<float> *gain=nullptr,
-                        size_t stitches=0) {
+                        size_t stitches=0,bool dynamic=false) {
         std::vector<Triangle> clipped;
         if(cutUnderlay)for(const auto &t:input){auto pieces=cutPits(t,openings);clipped.insert(clipped.end(),pieces.begin(),pieces.end());}
         const auto &triangles=cutUnderlay?clipped:input;
@@ -377,7 +382,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 ++vertex;
             }
         }
-        UploadMesh(&mesh, false);
+        UploadMesh(&mesh, dynamic);
         return mesh;
     };
     std::map<int, int> sectionIndices;
@@ -486,7 +491,13 @@ void WesternScene::generateCanyon(const Arena &arena) {
             const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
             append(crossingArt::fordMesh(parts,rock,*canyonAppearance_,arena.visualSeed,[&](Vector3 p,float size){
                 crossingLanterns_.push_back({p,size});
-            }),false);
+            },&riverMotion_),false);
+            crossingArt::Section moving;
+            riverMotion_.pose(*canyonAppearance_,0,[&](Vector3 a,Vector3 b,Vector3 c,Color tint){
+                moving.add(a,b,c,tint);
+            });
+            riverDetails_=makeMesh(moving.triangles,false,&moving.colors,nullptr,0,true);
+            riverTime_=0;
         }
         auto plateau=[&](const CanyonCrossing::Mesa &mesa){
             append(mesa.surface,true,false,Approach::None,mesa.stitches);
@@ -806,7 +817,7 @@ void WesternScene::updateTerrainOcclusion() {
         }
     }
 }
-void WesternScene::drawTerrain(Vector3 focus) {
+void WesternScene::drawTerrain(Vector3 focus,double sceneTime) {
     if (terrain_.empty())
         return;
     lighting_.bind(terrainShader_);
@@ -830,6 +841,37 @@ void WesternScene::drawTerrain(Vector3 focus) {
             if (chunk.sandstone) rlEnableBackfaceCulling();
         }
     }
+    if(!riverDetails_.vertexCount)return;
+    // One persistent batch, separate from the static crossing and its shadows.
+    // The topology, material and palette never change during a floor.
+    bool changed=false;
+    if(occlusion_.enabled) {
+        const ActorVisibility view(occlusion_.camera,GetRenderWidth(),GetRenderHeight());
+        changed=riverMotion_.select([&](Box bounds){return view.camera(bounds);});
+        const auto fall=canyonAppearance_->ford->fall;
+        if(!view.camera({sub(fall,{3,1,3}),add(fall,{3,4,3})}) &&
+           std::none_of(riverMotion_.reaches.begin(),riverMotion_.reaches.end(),
+                        [](const auto &reach){return reach.visible;}))return;
+    } else changed=riverMotion_.select([](Box){return true;});
+    if(changed || sceneTime!=riverTime_) {
+        int i=0;
+        riverMotion_.pose(*canyonAppearance_,sceneTime,[&](Vector3 a,Vector3 b,Vector3 c,Color){
+            const auto normal=Vector3Normalize(Vector3CrossProduct(sub(b,a),sub(c,a)));
+            for(const auto p:{a,b,c}) {
+                riverDetails_.vertices[i]=p.x;
+                riverDetails_.vertices[i+1]=p.y;
+                riverDetails_.vertices[i+2]=p.z;
+                riverDetails_.normals[i]=normal.x;
+                riverDetails_.normals[i+1]=normal.y;
+                riverDetails_.normals[i+2]=normal.z;
+                i+=3;
+            }
+        });
+        UpdateMeshBuffer(riverDetails_,0,riverDetails_.vertices,i*int(sizeof(float)),0);
+        UpdateMeshBuffer(riverDetails_,2,riverDetails_.normals,i*int(sizeof(float)),0);
+        riverTime_=sceneTime;
+    }
+    lighting_.draw(riverDetails_,terrainMaterial_,MatrixIdentity());
 }
 void WesternScene::drawTerrainOutlines() {
     if (terrain_.empty())

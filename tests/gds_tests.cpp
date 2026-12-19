@@ -113,7 +113,7 @@ void hubPalette(const std::filesystem::path &directory,const std::filesystem::pa
     renderer->unload();
 }
 void canoeGame(const std::filesystem::path &directory,const std::filesystem::path &captures,
-               int seed,int origin) {
+               int seed,int origin,bool preview) {
     const auto path=directory/("canoe-"+std::to_string(seed)+".save");
     auto game=std::make_unique<Game>(path);
     game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
@@ -149,6 +149,31 @@ void canoeGame(const std::filesystem::path &directory,const std::filesystem::pat
     game->enableCanyonExpedition(true);
     game->perform(Action::Resume);
     auto renderer=std::make_unique<Renderer>();
+    game->updateCamera(10);
+    const auto before=snapshot(*game);
+    CanyonCameraChecks::riverMotion(*game,*renderer);
+    if(preview) {
+        const auto &ford=*game->run->arena.canyon->basin()->ford;
+        const auto camera=game->camera;
+        const auto target=add(ford.fall,mul(sub(ford.centre,ford.fall),.46f));
+        game->camera.position=add(target,sub(camera.position,camera.target));
+        game->camera.target=target;
+        std::ofstream frames(captures/"river.rgba",std::ios::binary);
+        for(int i=0;i<72;++i) {
+            BeginDrawing();
+            renderer->drawWorld(*game->run,game->camera,false,0,0,0,false,0,i/24.);
+            rlDrawRenderBatchActive();
+            Image image=LoadImageFromScreen();
+            check(image.width==1280 && image.height==800 && image.format==PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,
+                  "river preview frame format");
+            frames.write(static_cast<const char*>(image.data),image.width*image.height*4);
+            UnloadImage(image);
+            EndDrawing();
+        }
+        check(bool(frames),"write river preview");
+        game->camera=camera;
+    }
+    check(snapshot(*game)==before,"river animation leaves the saved expedition unchanged");
     auto frame=[&](const std::string &name) {
         if(captures.empty())return;
         game->updateCamera(10);
@@ -473,8 +498,9 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && std::string_view(argv[1])=="--canoe") {
             const std::filesystem::path captures=argc>2 ? argv[2] : "";
-            canoeGame(directory,captures,72,1);
-            canoeGame(directory,captures.empty() ? captures : captures/"seed-715",715,0);
+            const bool preview=argc==4 && std::string_view(argv[3])=="--preview" && !captures.empty();
+            canoeGame(directory,captures,72,1,preview);
+            canoeGame(directory,captures.empty() ? captures : captures/"seed-715",715,0,preview);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

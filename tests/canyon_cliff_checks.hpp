@@ -495,7 +495,7 @@ struct CanyonCliffCapture {
                         if(scene.contacts().empty())throw std::runtime_error("Empty scenery shadow pass");
                         post.drawContacts(scene.contacts(),effects.canyonGlow(),CanyonLight::at(target).fog);
                     }
-                    else scene.drawTerrain(target);
+                    else scene.drawTerrain(target,0);
                     EndMode3D();
                     post.end();
                     frame(out/(name+"-roughshod.png"));

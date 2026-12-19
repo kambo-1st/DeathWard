@@ -2,6 +2,7 @@
 #include "core/VisualSettings.hpp"
 #include "render/CanyonContact.hpp"
 #include "render/CanyonLantern.hpp"
+#include "render/CanyonRiverMotion.hpp"
 #include "render/CanyonWater.hpp"
 #include "render/GroundSurface.hpp"
 #include "render/MissionLighting.hpp"
@@ -95,7 +96,7 @@ class WesternScene {
     void setGroundDetail(bool enabled) {
         ground_.enabled = enabled;
     }
-    void draw(Vector3 focus);
+    void draw(Vector3 focus,double sceneTime=0);
     void prepareLighting(const Camera3D &camera, const std::function<void(Shader, Shader)> &actors = {},
                          float surveyWidth=0);
     const MissionLighting &lighting() const {
@@ -177,9 +178,12 @@ class WesternScene {
     MissionLighting lighting_;
     GroundSurface ground_;
     CanyonWater water_;
+    crossingArt::RiverMotion riverMotion_;
+    Mesh riverDetails_{};
+    double riverTime_=-1;
     void clearTerrain();
     void generateCanyon(const Arena &arena);
-    void drawTerrain(Vector3 focus);
+    void drawTerrain(Vector3 focus,double sceneTime);
     void updateTerrainOcclusion();
     void updateDrawState(Vector3 focus);
     void drawTerrainOutlines();

@@ -15,6 +15,64 @@ struct CanyonCameraChecks {
                 "survey water shader did not link");
         require(GetShaderLocation(water.shader(),"riverTime")==-1,"survey water depends on desktop time");
     }
+    static void riverMotion(Game &game,Renderer &renderer) {
+        using junction::require;
+        const auto &scene=renderer.westernScene_;
+        const auto &motion=scene.riverMotion_;
+        const auto &batch=scene.riverDetails_;
+        const auto time=game.canyonSceneTime;
+        const auto camera=game.camera;
+        auto draw=[&](double t) {
+            game.canyonSceneTime=t;
+            BeginDrawing();
+            renderer.draw(game);
+            EndDrawing();
+            surveyWater(renderer);
+            require(batch.vertexCount>0 && scene.riverTime_==t,"river batch follows scene time");
+            return std::vector<float>(batch.vertices,batch.vertices+3*batch.vertexCount);
+        };
+        const auto initial=draw(0);
+        require(!motion.glints.empty() && motion.streaks.size()==11 && motion.foam.size()==44,
+                "river, eleven falling streaks and forty-four foam stones");
+        const auto &field=scene.canyonAppearance_->surface;
+        const auto &ford=*scene.canyonAppearance_->ford;
+        const auto span=field.river.back().along;
+        const auto source=field.riverSample(ford.fall).along,bridge=field.riverSample(ford.centre).along;
+        size_t pale=0;
+        for(const auto &g:motion.glints) {
+            pale+=g.color.r==0x9b;
+            require(g.speed()>0 && (std::abs(g.z)<3.8f || g.speed()<1.42f),"bank speed");
+            const auto wrap=(span-double(g.start))/g.speed();
+            require(g.extent(wrap,g.offset(wrap,span),span)<.0001f,"smooth highlight wrap");
+        }
+        require(std::abs(double(pale)/motion.glints.size()-.2)<.02,"mint highlight ratio");
+        require(motion.reverse ? source>bridge : source<=bridge,"flow from inlet towards bridge");
+        const auto moved=draw(.25);
+        const auto endGlints=18*motion.glints.size(),endFalls=endGlints+18*motion.streaks.size();
+        require(moved.size()==initial.size() && moved.size()>endFalls,"stable mesh topology");
+        auto changed=[&](size_t a,size_t b){
+            return !std::equal(initial.begin()+a,initial.begin()+b,moved.begin()+a);
+        };
+        require(changed(0,endGlints) && changed(endGlints,endFalls) && changed(endFalls,moved.size()),
+                "current, falling streaks and foam all move");
+        const auto shift=Vector3{1,0,-1};
+        game.camera.position=add(camera.position,shift);
+        game.camera.target=add(camera.target,shift);
+        const auto shifted=draw(0);
+        size_t shared=0;
+        for(size_t i=0;i<endGlints;i+=18) {
+            if(initial[i+1]==0 || shifted[i+1]==0)continue; // Outside one of the two views.
+            require(std::equal(initial.begin()+i,initial.begin()+i+18,shifted.begin()+i),
+                    "world positions independent of camera and previous time");
+            ++shared;
+        }
+        require(shared>20 && std::equal(initial.begin()+endGlints,initial.end(),shifted.begin()+endGlints),
+                "camera retains the visible reach, streaks and foam");
+        game.camera=camera;
+        game.canyonSceneTime=time;
+        std::cout<<"PASS river motion "<<motion.glints.size()<<" glints, "<<pale<<" mint, "
+                 <<batch.triangleCount<<" triangles in one batch, reverse="<<motion.reverse<<'\n';
+    }
     // Independently project the top of each source board onto X. A ray
     // through the gap can strike a tilted end face far below the walking
     // surface. Only the upper board faces count as support.

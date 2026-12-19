@@ -1,9 +1,10 @@
 #pragma once
 #include "render/CanyonCrossingMesh.hpp"
+#include "render/CanyonRiverMotion.hpp"
 #include "world/CanyonAppearance.hpp"
 
 namespace dw::crossingArt {
-enum class FordPiece { Water, Rock, Plank, Bolt, Post, Collar, Rail, Lamp };
+enum class FordPiece { Water, Rock, Plank, Bolt, Post, Collar, Rail, Lamp, Cascade, Foam, Glint };
 
 // main.js landmark(12) and rock(), ffc1a9f. Keep the original argument and
 // draw order, including the two draws inside rock(). Only these cosmetic
@@ -18,9 +19,9 @@ void layoutFord(uint64_t seed,Emit emit) {
         emit(kind,cliffPalette(color),Vector3{float(x),float(y),float(z)},
              Vector3{float(w),float(h),float(d)},float(yaw),float(roll));
     };
-    auto rock=[&](unsigned color,double x,double y,double z,double s) {
+    auto rock=[&](unsigned color,double x,double y,double z,double s,P kind=P::Rock) {
         const double h=s*range(.55,1.1);
-        piece(P::Rock,color,x,y,z,2*s,2*h,1.8*s,random()*6);
+        piece(kind,color,x,y,z,2*s,2*h,1.8*s,random()*6);
     };
     piece(P::Water,0x08777e,0,-.015,0,2*CanyonFord::HalfLength,.04,2*CanyonFord::HalfWidth);
     for(int i=-4;i<=4;++i) {
@@ -29,12 +30,12 @@ void layoutFord(uint64_t seed,Emit emit) {
     }
     for(int i=-5;i<=5;++i) {
         const double z=i*.31,h=3.45+.13*std::cos(double(i));
-        piece(P::Water,i%3?0x39bab8:0x98e7d4,-14.5,h*.5,z,.62,h,.33,0,.15);
+        piece(P::Cascade,i%3?0x39bab8:0x98e7d4,-14.5,h*.5,z,.62,h,.33,0,.15);
         piece(P::Water,0x33b8b8,-15.58,h-.09,z,1.8,.18,.33);
         for(int j=0;j<4;++j) {
             const double x=-14+range(-.36,.66);
             const double p=z+range(-.35,.35);
-            rock(j%2?0xa9ffff:0xd9fff1,x,.08,p,range(.12,.38));
+            rock(j%2?0xa9ffff:0xd9fff1,x,.08,p,range(.12,.38),P::Foam);
         }
     }
     for(int i=0;i<36;++i) {
@@ -48,7 +49,7 @@ void layoutFord(uint64_t seed,Emit emit) {
         const double z=range(-4.2,4.2);
         const double w=range(.12,1.9);
         const double d=range(.02,.2);
-        piece(P::Water,i%5?0x169697:0x9beed4,x,.013,z,w,.012,d,range(-.16,.16));
+        piece(P::Glint,i%5?0x169697:0x9beed4,x,.013,z,w,.012,d,range(-.16,.16));
     }
     constexpr unsigned oak=0x77412b,pine=0xbd733a,iron=0x34232a;
     for(int side:{-1,1}) {
@@ -94,19 +95,27 @@ inline std::vector<Triangle> fordRock(const Model &model,int first,int count,Box
 }
 template<class Lantern>
 Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const CanyonAppearance &mesh,
-                 uint64_t seed,Lantern lamp) {
+                 uint64_t seed,Lantern lamp,RiverMotion *motion=nullptr) {
     using P=FordPiece;
     Section result;
     const auto &ford=*mesh.ford;
     const auto &course=mesh.surface.river;
-    // The survey surface owns the water silhouette. Wrap the source
-    // reflections and bank stones along the native arc length.
+    if(motion)motion->prepare(mesh);
     bool downstream=false;
+    int index=0;
     layoutFord(seed,[&](P kind,Color color,Vector3 centre,Vector3 size,float yaw,float roll){
-        const bool glint=kind==P::Water && size.y<.03f;
-        downstream|=glint;
         if(kind==P::Water && size.z>8)return;
-        if(glint || (downstream && kind==P::Rock)) {
+        if(kind==P::Cascade && motion)motion->streaks.push_back({size.y,centre.z});
+        if(kind==P::Glint) {
+            downstream=true;
+            // Keep the 320 seeded samples per 32 units, but wrap only at
+            // the actual ends of the river, never in the middle of a room.
+            if(motion)for(float along=centre.x+16;along<course.back().along;along+=32)
+                motion->glints.push_back({along,centre.z,size.x,size.z,yaw,index,color});
+            ++index;
+            return;
+        }
+        if(downstream && kind==P::Rock) {
             for(float along=centre.x+16;along<course.back().along;along+=32) {
                 auto k=std::lower_bound(course.begin()+1,course.end(),along,
                                         [](const RiverPoint &a,float d){return a.along<d;});
@@ -117,38 +126,26 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
                 const auto mid=add(a.position,mul(dir,along-a.along));
                 const float width=std::lerp(a.width,b.width,t);
                 const auto p=add(mid,mul(normal,centre.z*width/4.2f));
-                if(ford.excludesPlant(p,glint?0:.5f))continue;
+                if(ford.excludesPlant(p,.5f))continue;
                 const float ground=mesh.height(p.x,p.z);
-                if(glint) {
-                    if(ground>=CanyonTerrain::WaterLevel-.004f)continue;
-                    const float c=std::cos(yaw),s=std::sin(yaw);
-                    const auto dx=mul(sub(mul(dir,c),mul(normal,s)),.5f*size.x);
-                    const auto dz=mul(add(mul(dir,s),mul(normal,c)),.5f*size.z);
-                    auto q=p;q.y=CanyonTerrain::WaterLevel+.012f;
-                    const auto l=sub(q,dx),r=add(q,dx);
-                    if(mesh.height(l.x,l.z)>q.y || mesh.height(r.x,r.z)>q.y)continue;
-                    result.add(sub(l,dz),add(l,dz),add(r,dz),color);
-                    result.add(sub(l,dz),add(r,dz),sub(r,dz),color);
-                } else {
-                    if(ground>1.3f || (mesh.insideSurvey(p) && ground>-.12f))continue;
-                    // Decorative bank stones have no collision. Keep the
-                    // hull clear at both moorings and along each bend.
-                    const float radius=.9f+.5f*std::hypot(size.x,size.z);
-                    if(std::any_of(mesh.canoes.begin(),mesh.canoes.end(),[&](const CanoeRoute &route){
-                        for(const auto &k:route.course)
-                            if(planarDistance(k.position,p)<radius)return true;
-                        for(int side:{0,1}) {
-                            const auto pose=route.pose(side,0);
-                            if(planarDistance(sub(pose.position,mul(pose.forward,1.65f)),p)<radius)return true;
-                        }
-                        return false;
-                    }))continue;
-                    auto location=p;location.y=std::max(ground,-.16f);
-                    auto fit=[&](Vector3 q) {
-                        return add(location,rotateY({q.x*size.x,q.y*size.y,q.z*size.z},yaw));
-                    };
-                    for(const auto &face:rock)result.add(fit(face[0]),fit(face[1]),fit(face[2]),color);
-                }
+                if(ground>1.3f || (mesh.insideSurvey(p) && ground>-.12f))continue;
+                // Decorative bank stones have no collision. Keep the
+                // hull clear at both moorings and along each bend.
+                const float radius=.9f+.5f*std::hypot(size.x,size.z);
+                if(std::any_of(mesh.canoes.begin(),mesh.canoes.end(),[&](const CanoeRoute &route){
+                    for(const auto &k:route.course)
+                        if(planarDistance(k.position,p)<radius)return true;
+                    for(int side:{0,1}) {
+                        const auto pose=route.pose(side,0);
+                        if(planarDistance(sub(pose.position,mul(pose.forward,1.65f)),p)<radius)return true;
+                    }
+                    return false;
+                }))continue;
+                auto location=p;location.y=std::max(ground,-.16f);
+                auto fit=[&](Vector3 q) {
+                    return add(location,rotateY({q.x*size.x,q.y*size.y,q.z*size.z},yaw));
+                };
+                for(const auto &face:rock)result.add(fit(face[0]),fit(face[1]),fit(face[2]),color);
             }
             return;
         }
@@ -172,7 +169,7 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
             if(kind==P::Plank || kind==P::Rail)size.z*=scale;
         }
         if(kind==P::Lamp) {lamp(centre,size.y);return;}
-        const auto &faces=kind==P::Rock?rock:kind==P::Plank?parts.tread.triangles:
+        const auto &faces=(kind==P::Rock || kind==P::Foam)?rock:kind==P::Plank?parts.tread.triangles:
                           kind==P::Bolt?parts.bolt.triangles:parts.upright.triangles;
         const float c=std::cos(roll),s=std::sin(roll),u=std::cos(yaw),v=std::sin(yaw);
         auto fit=[&](Vector3 q) {
@@ -181,7 +178,14 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
             const float dx=x*c-y*s;
             return add(centre,{dx*u+z*v,x*s+y*c,z*u-dx*v});
         };
-        for(const auto &f:faces)result.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
+        if(kind==P::Foam) {
+            if(!motion)return;
+            auto &part=motion->foam.emplace_back();
+            part.centre=centre;
+            part.color=color;
+            centre={}; // Preserve the local Synty facets for vertical scaling.
+            for(const auto &f:faces)part.faces.push_back({fit(f[0]),fit(f[1]),fit(f[2])});
+        } else for(const auto &f:faces)result.add(fit(f[0]),fit(f[1]),fit(f[2]),color);
     });
     return result;
 }
