@@ -767,7 +767,8 @@ void Arena::dressStoryRoom() {
 void Arena::sealRoom(int index) {
     for (auto &passage : passages)
         for (int side = 0; side < 2; ++side)
-            passage.sealed[size_t(side)] = passage.rooms[size_t(side)] == index && !(passage.secret&&passage.discovered);
+            passage.sealed[size_t(side)] = passage.rooms[size_t(side)] == index &&
+                (isCanyonJunction() || !passage.secret || !passage.discovered);
     rebuildWalls();
 }
 Vector3 Arena::doorPosition(int passage, int side) const {

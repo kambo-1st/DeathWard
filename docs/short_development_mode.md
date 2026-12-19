@@ -228,6 +228,26 @@ On Linux use `python3 scripts/canyon-review.py --site camp --short-dev` or subst
 
 For [dust at the elevated bridge](reports/dust-devils/air/compare.html), open `Play Dust.cmd` in the earlier **air** folder or run `python3 scripts/canyon-review.py drift --short-dev`.
 
+### Combat barricades on seed 715
+
+Open `E:\Roughshod\canyon-transfer\barricades\Play Timber.cmd` or **Play Rockfall.cmd** in the same folder. Each starts a private copy of the same approach to room 2. Press **Esc** and let the cowboy finish walking. Dodge back toward the entrance with **Space** and a movement key. Defeat the enemies or press **F3** to test the collapse. The entrance then stays open on revisits.
+
+**Play Stairs.cmd** starts at the foot of the wooden stairs on seed 715 with the lower encounter cleared. Press **Esc** to walk up into room 3. Both the stairs and the raised bridge close with timber.
+
+Each exit uses its own surface. Stairs, chutes, bridge decks, landings and mine frames get timber. Natural canyon gaps get silent rockfall, including the road below the trestle. The development switch changes the presentation on natural gaps only. Victory releases the combat seal immediately, while any separate key requirement remains. A discovered old mine also waits for victory.
+
+To reproduce the comparison on Linux, run these commands from the repository root with a graphics display. The checkpoint must come from the same build as the game.
+
+```sh
+review=$(mktemp -d)
+build/deathward_gds_tests --barricades "$review"
+build/deathward --canyon-expedition --short-dev --save "$review/stairs.save"
+for style in timber rockfall; do
+    cp "$review/barricade.save" "$review/$style.save"
+    build/deathward --canyon-expedition --short-dev --barricade "$style" --save "$review/$style.save"
+done
+```
+
 ### Generated cliffs and stair forks
 
 The earlier cliff review uses the **bend** folder on E:. Keep each review's saves with its own build. The older C: review directory is no longer available on this machine.

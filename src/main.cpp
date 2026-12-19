@@ -60,6 +60,7 @@ int main(int argc, char **argv) {
     std::optional<int> developmentFrameCap;
     std::filesystem::path gdsDataDirectory;
     std::optional<bool> canyonRiver;
+    std::optional<dw::CanyonBarricades::Style> barricade;
     dw::ThemeChoice themeChoice = dw::ThemeChoice::Canyon;
     dw::ExpeditionPacing expeditionPacing = dw::ExpeditionPacing::Compact;
     dw::HubKind initialHub = dw::HubKind::BlackCreek;
@@ -238,6 +239,12 @@ int main(int argc, char **argv) {
             mute = true;
         else if (arg == "--audio")
             explicitAudio = true;
+        else if (arg == "--barricade" && i + 1 < argc) {
+            const std::string setting=argv[++i];
+            if(setting=="timber")barricade=dw::CanyonBarricades::Style::Timber;
+            else if(setting=="rockfall")barricade=dw::CanyonBarricades::Style::Rockfall;
+            else {std::cerr<<"--barricade must be timber or rockfall\n";return 2;}
+        }
         else if (arg == "--canyon-river" && i + 1 < argc) {
             const std::string setting = argv[++i];
             if (setting != "on" && setting != "off") {
@@ -488,6 +495,7 @@ int main(int argc, char **argv) {
                          "  --cinematic-at SEC  Preview a specific timeline time\n"
                          "  --expedition-pacing NAME  compact (default), growing, classic, corridors or rooms\n"
                          "  --canyon-river MODE  on (default) or off for new missions and generated canyon floors\n"
+                         "  --barricade STYLE   Preview timber or rockfall on natural canyon exits in short-dev\n"
                          "  --mute              Skip audio initialization\n"
                          "  --audio             Enable audio in scripted checks (silent by default)\n";
             return 0;
@@ -512,6 +520,9 @@ int main(int argc, char **argv) {
     }
     canyonJunction|=canyonCrossing;
     if(canyonJunction&&!shortDev){std::cerr<<"--canyon-junction requires --short-dev\n";return 2;}
+    if(barricade && !(shortDev && (canyonExpedition || canyonJunction))) {
+        std::cerr<<"--barricade requires a --short-dev canyon run\n";return 2;
+    }
     if(!overridesPath.empty()&&!shortDev){std::cerr<<"--overrides requires --short-dev\n";return 2;}
     if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
     gdsDemo=gdsDemo||shortDev||canyonExpedition;
@@ -528,6 +539,7 @@ int main(int argc, char **argv) {
             if(option=="--gds-demo"||option=="--short-dev"||option=="--fullscreen"||option=="--mute"||option=="--audio")continue;
             if(shortDev&&(option=="--sandstorm"||option=="--cel-shading"||option=="--canyon-floor"||option=="--canyon-junction"||option=="--canyon-crossing"))continue;
             if(shortDev&&option=="--style"){++i;continue;}
+            if(shortDev&&option=="--barricade"){++i;continue;}
             if(option=="--seed"||option=="--balance-preset"||option=="--gds-data-dir"||option=="--fps-cap"||option=="--overrides"){++i;continue;}
             std::cerr<<(canyonExpedition?"--canyon-expedition":shortDev?"--short-dev":"--gds-demo")<<" cannot be combined with "<<option<<". Personal saves and review modes are kept separate.\n";return 2;
         }
@@ -744,6 +756,7 @@ int main(int argc, char **argv) {
             else game.showStoryModelReview(0);
         }
         dw::Renderer renderer;
+        renderer.barricades.overrideStyle=barricade;
         const dw::Game::SceneryPicker pickScenery = [&](const auto &run, const auto &camera, Ray ray) {
             return renderer.pickScenery(run, camera, ray);
         };
@@ -1625,6 +1638,7 @@ int main(int argc, char **argv) {
                 audioFrame.player = game.run->player.position;
                 audioFrame.fireHeat = dw::nearbyFireHeat(*game.run);
                 audioFrame.room = game.run->audioEpoch;
+                renderer.barricades.audio(*game.run);
                 audioFrame.paused =
                     audioFrame.paused || game.run->rewardOpen || game.run->shopOpen || game.run->dead;
                 audioFrame.footsteps = game.run->player.dodge <= 0 && game.run->player.pullTime <= 0;

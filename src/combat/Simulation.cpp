@@ -748,6 +748,7 @@ void Simulation::clearRoom() {
     if(plate.fighting()) {
         if(plate.phase!=YellowPlateState::Phase::Combat)return;
         plate.phase=YellowPlateState::Phase::Spent;roomClear=true;
+        if(arena.isCanyonJunction())roomClearedAt=stats.duration;
         arena.sealRoom(-1);checkpointNeeded=true;
         announce("YELLOW PLATE / ENCOUNTER COMPLETE",3);
         return; // An already cleared special room must never pay a second clear award.

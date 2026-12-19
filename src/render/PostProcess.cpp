@@ -315,6 +315,9 @@ float inkDepth(vec2 uv) {
     float d = texture(depthMap,uv).r;
     return eyeDepth(d);
 }
+float canyonOcclusion(float separation) {
+    return smoothstep(.07,.38,separation)*(1.-smoothstep(.47,2.,separation));
+}
 float inkEdge(vec2 uv, float radius) {
     float center = inkDepth(uv);
     float left = inkDepth(uv-vec2(texel.x,0.)*radius);
@@ -734,16 +737,31 @@ void main() {
         float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
         vec2 ratio=vec2(texel.x/texel.y,1.);
         float coc=smoothstep(.29,.54,abs(uv.y-.51))*.17;
-        float center=inkDepth(uv),ao=0.;
+        float center=eyeDepth(depth),ao=0.;
+        const float radius=.022, depthScale=150./149.9;
+        // Keep the original shading of the local plane. A distant silhouette
+        // cutting into that plane must not erase it and stamp a bright copy.
+        vec2 slope=vec2(dFdx(center),dFdy(center))/texel*radius*depthScale;
+        // In the orthographic view, one screen height spans two NDC units.
+        // Keep contact shadows within their reach at the reference 21.6-unit
+        // framing, even when the player zooms out to survey an entire floor.
+        float reach=basinView==1 ? min(1.,21.6/(2.*length(inverseViewProjection[1].xyz))) : 1.;
+        // Rotate only the contact probes per pixel. Fixed offsets repeat the
+        // outline of the legs. A time-independent angle avoids flicker.
+        float turn=6.2831853*noise;
+        mat2 spin=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
         int lamps=lanternMask(uv);
         vec3 c=basinLinear(uv,lamps),glow=vec3(0.);
         for(int i=0;i<12;i++){
             float a=float(i)*2.39996;
-            vec2 tap=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/12.)*ratio;
+            vec2 disk=vec2(cos(a),sin(a))*sqrt((float(i)+.5)/12.);
+            vec2 tap=disk*ratio;
             if(coc>.03)c+=basinLinear(uv+tap*.012*coc,lamps);
             glow+=max(vec3(0.),basinLinear(uv+tap*.025,lamps)-.68);
-            float diff=(center-inkDepth(uv+tap*.022))*(150./149.9);
-            ao+=smoothstep(.07,.38,diff)*(1.-smoothstep(.47,2.,diff));
+            vec2 probe=(spin*disk)*ratio*reach;
+            float diff=(center-inkDepth(uv+probe*radius))*depthScale;
+            ao+=canyonOcclusion(-dot(slope,tap))
+                +max(0.,canyonOcclusion(diff)-canyonOcclusion(-dot(slope,probe)));
         }
         c/=coc>.03?13.:1.;
         c*=1.-min(.47,ao*.09);

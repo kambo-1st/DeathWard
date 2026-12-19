@@ -816,6 +816,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     if (!particlesAttempted_) { particlesAttempted_ = true; missionEffects_.load(); }
     westernScene_.prepare(run.arena);
     westernScene_.setPlayerOcclusion(camera, run.player.position);
+    barricades.prepare(run,westernScene_);
     westernScene_.setVisualStyle(visualStyle);
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
@@ -1028,6 +1029,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             lanternPostModel_.draw(MatrixTranslate(p.x,0,p.z),shader,shadowMap);
     };
     auto solids = [&](bool depthOnly) {
+        barricades.drawSolids();
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cupFallback(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
         // Lit fuse effects and blast rings remain separate from these solid passes.
@@ -1376,6 +1378,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawCollectibleModels(meshDepth,{});
         drawFlyHelpers(meshDepth,{});
         drawCampfires(meshDepth,{});
+        barricades.drawWheels(meshDepth,{});
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
         drawBatteries(meshDepth,{});drawKeys(meshDepth,{});drawDonations(meshDepth,{});
@@ -1520,7 +1523,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             const auto at = run.arena.isCanyonFloor()?mul(add(gate.min,gate.max),.5f):(end==0?passage.from:passage.to);
             const Color color = passage.locked ? Gold : passage.closed(end) ? Rust : Teal;
             if (passage.closed(end)&&!passage.concealed()) {
-                if (canyon) {
+                if (canyon && !(run.arena.isCanyonJunction() && westernScene_.loaded() && passage.sealed[end])) {
                     auto veil = color;
                     veil.a = 65;
                     DrawCubeV(mul(add(passage.gates[size_t(end)].min, passage.gates[size_t(end)].max), .5f),
@@ -1541,6 +1544,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         shadow(chest.position,chestGeometry::ShadowRadius);
     drawShopCarts(lighting.actorShader(),lighting.texture());
     drawCampfires(lighting.actorShader(),lighting.texture());
+    barricades.drawWheels(lighting.actorShader(),lighting.texture());
     drawChests(lighting.actorShader(),lighting.texture());
     drawBatteries(lighting.actorShader(),lighting.texture());drawKeys(lighting.actorShader(),lighting.texture());drawDonations(lighting.actorShader(),lighting.texture());
     for(const auto &supply:run.chestSupplies)if(supply.bomb&&supply.room==run.room&&!pickupModels_.ready(PickupModels::Dynamite)) {
@@ -2074,6 +2078,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         DrawLine3D(run.player.position, run.player.aim, Teal);
     }
     missionEffects_.draw(camera);
+    barricades.drawEffects(camera,missionEffects_.canyonGlow());
     lighting.beginPrimitives();
     rlDisableDepthMask();
     for(const auto &prop:run.arena.breakables)

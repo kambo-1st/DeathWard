@@ -14,6 +14,7 @@
 #include "canyon_camera_checks.hpp"
 #include "canyon_dust_checks.hpp"
 #include "canyon_camp_checks.hpp"
+#include "canyon_barricade_checks.hpp"
 #include "canyon_atlas_checks.hpp"
 #include "canyon_mine_checks.hpp"
 #include "canyon_expedition_checks.hpp"
@@ -525,6 +526,12 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && std::string_view(argv[1])=="--hub-palette") {
             hubPalette(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string_view(argv[1])=="--barricades") {
+            junction::barricades(directory,argc>2 ? argv[2] : "");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

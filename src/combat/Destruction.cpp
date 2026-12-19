@@ -219,7 +219,10 @@ void Simulation::resolveExplosion(const Event &e) {
         e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb||e.demolition==Demolition::SourceTnt);
     const bool discovered=!secretEntrances.empty();
     for(size_t i:secretEntrances) {
-        auto &door=arena.passages[i];door.discovered=true;door.sealed={false,false};
+        auto &door=arena.passages[i];door.discovered=true;
+        // Discovering an old mine removes its cover. In the canyon its
+        // combat seal stays until victory, like the other exits.
+        if(!arena.isCanyonJunction())door.sealed={false,false};
         const auto &gate=door.gates[door.rooms[0]==room?0:1];
         particleEffect(ParticleEffect::Stone,mul(add(gate.min,gate.max),.5f),{0,1,0},1);
     }

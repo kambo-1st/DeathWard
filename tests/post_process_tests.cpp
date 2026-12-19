@@ -9,6 +9,50 @@ void check(bool condition, const char *message) {
     if (!condition)
         throw std::runtime_error(message);
 }
+void verifyCanyonContact(dw::PostProcess &post, float zoom) {
+    // A tall silhouette on sloping screen depth used to leave several bright
+    // copies of its top edge on the ground, even with a stationary camera.
+    const float span = 21.6f * 165 / zoom;
+    const Camera3D camera{{0, 12, 12}, {}, {0, 1, 0}, span, CAMERA_ORTHOGRAPHIC};
+    auto render = [&](bool actor) {
+        BeginDrawing();
+        post.begin(BLACK, 17, false, dw::VisualStyle::Original, true);
+        BeginMode3D(camera);
+        post.sandstorm(0, 0);
+        DrawPlane({}, {40, 40}, {170, 140, 110, 255});
+        if (actor)
+            DrawCube({0, 1.5f, 0}, 2, 3, 1, {70, 60, 50, 255});
+        EndMode3D();
+        post.end();
+        rlDrawRenderBatchActive();
+        Image frame = LoadImageFromScreen();
+        EndDrawing();
+        return frame;
+    };
+    Image ground = render(false), actor = render(true);
+    auto darkening = [&](Vector3 edge, bool above) {
+        const auto p = GetWorldToScreen(edge, camera);
+        int sum = 0, samples = 0;
+        for (int offset = 3; offset <= 8; ++offset)
+            for (int along = -5; along <= 5; ++along) {
+                const int x = int(p.x) + (above ? along : offset);
+                const int y = int(p.y) + (above ? -offset : along);
+                sum += int(GetImageColor(ground, x, y).g) - int(GetImageColor(actor, x, y).g);
+                ++samples;
+            }
+        return float(sum) / samples;
+    };
+    const float above = darkening({0, 3, -.5f}, true), beside = darkening({1, .35f, .5f}, false);
+    UnloadImage(ground);
+    UnloadImage(actor);
+    std::cout << "Canyon contact at " << zoom << "% above=" << above << " beside base=" << beside << '\n';
+    check(std::abs(above) < 1, "distant silhouette must not stamp the ground above the actor");
+    // At 25% even the first pixel in the 3–8 px band is beyond contact range.
+    if (zoom == 25)
+        check(std::abs(beside) < 1, "contact shadows must stay local when zooming out");
+    if (zoom >= 100)
+        check(beside > 3, "the base of the actor still darkens nearby ground");
+}
 void verifyOutlines(dw::PostProcess &post) {
     const int w = GetScreenWidth(), h = GetScreenHeight();
     const Camera3D camera{{0, 0, 8}, {0, 0, 0}, {0, 1, 0}, 45, CAMERA_PERSPECTIVE};
@@ -135,6 +179,8 @@ void verify(dw::PostProcess &post) {
           "depth fog and blur leave UI pixels unchanged");
     UnloadImage(frame);
     verifyOutlines(post);
+    for (float zoom : {25.f, 50.f, 100.f, 165.f, 500.f})
+        verifyCanyonContact(post, zoom);
 }
 } // namespace
 int main() {

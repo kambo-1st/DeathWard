@@ -79,6 +79,7 @@ struct WesternPlacement {
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
 class WesternScene {
+    friend class CanyonBarricades;
     friend struct CanyonCliffCapture;
     friend struct CanyonCameraChecks;
     friend struct CanyonLightCheck;

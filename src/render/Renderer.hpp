@@ -19,6 +19,7 @@
 #include "render/PostProcess.hpp"
 #include "render/TownScene.hpp"
 #include "render/WesternScene.hpp"
+#include "render/CanyonBarricades.hpp"
 #include "render/ChestModel.hpp"
 #include "render/CampfireModel.hpp"
 #include "render/ShopCartModel.hpp"
@@ -37,6 +38,7 @@ class Renderer {
     bool artPoc = false;
     VisualStyle visualStyle = VisualStyle::Original;
     int shotSize = 35;
+    CanyonBarricades barricades;
     void setSandstormStrength(float strength) { sandstormStrength_=std::clamp(strength,0.f,1.f); }
     bool keyModelReady() const { return keyModel_.ready(); }
     bool mainFontReady() const { return mainFont_.ready(); }
@@ -96,6 +98,7 @@ class Renderer {
         pedestalModel_.unload();
         lanternPostModel_.unload();
         canoeModel_.unload();
+        barricades.unload();
         shopDebrisModel_.unload();
         storyPropModels_.unload();
         bombModels_.unload();

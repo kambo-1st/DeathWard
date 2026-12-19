@@ -21,7 +21,10 @@ void Simulation::updateYellowPlate(float dt) {
         // before the completion dispatcher. Leaving contact does not cancel it.
         plate.elapsed+=dt;if(plate.elapsed+1e-7<5.0/30)return;
         plate.phase=Phase::Pending;checkpointNeeded=true;
-        if(plate.outcome.combat){roomClear=false;arena.sealRoom(room);announce("YELLOW PLATE / AMBUSH",3);}
+        if(plate.outcome.combat) {
+            if(arena.isCanyonJunction()){roomEnteredAt=stats.duration;roomClearedAt=-10;}
+            roomClear=false;arena.sealRoom(room);announce("YELLOW PLATE / AMBUSH",3);
+        }
         else announce("YELLOW PLATE / TRIGGERED",3);
     }
     while(plate.delivered<plate.outcome.count) {

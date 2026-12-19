@@ -152,12 +152,35 @@ inline void mineReview(const std::filesystem::path &directory,const std::filesys
         require(game.mineMapActive() && mini()==marked && game.run->arena.canyon==terrain,"restore without rebuilding");
         std::cout<<"PASS 11 rooms, test chest seed "<<seed<<", two mine symbols, fog, reveal, key, live switch"<<std::endl;
     }
+    bool combatMine=false;
     for(int room:{first,second}) {
         const std::string label=room==first?"mine":"deep";
         const int link=game.run->arena.rooms[room].passages.front();
         auto gate=[&]() -> const Passage& {return game.run->arena.passages.at(link);};
         const int side=gate().rooms[0]==room?1:0,host=gate().rooms[side];
         game.run->jumpDebug(host);
+        if(!combatMine && !game.run->roomClear && game.run->roomThreats()) {
+            auto fight=std::make_unique<Simulation>(*game.run);
+            auto &portal=fight->arena.passages[link];
+            const auto entrance=fight->arena.doorApproach(link,side);
+            fight->player.position=entrance;
+            fight->godMode=true;
+            fight->inventoryBombTuning=InventoryBombTuning{};
+            fight->inventoryBombTuning->damage=1;
+            require(!CanyonBarricades::visible(portal,*fight) && fight->placeDynamite(),"no sealed mine spoiler");
+            for(int i=0;i<110;++i)fight->step({});
+            require(portal.discovered && !fight->roomClear && portal.sealed[side] &&
+                    CanyonBarricades::visible(portal,*fight) && !fight->useDoor(link,side),"discovery preserves combat seal");
+            Input dash;
+            dash.movement=mul(portal.mineFacing[side],-1);dash.dodge=true;
+            for(int i=0;i<16;++i)fight->step(dash);
+            require(fight->room==host && !portal.open(),"cannot dash through a sealed mine");
+            fight->clearRoomDebug();
+            fight->player.position=entrance;
+            require(portal.open() && fight->useDoor(link,side) && fight->room==room,"mine opens after victory");
+            combatMine=true;
+            std::cout<<"PASS discovered mine seals during combat and reopens after victory"<<std::endl;
+        }
         game.run->clearRoomDebug();
         game.run->messageTime=0;
         require(game.run->roomClear,"host clear");
@@ -173,6 +196,7 @@ inline void mineReview(const std::filesystem::path &directory,const std::filesys
             }
             require(!arena.blocked(approach(end),.6f),"clear approach");
         }
+        if(room==second)require(combatMine,"hostile mine witness");
         const auto outside=approach(side);
         std::cout<<"MINE room "<<room<<" host "<<host<<" link "<<link<<" outside "<<outside.x<<","<<outside.z
                  <<" inside "<<approach(1-side).x<<","<<approach(1-side).z<<std::endl;
