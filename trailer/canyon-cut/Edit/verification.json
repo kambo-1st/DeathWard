@@ -1,0 +1,182 @@
+{
+  "checkpoint": "d69aea8e",
+  "sha256": "363c4a1136820171a262e3176ebb014d95f3f11adc9dffbce4d2b2018d86ae78",
+  "frames": 900,
+  "seconds": 30,
+  "live_shots": 27,
+  "weather": [
+    "02-spiders",
+    "20-stampede",
+    "27-crossfire"
+  ],
+  "anchors": 22,
+  "max_error_ms": 16.213151927434666,
+  "lufs": -16.06,
+  "dBTP": -4.48,
+  "events": 134,
+  "player_shots": 36,
+  "clips": [
+    {
+      "shot": "01-demolition",
+      "start": 0,
+      "frames": 41,
+      "source_frames": 55
+    },
+    {
+      "shot": "02-spiders",
+      "start": 41,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "train",
+      "start": 68,
+      "frames": 28,
+      "source_frames": 60
+    },
+    {
+      "shot": "04-stampede",
+      "start": 96,
+      "frames": 26,
+      "source_frames": 40
+    },
+    {
+      "shot": "05-boat",
+      "start": 122,
+      "frames": 42,
+      "source_frames": 56
+    },
+    {
+      "shot": "06-burrows",
+      "start": 164,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "07-treasure",
+      "start": 191,
+      "frames": 28,
+      "source_frames": 42
+    },
+    {
+      "shot": "08-swarm",
+      "start": 219,
+      "frames": 40,
+      "source_frames": 54
+    },
+    {
+      "shot": "fort-merchant",
+      "start": 259,
+      "frames": 27,
+      "source_frames": 60
+    },
+    {
+      "shot": "10-spiders",
+      "start": 286,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "11-crossfire",
+      "start": 313,
+      "frames": 28,
+      "source_frames": 42
+    },
+    {
+      "shot": "12-bridge",
+      "start": 341,
+      "frames": 40,
+      "source_frames": 54
+    },
+    {
+      "shot": "camp",
+      "start": 381,
+      "frames": 28,
+      "source_frames": 60
+    },
+    {
+      "shot": "14-red-bees",
+      "start": 409,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "15-sentries",
+      "start": 436,
+      "frames": 41,
+      "source_frames": 55
+    },
+    {
+      "shot": "16-mesa",
+      "start": 477,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "17-spiders",
+      "start": 504,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "18-ravine",
+      "start": 531,
+      "frames": 28,
+      "source_frames": 42
+    },
+    {
+      "shot": "19-red-bees",
+      "start": 559,
+      "frames": 28,
+      "source_frames": 42
+    },
+    {
+      "shot": "20-stampede",
+      "start": 587,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "21-crossfire",
+      "start": 614,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "22-burrows",
+      "start": 641,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "23-boar",
+      "start": 668,
+      "frames": 41,
+      "source_frames": 55
+    },
+    {
+      "shot": "24-boat",
+      "start": 709,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "25-swarm",
+      "start": 736,
+      "frames": 28,
+      "source_frames": 42
+    },
+    {
+      "shot": "26-bluff",
+      "start": 764,
+      "frames": 27,
+      "source_frames": 41
+    },
+    {
+      "shot": "27-crossfire",
+      "start": 791,
+      "frames": 28,
+      "source_frames": 42
+    }
+  ]
+}

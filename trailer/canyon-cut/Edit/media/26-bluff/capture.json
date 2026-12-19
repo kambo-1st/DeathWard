@@ -1,0 +1,20 @@
+{
+  "name": "bluff",
+  "first": 42,
+  "stop": 83,
+  "options": {
+    "mode": "dodge",
+    "seed": 72,
+    "room": 3,
+    "frames": 83,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 256,
+    "yaw": -0.55,
+    "dx": 0,
+    "dz": 0,
+    "first": 42,
+    "stride": 1
+  },
+  "code": 0
+}

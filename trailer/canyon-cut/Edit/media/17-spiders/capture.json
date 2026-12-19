@@ -1,0 +1,23 @@
+{
+  "name": "spiders",
+  "first": 195,
+  "stop": 236,
+  "options": {
+    "mode": "combat",
+    "seed": 2,
+    "room": 1,
+    "frames": 236,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 330,
+    "yaw": 0.18,
+    "dx": 0,
+    "dz": 0,
+    "first": 195,
+    "stride": 1,
+    "storm": 0.85,
+    "storm-start": 2.3833333333333333,
+    "storm-end": 3.783333333333333
+  },
+  "code": 0
+}

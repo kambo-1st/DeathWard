@@ -1,0 +1,11 @@
+player -4 4
+prop tnt 0 0
+prop tnt 1.5 -1
+prop barrel 2.5 -3
+prop rock -3 -3
+prop rock 3 3
+enemy 12 0 0 -4
+enemy 12 0 4 -2
+enemy 12 0 4 2
+enemy 249 0 -1 -2
+enemy 249 0 1 4

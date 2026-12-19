@@ -1,0 +1,194 @@
+[
+  {
+    "name": "demolition",
+    "first": 61,
+    "stop": 116,
+    "output": "01-demolition",
+    "yaw": -0.12,
+    "zoom": 295
+  },
+  {
+    "name": "spiders",
+    "first": 72,
+    "stop": 113,
+    "output": "02-spiders",
+    "yaw": -0.48,
+    "zoom": 322
+  },
+  {
+    "name": "stampede",
+    "first": 63,
+    "stop": 103,
+    "output": "04-stampede",
+    "yaw": -0.28,
+    "zoom": 297
+  },
+  {
+    "name": "boat",
+    "first": 56,
+    "stop": 112,
+    "output": "05-boat",
+    "yaw": -0.12,
+    "zoom": 255
+  },
+  {
+    "name": "burrows",
+    "first": 36,
+    "stop": 77,
+    "output": "06-burrows",
+    "yaw": 0.43,
+    "zoom": 320
+  },
+  {
+    "name": "treasure",
+    "first": 10,
+    "stop": 52,
+    "output": "07-treasure",
+    "yaw": -0.46,
+    "zoom": 365
+  },
+  {
+    "name": "swarm",
+    "first": 5,
+    "stop": 59,
+    "output": "08-swarm",
+    "yaw": -0.17,
+    "zoom": 280
+  },
+  {
+    "name": "spiders",
+    "first": 9,
+    "stop": 50,
+    "output": "10-spiders",
+    "yaw": 0.47,
+    "zoom": 350
+  },
+  {
+    "name": "crossfire",
+    "first": 157,
+    "stop": 199,
+    "output": "11-crossfire",
+    "yaw": 0.23,
+    "zoom": 271
+  },
+  {
+    "name": "bridge",
+    "first": 0,
+    "stop": 54,
+    "output": "12-bridge",
+    "yaw": -0.21,
+    "zoom": 225
+  },
+  {
+    "name": "red-bees",
+    "first": 58,
+    "stop": 99,
+    "output": "14-red-bees",
+    "yaw": 0.37,
+    "zoom": 308
+  },
+  {
+    "name": "sentries",
+    "first": 41,
+    "stop": 96,
+    "output": "15-sentries",
+    "yaw": -0.21,
+    "zoom": 266
+  },
+  {
+    "name": "mesa",
+    "first": 13,
+    "stop": 54,
+    "output": "16-mesa",
+    "yaw": 0.12,
+    "zoom": 277
+  },
+  {
+    "name": "spiders",
+    "first": 195,
+    "stop": 236,
+    "output": "17-spiders",
+    "yaw": 0.18,
+    "zoom": 330
+  },
+  {
+    "name": "ravine",
+    "first": 13,
+    "stop": 55,
+    "output": "18-ravine",
+    "yaw": -0.48,
+    "zoom": 257
+  },
+  {
+    "name": "red-bees",
+    "first": 102,
+    "stop": 144,
+    "output": "19-red-bees",
+    "yaw": -0.56,
+    "zoom": 340
+  },
+  {
+    "name": "stampede",
+    "first": 122,
+    "stop": 163,
+    "output": "20-stampede",
+    "yaw": -0.16,
+    "zoom": 313
+  },
+  {
+    "name": "crossfire",
+    "first": 50,
+    "stop": 91,
+    "output": "21-crossfire",
+    "yaw": -0.46,
+    "zoom": 315
+  },
+  {
+    "name": "burrows",
+    "first": 141,
+    "stop": 182,
+    "output": "22-burrows",
+    "yaw": -0.55,
+    "zoom": 315
+  },
+  {
+    "name": "boar",
+    "first": 271,
+    "stop": 326,
+    "output": "23-boar",
+    "yaw": 0.32,
+    "zoom": 285
+  },
+  {
+    "name": "boat",
+    "first": 194,
+    "stop": 235,
+    "output": "24-boat",
+    "yaw": -0.63,
+    "zoom": 287
+  },
+  {
+    "name": "swarm",
+    "first": 178,
+    "stop": 220,
+    "output": "25-swarm",
+    "yaw": -0.37,
+    "zoom": 232
+  },
+  {
+    "name": "bluff",
+    "first": 42,
+    "stop": 83,
+    "output": "26-bluff",
+    "yaw": -0.55,
+    "zoom": 256
+  },
+  {
+    "name": "crossfire",
+    "first": 241,
+    "stop": 283,
+    "output": "27-crossfire",
+    "yaw": 0.18,
+    "zoom": 266
+  }
+]

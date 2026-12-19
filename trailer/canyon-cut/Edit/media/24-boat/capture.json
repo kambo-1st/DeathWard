@@ -1,0 +1,20 @@
+{
+  "name": "boat",
+  "first": 194,
+  "stop": 235,
+  "options": {
+    "mode": "boat",
+    "seed": 715,
+    "room": 0,
+    "frames": 235,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 287,
+    "yaw": -0.63,
+    "dx": 0,
+    "dz": 0,
+    "first": 194,
+    "stride": 1
+  },
+  "code": 0
+}

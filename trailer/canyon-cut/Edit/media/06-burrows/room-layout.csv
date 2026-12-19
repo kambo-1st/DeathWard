@@ -1,0 +1,9 @@
+kind,type,variant,x,z,hp,radius,model
+player,0,0,-4.94539,24.9071,6,.48,bandit
+rock,0,0,-4.94539,18.9071,1,0.85,owned_prop
+rock,0,0,3.05461,26.9071,1,0.85,owned_prop
+tnt,0,0,3.05461,19.9071,4,0.6,owned_prop
+enemy,244,0,-1.94539,20.9071,32,0.39,meerkat
+enemy,244,0,1.05461,21.9071,32,0.39,meerkat
+enemy,244,0,1.05461,24.9071,32,0.39,meerkat
+enemy,244,0,-1.94539,25.9071,32,0.39,meerkat

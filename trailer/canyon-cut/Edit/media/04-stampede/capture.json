@@ -1,0 +1,23 @@
+{
+  "name": "stampede",
+  "first": 63,
+  "stop": 103,
+  "options": {
+    "mode": "bait",
+    "seed": 715,
+    "room": 4,
+    "frames": 103,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 297,
+    "yaw": -0.28,
+    "dx": 0,
+    "dz": 0,
+    "first": 63,
+    "stride": 1,
+    "storm": 0.85,
+    "storm-start": 4.05,
+    "storm-end": 5.45
+  },
+  "code": 0
+}

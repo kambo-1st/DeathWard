@@ -1,0 +1,20 @@
+{
+  "name": "treasure",
+  "first": 10,
+  "stop": 52,
+  "options": {
+    "mode": "loot",
+    "seed": 715,
+    "room": 7,
+    "frames": 52,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 365,
+    "yaw": -0.46,
+    "dx": 0,
+    "dz": 0,
+    "first": 10,
+    "stride": 1
+  },
+  "code": 0
+}

@@ -1,0 +1,20 @@
+{
+  "name": "sentries",
+  "first": 41,
+  "stop": 96,
+  "options": {
+    "mode": "barrel",
+    "seed": 715,
+    "room": 1,
+    "frames": 96,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 266,
+    "yaw": -0.21,
+    "dx": 0,
+    "dz": 0,
+    "first": 41,
+    "stride": 1
+  },
+  "code": 0
+}

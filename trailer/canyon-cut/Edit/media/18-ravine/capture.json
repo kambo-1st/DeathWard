@@ -1,0 +1,20 @@
+{
+  "name": "ravine",
+  "first": 13,
+  "stop": 55,
+  "options": {
+    "mode": "dodge",
+    "seed": 715,
+    "room": 4,
+    "frames": 55,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 257,
+    "yaw": -0.48,
+    "dx": 0,
+    "dz": 0,
+    "first": 13,
+    "stride": 1
+  },
+  "code": 0
+}

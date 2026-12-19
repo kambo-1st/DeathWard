@@ -1,0 +1,20 @@
+{
+  "name": "red-bees",
+  "first": 102,
+  "stop": 144,
+  "options": {
+    "mode": "dodge",
+    "seed": 72,
+    "room": 1,
+    "frames": 144,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 340,
+    "yaw": -0.56,
+    "dx": 0,
+    "dz": 0,
+    "first": 102,
+    "stride": 1
+  },
+  "code": 0
+}

@@ -1,0 +1,20 @@
+{
+  "name": "boar",
+  "first": 271,
+  "stop": 326,
+  "options": {
+    "mode": "dodge",
+    "seed": 9,
+    "room": 4,
+    "frames": 326,
+    "width": 1920,
+    "height": 1080,
+    "zoom": 285,
+    "yaw": 0.32,
+    "dx": 0,
+    "dz": 0,
+    "first": 271,
+    "stride": 1
+  },
+  "code": 0
+}
