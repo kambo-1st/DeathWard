@@ -357,17 +357,17 @@ The [entrance](reports/dust-devils/plants/entrance-roughshod.png) also has a sto
 
 ### Temple Pass
 
-Start a fresh nine-room floor with `./build/deathward --short-dev --canyon-floor --seed 3`. Leave the entrance toward the upper right. Climb the lantern-lined stairs into **2**, clear the fight and follow the paving through the arch. Turn toward the upper left and descend into **6**. Both stairways close at the foot during the fight. You can return over the plateau after clearing the far room. Seed **13** approaches from the other side.
+Start a fresh nine-room floor with `./build/deathward --short-dev --canyon-floor --seed 3`. Leave the entrance toward the upper right. Climb the worn stone road between the lanterns into **2**, clear the fight and follow the paving through the arch. Turn toward the upper left and descend into **6**. Rockfalls seal both paths at the foot during the fight. You can return over the plateau after clearing the far room. Seed **13** approaches from the other side.
 
-On floors with 9–14 rooms the generator can raise one ordinary two-exit bend with clear approaches to the south and west. The room count and connections stay the same. The generator reserves the outer banks and, on interior river seeds, the entrance routes for water and canoe landings. It makes the same reservations with rivers disabled so the pass stays put when you toggle water or resize the floor. Some layouts have no suitable bend. The 15-room floor keeps the original Sun Temple with one staircase.
+On floors with 9–14 rooms the generator can raise one ordinary two-exit bend with clear approaches to the south and west. The room count and connections stay the same. The generator reserves the outer banks and, on interior river seeds, the entrance routes for water and canoe landings. It makes the same reservations with rivers disabled so the pass stays put when you toggle water or resize the floor. Some layouts have no suitable bend. The 15-room floor keeps Sun Temple with one paved approach.
 
-Run `./build/deathward_gds_tests --temple-pass` for the two-way movement, combat and checkpoint tests. Add a directory argument to save in-game screenshots on a machine with a display. For the WASD test, run `./build/deathward --headless --autoplay-floor --seed 13 --output build/temple-pass`. Autoplay computes short steering targets along the generated approach to handle the diagonal stretch before the stairs. No manual waypoints are needed.
+Run `./build/deathward_gds_tests --temple-pass` for the two-way movement, combat and checkpoint tests. Add a directory argument to save in-game screenshots on a machine with a display. For the WASD test, run `./build/deathward --headless --autoplay-floor --seed 13 --output build/temple-pass`. Autoplay computes short steering targets along the generated approach to handle the diagonal stretch before the climb. No manual waypoints are needed.
 
 ### Elevated room size
 
 On a generated canyon floor, open **Esc → Game Tuning → Rooms → Size and routes → Elevated room size**. Type a whole percentage from **75** to **150**. Choose **Apply & rebuild floor** to return to the entrance with the same seed and player build. This resets the floor's encounters and pickups. A live-only Apply leaves the size edit pending.
 
-The percentage controls width and depth together for **Temple Pass**, **Sun Temple**, **Signal Ridge** and **Smuggler's Perch**. The cliffs, paving, cover and spawn points follow the new footprint. The stair width, climb, elevation and central trestle stay fixed. The ordinary **Room size** control is independent. A site that lacks clearance for enlargement keeps its original size. Select the field to see each room's applied percentage.
+The percentage controls width and depth together for **Temple Pass**, **Sun Temple**, **Signal Ridge** and **Smuggler's Perch**. The cliffs, paving, cover and spawn points follow the new footprint. The width and grade of the approaches, plateau height and central trestle stay fixed. The ordinary **Room size** control is independent. A site that lacks clearance for enlargement keeps its original size. Select the field to see each room's applied percentage.
 
 Use the field's **Reset** button or enter **100**, then rebuild to restore the original size. Experiments saved in Game Tuning carry `canyon.elevated_size` through `--overrides`. The default is omitted from the JSON, so older experiments use 100% as well.
 
@@ -375,13 +375,15 @@ Run `./build/deathward_gds_tests --elevated-size` to test both approaches at 75%
 
 ### Five elevated fights
 
+**Signal Ridge** and **Smuggler’s Perch** have natural sand slopes with eroded banks. At **Sun Temple** and both entrances to **Temple Pass**, the paving continues over the rim and disappears into the sand partway down. Look for paired lanterns at the top. The central trestle keeps its wooden stairs, chute and timber barricades.
+
 Use the [15-room experiment](reports/dust-devils/floor/fifteen.json) to play all five. The experiment sets ordinary groups to 2×. Lower **Enemy population** to 1 in Game Tuning for a quieter review.
 
 ```sh
 ./build/deathward --short-dev --canyon-floor --seed 42 --overrides docs/reports/dust-devils/floor/fifteen.json --fps-cap 60
 ```
 
-On this map the bridge is between **3** and **4**, above the road between **5** and **6**. For the other three lookouts, take **1 → 2**. The west stairs in **2** lead to **10** (Smuggler’s Perch). Return to **2**, go north to **7** and climb to **9** (Signal Ridge). Return to **7**, head west to **8** and climb to **11** (Sun Temple). All three stairways work in both directions. Open **M** and select **Dev Reveal Map** to see the entire route.
+On this map the bridge is between **3** and **4**, above the road between **5** and **6**. For the other three lookouts, take **1 → 2**. The sandy path west from **2** leads to **10** (Smuggler’s Perch). Return to **2**, go north to **7** and climb to **9** (Signal Ridge). Return to **7**, head west to **8** and climb to **11** (Sun Temple). All three paths work in both directions. Open **M** and select **Dev Reveal Map** to see the entire route.
 
 Changing the room count changes the layout. The bridge pair is always present. Floors with 13, 14 and 15 rooms include one, two and three dead-end lookouts respectively. With a fixed room count and seed, changing the room size preserves the selected connections. The [lookout report](reports/dust-devils/lookouts/README.md) includes the map, captures and automated checks.
 

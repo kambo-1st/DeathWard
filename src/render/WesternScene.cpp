@@ -1,3 +1,4 @@
+#include "render/CanyonSlope.hpp"
 #include "render/WesternScene.hpp"
 #include "render/CanyonLight.hpp"
 #include "render/PostProcess.hpp"
@@ -411,7 +412,7 @@ void WesternScene::generate(const Arena &arena) {
                     const float yaw=r.turn()?Pi*.5f:0;
                     const float h=r.profile.height;
                     for(int stair=0;stair<r.stairCount();++stair)for(int side:{-1,1})
-                        lantern(r.stairWorld(stair,side*C::Rise::HalfWidth,h+1.03f,r.lip()),.7f,r.room,
+                        lantern(r.stairWorld(stair,side*canyonSlope::LanternOffset,h+1.03f,r.lip()),.7f,r.room,
                                 stair?-Pi*.5f:yaw);
                     dressLookout(r,arena.visualSeed,[&](MesaAnchor a) {
                         detail(r.room,r.world(a.local.x,h,a.local.z),yaw,a);
@@ -462,15 +463,14 @@ void WesternScene::generate(const Arena &arena) {
                             const Vector3 half{w*.5f,height*.5f,depth*.5f};
                             placements_.push_back({WesternAsset::Sandstone,{sub(p,half),add(p,half)},0,false,r.room});
                         };
-                        // Add or remove rows, keeping the walkway and the
-                        // stairs at the same width on a smaller plateau.
+                        // Add or remove rows, keeping the road at the
+                        // same width on a smaller plateau.
                         const auto post=canyonEncounter::TemplePost;
                         for(int side:{-1,1}) {
-                            for(int j=-int(std::round(10*r.scale));j<=int(std::round(5*r.scale));++j)
+                            for(int j=-int(std::round(10*r.scale));j<=canyonSlope::lastRow(r,0);++j)
                                 block(side*.83f,.015f,j*1.1f,1.59f,.055f,1.04f);
-                            // Leave space for the west landing board.
-                            if(r.west>=0)for(int j=0;2.2f+j*1.1f<=r.lip()-1.05f;++j)
-                                block(-2.2f-j*1.1f,.015f,r.turnZ()+side*.83f,1.04f,.055f,1.59f);
+                            if(r.west>=0)for(int j=2;j<=canyonSlope::lastRow(r,1);++j)
+                                block(-j*1.1f,.015f,r.turnZ()+side*.83f,1.04f,.055f,1.59f);
                             for(int j=0;j<3;++j) block(side*2.85f*r.scale,.28f+j*.55f,-11.5f*r.scale,1.23f,.56f,1.2f);
                             lantern(r.site(side*2.85f,h+1.68f,-11.5f),1,r.room,yaw);
                             for(int j=0;j<5;++j) block(side*post.x*r.scale,.36f+j*.72f,post.y*r.scale,1.4f,.72f,1.4f);

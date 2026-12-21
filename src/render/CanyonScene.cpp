@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "render/ActorVisibility.hpp"
 #include "render/CanyonLight.hpp"
+#include "render/CanyonSlope.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "world/PitGeometry.hpp"
 #include "world/CanyonCliff.hpp"
@@ -44,6 +45,7 @@ in vec3 tint;
 in float shore;
 uniform sampler2D texture0;
 uniform int terrainUnderlay;
+uniform vec2 canyonFloorUV;
 uniform int terracedCliffs;
 uniform int linearTrestle;
 out vec4 finalColor;
@@ -54,9 +56,21 @@ void main() {
         // Trestle timber and hardware use the Synty swatches at unit gain.
         // The narrow rim stitches have no stable winding after projection.
         // Use the same upward lighting as the adjacent plateau.
-        vec3 face = (gl_FrontFacing || uv.x < -2.5) ? n : -n;
+        bool slope = uv.x < -3.5;
+        vec3 face = (gl_FrontFacing || (!slope && uv.x < -2.5)) ? n : -n;
         float gain = uv.x < -1.5 ? uv.y : 1.;
         vec3 lit = cliffSurface(face,world,tint,gain,canyonVisibility(world,n));
+        // Blend the sandstone toe into the same textured soil as the
+        // clearing. Keep paving and the lantern plinths on the rock shader.
+        if (slope && world.y < 1.6) {
+            float blend = smoothstep(.04,1.28,world.y*(1.+.31*(groundNoise(world.xz*1.7)-.5)));
+            vec3 soil = texture(texture0,canyonFloorUV).rgb*canyonSandTint;
+            vec3 base = worldSurfaceColor(groundSurface(soil,world));
+            vec3 up = vec3(0,1,0);
+            vec3 earth = canyonLitAlbedo(up,world,canyonSoil(base,1.),missionVisibility(world,up))
+                       + base*missionFireLight(world,n);
+            lit = mix(earth,lit,blend);
+        }
         finalColor = playerOcclusionSurface(world,vec4(lit,1.));
         if(linearTrestle!=0)finalColor.rgb=cliffLinear(lit)*finalColor.a;
         return;
@@ -214,6 +228,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
             }
         }
     }
+    SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"canyonFloorUV"),&sandUv,SHADER_UNIFORM_VEC2);
     terrainShader_.locs[SHADER_LOC_MAP_METALNESS] = GetShaderLocation(terrainShader_, "shadowMap");
     terrainShader_.locs[SHADER_LOC_MAP_OCCLUSION] = GetShaderLocation(terrainShader_, "groundSoil");
     using Triangle = std::array<Vector3, 3>;
@@ -337,7 +352,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
             }
     auto makeMesh = [&](const std::vector<Triangle> &input,bool cutUnderlay=false,
                         const std::vector<Color> *palette=nullptr, const std::vector<float> *gain=nullptr,
-                        size_t stitches=0,bool dynamic=false) {
+                        size_t stitches=0,bool dynamic=false,size_t sandFaces=0) {
         std::vector<Triangle> clipped;
         if(cutUnderlay)for(const auto &t:input){auto pieces=cutPits(t,openings);clipped.insert(clipped.end(),pieces.begin(),pieces.end());}
         const auto &triangles=cutUnderlay?clipped:input;
@@ -355,7 +370,8 @@ void WesternScene::generateCanyon(const Arena &arena) {
             const auto normal = stitch ? Vector3{0,1,0} : Vector3Normalize(Vector3CrossProduct(sub(b, a), sub(c, a)));
             const bool rock = std::max({a.y, b.y, c.y}) > .15f;
             const bool cap = normal.y > .72f;
-            const auto uv = gain ? Vector2{stitch?-3.f:-2.f,gain->at(size_t(vertex/3))} :
+            const float material = size_t(vertex/3)<sandFaces ? -4.f : stitch ? -3.f : -2.f;
+            const auto uv = gain ? Vector2{material,gain->at(size_t(vertex/3))} :
                             palette ? Vector2{-1,0} : rock ? (cap ? capUv : wallUv) : sandUv;
             const auto center=mul(add(add(a,b),c),1.f/3);
             const bool pitFace=std::min({a.y,b.y,c.y}) < -1.f&&std::any_of(openings.begin(),openings.end(),[&](const auto &pit){return center.x>=pit.min.x-.001f&&center.x<=pit.max.x+.001f&&center.z>=pit.min.z-.001f&&center.z<=pit.max.z+.001f;});
@@ -465,10 +481,10 @@ void WesternScene::generateCanyon(const Arena &arena) {
         auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,
                                      arena.visualSeed,&stairs,&chute);
         auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false,
-                        Approach approach=Approach::None,size_t stitches=0) {
+                        Approach approach=Approach::None,size_t stitches=0,size_t sandFaces=0) {
             TerrainChunk chunk;
             chunk.sandstone=mesa;
-            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr,stitches);
+            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr,stitches,false,sandFaces);
             const auto bounds=GetMeshBoundingBox(chunk.mesh);
             chunk.bounds={bounds.min,bounds.max};
             chunk.rock=chunk.elevated=true;
@@ -481,14 +497,17 @@ void WesternScene::generateCanyon(const Arena &arena) {
             for(const auto &side:sides)append(side,false,false,Approach::Guard);
         };
         const auto &crossing=*canyonAppearance_->crossing;
+        std::vector<Triangle> rock;
+        if(canyonAppearance_->ford || !crossing.rises.empty()) {
+            const auto &asset=assets_[size_t(WesternAsset::RockA)];
+            rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
+        }
         if(canyonAppearance_->ford) {
             const auto &cliff=canyonAppearance_->spillwayCliff;
             if(!cliff.triangles.empty()) {
                 append(cliff,true);
                 spillwayBounds=terrain_.back().bounds;
             }
-            const auto &asset=assets_[size_t(WesternAsset::RockA)];
-            const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
             append(crossingArt::fordMesh(parts,rock,*canyonAppearance_,arena.visualSeed,[&](Vector3 p,float size){
                 crossingLanterns_.push_back({p,size});
             },&riverMotion_),false);
@@ -506,9 +525,8 @@ void WesternScene::generateCanyon(const Arena &arena) {
         for (const auto &rise:crossing.rises) {
             plateau(rise.mesh);
             for(int stair=0;stair<rise.stairCount();++stair) {
-                crossingArt::Guards guards;
-                const auto boards=crossingArt::approach(parts,crossing,&rise,false,&guards,stair);
-                incline(boards,guards);
+                const auto path=canyonSlope::build(rise,stair,rock);
+                append(path.mesh,true,false,Approach::Surface,0,path.sandFaces);
             }
             append(crossingArt::flag(parts,crossing,&rise),false);
         }

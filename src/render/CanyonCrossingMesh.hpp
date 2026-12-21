@@ -212,18 +212,13 @@ inline Section flag(const Parts &parts,const C &crossing,const C::Rise *rise=nul
     return result;
 }
 
-// main.js buildTrestle() and lookout(). All sections point downhill in
-// local +Z, then rotate onto the actual stair approach in the survey.
+// The central trestle retains its timber stairs and one-way chute.
 using Guards=std::array<Section,2>;
-inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise,bool slide=false,
-                        Guards *guards=nullptr,int stair=0) {
-    const bool temple=rise && rise->kind==9;
-    const float h=rise?rise->profile.height:crossing.height(slide?C::East:C::West);
-    const float lip=rise?rise->lip():C::Ledge,run=rise?C::Rise::Run:C::Run;
-    const float half=rise?C::Rise::HalfWidth:1.62f;
+inline Section approach(const Parts &parts,const C &crossing,bool slide=false,Guards *guards=nullptr) {
+    const float h=crossing.height(slide?C::East:C::West);
+    constexpr float lip=C::Ledge,run=C::Run,half=1.62f;
     const float length=std::hypot(h,run),s=h/length,c=run/length;
     auto world=[&](Vector3 p){
-        if(rise)return rise->stairWorld(stair,p.x,p.y,p.z);
         return slide ? Vector3{C::Offset+p.x,p.y,p.z}:Vector3{-C::Offset-p.x,p.y,-p.z};
     };
     Section result;
@@ -240,7 +235,7 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         for(const auto &f:piece.triangles)
             target->add(fit(f[0]),fit(f[1]),fit(f[2]),color);
     };
-    const Color oak{102,52,37,255},pine=rise?Color{191,118,63,255}:Color{188,112,55,255};
+    const Color oak{102,52,37,255},pine{188,112,55,255};
     if(slide) {
         using namespace canyonBoards;
         for(int k=-3;k<=3;++k)
@@ -259,16 +254,11 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
                 result.add(mark(f[0]),mark(f[1]),mark(f[2]),{255,207,110,255});
         }
     } else {
-        const int steps=rise?CanyonFooting::LookoutSteps:CanyonFooting::WestSteps;
-        if(rise)timber(parts.tread,oak,{0,h-.045f,CanyonFooting::LandingCentre+(lip-C::Rise::Lip)},
-                       {half*2,.15f,CanyonFooting::LandingDepth});
+        constexpr int steps=CanyonFooting::WestSteps;
         for(int j=0;j<steps;++j) {
             const float top=h*(1-float(j)/steps);
-            const Color paint=temple?(j%2?Color{228,158,98,255}:Color{208,139,83,255}):
-                rise?(j%2?pine:Color{169,88,50,255}):(j%3?pine:Color{159,84,42,255});
-            timber(parts.tread,paint,{0,temple?top*.5f:top-(rise?.09f:.11f),lip+(j+.5f)*run/steps},
-                   {rise?half*2:3.22f,temple?top:rise?.18f:.21f,
-                    rise?run/steps-CanyonFooting::LookoutGap:CanyonFooting::WestDepth});
+            timber(parts.tread,j%3?pine:Color{159,84,42,255},{0,top-.11f,lip+(j+.5f)*run/steps},
+                   {3.22f,.21f,CanyonFooting::WestDepth});
         }
     }
     for(int side:{-1,1}) {
@@ -276,18 +266,14 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         // rail and the boards under the player in the opaque draw pass.
         if(guards)target=&(*guards)[side>0?1:0];
         const float x=side*half;
-        const int intervals=rise?2:3;
+        constexpr int intervals=3;
         for(int i=0;i<=intervals;++i) {
             const float t=float(i)/intervals,y=h*(1-t),z=lip+t*run;
-            if(rise)timber(parts.post,oak,{x,y+.36f,z},{.2f,1.33f,.2f});
-            else {
-                timber(parts.post,oak,{x,(y+.93f)*.5f,z},{.18f,y+1.12f,.18f});
-                timber(parts.tread,{56,34,42,255},{x,y+.82f,z},{.21f,.11f,.21f});
-            }
+            timber(parts.post,oak,{x,(y+.93f)*.5f,z},{.18f,y+1.12f,.18f});
+            timber(parts.tread,{56,34,42,255},{x,y+.82f,z},{.21f,.11f,.21f});
         }
-        for(float offset:{rise?-.22f:-.23f,rise?.84f:.8f})
-            timber(parts.tread,rise&&offset>0?pine:oak,{x,h*.5f+offset,lip+run*.5f},
-                   {.17f,offset<0?.34f:rise?.14f:.15f,length+(rise?0:.11f)},true);
+        for(float offset:{-.23f,.8f})
+            timber(parts.tread,oak,{x,h*.5f+offset,lip+run*.5f},{.17f,offset<0?.34f:.15f,length+.11f},true);
     }
     return result;
 }
@@ -295,8 +281,8 @@ inline Parts load(const std::filesystem::path &file,const C &crossing,uint64_t s
                   Guards *stairs=nullptr,Guards *chute=nullptr) {
     auto parts=loadPieces(file,crossing);
     parts.deck=trestle(parts,crossing,seed);
-    parts.stairs=approach(parts,crossing,nullptr,false,stairs);
-    auto slide=approach(parts,crossing,nullptr,true,chute);
+    parts.stairs=approach(parts,crossing,false,stairs);
+    auto slide=approach(parts,crossing,true,chute);
     for(size_t i=0;i<slide.triangles.size();++i) {
         const auto &f=slide.triangles[i];
         parts.chute.add(f[0],f[1],f[2],slide.colors[i]);

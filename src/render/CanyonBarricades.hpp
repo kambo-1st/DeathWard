@@ -34,8 +34,8 @@ class CanyonBarricades {
             const auto &mesh=*arena.canyon->basin();
             const auto &box=p.gates[side];
             const auto at=mul(add(box.min,box.max),.5f);
-            if(CanyonFooting::at(&*mesh.crossing,at,mesh.ford?&*mesh.ford:nullptr))
-                return Style::Timber;
+            const auto support=CanyonFooting::at(&*mesh.crossing,at,mesh.ford?&*mesh.ford:nullptr);
+            if(support && !support.slope)return Style::Timber;
         }
         // The development comparison applies only to natural canyon cuts.
         return overrideStyle.value_or(Style::Rockfall);

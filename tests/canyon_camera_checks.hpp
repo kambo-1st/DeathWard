@@ -1,6 +1,8 @@
 #pragma once
 #include "canyon_frame_checks.hpp"
 #include "render/CanyonCrossingMesh.hpp"
+#include "render/CanyonFordMesh.hpp"
+#include "render/CanyonSlope.hpp"
 #include "render/PlayerOcclusion.hpp"
 #include "world/CanyonPlan.hpp"
 
@@ -176,8 +178,8 @@ struct CanyonCameraChecks {
             scan(parts.stairs,"stairs",290,.23f,[&](float lane,float t){return Vector3{-C::Offset+lane,0,-C::Foot+C::Run*t};});
             scan(parts.chute,"chute",290,.15f,[&](float lane,float t){return Vector3{C::Offset+lane,0,C::Ledge+C::Run*t};});
             for(const auto &r:crossing.rises)
-                scan(crossingArt::approach(parts,crossing,&r),r.name(),300,.3f,[&](float lane,float t){
-                    return r.world(lane,0,C::Rise::Lip+C::Rise::Run*t);
+                for(int side=0;side<r.stairCount();++side)scan(canyonSlope::build(r,side).mesh,r.name(),300,.05f,[&](float lane,float t){
+                    return r.stairWorld(side,lane,0,r.lip()+C::Rise::Run*t);
                 });
         }
     }
@@ -302,7 +304,9 @@ struct CanyonCameraChecks {
             if(chunk.approach!=A::None)pieces.push_back(&chunk);
             if(chunk.deck)deck=&chunk;
         }
-        require(pieces.size()==15 && deck,"four stairs, chute and trestle");
+        require(pieces.size()==9 && deck,"three slopes, stairs, chute and trestle");
+        const auto &asset=scene.assets_[size_t(WesternAsset::RockA)];
+        const auto rocks=crossingArt::fordRock(scene.model_,asset.firstMesh,asset.meshCount,asset.bounds);
         game.updateCamera(10);
         const auto eye=sub(game.camera.position,game.camera.target);
         require(crossingArt::referenceAngle(game.camera),"reference stair camera");
@@ -324,14 +328,16 @@ struct CanyonCameraChecks {
         for(int i=0;i<5;++i) {
             const auto *rise=i<3?&crossing.rises[i]:nullptr;
             const bool chute=i==4;
-            const auto &floor=*pieces[i*3],&left=*pieces[i*3+1],&right=*pieces[i*3+2];
-            require(floor.approach==A::Surface && left.approach==A::Guard && right.approach==A::Guard,
-                    "separate stair treads and rails");
-            // Rejoining the three uploaded meshes must reproduce the
-            // complete, unsplit Synty triangle stream in its original order.
-            const auto whole=rise?crossingArt::approach(parts,crossing,rise):chute?parts.chute:parts.stairs;
+            const int index=rise?i:3+(i-3)*3;
+            const auto &floor=*pieces.at(index);
+            const auto *left=rise?nullptr:pieces[index+1],*right=rise?nullptr:pieces[index+2];
+            require(floor.approach==A::Surface && (rise?floor.sandstone:
+                    left->approach==A::Guard && right->approach==A::Guard),"surface and timber rail grouping");
+            // Compare all uploaded triangles including scatter and separated rails.
+            const auto whole=rise?canyonSlope::build(*rise,0,rocks).mesh:chute?parts.chute:parts.stairs;
             size_t face=0;
-            for(const auto *piece:{&floor,&left,&right}) {
+            for(const auto *piece:{&floor,left,right}) {
+                if(!piece)continue;
                 const auto &mesh=piece->mesh;
                 for(int v=0;v<mesh.vertexCount;++v) {
                     const auto *p=mesh.vertices+v*3;
@@ -354,17 +360,17 @@ struct CanyonCameraChecks {
                         Vector3{(chute?C::Offset:-C::Offset)+x,y,chute?z:-z};
                     const auto cam=observe(p,turn,span);
                     require(!floor.faded && !deck->faded,"standing on transparent steps or unrelated span");
-                    if(turn==0) {
-                        require(!left.faded && !right.faded,"guard faded at reference angle");
+                    if(!rise && turn==0) {
+                        require(!left->faded && !right->faded,"guard faded at reference angle");
                         PlayerOcclusion rays;
                         rays.set(cam,p);
-                        if(rays.blocks(left.mesh,MatrixIdentity()) || rays.blocks(right.mesh,MatrixIdentity()))++former;
-                    } else {
-                        require(!(left.faded && right.faded),"both sides vanished");
-                        guards+=left.faded || right.faded;
+                        if(rays.blocks(left->mesh,MatrixIdentity()) || rays.blocks(right->mesh,MatrixIdentity()))++former;
+                    } else if(!rise) {
+                        require(!(left->faded && right->faded),"both sides vanished");
+                        guards+=left->faded || right->faded;
                     }
                     if(trace.is_open())trace<<i<<'\t'<<turn<<'\t'<<span<<'\t'<<lane<<'\t'<<t<<'\t'
-                        <<p.x<<'\t'<<p.y<<'\t'<<p.z<<'\t'<<floor.faded<<'\t'<<left.faded<<'\t'<<right.faded<<'\n';
+                        <<p.x<<'\t'<<p.y<<'\t'<<p.z<<'\t'<<floor.faded<<'\t'<<(left && left->faded)<<'\t'<<(right && right->faded)<<'\n';
                     ++samples;
                 }
         }

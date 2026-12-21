@@ -1574,29 +1574,30 @@ struct CanyonActorChecks {
         Section treads;
         std::vector<std::pair<size_t,size_t>> rails;
         StairMesh(const Section &boards,const crossingArt::Parts &parts,bool lookout):mesh(boards) {
+            if(lookout){ treads=mesh; return; }
             const auto beam=parts.tread.triangles.size();
-            size_t end=(lookout?CanyonFooting::LookoutSteps+1:CanyonFooting::WestSteps)*beam;
+            size_t end=CanyonFooting::WestSteps*beam;
             junction::require(end<=mesh.triangles.size(),"missing stair treads");
             treads.triangles.assign(mesh.triangles.begin(),mesh.triangles.begin()+end);
             auto piece=[&](size_t size){rails.emplace_back(end,end+size);end+=size;};
             for(int side=0;side<2;++side) {
-                for(int post=0;post<(lookout?3:4);++post) {
+                for(int post=0;post<4;++post) {
                     piece(parts.post.triangles.size());
-                    if(!lookout)piece(beam); // post cap
+                    piece(beam); // post cap
                 }
                 piece(beam);
                 piece(beam);
             }
             junction::require(end==mesh.triangles.size(),"stair timber count");
         }
-        bool clipped(const Model &model,Matrix transform,const CanyonCrossing::Rise *rise) const {
+        bool clipped(const Model &model,Matrix transform) const {
             for(int i=0;i<model.meshCount;++i) {
                 const auto &m=model.meshes[i];
                 const auto *v=m.animVertices?m.animVertices:m.vertices;
                 for(int j=0;j<m.vertexCount;++j,v+=3) {
                     const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
-                    const float x=rise?rise->local(p).x:p.x+CanyonCrossing::Offset;
-                    if(std::abs(std::abs(x)-(rise?CanyonCrossing::Rise::HalfWidth:1.62f))>.12f)continue;
+                    const float x=p.x+CanyonCrossing::Offset;
+                    if(std::abs(std::abs(x)-1.62f)>.12f)continue;
                     for(auto [first,last]:rails) {
                         float low=100,high=-100;
                         for(auto k=first;k<last;++k) {
@@ -1636,9 +1637,9 @@ struct CanyonActorChecks {
         float stretch=0;
         for(int route=0;route<=int(c.rises.size());++route) {
             const auto *rise=route?&c.rises[route-1]:nullptr;
-            const auto boards=rise?crossingArt::approach(parts,c,rise):parts.stairs;
+            const auto boards=rise?canyonSlope::build(*rise,0).mesh:parts.stairs;
             const StairMesh timbers(boards,parts,rise!=nullptr);
-            const auto foot=rise?rise->world(0,.85f,C::Rise::Foot):Vector3{-C::Offset,.85f,-C::Foot};
+            const auto foot=rise?rise->world(0,.85f,rise->foot()):Vector3{-C::Offset,.85f,-C::Foot};
             const auto up=!rise?Vector3{0,0,1}:rise->turn()?Vector3{-1,0,0}:Vector3{0,0,-1};
             const auto length=rise?C::Rise::Run:C::Run;
             const auto bottom=rise?rise->parent:start->arena.passages.at(C::Stairs).rooms[0];
@@ -1729,7 +1730,7 @@ struct CanyonActorChecks {
                     const float shift=dot(sub({transform.m12,0,transform.m14},p.position),across);
                     if(side) {
                         ++angled;
-                        require(!timbers.clipped(actor.model_,transform,rise),"rail overlap "+label+" "+std::to_string(i));
+                        if(!rise)require(!timbers.clipped(actor.model_,transform),"rail overlap "+label+" "+std::to_string(i));
                         require(std::abs(shift)<=.551f && std::abs(shift-previousShift)<.30f,"rail shift "+label);
                         previousShift=shift;
                     }
@@ -1810,9 +1811,9 @@ struct CanyonActorChecks {
         float stretch=0,lowest=0,peak=0;
         for(int route=0;route<=int(c.rises.size());++route) {
             const auto *rise=route?&c.rises[route-1]:nullptr;
-            const auto boards=rise?crossingArt::approach(parts,c,rise):parts.stairs;
+            const auto boards=rise?canyonSlope::build(*rise,0).mesh:parts.stairs;
             const StairMesh timbers(boards,parts,rise!=nullptr);
-            const auto foot=rise?rise->world(0,.85f,C::Rise::Foot):Vector3{-C::Offset,.85f,-C::Foot};
+            const auto foot=rise?rise->world(0,.85f,rise->foot()):Vector3{-C::Offset,.85f,-C::Foot};
             const auto up=!rise?Vector3{0,0,1}:rise->turn()?Vector3{-1,0,0}:Vector3{0,0,-1};
             const auto span=rise?C::Rise::Run:C::Run;
             for(int type:{10,11})for(int variant:{0,1}) {
@@ -1893,7 +1894,9 @@ struct CanyonActorChecks {
                 lowest=std::min(lowest,current);peak=std::max(peak,change);
                 std::cout<<"PURSUIT "<<route<<" "<<choice.asset<<" before "<<old<<" overlap "<<clipped
                          <<" after "<<current<<" outside "<<misses<<" change "<<change<<std::endl;
-                require(clipped>0 && misses<32 && current>=-.001f && change<.30f,"enemy stair contact");
+                // Only planks and raised paving need a correction above the grade.
+                const bool raised=!rise || canyonSlope::paved(*rise);
+                require((clipped>0)==raised && misses<32 && current>=-.001f && change<.30f,"enemy stair contact");
             }
         }
         std::cout<<"PASS enemy stair poses "<<samples<<" corrected "<<corrected<<" lowest "<<lowest
@@ -1909,7 +1912,7 @@ struct CanyonActorChecks {
         auto deck=mesh.deck;
         deck.triangles.resize(30*(mesh.tread.triangles.size()+2*mesh.bolt.triangles.size()));
         crossingArt::Guards rails;
-        const auto chute=crossingArt::approach(mesh,c,nullptr,true,&rails);
+        const auto chute=crossingArt::approach(mesh,c,true,&rails);
         const canyonBoards::DeckSurface fitted(c);
         require(chute.triangles.size()==13*mesh.tread.triangles.size(),"slide timbers and marks");
         for(bool bridge:{true,false}) {
@@ -1997,7 +2000,7 @@ struct CanyonActorChecks {
         auto &p=sim.player;
         for(int route=0;route<4+int(crossing.rises.size());++route) {
             const auto *rise=route>=4?&crossing.rises[route-4]:nullptr;
-            const auto boards=rise?crossingArt::approach(mesh,crossing,rise):Section{};
+            const auto boards=rise?canyonSlope::build(*rise,0).mesh:Section{};
             const auto &surface=rise?boards:route==1?mesh.deck:route==3?mesh.chute:mesh.stairs;
             float minP=100,maxP=-100,minE=100,maxE=-100,prevP=0,prevE=0,stepP=0,stepE=0;
             for(int f=0;f<=120;++f) {
@@ -2005,7 +2008,7 @@ struct CanyonActorChecks {
                 const bool deck=route==1;
                 Vector3 point=deck?Vector3{-5+10*t,4,0}:Vector3{-15,.85f,-11.2f+4.6f*(route?1-t:t)};
                 if(route==3)point={15,.85f,6.6f+t*4.6f};
-                if(rise)point=rise->world(0,.85f,13.4f-t*4.8f);
+                if(rise)point=rise->world(0,.85f,rise->foot()-.6f-t*4.8f);
                 const auto y=crossing.floor(point,0);
                 junction::require(bool(y),"walking height");
                 point.y=*y+.85f;
@@ -2035,7 +2038,7 @@ struct CanyonActorChecks {
             }
             // A rigid sole on a smooth ramp crosses a tread by at most
             // half a riser, plus a small seam allowance. No per-step snaps.
-            const float allowed=rise?rise->profile.height/(2*CanyonFooting::LookoutSteps)+.01f:
+            const float allowed=rise?.10f:
                 route==1?.11f:route==3?.08f:crossing.height(CanyonCrossing::West)/(2*CanyonFooting::WestSteps)+.01f;
             junction::require(std::max({-minP,maxP,-minE,maxE})<allowed,"boot contact "+std::to_string(route));
             junction::require(std::max(stepP,stepE)<.10f,"boot discontinuity "+std::to_string(route));

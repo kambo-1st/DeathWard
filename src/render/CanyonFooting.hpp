@@ -1,5 +1,5 @@
 #pragma once
-#include "world/CanyonCrossing.hpp"
+#include "render/CanyonSlope.hpp"
 #include "world/CanyonFord.hpp"
 #include "raymath.h"
 #include <cstring>
@@ -79,9 +79,8 @@ inline float chuteTop(Vector3 p,float height) {
 // Support the posed boots on the plane through the tread centres so that the
 // body doesn't snap up one riser every few frames. Only the draw origin moves.
 struct CanyonFooting {
-    static constexpr int WestSteps=17, LookoutSteps=16;
-    static constexpr float WestDepth=.33f,LookoutGap=.005f;
-    static constexpr float LandingCentre=7.88f,LandingDepth=.68f;
+    static constexpr int WestSteps=17;
+    static constexpr float WestDepth=.33f;
     static constexpr float MaxLift=.65f;
     Vector3 downhill{};
     float foot=0,run=1,height=0,centre=0;
@@ -90,7 +89,8 @@ struct CanyonFooting {
     int treads=0;
     const CanyonCrossing *span=nullptr;
     bool chute=false;
-    bool fitsLegs() const { return treads || chute; }
+    const CanyonCrossing::Rise *slope=nullptr;
+    bool fitsLegs() const { return treads || chute || slope; }
     explicit operator bool() const { return height>0; }
 
     // main.js landmark(12) at ffc1a9f. The fitted river span changes the
@@ -147,14 +147,17 @@ struct CanyonFooting {
         }
         for(const auto &rise:c->rises) for(int stair=0;stair<rise.stairCount();++stair) {
             const auto v=rise.stairLocal(stair,position);
-            // A lookout has a separate board across the top. Measure the
-            // reach of an approaching boot from its far edge.
-            if(!touches(v.x,v.z,C::Rise::HalfWidth,LandingCentre+(rise.lip()-C::Rise::Lip)-LandingDepth*.5f,rise.foot()))continue;
-            const Vector3 dir=rise.downhill(stair);
-            const auto anchor=rise.stairWorld(stair,0,0,0);
-            return {dir,rise.foot()+dot(rise.origin,dir),C::Rise::Run,
-                    rise.profile.height,rise.profile.height/(2*LookoutSteps),nullptr,
-                    dir.x?anchor.z:anchor.x,C::Rise::HalfWidth,LookoutSteps};
+            // The final paving row extends onto the plateau. Keep fitting
+            // the trailing boot until it has cleared that whole landing.
+            const float top=rise.lip()-canyonSlope::landingDepth(rise,stair);
+            if(!touches(v.x,v.z,C::Rise::HalfWidth,top,rise.foot()))continue;
+            const auto dir=rise.downhill(stair);
+            const auto anchor=rise.stairWorld(stair,0,0,rise.foot());
+            CanyonFooting path{dir,dot(anchor,dir),C::Rise::Run,rise.profile.height};
+            path.lateralCentre=dir.x?anchor.z:anchor.x;
+            path.halfWidth=C::Rise::HalfWidth;
+            path.slope=&rise;
+            return path;
         }
         if(bridge && std::abs(position.y-.85f)<.01f) {
             const auto v=sub(position,bridge->centre);
@@ -167,25 +170,22 @@ struct CanyonFooting {
     float lateral(Vector3 p) const {
         return (downhill.x!=0?p.z:p.x)-lateralCentre;
     }
-    // Surface of the fitted boards in crossingArt::approach. Only the
-    // rendering rig uses this height. Movement follows the continuous ramp.
+    // The path follows the continuous collision grade. Only the thin
+    // causeway stones raise a boot above it. Treads remain on the trestle.
     float treadSurface(Vector3 p) const {
         if(chute)return canyonBoards::chuteTop(p,height);
         constexpr float edge=.02f;
-        if(!treads || std::abs(lateral(p))>halfWidth+edge)return 0;
+        if(std::abs(lateral(p))>halfWidth+edge)return 0;
         const float x=foot-dot(p,downhill);
-        const bool west=treads==WestSteps;
-        const float pitch=run/treads,step=height/treads;
-        const float inset=west?.005f:0;
-        if(std::abs(x)<edge)return step-inset;
-        if(!west) {
-            const float z=CanyonCrossing::Rise::Foot-x;
-            if(z>=LandingCentre-LandingDepth*.5f-edge && z<=LandingCentre+LandingDepth*.5f)
-                return height+.03f;
+        if(slope) {
+            const float paving=canyonSlope::paved(*slope)?canyonSlope::stoneLift(run-x):0.f;
+            return height*std::clamp(x/run,0.f,1.f)+paving;
         }
-        // The narrow gaps belong to the neighbouring board. Local +Z
-        // points in opposite directions on the west and lookout stairs.
-        const float seam=west?(WestDepth-pitch)*.5f:LookoutGap*.5f;
+        if(!treads)return 0;
+        const float pitch=run/treads,step=height/treads;
+        constexpr float inset=.005f;
+        if(std::abs(x)<edge)return step-inset;
+        const float seam=(WestDepth-pitch)*.5f;
         const float level=std::clamp(std::floor((x+seam)/pitch)+1.f,0.f,float(treads));
         return std::max(0.f,level*step-inset);
     }
@@ -203,8 +203,7 @@ struct CanyonFooting {
         return false;
     }
     std::optional<Matrix> slideTilt(Vector3 position,float phase,Vector3 direction,float yaw) const {
-        // Only the two tread profiles have a raised centre. Share the pitch
-        // between the level torso and the stair to keep the extended boot
+        // Share the pitch between the level torso and the stair to keep the extended boot
         // above the next riser without hoisting the entire actor.
         if(!fitsLegs())return {};
         const auto smooth=[](float x){x=std::clamp(x,0.f,1.f);return x*x*(3-2*x);};
@@ -337,6 +336,8 @@ float plantFeet(Model &model,std::vector<Transform> &pose,const CanyonFooting &s
     const Leg legs[]={Leg::find(model,"Toes_L"),Leg::find(model,"Toes_R")};
     if(legs[0].thigh<0 || legs[1].thigh<0)return 0;
     float lift[2]{};
+    // The top flagstones sit slightly higher than the trestle fittings.
+    const float top=stairs.height+(stairs.slope?canyonSlope::StoneTop:.04f);
     auto contact=[&](bool fit) {
         float remaining=0;
         for(int i=0;i<model.meshCount;++i) {
@@ -344,7 +345,7 @@ float plantFeet(Model &model,std::vector<Transform> &pose,const CanyonFooting &s
             for(int j=0;j<m.vertexCount;++j) {
                 const auto *v=m.animVertices+j*3;
                 const auto p=Vector3Transform({v[0],v[1],v[2]},transform);
-                if(p.y>stairs.height+.04f)continue;
+                if(p.y>top)continue;
                 const float need=stairs.treadSurface(p)-p.y;
                 if(need<=0)continue;
                 remaining=std::max(remaining,need);

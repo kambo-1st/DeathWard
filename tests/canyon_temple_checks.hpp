@@ -1,7 +1,37 @@
 #pragma once
 #include "autoplay_checks.hpp"
+#include "render/CanyonBarricades.hpp"
 
 namespace junction {
+inline void checkSlope(const Arena &a,const CanyonCrossing::Rise &r) {
+    const auto &crossing=*a.canyon->basin()->crossing;
+    const CanyonBarricades art;
+    for(int id:a.rooms[r.room].passages)for(int side:{0,1})
+        require(art.style(a,a.passages[id],side)==CanyonBarricades::Style::Rockfall,"terrain seal");
+    for(int side=0;side<r.stairCount();++side) {
+        const auto path=canyonSlope::build(r,side);
+        const auto &mesh=path.mesh;
+        require(path.sandFaces>0 && path.sandFaces<mesh.triangles.size(),"slope materials");
+        for(float lane:{-.8f,0.f,.8f})for(int i=1;i<60;++i) {
+            const float z=i*.1f;
+            const auto p=r.stairWorld(side,lane,.85f+r.profile.height*(1-i/60.f),r.lip()+z);
+            const auto footing=CanyonFooting::at(&crossing,p);
+            require(footing.slope==&r && !footing.treads,"continuous boot support");
+            float soil=-10,top=-10;
+            for(size_t j=0;j<mesh.triangles.size();++j) {
+                const auto &f=mesh.triangles[j];
+                const auto hit=GetRayCollisionTriangle({p,{0,-1,0}},f[0],f[1],f[2]);
+                if(!hit.hit)continue;
+                if(j<path.sandFaces)soil=std::max(soil,hit.point.y);
+                top=std::max(top,hit.point.y);
+            }
+            require(std::abs(soil+.85f-p.y)<.0001f,"continuous visible grade");
+            require(top<=footing.treadSurface(p)+.001f && top-soil<=.043f,"path boot clearance");
+            if(r.kind==9 && lane && i==5)require(top-soil>.04f,"paved temple entrance");
+            if(r.kind!=9 || i>44)require(top==soil,"natural sand");
+        }
+    }
+}
 inline void templePass(const std::filesystem::path &directory,const std::filesystem::path &captures,int percent=100) {
     for(int seed:{3,13}) {
         auto game=pilotChecks::expedition(directory/std::to_string(seed),seed);
@@ -27,6 +57,7 @@ inline void templePass(const std::filesystem::path &directory,const std::filesys
         const auto *r=crossing.rise(1);
         require(a.roomCount()==9 && r && r->kind==9 && r->stairCount()==2 &&
                 r->parent==(seed==3?0:5) && r->west==(seed==3?5:0),"two connected clearings");
+        checkSlope(a,*r);
         const auto *original=old->basin()->crossing->rise(1);
         require(original && r->scale==percent/100.f && r->profile.height==original->profile.height &&
                 r->profile.rim.size()==original->profile.rim.size(),"pass scale and height");
@@ -160,6 +191,7 @@ inline void elevatedSize(const std::filesystem::path &directory,const std::files
         std::cout<<game->overrideSettingContext(key)<<std::endl;
         for(size_t i=0;i<crossing.rises.size();++i) {
             const auto &r=crossing.rises[i];
+            checkSlope(a,r);
             const auto foot=r.stairWorld(0,0,.85f,r.foot());
             if(percent==100)feet.push_back(foot);
             require(distance(feet.at(i),foot)<.0001f,"lookout keeps lower landing");
@@ -171,6 +203,20 @@ inline void elevatedSize(const std::filesystem::path &directory,const std::files
                 const auto p=add(foot,mul(sub(lip,foot),j/16.f));
                 const auto y=crossing.floor(p,.48f);
                 require(y && std::abs(*y+.85f-p.y)<.0001f,"same incline");
+            }
+        }
+        if(percent==100 && !captures.empty()) {
+            draft.save(captures/"lookouts.json");
+            Renderer renderer;
+            auto &s=*game->run;
+            for(const auto &r:crossing.rises) {
+                s.jumpDebug(r.room,false);
+                if(!s.roomClear)s.clearRoomDebug();
+                s.player.position=r.stairWorld(0,0,.85f+r.profile.height,r.lip()-.75f);
+                game->updateCamera(10);
+                BeginDrawing();
+                renderer.draw(*game);
+                CanyonCliffCapture::frame(captures/(r.kind==0?"ridge.png":r.turn()?"perch.png":"sun-temple.png"));
             }
         }
     }
