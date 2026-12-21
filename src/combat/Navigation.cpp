@@ -1,3 +1,4 @@
+#include "combat/Navigation.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "world/SourcePropRooms.hpp"
 #include "combat/Simulation.hpp"
@@ -121,6 +122,12 @@ std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Ve
     return floorPath(arena,from,target,radius,cells,-1,step,false,origin);
 }
 } // namespace
+// Query the existing fine grid explicitly when a narrow river bank or an
+// interaction point falls between the ordinary floor samples.
+std::vector<Vector3> localRoomPath(const Arena &arena,int room,Vector3 from,Vector3 target,float radius) {
+    if(room<0 || room>=arena.roomCount() || std::abs(from.y-target.y)>.01f)return {};
+    return sourceRockPath(arena,room,from,target,radius,true);
+}
 std::vector<Vector3> Arena::flightPath(Vector3 from,Vector3 target,float radius,int room) const {
     target.y=from.y;
     if(flightClear(from,target,radius,room))return {target};

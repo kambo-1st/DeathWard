@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/CanoeBoarding.hpp"
 #include "world/CanyonAppearance.hpp"
 
 namespace dw {
@@ -39,26 +40,43 @@ std::string restriction(const Simulation &s,const CanoeRoute &route,int to) {
         return "CANOE / LANDING BLOCKED";
     return {};
 }
-}
-
-int Simulation::nearbyCanoe() const {
-    if(!arena.isCanyonFloor() || canoeTrip || dead || finished)return -1;
+int nearestCanoe(const Simulation &s) {
+    const auto &arena=s.arena;
+    if(!arena.isCanyonFloor() || s.canoeTrip || s.dead || s.finished)return -1;
     const auto &routes=arena.canyon->basin()->canoes;
     float nearest=2.3f;
     int index=-1;
     for(size_t i=0;i<routes.size();++i) {
-        const int from=routes[i].side(room);
+        const int from=routes[i].side(s.room);
         if(from<0)continue;
         const auto &stop=routes[i].stops[from];
-        if(distance(player.position,stop.shore)>nearest+1.2f)continue;
+        if(distance(s.player.position,stop.shore)>nearest+1.2f)continue;
         const auto shore=footing(arena,stop);
-        const float d=distance(player.position,shore);
-        if(d<=nearest && arena.clear(player.position,shore,.48f)) {
+        const float d=distance(s.player.position,shore);
+        if(d<=nearest && arena.clear(s.player.position,shore,.48f)) {
             nearest=d;
             index=int(i);
         }
     }
     return index;
+}
+}
+
+int Simulation::nearbyCanoe() const { return nearestCanoe(*this); }
+
+CanoeOffer canoeOffer(const Simulation &s) {
+    CanoeOffer offer;
+    offer.route=nearestCanoe(s);
+    if(offer.route<0)return offer;
+    const auto &route=s.arena.canyon->basin()->canoes[offer.route];
+    const int to=1-route.side(s.room);
+    offer.restriction=restriction(s,route,to);
+    if(offer.restriction.empty()) {
+        offer.destination=route.stops[to].room;
+        if(route.passage>=0 && s.arena.passages[route.passage].locked && !s.goldenKey)
+            offer.cost=s.keyedDoorCost;
+    }
+    return offer;
 }
 
 std::string Simulation::canoePrompt() const {
@@ -66,14 +84,11 @@ std::string Simulation::canoePrompt() const {
         const auto &route=arena.canyon->basin()->canoes[canoeTrip->route];
         return "ON THE RIVER / "+destination(arena,route.stops[1-canoeTrip->from].room);
     }
-    const int index=nearbyCanoe();
-    if(index<0)return {};
-    const auto &route=arena.canyon->basin()->canoes[index];
-    const int to=1-route.side(room);
-    if(auto why=restriction(*this,route,to);!why.empty())return why;
-    auto prompt="E / CANOE TO "+destination(arena,route.stops[to].room);
-    if(route.passage>=0 && arena.passages[route.passage].locked && !goldenKey && keyedDoorCost)
-        prompt+=" / "+std::to_string(keyedDoorCost)+(keyedDoorCost==1?" KEY":" KEYS");
+    const auto offer=canoeOffer(*this);
+    if(offer.route<0)return {};
+    if(!offer.restriction.empty())return offer.restriction;
+    auto prompt="E / CANOE TO "+destination(arena,offer.destination);
+    if(offer.cost)prompt+=" / "+std::to_string(offer.cost)+(offer.cost==1?" KEY":" KEYS");
     return prompt;
 }
 

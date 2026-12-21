@@ -1,0 +1,167 @@
+{
+  "all": {
+    "worlds": 200,
+    "pairs": 600,
+    "menus": 328,
+    "splits": 183,
+    "A": {
+      "outcomes": {
+        "Floor completed": 528,
+        "Defeated": 51,
+        "Time limit": 10,
+        "Route stalled": 11
+      },
+      "half_hearts_lost": 2.2933333333333334,
+      "combat_seconds": 72.12058333333333
+    },
+    "B": {
+      "outcomes": {
+        "Floor completed": 530,
+        "Defeated": 51,
+        "Time limit": 8,
+        "Route stalled": 11
+      },
+      "half_hearts_lost": 2.32,
+      "combat_seconds": 72.10255555555555
+    },
+    "delta_points": 0.3333333333333333,
+    "B_only": 13,
+    "A_only": 11,
+    "world_bootstrap_95_points": [
+      -1.1666666666666667,
+      1.8333333333333333
+    ]
+  },
+  "different_choices": {
+    "worlds": 72,
+    "pairs": 183,
+    "menus": 183,
+    "splits": 183,
+    "A": {
+      "outcomes": {
+        "Time limit": 6,
+        "Floor completed": 160,
+        "Defeated": 17
+      },
+      "half_hearts_lost": 2.8251366120218577,
+      "combat_seconds": 76.57841530054644
+    },
+    "B": {
+      "outcomes": {
+        "Defeated": 17,
+        "Floor completed": 162,
+        "Time limit": 4
+      },
+      "half_hearts_lost": 2.912568306010929,
+      "combat_seconds": 76.51930783242258
+    },
+    "delta_points": 1.092896174863388,
+    "B_only": 13,
+    "A_only": 11,
+    "world_bootstrap_95_points": [
+      -3.7837837837837838,
+      6.179775280898877
+    ]
+  },
+  "players": {
+    "average": {
+      "worlds": 200,
+      "pairs": 200,
+      "menus": 111,
+      "splits": 61,
+      "A": {
+        "outcomes": {
+          "Floor completed": 184,
+          "Defeated": 9,
+          "Route stalled": 5,
+          "Time limit": 2
+        },
+        "half_hearts_lost": 2.135,
+        "combat_seconds": 71.89925
+      },
+      "B": {
+        "outcomes": {
+          "Floor completed": 187,
+          "Defeated": 6,
+          "Route stalled": 5,
+          "Time limit": 2
+        },
+        "half_hearts_lost": 2.11,
+        "combat_seconds": 72.57791666666667
+      },
+      "delta_points": 1.5,
+      "B_only": 4,
+      "A_only": 1,
+      "world_bootstrap_95_points": [
+        -0.5,
+        4.0
+      ]
+    },
+    "beginner": {
+      "worlds": 200,
+      "pairs": 200,
+      "menus": 105,
+      "splits": 60,
+      "A": {
+        "outcomes": {
+          "Floor completed": 154,
+          "Defeated": 39,
+          "Time limit": 4,
+          "Route stalled": 3
+        },
+        "half_hearts_lost": 3.41,
+        "combat_seconds": 70.65575
+      },
+      "B": {
+        "outcomes": {
+          "Floor completed": 153,
+          "Defeated": 42,
+          "Route stalled": 3,
+          "Time limit": 2
+        },
+        "half_hearts_lost": 3.5,
+        "combat_seconds": 70.21266666666666
+      },
+      "delta_points": -0.5,
+      "B_only": 8,
+      "A_only": 9,
+      "world_bootstrap_95_points": [
+        -4.5,
+        3.5
+      ]
+    },
+    "expert": {
+      "worlds": 200,
+      "pairs": 200,
+      "menus": 112,
+      "splits": 62,
+      "A": {
+        "outcomes": {
+          "Floor completed": 190,
+          "Time limit": 4,
+          "Route stalled": 3,
+          "Defeated": 3
+        },
+        "half_hearts_lost": 1.335,
+        "combat_seconds": 73.80675
+      },
+      "B": {
+        "outcomes": {
+          "Floor completed": 190,
+          "Time limit": 4,
+          "Route stalled": 3,
+          "Defeated": 3
+        },
+        "half_hearts_lost": 1.35,
+        "combat_seconds": 73.51708333333333
+      },
+      "delta_points": 0.0,
+      "B_only": 1,
+      "A_only": 1,
+      "world_bootstrap_95_points": [
+        -1.5,
+        1.5
+      ]
+    }
+  }
+}

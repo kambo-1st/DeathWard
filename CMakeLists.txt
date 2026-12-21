@@ -82,6 +82,9 @@ file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/ExpeditionBuild.hpp"
     "#pragma once\ninline constexpr char ExpeditionBuild[]=\"${EXPEDITION_BUILD}\";\n")
 
 add_library(deathward_core
+    src/autoplay/Controller.cpp
+    src/autoplay/Profile.cpp
+    src/autoplay/Session.cpp
     src/overrides/OverrideProfile.cpp
     src/core/GameOverrides.cpp
     src/editor/OverridesEditor.cpp
@@ -426,6 +429,12 @@ function(deathward_assets target)
 endfunction()
 
 add_executable(deathward src/main.cpp src/core/FrontEnd.cpp src/audio/AudioSystem.cpp src/audio/MusicDirector.cpp src/cinematic/CinematicAudio.cpp src/editor/CinematicEditor.cpp src/render/PostProcess.cpp src/editor/TownEditor.cpp src/editor/TownEditorAnimals.cpp src/editor/TownEditorNavigation.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp)
+if(NOT EMSCRIPTEN)
+    target_sources(deathward PRIVATE src/autoplay/Headless.cpp src/autoplay/Experiment.cpp src/autoplay/Report.cpp src/autoplay/Replay.cpp)
+    set_property(SOURCE src/autoplay/Experiment.cpp src/autoplay/Report.cpp src/autoplay/Replay.cpp APPEND PROPERTY
+        INCLUDE_DIRECTORIES "$<TARGET_PROPERTY:nlohmann_json::nlohmann_json,INTERFACE_INCLUDE_DIRECTORIES>")
+    set_property(SOURCE src/autoplay/Headless.cpp src/autoplay/Experiment.cpp src/autoplay/Replay.cpp APPEND PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}")
+endif()
 # Isolated human-review room. Production movement/input code is reused unchanged.
 add_executable(deathward_movement_review EXCLUDE_FROM_ALL tools/movement_review.cpp
     src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp src/render/Renderer.cpp src/render/CanyonMap.cpp
@@ -1371,6 +1380,33 @@ if(BUILD_TESTING)
     add_test(NAME canyon_dust COMMAND deathward_gds_tests --canyon-dust)
     add_test(NAME canyon_camp COMMAND deathward_gds_tests --canyon-camp)
     add_test(NAME canyon_barricades COMMAND deathward_gds_tests --barricades)
+    add_test(NAME canyon_autoplay COMMAND deathward_gds_tests --autoplay)
+    if(NOT EMSCRIPTEN)
+        add_test(NAME canyon_autoplay_route COMMAND deathward_gds_tests --autoplay-route)
+        add_test(NAME canyon_autoplay_economy COMMAND deathward_gds_tests --autoplay-economy)
+        add_test(NAME canyon_autoplay_profiles COMMAND deathward_gds_tests --autoplay-profiles)
+        add_test(NAME canyon_autoplay_abilities COMMAND deathward_gds_tests --autoplay-abilities)
+        if(Python3_Interpreter_FOUND)
+            add_test(NAME canyon_autoplay_experiment COMMAND ${Python3_EXECUTABLE}
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/autoplay_experiment.py"
+                "$<TARGET_FILE:deathward>" "${CMAKE_CURRENT_BINARY_DIR}/Testing/autoplay")
+            add_test(NAME canyon_autoplay_floors COMMAND ${Python3_EXECUTABLE}
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/autoplay_floors.py"
+                "$<TARGET_FILE:deathward>" "${CMAKE_CURRENT_BINARY_DIR}/Testing/autoplay")
+            set_tests_properties(canyon_autoplay_experiment canyon_autoplay_floors PROPERTIES
+                ENVIRONMENT "DISPLAY=;WAYLAND_DISPLAY=;PULSE_SERVER=invalid")
+        endif()
+        add_test(NAME canyon_autoplay_headless COMMAND deathward --headless --seed 72 --cpu-percent 100
+            --output "${CMAKE_CURRENT_BINARY_DIR}/Testing/autoplay")
+        set_tests_properties(canyon_autoplay_headless PROPERTIES
+            PASS_REGULAR_EXPRESSION "Seed 72 encounter 1 room 3 .*Encounter cleared"
+            ENVIRONMENT "DISPLAY=;WAYLAND_DISPLAY=;PULSE_SERVER=invalid")
+        add_test(NAME canyon_autoplay_floor COMMAND deathward --headless --autoplay-floor --seed 7 --cpu-percent 100
+            --output "${CMAKE_CURRENT_BINARY_DIR}/Testing/autoplay")
+        set_tests_properties(canyon_autoplay_floor PROPERTIES
+            PASS_REGULAR_EXPRESSION "Seed 7 floor 1 .*Floor completed"
+            ENVIRONMENT "DISPLAY=;WAYLAND_DISPLAY=;PULSE_SERVER=invalid")
+    endif()
     add_test(NAME canyon_actors COMMAND deathward_gds_tests --canyon-actors)
     add_test(NAME canyon_visibility COMMAND deathward_gds_tests --canyon-visibility)
     add_test(NAME canyon_firelight COMMAND deathward_gds_tests --canyon-firelight)

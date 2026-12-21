@@ -1,0 +1,67 @@
+world,player,behavior,original_pair,pair,side,before,after,combat_seconds,health
+52623463,beginner,1,16,1,A,Time limit,Defeated,41.23,0.0
+52623463,beginner,1,16,1,B,Defeated,Defeated,41.23,0.0
+52623463,average,1,17,2,A,Floor completed,Floor completed,62.73,7.0
+52623463,average,1,17,2,B,Floor completed,Floor completed,64.15,7.0
+52623463,expert,1,18,3,A,Time limit,Floor completed,75.33,8.0
+52623463,expert,1,18,3,B,Floor completed,Floor completed,76.42,8.0
+33748096,beginner,1,28,4,A,Floor completed,Floor completed,85.2,8.0
+33748096,beginner,1,28,4,B,Floor completed,Floor completed,85.2,8.0
+33748096,average,1,29,5,A,Floor completed,Floor completed,96.15,8.0
+33748096,average,1,29,5,B,Floor completed,Floor completed,96.15,8.0
+33748096,expert,1,30,6,A,Time limit,Floor completed,101.48,8.0
+33748096,expert,1,30,6,B,Time limit,Floor completed,101.48,8.0
+60037289,beginner,1,34,7,A,Route stalled,Floor completed,79.08,6.0
+60037289,beginner,1,34,7,B,Route stalled,Floor completed,79.08,6.0
+60037289,average,1,35,8,A,Route stalled,Floor completed,87.17,8.0
+60037289,average,1,35,8,B,Route stalled,Floor completed,87.17,8.0
+60037289,expert,1,36,9,A,Route stalled,Floor completed,70.12,7.0
+60037289,expert,1,36,9,B,Route stalled,Floor completed,70.12,7.0
+85200739,beginner,1,49,10,A,Defeated,Defeated,62.77,0.0
+85200739,beginner,1,49,10,B,Floor completed,Floor completed,81.37,5.0
+85200739,average,1,50,11,A,Defeated,Defeated,45.12,0.0
+85200739,average,1,50,11,B,Floor completed,Floor completed,58.45,7.0
+85200739,expert,1,51,12,A,Floor completed,Defeated,67.37,0.0
+85200739,expert,1,51,12,B,Time limit,Floor completed,92.23,8.0
+72300275,beginner,1,139,13,A,Time limit,Floor completed,82.37,7.0
+72300275,beginner,1,139,13,B,Time limit,Floor completed,72.52,6.0
+72300275,average,1,140,14,A,Time limit,Floor completed,75.37,7.0
+72300275,average,1,140,14,B,Time limit,Floor completed,75.37,7.0
+72300275,expert,1,141,15,A,Floor completed,Floor completed,69.23,8.0
+72300275,expert,1,141,15,B,Floor completed,Floor completed,69.23,8.0
+97980548,beginner,1,199,16,A,Route stalled,Floor completed,93.17,6.0
+97980548,beginner,1,199,16,B,Route stalled,Floor completed,93.17,6.0
+97980548,average,1,200,17,A,Route stalled,Floor completed,63.38,7.0
+97980548,average,1,200,17,B,Route stalled,Floor completed,63.38,7.0
+97980548,expert,1,201,18,A,Route stalled,Floor completed,56.53,8.0
+97980548,expert,1,201,18,B,Route stalled,Floor completed,56.53,8.0
+18029750,beginner,1,217,19,A,Defeated,Defeated,18.2,0.0
+18029750,beginner,1,217,19,B,Defeated,Defeated,18.2,0.0
+18029750,average,1,218,20,A,Route stalled,Floor completed,93.83,8.0
+18029750,average,1,218,20,B,Route stalled,Floor completed,93.83,8.0
+18029750,expert,1,219,21,A,Floor completed,Floor completed,91.0,8.0
+18029750,expert,1,219,21,B,Floor completed,Floor completed,91.0,8.0
+32663863,beginner,1,274,22,A,Time limit,Floor completed,117.7,8.0
+32663863,beginner,1,274,22,B,Floor completed,Floor completed,100.0,8.0
+32663863,average,1,275,23,A,Route stalled,Floor completed,110.63,8.0
+32663863,average,1,275,23,B,Route stalled,Floor completed,114.02,8.0
+32663863,expert,1,276,24,A,Floor completed,Floor completed,45.43,8.0
+32663863,expert,1,276,24,B,Floor completed,Floor completed,45.43,8.0
+29123219,beginner,1,337,25,A,Time limit,Floor completed,79.55,5.0
+29123219,beginner,1,337,25,B,Time limit,Floor completed,73.08,5.0
+29123219,average,1,338,26,A,Time limit,Defeated,47.55,0.0
+29123219,average,1,338,26,B,Time limit,Floor completed,89.75,8.0
+29123219,expert,1,339,27,A,Time limit,Floor completed,50.67,8.0
+29123219,expert,1,339,27,B,Time limit,Floor completed,62.9,8.0
+43046510,beginner,1,394,28,A,Route stalled,Defeated,68.1,0.0
+43046510,beginner,1,394,28,B,Route stalled,Defeated,64.58,0.0
+43046510,average,1,395,29,A,Route stalled,Floor completed,92.33,6.0
+43046510,average,1,395,29,B,Route stalled,Floor completed,81.58,7.0
+43046510,expert,1,396,30,A,Route stalled,Floor completed,113.63,7.0
+43046510,expert,1,396,30,B,Route stalled,Floor completed,81.07,7.0
+31755645,beginner,1,589,31,A,Defeated,Floor completed,115.05,7.0
+31755645,beginner,1,589,31,B,Defeated,Floor completed,115.05,7.0
+31755645,average,1,590,32,A,Floor completed,Floor completed,84.1,8.0
+31755645,average,1,590,32,B,Floor completed,Floor completed,84.1,8.0
+31755645,expert,1,591,33,A,Time limit,Floor completed,96.52,8.0
+31755645,expert,1,591,33,B,Time limit,Floor completed,96.52,8.0

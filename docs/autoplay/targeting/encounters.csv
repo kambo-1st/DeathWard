@@ -1,0 +1,9 @@
+seed,side,version,matching_ticks,floor,room,room_enter_tick,last_damage_tick,room_last_tick,room_seconds,shots,damage,damage_per_shot,left_room,end_floor,end_room,outcome
+42,ordinary,previous,14574,2,5,14245,21400,21445,120.02,224,690.29,3.082,no,2,5,Time limit
+42,ordinary,updated,14574,2,5,14245,15900,17544,45.02,70,338.55,4.836,yes,3,11,Defeated
+715,ordinary,previous,9245,2,2,9245,16200,16445,120.02,173,506.24,2.926,no,2,2,Time limit
+715,ordinary,updated,9245,2,2,9245,15199,15745,108.35,169,375.04,2.219,yes,3,6,Defeated
+7,A,previous,22943,2,5,20444,22456,27644,120.02,115,158.4,1.377,no,2,5,Time limit
+7,A,updated,22943,2,5,20444,24215,25975,89.22,88,227.2,2.582,yes,2,11,Floor completed
+7,B,previous,19143,2,5,17357,18524,24557,120.02,90,147.2,1.636,no,2,5,Time limit
+7,B,updated,19143,2,5,17357,21168,22241,78.43,73,233.6,3.2,yes,2,11,Floor completed

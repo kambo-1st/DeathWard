@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "comparison": "reward_choice",
+  "baseline": "../reward-choice/choices.json",
+  "candidate": "../reward-choice/choices.json",
+  "worlds": [
+    52623463,
+    33748096,
+    60037289,
+    85200739,
+    72300275,
+    97980548,
+    18029750,
+    32663863,
+    29123219,
+    43046510,
+    31755645
+  ],
+  "behavior_seeds": [
+    1
+  ],
+  "players": [
+    "beginner",
+    "average",
+    "expert"
+  ],
+  "risk": "balanced"
+}

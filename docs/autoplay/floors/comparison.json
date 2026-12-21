@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "baseline": "transitions.json",
+  "candidate": "transitions.json",
+  "worlds": [37, 26],
+  "behavior_seeds": [1],
+  "players": ["expert"],
+  "risk": "cautious",
+  "floors": "all"
+}

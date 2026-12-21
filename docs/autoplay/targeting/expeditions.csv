@@ -1,0 +1,21 @@
+sample,seed,expedition_floors,matched_ticks,old_outcome,old_floors_completed,old_end_floor,old_to_room,old_ticks,old_combat_ticks,old_shots,old_health_lost,new_outcome,new_floors_completed,new_end_floor,new_to_room,new_ticks,new_combat_ticks,new_shots,new_health_lost
+original,6,4,25070,Defeated,2,3,2,25070,12994,382,10,Defeated,2,3,2,25070,12994,382,10
+original,7,5,18482,Defeated,1,2,7,18482,10783,309,8,Defeated,1,2,7,18482,10783,309,8
+original,42,7,14574,Time limit,1,2,5,21445,13471,479,2,Defeated,2,3,11,25726,13125,466,9
+original,53,4,10084,Defeated,1,2,6,17689,12070,311,8,Defeated,1,2,4,12111,9367,277,8
+original,55,4,18037,Defeated,2,3,7,20822,14037,419,9,Defeated,2,3,7,20944,14029,419,9
+original,61,4,16774,Defeated,1,2,2,16774,9265,426,9,Defeated,1,2,2,16774,9265,426,9
+original,64,4,13913,Defeated,1,2,8,18264,9802,282,8,Defeated,2,3,6,25284,14995,445,8
+original,715,7,9245,Time limit,1,2,2,16445,11752,298,5,Defeated,2,3,6,29137,20604,610,13
+additional,201,6,16547,Time limit,1,2,5,23747,13893,327,1,Defeated,2,3,7,34474,15530,407,9
+additional,202,4,12479,Defeated,1,2,2,12479,5706,161,10,Defeated,1,2,2,12479,5706,161,10
+additional,203,4,13871,Defeated,1,2,6,20016,12099,369,8,Defeated,1,2,6,20486,12020,365,8
+additional,204,5,29026,Defeated,1,2,6,29026,16126,454,8,Defeated,1,2,6,29026,16126,454,8
+additional,205,6,31030,Defeated,2,3,5,31030,16638,476,10,Defeated,2,3,5,31030,16638,476,10
+additional,206,8,11083,Time limit,1,2,2,15611,11150,194,4,Defeated,1,2,7,17630,11283,315,9
+additional,207,6,10544,Route stalled,1,2,1,13415,4101,75,0,Defeated,2,3,11,30987,15715,402,8
+additional,208,5,30587,Defeated,2,3,5,30587,16010,537,11,Defeated,2,3,5,30587,16010,537,11
+additional,209,5,16431,Time limit,1,2,8,21510,12959,227,1,Defeated,2,3,2,37235,21139,596,8
+additional,210,4,16722,Defeated,1,2,11,17929,11073,325,9,Defeated,1,2,11,17391,10535,307,9
+additional,211,7,22162,Time limit,2,3,2,26344,15862,500,4,Defeated,2,3,11,28564,16720,559,9
+additional,212,8,49919,Defeated,3,4,5,51094,31825,766,12,Defeated,3,4,5,51115,32124,771,12

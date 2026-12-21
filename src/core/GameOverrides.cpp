@@ -67,6 +67,10 @@ void Game::applyOverrides(const OverrideProfile &input,const std::string &expect
     if(canyon||p.balance->json()!=balancePreset.json())
         applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0,
                      canyon?std::optional<bool>{p.canyonRiver}:std::nullopt);
+    if(pilot.active()) {
+        pilot.replan(rebuild);
+        if(canyon && pilot.driving)snapCamera();
+    }
     if(canyon)visualSettings.canyonRiver=exhibition->visuals.canyonRiver=p.canyonRiver;
     if(rebuild)balanceDraft=balancePreset;
     applyOverrideView(*p.view);exhibition->overrideViewBaseline=p.viewBaseline;

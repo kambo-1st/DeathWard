@@ -15,6 +15,7 @@
 #include "canyon_dust_checks.hpp"
 #include "canyon_camp_checks.hpp"
 #include "canyon_barricade_checks.hpp"
+#include "autoplay_checks.hpp"
 #include "canyon_atlas_checks.hpp"
 #include "canyon_mine_checks.hpp"
 #include "canyon_expedition_checks.hpp"
@@ -516,6 +517,26 @@ int main(int argc,char **argv) {
     const auto directory=std::filesystem::temp_directory_path()/("roughshod-gds-test-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     try {
         if(argc==2 && std::string(argv[1])=="--canyon-slots") { junction::encounterSamples(); return 0; }
+        if(argc==2 && std::string_view(argv[1])=="--autoplay-abilities") {
+            pilotChecks::abilities(directory);
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc==2 && std::string_view(argv[1])=="--autoplay-profiles") {
+            pilotChecks::profiles(directory);
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc==2 && std::string_view(argv[1])=="--autoplay-economy") {
+            pilotChecks::economy(directory);
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string_view(argv[1])=="--autoplay-route") {
+            pilotChecks::route(directory,argc>2 ? argv[2] : "");
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);InitWindow(1280,800,"Roughshod exhibition checks");
         check(IsWindowReady(),"graphics display available");SetExitKey(KEY_NULL);SetTargetFPS(0);
         if(argc>1 && std::string_view(argv[1])=="--hub-expedition") {
@@ -526,6 +547,12 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && std::string_view(argv[1])=="--hub-palette") {
             hubPalette(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string_view(argv[1])=="--autoplay") {
+            pilotChecks::test(directory,argc>2 ? argv[2] : "");
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
@@ -1110,5 +1137,5 @@ int main(int argc,char **argv) {
         renderer.unload();CloseWindow();std::filesystem::remove_all(directory);
         std::cout<<"PASS actual Game/Renderer visitor flow, input, guards, exact reset, reward/exit and normal-mode regression\n";
         return 0;
-    } catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<"\nEvidence state: "<<directory<<'\n';CloseWindow();return 1;}
+    } catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<"\nEvidence state: "<<directory<<'\n';if(IsWindowReady())CloseWindow();return 1;}
 }

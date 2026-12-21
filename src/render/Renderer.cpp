@@ -4057,6 +4057,35 @@ Action Renderer::draw(const Game &game) {
         const float left=game.canyonMap.open?24.f:1160.f;
         panel(left,2,96,18,Panel);
         text(std::to_string(GetFPS())+" FPS",left+10,5,12,Teal);
+        const auto &pilot=game.pilot;
+        if(game.run && game.run->arena.isCanyonFloor() && !game.canyonMap.open && !game.paused &&
+           pilot.overlay && (pilot.active() || !pilot.result.empty())) {
+            const auto &k=pilot.controls;
+            const auto controls=std::string(k.w?"W":"")+(k.a?"A":"")+(k.s?"S":"")+(k.d?"D":"")+
+                                (k.rightMouse?"  RMB":"")+(k.space?"  SPACE":"")+(k.e?"  E":"")+
+                                (k.place?"  Q":"");
+            if(pilot.active()) {
+                panel(444,19,392,67,Panel);
+                const auto label=!pilot.driving?std::string("RECORDING"):
+                    (pilot.frozen?"PAUSED / ":"AUTOPLAY / ")+pilot.profile.name;
+                text(label,457,28,14,Gold,218);
+                text(controls,683,28,14,Teal,139);
+                const auto progress=pilot.floorLimit>1?"Floor "+std::to_string(game.run->floor+1)+
+                    " / "+std::to_string(game.run->expedition.floorCount)+"   ":std::string{};
+                text(pilot.driving?progress+pilot.intent.description():"Manual play",457,48,13,Paper,360);
+                text(pilot.driving?"G  Take over     1  Pause     2  Step     3  Hide":"4  End recording     3  Hide",
+                     457,67,11,Muted,364);
+                if(pilot.driving && k.rightMouse) {
+                    DrawCircleLines(int(k.cursor.x),int(k.cursor.y),9,Ink);
+                    DrawCircleLines(int(k.cursor.x),int(k.cursor.y),8,Gold);
+                    DrawCircleV(k.cursor,2,Paper);
+                }
+            } else {
+                panel(444,19,392,32,Panel);
+                text(pilot.result,457,29,14,Gold,205);
+                text("G  Autoplay    3  Hide",676,29,12,Paper,145);
+            }
+        }
     }
     return action;
 }

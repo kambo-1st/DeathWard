@@ -1,0 +1,41 @@
+pair,side,world,player,behavior,room,outcome,sample_ticks,main_goal,goal_ticks,shots,dealt,positions
+16,A,52623463,beginner,1,9,Time limit,900,Holding a clear shot,619,16,240.24,282
+18,A,52623463,expert,1,9,Time limit,900,Holding a clear shot,539,17,221.76,365
+30,A,33748096,expert,1,6,Time limit,900,Holding a clear shot,900,29,0.0,1
+30,B,33748096,expert,1,6,Time limit,900,Holding a clear shot,900,29,0.0,1
+34,A,60037289,beginner,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+34,B,60037289,beginner,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+35,A,60037289,average,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+35,B,60037289,average,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+36,A,60037289,expert,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+36,B,60037289,expert,1,1,Route stalled,900,Following the trail,900,0,0.0,726
+51,B,85200739,expert,1,9,Time limit,900,Holding a clear shot,566,29,257.6,314
+139,A,72300275,beginner,1,8,Time limit,900,Taking an upgrade,900,0,0.0,22
+139,B,72300275,beginner,1,8,Time limit,900,Taking an upgrade,900,0,0.0,22
+140,A,72300275,average,1,8,Time limit,900,Taking an upgrade,900,0,0.0,22
+140,B,72300275,average,1,8,Time limit,900,Taking an upgrade,900,0,0.0,22
+199,A,97980548,beginner,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+199,B,97980548,beginner,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+200,A,97980548,average,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+200,B,97980548,average,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+201,A,97980548,expert,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+201,B,97980548,expert,1,1,Route stalled,480,Following the trail,306,0,0.0,373
+218,A,18029750,average,1,2,Route stalled,900,Following the trail,745,0,0.0,795
+218,B,18029750,average,1,2,Route stalled,900,Following the trail,745,0,0.0,795
+274,A,32663863,beginner,1,9,Time limit,900,Holding a clear shot,423,29,235.2,400
+275,A,32663863,average,1,1,Route stalled,900,Following the trail,851,0,0.0,796
+275,B,32663863,average,1,1,Route stalled,900,Following the trail,851,0,0.0,796
+337,A,29123219,beginner,1,7,Time limit,900,Following the trail,900,0,0.0,15
+337,B,29123219,beginner,1,7,Time limit,900,Following the trail,900,0,0.0,15
+338,A,29123219,average,1,7,Time limit,900,Following the trail,900,0,0.0,15
+338,B,29123219,average,1,7,Time limit,900,Following the trail,900,0,0.0,15
+339,A,29123219,expert,1,7,Time limit,900,Following the trail,900,0,0.0,15
+339,B,29123219,expert,1,7,Time limit,900,Following the trail,900,0,0.0,15
+394,A,43046510,beginner,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+394,B,43046510,beginner,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+395,A,43046510,average,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+395,B,43046510,average,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+396,A,43046510,expert,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+396,B,43046510,expert,1,1,Route stalled,900,Following the trail,900,0,0.0,779
+591,A,31755645,expert,1,9,Time limit,900,Holding a clear shot,536,29,246.4,371
+591,B,31755645,expert,1,9,Time limit,900,Holding a clear shot,536,29,246.4,371

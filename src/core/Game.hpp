@@ -1,5 +1,6 @@
 #pragma once
 #include "combat/Simulation.hpp"
+#include "autoplay/Session.hpp"
 #include "core/BalancePreset.hpp"
 #include "core/CanyonMap.hpp"
 #include "core/CanyonDust.hpp"
@@ -206,9 +207,13 @@ class Game {
     void openOverridesEditor();
     void pollOverridesEditor();
     bool overridesEditorVisible() const;
-    void advanceRun(float dt,Input input);
+    autoplay::Session pilot;
+    // Isolated trials inspect the final tick, including after a victory.
+    bool retainTrialState=false;
+    void togglePilot(bool automatic=true,int floors=0);
     using SceneryPicker =
         std::function<std::optional<RayCollision>(const Simulation &, const Camera3D &, Ray)>;
+    void advanceRun(float dt,Input input,const SceneryPicker &pickScenery={},const RecordedControls *recorded=nullptr);
     explicit Game(const std::filesystem::path &save, HubKind initialHub = HubKind::BlackCreek);
     CampaignStore campaign;
     std::unique_ptr<Simulation> run;
@@ -358,7 +363,8 @@ class Game {
     float cameraZoomPercent() const {
         return 100.0f / cameraZoom_;
     }
-    bool pointerOverControls() const;
+    bool pointerOverControls(Vector2 mouse) const;
+    bool pointerOverControls() const { return pointerOverControls(GetMousePosition()); }
     Action keyboardFocus() const;
     // Logical 1280 x 800 coordinates, shared by rendering and mouse picking.
     std::optional<Vector2> floorExitMarker() const;

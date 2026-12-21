@@ -1,0 +1,9 @@
+seed,profile,risk,behavior_seed,expedition_floors,floors_completed,end_floor,to_room,outcome,ticks,combat_ticks,shots,health_lost,health,upgrades
+6,expert,cautious,1,4,2,3,2,Defeated,25070,12994,382,10,0,3
+7,expert,cautious,1,5,1,2,7,Defeated,18482,10783,309,8,0,2
+42,expert,cautious,1,7,1,2,5,Time limit,21445,13471,479,2,7,2
+53,expert,cautious,1,4,1,2,6,Defeated,17689,12070,311,8,0,2
+55,expert,cautious,1,4,2,3,7,Defeated,20822,14037,419,9,0,3
+61,expert,cautious,1,4,1,2,2,Defeated,16774,9265,426,9,0,2
+64,expert,cautious,1,4,1,2,8,Defeated,18264,9802,282,8,0,2
+715,expert,cautious,1,7,1,2,2,Time limit,16445,11752,298,5,4,2

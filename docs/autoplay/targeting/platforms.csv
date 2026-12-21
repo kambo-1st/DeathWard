@@ -1,0 +1,5 @@
+case,linux_ticks,windows_ticks,different_inputs,different_results,linux,windows
+42,25726,25726,0,0,Defeated,Defeated
+715,29137,29137,0,0,Defeated,Defeated
+7A,38079,36567,20680,18566,Floor completed,Floor completed
+7B,32568,32568,0,0,Floor completed,Floor completed

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "baseline": "A.json",
+  "candidate": "B.json",
+  "worlds": [42, 72, 715, 4, 20, 7, 33, 34, 35, 36, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "behavior_seeds": [1, 77],
+  "players": ["beginner", "average", "expert"],
+  "risk": "balanced"
+}

@@ -1,4 +1,5 @@
 #include "audio/AudioSystem.hpp"
+#include "autoplay/Headless.hpp"
 #include "combat/CanyonCampfire.hpp"
 #include "core/Game.hpp"
 #include "core/FrontEnd.hpp"
@@ -49,6 +50,13 @@ bool upgradeTownNavigation(dw::HubKind hub) {
 } // namespace
 
 int main(int argc, char **argv) {
+#ifndef __EMSCRIPTEN__
+    for(int i=1;i<argc;++i)
+        if(std::string_view(argv[i])=="--replay")return dw::autoplay::runReplay(argc,argv);
+    // Dispatch before touching the desktop, personal save, graphics or audio.
+    for(int i=1;i<argc;++i)
+        if(std::string_view(argv[i])=="--headless")return dw::autoplay::runHeadless(argc,argv);
+#endif
     std::filesystem::path save = dw::CampaignStore::defaultPath();
     bool smoke = false, benchmark = false, startEditor = false, artPoc = false, startExpedition = false;
     bool developerMap = false;
@@ -56,6 +64,10 @@ int main(int argc, char **argv) {
     std::optional<dw::VisualStyle> styleChoice;
     bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
     bool mute = false, explicitAudio = false, sandstorm = false;
+    bool autoplay = false;
+    int autoplayFloors = 0;
+    dw::autoplay::ProfileOptions playerOptions;
+    dw::autoplay::Profile playerProfile;
     bool gdsDemo = false, shortDev = false, canyonJunction = false, canyonCrossing = false, canyonFloor = false, canyonExpedition = false, fullscreen = false;
     std::optional<int> developmentFrameCap;
     std::filesystem::path gdsDataDirectory;
@@ -112,6 +124,19 @@ int main(int argc, char **argv) {
         std::string arg = argv[i];
         if(arg=="--gds-demo")gdsDemo=true;
         else if(arg=="--short-dev")shortDev=true;
+        else if(arg=="--autoplay" || arg=="--autoplay-floor" || arg=="--autoplay-floors") {
+            if(autoplay){std::cerr<<"Choose one autoplay scope\n";return 2;}
+            autoplay=true;
+            if(arg=="--autoplay-floor")autoplayFloors=1;
+            if(arg=="--autoplay-floors") {
+                try {autoplayFloors=dw::autoplay::parseFloorLimit(i+1<argc?argv[++i]:"");}
+                catch(const std::invalid_argument &e){std::cerr<<e.what()<<'\n';return 2;}
+            }
+        }
+        else if(dw::autoplay::ProfileOptions::accepts(arg)) {
+            try {playerOptions.set(arg,i+1<argc?argv[++i]:"");}
+            catch(const std::invalid_argument &e){std::cerr<<e.what()<<'\n';return 2;}
+        }
         else if(arg=="--dev-map")developerMap=true;
         else if(arg=="--canyon-expedition")canyonExpedition=true;
         else if(arg=="--canyon-floor")canyonFloor=true;
@@ -410,6 +435,18 @@ int main(int argc, char **argv) {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
                          "  --dev-map           Developer atlas reveal and teleport in campaign or standalone canyons\n"
+                         "  --headless          Autoplay with no window or sound. Defaults to one fight on seed 72.\n"
+                         "                      --runs N --encounters N --cpu-percent 1..100 (default 35) --output DIR\n"
+                         "  --replay DIR [--pair N --side A|B]   Browse recorded comparisons. Add --headless to verify inputs.\n"
+                         "  --headless --resume-experiment DIR    Resume using frozen inputs.\n"
+                         "  --headless --init-experiment NEW_DIR   Create editable A and B files for first-floor trials.\n"
+                         "  --headless --experiment FILE   Run a paired comparison and write a local HTML report.\n"
+                         "  --autoplay-floors N|all   Play up to N floors (1..8) or the entire expedition.\n"
+                         "  --autoplay-floor    Play to the next floor in a short-dev canyon expedition or --headless.\n"
+                         "  --autoplay          Play one encounter with WASD and mouse in a short-dev canyon. G takes over.\n"
+                         "  --autoplay-profile NAME|FILE   beginner, average, expert (default), JSON, or all in headless mode\n"
+                         "  --behavior-seed N   Repeat virtual aim and dodge variation independently of the world seed\n"
+                         "  --autoplay-risk NAME   Override the profile style with cautious, balanced or bold\n"
                          "  --canyon-expedition   Persistent multi-floor canyon. Add --short-dev for Game Tuning.\n"
                          "  --canyon-floor      Generated canyon, bridge, shop, upgrades and boss with --short-dev\n"
                          "  --canyon-junction   Playable canyon and atlas review with --short-dev\n"
@@ -504,6 +541,16 @@ int main(int argc, char **argv) {
             return 2;
         }
     }
+    if(autoplayFloors && !canyonExpedition) {
+        std::cerr<<"Floor autoplay needs --short-dev --canyon-expedition or --headless\n";return 2;
+    }
+    if((autoplay || playerOptions.configured()) && !(shortDev && (canyonExpedition || canyonFloor))) {
+        std::cerr<<"--autoplay requires --short-dev and --canyon-expedition or --canyon-floor\n";return 2;
+    }
+    if(playerOptions.configured()) {
+        try {playerProfile=playerOptions.resolve(false).front();}
+        catch(const std::invalid_argument &e){std::cerr<<e.what()<<'\n';return 2;}
+    }
     if(gdsDemo&&shortDev){std::cerr<<"Choose --gds-demo or --short-dev, not both\n";return 2;}
     if(canyonExpedition && (gdsDemo||canyonFloor||canyonJunction||canyonCrossing)) {
         std::cerr<<"Choose --canyon-expedition separately from a booth or one-floor review\n";
@@ -529,6 +576,9 @@ int main(int argc, char **argv) {
     if(gdsDemo) {
         for(int i=1;i<argc;++i) {
             const std::string option=argv[i];
+            if(option=="--autoplay-floors"){++i;continue;}
+            if(autoplay&&(option=="--autoplay"||option=="--autoplay-floor"))continue;
+            if(dw::autoplay::ProfileOptions::accepts(option)){++i;continue;}
             if(canyonExpedition&&option=="--canyon-expedition")continue;
             if((canyonExpedition||shortDev)&&option=="--dev-map")continue;
             if(canyonExpedition&&option=="--save"){++i;continue;}
@@ -610,7 +660,8 @@ int main(int argc, char **argv) {
                     std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + ".save");
     }
     try {
-        if(canyonExpedition) {
+        // Unattended trials get the same isolated sessions as short development.
+        if(canyonExpedition && (!autoplay || explicitSave)) {
             if(!explicitSave)save=dw::CampaignStore::defaultPath().parent_path()/"canyon-expedition"/"campaign.save";
             std::cout<<"Canyon expedition save: "<<save<<std::endl;
         } else if(gdsDemo) {
@@ -745,6 +796,12 @@ int main(int argc, char **argv) {
             if(styleChoice)selected.view->style=*styleChoice;
             if(sandstorm)selected.view->sandstorm=true;
             game.applyOverrides(selected,game.overrideEditRevision());
+        }
+        game.pilot.profile=playerProfile;
+        if(autoplay) {
+            game.togglePilot(true,autoplayFloors);
+            if(!game.pilot.driving)throw std::runtime_error("Autoplay could not start. "+game.pilot.result);
+            std::cout<<"Autoplay trace "<<game.pilot.file<<std::endl;
         }
         if(startExpedition&&!reviewStoryModels&&!startEditor&&!startCinematic&&!intro&&!fullExperience&&!smoke&&!benchmark) {
             game.launch(true);

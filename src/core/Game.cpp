@@ -16,6 +16,10 @@
 
 namespace dw {
 namespace {
+// The headless player uses the same camera, HUD rectangles and cursor math
+// as the 1280 x 800 input tests. No display or window has to exist.
+int viewWidth() { return IsWindowReady()?GetScreenWidth():1280; }
+int viewHeight() { return IsWindowReady()?GetScreenHeight():800; }
 constexpr Vector3 CameraOffset{23, 30, 23};
 constexpr float MinCameraZoom = 100.f/BalancePreset::MaxZoom, MaxCameraZoom = 100.f/BalancePreset::MinZoom;
 constexpr float MinCameraPitch = 25 * DEG2RAD, MaxCameraPitch = 75 * DEG2RAD;
@@ -119,6 +123,72 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
     }
     return result;
 }
+
+struct PointerSample {
+    PointerTarget pointed;
+    Vector3 ground;
+    bool overControls,exitMarkerHovered;
+};
+// Human and virtual WASD / mouse samples take this same route through picking.
+PointerSample resolveControls(Game &game,const PlayerControls &keys,const Game::SceneryPicker &pickScenery,Input &input) {
+    const auto &camera=game.camera;
+    const auto &run=game.run;
+    input.movement=keys.movement(camera);
+    const bool overControls = game.pointerOverControls(keys.cursor);
+    input.aim = run->player.aim;
+    Ray ray = GetScreenToWorldRayEx(keys.cursor,camera,viewWidth(),viewHeight());
+    const auto scenery = !overControls && pickScenery ? pickScenery(*run, camera, ray) : std::nullopt;
+    Vector3 ground = input.aim;
+    if (!overControls && std::abs(ray.direction.y) > 0.0001f) {
+        float t = -ray.position.y / ray.direction.y;
+        ground = t > 0 ? add(ray.position, mul(ray.direction, t)) : run->player.aim;
+        // Aim through all foreground geometry. Keep the scenery hit below
+        // for movement/interaction so a wall click still approaches its edge.
+        input.aim = ground;
+        if (t > 0 && scenery) {
+            if (scenery->hit && scenery->distance < t) {
+                ground = scenery->point;
+                ground.y = 0;
+            }
+        } else if (t > 0 && run->arena.canyon) {
+            const auto hit = run->arena.canyon->trace(ray.position, ground);
+            if (hit.hit) {
+                ground = add(ray.position, mul(ray.direction, t * hit.t));
+                ground.y = 0;
+            }
+        }
+    }
+    if (!overControls && run->arena.isCanyonCrossing() && ray.direction.y<-.001f) {
+        const auto position=run->player.position;
+        input.aim=add(ray.position,mul(ray.direction,(position.y-.85f-ray.position.y)/ray.direction.y));
+        ground.y=.85f;
+        // Free aim stays level over a void or an unrelated road. On the
+        // active upper terrain, retain the height of the clicked step.
+        input.aim.y=position.y;
+        const auto &crossing=*run->arena.canyon->basin()->crossing;
+        if (const auto point=crossing.pick(ray,position)) {
+            ground=*point;
+            if(!run->roomClear && crossing.onCombatSurface(run->room,*point)) input.aim=*point;
+        }
+    }
+    auto pointed = overControls ? PointerTarget{} : pickTarget(*run, ray, scenery);
+    bool exitMarkerHovered=false;
+    if(const auto marker=game.floorExitMarker()) {
+        const Vector2 mouse{float(int(keys.cursor.x))*1280.f/viewWidth(),float(int(keys.cursor.y))*800.f/viewHeight()};
+        exitMarkerHovered=CheckCollisionPointRec(mouse,expeditionHud::exit(*marker));
+        if(exitMarkerHovered) {
+            pointed={};
+            if(run->canUseFloorExit())pointed.objective=run->arena.exit;
+        }
+    }
+    game.hoveredEnemy = pointed.enemy;
+    if (const auto *enemy = run->findEnemy(pointed.enemy))
+        input.aim = enemy->position;
+    input.placeDynamite=keys.place;
+    input.fire=keys.rightMouse && !overControls && !keys.place;
+    input.dodge=keys.space;
+    return {pointed,ground,overControls,exitMarkerHovered};
+}
 } // namespace
 
 Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(save), activeHub(initialHub) {
@@ -191,7 +261,7 @@ void Game::beginCanyonMode(bool fromHub) {
     mode.visuals=visualSettings;
     mode.audio=audioSettings;
     mode.seed=seedText;
-    mode.lastPointer=GetMousePosition();
+    if(IsWindowReady())mode.lastPointer=GetMousePosition();
     mode.preset=run?balancePreset:nextBalancePreset.value_or(balancePreset);
     camera.projection=CAMERA_ORTHOGRAPHIC;
     cameraYaw_=45*DEG2RAD;
@@ -244,7 +314,7 @@ void Game::setDevelopmentFrameCap(int cap) {
     if(!shortDevelopment())return;
     if(cap<0||cap>1000)throw std::invalid_argument("FPS cap must be 0 (uncapped) or 1-1000");
     exhibition->frameCap=cap;exhibition->viewDefaults.frameCap=cap;
-    SetTargetFPS(cap);
+    if(IsWindowReady())SetTargetFPS(cap);
 }
 void Game::restartExhibition(bool title) {
     if(!exhibition||canyonExpedition())return;
@@ -435,8 +505,9 @@ void Game::checkpoint() {
 void Game::finish(EndReason reason) {
     if (!run)
         return;
+    pilot.stop("Run ended");
     lastSummary = campaign.resolve(configuredSummary(), reason);
-    run.reset();
+    if(!retainTrialState)run.reset();
     if(hubCanyon()) {
         const auto view=*exhibition->returnView;
         camera.projection=CAMERA_PERSPECTIVE;
@@ -470,6 +541,7 @@ void Game::resetPointerInput() {
     mouseMoveCooldown_ = 0;
 }
 void Game::close() {
+    pilot.stop("Closed");
     if(run) {
         if(run->dead||run->finished)finish(run->dead?EndReason::Death:EndReason::Victory);
         else {run->checkpointNeeded=true;checkpoint();}
@@ -1562,7 +1634,7 @@ void Game::updateCameraInput(float dt) {
 namespace {
 void updateOrthoSpan(Camera3D &camera,float zoom) {
     if (camera.projection!=CAMERA_ORTHOGRAPHIC) return;
-    const float aspect=float(std::max(1,GetScreenWidth()))/std::max(1,GetScreenHeight());
+    const float aspect=float(std::max(1,viewWidth()))/std::max(1,viewHeight());
     // Align the saved 165% GDS preset with Dust Devils' default framing.
     camera.fovy=std::max(21.6f,17.4f/aspect)*1.65f*zoom;
 }
@@ -1583,13 +1655,12 @@ void Game::updateCamera(float dt) {
     else camera.target = add(camera.target, mul(sub(target, camera.target), 1 - std::exp(-follow * dt)));
     camera.position = add(camera.target, cameraOffset());
 }
-bool Game::pointerOverControls() const {
+bool Game::pointerOverControls(Vector2 mouse) const {
     if(canyonMap.open)return true;
     if(balanceOpen)return true;
     if(controlsOpen||buildOpen||journalVisible()||letterVisible())return true;
-    const Vector2 mouse = GetMousePosition();
-    const float x = mouse.x * 1280.0f / float(GetScreenWidth());
-    const float y = mouse.y * 800.0f / float(GetScreenHeight());
+    const float x = mouse.x * 1280.0f / float(viewWidth());
+    const float y = mouse.y * 800.0f / float(viewHeight());
     if(reviewStoryModel>=0&&x>=420&&x<=860&&y>=82&&y<=155)return true;
     if (screen == Screen::Expedition && run && run->shopOpen)
         return true;
@@ -1604,14 +1675,14 @@ bool Game::pointerOverControls() const {
     const auto over=[&](Rectangle r){return CheckCollisionPointRec({x,y},r);};
     const bool live=run&&!paused&&!run->dead&&!run->rewardOpen&&!run->shopOpen;
     const bool basin=run&&run->arena.isCanyonJunction();
-    if(live&&basin&&(CheckCollisionPointRec(mouse,CanyonMap::mini(GetScreenWidth(),GetScreenHeight())) ||
-                     (run->activeItem&&CheckCollisionPointRec(mouse,CanyonMap::active(GetScreenWidth(),GetScreenHeight()))) ||
-                     CheckCollisionPointRec(mouse,CanyonMap::shortcut(GetScreenWidth(),GetScreenHeight(),*run))))return true;
+    if(live&&basin&&(CheckCollisionPointRec(mouse,CanyonMap::mini(viewWidth(),viewHeight())) ||
+                     (run->activeItem&&CheckCollisionPointRec(mouse,CanyonMap::active(viewWidth(),viewHeight()))) ||
+                     CheckCollisionPointRec(mouse,CanyonMap::shortcut(viewWidth(),viewHeight(),*run))))return true;
     return (!exhibition&&run&&(run->surveyTutorial||run->testimony())&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (exhibition&&!exhibition->canyonJunction&&run&&run->stats.duration<35&&x>=964&&x<=1256&&y>=22&&y<=153)||
            (live&&(((reviewActives||reviewTrinkets)&&over(expeditionHud::categoryReview(reviewActives&&run->activeReviewCollected>=2&&run->roomClear)))||(run->powerupReview&&over(expeditionHud::categoryReview(run->roomClear&&run->powerupReview->collected==4)))||
                (run->pills.held&&(over(expeditionHud::PillUse)||over(expeditionHud::PillDrop)))||(run->heldTrinket&&over(expeditionHud::Trinket))||(!basin&&run->activeItem&&over(expeditionHud::Active))||
-               (basin?CheckCollisionPointRec(mouse,CanyonMap::dodge(GetScreenWidth(),GetScreenHeight())):over(expeditionHud::Dodge))||
+               (basin?CheckCollisionPointRec(mouse,CanyonMap::dodge(viewWidth(),viewHeight())):over(expeditionHud::Dodge))||
                (ownedItemTypes()>0&&over(expeditionHud::items(ownedItemTypes(),basin)))))||
            (!exhibition && x >= 1040 && x <= 1256 && y >= 170 && y <= 362) ||
            (debug && debugPanelOpen && x >= 24 && x <= 539 && y >= 133 && y <= 592);
@@ -1877,10 +1948,10 @@ bool Game::updateMenuInput() {
 std::optional<Vector2> Game::floorExitMarker() const {
     if(screen!=Screen::Expedition||!run||(run->arena.isCanyonJunction()&&!run->arena.isCanyonFloor())||run->dead||run->room!=run->finalRoom()||!run->roomClear||
         paused||controlsOpen||buildOpen||balanceOpen||journalVisible()||letterVisible()||run->shopOpen||run->rewardOpen)return std::nullopt;
-    const auto projected=GetWorldToScreen(add(run->arena.exit,{0,4.2f,0}),camera);
+    const auto projected=GetWorldToScreenEx(add(run->arena.exit,{0,4.2f,0}),camera,viewWidth(),viewHeight());
     // Clear of the title, minimap and bottom controls, including at close zoom.
-    return Vector2{std::clamp(projected.x*1280.f/GetScreenWidth(),150.f,850.f),
-                   std::clamp(projected.y*800.f/GetScreenHeight(),180.f,480.f)};
+    return Vector2{std::clamp(projected.x*1280.f/viewWidth(),150.f,850.f),
+                   std::clamp(projected.y*800.f/viewHeight(),180.f,480.f)};
 }
 MissionTheme Game::offeredTheme() const {
     uint64_t seed = 0;
@@ -1956,7 +2027,7 @@ void Game::updateHub(float dt) {
         const auto marker=questMarker();
         const auto icon=questMarkerScreen();
         const auto mouse=GetMousePosition();
-        const Vector2 normalized{mouse.x*1280.f/GetScreenWidth(),mouse.y*800.f/GetScreenHeight()};
+        const Vector2 normalized{mouse.x*1280.f/viewWidth(),mouse.y*800.f/viewHeight()};
         if(marker&&(CheckCollisionPointRec(normalized,{icon.x-110,icon.y-27,220,83})||
             GetRayCollisionBox(ray,{add(marker->position,{-.65f,0,-.65f}),add(marker->position,{.65f,2.6f,.65f})}).hit)) {
             requestQuestAction();leftCommand_=LeftCommand::Interact;
@@ -2074,6 +2145,7 @@ bool Game::canTeleportOnMap() const {
 
 void Game::teleportOnMap() {
     if(!canTeleportOnMap())return;
+    pilot.stop("Developer travel");
     const int goal=canyonMap.selected;
     const auto &arena=run->arena;
     const auto &site=arena.rooms[goal];
@@ -2126,7 +2198,7 @@ void Game::teleportOnMap() {
 bool Game::updateCanyonMap() {
     auto &map=canyonMap;
     const auto mouse=GetMousePosition();
-    const int width=GetScreenWidth(),height=GetScreenHeight();
+    const int width=viewWidth(),height=viewHeight();
     const bool click=IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     const bool toggle=IsKeyPressed(KEY_M) && !IsKeyDown(KEY_LEFT_CONTROL);
     const bool mines=mineMapActive();
@@ -2201,10 +2273,10 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
         pollOverridesEditor();
         if(shortDevelopment()&&!canyonMap.open&&overridesEditorVisible()&&!IsWindowFocused()) {
             resetPointerInput();
-            if(run)run->stopClickMovement();
+            if(run&&!pilot.driving)run->stopClickMovement();
             if(run&&!paused&&!exhibition->title&&!exhibition->attract&&!exhibition->confirmRestart&&
                !controlsOpen&&!balanceOpen&&!run->dead&&!run->finished&&!run->shopOpen&&!run->rewardOpen&&
-               !run->letterOpen&&run->storyOpen==StoryRoom::None)advanceRun(dt,{});
+               !run->letterOpen&&run->storyOpen==StoryRoom::None)advanceRun(dt,{},pickScenery);
             else accumulator=0;
             return;
         }
@@ -2277,6 +2349,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
                     saveCrossing(file,*run,balancePreset,canyonDust.checkpoint);
                     run->announce("Crossing saved. Ctrl+F6 to reload.",3);
                 } else {
+                    pilot.stop("Checkpoint loaded");
                     run=loadCrossing(file,*run,balancePreset,&canyonDust);
                     canyonMap={};
                     resetPointerInput();
@@ -2377,75 +2450,35 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
                 perform(Action::Reward1);
             return;
         }
+        if(shortDevelopment() && run->arena.isCanyonFloor()) {
+            if(IsKeyPressed(KEY_G))
+                togglePilot(true,canyonExpedition() && (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)));
+            if(IsKeyPressed(KEY_FOUR) && !pilot.driving)togglePilot(false);
+            if(IsKeyPressed(KEY_THREE))pilot.overlay=!pilot.overlay;
+            if(pilot.driving) {
+                if(IsKeyPressed(KEY_ONE))pilot.frozen=!pilot.frozen;
+                if(IsKeyPressed(KEY_TWO))pilot.stepDecision();
+            }
+        }
         updateCameraInput(dt);
         Input input;
-        // Camera-relative movement projected onto XZ, so W moves up the screen.
-        Vector3 forward =
-            unit({-camera.position.x + camera.target.x, 0, -camera.position.z + camera.target.z});
-        Vector3 right{-forward.z, 0, forward.x};
-        input.movement = add(mul(forward, float(IsKeyDown(KEY_W)) - float(IsKeyDown(KEY_S))),
-                             mul(right, float(IsKeyDown(KEY_D)) - float(IsKeyDown(KEY_A))));
+        const auto keys=PlayerControls::read(bool(exhibition),debug,balancePreset.yumHeart.binding);
+        if(pilot.active() && !pilot.driving)pilot.controls=keys;
+        const auto forward=unit(horizontal(sub(camera.target,camera.position)));
+        const Vector3 right{-forward.z,0,forward.x};
         if(!IsKeyDown(KEY_UP)&&!IsKeyDown(KEY_DOWN)&&!IsKeyDown(KEY_LEFT)&&!IsKeyDown(KEY_RIGHT))
             menuArrowsHeld_=false;
         const Vector3 arrowDirection = menuArrowsHeld_?Vector3{}:
             add(mul(forward, float(IsKeyDown(KEY_UP)) - float(IsKeyDown(KEY_DOWN))),
                 mul(right, float(IsKeyDown(KEY_RIGHT)) - float(IsKeyDown(KEY_LEFT))));
-        const bool overControls = pointerOverControls();
-        input.aim = run->player.aim;
-        Ray ray = GetScreenToWorldRay(GetMousePosition(), camera);
-        const auto scenery = !overControls && pickScenery ? pickScenery(*run, camera, ray) : std::nullopt;
-        Vector3 ground = input.aim;
-        if (!overControls && std::abs(ray.direction.y) > 0.0001f) {
-            float t = -ray.position.y / ray.direction.y;
-            ground = t > 0 ? add(ray.position, mul(ray.direction, t)) : run->player.aim;
-            // Aim through all foreground geometry. Keep the scenery hit below
-            // for movement/interaction so a wall click still approaches its edge.
-            input.aim = ground;
-            if (t > 0 && scenery) {
-                if (scenery->hit && scenery->distance < t) {
-                    ground = scenery->point;
-                    ground.y = 0;
-                }
-            } else if (t > 0 && run->arena.canyon) {
-                const auto hit = run->arena.canyon->trace(ray.position, ground);
-                if (hit.hit) {
-                    ground = add(ray.position, mul(ray.direction, t * hit.t));
-                    ground.y = 0;
-                }
-            }
-        }
-        if (!overControls && run->arena.isCanyonCrossing() && ray.direction.y<-.001f) {
-            const auto position=run->player.position;
-            input.aim=add(ray.position,mul(ray.direction,(position.y-.85f-ray.position.y)/ray.direction.y));
-            ground.y=.85f;
-            // Free aim stays level over a void or an unrelated road. On the
-            // active upper terrain, retain the height of the clicked step.
-            input.aim.y=position.y;
-            const auto &crossing=*run->arena.canyon->basin()->crossing;
-            if (const auto point=crossing.pick(ray,position)) {
-                ground=*point;
-                if(!run->roomClear && crossing.onCombatSurface(run->room,*point)) input.aim=*point;
-            }
-        }
-        auto pointed = overControls ? PointerTarget{} : pickTarget(*run, ray, scenery);
-        bool exitMarkerHovered=false;
-        if(const auto marker=floorExitMarker()) {
-            const Vector2 mouse{GetMouseX()*1280.f/GetScreenWidth(),GetMouseY()*800.f/GetScreenHeight()};
-            exitMarkerHovered=CheckCollisionPointRec(mouse,expeditionHud::exit(*marker));
-            if(exitMarkerHovered) {
-                pointed={};
-                if(run->canUseFloorExit())pointed.objective=run->arena.exit;
-            }
-        }
-        hoveredEnemy = pointed.enemy;
-        if (const auto *enemy = run->findEnemy(hoveredEnemy))
-            input.aim = enemy->position;
+        const auto [pointed,ground,overControls,exitMarkerHovered]=
+            resolveControls(*this,keys,pickScenery,input);
         const bool leftDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
         const bool leftPressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-        const bool rightDown = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
-        const bool dynamiteKey = IsKeyPressed(exhibition?KEY_Q:KEY_B) &&
-                                 !(debug && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)));
+        const bool rightDown = keys.rightMouse;
+        const bool dynamiteKey = keys.place;
         const bool dynamiteGesture = placeDynamiteQueued_ || dynamiteKey;
+        if(dynamiteGesture)input.fire=false;
         if (dynamiteKey) {
             placeDynamiteQueued_ = true;
             moveQueued_.reset();
@@ -2499,7 +2532,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
             input.aimDirection = unit(arrowDirection);
             input.fire = true;
         }
-        if(IsKeyPressed(KEY_SPACE)&&!input.aimDirection&&!leftDown&&!rightDown)
+        if(keys.space&&!input.aimDirection&&!leftDown&&!rightDown)
             dodgeAimQueued_=run->player.facing;
         if(dodgeAimQueued_&&!input.aimDirection)input.aimDirection=dodgeAimQueued_;
         const bool arrowPressed = input.aimDirection &&
@@ -2518,13 +2551,13 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
             moveQueued_.reset();
             doorQueued_.reset();
         }
-        dodgeQueued_ = dodgeQueued_ || IsKeyPressed(KEY_SPACE);
-        interactQueued_ = interactQueued_ || IsKeyPressed(KEY_E) || IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER);
+        dodgeQueued_ = dodgeQueued_ || keys.space;
+        interactQueued_ = interactQueued_ || keys.e || IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER);
         input.moveTarget = moveQueued_;
         input.doorTarget = doorQueued_;
         input.dodge = dodgeQueued_;
         input.interact = interactQueued_;
-        activeQueued_=activeQueued_||IsKeyPressed(balancePreset.yumHeart.binding==1?KEY_X:balancePreset.yumHeart.binding==2?KEY_Z:KEY_C);
+        activeQueued_=activeQueued_||keys.active;
         input.useActive=activeQueued_;
         trinketQueued_=trinketQueued_||IsKeyPressed(balancePreset.trinkets.binding==1?KEY_Y:KEY_U);
         input.dropTrinket=trinketQueued_;
@@ -2532,21 +2565,66 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
         pillDropQueued_=pillDropQueued_||IsKeyPressed(balancePreset.pills.binding?KEY_COMMA:KEY_H);
         input.usePill=pillUseQueued_;input.dropPill=pillDropQueued_;
         input.placeDynamite = placeDynamiteQueued_;
+        if(pilot.driving && (length(input.movement)>.01f || input.dodge || input.interact || input.fire ||
+           input.moveTarget || input.doorTarget || input.useActive || input.usePill || input.dropPill ||
+           input.dropTrinket || input.placeDynamite || input.standStill || canyonMap.walkTo>=0))
+            togglePilot();
         if (canyonMap.walkTo>=0) {
             const bool manual=length(input.movement)>.01f || input.dodge || input.interact || input.fire ||
                               input.standStill || input.moveTarget || input.doorTarget || input.placeDynamite;
             canyonMap.advanceTravel(*run,manual);
         }
-        advanceRun(dt,input);
+        advanceRun(dt,input,pickScenery);
     } catch (const std::exception &e) {
         error = e.what();
         paused = true;
     }
 }
-void Game::advanceRun(float dt,Input input) {
+void Game::togglePilot(bool automatic,int floors) {
+    if(!shortDevelopment() || !run || !run->arena.isCanyonFloor())return;
+    if(pilot.active()) {
+        if(pilot.driving)run->stopClickMovement();
+        pilot.stop(automatic?"Manual control":"Recording ended");
+        return;
+    }
+    if(run->dead || run->finished || run->shopOpen || run->rewardOpen || run->godMode) {
+        pilot.result="Requires normal play";
+        return;
+    }
+    pilot.start(*run,campaign.path(),automatic);
+    pilot.floorLimit=std::min(floors,run->expedition.floorCount-run->floor);
+    if(pilot.driving) {
+        resetPointerInput();
+        canyonMap.advanceTravel(*run,true);
+        run->stopClickMovement();
+        accumulator=0;
+    }
+}
+void Game::advanceRun(float dt,Input input,const SceneryPicker &pickScenery,const RecordedControls *recorded) {
+        if(pilot.active() && run->godMode)pilot.stop("Invulnerability");
+        if(pilot.waiting()){accumulator=0;updateCamera(dt);return;}
         accumulator += std::min(dt, 0.1f) * (slow ? 0.2f : 1.0f);
         while (accumulator >= Tick) {
+            const bool controlled=pilot.driving;
+            if(pilot.active())pilot.before(*run,camera,viewWidth(),viewHeight());
+            if(controlled || recorded) {
+                const auto &keys=recorded?recorded->keys:pilot.controls;
+                input={};
+                resolveControls(*this,keys,pickScenery,input);
+                input.interact=keys.e;
+                input.useActive=keys.active;
+                if(input.dodge && !keys.rightMouse)input.aimDirection=run->player.facing;
+            }
             run->step(input);
+            // The same numbered reward shortcut used in the visible menu.
+            // Contact pedestals never open this menu.
+            int reward=0;
+            if(run->rewardOpen) {
+                if(recorded)reward=recorded->reward;
+                else if(controlled)reward=pilot.rewardKey(*run);
+                if(reward)perform(reward==1?Action::Reward0:Action::Reward1);
+            }
+            if(pilot.active())pilot.after(*run,input,reward);
             accumulator -= Tick;
             input.useActive=activeQueued_=false;
             input.dropTrinket=trinketQueued_=false;
@@ -2561,6 +2639,11 @@ void Game::advanceRun(float dt,Input input) {
             standStillQueued_ = false;
             dodgeQueued_ = interactQueued_ = false;
             dodgeAimQueued_.reset();
+            if(controlled && (!pilot.driving || pilot.waiting())) {
+                if(!pilot.driving)run->stopClickMovement();
+                accumulator=0;
+                break;
+            }
             if (run->finished || run->dead || run->rewardOpen || run->shopOpen || run->letterOpen ||
                 run->storyOpen!=StoryRoom::None || run->floorExitRequested)
                 break;
@@ -2585,7 +2668,8 @@ void Game::advanceRun(float dt,Input input) {
                                   "   "+std::string(run->arena.profile.name),5);
                 }
                 ++audioContext;audioCues.clear();resetPointerInput();accumulator=0;snapCamera();checkpoint();
-            }
+                if(pilot.driving)pilot.descended();
+            } else if(pilot.driving)pilot.stop("Exit blocked");
         }
         if (run->finished && !run->dead)
             finish(EndReason::Victory);

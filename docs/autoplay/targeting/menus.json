@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "comparison": "reward_choice",
+  "baseline": "../reward-choice/choices.json",
+  "candidate": "../reward-choice/choices.json",
+  "worlds": [6, 7],
+  "floors": 2,
+  "players": ["expert"],
+  "behavior_seeds": [1],
+  "risk": "balanced"
+}
