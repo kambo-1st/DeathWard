@@ -1,0 +1,53 @@
+{
+  "source": "trailer/canyon-cut-220/Roughshod-Canyon-220-30s.mp4",
+  "sha256": "d8ff8c0489becba5dc0d4d94caff3af0a47b7a4fa2581d33e193e29308a49587",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "stills": [
+    {
+      "file": "01-queen-bee.png",
+      "frame_zero_based": 238,
+      "seconds": 7.933,
+      "sha256": "d32b174588fe4a602e32a2928e8db66f8945f53a056fccedcf0e937fb853dba3"
+    },
+    {
+      "file": "02-canyon-river.png",
+      "frame_zero_based": 136,
+      "seconds": 4.533,
+      "sha256": "691f00676cfc59dc8376cd9ad031425e578e17449e01f90017f3883b7fd93efd"
+    },
+    {
+      "file": "03-mesa-duel.png",
+      "frame_zero_based": 486,
+      "seconds": 16.2,
+      "sha256": "a19517c540fc51e5c6bda73df5d3cc99ed7d29471050aebea3e01a86fe22109d"
+    },
+    {
+      "file": "04-powder-yard.png",
+      "frame_zero_based": 636,
+      "seconds": 21.2,
+      "sha256": "1da84d7f915f2f736ba3c9284cc1939e74e36f612cd79b0e80203325d92acb80"
+    },
+    {
+      "file": "05-gorge-crossing.png",
+      "frame_zero_based": 352,
+      "seconds": 11.733,
+      "sha256": "c3971e4034b72c85c73f189f8717a1db1501cdb06f8da44b76b1fedfd9f624d2"
+    },
+    {
+      "file": "06-wagon-camp.png",
+      "frame_zero_based": 405,
+      "seconds": 13.5,
+      "sha256": "0d42412b6ba1be8c41ee87f538310f9db2a5cb471b02b8b3328f9c264ae90c00"
+    },
+    {
+      "file": "Roughshod-cover.png",
+      "frame_zero_based": 860,
+      "seconds": 28.667,
+      "sha256": "708e7b492eb944543f5195afc197c01434ae630cbed63f8010c0ebd7f62b71dc"
+    }
+  ]
+}
