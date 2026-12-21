@@ -410,8 +410,9 @@ void WesternScene::generate(const Arena &arena) {
                 for(const auto &r:crossing.rises) {
                     const float yaw=r.turn()?Pi*.5f:0;
                     const float h=r.profile.height;
-                    for(int side:{-1,1})
-                        lantern(r.world(side*C::Rise::HalfWidth,h+1.03f,C::Rise::Lip),.7f,r.room,yaw);
+                    for(int stair=0;stair<r.stairCount();++stair)for(int side:{-1,1})
+                        lantern(r.stairWorld(stair,side*C::Rise::HalfWidth,h+1.03f,r.lip()),.7f,r.room,
+                                stair?-Pi*.5f:yaw);
                     dressLookout(r,arena.visualSeed,[&](MesaAnchor a) {
                         detail(r.room,r.world(a.local.x,h,a.local.z),yaw,a);
                     },[&](float u,float v,float rotation,float length) {
@@ -422,34 +423,35 @@ void WesternScene::generate(const Arena &arena) {
                     for(auto site:canyonEncounter::cover(r.kind)) {
                         const auto asset=site.x>0?WesternAsset::Barrel:WesternAsset::RockA;
                         placements_.push_back({asset,canyonEncounter::coverBox(r,site),yaw,false,r.room});
-                        placements_.back().contact=CanyonContact::scenery(r.world(site.x,h,site.y),3.5f);
+                        placements_.back().contact=CanyonContact::scenery(r.site(site.x,h,site.y),3.5f);
                     }
                     if(r.kind==0) {
                         // The tank is a four-sided cone of radius 2.25 with
                         // a 45 degree turn. Fit the Synty tower to its span.
                         const float half=2.25f/std::sqrt(2.f);
-                        const auto base=r.world(-3,h,-4.94f);
+                        const auto base=r.site(-3,h,-4.94f);
                         placements_.push_back({WesternAsset::WaterTower,
                             {sub(base,{half,0,half}),add(base,{half,4.85f,half})},yaw,false,r.room});
-                        lantern(r.world(-2,h+3.4f,-3.94f),1,r.room,yaw);
+                        lantern(r.site(-2,h+3.4f,-3.94f),1,r.room,yaw);
                     }
                     if(r.kind==13) {
                         // main.js wagon(top,-3.3,-4.55,.65). The last
                         // argument is the local rotation in radians. The
                         // Synty two-wheel cart's bed is .56 behind its pivot.
                         const float heading=yaw+.65f;
-                        const auto base=r.world(-3.3f,h,-4.55f);
+                        const auto base=r.site(-3.3f,h,-4.55f);
                         auto at=[&](Vector3 p){return add(base,rotateY(p,heading));};
-                        const float scale=1.68f,bed=.62f*scale;
+                        const float fit=std::min(1.f,r.scale);
+                        const float scale=1.68f*fit,bed=.62f*scale;
                         place(WesternAsset::Cart,at({0,0,.56f*scale}),heading,scale,r.room);
                         placements_.back().contact=CanyonContact::scenery(base,5);
-                        place(WesternAsset::Barrel,at({0,bed,-.55f}),heading,1.15f,r.room);
-                        place(WesternAsset::Crate,at({0,bed,.83f}),heading,1.32f,r.room);
-                        lantern(at({.89f,2,1.59f}),1,r.room,heading);
+                        place(WesternAsset::Barrel,at({0,bed,-.55f*fit}),heading,1.15f*fit,r.room);
+                        place(WesternAsset::Crate,at({0,bed,.83f*fit}),heading,1.32f*fit,r.room);
+                        lantern(at(mul({.89f,2,1.59f},fit)),fit,r.room,heading);
                         for(int i=0;i<4;++i) {
-                            const auto p=r.world(1.8f+i*1.17f,h,-4.74f+i*.39f);
+                            const auto p=r.site(1.8f+i*1.17f,h,-4.74f+i*.39f);
                             placements_.push_back({WesternAsset::Barrel,
-                                {sub(p,{.58f,0,.58f}),add(p,{.58f,1.37f,.58f})},yaw,false,r.room});
+                                {sub(p,{.58f*fit,0,.58f*fit}),add(p,{.58f*fit,1.37f*fit,.58f*fit})},yaw,false,r.room});
                         }
                     }
                     if(r.kind==9) {
@@ -460,13 +462,20 @@ void WesternScene::generate(const Arena &arena) {
                             const Vector3 half{w*.5f,height*.5f,depth*.5f};
                             placements_.push_back({WesternAsset::Sandstone,{sub(p,half),add(p,half)},0,false,r.room});
                         };
+                        // Add or remove rows, keeping the walkway and the
+                        // stairs at the same width on a smaller plateau.
+                        const auto post=canyonEncounter::TemplePost;
                         for(int side:{-1,1}) {
-                            for(int j=-10;j<=5;++j) block(side*.83f,.015f,j*1.1f,1.59f,.055f,1.04f);
-                            for(int j=0;j<3;++j) block(side*2.85f,.28f+j*.55f,-11.5f,1.23f,.56f,1.2f);
-                            lantern(r.world(side*2.85f,h+1.68f,-11.5f),1,r.room,yaw);
-                            for(int j=0;j<5;++j) block(side*3.25f,.36f+j*.72f,-5,1.4f,.72f,1.4f);
+                            for(int j=-int(std::round(10*r.scale));j<=int(std::round(5*r.scale));++j)
+                                block(side*.83f,.015f,j*1.1f,1.59f,.055f,1.04f);
+                            // Leave space for the west landing board.
+                            if(r.west>=0)for(int j=0;2.2f+j*1.1f<=r.lip()-1.05f;++j)
+                                block(-2.2f-j*1.1f,.015f,r.turnZ()+side*.83f,1.04f,.055f,1.59f);
+                            for(int j=0;j<3;++j) block(side*2.85f*r.scale,.28f+j*.55f,-11.5f*r.scale,1.23f,.56f,1.2f);
+                            lantern(r.site(side*2.85f,h+1.68f,-11.5f),1,r.room,yaw);
+                            for(int j=0;j<5;++j) block(side*post.x*r.scale,.36f+j*.72f,post.y*r.scale,1.4f,.72f,1.4f);
                         }
-                        block(0,3.98f,-5,8,.76f,1.4f);
+                        block(0,3.98f,post.y*r.scale,2*post.x*r.scale+1.5f,.76f,1.4f);
                     }
                 }
                 // main.js buildTrestle() adds these after the scatter. They

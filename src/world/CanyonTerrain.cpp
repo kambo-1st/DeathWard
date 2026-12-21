@@ -428,9 +428,11 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
         // Source stairs have walkable wood above the carved ground.
         // Leave the entire foot and slope dry, including both landings.
         if(mesh.crossing)for(const auto &rise:mesh.crossing->rises) {
-            const auto local=rise.local(p);
-            if(std::abs(local.x)<3.4f && local.z>rise.Lip-3 && local.z<rise.Foot+2)
-                h=std::max(h,0.f);
+            for(int stair=0;stair<rise.stairCount();++stair) {
+                const auto local=rise.stairLocal(stair,p);
+                if(std::abs(local.x)<3.4f && local.z>rise.lip()-3 && local.z<rise.foot()+2)
+                    h=std::max(h,0.f);
+            }
         }
         if(u<3.7f && std::abs(v)<f.halfSpan+1.6f) {
             const float end=smooth(f.halfSpan-2.5f,f.halfSpan-.4f,std::abs(v));

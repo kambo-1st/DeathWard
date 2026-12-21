@@ -49,26 +49,53 @@ struct CanyonCrossing {
     struct Rise {
         static constexpr float Lip=8, Run=6, Foot=Lip+Run, HalfWidth=1.9f;
         int room,parent,kind;
+        int west=-1;
+        static constexpr float TurnZ=-8.25f;
+        // Only the horizontal footprint scales. Stairs retain the original
+        // width, slope, tread depth and landing overhang.
+        float scale=1;
+        float lip() const { return Lip*scale; }
+        float foot() const { return lip()+Run; }
+        float turnZ() const { return TurnZ*scale; }
+        float extent() const { return std::max(16.f,16*scale); }
+        int stairCount() const { return west<0?1:2; }
         Vector3 origin;
         Profile profile;
         Mesa mesh;
         const char *name() const {
+            if(west>=0) return "TEMPLE PASS";
             return kind==0?"SIGNAL RIDGE":kind==13?"SMUGGLER'S PERCH":"SUN TEMPLE";
         }
         bool turn() const { return kind==13; }
         Vector3 world(float x,float y,float z) const {
             return add(origin,turn()?Vector3{z,y,-x}:Vector3{x,y,z});
         }
+        // Transform a point authored on the original plateau exactly once.
+        Vector3 site(float x,float y,float z) const { return world(x*scale,y,z*scale); }
         Vector3 local(Vector3 p) const {
             const auto v=sub(p,origin);
             return turn()?Vector3{-v.z,v.y,v.x}:v;
         }
+        // Every staircase runs downhill along its own +Z. The second
+        // landing turns west beyond the temple arch.
+        Vector3 stairWorld(int side,float x,float y,float z) const {
+            return side?world(-z,y,turnZ()+x):world(x,y,z);
+        }
+        Vector3 stairLocal(int side,Vector3 p) const {
+            const auto v=local(p);
+            return side?Vector3{v.z-turnZ(),v.y,-v.x}:v;
+        }
+        Vector3 downhill(int side) const {
+            if(side)return {-1,0,0};
+            return turn()?Vector3{1,0,0}:Vector3{0,0,1};
+        }
         float distanceToRim(Vector3 p) const {
             const auto q=local(p);
-            if(std::abs(q.x)>16 || std::abs(q.z)>16) return 1e6f;
+            if(std::abs(q.x)>extent() || std::abs(q.z)>extent()) return 1e6f;
             return float(profile.distance(q.x,q.z));
         }
     };
+    int elevatedRoomPercent=100;
     std::vector<Rise> rises;
     const Rise *rise(int room) const {
         for(const auto &r:rises) if(r.room==room) return &r;
@@ -76,7 +103,7 @@ struct CanyonCrossing {
     }
     std::array<Mesa,2> mesas;
     std::vector<Triangle> walkways;
-    void build(uint64_t seed,const canyonPlan::Layout *layout=nullptr);
+    void build(uint64_t seed,const canyonPlan::Layout *layout=nullptr,int percent=100);
     SegmentHit trace(Vector3 from,Vector3 to,float radius) const;
     float deck(float x) const;
     float ramp(int room,float z) const;

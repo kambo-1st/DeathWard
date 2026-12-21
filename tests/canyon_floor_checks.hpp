@@ -141,18 +141,22 @@ inline void floorReview(const std::filesystem::path &directory,const std::filesy
                     std::abs(hit.t*4-2.85f)<1.e-5f && arena.roomAt(center)==room,
                     "same generated mesa for encounter, player and projectile");
         }
-        require(int(crossing.rises.size())==std::max(0,arena.roomCount()-12),"lookout count");
+        const auto lookouts=std::count_if(crossing.rises.begin(),crossing.rises.end(),
+                                          [](const auto &r){return r.west<0;});
+        require(lookouts==std::max(0,arena.roomCount()-12),"dead-end lookout count");
         for(const auto &r:crossing.rises) {
             const auto &site=arena.rooms[r.room];
-            require(site.passages.size()==1 && !site.secret && site.kind==RoomKind::Combat &&
+            require(int(site.passages.size())==r.stairCount() && !site.secret && site.kind==RoomKind::Combat &&
                     arena.roomAt(site.center)==r.room,"independent lookout");
-            const auto foot=r.world(0,.85f,C::Rise::Foot);
-            const auto lip=r.world(0,.85f+r.profile.height,C::Rise::Lip);
-            require(crossing.traversable(foot,lip,.48f) && crossing.traversable(lip,foot,.48f),"bidirectional incline");
-            for(int j=0;j<=16;++j) {
-                const auto p=add(foot,mul(sub(lip,foot),j/16.f));
-                const auto y=crossing.floor(p,.48f);
-                require(y && std::abs(*y+.85f-p.y)<.0001f,"continuous stair profile");
+            for(int stair=0;stair<r.stairCount();++stair) {
+                const auto foot=r.stairWorld(stair,0,.85f,r.foot());
+                const auto lip=r.stairWorld(stair,0,.85f+r.profile.height,r.lip());
+                require(crossing.traversable(foot,lip,.48f) && crossing.traversable(lip,foot,.48f),"bidirectional incline");
+                for(int j=0;j<=16;++j) {
+                    const auto p=add(foot,mul(sub(lip,foot),j/16.f));
+                    const auto y=crossing.floor(p,.48f);
+                    require(y && std::abs(*y+.85f-p.y)<.0001f,"continuous stair profile");
+                }
             }
         }
         for(auto [width,height]:{std::pair{640,480},{800,450},{1024,768},{768,1024},{1280,800},{1440,900},{1920,1080},{2560,1080}}) {

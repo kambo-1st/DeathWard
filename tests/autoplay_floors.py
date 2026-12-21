@@ -88,6 +88,20 @@ with tempfile.TemporaryDirectory(dir=parent) as tmp:
     assert frames[-1]["e"] == "1" and float(frames[-1]["health"]) > 0
     print("PASS four floors and final exit with the transition preset")
 
+    # The two first-floor witnesses enter Temple Pass from opposite sides.
+    for seed in (3, 13):
+        folder = root / f"temple-{seed}"
+        run("--autoplay-floor", "--seed", str(seed), "--cpu-percent", "100", "--output", folder)
+        batch, = folder.glob("batch-*")
+        attempt, = table(batch / "summary.csv")
+        rows, event = recorded(batch / attempt["trace"])
+        assert event == attempt["outcome"] == "Floor completed", attempt
+        assert any(r["room"] == "2" and float(r["y"]) > 3 and r["rmb"] == "1" for r in rows)
+        visits = [r["room"] for i, r in enumerate(rows) if not i or rows[i-1]["room"] != r["room"]]
+        i = visits.index("2")
+        assert visits[i-1:i+2] == ["1", "2", "6"], visits
+    print("PASS Temple Pass via both approaches")
+
     # The complete regression sample is in docs/autoplay/floors/affected.json.
     # Exercise representative stairs, cover, automatic purchases and a canoe landing.
     original = json.loads((fixtures / "floors" / "affected.json").read_text())

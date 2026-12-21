@@ -48,6 +48,7 @@ OverrideProfile Game::prepareOverrides(OverrideProfile p)const {
 }
 bool Game::overridesNeedRebuild(const OverrideProfile&p)const{
     if(run&&run->arena.isCanyonFloor()&&(p.roomsOnFloor(run->expedition,run->floor)!=run->arena.roomCount()||
+       p.elevatedRoomPercent!=(exhibition->overrides?exhibition->overrides->elevatedRoomPercent:100)||
        p.canyonPopulation!=exhibition->population()||
        p.canyonRiver!=(!exhibition->overrides||exhibition->overrides->canyonRiver)))return true;
     return p.balance&&!balancePreset.sameFloorSettings(*p.balance);
@@ -56,7 +57,7 @@ OverrideProfile Game::liveOverrides(const OverrideProfile &input)const {
     auto p=prepareOverrides(input);p.balance->copyFloorSettings(balancePreset);
     const auto current=currentOverrides();
     p.canyonRooms=current.canyonRooms;p.canyonPopulation=current.canyonPopulation;p.canyonGrowth=current.canyonGrowth;
-    p.canyonRiver=current.canyonRiver;
+    p.canyonRiver=current.canyonRiver;p.elevatedRoomPercent=current.elevatedRoomPercent;
     return p;
 }
 void Game::applyOverrides(const OverrideProfile &input,const std::string &expectedRevision,bool liveOnly) {
@@ -66,7 +67,7 @@ void Game::applyOverrides(const OverrideProfile &input,const std::string &expect
     const bool canyon=rebuild&&run->arena.isCanyonFloor();
     if(canyon||p.balance->json()!=balancePreset.json())
         applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0,
-                     canyon?std::optional<bool>{p.canyonRiver}:std::nullopt);
+                     canyon?std::optional<bool>{p.canyonRiver}:std::nullopt,p.elevatedRoomPercent);
     if(pilot.active()) {
         pilot.replan(rebuild);
         if(canyon && pilot.driving)snapCamera();
@@ -93,6 +94,11 @@ std::string Game::overrideSettingContext(const std::string &id) const {
         for(int i=0;i<s.expedition.floorCount;++i) {
             out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
         }
+    } else if(id=="canyon.elevated_size" && s.arena.isCanyonFloor()) {
+        const auto &rises=s.arena.canyon->basin()->crossing->rises;
+        if(rises.empty())out<<"No standalone elevated rooms on this floor.";
+        for(const auto &r:rises)
+            out<<r.name()<<" "<<std::lround(100*r.scale)<<"%. ";
     } else if(id=="canyon.river" && s.arena.isCanyonFloor()) {
         const auto &field=*s.arena.canyon;
         if(field.river.empty())out<<"River disabled.";

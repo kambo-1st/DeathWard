@@ -196,8 +196,8 @@ inline Section flag(const Parts &parts,const C &crossing,const C::Rise *rise=nul
             const float x=q.x*size.x,y=q.y*size.y;
             const auto v=add(center,{c*x-s*y,s*x+c*y,q.z*size.z});
             if(!rise)return add({-C::Offset-5.3f,crossing.height(C::West),-3.2f},v);
-            return rise->world((rise->kind==0?8.3f:3.6f)+v.x,rise->profile.height+v.y,
-                               (rise->kind==0?-4.6f:-4.9f)+v.z);
+            return rise->world((rise->kind==0?8.3f:3.6f)*rise->scale+v.x,rise->profile.height+v.y,
+                               (rise->kind==0?-4.6f:-4.9f)*rise->scale+v.z);
         };
         for(const auto &f:faces)result.add(point(f[0]),point(f[1]),point(f[2]),color);
     };
@@ -216,14 +216,14 @@ inline Section flag(const Parts &parts,const C &crossing,const C::Rise *rise=nul
 // local +Z, then rotate onto the actual stair approach in the survey.
 using Guards=std::array<Section,2>;
 inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise,bool slide=false,
-                        Guards *guards=nullptr) {
+                        Guards *guards=nullptr,int stair=0) {
     const bool temple=rise && rise->kind==9;
     const float h=rise?rise->profile.height:crossing.height(slide?C::East:C::West);
-    const float lip=rise?C::Rise::Lip:C::Ledge,run=rise?C::Rise::Run:C::Run;
+    const float lip=rise?rise->lip():C::Ledge,run=rise?C::Rise::Run:C::Run;
     const float half=rise?C::Rise::HalfWidth:1.62f;
     const float length=std::hypot(h,run),s=h/length,c=run/length;
     auto world=[&](Vector3 p){
-        if(rise)return rise->world(p.x,p.y,p.z);
+        if(rise)return rise->stairWorld(stair,p.x,p.y,p.z);
         return slide ? Vector3{C::Offset+p.x,p.y,p.z}:Vector3{-C::Offset-p.x,p.y,-p.z};
     };
     Section result;
@@ -260,7 +260,7 @@ inline Section approach(const Parts &parts,const C &crossing,const C::Rise *rise
         }
     } else {
         const int steps=rise?CanyonFooting::LookoutSteps:CanyonFooting::WestSteps;
-        if(rise)timber(parts.tread,oak,{0,h-.045f,CanyonFooting::LandingCentre},
+        if(rise)timber(parts.tread,oak,{0,h-.045f,CanyonFooting::LandingCentre+(lip-C::Rise::Lip)},
                        {half*2,.15f,CanyonFooting::LandingDepth});
         for(int j=0;j<steps;++j) {
             const float top=h*(1-float(j)/steps);

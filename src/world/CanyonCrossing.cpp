@@ -133,7 +133,9 @@ C::Mesa mesa(const canyonPlan::Formation &profile,int room,uint64_t seed,const C
 
 } // namespace
 
-void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout) {
+void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout,int percent) {
+    if(percent<75 || percent>150)throw std::invalid_argument("Elevated room size must be 75 to 150 percent");
+    elevatedRoomPercent=percent;
     auto profiles=canyonPlan::formations(seed);
     for(int i=0;i<2;++i) {
         auto &m=profiles.mesas[i];
@@ -147,18 +149,64 @@ void CanyonCrossing::build(uint64_t seed,const canyonPlan::Layout *layout) {
     };
     rises.clear();
     if(layout) for(size_t i=0;i<layout->rises.size();++i) {
-        const auto [id,parent]=layout->rises[i];
+        const auto [id,parent,west]=layout->rises[i];
         const auto &s=layout->sites[id];
-        auto &p=profiles.rises.at(i);
+        auto &p=profiles.rises.at(west>=0?2:i);
         auto &r=rises.emplace_back();
         r.room=id;
         r.parent=parent;
+        r.west=west;
         r.kind=p.kind;
+        if(west>=0) {
+            // Widen the west wall behind the lintel into a flat landing.
+            // Keep the cap, cliff columns and projectile mesh on one rim.
+            p.rim[6]={-Rise::Lip,Rise::TurnZ+2.7f};
+            p.rim[7]={-Rise::Lip,Rise::TurnZ-2.7f};
+            p.lateral=0;
+        }
         r.origin={float(s.x+(r.turn()?0:p.lateral)),0,float(s.z+(r.turn()?p.lateral:0))};
+        if(percent!=100) {
+            // Reserve the existing stair foot at a dead end. At a bend the
+            // two approaches run between the original neighbouring rooms.
+            const auto original=r.origin;
+            r.scale=percent/100.f;
+            if(west<0)r.origin=add(original,mul(r.downhill(0),Rise::Lip-r.lip()));
+            auto fits=[&] {
+                if(r.scale<=1)return true;
+                // The generator reserves room for the original footprint.
+                // Keep that site if enlargement would consume another room
+                // or the trestle, without rejecting the seed or rerolling.
+                float x0=r.origin.x,x1=x0,z0=r.origin.z,z1=z0;
+                for(auto point:p.rim) {
+                    const auto v=r.site(float(point.x),0,float(point.y));
+                    x0=std::min(x0,v.x);x1=std::max(x1,v.x);
+                    z0=std::min(z0,v.z);z1=std::max(z1,v.z);
+                }
+                auto overlaps=[&](double x,double z,double w,double h) {
+                    return x0<x+w+2 && x1>x-w-2 && z0<z+h+2 && z1>z-h-2;
+                };
+                if(overlaps(0,0,24,12))return false;
+                for(int j=0;j<int(layout->sites.size());++j) {
+                    const auto &other=layout->sites[j];
+                    if(j==id || other.depth<0)continue;
+                    if(overlaps(other.x,other.z,other.width,other.height))return false;
+                }
+                return true;
+            };
+            if(!fits()) {r.scale=1;r.origin=original;}
+            for(auto &point:p.rim) {
+                point.x*=r.scale;point.y*=r.scale;
+                // A narrow, jittered ridge must still support both rails.
+                if(point.y==r.lip() && std::abs(point.x)<Rise::HalfWidth+.1f)
+                    point.x=std::copysign(Rise::HalfWidth+.1f,point.x);
+            }
+        }
         r.mesh=mesa(p,id,seed,&r);
         r.profile={float(p.height),std::move(p.rim)};
         const float h=r.profile.height,w=Rise::HalfWidth;
-        quad(r.world(-w,h,Rise::Lip),r.world(w,h,Rise::Lip),r.world(w,0,Rise::Foot),r.world(-w,0,Rise::Foot));
+        for(int side=0;side<r.stairCount();++side)
+            quad(r.stairWorld(side,-w,h,r.lip()),r.stairWorld(side,w,h,r.lip()),
+                 r.stairWorld(side,w,0,r.foot()),r.stairWorld(side,-w,0,r.foot()));
     }
     for (int i=0;i<24;++i) {
         const float x=-6+.5f*i,u=x+.5f;
@@ -194,7 +242,8 @@ SegmentHit CanyonCrossing::trace(Vector3 from,Vector3 to,float radius) const {
             for(const auto &face:mesas[size_t(i)].contacts) test(face);
     }
     for(const auto &r:rises) {
-        const auto bounds=Box{sub(r.origin,{15,.1f,15}),add(r.origin,{15,r.profile.height,15})};
+        const float span=std::max(15.f,15*r.scale);
+        const auto bounds=Box{sub(r.origin,{span,.1f,span}),add(r.origin,{span,r.profile.height,span})};
         if(segmentBox(from,to,bounds,radius).hit)
             for(const auto &face:r.mesh.contacts) test(face);
     }
@@ -240,8 +289,10 @@ bool CanyonCrossing::onCombatSurface(int room,Vector3 p) const {
     // room is active, it also owns the stair back to the closed foot.
     if(room==West && std::abs(p.x+Offset)<=1.6f && p.z>=-Foot && p.z<=-Ledge) return true;
     if(const auto *r=rise(room)) {
-        const auto local=r->local(p);
-        if(std::abs(local.x)<=Rise::HalfWidth && local.z>=Rise::Lip && local.z<=Rise::Foot) return true;
+        for(int side=0;side<r->stairCount();++side) {
+            const auto v=r->stairLocal(side,p);
+            if(std::abs(v.x)<=Rise::HalfWidth && v.z>=r->lip() && v.z<=r->foot()) return true;
+        }
         return r->distanceToRim(p)<=.02f;
     }
     return (room==West || room==East) && distanceToRim(room,p)<=.02f;
@@ -264,12 +315,17 @@ std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
     for(const auto &r:rises) {
         const auto local=r.local(p);
         const float u=std::abs(local.x),v=local.z;
-        if(u>16 || v< -16 || v>Rise::Foot) continue;
+        if(u>r.extent() || v< -r.extent() || v>r.foot()) continue;
         const float d=float(r.profile.distance(local.x,v));
         if(d<=-pad) return r.profile.height;
-        if(u<=Rise::HalfWidth-pad && v>=0)
-            return r.profile.height*std::min(1.f,(Rise::Foot-v)/Rise::Run);
-        if(pad>0 && (d<pad || (v>=Rise::Lip-.4f && u<=Rise::HalfWidth+pad))) return {};
+        for(int side=0;side<r.stairCount();++side) {
+            const auto q=r.stairLocal(side,p);
+            if(q.z<0 || q.z>r.foot())continue;
+            if(std::abs(q.x)<=Rise::HalfWidth-pad)
+                return r.profile.height*std::min(1.f,(r.foot()-q.z)/Rise::Run);
+            if(pad>0 && q.z>=r.lip()-.4f && std::abs(q.x)<=Rise::HalfWidth+pad)return {};
+        }
+        if(pad>0 && d<pad)return {};
     }
     return 0.f;
 }
@@ -335,12 +391,15 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
         }
     }
     for(const auto &r:rises) {
-        nodes.push_back(r.world(0,.85f,Rise::Foot+.7f));
-        nodes.push_back(r.world(0,.85f+r.profile.height,Rise::Lip-.7f));
+        for(int side=0;side<r.stairCount();++side) {
+            nodes.push_back(r.stairWorld(side,0,.85f,r.foot()+.7f));
+            nodes.push_back(r.stairWorld(side,0,.85f+r.profile.height,r.lip()-.7f));
+        }
+        if(r.west>=0)nodes.push_back(r.world(0,.85f+r.profile.height,r.turnZ()));
         // A lookout can have several cover pieces between its stairs
         // and a side alcove. Route past the corners on this cap only.
         if(r.distanceToRim(from)>1.f && r.distanceToRim(to)>1.f) continue;
-        for(auto site:canyonEncounter::cover(r.kind)) {
+        for(auto site:canyonEncounter::obstacles(r)) {
             const auto body=canyonEncounter::coverBox(r,site);
             const float margin=radius+.12f;
             for(float x:{body.min.x-margin,body.max.x+margin})

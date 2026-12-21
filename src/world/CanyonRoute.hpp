@@ -23,8 +23,8 @@ inline std::vector<Vector3> canyonRoute(const CanyonAppearance &mesh,Vector3 sta
     }
 
     std::vector<Vector3> blocks;
-    if(map)for(const auto &r:map->rises)for(auto site:canyonEncounter::cover(r.kind)) {
-        auto b=r.world(site.x,0,site.y);
+    if(map)for(const auto &r:map->rises)for(auto site:canyonEncounter::obstacles(r)) {
+        auto b=r.site(site.x,0,site.y);
         if(std::abs(b.x-start.x)<40)blocks.push_back(b);
     }
     // The survey and circular cover depend only on XZ. A grid point may

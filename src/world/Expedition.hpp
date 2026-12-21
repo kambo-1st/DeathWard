@@ -48,6 +48,7 @@ struct FloorDimensions {
     float roomSizeScale = 1; // Ordinary room envelopes only; gates/bosses keep their sizes.
     bool canyonJunction = false, canyonCrossing = false; // Short-development terrain reviews.
     int canyonRooms = 0; // Positive counts include both occupied mesas.
+    int elevatedRoomPercent = 100;
 };
 const char *accountName(WitnessAccount account);
 const char *storyRoomName(StoryRoom room);

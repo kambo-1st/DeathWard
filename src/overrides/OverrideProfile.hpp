@@ -30,6 +30,7 @@ struct OverrideProfile {
     std::optional<OverrideView> viewBaseline, view;
     int enemyCopies=4;
     static constexpr int DefaultCanyonRooms=9,DefaultCanyonPopulation=1;
+    int elevatedRoomPercent=100;
     int canyonRooms=DefaultCanyonRooms, canyonPopulation=DefaultCanyonPopulation;
     bool canyonMineMap=true, canyonGrowth=true, canyonRiver=true;
     int roomsOnFloor(const ExpeditionPlan &plan,int floor) const;

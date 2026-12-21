@@ -93,7 +93,7 @@ double surveyField(double x,double z,const std::vector<Clearing> &shapes,
     // before translation shifts the distant ledge cuts on long floors.
     if(crossing) for(const auto &rise:crossing->rises) {
         const double dx=x-rise.origin.x,dz=z-rise.origin.z;
-        if(std::abs(dx)>16 || std::abs(dz)>16) continue;
+        if(std::abs(dx)>rise.extent() || std::abs(dz)>rise.extent()) continue;
         d=std::min(d,rise.profile.distance(rise.turn()?-dz:dx,rise.turn()?dx:dz)-.35);
     }
     if (crossing && std::abs(x)<25 && std::abs(z)<12) {
@@ -636,7 +636,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     const int northID=plan.north,southID=plan.south;
     terrain.elevated=true;
     auto &crossing=terrain.mesh.crossing.emplace();
-    crossing.build(arena.visualSeed,&plan);
+    crossing.build(arena.visualSeed,&plan,dimensions.elevatedRoomPercent);
     arena.rooms.resize(plan.sites.size());
     arena.shopRoom=plan.shop;
     arena.bounds={{-28,-1,-15},{28,9,15}};
@@ -744,23 +744,30 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
     arena.rooms[C::East].entry=arena.doorApproach(C::Deck,1);
     for(size_t i=0;i<roads.size();++i) if(i!=roadIndex)ground(i);
     std::vector<Clearing> riseCuts;
-    for(const auto &r:crossing.rises) {
-        const auto parent=arena.rooms[r.parent].center;
-        const auto foot=r.world(0,.85f,C::Rise::Foot);
-        const auto lip=r.world(0,.85f+r.profile.height,C::Rise::Lip);
+    for(const auto &r:crossing.rises) for(int stair=0;stair<r.stairCount();++stair) {
+        const int lower=stair?r.west:r.parent;
+        const auto parent=arena.rooms[lower].center;
+        const auto foot=r.stairWorld(stair,0,.85f,r.foot());
+        const auto lip=r.stairWorld(stair,0,.85f+r.profile.height,r.lip());
         // trail.js buildRises(): clear the full width of the stairs and
         // the sixteen-step approach. The fight includes the entire slope.
-        for(int d=C::Rise::Lip-1;d<=C::Rise::Foot;++d) {
-            const auto p=r.world(0,0,float(d));
+        for(int d=-1;d<=C::Rise::Run;++d) {
+            const auto p=r.stairWorld(stair,0,0,r.lip()+d);
             riseCuts.push_back({p.x,p.z,2.65,2.65});
         }
-        for(int j=0;j<=16;++j) {
-            const auto p=add(parent,mul(sub(foot,parent),j/16.f));
+        const int steps=r.west<0?16:std::max(16,int(std::ceil(planarDistance(parent,foot))));
+        for(int j=0;j<=steps;++j) {
+            const auto p=add(parent,mul(sub(foot,parent),float(j)/steps));
             riseCuts.push_back({p.x,p.z,2.7,2.7});
         }
-        terrain.link(arena,r.parent,r.room,foot,lip,r.turn()?Vector3{.2f,1.5f,2.5f}:Vector3{2.5f,1.5f,.2f});
-        terrain.leg(parent,foot);terrain.leg(foot,lip);terrain.leg(lip,arena.rooms[r.room].center);
-        arena.rooms[r.room].entry=arena.doorApproach(int(arena.passages.size())-1,1);
+        terrain.link(arena,lower,r.room,foot,lip,r.downhill(stair).x?Vector3{.2f,1.5f,2.5f}:Vector3{2.5f,1.5f,.2f});
+        terrain.leg(parent,foot);
+        terrain.leg(foot,lip);
+        const auto turn=stair?r.world(0,lip.y,r.turnZ()):lip;
+        if(stair)terrain.leg(lip,turn);
+        auto &room=arena.rooms[r.room];
+        terrain.leg(turn,room.center);
+        (stair?room.exit:room.entry)=arena.doorApproach(int(arena.passages.size())-1,1);
     }
     for(int i=0;i<arena.roomCount();++i) {
         if(upper(i)) continue;

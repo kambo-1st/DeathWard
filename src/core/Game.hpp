@@ -423,7 +423,7 @@ class Game {
     std::string balanceRestoreError_, balancePathBeforeEdit_;
     void initializeBalance();
     void beginCanyonMode(bool fromHub);
-    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0,std::optional<bool> river={});
+    void applyBalance(BalancePreset preset,bool refreshShop=false,bool saveCheckpoint=true,int canyonRooms=0,int population=0,std::optional<bool> river={},std::optional<int> elevatedRoomPercent={});
     void useDefaultZoom();
     void archiveBalance(const BalancePreset &preset) const;
     void startExpedition(std::unique_ptr<Simulation> candidate, BalancePreset preset, bool retry = false);

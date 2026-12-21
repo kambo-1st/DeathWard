@@ -8,6 +8,7 @@
 #include "world/PedestalGeometry.hpp"
 #include "canyon_junction_checks.hpp"
 #include "canyon_floor_checks.hpp"
+#include "canyon_temple_checks.hpp"
 #include "canyon_encounter_checks.hpp"
 #include "canyon_cliff_checks.hpp"
 #include "canyon_light_checks.hpp"
@@ -529,6 +530,18 @@ int main(int argc,char **argv) {
         }
         if(argc==2 && std::string_view(argv[1])=="--autoplay-economy") {
             pilotChecks::economy(directory);
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && (std::string_view(argv[1])=="--temple-pass" || std::string_view(argv[1])=="--elevated-size")) {
+            if(argc>2) {
+                SetTraceLogLevel(LOG_ERROR);SetConfigFlags(FLAG_WINDOW_HIDDEN);
+                InitWindow(1280,800,"Temple Pass");SetTargetFPS(0);
+                check(IsWindowReady(),"graphics display available");
+            }
+            if(std::string_view(argv[1])=="--elevated-size")junction::elevatedSize(directory,argc>2 ? argv[2] : "");
+            else junction::templePass(directory,argc>2 ? argv[2] : "");
+            if(argc>2)CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;
         }

@@ -8,25 +8,33 @@ inline constexpr int Template=1000001;
 
 // main.js lookout() creates these blocks before populate() runs. The
 // transformed sites are shared by the spawner, collision and Synty dressing.
-inline std::span<const Vector2> cover(int kind) {
+inline constexpr Vector2 TemplePost{3.25f,-5};
+inline std::span<const Vector2> cover(int kind,bool includePosts=false) {
     static constexpr Vector2 ridge[]={{-3.6f,-1},{6,-2},{2.5f,2.4f}};
     static constexpr Vector2 perch[]={{-5.7f,3.8f},{3.6f,-1.2f},{-7,-1.6f}};
-    static constexpr Vector2 temple[]={{-3.9f,1.4f},{3.6f,-7.7f}};
-    if(kind==9) return temple;
+    static constexpr Vector2 temple[]={{-3.9f,1.4f},{3.6f,-7.7f},{-TemplePost.x,TemplePost.y},TemplePost};
+    if(kind==9) return std::span{temple}.first(includePosts?4:2);
     if(kind==13) return perch;
     return ridge;
 }
+// A route through the arch must go around the stone pillars. The original
+// dead-end lookout keeps its scenery and existing two pieces of cover.
+inline std::span<const Vector2> obstacles(const CanyonCrossing::Rise &rise) {
+    return cover(rise.kind,rise.west>=0);
+}
 inline constexpr float CoverReach=1.45f;
 inline void constrainCover(const CanyonCrossing::Rise &rise,Vector3 &p) {
-    for(auto site:cover(rise.kind)) {
-        const auto b=rise.world(site.x,p.y,site.y);
+    for(auto site:obstacles(rise)) {
+        const auto b=rise.site(site.x,p.y,site.y);
         const auto delta=sub(p,b);
         const auto d=length(delta);
         if(d<CoverReach) p=add(b,d>0?mul(delta,CoverReach/d):Vector3{CoverReach,0,0});
     }
 }
 inline Box coverBox(const CanyonCrossing::Rise &r,Vector2 site) {
-    const auto p=r.world(site.x,r.profile.height,site.y);
+    const auto p=r.site(site.x,r.profile.height,site.y);
+    if(r.west>=0 && site.y==TemplePost.y)
+        return {sub(p,{.7f,0,.7f}),add(p,{.7f,3.6f,.7f})};
     return {sub(p,{.55f,0,.55f}),add(p,{.55f,site.x>0?1.32f:1.04f,.55f})};
 }
 
@@ -47,7 +55,7 @@ inline std::optional<Vector3> position(const CanyonCrossing &map,int room,size_t
     const auto local=(!rise?mesa:rise->kind==0?ridge:rise->turn()?perch:temple)[slot];
     const float y=.85f+(rise?rise->profile.height:map.height(room));
     const auto world=[&](float x,float z) {
-        return rise?rise->world(x,y,z):Vector3{side*C::Offset+x,y,z};
+        return rise?rise->site(x,y,z):Vector3{side*C::Offset+x,y,z};
     };
     auto constrain=[&](Vector3 p) {
         if(rise) constrainCover(*rise,p);

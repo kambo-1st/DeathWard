@@ -49,7 +49,8 @@ constexpr std::array registry{
     OverrideSetting{"player_luck","Player & weapons","Luck","luck chance rewards effects", "Base Luck used by supported reward and owned-item chance rules. Higher values improve effects that use Luck; this is not a universal drop percentage. Earlier rolls are retained.","stat","Future eligible rolls",decimal,-3,20,1,&BalancePreset::playerLuck,nullptr,nullptr,"Movement and shooting"},
     OverrideSetting{"default_zoom_percent","View","Default zoom","camera view zoom magnification", "Default camera zoom. Higher percentages bring the camera closer. Apply updates this view and the next retry; it does not change room geometry.","%","Immediately after Apply",decimal,25,500,1,&BalancePreset::defaultZoomPercent,nullptr,nullptr,"Camera"},
     OverrideSetting{"room_clear.extra_dynamite_chance","Loot","Extra dynamite chance","bomb dynamite reward drop chance probability percent room clear", "Independent extra roll after the first ordinary room clear. 0 keeps normal drops. No bonus when the normal reward is dynamite; already cleared rooms are never rerolled. This is a testing override.","%","Future first room clears",decimal,0,100,1,nullptr,nullptr,nullptr,"Extra dynamite"},
-    OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count","Includes both bridge fights, shop, upgrades and boss. Floors of 13, 14 or 15 rooms have one, two or three extra lookouts. A count change returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count temple pass","Includes both bridge fights, shop, upgrades and boss. Floors of 13–15 rooms have one to three lookouts. On 9–14 room floors a bend can become Temple Pass. Changing the count returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.elevated_size","Rooms","Elevated room size","plateau lookout ridge perch sun temple pass stairs scale","Changes the width and depth of Temple Pass and standalone lookouts. 100% restores the original size. The trestle, stair width and height stay fixed. A crowded site keeps its original size.","%","Rebuild floor",OverrideValueKind::Integer,75,150,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.growth","Rooms","Grow on later floors","generated canyon number rooms progression growth schedule","Use Rooms per floor for the first floor. Add Roughshod’s usual floor increments up to 15. Turn off to repeat the selected count on every floor.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.river","Rooms","Canyon river","water ford banks stream shallows river canyon","Use the original Roughshod river for this seed. It follows the canyon boundary or winds through three rooms. Light water is shallow. Deep water blocks movement. Turn off to keep the same layout dry.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.population","Rooms","Enemy population","generated canyon enemy count copies difficulty density","Copies of each ordinary enemy group, including plateau fights. Bosses and hazards keep their normal counts.","times","Rebuild floor",OverrideValueKind::Integer,1,4,1,nullptr,nullptr,nullptr,"Size and routes","",true},
@@ -284,13 +285,14 @@ int OverrideProfile::roomsOnFloor(const ExpeditionPlan &plan,int floor) const {
     return std::min(15,canyonRooms+(canyonGrowth?plan.roomsOnFloor(floor)-plan.roomsOnFloor(0):0));
 }
 bool OverrideProfile::operator==(const OverrideProfile&o)const {
-    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&canyonRiver==o.canyonRiver&&
+    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&elevatedRoomPercent==o.elevatedRoomPercent&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&canyonRiver==o.canyonRiver&&
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
     if(id=="canyon.river")return canyonRiver;
     if(id=="canyon.growth")return canyonGrowth;
     if(id=="canyon.mine_map")return canyonMineMap;
+    if(id=="canyon.elevated_size")return elevatedRoomPercent;
     if(id=="canyon.rooms")return canyonRooms;
     if(id=="canyon.population")return canyonPopulation;
     for(const auto&s:registry)if(id==s.id){if(s.viewRead){require(bool(view),"Load View settings before editing");return s.viewRead(*view);}if(!s.member&&!s.read)return extraDynamiteChance;require(bool(balance),"Load a baseline before editing settings");return s.read?s.read(*balance):(*balance).*s.member;}
@@ -298,6 +300,7 @@ double OverrideProfile::value(const std::string&id)const {
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
     if(id=="canyon.growth"||id=="canyon.mine_map"||id=="canyon.river")return 1;
+    if(id=="canyon.elevated_size")return 100;
     if(id=="canyon.rooms")return DefaultCanyonRooms;
     if(id=="canyon.population")return DefaultCanyonPopulation;
     for(const auto&s:registry)if(id==s.id){if(s.viewRead){require(bool(viewBaseline),"Missing View baseline");return s.viewRead(*viewBaseline);}if(!s.member&&!s.read)return 0;require(bool(baseline),"Missing baseline");return s.read?s.read(*baseline):(*baseline).*s.member;}
@@ -313,6 +316,7 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(id=="canyon.river"){canyonRiver=bool(v);return;}
         if(id=="canyon.growth"){canyonGrowth=bool(v);return;}
         if(id=="canyon.mine_map"){canyonMineMap=bool(v);return;}
+        if(id=="canyon.elevated_size"){elevatedRoomPercent=int(v);return;}
         if(id=="canyon.rooms"){canyonRooms=int(v);return;}
         if(id=="canyon.population"){canyonPopulation=int(v);return;}
         if(s.viewWrite){require(bool(view),"Missing View settings");s.viewWrite(*view,v);return;}
@@ -321,6 +325,7 @@ void OverrideProfile::setValue(const std::string&id,double v) {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 void OverrideProfile::validate()const {
+    require(elevatedRoomPercent>=75&&elevatedRoomPercent<=150,"Invalid elevated room size");
     require(canyonRooms>=9&&canyonRooms<=15&&canyonPopulation>=1&&canyonPopulation<=4,"Invalid generated canyon counts");
     require(!name.empty()&&name.size()<=80&&name.find_first_of("\r\n\t")==std::string::npos,"Profile name must contain 1-80 characters on one line");
     require(!baseRevision.empty()&&baseRevision.size()<=128,"Missing or invalid baseline revision");
@@ -379,6 +384,7 @@ std::string OverrideProfile::json()const {
     if(!canyonRiver)settings["canyon.river"]=false;
     if(!canyonGrowth)settings["canyon.growth"]=false;
     if(!canyonMineMap)settings["canyon.mine_map"]=false;
+    if(elevatedRoomPercent!=100)settings["canyon.elevated_size"]=elevatedRoomPercent;
     if(canyonRooms!=DefaultCanyonRooms)settings["canyon.rooms"]=canyonRooms;
     if(canyonPopulation!=DefaultCanyonPopulation)settings["canyon.population"]=canyonPopulation;
     if(extraDynamiteChance!=0)settings["room_clear.extra_dynamite_chance"]=extraDynamiteChance;
@@ -417,8 +423,8 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
             p.setValue(it.key(),it.value().get<bool>());
             continue;
         }
-        if((it.key()=="canyon.rooms"||it.key()=="canyon.population")&&version==3) {
-            require(it.value().is_number_integer(),"Canyon counts must be integers");
+        if((it.key()=="canyon.elevated_size"||it.key()=="canyon.rooms"||it.key()=="canyon.population")&&version==3) {
+            require(it.value().is_number_integer(),"Canyon sizes and counts must be integers");
             p.setValue(it.key(),it.value().get<double>());
             continue;
         }

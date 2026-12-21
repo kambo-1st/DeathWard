@@ -1,4 +1,5 @@
 #include "world/CanyonTerrain.hpp"
+#include "world/CanyonPlan.hpp"
 #include "world/Dungeon.hpp"
 #include "world/CanyonAppearance.hpp"
 #include <queue>
@@ -248,8 +249,8 @@ void planInteriorRiver(const Arena &arena, CanyonTerrain &field) {
 void planCanyonRiver(const Arena &arena, CanyonTerrain &field) {
     // A separate stream chooses exactly one treatment without changing either
     // river's course RNG. Replaying a seed also replays its river type.
-    Random choice(arena.visualSeed ^ 0x5249564552545950ULL);
-    field.riverKind = choice.bounded(2) ? CanyonRiverKind::Boundary : CanyonRiverKind::Interior;
+    field.riverKind = canyonPlan::prefersInteriorRiver(arena.visualSeed)
+        ? CanyonRiverKind::Interior : CanyonRiverKind::Boundary;
     if (field.riverKind == CanyonRiverKind::Interior)
         planInteriorRiver(arena, field);
     // The current graph guarantees two entrance links. Keep a safe exterior

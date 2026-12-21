@@ -1441,6 +1441,8 @@ if(BUILD_TESTING)
     add_test(NAME canyon_route_perimeter COMMAND deathward_gds_tests --canyon-routes --perimeter)
     add_test(NAME canyon_route_trip COMMAND deathward_gds_tests --canyon-travel-review)
     add_test(NAME canyon_floor COMMAND deathward_gds_tests --canyon-floor)
+    add_test(NAME canyon_temple_pass COMMAND deathward_gds_tests --temple-pass)
+    add_test(NAME canyon_elevated_size COMMAND deathward_gds_tests --elevated-size)
     add_test(NAME canyon_floor_sweep COMMAND deathward_gds_tests --canyon-floor-sweep)
     # The geometry regression runs locally. Only the optional reference script needs the donor checkout.
     add_executable(canyon_formation_samples tests/canyon_formation_samples.cpp)

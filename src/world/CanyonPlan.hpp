@@ -21,10 +21,15 @@ struct Trail {
 struct Layout {
     std::vector<Site> sites;
     std::vector<Trail> links;
-    struct Rise { int room=-1,parent=-1; };
+    struct Rise { int room=-1,parent=-1,west=-1; };
     std::vector<Rise> rises;
     int north=-1,south=-1,shop=-1;
 };
+// The river uses its own seed stream. Reserve potential landing sites
+// even on dry previews so enabling water never moves the temple.
+inline bool prefersInteriorRiver(uint64_t seed) {
+    return Random(seed^0x5249564552545950ULL).bounded(2)==0;
+}
 inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions) {
     if(total<9 || total>15) throw std::invalid_argument("Canyon floors require 9 to 15 rooms");
     const int riseCount=std::max(0,total-12);
@@ -188,10 +193,47 @@ inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions
             if(!placed) {missing=true;break;}
         }
         if(missing) continue;
+        // A temple pass replaces the *surface* of a two-way bend. Both
+        // neighbours must be public ground rooms, with a free approach
+        // south of the arch and a west exit on the far side. Reserve at
+        // minimum scale so the same seed keeps the pass after resizing.
+        // The largest floor already has the standalone Sun Temple.
+        if(riseCount<3) for(int i=1;i<result.shop-riseCount;++i) {
+            const auto &s=sites[i];
+            if(i==result.north || i==result.south || s.neighbors.size()!=2 ||
+               std::any_of(result.rises.begin(),result.rises.end(),[&](auto r){return r.parent==i;}))continue;
+            int south=-1,west=-1;
+            for(int j:s.neighbors) if(j<result.shop-riseCount && sites[j].neighbors.size()>1) {
+                if(sites[j].row==s.row+1) south=j;
+                if(sites[j].col==s.col-1) west=j;
+            }
+            // The south fork already carries the landing of the trestle
+            // chute on its east edge. Never remove its supporting road.
+            if(south<0 || west<0 || west==result.south)continue;
+            // Interior rivers follow two entrance links. Keep the entire
+            // choice of those links intact, including canoe destinations.
+            if((south==0 || west==0) && prefersInteriorRiver(seed))continue;
+            // Keep perimeter rooms available for boundary rivers and the
+            // fallback if an interior river cannot fit. The west and south
+            // neighbours already enclose those two edges. Detached mines
+            // and other lookouts cannot shelter the north or east edge.
+            bool northBank=false,eastBank=false;
+            for(int j=0;j<total;++j) {
+                const auto &other=sites[j];
+                if(other.depth<0 || (j<result.shop && other.neighbors.size()<2))continue;
+                northBank|=other.z<s.z-.1;
+                eastBank|=other.x>s.x+.1;
+            }
+            if(!northBank || !eastBank)continue;
+            if(sites[south].z-sites[south].height-s.z<17 ||
+               s.x-sites[west].x-sites[west].width<17)continue;
+            result.rises.push_back({i,south,west});
+            break;
+        }
         position(false);
         for(int profile=0;profile<riseCount;++profile) {
-            const auto [room,parent]=result.rises[profile];
-            sites[room]=lookout(parent,profile==1);
+            const auto &r=result.rises[profile];
+            sites[r.room]=lookout(r.parent,profile==1);
         }
         auto crossingEnd=[&](int i){return i==result.south || i==result.north;};
         for(int i=0;i<total;++i) for(int j:sites[i].neighbors) if(i<j) {
@@ -200,6 +242,12 @@ inline Layout generate(uint64_t seed,int total,const FloorDimensions &dimensions
             double bend=random()<.5?-1:1;
             bend*=2.2+random()*2.5;
             bend*=span?.18:horizontal&&(crossingEnd(i)||crossingEnd(j))?.37:1.;
+            // Still consume both bend draws. The stair links replace the
+            // flat trails rather than leaving a bypass under the plateau.
+            if(!result.rises.empty()) {
+                const auto &pass=result.rises.back();
+                if(pass.west>=0 && (i==pass.room || j==pass.room))continue;
+            }
             result.links.push_back({i,j,bend,horizontal});
         }
         return result;

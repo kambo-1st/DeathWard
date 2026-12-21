@@ -1,4 +1,5 @@
 #include "persistence/ExpeditionSave.hpp"
+#include "overrides/OverrideProfile.hpp"
 #include "persistence/SnapshotArchive.hpp"
 #include "ExpeditionBuild.hpp"
 #include <fstream>
@@ -28,6 +29,9 @@ void restoreCanyon(Simulation &s) {
     auto d=s.expedition.dimensionsOnFloor(s.floor);
     d.canyonJunction=d.canyonCrossing=true;
     d.canyonRooms=saved.roomCount();
+    // Generated runs already archive the applied experiment, never the draft.
+    if(!s.developmentOverrideProfile.empty())
+        d.elevatedRoomPercent=OverrideProfile::parse(s.developmentOverrideProfile).elevatedRoomPercent;
     d.roomSizeScale=s.roomSizeScale;
     require(std::isfinite(d.roomSizeScale)&&d.roomSizeScale>=.75f&&d.roomSizeScale<=1.5f);
     if(s.roomMinHalfTiles||s.roomMaxHalfTiles) {

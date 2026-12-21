@@ -145,15 +145,16 @@ struct CanyonFooting {
             deck.span=c;
             return deck;
         }
-        for(const auto &rise:c->rises) {
-            const auto v=rise.local(position);
+        for(const auto &rise:c->rises) for(int stair=0;stair<rise.stairCount();++stair) {
+            const auto v=rise.stairLocal(stair,position);
             // A lookout has a separate board across the top. Measure the
             // reach of an approaching boot from its far edge.
-            if(!touches(v.x,v.z,C::Rise::HalfWidth,LandingCentre-LandingDepth*.5f,C::Rise::Foot))continue;
-            const Vector3 dir=rise.turn()?Vector3{1,0,0}:Vector3{0,0,1};
-            return {dir,C::Rise::Foot+dot(rise.origin,dir),C::Rise::Run,
+            if(!touches(v.x,v.z,C::Rise::HalfWidth,LandingCentre+(rise.lip()-C::Rise::Lip)-LandingDepth*.5f,rise.foot()))continue;
+            const Vector3 dir=rise.downhill(stair);
+            const auto anchor=rise.stairWorld(stair,0,0,0);
+            return {dir,rise.foot()+dot(rise.origin,dir),C::Rise::Run,
                     rise.profile.height,rise.profile.height/(2*LookoutSteps),nullptr,
-                    rise.turn()?rise.origin.z:rise.origin.x,C::Rise::HalfWidth,LookoutSteps};
+                    dir.x?anchor.z:anchor.x,C::Rise::HalfWidth,LookoutSteps};
         }
         if(bridge && std::abs(position.y-.85f)<.01f) {
             const auto v=sub(position,bridge->centre);

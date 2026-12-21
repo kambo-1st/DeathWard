@@ -680,7 +680,7 @@ void Arena::rebuildWalls() {
         }
     }
     if(isCanyonCrossing()) for(const auto &rise:canyon->basin()->crossing->rises)
-        for(auto site:canyonEncounter::cover(rise.kind)) {
+        for(auto site:canyonEncounter::obstacles(rise)) {
             const auto body=canyonEncounter::coverBox(rise,site);
             walls.push_back(body);
             flightCover.push_back(body);
@@ -783,6 +783,20 @@ Vector3 Arena::doorApproach(int passage, int side) const {
     const auto &p = passages[size_t(passage)];
     const auto at = doorPosition(passage, side);
     if(p.secret)return add(at,mul(p.mineFacing[size_t(side)],2.4f));
+    if(isCanyonFloor()) {
+        const auto *rise=canyon->basin()->crossing->rise(p.rooms[1]);
+        if(rise && rise->west>=0) {
+            // End upper walks on the tiled path, beyond the stair lip.
+            if(side)return rise->stairWorld(p.rooms[0]==rise->west,0,at.y,rise->lip()-2);
+            // Unlike a dead-end lookout the foot can be well outside the
+            // clearing. Continue along its cut to the room entry threshold.
+            const auto &r=rooms[p.rooms[0]];
+            const auto v=sub(at,r.center);
+            const auto extent=sub(r.bounds.max,r.center);
+            const float ratio=std::max(std::abs(v.x)/(extent.x-1.6f),std::abs(v.z)/(extent.z-1.6f));
+            return add(r.center,mul(v,1.f/ratio));
+        }
+    }
     auto point=add(at,mul(unit(sub(rooms[size_t(p.rooms[size_t(side)])].center,at)),2));
     if(isCanyonFloor() && !p.locked && rooms[p.rooms[0]].center.y<1.1f && rooms[p.rooms[1]].center.y<1.1f) {
         // A winding trail can place its gate farther out than the nominal
@@ -843,7 +857,8 @@ float RoomLayout::usableArea() const {
 int Arena::roomAt(Vector3 p) const {
     if (isCanyonCrossing() && (!isCanyonFloor() || p.y>1.1f)) {
         const int id=canyon->basin()->crossing->roomAt(p);
-        if(isCanyonFloor() && id<CanyonCrossing::West)return -1;
+        // Generated upper rooms can use any combat index. Ground-level
+        // forks on generated floors are resolved by the bounds below.
         return contains(p) ? id : -1;
     }
     for (int i = 0; i < roomCount(); ++i)
@@ -913,8 +928,8 @@ bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
                     if(!mesh.insideSurvey(p)) return false;
                 }
                 if(raised) for(const auto &rise:mesh.crossing->rises)
-                    for(auto site:canyonEncounter::cover(rise.kind)) {
-                        const auto b=rise.world(site.x,0,site.y);
+                    for(auto site:canyonEncounter::obstacles(rise)) {
+                        const auto b=rise.site(site.x,0,site.y);
                         const auto v=horizontal(sub(to,from));
                         const auto d=horizontal(sub(b,from));
                         const float t=std::clamp(dot(v,d)/std::max(1e-8f,dot(v,v)),0.f,1.f);

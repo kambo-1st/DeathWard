@@ -15,7 +15,8 @@ bool unchanged(const Layout &a,const Layout &b) {
            p.depth!=q.depth || p.angle!=q.angle) return false;
     }
     for(size_t i=0;i<a.rises.size();++i)
-        if(a.rises[i].room!=b.rises[i].room || a.rises[i].parent!=b.rises[i].parent) return false;
+        if(a.rises[i].room!=b.rises[i].room || a.rises[i].parent!=b.rises[i].parent ||
+           a.rises[i].west!=b.rises[i].west) return false;
     for(size_t i=0;i<a.links.size();++i) {
         const auto &p=a.links[i],&q=b.links[i];
         if(p.from!=q.from || p.to!=q.to || p.bend!=q.bend || p.horizontal!=q.horizontal) return false;

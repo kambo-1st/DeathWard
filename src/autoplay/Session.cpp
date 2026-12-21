@@ -352,6 +352,25 @@ std::vector<Vector3> trailPath(const Arena &arena,Vector3 from,Vector3 near,Vect
     return route;
 }
 
+// On a through-room stair a single click segment can run from a distant
+// clearing all the way up the slope. Give eight-way steering closer points
+// along that same segment so it can follow oblique cuts between the cliffs.
+std::vector<Vector3> stairSteps(const CanyonCrossing &crossing,Vector3 start,
+                                const std::vector<Vector3> &route) {
+    std::vector<Vector3> steps;
+    for(auto end:route) {
+        const int count=int(std::ceil(planarDistance(start,end)/3.f));
+        for(int i=1;i<count;++i) {
+            auto p=add(start,mul(sub(end,start),float(i)/count));
+            if(const auto height=crossing.floor(p,0))p.y=*height+.85f;
+            steps.push_back(p);
+        }
+        steps.push_back(end);
+        start=end;
+    }
+    return steps;
+}
+
 // Pressing E needs sight and reach, not occupancy of the prop's centre.
 std::vector<Vector3> interactionPath(const Arena &arena,Vector3 from,Vector3 target) {
     std::vector<Vector3> best;
@@ -480,6 +499,11 @@ Vector3 Session::walk(const Simulation &s) {
         if(route_) {
             const auto [link,side]=*route_;
             waypoints_=trailPath(s.arena,here,s.arena.doorApproach(link,side),goal);
+            if(s.arena.isCanyonFloor()) {
+                const auto &crossing=*s.arena.canyon->basin()->crossing;
+                const auto *rise=crossing.rise(s.arena.passages[link].rooms[1]);
+                if(rise && rise->stairCount()>1)waypoints_=stairSteps(crossing,here,waypoints_);
+            }
         } else {
             waypoints_=s.arena.path(here,goal,Body);
             if(destination_ && destination_->interact && destination_->goal==Goal::Upgrade &&

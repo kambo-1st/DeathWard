@@ -372,7 +372,8 @@ struct CanyonCliffCapture {
                 if(scale) {
                     if(arena.roomCount()!=rooms || std::abs(game.run->roomSizeScale-.01f*percent)>.00001f ||
                        (halfTiles>=0 && (game.run->roomMinHalfTiles!=halfTiles || game.run->roomMaxHalfTiles!=halfTiles)) ||
-                       int(arena.canyon->basin()->crossing->rises.size())!=std::max(0,rooms-12))
+                       std::ranges::count_if(arena.canyon->basin()->crossing->rises,
+                                             [](const auto &r){return r.west<0;})!=std::max(0,rooms-12))
                         throw std::runtime_error("Wrong generated floor dimensions");
                     if(seed==13 && (arena.secretRoom<0||arena.superSecretRoom<0))
                         throw std::runtime_error("Expected both detached mines");

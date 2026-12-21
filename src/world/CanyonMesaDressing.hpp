@@ -62,7 +62,8 @@ void dressLookout(const CanyonCrossing::Rise &rise,uint64_t seed,Emit emit,Fence
     const auto &rim=rise.profile.rim;
     for(size_t i=0;i<rim.size();++i) {
         const auto a=rim[i],b=rim[(i+1)%rim.size()];
-        if(a.y==8 && b.y==8) continue;
+        if(a.y==rise.lip() && b.y==rise.lip()) continue;
+        if(rise.west>=0 && a.x==-rise.lip() && b.x==-rise.lip())continue;
         const auto length=std::hypot(b.x-a.x,b.y-a.y);
         const bool panel=rise.kind!=9 && length>3.2f && i%3!=0;
         const int steps=int(std::ceil(length/1.8));
@@ -78,7 +79,7 @@ void dressLookout(const CanyonCrossing::Rise &rise,uint64_t seed,Emit emit,Fence
         }
     }
     for(int j=0;j<320;++j) {
-        const float x=float(range(-11,12)),z=float(range(-14,10));
+        const float x=float(range(-11,12))*rise.scale,z=float(range(-14,10))*rise.scale;
         if(rise.profile.distance(x,z)<=-.25f)
             rock(MesaDetail::Pebble,x,z,range(.03,.15));
     }
