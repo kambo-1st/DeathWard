@@ -8,6 +8,10 @@ namespace dw {
 OverrideView Game::currentOverrideView() const {
     OverrideView v;v.vegetation=visualSettings.vegetation;v.shotSize=visualSettings.shotSize;
     v.groundDetail=visualSettings.groundDetail;v.visualHelpers=visualSettings.visualHelpers;
+    v.extendCliffs=visualSettings.extendCliffs;
+    v.backgroundCliffLift=visualSettings.backgroundCliffLift;
+    v.passageScenery=visualSettings.passageScenery;
+    v.creekStyles=visualSettings.creekStyles;
     v.combatEffects=visualSettings.combatEffects;
     v.style=visualStyle;v.sandstorm=sandstorm;v.frameCap=exhibition?exhibition->frameCap:60;return v;
 }
@@ -49,6 +53,7 @@ OverrideProfile Game::prepareOverrides(OverrideProfile p)const {
 bool Game::overridesNeedRebuild(const OverrideProfile&p)const{
     if(run&&run->arena.isCanyonFloor()&&(p.roomsOnFloor(run->expedition,run->floor)!=run->arena.roomCount()||
        p.elevatedRoomPercent!=(exhibition->overrides?exhibition->overrides->elevatedRoomPercent:100)||
+       p.landscape!=run->arena.canyon->basin()->landscape||
        p.canyonPopulation!=exhibition->population()||
        p.canyonRiver!=(!exhibition->overrides||exhibition->overrides->canyonRiver)))return true;
     return p.balance&&!balancePreset.sameFloorSettings(*p.balance);
@@ -57,6 +62,7 @@ OverrideProfile Game::liveOverrides(const OverrideProfile &input)const {
     auto p=prepareOverrides(input);p.balance->copyFloorSettings(balancePreset);
     const auto current=currentOverrides();
     p.canyonRooms=current.canyonRooms;p.canyonPopulation=current.canyonPopulation;p.canyonGrowth=current.canyonGrowth;
+    p.landscape=current.landscape;
     p.canyonRiver=current.canyonRiver;p.elevatedRoomPercent=current.elevatedRoomPercent;
     return p;
 }
@@ -67,7 +73,7 @@ void Game::applyOverrides(const OverrideProfile &input,const std::string &expect
     const bool canyon=rebuild&&run->arena.isCanyonFloor();
     if(canyon||p.balance->json()!=balancePreset.json())
         applyBalance(*p.balance,false,false,canyon?p.roomsOnFloor(run->expedition,run->floor):0,canyon?p.canyonPopulation:0,
-                     canyon?std::optional<bool>{p.canyonRiver}:std::nullopt,p.elevatedRoomPercent);
+                     canyon?std::optional<bool>{p.canyonRiver}:std::nullopt,p.elevatedRoomPercent,p.landscape);
     if(pilot.active()) {
         pilot.replan(rebuild);
         if(canyon && pilot.driving)snapCamera();

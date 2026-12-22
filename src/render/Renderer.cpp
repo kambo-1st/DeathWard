@@ -4100,6 +4100,9 @@ Action Renderer::drawContent(const Game &game) {
         sandstormStrength_ += std::clamp((game.sandstorm ? 1.f : 0.f) - sandstormStrength_, -step, step);
     } else
         sandstormStrength_ = 0;
+    westernScene_.setCliffExtension(game.visualSettings.extendCliffs);
+    westernScene_.setBackgroundCliffLift(game.visualSettings.backgroundCliffLift);
+    westernScene_.setPassageScenery(game.visualSettings.passageScenery,game.visualSettings.creekStyles);
     westernScene_.setVegetationDensity(game.visualSettings.vegetation);
     setGroundDetail(game.visualSettings.groundDetail);
     sx_ = float(GetScreenWidth()) / 1280;

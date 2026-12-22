@@ -7,11 +7,20 @@ namespace dw {
 // River generation is deliberately excluded: it belongs to the map-generation policy.
 struct OverrideView {
     int vegetation=250,shotSize=35,frameCap=60;
-    bool groundDetail=true,visualHelpers=false,sandstorm=false;
+    bool groundDetail=true,visualHelpers=false,sandstorm=false,extendCliffs=true;
     VisualStyle style=VisualStyle::Original;
     CombatEffects combatEffects;
+    int backgroundCliffLift=VisualSettings::MaxBackgroundCliffLift;
+    PassageScenery passageScenery=VisualSettings{}.passageScenery;
+    CreekStyles creekStyles;
     bool operator==(const OverrideView &) const=default;
     void validate()const {
+        if(!validPassageScenery(int(passageScenery)))
+            throw std::runtime_error("Unknown canyon passage scenery");
+        if(!creekStyles.placement.valid())
+            throw std::runtime_error("Invalid creek or landslide settings");
+        if(backgroundCliffLift<0 || backgroundCliffLift>VisualSettings::MaxBackgroundCliffLift)
+            throw std::runtime_error("Background cliff lift must be between 0 and 8 percent");
         if(!combatEffects.valid())throw std::runtime_error("Invalid combat effect counts, intensity, size or lifetime");
         if(vegetation<0||vegetation>VisualSettings::MaxVegetation||shotSize<15||shotSize>100||
            frameCap<0||frameCap>1000||int(style)<0||style>=VisualStyle::Count)
@@ -19,6 +28,10 @@ struct OverrideView {
     }
     void applyVisuals(VisualSettings &v)const {
         v.vegetation=vegetation;v.shotSize=shotSize;v.groundDetail=groundDetail;v.visualHelpers=visualHelpers;
+        v.extendCliffs=extendCliffs;
+        v.backgroundCliffLift=backgroundCliffLift;
+        v.passageScenery=passageScenery;
+        v.creekStyles=creekStyles;
         v.combatEffects=combatEffects;
     }
     std::string revision()const {
@@ -26,6 +39,25 @@ struct OverrideView {
             std::to_string(groundDetail)+std::to_string(visualHelpers)+std::to_string(sandstorm)+"/"+std::to_string(int(style));
         for(const auto &s:{combatEffects.dodge,combatEffects.hit,combatEffects.death})
             key+="/"+std::to_string(s.count)+"/"+std::to_string(s.intensity)+"/"+std::to_string(s.size)+"/"+std::to_string(s.lifetime);
+        if (!extendCliffs) key+="/detached";
+        if (backgroundCliffLift!=VisualSettings::MaxBackgroundCliffLift)
+            key+="/cliffs-"+std::to_string(backgroundCliffLift);
+        if (passageScenery!=PassageScenery::Original)
+            key+="/passages-"+std::to_string(int(passageScenery));
+        if (!creekStyles.erosion) key+="/no-erosion";
+        if (!creekStyles.driedMud) key+="/no-mud";
+        if (!creekStyles.cliffStones) key+="/no-cliff-stones";
+        if (!creekStyles.riverbankStones) key+="/no-bank-stones";
+        if (!creekStyles.riverbankPlants) key+="/no-bank-plants";
+        if (!creekStyles.lakes) key+="/no-dry-lakes";
+        const auto &t=creekStyles.placement;
+        if (!t.windArch) key+="/no-wind-arch";
+        if (t.mountainPasses) key+="/mountain";
+        if (t.riverbankTrails) key+="/riverbank";
+        if (t!=TrailTuning{})
+            key+="/trails-"+std::to_string(t.creekLimit)+"-"+std::to_string(t.slideLimit)+"-"+
+                 std::to_string(t.reachPercent)+"-"+std::to_string(t.lakeChance)+"-"+
+                 std::to_string(t.lakeSizePercent)+"-"+std::to_string(t.extraGap);
         return key;
     }
 };

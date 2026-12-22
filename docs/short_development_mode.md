@@ -363,6 +363,82 @@ On floors with 9–14 rooms the generator can raise one ordinary two-exit bend w
 
 Run `./build/deathward_gds_tests --temple-pass` for the two-way movement, combat and checkpoint tests. Add a directory argument to save in-game screenshots on a machine with a display. For the WASD test, run `./build/deathward --headless --autoplay-floor --seed 13 --output build/temple-pass`. Autoplay computes short steering targets along the generated approach to handle the diagonal stretch before the climb. No manual waypoints are needed.
 
+### Canyon terrain and cliff extension
+
+The [canyon realism plan](canyon_realism_plan.md) records the seven landscape ideas, their priorities and the comparisons for each change.
+
+Start with seed 3 above. On the way up Temple Pass, look along the back of the raised room. The surrounding cliffs extend toward the plateau. The plateau keeps its original size, surface and collision. Open **Esc → Game Tuning → View → Scenery → Cliff extension** and apply the change to compare both versions during the same encounter.
+
+In the same group, **Background cliff lift** raises upper rock behind the rooms by up to **8%** by default. Try **0%** and **8%** without moving the player, then zoom out to see the upper shelves. The lift stays fixed in the world when you turn the camera. It protects nearby ground, approaches and room edges. Apply changes the rendered rock without resetting the fight. Game Tuning saves custom values as `view.background_cliff_percent` and uses 8% when an older file omits it.
+
+Open **Esc → Game Tuning → View → Scenery**, or search for **creek**. New floors use **Creeks and slides**. This places up to one creek on a broad dry passage and one landslide at another cliff base. On seed 3, leave camp toward the trading post for A+ and take the trail from room 6 toward room 9 for the slide. Seed 72 has B between rooms 2 and 6.
+
+| Creek A+ (erosion) | Creek B (dried mud) | After Apply |
+|---|---|---|
+| On | On | The floor seed picks the first surface. Additional creeks alternate between eroded sand and cracked clay. |
+| On | Off | Every creek has eroded sand with a slightly darker center. |
+| Off | On | Every creek has cracked clay. |
+| Off | Off | Clear creek tint and gravel. Keep the same landslide. |
+
+**Dry lake beds** lets some creeks widen into a small basin at one room edge. Turn it off to leave the underlying creek in place. The channel and basin avoid wagon tracks, rivers and the middle of the room. Search **creek** in the **View** tab to see all three checkboxes together.
+
+Use **Apply changes** to see a change on the current floor. **Dry creek beds** skips slides and by default selects roughly one in three eligible trails, up to three creeks per floor. No two share a room. **Landslides** shows only rockfalls, and **Original** disables all passage scenery. Ground detail controls the tint and cracks. Gravel remains visible with Ground detail off.
+
+**Save** and **Open** retain three optional View booleans, `view.creek_erosion`, `view.creek_dried_mud` and `view.dry_lakes`. All default to on. The `view.passage_scenery` values 4–6 select Creeks and slides, Dry creek beds and Landslides. Existing v3 profiles with 0 or an omitted passage setting retain Original. IDs 1–3 keep the historical C1 previews.
+
+#### Riverbank plants
+
+On seed 42, stand beside the bridge in camp. Go to **Esc → Game Tuning → View → Scenery → Riverbank plants** and choose **Apply changes**. The default On moves some grass within each river room into groups of low shrubs and tufts near the bank. Off restores the original grass. Both settings use the same vegetation density slider and leave the floor in place. This switch works independently of **Riverbank trails**, which controls footpaths.
+
+Use **Save** and **Open** to keep the setting. The checkbox uses `view.riverbank_plants`. Turning it off writes `"riverbank_plants": false` under `settings.view`. An omitted key uses On.
+
+#### Loose stones
+
+Use **Esc → Game Tuning → View → Scenery**. Both switches default to On. Press **Apply changes** to update the current floor. Save the experiment to reuse the selection on the next launch.
+
+| Switch | Where to look | Saved value when disabled |
+|---|---|---|
+| Cliff stone fans | Seed 42, below the wall between the camp bridge and the arch. The larger rocks stay near the wall and smaller chips spread outward. | `"cliff_stones": false` |
+| Riverbank stones | Seed 72, along the shore beside the waterfall bridge in room 2. A group has seven loose stones. | `"riverbank_stones": false` |
+
+Both keys live under `settings.view`. Switching either off leaves the other groups in place. Switching both off restores the original stones. The groups are decorative and separate from landslides, dry creek gravel and solid rocks.
+
+#### Trail placement
+
+Go to **Esc → Game Tuning → View → Trail placement**. Leave **Scenery → Passage scenery** on **Creeks and slides** for the mixed floor. Use **Apply changes** to update the current floor. Use **Save** for a reusable experiment. **Reset this group** returns all nine controls to the loaded baseline.
+
+| Control | Default | Effect |
+|---|---|---|
+| Wind arch | On | Allow one sandstone span above a dry trail with supporting cliffs on both sides. A floor may have none. |
+| Mountain passes | Off | Wear a path down each existing incline and shape the edges into sandstone ledges. Keep the temple paving and existing slope grade. |
+| Riverbank trails | Off | Follow the shoreline for at least eight world units where dry ground and bridge or boat clearance permit. |
+| Creeks per floor | Automatic | Choose Off or a limit of 1, 2 or 3. Automatic allows one on a mixed floor and up to three in the creek-only preview. |
+| Landslides per floor | Automatic | Choose Off or a limit of 1, 2 or 3. Automatic allows one on a mixed floor and all suitable sites in the landslide-only preview. |
+| Creek reach into rooms | 100% | Enter 50–150% of the usual reach for the room size. The central half of the room stays clear. |
+| Dry lake chance | 67% | Enter 0–100%. The default retains the two-in-three roll on existing seeds. At 100% every creek tries a basin. The Dry lake beds switch must be on. |
+| Dry lake size | 100% | Enter 50–150% of the usual basin width and length. If neither end has space the creek stays narrow. |
+| Extra road and river gap | 0 | Add 0–5 world units of clearance for creeks, their gravel and basins. Zero retains the original safety margins. |
+
+The visual review rejected both C3 treatments. Leave **Mountain passes** and **Riverbank trails** off for the approved look. Archived previews can still enable them through the optional View JSON booleans `mountain_passes` and `riverbank_trails`. See the [canyon plan](canyon_realism_plan.md#c3-mountain-passes-and-riverbank-trails--rejected).
+
+For a quick arch comparison, follow the wagon tracks out of camp on seed 42 toward room 2. Search **Wind arch**, clear the checkbox and press **Apply changes**. The arch and its shadow disappear while the floor stays in place. Save the result to export `"wind_arch": false` under `settings.view`. Reopen it in the editor or load the file with `--overrides`. An omitted key uses the default On. Original and the isolated passage previews suppress the arch.
+
+The generator places creeks on separate room pairs, then tries slides on other trails. The arch checks the remaining trails, favoring a wagon road. Counts are upper limits. A narrow or wet floor may have fewer suitable sites. Changing these settings leaves encounters, movement, room sizes and roads in place.
+
+For a quick comparison on seed 72, set both limits to **Up to 2**. The first creek runs between rooms 2 and 6 and the first landslide sits between rooms 5 and 6. Look for the extra creek between rooms 5 and 7 and the extra slide between rooms 2 and 8.
+
+The View JSON fields are `trail_creek_limit`, `trail_landslide_limit`, `trail_reach_percent`, `trail_lake_chance`, `trail_lake_size_percent` and `trail_extra_gap`. The two limits use 0 for Off, 1–3 for explicit caps and 4 for Automatic. The exporter omits defaults. Previous presets keep their original placement rules.
+
+Under **Rooms → Canyon terrain**, three switches shape the generated ground. Use **Rebuild floor** after changing the switches because they can affect walking paths.
+
+| Control | Effect |
+|---|---|
+| Irregular room edges | Adds small pockets around dry clearings. |
+| Layered rock shelves | Shapes ridges and gullies along the canyon. |
+| Varied passage banks | Widens sections of the approaches between rooms. |
+
+The three switches and Cliff extension default to on, including when opening an older experiment. To compare with the previous terrain, select Original passage scenery, set Background cliff lift to 0%, turn all four switches off and rebuild. Save the experiment to reuse it with `--overrides`. The two-, four- and five-room review layouts keep their original terrain.
+
 ### Elevated room size
 
 On a generated canyon floor, open **Esc → Game Tuning → Rooms → Size and routes → Elevated room size**. Type a whole percentage from **75** to **150**. Choose **Apply & rebuild floor** to return to the entrance with the same seed and player build. This resets the floor's encounters and pickups. A live-only Apply leaves the size edit pending.

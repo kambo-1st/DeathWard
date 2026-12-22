@@ -7,15 +7,52 @@
 #include <string>
 
 namespace dw {
+// Preserve the original bank experiment's saved IDs. The ground treatments
+// always start from the original cliff geometry.
+enum class PassageScenery { Original, Mixed, Gorge, Valley, CreeksAndSlides, DryCreek, Landslide };
+inline bool validPassageScenery(int value) {
+    return value >= 0 && value <= int(PassageScenery::Landslide);
+}
+struct TrailTuning {
+    // Choices 0..3 are explicit caps. Automatic preserves each saved mode's
+    // own density, including the original isolated previews.
+    static constexpr int Automatic = 4;
+    int creekLimit = Automatic, slideLimit = Automatic;
+    int reachPercent = 100, lakeChance = 67, lakeSizePercent = 100;
+    int extraGap = 0;
+    bool mountainPasses = false, riverbankTrails = false;
+    bool windArch = true;
+    bool operator==(const TrailTuning &) const = default;
+    bool valid() const {
+        return creekLimit>=0 && creekLimit<=Automatic && slideLimit>=0 && slideLimit<=Automatic &&
+               reachPercent>=50 && reachPercent<=150 && lakeChance>=0 && lakeChance<=100 &&
+               lakeSizePercent>=50 && lakeSizePercent<=150 && extraGap>=0 && extraGap<=5;
+    }
+};
+struct CreekStyles {
+    bool erosion = true;
+    bool driedMud = true;
+    bool lakes = true;
+    TrailTuning placement{};
+    bool riverbankPlants = true;
+    bool cliffStones = true, riverbankStones = true;
+    bool operator==(const CreekStyles &) const = default;
+};
+
 struct VisualSettings {
     static constexpr int MaxVegetation = 500;
+    static constexpr int MaxBackgroundCliffLift = 8;
     int vegetation = 250;
     bool groundDetail = true;
     bool canyonRiver = true;
     bool visualHelpers = false;
+    bool extendCliffs = true;
     // Presentation only, relative to the old friendly projectile width.
     int shotSize = 35;
     CombatEffects combatEffects;
+    int backgroundCliffLift = MaxBackgroundCliffLift;
+    PassageScenery passageScenery = PassageScenery::CreeksAndSlides;
+    CreekStyles creekStyles;
     bool operator==(const VisualSettings &) const = default;
 };
 inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
@@ -24,7 +61,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 6) || settings.vegetation < 0 ||
+        (version < 1 || version > 16) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -53,10 +90,43 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
             if (!(file >> s->count >> s->intensity >> s->size >> s->lifetime)) return {};
         if (!fx.valid()) return {};
     }
+    if (version >= 7) {
+        int extend = 0;
+        if (!(file >> extend) || (extend != 0 && extend != 1))
+            return {};
+        settings.extendCliffs = extend != 0;
+    }
+    if (version >= 8 && (!(file >> settings.backgroundCliffLift) || settings.backgroundCliffLift < 0 ||
+                         settings.backgroundCliffLift > VisualSettings::MaxBackgroundCliffLift))
+        return {};
+    if (version >= 9) {
+        int mode;
+        if (!(file >> mode) || !validPassageScenery(mode)) return {};
+        settings.passageScenery = PassageScenery(mode);
+    }
+    if (version >= 10 && !(file >> settings.creekStyles.erosion >> settings.creekStyles.driedMud))
+        return {};
+    if (version >= 11 && !(file >> settings.creekStyles.lakes))
+        return {};
+    auto &t = settings.creekStyles.placement;
+    if (version >= 12 && (!(file >> t.creekLimit >> t.slideLimit >> t.reachPercent >>
+                           t.lakeChance >> t.lakeSizePercent >> t.extraGap) || !t.valid()))
+        return {};
+    if (version >= 13 && !(file >> t.mountainPasses >> t.riverbankTrails))
+        return {};
+    if (version >= 14 && !(file >> t.windArch))
+        return {};
+    if (version >= 15 && !(file >> settings.creekStyles.riverbankPlants))
+        return {};
+    if (version >= 16 && !(file >> settings.creekStyles.cliffStones >> settings.creekStyles.riverbankStones))
+        return {};
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
-    if (!settings.combatEffects.valid()) return false;
+    const auto &t = settings.creekStyles.placement;
+    if (!t.valid() || !settings.combatEffects.valid() || !validPassageScenery(int(settings.passageScenery)) ||
+        settings.backgroundCliffLift < 0 ||
+        settings.backgroundCliffLift > VisualSettings::MaxBackgroundCliffLift) return false;
     if (path.empty())
         return true;
     std::error_code error;
@@ -67,15 +137,46 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     std::ofstream file(path);
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
-    file << "DEATHWARD_VISUAL " << (custom ? 6 : 5) << '\n'
+    const int version = !settings.creekStyles.cliffStones || !settings.creekStyles.riverbankStones ? 16 :
+                        !settings.creekStyles.riverbankPlants ? 15 :
+                        !t.windArch ? 14 :
+                        t.mountainPasses || t.riverbankTrails ? 13 :
+                        t != TrailTuning{} ? 12 :
+                        !settings.creekStyles.lakes ? 11 :
+                        settings.creekStyles != CreekStyles{} ? 10 :
+                        settings.passageScenery != PassageScenery::CreeksAndSlides ? 9 :
+                        settings.backgroundCliffLift != VisualSettings::MaxBackgroundCliffLift ? 8 :
+                        !settings.extendCliffs ? 7 : custom ? 6 : 5;
+    file << "DEATHWARD_VISUAL " << version << '\n'
          << std::clamp(settings.vegetation, 0, VisualSettings::MaxVegetation) << '\n'
          << int(settings.groundDetail) << '\n'
          << int(settings.canyonRiver) << '\n'
          << int(settings.visualHelpers) << '\n'
          << std::clamp(settings.shotSize, 15, 100) << '\n';
-    if (custom)
+    if (version >= 6)
         for (const auto &s : {fx.dodge, fx.hit, fx.death})
             file << s.count << ' ' << s.intensity << ' ' << s.size << ' ' << s.lifetime << '\n';
+    if (version >= 7)
+        file << int(settings.extendCliffs) << '\n';
+    if (version >= 8)
+        file << settings.backgroundCliffLift << '\n';
+    if (version >= 9)
+        file << int(settings.passageScenery) << '\n';
+    if (version >= 10)
+        file << settings.creekStyles.erosion << ' ' << settings.creekStyles.driedMud << '\n';
+    if (version >= 11)
+        file << settings.creekStyles.lakes << '\n';
+    if (version >= 12)
+        file << t.creekLimit << ' ' << t.slideLimit << ' ' << t.reachPercent << ' '
+             << t.lakeChance << ' ' << t.lakeSizePercent << ' ' << t.extraGap << '\n';
+    if (version >= 13)
+        file << t.mountainPasses << ' ' << t.riverbankTrails << '\n';
+    if (version >= 14)
+        file << t.windArch << '\n';
+    if (version >= 15)
+        file << settings.creekStyles.riverbankPlants << '\n';
+    if (version >= 16)
+        file << settings.creekStyles.cliffStones << ' ' << settings.creekStyles.riverbankStones << '\n';
     file.close();
     if (!file)
         return false;

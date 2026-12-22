@@ -1,6 +1,8 @@
 #include "render/CanyonSlope.hpp"
 #include "render/WesternScene.hpp"
 #include "render/CanyonLight.hpp"
+#include "render/CanyonRiverPlants.hpp"
+#include "render/CanyonStoneDeposits.hpp"
 #include "render/PostProcess.hpp"
 #include "world/CanyonEncounter.hpp"
 #include "world/CanyonMesaDressing.hpp"
@@ -267,16 +269,21 @@ void WesternScene::prepare(const Arena &arena) {
     for(const auto &room:arena.rooms)for(float coordinate:{room.bounds.min.x,room.bounds.min.z,room.bounds.max.x,room.bounds.max.z})
         {layoutSignature^=std::bit_cast<uint32_t>(coordinate);layoutSignature*=1099511628211ULL;}
     if (lastLayoutSignature_!=layoutSignature || lastArena_ != &arena || lastSeed_ != arena.visualSeed || lastTheme_ != arena.theme ||
-        terrainField_ != arena.canyon) {
+        terrainField_ != arena.canyon ||
+        (arena.isCanyonFloor() && canyonAppearance_ && canyonAppearance_->parameters.extendCliffs != extendCliffs_)) {
         lighting_.setBasinSun(arena.isCanyonJunction());
-        generate(arena);
+        std::vector<GroundDeposit> deposits;
+        generate(arena, deposits);
         std::vector<Box> groundRocks;
         for (const auto &p : placements_)
             if ((p.asset == WesternAsset::RockA || p.asset == WesternAsset::RockB) && p.bounds.min.y < .2f)
                 groundRocks.push_back(p.bounds);
-        ground_.prepare(arena, groundRocks);
-        if (terrainMaterial_.maps)
+        ground_.prepare(arena, groundRocks, deposits);
+        if (terrainMaterial_.maps) {
             terrainMaterial_.maps[MATERIAL_MAP_OCCLUSION].texture = ground_.texture();
+            terrainMaterial_.maps[MATERIAL_MAP_HEIGHT].texture = ground_.slideTexture();
+            terrainMaterial_.maps[MATERIAL_MAP_EMISSION].texture = ground_.trailTexture();
+        }
         Random densityRandom(arena.visualSeed ^ 0x7665676574617465ULL);
         Random extraDensityRandom(arena.visualSeed ^ 0x64656e7365353030ULL);
         int plantThreshold=0;
@@ -287,10 +294,21 @@ void WesternScene::prepare(const Arena &arena) {
                 p.vegetationLevel=plantThreshold;
             } else if (arena.isCanyonJunction() && isVegetation(p.asset)) {
                 const bool extra = p.vegetationLevel > 100;
-                plantThreshold=p.vegetationLevel = (extra ? 251 : 1) + int((extra ? extraDensityRandom : densityRandom).bounded(250));
+                const int threshold = (extra ? 251 : 1) + int((extra ? extraDensityRandom : densityRandom).bounded(250));
+                // Thin valley plants after the normal roll. Every later plant keeps
+                // its seeded threshold and every crown follows its own root.
+                plantThreshold=p.vegetationLevel=int(std::ceil(threshold/p.plantDensity));
             } else if (isVegetation(p.asset))
                 p.vegetationLevel = (p.vegetationLevel ? p.vegetationLevel : 1) +
                     int((p.vegetationLevel>200?extraDensityRandom:densityRandom).bounded(100));
+        // Reuse the rolled density thresholds, including for any new shrub leaves.
+        if (arena.isCanyonFloor() && canyonAppearance_ && canyonAppearance_->parameters.enabled &&
+            canyonAppearance_->crossing) {
+            if (creekStyles_.riverbankPlants && canyonAppearance_->ford)
+                CanyonRiverPlants(arena, *canyonAppearance_, *this, placements_).apply();
+            if (creekStyles_.cliffStones || creekStyles_.riverbankStones)
+                CanyonStoneDeposits(arena, *canyonAppearance_, *this, placements_, deposits).apply(creekStyles_);
+        }
         allPlacements_ = std::move(placements_);
         applyVegetationDensity();
         lastArena_ = &arena;
@@ -330,12 +348,12 @@ int WesternScene::vegetationCount() const {
     return int(std::count_if(placements_.begin(), placements_.end(),
                              [](const auto &p) { return isVegetation(p.asset) && !isCrown(p.asset); }));
 }
-void WesternScene::generate(const Arena &arena) {
+void WesternScene::generate(const Arena &arena, std::vector<GroundDeposit> &deposits) {
     placements_.clear();
     clearTerrain();
     lighting_.invalidate();
     if (arena.theme == MissionTheme::Canyon && arena.canyon) {
-        generateCanyon(arena);
+        generateCanyon(arena, deposits);
         if (arena.isCanyonJunction()) {
             if (!loaded()) return;
             auto place = [&](WesternAsset asset,Vector3 base,float yaw,float scale,int owner=0) {
@@ -928,7 +946,8 @@ void WesternScene::updateDrawState(Vector3 focus) {
             const Vector3 base{(box.min.x + box.max.x) * .5f, 32, (box.min.z + box.max.z) * .5f};
             // Props on a faded cliff share its opacity instead of appearing to float above it.
             blocked = std::any_of(terrain_.begin(), terrain_.end(), [&](const auto &section) {
-                return section.faded && base.x >= section.bounds.min.x && base.x <= section.bounds.max.x &&
+                return section.faded && section.approach!=TerrainChunk::Approach::WindArch &&
+                       base.x >= section.bounds.min.x && base.x <= section.bounds.max.x &&
                        base.z >= section.bounds.min.z && base.z <= section.bounds.max.z &&
                        GetRayCollisionMesh({base, {0, -1, 0}}, section.mesh, MatrixIdentity()).hit;
             });
@@ -1116,6 +1135,12 @@ void WesternScene::drawLitLamps(std::span<const Matrix> instances,bool faded,boo
     SetShaderValue(shader_,location,&off,SHADER_UNIFORM_INT);
     occlusion_.bind(shader_,faded);
 }
+void WesternScene::drawWindArch(const TerrainChunk &chunk,int pass) {
+    const int slot=GetShaderLocation(terrainShader_,"archPass"),off=0;
+    SetShaderValue(terrainShader_,slot,&pass,SHADER_UNIFORM_INT);
+    lighting_.draw(chunk.mesh,terrainMaterial_,MatrixIdentity());
+    SetShaderValue(terrainShader_,slot,&off,SHADER_UNIFORM_INT);
+}
 void WesternScene::drawOccluders(PostProcess *lens) {
     if (!occlusion_.enabled)
         return;
@@ -1149,6 +1174,10 @@ void WesternScene::drawOccluders(PostProcess *lens) {
     for (const auto &surface : surfaces) {
         if (surface.terrain) {
             occlusion_.bind(terrainShader_,true,surface.terrain->deck);
+            if (surface.terrain->approach==TerrainChunk::Approach::WindArch) {
+                drawWindArch(*surface.terrain,2);
+                continue;
+            }
             auto draw=[&]{lighting_.draw(surface.terrain->mesh, terrainMaterial_, MatrixIdentity());};
             // Only the trestle uses main.js fadeTrestle. Keep rotated
             // stair guards, ordinary occluders and direct rendering intact.

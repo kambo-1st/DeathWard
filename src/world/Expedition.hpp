@@ -1,4 +1,5 @@
 #pragma once
+#include "world/CanyonLandscape.hpp"
 #include "core/Types.hpp"
 #include "world/RailNetwork.hpp"
 #include <memory>
@@ -49,6 +50,7 @@ struct FloorDimensions {
     bool canyonJunction = false, canyonCrossing = false; // Short-development terrain reviews.
     int canyonRooms = 0; // Positive counts include both occupied mesas.
     int elevatedRoomPercent = 100;
+    CanyonLandscape landscape;
 };
 const char *accountName(WitnessAccount account);
 const char *storyRoomName(StoryRoom room);

@@ -86,6 +86,196 @@ double noise(double x, double z, uint32_t seed) {
                      std::lerp(hash(i,j+1), hash(i+1,j+1), x-i), z-j);
 }
 
+// Ground geometry is resolved before the basin is tessellated. Keep these
+// random streams local so that terrain choices never advance encounter RNG.
+struct CanyonSculpt {
+    struct Pass {
+        Vector3 a,axis;
+        double span,side;
+        int kind;
+    };
+    std::vector<Pass> passes;
+    std::vector<Vector3> banks;
+    std::vector<Box> protectedRooms;
+    bool rooms=false,ridges=false,trails=false;
+    double ux=0,uz=1,phase=0;
+    uint32_t seed=0;
+    static double step(double a,double b,double x) {
+        const double t=std::clamp((x-a)/(b-a),0.,1.);
+        return t*t*(3-2*t);
+    }
+    void prepare(const Arena &arena,const CanyonTerrain &surface,std::vector<Clearing> &cuts,bool rivers,
+                 CanyonLandscape landscape) {
+        if(!arena.isCanyonFloor() || arena.roomCount()<=5)return;
+        rooms=landscape.roomOutlines;
+        ridges=landscape.rockShelves;
+        trails=landscape.passageBanks;
+        if(!rooms && !ridges && !trails)return;
+        seed=uint32_t(arena.visualSeed);
+        CliffRandom stream{seed^0xad1f7652U};
+        double theta=stream()*3.14159265359;
+        ux=std::cos(theta);uz=std::sin(theta);phase=stream()*37;
+        // Reserve waterways before erosion. Same trail polylines, limits
+        // and survey grid as carveSurveyRiver, with no simulation RNG draws.
+        CanyonTerrain river;
+        if(rivers){
+            river=surface;
+            planCanyonRiver(arena,river);
+            for(size_t j=0;j<river.river.size();j+=3)banks.push_back(river.river[j].position);
+        }
+        auto wet=[&](int i){return std::find(river.riverRooms.begin(),river.riverRooms.end(),i)!=river.riverRooms.end();};
+        // Secret entrances are fitted by sampling the actual wall. Preserve
+        // both ends of each hidden route, including the adjoining cut.
+        std::vector<bool> fixed(arena.roomCount());
+        for(const auto &portal:arena.passages)if(portal.secret)for(int id:portal.rooms) {
+            fixed[id]=true;
+            protectedRooms.push_back(arena.rooms[id].bounds);
+        }
+        if(rooms) for(int i=0;i<arena.roomCount();++i) {
+            const auto &r=arena.rooms[i];
+            if(r.secret || r.center.y>2.85f || wet(i))continue;
+            if(fixed[i])continue;
+            const auto pos=std::find_if(cuts.begin(),cuts.end(),[&](const Clearing &e){
+                return e.x==r.center.x && e.z==r.center.z && std::min(e.w,e.h)>7;
+            });
+            if(pos==cuts.end())continue;
+            const Clearing before=*pos;
+            CliffRandom random{seed^0x6ad81241U^uint32_t(i+1)*0x9e3779b9U};
+            const bool swap=(std::abs(uz)>std::abs(ux))!=(random()<.23);
+            const double mirror=random()<.5?1:-1;
+            const double flip=random()<.5?1:-1;
+            auto cut=[&](double u,double v,double w,double h) {
+                if(swap){std::swap(u,v);std::swap(w,h);}
+                cuts.push_back({before.x+u*before.w*mirror,before.z+v*before.h*flip,w*before.w,h*before.h});
+            };
+            // Keep a broad uninterrupted fighting floor and the original
+            // off-centre bay. Work within each site's unmodified envelope.
+            if(r.kind!=RoomKind::Boss && r.kind!=RoomKind::Combat) {
+                pos->w*=swap?.79:.84;
+                pos->h*=swap?.84:.79;
+            }
+            // Rock fingers separate broad pockets. Offset slices of
+            // different lengths retain the centre, with a steep side and
+            // shallower apron on the opposite bank of the same room.
+            const double bend=random();
+            switch(int(random()*3)){
+            case 0:
+                cut(-.51,-.29,.49,.59+.11*bend);
+                cut(-.22,.55,.42,.45);
+                cut(.14,-.38,.42+.14*bend,.62);
+                cut(.62,.27,.38,.59);
+                cut(.68,.72,.26,.26);
+                break;
+            case 1:
+                cut(-.54,-.22,.46,.74);
+                cut(-.68,.56,.27,.39);
+                cut(.07,.55,.42+.08*bend,.45);
+                cut(.5,-.35,.49,.56);
+                cut(.7,-.72,.26,.25);
+                break;
+            default:
+                cut(-.56,.33,.44,.61);
+                cut(-.36,-.45,.42,.55);
+                cut(.57,-.2,.43,.69);
+                cut(.33,.63,.3+.11*bend,.37);
+                cut(.2,-.68,.47,.29);
+                break;
+            }
+        }
+        if(!trails)return;
+        int ordinal=int(seed%3);
+        for(size_t i=4;i<arena.passages.size();++i) {
+            const auto &p=arena.passages[i];
+            if(p.secret || arena.rooms[p.rooms[0]].center.y>2.85f || arena.rooms[p.rooms[1]].center.y>2.85f)continue;
+            if(wet(p.rooms[0]) && wet(p.rooms[1]))continue;
+            if(fixed[p.rooms[0]] || fixed[p.rooms[1]])continue;
+            const auto span=planarDistance(p.from,p.to);
+            if(span<5)continue;
+            const auto axis=unit(sub(p.to,p.from));
+            const int kind=ordinal++%3;
+            const double side=(seed+i)%2?-1:1;
+            passes.push_back({p.from,axis,span,side,kind});
+            // Original gate widths, centreline and traversable swept path
+            // survive every cut. A bend can have one or two wider beaches.
+            if(kind==0)continue;
+            for(const auto &q:surface.trails.at(i)) {
+                const double t=dot(axis,sub(q,p.from))/span;
+                if(t<.04||t>.96)continue;
+                double amount=std::sin(t*3.14159265359);
+                const double reach=std::min(t,1-t)*span;
+                const double bias=side*(kind==1?1.8:1.55*std::cos(4.5*t))*amount;
+                const double width=std::min(3.12+reach*.49,3.55+amount*(kind==1?2.45:1.3));
+                const auto centre=add(q,mul(Vector3{-axis.z,0,axis.x},float(bias)));
+                // The original seals are axis-aligned. Clip each extra
+                // bank to the exact gate rectangle if it crosses a seal.
+                double safe=std::min(width,reach+2.55-std::abs(bias));
+                for(const auto &gate:p.gates) {
+                    const auto mid=mul(add(gate.min,gate.max),.5f);
+                    const auto v=sub(centre,mid);
+                    const bool east=gate.max.x-gate.min.x<1;
+                    const double along=std::max(0.,std::abs(double(east?v.x:v.z))-.25);
+                    const double across=std::max(0.,5.8-std::abs(double(east?v.z:v.x)));
+                    safe=std::min(safe,std::hypot(along,across));
+                }
+                if(safe>3.1)cuts.push_back({centre.x,centre.z,safe,safe});
+            }
+        }
+    }
+    void sculpt(Sample &p)const {
+        if((!ridges&&!trails) || p.d<=.21)return;
+        const double x=p.x,z=p.z;
+        double fade=1;
+        for(const auto &b:protectedRooms){
+            const double distance=std::max({b.min.x-x,x-b.max.x,b.min.z-z,z-b.max.z});
+            if(distance<=4)return;
+            fade=std::min(fade,step(4,10,distance));
+        }
+        const double bridge=fade*step(0,6,std::max(std::abs(x)-19,std::abs(z)-7));
+        if(bridge==0)return;
+        double shore=225;
+        for(auto b:banks) {
+            if(std::abs(b.x-x)>15||std::abs(b.z-z)>15)continue;
+            shore=std::min(shore,(x-b.x)*(x-b.x)+(z-b.z)*(z-b.z));
+        }
+        const double mask=bridge*step(64,196,shore)*step(.98,1.95,p.d);
+        if(mask==0)return;
+        // Shape the shelf contours in plan. Keep the original basin height
+        // variation so neither ridges nor passage banks amplify the cliffs.
+        double steep=1;
+        if(ridges) {
+            // One dipping bed per floor, running behind several clearings.
+            // Two wavelengths and a fault bend it across the mouths.
+            const double u=x*ux+z*uz,v=z*ux-x*uz;
+            const double warp=3.6*noise(x/14,z/14,seed^0x25da12U)+2.6*std::sin(u*.093+phase);
+            const double bed=.68*std::cos(.159*(v+warp+phase))+.32*std::sin(.297*v+.043*u+phase*.93);
+            const double ledge=step(-.46,.56,bed);
+            const double seam=noise((u+.32*v)/10,v/3.2,seed^0x6f28d2a3U);
+            steep=.62+.72*ledge+.16*seam;
+            if(p.d>3.65) {
+                // A ledge runs along the bedding plane, cut by deep
+                // seasonal runoff. Keep the donor cliff palette and
+                // table tops. Erode the bands before tessellation.
+                const double fault=std::abs(std::sin(.089*(u+.31*v+warp)+phase));
+                const double gully=1-step(.045,.29,fault);
+                const double shelf=3.8+12.9*ledge+2.4*seam-5*gully;
+                p.d=std::lerp(p.d, std::max(3.65,.43*p.d+.57*shelf),mask*step(3.65,7.5,p.d));
+            }
+        }
+        for(const auto &pass:passes) {
+            const double a=x-pass.a.x,b=z-pass.a.z;
+            const double u=pass.axis.x*a+pass.axis.z*b;
+            const double v=(pass.axis.x*b-pass.axis.z*a)*pass.side;
+            const double gain=step(-7,1,u)*step(-7,1,pass.span-u)*(1-step(8,16,std::abs(v)));
+            if(gain<=0)continue;
+            const double bank=step(-1.5,1.5,v);
+            const double bend=step(.24,.76,u/pass.span);
+            const double open=pass.kind==1?bank:pass.kind==2?std::lerp(bank,1-bank,bend):0.;
+            steep=std::lerp(steep,pass.kind==0?1.54:1.22-.73*open,gain);
+        }
+        p.d=.21+(p.d-.21)*std::lerp(1.,steep,mask*(1-step(4,17,p.d)));
+    }
+};
+
 double surveyField(double x,double z,const std::vector<Clearing> &shapes,
                    const CanyonCrossing *crossing,bool insideOnly=false) {
     double d = 14;
@@ -531,12 +721,27 @@ void triangulate(JunctionTerrain &terrain, Arena &arena, const std::vector<Clear
     grid.z = float(top*pitch);
     grid.step = float(pitch);
     grid.trails = terrain.trails;
+    CanyonSculpt landscape;
+    const auto originalClearings=mesh.clearings;
+    landscape.prepare(arena,grid,mesh.clearings,rivers,mesh.landscape);
     const size_t count = size_t(grid.width*grid.depth);
     std::vector<Sample> samples;
     samples.reserve(count);
+    const auto *crossing=mesh.crossing?&*mesh.crossing:nullptr;
     for (int j=0; j<grid.depth; ++j)
-        for (int i=0; i<grid.width; ++i)
-            samples.push_back(basinSample(i+left,j+top,uint32_t(seed),shapes,mesh.crossing?&*mesh.crossing:nullptr));
+        for (int i=0; i<grid.width; ++i) {
+            auto sample=basinSample(i+left,j+top,uint32_t(seed),mesh.clearings,crossing);
+            // Both the clearing outlines and the shelf contours affect height.
+            // Blend back to the original survey above the upper wall, reaching
+            // the unchanged profile at the start of the final shelf.
+            constexpr auto bands=std::size(shelves);
+            const double crest=CanyonSculpt::step(shelves[bands-5].distance,shelves[bands-2].distance,sample.d);
+            const double original=crest>0 && (landscape.rooms || landscape.trails)
+                ? basinSample(i+left,j+top,uint32_t(seed),originalClearings,crossing).d : sample.d;
+            if(crest<1)landscape.sculpt(sample);
+            sample.d=std::lerp(sample.d,original,crest);
+            samples.push_back(sample);
+        }
 
     CliffRandom colours{uint32_t(seed)};
     CanyonSurfaceCuts cuts(grid);
@@ -854,6 +1059,7 @@ void buildFloor(Arena &arena,JunctionTerrain &terrain,const FloorDimensions &dim
         for(auto p=approach.rbegin();p!=approach.rend();++p)path.push_back(p->position());
         if(side<0)std::reverse(path.begin(),path.end());
     }
+    terrain.mesh.landscape=dimensions.landscape;
     triangulate(terrain,arena,shapes,rivers);
 }
 

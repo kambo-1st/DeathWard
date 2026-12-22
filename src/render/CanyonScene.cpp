@@ -1,4 +1,6 @@
 #include "raylib.h"
+#include "render/BackgroundCliffs.hpp"
+#include "render/CanyonPassages.hpp"
 #include "render/ActorVisibility.hpp"
 #include "render/CanyonLight.hpp"
 #include "render/CanyonSlope.hpp"
@@ -48,6 +50,9 @@ uniform int terrainUnderlay;
 uniform vec2 canyonFloorUV;
 uniform int terracedCliffs;
 uniform int linearTrestle;
+uniform int archPass;
+uniform vec3 archPlayer;
+uniform vec3 archEyeDir;
 out vec4 finalColor;
 void main() {
     vec3 n = normalize(normal);
@@ -60,6 +65,9 @@ void main() {
         vec3 face = (gl_FrontFacing || (!slope && uv.x < -2.5)) ? n : -n;
         float gain = uv.x < -1.5 ? uv.y : 1.;
         vec3 lit = cliffSurface(face,world,tint,gain,canyonVisibility(world,n));
+#ifdef CANYON_FOOTPATHS
+        if (slope) lit *= trailTint(world);
+#endif
         // Blend the sandstone toe into the same textured soil as the
         // clearing. Keep paving and the lantern plinths on the rock shader.
         if (slope && world.y < 1.6) {
@@ -72,6 +80,16 @@ void main() {
             lit = mix(earth,lit,blend);
         }
         finalColor = playerOcclusionSurface(world,vec4(lit,1.));
+        if(archPass!=0){
+            // Write solid stone with normal terrain depth. Only blend the
+            // small patch in front of the cowboy in the later actor pass.
+            vec3 delta = world-archPlayer;
+            float depth = dot(delta,archEyeDir);
+            float radius = length(delta-depth*archEyeDir);
+            float reveal = (1.-smoothstep(.95,2.95,radius))*smoothstep(.02,.85,depth);
+            if((archPass==1) == (reveal>.001))discard;
+            finalColor.a=1.-.94*reveal;
+        }
         if(linearTrestle!=0)finalColor.rgb=cliffLinear(lit)*finalColor.a;
         return;
     }
@@ -179,7 +197,7 @@ void WesternScene::loadScrub() {
         assets_[size_t(asset)]={0,1,{box.min,box.max}};
 }
 
-void WesternScene::generateCanyon(const Arena &arena) {
+void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit> &deposits) {
     if (!arena.canyon)
         return;
     terrainField_ = arena.canyon;
@@ -188,7 +206,12 @@ void WesternScene::generateCanyon(const Arena &arena) {
                                      : assetDirectory().parent_path() / "visual/canyon.cfg";
     if (overridePath && !std::filesystem::is_regular_file(config))
         throw std::runtime_error("Missing canyon visual override: " + config.string());
-    canyonAppearance_ = buildCanyonAppearance(arena, CanyonVisualParameters::load(config));
+    auto visual = CanyonVisualParameters::load(config);
+    visual.extendCliffs = extendCliffs_;
+    canyonAppearance_ = buildCanyonAppearance(arena, visual);
+    CanyonPassages passages(arena, *canyonAppearance_, passageScenery_, creekStyles_);
+    passages.shape(*canyonAppearance_);
+    deposits = std::move(passages.detail.deposits);
     const auto &parameters = canyonAppearance_->parameters;
     const bool junction = arena.isCanyonJunction();
     const auto &field = canyonAppearance_->surface;
@@ -197,7 +220,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
         openings.insert(openings.end(),arena.rails->pits.begin(),arena.rails->pits.end());
     water_.prepare(field,arena.rails?&arena.rails->bounds:nullptr,junction?&*canyonAppearance_:nullptr);
     auto fragment = withPlayerOcclusion(
-        MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction).c_str()).c_str());
+        MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction,passages.detail.layers).c_str()).c_str());
     fragment.insert(fragment.find("void main()"),CanyonMaterial);
     terrainShader_ = loadWorldShader(TerrainVertex, fragment.c_str());
     terrainMaterial_ = LoadMaterialDefault();
@@ -231,6 +254,8 @@ void WesternScene::generateCanyon(const Arena &arena) {
     SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"canyonFloorUV"),&sandUv,SHADER_UNIFORM_VEC2);
     terrainShader_.locs[SHADER_LOC_MAP_METALNESS] = GetShaderLocation(terrainShader_, "shadowMap");
     terrainShader_.locs[SHADER_LOC_MAP_OCCLUSION] = GetShaderLocation(terrainShader_, "groundSoil");
+    terrainShader_.locs[SHADER_LOC_MAP_EMISSION] = GetShaderLocation(terrainShader_, "groundTrails");
+    terrainShader_.locs[SHADER_LOC_MAP_HEIGHT] = GetShaderLocation(terrainShader_, "groundSlides");
     using Triangle = std::array<Vector3, 3>;
     constexpr float sandHeight=-.05f;
     std::vector<Box> outcrops;
@@ -261,10 +286,13 @@ void WesternScene::generateCanyon(const Arena &arena) {
         const int side = std::clamp(int((std::atan2(delta.z, delta.x) + Pi) / (Pi / 4)), 0, 7);
         return int(outcrops.size()) + int(closest) * 8 + side;
     };
+    const BackgroundCliffs background(arena, *canyonAppearance_, backgroundCliffLift_);
     auto addTriangle = [&](const Triangle &triangle, bool rock, int x, int z) {
         const int key = rock ? sectionFor(mul(add(add(triangle[0], triangle[1]), triangle[2]), 1.f / 3))
                              : -1 - (z / 24) * ((field.width + 22) / 24) - x / 24;
-        sections[key].push_back(triangle);
+        auto &uploaded = sections[key].emplace_back(triangle);
+        if (rock)
+            for (auto &p : uploaded) background.apply(p);
         return key;
     };
     if (parameters.enabled) {
@@ -498,7 +526,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
         };
         const auto &crossing=*canyonAppearance_->crossing;
         std::vector<Triangle> rock;
-        if(canyonAppearance_->ford || !crossing.rises.empty()) {
+        if(canyonAppearance_->ford || !crossing.rises.empty() || !passages.detail.patches.empty() || !passages.trailStones.empty()) {
             const auto &asset=assets_[size_t(WesternAsset::RockA)];
             rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
         }
@@ -525,7 +553,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
         for (const auto &rise:crossing.rises) {
             plateau(rise.mesh);
             for(int stair=0;stair<rise.stairCount();++stair) {
-                const auto path=canyonSlope::build(rise,stair,rock);
+                const auto path=canyonSlope::build(rise,stair,rock,passages.mountainPasses);
                 append(path.mesh,true,false,Approach::Surface,0,path.sandFaces);
             }
             append(crossingArt::flag(parts,crossing,&rise),false);
@@ -536,6 +564,30 @@ void WesternScene::generateCanyon(const Arena &arena) {
         append(parts.deck,false,true);
         incline(parts.stairs,stairs);
         incline(parts.chute,chute);
+        if (passages.windArch) append(passages.windArch->mesh(),true,false,Approach::WindArch);
+        // One batch per dry passage, using the ford's Synty rock facets.
+        // Set the centres just inside the sand so no pebble floats.
+        auto scatter = [&](const auto &samples, bool flat) {
+            if (samples.empty()) return;
+            CanyonCrossing::Section stones;
+            for (const auto &s : samples) {
+                const float height = s.span*(flat ? .47f : .91f);
+                const auto centre = add(s.position,{0,sandHeight+.08f*height,0});
+                auto point = [&](Vector3 v) {
+                    return add(centre,rotateY({v.x*s.span,v.y*height,v.z*s.span*s.aspect},s.yaw));
+                };
+                for (const auto &f : rock)
+                    stones.add(point(f[0]),point(f[1]),point(f[2]),cliffPalette(s.colour));
+            }
+            TerrainChunk chunk;
+            chunk.sandstone=true;
+            chunk.mesh=makeMesh(stones.triangles,false,&stones.colors,&stones.gains);
+            const auto bounds=GetMeshBoundingBox(chunk.mesh);
+            chunk.bounds={bounds.min,bounds.max};
+            terrain_.push_back(std::move(chunk));
+        };
+        for (const auto &patch : passages.detail.patches) scatter(patch.stones,patch.creek);
+        scatter(passages.trailStones,true);
     }
     if (parameters.enabled) {
         if(junction) loadScrub();
@@ -581,6 +633,7 @@ void WesternScene::generateCanyon(const Arena &arena) {
                 const float base=root+(stone?d.height-size.y:-std::min(.06f,.08f*size.y));
                 const Vector3 lo{d.position.x-size.x*.5f,base,d.position.z-size.z*.5f};
                 placements_.push_back({asset,{lo,add(lo,size)},yaw,true,d.room,scale,stone?0:d.vegetationTier*100+1});
+                if (!stone) placements_.back().plantDensity = passages.plantDensity(anchor);
                 // canyon.js attaches thicket and canyon shadows to the
                 // flat clearing, never to the partly buried prefab.
                 if(d.contactWidth>0)
@@ -776,6 +829,13 @@ void WesternScene::updateTerrainOcclusion() {
         const auto p=occlusion_.player;
         const bool reference=crossingArt::referenceAngle(occlusion_.camera);
         for (auto &section:terrain_) if (section.elevated && p.y-.85f<section.bounds.max.y-.15f) {
+            if (section.approach==TerrainChunk::Approach::WindArch) {
+                // Include the feathered rim before any camera ray reaches
+                // the roof. The shader handles the exact visible portion.
+                constexpr Vector3 rim{2.1f,2.1f,2.1f};
+                section.faded=occlusion_.intersects({sub(section.bounds.min,rim),add(section.bounds.max,rim)});
+                continue;
+            }
             // main.js at ffc1a9f gives only the span its fadeTrestle
             // materials. A handrail across a shoulder leaves the stair solid.
             if(reference) {
@@ -855,7 +915,12 @@ void WesternScene::drawTerrain(Vector3 focus,double sceneTime) {
     for (auto &chunk : terrain_) {
         const Vector3 closest{std::clamp(focus.x, chunk.bounds.min.x, chunk.bounds.max.x), focus.y,
                               std::clamp(focus.z, chunk.bounds.min.z, chunk.bounds.max.z)};
-        if (!chunk.faded && (lighting_.survey() || distance(closest, focus) < 110)) {
+        if (chunk.faded && chunk.approach==TerrainChunk::Approach::WindArch) {
+            const auto eye=mul(occlusion_.rayTo(occlusion_.player).direction,-1);
+            SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"archPlayer"),&occlusion_.player,SHADER_UNIFORM_VEC3);
+            SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"archEyeDir"),&eye,SHADER_UNIFORM_VEC3);
+            drawWindArch(chunk,1);
+        } else if (!chunk.faded && (lighting_.survey() || distance(closest, focus) < 110)) {
             if (chunk.sandstone) rlDisableBackfaceCulling();
             lighting_.draw(chunk.mesh, terrainMaterial_, MatrixIdentity());
             if (chunk.sandstone) rlEnableBackfaceCulling();

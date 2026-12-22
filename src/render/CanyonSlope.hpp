@@ -27,7 +27,7 @@ struct Path {
 
 // All vertices are authored downhill from the lip. Only the shoulders
 // flare out. The playable strip meets both landings at their exact heights.
-inline Path build(const Rise &r,int side,const std::vector<CanyonCrossing::Triangle> &rock={}) {
+inline Path build(const Rise &r,int side,const std::vector<CanyonCrossing::Triangle> &rock={},bool pass=false) {
     Path path;
     const bool road=paved(r);
     const float h=r.profile.height;
@@ -77,6 +77,17 @@ inline Path build(const Rise &r,int side,const std::vector<CanyonCrossing::Trian
                 Vector3{outer,y*.52f+f*jitter(.13f),back},
                 Vector3{outer+sign*.46f,y*.28f+f*jitter(.06f),back},
                 Vector3{outer+sign*.73f,-.24f,back}};
+            if (pass && i>0 && i<rows) {
+                // Outcrops fall away at different points on opposite banks.
+                // Keep the entire inner row and both landings at the survey grade.
+                const float ledge=f*(.57f+.38f*std::sin(7*t+bank*3.f+.51f*r.room));
+                edge[1].y=inner.y+ledge*.48f;
+                edge[2].y=inner.y+ledge*.31f;
+                edge[2].x+=sign*ledge*.43f;
+                edge[3].x+=sign*ledge*.43f;
+                edge[3].y+=ledge*.52f;
+                edge[4].x+=sign*ledge*.33f;
+            }
             if(i==rows)for(size_t j=1;j<edge.size();++j)edge[j].y=std::min(edge[j].y,-.04f);
             if(i)for(int j=1;j<6;++j) {
                 auto a=walls[bank][j-1],b=edge[j-1],c=edge[j],d=walls[bank][j];
@@ -86,6 +97,18 @@ inline Path build(const Rise &r,int side,const std::vector<CanyonCrossing::Trian
             walls[bank]=edge;
         }
         previous=row;
+    }
+    if (pass) {
+        // Tuck the toe under the inset sand plane. Use a separate contour
+        // so the paving, cairns and embedded stones keep their random stream.
+        auto apron=previous;
+        for (size_t j=0;j<apron.size();++j) {
+            apron[j].y=-.075f;
+            apron[j].z+=1.17f+.47f*std::sin(2.4f*j+r.room+side);
+            if (!j) continue;
+            face(previous[j-1],apron[j-1],apron[j],sand[j-1],1);
+            face(apron[j],previous[j],previous[j-1],sand[j-1],1);
+        }
     }
     path.sandFaces=path.mesh.triangles.size();
 

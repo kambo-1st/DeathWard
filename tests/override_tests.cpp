@@ -273,6 +273,89 @@ int main(int argc,char**argv){
  auto v=original;for(const auto &[id,value]:std::vector<std::pair<std::string,double>>{{"view.vegetation_percent",351},{"view.ground_detail",0},{"view.shot_size_percent",22},{"view.visual_helpers",1},{"view.style",7},{"view.sandstorm",1},{"view.fps_cap",73}})v.setValue(id,value);
  check(original.json().find("combat_effects")==std::string::npos && OverrideProfile::parse(original.json())==original,
        "older View files use the standard combat effects");
+ check(original.value("view.extend_cliffs")==1 && original.json().find("extend_cliffs")==std::string::npos,
+       "older View files enable cliff extension");
+ v.setValue("view.extend_cliffs",0);
+ check(original.value("view.background_cliff_percent")==8 && original.json().find("background_cliff_percent")==std::string::npos,
+       "older View files use the approved eight percent lift");
+ for(double value:{-1.,8.5,9.})
+     rejects([&]{v.setValue("view.background_cliff_percent",value);},"background cliff lift range");
+ v.setValue("view.background_cliff_percent",0);
+ check(OverrideProfile::parse(v.json()).value("view.background_cliff_percent")==0,
+       "zero lift survives experiment export");
+ v.setValue("view.background_cliff_percent",4);
+ check(original.value("view.passage_scenery")==4 && original.value("view.creek_erosion")==1 &&
+       original.value("view.creek_dried_mud")==1 && original.json().find("creek_")==std::string::npos,
+       "fresh floors enable mixed scenery with both creek surfaces");
+ auto oldView=nlohmann::json::parse(original.json());
+ oldView["base"]["view"].erase("passage_scenery");
+ oldView["settings"]["view"].erase("passage_scenery");
+ auto legacyBanks=OverrideProfile::parse(oldView.dump());
+ check(legacyBanks.value("view.passage_scenery")==0 && legacyBanks.baselineValue("view.passage_scenery")==0 &&
+       legacyBanks.json().find("passage_scenery")==std::string::npos,"legacy Original stays off");
+ check(original.value("view.dry_lakes")==1 && original.json().find("dry_lakes")==std::string::npos,
+       "older creek profiles include lake beds");
+ check(original.value("view.mountain_passes")==0 && original.value("view.riverbank_trails")==0 &&
+       original.json().find("mountain_passes")==std::string::npos &&
+       original.json().find("riverbank_trails")==std::string::npos,"preserve pre-C3 profiles");
+ check(original.value("view.wind_arch")==1 && original.json().find("wind_arch")==std::string::npos,
+       "older View files inherit the selected wind arch");
+ check(original.value("view.riverbank_plants")==1 && original.json().find("riverbank_plants")==std::string::npos,
+       "older View files inherit the riverbank shrubs");
+ check(original.value("view.cliff_stones")==1 && original.value("view.riverbank_stones")==1 &&
+       original.json().find("_stones")==std::string::npos,"older View files inherit both stone treatments");
+ for(int mask=0;mask<512;++mask) {
+     auto trial=original;
+     trial.setValue("view.creek_erosion",mask&1);
+     trial.setValue("view.creek_dried_mud",(mask>>1)&1);
+     trial.setValue("view.dry_lakes",(mask>>2)&1);
+     trial.setValue("view.mountain_passes",(mask>>3)&1);
+     trial.setValue("view.riverbank_trails",(mask>>4)&1);
+     trial.setValue("view.wind_arch",(mask>>5)&1);
+     trial.setValue("view.riverbank_plants",(mask>>6)&1);
+     trial.setValue("view.cliff_stones",(mask>>7)&1);
+     trial.setValue("view.riverbank_stones",mask>>8);
+     check(OverrideProfile::parse(trial.json())==trial&&!viewGame.overridesNeedRebuild(trial),
+           "creek switches are live and survive export");
+     auto prefs=viewGame.visualSettings;
+     trial.view->applyVisuals(prefs);
+     check(saveVisualSettings(dir/"creek.cfg",prefs)&&loadVisualSettings(dir/"creek.cfg")==prefs,
+           "creek switches survive visual preferences");
+ }
+ for(const char *id:{"view.creek_erosion","view.creek_dried_mud","view.dry_lakes","view.mountain_passes","view.riverbank_trails","view.wind_arch","view.riverbank_plants",
+                     "view.cliff_stones","view.riverbank_stones"}) {
+     rejects([&]{v.setValue(id,2);},"creek switches are boolean");
+     auto invalid=oldView;
+     invalid["settings"]["view"][std::string(id).substr(5)]=1;
+     rejects([&]{OverrideProfile::parse(invalid.dump());},"creek switches require boolean JSON");
+ }
+ v.setValue("view.creek_erosion",0);
+ v.setValue("view.dry_lakes",0);
+ check(original.json().find("trail_")==std::string::npos,"default trail tuning stays sparse");
+ for (const auto &row:overrideSettings()) if(std::string_view(row.id).starts_with("view.trail_")) {
+     for(double bad:{row.minimum-1,row.minimum+.5,row.maximum+1}) {
+         rejects([&]{v.setValue(row.id,bad);},"whole values in trail ranges");
+         auto file=oldView;
+         file["settings"]["view"][row.id+5]=bad;
+         rejects([&]{OverrideProfile::parse(file.dump());},"invalid trail import");
+     }
+     v.setValue(row.id,row.kind==OverrideValueKind::Choice?2:row.maximum);
+ }
+ check(v.view->creekStyles.placement==TrailTuning{2,2,150,100,150,5},"all trail settings");
+ auto trailPrefs=viewGame.visualSettings;
+ v.view->applyVisuals(trailPrefs);
+ check(saveVisualSettings(dir/"trail.cfg",trailPrefs)&&loadVisualSettings(dir/"trail.cfg")==trailPrefs,
+       "trail preferences survive restart");
+ trailPrefs.creekStyles.placement.slideLimit=5;
+ check(!saveVisualSettings(dir/"trail.cfg",trailPrefs),"reject out of range trail preferences");
+ for(double mode:{-1.,1.5,7.})
+     rejects([&]{v.setValue("view.passage_scenery",mode);},"passage scenery choice");
+ for(int mode:{1,2,3,4,5,6}){
+     v.setValue("view.passage_scenery",mode);
+     check(OverrideProfile::parse(v.json()).value("view.passage_scenery")==mode,
+           "each passage mode survives export");
+ }
+ v.setValue("view.passage_scenery",4);
  for(const std::string group:{"dodge","hit","death"}) {
      const auto key="view."+group+"_";
      v.setValue(key+"count",group=="dodge"?3:group=="hit"?9:22);
@@ -295,6 +378,24 @@ int main(int argc,char**argv){
  check(viewGame.currentOverrides().viewBaseline==original.viewBaseline,"View Reset baseline remains immutable");
  auto bytes=nlohmann::json::parse(v.json());check(bytes["schema_version"]==3&&bytes["settings"]["view"]["style"]=="woodcut"&&bytes["settings"]["view"]["fps_cap"]==73,"v3 separate View section uses named style and explicit FPS");
  check(OverrideProfile::parse(v.json())==v,"v3 exact file roundtrip");
+ {
+     auto bad=bytes;
+     bad["settings"]["view"]["extend_cliffs"]=1;
+     rejects([&]{OverrideProfile::parse(bad.dump());},"cliff extension requires a boolean");
+     for(const auto &mode:{nlohmann::json(7),nlohmann::json(-1),nlohmann::json(0.5),nlohmann::json(true),nlohmann::json(4294967297ULL)}) {
+         bad=bytes;
+         bad["settings"]["view"]["passage_scenery"]=mode;
+         rejects([&]{OverrideProfile::parse(bad.dump());},"invalid passage scenery mode");
+     }
+     for(const auto &lift:{nlohmann::json(9),nlohmann::json(-1),nlohmann::json(0.5),nlohmann::json(4294967297ULL)}) {
+         bad=bytes;
+         bad["settings"]["view"]["background_cliff_percent"]=lift;
+         rejects([&]{OverrideProfile::parse(bad.dump());},"invalid background cliff lift");
+     }
+     bad=bytes;
+     bad["settings"]["canyon.rock_shelves"]=0;
+     rejects([&]{OverrideProfile::parse(bad.dump());},"rock shelves require a boolean");
+ }
  const auto prefs=dir/"effects.cfg";
  check(saveVisualSettings(prefs,viewGame.visualSettings)&&loadVisualSettings(prefs)==viewGame.visualSettings,
        "visual preferences retain combat effects");

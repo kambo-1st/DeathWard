@@ -1,15 +1,242 @@
 #pragma once
 #include "autoplay_checks.hpp"
+#include "render/BackgroundCliffs.hpp"
+#include "render/CanyonPassages.hpp"
 #include "render/CanyonBarricades.hpp"
 
 namespace junction {
+inline void checkCreekStyles(const Arena &arena, const CanyonAppearance &view) {
+    using Mode=PassageScenery;
+    const CanyonPassages mixed(arena,view,Mode::CreeksAndSlides);
+    const CanyonPassages dry(arena,view,Mode::DryCreek);
+    const auto first=arena.visualSeed==3 ? Sediment::Erosion : Sediment::Clay;
+    const auto second=first==Sediment::Clay ? Sediment::Erosion : Sediment::Clay;
+    require(mixed.detail.layers.positive==first && mixed.detail.layers.negative==Sediment::Sandstone &&
+            dry.detail.layers.positive==first && dry.detail.patches.size()==(arena.visualSeed==3 ? 1u : 2u) &&
+            dry.detail.layers.negative==(arena.visualSeed==3 ? Sediment::None : second),
+            "seeds 3 and 72 start on different styles and preserve the first creek");
+    const auto samePatch=[](const CanyonTrailDetail::Patch &a, const CanyonTrailDetail::Patch &b) {
+        require(a.link==b.link && a.creek==b.creek && a.stones.size()==b.stones.size(),"same patch and stone count");
+        for (size_t i=0; i<a.stones.size(); ++i) {
+            const auto &p=a.stones[i], &q=b.stones[i];
+            require(distance(p.position,q.position)==0 && p.span==q.span && p.yaw==q.yaw &&
+                    p.aspect==q.aspect && p.colour==q.colour,"switching surfaces preserves stones");
+        }
+    };
+    const CanyonPassages channels(arena,view,Mode::CreeksAndSlides,{true,true,false});
+    require(channels.detail.patches.size()==2 && mixed.detail.patches.size()==2 &&
+            channels.detail.patches.front().link==mixed.detail.patches.front().link &&
+            channels.detail.deposits.size()<mixed.detail.deposits.size(),
+            "both approved surfaces widen into a lake without relocating the creek");
+    samePatch(channels.detail.patches.back(),mixed.detail.patches.back());
+    size_t i=0;
+    for (const auto &d : channels.detail.deposits) {
+        if (d.strength<0) break;
+        const auto &p=mixed.detail.deposits[i++];
+        require(distance(p.centre,d.centre)==0 && p.radius==d.radius && p.strength==d.strength,
+                "lake switch preserves the channel");
+    }
+    require(i && mixed.detail.deposits[i].strength>0,"lake matches the creek material");
+    CreekStyles custom;
+    auto &t=custom.placement;
+    t.slideLimit=0;
+    const CanyonPassages noSlide(arena,view,Mode::CreeksAndSlides,custom);
+    require(noSlide.detail.patches.size()==1,"disable just the slide");
+    samePatch(noSlide.detail.patches.front(),mixed.detail.patches.front());
+    t.creekLimit=0;
+    require(CanyonPassages(arena,view,Mode::CreeksAndSlides,custom).detail.deposits.empty(),
+            "zero limits clear both treatments");
+    t.slideLimit=1;
+    const CanyonPassages noCreek(arena,view,Mode::CreeksAndSlides,custom);
+    require(noCreek.detail.patches.size()==1,"disable just the creek");
+    samePatch(noCreek.detail.patches.front(),mixed.detail.patches.back());
+    t={1,0,100,0,100,0};
+    const CanyonPassages zero(arena,view,Mode::CreeksAndSlides,custom);
+    samePatch(zero.detail.patches.front(),channels.detail.patches.front());
+    t.reachPercent=60;
+    const CanyonPassages shortCreek(arena,view,Mode::CreeksAndSlides,custom);
+    require(shortCreek.detail.patches.size()==1 && shortCreek.detail.deposits.size()<zero.detail.deposits.size(),
+            "shorter channel with the same room entry guards");
+    t={1,0,100,100,75,0};
+    const CanyonPassages small(arena,view,Mode::CreeksAndSlides,custom);
+    require(small.detail.deposits.size()==noSlide.detail.deposits.size() &&
+            small.detail.deposits.at(i).radius==noSlide.detail.deposits.at(i).radius*.75f,
+            "scale the lake independently");
+    if (arena.visualSeed==72) {
+        t={2,2};
+        const CanyonPassages both(arena,view,Mode::CreeksAndSlides,custom);
+        const auto &detail=both.detail;
+        require(detail.patches.size()==4 && detail.layers.separateSlides &&
+                detail.layers.positive==first && detail.layers.negative==second,
+                "two creek styles and two slides coexist");
+        samePatch(detail.patches[0],dry.detail.patches[0]);
+        samePatch(detail.patches[1],dry.detail.patches[1]);
+        samePatch(detail.patches[2],mixed.detail.patches[1]);
+        require(!detail.patches[3].creek && detail.patches[3].link!=detail.patches[2].link &&
+                detail.deposits.back().mask==GroundMask::Slide,"independent slide sites and mask");
+    }
+    for (CreekStyles styles : {CreekStyles{true,false}, CreekStyles{false,true}, CreekStyles{false,false}}) {
+        const CanyonPassages trial(arena,view,Mode::CreeksAndSlides,styles);
+        const CanyonPassages all(arena,view,Mode::DryCreek,styles);
+        const auto material=styles.erosion ? Sediment::Erosion : styles.driedMud ? Sediment::Clay : Sediment::None;
+        const bool enabled=material!=Sediment::None;
+        require(trial.detail.patches.size()==(enabled?2:1) && trial.detail.layers.positive==material &&
+                trial.detail.layers.negative==Sediment::Sandstone,"independent mixed-floor creek controls");
+        samePatch(trial.detail.patches.back(),mixed.detail.patches.back());
+        if (enabled) samePatch(trial.detail.patches.front(),mixed.detail.patches.front());
+        require(all.detail.patches.size()==(enabled?dry.detail.patches.size():0) &&
+                all.detail.layers.positive==material && all.detail.layers.negative==Sediment::None &&
+                all.detail.deposits.empty()==!enabled,"one surface everywhere or no creek gravel or tint");
+        for(size_t i=0;i<all.detail.patches.size();++i) samePatch(all.detail.patches[i],dry.detail.patches[i]);
+    }
+}
+
+inline void checkPassageScenery(const Arena &arena, const CanyonAppearance &original) {
+    using Mode=PassageScenery;
+    for (auto mode : {Mode::Original, Mode::Mixed, Mode::Gorge, Mode::Valley,
+                      Mode::CreeksAndSlides, Mode::DryCreek, Mode::Landslide}) {
+        auto view=original;
+        const CanyonPassages banks(arena,view,mode);
+        banks.shape(view);
+        int up=0, down=0;
+        require(view.triangles.size()==original.triangles.size() &&
+                view.surface.heights==original.surface.heights,"passages preserve navigation and topology");
+        for (size_t i=0; i<view.triangles.size(); ++i)
+            for (int j=0; j<3; ++j) {
+                const auto p=original.triangles[i].vertices[j], q=view.triangles[i].vertices[j];
+                if (p.y==q.y && p.x==q.x && p.z==q.z) continue;
+                require(p.x==q.x && p.z==q.z && p.y>1.3f && q.y>=1.3f &&
+                        original.triangles[i].rock && !original.nearWater(p),
+                        "change dry rock above the path only");
+                up+=q.y>p.y;
+                down+=q.y<p.y;
+            }
+        require((up>0)==(mode==Mode::Mixed || mode==Mode::Gorge) &&
+                (down>0)==(mode==Mode::Mixed || mode==Mode::Valley),
+                "mixed includes both banks and forced comparisons isolate each look");
+        const auto &detail=banks.detail;
+        if (mode<Mode::CreeksAndSlides)
+            require(detail.patches.empty() && detail.deposits.empty(),"no extra debris in older modes");
+        else {
+            require(!detail.patches.empty() && !detail.deposits.empty(),"dry passage preview visible");
+            if (mode==Mode::CreeksAndSlides) {
+                require(detail.patches.size()==2 && detail.patches[0].creek && !detail.patches[1].creek &&
+                        detail.patches[0].link!=detail.patches[1].link,"separate creek and slide");
+            }
+            for (const auto &patch : detail.patches) {
+                const auto &pass=arena.passages.at(patch.link);
+                require(!pass.secret && pass.from.y<1 && pass.to.y<1 && patch.link>CanyonCrossing::Chute,
+                        "dry ground gates only");
+                require(mode==Mode::CreeksAndSlides || patch.creek==(mode==Mode::DryCreek),
+                        "isolate the chosen treatment");
+                for (const auto &s : patch.stones) {
+                    const auto p=s.position;
+                    const auto road=view.surface.roadSample(p);
+                    require(!view.nearWater(p) && std::abs(view.height(p.x,p.z))<=.01f &&
+                            road.distance>road.width+s.span*.5f && s.span<=(patch.creek?.33f:1.08f),
+                            "keep stones low and off water, wagon tracks and raised ground");
+                    for (const auto &gate : pass.gates)
+                        require(!sphereBox(p,.5f+s.span*.5f,gate),"keep encounter seals clear");
+                }
+            }
+        }
+        for (size_t i=0; i<view.decorations.size(); ++i) {
+            const auto p=original.decorations[i].position, q=view.decorations[i].position;
+            require(p.x==q.x && p.z==q.z && (p.y==q.y || q.y==view.height(p.x,p.z)),
+                    "keep props rooted on the new ledge");
+            const auto density=banks.plantDensity(p);
+            require(density>0 && density<=1 && (density==1 || mode==Mode::Valley || mode==Mode::Mixed),
+                    "only valley plants may be thinned");
+        }
+    }
+}
+
+inline void checkCliffHeights(const std::filesystem::path &directory) {
+    for(int seed:{3,72}) {
+        auto game=pilotChecks::expedition(directory/std::to_string(seed),seed);
+        auto peak=[&] {
+            float highest=0;
+            for(const auto &face:game->run->arena.canyon->basin()->triangles)
+                if(face.rock)for(auto vertex:face.vertices)highest=std::max(highest,vertex.y);
+            return highest;
+        };
+        const float shaped=peak();
+        const auto &arena=game->run->arena;
+        const auto view=buildCanyonAppearance(arena);
+        checkPassageScenery(arena,view);
+        checkCreekStyles(arena,view);
+        const BackgroundCliffs lifted(arena,view,game->visualSettings.backgroundCliffLift);
+        const BackgroundCliffs off(arena,view,0);
+        float maxLift=0;
+        for(const auto &face:view.triangles)if(face.rock)for(auto p:face.vertices) {
+            const auto base=p;
+            off.apply(p);
+            require(distance(p,base)==0,"zero lift preserves every rock vertex");
+            lifted.apply(p);
+            if(p.y==base.y)continue;
+            require(p.x==base.x && p.z==base.z && base.y>4.4f && p.y>base.y &&
+                    p.y<=base.y*1.080001f && !view.nearWater(base),"only distant upper rock may rise");
+            float closest=1e20f,front=0;
+            for(const auto &room:arena.rooms) {
+                const auto &b=room.bounds;
+                require(p.x<b.min.x-1 || p.x>b.max.x+1 || p.z<b.min.z-1 || p.z>b.max.z+1,
+                        "preserve room rims");
+                const auto delta=sub(p,room.center);
+                const float d=delta.x*delta.x+delta.z*delta.z;
+                if(d<closest){closest=d;front=delta.x+delta.z;}
+            }
+            require(front<0,"preserve foreground cliffs");
+            maxLift=std::max(maxLift,p.y/base.y-1);
+        }
+        require(std::abs(maxLift-.08f)<.00001f && peak()==shaped,"eight percent on the visual mesh only");
+        auto original=game->currentOverrides();
+        for(const auto *id:{"canyon.room_outlines","canyon.rock_shelves","canyon.passage_banks"})
+            original.setValue(id,0);
+        game->applyOverrides(original,game->overrideEditRevision());
+        require(shaped>0 && shaped==peak(),"shaped canyon keeps the original cliff peak");
+    }
+}
+
+inline void checkCliffExtension(const Arena &arena) {
+    CanyonVisualParameters plain;
+    plain.extendCliffs=false;
+    const auto before=buildCanyonAppearance(arena,plain);
+    const auto after=buildCanyonAppearance(arena);
+    require(before.triangles.size()==after.triangles.size(),"preserve canyon faces");
+    bool moved=false;
+    for(size_t i=0;i<before.triangles.size();++i)for(int j=0;j<3;++j) {
+        const auto a=before.triangles[i].vertices[j],b=after.triangles[i].vertices[j];
+        require(a.y==b.y,"retain the height of every cliff stratum");
+        if(a.x==b.x && a.z==b.z)continue;
+        require(!before.nearWater(a) && !after.nearWater(b),"preserve the river bank");
+        moved=true;
+    }
+    require(moved,"surrounding cliffs extend toward the plateau");
+    for(const auto &rise:after.crossing->rises) {
+        const auto &original=before.crossing->rise(rise.room)->mesh;
+        const auto same=[](const auto &a,const auto &b) {
+            if(a.size()!=b.size())return false;
+            for(size_t i=0;i<a.size();++i)for(int j=0;j<3;++j)
+                if(distance(a[i][j],b[i][j])!=0)return false;
+            return true;
+        };
+        require(same(original.surface.triangles,rise.mesh.surface.triangles) &&
+                same(original.contacts,rise.mesh.contacts),"preserve elevated faces and collision");
+        for(int side=0;side<rise.stairCount();++side)for(float lane:{-.8f,0.f,.8f})
+            for(int i=0;i<=60;++i) {
+                const auto p=rise.stairWorld(side,lane,rise.profile.height*(1-i/60.f),rise.lip()+i*.1f);
+                require(after.height(p.x,p.z)<=std::max(p.y,before.height(p.x,p.z))+.002f,
+                        "cliff stays clear of the slope");
+            }
+    }
+}
 inline void checkSlope(const Arena &a,const CanyonCrossing::Rise &r) {
     const auto &crossing=*a.canyon->basin()->crossing;
     const CanyonBarricades art;
     for(int id:a.rooms[r.room].passages)for(int side:{0,1})
         require(art.style(a,a.passages[id],side)==CanyonBarricades::Style::Rockfall,"terrain seal");
-    for(int side=0;side<r.stairCount();++side) {
-        const auto path=canyonSlope::build(r,side);
+    for(int side=0;side<r.stairCount();++side) for(bool pass:{false,true}) {
+        const auto path=canyonSlope::build(r,side,{},pass);
         const auto &mesh=path.mesh;
         require(path.sandFaces>0 && path.sandFaces<mesh.triangles.size(),"slope materials");
         for(float lane:{-.8f,0.f,.8f})for(int i=1;i<60;++i) {
@@ -167,6 +394,7 @@ inline void templePass(const std::filesystem::path &directory,const std::filesys
     }
 }
 inline void elevatedSize(const std::filesystem::path &directory,const std::filesystem::path &captures) {
+    checkCliffHeights(directory/"cliff-heights");
     for(int percent:{75,100,150}) {
         const auto name=std::to_string(percent);
         templePass(directory/name,captures.empty()?captures:captures/name,percent);
@@ -188,6 +416,7 @@ inline void elevatedSize(const std::filesystem::path &directory,const std::files
         const auto &crossing=*a.canyon->basin()->crossing;
         require(crossing.rises.size()==3 && crossing.elevatedRoomPercent==percent,"three lookouts");
         checkMesaJoins(a);
+        checkCliffExtension(a);
         std::cout<<game->overrideSettingContext(key)<<std::endl;
         for(size_t i=0;i<crossing.rises.size();++i) {
             const auto &r=crossing.rises[i];
@@ -220,6 +449,31 @@ inline void elevatedSize(const std::filesystem::path &directory,const std::files
             }
         }
     }
+    const auto original=game->run->arena.canyon;
+    for(const char *id:{"canyon.room_outlines","canyon.rock_shelves","canyon.passage_banks"}) {
+        auto edit=draft;
+        require(edit.value(id)==1 && edit.baselineValue(id)==1,"canyon terrain enabled by default");
+        edit.setValue(id,0);
+        require(game->overridesNeedRebuild(edit) && OverrideProfile::parse(edit.json())==edit,
+                "each terrain switch persists and needs a rebuild");
+    }
+    draft.setValue("canyon.rock_shelves",0);
+    draft.setValue("view.extend_cliffs",0);
+    draft.setValue("view.background_cliff_percent",0);
+    game->applyOverrides(draft,game->overrideEditRevision(),true);
+    require(game->run->arena.canyon==original && game->currentOverrides().landscape.rockShelves &&
+            !game->currentOverrideView().extendCliffs && game->currentOverrideView().backgroundCliffLift==0,
+            "live Apply only changes cliff rendering");
+    game->applyOverrides(OverrideProfile::parse(draft.json()),game->overrideEditRevision());
+    const auto &run=*game->run;
+    require(run.arena.canyon!=original && run.arena.canyon->basin()->landscape==draft.landscape,
+            "rebuild applies the selected terrain");
+    const auto bytes=encodeExpedition(run,game->balancePreset,game->balanceDraft,game->nextBalancePreset,game->activeHub);
+    auto summary=run.summary();
+    summary.mechanicsFingerprint=game->campaign.data().pending->mechanicsFingerprint;
+    const auto restored=decodeExpedition(bytes,summary,run.content);
+    require(restored.run->arena.canyon->basin()->landscape==draft.landscape &&
+            restored.run->arena.floorCells==run.arena.floorCells,"restore the selected terrain");
     // A small ground-room layout can leave too little clearance to grow.
     // Only that site falls back. Preserve the request for a larger layout.
     draft.setValue("canyon.rooms",9);
@@ -241,6 +495,7 @@ inline void elevatedSize(const std::filesystem::path &directory,const std::files
     s.floorExitRequested=true;
     require(s.advanceFloor(15) && s.arena.canyon->basin()->crossing->elevatedRoomPercent==150,
             "elevated size survives descent");
+    require(s.arena.canyon->basin()->landscape==draft.landscape,"terrain choices survive descent");
     std::cout<<"PASS fallback, clearance recovery and floor descent"<<std::endl;
 }
 } // namespace junction

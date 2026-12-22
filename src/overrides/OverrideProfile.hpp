@@ -1,4 +1,5 @@
 #pragma once
+#include "world/CanyonLandscape.hpp"
 #include "core/BalancePreset.hpp"
 #include "overrides/OverrideView.hpp"
 #include <optional>
@@ -31,6 +32,7 @@ struct OverrideProfile {
     int enemyCopies=4;
     static constexpr int DefaultCanyonRooms=9,DefaultCanyonPopulation=1;
     int elevatedRoomPercent=100;
+    CanyonLandscape landscape;
     int canyonRooms=DefaultCanyonRooms, canyonPopulation=DefaultCanyonPopulation;
     bool canyonMineMap=true, canyonGrowth=true, canyonRiver=true;
     int roomsOnFloor(const ExpeditionPlan &plan,int floor) const;

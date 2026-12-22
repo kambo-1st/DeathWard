@@ -1,4 +1,5 @@
 #include "world/CanyonAppearance.hpp"
+#include "world/CanyonCliffReach.hpp"
 #include "world/CanyonSurfaceCuts.hpp"
 #include "world/PitGeometry.hpp"
 #include "core/VisualSettings.hpp"
@@ -462,6 +463,9 @@ CanyonAppearance buildCanyonAppearance(const Arena &arena, const CanyonVisualPar
     if (const auto *mesh = source.basin()) {
         out=*mesh;
         out.stitchBanks();
+        out.parameters.extendCliffs = p.extendCliffs;
+        if (p.extendCliffs)
+            cliffReach::extend(arena, out);
         cutFloorPits(out,arena.secretPits);
         if(arena.rails) {
             // The authored rail network arrives after the survey. Keep its

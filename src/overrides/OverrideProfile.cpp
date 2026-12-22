@@ -40,6 +40,17 @@ constexpr OverrideSetting effectField(const char *id, const char *label, const c
         +[](const OverrideView &v) -> double { return (v.combatEffects.*group).*field; },
         +[](OverrideView &v, double x) { (v.combatEffects.*group).*field = int(x); }};
 }
+template<int TrailTuning::*field>
+constexpr OverrideSetting trailField(const char *id,const char *label,const char *keywords,const char *help,
+                                     int lo,int hi,const char *units="%") {
+    constexpr bool limit=field==&TrailTuning::creekLimit || field==&TrailTuning::slideLimit;
+    return {id,"View",label,keywords,help,limit ? "" : units,"After Apply, scenery only",
+        limit ? OverrideValueKind::Choice : OverrideValueKind::Integer,double(lo),double(hi),1,
+        nullptr,nullptr,nullptr,"Trail placement",limit ? "Off|Up to 1|Up to 2|Up to 3|Automatic" : "",
+        false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.placement.*field;},
+        +[](OverrideView &v,double x){v.creekStyles.placement.*field=int(x);}};
+}
 constexpr std::array registry{
     OverrideSetting{"player_speed","Player & weapons","Movement speed","walk move speed player", "Base walking speed. Higher values move faster; owned-item modifiers still apply. Eight-direction controls and dodge are unchanged.","stat","Next movement step",decimal,.1,2,.01,&BalancePreset::playerSpeed,nullptr,nullptr,"Movement and shooting"},
     OverrideSetting{"tears_per_second","Player & weapons","Fire rate","tears shooting frequency attacks", "Base shots per second. Higher values fire more often. Owned items still modify the rate; the current cooldown finishes normally.","shots/sec","Next firing cooldown",decimal,.1,10,.01,&BalancePreset::tearsPerSecond,nullptr,nullptr,"Movement and shooting"},
@@ -52,6 +63,12 @@ constexpr std::array registry{
     OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count temple pass","Includes both bridge fights, shop, upgrades and boss. Floors of 13–15 rooms have one to three lookouts. On 9–14 room floors a bend can become Temple Pass. Changing the count returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.elevated_size","Rooms","Elevated room size","plateau lookout ridge perch sun temple pass slope stairs scale","Changes the width and depth of Temple Pass and standalone lookouts. 100% restores the original size. The trestle, path width and climbing height stay fixed. A crowded site keeps its original size.","%","Rebuild floor",OverrideValueKind::Integer,75,150,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.growth","Rooms","Grow on later floors","generated canyon number rooms progression growth schedule","Use Rooms per floor for the first floor. Add Roughshod’s usual floor increments up to 15. Turn off to repeat the selected count on every floor.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+    OverrideSetting{"canyon.room_outlines","Rooms","Irregular room edges","wild canyon terrain canyon.room_outlines",
+        "Adds pockets to dry clearings. Keeps combat space, elevated rooms and mine entrances clear.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
+    OverrideSetting{"canyon.rock_shelves","Rooms","Layered rock shelves","wild canyon terrain canyon.rock_shelves",
+        "Runs sandstone ledges along the canyon with shallow gullies between them.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
+    OverrideSetting{"canyon.passage_banks","Rooms","Varied passage banks","wild canyon terrain canyon.passage_banks",
+        "Adds bends and wider shoulders beside existing routes. Door positions stay fixed.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
     OverrideSetting{"canyon.river","Rooms","Canyon river","water ford banks stream shallows river canyon","Use the original Roughshod river for this seed. It follows the canyon boundary or winds through three rooms. Light water is shallow. Deep water blocks movement. Turn off to keep the same layout dry.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.population","Rooms","Enemy population","generated canyon enemy count copies difficulty density","Copies of each ordinary enemy group, including plateau fights. Bosses and hazards keep their normal counts.","times","Rebuild floor",OverrideValueKind::Integer,1,4,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"room_size_scale","Rooms","Room size","room size scale Room size","Scales canyon rooms after their nominal size is chosen. Higher makes rooms bigger; canyon outlines and connection shapes stay in use.","%","Rebuild floor",OverrideValueKind::Decimal,75,150,1,nullptr,+[](const BalancePreset&b)->double{return displayPercent(b.roomSizeScale);},+[](BalancePreset&b,double v){b.roomSizeScale=float(v/100.);},"Size and routes","",true,false,0,+[](BalancePreset&b,const BalancePreset&o){b.roomSizeScale=o.roomSizeScale;}},
@@ -190,7 +207,85 @@ constexpr std::array registry{
     OverrideSetting{"sacrifice.enabled","Shops & services","Payments enabled","sacrifice.enabled ","Offering rooms and payments are disabled by short-development mode. This read-only control cannot enable them.","","Disabled in this mode",OverrideValueKind::Boolean,0,1,1,nullptr,+[](const BalancePreset&b)->double{return b.sacrifice.enabled;},+[](BalancePreset&b,double v){b.sacrifice.enabled=bool(v);},"Offerings (disabled)","",false,true,0,nullptr},
     OverrideSetting{"sacrifice.health_cost","Shops & services","Health cost","sacrifice.health_cost ","Read-only stored health cost. Offering payments are disabled by short-development mode; this amount is not charged.","hearts","Disabled in this mode",OverrideValueKind::Decimal,0,3,0.5,nullptr,+[](const BalancePreset&b)->double{return b.sacrifice.healthCost/2.;},+[](BalancePreset&b,double v){b.sacrifice.healthCost=int(v*2);},"Offerings (disabled)","",false,true,.5,nullptr},
     OverrideSetting{"view.vegetation_percent","View","Vegetation density","vegetation_percent rendering presentation","Density relative to normal canyon vegetation. Higher draws more plants and may cost rendering time. One-percent steps; the next scenery draw refreshes its visual cache. Collision, room geometry and seeded rewards stay unchanged.","%","After Apply; rendering only",OverrideValueKind::Integer,0,500,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.vegetation;},+[](OverrideView&v,double x){v.vegetation=int(x);}},
+    OverrideSetting{"view.riverbank_plants","View","Riverbank plants","F1 shrubs shore water river vegetation banks foliage grass",
+        "Group some of each river room's grass into low shrubs and tufts near water. Keeps the same plant count at each density. Turn off to restore scattered grass. Independent of Riverbank trails.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.riverbankPlants;},
+        +[](OverrideView &v,double x){v.creekStyles.riverbankPlants=bool(x);}},
+    OverrideSetting{"view.cliff_stones","View","Cliff stone fans","F2 loose rocks debris talus rubble",
+        "Add groups of low rocks and smaller chips below exposed canyon walls. Turn off to keep just the original scattered stones. No effect on collision or landslides.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.cliffStones;},
+        +[](OverrideView &v,double x){v.creekStyles.cliffStones=bool(x);}},
+    OverrideSetting{"view.riverbank_stones","View","Riverbank stones","F2 rocks water gravel shore pebbles",
+        "Place small groups of seven stones on dry banks away from crossings and boat landings. Turn off to keep the original river rocks. The stones have no collision.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.riverbankStones;},
+        +[](OverrideView &v,double x){v.creekStyles.riverbankStones=bool(x);}},
     OverrideSetting{"view.ground_detail","View","Ground detail","ground_detail rendering presentation","Draws the existing detailed ground surface. Off simplifies presentation without changing collision, room size or navigation.","","After Apply; rendering only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.groundDetail;},+[](OverrideView&v,double x){v.groundDetail=bool(x);}},
+    OverrideSetting{"view.passage_scenery","View","Passage scenery","canyon gorge valley dry trails C1 C2 creek landslide gravel rubble",
+        "Creeks and slides defaults to one of each on separate trails. Dry creek beds and Landslides show just one kind. Change limits in Trail placement. Original turns off all passage scenery.",
+        "","After Apply, scenery only",OverrideValueKind::Choice,0,int(PassageScenery::Landslide),1,nullptr,nullptr,nullptr,
+        "Scenery","Original|Mixed banks (C1)|Narrow gorges (C1)|Open valleys (C1)|Creeks and slides|Dry creek beds|Landslides",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return int(v.passageScenery);},
+        +[](OverrideView &v,double x){v.passageScenery=PassageScenery(int(x));}},
+    OverrideSetting{"view.creek_erosion","View","Creek A+ (erosion)","dry creek bed sand gravel channel banks",
+        "Darker sand with eroded banks. With both styles on, the seed picks the first style and further creeks alternate. Turn both off to hide creeks and their gravel. Landslides stay in place.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.erosion;},
+        +[](OverrideView &v,double x){v.creekStyles.erosion=bool(x);}},
+    OverrideSetting{"view.creek_dried_mud","View","Creek B (dried mud)","dry creek bed clay cracked mud gravel",
+        "Warm clay with small cracks. Leave only this style on for clay in every creek. Both creek styles need Creeks and slides or Dry creek beds. Enable Ground detail to see the surface.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.driedMud;},
+        +[](OverrideView &v,double x){v.creekStyles.driedMud=bool(x);}},
+    OverrideSetting{"view.dry_lakes","View","Dry lake beds","creek wash basin mud shoreline gravel sand",
+        "Some creeks widen into a dry basin just inside a room. Switch off to keep only the narrow channel. Basins use the same A+ or B surface and stay clear of room centers, roads and water.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.lakes;},
+        +[](OverrideView &v,double x){v.creekStyles.lakes=bool(x);}},
+    OverrideSetting{"view.wind_arch","View","Wind arch","C4 rock arches sandstone span overhead passage canyon",
+        "Allow one sandstone arch over a dry trail in Creeks and slides. Both cliffs must support it. The stone fades around you as you pass underneath. Switch off to keep the route open to the sky.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Trail placement","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.placement.windArch;},
+        +[](OverrideView &v,double x){v.creekStyles.placement.windArch=bool(x);}},
+    OverrideSetting{"view.mountain_passes","View","Mountain passes","C3 slope temple incline uphill sandstone",
+        "Show worn paths and exposed sandstone along elevated approaches. Both slopes of Temple Pass follow the current room size. Choose Creeks and slides in Scenery for this preview.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Trail placement","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.placement.mountainPasses;},
+        +[](OverrideView &v,double x){v.creekStyles.placement.mountainPasses=bool(x);}},
+    OverrideSetting{"view.riverbank_trails","View","Riverbank trails","C3 water shore path gravel bridge landing",
+        "Add winding footpaths on dry, accessible banks. Cliffs, water, bridge decks and canoe stops limit their length. Choose Creeks and slides in Scenery for this preview.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Trail placement","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.placement.riverbankTrails;},
+        +[](OverrideView &v,double x){v.creekStyles.placement.riverbankTrails=bool(x);}},
+    trailField<&TrailTuning::creekLimit>("view.trail_creek_limit","Creeks per floor","dry creek frequency count",
+        "Automatic allows one in Creeks and slides, or about one per three eligible trails in Dry creek beds. A higher limit still needs separate rooms, dry ground and an enabled creek style.",
+        0,TrailTuning::Automatic),
+    trailField<&TrailTuning::slideLimit>("view.trail_landslide_limit","Landslides per floor","landslide rubble frequency count",
+        "Automatic allows one in Creeks and slides. The Landslides preview uses all suitable cliff faces. Off hides the slides without moving creeks. This only changes scenery.",
+        0,TrailTuning::Automatic),
+    trailField<&TrailTuning::reachPercent>("view.trail_reach_percent","Creek reach into rooms","creek length extension",
+        "100% uses the usual room-scaled reach. Shorten or extend both ends. The central half of the room stays clear. If a creek cannot reach both rooms, the game skips it.",
+        50,150),
+    trailField<&TrailTuning::lakeChance>("view.trail_lake_chance","Dry lake chance","creek basin frequency",
+        "Chance per creek to try a basin at one end. The default 67% preserves the original two-in-three roll. Even at 100%, a basin needs room to fit. Enable Dry lake beds in Scenery.",
+        0,100),
+    trailField<&TrailTuning::lakeSizePercent>("view.trail_lake_size_percent","Dry lake size","creek basin radius",
+        "Scale the width and length of a dry basin. The game tries the other end if the first is too tight and skips the lake if neither fits.",
+        50,150),
+    trailField<&TrailTuning::extraGap>("view.trail_extra_gap","Extra road and river gap","creek basin water clearance",
+        "Add clearance around roads, rivers and wet banks for creeks, lake beds and gravel. Zero keeps the normal safety margin. Larger gaps can rule out a trail.",
+        0,5,"world units"),
+    OverrideSetting{"view.extend_cliffs","View","Cliff extension","canyon plateau temple pass lookout rock shelf terrain",
+        "Extends surrounding cliffs toward raised rooms on generated canyon floors. Turn off to see the original gap. Walking paths and shots stay the same.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.extendCliffs;},+[](OverrideView &v,double x){v.extendCliffs=bool(x);}},
+    OverrideSetting{"view.background_cliff_percent","View","Background cliff lift","background cliff height ridge canyon scenery",
+        "Raises distant rock behind rooms by up to this percentage at the normal camera angle. Use 0 for the original heights. Room edges, movement and aiming stay unchanged.",
+        "%","After Apply, scenery only",OverrideValueKind::Integer,0,VisualSettings::MaxBackgroundCliffLift,1,
+        nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.backgroundCliffLift;},+[](OverrideView &v,double x){v.backgroundCliffLift=int(x);}},
     OverrideSetting{"view.shot_size_percent","View","Projectile width","shot_size_percent rendering presentation","Visual width relative to the old friendly bullet size. Higher makes friendly projectiles wider; applies to visible bullets already flying. Hit geometry, speed, range and damage stay unchanged.","%","After Apply; rendering only",OverrideValueKind::Integer,15,100,1,nullptr,nullptr,nullptr,"Readability","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.shotSize;},+[](OverrideView&v,double x){v.shotSize=int(x);}},
     OverrideSetting{"view.visual_helpers","View","Helper guides","visual_helpers rendering presentation","Shows the existing assist lines, circles, spheres and warning guides. Off keeps the accepted clean view. This changes presentation only; attacks and physical collisions remain.","","After Apply; rendering only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Readability","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.visualHelpers;},+[](OverrideView&v,double x){v.visualHelpers=bool(x);}},
     OverrideSetting{"view.style","View","Visual style","style rendering presentation","Selects the existing rendering treatment. Some styles alter color, lighting or post-processing. Scene assets, collision and gameplay values stay unchanged.","","After Apply; rendering only",OverrideValueKind::Choice,0,16,1,nullptr,nullptr,nullptr,"Style and weather","Original|Cel-shaded|Western comic|Painted frontier|Wanted poster|Western noir|Retro 3D|Woodcut - linocut|Watercolor|Colored pencil|Ink wash|Miniature diorama|Spaghetti Western|CRT arcade|Spectral frontier|Sumi-e frontier|Matte frontier",false,false,0,nullptr,+[](const OverrideView&v)->double{return int(v.style);},+[](OverrideView&v,double x){v.style=VisualStyle(int(x));}},
@@ -242,6 +337,23 @@ void keys(const Json &j,std::initializer_list<const char*> names) {
 Json viewJson(const OverrideView &v) {
     Json result={{"vegetation_percent",v.vegetation},{"shot_size_percent",v.shotSize},{"fps_cap",v.frameCap},
         {"ground_detail",v.groundDetail},{"visual_helpers",v.visualHelpers},{"sandstorm",v.sandstorm},{"style",visualStyleSlug(v.style)}};
+    if (!v.extendCliffs) result["extend_cliffs"]=false;
+    if (v.passageScenery!=PassageScenery::Original) result["passage_scenery"]=int(v.passageScenery);
+    if (!v.creekStyles.erosion) result["creek_erosion"]=false;
+    if (!v.creekStyles.driedMud) result["creek_dried_mud"]=false;
+    if (!v.creekStyles.cliffStones) result["cliff_stones"]=false;
+    if (!v.creekStyles.riverbankStones) result["riverbank_stones"]=false;
+    if (!v.creekStyles.riverbankPlants) result["riverbank_plants"]=false;
+    if (!v.creekStyles.lakes) result["dry_lakes"]=false;
+    if (!v.creekStyles.placement.windArch) result["wind_arch"]=false;
+    if (v.creekStyles.placement.mountainPasses) result["mountain_passes"]=true;
+    if (v.creekStyles.placement.riverbankTrails) result["riverbank_trails"]=true;
+    const OverrideView defaults;
+    for (const auto &s : registry)
+        if (std::string_view(s.id).starts_with("view.trail_") && s.viewRead(v)!=s.viewRead(defaults))
+            result[s.id+5]=int(s.viewRead(v));
+    if (v.backgroundCliffLift!=VisualSettings::MaxBackgroundCliffLift)
+        result["background_cliff_percent"]=v.backgroundCliffLift;
     // Keep exports with the default effects readable by earlier View builds.
     if(v.combatEffects != CombatEffects{}) {
         const auto encode=[](const BurstStyle &s) {
@@ -253,8 +365,54 @@ Json viewJson(const OverrideView &v) {
     }
     return result;
 }
-OverrideView readView(const Json &j) {
+OverrideView readView(Json j) {
     OverrideView v;
+    // Older v3 files omitted the passage key for an explicit Original view.
+    v.passageScenery=PassageScenery::Original;
+    auto readSwitch=[&](const char *key,bool &value) {
+        if (!j.contains(key)) return;
+        require(j.at(key).is_boolean(),"Trail switches must be true or false");
+        value=j.at(key).get<bool>();
+        j.erase(key);
+    };
+    readSwitch("creek_erosion",v.creekStyles.erosion);
+    readSwitch("creek_dried_mud",v.creekStyles.driedMud);
+    readSwitch("cliff_stones",v.creekStyles.cliffStones);
+    readSwitch("riverbank_stones",v.creekStyles.riverbankStones);
+    readSwitch("riverbank_plants",v.creekStyles.riverbankPlants);
+    readSwitch("dry_lakes",v.creekStyles.lakes);
+    readSwitch("wind_arch",v.creekStyles.placement.windArch);
+    readSwitch("mountain_passes",v.creekStyles.placement.mountainPasses);
+    readSwitch("riverbank_trails",v.creekStyles.placement.riverbankTrails);
+    for (const auto &s : registry) {
+        if (!std::string_view(s.id).starts_with("view.trail_")) continue;
+        const auto key=s.id+5;
+        if (!j.contains(key)) continue;
+        const auto &n=j.at(key);
+        require(n.is_number_integer() && n.get<double>()>=s.minimum && n.get<double>()<=s.maximum,
+                "Trail placement expects a whole number in the allowed range");
+        s.viewWrite(v,n.get<int>());
+        j.erase(key);
+    }
+    if (j.contains("passage_scenery")) {
+        const auto &mode=j.at("passage_scenery");
+        require(mode.is_number_integer() && mode.get<double>()>=0 && mode.get<double>()<=int(PassageScenery::Landslide),
+                "Unknown canyon passage scenery");
+        v.passageScenery=PassageScenery(mode.get<int>());
+        j.erase("passage_scenery");
+    }
+    if (j.contains("background_cliff_percent")) {
+        const auto &lift=j.at("background_cliff_percent");
+        require(lift.is_number_integer() && lift.get<double>()>=0 && lift.get<double>()<=VisualSettings::MaxBackgroundCliffLift,
+                "Background cliff lift must be a whole percentage from 0 to 8");
+        v.backgroundCliffLift=lift.get<int>();
+        j.erase("background_cliff_percent");
+    }
+    if (j.contains("extend_cliffs")) {
+        require(j.at("extend_cliffs").is_boolean(),"Cliff extension must be true or false");
+        v.extendCliffs=j.at("extend_cliffs").get<bool>();
+        j.erase("extend_cliffs");
+    }
     if(j.contains("combat_effects")) {
         keys(j,{"vegetation_percent","shot_size_percent","fps_cap","ground_detail","visual_helpers","sandstorm","style","combat_effects"});
         const auto &fx=j.at("combat_effects");
@@ -285,10 +443,13 @@ int OverrideProfile::roomsOnFloor(const ExpeditionPlan &plan,int floor) const {
     return std::min(15,canyonRooms+(canyonGrowth?plan.roomsOnFloor(floor)-plan.roomsOnFloor(0):0));
 }
 bool OverrideProfile::operator==(const OverrideProfile&o)const {
-    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&elevatedRoomPercent==o.elevatedRoomPercent&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&canyonRiver==o.canyonRiver&&
+    return name==o.name&&baseRevision==o.baseRevision&&extraDynamiteChance==o.extraDynamiteChance&&enemyCopies==o.enemyCopies&&canyonRooms==o.canyonRooms&&elevatedRoomPercent==o.elevatedRoomPercent&&canyonPopulation==o.canyonPopulation&&canyonMineMap==o.canyonMineMap&&canyonGrowth==o.canyonGrowth&&canyonRiver==o.canyonRiver&&landscape==o.landscape&&
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
+    if(id=="canyon.room_outlines")return landscape.roomOutlines;
+    if(id=="canyon.rock_shelves")return landscape.rockShelves;
+    if(id=="canyon.passage_banks")return landscape.passageBanks;
     if(id=="canyon.river")return canyonRiver;
     if(id=="canyon.growth")return canyonGrowth;
     if(id=="canyon.mine_map")return canyonMineMap;
@@ -299,6 +460,7 @@ double OverrideProfile::value(const std::string&id)const {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
+    if(id=="canyon.room_outlines"||id=="canyon.rock_shelves"||id=="canyon.passage_banks")return 1;
     if(id=="canyon.growth"||id=="canyon.mine_map"||id=="canyon.river")return 1;
     if(id=="canyon.elevated_size")return 100;
     if(id=="canyon.rooms")return DefaultCanyonRooms;
@@ -313,6 +475,9 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(s.kind!=OverrideValueKind::Decimal&&std::floor(v)!=v)throw std::runtime_error(label+"enter a whole number or select a named choice");
         if(s.quantum&&std::abs(v/s.quantum-std::round(v/s.quantum))>1e-6)throw std::runtime_error(label+"use steps of "+number(s.quantum)+" "+s.units);
         if(s.readOnly&&v!=value(id))throw std::runtime_error(label+"disabled in this mode");
+        if(id=="canyon.room_outlines"){landscape.roomOutlines=bool(v);return;}
+        if(id=="canyon.rock_shelves"){landscape.rockShelves=bool(v);return;}
+        if(id=="canyon.passage_banks"){landscape.passageBanks=bool(v);return;}
         if(id=="canyon.river"){canyonRiver=bool(v);return;}
         if(id=="canyon.growth"){canyonGrowth=bool(v);return;}
         if(id=="canyon.mine_map"){canyonMineMap=bool(v);return;}
@@ -381,6 +546,9 @@ std::string OverrideProfile::dynamiteSummary()const {
 }
 std::string OverrideProfile::json()const {
     validate();auto settings=Json::object();auto base=Json{{"profile","gds"},{"revision",baseRevision}};
+    if(!landscape.roomOutlines)settings["canyon.room_outlines"]=false;
+    if(!landscape.rockShelves)settings["canyon.rock_shelves"]=false;
+    if(!landscape.passageBanks)settings["canyon.passage_banks"]=false;
     if(!canyonRiver)settings["canyon.river"]=false;
     if(!canyonGrowth)settings["canyon.growth"]=false;
     if(!canyonMineMap)settings["canyon.mine_map"]=false;
@@ -418,7 +586,8 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
     }
     if(version==3){p.viewBaseline=readView(base.at("view"));p.view=readView(settings.at("view"));}
     for(auto it=settings.begin();it!=settings.end();++it){
-        if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth"||it.key()=="canyon.river")&&version==3) {
+        if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth"||it.key()=="canyon.river"||
+            it.key()=="canyon.room_outlines"||it.key()=="canyon.rock_shelves"||it.key()=="canyon.passage_banks")&&version==3) {
             require(it.value().is_boolean(),"Canyon setting must be on or off");
             p.setValue(it.key(),it.value().get<bool>());
             continue;

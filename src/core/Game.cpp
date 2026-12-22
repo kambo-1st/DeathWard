@@ -479,7 +479,8 @@ void Game::launch(bool freeMission) {
         preset.duke,preset.seededBosses,preset.bossRewardItem,preset.roomProps,preset.sourceSecretRooms,
         preset.sourceSuperSecretRooms,preset.sourceSacrificeRooms,preset.sourceFloorContents,
         exhibition && exhibition->canyonJunction,exhibition && exhibition->canyonCrossing,canyonRooms,
-        exhibition && exhibition->overrides ? exhibition->overrides->elevatedRoomPercent : 100);
+        exhibition && exhibition->overrides ? exhibition->overrides->elevatedRoomPercent : 100,
+        exhibition && exhibition->overrides ? exhibition->overrides->landscape : CanyonLandscape{});
     if(canyonExpedition()) {
         candidate->multiplyInitialRoomEnemies(exhibition->population());
         candidate->setExtraDynamiteChance(exhibition->overrides->extraDynamiteChance);

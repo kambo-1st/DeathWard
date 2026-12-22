@@ -1,4 +1,5 @@
 #pragma once
+#include "world/CanyonLandscape.hpp"
 #include "world/CanyonTerrain.hpp"
 #include "world/CanyonCrossing.hpp"
 #include "world/CanyonFord.hpp"
@@ -11,6 +12,7 @@ struct CanyonVisualParameters {
     bool enabled = true;
     bool irregularFacets = true;
     bool polygonFacets = true;
+    bool extendCliffs = true;
     float minHeight = 2.4f, maxHeight = 6.8f, heightVariation = .85f;
     int terraces = 3;
     float terraceWidth = 1.4f, silhouette = .9f, facets = .35f;
@@ -69,6 +71,7 @@ struct CanyonAppearance {
     // The same clearings feed the mesh and trail.js movement projection.
     struct Clearing { double x,z,w,h; };
     std::vector<Clearing> clearings;
+    CanyonLandscape landscape;
     bool insideSurvey(Vector3 p) const;
     void constrain(Vector3 &p) const;
     struct Camp {

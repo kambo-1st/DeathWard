@@ -30,8 +30,11 @@ void restoreCanyon(Simulation &s) {
     d.canyonJunction=d.canyonCrossing=true;
     d.canyonRooms=saved.roomCount();
     // Generated runs already archive the applied experiment, never the draft.
-    if(!s.developmentOverrideProfile.empty())
-        d.elevatedRoomPercent=OverrideProfile::parse(s.developmentOverrideProfile).elevatedRoomPercent;
+    if(!s.developmentOverrideProfile.empty()) {
+        const auto profile=OverrideProfile::parse(s.developmentOverrideProfile);
+        d.elevatedRoomPercent=profile.elevatedRoomPercent;
+        d.landscape=profile.landscape;
+    }
     d.roomSizeScale=s.roomSizeScale;
     require(std::isfinite(d.roomSizeScale)&&d.roomSizeScale>=.75f&&d.roomSizeScale<=1.5f);
     if(s.roomMinHalfTiles||s.roomMaxHalfTiles) {

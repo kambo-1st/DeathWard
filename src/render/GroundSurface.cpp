@@ -3,11 +3,14 @@
 #include "rlgl.h"
 
 namespace dw {
-std::string GroundSurface::withDetail(const char *fragment,bool stableCorners) {
+std::string GroundSurface::withDetail(const char *fragment,bool stableCorners,GroundLayers layers) {
     constexpr const char *functions = R"GLSL(
 uniform int groundEnabled;
 uniform int roadEnabled;
 uniform sampler2D groundSoil;
+#ifdef SEPARATE_SLIDES
+uniform sampler2D groundSlides;
+#endif
 uniform vec4 groundRectangle;
 uniform vec2 groundSeed;
 float groundHash(vec2 p) {
@@ -58,8 +61,93 @@ vec3 groundNatural(vec3 base, vec3 position) {
     color *= 1.-speck*.13;
     return color;
 }
+#ifdef CANYON_SEDIMENT
+// The gap between the two nearest clay plate centres marks a crack.
+// Soften the line as its projected width approaches a pixel.
+float clayCracks(vec2 q,float pixel) {
+    vec2 v = (q+.061*vec2(groundNoise(q*3.4),groundNoise(q*3.4+31.)))*1.78;
+    ivec2 cell=ivec2(floor(v));
+    vec2 f=fract(v);
+    float first=10., second=10.;
+    for(int y=-1;y<=1;++y) for(int x=-1;x<=1;++x) {
+        ivec2 offset = ivec2(x,y);
+        vec2 key = vec2(cell+offset);
+        vec2 delta = vec2(offset)+.15+.70*vec2(groundHash(key+53.),groundHash(key+141.))-f;
+        float ds=dot(delta,delta);
+        second=min(second,max(first,ds));
+        first=min(first,ds);
+    }
+    float gap=sqrt(second)-sqrt(first);
+    float rim=1.-smoothstep(.007,.045+pixel*1.45,gap);
+    return rim*min(1.,.04/max(.002,pixel))*(1.-smoothstep(.07,.17,pixel));
+}
+#endif
+#ifdef CANYON_FOOTPATHS
+uniform sampler2D groundTrails;
+// One signed mask, shared by the sand and the pitched sandstone. Keep
+// compressed soil in the tread and break up the eroded edges in world space.
+vec3 trailTint(vec3 position) {
+    vec2 uv=(position.xz-groundRectangle.xy)/groundRectangle.zw;
+    float mark=(texture(groundTrails,uv).r*255.-128.)/127.;
+    if (groundEnabled==0 || abs(mark)<.015) return vec3(1.);
+    vec2 p=position.xz+groundSeed;
+    float grit=groundNoise(p*6.7)-.5;
+    float scuff=groundNoise(p*1.52)-.5;
+    float bands=groundNoise(p*.64+19.)-.5;
+    float coverage=abs(mark)+.36*scuff+.24*grit+.24*bands;
+    float tread=smoothstep(.57,1.04,coverage);
+    vec3 dust=mark>0. ? mix(vec3(.87,.715,.585),vec3(.975,.87,.76),tread)
+                      : mix(vec3(.78,.74,.675),vec3(.936,.89,.817),tread);
+    return mix(vec3(1.),dust+.092*grit+.092*bands,smoothstep(.115,.58,coverage));
+}
+#endif
 vec3 groundSurface(vec3 base, vec3 position) {
     vec3 color = groundNatural(base,position);
+#ifdef CANYON_SEDIMENT
+    // Break up the edges in world space. Keep the underlying sand detail,
+    // then lay the original wheel marks over the deposits.
+    vec4 soil = texture(groundSoil,(position.xz-groundRectangle.xy)/groundRectangle.zw);
+    float weight = (soil.a*255.-128.)/127.;
+    int material = weight>0. ? positiveLayer : negativeLayer;
+#ifdef SEPARATE_SLIDES
+    float slide = texture(groundSlides,(position.xz-groundRectangle.xy)/groundRectangle.zw).r;
+    float rubble = (slide*255.-128.)/127.;
+    if (abs(rubble)>abs(weight)) {
+        weight=rubble;
+        material=sandstoneLayer;
+    }
+#endif
+    float creekPixel=max(length(dFdx(position.xz)),length(dFdy(position.xz)));
+    if (abs(weight)>.01 && groundEnabled!=0 && position.y<.03) {
+        vec2 q = position.xz + groundSeed;
+        float coarse = groundNoise(q*1.35);
+        float grit = groundNoise(q*6.5);
+        if (material == sandstoneLayer) {
+            float coverage = smoothstep(.05,.70,abs(weight)+.28*(coarse-.5)+.13*(grit-.5));
+            color *= mix(vec3(1.),vec3(.96,.72,.56)*(.87+.2*grit+.06*coarse),coverage*(1.-soil.g));
+        } else {
+            float bar=groundNoise(q*.55+91.);
+            float grains=.28*(coarse-.5)+.13*(grit-.5);
+            float bed=smoothstep(.04,.79,abs(weight)+grains+.24*(bar-.5))*(1.-soil.g);
+            float core=smoothstep(.48,.93,abs(weight)+grains+.26*(bar-.5));
+            float fleck=.12*(grit-.5)+.04*(coarse-.5);
+            vec3 finish;
+            if (material==clayLayer) {
+                float pattern=smoothstep(.25,.76,bar+.40*(coarse-.5)+.15*(grit-.5));
+                vec3 clay=mix(vec3(.81,.715,.65),vec3(.894,.79,.69),core)+.62*fleck;
+                float crack=clayCracks(q,creekPixel);
+                finish=clay*(1.-.26*crack*(.3+.70*pattern)*core);
+            } else {
+                vec3 eroded=mix(vec3(.81,.825,.85),vec3(.945,.935,.925),core)+fleck;
+                finish=eroded*(1.-.05*core);
+            }
+            color *= mix(vec3(1.),finish,bed);
+        }
+    }
+#endif
+#ifdef CANYON_FOOTPATHS
+    color *= trailTint(position);
+#endif
     if (roadEnabled == 0) return color;
     vec2 p = position.xz + groundSeed;
     vec4 marks = texture(groundSoil,(position.xz-groundRectangle.xy)/groundRectangle.zw);
@@ -76,16 +164,30 @@ vec3 groundSurface(vec3 base, vec3 position) {
     std::string result(fragment);
     const auto at=result.find("void main()");
     result.insert(at, functions);
+    if (layers.positive!=Sediment::None || layers.negative!=Sediment::None) {
+        result.insert(at,"\n#define CANYON_SEDIMENT\n"
+            "const int positiveLayer="+std::to_string(int(layers.positive))+";\n"
+            "const int negativeLayer="+std::to_string(int(layers.negative))+";\n"
+            "const int clayLayer="+std::to_string(int(Sediment::Clay))+";\n"
+            "const int sandstoneLayer="+std::to_string(int(Sediment::Sandstone))+";\n");
+    }
+    if(layers.separateSlides) result.insert(at,"\n#define SEPARATE_SLIDES\n");
+    if(layers.footpaths) result.insert(at,"\n#define CANYON_FOOTPATHS\n");
     if(stableCorners) result.insert(at,"\n#define STABLE_GROUND_CORNERS\n");
     return result;
 }
 void GroundSurface::unload() {
     if (soil_.id)
         UnloadTexture(soil_);
+    if (slides_.id)
+        UnloadTexture(slides_);
     soil_ = {};
+    slides_ = {};
+    if (trails_.id) UnloadTexture(trails_);
+    trails_ = {};
     roads_ = false;
 }
-void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
+void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks, std::span<const GroundDeposit> deposits) {
     unload();
     const float x = arena.bounds.min.x - 8, z = arena.bounds.min.z - 8;
     const float spanX = std::max(1.f, arena.bounds.max.x - x + 8);
@@ -202,6 +304,38 @@ void GroundSurface::prepare(const Arena &arena, std::span<const Box> rocks) {
         }
         if (maskBanks)
             for (size_t i = 0; i < distances.size(); ++i) pixels[i * 4 + 3] = 255;
+    }
+    // The dry-bank scratch channel is free once the road has been baked.
+    // Stamp only the covered texels. Overlaps take the strongest sample so
+    // a trail's colour doesn't depend on how often its curve was sampled.
+    if (!deposits.empty()) {
+        for (size_t i = 3; i < pixels.size(); i += 4) pixels[i] = 128;
+        // Allocate each extra channel only if the floor actually uses it.
+        std::vector<unsigned char> slides, trails;
+        for (const auto &[centre, radius, strength, mask] : deposits) {
+            auto *channel = mask==GroundMask::Slide ? &slides : mask==GroundMask::Footpath ? &trails : nullptr;
+            if (channel && channel->empty()) channel->assign(size_t(width)*depth,128);
+            const int cx = int(std::round((centre.x - x) / step)), cz = int(std::round((centre.z - z) / step));
+            const int span = int(std::ceil(radius / step));
+            for (int j = std::max(0, cz-span); j <= std::min(depth-1, cz+span); ++j)
+                for (int i = std::max(0, cx-span); i <= std::min(width-1, cx+span); ++i) {
+                    const float dx = x+i*step-centre.x, dz = z+j*step-centre.z;
+                    const float fade = 1 - smooth(.08f, 1.f, (dx*dx+dz*dz)/(radius*radius));
+                    const int value = int(std::round(127 * std::clamp(strength,-1.f,1.f) * fade));
+                    const size_t index=size_t(j)*width+i;
+                    auto &alpha = channel ? (*channel)[index] : pixels[index*4+3];
+                    if (std::abs(value) > std::abs(int(alpha)-128)) alpha = static_cast<unsigned char>(128+value);
+                }
+        }
+        auto upload = [&](std::vector<unsigned char> &channel, Texture2D &texture) {
+            if (channel.empty()) return;
+            Image mask{channel.data(),width,depth,1,PIXELFORMAT_UNCOMPRESSED_GRAYSCALE};
+            texture = LoadTextureFromImage(mask);
+            SetTextureFilter(texture,TEXTURE_FILTER_BILINEAR);
+            SetTextureWrap(texture,TEXTURE_WRAP_CLAMP);
+        };
+        upload(slides,slides_);
+        upload(trails,trails_);
     }
     Image image{pixels.data(), width, depth, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
     soil_ = LoadTextureFromImage(image);

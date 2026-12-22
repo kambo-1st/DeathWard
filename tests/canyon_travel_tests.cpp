@@ -8,6 +8,7 @@
 #include "world/CanyonLandings.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "render/CanyonMapInk.hpp"
+#include "render/CanyonPassages.hpp"
 #include "render/GroundSurface.hpp"
 #include <fstream>
 #include <iostream>
@@ -264,8 +265,124 @@ Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
                  false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
 }
+void checkDryChannels(const Arena &a, const CanyonAppearance &view) {
+    const CanyonPassages dry(a,view,PassageScenery::DryCreek);
+    const auto &grid=view.surface;
+    const auto checkSite=[&](Vector3 p,float radius) {
+        const auto road=grid.roadSample(p);
+        check(road.distance>road.width+radius+1,"wash touched the wagon road shoulder");
+        if (!grid.river.empty()) {
+            const auto river=grid.riverSample(p);
+            check(river.distance>river.width+radius+.9f,"wash reached riverbank");
+        }
+        for (const auto &room : a.rooms) {
+            const auto half=mul(sub(room.bounds.max,room.bounds.min),.5f);
+            check(std::abs(p.x-room.center.x)>half.x*.5f+radius ||
+                  std::abs(p.z-room.center.z)>half.z*.5f+radius,"wash reached room centre");
+        }
+        for (float x=-radius; x<=radius; x+=.4f)
+            for (float z=-radius; z<=radius; z+=.4f)
+                check(!view.nearWater(add(p,{x,0,z})),"wash touched wet terrain");
+    };
+    check(dry.detail.patches.size()<=3,"too many washes");
+    std::vector<bool> used(a.roomCount());
+    for (const auto &patch : dry.detail.patches) {
+        const auto &pass=a.passages.at(patch.link);
+        check(std::find(grid.roadPassages.begin(),grid.roadPassages.end(),int(patch.link))
+              ==grid.roadPassages.end(),"wash on road link");
+        for (int id : pass.rooms) {
+            check(!used[id],"two creeks joined the same room");
+            used[id]=true;
+            const auto &box=a.rooms[id].bounds;
+            check(std::any_of(dry.detail.deposits.begin(),dry.detail.deposits.end(),[&](const GroundDeposit &d) {
+                const auto p=d.centre;
+                return p.x>box.min.x+1 && p.x<box.max.x-1 && p.z>box.min.z+1 && p.z<box.max.z-1;
+            }),"wash ended outside room");
+        }
+        for (const auto &stone : patch.stones) checkSite(stone.position,stone.span*.5f);
+    }
+    for (const auto &d : dry.detail.deposits) checkSite(d.centre,d.radius);
+}
+
+// Put a short crossing directly into an otherwise usable channel. A failed
+// attempt must leave no pieces behind when the next link is tried.
+void checkObstructedChannel(const Arena &a, CanyonAppearance view) {
+    const CanyonPassages normal(a,view,PassageScenery::CreeksAndSlides);
+    check(normal.detail.layers.positive!=Sediment::None,"expected unobstructed channel");
+    const auto link=normal.detail.patches.front().link;
+    const auto &path=a.passages[link];
+    const auto mid=horizontal(mul(add(path.from,path.to),.5f));
+    const auto &marks=normal.detail.deposits;
+    const auto p=std::min_element(marks.begin(),marks.end(),[&](const auto &l,const auto &r) {
+        return planarDistance(l.centre,mid)<planarDistance(r.centre,mid);
+    })->centre;
+    auto reject=[&] {
+        CanyonTrailDetail trial;
+        check(!trial.addPath(a,view,link,Sediment::Clay) && trial.deposits.empty() && trial.patches.empty(),
+              "obstructed channel left sediment or gravel on the route");
+    };
+    auto &grid=view.surface;
+    const auto offset=add(p,{7.5f,0,0});
+    grid.road={{sub(offset,{0,0,2}),1.4f,0},{add(offset,{0,0,2}),1.4f,4}};
+    CreekStyles custom;
+    custom.placement.extraGap=5;
+    check(CanyonTrailDetail{}.addPath(a,view,link,Sediment::Clay) &&
+          !CanyonTrailDetail{}.addPath(a,view,link,Sediment::Clay,custom),
+          "extra margin rejects a close parallel road");
+    grid.road={{sub(p,{2,0,0}),1.4f,0},{add(p,{2,0,0}),1.4f,4}};
+    reject();
+    grid.road.clear();
+    const int x=int((p.x-grid.x)/grid.step), z=int((p.z-grid.z)/grid.step);
+    view.waterCells.at(z*(grid.width-1)+x)=1;
+    reject();
+}
+
+void checkWindArch(const Arena &a,const CanyonAppearance &view,const CanyonPassages &paths,bool reference) {
+    CreekStyles off;
+    off.placement.windArch=false;
+    const CanyonPassages plain(a,view,PassageScenery::CreeksAndSlides,off);
+    check(!plain.windArch && plain.detail.patches.size()==paths.detail.patches.size() &&
+          plain.detail.deposits.size()==paths.detail.deposits.size(),"wind arch switch changed existing trails");
+    if (reference) {
+        check(paths.windArch && paths.windArch->link==4 && paths.windArch->left==1 &&
+              paths.windArch->right==1 && planarDistance(paths.windArch->centre,{-21.78f,0,22.52f})<.001f,
+              "selected seed 42 wind arch moved or stretched");
+        check(!CanyonPassages(a,view,PassageScenery::Original).windArch,"arch on Original");
+    }
+    if (!paths.windArch) return;
+    const auto &site=*paths.windArch;
+    const auto &edge=a.passages.at(site.link);
+    check(!edge.secret && edge.from.y<1 && edge.to.y<1,"arch on secret or elevated passage");
+    for (const auto &patch:paths.detail.patches)
+        check(patch.link!=site.link,"arch on a creek or slide");
+    auto roof=site.mesh();
+    check(roof.triangles.size()==504,"unexpected wind arch silhouette");
+    bool buried[2]{};
+    for (const auto &face:roof.triangles) for (auto p:face) {
+        check(!view.nearWater(p),"arch reaches water");
+        if (p.y<view.height(p.x,p.z)-.1f)
+            buried[dot(sub(p,site.centre),site.across)>0]=true;
+        p.y=.85f;
+        for (const auto &link:a.passages) for (const auto &gate:link.gates)
+            check(!sphereBox(p,.4f,gate),"arch over encounter seal");
+    }
+    check(buried[0] && buried[1],"unsupported arch leg");
+    bool spansRoad=false;
+    for (int z=-16;z<=16;++z) for (int x=-28;x<=28;++x) {
+        const auto p=site.point(.25f*x,.25f*z);
+        if (!view.insideSurvey(p)) continue;
+        for (const auto &[u,v,w]:roof.triangles) {
+            const auto hit=GetRayCollisionTriangle({p,{0,1,0}},u,v,w);
+            if (!hit.hit) continue;
+            check(hit.point.y>2.5f,"low wind arch over walkable ground");
+            if (!x && !z) spansRoad=true;
+        }
+    }
+    check(spansRoad,"arch does not cross passage");
+}
 void wagonTracks() {
     size_t painted=0,skipped=0,through=0,shorter=0;
+    size_t creekTexels=0,slideTexels=0,passes=0,interior=0,boundary=0;
     for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
         const int lo=scale==75?5:scale==150?10:7,hi=scale==110?9:lo;
         auto s=canyon(seed,scale*.01f,lo,hi);
@@ -364,8 +481,102 @@ void wagonTracks() {
             check(mark(0).g>220 && mark(0).b==0 && mark(-wheel).b>100 && mark(wheel).b>100,
                   "missing paired wheel marks through the bend");
         }
+        checkDryChannels(a,mesh);
+        if (seed==72 && scale==110) checkObstructedChannel(a,mesh);
+        const CanyonPassages paths(a,mesh,PassageScenery::CreeksAndSlides);
+        checkWindArch(a,mesh,paths,seed==42 && scale==110);
+        if (!paths.detail.deposits.empty()) {
+            ground.prepare(a,{},paths.detail.deposits);
+            Image trial=LoadImageFromTexture(ground.texture());
+            check(trial.data && atlas.width==trial.width && atlas.height==trial.height,"ground detail atlas size");
+            for (int row=0; row<atlas.height; ++row) for (int col=0; col<atlas.width; ++col) {
+                const auto before=GetImageColor(atlas,col,row), after=GetImageColor(trial,col,row);
+                check(before.r==after.r && before.g==after.g && before.b==after.b,
+                      "sediment changed existing soil or wagon marks");
+                if (after.a==128) continue;
+                check(!before.b && !before.g,"sediment over wagon tracks");
+                if (after.a>128) ++creekTexels;
+                else ++slideTexels;
+            }
+            if (seed==72 && scale==110) {
+                CreekStyles options;
+                options.placement.creekLimit=2;
+                const CanyonPassages both(a,mesh,PassageScenery::CreeksAndSlides,options);
+                ground.prepare(a,{},both.detail.deposits);
+                check(ground.slideTexture().id!=0,"third material needs a separate mask");
+                Image slide=LoadImageFromTexture(ground.slideTexture());
+                check(slide.data && slide.width==trial.width && slide.height==trial.height,"slide mask resolution");
+                for(int row=0; row<slide.height; ++row) for(int col=0; col<slide.width; ++col)
+                    check(GetImageColor(slide,col,row).r==std::min<int>(128,GetImageColor(trial,col,row).a),
+                          "extra creek changed the slide");
+                UnloadImage(slide);
+                ground.prepare(a,{},paths.detail.deposits);
+                check(!ground.slideTexture().id,"default scene releases extra mask");
+            }
+            UnloadImage(trial);
+        }
+        CreekStyles styles;
+        styles.placement.mountainPasses=styles.placement.riverbankTrails=true;
+        const CanyonPassages trails(a,mesh,PassageScenery::CreeksAndSlides,styles);
+        const auto &detail=trails.detail;
+        const auto offset=paths.detail.deposits.size();
+        check(detail.patches.size()==paths.detail.patches.size() && detail.deposits.size()>=offset,
+              "footpaths displaced C2 sites");
+        for (size_t i=0;i<offset;++i) {
+            const auto &d=detail.deposits[i], &old=paths.detail.deposits[i];
+            check(distance(d.centre,old.centre)==0 && d.strength==old.strength &&
+                  d.radius==old.radius && d.mask==old.mask,"changed creek or slide imprint");
+        }
+        check(detail.layers.footpaths==(detail.deposits.size()>offset),"unused footpath mask");
+        for (size_t i=offset;i<detail.deposits.size();++i) {
+            const auto &d=detail.deposits[i];
+            const auto p=d.centre;
+            const auto road=visual.roadSample(p);
+            check(d.mask==GroundMask::Footpath && road.distance>road.width+d.radius,"trail over wagon road");
+            check(!mesh.ford || !mesh.ford->excludesPlant(p,d.radius),"trail over bridge or pier");
+            for (const auto &boat:mesh.canoes) for (const auto &stop:boat.stops)
+                check(planarDistance(p,stop.shore)>d.radius+1.5f,"trail over boat stop");
+            if (d.strength>0) {
+                check(!mesh.crossing->rises.empty(),"mountain trail without incline");
+                ++passes;
+                continue;
+            }
+            check(mesh.insideSurvey(p) && std::abs(mesh.height(p.x,p.z))<.01f,"inaccessible bank");
+            for (int j=0;j<16;++j) {
+                const auto q=add(p,rotateY({d.radius,0,0},Pi*.125f*j));
+                check(mesh.height(q.x,q.z)>CanyonTerrain::WaterLevel,"trail in river");
+            }
+            if (visual.riverKind==CanyonRiverKind::Interior) ++interior;
+            if (visual.riverKind==CanyonRiverKind::Boundary) ++boundary;
+        }
+        for (const auto &s:trails.trailStones) {
+            check(std::abs(mesh.height(s.position.x,s.position.z))<.01f &&
+                  (!mesh.ford || !mesh.ford->excludesPlant(s.position,.5f*s.span)),"loose stones off bank");
+            for (const auto &link:a.passages) for (const auto &gate:link.gates)
+                check(!sphereBox(s.position,.5f+.5f*s.span,gate),"trail gravel at seal");
+        }
+        ground.prepare(a,{},detail.deposits);
+        check(bool(ground.trailTexture().id)==detail.layers.footpaths,"trail atlas allocation");
+        if (detail.layers.footpaths) {
+            Image mask=LoadImageFromTexture(ground.trailTexture());
+            check(mask.data && mask.width==atlas.width && mask.height==atlas.height,"trail mask resolution");
+            for (int row=0;row<mask.height;++row) for (int col=0;col<mask.width;++col) {
+                const auto value=GetImageColor(mask,col,row).r;
+                if (value==128) continue;
+                const auto road=GetImageColor(atlas,col,row);
+                check(!road.b && !road.g,"footpath over wagon tracks");
+                if (value<128)
+                    check(mesh.height(x+col*pitch,z+row*pitch)>CanyonTerrain::WaterLevel,"painted water");
+            }
+            UnloadImage(mask);
+            ground.prepare(a,{},paths.detail.deposits);
+            check(!ground.trailTexture().id,"trail mask left enabled");
+        }
         UnloadImage(atlas);
     }
+    check(passes && interior && boundary,"missing mountain or riverbank coverage");
+    std::cout<<"Footpath samples, mountain "<<passes<<", interior "<<interior<<", boundary "<<boundary<<"\n";
+    check(creekTexels && slideTexels,"missing gravel or sandstone dust mask");
     check(through && shorter && skipped && painted,"missing route coverage");
     std::cout<<"PASS 12 floors, "<<through<<" through roads, "<<shorter<<" shorter roads, "
              <<skipped<<" unmarked passages, "<<painted<<" painted texels\n";

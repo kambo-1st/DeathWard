@@ -75,6 +75,7 @@ struct WesternPlacement {
     int vegetationLevel = 0; // Visible at this density percentage; 0 is non-vegetation.
     CanyonContact contact{};
     Lamp lamp=Lamp::Unlit;
+    float plantDensity = 1.f;
 };
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
@@ -92,6 +93,18 @@ class WesternScene {
     void unload();
     void prepare(const Arena &arena);
     void setVegetationDensity(int percent);
+    void setCliffExtension(bool enabled) { extendCliffs_ = enabled; }
+    void setPassageScenery(PassageScenery mode, CreekStyles styles) {
+        if (passageScenery_ == mode && creekStyles_ == styles) return;
+        passageScenery_ = mode;
+        creekStyles_ = styles;
+        lastArena_ = nullptr;
+    }
+    void setBackgroundCliffLift(int percent) {
+        if (backgroundCliffLift_ == percent) return;
+        backgroundCliffLift_ = percent;
+        lastArena_ = nullptr; // Rebuild the visual mesh on the next prepare, keeping the live floor.
+    }
     void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) { lighting_.setFireLights(lights,camp); }
     void setVisualStyle(VisualStyle style) { lighting_.setVisualStyle(style); }
     void setGroundDetail(bool enabled) {
@@ -160,9 +173,13 @@ class WesternScene {
     uint64_t lastSeed_ = 0, lastLayoutSignature_ = 0;
     MissionTheme lastTheme_ = MissionTheme::Mine;
     bool attempted_ = false;
+    bool extendCliffs_ = true;
+    PassageScenery passageScenery_ = VisualSettings{}.passageScenery;
+    CreekStyles creekStyles_;
+    int backgroundCliffLift_ = VisualSettings::MaxBackgroundCliffLift;
     PlayerOcclusion occlusion_;
     struct TerrainChunk {
-        enum class Approach { None, Surface, Guard };
+        enum class Approach { None, Surface, Guard, WindArch };
         Mesh mesh{};
         Box bounds{};
         std::vector<std::array<Vector3, 2>> floorOutline;
@@ -170,6 +187,7 @@ class WesternScene {
         Approach approach = Approach::None;
     };
     std::vector<TerrainChunk> terrain_;
+    void drawWindArch(const TerrainChunk &chunk,int pass);
     Mesh terrainBase_{};
     std::shared_ptr<const CanyonTerrain> terrainField_;
     std::optional<CanyonAppearance> canyonAppearance_;
@@ -183,12 +201,12 @@ class WesternScene {
     Mesh riverDetails_{};
     double riverTime_=-1;
     void clearTerrain();
-    void generateCanyon(const Arena &arena);
+    void generateCanyon(const Arena &arena, std::vector<GroundDeposit> &deposits);
     void drawTerrain(Vector3 focus,double sceneTime);
     void updateTerrainOcclusion();
     void updateDrawState(Vector3 focus);
     void drawTerrainOutlines();
-    void generate(const Arena &arena);
+    void generate(const Arena &arena, std::vector<GroundDeposit> &deposits);
     void generateRoomDecorations(const Arena &arena);
     void applyVegetationDensity();
     void drawBatches(bool transparent);
