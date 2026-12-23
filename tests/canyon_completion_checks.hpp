@@ -538,10 +538,11 @@ inline void travelReview(const std::filesystem::path &dir,const std::filesystem:
 inline void inspectRailYard(const Arena &arena) {
     const auto &yard=*arena.rails;
     const auto scene=buildCanyonAppearance(arena);
-    // Compare the same display mesh immediately before and after the pit
-    // cuts. Collision facets deliberately omit the linear bank subdivisions.
-    auto source=*arena.canyon->basin();
-    source.stitchBanks();
+    // Compare only the yard cuts. Both meshes must include bank stitching,
+    // the selected cliff extensions and any independent secret pits.
+    auto withoutYard = arena;
+    withoutYard.rails.reset();
+    const auto source = buildCanyonAppearance(withoutYard);
     auto expected=source.triangles.begin();
     for(const auto &face:scene.triangles)if(face.rock) {
         while(expected!=source.triangles.end()&&!expected->rock)++expected;
@@ -581,6 +582,53 @@ inline void inspectRailYard(const Arena &arena) {
              <<" in rock at entrances "<<mouth<<std::endl;
 }
 
+inline void checkMineApproach(const Arena &arena, int seed) {
+    using Mine = CanyonMineApproach;
+    const auto &view = *arena.canyon->basin();
+    const auto stops = Mine::plan(arena, view, {}, {});
+    require(stops.size() <= 2, "mine approach is limited to timbers and a pan");
+    if (seed == 10 || seed == 19)
+        require(stops.size() == 2, "expected timber and pan sites on the bare approach");
+    for (size_t i = 0; i < stops.size(); ++i) {
+        const auto &s = stops[i];
+        const auto &room = arena.rooms.at(s.room);
+        const auto &link = arena.passages.at(s.link);
+        require(s.stage == (i == 0 ? Mine::Stage::Timbers : Mine::Stage::Pan) &&
+                room.kind != RoomKind::Boss && !room.secret &&
+                !link.secret && !link.locked && (link.rooms[0] == s.room || link.rooms[1] == s.room),
+                "mine equipment must follow a public approach outside the yard");
+        const float radius = Mine::radius(s.stage);
+        const auto road = view.surface.roadSample(s.position);
+        require(planarDistance(s.position, room.center) >= 5 + radius &&
+                road.distance >= road.width + radius && !view.nearWater(s.position) &&
+                std::abs(view.height(s.position.x,s.position.z)) < .01f,
+                "mine gear needs a dry shoulder");
+        const auto back = rotateY({0,0,-1}, s.yaw);
+        const auto face = add(s.position, mul(back, radius + 1.35f));
+        const auto ridge = add(face, mul(back, 1.5f));
+        require(view.height(face.x, face.z) > .09f && view.height(ridge.x, ridge.z) > 1.1f,
+                "mine equipment must face out from a nearby cliff");
+        for (size_t j = 0; j < i; ++j)
+            require(planarDistance(s.position, stops[j].position) >= 12, "mining groups overlap");
+    }
+    if (seed != 10) return;
+    auto openGround = view;
+    for (auto &face : openGround.triangles)
+        for (auto &point : face.vertices)
+            point.y = 0;
+    require(Mine::plan(arena, openGround, {}, {}).empty(), "an open clearing must remain free of mine equipment");
+    auto closed = arena;
+    const auto &approach = closed.rooms[stops.front().room];
+    const std::array<Box,1> full{approach.bounds};
+    require(Mine::plan(closed,view,{},full).empty(), "no space for the timbers must cancel the sequence");
+    for (int id : closed.rooms.back().passages)
+        closed.passages[id].secret = true;
+    require(Mine::plan(closed,view,{},{}).empty(), "mine gear must never indicate a hidden entrance");
+    closed.passages = arena.passages;
+    closed.rails.reset();
+    require(Mine::plan(closed,view,{},{}).empty(), "ordinary floors have no mine clues");
+}
+
 // Exercise the actual generated arenas and restored networks independently of
 // the combat pilot. Skip earlier fights only in this geometry check.
 inline void railReview(const std::filesystem::path &directory,const std::filesystem::path &out) {
@@ -601,6 +649,7 @@ inline void railReview(const std::filesystem::path &directory,const std::filesys
         }
         const auto &a=s.arena;
         require(a.isCanyonFloor()&&a.rails&&a.profile.bossRails,"expected rail yard "+key);
+        checkMineApproach(a,seed);
         s.jumpDebug(s.finalRoom());
         const auto &room=a.rooms.at(s.finalRoom());
         const auto &yard=*a.rails;

@@ -1,6 +1,7 @@
 #pragma once
 #include "platform/Assets.hpp"
 #include "core/Types.hpp"
+#include "render/PlayerOcclusion.hpp"
 #include "raymath.h"
 #include "rlgl.h"
 #include <array>
@@ -40,6 +41,13 @@ class StaticPropModel {
         const auto b=GetModelBoundingBox(model_);transform=MatrixMultiply(model_.transform,transform);
         Box out{{1e20f,1e20f,1e20f},{-1e20f,-1e20f,-1e20f}};
         for(int i=0;i<8;++i){auto p=Vector3Transform({i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z},transform);out.min=Vector3Min(out.min,p);out.max=Vector3Max(out.max,p);}return out;
+    }
+    bool blocks(const PlayerOcclusion &occlusion, Matrix transform) const {
+        transform = MatrixMultiply(model_.transform, transform);
+        for (int i = 0; i < model_.meshCount; ++i)
+            if (occlusion.blocks(model_.meshes[i], transform))
+                return true;
+        return false;
     }
     void draw(Matrix transform,Shader shader={},Texture2D shadow={},Color tint=WHITE,bool solid=false)const {
         if(!ready())return;

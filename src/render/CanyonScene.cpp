@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "render/BackgroundCliffs.hpp"
 #include "render/CanyonPassages.hpp"
+#include "render/CanyonCreekBend.hpp"
 #include "render/ActorVisibility.hpp"
 #include "render/CanyonLight.hpp"
 #include "render/CanyonSlope.hpp"
@@ -197,7 +198,7 @@ void WesternScene::loadScrub() {
         assets_[size_t(asset)]={0,1,{box.min,box.max}};
 }
 
-void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit> &deposits) {
+void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     if (!arena.canyon)
         return;
     terrainField_ = arena.canyon;
@@ -211,7 +212,9 @@ void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit>
     canyonAppearance_ = buildCanyonAppearance(arena, visual);
     CanyonPassages passages(arena, *canyonAppearance_, passageScenery_, creekStyles_);
     passages.shape(*canyonAppearance_);
-    deposits = std::move(passages.detail.deposits);
+    plan.beforeBend = passages.detail.deposits.size();
+    CanyonCreekBend::extend(arena, *canyonAppearance_, passages, creekStyles_);
+    plan.trails = std::move(passages.detail);
     const auto &parameters = canyonAppearance_->parameters;
     const bool junction = arena.isCanyonJunction();
     const auto &field = canyonAppearance_->surface;
@@ -220,7 +223,7 @@ void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit>
         openings.insert(openings.end(),arena.rails->pits.begin(),arena.rails->pits.end());
     water_.prepare(field,arena.rails?&arena.rails->bounds:nullptr,junction?&*canyonAppearance_:nullptr);
     auto fragment = withPlayerOcclusion(
-        MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction,passages.detail.layers).c_str()).c_str());
+        MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction,plan.trails.layers).c_str()).c_str());
     fragment.insert(fragment.find("void main()"),CanyonMaterial);
     terrainShader_ = loadWorldShader(TerrainVertex, fragment.c_str());
     terrainMaterial_ = LoadMaterialDefault();
@@ -526,7 +529,7 @@ void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit>
         };
         const auto &crossing=*canyonAppearance_->crossing;
         std::vector<Triangle> rock;
-        if(canyonAppearance_->ford || !crossing.rises.empty() || !passages.detail.patches.empty() || !passages.trailStones.empty()) {
+        if(canyonAppearance_->ford || !crossing.rises.empty() || !plan.trails.patches.empty() || !passages.trailStones.empty()) {
             const auto &asset=assets_[size_t(WesternAsset::RockA)];
             rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
         }
@@ -586,7 +589,7 @@ void WesternScene::generateCanyon(const Arena &arena, std::vector<GroundDeposit>
             chunk.bounds={bounds.min,bounds.max};
             terrain_.push_back(std::move(chunk));
         };
-        for (const auto &patch : passages.detail.patches) scatter(patch.stones,patch.creek);
+        for (const auto &patch : plan.trails.patches) scatter(patch.stones,patch.creek);
         scatter(passages.trailStones,true);
     }
     if (parameters.enabled) {

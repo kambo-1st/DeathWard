@@ -121,6 +121,7 @@ WesternScene::~WesternScene() {
     unload();
 }
 void WesternScene::unload() {
+    canyonProps_.unload();
     clearTerrain();
     ground_.unload();
     lighting_.unload();
@@ -268,17 +269,20 @@ void WesternScene::prepare(const Arena &arena) {
     uint64_t layoutSignature=14695981039346656037ULL;
     for(const auto &room:arena.rooms)for(float coordinate:{room.bounds.min.x,room.bounds.min.z,room.bounds.max.x,room.bounds.max.z})
         {layoutSignature^=std::bit_cast<uint32_t>(coordinate);layoutSignature*=1099511628211ULL;}
+    // The mine planner reserves the plants actually shown at this density.
+    if (arena.isCanyonFloor() && arena.rails)
+        layoutSignature ^= uint64_t(vegetationDensity_);
     if (lastLayoutSignature_!=layoutSignature || lastArena_ != &arena || lastSeed_ != arena.visualSeed || lastTheme_ != arena.theme ||
         terrainField_ != arena.canyon ||
         (arena.isCanyonFloor() && canyonAppearance_ && canyonAppearance_->parameters.extendCliffs != extendCliffs_)) {
         lighting_.setBasinSun(arena.isCanyonJunction());
-        std::vector<GroundDeposit> deposits;
-        generate(arena, deposits);
+        GroundPlan plan;
+        generate(arena, plan);
         std::vector<Box> groundRocks;
         for (const auto &p : placements_)
             if ((p.asset == WesternAsset::RockA || p.asset == WesternAsset::RockB) && p.bounds.min.y < .2f)
                 groundRocks.push_back(p.bounds);
-        ground_.prepare(arena, groundRocks, deposits);
+        ground_.prepare(arena, groundRocks, plan.trails.deposits);
         if (terrainMaterial_.maps) {
             terrainMaterial_.maps[MATERIAL_MAP_OCCLUSION].texture = ground_.texture();
             terrainMaterial_.maps[MATERIAL_MAP_HEIGHT].texture = ground_.slideTexture();
@@ -306,11 +310,34 @@ void WesternScene::prepare(const Arena &arena) {
             canyonAppearance_->crossing) {
             if (creekStyles_.riverbankPlants && canyonAppearance_->ford)
                 CanyonRiverPlants(arena, *canyonAppearance_, *this, placements_).apply();
-            if (creekStyles_.cliffStones || creekStyles_.riverbankStones)
-                CanyonStoneDeposits(arena, *canyonAppearance_, *this, placements_, deposits).apply(creekStyles_);
+            if (creekStyles_.cliffStones || creekStyles_.riverbankStones) {
+                // Stone groups use the original trail footprints so a bend cannot reroll the scenery.
+                const auto trails = std::span(plan.trails.deposits).first(plan.beforeBend);
+                CanyonStoneDeposits(arena, *canyonAppearance_, *this, placements_, trails).apply(creekStyles_);
+            }
         }
         allPlacements_ = std::move(placements_);
         applyVegetationDensity();
+        canyonProps_.clear();
+        if (arena.isCanyonFloor() && canyonAppearance_ && canyonAppearance_->parameters.enabled) {
+            std::vector<Box> scenery;
+            for (const auto &p : placements_)
+                if (!isCrown(p.asset) && p.bounds.min.y <= 2.9f && p.bounds.max.y >= .245f)
+                    scenery.push_back(p.bounds);
+            const auto stops = CanyonMineApproach::plan(arena, *canyonAppearance_, plan.trails.deposits, scenery);
+            for (const auto &stop : stops) {
+                const float r = CanyonMineApproach::radius(stop.stage);
+                scenery.push_back({sub(stop.position, {r,0,r}), add(stop.position, {r,3,r})});
+            }
+            // Reserve even dormant plants so live density changes cannot grow
+            // a cactus through a wreck or move the props beside the player.
+            for (const auto &p : allPlacements_)
+                if (p.vegetationLevel > vegetationDensity_ && !isCrown(p.asset) &&
+                    p.bounds.min.y <= 2.9f && p.bounds.max.y >= .245f)
+                    scenery.push_back(p.bounds);
+            const auto sites = CanyonTrailScenes::plan(arena, *canyonAppearance_, plan.trails, scenery);
+            canyonProps_.prepare(stops, sites);
+        }
         lastArena_ = &arena;
         lastSeed_ = arena.visualSeed;
         lastLayoutSignature_=layoutSignature;
@@ -348,12 +375,12 @@ int WesternScene::vegetationCount() const {
     return int(std::count_if(placements_.begin(), placements_.end(),
                              [](const auto &p) { return isVegetation(p.asset) && !isCrown(p.asset); }));
 }
-void WesternScene::generate(const Arena &arena, std::vector<GroundDeposit> &deposits) {
+void WesternScene::generate(const Arena &arena, GroundPlan &plan) {
     placements_.clear();
     clearTerrain();
     lighting_.invalidate();
     if (arena.theme == MissionTheme::Canyon && arena.canyon) {
-        generateCanyon(arena, deposits);
+        generateCanyon(arena, plan);
         if (arena.isCanyonJunction()) {
             if (!loaded()) return;
             auto place = [&](WesternAsset asset,Vector3 base,float yaw,float scale,int owner=0) {
@@ -513,6 +540,8 @@ void WesternScene::generate(const Arena &arena, std::vector<GroundDeposit> &depo
                        {MesaDetail::Cactus,{},.88f,3.8f*.88f,cactusYaw});
             }
             for (const auto &prop : arena.floorProps) {
+                if (prop.kind == StoryPropKind::Rail)
+                    continue; // Isolated remnants. The boss yard owns its connected rails.
                 auto p=mul(add(prop.bounds.min,prop.bounds.max),.5f);
                 p.y=0;
                 if (prop.kind==StoryPropKind::Cart) {
@@ -524,8 +553,7 @@ void WesternScene::generate(const Arena &arena, std::vector<GroundDeposit> &depo
                     place(WesternAsset::Crate,p,0,1);
                     place(WesternAsset::Lantern,add(p,{0,.844f,0}),.34f,1);
                 } else {
-                    const auto asset=prop.kind==StoryPropKind::Rail?WesternAsset::Rail:
-                        prop.kind==StoryPropKind::Timber?WesternAsset::Woodpile:WesternAsset::RockA;
+                    const auto asset=prop.kind==StoryPropKind::Timber?WesternAsset::Woodpile:WesternAsset::RockA;
                     placements_.push_back({asset,prop.bounds});
                 }
             }
@@ -568,9 +596,9 @@ void WesternScene::generate(const Arena &arena, std::vector<GroundDeposit> &depo
         }
         auto props=arena.storyProps;props.insert(props.end(),arena.floorProps.begin(),arena.floorProps.end());
         for(const auto &prop:props) {
+            if (prop.kind == StoryPropKind::Rail) continue;
             const auto asset=prop.kind==StoryPropKind::Cart?WesternAsset::Cart:
                 prop.kind==StoryPropKind::SplitRock?WesternAsset::RockA:
-                prop.kind==StoryPropKind::Rail?WesternAsset::Rail:
                 prop.kind==StoryPropKind::Timber?WesternAsset::Woodpile:WesternAsset::Crate;
             placements_.push_back({asset,prop.bounds});
         }
@@ -976,6 +1004,7 @@ void WesternScene::draw(Vector3 focus,double sceneTime) {
         drawBatches(false);
         drawLitLamps(litLamps_,false,false,false);
     }
+    canyonProps_.draw(lighting_, occlusion_, focus, false, creekStyles_, ground_.enabled);
 }
 RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
     // Classify with the caller's current camera/player, including a rotation
@@ -1054,6 +1083,7 @@ void WesternScene::prepareLighting(const Camera3D &camera,
                         }
                     }
             }
+            canyonProps_.drawShadows(meshDepth, lighting_, creekStyles_, ground_.enabled);
             std::array<std::vector<Matrix>, size_t(WesternAsset::Count)> batches;
             for (const auto &placement : placements_)
                 if (lighting_.contains(placement.bounds))
@@ -1219,6 +1249,7 @@ void WesternScene::drawOccluders(PostProcess *lens) {
                 rlEnableBackfaceCulling();
         }
     }
+    canyonProps_.draw(lighting_, occlusion_, occlusion_.player, true, creekStyles_, ground_.enabled);
     drawTerrainOutlines();
     rlEnableDepthMask();
 }

@@ -1,5 +1,32 @@
 # Western and Town actor props
 
+## Road, creek, riverbank and camp scenery
+
+Run `blender --background --python scripts/export_canyon_stories.py` with Blender 4.5 from the checkout. The [exporter](../../../scripts/export_canyon_stories.py) keeps each complete mesh, original pivot and UVs, with the corresponding Synty pack atlas. Original asset pack licences apply.
+
+| GLB | Pack | Source FBX |
+|---|---|---|
+| `wagon-wreck.glb` | Frontier | `SM_Prop_Wagon_Destroyed_01` |
+| `spilled-sacks.glb` | Western | `SM_Prop_Sack_04` |
+| `fallen-tree.glb` | Frontier | `SM_Env_TreeDead_Fallen_01` |
+| `broken-barrel.glb` | Town | `SM_Prop_Barrel_Broken_01` |
+| `screening-table.glb` | Frontier | `SM_Prop_Shifting_Table_01` |
+| `camp-bed.glb` | Frontier | `SM_Prop_CampBed_01` |
+| `log-seat.glb` | Frontier | `SM_Prop_LogSeat_01` |
+| `camp-cup.glb` | Frontier | `SM_Prop_Cup_01` |
+| `water-trough.glb` | Town | `SM_Prop_WaterTrough_01` |
+| `hitching-post.glb` | Town | `SM_Prop_HitchingPost_01` |
+
+Both Town models run along local X. The original trough includes two water triangles at Y 0.419. The game turns the hitching rail a quarter turn relative to the trough and leaves one side free.
+
+The cot runs along local Z. The log runs along local X. The cup rests near one end of the split face at local X ±0.9. Its base height depends on that end of the mesh. Recheck both contact points in `CanyonProps::camp` if replacing the log.
+
+The riverbank washing station reuses `gold-pan.glb` and `wood-box.glb` from the mine approach set. Local +X is the low end of the screen and faces the water.
+
+## Mine approach
+
+Run `blender --background --python scripts/export_mine_approach.py` from the checkout with Blender 4.5. The [exporter](../../../scripts/export_mine_approach.py) uses the Frontier source prefabs and their original atlas. The pan, wood box and stack of timbers share the scene with the existing Western crate and lantern.
+
 ## Player weapons
 
 The player uses `rifle.glb`, the complete 820-triangle Western `SM_Wep_Rifle_01`. The [weapon catalogue](../../../docs/synty_weapons.md) lists the available rifles, shotguns and revolvers with source paths, a same-scale comparison and the export command.

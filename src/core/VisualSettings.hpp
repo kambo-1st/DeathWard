@@ -36,6 +36,12 @@ struct CreekStyles {
     TrailTuning placement{};
     bool riverbankPlants = true;
     bool cliffStones = true, riverbankStones = true;
+    bool continuousCreeks = true;
+    bool mineApproach = true;
+    bool wagonWreck = true, floodDebris = true;
+    bool prospector = true;
+    bool overnightCamp = true;
+    bool wateringStop = true;
     bool operator==(const CreekStyles &) const = default;
 };
 
@@ -61,7 +67,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 16) || settings.vegetation < 0 ||
+        (version < 1 || version > 22) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -120,6 +126,18 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
         return {};
     if (version >= 16 && !(file >> settings.creekStyles.cliffStones >> settings.creekStyles.riverbankStones))
         return {};
+    if (version >= 17 && !(file >> settings.creekStyles.continuousCreeks))
+        return {};
+    if (version >= 18 && !(file >> settings.creekStyles.mineApproach))
+        return {};
+    if (version >= 19 && !(file >> settings.creekStyles.wagonWreck >> settings.creekStyles.floodDebris))
+        return {};
+    if (version >= 20 && !(file >> settings.creekStyles.prospector))
+        return {};
+    if (version >= 21 && !(file >> settings.creekStyles.overnightCamp))
+        return {};
+    if (version >= 22 && !(file >> settings.creekStyles.wateringStop))
+        return {};
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
@@ -137,7 +155,13 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     std::ofstream file(path);
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
-    const int version = !settings.creekStyles.cliffStones || !settings.creekStyles.riverbankStones ? 16 :
+    const int version = !settings.creekStyles.wateringStop ? 22 :
+                        !settings.creekStyles.overnightCamp ? 21 :
+                        !settings.creekStyles.prospector ? 20 :
+                        !settings.creekStyles.wagonWreck || !settings.creekStyles.floodDebris ? 19 :
+                        !settings.creekStyles.mineApproach ? 18 :
+                        !settings.creekStyles.continuousCreeks ? 17 :
+                        !settings.creekStyles.cliffStones || !settings.creekStyles.riverbankStones ? 16 :
                         !settings.creekStyles.riverbankPlants ? 15 :
                         !t.windArch ? 14 :
                         t.mountainPasses || t.riverbankTrails ? 13 :
@@ -177,6 +201,18 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
         file << settings.creekStyles.riverbankPlants << '\n';
     if (version >= 16)
         file << settings.creekStyles.cliffStones << ' ' << settings.creekStyles.riverbankStones << '\n';
+    if (version >= 17)
+        file << settings.creekStyles.continuousCreeks << '\n';
+    if (version >= 18)
+        file << settings.creekStyles.mineApproach << '\n';
+    if (version >= 19)
+        file << settings.creekStyles.wagonWreck << ' ' << settings.creekStyles.floodDebris << '\n';
+    if (version >= 20)
+        file << settings.creekStyles.prospector << '\n';
+    if (version >= 21)
+        file << settings.creekStyles.overnightCamp << '\n';
+    if (version >= 22)
+        file << settings.creekStyles.wateringStop << '\n';
     file.close();
     if (!file)
         return false;

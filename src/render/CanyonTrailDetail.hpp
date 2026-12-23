@@ -15,6 +15,7 @@ struct CanyonTrailDetail {
         size_t link;
         bool creek;
         std::vector<Stone> stones;
+        size_t channelSamples = 0, channelStart = 0; // Excludes any lake lobes added after the channel.
     };
     std::vector<Patch> patches;
     std::vector<GroundDeposit> deposits;
@@ -52,6 +53,26 @@ struct CanyonTrailDetail {
         return band*100+int(subroll.bounded(100))<cutoff;
     }
 
+    // Use the same setbacks for a creek in a passage and its bend inside the clearing.
+    static bool clearGround(const Arena &arena, const CanyonAppearance &view, Vector3 p, float pad,
+                            float gap, bool creek) {
+        const auto &grid = view.surface;
+        if (std::abs(view.height(p.x,p.z)) > .01f) return false;
+        if (creek ? !dryMargin(arena,view,p,pad,gap) : view.nearWater(p)) return false;
+        if (!grid.river.empty()) {
+            const auto water = grid.riverSample(p);
+            if (water.distance < water.width+pad+1+gap) return false;
+        }
+        const auto road = grid.roadSample(p);
+        if (road.distance < road.width+pad+(creek ? 1.25f+gap : .25f)) return false;
+        if (std::abs(p.x)<21+pad && std::abs(p.z)<12+pad) return false;
+        for (const auto &rise : view.crossing->rises) {
+            const auto q = rise.local(p);
+            if (std::max(std::abs(q.x),std::abs(q.z)) < rise.foot()+pad) return false;
+        }
+        return true;
+    }
+
     bool addPath(const Arena &arena, const CanyonAppearance &view, size_t link, Sediment material,
                  const CreekStyles &styles={}) {
         const bool creek = material != Sediment::Sandstone;
@@ -75,19 +96,7 @@ struct CanyonTrailDetail {
         if (span < 6 || dot(axis,sub(passage.to,passage.from)) <= 0) return false;
         const auto along = [&](Vector3 p) { return dot(sub(p, from), axis); };
         auto clear = [&](Vector3 p, float pad, bool sandOnly=false) {
-            if (std::abs(view.height(p.x,p.z)) > .01f) return false;
-            if (creek ? !dryMargin(arena,view,p,pad,gap) : view.nearWater(p)) return false;
-            if (!grid.river.empty()) {
-                const auto water = grid.riverSample(p);
-                if (water.distance < water.width+pad+1+gap) return false;
-            }
-            const auto road = grid.roadSample(p);
-            if (road.distance < road.width+pad+(creek ? 1.25f+gap : .25f)) return false;
-            if (std::abs(p.x)<21+pad && std::abs(p.z)<12+pad) return false;
-            for (const auto &rise : view.crossing->rises) {
-                const auto q = rise.local(p);
-                if (std::max(std::abs(q.x),std::abs(q.z)) < rise.foot()+pad) return false;
-            }
+            if (!clearGround(arena,view,p,pad,gap,creek)) return false;
             if (sandOnly) return true;
             if (!creek && (along(p) < pad+.7f || along(p) > span-pad-.7f)) return false;
             for (const auto &edge : arena.passages) for (const auto &g : edge.gates)
@@ -145,6 +154,8 @@ struct CanyonTrailDetail {
             }
             if (strip.empty() || depth(a,strip.front().centre)<1.25f || depth(b,strip.back().centre)<1.25f)
                 return false;
+            patch.channelStart = start;
+            patch.channelSamples = strip.size();
             for (const auto &[centre,s,width,bend] : strip) {
                 const float tip=std::min(s-strip.front().s,strip.back().s-s);
                 const float fade=.2f+.8f*std::clamp(tip/2.2f,0.f,1.f);

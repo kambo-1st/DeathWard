@@ -11,7 +11,7 @@ This plan records the 21–22 December 2026 brainstorm and the work that followe
 | 1 | [A. Organic room boundaries](#a-organic-room-boundaries) | Very high | Medium | First pass in game. Irregular dry clearings and side pockets. |
 | 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. Check how well a single formation reads across several rooms. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
-| 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants and F2 stones are on and independently switchable. F3 dry creek continuity is next. |
+| 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
 | 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Proposed. The background height adjustment alone does not open a vista. |
 | 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | Proposed. Existing camps and landmarks can supply props. |
 | 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Proposed. Separate from the existing elevated rooms. |
@@ -65,13 +65,13 @@ Open `E:\Roughshod\canyon-transfer\canyon-passages-c1\Compare.html` or `/mnt/e/R
 
 **Decision, 22 December 2026.** Keep the approved landslide and two dry creek surfaces. A+ keeps the soft banks of A and darkens the interior by up to 5%. B uses warm dried mud with fine cracks. The pale center from the early preview is retired. All three treatments retain the original cliffs, the 8% background lift and the existing vegetation.
 
-By default, **Creeks and slides** places at most one creek and one separate landslide per floor. **Dry creek beds** skips slides and selects up to one creek per three eligible trails, rounded up, with a maximum of three. No two creeks share a room. Both modes try broad paths first. The seed picks A+ or B for the first creek with equal probability. Additional creeks alternate between the enabled surfaces. Rejected paths leave no deposit and consume no turn.
+By default, **Creeks and slides** places at most one creek and one separate landslide per floor. **Dry creek beds** skips slides and selects up to one creek per three eligible trails, rounded up, with a maximum of three. Independent creeks never share a room. With [F3](#f3-one-dry-creek-through-three-rooms) enabled, the first creek may follow a second passage. Both modes try broad paths first. The seed picks A+ or B for the first creek with equal probability. Additional creeks alternate between the enabled surfaces. Rejected paths leave no deposit and consume no turn.
 
 Each channel must extend at least 1.25 world units inside both room bounds. The reach scales with room size. The central half of each room along both axes stays clear. Check the whole sediment and gravel footprint against the wagon road, both river types and wet ground, including the banks. Shorten an end if needed. Reject a crossing through the middle of the trail. Gravel avoids the encounter seals even when a seal moves to a fork.
 
 **Dry lake beds** is on by default. With the original settings each accepted creek has a two-in-three chance to try a small basin at one end. If neither end has space, leave the channel alone. The basin uses the same eroded sand or cracked clay and Synty gravel as the channel. The floor stays flat and walkable. The terrain, river route, road and encounter geometry stay unchanged.
 
-Open **Esc → Game Tuning**, search for **creek** and select **View**. Toggle **Creek A+ (erosion)**, **Creek B (dried mud)** or **Dry lake beds** and press **Apply changes**. Clearing both surfaces removes the creek and its basin while preserving the mixed floor's slide. **Original** removes all passage effects. The [tuning guide](short_development_mode.md#canyon-terrain-and-cliff-extension) covers live changes, exports and older profiles.
+Open **Esc → Game Tuning**, search for **creek** and select **View**. Toggle **Creek A+ (erosion)**, **Creek B (dried mud)**, **Continuous dry creeks** or **Dry lake beds** and press **Apply changes**. Clearing both surfaces removes the creek and its basin while preserving the mixed floor's slide. **Original** removes all passage effects. The [tuning guide](short_development_mode.md#canyon-terrain-and-cliff-extension) covers live changes, exports and older profiles.
 
 **Live tuning.** Use **View → Trail placement** for independent creek and landslide limits, reach, basin chance and size, and extra road and river clearance. See [settings and ranges](short_development_mode.md#trail-placement). On a floor with both creek surfaces and sandstone, the renderer uses an extra grayscale mask for the slide. Other floors retain the two original layers.
 
@@ -191,7 +191,142 @@ Against the archived B preview, ten of the 19 integrated frames matched exactly 
 
 **Integration checks.** See `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Checks\stone-check.log`. On seed 42 the selected groups use 551 cliff stones and 42 riverbank stones. Seed 72 has 454 and 14. Both sets match the reviewed placement and height records exactly. Each independent switch preserved the other set. The two restored approaches matched exactly. The editor applied and exported all four combinations, then reset the original floor in place. Linux autoplay on seeds 42 and 72 matched the preceding gameplay traces.
 
-**Next.** F3 will study how a dry creek can continue across adjoining clearings with the existing placement controls and road and river exclusions.
+**Checkpoint.** Commit `85f5f960` includes the approved canyon work through F2. Nine focused Linux tests and the Windows override and elevated-room suites passed. Windows autoplay also matched its previous traces for both seeds. The committed scenery is playable with `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Play Stones 42.cmd` or `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Play Stones 72.cmd`.
+
+### F3. One dry creek through three rooms
+
+**23 December 2026 · B integrated and accepted.** Use **Esc → Game Tuning → View → Scenery → Continuous dry creeks**. The switch defaults to On, applies live and survives Save and Open. The [tuning guide](short_development_mode.md#continuous-dry-creeks) explains the export key and fallback.
+
+- [Compare the live switch](/mnt/e/Roughshod/canyon-transfer/creek-bends/Compare.html) at `E:\Roughshod\canyon-transfer\creek-bends\Compare.html`. Use **Space** for before and after or **G** for both. The gallery keys only affect this page.
+- Start `E:\Roughshod\canyon-transfer\creek-bends\Play Creek 26.cmd` for the clay bend in room 2. Start `E:\Roughshod\canyon-transfer\creek-bends\Play Creek 42.cmd` for the gravel bend in room 6. These launchers use the main game and separate saves.
+
+One creek can span two passages. The first creek keeps its original material. A second passage must be unused and reach a room without another creek. Disabling continuous creeks restores the original endpoints. Off or zero creek limits prevent extensions. The earlier preview used only Automatic placement. The integrated version also respects manual limits, reach and setbacks.
+
+**Integration checks.** See `E:\Roughshod\canyon-transfer\creek-bends\Checks`. The placement sweep matched B on all 72 runs, including stone positions, channel widths and sediment strengths. It also checked 11 variations per run. Of the 60 nine-room seeds at 110%, 25 had a bend. The editor applied Off, On and Off, reloaded exported profiles and reset the original floor. The save comparison verifies the exported settings separately, then checks the remaining serialized gameplay state. Of 32 matched Linux captures, 27 agreed exactly and five differed by one 8-bit level in at most four color components. The first Linux view on each seed returned exactly when disabled. All 16 Windows frames matched the earlier review. On the Windows switch back to Off, seed 26 matched exactly and seed 42 differed by one level in one component. Both platforms reproduced their original gameplay traces for seeds 26 and 42, including a separate seed 42 run with the exported Off profile.
+
+**22 December 2026 · Earlier comparison.** On a suitable corner, extend one existing creek through a second dry passage. The wash follows the outside of the shared clearing and keeps the original clay or gravel surface. The room center, road, river, landslides, arch, elevation and hidden passages stay protected. The original plants and stone groups keep their positions. The study uses Automatic creek placement and leaves other limits alone.
+
+- Open [the 16 matched views](/mnt/e/Roughshod/canyon-transfer/continuous-creeks-f3/Compare.html) at `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Compare.html`. Views 01 and 02 show the two surfaces. Press **G** for the grid, **Space** for before and after, or use the arrow keys to advance.
+- Run `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Play Creek 26.cmd` for the clay bend in room 2 between rooms 8 and 6. Run `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Play Creek 42.cmd` for the gravel bend in room 6 between rooms 2 and 5. Each launcher creates a separate save. Press **M**, enable **Dev Reveal Map**, select the room and press **T**.
+- In the preview, **0** restores the committed scenery, **7** selects A (tight bend) and **8** selects B (sweeping bend, initial view). B blends the approach on both sides of the corner. If no smooth path fits, the preview tries the tighter turn. If neither fits, it keeps the original creek. These comparison keys are temporary. Switching can briefly pause rendering.
+
+**Checks.** In `E:\Roughshod\canyon-transfer\continuous-creeks-f3\Checks`, the sweep found a bend on 25 of the first 60 nine-room seeds at 110%. Twelve more runs varied room size and count on seeds 26 and 42. The first test incorrectly rejected zero-strength samples where B fades the old ends. The corrected check permits zero and rejects the opposite material. Across 72 runs, 32 had room for B. All passed the protected center, road, water and continuity checks.
+
+The renderer compared 12 views per seed on Linux and four per seed on Windows. The first frame on each seed and platform returned exactly after switching back. The two seeds retained all 14,178 and 13,277 scenery placements respectively and the same serialized gameplay state. After an interrupted capture process, a separate seed 26 rerun matched 34 of 37 frames exactly. The other three differed by one level in three color components each. Headless autoplay matched the committed per-platform traces on both seeds, finishing in 12,544 and 10,872 ticks. These traces check simulation only.
+
+### F4. Mine approaches
+
+**23 December 2026 · Current version.** The decorative ore cart and the entire hoist setup are removed. A rock wall alone gives the pulley no job to do. The approach keeps the existing timber stack, crate and lantern. A pan and open wooden box can appear in the preceding clearing. Both groups need clear ground at a cliff along a public route to the rail yard. The planner skips hidden and locked passages.
+
+**Decoration principle.** Start with a location and an event that could plausibly have happened there. Check how the objects arrived, what they were used for and where they would have come to rest. Leave the space clear when the terrain does not explain the scene.
+
+**Leave the boss room unchanged.** Its connected rails, entrances, pits, encounter and rewards stay in place until the planned move underground. The approach has no siding. Ordinary canyon scenery also omits isolated decorative rail segments, even when Mine approach is off. The wagon road stays in place. The new props fade when they hide the player, cast shadows and have no collision or interaction.
+
+**Esc → Game Tuning → View → Scenery → Mine approach** defaults to **On**. Apply it live, then use Save and Open to reuse the setting. The optional key is `settings.view.mine_approach`. See the [tuning guide](short_development_mode.md#mine-approach).
+
+- [Decoration ideas and in-game comparison](/mnt/e/Roughshod/canyon-transfer/mine-supplies/Ideas.html) at `E:\Roughshod\canyon-transfer\mine-supplies\Ideas.html`. The Game change tab compares the same view on seed 19. The other tabs show 15 model previews and 514 source FBX filenames from Frontier, Western and Town, excluding dedicated collision folders.
+- `E:\Roughshod\canyon-transfer\mine-supplies\Play Mine 10.cmd` starts at the timber stack in room 7. `E:\Roughshod\canyon-transfer\mine-supplies\Play Mine 19.cmd` starts beside the pan in room 6 and also accepts `timbers` for room 8. Both start from isolated floor-three saves with the inspection rooms cleared. Press **Esc** to resume.
+- **Follow-up.** The [wagon and debris](#wagon-wreck-and-flood-debris), [washing station](#riverbank-washing-station), [sheltered camp](#last-nights-camp) and [watering stop](#watering-stop) are in the game.
+
+**Checks.** Windows and Linux captures on seeds 10 and 19 put the remaining equipment at the same positions and elevations as the previous build. Toggling the setting left the boss views identical. At the former hoist site the largest difference was one color level on one Linux view. All three Windows checkpoints reopened. The six-layout Linux rail check passed including blocked, secret and flattened controls. The test translation unit used `-O0` with release game objects. See `E:\Roughshod\canyon-transfer\mine-supplies\Checks`.
+
+**Historical cliffside revision.** The earlier comparison at `E:\Roughshod\canyon-transfer\mine-worksites\Compare.html` shows the now-retired loaded cart under a hoist. The following evidence describes that build.
+
+**Enemy identification.** The smaller cart still visible in the open on seed 10 is a ranged enemy. View 7 shows this actor in both versions. The combat check below the comparison hides the room’s residents for one frame to isolate the static props. The enemy model and behavior are unchanged.
+
+**Cliffside checks.** See `E:\Roughshod\canyon-transfer\mine-worksites\Checks`. The 16 pairs use the same camera and player positions in the two builds. The browser check covers full-size images, controls, four window sizes and the combat example. A clean Blender 4.5 export reproduced all five Frontier meshes byte for byte.
+
+Both platforms rendered the same five pieces on seed 10 and eight on seed 19, with matching positions and heights. Turning the equipment off again restored the original pixels on both seeds. The wide yard views include the approach in the upper right, where the relocated hoist is visible beyond the encounter. Seed 13 had no yard and its Windows frames matched exactly with either setting. All five Windows checkpoints reopened on clear ground. The two Linux autoplay traces matched the earlier integration through defeat on floor three (32,455 and 21,121 ticks respectively).
+
+The six-layout rail test passed on Windows and Linux, including a flat-ground control and checks for blocked sites and hidden passages. The Linux override suite also passed. After interruptions during the Linux test build, the separate Linux rail check used an unoptimized test translation unit with the release game objects. The playable game builds retain their release settings.
+
+**Earlier A integration.** `E:\Roughshod\canyon-transfer\mine-approach\Compare.html` records the version with a second cart beside a crate. The following evidence belongs to that earlier version.
+
+**Checks.** Evidence lives in `E:\Roughshod\canyon-transfer\mine-approach\Checks`. The browser check covered 32 images and the controls. All six Windows checkpoints reopened. The live editor check covered Apply, file round trips and Reset. Windows and Linux captures preserved the original scenery placements and serialized simulation. With the switch on and off, the seed 19 yard matched exactly. The seed 10 wide view also showed part of the approach in the upper right. Changes above one color level stayed within that area on both platforms.
+
+The rail clearance test initially compared the rendered cliffs with an older mesh that omitted cliff extensions. The corrected test builds the same canyon twice, with and without the rail yard, and checks that the pit cuts leave the rock faces intact. The game’s boss geometry and logic did not change. The placement checks cover six layouts, occupied ground, secret approaches and floors without a yard. Rail clearance passed on Windows and Linux. All 11 selected Linux suites passed after the correction, including the separate seed 10 campaign recording and replay. Windows also passed the override and elevated-room suites. A clean Blender 4.5 export reproduced all four added models byte for byte.
+
+Linux and Windows autoplay matched the earlier F3 traces byte for byte on each platform through defeat on floor three. Seed 10 ended in room 2 after 32,455 ticks and seed 19 in room 12 after 21,121 ticks. These runs check simulation up to defeat. They do not prove a complete playthrough.
+
+**Earlier A/B study.** `E:\Roughshod\canyon-transfer\mine-approach-f4\Compare.html` shows the original proposals including the discarded short siding. The old comparison keys and the extra equipment in B were preview-only.
+
+### Wagon wreck and flood debris
+
+**23 December 2026 · Accepted.** Two independent scenery options are on by default. Each needs a visible surface with enough room for both models. Selection uses the existing floor geometry and consumes no random draws. There is at most one of each scene per floor. Terrain, roads, rails, water, other props and gameplay collision stay as generated.
+
+- **A · Wagon wreck.** Compare headings on either side of a bend in the single painted road. Try the outside shoulder, leaving the worn surface open. The overturned Frontier wagon has all four wheels. A Western sack cluster sits by the torn side of its frame. These shoulders are level, so the spill shows where the sacks fell from the wagon. There is no downhill simulation or added track.
+- **B · Flood debris.** Follow the actual sampled path of a dry creek. A dead Frontier tree lies along the outer bank with a broken Town barrel caught between its branches. The middle of the wash stays open. The planner excludes lake lobes when finding a bend. It can use either dry creek style and the second passage of a continuous creek. It adds no reeds or live river props.
+
+Reject sites on uneven ground, in water, near a gate or landing, inside the boss or hidden rooms, or where existing solids, plants or mine equipment would overlap. Reserve the higher vegetation tiers too. The paired props cast shadows and fade when they hide the player. They have no pickup, movement or shot collision. See the [live switches and export keys](short_development_mode.md#wagon-wreck-and-flood-debris).
+
+**Review on Windows**
+
+- [16 matched views](/mnt/e/Roughshod/canyon-transfer/canyon-stories/Compare.html) at `E:\Roughshod\canyon-transfer\canyon-stories\Compare.html`. Use Space to toggle and the arrow keys to change views. The 32 PNGs are native game captures at 1440 × 900. Seed 14 shows a floor that rejects both scenes.
+- `E:\Roughshod\canyon-transfer\canyon-stories\Play Both 34.cmd` starts by the wreck in room 5. Pass `creek` to start in room 6 near the approach to the second scene.
+- `E:\Roughshod\canyon-transfer\canyon-stories\Play Wagon Wreck.cmd` uses seed 17, room 5. `E:\Roughshod\canyon-transfer\canyon-stories\Play Flood Debris.cmd` uses seed 72, room 2. Each launch copies a private inspection save with the local fight cleared. All support `--mute`.
+
+**Checks.** Windows and Linux builds, live settings, JSON and visual preference round trips, canyon wagon tracks and six rail yard layouts passed. All four inspection saves reopened on each platform. Switching the scenes on and off retained the simulation snapshot and existing placements. The before/after Linux autoplay traces are byte-identical through floor completion on seeds 42 and 72 (10,872 and 10,957 ticks). A mesh intersection test exposed the first barrel placement clipping a branch. Both revised pairs have zero intersecting edges.
+
+The Windows and Linux prop coordinates agree within one 32-bit floating-point step. The wide seed 34 boss camera sees the adjacent approach, and the normal camera catches its corner. The nearest new model bounds are 2.84 units outside the room. Comparing the projected room polygon isolated every changed pixel to the exterior in both wide views and in the normal Linux view. Seeds 17 and 72 had identical boss captures with the switches on and off. Evidence is under `E:\Roughshod\canyon-transfer\canyon-stories\Checks`.
+
+### Riverbank washing station
+
+**23 December 2026 · C accepted.** Prospector’s wash adds at most one working spot on a canyon floor. The low end of the Synty Frontier screening table points toward the shallows. The gold pan sits beside it and the supply box stays inland. The group casts shadows and fades if it obscures the player. It adds no collision, loot, cart or track. Use the [independent live switch](short_development_mode.md#riverbank-washing-station) to compare the same bank.
+
+The planner finds the waterline on both sides of the actual river. It checks the game’s wading limit at three points across the outlet and two depths into the river. It needs a low, continuous bank, dry support under the equipment and room to stand. Keep clear of the bridge, falls, canoe landings, rises, paths, room objectives, other scenery and plants. Boss, hidden, shop, power-up and service rooms stay excluded. When no site fits, leave the floor alone. In particular, seed 72 has a usable shelf in a power-up room, so it remains empty of washing equipment.
+
+**Windows review**
+
+- [16 matched views](/mnt/e/Roughshod/canyon-transfer/prospector/Compare.html) at `E:\Roughshod\canyon-transfer\prospector\Compare.html`. Press Space for before and after, G for both, and the arrows to change views.
+- `E:\Roughshod\canyon-transfer\prospector\Play Prospector 34.cmd` starts beside the canoe in room 2.
+- `E:\Roughshod\canyon-transfer\prospector\Play Prospector 38.cmd` starts below the bridge in room 2.
+- `E:\Roughshod\canyon-transfer\prospector\Play Prospector 8.cmd` starts by the rocky bank in room 5.
+
+Each launcher copies a private inspection save with local combat cleared. Use `--mute` for silent playback.
+
+**Checks.** Windows and Linux builds passed. The native renderer placed all three pieces at identical coordinates on the two platforms for seeds 8, 16, 34 and 38. All four inspection saves reopened on both platforms. Across these sites the maximum sampled foot height difference was 0.00483 world units. The boss views were pixel-identical across the switch. Seed 42 has a fitting bare bank in the terrain test, but with scenery present it skips the station. Seeds 17, 42 and 72 show no changes in the rendered controls. These examples demonstrate stations on through-room rivers. Placement on a boundary river remains unconfirmed.
+
+The live toggle restored the original images exactly. The override and canyon travel suites passed. Linux autoplay on seeds 42 and 72 matched the previous wagon and debris build through floor completion, including trace hashes. Captures, placement logs and browser checks are under `E:\Roughshod\canyon-transfer\prospector\Checks`.
+
+### Last night’s camp
+
+**23 December 2026 · D accepted.** In an ordinary clearing, a traveller left a folding cot against the sandstone and a cup on the end of a split log. The three Frontier models form a single group. There is no additional fire, loot, cart, track or gameplay collision. The group casts shadows and fades if it obscures the player. See the [live switch and export setting](short_development_mode.md#last-nights-camp).
+
+The planner samples 128 directions around each eligible room. It tries three distances from the cliff and five bed angles at each point. It checks rock height behind the whole bed and along one side. The cot and log need dry, level support, with an open approach at the other end. The group stays away from other scenes, higher density plants, roads, water, entrances and objectives. It skips the starting area, campfire room, raised rooms, special rooms, hidden rooms and boss. At most one site is chosen per floor. If none fits, the floor stays as it was.
+
+The first version aligned every bed with the room perimeter. Bare terrain had space on 13 of 15 seeds, yet none of those 15 floors could fit the whole camp after scenery placement. Allowing the cot to turn along the local face and checking more positions retained the existing plants and rocks. The [source mesh measurements](/mnt/e/Roughshod/canyon-transfer/last-night/Checks/contact.log) record the cup base against the log’s split surface for both orientations.
+
+**Windows review**
+
+- [16 matched views](/mnt/e/Roughshod/canyon-transfer/last-night/Compare.html) at `E:\Roughshod\canyon-transfer\last-night\Compare.html`. Use Space to toggle, G for both views and the arrows to change cameras.
+- `E:\Roughshod\canyon-transfer\last-night\Play Camp 14.cmd` starts by the cactus in room 2.
+- `E:\Roughshod\canyon-transfer\last-night\Play Camp 17.cmd` starts within sight of the wreck in room 5.
+- `E:\Roughshod\canyon-transfer\last-night\Play Camp 42.cmd` starts by the sandstone ledge in room 2.
+
+Each launcher copies a private inspection save with local combat cleared. Use `--mute` for silent playback. Seed 72 in the gallery shows the unchanged control.
+
+**Checks.** Windows and Linux builds, the 16 combinations of the four scenery controls, preference and JSON round trips, and the 12 terrain cases in `canyon_wagon_tracks` passed. Linux autoplay on seeds 42 and 72 retained the previous build’s exact traces through floor completion at 10,872 and 10,957 ticks. Native captures on seeds 14, 17, 34, 38 and 42 matched prop coordinates across platforms. Each inspection save reopened with clear footing, and all six sampled cot feet touched the ground. The boss views were unchanged on Windows and differed by at most one colour level on Linux. See `E:\Roughshod\canyon-transfer\last-night\Checks` for placement measurements, browser checks and simulation hashes.
+
+### Watering stop
+
+**23 December 2026 · E accepted.** A Synty Town trough and hitching post share a dry shoulder between the existing wagon road and the river. The water surface is part of the original trough mesh. The longer wooden rail runs beside a horse-sized space facing the trough. The [live switch](short_development_mode.md#watering-stop) hides both pieces and their shadows together. The stop also disappears when Ground detail hides the road.
+
+The planner follows the road and samples the actual ground toward the river, requiring water within eight metres of the trough. It rejects cliffs, raised ground, gates, special rooms, boat landings, bridge approaches, waterfalls and occupied sites. Both models need dry support. The standing area needs clear space and an open approach from the road. Earlier decorations have priority. There is at most one stop per floor, and there is no fallback if the road and river do not meet. The models add no collision, horse, loot or new tracks.
+
+**Windows review**
+
+- [16 matched views](/mnt/e/Roughshod/canyon-transfer/watering-stop/Compare.html) at `E:\Roughshod\canyon-transfer\watering-stop\Compare.html`. Press Space to switch, G to compare both versions and the arrows to change cameras.
+- `E:\Roughshod\canyon-transfer\watering-stop\Play Watering Stop 34.cmd` starts by the crossing in room 1.
+- `E:\Roughshod\canyon-transfer\watering-stop\Play Watering Stop 4.cmd` shows the approach from the road in room 5.
+- `E:\Roughshod\canyon-transfer\watering-stop\Play Watering Stop 38.cmd` starts beside the shrubs in room 5.
+- `E:\Roughshod\canyon-transfer\watering-stop\Play Watering Stop 42.cmd` shows the starting camp in room 1.
+- `E:\Roughshod\canyon-transfer\watering-stop\Play Watering Stop 22.cmd` shows the rail on the opposite side to seed 38 in room 5.
+
+Each launcher copies a private inspection save with local combat cleared. Use `--mute` for silent playback. Seed 72 has no suitable site. Its comparison frames matched exactly on each platform.
+
+**Checks.** Windows and Linux builds passed. Linux tests covered 32 combinations of the five scenery switches, JSON and preference round trips and 13 terrain cases. Autoplay on seeds 42 and 72 matched the previous camp build through floor completion at 10,872 and 10,957 ticks. The five stops had identical coordinates across platforms, dry footing and clear approaches. Each save reopened with the player on clear ground. The first sampled water was 2.75 to 4.5 metres away.
+
+Boss room views matched exactly on Windows. The first Linux run on seed 22 exceeded the one-level image tolerance at a single pixel. The same two-level variation appeared between two captures with the stop disabled. Taking the boss view before the gameplay view produced an exact boss comparison with the original threshold. See `E:\Roughshod\canyon-transfer\watering-stop\Checks` for [the initial measurement](/mnt/e/Roughshod/canyon-transfer/watering-stop/Checks/initial-22.log), [repeated camera controls](/mnt/e/Roughshod/canyon-transfer/watering-stop/Checks/control-22.log) and [the six final comparisons](/mnt/e/Roughshod/canyon-transfer/watering-stop/Checks/visual.log).
 
 ## G. Subtle elevation within ordinary rooms
 
@@ -207,6 +342,11 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | Rooms → Canyon terrain → Layered rock shelves | On | Rebuild floor |
 | Rooms → Canyon terrain → Varied passage banks | On | Rebuild floor |
 | View → Scenery → Cliff stone fans and Riverbank stones | Both on | Apply live and export independently |
+| View → Scenery → Continuous dry creeks and Mine approach | Both on | Apply live and export independently |
+| View → Scenery → Wagon wreck and Flood debris | Both on | Apply live and export independently. Both require Ground detail. |
+| View → Scenery → Watering stop | On | Apply live and export independently. Requires Ground detail, a wagon road and nearby river water. |
+| View → Scenery → Last night's camp | On | Apply live and export independently. Requires a sheltered dry recess. |
+| View → Scenery → Prospector's wash | On | Apply live and export independently. Requires a low bank with wadeable water. |
 | View → Scenery → Riverbank plants | On | Apply live, independent of riverbank trails |
 | View → Scenery → Cliff extension | On | Apply live |
 | View → Scenery → Background cliff lift | 8% | Apply live, 0–8% |

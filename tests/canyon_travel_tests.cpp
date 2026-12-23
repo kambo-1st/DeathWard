@@ -9,6 +9,8 @@
 #include "world/CanyonAppearance.hpp"
 #include "render/CanyonMapInk.hpp"
 #include "render/CanyonPassages.hpp"
+#include "render/CanyonCreekBend.hpp"
+#include "render/CanyonTrailScenes.hpp"
 #include "render/GroundSurface.hpp"
 #include <fstream>
 #include <iostream>
@@ -380,7 +382,235 @@ void checkWindArch(const Arena &a,const CanyonAppearance &view,const CanyonPassa
     }
     check(spansRoad,"arch does not cross passage");
 }
+void checkCreekBend(const Arena &a, const CanyonAppearance &view, int seed, int scale) {
+    constexpr auto mixed=PassageScenery::CreeksAndSlides;
+    CreekStyles styles;
+    CanyonPassages paths(a,view,mixed,styles);
+    auto &d=paths.detail;
+    const auto old=d.deposits;
+    const auto sites=d.patches.size();
+    styles.continuousCreeks=false;
+    check(!CanyonCreekBend::extend(a,view,paths,styles),"disabled creek extension");
+    styles.continuousCreeks=true;
+    const bool joined=CanyonCreekBend::extend(a,view,paths,styles);
+    if (scale==110 && (seed==42 || seed==26))
+        check(joined && d.patches.back().link==(seed==42 ? 8u : 7u),"reviewed creek bend");
+    if (scale==110 && seed==72) check(!joined,"no suitable second passage");
+    check(d.patches.size()==sites+size_t(joined),"at most one extra passage");
+    const auto first=sites ? d.patches.front().channelSamples : 0;
+    for (size_t i=0;i<old.size();++i) {
+        const auto &p=old[i], &q=d.deposits.at(i);
+        check(distance(p.centre,q.centre)==0 && p.radius==q.radius && p.mask==q.mask &&
+              (p.strength==q.strength || (joined && i<first && q.strength>=0 && q.strength<p.strength)),
+              "creek switch moved a trail or changed a lake or landslide");
+    }
+    if (!joined) {
+        check(d.deposits.size()==old.size(),"unusable creek left a partial bend");
+        return;
+    }
+    const auto &extension=d.patches.back();
+    const auto &edge=a.passages[extension.link];
+    check(!edge.secret && (!paths.windArch || paths.windArch->link!=extension.link) &&
+          extension.creek && !extension.stones.empty(),"invalid creek extension");
+    const auto extra=d.deposits.size()-extension.channelSamples;
+    check(extra>old.size(),"missing bend");
+    if (scale==110 && (seed==42 || seed==26))
+        check(extra-old.size()==(seed==42 ? 74u : 58u),"approved sweeping bend missing");
+    for(size_t i=old.size();i<d.deposits.size();++i) {
+        const auto &q=d.deposits[i];
+        check(q.strength>=0 && CanyonTrailDetail::clearGround(a,view,q.centre,q.radius,0,true),
+              "creek crossed a road, water or protected floor");
+        if (i>old.size() && i<extra)
+            check(planarDistance(q.centre,d.deposits[i-1].centre)<=q.radius,"disconnected creek bend");
+    }
+    auto touches=[&](size_t endpoint,size_t begin,size_t end) {
+        const auto &tip=d.deposits[endpoint];
+        for(size_t i=begin;i<end;++i) {
+            const auto &q=d.deposits[i];
+            if(q.strength>0 && planarDistance(tip.centre,q.centre)<tip.radius+q.radius) return true;
+        }
+        return false;
+    };
+    check(touches(old.size(),0,first) && touches(extra-1,extra,d.deposits.size()),"open creek end");
+    for (int limit:{0,1,2,3}) {
+        styles.placement.creekLimit=limit;
+        CanyonPassages trial(a,view,mixed,styles);
+        const auto base=trial.detail.patches.size();
+        bool extended=CanyonCreekBend::extend(a,view,trial,styles);
+        if (!limit) check(!extended,"zero creek limit");
+        if (limit==1) check(extended,"one creek can span two passages");
+        if (!extended) continue;
+        const auto link=trial.detail.patches.back().link;
+        int shared=0;
+        for (size_t i=0;i<base;++i) {
+            const auto &patch=trial.detail.patches[i];
+            check(patch.link!=link,"bend crossed another trail");
+            if(patch.creek)
+                for(int r:a.passages[patch.link].rooms)for(int other:a.passages[link].rooms)
+                    shared+=r==other;
+        }
+        check(shared==1,"joined unrelated creeks");
+    }
+}
+void checkTrailScenes(const Arena &arena, const CanyonAppearance &view, int seed, int scale) {
+    CanyonPassages paths(arena,view,PassageScenery::CreeksAndSlides);
+    CanyonCreekBend::extend(arena,view,paths,{});
+    const auto &trails=paths.detail;
+    for (const auto &patch : trails.patches) if (patch.creek) {
+        check(patch.channelSamples>1 && patch.channelStart+patch.channelSamples<=trails.deposits.size(),
+              "invalid painted channel span");
+        for (size_t j=patch.channelStart;j<patch.channelStart+patch.channelSamples;++j) {
+            const auto &d=trails.deposits[j];
+            check(d.mask==GroundMask::Soil && (j==patch.channelStart ||
+                  planarDistance(d.centre,trails.deposits[j-1].centre)<3.5f),"channel crossed a lake or another path");
+        }
+    }
+    const auto sites=CanyonTrailScenes::plan(arena,view,trails,{});
+    if (seed==42 && scale==110)
+        check(sites.wreck && sites.snag && sites.station,"seed 42 has both bare shoulders and a shallow bank");
+    if (seed==72 && scale==110)
+        check(!sites.station,"keep the special room and bridge approach free of washing equipment");
+    if (sites.station) {
+        const auto &s=*sites.station;
+        const auto &room=arena.rooms.at(s.room);
+        check(!room.secret && (room.kind==RoomKind::Combat || room.kind==RoomKind::Empty) && view.ford,
+              "washing station requires an ordinary riverbank");
+        const auto water=rotateY({1,0,0},s.table.yaw);
+        const auto towards=sub(s.shore,s.table.position);
+        check(dot(unit(towards),water)>.999f && length(towards)<2.3f &&
+              dot(sub(s.box.position,s.table.position),water)<-1,"table drains to water and box stays inland");
+        for (float side : {-.32f,0.f,.32f}) {
+            const auto w=add(s.shore,rotateY({.26f,0,side},s.table.yaw));
+            const float depth=CanyonTerrain::WaterLevel-view.height(w.x,w.z);
+            check(depth>0 && depth<=CanyonTerrain::WadeDepth,"outlet faces deep or missing water");
+        }
+        for (float x : {-.556f,.556f}) for (float z : {-.378f,.378f}) {
+            auto foot=add(s.table.position,rotateY(mul({x,0,z},s.table.scale),s.table.yaw));
+            check(std::abs(view.height(foot.x,foot.z))<.0121f,"unsupported screening table leg");
+        }
+        for (const auto &piece : {s.table,s.box,s.pan}) {
+            const auto p=piece.position;
+            const auto road=view.surface.roadSample(p);
+            check(std::abs(view.height(p.x,p.z))<.004f && road.distance>road.width &&
+                  !view.ford->excludesPlant(p,1.f),"station touches water, tracks, waterfall or bridge");
+            for (const auto &boat : view.canoes)
+                for (const auto &stop : boat.stops)
+                    check(planarDistance(p,stop.shore)>3.f,"station at a canoe landing");
+        }
+    }
+    if (seed==42 && scale==110)
+        check(sites.camp.has_value(),"seed 42 has a sheltered camp site before plant placement");
+    if (sites.camp) {
+        const auto &camp=*sites.camp;
+        const auto &where=arena.rooms.at(camp.room);
+        check(camp.room>0 && !where.secret && (where.kind==RoomKind::Combat || where.kind==RoomKind::Empty) &&
+              (!view.camp || arena.roomAt(view.camp->contact())!=camp.room),
+              "sleeper must have an ordinary room away from the campfire");
+        const auto yaw=camp.bed.yaw-Pi*.5f;
+        auto at=[&](float x,float z){return add(camp.bed.position,rotateY({x,0,z},yaw));};
+        auto height=[&](float x,float z){const auto p=at(x,z);return view.height(p.x,p.z);};
+        check(height(0,-3.3f)>1.64f && height(1.25f,-3.3f)>.84f && height(-1.25f,-3.3f)>.84f &&
+              height(3.8f*camp.side,-.2f)>.84f && height(3.8f*camp.side,-1.7f)>.84f,
+              "cot requires shelter behind and to one side");
+        for (float z:{1.f,2.f,3.f}) {
+            auto step=add(at(-1.36f*camp.side,z),{0,.85f,0});
+            check(arena.roomAt(step)==camp.room && !arena.blocked(step,.52f),"camp approach is blocked");
+        }
+        for (bool bed:{true,false}) {
+            const auto &piece=bed?camp.bed:camp.seat;
+            const auto road=view.surface.roadSample(piece.position);
+            check(!view.nearWater(piece.position) && road.distance>road.width+.5f,
+                  "camp must be off the road and dry");
+            for (float x:{-1.f,0.f,1.f}) for (float z:{-1.f,1.f}) {
+                const auto foot=bed ? Vector3{z*.539f,0,x*1.536f} : Vector3{x*1.32f,0,z*.091f};
+                const auto p=add(piece.position,rotateY(mul(foot,piece.scale),piece.yaw));
+                check(std::abs(view.height(p.x,p.z))<.003f,"unsupported camp prop");
+            }
+        }
+        if (sites.station)
+            check(planarDistance(sites.station->table.position,camp.bed.position)>=10,"camp crowds washing station");
+    }
+    if (sites.watering) {
+        const auto &stop=*sites.watering;
+        const auto &where=arena.rooms.at(stop.room);
+        check(!where.secret && (where.kind==RoomKind::Combat || where.kind==RoomKind::Empty),
+              "watering stop in protected room");
+        check(view.surface.roadSample(stop.road).distance<.001f &&
+              planarDistance(stop.road,stop.trough.position)<6.f,"watering stop too far from the wagon road");
+        check(view.height(stop.bank.x,stop.bank.z)<CanyonTerrain::WaterLevel &&
+              planarDistance(stop.bank,stop.trough.position)<8.001f,"watering stop lacks nearby water");
+        const auto side=rotateY({1,0,0},stop.trough.yaw);
+        const auto offset=sub(stop.post.position,stop.trough.position);
+        check(std::abs(std::abs(dot(side,offset))-1.27f)<.001f &&
+              std::abs(dot(side,rotateY({1,0,0},stop.post.yaw)))<.001f,"rail should run beside drinking space");
+        for (float z:{1.f,1.8f,2.6f}) {
+            const auto step=add(stop.trough.position,rotateY({0,.85f,z},stop.trough.yaw));
+            check(arena.roomAt(step)==stop.room && !arena.blocked(step,.56f),"no space for a horse");
+            if (z==2.6f)
+                check(arena.clear(step,add(stop.road,{0,.85f,0}),.5f),"road approach to watering stop blocked");
+        }
+        for (bool rail:{false,true}) {
+            const auto &piece=rail?stop.post:stop.trough;
+            for (float x:{-1.f,1.f}) for (float z:{-1.f,1.f}) {
+                const Vector3 base{x*(rail?.99f:.89f),0,z*(rail?.08f:.32f)};
+                auto p=add(piece.position,rotateY(mul(base,piece.scale),piece.yaw));
+                const auto track=view.surface.roadSample(p);
+                check(std::abs(view.height(p.x,p.z))<.004f && track.distance>track.width &&
+                      !view.ford->excludesPlant(p,.5f),"unsupported or obstructing a crossing");
+            }
+        }
+    }
+    if (seed==38 && scale==110) {
+        check(sites.watering.has_value(),"road and river meet at a usable stop on seed 38");
+        auto missing=view;
+        missing.surface.road.clear();
+        check(!CanyonTrailScenes::plan(arena,missing,trails,{}).watering,"watering stop without a road");
+        missing.surface.road=view.surface.road;
+        missing.surface.river.clear();
+        check(!CanyonTrailScenes::plan(arena,missing,trails,{}).watering,"watering stop without water");
+    }
+    if (seed==14 && scale==110)
+        check(!sites.wreck && !sites.snag,"do not force a scene on an unsuitable floor");
+    for (const auto &site : {sites.wreck,sites.snag}) if (site)
+        for (const auto &piece : {site->main,site->cargo}) {
+            const auto p=piece.position;
+            const auto road=view.surface.roadSample(p);
+            check(road.distance>road.width && !view.nearWater(p) && std::abs(view.height(p.x,p.z))<.01f,
+                  "prop on the wagon road, in water or above the ground");
+            for (const auto &r : arena.rooms)
+                if (r.secret || r.kind==RoomKind::Boss)
+                    check(!sphereBox(add(p,{0,.85f,0}),.25f,r.bounds),"trail scene in a hidden or boss room");
+        }
+    if (sites.wreck)
+        check(view.surface.roadSample(sites.wreck->bend).distance<.01f,"wreck unrelated to painted road");
+    if (sites.snag) {
+        const auto &site=*sites.snag;
+        check(std::any_of(trails.deposits.begin(),trails.deposits.end(),[&](const auto &d) {
+            return distance(site.bend,d.centre)<.001f && planarDistance(site.cargo.position,d.centre)>1.f &&
+                   planarDistance(site.cargo.position,d.centre)<d.radius+.55f;
+        }),"barrel must sit at the edge of a dry creek");
+    }
+    const std::array<Box,1> blocked{{{{-1000,-1,-1000},{1000,3,1000}}}};
+    const auto none=CanyonTrailScenes::plan(arena,view,trails,blocked);
+    check(!none.wreck && !none.snag && !none.station && !none.camp && !none.watering,"blocked shoulder left partial props");
+    if (seed==42 && scale==110) {
+        auto straight=view;
+        straight.surface.road={{{-50,0,0},1.4f,0},{{0,0,0},1.4f,50},{{50,0,0},1.4f,100}};
+        const auto empty=CanyonTrailScenes::plan(arena,straight,{},{});
+        check(!empty.wreck && !empty.snag,"straight road and no creek must stay empty");
+        straight.surface.river.clear();
+        check(!CanyonTrailScenes::plan(arena,straight,trails,{}).station,"no washing station without a river");
+    }
+}
 void wagonTracks() {
+    {
+        auto s=canyon(38,1.10f,7,9);
+        checkTrailScenes(s.arena,*s.arena.canyon->basin(),38,110);
+    }
+    {
+        auto s=canyon(26,1.10f,7,9);
+        checkCreekBend(s.arena,*s.arena.canyon->basin(),26,110);
+    }
     size_t painted=0,skipped=0,through=0,shorter=0;
     size_t creekTexels=0,slideTexels=0,passes=0,interior=0,boundary=0;
     for(int seed:{72,42,8,14})for(int scale:{75,110,150}) {
@@ -482,6 +712,8 @@ void wagonTracks() {
                   "missing paired wheel marks through the bend");
         }
         checkDryChannels(a,mesh);
+        checkCreekBend(a,mesh,seed,scale);
+        checkTrailScenes(a,mesh,seed,scale);
         if (seed==72 && scale==110) checkObstructedChannel(a,mesh);
         const CanyonPassages paths(a,mesh,PassageScenery::CreeksAndSlides);
         checkWindArch(a,mesh,paths,seed==42 && scale==110);

@@ -239,6 +239,41 @@ constexpr std::array registry{
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
         +[](const OverrideView &v)->double{return v.creekStyles.driedMud;},
         +[](OverrideView &v,double x){v.creekStyles.driedMud=bool(x);}},
+    OverrideSetting{"view.continuous_creeks","View","Continuous dry creeks","F3 sweeping bends connected channels wash trails",
+        "Let one dry creek curve around a clearing into a second passage where space allows. It still counts as one creek. Turn off to end each creek at the room edge. Requires Creeks and slides or Dry creek beds.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.continuousCreeks;},
+        +[](OverrideView &v,double x){v.creekStyles.continuousCreeks=bool(x);}},
+    OverrideSetting{"view.mine_approach","View","Mine approach","F4 mining supplies gold pan timbers lantern",
+        "Place stacked timbers and a lantern beside a cliff on a public mine approach. A pan and box can appear in the preceding clearing. Hidden passages stay unmarked.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.mineApproach;},
+        +[](OverrideView &v,double x){v.creekStyles.mineApproach=bool(x);}},
+    OverrideSetting{"view.flood_debris","View","Flood debris","broken barrel fallen tree dry creek wash flood",
+        "A fallen tree can trap a broken barrel at the edge of a dry creek bend. Requires a dry creek and Ground detail. The middle of the wash stays open.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.floodDebris;},
+        +[](OverrideView &v,double x){v.creekStyles.floodDebris=bool(x);}},
+    OverrideSetting{"view.wagon_wreck","View","Wagon wreck","overturned wagon sacks cargo road bend",
+        "An overturned wagon with spilled sacks can appear on the outside of a sharp bend. Requires a visible road with a clear, dry shoulder.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.wagonWreck;},
+        +[](OverrideView &v,double x){v.creekStyles.wagonWreck=bool(x);}},
+    OverrideSetting{"view.watering_stop","View","Watering stop","horse water trough watering stop hitching rail post river wagon road",
+        "Place a water trough and hitching post where the wagon road approaches the river. Requires Ground detail and a dry space for a horse. Scenery only.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.wateringStop;},
+        +[](OverrideView &v,double x){v.creekStyles.wateringStop=bool(x);}},
+    OverrideSetting{"view.overnight_camp","View","Last night's camp","overnight camp shelter cot folding bed mug cup log seat cliff recess",
+        "Show one abandoned camp where a dry recess protects a bed and a log seat. The room must have a clear approach. This scenery has no fire, loot or collision.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.overnightCamp;},
+        +[](OverrideView &v,double x){v.creekStyles.overnightCamp=bool(x);}},
+    OverrideSetting{"view.prospector","View","Prospector's wash","prospector washing station gold panning pan screening table riverbank box",
+        "Place a screening table, gold pan and wooden box on a low riverbank. Requires shallow water and enough dry ground away from bridges, landings and room entrances.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.prospector;},
+        +[](OverrideView &v,double x){v.creekStyles.prospector=bool(x);}},
     OverrideSetting{"view.dry_lakes","View","Dry lake beds","creek wash basin mud shoreline gravel sand",
         "Some creeks widen into a dry basin just inside a room. Switch off to keep only the narrow channel. Basins use the same A+ or B surface and stay clear of room centers, roads and water.",
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
@@ -341,6 +376,13 @@ Json viewJson(const OverrideView &v) {
     if (v.passageScenery!=PassageScenery::Original) result["passage_scenery"]=int(v.passageScenery);
     if (!v.creekStyles.erosion) result["creek_erosion"]=false;
     if (!v.creekStyles.driedMud) result["creek_dried_mud"]=false;
+    if (!v.creekStyles.continuousCreeks) result["continuous_creeks"]=false;
+    if (!v.creekStyles.mineApproach) result["mine_approach"]=false;
+    if (!v.creekStyles.floodDebris) result["flood_debris"]=false;
+    if (!v.creekStyles.wagonWreck) result["wagon_wreck"]=false;
+    if (!v.creekStyles.wateringStop) result["watering_stop"]=false;
+    if (!v.creekStyles.overnightCamp) result["overnight_camp"]=false;
+    if (!v.creekStyles.prospector) result["prospector"]=false;
     if (!v.creekStyles.cliffStones) result["cliff_stones"]=false;
     if (!v.creekStyles.riverbankStones) result["riverbank_stones"]=false;
     if (!v.creekStyles.riverbankPlants) result["riverbank_plants"]=false;
@@ -377,6 +419,13 @@ OverrideView readView(Json j) {
     };
     readSwitch("creek_erosion",v.creekStyles.erosion);
     readSwitch("creek_dried_mud",v.creekStyles.driedMud);
+    readSwitch("continuous_creeks",v.creekStyles.continuousCreeks);
+    readSwitch("mine_approach",v.creekStyles.mineApproach);
+    readSwitch("flood_debris",v.creekStyles.floodDebris);
+    readSwitch("wagon_wreck",v.creekStyles.wagonWreck);
+    readSwitch("watering_stop",v.creekStyles.wateringStop);
+    readSwitch("overnight_camp",v.creekStyles.overnightCamp);
+    readSwitch("prospector",v.creekStyles.prospector);
     readSwitch("cliff_stones",v.creekStyles.cliffStones);
     readSwitch("riverbank_stones",v.creekStyles.riverbankStones);
     readSwitch("riverbank_plants",v.creekStyles.riverbankPlants);

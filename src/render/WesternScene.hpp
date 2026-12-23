@@ -2,6 +2,7 @@
 #include "core/VisualSettings.hpp"
 #include "render/CanyonContact.hpp"
 #include "render/CanyonLantern.hpp"
+#include "render/CanyonProps.hpp"
 #include "render/CanyonRiverMotion.hpp"
 #include "render/CanyonWater.hpp"
 #include "render/GroundSurface.hpp"
@@ -95,6 +96,18 @@ class WesternScene {
     void setVegetationDensity(int percent);
     void setCliffExtension(bool enabled) { extendCliffs_ = enabled; }
     void setPassageScenery(PassageScenery mode, CreekStyles styles) {
+        // The prop groups have no terrain footprint. Only its static shadows need refreshing.
+        if (creekStyles_.mineApproach != styles.mineApproach || creekStyles_.wagonWreck != styles.wagonWreck ||
+            creekStyles_.floodDebris != styles.floodDebris || creekStyles_.prospector != styles.prospector ||
+            creekStyles_.overnightCamp != styles.overnightCamp || creekStyles_.wateringStop != styles.wateringStop) {
+            creekStyles_.wateringStop = styles.wateringStop;
+            creekStyles_.overnightCamp = styles.overnightCamp;
+            creekStyles_.prospector = styles.prospector;
+            creekStyles_.wagonWreck = styles.wagonWreck;
+            creekStyles_.floodDebris = styles.floodDebris;
+            creekStyles_.mineApproach = styles.mineApproach;
+            lighting_.invalidate();
+        }
         if (passageScenery_ == mode && creekStyles_ == styles) return;
         passageScenery_ = mode;
         creekStyles_ = styles;
@@ -108,6 +121,7 @@ class WesternScene {
     void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) { lighting_.setFireLights(lights,camp); }
     void setVisualStyle(VisualStyle style) { lighting_.setVisualStyle(style); }
     void setGroundDetail(bool enabled) {
+        if (ground_.enabled != enabled) lighting_.invalidate();
         ground_.enabled = enabled;
     }
     void draw(Vector3 focus,double sceneTime=0);
@@ -176,6 +190,7 @@ class WesternScene {
     bool extendCliffs_ = true;
     PassageScenery passageScenery_ = VisualSettings{}.passageScenery;
     CreekStyles creekStyles_;
+    CanyonProps canyonProps_;
     int backgroundCliffLift_ = VisualSettings::MaxBackgroundCliffLift;
     PlayerOcclusion occlusion_;
     struct TerrainChunk {
@@ -201,12 +216,16 @@ class WesternScene {
     Mesh riverDetails_{};
     double riverTime_=-1;
     void clearTerrain();
-    void generateCanyon(const Arena &arena, std::vector<GroundDeposit> &deposits);
+    struct GroundPlan {
+        CanyonTrailDetail trails;
+        size_t beforeBend = 0;
+    };
+    void generateCanyon(const Arena &arena, GroundPlan &plan);
     void drawTerrain(Vector3 focus,double sceneTime);
     void updateTerrainOcclusion();
     void updateDrawState(Vector3 focus);
     void drawTerrainOutlines();
-    void generate(const Arena &arena, std::vector<GroundDeposit> &deposits);
+    void generate(const Arena &arena, GroundPlan &plan);
     void generateRoomDecorations(const Arena &arena);
     void applyVegetationDensity();
     void drawBatches(bool transparent);

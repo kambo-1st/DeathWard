@@ -380,11 +380,58 @@ Open **Esc → Game Tuning → View → Scenery**, or search for **creek**. New 
 | Off | On | Every creek has cracked clay. |
 | Off | Off | Clear creek tint and gravel. Keep the same landslide. |
 
-**Dry lake beds** lets some creeks widen into a small basin at one room edge. Turn it off to leave the underlying creek in place. The channel and basin avoid wagon tracks, rivers and the middle of the room. Search **creek** in the **View** tab to see all three checkboxes together.
+**Dry lake beds** lets some creeks widen into a small basin at one room edge. Turn it off to leave the underlying creek in place. The channel and basin avoid wagon tracks, rivers and the middle of the room. Search **creek** in the **View** tab to find the channel, bend and basin controls.
 
-Use **Apply changes** to see a change on the current floor. **Dry creek beds** skips slides and by default selects roughly one in three eligible trails, up to three creeks per floor. No two share a room. **Landslides** shows only rockfalls, and **Original** disables all passage scenery. Ground detail controls the tint and cracks. Gravel remains visible with Ground detail off.
+Use **Apply changes** to see a change on the current floor. **Dry creek beds** skips slides and by default selects roughly one in three eligible trails, up to three creeks per floor. Separate creeks never share a room. A single creek can follow two connected passages. **Landslides** shows only rockfalls, and **Original** disables all passage scenery. Ground detail controls the tint and cracks. Gravel remains visible with Ground detail off.
 
-**Save** and **Open** retain three optional View booleans, `view.creek_erosion`, `view.creek_dried_mud` and `view.dry_lakes`. All default to on. The `view.passage_scenery` values 4–6 select Creeks and slides, Dry creek beds and Landslides. Existing v3 profiles with 0 or an omitted passage setting retain Original. IDs 1–3 keep the historical C1 previews.
+**Save** and **Open** retain `view.creek_erosion`, `view.creek_dried_mud`, `view.continuous_creeks` and `view.dry_lakes`. All default to on. The `view.passage_scenery` values 4–6 select Creeks and slides, Dry creek beds and Landslides. Existing v3 profiles with 0 or an omitted passage setting retain Original. IDs 1–3 keep the historical C1 previews.
+
+#### Continuous dry creeks
+
+**Esc → Game Tuning → View → Scenery → Continuous dry creeks** defaults to **On**. Press **Apply changes** to update the current floor. Off restores the original creek endings and leaves any dry lake, landslide and Wind arch in place.
+
+On suitable floors, the first creek curves around the outside of a clearing and follows a second passage. Both sections share one surface and count as one creek. The bend needs two dry passages around a corner, away from room centers, roads and water. If the wider turn cannot fit, the generator tries a tighter one. If neither fits, it keeps the original channel.
+
+Use **Creeks and slides** or **Dry creek beds** with at least one creek surface enabled. On seed 26 look in room 2 between rooms 8 and 6. On seed 42 look in room 6 between rooms 2 and 5. To jump there, press **M**, enable **Dev Reveal Map**, select the room and press **T**.
+
+**Save** writes `"continuous_creeks": false` under `settings.view` when disabled. **Open** and `--overrides` both restore it. Profiles without this key inherit On. The setting leaves the selected passage mode and creek limit intact.
+
+#### Mine approach
+
+Go to **Esc → Game Tuning → View → Scenery → Mine approach**. The default is **On**. Use **Apply changes** to show or hide the mining equipment on the current floor. **Save** records `"mine_approach": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. An omitted key uses On.
+
+On floor three of seed 19, look for the gold pan in room 6, then stacked timber and a lantern in room 8. Seed 10 has the timber stack in room 7. [The two Windows launchers](canyon_realism_plan.md#f4-mine-approaches) start from separate paused checkpoints. Press **Esc** to resume.
+
+Each group needs flat ground beside a cliff along a public approach to a rail yard. The props fade when they obscure the player and do not block movement or shots. The decorative ore cart and hoist have been removed. The smaller moving cart in the clearing is a ranged enemy. The switch leaves the boss room and its rails alone. Isolated decorative rail segments stay absent from the canyon in both settings.
+
+#### Wagon wreck and flood debris
+
+Open **Esc → Game Tuning → View → Scenery**. Both options default to **On**. Use **Apply changes** to compare in place without rebuilding the floor. Keep **Ground detail** enabled so the road and dry creek surfaces are visible.
+
+| Setting | Where to look | Key under `settings.view` |
+|---|---|---|
+| Wagon wreck | An overturned wagon and spilled sacks outside a sharp bend on the existing wagon road. Try seed 34, room 5. | `wagon_wreck` |
+| Flood debris | A fallen tree with a broken barrel at the edge of a dry creek. Try seed 72, near room 2. Requires an enabled dry creek style. | `flood_debris` |
+
+Each option allows up to one scene per floor. The game skips sites that lack space or level, dry ground. The props are cosmetic and fade when they obscure the player. **Save** records disabled switches as `false`. **Open** and `--overrides` restore each independently. Older profiles inherit both options. See the [comparison and Windows shortcuts](canyon_realism_plan.md#wagon-wreck-and-flood-debris).
+
+#### Riverbank washing station
+
+Try floor 1 of seed 38 in room 2 below the bridge, or seed 34 in room 2 beside the canoe. Look for a sloping screen, gold pan and wooden box. The game places at most one station on a floor and skips banks without enough dry space beside shallow water. See the [matched views and Windows launchers](canyon_realism_plan.md#riverbank-washing-station).
+
+Use **Esc → Game Tuning → View → Scenery → Prospector's wash** and **Apply changes** to show or hide the group in place. The default is **On**. The switch is independent of **Mine approach** and **Ground detail**. **Save** records `"prospector": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. Profiles without this key inherit On.
+
+#### Last night’s camp
+
+Go to **Esc → Game Tuning → View → Scenery → Last night's camp**. Choose **Apply changes** to compare in place. The default is **On**. Look for a folding camp bed and a log with a cup on one end in a dry recess. The planner leaves unsuitable floors alone. This setting is independent of the starting campfire, other scenery switches and ground detail.
+
+**Save** records `"overnight_camp": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. Older profiles inherit On. See the [matched views and Windows launchers](canyon_realism_plan.md#last-nights-camp).
+
+#### Watering stop
+
+Go to **Esc → Game Tuning → View → Scenery → Watering stop** and choose **Apply changes**. The default is **On**. Keep **Ground detail** enabled so the wagon road is visible. Look for a water trough with a hitching post beside the road on dry ground near the river. The game skips the stop if the approach is blocked, the shoulder is too small or the river is too far away.
+
+**Save** records `"watering_stop": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. Older profiles inherit On. See the [matched views and Windows launchers](canyon_realism_plan.md#watering-stop).
 
 #### Riverbank plants
 

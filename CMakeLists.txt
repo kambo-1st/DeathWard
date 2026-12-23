@@ -357,6 +357,19 @@ function(deathward_assets target)
     add_custom_command(TARGET deathward_runtime_assets POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/actor-models"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/gold-pan.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/wood-box.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/mine-timbers.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/wagon-wreck.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/spilled-sacks.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/fallen-tree.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/broken-barrel.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/screening-table.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/camp-bed.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/log-seat.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/camp-cup.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/water-trough.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/hitching-post.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/canoe.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/rifle.glb"
@@ -477,6 +490,18 @@ if(EMSCRIPTEN)
         assets/props/actor-models/canoe.glb assets/props/actor-models/rifle.glb
         assets/props/actor-models/skull.glb assets/props/actor-models/bone.glb assets/props/actor-models/lantern.glb
         assets/props/actor-models/wheel.glb
+        assets/props/actor-models/gold-pan.glb assets/props/actor-models/wood-box.glb
+        assets/props/actor-models/mine-timbers.glb
+        assets/props/actor-models/wagon-wreck.glb
+        assets/props/actor-models/spilled-sacks.glb
+        assets/props/actor-models/fallen-tree.glb
+        assets/props/actor-models/broken-barrel.glb
+        assets/props/actor-models/screening-table.glb
+        assets/props/actor-models/camp-bed.glb
+        assets/props/actor-models/log-seat.glb
+        assets/props/actor-models/camp-cup.glb
+        assets/props/actor-models/water-trough.glb
+        assets/props/actor-models/hitching-post.glb
         assets/props/actor-models/barrel-cactus.glb assets/props/actor-models/flower-cactus.glb
         assets/enemies/mounted-gun/carriage.glb assets/enemies/mounted-gun/receiver.glb assets/enemies/mounted-gun/barrel.glb
         assets/familiars/fly-helpers/defensive-bumblebee.glb assets/familiars/fly-helpers/blue-honeybee.glb assets/pickups/collectible-models/eye-lamp.glb

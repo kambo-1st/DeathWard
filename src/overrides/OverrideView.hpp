@@ -46,6 +46,13 @@ struct OverrideView {
             key+="/passages-"+std::to_string(int(passageScenery));
         if (!creekStyles.erosion) key+="/no-erosion";
         if (!creekStyles.driedMud) key+="/no-mud";
+        if (!creekStyles.continuousCreeks) key+="/no-continuous-creeks";
+        if (!creekStyles.mineApproach) key+="/no-mine-approach";
+        if (!creekStyles.floodDebris) key+="/no-flood-debris";
+        if (!creekStyles.wagonWreck) key+="/no-wagon-wreck";
+        if (!creekStyles.wateringStop) key+="/no-watering-stop";
+        if (!creekStyles.overnightCamp) key+="/no-overnight-camp";
+        if (!creekStyles.prospector) key+="/no-prospector";
         if (!creekStyles.cliffStones) key+="/no-cliff-stones";
         if (!creekStyles.riverbankStones) key+="/no-bank-stones";
         if (!creekStyles.riverbankPlants) key+="/no-bank-plants";
