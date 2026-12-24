@@ -678,7 +678,69 @@ void vistaDistribution(int first,int last) {
     }
 }
 
+void connectedValleys() {
+    using Yard=CanyonHomestead;
+    VistaSettings options;
+    options.scale=VistaScale::Wide;
+    for(int seed:{43,100,87,42,72}) {
+        const auto sim=canyon(seed,1.1f,7,9);
+        const auto &a=sim.arena;
+        const auto &view=*a.canyon->basin();
+        options.join=false;
+        const auto old=CanyonVista::plan(a,view,options);
+        options.join=true;
+        const auto sites=CanyonVista::plan(a,view,options);
+        check(old.size()==sites.size(),"a valley join changed the number of openings");
+        for(size_t i=0;i<sites.size();++i) {
+            const auto &site=sites[i];
+            check(!old[i].valley && site.kind==old[i].kind && site.room==old[i].room &&
+                  distance(site.lip,old[i].lip)==0 && site.scale==old[i].scale &&
+                  site.bed()==old[i].bed(),"a shared valley changed an existing site");
+            check(site.valley.has_value()==(seed==43 || seed==100),"wrong shared valley eligibility");
+        }
+        if(sites.size()!=2 || !sites.front().valley)continue;
+        const auto &link=*sites.front().valley;
+        check(link.safe(a,view) && link.river==(seed==43),"unsafe terrain or water mismatch");
+        for(float d=0;d<link.length;d+=.25f) {
+            const auto p=link.position(d);
+            const auto &site=sites[sites[1].covers(p)?1:0];
+            const auto q=site.local(p);
+            auto hit=site.contact(view,q.x,q.z);
+            check(hit.hit && std::abs(hit.point.y-site.bed())<.05f,"break across shared valley floor");
+        }
+        if(link.river) {
+            const auto &from=sites[link.source],&to=sites[1-link.source];
+            check(from.span()==1.125f && to.span()==1.125f && from.bed()==CanyonVista::Floor,
+                  "wide valley should give more room at the same depth");
+            const auto rows=Yard::riverRows(from,to);
+            const auto path=Yard::joinedCourse(rows,6.1f*from.span(),1.9f*to.span());
+            check(path.back().along>link.length+35,"shared stream misses an overlook");
+            for(size_t i=1;i<rows.size();++i) {
+                const auto &l=rows[i-1],&r=rows[i];
+                auto forward=sub(r.p,l.p);
+                check(length(forward)<1.25f && Vector3CrossProduct(forward,r.half).y>0 &&
+                      Vector3CrossProduct(forward,l.half).y>0,"folded stream");
+                if(!link.covers(r.p))continue;
+                const auto &site=to.covers(r.p)?to:from;
+                const auto q=site.local(r.p);
+                auto hit=site.contact(view,q.x,q.z);
+                check(hit.hit && std::abs(hit.point.y-site.bed())<.05f,"dry gap in shared stream");
+            }
+        }
+        auto shut=options;
+        shut.limit=1;
+        const auto single=CanyonVista::plan(a,view,shut);
+        check(single.size()==1 && !single[0].valley,"valley left behind at one vista");
+        shut.limit=2;
+        shut.enabled.fill(false);
+        shut.enabled[size_t(VistaKind::Mine)]=shut.enabled[size_t(VistaKind::Canyon)]=true;
+        const auto split=CanyonVista::plan(a,view,shut);
+        check(split.size()==2 && !split[0].valley && !split[1].valley,"joined unequal valley depths");
+    }
+}
+
 void openVistas() {
+    connectedValleys();
     // Opposite windings must agree on every new ledge crossing. A gap
     // between sectors would expose the hidden plane beneath the wash.
     const Vector3 a{0,CanyonVista::Floor,0},b{10,.55f,0};

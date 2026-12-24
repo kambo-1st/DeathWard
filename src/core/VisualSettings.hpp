@@ -31,19 +31,20 @@ struct TrailTuning {
     }
 };
 enum class VistaKind { Cabin, Ranch, Mine, Oasis, Canyon, Count };
-enum class VistaScale { Original, Intimate, Expansive, Varied };
+enum class VistaScale { Original, Intimate, Expansive, Varied, Wide };
 struct VistaSettings {
     int limit = 2;
     int chance = 100;
     std::array<bool, size_t(VistaKind::Count)> enabled{true,true,true,true,true};
     VistaScale scale = VistaScale::Original;
+    bool join = false;
     bool ridges = false;
     bool eagle = true;
     bool chimney = true, horses = true, windmill = true, campfire = true;
     bool defaultLife() const { return chimney && horses && windmill && campfire; }
     bool valid() const {
         return limit>=1 && limit<=2 && chance>=0 && chance<=100 &&
-               scale>=VistaScale::Original && scale<=VistaScale::Varied;
+               scale>=VistaScale::Original && scale<=VistaScale::Wide;
     }
     bool operator==(const VistaSettings &) const = default;
 };
@@ -88,7 +89,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 30) || settings.vegetation < 0 ||
+        (version < 1 || version > 31) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -178,7 +179,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     if(version>=28 && !(file >> settings.creekStyles.vistas.ridges))return {};
     if(version>=29) {
         int scale;
-        if(!(file >> scale))return {};
+        if(!(file >> scale) || (version<31 && scale>int(VistaScale::Varied)))return {};
         settings.creekStyles.vistas.scale=VistaScale(scale);
         if(!settings.creekStyles.vistas.valid())return {};
     }
@@ -186,6 +187,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
         auto &v=settings.creekStyles.vistas;
         if(!(file >> v.chance) || !v.valid())return {};
     }
+    if(version>=31 && !(file >> settings.creekStyles.vistas.join))return {};
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
@@ -204,7 +206,8 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
     const auto &v=settings.creekStyles.vistas;
-    const int version = v.chance!=100 ? 30 :
+    const int version = v.join || v.scale==VistaScale::Wide ? 31 :
+                        v.chance!=100 ? 30 :
                         v.scale!=VistaScale::Original ? 29 :
                         v.ridges ? 28 :
                         !v.defaultLife() ? 26 :
@@ -283,6 +286,7 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     if(version>=28)file << v.ridges << '\n';
     if(version>=29)file << int(v.scale) << '\n';
     if(version>=30)file << v.chance << '\n';
+    if(version>=31)file << v.join << '\n';
     file.close();
     if (!file)
         return false;

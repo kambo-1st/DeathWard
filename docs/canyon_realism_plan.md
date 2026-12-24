@@ -12,8 +12,8 @@ This plan records the 21–22 December 2026 brainstorm and the work that followe
 | 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. Check how well a single formation reads across several rooms. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
 | 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
-| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors. [Review frequency](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) before changing the master switch, which stays off. |
-| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. Resume at D2 after the vista work. |
+| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors at `6471ae9b`. [Wider, connected valleys](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) accepted. Open vistas remains off by default. |
+| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. D2 Dry river basin is next. |
 | 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Proposed. Separate from the existing elevated rooms. |
 
 ## A. Organic room boundaries
@@ -172,9 +172,9 @@ The first version had sparse pairs with arms often hidden at 45°. This revision
 
 All six Windows views and five of six Linux views restored exactly after switching the setting off. On Linux seed 72, one green channel differed by 1/255 at pixel (799, 702) on two runs. The [original](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/0-a0.png) and [restored](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/restored-a0.png) frames are preserved.
 
-### D2 · Dry river basin · paused for vistas
+### D2 · Dry river basin · next
 
-**Resume here after E10.** The current generator already adds small scalloped lake beds to some approved channels. Preserve those beds, their frequency and size controls and the F3 creek bend. Give one suitable clearing a more distinct identity using a broader deposit on the sandy edge. Keep this experiment independently switchable and exportable.
+**Proposed.** The current generator already adds small scalloped lake beds to some approved channels. Preserve those beds, their frequency and size controls and the F3 creek bend. Give one suitable clearing a more distinct identity using a broader deposit on the sandy edge. Keep this experiment independently switchable and exportable.
 
 Follow one accepted dry creek into a shallow fan of gravel and cracked mud near a room edge. Leave the centre, wagon road, actual water and approach lanes clear. Keep the existing A+ and B colours and avoid changing collision height.
 
@@ -282,6 +282,32 @@ Each save enables Open vistas at its seed's threshold with a cap of two. The loc
 **Verification.** [Seven Linux tests passed](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/tests.log). [Windows and Linux checks](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/verify.log) covered seeds 42, 43 and 72 across six settings. All 10,080 targeting comparisons and eight save reloads passed. The encoded simulation matched after excluding the View override. Closing all sites removed the vista shadows, streams and actors. Of [84 image pairs expected to match](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/pixels.tsv), 67 matched exactly. The other 17 differed by one colour level in at most ten pixels per pair, including some Linux boss frames. [All four launchers](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/launchers.log) passed their asset and private-copy checks. The [browser review](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/gallery.log) decoded all 66 captures.
 
 To repeat the full scan from the repository root, run `/home/kambo/workspace/DeathWard/build/deathward_canyon_travel_tests --vista-distribution 1 100`. The regular vista test checks the same rules on a smaller sample. Next after review is **D2 · Dry river basin**.
+
+### Wider and connected valleys · 24 December 2026
+
+**Accepted on 24 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) at `E:\Roughshod\canyon-transfer\vista-join\Compare.html`. Start with **43 · Ranch and cabin → Overhead**. Press **1** for the E10 terrain, **2** for Wide and **3** to enable connections too. Press **S** to drag a divider across the image. The gallery also includes both player views, a side angle and boss-room controls.
+
+**Wide** increases the outer opening from 48 to 54 world units and its reach from 41 to 45.875. The bed stays at its original depth. Each site can fall back to its previous size independently. **Join nearby vistas** is a separate live [Game Tuning setting](short_development_mode.md#open-vistas). Existing profiles keep Original scale and separate sites. The switches and private review saves leave the original gameplay graph, targeting mesh and encounter boundaries intact.
+
+After both sites are chosen, the renderer checks whether their facing directions, depth and separation support a shared lower valley. The proposed cut must stay inside the surveyed sandstone and clear rooms, routes, both river types, hidden entrances and raised shelves. If it fits, both ends use the same height field across the dividing ridge. A wet pair uses one spring and a continuous strip of water with downstream highlights. Beside a mine, the stream ends in a pool and the shared bank continues dry. The shared valley remains inaccessible.
+
+| Windows launcher | What to inspect |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-join\Play Ranch 43.cmd` | Room 2, upstream waterfall and windmill |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Cabin 43.cmd` | Room 6, lower bend of the same creek |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Ranch 100.cmd` | End of the wet bank beside the dry wash |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Mine 100.cmd` | The mine side of the same valley |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Cabin 72.cmd` | A single tight site that retains Original |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Ranch 87.cmd` | Two incompatible sites retain the dividing cliffs |
+| `E:\Roughshod\canyon-transfer\vista-join\Play Oasis 87.cmd` | Check the wider oasis on the opposite side |
+
+**Coverage.** In [the 104 two-site floors from E10](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/pairs.csv), 159 of 208 openings had room to widen. Twenty pairs joined, including 11 continuous creeks. The remaining 84 kept their dividing rock. The sweep sampled the shared bed and water centre lines and checked the orientation of the water strips. It found no breaks or reversed sections. The subsequent seed 100 review exposed a pointed end on the dry side. The final version rounds the terminal pool. This change only affects a wet bank joined to a dry one.
+
+**Verification.** [All seven focused tests passed](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/tests-last.log). Rechecking the nine mixed pairs after rounding the pool reproduced the same placements and terrain checks. [Native runs](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/verify.log) covered Windows seeds 43, 72, 87 and 100 plus Linux seed 43. All 4,536 targeting comparisons and nine save reloads passed. The encoded simulation matched after excluding the View override. Ten of [13 control image pairs](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/pixels.csv) matched exactly. The others differed by a single colour level in one or two pixels. Seed 72 initially seemed likely to widen. The placement check confirmed it had to retain the original bank. The [browser checks](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/gallery.log) covered 111 captures in 37 matched triples and all [seven Windows launchers](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/launchers.log) passed their asset and private-copy checks.
+
+**Windows preview repair.** The final pool change invalidated five preview saves for seeds 43, 72 and 87. The original launcher checks verified files and copies but missed the build mismatch. After a rebuild, regenerate all preview saves with the matching Windows review executable. The [seven launcher checks](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/startup/verified.log) now check the saved build ID against the executable. An [old checkpoint failed that check](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/startup/rejected.log) as expected. Running [Play Ranch 43.cmd](/mnt/e/Roughshod/canyon-transfer/vista-join/Play%20Ranch%2043.cmd) opened [the paused ranch on floor 1](/mnt/e/Roughshod/canyon-transfer/vista-join/Checks/startup/game.png). Each launch writes `E:\Roughshod\canyon-transfer\vista-join\sessions\<session>\game.log` and shows the log path if startup fails.
+
+To recreate the seven Windows launchers after exporting the checkpoints, run `python3 /home/kambo/workspace/DeathWard/scripts/vista-join-launchers.py /mnt/e/Roughshod/canyon-transfer/vista-join` in WSL. The generated files matched all seven tested launchers byte for byte. The executable, saves and review images stay on E:.
 
 ### Five landscapes · 24 December 2026
 
@@ -590,7 +616,8 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | View → Scenery → Open vistas | Off | Apply live and export. The creek valley requires a suitable outer wall. |
 | View → Vista scenes → Vista chance | 100% | Apply live and export. One seeded threshold per floor, from 1 to 100. Set 0% to close every overlook. |
 | View → Vista scenes → Vistas per floor | 2 | Apply live and export. A cap of 1 keeps the first suitable site. |
-| View → Vista scenes → Valley scale | Original | Apply live and export. Requires Open vistas. |
+| View → Vista scenes → Valley scale | Original | Apply live and export. Wide keeps the original valley depth. |
+| View → Vista scenes → Join nearby vistas | Off | Apply live and export. Requires two compatible sites. |
 | View → Vista scenes → Continuous sandstone | Off | Apply live and export. Requires Open vistas. |
 | View → Scenery → Watering stop | On | Apply live and export independently. Requires Ground detail, a wagon road and nearby river water. |
 | View → Scenery → Last night's camp | On | Apply live and export independently. Requires a sheltered dry recess. |

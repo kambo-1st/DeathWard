@@ -62,6 +62,16 @@ vec2 vistaLocal(vec3 position, int index) {
     return vec2(dot(d,vec2(-frame.w,frame.z)),dot(d,frame.zw));
 }
 float vistaVisibility(vec3 position, vec3 n) {
+    if(vistaCount>2) {
+        // The middle of a shared valley can be outside either original
+        // rectangle. Use the nearer bake and blend across the watershed.
+        vec2 d0=vistaLocal(position,0)-vec2(0.,vistaLimits[0].z*.45);
+        vec2 d1=vistaLocal(position,1)-vec2(0.,vistaLimits[1].z*.45);
+        float w=smoothstep(-3.,3.,length(d0)-length(d1));
+        float a=(vistaShadowEnabled & 1)!=0 ? vistaSample(vistaDepth,vistaVP,position,n) : 1.;
+        float b=(vistaShadowEnabled & 2)!=0 ? vistaSample(vistaDepth2,vistaVP2,position,n) : 1.;
+        return mix(a,b,w);
+    }
     if(vistaCount>1) {
         vec2 p=vistaLocal(position,1);
         if(abs(p.x)<vistaLimits[1].x && p.y>0. && p.y<vistaLimits[1].z)
@@ -78,9 +88,9 @@ in vec3 tint;
 in float shore;
 uniform sampler2D texture0;
 uniform int terrainUnderlay;
-uniform vec4 vistaFrame[2];
+uniform vec4 vistaFrame[3];
 uniform int vistaCount;
-uniform vec3 vistaLimits[2];
+uniform vec3 vistaLimits[3];
 uniform vec2 canyonFloorUV;
 uniform int terracedCliffs;
 uniform int linearTrestle;
@@ -202,6 +212,48 @@ void main() {
     finalColor=playerOcclusionSurface(world,vec4(color,1.));
 }
 )GLSL";
+// Carry the same clumps of scrub across the connecting wash. Test each
+// root against the carved surface and both wet banks before placing it.
+void dressValley(const CanyonVista &site,const CanyonAppearance &view,
+                 const std::vector<CanyonHomestead::Row> &rows,
+                 CanyonHomestead &yard,CanyonCrossing::Section &bank,
+                 const std::vector<PitTriangle> &rock) {
+    using Yard=CanyonHomestead;
+    const auto &valley=*site.valley;
+    CliffRandom rng{uint32_t(view.seed)^0x56414c45u};
+    auto draw=[&]{return float(rng());};
+    for(float d=8;d<valley.length-7;d+=3.4f+draw()*1.7f) {
+        const float side=draw()>.42f?1.f:-1.f;
+        auto p=valley.position(d,side>0 ? 6+draw()*4 : -2-draw()*2);
+        if(!rows.empty()) {
+            const auto &r=*std::min_element(rows.begin(),rows.end(),[&](const auto &a,const auto &b) {
+                return planarDistance(a.p,p)<planarDistance(b.p,p);
+            });
+            p=add(r.p,mul(valley.outside,side*(length(r.half)+1.4f+draw()*2)));
+        }
+        for(int i=0;i<13;++i) {
+            const auto pt=add(p,{3.4f*draw()-1.7f,0,3.4f*draw()-1.7f});
+            if(std::any_of(rows.begin(),rows.end(),[&](const auto &r) {
+                return planarDistance(pt,r.p)<length(r.half)*1.23f+.45f;
+            }))continue;
+            const auto local=site.local(pt);
+            auto hit=site.contact(view,local.x,local.z);
+            if(!hit.hit || hit.normal.y<.83f || std::abs(hit.point.y-site.bed())>.04f)continue;
+            if(i<6) {
+                const auto kind=i==0 && side>0 ? (valley.river ? Yard::Sapling : Yard::Cactus)
+                                              : i==1 ? Yard::Bush : i==2 ? Yard::Shrub : Yard::Grass;
+                const float size=.57f+.38f*draw();
+                yard.pieces.push_back({kind,{local.x,site.bed()-.055f*size,local.z},draw()*2*Pi,size});
+            } else {
+                const float yaw=draw()*2*Pi, size=i==6?.72f+.5f*draw():.14f+.3f*draw();
+                const auto tint=cliffPalette(draw()<.5 ? 0xb9502e : 0xe78646);
+                auto at=[&](Vector3 q) {return add(hit.point,rotateY(mul(q,size),yaw));};
+                for(const auto &[a,b,c]:rock)bank.add(at(a),at(b),at(c),tint);
+            }
+        }
+    }
+}
+
 } // namespace
 void WesternScene::clearTerrain() {
     vistas_.clear();
@@ -378,8 +430,10 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     };
     if(creekStyles_.openVistas)
         vistas_=CanyonVista::plan(arena,*canyonAppearance_,creekStyles_.vistas);
+    const CanyonValley *valley=hasVista() && vistas_.front().valley ? &*vistas_.front().valley : nullptr;
     auto vistaAt=[&](Vector3 p)->const CanyonVista* {
         for(const auto &site:vistas_)if(site.covers(p))return &site;
+        if(valley && valley->covers(p))return &vistas_.front();
         return nullptr;
     };
     if(hasVista()) {
@@ -519,7 +573,11 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                 mesh.normals[3 * vertex + 1] = normal.y;
                 mesh.normals[3 * vertex + 2] = normal.z;
                 auto coord=uv;
-                if(channel && size_t(vertex/3)<streamFaces) {
+                if(!channel && size_t(vertex/3)<streamFaces) {
+                    // Two triangles per strip, in left/right bank order.
+                    constexpr float edges[]={-1.23f,-1.23f,1.23f,-1.23f,1.23f,1.23f};
+                    coord={-7.f,edges[vertex%6]};
+                } else if(channel && size_t(vertex/3)<streamFaces) {
                     const auto q=channel->local(p);
                     coord={-7.f,(q.z-channel->stream(q.x))/channel->streamWidth(q.x)};
                 } else if(streamFaces || (dynamic && gain)) {
@@ -618,14 +676,20 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     const Vector3 a{left,sandHeight,back}, b{junction?std::max(205.f,right):right,sandHeight,back},
         c{left,sandHeight,junction?std::max(205.f,front):front}, d{b.x,sandHeight,c.z};
     if (hasVista()) {
-        Vector3 limits[2]{};
-        const int count=int(vistas_.size());
-        Vector4 frames[2]{};
+        Vector3 limits[3]{};
+        int count=int(vistas_.size());
+        Vector4 frames[3]{};
         for(int i=0;i<count;++i) {
             const auto &v=vistas_[i];
             const auto cut=v.opening();
             limits[i]={cut.max.x,cut.min.z,cut.max.z};
             frames[i]={v.lip.x,v.lip.z,v.outward.x,v.outward.z};
+        }
+        if(valley) {
+            const auto p=valley->position(0,(valley->farWidth-valley->nearWidth)*.5f);
+            frames[count]={p.x,p.z,valley->axis.x,valley->axis.z};
+            limits[count++]={(valley->farWidth+valley->nearWidth)*.5f,-CanyonValley::End,
+                             valley->length+CanyonValley::End};
         }
         SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"vistaCount"),&count,SHADER_UNIFORM_INT);
         SetShaderValueV(terrainShader_,GetShaderLocation(terrainShader_,"vistaFrame[0]"),frames,SHADER_UNIFORM_VEC4,count);
@@ -735,28 +799,43 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
             auto bank=vista->outcrops(*canyonAppearance_,rock);
             auto yard=CanyonHomestead::plan(*vista,*canyonAppearance_);
             yard.populate(*vista,*canyonAppearance_,creekStyles_.vistas,vistaLife_);
+            const bool shared=valley && valley->river;
+            std::vector<CanyonHomestead::Row> rows;
+            if(valley && i==valley->source) {
+                if(shared)rows=CanyonHomestead::riverRows(*vista,vistas_[1-i]);
+                dressValley(*vista,*canyonAppearance_,rows,yard,bank,rock);
+            }
             crossingArt::Section blades;
             yard.append(bank,*vista,models,vegetationDensity_,&blades);
             if(!blades.triangles.empty())
                 windRotor_=makeMesh(blades.triangles,false,&blades.colors,&blades.gains);
-            if(!vista->hasWater()) {
+            if(!vista->hasWater() || (shared && i!=valley->source)) {
                 append(bank,true);
                 continue;
             }
             // The ribbon runs under both banks. Terrain depth buries the
             // ends instead of leaving cut edges against the sloping rock.
             crossingArt::Section channel;
-            auto edge=[&](float x,float side) {
-                return CanyonHomestead::bankPoint(*vista,x,side*1.23f);
-            };
-            constexpr float step=CanyonHomestead::BankStep;
-            for(float x=-vista->waterEdge();x<vista->waterEdge();x+=step) {
-                auto a=edge(x,-1), b=edge(x+step,-1), c=edge(x+step,1), d=edge(x,1);
+            auto strip=[&](Vector3 a,Vector3 b,Vector3 c,Vector3 d) {
                 channel.add(a,b,c,WHITE);
                 channel.add(a,c,d,WHITE);
+            };
+            if(shared) {
+                const auto &other=vistas_[1-i];
+                for(size_t j=1;j<rows.size();++j)
+                    strip(rows[j-1].edge(-1.23f),rows[j].edge(-1.23f),
+                          rows[j].edge(1.23f),rows[j-1].edge(1.23f));
+                creek.course=CanyonHomestead::joinedCourse(rows,6.1f*vista->span(),1.9f*other.span());
+            } else {
+                auto edge=[&](float x,float side) {
+                    return CanyonHomestead::bankPoint(*vista,x,side*1.23f);
+                };
+                constexpr float step=CanyonHomestead::BankStep;
+                for(float x=-vista->waterEdge();x<vista->waterEdge();x+=step)
+                    strip(edge(x,-1),edge(x+step,-1),edge(x+step,1),edge(x,1));
+                creek.course=CanyonHomestead::course(*vista);
             }
             const auto strips=channel.triangles.size();
-            creek.course=CanyonHomestead::course(*vista);
             creek.falls=CanyonHomestead::spring(*vista,parts,rock,arena.visualSeed,bank,channel,
                                                 creek.motion,creek.course);
             crossingArt::Section moving;
@@ -765,7 +844,7 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
             creek.time=0;
             append(bank,true);
             auto &stream=terrain_.emplace_back();
-            stream.mesh=makeMesh(channel.triangles,false,&channel.colors,&channel.gains,0,false,0,strips,vista);
+            stream.mesh=makeMesh(channel.triangles,false,&channel.colors,&channel.gains,0,false,0,strips,shared?nullptr:vista);
             auto bounds=GetMeshBoundingBox(stream.mesh);
             stream.bounds={bounds.min,bounds.max};
             stream.elevated=true;

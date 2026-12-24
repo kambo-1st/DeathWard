@@ -17,6 +17,26 @@ struct CanyonVistaLife {
     static constexpr float FireRadius=.54f;
 };
 
+// A dry or watered stretch of valley between two compatible banks. The
+// transverse axis points away from the playable rooms, irrespective of flow.
+struct CanyonValley {
+    Vector3 start, axis, outside;
+    float length, nearWidth, farWidth, phase;
+    bool river;
+    size_t source;
+    static constexpr float End=9;
+    Vector3 position(float d,float offset=0) const {
+        return add(start,add(mul(axis,d),mul(outside,offset)));
+    }
+    bool covers(Vector3 p,float pad=0) const {
+        const auto v=sub(p,start);
+        const float d=dot(v,axis), x=dot(v,outside);
+        return d>=-End-pad && d<=length+End+pad && x>=-nearWidth-pad && x<=farWidth+pad;
+    }
+    float height(Vector3 p,float bed) const;
+    bool safe(const Arena &arena,const CanyonAppearance &view) const;
+};
+
 // A single overlook on the outside of the floor. Local x follows the rim,
 // z increases away from the player. All changes are confined to render data.
 struct CanyonVista {
@@ -26,11 +46,14 @@ struct CanyonVista {
     VistaKind kind=VistaKind::Cabin;
     bool ridges=false;
     VistaScale scale=VistaScale::Original;
+    std::optional<CanyonValley> valley{};
+    float joinedX=0;
     static constexpr float Width = 24, Reach = 41;
     // Keep room, player and prop coordinates in world units. The valley
     // expands from the far edge of the rim, never through the player.
     float span() const {
-        return scale==VistaScale::Intimate ? .8f : scale==VistaScale::Expansive ? 1.25f : 1.f;
+        return scale==VistaScale::Intimate ? .8f : scale==VistaScale::Expansive ? 1.25f :
+               scale==VistaScale::Wide ? 1.125f : 1.f;
     }
     float along(float z) const { return z<=2 || span()==1 ? z : 2+(z-2)*span(); }
     float halfWidth() const { return Width*span(); }
@@ -135,12 +158,14 @@ struct CanyonVista {
         // Resolve sizes only after choosing the original sites. A wider
         // valley must never displace another overlook or alter the seed.
         resize(result,settings.scale,arena,view);
+        if(settings.join && result.size()==2)connect(result,arena,view);
         return result;
     }
 
     bool solid(const CanyonAppearance &view) const;
     static void resize(std::vector<CanyonVista> &sites,VistaScale selection,
                        const Arena &arena,const CanyonAppearance &view);
+    static void connect(std::vector<CanyonVista> &sites,const Arena &arena,const CanyonAppearance &view);
 
     // Reject the whole site if a route, another room, a hidden entrance
     // or either river type needs this part of the outer wall.
@@ -199,6 +224,11 @@ struct CanyonVista {
     float ridgeHeight(float target,float x,float z,float wave) const;
 
     float height(Vector3 p) const {
+        const float localHeight=basinHeight(p);
+        return valley && p.y>.28f && valley->covers(p) ?
+            std::min(localHeight,valley->height(p,bed())) : localHeight;
+    }
+    float basinHeight(Vector3 p) const {
         if (p.y<=.28f || !covers(p)) return p.y;
         const auto q=local(p);
         const float y=q.y;

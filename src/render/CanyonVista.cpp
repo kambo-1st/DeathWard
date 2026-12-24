@@ -22,7 +22,7 @@ void CanyonVista::resize(std::vector<CanyonVista> &sites,VistaScale selection,
             site.scale=((arena.visualSeed ^ i)&1) ? VistaScale::Intimate : VistaScale::Expansive;
     }
     for(auto &site:sites) {
-        if(site.scale!=VistaScale::Expansive)continue;
+        if(site.scale!=VistaScale::Expansive && site.scale!=VistaScale::Wide)continue;
         if(!site.clear(arena,view.surface) || !site.solid(view) ||
            std::any_of(sites.begin(),sites.end(),[&](const CanyonVista &other){
                return &other!=&site && !site.separate(other);
@@ -30,8 +30,106 @@ void CanyonVista::resize(std::vector<CanyonVista> &sites,VistaScale selection,
     }
 }
 
-float CanyonVista::stream(float x) const { return along(channel(x/span())); }
-float CanyonVista::streamWidth(float x) const { return span()*channelWidth(x/span()); }
+bool CanyonValley::safe(const Arena &arena,const CanyonAppearance &view) const {
+    const auto &grid=view.surface;
+    for(float d:{-End,length+End})for(float x:{-nearWidth,farWidth}) {
+        const auto p=position(d,x);
+        if(p.x<grid.x+2 || p.x>grid.x+(grid.width-1)*grid.step-2 ||
+           p.z<grid.z+2 || p.z>grid.z+(grid.depth-1)*grid.step-2)return false;
+    }
+    // The full underlay cut (including its corners) must lie in solid
+    // sandstone. Project the whole face so even a grazing shelf vetoes it.
+    for(const auto &face:view.triangles) {
+        if(face.rock && !face.shelf)continue;
+        float lo=1e8f,hi=-1e8f,in=lo,out=hi;
+        for(const auto p:face.vertices) {
+            const auto v=sub(p,start);
+            const float d=dot(v,axis),x=dot(v,outside);
+            lo=std::min(lo,d);hi=std::max(hi,d);
+            in=std::min(in,x);out=std::max(out,x);
+        }
+        if(hi>=-End-1 && lo<=length+End+1 && out>=-nearWidth-1 && in<=farWidth+1)return false;
+    }
+    for(const auto &path:grid.trails)for(auto p:path)if(covers(p,4))return false;
+    for(const auto &p:grid.road)if(covers(p.position,p.width+2))return false;
+    for(const auto &p:grid.river)if(covers(p.position,p.width+5))return false;
+    for(const auto &link:arena.passages)if(covers(link.from,4)||covers(link.to,4))return false;
+    for(const auto &pit:arena.secretPits)
+        if(covers(mul(add(pit.min,pit.max),.5f),planarDistance(pit.min,pit.max)*.5f+2))return false;
+    for(const auto &r:arena.rooms) {
+        // The diagonal of the room overestimates its extent on the bank
+        // side. Test the actual bounds on both valley axes instead.
+        const auto delta=sub(mul(add(r.bounds.min,r.bounds.max),.5f),start);
+        const auto half=mul(sub(r.bounds.max,r.bounds.min),.5f);
+        auto extent=[&](Vector3 a){return std::abs(a.x)*half.x+std::abs(a.z)*half.z+2;};
+        const auto d=dot(delta,axis),x=dot(delta,outside);
+        if(d> -End-extent(axis) && d<length+End+extent(axis) &&
+           x> -nearWidth-extent(outside) && x<farWidth+extent(outside))return false;
+    }
+    return true;
+}
+
+void CanyonVista::connect(std::vector<CanyonVista> &sites,const Arena &arena,const CanyonAppearance &view) {
+    auto &a=sites[0],&b=sites[1];
+    if(a.bed()!=b.bed() || dot(a.outward,b.outward)<.35f)return;
+    // Meet both streams at existing half-unit cross sections, past the
+    // buildings but before the closed end of either original valley.
+    auto abut=[](const CanyonVista &s,const CanyonVista &other) {
+        return std::copysign(std::round(22*s.span())*.5f,s.local(other.lip).x);
+    };
+    const float x=abut(a,b),y=abut(b,a);
+    auto end=[](const CanyonVista &s,float at){
+        return s.world({at,0,s.hasWater()?s.stream(at):s.along(15.5f)});
+    };
+    const auto p=end(a,x),q=end(b,y);
+    const float span=planarDistance(p,q);
+    if(span<19 || span>65)return;
+    const auto dir=unit(sub(q,p));
+    const auto outside=mul(Vector3{-dir.z,0,dir.x},x<0?1.f:-1.f);
+    if(dot(outside,a.outward)<.55f || dot(outside,b.outward)<.55f)return;
+    const bool wet=a.hasWater() && b.hasWater();
+    const size_t source=x*a.bankSide()<0 ? 0 : 1;
+    for(float margin:{14.f,11.f,8.f}) {
+        CanyonValley join{p,dir,outside,span,margin,24.f,a.phase+b.phase,wet,source};
+        if(!join.safe(arena,view))continue;
+        a.joinedX=x;
+        b.joinedX=y;
+        a.valley=b.valley=join;
+        return;
+    }
+}
+
+float CanyonValley::height(Vector3 p,float bed) const {
+    const auto v=sub(p,start);
+    const float d=dot(v,axis),x=dot(v,outside);
+    const float wind=std::sin(.34f*d+phase)+.52f*std::sin(.76f*d-.61f*x);
+    // Broad sandy bends with unequal walls. Both ends overlap the original
+    // beds. Only displace original vertices, including along sector seams.
+    const float back=farWidth-4.1f+1.75f*wind+1.3f*std::sin(.19f*d+phase);
+    const float front=nearWidth-2.2f+.94f*wind;
+    const float edge=std::min({(back-x)/8.5f,(front+x)/(front*.59f),
+                               (d+End-1)/6.7f,(length+End-1-d)/6.7f});
+    return std::lerp(p.y,bed,std::clamp(edge,0.f,1.f));
+}
+
+float CanyonVista::stream(float x) const {
+    const float u=x/span();
+    const float z=channel(u);
+    if(!valley || valley->river || x*joinedX<=0)return along(z);
+    // Straighten the last few cross sections so the pool has a round lip.
+    return along(std::lerp(z,channel(std::copysign(17.f,u)),fade(14,17,std::abs(u))));
+}
+
+float CanyonVista::streamWidth(float x) const {
+    const float u=std::abs(x)/span();
+    const float width=span()*channelWidth(x/span());
+    if(!valley || valley->river || x*joinedX<=0 || u<14)return width;
+    // A creek meeting a dry mine yard ends in a shallow oval behind the
+    // last outcrop. Keep the final strip nonzero for the shore coordinate.
+    const float t=std::clamp((u-17)/3,0.f,1.f);
+    const float pool=span()*(2.85f+.14f*std::sin(phase))*std::sqrt(1-t*t);
+    return std::lerp(width,std::max(.01f,pool),fade(14,17,u));
+}
 
 float CanyonVista::channel(float x) const {
     const float u=x*bankSide();

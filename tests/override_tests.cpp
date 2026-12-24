@@ -368,8 +368,9 @@ int main(int argc,char**argv){
      check(loadVisualSettings(path)==prefs,"retired bit shifted other scene settings");
  }
  check(original.value("view.vista_scale")==0,"old presets keep the original valley size");
- for (int scale=0;scale<=3;++scale) {
+ for (int scale=0;scale<=4;++scale) {
      auto trial=original;
+     trial.setValue("view.vista_join",scale!=0);
      trial.setValue("view.vista_scale",scale);
      check(OverrideProfile::parse(trial.json())==trial && !viewGame.overridesNeedRebuild(trial),
            "valley scale must survive export and apply live");
@@ -378,7 +379,7 @@ int main(int argc,char**argv){
      check(saveVisualSettings(dir/"depth.cfg",prefs) && loadVisualSettings(dir/"depth.cfg")==prefs,
            "valley scale preference did not round trip");
  }
- for(double bad:{-1.,1.5,4.}) {
+ for(double bad:{-1.,1.5,5.}) {
      auto invalid=oldView;
      invalid["settings"]["view"]["vista_scale"]=bad;
      rejects([&]{OverrideProfile::parse(invalid.dump());},"invalid valley scale in JSON");

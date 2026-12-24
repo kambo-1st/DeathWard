@@ -227,6 +227,78 @@ struct CanyonHomestead {
         return site.world({x,waterLevel(site),site.stream(x)+side*site.streamWidth(x)});
     }
 
+    static void addPoint(std::vector<RiverPoint> &points,
+                         const std::vector<std::pair<Vector3,Vector3>> &banks,
+                         Vector3 p,float clearance) {
+        // layoutFord limits length to 1.9, width to .2 and yaw to .16.
+        // RiverMotion stretches the long axis by at most 1.05.
+        constexpr float halfLength=.95f*1.05f*GlintScale;
+        constexpr float reach=halfLength+.1f*GlintScale*.16f;
+        constexpr float lateral=.1f*GlintScale+halfLength*.16f;
+        for(const auto &[a,edge]:banks) {
+            const auto delta=sub(p,a);
+            const float t=std::clamp(dot(delta,edge)/dot(edge,edge),0.f,1.f);
+            clearance=std::min(clearance,length(sub(delta,mul(edge,t))));
+        }
+        const float radius=clearance-.07f; // interpolation and wet sand
+        const float width=std::max(0.f,std::sqrt(std::max(0.f,radius*radius-reach*reach))-lateral);
+        const float along=points.empty()?0.f:points.back().along+planarDistance(p,points.back().position);
+        points.push_back({p,width,along});
+    }
+    // Build both sections of the old creek and the intervening bend as
+    // one ordered strip. Its rows carry the real banks, so water colour,
+    // downstream motion and foam all agree through the turn.
+    struct Row {
+        Vector3 p,half;
+        Vector3 edge(float side) const {return add(p,mul(half,side));}
+    };
+    static std::vector<Row> riverRows(const CanyonVista &a,const CanyonVista &b) {
+        const auto &valley=*a.valley;
+        const float u=std::copysign(1.f,a.joinedX),v=std::copysign(1.f,-b.joinedX);
+        auto row=[](const CanyonVista &s,float x,float side) {
+            return Row{bankPoint(s,x,0),mul(s.outward,side*s.streamWidth(x))};
+        };
+        std::vector<Row> rows;
+        for(float x=-u*a.waterEdge();u*x<=u*a.joinedX;x+=u*BankStep)rows.push_back(row(a,x,u));
+        const auto first=rows.back(),last=row(b,b.joinedX,v);
+        const auto t0=mul(a.across(),u),t1=mul(b.across(),v);
+        const float handle=std::min(valley.length*.31f,16.f);
+        const auto controlA=add(first.p,mul(t0,handle)),controlB=sub(last.p,mul(t1,handle));
+        auto bend=[&](float t) {
+            const float s=1-t, arc=16*s*s*t*t;
+            auto p=add(add(mul(first.p,s*s*s),mul(last.p,t*t*t)),
+                       add(mul(controlA,3*s*s*t),mul(controlB,3*s*t*t)));
+            const float wave=std::sin(t*8.f+valley.phase);
+            p=add(p,mul(valley.outside,arc*(2.45f+2.35f*wave)));
+            p.y=first.p.y;
+            return p;
+        };
+        const int steps=int(std::ceil(valley.length/BankStep));
+        for(int i=1;i<steps;++i) {
+            const float t=float(i)/steps;
+            const auto dir=unit(sub(bend(t+.001f),bend(t-.001f)));
+            const float width=std::lerp(length(first.half),length(last.half),t)+
+                t*(1-t)*(.7f+1.4f*std::sin(t*18+valley.phase)+.56f*std::cos(t*51));
+            rows.push_back({bend(t),mul({dir.z,0,-dir.x},width)});
+        }
+        for(float x=b.joinedX;v*x<=b.waterEdge();x+=v*BankStep)rows.push_back(row(b,x,v));
+        return rows;
+    }
+    static std::vector<RiverPoint> joinedCourse(const std::vector<Row> &rows,float start,float end) {
+        std::vector<std::pair<Vector3,Vector3>> banks;
+        for(float sign:{-1.f,1.f})for(size_t i=1;i<rows.size();++i) {
+            const auto a=rows[i-1].edge(sign);
+            banks.emplace_back(a,sub(rows[i].edge(sign),a));
+        }
+        std::vector<RiverPoint> points;
+        for(size_t i=0;i<rows.size();++i) {
+            if(i*BankStep<start || (rows.size()-i-1)*BankStep<end)continue;
+            const auto &row=rows[i];
+            addPoint(points,banks,row.p,length(row.half));
+        }
+        return points;
+    }
+
     // Order the channel from the spring to the outlet on either bank.
     // On a bend the nearest shore can be upstream of the highlight. Fit
     // the swept corners against the actual bank segments once at load.
@@ -237,24 +309,10 @@ struct CanyonHomestead {
             const auto a=bankPoint(site,x,side);
             banks.emplace_back(a,sub(bankPoint(site,x+BankStep,side),a));
         }
-        // layoutFord limits length to 1.9, width to .2 and yaw to .16.
-        // RiverMotion stretches the long axis by at most 1.05.
-        constexpr float halfLength=.95f*1.05f*GlintScale;
-        constexpr float reach=halfLength+.1f*GlintScale*.16f;
-        constexpr float lateral=.1f*GlintScale+halfLength*.16f;
         for(float d=0;d<=32.f*site.span();d+=.25f) {
             const float x=site.bankSide()*(13.9f*site.span()-d);
             const auto p=bankPoint(site,x,0);
-            float clearance=site.streamWidth(x);
-            for(const auto &[a,edge]:banks) {
-                const auto delta=sub(p,a);
-                const float t=std::clamp(dot(delta,edge)/dot(edge,edge),0.f,1.f);
-                clearance=std::min(clearance,length(sub(delta,mul(edge,t))));
-            }
-            const float radius=clearance-.07f; // interpolation and wet sand
-            const float width=std::max(0.f,std::sqrt(std::max(0.f,radius*radius-reach*reach))-lateral);
-            const float along=points.empty()?0.f:points.back().along+planarDistance(p,points.back().position);
-            points.push_back({p,width,along});
+            addPoint(points,banks,p,site.streamWidth(x));
         }
         return points;
     }
@@ -265,7 +323,7 @@ struct CanyonHomestead {
                                const std::vector<PitTriangle> &rock,uint64_t seed,
                                Section &bank,Section &water,Motion &motion,
                                const std::vector<RiverPoint> &path) {
-        const auto side=site.bankSide();
+        const float side=site.valley && site.valley->river ? std::copysign(1.f,-site.joinedX) : site.bankSide();
         const auto flow=add(mul(site.across(),-.9165f*side),mul(site.outward,-.4f));
         const Motion::Falls fall{path.front().position,flow,.81f*site.span(),.88f*site.span(),.82f*site.span()};
         const Vector3 across{-flow.z,0,flow.x};
