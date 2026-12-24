@@ -1389,7 +1389,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     if (run.arena.isCanyonJunction())
         postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), CanyonLight::at(run.player.position).sun);
     lighting.beginPrimitives();
-    DrawPlane({camera.target.x, canyon ? -3.f : -.5f, camera.target.z}, {220, 220}, theme.backdrop);
+    // Keep the backdrop under the deepest shelf of the open canyon.
+    const float backdrop=westernScene_.hasVista() ? -16.f : (canyon ? -3.f : -.5f);
+    DrawPlane({camera.target.x, backdrop, camera.target.z}, {220, 220}, theme.backdrop);
     lighting.endPrimitives();
     if (westernScene_.loaded() || westernScene_.terrainReady()) {
         westernScene_.draw(run.player.position,sceneTime);

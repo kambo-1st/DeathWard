@@ -259,6 +259,11 @@ constexpr std::array registry{
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
         +[](const OverrideView &v)->double{return v.creekStyles.wagonWreck;},
         +[](OverrideView &v,double x){v.creekStyles.wagonWreck=bool(x);}},
+    OverrideSetting{"view.open_vistas","View","Open vistas","canyon overlook ravine distant cliffs drop valley",
+        "Preview a deep ravine behind one outer clearing where the ground allows it. The low sandstone rim still blocks travel. Switch off to restore the enclosing cliffs.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.openVistas;},
+        +[](OverrideView &v,double x){v.creekStyles.openVistas=bool(x);}},
     OverrideSetting{"view.watering_stop","View","Watering stop","horse water trough watering stop hitching rail post river wagon road",
         "Place a water trough and hitching post where the wagon road approaches the river. Requires Ground detail and a dry space for a horse. Scenery only.",
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
@@ -380,6 +385,7 @@ Json viewJson(const OverrideView &v) {
     if (!v.creekStyles.mineApproach) result["mine_approach"]=false;
     if (!v.creekStyles.floodDebris) result["flood_debris"]=false;
     if (!v.creekStyles.wagonWreck) result["wagon_wreck"]=false;
+    if (v.creekStyles.openVistas) result["open_vistas"]=true;
     if (!v.creekStyles.wateringStop) result["watering_stop"]=false;
     if (!v.creekStyles.overnightCamp) result["overnight_camp"]=false;
     if (!v.creekStyles.prospector) result["prospector"]=false;
@@ -423,6 +429,7 @@ OverrideView readView(Json j) {
     readSwitch("mine_approach",v.creekStyles.mineApproach);
     readSwitch("flood_debris",v.creekStyles.floodDebris);
     readSwitch("wagon_wreck",v.creekStyles.wagonWreck);
+    readSwitch("open_vistas",v.creekStyles.openVistas);
     readSwitch("watering_stop",v.creekStyles.wateringStop);
     readSwitch("overnight_camp",v.creekStyles.overnightCamp);
     readSwitch("prospector",v.creekStyles.prospector);

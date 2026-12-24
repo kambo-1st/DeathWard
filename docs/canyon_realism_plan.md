@@ -12,7 +12,7 @@ This plan records the 21–22 December 2026 brainstorm and the work that followe
 | 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. Check how well a single formation reads across several rooms. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
 | 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
-| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Proposed. The background height adjustment alone does not open a vista. |
+| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Larger creek valley with a cabin or barn, animated falls and planted banks. Off by default pending visual review. |
 | 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | Proposed. Existing camps and landmarks can supply props. |
 | 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Proposed. Separate from the existing elevated rooms. |
 
@@ -154,6 +154,100 @@ Choose an environmental identity independently of the gameplay role. A shop or a
 ## E. Open vistas
 
 Occasionally let a room open onto a much larger space. Possible views include a deep inaccessible canyon, a distant waterfall, another raised room across a ravine, a far railway bridge or the continuation of a river. Use natural drops and existing collision boundaries to prevent unintended travel. Keep reachable routes visually distinct from distant scenery.
+
+### Matching the playable river · 23 December 2026
+
+**Preview 4** keeps the valley and buildings from preview 3. It is still off by default. [Compare the two creek treatments](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-4\Compare.html`. Press **R** for a side-by-side view with the [playable river at the seed 72 bridge](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Images/river.png). Press **R** again to return to the two creek versions. **Space** switches between the two panels. The gallery uses still frames. The launchers show the moving water.
+
+| Windows launcher | Look for |
+|---|---|
+| `E:\Roughshod\canyon-transfer\open-vistas-4\Play Valley 10.cmd` | Current passing the barn from shadow into sunlight |
+| `E:\Roughshod\canyon-transfer\open-vistas-4\Play Valley 2.cmd` | Opposite direction of flow below the cabin |
+| `E:\Roughshod\canyon-transfer\open-vistas-4\Play Valley 72.cmd` | Waterfall, spray and the bend at the western rim |
+| `E:\Roughshod\canyon-transfer\open-vistas-4\Play Valley 34.cmd` | Shallows along the northern bank |
+
+The first creek used shader stripes that bent with the channel, a broad shallow gradient and static foam. The creek and the playable ford now share `canyonWaterPalette`, the reflections from `layoutFord` and the scene-clock animation in `RiverMotion`. The current runs from the cliff spring toward the outlet on either bank. Moving highlights have straight edges and shrink at the wrap. Eleven streaks descend the rock face and 44 foam pieces bob at the base.
+
+The creek remains inaccessible. Its banks supply a visual depth ramp in place of a playable depth field. The narrower setting uses 71% highlight size, keeps the fixed landscape shadow and limits the orange distance haze over water. Nothing is added to the navigable river, boat routes or collision model.
+
+An [initial corner sweep](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/banks-first.log) found that highlights could cross a bend by up to 0.49 metres. The course now reserves room for the corners using the nearest segment on either bank. [Repeating the 20-second sweep](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/banks.log) sampled 600 poses per seed with no vertices outside the tested banks. The [terrain regression](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/vistas-final.log) checks both directions, corner placement, structures and the closed fallback. [Six Linux comparisons of the playable ford](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/ford.log) across seeds 10, 2 and 72 found four identical frames and two with one pixel differing by one level.
+
+[Renderer checks](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/render.log) verified movement in all three groups of vertices, exact return to the same pose at the same clock time, shadow stability and cleanup when switched off. Seed 10 has 340 highlights, 65 of them pale mint. The canoe and soil suites passed, as did [ford geometry](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/terrain.log). The existing `canyon_river_map` failure on seed 6, 15 rooms at 110%, still reports 22 exposed deep samples behind the playable falls. This predates the vista work. The original river terrain is unchanged.
+
+[Sunlit water samples on seed 72](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/palette.log) show the effect of removing the orange haze over the creek. The most frequent RGB in the sampled patch moved from (95, 120, 115) to (60, 113, 115). The bridge patch measured (49, 109, 114). The art and animation are shared. Local light, depth and shadow still vary by location.
+
+[Windows and Linux checks on seed 10](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/verify10.log) and the corresponding checks on [2](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/verify2.log), [72](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/verify72.log) and [34](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/verify34.log) matched the sites and 252 targeting rays per overlook. Saves reopened successfully. The original view returned exactly on disable, and boss views at normal zoom were identical. [Seed 42](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/verify42.log) stayed closed on both platforms. The [fixed-camera bank sample](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/motion.log) varied by at most four levels in a channel. The [gallery controls](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/browser.log) and [four Windows save copies](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Checks/launchers.log) passed their checks.
+
+### The creek below · 23 December 2026
+
+**Preview 3 is retained for comparison.** [Open the 16 matched views](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-3\Compare.html`. Press **Space** to switch between the previous dry ravine and the new valley, **G** for both, or **Full valley ↗** for a wider view of the current seed. **Play shadow test** shows the approach at 192%.
+
+Each launcher starts a private copy of a short-development save at 165% with the local fight cleared. Walk toward the rim and back. Try a turn with the camera to check the joins.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\open-vistas-3\Play Valley 10.cmd` | Room 6. Look across the bend toward the waterfall, barn and water tower. |
+| `E:\Roughshod\canyon-transfer\open-vistas-3\Play Valley 2.cmd` | Room 5. The cabin porch faces the water. Zoom out to see the two ends of the rim. |
+| `E:\Roughshod\canyon-transfer\open-vistas-3\Play Valley 72.cmd` | Room 6. Check the western ledge against the barn and the far bank. |
+| `E:\Roughshod\canyon-transfer\open-vistas-3\Play Valley 34.cmd` | Room 5. Check the cabin and the northern rim. |
+
+The [flat valley floor](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/area.log), measured from the sand triangles before water and props, is 2.19–2.34 times its previous area across these four seeds. Sandstone shelves frame the bend. Rocks and clumps of plants follow the banks, with sparser growth on dry ground. Vegetation follows the existing density setting. The creek uses the ford's waterfall pieces, angular moving highlights, descending streaks and faceted foam. The foam here is static. The creek and buildings are scenery below the room. They add no routes, boat stops, combat space or changes to playable rivers.
+
+There are two seeded arrangements using the existing Synty assets. A cabin has a porch and woodpile. A barn has a raised water tank. The building and each yard prop must pass a 25-point check for flat, dry ground. Unsupported pieces are skipped. The [terrain tests](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/vista-test.log) found six cabins and three barns across 15 layouts. Six layouts stayed enclosed. Tight zoom can crop the roof. The ends of the rim and how the buildings sit against the cliffs still need visual review.
+
+**Verification.** [Autoplay](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/simulation.log) matched the previous preview through floor completion on seeds 10, 72 and 2. The [locked camera animation check](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/water.log) compares 0 and 1.25 seconds with identical camera and player positions. An earlier pair with different targets was discarded. [Shadow checks](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/shadows.log) and the [seed 10 approach](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/motion.log) found no large jumps in the sampled bank. [Ford, road and override tests](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/related.log) also passed.
+
+Windows and Linux [captures](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/visual.log) matched the sites and 252 targeting rays per active site. Normal boss views were identical. One Windows pixel changed by one level after disabling the view on seed 2 and matched on repeat. A Linux wide boss view on [seed 34](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/visual-repeat34.log) differed by two levels at one pixel and matched on repeat. The [seed 2 repeat](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/visual-repeat2.log) still fails strict equality at the wide angle. [Unchanged-setting controls](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/wide-controls.log) reproduce the same one-level differences at the same pixels. The [gallery](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/browser.log) and [launcher save copies](/mnt/e/Roughshod/canyon-transfer/open-vistas-3/Checks/launchers.log) passed their checks.
+
+### Sandstone and shadows · 23 December 2026
+
+The revised preview uses the same shelf heights, colour bands and ledge proportions as the surrounding canyon. The sand below the drop uses the room's ground texture, grain and soil colour. The ridges curve down from the existing rim. Each adjoining pair of triangles shares the contour cuts even when their edges run in opposite directions. A smoother slope at the lip reduces a long crease visible on seed 72. Some narrow rock facets remain visible at oblique angles.
+
+The original shadow camera followed the player. Its 38-unit coverage ended across the far bank, so moving a few steps could cut a dark wedge out of the sand. The revised renderer draws fixed rock shadows into a separate 1536 × 1536 depth texture once per terrain build on floors with an overlook. Both banks stay in its projection. The rim blends into the existing player shadows. Turning the option off frees the texture.
+
+**Review the revised rim**
+
+- [Compare the first and revised previews](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-2\Compare.html`. The first view shows seed 10 at 192%. **Play shadow test** holds the camera still while cycling through four player positions from 7 to 1.5 metres behind the lip and back. Press Space to switch versions, G to see both, or the arrow keys to change views.
+- `E:\Roughshod\canyon-transfer\open-vistas-2\Play Rim 10.cmd` starts in room 6 near the reported shadow edge. Walk toward the rim and back. The launcher starts at 165%. Zoom to 192% to match the first gallery view.
+- `E:\Roughshod\canyon-transfer\open-vistas-2\Play Rim 2.cmd` faces the wash directly in room 5. Turn around to see the ledges beneath the player.
+- `E:\Roughshod\canyon-transfer\open-vistas-2\Play Rim 72.cmd` looks along the western rim of room 6.
+- `E:\Roughshod\canyon-transfer\open-vistas-2\Play Rim 34.cmd` shows the northern side of room 5 above the wreck.
+
+Each launcher creates a private copy of a development save with the local fight cleared and the preview enabled. In a regular expedition the [live setting](short_development_mode.md#open-vistas) still defaults to Off. Visual approval is pending.
+
+**Checks on the revised rim.** The [fixed-camera test](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/motion.log) measured a 340 × 325 patch of the far bank on seed 10 at 192% zoom. Across four player positions, 12,121 of 110,500 pixels in the first Windows preview varied by more than 32 levels in a colour channel. The revised Windows and Linux captures both had zero such pixels. The largest change was four levels. The original maximum was 65. The figures apply only to the sampled bank.
+
+The [geometry suite](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/vista-test.log) checks shared cuts, projected area, the sand opening and protected areas. An early bend in the near wall dipped under intact sand. Moving that bend away from the rim fixed the failing case. Nine of fifteen layouts opened onto the ravine, and the other six kept their original walls. [Autoplay](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/simulation.log) matched the first preview's full input traces on seeds 10, 72 and 2 through completion at 11,524, 10,957 and 5,258 ticks.
+
+The [renderer test](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/shadows.log) follows the approach and retreat, checks that the depth texture stays allocated during movement and verifies release on disable. The [soil test](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/soil.log) covers all 17 styles with ground detail on and off. The gallery test opened 32 images and exercised the shadow loop. The four Windows launchers passed their private save copy checks.
+
+Windows and Linux [matched the four sites](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/visual.log) and 252 targeting rays per site. Disabling the preview restored the original frame exactly at all four overlooks. Boss views at gameplay zoom matched, and all differences in wide shots lay outside the boss boundaries. The first Windows comparison on seed 42, which has no overlook, failed strict equality on two shrub pixels by at most two colour levels. [Repeated captures with the same setting](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/repeat42-pixels.log) also varied by up to two levels. The [repeat on/off comparison](/mnt/e/Roughshod/canyon-transfer/open-vistas-2/Checks/visual-repeat.log) passed strict equality on both platforms. Evidence is under `E:\Roughshod\canyon-transfer\open-vistas-2\Checks`.
+
+### First dry ravine preview · 23 December 2026
+
+[Open vistas](short_development_mode.md#open-vistas) is an independent, live, exportable switch. Leave it off to retain the accepted enclosing cliffs. This first study covers a deep dry canyon. Distant waterfalls, railway bridges and views into another playable room remain ideas.
+
+The renderer tries nine directions on eligible ground-level outer clearings. It favours the far side of the normal camera and looks for a continuous rock shelf, a clear approach and space behind the lip. It skips the entrance, raised and special rooms, hidden routes, boss room, roads and both river types. It accepts at most one site per floor. The choice depends on the actual generated layout and consumes no gameplay random draws.
+
+The near edge retains the original contact surface. Only the displayed sandstone descends into the ravine, about twelve metres deep. Reusing the floor’s mesa triangles and the Synty rock mesh gives the far side smaller outcrops and debris. Plants rooted on the removed shelves and their attached leaves are hidden as a group. The original room graph, collision field and interaction surfaces remain intact. Toggling the effect restores the same layout without regenerating the floor.
+
+The first version revealed the flat backdrop three metres below ground. The preview moves it beneath the deepest shelf on a floor with a vista. The first rim also hid the valley at gameplay zoom. Narrowing the ledge and keeping some contrast below the normal fog limit made the far wall visible. The 8% background lift elsewhere remains unchanged.
+
+**First Windows preview**
+
+- [16 matched views](/mnt/e/Roughshod/canyon-transfer/open-vistas/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas\Compare.html`. Press Space to switch between the original and the preview, G for both, and the arrows to change cameras.
+- `E:\Roughshod\canyon-transfer\open-vistas\Play Vista 2.cmd` starts facing across the wash in room 5. Try turning the camera halfway around to see the drop back toward the ledge.
+- `E:\Roughshod\canyon-transfer\open-vistas\Play Vista 72.cmd` looks along the western rim of room 6.
+- `E:\Roughshod\canyon-transfer\open-vistas\Play Vista 34.cmd` shows the northern side of room 5.
+- `E:\Roughshod\canyon-transfer\open-vistas\Play Vista 10.cmd` gives an oblique view in room 6.
+
+Each launcher copies a private inspection save with Open vistas enabled and the local encounter cleared. Use `--mute` for silent playback. Seed 42 at 110% room scale shows the fallback in the gallery. No site fits there. At 150% a different shelf qualifies.
+
+**Checks.** Windows and Linux builds passed. Across seeds 2, 10, 34, 42 and 72 at 75%, 110% and 150% room scale, nine layouts had a suitable shelf and six stayed enclosed. The geometry test checks clearance, movement into the rim, the bounds of the sand mask and conflicts with a road or river. The existing wagon and scenery suite passed. The override suite covered all 64 combinations of the five scenes and the vista switch. Linux autoplay with the switch enabled matched the previous gameplay traces through floor completion on seeds 2, 42 and 72 at 5,258, 10,872 and 10,957 ticks.
+
+Both platforms chose the same coordinates on the four preview floors. Each checkpoint reloaded on clear ground, and all 252 scenery picks per site matched across four camera angles. Turning the switch off restored the original gameplay frame exactly. Seed 42 at 110% matched with the switch on and off. The gallery test opened all 32 images and exercised the controls. The launcher checks verified private save copies. The native capture program loaded the saves directly.
+
+The initial sand cut split triangles across the whole floor and shifted the colour of the ground in the seed 34 boss room. The shader now clips just the patch beneath the ravine, keeping the original sand vertices and shore colours. The final gameplay views of all four boss rooms matched pixel for pixel on each platform. At the wider camera setting, seeds 2 and 34 matched across the entire frame. The wide view on seed 10 also sees the neighbouring cliff. On seed 72 one or two pixels near the top changed by one colour level. All differences fell outside the projected boss room bounds. See [visual measurements](/mnt/e/Roughshod/canyon-transfer/open-vistas/Checks/visual.log) and [trace hashes](/mnt/e/Roughshod/canyon-transfer/open-vistas/Checks/simulation.log) in `E:\Roughshod\canyon-transfer\open-vistas\Checks`. Visual approval is pending.
 
 ## F. Environmental continuity
 
@@ -344,6 +438,7 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | View → Scenery → Cliff stone fans and Riverbank stones | Both on | Apply live and export independently |
 | View → Scenery → Continuous dry creeks and Mine approach | Both on | Apply live and export independently |
 | View → Scenery → Wagon wreck and Flood debris | Both on | Apply live and export independently. Both require Ground detail. |
+| View → Scenery → Open vistas | Off | Apply live and export. The creek valley requires a suitable outer wall. |
 | View → Scenery → Watering stop | On | Apply live and export independently. Requires Ground detail, a wagon road and nearby river water. |
 | View → Scenery → Last night's camp | On | Apply live and export independently. Requires a sheltered dry recess. |
 | View → Scenery → Prospector's wash | On | Apply live and export independently. Requires a low bank with wadeable water. |

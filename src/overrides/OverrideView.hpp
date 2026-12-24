@@ -50,6 +50,7 @@ struct OverrideView {
         if (!creekStyles.mineApproach) key+="/no-mine-approach";
         if (!creekStyles.floodDebris) key+="/no-flood-debris";
         if (!creekStyles.wagonWreck) key+="/no-wagon-wreck";
+        if (creekStyles.openVistas) key+="/open-vistas";
         if (!creekStyles.wateringStop) key+="/no-watering-stop";
         if (!creekStyles.overnightCamp) key+="/no-overnight-camp";
         if (!creekStyles.prospector) key+="/no-prospector";

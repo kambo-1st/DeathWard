@@ -4,6 +4,12 @@ Selected assets from the user's `PolygonWestern` Unity project now furnish Death
 
 The library includes 29 source assets: a crate, barrel, sacks, woodpile, lantern, coffin, cart, fence, saloon, jail, church, railway station, water tower, well, straight track, sand ground, two rocks, two cacti, three cliff pieces (wall, cap and pillar), two dry grass patches, two sticks, a cow skull and a small bone pile. A rectangular floor tile samples the original sand mesh's atlas coordinates. A solid sandstone box samples the original cliff atlas in six strata; its six closed faces exactly fill an obstacle collider. Together these produce 31 catalog entries and 36 mesh/material sections sharing one embedded atlas. Sticks are laid flat during conversion for ground debris; source FBXs and textures are preserved.
 
+## Distant homesteads
+
+Run `python3 scripts/export_canyon_homestead.py` from the project root with NumPy and Pillow to rebuild `assets/western/homestead.mesh`. The exporter reads the cabin and barn from `assets/frontier/town.glb`. It uses their first placements in `assets/frontier/town.scene` to retain the attached doors and windows. Yard props and vegetation come from `assets/western/western.glb`.
+
+The distant scenery batch stores positions on a millimetre grid and one flat colour per triangle sampled at its UV centroid. Window glass is opaque at this distance. The source packs and the hub scene remain unchanged.
+
 ## Canyon flags
 
 `flag.mesh` comes from the existing Synty Frontier `assets/frontier/source/Models/SM_Prop_FlagPole_01.fbx`. The export retains the pole and fabric as separate components with 48 and 136 triangles. Each has normalized local coordinates. The renderer sets the size, colours and diamond from the Dust Devils lookout or trestle. The source texture and insignia are omitted. The cart, water tower, barrel and crate reuse the existing Western catalogue.

@@ -42,6 +42,7 @@ struct CreekStyles {
     bool prospector = true;
     bool overnightCamp = true;
     bool wateringStop = true;
+    bool openVistas = false;
     bool operator==(const CreekStyles &) const = default;
 };
 
@@ -67,7 +68,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 22) || settings.vegetation < 0 ||
+        (version < 1 || version > 23) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -138,6 +139,8 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
         return {};
     if (version >= 22 && !(file >> settings.creekStyles.wateringStop))
         return {};
+    if (version >= 23 && !(file >> settings.creekStyles.openVistas))
+        return {};
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
@@ -155,7 +158,8 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     std::ofstream file(path);
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
-    const int version = !settings.creekStyles.wateringStop ? 22 :
+    const int version = settings.creekStyles.openVistas ? 23 :
+                        !settings.creekStyles.wateringStop ? 22 :
                         !settings.creekStyles.overnightCamp ? 21 :
                         !settings.creekStyles.prospector ? 20 :
                         !settings.creekStyles.wagonWreck || !settings.creekStyles.floodDebris ? 19 :
@@ -213,6 +217,8 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
         file << settings.creekStyles.overnightCamp << '\n';
     if (version >= 22)
         file << settings.creekStyles.wateringStop << '\n';
+    if (version >= 23)
+        file << settings.creekStyles.openVistas << '\n';
     file.close();
     if (!file)
         return false;

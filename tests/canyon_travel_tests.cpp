@@ -11,6 +11,8 @@
 #include "render/CanyonPassages.hpp"
 #include "render/CanyonCreekBend.hpp"
 #include "render/CanyonTrailScenes.hpp"
+#include "render/CanyonHomestead.hpp"
+#include "platform/Assets.hpp"
 #include "render/GroundSurface.hpp"
 #include <fstream>
 #include <iostream>
@@ -601,6 +603,156 @@ void checkTrailScenes(const Arena &arena, const CanyonAppearance &view, int seed
         straight.surface.river.clear();
         check(!CanyonTrailScenes::plan(arena,straight,trails,{}).station,"no washing station without a river");
     }
+}
+void openVistas() {
+    // Opposite windings must agree on every new ledge crossing. A gap
+    // between sectors would expose the hidden plane beneath the wash.
+    const Vector3 a{0,CanyonVista::Floor,0},b{10,.55f,0};
+    auto edges=[&](PitTriangle input) {
+        std::vector<std::pair<float,float>> hits;
+        double area=0;
+        CanyonVista::strata(input,[&](const PitTriangle &face,Color tint){
+            const auto [u,v,w]=face;
+            area+=std::abs((v.x-u.x)*(w.z-u.z)-(v.z-u.z)*(w.x-u.x))*.5;
+            for(auto p:face) {
+                check(std::isfinite(p.y) && p.y>=CanyonVista::Floor && p.y<=b.y,"bad vista shelf");
+                if(p.z==0) hits.push_back({p.x,p.y});
+                if(tint.g==255) check(p.y==CanyonVista::Floor,"sloping sand");
+            }
+        });
+        check(std::abs(area-10)<.0001,"gap or overlap in rock layers");
+        std::sort(hits.begin(),hits.end());
+        hits.erase(std::unique(hits.begin(),hits.end()),hits.end());
+        return hits;
+    };
+    const auto left=edges({a,b,{2,-6,2}}), right=edges({b,a,{5,-4,-2}});
+    check(left==right && left.size()>10,"unwelded canyon bands");
+    using Yard=CanyonHomestead;
+    const auto library=Yard::load(sourceAssetDirectory()/"western/homestead.mesh");
+    check(library[Yard::Cabin].triangles.size()==5134 && library[Yard::Barn].triangles.size()==9910,
+          "incomplete Frontier buildings");
+    int openings=0, fallback=0, cabins=0, barns=0;
+    for (int seed:{2,42,72,34,10}) for (int scale:{75,110,150}) {
+        const int lo=scale==75?5:scale==150?10:7, hi=scale==110?9:lo;
+        const auto sim=canyon(seed,scale*.01f,lo,hi);
+        const auto &a=sim.arena;
+        const auto &v=*a.canyon->basin();
+        const auto vista=CanyonVista::plan(a,v);
+        if (scale==110 && (seed==2 || seed==72 || seed==34 || seed==10)) check(bool(vista),"lost outer clearing");
+        if (scale==110 && seed==42) check(!vista,"opening on an unsuitable floor");
+        if (!vista) { ++fallback; continue; }
+        ++openings;
+        const auto &site=*vista;
+        const auto &r=a.rooms[site.room];
+        check(site.room>0 && !r.secret && r.center.y<1 &&
+              (r.kind==RoomKind::Combat || r.kind==RoomKind::Empty),"vista at a protected site");
+        const auto again=CanyonVista::plan(a,v);
+        check(again && again->room==site.room && distance(again->lip,site.lip)==0 &&
+              distance(again->outward,site.outward)==0,"unstable rim");
+        const auto yard=Yard::plan(site,v);
+        int houses=0;
+        for(const auto &piece:yard.pieces) {
+            const auto &p=piece.position;
+            auto hit=site.contact(v,p.x,p.z);
+            check(hit.hit && std::abs(p.y-hit.point.y)<.13f,"floating bank detail");
+            check(std::abs(p.z-site.stream(p.x))>site.streamWidth(p.x),"detail in the creek");
+            if(piece.kind<Yard::Cactus)check(Yard::supported(site,v,piece),"unsupported structure");
+            if(piece.kind==Yard::Cabin){++cabins;++houses;}
+            if(piece.kind==Yard::Barn){++barns;++houses;}
+        }
+        check(houses<=1 && (scale!=110 || houses==1),"missing or duplicate homestead");
+        auto submerged=Yard::Piece{Yard::Cabin,{0,CanyonVista::Floor,site.stream(0)},0,.6f};
+        check(!Yard::supported(site,v,submerged),"building on water");
+        CanyonCrossing::Section bare,planted;
+        yard.append(bare,site,library,0);
+        yard.append(planted,site,library,250);
+        check(bare.triangles.size()<planted.triangles.size(),"vegetation density ignored");
+        int flat=0;
+        for(int z=6;z<33;++z) for(int x=-18;x<=18;++x) {
+            auto hit=site.contact(v,float(x),float(z));
+            if(hit.hit && std::abs(hit.point.y-CanyonVista::Floor)<.02f)++flat;
+        }
+        check(flat>320,"narrow valley bed");
+        const auto course=Yard::course(site);
+        check(course.size()>2 && course.front().along==0 && course.back().along>=32,
+              "missing lower river course");
+        for(size_t j=0;j<course.size();++j) {
+            const auto &sample=course[j];
+            const auto q=site.local(sample.position);
+            check(q.y==Yard::WaterLevel && std::abs(q.z-site.stream(q.x))<.001f &&
+                  sample.width>0 && sample.width<site.streamWidth(q.x),"creek highlights outside the valley");
+            if(j)check(sample.along>course[j-1].along &&
+                       (q.x-site.local(course[j-1].position).x)*site.bankSide()<0,
+                       "creek current flows back into the falls");
+        }
+        // A reflection's centre can be in the creek while one of its
+        // corners sits on dry sand. Check the moving quads at the bends.
+        Yard::Motion motion;
+        CanyonCrossing::Section rocks,water;
+        const auto falls=Yard::spring(site,{},{},a.visualSeed,rocks,water,motion,course);
+        for(double time:{0.,.25,1.25,4.,9.,17.,23.}) {
+            size_t triangle=0;
+            motion.pose(course,falls,time,[](Vector3,float extent){return extent;},
+                [&](Vector3 a,Vector3 b,Vector3 c,Color) {
+                    if(triangle++>=2*motion.glints.size())return;
+                    for(auto p:{a,b,c}) {
+                        const auto q=site.local(p);
+                        const float step=Yard::BankStep,x=std::floor(q.x/step)*step;
+                        auto edge=[&](float side){
+                            auto z=[&](float u){return site.stream(u)+side*site.streamWidth(u);};
+                            return std::lerp(z(x),z(x+step),(q.x-x)/step);
+                        };
+                        check(q.z>=edge(-1) && q.z<=edge(1),"moving glint on dry sand");
+                    }
+                });
+        }
+        for(float x=-12;x<=12;x+=.5f) {
+            auto hit=site.contact(v,x,site.stream(x));
+            check(hit.hit && hit.point.y<CanyonVista::Floor+.04f,"broken stream");
+        }
+        std::cout<<"lower ground samples "<<flat<<" buildings "<<houses<<" pieces "<<yard.pieces.size()<<std::endl;
+        const auto player=site.world({0,.85f,-2.5f});
+        check(!a.blocked(player,.48f),"inaccessible overlook");
+        const auto stop=a.move(player,mul(site.outward,9.f),.48f);
+        check(site.local(stop).z<1 && a.blocked(site.world({0,.85f,4}),.48f),
+              "swept movement crossed the edge");
+        auto blocked=v.surface;
+        blocked.river.push_back({site.world({0,0,10}),1});
+        check(!site.clear(a,blocked),"vista cut a river");
+        blocked.river.pop_back();
+        blocked.road.push_back({site.lip,1});
+        check(!site.clear(a,blocked),"vista cut a road");
+        const auto &hole=CanyonVista::opening;
+        float low=0;
+        for (const auto &t:v.triangles) for (auto p:t.vertices) {
+            const float y=site.height(p);
+            if (y==p.y) continue;
+            const auto q=site.local(p);
+            check(t.rock && p.y>CanyonTerrain::WalkableHeight && y<p.y && std::isfinite(y),
+                  "vista displaced a contact or raised a shelf");
+            if (y<0) {
+                check(q.z>=hole.min.z && q.z<=hole.max.z && std::abs(q.x)<hole.max.x,
+                      "negative vista vertex under intact sand");
+                low=std::min(low,y);
+            }
+            for (const auto &other:a.rooms)
+                if (other.secret || other.kind==RoomKind::Boss)
+                    check(p.x<other.bounds.min.x || p.x>other.bounds.max.x ||
+                          p.z<other.bounds.min.z || p.z>other.bounds.max.z,"changed a protected wall");
+        }
+        check(low<-10 && low>-15,"drop outside expected depth");
+        for (float j=-4;j<=44;++j) for (float i=-27;i<=27;++i) {
+            const auto p=site.world({i+.31f,1,j+.21f});
+            const auto q=site.local(p);
+            const bool cut=q.z>hole.min.z && q.z<hole.max.z && std::abs(q.x)<hole.max.x;
+            check(cut==(j>=2 && j<41 && i>=-24 && i<24),"sand mask missed the edge");
+            if (cut) check(v.height(p.x,p.z)>.1f && !v.insideSurvey(p),"opening in playable ground");
+        }
+        std::cout<<"vista "<<seed<<" scale "<<scale<<" room "<<site.room+1<<" low "<<low<<std::endl;
+    }
+    check(openings && fallback && cabins && barns,"missing vista variant or fallback");
+    std::cout<<"Cabins "<<cabins<<" barns "<<barns<<std::endl;
+    std::cout<<"PASS "<<openings<<" overlooks, "<<fallback<<" unchanged"<<std::endl;
 }
 void wagonTracks() {
     {
@@ -1223,6 +1375,10 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==2 && std::string(argv[1])=="--vistas") {
+        try {openVistas();return 0;}
+        catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}
+    }
     if(argc==2 && std::string(argv[1])=="--wagon-tracks") {
         SetTraceLogLevel(LOG_WARNING);
         SetConfigFlags(FLAG_WINDOW_HIDDEN);

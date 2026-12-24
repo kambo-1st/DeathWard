@@ -27,6 +27,10 @@ class MissionLighting {
     }
     void prepare(const Camera3D &camera, const std::function<void(Shader, Shader)> &scenery,
                  const std::function<void(Shader, Shader)> &actors = {});
+    // A fixed sun view for static landscape outside the moving shadow map.
+    // The caller owns the returned depth target.
+    RenderTexture2D bakeLandscape(Vector3 focus, float span, Matrix &projection,
+                                  const std::function<void(Shader)> &draw) const;
     bool ready() const {
         return prepared_;
     }

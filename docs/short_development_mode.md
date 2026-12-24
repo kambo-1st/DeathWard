@@ -427,6 +427,14 @@ Go to **Esc → Game Tuning → View → Scenery → Last night's camp**. Choose
 
 **Save** records `"overnight_camp": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. Older profiles inherit On. See the [matched views and Windows launchers](canyon_realism_plan.md#last-nights-camp).
 
+#### Open vistas
+
+In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. The preview defaults to **Off**. It rebuilds the visible terrain in place. A suitable outside wall opens onto a creek with a waterfall and a cabin or barn on the far bank. Walk up to the sandstone rim to look down. The valley is scenery. Movement, shots and mouse targeting retain the original wall boundary.
+
+[Compare the creek and the playable river](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-4\Compare.html`. Press **R** for the bridge reference or **Space** to switch panels. Try **seed 10, room 6** for the barn and water tower or **seed 2, room 5** for the cabin. **Full valley ↗** opens a wider view. Use 192% zoom to check the shadows on approach. Changing room size can change which wall qualifies. Seed 42 stays enclosed at the standard development size. See the [Windows launchers](canyon_realism_plan.md#e-open-vistas).
+
+**Save** records `"open_vistas": true` under `settings.view` when enabled. **Open** and `--overrides` restore it. Existing profiles keep the old walls.
+
 #### Watering stop
 
 Go to **Esc → Game Tuning → View → Scenery → Watering stop** and choose **Apply changes**. The default is **On**. Keep **Ground detail** enabled so the wagon road is visible. Look for a water trough with a hitching post beside the road on dry ground near the river. The game skips the stop if the approach is blocked, the shoulder is too small or the river is too far away.

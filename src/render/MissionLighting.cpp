@@ -333,6 +333,25 @@ void MissionLighting::prepare(const Camera3D &camera, const std::function<void(S
     bind(actor_);
     bind(primitive_);
 }
+RenderTexture2D MissionLighting::bakeLandscape(Vector3 focus, float span, Matrix &lightVP,
+                                                const std::function<void(Shader)> &draw) const {
+    if (!ready()) return {};
+    auto depth = target(1536);
+    if (!depth.id) return {};
+    Camera3D light{add(focus,mul(sun(true),48)),focus,{0,1,0},span,CAMERA_ORTHOGRAPHIC};
+    const auto projection = MatrixOrtho(-span*.5,span*.5,-span*.5,span*.5,1,96);
+    lightVP = MatrixMultiply(GetCameraMatrix(light),projection);
+    BeginTextureMode(depth);
+    ClearBackground(WHITE);
+    BeginMode3D(light);
+    rlSetMatrixProjection(projection);
+    rlDisableBackfaceCulling();
+    draw(meshDepth_);
+    rlEnableBackfaceCulling();
+    EndMode3D();
+    EndTextureMode();
+    return depth;
+}
 void MissionLighting::bind(Shader shader) const {
     if (!shader.id)
         return;

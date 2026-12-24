@@ -70,8 +70,7 @@ void main() {
 constexpr const char *SurveyFragment=R"GLSL(
 void main() {
     vec3 n=vec3(0.,1.,0.);
-    float deep=smoothstep(.03,.16,depth);
-    vec3 palette=mix(vec3(78.,173.,165.),vec3(8.,119.,126.),deep)/255.;
+    vec3 palette=canyonWaterPalette(depth);
     float lit=canyonVisibility(world,n);
     finalColor=vec4(cliffSurface(n,world,palette,1.,lit),1.);
     gl_FragDepth=max(0.,gl_FragCoord.z-.00000012);

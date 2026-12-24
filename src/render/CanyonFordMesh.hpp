@@ -110,8 +110,7 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
             downstream=true;
             // Keep the 320 seeded samples per 32 units, but wrap only at
             // the actual ends of the river, never in the middle of a room.
-            if(motion)for(float along=centre.x+16;along<course.back().along;along+=32)
-                motion->glints.push_back({along,centre.z,size.x,size.z,yaw,index,color});
+            if(motion)motion->addGlints(centre,size,yaw,index,color,course.back().along);
             ++index;
             return;
         }

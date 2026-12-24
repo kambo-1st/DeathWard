@@ -86,13 +86,13 @@ float canyonHaze(vec3 position) {
 }
 // Match Three's 5-sample Vogel disk PCF. The shared depth texture is
 // also read as raw depth, so perform each bilinear comparison explicitly.
-float canyonCompare(vec2 uv, float z) {
-    vec2 size=vec2(textureSize(shadowMap,0)), at=uv*size-.5;
+float canyonCompare(sampler2D field,vec2 uv, float z) {
+    vec2 size=vec2(textureSize(field,0)), at=uv*size-.5;
     vec2 f=fract(at), p=floor(at)+.5;
-    float a=step(z,texture(shadowMap,p/size).r);
-    float b=step(z,texture(shadowMap,(p+vec2(1.,0.))/size).r);
-    float c=step(z,texture(shadowMap,(p+vec2(0.,1.))/size).r);
-    float d=step(z,texture(shadowMap,(p+vec2(1.))/size).r);
+    float a=step(z,texture(field,p/size).r);
+    float b=step(z,texture(field,(p+vec2(1.,0.))/size).r);
+    float c=step(z,texture(field,(p+vec2(0.,1.))/size).r);
+    float d=step(z,texture(field,(p+vec2(1.))/size).r);
     return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
 }
 float canyonVisibility(vec3 position,vec3 n) {
@@ -105,12 +105,17 @@ float canyonVisibility(vec3 position,vec3 n) {
     for(int i=0;i<5;i++){
         float theta=float(i)*2.39996323+phi;
         vec2 tap=vec2(cos(theta),sin(theta))*sqrt((float(i)+.5)/5.);
-        lit+=canyonCompare(q.xy+tap*(3./2048.),q.z);
+        lit+=canyonCompare(shadowMap,q.xy+tap*(3./2048.),q.z);
     }
     return lit*.2;
 }
 vec3 cliffLinear(vec3 c) {
     return mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,lessThanEqual(c,vec3(.04045)));
+}
+// Shared by the playable ford and the distant creek. Depth is in metres.
+vec3 canyonWaterPalette(float depth) {
+    float deep=smoothstep(.03,.16,depth);
+    return mix(vec3(78.,173.,165.),vec3(8.,119.,126.),deep)/255.;
 }
 const vec3 canyonSandTint = vec3(.96,.88,.85);
 vec3 canyonSoil(vec3 base,float floorBlend) {
@@ -130,7 +135,7 @@ vec3 cliffDirect(vec3 n,vec3 l,vec3 flux,vec3 base,float nv,float compensation) 
     float F=.04+.96*exp2((-5.55473*vh-6.98316)*vh);
     return flux*nl/3.14159265*(base*(1.-F)+vec3(F*.5/max(nl+nv,1e-6)*compensation));
 }
-vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emission) {
+vec3 canyonLighting(vec3 n,vec3 position,vec3 base,float visibility,vec3 emission) {
     const vec2 lut[16]=vec2[16](
         vec2(0.85986328125,0.039031982421875),
         vec2(0.7548828125,0.0269775390625),
@@ -162,7 +167,10 @@ vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emissio
         lit+=cliffDirect(n,normalize(fire),campFlux(fire),base,nv,comp);
     lit+=cliffDirect(n,missionSun,cliffSun*cliffIntensity.x*visibility,base,nv,comp);
     lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
-    lit+=emission;
+    return lit+emission;
+}
+vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emission) {
+    vec3 lit=canyonLighting(n,position,base,visibility,emission);
     if(basinSun!=2) lit=mix(lit,cliffFog,canyonHaze(position));
     return lit;
 }

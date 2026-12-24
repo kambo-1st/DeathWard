@@ -77,6 +77,7 @@ struct WesternPlacement {
     CanyonContact contact{};
     Lamp lamp=Lamp::Unlit;
     float plantDensity = 1.f;
+    bool hiddenByVista = false;
 };
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
@@ -140,6 +141,7 @@ class WesternScene {
     bool loaded() const {
         return model_.meshCount > 0;
     }
+    bool hasVista() const { return hasVista_; }
     bool terrainReady() const {
         return !terrain_.empty();
     }
@@ -187,7 +189,7 @@ class WesternScene {
     uint64_t lastSeed_ = 0, lastLayoutSignature_ = 0;
     MissionTheme lastTheme_ = MissionTheme::Mine;
     bool attempted_ = false;
-    bool extendCliffs_ = true;
+    bool extendCliffs_ = true, hasVista_ = false;
     PassageScenery passageScenery_ = VisualSettings{}.passageScenery;
     CreekStyles creekStyles_;
     CanyonProps canyonProps_;
@@ -197,6 +199,11 @@ class WesternScene {
         enum class Approach { None, Surface, Guard, WindArch };
         Mesh mesh{};
         Box bounds{};
+        // Only sectors lowered into a vista need a copy of the original
+        // click surface. The real cliff still stops movement and shots.
+        std::vector<float> pickVertices;
+        Box pickBounds{};
+        bool pickFaded = false;
         std::vector<std::array<Vector3, 2>> floorOutline;
         bool rock = false, sandstone = false, faded = false, elevated = false, deck = false;
         Approach approach = Approach::None;
@@ -204,6 +211,9 @@ class WesternScene {
     std::vector<TerrainChunk> terrain_;
     void drawWindArch(const TerrainChunk &chunk,int pass);
     Mesh terrainBase_{};
+    Vector3 vistaFocus_{};
+    RenderTexture2D vistaShadow_{};
+    bool vistaShadowAttempted_ = false;
     std::shared_ptr<const CanyonTerrain> terrainField_;
     std::optional<CanyonAppearance> canyonAppearance_;
     std::vector<int> terrainSections_;
@@ -215,6 +225,19 @@ class WesternScene {
     crossingArt::RiverMotion riverMotion_;
     Mesh riverDetails_{};
     double riverTime_=-1;
+    struct VistaCreek {
+        std::vector<RiverPoint> course;
+        crossingArt::RiverMotion motion;
+        crossingArt::RiverMotion::Falls falls{};
+        Mesh details{};
+        double time=-1;
+
+        template<class Emit> void pose(double t,Emit emit) const {
+            motion.pose(course,falls,t,[&](Vector3 p,float size){
+                return size*std::clamp(planarDistance(p,falls.origin)-1.9f*falls.width,0.f,1.f);
+            },emit);
+        }
+    } creek_;
     void clearTerrain();
     struct GroundPlan {
         CanyonTrailDetail trails;

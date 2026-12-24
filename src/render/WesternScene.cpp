@@ -358,13 +358,15 @@ void WesternScene::setVegetationDensity(int percent) {
     if (vegetationDensity_ == percent)
         return;
     vegetationDensity_ = percent;
+    // The distant plants are baked into the bank and its static shadow.
+    if(hasVista_)lastArena_=nullptr;
     applyVegetationDensity();
 }
 void WesternScene::applyVegetationDensity() {
     contacts_.clear();
     placements_.clear();
     for (const auto &p : allPlacements_)
-        if (p.vegetationLevel <= vegetationDensity_)
+        if (!p.hiddenByVista && p.vegetationLevel <= vegetationDensity_)
             placements_.push_back(p);
     occluders_.clear();
     for (auto &batch : batches_)
@@ -1021,9 +1023,18 @@ RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
         if (hit.hit && hit.distance < nearest.distance)
             nearest = hit;
     };
-    for (const auto &chunk : terrain_)
-        if (!chunk.elevated && !chunk.faded && couldHit(chunk.bounds))
-            meshHit(chunk.mesh, MatrixIdentity());
+    for (auto &chunk : terrain_) {
+        if (chunk.elevated) continue;
+        if (chunk.pickVertices.empty()) {
+            if (!chunk.faded && couldHit(chunk.bounds)) meshHit(chunk.mesh, MatrixIdentity());
+        } else if (!chunk.pickFaded && couldHit(chunk.pickBounds)) {
+            Mesh original{};
+            original.vertexCount = int(chunk.pickVertices.size() / 3);
+            original.triangleCount = original.vertexCount / 3;
+            original.vertices = chunk.pickVertices.data();
+            meshHit(original, MatrixIdentity());
+        }
+    }
     if (loaded())
         for (const auto &placement : placements_) {
             if (placement.decorationRoom >= 0 ||
@@ -1105,6 +1116,24 @@ void WesternScene::prepareLighting(const Camera3D &camera,
             }
         },
         actors);
+    // The wash lies beyond the 38-unit player shadow map. Its cliffs and
+    // stones are fixed for the lifetime of this terrain, even during a fade.
+    if (hasVista_ && !vistaShadowAttempted_ && lighting_.ready()) {
+        vistaShadowAttempted_ = true;
+        Matrix projection{};
+        vistaShadow_ = lighting_.bakeLandscape(vistaFocus_,72.f,projection,[&](Shader depth) {
+            auto material = terrainMaterial_;
+            material.shader = depth;
+            for (const auto &chunk:terrain_)
+                if (chunk.sandstone) DrawMesh(chunk.mesh,material,MatrixIdentity());
+        });
+        if (vistaShadow_.id) {
+            terrainMaterial_.maps[MATERIAL_MAP_ROUGHNESS].texture = vistaShadow_.depth;
+            SetShaderValueMatrix(terrainShader_,GetShaderLocation(terrainShader_,"vistaVP"),projection);
+            const int enabled = 1;
+            SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"vistaShadowEnabled"),&enabled,SHADER_UNIFORM_INT);
+        }
+    }
     lighting_.bind(shader_);
     lighting_.bind(terrainShader_);
     bindClimate(shader_);

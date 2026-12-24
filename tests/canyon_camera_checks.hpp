@@ -3,6 +3,7 @@
 #include "render/CanyonCrossingMesh.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "render/CanyonSlope.hpp"
+#include "render/CanyonVista.hpp"
 #include "render/PlayerOcclusion.hpp"
 #include "world/CanyonPlan.hpp"
 
@@ -10,6 +11,107 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
+    static void vistaShadows(const Path &directory) {
+        using junction::require;
+        auto game=std::make_unique<Game>(directory/"vista.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="10";
+        game->enableCanyonExpedition(true,60);
+        auto profile=game->currentOverrides();
+        profile.setValue("view.open_vistas",1);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        game->updateCamera(10);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        auto &sim=*game->run;
+        auto camera=game->camera;
+        const auto eye=sub(camera.position,camera.target);
+        auto draw=[&] {
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+        };
+        draw();
+        require(scene.hasVista() && scene.vistaShadow_.depth.id,"missing landscape depth");
+        const auto site=CanyonVista::plan(sim.arena,*scene.canyonAppearance());
+        require(site && site->room==5,"seed 10 changed its overlook");
+        sim.jumpDebug(site->room);
+        sim.clearRoomDebug();
+        camera.target=site->world({0,.85f,-2.5f});
+        camera.position=add(camera.target,eye);
+        camera.fovy=21.6f*1.65f/1.92f;
+        const auto depth=scene.vistaShadow_.depth.id;
+        // Hold the 192% view still. Walking through the former shadow edge
+        // used to move a dark wedge across the wash on the right of the mesa.
+        auto sample=[&](float z) {
+            sim.player.position=site->world({0,.85f,z});
+            require(!sim.arena.blocked(sim.player.position,.48f),"obstructed test approach");
+            BeginDrawing();
+            ClearBackground(BLACK);
+            renderer->drawWorld(sim,camera,false);
+            rlDrawRenderBatchActive();
+            auto frame=LoadImageFromScreen();
+            EndDrawing();
+            require(scene.vistaShadow_.depth.id==depth,"rebaked on player movement");
+            std::vector<Color> bank;
+            for(int y=frame.height*65/900;y<frame.height*390/900;++y)
+                for(int x=frame.width*1010/1440;x<frame.width*1350/1440;++x)
+                    bank.push_back(GetImageColor(frame,x,y));
+            UnloadImage(frame);
+            return bank;
+        };
+        const auto start=sample(-7);
+        for(float z:{-4.5f,-2.5f,-1.5f,-7.f}) {
+            const auto next=sample(z);
+            size_t jumps=0;
+            for(size_t i=0;i<start.size();++i) {
+                const auto a=start[i],b=next[i];
+                if(std::max({std::abs(a.r-b.r),std::abs(a.g-b.g),std::abs(a.b-b.b)})>24) ++jumps;
+            }
+            std::cout<<"Vista shadow changes "<<jumps<<"/"<<start.size()<<" at "<<z<<std::endl;
+            require(jumps*100<start.size(),"player shadow limit crossed the wash");
+        }
+        const auto &creek=scene.creek_;
+        const auto &current=creek.motion;
+        const auto &batch=creek.details;
+        require(current.glints.size()>=320 && current.streaks.size()==11 && current.foam.size()==44,
+                "missing ford current, falling streaks or foam in the vista");
+        const auto glintEnd=current.glints.size()*18,streakEnd=glintEnd+current.streaks.size()*18;
+        size_t pale=0;
+        for(const auto &g:current.glints) {
+            pale+=g.color.r==0x9b;
+            require(g.speed()>0 && (std::abs(g.z)<3.8f || g.speed()<1.42f),"vista bank speed");
+        }
+        require(std::abs(double(pale)/current.glints.size()-.2)<.02,"vista mint highlight ratio");
+        require(batch.vertexCount*3u>streakEnd && creek.time==0,"missing animated creek mesh");
+        auto vertices=[&]{return std::vector<float>(batch.vertices,batch.vertices+3*batch.vertexCount);};
+        const auto atRest=vertices();
+        auto animate=[&](double t) {
+            BeginDrawing();
+            renderer->drawWorld(sim,camera,false,0,0,0,false,0,t);
+            EndDrawing();
+            require(creek.time==t && scene.vistaShadow_.depth.id==depth,
+                    "creek animation clock or fixed terrain shadow");
+            return vertices();
+        };
+        const auto moved=animate(.25);
+        auto changes=[&](size_t a,size_t b) {
+            return !std::equal(atRest.begin()+a,atRest.begin()+b,moved.begin()+a);
+        };
+        require(atRest.size()==moved.size() && changes(0,glintEnd) && changes(glintEnd,streakEnd) &&
+                changes(streakEnd,moved.size()),"vista current, falling streaks and foam must all move");
+        require(animate(0)==atRest,"creek did not return to the same pose at the same scene time");
+        std::cout<<"Vista current "<<current.glints.size()<<" glints, "<<pale<<" mint, "
+                 <<current.streaks.size()<<" streaks, "<<current.foam.size()<<" foam pieces"<<std::endl;
+        profile.setValue("view.open_vistas",0);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(!scene.hasVista() && !scene.vistaShadow_.id,"stale landscape depth after disabling");
+        require(!scene.creek_.details.vertexCount && scene.creek_.course.empty(),"stale creek after disabling");
+        renderer->unload();
+    }
     static void surveyWater(const Renderer &renderer) {
         using junction::require;
         const auto &water=renderer.westernScene_.water_;

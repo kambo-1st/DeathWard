@@ -317,13 +317,16 @@ int main(int argc,char**argv){
        "older View files inherit sheltered camps");
  check(original.value("view.watering_stop")==1 && original.json().find("watering_stop")==std::string::npos,
        "older View files inherit watering stops");
- for(int mask=0;mask<32;++mask) {
+ check(original.value("view.open_vistas")==0 && original.json().find("open_vistas")==std::string::npos,
+       "older View files preserve enclosed cliffs");
+ for(int mask=0;mask<64;++mask) {
      auto trial=original;
      trial.setValue("view.wagon_wreck",mask&1);
      trial.setValue("view.flood_debris",(mask>>1)&1);
      trial.setValue("view.prospector",(mask>>2)&1);
      trial.setValue("view.overnight_camp",(mask>>3)&1);
-     trial.setValue("view.watering_stop",mask>>4);
+     trial.setValue("view.watering_stop",(mask>>4)&1);
+     trial.setValue("view.open_vistas",mask>>5);
      check(OverrideProfile::parse(trial.json())==trial&&!viewGame.overridesNeedRebuild(trial),
            "each scene switches live and survives export independently");
      auto prefs=viewGame.visualSettings;
@@ -353,7 +356,7 @@ int main(int argc,char**argv){
  }
  for(const char *id:{"view.creek_erosion","view.creek_dried_mud","view.dry_lakes","view.mountain_passes","view.riverbank_trails","view.wind_arch","view.riverbank_plants",
                      "view.cliff_stones","view.riverbank_stones","view.continuous_creeks","view.mine_approach",
-                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop"}) {
+                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas"}) {
      rejects([&]{v.setValue(id,2);},"creek switches are boolean");
      auto invalid=oldView;
      invalid["settings"]["view"][std::string(id).substr(5)]=1;

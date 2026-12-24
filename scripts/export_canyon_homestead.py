@@ -1,0 +1,94 @@
+"""Bake the distant canyon settlement from the two existing Synty packs.
+
+Run with Python, NumPy and Pillow. Use the same triangle swatches as the
+crossing. Only positions and flat colours are needed in the sandstone batch.
+"""
+from io import BytesIO
+import json
+from pathlib import Path
+import struct
+
+import numpy as np
+from PIL import Image
+
+assets = Path(__file__).resolve().parents[1] / "assets"
+
+
+class Pack:
+    def __init__(self, path):
+        data = (assets / path).read_bytes()
+        length = struct.unpack_from("<I", data, 12)[0]
+        self.doc = json.loads(data[20:20+length])
+        self.blob = data[28+length:]
+        self.images = {}
+        self.meshes = {node["name"]: node["mesh"] for node in self.doc["nodes"]}
+
+    def view(self, index):
+        view = self.doc["bufferViews"][index]
+        assert "byteStride" not in view
+        start = view.get("byteOffset", 0)
+        return self.blob[start:start + view["byteLength"]]
+
+    def array(self, index, stride):
+        a = self.doc["accessors"][index]
+        dtype = {5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]]
+        return np.frombuffer(self.view(a["bufferView"]), dtype, a["count"] * stride,
+                             a.get("byteOffset", 0)).reshape(-1, stride)
+
+    def mesh(self, name, matrix):
+        primitive, = self.doc["meshes"][self.meshes[name]]["primitives"]
+        vertices = self.array(primitive["attributes"]["POSITION"], 3)
+        faces = self.array(primitive["indices"], 1).reshape(-1, 3)
+        mat = self.doc["materials"][primitive["material"]]["pbrMetallicRoughness"]
+        factor = np.array(mat["baseColorFactor"][:3])
+        if "baseColorTexture" in mat:
+            tex = self.doc["textures"][mat["baseColorTexture"]["index"]]["source"]
+            if tex not in self.images:
+                png = self.view(self.doc["images"][tex]["bufferView"])
+                self.images[tex] = np.asarray(Image.open(BytesIO(png)).convert("RGB"))
+            image = self.images[tex]
+            uv = self.array(primitive["attributes"]["TEXCOORD_0"], 2)[faces].mean(axis=1)
+            x, y = ((uv % 1) * image.shape[1::-1]).astype(int).T
+            colours = image[y, x] * factor
+        else:
+            # Solid shaded glass at this distance. Keep the window geometry.
+            colours = np.tile(factor * 100, (len(faces), 1))
+        points = vertices @ matrix[:3, :3].T + matrix[:3, 3]
+        return points[faces], np.rint(colours).astype(int)
+
+
+def building(ids):
+    # The first placed prefab in the Frontier demo has its own wall, doors
+    # and windows. Undo only the root's move and rotation, preserving children.
+    matrices = {}
+    for line in (assets / "frontier/town.scene").read_text().splitlines():
+        if line.startswith("instance "):
+            _, index, *values = line.split()
+            if int(index) in ids:
+                matrices.setdefault(int(index), np.array(values, float).reshape(4, 4))
+    inverse = np.linalg.inv(matrices[ids[0]])
+    for index in ids:
+        yield frontier.mesh(f"part_{index:04}", inverse @ matrices[index])
+
+
+frontier = Pack("frontier/town.glb")
+western = Pack("western/western.glb")
+models = {"cabin": building(range(199, 202)), "barn": building(range(318, 323))}
+for prop in ("fence", "woodpile", "barrel", "water_tower", "cactus_a", "bush",
+             "green_bush", "desert_grass", "desert_tree"):
+    models[prop] = [western.mesh(prop, np.eye(4))]
+
+lines = ["HOMESTEAD 1"]
+for name, parts in models.items():
+    vertices, swatches = map(np.concatenate, zip(*parts))
+    # Weld duplicate face corners to a common millimetre grid.
+    points, indices = np.unique(np.rint(vertices.reshape(-1, 3) * 1000).astype(int),
+                                axis=0, return_inverse=True)
+    faces = indices.reshape(-1, 3)
+    lines.append(f"{name} {len(points)} {len(faces)}")
+    lines.extend(f"{x} {y} {z}" for x, y, z in points)
+    for (a, b, c), (r, g, blue) in zip(faces, swatches):
+        lines.append(f"{a} {b} {c} {(r << 16) + (g << 8) + blue}")
+    print(name, len(faces), "faces", points.min(axis=0), points.max(axis=0))
+
+(assets / "western/homestead.mesh").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
