@@ -9,7 +9,9 @@ namespace dw {
 // A distant occupied bank. It has no interaction boxes, map icons or
 // navigation links. Local coordinates are relative to the selected rim.
 struct CanyonHomestead {
-    enum Kind { Cabin, Barn, Fence, Logs, Barrel, Tower, Cactus, Bush, Shrub, Grass, Tree, Count };
+    enum Kind { Cabin, Barn, Fence, Logs, Barrel, Tower, Cactus, Bush, Shrub, Grass, Tree,
+                Portal, Boards, Headframe, Shed, Timbers, Crate, DeadTree, Reeds, DesertTree, Sapling,
+                Windmill, Rotor, Count };
     struct Piece {
         Kind kind;
         Vector3 position;
@@ -26,15 +28,22 @@ struct CanyonHomestead {
     static bool supported(const CanyonVista &site,const CanyonAppearance &view,const Piece &piece) {
         const auto size=piece.kind==Cabin ? Vector2{4.2f,4.2f} :
                         piece.kind==Barn ? Vector2{5.8f,6.f} :
+                        piece.kind==Portal ? Vector2{2.04f,.66f} :
+                        piece.kind==Boards ? Vector2{1.74f,.3f} :
+                        piece.kind==Headframe ? Vector2{3.02f,3.02f} :
+                        piece.kind==Shed ? Vector2{2.f,1.25f} :
+                        piece.kind==Timbers ? Vector2{2.86f,.86f} :
+                        piece.kind==Crate ? Vector2{.52f,.31f} :
+                        piece.kind==Windmill ? Vector2{1.47f,1.61f} :
                         piece.kind==Tower ? Vector2{1.3f,1.3f} :
                         piece.kind==Fence ? Vector2{1.6f,.11f} :
                         piece.kind==Logs ? Vector2{2.25f,.66f} : Vector2{.45f,.45f};
         for(int i=-2;i<=2;++i) for(int j=-2;j<=2;++j) {
             const float porch=piece.kind==Cabin ? 1.f : 0;
             const auto v=piece.point({size.x*i*.5f,0,porch+size.y*j*.5f});
-            if(v.z<site.stream(v.x)+site.streamWidth(v.x)+.25f)return false;
+            if(site.hasWater() && v.z<site.stream(v.x)+site.streamWidth(v.x)+.25f)return false;
             const auto hit=site.contact(view,v.x,v.z);
-            if(!hit.hit || std::abs(hit.point.y-CanyonVista::Floor)>.04f)return false;
+            if(!hit.hit || std::abs(hit.point.y-site.bed())>.04f)return false;
         }
         return true;
     }
@@ -42,30 +51,58 @@ struct CanyonHomestead {
     static CanyonHomestead plan(const CanyonVista &site,const CanyonAppearance &view) {
         CanyonHomestead yard;
         const float side=site.bankSide();
-        constexpr auto floor=CanyonVista::Floor;
-        const bool ranch=site.phase>Pi;
+        const auto floor=site.bed();
+        const bool ranch=site.kind==VistaKind::Ranch;
+        const bool settlement=ranch || site.kind==VistaKind::Cabin;
+        const bool oasis=site.kind==VistaKind::Oasis;
         auto place=[&](Kind kind,float x,float z,float yaw,float scale) {
-            Piece piece{kind,{side*x,floor-.025f,z},side*yaw,scale};
+            Piece piece{kind,{side*x*site.span(),floor-.025f,site.along(z)},side*yaw,scale};
             if(!supported(site,view,piece))return false;
             yard.pieces.push_back(piece);
             return true;
         };
         // Leave an open approach between the front door and the river.
-        if(place(ranch?Barn:Cabin,5.6f,20.8f,.28f,ranch?.47f:.66f)) {
-            if(ranch) place(Tower,1.f,22.35f,-.2f,.73f);
-            else place(Logs,1.9f,20.2f,.56f,.6f);
+        const float door=site.scale==VistaScale::Intimate ? 22.05f : 20.8f;
+        if(settlement && place(ranch?Barn:Cabin,5.6f,door,.28f,ranch?.47f:.66f)) {
+            if(!ranch) place(Logs,1.9f,20.2f,.56f,.6f);
             place(Barrel,2.4f,18.75f,.07f,.76f);
             place(Fence,9.5f,18.5f,-.41f,.84f);
             place(Fence,11.65f,17.1f,-.75f,.76f);
+        }
+
+        // Embed the tunnel in the toe of the far wall. Only dress the yard
+        // when both the frame and the boards have solid ground underneath.
+        if(site.kind==VistaKind::Mine) {
+            // The rock toe moves slightly with the jittered triangles. Walk
+            // the portal out from the wall until both supporting posts fit.
+            for(float z=19.65f;z>17.4f;z-=.15f) {
+                if(!place(Portal,2.2f,z,0,1.08f))continue;
+                if(!place(Boards,2.2f,z-.19f,0,1.08f)) {
+                    yard.pieces.clear();
+                    continue;
+                }
+                // On a short bank a rear post can land on the rock toe.
+                // Try again slightly forward, still checking all four feet.
+                if(!place(Headframe,7.05f,16.75f,-.2f,.59f) && site.scale==VistaScale::Intimate)
+                    place(Headframe,7.05f,16.25f,-.2f,.59f);
+                if(place(Shed,-3.65f,17.1f,.32f,1.08f)) {
+                    place(Crate,-2.25f,15.05f,.24f,1.34f);
+                    place(Barrel,-1.24f,15.2f,-.16f,.92f);
+                    place(Timbers,-5.7f,14.f,.43f,.77f);
+                }
+                break;
+            }
         }
 
         // Grow in clumps just above the waterline. Reserve a clear apron
         // around the yard and let the existing outcrops frame the bend.
         CliffRandom rng{uint32_t(view.seed)^0x42524f4fu};
         auto plant=[&](Kind kind,float x,float z,float scale,bool ledge=false) {
-            if(std::abs(z-site.stream(x))<site.streamWidth(x)+.08f)return;
-            if(!ledge && z>17.9f && side*x>-.4f)return;
+            const float margin=kind==DesertTree || kind==Sapling ? .6f : .08f;
+            if(settlement && !ledge && z>17.9f && side*x>-.4f)return;
             if(!ledge && side*x>12.f)return;
+            if(!ledge){ x*=site.span(); z=site.along(z); }
+            if(site.hasWater() && std::abs(z-site.stream(x))<site.streamWidth(x)+margin)return;
             const auto hit=site.contact(view,x,z);
             if(!hit.hit || hit.normal.y<.85f)return;
             if(ledge ? hit.point.y<.26f || hit.point.y>1.3f :
@@ -76,19 +113,37 @@ struct CanyonHomestead {
             }
             yard.pieces.push_back({kind,{x,hit.point.y-.06f*scale,z},float(rng())*2*Pi,scale});
         };
-        plant(Tree,side*9.85f,17.4f,.79f);
-        plant(Tree,-side*3.25f,21.1f,.8f);
-        plant(Tree,-side*4.85f,20.4f,.56f);
-        plant(Cactus,-side*1.1f,23.1f,.93f);
-        plant(Cactus,side*8.15f,12.2f,.91f);
-        for(int i=0;i<14;++i) {
+        if(site.kind==VistaKind::Mine) {
+            plant(DeadTree,-side*9.2f,17.7f,.98f);
+            plant(DeadTree,side*10.f,12.5f,.69f);
+            for(float edge:{-1.f,1.f})for(int i=0;i<18;++i) {
+                const float x=edge*(8.4f+float(rng())*4.f);
+                const float z=11.3f+float(rng())*7.f;
+                plant(i%3?Grass:Bush,x,z,.64f);
+            }
+        }
+        if(oasis) {
+            for(auto p:std::array<Vector2,5>{{{-6.2f,23.1f},{-3.1f,23.6f},{3.3f,21.5f},
+                                              {7.1f,19.1f},{-9.2f,13.2f}}}) {
+                plant(DesertTree,side*p.x,p.y,1.16f);
+                plant(Sapling,side*(p.x+1.25f),p.y+.6f,.85f);
+            }
+        }
+        if(settlement) {
+            plant(Tree,side*9.85f,17.4f,.79f);
+            plant(Tree,-side*3.25f,21.1f,.8f);
+            plant(Tree,-side*4.85f,20.4f,.56f);
+            plant(Cactus,-side*1.1f,23.1f,.93f);
+            plant(Cactus,side*8.15f,12.2f,.91f);
+        }
+        if(site.hasWater())for(int i=0;i<14;++i) {
             const float x=-13.f+2.f*i+float(rng());
-            const float z=site.stream(x)+(i%2?1.f:-1.f)*(site.streamWidth(x)+.68f);
+            const float z=site.channel(x)+(i%2?1.f:-1.f)*(site.channelWidth(x)+.68f);
             for(int j=0;j<6;++j) {
                 const float px=x+float(rng())*1.8f-.9f;
                 const float pz=z+float(rng())*1.4f-.7f;
                 const float size=.43f+float(rng())*.56f;
-                plant(j>1?Grass:j?Shrub:Bush,px,pz,size);
+                plant(oasis && j%2 ? Reeds : j>1?Grass:j?Shrub:Bush,px,pz,size);
             }
         }
         for(float x:{-10.8f,-6.7f,5.1f,9.3f}) {
@@ -102,14 +157,74 @@ struct CanyonHomestead {
         return yard;
     }
 
+    // Place the small yard activity after the original structures and
+    // vegetation. A failed footing check leaves the original bank intact.
+    void populate(const CanyonVista &site,const CanyonAppearance &view,const VistaSettings &settings,
+                  CanyonVistaLife &life) {
+        const auto house=std::find_if(pieces.begin(),pieces.end(),[](auto p){return p.kind==Cabin || p.kind==Barn;});
+        if(house==pieces.end())return;
+        const float side=site.bankSide();
+        auto ground=[&](float x,float z){return Vector3{side*x*site.span(),site.bed(),site.along(z)};};
+        auto dry=[&](Vector3 p,float dx,float dz) {
+            for(int i=-2;i<=2;++i)for(int j=-2;j<=2;++j) {
+                const auto q=add(p,{i*dx*.5f,0,j*dz*.5f});
+                if(q.z<site.stream(q.x)+site.streamWidth(q.x)+.25f)return false;
+                const auto h=site.contact(view,q.x,q.z);
+                if(!h.hit || std::abs(h.point.y-p.y)>.025f)return false;
+            }
+            return true;
+        };
+        if(house->kind==Cabin) {
+            // Centre of the stone flue, transformed with the actual cabin.
+            if(settings.chimney)life.chimney=site.world(house->point({4.16f,5.99f,0}));
+            if(settings.campfire) {
+                auto p=ground(-.35f,19.65f);
+                if(dry(p,.75f,.75f))life.fire=site.world(p);
+            }
+            return;
+        }
+        if(settings.windmill) {
+            const Piece mill{Windmill,ground(-1.98f,21.35f),side*.27f,.654f};
+            if(supported(site,view,mill)) {
+                // Keep the Joshua tree crown outside the timber braces.
+                for(auto &p:pieces)if(p.kind==Tree && planarDistance(p.position,mill.position)<2) {
+                    auto offset=ground(-4.38f,22.58f);
+                    if(dry(offset,.35f,.35f))p.position={offset.x,p.position.y,offset.z};
+                }
+                pieces.push_back(mill);
+                // Polygon Western's hub is offset from the tower towards
+                // the stream. Rotate only the blade disc about this shaft.
+                const auto centre=site.world(mill.point({-.01572f,9.43469f,1.00253f}));
+                const auto axis=unit(sub(site.world(mill.point({0,0,1})),site.world(mill.position)));
+                life.axle=CanyonVistaLife::Axle{centre,axis};
+            }
+        }
+        if(!settings.horses)return;
+        const Piece rail{Fence,ground(1.f,20.8f),side*.08f,.8f};
+        if(!supported(site,view,rail))return;
+        auto graze=[&](float x,float z,float facing,float size) {
+            const auto p=ground(x,z);
+            if(!dry(p,1.05f,.52f))return;
+            const auto direction=unit(add(mul(site.across(),side*facing),mul(site.outward,-.24f)));
+            life.horses.push_back({site.world(p),direction,size});
+            for(int i=-1;i<=1;++i) {
+                const auto tuft=ground(x+facing*.82f,z-.21f+i*.17f);
+                pieces.push_back({Grass,add(tuft,{0,-.025f,0}),1.5f*i,.38f});
+            }
+        };
+        graze(.84f,19.48f,1,.62f);
+        graze(-1.38f,19.68f,-1,.59f);
+        if(!life.horses.empty())pieces.push_back(rail);
+    }
+
     using Section=CanyonCrossing::Section;
-    static constexpr float WaterLevel=CanyonVista::Floor+.045f;
+    static float waterLevel(const CanyonVista &site) { return site.bed()+.045f; }
     using Motion=crossingArt::RiverMotion;
 
     static constexpr float GlintScale=.71f;
     static constexpr float BankStep=.5f;
     static Vector3 bankPoint(const CanyonVista &site,float x,float side) {
-        return site.world({x,WaterLevel,site.stream(x)+side*site.streamWidth(x)});
+        return site.world({x,waterLevel(site),site.stream(x)+side*site.streamWidth(x)});
     }
 
     // Order the channel from the spring to the outlet on either bank.
@@ -118,7 +233,7 @@ struct CanyonHomestead {
     static std::vector<RiverPoint> course(const CanyonVista &site) {
         std::vector<RiverPoint> points;
         std::vector<std::pair<Vector3,Vector3>> banks;
-        for(float side:{-1.f,1.f})for(float x=-20;x<20;x+=BankStep) {
+        for(float side:{-1.f,1.f})for(float x=-site.waterEdge();x<site.waterEdge();x+=BankStep) {
             const auto a=bankPoint(site,x,side);
             banks.emplace_back(a,sub(bankPoint(site,x+BankStep,side),a));
         }
@@ -127,8 +242,8 @@ struct CanyonHomestead {
         constexpr float halfLength=.95f*1.05f*GlintScale;
         constexpr float reach=halfLength+.1f*GlintScale*.16f;
         constexpr float lateral=.1f*GlintScale+halfLength*.16f;
-        for(float d=0;d<=32.f;d+=.25f) {
-            const float x=site.bankSide()*(13.9f-d);
+        for(float d=0;d<=32.f*site.span();d+=.25f) {
+            const float x=site.bankSide()*(13.9f*site.span()-d);
             const auto p=bankPoint(site,x,0);
             float clearance=site.streamWidth(x);
             for(const auto &[a,edge]:banks) {
@@ -152,7 +267,7 @@ struct CanyonHomestead {
                                const std::vector<RiverPoint> &path) {
         const auto side=site.bankSide();
         const auto flow=add(mul(site.across(),-.9165f*side),mul(site.outward,-.4f));
-        const Motion::Falls fall{path.front().position,flow,.81f,.88f,.82f};
+        const Motion::Falls fall{path.front().position,flow,.81f*site.span(),.88f*site.span(),.82f*site.span()};
         const Vector3 across{-flow.z,0,flow.x};
         motion.prepare(path);
         using P=crossingArt::FordPiece;
@@ -194,17 +309,18 @@ struct CanyonHomestead {
     }
 
     using Library=std::array<Section,Count>;
-    static Library load(const std::filesystem::path &path) {
+    static void read(Library &library,const std::filesystem::path &path,int first,int end) {
         std::ifstream in(path);
-        Library library;
         std::string name;
         int version=0;
         if(!(in>>name>>version) || name!="HOMESTEAD" || version!=1)
             throw std::runtime_error("Missing or invalid canyon homestead");
         constexpr const char *names[]={"cabin","barn","fence","woodpile","barrel","water_tower",
-                                       "cactus_a","bush","green_bush","desert_grass","desert_tree"};
+                                       "cactus_a","bush","green_bush","desert_grass","desert_tree",
+                                       "portal","boards","headframe","shed","timbers","crate",
+                                       "dead_tree","reeds","desert_tree_b","sapling","windmill","rotor"};
         static_assert(std::size(names)==Count);
-        for(int i=0;i<Count;++i) {
+        for(int i=first;i<end;++i) {
             size_t n=0,f=0;
             if(!(in>>name>>n>>f) || name!=names[i] || !n || n>50000 || !f || f>50000)
                 throw std::runtime_error("Invalid homestead mesh");
@@ -221,20 +337,36 @@ struct CanyonHomestead {
                 library[i].add(points[a],points[b],points[c],cliffPalette(colour));
             }
         }
+    }
+    static Library load(const std::filesystem::path &path) {
+        Library library;
+        read(library,path,0,Portal);
+        read(library,path.parent_path()/"overlook.mesh",Portal,Windmill);
+        read(library,path.parent_path()/"windmill.mesh",Windmill,Count);
         return library;
     }
-    void append(Section &part,const CanyonVista &site,const Library &library,int vegetation) const {
+    void append(Section &part,const CanyonVista &site,const Library &library,int vegetation,Section *rotor=nullptr) const {
         CliffRandom density{0x42555348u};
         for(const auto &piece:pieces) {
-            if(piece.kind>=Cactus) {
+            if((piece.kind>=Cactus && piece.kind<=Tree) || (piece.kind>=DeadTree && piece.kind<=Sapling)) {
                 const int tier=piece.kind==Grass || piece.kind==Shrub ? 250 : 100;
                 if(density()*tier>=vegetation)continue;
+            }
+            if(piece.kind==Windmill && rotor) {
+                const auto &disc=library[Rotor];
+                for(size_t i=0;i<disc.triangles.size();++i) {
+                    const auto &[a,b,c]=disc.triangles[i];
+                    rotor->add(site.world(piece.point(a)),site.world(piece.point(b)),site.world(piece.point(c)),
+                               disc.colors[i],1.22f);
+                }
             }
             const auto &mesh=library[piece.kind];
             auto at=[&](Vector3 p){return site.world(piece.point(p));};
             for(size_t i=0;i<mesh.triangles.size();++i) {
                 const auto &[a,b,c]=mesh.triangles[i];
                 auto tint=mesh.colors[i];
+                if((piece.kind==DesertTree || piece.kind==Sapling || piece.kind==Reeds) && tint.g>tint.b*1.3f)
+                    tint=ColorLerp(tint,cliffPalette(0x82a34b),.38f);
                 if(piece.kind==Grass)tint=ColorLerp(tint,cliffPalette(0x9b912c),.58f);
                 if(piece.kind==Shrub)tint=ColorLerp(tint,cliffPalette(0x83952e),.42f);
                 if(piece.kind==Bush)tint=ColorLerp(tint,cliffPalette(0xc08a25),.56f);

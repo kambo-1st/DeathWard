@@ -12,8 +12,8 @@ This plan records the 21–22 December 2026 brainstorm and the work that followe
 | 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. Check how well a single formation reads across several rooms. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
 | 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
-| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Larger creek valley with a cabin or barn, animated falls and planted banks. Off by default pending visual review. |
-| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | Proposed. Existing camps and landmarks can supply props. |
+| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors. [Review frequency](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) before changing the master switch, which stays off. |
+| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. Resume at D2 after the vista work. |
 | 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Proposed. Separate from the existing elevated rooms. |
 
 ## A. Organic room boundaries
@@ -151,13 +151,162 @@ Choose an environmental identity independently of the gameplay role. A shop or a
 - Buffalo grazing ground
 - Wind-exposed plateau
 
+### D1 · Cactus Valley · 24 December 2026
+
+**Accepted on 24 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Compare.html) at `E:\Roughshod\canyon-transfer\cactus-valley\Compare.html`. Use **Space** to flip, **S** to drag the divider and **G** for both. Compare the room from above and then check the occupied ledge at 165% and 192% zoom.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Fight 42.cmd` | Room 5 with the encounter active. Check enemies against the plants and the route along the wall. |
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 42.cmd` | Same clearing after the fight. Compare the different heights and spacing of the groups. |
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 10.cmd` | Room 6. Look down the ledge toward the dry creek. |
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 2.cmd` | Room 8. Check the treasure room and pedestal. |
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 72.cmd` | Room 5. A sparser clearing with three groups. |
+| `E:\Roughshod\canyon-transfer\cactus-valley\Play Large 5.cmd` | Room 2 at 150% size with both nominal room size fields set to 20 tiles. |
+
+Each launcher uses a separate inspection save. The [live View setting](short_development_mode.md#cactus-valley) defaults to Off. Turning it on tries dry, ground-level clearings in a seeded order and accepts at most one with room for at least three groups. The entrance, boss, secret, river, raised and open vista rooms are excluded. Tall stems need a supported ledge beyond the walkable boundary. Low growth can spill onto the sandy edge. The original plants and props have priority, including vegetation hidden at the current density.
+
+The first version had sparse pairs with arms often hidden at 45°. This revision groups the three Western cactus models with young stems, desert grass and low bushes. Existing vegetation thresholds control visibility. No new collision bodies, damage, loot or map markers are added.
+
+[Six focused tests](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/tests.log) cover live changes, zero and maximum vegetation, restoration, View export and the vista, canoe and ground regressions. [Linux and Windows checks](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/verify.log) compare plant positions and thresholds, original scenery, reloads, targeting and boss frames. [Gallery controls](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/gallery.log) and [launcher save copies](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/launchers.log) have separate checks.
+
+All six Windows views and five of six Linux views restored exactly after switching the setting off. On Linux seed 72, one green channel differed by 1/255 at pixel (799, 702) on two runs. The [original](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/0-a0.png) and [restored](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/restored-a0.png) frames are preserved.
+
+### D2 · Dry river basin · paused for vistas
+
+**Resume here after E10.** The current generator already adds small scalloped lake beds to some approved channels. Preserve those beds, their frequency and size controls and the F3 creek bend. Give one suitable clearing a more distinct identity using a broader deposit on the sandy edge. Keep this experiment independently switchable and exportable.
+
+Follow one accepted dry creek into a shallow fan of gravel and cracked mud near a room edge. Leave the centre, wagon road, actual water and approach lanes clear. Keep the existing A+ and B colours and avoid changing collision height.
+
+After D2, revisit the remaining room themes listed above with matched views. A distant mine or oasis does not count as a playable room identity. Leave boss rooms untouched and skip sites without believable support.
+
 ## E. Open vistas
 
 Occasionally let a room open onto a much larger space. Possible views include a deep inaccessible canyon, a distant waterfall, another raised room across a ravine, a far railway bridge or the continuation of a river. Use natural drops and existing collision boundaries to prevent unintended travel. Keep reachable routes visually distinct from distant scenery.
 
+### E6 · Signs of life · 24 December 2026
+
+**Integrated.** [Compare the quiet and inhabited views](/mnt/e/Roughshod/canyon-transfer/vista-life/Compare.html) at `E:\Roughshod\canyon-transfer\vista-life\Compare.html`. Use **Space** to flip, **S** to drag the divider and **G** for both. The player views use the normal camera. The close look moves the camera over the rim for inspection only.
+
+| Windows launcher | Look for |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-life\Play Ranch 10.cmd` | Room 6. The wind pump beside the water tower, two horses and a fence. [Watch the ranch](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/winranch10/Life.mp4). |
+| `E:\Roughshod\canyon-transfer\vista-life\Play Cabin 2.cmd` | Room 5. Smoke drifts out of the stone flue. A fire burns on the dry bank. [Watch the cabin](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/wincabin2/Life.mp4). |
+| `E:\Roughshod\canyon-transfer\vista-life\Play Ranch 2.cmd` | Opposite bank orientation. |
+| `E:\Roughshod\canyon-transfer\vista-life\Play Cabin 10.cmd` | Check the chimney against the rock wall. |
+| `E:\Roughshod\canyon-transfer\vista-life\Play Large Ranch 5.cmd` | Room 6 at 150% size with a second vista in room 2. |
+
+Each launcher uses a copy of an inspection save with the local encounter cleared. The first four select a single composition. The last leaves all five eligible. The [four controls](short_development_mode.md#open-vistas) are independent. The master remains off by default. The mine and deep canyon stay deserted and the oasis keeps its existing planting and water.
+
+The first rim capture showed distance fog turning the horses orange. Distant actors now use the same height-based haze as the lower valley. The mill tower joins the fixed shadow bake. The rotor uses the original axle and turns independently of that bake. Horses and the fire ring use contact shadows. The distant flames use the town fire attachment transforms. These cosmetic actors have no interaction, sound, damage, pathfinding or gameplay light slots.
+
+**Verification.** Early review captures caught a fog uniform declared in the depth shader. Both builds were corrected and recaptured. [Seven Linux tests passed](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/tests.log), covering vistas, shadows, settings, Cactus Valley, the ford, camp and soil. [Five Windows and Linux comparisons](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/verify.log) matched placement after reload, simulation state apart from the view override and 2,520 targeting rays. Boss views matched exactly. Switching off all four effects restored the original player view with one exception. On Windows, seed 10 at the ranch differed by one red level in one pixel. Both silent clips decoded all 175 frames. [Browser checks](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/gallery.log) covered 35 pairs and all comparison controls. [All five launchers](/mnt/e/Roughshod/canyon-transfer/vista-life/Checks/launchers.log) verified their assets and private save copies.
+
+### E7 · Rejected on 24 December 2026
+
+The frontier settlement was removed at the user's request. Keep the five approved vista compositions. The shared Western assets remain available elsewhere.
+
+### E8 · Continuous sandstone · 24 December 2026
+
+**Previous terrain selected.** The player preferred the original walls and creek. The experiment remains off, including in E9. [Open the archived views](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Compare.html) at `E:\Roughshod\canyon-transfer\vista-ridge\Compare.html`. Start with **Whole valley** and press **Space** to compare the rear ledges. **Downstream · 165%** shows the river from the playable rim. The wide, reverse and close views use inspection cameras.
+
+| Windows launcher | Look for |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Ranch 10.cmd` | Room 6. The creek turns behind a spur on the right. |
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Cabin 2.cmd` | Room 5. The creek bends to the left. |
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Oasis 2.cmd` | The pool narrows as it leaves the valley. |
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Deep Canyon 10.cmd` | Dry, layered gorge. |
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Mine 2.cmd` | The boarded mine and the ledges above it. |
+| `E:\Roughshod\canyon-transfer\vista-ridge\Play Large Ranch 5.cmd` | Room 6 at 150% size, with a second vista in room 2. |
+
+Each launcher copies a private inspection save with a cleared local encounter. Open vistas and Continuous sandstone are enabled for these saves. Both switches remain off by default. [Game Tuning](short_development_mode.md#open-vistas) applies the new control live and saves it in the view profile.
+
+The far side of the valley uses two projecting ridges and a saddle. They reshape the existing sandstone triangles before the ledges are cut. The near rim and the site selection stay fixed. A seeded subset of wet valleys also gains a bend. Water, foam and plants follow the same channel, and the foreground rock hides part of the continuous stream depending on the camera. The mine and deep canyon keep their dry floors. The playable river system is unchanged.
+
+**Verification.** [Seven Linux tests passed](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Checks/tests.log). With the option off and on, 15 seed and size combinations gave the same nine overlooks and six enclosed floors. Checks cover the playable rim, buried water ends, current direction, moving highlights, dry banks, shadow rendering, 4,096 settings combinations and legacy imports. [Six cases on both platforms](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Checks/verify.log) preserved the simulation apart from the view override. All 3,024 targeting comparisons and all boss frames matched. Switching back restored the original player frames except for one pixel differing by one blue level on Linux at the seed 10 ranch. [Browser checks](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Checks/gallery.log) covered 48 pairs. [Six launchers](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Checks/launchers.log) passed their file and private save checks.
+
+### E9 · Valley scale and the ranch · 24 December 2026
+
+**Ready for visual review.** [Compare the three sizes](/mnt/e/Roughshod/canyon-transfer/vista-depth/Compare.html) at `E:\Roughshod\canyon-transfer\vista-depth\Compare.html`. **Ranch before & after** compares the previous two towers with the single turning windmill at the original scale. The ranch no longer places a water tower. The shared Synty asset remains available for other locations. Open vistas and E8 both stay off by default. The review saves turn on Open vistas only.
+
+| Valley scale | Opening width | Reach from rim | Drop to bank | Drop into deep canyon |
+|---|---:|---:|---:|---:|
+| Original | 48 | 41 | 11.25 | 19.5 |
+| Intimate | 38.4 | 33.2 | 7.65 | 13.26 |
+| Expansive | 60 | 50.75 | 15 | 26 |
+
+All dimensions are in world units. The width and reach describe the outer terrain cut. The sandstone shoulders narrow the visible opening. Deeper layers pick up additional haze. Buildings, horses and the playable room retain their size. The smaller bank recesses the wall behind the porch. The mine frame can step forward if its back posts land on the rock toe. Both sizes use their own bank contacts, water level and shadow coverage. The windmill still responds to its own switch.
+
+**Varied** alternates sizes in a stable seed order after selecting sites. If the large cut would reach a neighbouring room, protected path, waterway, another overlook or an exposed edge of the sand plane, the original size remains. Seed 10, room 6 demonstrates this fallback. The gallery also includes room 6 of seed 5 at 150% size, where only the second overlook has space to expand.
+
+| Windows launcher | Review |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-depth\Play Intimate Ranch 2.cmd` | Room 5, near bank and single windmill |
+| `E:\Roughshod\canyon-transfer\vista-depth\Play Expansive Ranch 2.cmd` | Same rim with more distance to the barn |
+| `E:\Roughshod\canyon-transfer\vista-depth\Play Expansive Deep Canyon 2.cmd` | Lowest terraces and the circling eagle |
+| `E:\Roughshod\canyon-transfer\vista-depth\Play Varied 5.cmd` | Small ranch in room 6 and wide oasis in room 2 |
+
+The gallery gives the path for each selected size. Each launcher copies a private save with the local encounter cleared. [Game Tuning](short_development_mode.md#open-vistas) lets you apply the size live and save the choice for later runs.
+
+**Verification.** [Seven Linux tests passed together](/mnt/e/Roughshod/canyon-transfer/vista-depth/Checks/tests.log). [Six Windows and Linux comparisons](/mnt/e/Roughshod/canyon-transfer/vista-depth/Checks/verify.log) covered live changes, restored profiles, save reloads, the two-site fallback and 6,048 matching targeting rays. The simulation matched apart from the view override. All boss frames matched exactly. Reverting the size restored the original player view except for two pixels differing by one colour level in Linux seed 5. [The gallery check](/mnt/e/Roughshod/canyon-transfer/vista-depth/Checks/gallery.log) covered 48 matched triples and the ranch comparison. [All 11 launchers](/mnt/e/Roughshod/canyon-transfer/vista-depth/Checks/launchers.log) passed their asset and private save checks.
+
+The first short-bank probe exposed unsupported porches and a missing headframe. The placement corrections above passed the subsequent tests. An early incremental override test crashed after linking stale game objects. Rebuilding the dependent objects resolved it. Human scale approval remains open.
+
+### E10 · Vista frequency and placement · 24 December 2026
+
+**Measured and ready for review.** [Open the interactive comparison](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) at `E:\Roughshod\canyon-transfer\vista-floors\Review.html`. Start with **Cabin · 43** at **Player · 165%**. Switch between 75% and 76%, then lower the cap to one. The cabin closes and the ranch in room 2 stays visible. **Space** compares with the original wall. The grid below the pictures lets you inspect individual seeds at seven room sizes.
+
+**Recommendation.** Keep the chance at **100%** and the cap at **two** when Open vistas is enabled. At the usual 110% room scale, suitable terrain already limits openings to 39 of 100 first floors. A 50% chance reduces that to 17. Larger rooms support more openings. Use [Vista chance](short_development_mode.md#open-vistas) to reduce frequency without widening the terrain cut or moving a room. Open vistas remains **off by default** pending review. E8 stays off and the valley scale stays Original.
+
+| Room scale | Nominal tiles | Enclosed | One vista | Two vistas |
+|---:|---:|---:|---:|---:|
+| 75% | 10 | 96 | 4 | 0 |
+| 75% | 14–18 | 86 | 14 | 0 |
+| 100% | 14–18 | 63 | 33 | 4 |
+| **110%** | **14–18** | **61** | **32** | **7** |
+| 125% | 14–18 | 40 | 43 | 17 |
+| 150% | 14–18 | 25 | 44 | 31 |
+| 150% | 20 | 6 | 49 | 45 |
+
+Each row covers the same first-floor seeds 1–100 with nine rooms, route length 0.26, all five landscapes, Original scale, 100% chance and a cap of two. These are sample counts. The [700 measurements](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/floors.csv) matched the [previous placements](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/baseline.csv) by room, composition, lip and outward direction at CSV precision. The [427 vistas](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/distribution.log) included 86 cabins, 83 ranches, 76 mines, 93 oases and 89 canyons. All 104 two-vista floors had distinct, separate scenes. No site occupied the entrance, a secret room or a boss room. All 377 floors without safe sites remained enclosed.
+
+| Windows launcher | Where the private save opens |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-floors\Play Ranch 43.cmd` | Room 2, first vista at 76% |
+| `E:\Roughshod\canyon-transfer\vista-floors\Play Cabin 43.cmd` | Room 6, second vista at 76% |
+| `E:\Roughshod\canyon-transfer\vista-floors\Play Cabin 72.cmd` | Room 6, one vista at 71% |
+| `E:\Roughshod\canyon-transfer\vista-floors\Play Enclosed 42.cmd` | Room 2, no safe site even at 100% |
+
+Each save enables Open vistas at its seed's threshold with a cap of two. The local encounter is cleared for inspection. The controls in the HTML replay the measurements and matched Windows captures. Use Game Tuning to change the game.
+
+**Verification.** [Seven Linux tests passed](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/tests.log). [Windows and Linux checks](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/verify.log) covered seeds 42, 43 and 72 across six settings. All 10,080 targeting comparisons and eight save reloads passed. The encoded simulation matched after excluding the View override. Closing all sites removed the vista shadows, streams and actors. Of [84 image pairs expected to match](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/pixels.tsv), 67 matched exactly. The other 17 differed by one colour level in at most ten pixels per pair, including some Linux boss frames. [All four launchers](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/launchers.log) passed their asset and private-copy checks. The [browser review](/mnt/e/Roughshod/canyon-transfer/vista-floors/Checks/gallery.log) decoded all 66 captures.
+
+To repeat the full scan from the repository root, run `/home/kambo/workspace/DeathWard/build/deathward_canyon_travel_tests --vista-distribution 1 100`. The regular vista test checks the same rules on a smaller sample. Next after review is **D2 · Dry river basin**.
+
+### Five landscapes · 24 December 2026
+
+**Preview 5 was accepted on 24 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Compare.html) at `E:\Roughshod\canyon-transfer\vista-scenes\Compare.html`. Use the arrow keys to change scenes, **Space** to restore the enclosing wall and **G** to compare both. Seeds 10 and 2 also have the approved valley at the same camera. Seed 5 shows two different overlooks on a single larger floor.
+
+| Windows launcher | What to inspect |
+|---|---|
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Mine 10.cmd` | Room 6. The blocked entrance sits in its original Synty rock surround. A timber tower, shed and stockpile share the yard. No tracks or mining carts. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Oasis 10.cmd` | Room 6. The normal animated spring widens into a pool below desert trees and reeds. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Canyon 10.cmd` | Room 6. Look down past the sandstone towers toward the dry channel and watch the eagle circle. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Mine 2.cmd` | Room 5. Check the tunnel against the opposite cliff orientation. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Oasis 2.cmd` | Room 5. Sunlit pool and planted far shore. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Canyon 2.cmd` | Room 5. Check the rock layers at the rim and the far side of the drop. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Two vistas 5 - Ranch.cmd` | Room 6 on a 150% floor with the nominal room range fixed at 20 tiles. |
+| `E:\Roughshod\canyon-transfer\vista-scenes\Play Two vistas 5 - Oasis.cmd` | Room 2 on that same layout. |
+
+Each launcher copies a private save with the local fight cleared. The first six isolate one landscape for inspection. The last two leave all five eligible. [The editor controls](short_development_mode.md#open-vistas) apply in place and save with the View profile. The master stays off by default. When enabled the floor gets up to two distinct landscapes from the selected set. Placement uses a private seeded draw after the rim checks. The cuts require separate rooms and nonoverlapping footprints. The original ground, movement, targeting, rivers, routes, secret sites and boss areas retain their gameplay boundaries. A single optional animated eagle favours the deep canyon.
+
+The first mine render failed the footing check. The portal now follows the actual rock toe until both posts have support. The first oasis used pine clumps with some trunks in the water. It now uses separate desert trees with bank clearance. After changing the trees, two older test binaries rejected the new asset table. The rebuilt [six focused Linux suites](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Checks/final-tests.log) pass, including the two simultaneous shadow maps and currents, live limit reduction, scene preferences and export. The moving-camera test found zero changed shadow samples out of 87,567 at each step. The earlier playable-river map issue below remains separate.
+
+[Eight Windows and Linux comparisons](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Checks/verify.log) matched placement and 252 targeting rays per case on each platform. Saves reopened and simulation was unchanged apart from the View profile. The boss frame at 165% and the restored wall matched the original frame on each platform. The [gallery check](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Checks/gallery.log) loaded 60 image pairs. The [Windows launcher checks](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Checks/launchers.log) verified private save copies. Performance on the exhibition laptops remains unverified.
+
 ### Matching the playable river · 23 December 2026
 
-**Preview 4** keeps the valley and buildings from preview 3. It is still off by default. [Compare the two creek treatments](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-4\Compare.html`. Press **R** for a side-by-side view with the [playable river at the seed 72 bridge](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Images/river.png). Press **R** again to return to the two creek versions. **Space** switches between the two panels. The gallery uses still frames. The launchers show the moving water.
+**Preview 4 was accepted and committed as `8d24fb5d`.** It keeps the valley and buildings from preview 3. [Compare the two creek treatments](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-4\Compare.html`. Press **R** for a side-by-side view with the [playable river at the seed 72 bridge](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Images/river.png). Press **R** again to return to the two creek versions. **Space** switches between the two panels. The gallery uses still frames. The launchers show the moving water.
 
 | Windows launcher | Look for |
 |---|---|
@@ -439,6 +588,10 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | View → Scenery → Continuous dry creeks and Mine approach | Both on | Apply live and export independently |
 | View → Scenery → Wagon wreck and Flood debris | Both on | Apply live and export independently. Both require Ground detail. |
 | View → Scenery → Open vistas | Off | Apply live and export. The creek valley requires a suitable outer wall. |
+| View → Vista scenes → Vista chance | 100% | Apply live and export. One seeded threshold per floor, from 1 to 100. Set 0% to close every overlook. |
+| View → Vista scenes → Vistas per floor | 2 | Apply live and export. A cap of 1 keeps the first suitable site. |
+| View → Vista scenes → Valley scale | Original | Apply live and export. Requires Open vistas. |
+| View → Vista scenes → Continuous sandstone | Off | Apply live and export. Requires Open vistas. |
 | View → Scenery → Watering stop | On | Apply live and export independently. Requires Ground detail, a wagon road and nearby river water. |
 | View → Scenery → Last night's camp | On | Apply live and export independently. Requires a sheltered dry recess. |
 | View → Scenery → Prospector's wash | On | Apply live and export independently. Requires a low bank with wadeable water. |

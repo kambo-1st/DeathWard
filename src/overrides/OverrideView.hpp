@@ -17,6 +17,7 @@ struct OverrideView {
     void validate()const {
         if(!validPassageScenery(int(passageScenery)))
             throw std::runtime_error("Unknown canyon passage scenery");
+        if(!creekStyles.vistas.valid())throw std::runtime_error("Invalid vista chance, count or scale");
         if(!creekStyles.placement.valid())
             throw std::runtime_error("Invalid creek or landslide settings");
         if(backgroundCliffLift<0 || backgroundCliffLift>VisualSettings::MaxBackgroundCliffLift)
@@ -50,7 +51,18 @@ struct OverrideView {
         if (!creekStyles.mineApproach) key+="/no-mine-approach";
         if (!creekStyles.floodDebris) key+="/no-flood-debris";
         if (!creekStyles.wagonWreck) key+="/no-wagon-wreck";
+        if (creekStyles.cactusValley) key+="/cactus-valley";
         if (creekStyles.openVistas) key+="/open-vistas";
+        if (creekStyles.vistas!=VistaSettings{}) {
+            key+="/vistas-"+std::to_string(creekStyles.vistas.limit)+std::to_string(creekStyles.vistas.eagle);
+            for (bool enabled:creekStyles.vistas.enabled)key+=std::to_string(enabled);
+            const auto &v=creekStyles.vistas;
+            if(v.chance!=100)key+="/vista-chance-"+std::to_string(v.chance);
+            if(v.scale!=VistaScale::Original)key+="/vista-scale-"+std::to_string(int(v.scale));
+            if(v.ridges)key+="/ridges";
+            if (!v.defaultLife())
+                for (bool on:{v.chimney,v.horses,v.windmill,v.campfire})key+=std::to_string(on);
+        }
         if (!creekStyles.wateringStop) key+="/no-watering-stop";
         if (!creekStyles.overnightCamp) key+="/no-overnight-camp";
         if (!creekStyles.prospector) key+="/no-prospector";

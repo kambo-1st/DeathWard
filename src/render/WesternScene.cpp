@@ -1,6 +1,7 @@
 #include "render/CanyonSlope.hpp"
 #include "render/WesternScene.hpp"
 #include "render/CanyonLight.hpp"
+#include "render/CanyonCactusValley.hpp"
 #include "render/CanyonRiverPlants.hpp"
 #include "render/CanyonStoneDeposits.hpp"
 #include "render/PostProcess.hpp"
@@ -337,6 +338,12 @@ void WesternScene::prepare(const Arena &arena) {
                     scenery.push_back(p.bounds);
             const auto sites = CanyonTrailScenes::plan(arena, *canyonAppearance_, plan.trails, scenery);
             canyonProps_.prepare(stops, sites);
+            if (creekStyles_.cactusValley) {
+                auto plants = CanyonCactusValley(arena, *canyonAppearance_, *this, plan.trails.deposits,
+                                                 vistas_, canyonProps_, allPlacements_).plan();
+                allPlacements_.insert(allPlacements_.end(), plants.begin(), plants.end());
+                applyVegetationDensity();
+            }
         }
         lastArena_ = &arena;
         lastSeed_ = arena.visualSeed;
@@ -359,7 +366,7 @@ void WesternScene::setVegetationDensity(int percent) {
         return;
     vegetationDensity_ = percent;
     // The distant plants are baked into the bank and its static shadow.
-    if(hasVista_)lastArena_=nullptr;
+    if(hasVista())lastArena_=nullptr;
     applyVegetationDensity();
 }
 void WesternScene::applyVegetationDensity() {
@@ -1118,21 +1125,26 @@ void WesternScene::prepareLighting(const Camera3D &camera,
         actors);
     // The wash lies beyond the 38-unit player shadow map. Its cliffs and
     // stones are fixed for the lifetime of this terrain, even during a fade.
-    if (hasVista_ && !vistaShadowAttempted_ && lighting_.ready()) {
+    if (hasVista() && !vistaShadowAttempted_ && lighting_.ready()) {
         vistaShadowAttempted_ = true;
-        Matrix projection{};
-        vistaShadow_ = lighting_.bakeLandscape(vistaFocus_,72.f,projection,[&](Shader depth) {
-            auto material = terrainMaterial_;
-            material.shader = depth;
-            for (const auto &chunk:terrain_)
-                if (chunk.sandstone) DrawMesh(chunk.mesh,material,MatrixIdentity());
-        });
-        if (vistaShadow_.id) {
-            terrainMaterial_.maps[MATERIAL_MAP_ROUGHNESS].texture = vistaShadow_.depth;
-            SetShaderValueMatrix(terrainShader_,GetShaderLocation(terrainShader_,"vistaVP"),projection);
-            const int enabled = 1;
-            SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"vistaShadowEnabled"),&enabled,SHADER_UNIFORM_INT);
+        int enabled=0;
+        for(size_t i=0;i<vistas_.size();++i) {
+            Matrix projection{};
+            auto &shadow=vistaShadows_[i];
+            const auto &site=vistas_[i];
+            const auto focus=site.world({0,-4*site.depthScale(),site.along(19)});
+            shadow=lighting_.bakeLandscape(focus,72.f*std::max(1.f,site.span()),projection,[&](Shader depth) {
+                auto material=terrainMaterial_;
+                material.shader=depth;
+                for(const auto &chunk:terrain_)
+                    if(chunk.sandstone)DrawMesh(chunk.mesh,material,MatrixIdentity());
+            });
+            if(!shadow.id)continue;
+            terrainMaterial_.maps[i ? MATERIAL_MAP_NORMAL : MATERIAL_MAP_ROUGHNESS].texture=shadow.depth;
+            SetShaderValueMatrix(terrainShader_,GetShaderLocation(terrainShader_,i?"vistaVP2":"vistaVP"),projection);
+            enabled|=1<<i;
         }
+        SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"vistaShadowEnabled"),&enabled,SHADER_UNIFORM_INT);
     }
     lighting_.bind(shader_);
     lighting_.bind(terrainShader_);

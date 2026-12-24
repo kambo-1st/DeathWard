@@ -8,7 +8,15 @@ The library includes 29 source assets: a crate, barrel, sacks, woodpile, lantern
 
 Run `python3 scripts/export_canyon_homestead.py` from the project root with NumPy and Pillow to rebuild `assets/western/homestead.mesh`. The exporter reads the cabin and barn from `assets/frontier/town.glb`. It uses their first placements in `assets/frontier/town.scene` to retain the attached doors and windows. Yard props and vegetation come from `assets/western/western.glb`.
 
+The same command builds `assets/western/overlook.mesh` for the extra vista scenes. The Frontier quarry wall and third portal use their shared demo placement. The wall swatches are warmed to match the canyon sandstone. The boards, headframe, shed with glass, timber pile, crate, dead tree, reeds and two desert trees use the existing Frontier meshes. Package these meshes beside `windmill.mesh`. The optional bird uses the existing animated `assets/animals/eagle.glb` separately.
+
 The distant scenery batch stores positions on a millimetre grid and one flat colour per triangle sampled at its UV centroid. Window glass is opaque at this distance. The source packs and the hub scene remain unchanged.
+
+### Wind pump and yard activity
+
+Run `blender --background --factory-startup --python-exit-code 1 --python scripts/export_vista_windmill.py` from the repository root with Blender 4.5. The exporter reads `source/Models/SM_Bld_Windmill_01.fbx` and the existing Western A atlas. The original Unity prefab lives under `source/Prefabs/Buildings`. The two stationary components include the tail and pump rod. The separate disc is the FBX component named `SM_Bld_WindmillTop_01`. The resulting `windmill.mesh` stores the 1,913 stationary triangles and 356 moving triangles in the original frame.
+
+The horses use the brown and grey animal models with their authored Eat and Idle clips. The cabin uses its existing chimney and the Black Creek fire ring, smoke, embers and flame meshes.
 
 ## Canyon flags
 

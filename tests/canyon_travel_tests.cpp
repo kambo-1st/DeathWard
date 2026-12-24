@@ -604,6 +604,80 @@ void checkTrailScenes(const Arena &arena, const CanyonAppearance &view, int seed
         check(!CanyonTrailScenes::plan(arena,straight,trails,{}).station,"no washing station without a river");
     }
 }
+// Exercise the same floor roll used by the live View control. Comparing the
+// actual anchors catches a second random draw even if the counts still match.
+void checkVistaDistribution(const Arena &arena,const CanyonAppearance &view,
+                            const std::vector<CanyonVista> &sites) {
+    VistaSettings options;
+    check(sites.size()<=size_t(options.limit),"exceeded vista limit");
+    const int roll=CanyonVista::floorRoll(arena.visualSeed);
+    check(roll>=1 && roll<=100,"invalid vista roll");
+    for(int chance:{0,roll-1}) {
+        options.chance=chance;
+        check(CanyonVista::plan(arena,view,options).empty(),"opened below the floor roll");
+    }
+    options.chance=roll;
+    const auto atRoll=CanyonVista::plan(arena,view,options);
+    check(atRoll.size()==sites.size(),"changed count at the floor roll");
+    auto same=[](const CanyonVista &a,const CanyonVista &b) {
+        return a.kind==b.kind && a.room==b.room && distance(a.lip,b.lip)==0 &&
+               distance(a.outward,b.outward)==0 && a.phase==b.phase;
+    };
+    for(size_t i=0;i<sites.size();++i) {
+        const auto &site=sites[i];
+        const auto &room=arena.rooms.at(site.room);
+        check(same(site,atRoll[i]),"rerolled a landscape");
+        check(site.room>0 && !room.secret && room.center.y<=1.f &&
+              (room.kind==RoomKind::Combat || room.kind==RoomKind::Empty) &&
+              site.solid(view) && site.clear(arena,view.surface),"unsafe vista site");
+        check(!arena.blocked(site.world({0,.85f,-2.5f}),.55f),"blocked vista approach");
+        if(i)check(site.kind!=sites.front().kind && site.separate(sites.front()),
+                   "duplicate or overlapping landscapes");
+    }
+    options.limit=1;
+    const auto one=CanyonVista::plan(arena,view,options);
+    check(one.size()==std::min(size_t(1),sites.size()) &&
+          (one.empty() || same(one.front(),sites.front())),"cap changed first vista");
+    options.limit=2;
+    options.enabled.fill(false);
+    check(CanyonVista::plan(arena,view,options).empty(),"closed selection exposed a valley");
+    if(!sites.empty()) {
+        options.enabled[size_t(sites.front().kind)]=true;
+        const auto single=CanyonVista::plan(arena,view,options);
+        check(single.size()==1 && same(single.front(),sites.front()),"single scene repeated or moved");
+    }
+}
+
+// Optional longer seed scan. The default suite uses the same checks on its
+// existing fixtures. Output one row per floor, including enclosed ones.
+void vistaDistribution(int first,int last) {
+    check(first>0 && first<=last && last<=1000000,"expected an inclusive seed range from 1 to 1000000");
+    constexpr const char *names[]={"cabin","ranch","mine","oasis","canyon"};
+    std::cout<<"seed,scale,min_half_tiles,max_half_tiles,roll,count,room1,scene1,x1,z1,dx1,dz1,room2,scene2,x2,z2,dx2,dz2\n";
+    for(int seed=first;seed<=last;++seed) {
+        for(auto [scale,lo,hi]:{std::array<int,3>{110,7,9},{75,7,9},{100,7,9},{125,7,9},
+                                {150,7,9},{75,5,5},{150,10,10}}) {
+            try {
+                const auto sim=canyon(seed,scale*.01f,lo,hi);
+                const auto &a=sim.arena;
+                const auto &v=*a.canyon->basin();
+                const auto sites=CanyonVista::plan(a,v,{});
+                checkVistaDistribution(a,v,sites);
+                std::cout<<seed<<','<<scale<<','<<lo<<','<<hi<<','<<CanyonVista::floorRoll(a.visualSeed)
+                         <<','<<sites.size();
+                for(const auto &site:sites)
+                    std::cout<<','<<site.room+1<<','<<names[size_t(site.kind)]<<','<<site.lip.x<<','<<site.lip.z
+                             <<','<<site.outward.x<<','<<site.outward.z;
+                for(size_t i=sites.size();i<2;++i)std::cout<<",,,,,,";
+                std::cout<<'\n';
+            } catch(const std::exception &e) {
+                std::cerr<<"seed "<<seed<<" scale "<<scale<<" range "<<lo<<"-"<<hi<<" ";
+                throw;
+            }
+        }
+    }
+}
+
 void openVistas() {
     // Opposite windings must agree on every new ledge crossing. A gap
     // between sectors would expose the hidden plane beneath the wash.
@@ -631,124 +705,273 @@ void openVistas() {
     const auto library=Yard::load(sourceAssetDirectory()/"western/homestead.mesh");
     check(library[Yard::Cabin].triangles.size()==5134 && library[Yard::Barn].triangles.size()==9910,
           "incomplete Frontier buildings");
+    check(library[Yard::Windmill].triangles.size()==1913 && library[Yard::Rotor].triangles.size()==356,
+          "incomplete Western wind pump");
+    {
+        const auto sim=canyon(5,1.5f,10,10);
+        const auto &a=sim.arena;
+        const auto &v=*a.canyon->basin();
+        VistaSettings settings;
+        const auto sites=CanyonVista::plan(a,v,settings);
+        checkVistaDistribution(a,v,sites);
+        check(sites.size()==2 && sites[0].separate(sites[1]) && sites[0].kind!=sites[1].kind,
+              "lost a second independent overlook or repeated a landscape");
+        settings.scale=VistaScale::Varied;
+        const auto varied=CanyonVista::plan(a,v,settings);
+        check(varied.size()==2 && varied[0].separate(varied[1]) &&
+              varied[0].scale!=varied[1].scale && varied[0].scale!=VistaScale::Original &&
+              varied[1].scale!=VistaScale::Original,"expected two independently sized vistas");
+        settings.scale=VistaScale::Original;
+        settings.limit=1;
+        const auto one=CanyonVista::plan(a,v,settings);
+        check(one.size()==1 && one[0].kind==sites[0].kind && distance(one[0].lip,sites[0].lip)==0,
+              "limit changed primary overlook");
+        settings.enabled.fill(false);
+        check(CanyonVista::plan(a,v,settings).empty(),"disabled scenes still generated");
+        settings.limit=2;
+        settings.enabled[size_t(VistaKind::Mine)]=true;
+        check(CanyonVista::plan(a,v,settings).size()==1,"repeated the same mine");
+    }
     int openings=0, fallback=0, cabins=0, barns=0;
     for (int seed:{2,42,72,34,10}) for (int scale:{75,110,150}) {
         const int lo=scale==75?5:scale==150?10:7, hi=scale==110?9:lo;
         const auto sim=canyon(seed,scale*.01f,lo,hi);
         const auto &a=sim.arena;
         const auto &v=*a.canyon->basin();
-        const auto vista=CanyonVista::plan(a,v);
-        if (scale==110 && (seed==2 || seed==72 || seed==34 || seed==10)) check(bool(vista),"lost outer clearing");
-        if (scale==110 && seed==42) check(!vista,"opening on an unsuitable floor");
-        if (!vista) { ++fallback; continue; }
+        checkVistaDistribution(a,v,CanyonVista::plan(a,v,{}));
+        VistaSettings classic;
+        classic.enabled={true,true,false,false,false};
+        const auto sites=CanyonVista::plan(a,v,classic);
+        auto settings=classic;
+        settings.ridges=true;
+        const auto joined=CanyonVista::plan(a,v,settings);
+        check(joined.size()==sites.size(),"a scenic ridge changed vista eligibility");
+        if (scale==110 && (seed==2 || seed==72 || seed==34 || seed==10)) check(!sites.empty(),"lost outer clearing");
+        if (scale==110 && seed==42) check(sites.empty(),"opening on an unsuitable floor");
+        if (sites.empty()) { ++fallback; continue; }
         ++openings;
-        const auto &site=*vista;
-        const auto &r=a.rooms[site.room];
-        check(site.room>0 && !r.secret && r.center.y<1 &&
-              (r.kind==RoomKind::Combat || r.kind==RoomKind::Empty),"vista at a protected site");
-        const auto again=CanyonVista::plan(a,v);
-        check(again && again->room==site.room && distance(again->lip,site.lip)==0 &&
-              distance(again->outward,site.outward)==0,"unstable rim");
-        const auto yard=Yard::plan(site,v);
-        int houses=0;
-        for(const auto &piece:yard.pieces) {
-            const auto &p=piece.position;
-            auto hit=site.contact(v,p.x,p.z);
-            check(hit.hit && std::abs(p.y-hit.point.y)<.13f,"floating bank detail");
-            check(std::abs(p.z-site.stream(p.x))>site.streamWidth(p.x),"detail in the creek");
-            if(piece.kind<Yard::Cactus)check(Yard::supported(site,v,piece),"unsupported structure");
-            if(piece.kind==Yard::Cabin){++cabins;++houses;}
-            if(piece.kind==Yard::Barn){++barns;++houses;}
+        const auto &original=sites.front();
+        const auto &changed=joined.front();
+        check(!original.ridges && changed.ridges && original.kind==changed.kind &&
+              original.room==changed.room && distance(original.lip,changed.lip)==0 &&
+              distance(original.outward,changed.outward)==0,"a ridge moved the overlook");
+        int rear=0;
+        for(const auto &t:v.triangles) for(auto p:t.vertices) {
+            if(original.height(p)==changed.height(p))continue;
+            const auto q=changed.local(p);
+            check(q.z>4,"ridge changed the playable rim");
+            if(q.z>23.8f)++rear;
         }
-        check(houses<=1 && (scale!=110 || houses==1),"missing or duplicate homestead");
-        auto submerged=Yard::Piece{Yard::Cabin,{0,CanyonVista::Floor,site.stream(0)},0,.6f};
-        check(!Yard::supported(site,v,submerged),"building on water");
-        CanyonCrossing::Section bare,planted;
-        yard.append(bare,site,library,0);
-        yard.append(planted,site,library,250);
-        check(bare.triangles.size()<planted.triangles.size(),"vegetation density ignored");
-        int flat=0;
-        for(int z=6;z<33;++z) for(int x=-18;x<=18;++x) {
-            auto hit=site.contact(v,float(x),float(z));
-            if(hit.hit && std::abs(hit.point.y-CanyonVista::Floor)<.02f)++flat;
-        }
-        check(flat>320,"narrow valley bed");
-        const auto course=Yard::course(site);
-        check(course.size()>2 && course.front().along==0 && course.back().along>=32,
-              "missing lower river course");
-        for(size_t j=0;j<course.size();++j) {
-            const auto &sample=course[j];
-            const auto q=site.local(sample.position);
-            check(q.y==Yard::WaterLevel && std::abs(q.z-site.stream(q.x))<.001f &&
-                  sample.width>0 && sample.width<site.streamWidth(q.x),"creek highlights outside the valley");
-            if(j)check(sample.along>course[j-1].along &&
-                       (q.x-site.local(course[j-1].position).x)*site.bankSide()<0,
-                       "creek current flows back into the falls");
-        }
-        // A reflection's centre can be in the creek while one of its
-        // corners sits on dry sand. Check the moving quads at the bends.
-        Yard::Motion motion;
-        CanyonCrossing::Section rocks,water;
-        const auto falls=Yard::spring(site,{},{},a.visualSeed,rocks,water,motion,course);
-        for(double time:{0.,.25,1.25,4.,9.,17.,23.}) {
-            size_t triangle=0;
-            motion.pose(course,falls,time,[](Vector3,float extent){return extent;},
-                [&](Vector3 a,Vector3 b,Vector3 c,Color) {
-                    if(triangle++>=2*motion.glints.size())return;
-                    for(auto p:{a,b,c}) {
-                        const auto q=site.local(p);
-                        const float step=Yard::BankStep,x=std::floor(q.x/step)*step;
-                        auto edge=[&](float side){
-                            auto z=[&](float u){return site.stream(u)+side*site.streamWidth(u);};
-                            return std::lerp(z(x),z(x+step),(q.x-x)/step);
-                        };
-                        check(q.z>=edge(-1) && q.z<=edge(1),"moving glint on dry sand");
+        check(rear>0,"unchanged rear wall");
+        // Exercise both profiles on precisely the same basin.
+        auto verify=[&](const CanyonVista &site) {
+            const auto &r=a.rooms[site.room];
+            check(site.room>0 && !r.secret && r.center.y<1 &&
+                  (r.kind==RoomKind::Combat || r.kind==RoomKind::Empty),"vista at a protected site");
+            const auto repeat=CanyonVista::plan(a,v,classic);
+            const auto *again=repeat.empty()?nullptr:&repeat.front();
+            check(again && again->room==site.room && distance(again->lip,site.lip)==0 &&
+                  distance(again->outward,site.outward)==0,"unstable rim");
+            for(auto kind:{VistaKind::Cabin,VistaKind::Ranch,VistaKind::Mine,VistaKind::Oasis,VistaKind::Canyon}) {
+                auto alt=site;
+                alt.kind=kind;
+                if (alt.hasWater()) {
+                    for(float x:{-alt.waterEdge(),alt.waterEdge()}) for(float side:{-1.23f,0.f,1.23f}) {
+                        auto p=alt.contact(v,x,alt.stream(x)+side*alt.streamWidth(x));
+                        check(p.hit && p.point.y>Yard::waterLevel(alt),"exposed end of water ribbon");
                     }
-                });
-        }
-        for(float x=-12;x<=12;x+=.5f) {
-            auto hit=site.contact(v,x,site.stream(x));
-            check(hit.hit && hit.point.y<CanyonVista::Floor+.04f,"broken stream");
-        }
-        std::cout<<"lower ground samples "<<flat<<" buildings "<<houses<<" pieces "<<yard.pieces.size()<<std::endl;
-        const auto player=site.world({0,.85f,-2.5f});
-        check(!a.blocked(player,.48f),"inaccessible overlook");
-        const auto stop=a.move(player,mul(site.outward,9.f),.48f);
-        check(site.local(stop).z<1 && a.blocked(site.world({0,.85f,4}),.48f),
-              "swept movement crossed the edge");
-        auto blocked=v.surface;
-        blocked.river.push_back({site.world({0,0,10}),1});
-        check(!site.clear(a,blocked),"vista cut a river");
-        blocked.river.pop_back();
-        blocked.road.push_back({site.lip,1});
-        check(!site.clear(a,blocked),"vista cut a road");
-        const auto &hole=CanyonVista::opening;
-        float low=0;
-        for (const auto &t:v.triangles) for (auto p:t.vertices) {
-            const float y=site.height(p);
-            if (y==p.y) continue;
-            const auto q=site.local(p);
-            check(t.rock && p.y>CanyonTerrain::WalkableHeight && y<p.y && std::isfinite(y),
-                  "vista displaced a contact or raised a shelf");
-            if (y<0) {
-                check(q.z>=hole.min.z && q.z<=hole.max.z && std::abs(q.x)<hole.max.x,
-                      "negative vista vertex under intact sand");
-                low=std::min(low,y);
+                    if (site.ridges && scale==110 && (seed==2 || seed==10)) {
+                        check(alt.hasBend() && alt.stream(-7*alt.bankSide())>18,
+                              "missing downstream bend");
+                        check(alt.stream(11*alt.bankSide())==original.stream(11*alt.bankSide()),
+                              "bend moved the spring");
+                    }
+                } else check(!alt.hasBend(),"river spur in a dry valley");
+                auto yard=Yard::plan(alt,v);
+                const auto staticCount=yard.pieces.size();
+                CanyonVistaLife life;
+                auto off=classic;
+                off.horses=off.windmill=off.chimney=off.campfire=false;
+                yard.populate(alt,v,off,life);
+                check(!life.chimney && !life.fire && !life.axle && life.horses.empty() &&
+                      yard.pieces.size()==staticCount,"disabled activity changed the yard");
+                yard.populate(alt,v,classic,life);
+                check(std::none_of(yard.pieces.begin(),yard.pieces.end(),
+                      [](const auto &piece){return piece.kind==Yard::Tower;}),"retired water tower beside windmill");
+                if(kind!=VistaKind::Cabin)check(!life.chimney && !life.fire,"fire outside cabin yard");
+                if(kind!=VistaKind::Ranch)check(!life.axle && life.horses.empty(),"livestock outside ranch");
+                auto dry=[&](Vector3 world) {
+                    const auto p=alt.local(world);
+                    const auto hit=alt.contact(v,p.x,p.z);
+                    return hit.hit && std::abs(hit.point.y-p.y)<.03f &&
+                           p.z>alt.stream(p.x)+alt.streamWidth(p.x)+.25f;
+                };
+                if(life.fire)check(dry(*life.fire),"fire on water or in the air");
+                for(const auto &h:life.horses)
+                    check(dry(h.feet) && std::abs(length(h.facing)-1)<1e-4f,"horse on unsupported bank");
+                if(life.axle) {
+                    CanyonCrossing::Section set,fan;
+                    yard.append(set,alt,library,0,&fan);
+                    check(fan.triangles.size()==356,"lost rotor when vegetation hidden");
+                    for(const auto &face:fan.triangles)for(auto vertex:face) {
+                        const auto delta=sub(vertex,life.axle->centre);
+                        check(std::abs(dot(delta,life.axle->axis))<.2f && length(delta)<1.32f,"misaligned rotor");
+                    }
+                }
+                if(scale==110 && (seed==2 || seed==10)) {
+                    if(kind==VistaKind::Cabin)check(life.fire && life.chimney,"missing reviewed hearth");
+                    if(kind==VistaKind::Ranch)check(life.axle && !life.horses.empty(),"missing reviewed ranch");
+                }
             }
-            for (const auto &other:a.rooms)
-                if (other.secret || other.kind==RoomKind::Boss)
-                    check(p.x<other.bounds.min.x || p.x>other.bounds.max.x ||
-                          p.z<other.bounds.min.z || p.z>other.bounds.max.z,"changed a protected wall");
+            for(auto kind:{VistaKind::Mine,VistaKind::Canyon,VistaKind::Oasis}) {
+                auto alt=site;
+                alt.kind=kind;
+                const auto view=Yard::plan(alt,v);
+                auto count=[&](auto kind){
+                    return std::count_if(view.pieces.begin(),view.pieces.end(),
+                                         [&](const auto &p){return p.kind==kind;});
+                };
+                for(const auto &piece:view.pieces) {
+                    if(piece.kind<Yard::Cactus || (piece.kind>=Yard::Portal && piece.kind<=Yard::Crate))
+                        check(Yard::supported(alt,v,piece),"unsupported structure in vista");
+                    const auto p=piece.position;
+                    const auto hit=alt.contact(v,p.x,p.z);
+                    check(hit.hit && std::abs(hit.point.y-p.y)<.13f,"floating scenic asset");
+                }
+                if(kind==VistaKind::Mine) {
+                    check(!alt.hasWater() && count(Yard::Portal)==1 && count(Yard::Boards)==1 &&
+                          count(Yard::Headframe)==1 && count(Yard::Shed)==1,"missing mine yard");
+                } else if(kind==VistaKind::Oasis) {
+                    check(alt.hasWater() && alt.streamWidth(0)>5*alt.span() && count(Yard::DesertTree)>0 &&
+                          count(Yard::Reeds)>0,"missing oasis");
+                } else {
+                    check(!alt.hasWater() && alt.bed()<CanyonVista::Floor && count(Yard::Shed)==0,
+                          "inhabited or shallow canyon");
+                }
+            }
+            const auto yard=Yard::plan(site,v);
+            int houses=0;
+            for(const auto &piece:yard.pieces) {
+                const auto &p=piece.position;
+                auto hit=site.contact(v,p.x,p.z);
+                check(hit.hit && std::abs(p.y-hit.point.y)<.13f,"floating bank detail");
+                check(std::abs(p.z-site.stream(p.x))>site.streamWidth(p.x),"detail in the creek");
+                if(piece.kind<Yard::Cactus)check(Yard::supported(site,v,piece),"unsupported structure");
+                if(piece.kind==Yard::Cabin){++cabins;++houses;}
+                if(piece.kind==Yard::Barn){++barns;++houses;}
+            }
+            check(houses<=1 && (scale!=110 || houses==1),"missing or duplicate homestead");
+            auto submerged=Yard::Piece{Yard::Cabin,{0,site.bed(),site.stream(0)},0,.6f};
+            check(!Yard::supported(site,v,submerged),"building on water");
+            CanyonCrossing::Section bare,planted;
+            yard.append(bare,site,library,0);
+            yard.append(planted,site,library,250);
+            check(bare.triangles.size()<planted.triangles.size(),"vegetation density ignored");
+            int flat=0;
+            for(int z=6;z<33;++z) for(int x=-18;x<=18;++x) {
+                auto hit=site.contact(v,x*site.span(),site.along(z));
+                if(hit.hit && std::abs(hit.point.y-site.bed())<.02f)++flat;
+            }
+            check(flat>320,"narrow valley bed");
+            const auto course=Yard::course(site);
+            check(course.size()>2 && course.front().along==0 && course.back().along>=32*site.span(),
+                  "missing lower river course");
+            for(size_t j=0;j<course.size();++j) {
+                const auto &sample=course[j];
+                const auto q=site.local(sample.position);
+                check(q.y==Yard::waterLevel(site) && std::abs(q.z-site.stream(q.x))<.001f &&
+                      sample.width>0 && sample.width<site.streamWidth(q.x),"creek highlights outside the valley");
+                if(j)check(sample.along>course[j-1].along &&
+                           (q.x-site.local(course[j-1].position).x)*site.bankSide()<0,
+                           "creek current flows back into the falls");
+            }
+            // A reflection's centre can be in the creek while one of its
+            // corners sits on dry sand. Check the moving quads at the bends.
+            Yard::Motion motion;
+            CanyonCrossing::Section rocks,water;
+            const auto falls=Yard::spring(site,{},{},a.visualSeed,rocks,water,motion,course);
+            for(double time:{0.,.25,1.25,4.,9.,17.,23.}) {
+                size_t triangle=0;
+                motion.pose(course,falls,time,[](Vector3,float extent){return extent;},
+                    [&](Vector3 a,Vector3 b,Vector3 c,Color) {
+                        if(triangle++>=2*motion.glints.size())return;
+                        for(auto p:{a,b,c}) {
+                            const auto q=site.local(p);
+                            const float step=Yard::BankStep,x=std::floor(q.x/step)*step;
+                            auto edge=[&](float side){
+                                auto z=[&](float u){return site.stream(u)+side*site.streamWidth(u);};
+                                return std::lerp(z(x),z(x+step),(q.x-x)/step);
+                            };
+                            check(q.z>=edge(-1) && q.z<=edge(1),"moving glint on dry sand");
+                        }
+                    });
+            }
+            for(float x=-12;x<=12;x+=.5f) {
+                auto hit=site.contact(v,x*site.span(),site.stream(x*site.span()));
+                check(hit.hit && hit.point.y<site.bed()+.04f,"broken stream");
+            }
+            std::cout<<"lower ground samples "<<flat<<" buildings "<<houses<<" pieces "<<yard.pieces.size()<<std::endl;
+            const auto player=site.world({0,.85f,-2.5f});
+            check(!a.blocked(player,.48f),"inaccessible overlook");
+            const auto stop=a.move(player,mul(site.outward,9.f),.48f);
+            check(site.local(stop).z<1 && a.blocked(site.world({0,.85f,4}),.48f),
+                  "swept movement crossed the edge");
+            auto blocked=v.surface;
+            blocked.river.push_back({site.world({0,0,10}),1});
+            check(!site.clear(a,blocked),"vista cut a river");
+            blocked.river.pop_back();
+            blocked.road.push_back({site.lip,1});
+            check(!site.clear(a,blocked),"vista cut a road");
+            const auto hole=site.opening();
+            float low=0;
+            for (const auto &t:v.triangles) for (auto p:t.vertices) {
+                const float y=site.height(p);
+                if (y==p.y) continue;
+                const auto q=site.local(p);
+                check(t.rock && p.y>CanyonTerrain::WalkableHeight && y<p.y && std::isfinite(y),
+                      "vista displaced a contact or raised a shelf");
+                if (y<0) {
+                    check(q.z>=hole.min.z && q.z<=hole.max.z && std::abs(q.x)<hole.max.x,
+                          "negative vista vertex under intact sand");
+                    low=std::min(low,y);
+                }
+                for (const auto &other:a.rooms)
+                    if (other.secret || other.kind==RoomKind::Boss)
+                        check(p.x<other.bounds.min.x || p.x>other.bounds.max.x ||
+                              p.z<other.bounds.min.z || p.z>other.bounds.max.z,"changed a protected wall");
+            }
+            check(std::abs(low-site.bed())<.01f,"drop outside expected depth");
+            for (float j=-4;j<=hole.max.z+3;++j) for (float i=-hole.max.x-3;i<=hole.max.x+3;++i) {
+                const auto p=site.world({i+.31f,1,j+.21f});
+                const auto q=site.local(p);
+                const bool cut=q.z>hole.min.z && q.z<hole.max.z && std::abs(q.x)<hole.max.x;
+                check(cut==(j>=2 && j+.21f<site.reach() && std::abs(i+.31f)<site.halfWidth()),
+                      "sand mask missed the edge");
+                if (cut) check(v.height(p.x,p.z)>.1f && !v.insideSurvey(p),"opening in playable ground");
+            }
+            std::cout<<"vista "<<seed<<" scale "<<scale<<" room "<<site.room+1<<" low "<<low<<std::endl;
+        };
+        verify(original);
+        verify(changed);
+        for(auto mode:{VistaScale::Intimate,VistaScale::Expansive}) {
+            auto profile=classic;
+            profile.scale=mode;
+            const auto next=CanyonVista::plan(a,v,profile);
+            check(next.size()==sites.size() && next.front().kind==original.kind &&
+                  distance(next.front().lip,original.lip)==0,"size changed vista selection");
+            const auto &site=next.front();
+            if(scale==110 && seed==2)check(site.scale==mode,"review size fell back");
+            if(scale==110 && seed==10 && mode==VistaScale::Expansive)
+                check(site.scale==VistaScale::Original,"broad cut exposed a nearby floor");
+            if(site.scale==VistaScale::Original) {
+                check(mode==VistaScale::Expansive,"unexpected fallback");
+                continue;
+            }
+            const bool small=mode==VistaScale::Intimate;
+            check((site.bed()>original.bed())==small && (site.reach()<original.reach())==small &&
+                  (site.halfWidth()<original.halfWidth())==small,"size did not change all three dimensions");
+            verify(site);
         }
-        check(low<-10 && low>-15,"drop outside expected depth");
-        for (float j=-4;j<=44;++j) for (float i=-27;i<=27;++i) {
-            const auto p=site.world({i+.31f,1,j+.21f});
-            const auto q=site.local(p);
-            const bool cut=q.z>hole.min.z && q.z<hole.max.z && std::abs(q.x)<hole.max.x;
-            check(cut==(j>=2 && j<41 && i>=-24 && i<24),"sand mask missed the edge");
-            if (cut) check(v.height(p.x,p.z)>.1f && !v.insideSurvey(p),"opening in playable ground");
-        }
-        std::cout<<"vista "<<seed<<" scale "<<scale<<" room "<<site.room+1<<" low "<<low<<std::endl;
     }
     check(openings && fallback && cabins && barns,"missing vista variant or fallback");
     std::cout<<"Cabins "<<cabins<<" barns "<<barns<<std::endl;
@@ -1375,6 +1598,11 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
 }
 }
 int main(int argc,char **argv) {
+    if(argc==4 && std::string(argv[1])=="--vista-distribution") {
+        SetTraceLogLevel(LOG_ERROR);
+        try {vistaDistribution(std::stoi(argv[2]),std::stoi(argv[3]));return 0;}
+        catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}
+    }
     if(argc==2 && std::string(argv[1])=="--vistas") {
         try {openVistas();return 0;}
         catch(const std::exception &e) {std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}

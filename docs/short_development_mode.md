@@ -427,13 +427,33 @@ Go to **Esc → Game Tuning → View → Scenery → Last night's camp**. Choose
 
 **Save** records `"overnight_camp": false` under `settings.view` when disabled. **Open** and `--overrides` restore it. Older profiles inherit On. See the [matched views and Windows launchers](canyon_realism_plan.md#last-nights-camp).
 
+#### Cactus valley
+
+Use **Esc → Game Tuning → View → Scenery → Cactus valley** and **Apply changes**. The preview starts **Off**. It finds one suitable dry room and groups cacti along its sandstone ledges. Floors without enough supported ledges stay unchanged. **Vegetation** adjusts the number of visible plants. At 0% the entire group disappears. **Save**, **Open** and `--overrides` use `settings.view.cactus_valley` when enabled.
+
+[Compare the room](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Compare.html) at `E:\Roughshod\canyon-transfer\cactus-valley\Compare.html`. Try `E:\Roughshod\canyon-transfer\cactus-valley\Play Fight 42.cmd` for live combat or `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 42.cmd` for a quiet inspection of the same ledge.
+
 #### Open vistas
 
-In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. The preview defaults to **Off**. It rebuilds the visible terrain in place. A suitable outside wall opens onto a creek with a waterfall and a cabin or barn on the far bank. Walk up to the sandstone rim to look down. The valley is scenery. Movement, shots and mouse targeting retain the original wall boundary.
+In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. The preview defaults to **Off**. It rebuilds the visible terrain in place. Walk up to the sandstone rim to look down. Movement, shots and mouse targeting retain the original wall boundary.
 
-[Compare the creek and the playable river](/mnt/e/Roughshod/canyon-transfer/open-vistas-4/Compare.html) at `E:\Roughshod\canyon-transfer\open-vistas-4\Compare.html`. Press **R** for the bridge reference or **Space** to switch panels. Try **seed 10, room 6** for the barn and water tower or **seed 2, room 5** for the cabin. **Full valley ↗** opens a wider view. Use 192% zoom to check the shadows on approach. Changing room size can change which wall qualifies. Seed 42 stays enclosed at the standard development size. See the [Windows launchers](canyon_realism_plan.md#e-open-vistas).
+Under **View → Vista scenes**, set **Vistas per floor** to **1** or **2**. Choose any combination of **Riverside cabin**, **Riverside ranch**, **Abandoned mine**, **Desert oasis** and **Deep canyon**. Only eligible outer walls open, and each scene can appear once per floor. Turning off all five closes every overlook. **Circling eagle** adds one decorative bird per floor with a suitable vista. It favours the deep canyon. Vegetation density affects plants on the banks.
 
-**Save** records `"open_vistas": true` under `settings.view` when enabled. **Open** and `--overrides` restore it. Existing profiles keep the old walls.
+**Vista chance** accepts a whole percentage from **0** to **100**. The floor seed determines a single threshold for the entire floor. At **100%** every floor with a suitable site opens. At **0%** every wall stays closed. Changing the chance and applying it again keeps the same sites and landscapes. **Vistas per floor** caps the number of openings on a floor that passes this check.
+
+Try [the interactive frequency review](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) at `E:\Roughshod\canyon-transfer\vista-floors\Review.html` or run `E:\Roughshod\canyon-transfer\vista-floors\Play Cabin 43.cmd`. At the usual 110% room scale, seed 43 opens a ranch and a cabin at 76%. Enter 75% and choose **Apply changes** to close both. Return to 76% and set the cap to one to keep only the ranch. **Save**, **Open** and `--overrides` use `settings.view.vista_chance`. The default 100% is omitted from exports. Older profiles retain their previous placements and master switch.
+
+**View → Vista scenes → Valley scale** applies live and exports as `settings.view.vista_scale`. Choose **Original** (0, default), **Intimate** (1), **Expansive** (2) or **Varied** (3). Intimate brings the landscape closer and raises its floor. Expansive makes the valley wider and deeper. Varied uses the floor seed to choose a size and alternates sizes when two overlooks fit. If a larger opening could expose nearby terrain or encroach on a protected route, that site retains Original. The room and camera stay put.
+
+[Compare the three sizes and the ranch revision](/mnt/e/Roughshod/canyon-transfer/vista-depth/Compare.html) at `E:\Roughshod\canyon-transfer\vista-depth\Compare.html`. Use **1**, **2** and **3** for Original, Intimate and Expansive, **S** to drag a divider or **G** for all three. The new ranch has just the turning windmill. Earlier galleries show the retired water tower.
+
+Under **View → Vista scenes** you can also turn **Chimney smoke**, **Distant campfire**, **Grazing horses** and **Ranch windmill** on or off separately. The four switches default to On within Open vistas. Older profiles retain their master setting. The two cabin effects need a cabin. The horses and windmill need a ranch with enough dry ground. To see the previous quiet version, uncheck all four and apply. These use `vista_chimney`, `vista_campfire`, `vista_horses` and `vista_windmill` in the same View export. [Compare the activity](/mnt/e/Roughshod/canyon-transfer/vista-life/Compare.html) at `E:\Roughshod\canyon-transfer\vista-life\Compare.html`.
+
+The earlier **View → Vista scenes → Continuous sandstone** experiment stays off in the scale study. Enabling it bends the ledges along the far wall. Some streams turn behind a rock spur before coming back into view. The option starts off, applies live and exports as `settings.view.vista_ridges`. It only affects open vistas. [Compare the ridges](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Compare.html) at `E:\Roughshod\canyon-transfer\vista-ridge\Compare.html`. Older settings that include the removed settlement still load. The editor discards the obsolete switch.
+
+[Compare the scenes](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Compare.html) at `E:\Roughshod\canyon-transfer\vista-scenes\Compare.html`. Try **seed 10, room 6** or **seed 2, room 5** with one scene selected. **Seed 5** at **150% room size** with both nominal size fields set to **20 tiles** shows two sites with the default selection. **Seed 42** stays enclosed at the standard development size. See the [Windows launchers](canyon_realism_plan.md#e-open-vistas).
+
+**Save** records `open_vistas`, `vista_limit`, `vista_cabin`, `vista_ranch`, `vista_mine`, `vista_oasis`, `vista_canyon` and `vista_eagle` under `settings.view` when they differ from defaults. **Open** and `--overrides` restore the choices. Older files without `open_vistas` keep enclosed walls.
 
 #### Watering stop
 

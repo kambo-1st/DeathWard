@@ -745,6 +745,12 @@ int main(int argc,char **argv) {
             std::filesystem::remove_all(directory);
             return 0;
         }
+        if(argc>1 && std::string(argv[1])=="--canyon-cactus-valley") {
+            CanyonCameraChecks::cactusValley(directory);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
         if(argc>1 && std::string(argv[1])=="--canyon-vista-shadows") {
             CanyonCameraChecks::vistaShadows(directory);
             CloseWindow();

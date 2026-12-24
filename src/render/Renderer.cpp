@@ -1390,11 +1390,55 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), CanyonLight::at(run.player.position).sun);
     lighting.beginPrimitives();
     // Keep the backdrop under the deepest shelf of the open canyon.
-    const float backdrop=westernScene_.hasVista() ? -16.f : (canyon ? -3.f : -.5f);
+    const float backdrop=westernScene_.hasVista() ? westernScene_.vistaBackdrop() : (canyon ? -3.f : -.5f);
     DrawPlane({camera.target.x, backdrop, camera.target.z}, {220, 220}, theme.backdrop);
     lighting.endPrimitives();
     if (westernScene_.loaded() || westernScene_.terrainReady()) {
         westernScene_.draw(run.player.position,sceneTime);
+        const auto &life=westernScene_.vistaLife();
+        const auto shader=lighting.actorShader();
+        const int valley=westernScene_.hasVista() && shader.id ? GetShaderLocation(shader,"vistaActor") : -1;
+        const int on=1,off=0;
+        if(valley>=0)SetShaderValue(shader,valley,&on,SHADER_UNIFORM_INT);
+        for(size_t i=0;i<life.horses.size();++i) {
+            const auto &[p,dir,scale]=life.horses[i];
+            if(!actorVisibility.camera({sub(p,{1.7f,.1f,1.7f}),add(p,{1.7f,2,1.7f})}))continue;
+            Animal horse;
+            horse.kind=i ? AnimalKind::HorseGrey : AnimalKind::Horse;
+            horse.position=p;
+            horse.facing=dir;
+            horse.scale=scale;
+            horse.activity={true,i?.79f:.92f,{"Eat","Eat","Idle"}};
+            horse.phase=sceneTime+(i?4.7:1.5);
+            animalModels_.draw(horse,lighting.actorShader(),lighting.texture());
+            if(canyonView)contacts.push_back(CanyonContact::scenery(p,2.15f));
+        }
+        auto fire=life.fire, chimney=life.chimney;
+        if(fire && !actorVisibility.camera({sub(*fire,{1,0,1}),add(*fire,{1,3,1})}))fire.reset();
+        if(chimney && !actorVisibility.camera({sub(*chimney,{1,1,2}),add(*chimney,{5,6,2})}))chimney.reset();
+        if(fire) {
+            campfireModel_.draw(add(*fire,{0,.85f,0}),CanyonVistaLife::FireRadius,
+                                lighting.actorShader(),lighting.texture());
+            if(canyonView)contacts.push_back(CanyonContact::scenery(*fire,1.7f));
+        }
+        missionEffects_.addVistaSmokeAndFire(camera,sceneTime,chimney,fire);
+        if(const auto *site=westernScene_.eagleSite()) {
+            const float angle=float(sceneTime*.31)+site->phase;
+            const auto p=site->world({site->span()*6.8f*std::cos(angle),-3.1f+.36f*std::sin(angle*2),
+                                      site->along(14.f+3.4f*std::sin(angle))});
+            const Vector3 extent{2,2,2};
+            if(actorVisibility.camera({sub(p,extent),add(p,extent)})) {
+                Animal eagle;
+                eagle.kind=AnimalKind::Eagle;
+                eagle.activity={true,.85f,{"Fly"}};
+                eagle.phase=sceneTime;
+                eagle.position=p;
+                eagle.facing=unit(add(mul(site->across(),-2*std::sin(angle)),mul(site->outward,std::cos(angle))));
+                eagle.scale=.84f;
+                animalModels_.draw(eagle,lighting.actorShader(),lighting.texture());
+            }
+        }
+        if(valley>=0)SetShaderValue(shader,valley,&off,SHADER_UNIFORM_INT);
         if(canyonView)for(const auto &spot:westernScene_.contacts()) {
             const Vector3 extent{spot.width*.5f,0,spot.width*.5f};
             if(actorVisibility.camera({sub(spot.center,extent),add(spot.center,extent)}))

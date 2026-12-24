@@ -75,6 +75,10 @@ struct CanyonLight {
 inline constexpr const char *CanyonMaterial = R"GLSL(
 uniform vec3 cliffEye, cliffView, cliffSun, cliffSky, cliffFog;
 uniform vec2 cliffIntensity;
+float vistaMist(vec3 world) {
+    return .08*smoothstep(0.,12.,-world.y)+.11*smoothstep(12.,20.,-world.y)
+          +.105*smoothstep(20.,27.,-world.y);
+}
 float canyonHaze(vec3 position) {
     float depth=dot(cliffEye-position,cliffView);
 #ifdef TOWN_LIGHTS

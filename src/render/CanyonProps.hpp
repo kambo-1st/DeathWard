@@ -102,6 +102,12 @@ class CanyonProps {
         for (auto &model : models_)
             model.unload();
     }
+    bool nearScenery(Vector3 p, float radius) const {
+        for (const auto &piece : pieces_)
+            if (planarDistance(p, Vector3Clamp(p, piece.bounds.min, piece.bounds.max)) < radius)
+                return true;
+        return false;
+    }
     void prepare(std::span<const Stop> stops, const CanyonTrailScenes &sites) {
         clear();
         pair(Group::Wreck, sites.wreck, Wagon, Sacks);

@@ -31,6 +31,8 @@ class ParticleEffects {
     struct AttachedFire { Vector3 position; float scale; uint32_t id; };
     void prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle, float sandstorm = 0,
                         const std::vector<AttachedFire> &burning = {});
+    void addVistaSmokeAndFire(const Camera3D &camera,double time,std::optional<Vector3> stack,
+                              std::optional<Vector3> fire);
     void addSandstorm(const Camera3D &camera, float strength, uint64_t seed,
                       const std::function<float(Vector3)> &ground);
     void draw(const Camera3D &camera);
@@ -79,6 +81,8 @@ class ParticleEffects {
     void append(size_t emitter, const ParticleSample &sample, Vector3 position, float scale,
                 Matrix view, Vector3 direction = {0,1,0});
     void appendBound(const Bound &bound,Matrix view,float heat=1);
+    void appendStationary(const ParticleAttachment &a,const ParticleSample &p,const Matrix &transform,
+                          float scale,Matrix view);
     void appendFireHit(const ParticleBurst &burst,Matrix view);
     void appendCombat(const CombatBurst &burst, Matrix view);
     void sort();

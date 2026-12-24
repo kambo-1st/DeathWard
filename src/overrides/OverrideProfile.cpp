@@ -51,6 +51,20 @@ constexpr OverrideSetting trailField(const char *id,const char *label,const char
         +[](const OverrideView &v)->double{return v.creekStyles.placement.*field;},
         +[](OverrideView &v,double x){v.creekStyles.placement.*field=int(x);}};
 }
+template<VistaKind kind>
+constexpr OverrideSetting vistaField(const char *id,const char *label,const char *help) {
+    return {id,"View",label,"open vistas valley overlook canyon",help,"","Requires Open vistas",
+        OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Vista scenes","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.vistas.enabled[size_t(kind)];},
+        +[](OverrideView &v,double x){v.creekStyles.vistas.enabled[size_t(kind)]=bool(x);}};
+}
+template<bool VistaSettings::*field>
+constexpr OverrideSetting vistaLife(const char *id,const char *label,const char *help) {
+    return {id,"View",label,"open vistas valley overlook canyon life",help,"","Requires Open vistas",
+        OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Vista scenes","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.vistas.*field;},
+        +[](OverrideView &v,double x){v.creekStyles.vistas.*field=bool(x);}};
+}
 constexpr std::array registry{
     OverrideSetting{"player_speed","Player & weapons","Movement speed","walk move speed player", "Base walking speed. Higher values move faster; owned-item modifiers still apply. Eight-direction controls and dodge are unchanged.","stat","Next movement step",decimal,.1,2,.01,&BalancePreset::playerSpeed,nullptr,nullptr,"Movement and shooting"},
     OverrideSetting{"tears_per_second","Player & weapons","Fire rate","tears shooting frequency attacks", "Base shots per second. Higher values fire more often. Owned items still modify the rate; the current cooldown finishes normally.","shots/sec","Next firing cooldown",decimal,.1,10,.01,&BalancePreset::tearsPerSecond,nullptr,nullptr,"Movement and shooting"},
@@ -259,11 +273,49 @@ constexpr std::array registry{
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
         +[](const OverrideView &v)->double{return v.creekStyles.wagonWreck;},
         +[](OverrideView &v,double x){v.creekStyles.wagonWreck=bool(x);}},
+    OverrideSetting{"view.cactus_valley","View","Cactus valley","cactus valley dry sandstone plants desert flowers terrain geography",
+        "Group flowering cacti on dry ledges around one suitable clearing. Vegetation controls their density. No damage, collision or changes to encounters.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.cactusValley;},
+        +[](OverrideView &v,double x){v.creekStyles.cactusValley=bool(x);}},
     OverrideSetting{"view.open_vistas","View","Open vistas","canyon overlook ravine distant cliffs drop valley",
-        "Preview a deep ravine behind one outer clearing where the ground allows it. The low sandstone rim still blocks travel. Switch off to restore the enclosing cliffs.",
+        "Open distant valleys behind eligible outer clearings. Select the count and landscapes in Vista scenes. The rim still blocks travel. Switch off to restore the cliffs.",
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
         +[](const OverrideView &v)->double{return v.creekStyles.openVistas;},
         +[](OverrideView &v,double x){v.creekStyles.openVistas=bool(x);}},
+    OverrideSetting{"view.vista_chance","View","Vista chance","open vistas floor frequency rarity probability chance",
+        "Chance per floor with a suitable cliff. At 100% every eligible floor opens. At 0% all walls stay closed. The same seed keeps the same roll when you apply changes.",
+        "%","Requires Open vistas",OverrideValueKind::Integer,0,100,1,nullptr,nullptr,nullptr,"Vista scenes","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.vistas.chance;},
+        +[](OverrideView &v,double x){v.creekStyles.vistas.chance=int(x);}},
+    OverrideSetting{"view.vista_limit","View","Vistas per floor","open vistas maximum frequency count",
+        "Maximum of one or two, in separate clearings. Each selected scene can appear once. Unsuitable floors stay enclosed.",
+        "","Requires Open vistas",OverrideValueKind::Integer,1,2,1,nullptr,nullptr,nullptr,"Vista scenes","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.vistas.limit;},
+        +[](OverrideView &v,double x){v.creekStyles.vistas.limit=int(x);}},
+    OverrideSetting{"view.vista_scale","View","Valley scale","vistas overlook canyon size depth width scale",
+        "Intimate brings the far bank closer. Expansive opens a deeper valley where there is room. Varied alternates them on two-site floors. Tight sites keep their original size.",
+        "","Requires Open vistas",OverrideValueKind::Choice,0,3,1,nullptr,nullptr,nullptr,"Vista scenes",
+        "Original|Intimate|Expansive|Varied",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return int(v.creekStyles.vistas.scale);},
+        +[](OverrideView &v,double x){v.creekStyles.vistas.scale=VistaScale(int(x));}},
+    vistaField<VistaKind::Cabin>("view.vista_cabin","Riverside cabin","A cabin with its porch and woodpile on a dry bank. Enable just this scene to preview it."),
+    vistaField<VistaKind::Ranch>("view.vista_ranch","Riverside ranch","A barn and fenced pasture above a bend in the creek."),
+    vistaField<VistaKind::Mine>("view.vista_mine","Abandoned mine","A boarded mine cut into the far wall with an old quarry yard. No entrance, loot or map marker."),
+    vistaField<VistaKind::Oasis>("view.vista_oasis","Desert oasis","A waterfall fills a pool edged with trees and reeds. Vegetation controls plant density."),
+    vistaField<VistaKind::Canyon>("view.vista_canyon","Deep canyon","A winding dry gorge with stepped sandstone ledges and isolated rock formations."),
+    vistaLife<&VistaSettings::ridges>("view.vista_ridges","Continuous sandstone",
+        "Carry ridges around the far side of the valley. Some streams turn behind a rock spur before reappearing downstream."),
+    vistaLife<&VistaSettings::eagle>("view.vista_eagle","Circling eagle",
+        "A distant eagle circles over the valley. It has no target, collision or combat behaviour."),
+    vistaLife<&VistaSettings::chimney>("view.vista_chimney","Chimney smoke",
+        "A drifting plume rises from the roof of a riverside cabin."),
+    vistaLife<&VistaSettings::horses>("view.vista_horses","Grazing horses",
+        "Horses graze on dry ground by the ranch fence. They are scenery and cannot be targeted."),
+    vistaLife<&VistaSettings::windmill>("view.vista_windmill","Ranch windmill",
+        "A Western wind pump turns slowly beside the barn where the bank has room."),
+    vistaLife<&VistaSettings::campfire>("view.vista_campfire","Distant campfire",
+        "A small fire burns outside the cabin on a clear patch of ground. It never deals damage or plays audio."),
     OverrideSetting{"view.watering_stop","View","Watering stop","horse water trough watering stop hitching rail post river wagon road",
         "Place a water trough and hitching post where the wagon road approaches the river. Requires Ground detail and a dry space for a horse. Scenery only.",
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
@@ -385,7 +437,17 @@ Json viewJson(const OverrideView &v) {
     if (!v.creekStyles.mineApproach) result["mine_approach"]=false;
     if (!v.creekStyles.floodDebris) result["flood_debris"]=false;
     if (!v.creekStyles.wagonWreck) result["wagon_wreck"]=false;
+    if (v.creekStyles.cactusValley) result["cactus_valley"]=true;
     if (v.creekStyles.openVistas) result["open_vistas"]=true;
+    const auto &vista=v.creekStyles.vistas;
+    if(vista.chance!=100)result["vista_chance"]=vista.chance;
+    if(vista.scale!=VistaScale::Original)result["vista_scale"]=int(vista.scale);
+    if(vista.limit!=VistaSettings{}.limit)result["vista_limit"]=vista.limit;
+    const OverrideView defaults;
+    for(const auto &row:registry)
+        if(std::string_view(row.id).starts_with("view.vista_") && row.kind==OverrideValueKind::Boolean &&
+           row.viewRead(v)!=row.viewRead(defaults))
+            result[row.id+5]=bool(row.viewRead(v));
     if (!v.creekStyles.wateringStop) result["watering_stop"]=false;
     if (!v.creekStyles.overnightCamp) result["overnight_camp"]=false;
     if (!v.creekStyles.prospector) result["prospector"]=false;
@@ -396,7 +458,6 @@ Json viewJson(const OverrideView &v) {
     if (!v.creekStyles.placement.windArch) result["wind_arch"]=false;
     if (v.creekStyles.placement.mountainPasses) result["mountain_passes"]=true;
     if (v.creekStyles.placement.riverbankTrails) result["riverbank_trails"]=true;
-    const OverrideView defaults;
     for (const auto &s : registry)
         if (std::string_view(s.id).starts_with("view.trail_") && s.viewRead(v)!=s.viewRead(defaults))
             result[s.id+5]=int(s.viewRead(v));
@@ -429,7 +490,26 @@ OverrideView readView(Json j) {
     readSwitch("mine_approach",v.creekStyles.mineApproach);
     readSwitch("flood_debris",v.creekStyles.floodDebris);
     readSwitch("wagon_wreck",v.creekStyles.wagonWreck);
+    readSwitch("cactus_valley",v.creekStyles.cactusValley);
     readSwitch("open_vistas",v.creekStyles.openVistas);
+    // Import old experiments without retaining or re-exporting the retired scene.
+    bool retired;
+    readSwitch("vista_town",retired);
+    for(const auto &row:registry) {
+        if(!std::string_view(row.id).starts_with("view.vista_") || !j.contains(row.id+5))continue;
+        if(row.kind==OverrideValueKind::Boolean) {
+            bool value;
+            readSwitch(row.id+5,value);
+            row.viewWrite(v,value);
+        } else {
+            const auto &n=j.at(row.id+5);
+            require(n.is_number_integer() && n.get<double>()>=row.minimum && n.get<double>()<=row.maximum,
+                    std::string_view(row.id)=="view.vista_chance" ? "Choose a whole vista chance from 0 to 100" :
+                    row.kind==OverrideValueKind::Choice ? "Invalid valley scale" : "Choose one or two vistas per floor");
+            row.viewWrite(v,n.get<int>());
+            j.erase(row.id+5);
+        }
+    }
     readSwitch("watering_stop",v.creekStyles.wateringStop);
     readSwitch("overnight_camp",v.creekStyles.overnightCamp);
     readSwitch("prospector",v.creekStyles.prospector);

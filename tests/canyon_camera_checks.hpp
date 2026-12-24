@@ -11,6 +11,77 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
+    static void cactusValley(const Path &directory) {
+        using junction::require;
+        auto game=std::make_unique<Game>(directory/"valley.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="42";
+        game->enableCanyonExpedition(true,60);
+        game->updateCamera(10);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        const auto *run=game->run.get();
+        const auto canyon=run->arena.canyon;
+        auto profile=game->currentOverrides();
+        auto apply=[&](bool enabled,int density) {
+            profile.setValue("view.cactus_valley",enabled);
+            profile.setValue("view.vegetation_percent",density);
+            require(!game->overridesNeedRebuild(profile),"valley required a floor rebuild");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+            require(game->run.get()==run && run->arena.canyon==canyon,"valley regenerated the canyon");
+        };
+        auto same=[](const WesternPlacement &a,const WesternPlacement &b){
+            return a.asset==b.asset && a.decorationRoom==b.decorationRoom && a.yaw==b.yaw &&
+                   a.vegetationLevel==b.vegetationLevel && a.naturalScale==b.naturalScale &&
+                   distance(a.bounds.min,b.bounds.min)==0 && distance(a.bounds.max,b.bounds.max)==0;
+        };
+        apply(false,250);
+        const auto original=scene.allPlacements_;
+        const auto visible=scene.placements_.size();
+        apply(true,250);
+        const auto &all=scene.allPlacements_;
+        require(all.size()>original.size() && std::equal(original.begin(),original.end(),all.begin(),same),
+                "cactus valley absent or moved existing scenery");
+        const auto additions=std::span(all).subspan(original.size());
+        const int room=additions.front().decorationRoom;
+        const auto &r=run->arena.rooms.at(room);
+        const auto &view=*scene.canyonAppearance();
+        require(room>0 && !r.secret && r.kind!=RoomKind::Boss && r.center.y<1,"protected clearing");
+        int shown=0,large=0;
+        for(const auto &p:additions) {
+            const auto v=horizontal(mul(add(p.bounds.min,p.bounds.max),.5f));
+            const float root=view.height(v.x,v.z)-p.bounds.min.y;
+            const auto road=view.surface.roadSample(v);
+            require(p.decorationRoom==room && isVegetation(p.asset) && p.vegetationLevel>0 &&
+                    root>=.059f && root<.23f,"bad valley placement or floating root");
+            require(!view.nearWater(v) && road.distance>road.width && planarDistance(v,r.center)>5,
+                    "valley intruded on travel or combat");
+            const float h=p.bounds.max.y-p.bounds.min.y;
+            if(h>.78f)require(!view.insideSurvey(v),"standing cactus in walkable area");
+            shown+=p.vegetationLevel<=250;
+            large+=h>2.6f;
+        }
+        require(large>=3 && shown>large && scene.placements_.size()==visible+shown,"incomplete thickets");
+        const std::vector<WesternPlacement> expected(additions.begin(),additions.end());
+        apply(true,0);
+        require(scene.vegetationCount()==0,"zero density left valley plants");
+        apply(true,500);
+        require(std::equal(expected.begin(),expected.end(),all.begin()+original.size(),all.end(),same),
+                "density rerolled the valley");
+        apply(false,250);
+        require(all.size()==original.size() && scene.placements_.size()==visible &&
+                std::equal(original.begin(),original.end(),all.begin(),same),"failed to restore the landscape");
+        apply(true,250);
+        require(std::equal(expected.begin(),expected.end(),all.begin()+original.size(),all.end(),same),
+                "valley moved on reapply");
+        std::cout<<"PASS cactus valley in room "<<room+1<<" plants "<<shown<<" of "<<expected.size()<<std::endl;
+        renderer->unload();
+    }
     static void vistaShadows(const Path &directory) {
         using junction::require;
         auto game=std::make_unique<Game>(directory/"vista.save");
@@ -21,6 +92,8 @@ struct CanyonCameraChecks {
         game->enableCanyonExpedition(true,60);
         auto profile=game->currentOverrides();
         profile.setValue("view.open_vistas",1);
+        for(auto id:{"view.vista_mine","view.vista_oasis","view.vista_canyon","view.vista_cabin"})
+            profile.setValue(id,0);
         game->applyOverrides(profile,game->overrideEditRevision());
         game->updateCamera(10);
         auto renderer=std::make_unique<Renderer>();
@@ -34,15 +107,15 @@ struct CanyonCameraChecks {
             EndDrawing();
         };
         draw();
-        require(scene.hasVista() && scene.vistaShadow_.depth.id,"missing landscape depth");
-        const auto site=CanyonVista::plan(sim.arena,*scene.canyonAppearance());
+        require(scene.hasVista() && scene.vistaShadows_[0].depth.id,"missing landscape depth");
+        const auto *site=&scene.vistas_.front();
         require(site && site->room==5,"seed 10 changed its overlook");
         sim.jumpDebug(site->room);
         sim.clearRoomDebug();
         camera.target=site->world({0,.85f,-2.5f});
         camera.position=add(camera.target,eye);
         camera.fovy=21.6f*1.65f/1.92f;
-        const auto depth=scene.vistaShadow_.depth.id;
+        const auto depth=scene.vistaShadows_[0].depth.id;
         // Hold the 192% view still. Walking through the former shadow edge
         // used to move a dark wedge across the wash on the right of the mesa.
         auto sample=[&](float z) {
@@ -54,7 +127,7 @@ struct CanyonCameraChecks {
             rlDrawRenderBatchActive();
             auto frame=LoadImageFromScreen();
             EndDrawing();
-            require(scene.vistaShadow_.depth.id==depth,"rebaked on player movement");
+            require(scene.vistaShadows_[0].depth.id==depth,"rebaked on player movement");
             std::vector<Color> bank;
             for(int y=frame.height*65/900;y<frame.height*390/900;++y)
                 for(int x=frame.width*1010/1440;x<frame.width*1350/1440;++x)
@@ -73,7 +146,7 @@ struct CanyonCameraChecks {
             std::cout<<"Vista shadow changes "<<jumps<<"/"<<start.size()<<" at "<<z<<std::endl;
             require(jumps*100<start.size(),"player shadow limit crossed the wash");
         }
-        const auto &creek=scene.creek_;
+        const auto &creek=scene.creeks_[0];
         const auto &current=creek.motion;
         const auto &batch=creek.details;
         require(current.glints.size()>=320 && current.streaks.size()==11 && current.foam.size()==44,
@@ -92,7 +165,7 @@ struct CanyonCameraChecks {
             BeginDrawing();
             renderer->drawWorld(sim,camera,false,0,0,0,false,0,t);
             EndDrawing();
-            require(creek.time==t && scene.vistaShadow_.depth.id==depth,
+            require(creek.time==t && scene.vistaShadows_[0].depth.id==depth,
                     "creek animation clock or fixed terrain shadow");
             return vertices();
         };
@@ -105,11 +178,142 @@ struct CanyonCameraChecks {
         require(animate(0)==atRest,"creek did not return to the same pose at the same scene time");
         std::cout<<"Vista current "<<current.glints.size()<<" glints, "<<pale<<" mint, "
                  <<current.streaks.size()<<" streaks, "<<current.foam.size()<<" foam pieces"<<std::endl;
+        require(scene.eagleSite()==site && renderer->animalModels_.loaded(AnimalKind::Eagle),
+                "missing eagle");
+        require(scene.windRotor_.vertexCount>0 && scene.vistaLife().axle &&
+                !scene.vistaLife().horses.empty() && renderer->animalModels_.loaded(AnimalKind::Horse),
+                "ranch has no windmill or grazing horse");
+        const auto initialLip=site->lip;
+        const auto terrain=sim.arena.canyon;
+        auto toggle=[&](const char *id,bool on){
+            profile.setValue(id,on);
+            require(!game->overridesNeedRebuild(profile),"vista activity requested a new floor");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            draw();
+            require(game->run.get()==&sim && sim.arena.canyon==terrain && scene.hasVista() &&
+                    distance(scene.vistas_.front().lip,initialLip)==0,"activity moved the vista or player floor");
+        };
+        auto atHearth=[&]{
+            BeginDrawing();
+            renderer->drawWorld(sim,camera,false,0,0,0,false,0,1.25);
+            EndDrawing();
+        };
+        for(const auto scale:{VistaScale::Intimate,VistaScale::Expansive,VistaScale::Original}) {
+            profile.setValue("view.vista_scale",int(scale));
+            game->applyOverrides(profile,game->overrideEditRevision());
+            draw();
+            const auto &site=scene.vistas_.front();
+            // The broad cut would expose the sand plane beside room 6 on seed 10.
+            const auto expected=scale==VistaScale::Expansive ? VistaScale::Original : scale;
+            require(game->run.get()==&sim && sim.arena.canyon==terrain && site.scale==expected &&
+                    distance(site.lip,initialLip)==0 && scene.vistaLife().axle &&
+                    !scene.vistaLife().horses.empty() && scene.vistaShadows_[0].depth.id &&
+                    scene.creeks_[0].details.vertexCount,"rescaled valley lost scenery or changed the floor");
+        }
+        toggle("view.vista_windmill",false);
+        require(!scene.windRotor_.vertexCount && !scene.vistaLife().axle &&
+                !scene.vistaLife().horses.empty(),"windmill switch disturbed the horses");
+        toggle("view.vista_windmill",true);
+        toggle("view.vista_horses",false);
+        require(scene.windRotor_.vertexCount && scene.vistaLife().horses.empty(),"horse switch disturbed the mill");
+        profile.setValue("view.vista_ranch",0);
+        toggle("view.vista_cabin",true);
+        require(!scene.windRotor_.vertexCount && scene.vistaLife().chimney && scene.vistaLife().fire,
+                "cabin missing its hearth or flue");
+        atHearth();
+        const auto &effects=renderer->missionEffects_;
+        const auto lights=effects.lights();
+        const auto smoke=effects.count("smoke"),flames=effects.count("flame");
+        toggle("view.vista_campfire",false);
+        atHearth();
+        require(!scene.vistaLife().fire && scene.vistaLife().chimney &&
+                effects.count("flame")<flames && effects.count("smoke")<smoke,
+                "campfire effects remained or chimney disappeared");
+        toggle("view.vista_campfire",true);
+        toggle("view.vista_chimney",false);
+        atHearth();
+        require(scene.vistaLife().fire && !scene.vistaLife().chimney &&
+                effects.count("flame")==flames && effects.count("smoke")<smoke,
+                "chimney switch disturbed the campfire");
+        require(lights.size()==effects.lights().size(),"scenic fire used a gameplay light");
+        for(size_t i=0;i<lights.size();++i)
+            require(distance(lights[i].position,effects.lights()[i].position)==0 &&
+                    distance(lights[i].color,effects.lights()[i].color)==0 &&
+                    lights[i].range==effects.lights()[i].range,"gameplay fire light changed");
+        profile.setValue("view.vista_cabin",0);
+        profile.setValue("view.vista_eagle",0);
+        profile.setValue("view.vista_ranch",0);
+        profile.setValue("view.vista_mine",1);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(!scene.vistaLife().fire && !scene.vistaLife().chimney && !scene.eagleSite() && scene.hasVista() && scene.vistas_.front().kind==VistaKind::Mine &&
+                !scene.creeks_[0].details.vertexCount,"live dry scene retained water or wildlife");
+        toggle("view.vista_ridges",true);
+        require(scene.vistas_.front().ridges && scene.vistaShadows_[0].depth.id &&
+                !scene.creeks_[0].details.vertexCount,"live sandstone changed a dry vista");
+        profile.setValue("view.vista_mine",0);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(!scene.hasVista() && !scene.vistaShadows_[0].id && !scene.creeks_[0].details.vertexCount,
+                "empty landscape selection left a vista behind");
         profile.setValue("view.open_vistas",0);
         game->applyOverrides(profile,game->overrideEditRevision());
         draw();
-        require(!scene.hasVista() && !scene.vistaShadow_.id,"stale landscape depth after disabling");
-        require(!scene.creek_.details.vertexCount && scene.creek_.course.empty(),"stale creek after disabling");
+        require(!scene.hasVista() && !scene.vistaShadows_[0].id,"stale landscape depth after disabling");
+        require(!scene.creeks_[0].details.vertexCount && scene.creeks_[0].course.empty(),"stale creek after disabling");
+
+        // The large-room preset gives two eligible valleys. Aim at each and
+        // exercise its own water mesh and fixed landscape shadow.
+        game=std::make_unique<Game>(directory/"large"/"vista.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->balanceDraft.roomSizeScale=1.5f;
+        game->balanceDraft.roomMinHalfTiles=game->balanceDraft.roomMaxHalfTiles=10;
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="5";
+        game->enableCanyonExpedition(true,60);
+        profile=game->currentOverrides();
+        profile.setValue("view.open_vistas",1);
+        for(auto id:{"view.vista_cabin","view.vista_canyon","view.vista_mine"})profile.setValue(id,0);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        game->updateCamera(10);
+        draw();
+        require(scene.vistas_.size()==2 && scene.vistaShadows_[0].depth.id && scene.vistaShadows_[1].depth.id &&
+                scene.vistaShadows_[0].depth.id!=scene.vistaShadows_[1].depth.id,"missing independent landscape shadows");
+        for(size_t i=0;i<2;++i) {
+            camera.target=game->run->player.position=scene.vistas_[i].world({0,.85f,-2.5f});
+            camera.position=add(camera.target,eye);
+            BeginDrawing();
+            renderer->drawWorld(*game->run,camera,false,0,0,0,false,0,2.+i);
+            EndDrawing();
+            require(scene.creeks_[i].details.vertexCount && scene.creeks_[i].time==2.+i,"second stream did not animate");
+        }
+        const auto openings=scene.vistas_;
+        const auto terrainBefore=game->run->arena.canyon;
+        const int threshold=CanyonVista::floorRoll(game->run->arena.visualSeed);
+        profile.setValue("view.vista_chance",threshold-1);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(game->run->arena.canyon==terrainBefore && !scene.hasVista() && !scene.eagleSite() &&
+                !scene.windRotor_.vertexCount && scene.vistaLife().horses.empty(),
+                "closing a floor left scenic actors or replaced the map");
+        for(size_t i=0;i<2;++i)
+            require(!scene.vistaShadows_[i].id && !scene.creeks_[i].details.vertexCount &&
+                    scene.creeks_[i].course.empty(),"closing a floor left a shadow or stream");
+        profile.setValue("view.vista_chance",threshold);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(game->run->arena.canyon==terrainBefore && scene.vistas_.size()==openings.size(),
+                "restoring chance changed the floor");
+        for(size_t i=0;i<openings.size();++i)
+            require(scene.vistas_[i].kind==openings[i].kind && distance(scene.vistas_[i].lip,openings[i].lip)==0 &&
+                    scene.vistaShadows_[i].id && scene.creeks_[i].details.vertexCount,
+                    "restoring chance rerolled the view or lost a shadow or stream");
+        profile.setValue("view.vista_limit",1);
+        game->applyOverrides(profile,game->overrideEditRevision());
+        draw();
+        require(scene.vistas_.size()==1 && !scene.vistaShadows_[1].depth.id && !scene.creeks_[1].details.vertexCount,
+                "reducing the limit retained the second vista");
         renderer->unload();
     }
     static void surveyWater(const Renderer &renderer) {

@@ -70,6 +70,7 @@ in vec4 color;
 in vec3 world;
 in vec3 normal;
 uniform vec2 actorClipFloor;
+uniform int vistaActor;
 uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 out vec4 finalColor;
@@ -88,6 +89,14 @@ void main() {
     float normalLengthSquared=dot(rawNormal,rawNormal);
     vec3 n=normalLengthSquared>1e-12 ? rawNormal*inversesqrt(normalLengthSquared) : vec3(0.,1.,0.);
 #ifndef PRIMITIVE
+    if (basinSun==1 && vistaActor!=0) {
+        // The player shadow map stops above the distant wash. Keep the
+        // valley animals and hearth in the same haze as their surroundings.
+        vec3 base=cliffLinear(worldSurfaceColor(surface.rgb));
+        vec3 lit=canyonLighting(n,world,base,1.,vec3(0.));
+        finalColor=vec4(canyonDisplay(mix(lit,cliffFog,vistaMist(world))),surface.a);
+        return;
+    }
     if (basinSun!=0 && canyonCharacter!=0) {
         vec3 face=cross(dFdx(world),dFdy(world));
         if(dot(face,face)>1e-12)n=normalize(face);

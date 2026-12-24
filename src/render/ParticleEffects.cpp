@@ -1,5 +1,6 @@
 #include "render/ParticleEffects.hpp"
 #include "render/CampfirePlacement.hpp"
+#include "render/CanyonVista.hpp"
 #include "render/CanyonCamp.hpp"
 #include "platform/Assets.hpp"
 #include "combat/Simulation.hpp"
@@ -156,8 +157,6 @@ void ParticleEffects::appendBound(const Bound &b,Matrix view,float heat) {
     const auto &e = library_.emitters[a.emitter];
     for (const auto &p : ParticleLibrary::sample(e, time_, b.seed)) {
         if (particles_.size() >= 4096) break;
-        const float size = p.size * a.scale;
-        const auto local = add(a.offset, mul(p.position, a.scale));
         if (a.trail && !b.trail.empty()) {
             // Place each puff where the stack was when it emitted it. World
             // gravity/wind then act independently of the train's current pose.
@@ -172,13 +171,19 @@ void ParticleEffects::appendBound(const Bound &b,Matrix view,float heat) {
             append(a.emitter,p,add(origin,mul(p.position,a.scale*worldScale)),a.scale*worldScale,view);
             continue;
         }
-        const auto position = Vector3Transform(local, b.transform);
-        const auto transform = MatrixMultiply(MatrixMultiply(MatrixMultiply(MatrixScale(size,size,size),
-            MatrixRotateY(p.rotation)), MatrixTranslate(local.x,local.y,local.z)), b.transform);
-        particles_.push_back({a.emitter, transform, position,
-            {byte(p.color.x),byte(p.color.y),byte(p.color.z),byte(p.alpha)},
-            size * worldScale, p.rotation * RAD2DEG, -Vector3Transform(position, view).z});
+        appendStationary(a,p,b.transform,worldScale,view);
     }
+}
+void ParticleEffects::appendStationary(const ParticleAttachment &a,const ParticleSample &p,
+                                       const Matrix &base,float worldScale,Matrix view) {
+    const auto local=add(a.offset,mul(p.position,a.scale));
+    const auto position=Vector3Transform(local,base);
+    const float size=p.size*a.scale;
+    const auto transform=MatrixMultiply(MatrixMultiply(MatrixMultiply(MatrixScale(size,size,size),
+        MatrixRotateY(p.rotation)),MatrixTranslate(local.x,local.y,local.z)),base);
+    particles_.push_back({a.emitter,transform,position,
+        {byte(p.color.x),byte(p.color.y),byte(p.color.z),byte(p.alpha)},
+        size*worldScale,p.rotation*RAD2DEG,-Vector3Transform(position,view).z});
 }
 void ParticleEffects::prepare(const Camera3D &camera) {
     particles_.clear(); lights_.clear();
@@ -471,6 +476,39 @@ void ParticleEffects::prepareMission(const Simulation &run, const Camera3D &came
         });
     else
         sort();
+}
+// Sample the town effects at the valley clock, without reserving any of
+// the four gameplay fire lights or adding an encounter attachment.
+void ParticleEffects::addVistaSmokeAndFire(const Camera3D &camera,double time,std::optional<Vector3> stack,
+                                             std::optional<Vector3> fire) {
+    if(!loaded() || (!stack && !fire))return;
+    const auto view=GetCameraMatrix(camera);
+    for(size_t n=0;n<library_.attachments.size();++n) {
+        const auto &a=library_.attachments[n];
+        if(a.label!=TownCampfireLabel)continue;
+        const auto &e=library_.emitters[a.emitter];
+        if(stack && e.name=="smoke") {
+            for(auto p:ParticleLibrary::sample(e,time*.8,0x53544143u)) {
+                const auto wind=Vector3{.32f*p.age*p.age,0,-.12f*p.age};
+                const auto pos=add(*stack,add(mul(p.position,2.25f),wind));
+                p.color={.89f,.806f,.712f};
+                p.alpha*=1.8f;
+                append(a.emitter,p,pos,1.8f,view);
+            }
+        }
+        if(!fire)continue;
+        const auto base=campfireTransform(add(*fire,{0,.85f,0}),CanyonVistaLife::FireRadius);
+        for(auto p:ParticleLibrary::sample(e,time,seedFor("vista-hearth",n))) {
+            if(particles_.size()>=4096)break;
+            appendStationary(a,p,base,base.m5,view);
+        }
+    }
+    if(fire && soft_.id && particles_.size()<4096) {
+        const auto p=add(*fire,{0,.44f,0});
+        particles_.push_back({0,{},p,{255,137,47,100},1.95f+.15f*float(std::sin(12*time)),0,
+                              -Vector3Transform(p,view).z,DrawParticle::Glow,"vista-fire"});
+    }
+    sort();
 }
 void ParticleEffects::addSandstorm(const Camera3D &camera, float strength, uint64_t worldSeed,
                                   const std::function<float(Vector3)> &ground) {

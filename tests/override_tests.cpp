@@ -317,16 +317,100 @@ int main(int argc,char**argv){
        "older View files inherit sheltered camps");
  check(original.value("view.watering_stop")==1 && original.json().find("watering_stop")==std::string::npos,
        "older View files inherit watering stops");
+ check(original.value("view.cactus_valley")==0 && original.json().find("cactus_valley")==std::string::npos,
+       "older View files preserve existing vegetation");
  check(original.value("view.open_vistas")==0 && original.json().find("open_vistas")==std::string::npos,
        "older View files preserve enclosed cliffs");
- for(int mask=0;mask<64;++mask) {
+ check(original.value("view.vista_limit")==2 && original.value("view.vista_ridges")==0 &&
+       original.value("view.vista_chance")==100 && original.json().find("vista_")==std::string::npos,
+       "default vista options stay sparse");
+ for(int chance:{0,1,37,99,100}) {
      auto trial=original;
+     trial.setValue("view.open_vistas",1);
+     trial.setValue("view.vista_chance",chance);
+     trial.setValue("view.vista_scale",3);
+     trial.setValue("view.vista_limit",1);
+     trial.setValue("view.vista_mine",0);
+     check(OverrideProfile::parse(trial.json())==trial && !viewGame.overridesNeedRebuild(trial),
+           "vista chance changed the map or failed to reload");
+     auto prefs=viewGame.visualSettings;
+     trial.view->applyVisuals(prefs);
+     check(prefs.creekStyles.vistas.chance==chance && saveVisualSettings(dir/"chance.cfg",prefs) &&
+           loadVisualSettings(dir/"chance.cfg")==prefs,"lost vista chance in visual settings");
+ }
+ for(double bad:{-1.,2.5,101.}) {
+     auto invalid=oldView;
+     invalid["settings"]["view"]["vista_chance"]=bad;
+     rejects([&]{OverrideProfile::parse(invalid.dump());},"invalid vista chance in JSON");
+     rejects([&]{v.setValue("view.vista_chance",bad);},"invalid vista chance in editor");
+ }
+ {
+     auto preview=nlohmann::json::parse(original.json());
+     preview["settings"]["view"]["vista_town"]=true;
+     auto restored=OverrideProfile::parse(preview.dump());
+     check(restored==original && restored.json().find("vista_town")==std::string::npos,
+           "retired vista should be read once and discarded");
+     auto prefs=viewGame.visualSettings;
+     prefs.creekStyles.openVistas=true;
+     prefs.creekStyles.vistas.chimney=false;
+     prefs.creekStyles.vistas.enabled={false,true,false,false,true};
+     const auto path=dir/"retired.cfg";
+     check(saveVisualSettings(path,prefs),"write v26 fixture");
+     std::ifstream input(path);
+     std::string text((std::istreambuf_iterator<char>(input)),{});
+     input.close();
+     check(text.starts_with("DEATHWARD_VISUAL 26"),"expected v26 fixture");
+     text.replace(text.find("26"),2,"27");
+     // v27 had an additional scene switch before Cactus Valley and the life controls.
+     const auto end=text.rfind('\n',text.rfind('\n',text.size()-2)-1);
+     text.insert(end," 1");
+     std::ofstream(path)<<text;
+     check(loadVisualSettings(path)==prefs,"retired bit shifted other scene settings");
+ }
+ check(original.value("view.vista_scale")==0,"old presets keep the original valley size");
+ for (int scale=0;scale<=3;++scale) {
+     auto trial=original;
+     trial.setValue("view.vista_scale",scale);
+     check(OverrideProfile::parse(trial.json())==trial && !viewGame.overridesNeedRebuild(trial),
+           "valley scale must survive export and apply live");
+     auto prefs=viewGame.visualSettings;
+     trial.view->applyVisuals(prefs);
+     check(saveVisualSettings(dir/"depth.cfg",prefs) && loadVisualSettings(dir/"depth.cfg")==prefs,
+           "valley scale preference did not round trip");
+ }
+ for(double bad:{-1.,1.5,4.}) {
+     auto invalid=oldView;
+     invalid["settings"]["view"]["vista_scale"]=bad;
+     rejects([&]{OverrideProfile::parse(invalid.dump());},"invalid valley scale in JSON");
+     rejects([&]{v.setValue("view.vista_scale",bad);},"invalid valley scale in editor");
+ }
+ for(int mask=0;mask<4096;++mask) {
+     auto trial=original;
+     int bit=1;
+     for(auto id:{"view.vista_cabin","view.vista_ranch","view.vista_mine","view.vista_oasis",
+                  "view.vista_canyon","view.vista_ridges","view.vista_eagle","view.vista_chimney","view.vista_horses",
+                  "view.vista_windmill","view.vista_campfire"}) {
+         trial.setValue(id,(mask&bit)!=0);
+         bit<<=1;
+     }
+     trial.setValue("view.vista_limit",1+(mask>>11));
+     check(OverrideProfile::parse(trial.json())==trial&&!viewGame.overridesNeedRebuild(trial),
+           "vista choices must survive export and apply live");
+     auto prefs=viewGame.visualSettings;
+     trial.view->applyVisuals(prefs);
+     check(saveVisualSettings(dir/"vistas.cfg",prefs)&&loadVisualSettings(dir/"vistas.cfg")==prefs,
+           "vista scenes survive visual preferences");
+ }
+ for(int limit:{0,3})rejects([&]{v.setValue("view.vista_limit",limit);},"invalid vista limit");
+ for(int mask=0;mask<128;++mask) {
+     auto trial=original;
+     trial.setValue("view.cactus_valley",mask>>6);
      trial.setValue("view.wagon_wreck",mask&1);
      trial.setValue("view.flood_debris",(mask>>1)&1);
      trial.setValue("view.prospector",(mask>>2)&1);
      trial.setValue("view.overnight_camp",(mask>>3)&1);
      trial.setValue("view.watering_stop",(mask>>4)&1);
-     trial.setValue("view.open_vistas",mask>>5);
+     trial.setValue("view.open_vistas",(mask>>5)&1);
      check(OverrideProfile::parse(trial.json())==trial&&!viewGame.overridesNeedRebuild(trial),
            "each scene switches live and survives export independently");
      auto prefs=viewGame.visualSettings;
@@ -356,7 +440,10 @@ int main(int argc,char**argv){
  }
  for(const char *id:{"view.creek_erosion","view.creek_dried_mud","view.dry_lakes","view.mountain_passes","view.riverbank_trails","view.wind_arch","view.riverbank_plants",
                      "view.cliff_stones","view.riverbank_stones","view.continuous_creeks","view.mine_approach",
-                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas"}) {
+                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas","view.cactus_valley",
+                     "view.vista_cabin","view.vista_ranch","view.vista_mine","view.vista_oasis",
+                     "view.vista_canyon","view.vista_ridges","view.vista_eagle","view.vista_chimney","view.vista_horses",
+                  "view.vista_windmill","view.vista_campfire"}) {
      rejects([&]{v.setValue(id,2);},"creek switches are boolean");
      auto invalid=oldView;
      invalid["settings"]["view"][std::string(id).substr(5)]=1;

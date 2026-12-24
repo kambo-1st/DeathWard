@@ -57,18 +57,23 @@ class Pack:
         return points[faces], np.rint(colours).astype(int)
 
 
-def building(ids):
-    # The first placed prefab in the Frontier demo has its own wall, doors
-    # and windows. Undo only the root's move and rotation, preserving children.
+def building(ids, instances=None):
+    # Undo the root's move and rotation, preserving windows and doors.
+    # Part origins can be offset, so select the authored instances by index.
     matrices = {}
     for line in (assets / "frontier/town.scene").read_text().splitlines():
         if line.startswith("instance "):
             _, index, *values = line.split()
             if int(index) in ids:
-                matrices.setdefault(int(index), np.array(values, float).reshape(4, 4))
-    inverse = np.linalg.inv(matrices[ids[0]])
+                matrices.setdefault(int(index), []).append(np.array(values, float).reshape(4, 4))
+
+    def part(index):
+        return matrices[index][instances.get(index, 0) if instances else 0]
+
+    root = part(ids[0])
+    inverse = np.linalg.inv(root)
     for index in ids:
-        yield frontier.mesh(f"part_{index:04}", inverse @ matrices[index])
+        yield frontier.mesh(f"part_{index:04}", inverse @ part(index))
 
 
 frontier = Pack("frontier/town.glb")
@@ -78,17 +83,36 @@ for prop in ("fence", "woodpile", "barrel", "water_tower", "cactus_a", "bush",
              "green_bush", "desert_grass", "desert_tree"):
     models[prop] = [western.mesh(prop, np.eye(4))]
 
-lines = ["HOMESTEAD 1"]
-for name, parts in models.items():
-    vertices, swatches = map(np.concatenate, zip(*parts))
-    # Weld duplicate face corners to a common millimetre grid.
-    points, indices = np.unique(np.rint(vertices.reshape(-1, 3) * 1000).astype(int),
-                                axis=0, return_inverse=True)
-    faces = indices.reshape(-1, 3)
-    lines.append(f"{name} {len(points)} {len(faces)}")
-    lines.extend(f"{x} {y} {z}" for x, y, z in points)
-    for (a, b, c), (r, g, blue) in zip(faces, swatches):
-        lines.append(f"{a} {b} {c} {(r << 16) + (g << 8) + blue}")
-    print(name, len(faces), "faces", points.min(axis=0), points.max(axis=0))
 
-(assets / "western/homestead.mesh").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+def write_mesh(filename, models):
+    lines = ["HOMESTEAD 1"]
+    for name, parts in models.items():
+        vertices, swatches = map(np.concatenate, zip(*parts))
+        # Weld duplicate face corners to a common millimetre grid.
+        points, indices = np.unique(np.rint(vertices.reshape(-1, 3) * 1000).astype(int),
+                                    axis=0, return_inverse=True)
+        faces = indices.reshape(-1, 3)
+        lines.append(f"{name} {len(points)} {len(faces)}")
+        lines.extend(f"{x} {y} {z}" for x, y, z in points)
+        for (a, b, c), (r, g, blue) in zip(faces, swatches):
+            lines.append(f"{a} {b} {c} {(r << 16) + (g << 8) + blue}")
+        print(name, len(faces), "faces", points.min(axis=0), points.max(axis=0))
+
+    (assets / "western" / filename).write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+
+
+write_mesh("homestead.mesh", models)
+# Existing Frontier quarry, mining and riparian prefabs in town.scene.
+# The shed includes the glass from the same instance.
+overlook = {"boards": [253], "headframe": [192], "shed": [59, 58],
+            "timbers": [188], "crate": [42], "dead_tree": [176], "reeds": [7],
+            "desert_tree_b": [113], "sapling": [126]}
+# The third entrance has a matching cut rock surround. Keep both in the
+# authored alignment so the boards never stand free of the terrain.
+frame, (wall, swatches) = building([100, 195], instances={100: 2})
+# The quarry is grey-brown in Frontier. Match the surrounding sandstone
+# while preserving the original face variation and the timber colours.
+sandstone = np.rint(swatches * [1.50, 1.13, .86]).clip(0, 255).astype(int)
+pieces = {"portal": [frame, (wall, sandstone)]}
+pieces.update({name: building(ids) for name, ids in overlook.items()})
+write_mesh("overlook.mesh", pieces)

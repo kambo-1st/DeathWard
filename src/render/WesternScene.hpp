@@ -5,6 +5,7 @@
 #include "render/CanyonProps.hpp"
 #include "render/CanyonRiverMotion.hpp"
 #include "render/CanyonWater.hpp"
+#include "render/CanyonVista.hpp"
 #include "render/GroundSurface.hpp"
 #include "render/MissionLighting.hpp"
 #include "render/PlayerOcclusion.hpp"
@@ -141,7 +142,18 @@ class WesternScene {
     bool loaded() const {
         return model_.meshCount > 0;
     }
-    bool hasVista() const { return hasVista_; }
+    const CanyonVistaLife &vistaLife() const { return vistaLife_; }
+    bool hasVista() const { return !vistas_.empty(); }
+    float vistaBackdrop() const {
+        float y=-16.f;
+        for(const auto &site:vistas_)y=std::min(y,site.bed()-4.f);
+        return y;
+    }
+    const CanyonVista *eagleSite() const {
+        if(!creekStyles_.vistas.eagle || vistas_.empty())return nullptr;
+        for(const auto &site:vistas_)if(site.kind==VistaKind::Canyon)return &site;
+        return &vistas_.front();
+    }
     bool terrainReady() const {
         return !terrain_.empty();
     }
@@ -189,7 +201,7 @@ class WesternScene {
     uint64_t lastSeed_ = 0, lastLayoutSignature_ = 0;
     MissionTheme lastTheme_ = MissionTheme::Mine;
     bool attempted_ = false;
-    bool extendCliffs_ = true, hasVista_ = false;
+    bool extendCliffs_ = true;
     PassageScenery passageScenery_ = VisualSettings{}.passageScenery;
     CreekStyles creekStyles_;
     CanyonProps canyonProps_;
@@ -211,8 +223,10 @@ class WesternScene {
     std::vector<TerrainChunk> terrain_;
     void drawWindArch(const TerrainChunk &chunk,int pass);
     Mesh terrainBase_{};
-    Vector3 vistaFocus_{};
-    RenderTexture2D vistaShadow_{};
+    std::vector<CanyonVista> vistas_;
+    CanyonVistaLife vistaLife_;
+    Mesh windRotor_{};
+    std::array<RenderTexture2D,2> vistaShadows_{};
     bool vistaShadowAttempted_ = false;
     std::shared_ptr<const CanyonTerrain> terrainField_;
     std::optional<CanyonAppearance> canyonAppearance_;
@@ -237,7 +251,8 @@ class WesternScene {
                 return size*std::clamp(planarDistance(p,falls.origin)-1.9f*falls.width,0.f,1.f);
             },emit);
         }
-    } creek_;
+    };
+    std::array<VistaCreek,2> creeks_;
     void clearTerrain();
     struct GroundPlan {
         CanyonTrailDetail trails;
