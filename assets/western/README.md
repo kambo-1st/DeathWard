@@ -18,6 +18,12 @@ Run `blender --background --factory-startup --python-exit-code 1 --python script
 
 The horses use the brown and grey animal models with their authored Eat and Idle clips. The cabin uses its existing chimney and the Black Creek fire ring, smoke, embers and flame meshes.
 
+## Abandoned frontier settlement
+
+The same `python3 scripts/export_canyon_homestead.py` command builds `assets/western/settlement.mesh` from the Synty Town scene in `assets/town/town.glb`. The storefront keeps the window and door frames from Single Front 01 and the stepped false front. The exporter cuts back the side walls and part of the porch roof, slopes the hanging boards and reuses individual fence rails for the sill and window boards. A broken barrel and cart wheel sit on the deck. The well and sagging fence form a second mesh so the generator can fit them to a different ground height.
+
+The canyon renderer reads both pieces only after it finds a supporting cliff shelf. Both are drawn in a single scenery batch. Keep this file beside `homestead.mesh` in desktop builds. The preview saves require the same build and assets that created them.
+
 ## Canyon flags
 
 `flag.mesh` comes from the existing Synty Frontier `assets/frontier/source/Models/SM_Prop_FlagPole_01.fbx`. The export retains the pole and fabric as separate components with 48 and 136 triangles. Each has normalized local coordinates. The renderer sets the size, colours and diamond from the Dust Devils lookout or trestle. The source texture and insignia are omitted. The cart, water tower, barrel and crate reuse the existing Western catalogue.

@@ -95,6 +95,21 @@ struct CanyonCrossing {
             return float(profile.distance(q.x,q.z));
         }
     };
+    // A small part of an ordinary clearing. Keep the actual, jittered survey
+    // vertices so footsteps, targeting and the sand mesh agree between samples.
+    struct Relief {
+        int room=-1, cells=0;
+        float step=0;
+        Vector3 origin{};
+        std::vector<Vector3> vertices;
+        const Vector3 &at(int x,int z) const {return vertices[size_t(z*(cells+1)+x)];}
+        bool contains(Vector3 p) const {
+            return p.x>=origin.x && p.z>=origin.z && p.x<=origin.x+step*cells && p.z<=origin.z+step*cells;
+        }
+        float height(Vector3 p) const;
+    };
+    std::optional<Relief> relief;
+    float reliefHeight(Vector3 p) const {return relief ? relief->height(p) : 0.f;}
     int elevatedRoomPercent=100;
     std::vector<Rise> rises;
     const Rise *rise(int room) const {

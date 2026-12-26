@@ -3,6 +3,13 @@
 #include "render/CanyonHomestead.hpp"
 #include "render/CanyonPassages.hpp"
 #include "render/CanyonCreekBend.hpp"
+#include "render/CanyonDryBasin.hpp"
+#include "render/CanyonCollapse.hpp"
+#include "render/CanyonSandstoneBasin.hpp"
+#include "render/CanyonSettlement.hpp"
+#include "render/CanyonRuins.hpp"
+#include "render/CanyonWindPlateau.hpp"
+#include "render/CanyonOasis.hpp"
 #include "render/ActorVisibility.hpp"
 #include "render/CanyonLight.hpp"
 #include "render/CanyonSlope.hpp"
@@ -88,6 +95,7 @@ in vec3 tint;
 in float shore;
 uniform sampler2D texture0;
 uniform int terrainUnderlay;
+uniform vec3 reliefCut;
 uniform vec4 vistaFrame[3];
 uniform int vistaCount;
 uniform vec3 vistaLimits[3];
@@ -113,6 +121,10 @@ void main() {
         float visibility = depth<1. ? canyonVisibility(world,n) : 1.;
         if (depth>0.) visibility=mix(visibility,vistaVisibility(world,face),depth);
         vec3 base=cliffLinear(tint)*gain;
+#ifdef WIND_PLATEAU
+        // The extra quarter marks only the raised mesa and its rim stitches.
+        if(abs(fract(-uv.x)-.25)<.04)base=weatherPlateau(base,world,n.y>.999);
+#endif
         // Only the flat bed uses the room's floor swatch and natural ground
         // detail. Do not project tracks or creek masks onto distant ground.
         bool channel = uv.x < -6.5 && uv.x > -7.5;
@@ -183,7 +195,18 @@ void main() {
     }
     vec3 sun = missionSun;
     float shade = terrainUnderlay <= 0 ? missionVisibility(world,n) : 1.;
-    vec3 surface = texture(texture0,uv).rgb;
+    // Retain the original two sand triangles away from the dry hollow.
+    // The local patch has a flat border overlapping the cut on every side.
+    vec2 soilUV=uv;
+    if(terrainUnderlay==-2) {
+        vec2 delta=abs(world.xz-reliefCut.xy);
+        float edge=max(delta.x,delta.y)-reliefCut.z;
+        if(uv.x>1.5) {
+            if(edge>.001)discard;
+            soilUV.x-=2.;
+        } else if(edge<0.)discard;
+    }
+    vec3 surface = texture(texture0,soilUV).rgb;
     // Local sandstone art direction only; lighting and legacy materials stay intact.
     if (terracedCliffs == 1 && world.y > .15) {
         float cap = smoothstep(.65,.96,n.y);
@@ -252,6 +275,27 @@ void dressValley(const CanyonVista &site,const CanyonAppearance &view,
             }
         }
     }
+}
+
+Mesh allocateTerrainMesh(size_t count) {
+    Mesh mesh{};
+    mesh.triangleCount = int(count);
+    mesh.vertexCount = mesh.triangleCount * 3;
+    mesh.vertices = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 3 * sizeof(float))));
+    mesh.normals = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 3 * sizeof(float))));
+    mesh.texcoords = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 2 * sizeof(float))));
+    mesh.colors = static_cast<unsigned char *>(MemAlloc(unsigned(mesh.vertexCount * 4)));
+    return mesh;
+}
+void setTerrainVertex(Mesh &mesh,int vertex,Vector3 p,Vector3 normal,Vector2 coord) {
+    mesh.vertices[3 * vertex] = p.x;
+    mesh.vertices[3 * vertex + 1] = p.y;
+    mesh.vertices[3 * vertex + 2] = p.z;
+    mesh.normals[3 * vertex] = normal.x;
+    mesh.normals[3 * vertex + 1] = normal.y;
+    mesh.normals[3 * vertex + 2] = normal.z;
+    mesh.texcoords[2 * vertex] = coord.x;
+    mesh.texcoords[2 * vertex + 1] = coord.y;
 }
 
 } // namespace
@@ -364,6 +408,9 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         MissionLighting::withShadows(GroundSurface::withDetail(TerrainFragment,junction,plan.trails.layers).c_str()).c_str());
     fragment.insert(fragment.find("void main()"),CanyonMaterial);
     fragment.insert(fragment.find("void main()"),VistaLight);
+    if (creekStyles_.windExposedPlateau && arena.isCanyonFloor() && canyonAppearance_->crossing &&
+        !canyonAppearance_->crossing->rises.empty())
+        fragment.insert(fragment.find("void main()"),windPlateau::material);
     terrainShader_ = loadWorldShader(TerrainVertex, fragment.c_str());
     terrainMaterial_ = LoadMaterialDefault();
     terrainMaterial_.shader = terrainShader_;
@@ -400,6 +447,12 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     terrainShader_.locs[SHADER_LOC_MAP_HEIGHT] = GetShaderLocation(terrainShader_, "groundSlides");
     using Triangle = std::array<Vector3, 3>;
     constexpr float sandHeight=-.05f;
+    const auto *relief=canyonAppearance_->crossing && canyonAppearance_->crossing->relief ?
+        &*canyonAppearance_->crossing->relief : nullptr;
+    auto reliefFacet=[&](const CanyonSurfaceTriangle &face) {
+        return relief && !face.rock && !face.shelf && std::any_of(face.vertices.begin(),face.vertices.end(),
+            [&](Vector3 p){return p.y!=0 && relief->contains(p);});
+    };
     std::vector<Box> outcrops;
     for (const auto &room : arena.rooms)
         outcrops.insert(outcrops.end(), room.obstacles.begin(), room.obstacles.end());
@@ -468,6 +521,7 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         std::set<std::pair<float,float>> pinned;
         if(junction && (!field.river.empty() || !openings.empty())) {
             for(const auto &face:basin.triangles) {
+                if(reliefFacet(face))continue;
                 if(face.shelf && !basin.shelves[face.shelf-1].carved)continue;
                 if(face.rock || std::any_of(face.vertices.begin(),face.vertices.end(),
                                             [](Vector3 v){return v.y!=0;}))
@@ -494,6 +548,10 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                             terrainSections_.push_back(key);
                             continue;
                         }
+                    }
+                    if(reliefFacet(face)) {
+                        terrainSections_.push_back(-1); // Draw once, in the continuous sand receiver below.
+                        continue;
                     }
                     auto points=face.vertices;
                     if(junction && !face.rock) {
@@ -535,17 +593,16 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     auto makeMesh = [&](const std::vector<Triangle> &input,bool cutUnderlay=false,
                         const std::vector<Color> *palette=nullptr, const std::vector<float> *gain=nullptr,
                         size_t stitches=0,bool dynamic=false,size_t sandFaces=0,size_t streamFaces=0,
-                        const CanyonVista *channel=nullptr) {
+                        const CanyonVista *channel=nullptr,bool exposed=false) {
         std::vector<Triangle> clipped;
-        if(cutUnderlay)for(const auto &t:input){auto pieces=cutPits(t,openings);clipped.insert(clipped.end(),pieces.begin(),pieces.end());}
+        size_t planeFaces=0;
+        if(cutUnderlay)for(size_t i=0;i<input.size();++i) {
+            auto pieces=cutPits(input[i],openings);
+            clipped.insert(clipped.end(),pieces.begin(),pieces.end());
+            if(i<2)planeFaces=clipped.size();
+        }
         const auto &triangles=cutUnderlay?clipped:input;
-        Mesh mesh{};
-        mesh.triangleCount = int(triangles.size());
-        mesh.vertexCount = mesh.triangleCount * 3;
-        mesh.vertices = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 3 * sizeof(float))));
-        mesh.normals = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 3 * sizeof(float))));
-        mesh.texcoords = static_cast<float *>(MemAlloc(unsigned(mesh.vertexCount * 2 * sizeof(float))));
-        mesh.colors = static_cast<unsigned char *>(MemAlloc(unsigned(mesh.vertexCount * 4)));
+        auto mesh = allocateTerrainMesh(triangles.size());
         int vertex = 0;
         for (const auto &triangle : triangles) {
             const auto a = triangle[0], b = triangle[1], c = triangle[2];
@@ -566,13 +623,8 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                 rock&&cap?.94f+.06f*std::sin(dot(normal,{9.1f,0,12.7f})):
                 rock?.96f+.04f*std::sin(dot(normal,{1.17f,.73f,2.31f})):1.f;
             for (auto p : triangle) {
-                mesh.vertices[3 * vertex] = p.x;
-                mesh.vertices[3 * vertex + 1] = p.y;
-                mesh.vertices[3 * vertex + 2] = p.z;
-                mesh.normals[3 * vertex] = normal.x;
-                mesh.normals[3 * vertex + 1] = normal.y;
-                mesh.normals[3 * vertex + 2] = normal.z;
                 auto coord=uv;
+                if(exposed)coord.x-=.25f;
                 if(!channel && size_t(vertex/3)<streamFaces) {
                     // Two triangles per strip, in left/right bank order.
                     constexpr float edges[]={-1.23f,-1.23f,1.23f,-1.23f,1.23f,1.23f};
@@ -584,11 +636,21 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                     // Spring, glints and spray use the fixed valley sun.
                     coord={-8.f,1.f};
                 }
-                mesh.texcoords[2 * vertex] = coord.x;
-                mesh.texcoords[2 * vertex + 1] = coord.y;
+                setTerrainVertex(mesh,vertex,p,normal,coord);
                 mesh.colors[4 * vertex] = static_cast<unsigned char>(tint.r * variation);
                 mesh.colors[4 * vertex + 1] = static_cast<unsigned char>(tint.g * variation);
                 mesh.colors[4 * vertex + 2] = static_cast<unsigned char>(tint.b * variation);
+                if(cutUnderlay && relief && size_t(vertex/3)>=planeFaces) {
+                    // Sand UVs are in [0,1]. Tag the patch separately from
+                    // the large receiver without changing the shadow alpha.
+                    mesh.texcoords[2*vertex]+=2.f;
+                    // Copper sediment gathers in the low channel. The high
+                    // bank keeps the lighter dry sand and its real facet light.
+                    float sediment=std::clamp((sandHeight-p.y)/.079f,0.f,1.f);
+                    mesh.colors[4*vertex]=static_cast<unsigned char>(255-32*sediment);
+                    mesh.colors[4*vertex+1]=static_cast<unsigned char>(255-58*sediment);
+                    mesh.colors[4*vertex+2]=static_cast<unsigned char>(255-62*sediment);
+                }
                 const int ix = std::clamp(int(std::lround((p.x - field.x) / field.step)), 0, field.width - 1);
                 const int iz = std::clamp(int(std::lround((p.z - field.z) / field.step)), 0, field.depth - 1);
                 mesh.colors[4 * vertex + 3] = 128 + shores[size_t(iz * field.width + ix)] / 2;
@@ -695,7 +757,25 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         SetShaderValueV(terrainShader_,GetShaderLocation(terrainShader_,"vistaFrame[0]"),frames,SHADER_UNIFORM_VEC4,count);
         SetShaderValueV(terrainShader_,GetShaderLocation(terrainShader_,"vistaLimits[0]"),limits,SHADER_UNIFORM_VEC3,count);
     }
-    if (field.river.empty() || junction) {
+    if(relief) {
+        // A flat plane drawn over the dip would hide it. Cut the receiver
+        // inside the flat outer row, keeping the same shared sand offset.
+        const int n=relief->cells;
+        const float half=n*relief->step*.5f;
+        const Vector3 cut{relief->origin.x+half,relief->origin.z+half,half-.5f*relief->step};
+        SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"reliefCut"),&cut,SHADER_UNIFORM_VEC3);
+        auto at=[&](int i,int j) {
+            auto p=relief->at(i,j);
+            p.y+=sandHeight;
+            return p;
+        };
+        std::vector<Triangle> base{{a,d,b},{a,c,d}};
+        for(int j=0;j<n;++j)for(int i=0;i<n;++i) {
+            base.push_back({at(i,j),at(i,j+1),at(i+1,j)});
+            base.push_back({at(i+1,j),at(i,j+1),at(i+1,j+1)});
+        }
+        terrainBase_=makeMesh(base,true);
+    } else if (field.river.empty() || junction) {
         terrainBase_ = makeMesh({Triangle{a, d, b}, Triangle{a, c, d}},true);
     } else {
         // The old flat underlay would cap the riverbed. Keep it flat beneath
@@ -737,10 +817,10 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         auto parts=crossingArt::load(assetDirectory()/"crossing.mesh",*canyonAppearance_->crossing,
                                      arena.visualSeed,&stairs,&chute);
         auto append=[&](const crossingArt::Section &part,bool mesa,bool deck=false,
-                        Approach approach=Approach::None,size_t stitches=0,size_t sandFaces=0) {
+                        Approach approach=Approach::None,size_t stitches=0,size_t sandFaces=0,bool exposed=false) {
             TerrainChunk chunk;
             chunk.sandstone=mesa;
-            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr,stitches,false,sandFaces);
+            chunk.mesh=makeMesh(part.triangles,false,&part.colors,chunk.sandstone ? &part.gains : nullptr,stitches,false,sandFaces,0,nullptr,exposed);
             const auto bounds=GetMeshBoundingBox(chunk.mesh);
             chunk.bounds={bounds.min,bounds.max};
             chunk.rock=chunk.elevated=true;
@@ -779,7 +859,15 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         };
         for (const auto &mesa:crossing.mesas) plateau(mesa);
         for (const auto &rise:crossing.rises) {
-            plateau(rise.mesh);
+            if(creekStyles_.windExposedPlateau && arena.isCanyonFloor() &&
+               arena.rooms[rise.room].kind!=RoomKind::Boss) {
+                append(rise.mesh.surface,true,false,Approach::None,rise.mesh.stitches,0,true);
+                const auto sand=windPlateau::build(rise,arena.visualSeed,*this,plan.windDetails);
+                if(!sand.triangles.empty()) {
+                    append(sand,true);
+                    terrain_.back().decorative=true;
+                }
+            } else plateau(rise.mesh);
             for(int stair=0;stair<rise.stairCount();++stair) {
                 const auto path=canyonSlope::build(rise,stair,rock,passages.mountainPasses);
                 append(path.mesh,true,false,Approach::Surface,0,path.sandFaces);
@@ -849,10 +937,11 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
             stream.bounds={bounds.min,bounds.max};
             stream.elevated=true;
         }
+        if (creekStyles_.desertOasis) plan.springBlock=std::move(parts.upright);
         if (passages.windArch) append(passages.windArch->mesh(),true,false,Approach::WindArch);
         // One batch per dry passage, using the ford's Synty rock facets.
         // Set the centres just inside the sand so no pebble floats.
-        auto scatter = [&](const auto &samples, bool flat) {
+        auto scatter = [&](const auto &samples, bool flat, bool decorative = false) {
             if (samples.empty()) return;
             CanyonCrossing::Section stones;
             for (const auto &s : samples) {
@@ -866,12 +955,22 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
             }
             TerrainChunk chunk;
             chunk.sandstone=true;
+            chunk.decorative=decorative;
             chunk.mesh=makeMesh(stones.triangles,false,&stones.colors,&stones.gains);
             const auto bounds=GetMeshBoundingBox(chunk.mesh);
             chunk.bounds={bounds.min,bounds.max};
             terrain_.push_back(std::move(chunk));
         };
         for (const auto &patch : plan.trails.patches) scatter(patch.stones,patch.creek);
+        if (ground_.enabled && creekStyles_.dryRiverBasin) {
+            if (auto basin = CanyonDryBasin::plan(arena, *canyonAppearance_, plan.trails, creekStyles_, vistas_)) {
+                plan.basinRoom = basin->room;
+                plan.basinSamples = basin->bed.size();
+                auto &soil = plan.trails.deposits;
+                soil.insert(soil.end(), basin->bed.begin(), basin->bed.end());
+                scatter(basin->gravel, true, true);
+            }
+        }
         scatter(passages.trailStones,true);
     }
     if (parameters.enabled) {
@@ -914,14 +1013,14 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                         if(hit.hit)anchor.y=std::max(anchor.y,hit.point.y);
                     }
                 }
-                const float root=shelf ? anchor.y : 0;
+                const float root=shelf ? anchor.y : relief ? relief->height(anchor) : 0;
                 const float base=root+(stone?d.height-size.y:-std::min(.06f,.08f*size.y));
                 const Vector3 lo{d.position.x-size.x*.5f,base,d.position.z-size.z*.5f};
                 placements_.push_back({asset,{lo,add(lo,size)},yaw,true,d.room,scale,stone?0:d.vegetationTier*100+1});
                 // Keep the original density roll and every branch with its
                 // parent. A high shelf may no longer support their roots.
                 const bool hidden=shelf && vistaAt(anchor);
-                placements_.back().hiddenByVista=hidden;
+                placements_.back().hiddenByTerrain=hidden;
                 if (!stone) placements_.back().plantDensity = passages.plantDensity(anchor);
                 // canyon.js attaches thicket and canyon shadows to the
                 // flat clearing, never to the partly buried prefab.
@@ -939,7 +1038,7 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
                             const auto p=add(anchor,mul({float(u),float(v),float(w)},s));
                             const auto pad=mul(shape,.5f*sc);
                             placements_.push_back({crown,{sub(p,pad),add(p,pad)},float(angle),true,d.room,sc});
-                            placements_.back().hiddenByVista=hidden;
+                            placements_.back().hiddenByTerrain=hidden;
                         });
                 }
                 continue;
@@ -1110,6 +1209,132 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
         }
     }
 }
+static Mesh roomMesh(const CanyonCrossing::Section &section,size_t poolFaces=0,bool dynamic=false) {
+    auto mesh=allocateTerrainMesh(section.triangles.size());
+    int index=0;
+    for (size_t i=0;i<section.triangles.size();++i) {
+        const auto &[a,b,c]=section.triangles[i];
+        const auto normal=Vector3Normalize(Vector3CrossProduct(sub(b,a),sub(c,a)));
+        const auto tint=section.colors[i];
+        for (auto p : {a,b,c}) {
+            Vector2 uv{-2.f,section.gains[i]};
+            if (i<poolFaces) uv={-7.f,index%3 ? 1.23f : 0.f};
+            else if (dynamic) uv={-8.f,1.f};
+            setTerrainVertex(mesh,index,p,normal,uv);
+            mesh.colors[index*4]=tint.r;
+            mesh.colors[index*4+1]=tint.g;
+            mesh.colors[index*4+2]=tint.b;
+            mesh.colors[index*4+3]=128;
+            ++index;
+        }
+    }
+    UploadMesh(&mesh,dynamic);
+    return mesh;
+}
+
+void WesternScene::addRoomScenery(const Arena &arena, const GroundPlan &plan, int cactusRoom) {
+    // All planted tiers reserve their space, even at zero vegetation.
+    // Existing stone chips can mix with the debris at the foot of the wall.
+    std::vector<Box> occupied;
+    for (const auto &p : allPlacements_) {
+        if (isCrown(p.asset) || p.bounds.min.y > 3.1f || p.bounds.max.y < .245f) continue;
+        if ((p.asset == WesternAsset::RockA || p.asset == WesternAsset::RockB) && p.bounds.max.y < .56f) continue;
+        occupied.push_back(p.bounds);
+    }
+    const CanyonRoomEdge rim{arena,*canyonAppearance_,plan.trails.deposits,vistas_,canyonProps_};
+    const auto collapse=creekStyles_.collapsedCanyon ?
+        CanyonCollapse::plan(rim,occupied,cactusRoom,plan.basinRoom) : std::nullopt;
+    auto append=[&](Mesh mesh,bool pool) {
+        auto &chunk=terrain_.emplace_back();
+        chunk.sandstone=chunk.decorative=true;
+        chunk.rock=!pool;
+        chunk.oasis=pool;
+        chunk.mesh=mesh;
+        const auto bounds=GetMeshBoundingBox(mesh);
+        chunk.bounds={bounds.min,bounds.max};
+    };
+    // A spring can replace scattered dry ground cover. Keep solid props,
+    // scenery and ledge vegetation reserved, including hidden density tiers.
+    if (!plan.springBlock.triangles.empty()) {
+        occupied.clear();
+        for (const auto &p : allPlacements_)
+            if (!isCrown(p.asset) && !CanyonOasis::replaceable(p) && p.bounds.min.y<2.1f)
+                occupied.push_back(p.bounds);
+    }
+    const auto oasis=!plan.springBlock.triangles.empty() ?
+        CanyonOasis::plan(rim,occupied,cactusRoom,plan.basinRoom,collapse ? collapse->room : -1) : std::nullopt;
+    int sandstoneRoom=-1;
+    if (creekStyles_.erodedSandstone) {
+        // Small stones and grasses at the toe can mix with the lowest
+        // bed. Reserve tall plants even when their density tier is off.
+        std::vector<Box> standing;
+        for (const auto &p : allPlacements_)
+            if (!isCrown(p.asset) && p.bounds.min.y<1.9f && p.bounds.max.y>1.1f)
+                standing.push_back(p.bounds);
+        auto site=CanyonSandstoneBasin::plan(rim,standing,{cactusRoom,plan.basinRoom,
+                                                         collapse ? collapse->room : -1,
+                                                         oasis ? oasis->room : -1});
+        if (site) {
+            append(roomMesh(site->mesh(arena.visualSeed)),false);
+            terrain_.back().eroded=true;
+            sandstoneRoom=site->room;
+        }
+    }
+    int settlementRoom=-1;
+    if (creekStyles_.abandonedSettlement) {
+        // D4 still needs its original exclusions when scattering scree.
+        // On this higher shelf, allow low growth around the abandoned yard.
+        std::vector<Box> standing;
+        for (const auto &p : allPlacements_)
+            if (p.bounds.max.y>1.6f && p.bounds.max.y-p.bounds.min.y>1.15f)
+                standing.push_back(p.bounds);
+        auto site=rim.find<CanyonSettlement>(standing,{cactusRoom,plan.basinRoom,
+                collapse ? collapse->room : -1,oasis ? oasis->room : -1,sandstoneRoom},0x59415244ULL);
+        if (site) {
+            static const auto models=CanyonSettlement::load(assetDirectory()/"settlement.mesh");
+            append(roomMesh(site->mesh(models)),false);
+            terrain_.back().settlement=true;
+            settlementRoom=site->room;
+        }
+    }
+    std::optional<CanyonRuins> ruins;
+    if (creekStyles_.ancientRuins) {
+        std::vector<Box> standing;
+        for (const auto &p : allPlacements_)
+            if (p.bounds.max.y>1.85f) standing.push_back(p.bounds);
+        ruins=rim.find<CanyonRuins>(standing,{cactusRoom,plan.basinRoom,
+                collapse ? collapse->room : -1,oasis ? oasis->room : -1,sandstoneRoom,settlementRoom},
+                0x5255494e53ULL);
+    }
+    if (!collapse && !oasis && !ruins) return;
+    const auto &asset=assets_[size_t(WesternAsset::RockA)];
+    const auto rock=crossingArt::fordRock(model_,asset.firstMesh,asset.meshCount,asset.bounds);
+    if (ruins) {
+        const auto &stone=assets_[size_t(WesternAsset::Sandstone)];
+        auto blocks=crossingArt::fordRock(model_,stone.firstMesh,stone.meshCount,stone.bounds);
+        append(roomMesh(ruins->mesh(rim,blocks,rock)),false);
+        terrain_.back().ruins=true;
+    }
+    if (collapse) append(roomMesh(collapse->mesh(rim,occupied,rock)),false);
+    if (!oasis) return;
+
+    auto &creek=creeks_.back();
+    crossingArt::Section pool,moving;
+    oasis->pool(pool,creek.course);
+    const auto surface=pool.triangles.size();
+    const float k=oasis->scale;
+    creek.falls={creek.course.front().position,rotateY({0,0,1},oasis->yaw),.46f*k,.81f*k,.52f*k};
+    crossingArt::springMesh(creek.falls,plan.springBlock,rock,arena.visualSeed,pool,pool,
+                            creek.motion,creek.course,.34f*k);
+    append(roomMesh(pool,surface),true);
+    creek.pose(0,[&](Vector3 a,Vector3 b,Vector3 c,Color tint){moving.add(a,b,c,tint);});
+    creek.details=roomMesh(moving,0,true);
+    creek.time=0;
+    oasis->clearPool(allPlacements_);
+    oasis->grow(rim,*this,occupied,allPlacements_);
+    applyVegetationDensity();
+}
+
 void WesternScene::updateTerrainOcclusion() {
     if (terrain_.empty())
         return;
@@ -1117,6 +1342,9 @@ void WesternScene::updateTerrainOcclusion() {
         section.faded = false;
     if (occlusion_.enabled) {
         const auto p=occlusion_.player;
+        // The extra slabs have no cells in the gameplay height field.
+        for (auto &section:terrain_) if (section.decorative && section.rock)
+            section.faded=occlusion_.intersects(section.bounds) && occlusion_.blocks(section.mesh,MatrixIdentity());
         const bool reference=crossingArt::referenceAngle(occlusion_.camera);
         for (auto &section:terrain_) if (section.elevated && p.y-.85f<section.bounds.max.y-.15f) {
             if (section.approach==TerrainChunk::Approach::WindArch) {
@@ -1199,10 +1427,16 @@ void WesternScene::drawTerrain(Vector3 focus,double sceneTime) {
         return;
     lighting_.bind(terrainShader_);
     ground_.bind(terrainShader_);
+    if(creekStyles_.windExposedPlateau) {
+        const float time=float(sceneTime);
+        SetShaderValue(terrainShader_,GetShaderLocation(terrainShader_,"plateauTime"),&time,SHADER_UNIFORM_FLOAT);
+    }
     occlusion_.bind(terrainShader_, false);
     // The basin sand is the visible shadow receiver. Older scenes only
     // expose the buried base underneath their translucent rock.
-    int underlay = hasVista() ? -1 : terrainField_->basin() ? 0 : 1;
+    const auto *basin=terrainField_->basin();
+    int underlay = basin && basin->crossing && basin->crossing->relief ? -2 :
+                   hasVista() ? -1 : basin ? 0 : 1;
     SetShaderValue(terrainShader_, GetShaderLocation(terrainShader_, "terrainUnderlay"), &underlay,
                    SHADER_UNIFORM_INT);
     lighting_.draw(terrainBase_, terrainMaterial_, MatrixIdentity());

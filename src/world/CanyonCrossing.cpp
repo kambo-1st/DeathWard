@@ -297,6 +297,27 @@ bool CanyonCrossing::onCombatSurface(int room,Vector3 p) const {
     }
     return (room==West || room==East) && distanceToRim(room,p)<=.02f;
 }
+float CanyonCrossing::Relief::height(Vector3 p) const {
+    if(!contains(p))return 0;
+    const int ix=int((p.x-origin.x)/step),iz=int((p.z-origin.z)/step);
+    auto sample=[&](Vector3 a,Vector3 b,Vector3 c)->std::optional<float> {
+        const auto u=sub(b,a),v=sub(c,a),d=sub(p,a);
+        const float det=u.x*v.z-u.z*v.x;
+        if(std::abs(det)<1e-6f)return {};
+        const float s=(d.x*v.z-d.z*v.x)/det,t=(u.x*d.z-u.z*d.x)/det;
+        if(s<-.00001f || t<-.00001f || s+t>1.00001f)return {};
+        return a.y+s*u.y+t*v.y;
+    };
+    // Survey jitter is smaller than one cell in both axes.
+    for(int z=std::max(0,iz-1);z<=std::min(cells-1,iz+1);++z)
+        for(int x=std::max(0,ix-1);x<=std::min(cells-1,ix+1);++x) {
+            const auto a=at(x,z),b=at(x+1,z),c=at(x,z+1),d=at(x+1,z+1);
+            if(auto h=sample(a,c,b))return *h;
+            if(auto h=sample(b,c,d))return *h;
+        }
+    return 0;
+}
+
 std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
     const float ax=std::abs(p.x),az=std::abs(p.z);
     const int room=p.x<0 ? West : East;
@@ -327,7 +348,7 @@ std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
         }
         if(pad>0 && d<pad)return {};
     }
-    return 0.f;
+    return reliefHeight(p);
 }
 
 // Follow a continuous walking surface, never jumping between two floors at
@@ -447,6 +468,17 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
 
 std::optional<Vector3> CanyonCrossing::pick(Ray ray,Vector3 player) const {
     if (ray.direction.y>=-.001f) return {};
+    if(relief) {
+        const auto base=add(ray.position,mul(ray.direction,-ray.position.y/ray.direction.y));
+        if(relief->contains(base)) {
+            // Snap to the same triangle as the feet, including below zero.
+            Vector3 p=base;
+            for(int i=0;i<6;++i)
+                p=add(base,mul(ray.direction,reliefHeight(p)/ray.direction.y));
+            p.y=.85f+reliefHeight(p);
+            return p;
+        }
+    }
     // Project the pointer onto the same surfaces used by movement. Below
     // the bridge, the boards do not steal a click intended for the road.
     for (float h=std::max(3.8f,height(West));h>=-.02f;h-=.025f) {

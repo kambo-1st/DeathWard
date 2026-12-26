@@ -83,6 +83,8 @@ constexpr std::array registry{
         "Runs sandstone ledges along the canyon with shallow gullies between them.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
     OverrideSetting{"canyon.passage_banks","Rooms","Varied passage banks","wild canyon terrain canyon.passage_banks",
         "Adds bends and wider shoulders beside existing routes. Door positions stay fixed.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
+    OverrideSetting{"canyon.room_relief","Rooms","Shallow room slopes","canyon.room_relief subtle ground elevation hollow eroded bank ordinary dry room terrain",
+        "Add a shallow hollow and bank in one suitable dry combat room. 0% keeps flat ground. At 100% the bank rises up to 11 cm and the hollow dips up to 8 cm. Rebuild returns to the entrance.","%","Rebuild floor",OverrideValueKind::Integer,0,100,1,nullptr,nullptr,nullptr,"Canyon terrain","",true},
     OverrideSetting{"canyon.river","Rooms","Canyon river","water ford banks stream shallows river canyon","Use the original Roughshod river for this seed. It follows the canyon boundary or winds through three rooms. Light water is shallow. Deep water blocks movement. Turn off to keep the same layout dry.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.population","Rooms","Enemy population","generated canyon enemy count copies difficulty density","Copies of each ordinary enemy group, including plateau fights. Bosses and hazards keep their normal counts.","times","Rebuild floor",OverrideValueKind::Integer,1,4,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"room_size_scale","Rooms","Room size","room size scale Room size","Scales canyon rooms after their nominal size is chosen. Higher makes rooms bigger; canyon outlines and connection shapes stay in use.","%","Rebuild floor",OverrideValueKind::Decimal,75,150,1,nullptr,+[](const BalancePreset&b)->double{return displayPercent(b.roomSizeScale);},+[](BalancePreset&b,double v){b.roomSizeScale=float(v/100.);},"Size and routes","",true,false,0,+[](BalancePreset&b,const BalancePreset&o){b.roomSizeScale=o.roomSizeScale;}},
@@ -278,6 +280,41 @@ constexpr std::array registry{
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
         +[](const OverrideView &v)->double{return v.creekStyles.cactusValley;},
         +[](OverrideView &v,double x){v.creekStyles.cactusValley=bool(x);}},
+    OverrideSetting{"view.dry_river_basin","View","Dry river basin","creek wash fan gravel cracked mud sand geography",
+        "Spread gravel and sediment along one suitable room edge where a dry creek ends. Uses the creek surface and leaves existing dry lake beds in place.",
+        "","Requires dry creeks and Ground detail",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.dryRiverBasin;},
+        +[](OverrideView &v,double x){v.creekStyles.dryRiverBasin=bool(x);}},
+    OverrideSetting{"view.collapsed_canyon","View","Collapsed canyon","sandstone fractured cliff shelf fallen slabs rubble geology",
+        "Show a fractured sandstone shelf and fallen slabs against one dry combat room wall. Clearings without a suitable cliff stay unchanged. Scenery only.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.collapsedCanyon;},
+        +[](OverrideView &v,double x){v.creekStyles.collapsedCanyon=bool(x);}},
+    OverrideSetting{"view.desert_oasis","View","Desert oasis (room)","spring water pool waterfall plants playable room",
+        "Add one shallow spring beside a suitable dry combat room wall. Walk through the water at normal speed. The distant oasis has its own switch under Vista scenes.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.desertOasis;},
+        +[](OverrideView &v,double x){v.creekStyles.desertOasis=bool(x);}},
+    OverrideSetting{"view.eroded_sandstone","View","Eroded sandstone basin","wind weathered cliff ledges rock layers rim geography",
+        "Add winding layers of weathered sandstone along one suitable dry combat room wall. The centre stays flat. If there is no suitable wall, the room stays unchanged.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.erodedSandstone;},
+        +[](OverrideView &v,double x){v.creekStyles.erodedSandstone=bool(x);}},
+    OverrideSetting{"view.abandoned_settlement","View","Abandoned frontier settlement","ghost town shop storefront well porch ledge geography",
+        "Place the remains of a storefront and a well on one dry cliff shelf above a combat room. They are scenery only. A floor with no supporting shelf stays unchanged.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.abandonedSettlement;},
+        +[](OverrideView &v,double x){v.creekStyles.abandonedSettlement=bool(x);}},
+    OverrideSetting{"view.ancient_ruins","View","Ancient ruins","sun temple broken gate sandstone pillars rubble cliff ledge geography",
+        "Place a ruined sun gate on a dry ledge above one combat room. The gate is scenery. The floor needs a free shelf with room for both pillars.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.ancientRuins;},
+        +[](OverrideView &v,double x){v.creekStyles.ancientRuins=bool(x);}},
+    OverrideSetting{"view.wind_exposed_plateau","View","Wind-exposed plateau","wind sand drift dust lookout ridge eroded rock temple pass elevated perch",
+        "Weather raised rooms with wind-scoured rock, sheltered grass and blowing sand. The trestle, boss room, landings and gameplay heights stay unchanged.",
+        "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return v.creekStyles.windExposedPlateau;},
+        +[](OverrideView &v,double x){v.creekStyles.windExposedPlateau=bool(x);}},
     OverrideSetting{"view.open_vistas","View","Open vistas","canyon overlook ravine distant cliffs drop valley",
         "Open distant valleys behind eligible outer clearings. Select the count and landscapes in Vista scenes. The rim still blocks travel. Switch off to restore the cliffs.",
         "","After Apply, scenery only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,
@@ -440,6 +477,13 @@ Json viewJson(const OverrideView &v) {
     if (!v.creekStyles.floodDebris) result["flood_debris"]=false;
     if (!v.creekStyles.wagonWreck) result["wagon_wreck"]=false;
     if (v.creekStyles.cactusValley) result["cactus_valley"]=true;
+    if (v.creekStyles.dryRiverBasin) result["dry_river_basin"]=true;
+    if (!v.creekStyles.collapsedCanyon) result["collapsed_canyon"]=false;
+    if (v.creekStyles.desertOasis) result["desert_oasis"]=true;
+    if (!v.creekStyles.abandonedSettlement) result["abandoned_settlement"]=false;
+    if (v.creekStyles.windExposedPlateau) result["wind_exposed_plateau"]=true;
+    if (v.creekStyles.ancientRuins) result["ancient_ruins"]=true;
+    if (v.creekStyles.erodedSandstone) result["eroded_sandstone"]=true;
     if (v.creekStyles.openVistas) result["open_vistas"]=true;
     const auto &vista=v.creekStyles.vistas;
     if(vista.chance!=100)result["vista_chance"]=vista.chance;
@@ -493,10 +537,18 @@ OverrideView readView(Json j) {
     readSwitch("flood_debris",v.creekStyles.floodDebris);
     readSwitch("wagon_wreck",v.creekStyles.wagonWreck);
     readSwitch("cactus_valley",v.creekStyles.cactusValley);
+    readSwitch("dry_river_basin",v.creekStyles.dryRiverBasin);
+    readSwitch("collapsed_canyon",v.creekStyles.collapsedCanyon);
+    readSwitch("desert_oasis",v.creekStyles.desertOasis);
+    readSwitch("abandoned_settlement",v.creekStyles.abandonedSettlement);
+    readSwitch("wind_exposed_plateau",v.creekStyles.windExposedPlateau);
+    readSwitch("ancient_ruins",v.creekStyles.ancientRuins);
+    readSwitch("eroded_sandstone",v.creekStyles.erodedSandstone);
     readSwitch("open_vistas",v.creekStyles.openVistas);
-    // Import old experiments without retaining or re-exporting the retired scene.
+    // Import old experiments without retaining or re-exporting retired scenes.
     bool retired;
     readSwitch("vista_town",retired);
+    readSwitch("mine_excavation",retired);
     for(const auto &row:registry) {
         if(!std::string_view(row.id).starts_with("view.vista_") || !j.contains(row.id+5))continue;
         if(row.kind==OverrideValueKind::Boolean) {
@@ -585,6 +637,7 @@ bool OverrideProfile::operator==(const OverrideProfile&o)const {
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
+    if(id=="canyon.room_relief")return landscape.roomRelief;
     if(id=="canyon.room_outlines")return landscape.roomOutlines;
     if(id=="canyon.rock_shelves")return landscape.rockShelves;
     if(id=="canyon.passage_banks")return landscape.passageBanks;
@@ -598,6 +651,7 @@ double OverrideProfile::value(const std::string&id)const {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
+    if(id=="canyon.room_relief")return 0;
     if(id=="canyon.room_outlines"||id=="canyon.rock_shelves"||id=="canyon.passage_banks")return 1;
     if(id=="canyon.growth"||id=="canyon.mine_map"||id=="canyon.river")return 1;
     if(id=="canyon.elevated_size")return 100;
@@ -613,6 +667,7 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(s.kind!=OverrideValueKind::Decimal&&std::floor(v)!=v)throw std::runtime_error(label+"enter a whole number or select a named choice");
         if(s.quantum&&std::abs(v/s.quantum-std::round(v/s.quantum))>1e-6)throw std::runtime_error(label+"use steps of "+number(s.quantum)+" "+s.units);
         if(s.readOnly&&v!=value(id))throw std::runtime_error(label+"disabled in this mode");
+        if(id=="canyon.room_relief"){landscape.roomRelief=int(v);return;}
         if(id=="canyon.room_outlines"){landscape.roomOutlines=bool(v);return;}
         if(id=="canyon.rock_shelves"){landscape.rockShelves=bool(v);return;}
         if(id=="canyon.passage_banks"){landscape.passageBanks=bool(v);return;}
@@ -684,6 +739,7 @@ std::string OverrideProfile::dynamiteSummary()const {
 }
 std::string OverrideProfile::json()const {
     validate();auto settings=Json::object();auto base=Json{{"profile","gds"},{"revision",baseRevision}};
+    if(landscape.roomRelief)settings["canyon.room_relief"]=landscape.roomRelief;
     if(!landscape.roomOutlines)settings["canyon.room_outlines"]=false;
     if(!landscape.rockShelves)settings["canyon.rock_shelves"]=false;
     if(!landscape.passageBanks)settings["canyon.passage_banks"]=false;
@@ -730,7 +786,7 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
             p.setValue(it.key(),it.value().get<bool>());
             continue;
         }
-        if((it.key()=="canyon.elevated_size"||it.key()=="canyon.rooms"||it.key()=="canyon.population")&&version==3) {
+        if((it.key()=="canyon.room_relief"||it.key()=="canyon.elevated_size"||it.key()=="canyon.rooms"||it.key()=="canyon.population")&&version==3) {
             require(it.value().is_number_integer(),"Canyon sizes and counts must be integers");
             p.setValue(it.key(),it.value().get<double>());
             continue;

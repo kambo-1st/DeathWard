@@ -9,12 +9,12 @@ This plan records the 21–22 December 2026 brainstorm and the work that followe
 | Priority | Direction | Visual impact | Gameplay risk | Current state |
 |---|---|---|---|---|
 | 1 | [A. Organic room boundaries](#a-organic-room-boundaries) | Very high | Medium | First pass in game. Irregular dry clearings and side pockets. |
-| 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. Check how well a single formation reads across several rooms. |
+| 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. [Matched route and camera views](#canyon-review--26-december-2026) are ready for a visual check. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
 | 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
 | 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors at `6471ae9b`. [Wider, connected valleys](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) accepted. Open vistas remains off by default. |
-| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. D2 Dry river basin is next. |
-| 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Proposed. Separate from the existing elevated rooms. |
+| 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. D2 Dry river basin accepted, off by default. D3 removed. D4 Collapsed canyon accepted and on by default. D5 and D6 skipped and off. D7 Abandoned frontier settlement accepted and on by default. D8 skipped and off. D9 skipped. D10 declined and off. |
+| 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Keep G1 at 0%. Ordinary interiors stay flat. Higher strengths remain available for experiments. |
 
 ## A. Organic room boundaries
 
@@ -140,16 +140,18 @@ The renderer fits at most one span per generated floor. Dry wagon cuts take prio
 
 Choose an environmental identity independently of the gameplay role. A shop or a fight might occupy the same kind of valley. Use existing Synty assets wherever possible and compose a small scene that tells a story.
 
-- Abandoned mining excavation
-- Dry river basin
-- Cactus valley
-- Collapsed canyon
-- Desert oasis
-- Eroded sandstone basin
-- Abandoned frontier settlement
-- Ancient ruins
-- Buffalo grazing ground
-- Wind-exposed plateau
+| ID | Room identity | Status |
+|---|---|---|
+| D1 | Cactus valley | Accepted, off by default |
+| D2 | Dry river basin | Accepted, off by default |
+| D3 | Abandoned mining excavation | Removed |
+| D4 | Collapsed canyon | Accepted, on by default |
+| D5 | Desert oasis | Skipped, off |
+| D6 | Eroded sandstone basin | Skipped, off |
+| D7 | Abandoned frontier settlement | Accepted, on by default |
+| D8 | Ancient ruins | Skipped, preview retained and off by default |
+| D9 | Buffalo grazing ground | Skipped before implementation |
+| D10 | Wind-exposed plateau | Declined. Preview retained and off. |
 
 ### D1 · Cactus Valley · 24 December 2026
 
@@ -172,13 +174,173 @@ The first version had sparse pairs with arms often hidden at 45°. This revision
 
 All six Windows views and five of six Linux views restored exactly after switching the setting off. On Linux seed 72, one green channel differed by 1/255 at pixel (799, 702) on two runs. The [original](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/0-a0.png) and [restored](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Checks/linux72-restore/restored-a0.png) frames are preserved.
 
-### D2 · Dry river basin · next
+### D2 · Dry river basin · 24 December 2026
 
-**Proposed.** The current generator already adds small scalloped lake beds to some approved channels. Preserve those beds, their frequency and size controls and the F3 creek bend. Give one suitable clearing a more distinct identity using a broader deposit on the sandy edge. Keep this experiment independently switchable and exportable.
+**Accepted on 24 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Compare.html) at `E:\Roughshod\canyon-transfer\dry-river-basin\Compare.html`. Press **Space** to compare, **S** to drag a divider or **G** for both views. Try **Overhead** on seed 13 to see how much of the room stays clear.
 
-Follow one accepted dry creek into a shallow fan of gravel and cracked mud near a room edge. Leave the centre, wagon road, actual water and approach lanes clear. Keep the existing A+ and B colours and avoid changing collision height.
+| Windows launcher | What to inspect |
+|---|---|
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Basin 72.cmd` | Room 6, cracked clay and gravel under the right cliff |
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Fight 72.cmd` | Same bank and camera during the bee encounter |
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Basin 42.cmd` | Room 2, eroded sand at one end of the three-room creek |
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Basin 13.cmd` | Room 6, clay along the outside of the combat grid |
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Basin 2.cmd` | Room 6, a different creek direction |
+| `E:\Roughshod\canyon-transfer\dry-river-basin\Play Large 5.cmd` | Room 2, enlarged to 150% with a 20-tile nominal size |
 
-After D2, revisit the remaining room themes listed above with matched views. A distant mine or oasis does not count as a playable room identity. Leave boss rooms untouched and skip sites without believable support.
+The [live View switch](short_development_mode.md#dry-river-basin) starts off. One free end of an existing dry creek can widen sideways into a fan of sediment. Two smaller fingers spread around a tongue of sand. Small groups of gravel use the ford’s Synty rock facets. The fan inherits the creek's A+ eroded sand or B cracked clay. The existing dry lakes, creek bend and prop placements retain their original inputs. Only the soil texture and one decorative gravel batch change. The ground height and collisions stay fixed.
+
+The planner tries both banks and three sizes, skipping the site if the full fan cannot fit. It requires a dry ground-level combat clearing outside the entrance, river rooms and active vistas. A room with a through-going bend cannot host a fan. The footprint stays clear of the protected centre, gate boxes, roads, water and objectives.
+
+[Placement checks](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/survey.csv) covered seeds 1–32 at 75%, 110% and 150% room size. At ordinary creek settings with D2 enabled, the fan fit 1, 19 and 22 of 32 floors respectively. The same layouts also ran with a three-creek limit and no lakes or bends, then a two-creek limit with larger lakes and an extra road and water setback. All 288 cases passed the sampled checks. Compact floors rarely have enough space.
+
+The first seed 72 render exposed a gravel hit on targeting ray 155. The corrected gravel batch is excluded from picking. [Six Linux suites passed](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/finaltests.log), including the four-angle regression, live toggling and profile round trips. [Six Windows and two Linux runs](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/verify.log) matched 2,016 targeting rays and reloaded all eight private checkpoints. The simulation snapshots matched after excluding the View override. [Restored player views and boss frames](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/pixels.log) matched exactly. [The gallery](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/gallery.log) covers 36 pairs. All six [launcher checks](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/launchers.log) passed and [Play Basin 72](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Checks/startup.log) opened the expedition and exited cleanly.
+
+### D3 · Abandoned mining excavation · removed 25 December 2026
+
+The boarded excavation was rejected and removed. The distant mine vista, approach scenery and secret entrances remain independent.
+
+### D4 · Collapsed canyon · 25 December 2026
+
+**Accepted on 25 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Compare.html) at `E:\Roughshod\canyon-transfer\collapsed-canyon\Compare.html`. Start with seed 12 at 165% and press **Space** to flip between the same views. **S** shows a draggable divider and **G** shows both frames.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Collapse 12.cmd` | Room 2, the split cap against the rear ledge above the player |
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Collapse 72.cmd` | Room 6, the shaded cliff to the left of the player |
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Fight 72.cmd` | Same location with the bee encounter active |
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Collapse 2.cmd` | Room 2, a different angle on the broken shelf |
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Small 12.cmd` | Room 6 at 75% room size |
+| `E:\Roughshod\canyon-transfer\collapsed-canyon\Play Large 5.cmd` | Room 2 at 150% with the nominal room range fixed at 20 tiles |
+
+The [Scenery switch](short_development_mode.md#collapsed-canyon) starts **On**. The launchers still use their original isolated review checkpoints. The planner fits up to one group against a continuous dry ledge in a ground-level combat room, skipping the entrance, secrets, boss, vistas, rivers and rooms already used by D1 or D2. Roads, deposits, gates, objectives, props and standing plants reserve space. No suitable cliff means no change. Five tilted pieces share the canyon’s sandstone layers. The small debris uses the existing Western Synty rock. The whole group casts shadows, fades when it blocks the player and has no collision or targeting surface.
+
+The [first mirrored view](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/first/linux12/1-a0b.png) exposed speckled self-shadowing on seed 12. Reversing the reflected triangle winding [fixed the cap lighting](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/linux12/1-a0b.png). [Seven suites passed](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/finaltests.log), including import of retired D3 presets. The [additional geometry test](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/shelf.log) checks upward cap normals and exclusion of occupied rooms. An initial survey could not automatically frame seed 3. A [ground scan](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/sites.txt) found 687 unblocked samples in the room within nine units of that site. Seed 3 has no launcher.
+
+[Six Windows and two Linux runs](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/verify.log) matched 2,016 targeting rays, unchanged simulation apart from the View setting, original placements, checkpoint reloads and boss frames. After switching off, the restored frame matched exactly in all six Windows views and Linux seed 12. Two pixels differed by one colour level on Linux seed 72. [All 36 gallery pairs](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/gallery.log) and [all six launcher checks](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/launchers.log) passed.
+
+[Fresh Windows runs](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/check-default.log) with no overrides reproduced the approved 165% screenshots byte for byte on [seed 12, room 2](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/win12/default.png) and [seed 72, room 6](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/win72/default.png). [Six Linux checks passed](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/tests.log) with D4 on by default, including live removal and reapplication, explicit Off export, old preferences and the D1, D2, vista and soil regressions.
+
+### D5 · Desert oasis · 25 December 2026
+
+**Skipped on 25 December.** This optional experiment stays off. The distant oasis remains available independently. [Open the earlier views](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Compare.html) at `E:\Roughshod\canyon-transfer\desert-oasis\Compare.html`. Press **Space** to switch, **S** for a draggable divider or **G** for both frames. The camera list includes the view from the water, a second moment in the animation, the opposite angle, an overhead view and the boss room.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Oasis 2.cmd` | Follow the spring into the clearing between the rocks. |
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Oasis 72.cmd` | Check the pool in the cliff shadow near the approach. |
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Fight 72.cmd` | Try shooting and dodging along the same bank during the encounter. |
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Oasis 12.cmd` | Look across the pool from the side. |
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Small 12.cmd` | 75% room size. |
+| `E:\Roughshod\canyon-transfer\desert-oasis\Play Large 5.cmd` | 150% room size. |
+
+[Desert oasis (room)](short_development_mode.md#desert-oasis-room) starts **Off**. It is independent of the distant oasis in Vista scenes. The game tries to fit one spring against the far cliff of an ordinary ground-level combat room, after D1, D2 and D4 have selected their sites. It skips the entrance, secrets, boss, vistas, rivers and occupied rooms. A five-point player clearance check follows the shore into the pool. Without a suitable site the floor stays dry there.
+
+The room uses the ford’s animated cascade, streaks and foam, a shallow water gradient, damp sand, Synty rock and riverbank plants. Only local ground cover yields to the pool. The original plant positions and density rolls stay intact. The water has no movement cost or healing effect. Switching the scene off restores the original ground cover. Enabling the scene writes `desert_oasis` under `settings.view` and uses visual preferences version 35.
+
+The first survey reserved even the dry grass inside the pool and rejected every sampled site. The revised pass reserves physical obstacles and ledge plants while replacing loose ground cover locally. A [dotted edge on seed 2](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/earlier/win2/1-a0p.png) exposed the gap between the sand and the spring. Lowering the surface to 0.005 world units above the sand removed the outline in the [revised view](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/win2/1-a0p.png).
+
+The [default scenery survey with D5 enabled](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/normal.csv) placed a spring in each of ten sampled floors at 110% room scale. With [D1, D2, D4 and connected vistas enabled together](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/mixed.csv), five of those floors had a free site. Seed 12 had both a distant creek and an independent spring. Each placed site passed eleven player-radius checks from the pool toward the bank. The sample measures placement and exclusions. There is no separate spawn chance.
+
+[All six Windows launcher checks](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/launchers.log) and [48 matched pairs](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/gallery.log) passed. The [six Windows captures and one Linux capture](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/verify.log) matched 1,764 targeting rays and retained the simulation apart from the saved View setting. All seven checkpoints reloaded onto unblocked ground. The boss-room pairs and the restored 165% views were pixel-identical. The Windows build and launcher checkpoints are listed in the [checksum manifest](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/sha256.txt).
+
+[Six Linux canyon tests](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/tests-final.log) passed for D1, D2, D4, D5, open vistas and soil. The combined run was interrupted during the settings test. Its [separate rerun passed](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Checks/test-settings-final.log), including the scene switches, preferences and exports.
+
+### D6 · Eroded sandstone basin · 25 December 2026
+
+**Skipped on 25 December.** This optional experiment stays off. [Open the earlier views](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Compare.html) at `E:\Roughshod\canyon-transfer\eroded-sandstone\Compare.html`. Press **Space** to flip between the original and the weathered cliff, **S** to drag a divider or **G** to see both views. The detail camera shows how the layers run into the existing wall.
+
+**View → Scenery → Eroded sandstone basin** starts **Off**. It follows the rim of one dry ground-level combat room, away from the entrance, secrets, boss, rivers and existing room identities. The planner samples the wall and checks the backing, approach and clearance before adding rock. A missing ledge or an obstructed site leaves the original terrain in place.
+
+The cliff uses the existing sandstone palette. Harder layers project over softer beds, and the exposed bands rise and dip along the rock. The ends and upper edge recede into the parent cliff. The formation follows the normal terrain shadow and player visibility rules. The floor, camera, movement, shooting and placement of existing props stay unchanged.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Basin 12.cmd` | Room 6, along the upper-left wall. Compare the two lips where the wall curves behind the shrubs. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Fight 12.cmd` | The same view with four enemies and the original cover. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Basin 5.cmd` | Room 6, another outcrop at the usual 110% room scale. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Basin 2.cmd` | Room 5, at 110%. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Small 12.cmd` | Room 2, at 75%. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Large 12.cmd` | Room 2, at 150%. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Small 42.cmd` | Room 6, at 75%. |
+| `E:\Roughshod\canyon-transfer\eroded-sandstone\Play Large 72.cmd` | Room 5, at 150%. Seed 72 has no suitable wall at the usual size. |
+
+The initial fit required each of 21 samples to meet two fixed height thresholds. That excluded most stepped walls. The revised fit checks the continuous rock behind the ledges and varies the exposed height along the contour. It adds at most one 400-triangle mesh. Across eight seeds, the planner found a site on [three floors at 75%](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/placed75.csv), [six at 110%](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/placed110.csv) and [eight at 150%](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/placed150recheck.csv). The 150% preset also uses a fixed ten-half-tile room range. The first 150% camera probe missed seed 2 because it estimated the wall direction from both ends. Sampling along the middle column found a clear approach without changing the game.
+
+[All eight launcher checks](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/launchers.log) and [64 matched Windows image pairs](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/gallery.log) passed. [Eight Windows checkpoints and Linux seed 12](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/verify.log) restored the original player view pixel for pixel after switching off. The boss frames were identical. Each checkpoint reloaded with a clear player position, unchanged scenery placements, 252 matching aiming rays and identical simulation data apart from the saved View override.
+
+[Play Basin 12.cmd](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/check-real.log) also opened and closed the Windows game with an isolated session. Its source checkpoint stayed unchanged. The [Linux settings test](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/settings.log) exercised 2,048 scenery switch combinations through preferences and override export, including D4 on with D5 off. [All seven focused Linux suites](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Checks/tests.log) passed. The D6 check verifies that applying and reapplying the switch keeps the same floor and D4 slabs, produces valid normals and closes both ends inside the existing wall.
+
+### D7 · Abandoned frontier settlement · 25 December 2026
+
+**Accepted on 25 December.** [Open the matched views](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Compare.html) at `E:\Roughshod\canyon-transfer\abandoned-settlement\Compare.html`. Use **Space** to flip, **S** for a draggable divider and **G** for both frames.
+
+[Abandoned frontier settlement](short_development_mode.md#abandoned-frontier-settlement) starts **On**. A boarded storefront and a well stand together on a dry cliff shelf above one ordinary combat room. The porch has partly fallen in and a length of fence sags beside the well. Both use the existing Synty Town models. There are no interactions, map markers, new tracks or changes to the playable floor.
+
+The planner checks for rock beneath the porch, well and fence. It skips sites with poor support, nearby obstacles or a blocked approach. The entrance, boss, secret rooms, elevated sites, river rooms, vista rooms and other room identities stay out of the selection. With no suitable site, the floor keeps its original appearance.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Settlement 12.cmd` | Room 5, looking up at the boarded doorway and the well at 165%. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Fight 12.cmd` | The same room with the encounter active. The fires are on the combat floor. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Settlement 7.cmd` | Room 2, a side view of the broken wall and fence. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Settlement 42.cmd` | Room 6, low shrubs growing through the porch. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Settlement 13.cmd` | Room 5, another shelf at the usual room size. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Small 42.cmd` | Room 5 at 75% room scale. |
+| `E:\Roughshod\canyon-transfer\abandoned-settlement\Play Large 12.cmd` | Room 6 at 150% with the room range fixed at ten half tiles. |
+
+The first layout reserved every small stone and gave the porch too little footing on sloped ground. The revised porch uses deeper supports and a timber sill. The scene tolerates low rubble and brush. On seed 42, shrubs come through the porch. Check that effect in **Detail · Shop and well** before enabling it by default. The [asset rebuild](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/rebuild.log) reproduced all three mesh files byte for byte.
+
+With D4 on, D5 and D6 off and D7 on, eight sampled Windows seeds gave [one suitable shelf at 75%](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/final75.csv), [five at 110%](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/final110.csv) and [five at 150%](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/final150.csv). [Linux at 110%](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/normal.csv) chose the same rooms. These are sample counts. There is no separate spawn roll.
+
+An [early regression](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/tests-first.log) caught D7 reusing the list of obstacles that D4 still needed for loose stones. The two now use separate lists. [Eight Linux canyon tests passed](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/tests.log), including D4 geometry equality, settlement placement outside playable ground and switching off and back on. [The settings test](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/settings.log) covers 4,096 scenery switch combinations in visual preferences and exported overrides.
+
+[The gallery](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/gallery.log) has 56 matched Windows pairs. [All seven launchers](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/launchers.log) passed their file and checkpoint checks. [Play Settlement 12.cmd](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/check-real.log) also opened and closed the Windows game with an isolated save. [Seven Windows checkpoints and Linux seed 12](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Checks/verify.log) each matched 252 aiming rays, retained existing prop placements, reloaded on clear ground and preserved simulation data apart from the View override. The boss-room frames and the player view after switching off matched their originals pixel for pixel.
+
+With the switch now on by default, [four Linux frames on seed 12](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/d7-pixels.log) match the approved preview at player zoom, overhead and in the boss room. In the detail view one pixel differed by one channel level out of 255. Older settings with no settlement field inherit On. Explicit Off survives export.
+
+### D8 · Ancient ruins · 25 December 2026
+
+**Skipped on 25 December.** The preview remains available for reference. [Open the matched views](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Compare.html) at `E:\Roughshod\canyon-transfer\ancient-ruins\Compare.html`. Use **Space** to flip, **S** to drag the divider and **G** for both frames.
+
+[Ancient ruins](short_development_mode.md#ancient-ruins) starts **Off**. A sun emblem survives above two pillars, with the broken end of the cornice resting across the threshold. The gate reuses the existing Sun Temple sandstone blocks, with recessed joints, an original sun relief and Synty Western Rock A fragments. The gateway is inaccessible scenery. It adds no passage, interaction, marker, track or collision.
+
+Only one dry, ordinary ground-level combat room can receive ruins. The settlement and other room identities choose first. The entrance, boss room, hidden rooms, river rooms, plateaus and rooms with vistas stay out of the search. If there is no suitable site, the game omits the ruins. The first attempt required a level rectangle across the full width of the gate and walls. [None of eight test seeds qualified](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/first110.csv). The revised planner checks the continuous footing beneath the pillars and fits the broken walls independently. A missing wall segment leaves the other pieces in place.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Ruins 42.cmd` | Room 5, looking up at the sun gate from the floor. |
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Fight 42.cmd` | Room 5 during the encounter. Head down the screen toward the centre to engage the enemies. |
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Ruins 12.cmd` | Room 6. The settlement occupies a separate ledge in room 5. |
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Ruins 43.cmd` | Room 6, lower shelf. |
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Small 7.cmd` | Room 2 at 75% room scale. |
+| `E:\Roughshod\canyon-transfer\ancient-ruins\Play Large 42.cmd` | Room 6 at 150% with the range fixed at ten half tiles. |
+
+With D4 and D7 on, eight sampled Windows seeds produced ruins on [7/8 floors at 75%](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/final75.csv), [7/8 at 110%](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/final110.csv) and [8/8 at 150%](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/final150.csv). The 150% runs used ten half tiles at both limits. [Linux](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/normal.csv) matched the standard Windows survey in every row. These samples check fit and repeatability. They do not predict the frequency across all seeds.
+
+The [first geometry test](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/tests-compact.log) after the placement fix caught degenerate faces in the rubble. D8 now drops collapsed triangles in world space without changing the shared rock mesh. [All nine Linux canyon tests](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/tests.log) and [development overrides](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/settings.log) passed, including 8,192 combinations of the scenery switches. The [six Windows checkpoints and Linux seed 12](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/verify.log) each matched 252 aiming rays, preserved the floor and simulation, reloaded on clear ground, and gave identical boss and restored player views. [48 matched Windows pairs](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/gallery.log), [all six launchers](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/launchers.log) and [a native Windows launch and close on seed 42](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Checks/check-real.log) passed.
+
+### D10 · Wind-exposed plateau · 25 December 2026
+
+**Declined on 25 December.** [Open the archived comparison](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Compare.html) at `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Compare.html`. Use **Space** to flip, **S** to drag the divider and **G** for both views. The [four-second clip](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Temple%20Pass.mp4) at `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Temple Pass.mp4` isolates the wind on seed 3 with the camera and actors held still.
+
+[Wind-exposed plateau](short_development_mode.md#wind-exposed-plateau) starts **Off**. It adds weathering to the existing raised sandstone, including the thin joins around the rim. A layer of blowing sand skims the uncovered rock in the direction of the canyon dust. Stone paving stays exposed. The erosion is a surface treatment. Playable heights, cliff profiles, climb routes and the trestle stay unchanged.
+
+Low, tapered sand drifts gather behind existing rim boulders. Synty stones and tufts of grass sit beside them. A site must fit inside the rim and clear the approaches, landmarks and cover. If there is no support, the room keeps only the weathering. The rock, plant and drift placements use the scaled layout, with separate allowances for both Temple Pass entrances. Seed 3 produced one drift at 75%, two at 100% and six at 150%.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Pass 3.cmd` | Temple Pass, room 2. Look left of the paving at the two pockets. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Fight 3.cmd` | The same pass with the encounter active. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Pass 13.cmd` | Temple Pass on another seed. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Ridge 3.cmd` | Signal Ridge, room 9 of 15. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Perch 3.cmd` | Smuggler’s Perch, room 10 of 15. Watch the wind cross the turned plateau. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Temple 3.cmd` | Sun Temple, room 11 of 15. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Small 3.cmd` | Temple Pass at 75% elevated room size. |
+| `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Large 3.cmd` | Temple Pass at 150% elevated room size. |
+
+[All 12 canyon suites](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/tests.log) and [16,384 scenery combinations](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/settings.log) passed. The game test compares elevated vertices and existing scenery across live changes, checks both floor sizes (9 and 15 rooms), and rejects drifts with inverted faces. [Eight Windows saves and a Linux control](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/verify.log) preserved the simulation apart from the selected View setting, matched all 252 targeting rays per case and reloaded on unblocked ground. All boss shots matched exactly. The [initial check](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/verify-initial.log) flagged one pixel changing by one intensity step on seed 13. The restored frame matched the second pre-toggle control exactly. Every other restored frame matched its first control.
+
+[72 Windows pairs](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/gallery.log) passed the browser checks. All eight launchers copied private saves. [Play Pass 3](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Checks/check-real.log) also opened and closed the real game window. The review saves enable D10 individually. D8 and D9 remain skipped.
 
 ## E. Open vistas
 
@@ -601,6 +763,64 @@ Boss room views matched exactly on Windows. The first Linux run on seed 22 excee
 
 Small depressions, eroded banks, gentle slopes and raised rocky edges can add depth inside an encounter. This carries the greatest gameplay risk. Before adopting it, verify footing, enemy navigation, projectile height and hit detection, dodges, pickups and line of sight from both directions. Keep this independent of the existing raised sites.
 
+### G1 · Shallow room slopes · 25 December 2026
+
+**Decision · 26 December 2026.** Keep shallow room slopes at **0%**. Ordinary interiors stay flat. Existing elevated rooms, approaches and the 8% background cliff lift retain their separate settings.
+
+The following launchers are **experimental saves with slopes enabled**. [Open the matched views](/mnt/e/Roughshod/canyon-transfer/room-relief/Compare.html) at `E:\Roughshod\canyon-transfer\room-relief\Compare.html`. Use the strength selector to compare 50% or 100% against flat ground. **Space** switches views, **S** opens a divider, **G** shows both. The low camera is an inspection angle. The launchers use the gameplay camera.
+
+| Windows launcher | Where to look |
+|---|---|
+| `E:\Roughshod\canyon-transfer\room-relief\Play Slope 42.cmd` | Room 2, standing in the hollow at full strength. Walk across the bank and dodge back. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Slope 42 at 50.cmd` | Same position with half the height change. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Fight 42.cmd` | The same room with two live enemies. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Slope 72.cmd` | Room 5 on the river seed. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Slope 3.cmd` | Room 5 on the Temple Pass seed. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Small 42.cmd` | Room 2 at 75% room size. |
+| `E:\Roughshod\canyon-transfer\room-relief\Play Large 42.cmd` | Room 2 at 150% room size. |
+
+[Shallow room slopes](short_development_mode.md#shallow-room-slopes) defaults to **0%**. The first experiment affects at most one suitable dry, ground-level combat room. It keeps the original XZ survey, entrance, room dimensions, road, river, elevated sites and boss terrain. The generated bank and hollow share the original triangles with footsteps and projectile contacts. The visible sand retains the surrounding 5 cm rendering offset. Placement uses a separate seed stream. Existing prop planners still require support, so [the camp cot and seat moved on seed 42](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/camp42/scene.tsv).
+
+The [initial survey](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/coverage.log) found a mismatch beside the cliff on seed 16. The solver now checks the surrounding cells and rejects steep faces. The [repeat survey](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/coverage-final.log) covered 14 seeds at 75%, 110% and 150% room size. 41 of 42 generated floors qualified. Seed 16 at 75% stayed flat. All 262,400 sampled walking heights on the qualifying floors matched the collision mesh within 0.000001 world units. The first rendered dip also exposed water below the nominal river level. The water renderer now skips the dry patch. The [real river comparison](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/verify.log) matched exactly at both strengths. All Windows boss views matched exactly. The Linux boss control differed by one intensity step in at most 13 pixels.
+
+[13 canyon suites](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/tests.log) and [the editor suite](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/settings.log) passed. The game test covers staged rebuild, restoring flat ground, click movement, dodging, pursuit, sight, actual projectile hits and half-heart collection in both directions. It also checks downward terrain contacts, pickup rendering height and saved footing. The [browser review](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/gallery.log) covers 96 comparisons across six Windows scenarios. [12 private-save launchers](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/launchers.log) passed the copy and build checks. [Play Slope 42](/mnt/e/Roughshod/canyon-transfer/room-relief/Checks/check-real.log) opened the real Windows game and closed cleanly.
+
+Leave broader placement on hold. Revisit combat readability at normal zoom and check the remaining enemy controllers before adopting any nonzero default.
+
+## Waterfall and the neighboring clearing · 26 December 2026
+
+On seed 6 with 15 rooms, the inland river extended through the ridge behind the room 2 waterfall. The rounded end of the bed cut a pool in room 13. The earlier overhang repair covered the buried section but left water and deep-water collision inside the clearing.
+
+The terrain generator now checks whether the end of the planned channel can reach a clearing. For an inline waterfall it samples the dry ground across the width of the channel behind the lip. Where a solid ridge separates the two sides, the river cut fades into the original ground from 4.5 to 7.5 metres upstream. The distance follows the river so another bend can pass nearby. Boundary rivers, lateral inlets and open forks keep their existing carving rules. The water mesh and movement tests use the resulting bed. Ordinary room slopes stay at 0% and background cliff lift stays at 8%.
+
+- [Ten matched views](/mnt/e/Roughshod/canyon-transfer/river-end/Compare.html) at `E:\Roughshod\canyon-transfer\river-end\Compare.html` include [the normal 165% gameplay view](/mnt/e/Roughshod/canyon-transfer/river-end/Gameplay.png), the original inspection angle and the largest room setting. Existing stones and scrub can now appear on the dry ground.
+- Run `E:\Roughshod\canyon-transfer\river-end\Play 6.cmd`. Press **M**, enable **Dev / Reveal Map**, select room 13 and press **T**. Check the wall above the power-up. Visit room 2 for the waterfall. Each run uses a private save.
+- At 110% room size, [the old build](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/before.log) had 281 wet samples in the clearing, including 242 too deep to walk through. [The repaired build](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/narrow.log) has 599 dry, walkable samples out of 599. The new regression compares the restored ground against the dry survey and walks two metres across the former pool. It [fails on the previous build](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/test-before.log) and [passes on the fix](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/test-narrow.log).
+- [Ten seed 6 room sizes](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/scales.log) from 75% to 150% had no remaining wet samples in the affected clearing. Room centres and bounds, river knots and widths, waterfall, bridge, canoe landings and boat paths matched exactly. [All 15 focused Linux suites passed](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/regression.log), including 78 seam surveys, both river types, the atlas, boat travel and resumed crossings.
+- [Full-floor autoplay traces](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/verify.log) matched byte for byte on seeds 6, 3, 72 and 42. The seed 6 run included room 13. [All four Windows launchers](/mnt/e/Roughshod/canyon-transfer/river-end/Checks/windows-verified.log) opened the rebuilt game, closed and wrote private saves. The user accepted the restored clearing.
+
+## Canyon review · 26 December 2026
+
+Keep ordinary interiors flat at **0%** and the background cliff lift at **8%**. The gallery compares the **background lift** only. The slope experiment stays at 0% in both frames. D4 Collapsed canyon and D7 Abandoned frontier settlement remain on. Open vistas and the wind-exposed plateau remain off.
+
+- [26 matched canyon views](/mnt/e/Roughshod/canyon-transfer/canyon-review/Compare.html) at `E:\Roughshod\canyon-transfer\canyon-review\Compare.html` cover both approaches to Temple Pass, the trail under the arch, the trestle, the river and four camera angles at the room edge. Use the arrow keys to advance, Space to switch lift and G to compare. Click a frame to inspect it at full resolution.
+- [Three earlier waterfall comparisons](/mnt/e/Roughshod/canyon-transfer/canyon-review/Waterfall.html) at `E:\Roughshod\canyon-transfer\canyon-review\Waterfall.html` document the overhang repair. Both versions here predate the [riverbed fix](#waterfall-and-the-neighboring-clearing--26-december-2026).
+
+Each Windows launcher starts a fresh expedition with a private save. The first three use the usual short-development settings. Seed 6 loads the adjacent `Waterfall.json` to select 15 rooms at the usual 110% scale. Add `--mute` for silence.
+
+| Windows launcher | Look for |
+|---|---|
+| `E:\Roughshod\canyon-transfer\canyon-review\Play 3.cmd` | Temple Pass in room 2, between rooms 1 and 6. The wind arch is on the other route from room 1 toward room 8. |
+| `E:\Roughshod\canyon-transfer\canyon-review\Play 72.cmd` | The river at room 2 and the road under the trestle toward room 5. |
+| `E:\Roughshod\canyon-transfer\canyon-review\Play 42.cmd` | A regular expedition with the ordinary interiors flat. |
+| `E:\Roughshod\canyon-transfer\canyon-review\Play 6.cmd` | The 15-room waterfall case. The channel reaches the back of another clearing. |
+
+**Repairs and verification.** The seed 81 boundary river flattened two almost vertical shelf corners to the same height across adjacent cells. Removing just the exact reverse triangle pair brought invalid edges from two to zero at 10 rooms and 119% scale. The full 78-survey seam check passed. On seed 6 the overhang previously stopped at the sand seam and dipped underwater near the neighboring clearing. Clipping the low sandstone to the survey boundary closed the 22 deep-water samples behind the falls. The river test passed 19 covered heads and one open channel. The bridge, boat and river route generators were unchanged.
+
+The old camera check counted a wind arch among the inclines. It now checks the uploaded walking surfaces and timber guards for each generated side. The [camera sweep](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/temple-camera.log) passed 900 views on the landmark floor and 720 on the two-sided Temple Pass floor. A separate ray check compared the 0% and 8% background lift at 12,647 walkable positions on seeds 3 and 72 across four angles. All 252,940 body sightlines agreed, including those already obstructed at 0%. This measures the effect of the lift on the cliff mesh. It does not establish visibility in every possible layout.
+
+[All 17 focused Linux suites passed](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/regression.log). The extra Temple Pass camera case passed separately after that run. Before and after the river repairs, [the full autoplay traces](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/verification.log) matched byte for byte on seeds 3, 72 and 42, completing the floor in 13,624, 10,957 and 10,872 ticks respectively. The first seed 6 launcher resolved the preset after changing directories. The corrected version resolves it first. [All four Windows runs](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/windows-verified.log) opened the rebuilt game, closed and wrote isolated saves. Review files are on E under `E:\Roughshod\canyon-transfer\canyon-review\Checks`. Human review of the joins and route continuity remains open.
+
 ## How to compare the current game
 
 Start a short development expedition with seed 3 for Temple Pass or seed 72 for the river. See the [game tuning guide](short_development_mode.md#canyon-terrain-and-cliff-extension).
@@ -610,9 +830,17 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | Rooms → Canyon terrain → Irregular room edges | On | Rebuild floor |
 | Rooms → Canyon terrain → Layered rock shelves | On | Rebuild floor |
 | Rooms → Canyon terrain → Varied passage banks | On | Rebuild floor |
+| Rooms → Canyon terrain → Shallow room slopes | 0% | Rebuild floor. Type 0–100% and export. |
 | View → Scenery → Cliff stone fans and Riverbank stones | Both on | Apply live and export independently |
 | View → Scenery → Continuous dry creeks and Mine approach | Both on | Apply live and export independently |
 | View → Scenery → Wagon wreck and Flood debris | Both on | Apply live and export independently. Both require Ground detail. |
+| View → Scenery → Cactus valley | Off | Apply live and export. Requires a suitable dry room. |
+| View → Scenery → Collapsed canyon | On | Apply live and export. Requires a clear dry cliff. |
+| View → Scenery → Desert oasis (room) | Off | Apply live and export. Requires a suitable dry room with a backed cliff. |
+| View → Scenery → Eroded sandstone basin | Off | Apply live and export. Requires a continuous dry wall. |
+| View → Scenery → Abandoned frontier settlement | On | Apply live and export. Requires a dry shelf for both structures. |
+| View → Scenery → Ancient ruins | Off | Apply live and export. Requires a separate dry shelf with solid footing. |
+| View → Scenery → Wind-exposed plateau | Off | Apply live and export. Requires a generated elevated room. |
 | View → Scenery → Open vistas | Off | Apply live and export. The creek valley requires a suitable outer wall. |
 | View → Vista scenes → Vista chance | 100% | Apply live and export. One seeded threshold per floor, from 1 to 100. Set 0% to close every overlook. |
 | View → Vista scenes → Vistas per floor | 2 | Apply live and export. A cap of 1 keeps the first suitable site. |
@@ -627,6 +855,7 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | View → Scenery → Background cliff lift | 8% | Apply live, 0–8% |
 | View → Scenery → Passage scenery | Creeks and slides | Apply live, Original for no passage effects |
 | View → Scenery → Creek A+ and Creek B | Both on | Apply live, independently |
+| View → Scenery → Dry river basin | Off | Apply live and export. Requires Ground detail and a suitable dry creek end. |
 | View → Scenery → Dry lake beds | On | Apply live without relocating the creek |
 | View → Trail placement → Mountain passes and Riverbank trails | Off, on in C3 previews | Apply live and export independently |
 | View → Trail placement → Creeks and landslides per floor | Automatic | Independent Off or limits of 1–3 |
@@ -652,7 +881,7 @@ To isolate the lift, switch between **0% and 8%** without moving the player. To 
 - The gallery compares slides, creek reach and lake size. The first slide on seed 72 matched pixel for pixel after increasing both limits to two. The two creek views matched the creek-only preview exactly. Returning to the original settings matched five prior views within one 8-bit step. The three overlapping lake gallery frames also matched within one step. See `E:\Roughshod\canyon-transfer\canyon-trail-controls\Checks\gallery.log`.
 - All six focused Linux suites and the Windows override and elevated-room suites passed on the trail tuning build. Across both platforms the eight default and disabled traces matched the earlier C2 baseline. The two additional runs with both limits set to 2 on seed 72 matched each platform's default trace for all 10,957 ticks.
 - C3 evidence is in `E:\Roughshod\canyon-transfer\canyon-passages-c3\Checks`. The real editor applied all four switch combinations, reloaded their exports and reset the group without replacing the floor. All eight autoplay runs on seeds 3 and 72 (both switches off and both on, Linux and Windows) matched the previous C2 trace for the same platform. Seven of eight disabled views were pixel-identical to the earlier build. One pixel in the wide seed 3 bridge view differed by a single channel level.
-- Nine of eleven focused Linux suites passed. Coverage includes 12 ground and wagon track layouts, both river types, canoe travel, the ford, seals and boot contact on both slope variants. The Windows override and elevated-room suites passed. The two Linux failures reproduce with the pre-C3 sources. Seed 6, 15 rooms, 110% shows 22 exposed deep samples behind the falls in `canyon_river_map`. Seed 81, 10 rooms, 119% shows two invalid terrain edges in `canyon_river_seams`. Both remain open. No river mesh repair is included in this preview.
+- Nine of eleven focused Linux suites passed. Coverage includes 12 ground and wagon track layouts, both river types, canoe travel, the ford, seals and boot contact on both slope variants. The Windows override and elevated-room suites passed. The two Linux failures reproduce with the pre-C3 sources. Seed 6, 15 rooms, 110% shows 22 exposed deep samples behind the falls in `canyon_river_map`. Seed 81, 10 rooms, 119% shows two invalid terrain edges in `canyon_river_seams`. The C3 preview did not repair these cases. Both passed in the [26 December review](#canyon-review--26-december-2026), with C3 still off.
 - C4 sources and checks are in `E:\Roughshod\canyon-transfer\canyon-passages-c4\Checks`. The four meshes intersect both banks and stay between the gates. On a 0.1-unit grid of accessible player centers, minimum sampled overhead clearance was 3.35 units for A, 3.05 for B and 3.06 for C. At four camera headings, all 3,794 arch hits among 14,640 body-ray tests were on meshes enabled for the local fade. These samples cover this one site. See `scene.tsv`.
 - Both native renderers switched all four options using raylib key events. The gallery has 44 Linux frames at 1440 × 900. With the arches hidden, nine views matched the original renderer exactly and two differed by at most one 8-bit channel level. Windows also rendered all 44 frames. On each platform the preview and control completed seed 42 in 10,872 autoplay ticks with identical gameplay traces. The headless check covers simulation only. See `verify.log`, `windows-render-check.log` and `browser.log`.
 - Wind arch integration checks are in `E:\Roughshod\canyon-transfer\wind-arch\Checks`. The placement sweep used 12 seeds, 9 and 15 rooms, and 75%, 110% and 150% room scale. Of 72 layouts, 33 had a suitable site. The lowest sampled soffit over walkable ground was 2.88 units. Both feet entered their banks. The native editor applied Off, On and Off without replacing the floor and restored the baseline on Reset. Each saved setting reloaded correctly.

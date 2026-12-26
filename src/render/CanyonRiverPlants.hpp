@@ -124,24 +124,6 @@ class CanyonRiverPlants {
         return true;
     }
 
-    // Use the ordinary Synty shrub and Frontier crowns. Each branch
-    // inherits the single root's density threshold, including at 0%.
-    void foliage(int room, Vector3 p, float scale, uint32_t seed, int threshold) {
-        const auto crown = seed % 4 == 0 ? Asset::ScrubGold : Asset::Scrub;
-        const auto box = scene.assetBounds(crown);
-        const auto shape = sub(box.max, box.min);
-        CliffRandom random{seed};
-        scrubProfile(
-            random, double(p.x) - arena.rooms[room].center.x, false,
-            [&](double u, double v, double w, double r, double angle) {
-                const float sc = 1.84f * scale * float(r) / std::max(shape.x, shape.z);
-                const auto leaf = add(p, mul({float(u), float(v), float(w)}, scale));
-                const auto pad = mul(shape, .5f * sc);
-                plants.push_back(
-                    {crown, {sub(leaf, pad), add(leaf, pad)}, float(angle), true, room, sc, threshold});
-            });
-    }
-
     // Only reassign existing grass slots. Their own visibility thresholds
     // are retained, so even fractional changes on the density slider agree.
     void dress(int room, int tier) {
@@ -237,6 +219,24 @@ class CanyonRiverPlants {
     CanyonRiverPlants(const Arena &arena, const CanyonAppearance &view, const WesternScene &scene,
                       std::vector<Plant> &plants)
         : arena(arena), view(view), scene(scene), plants(plants) {}
+
+    // Use the ordinary Synty shrub and Frontier crowns. Each branch
+    // inherits the single root's density threshold, including at 0%.
+    void foliage(int room, Vector3 p, float scale, uint32_t seed, int threshold) {
+        const auto crown = seed % 4 == 0 ? Asset::ScrubGold : Asset::Scrub;
+        const auto box = scene.assetBounds(crown);
+        const auto shape = sub(box.max, box.min);
+        CliffRandom random{seed};
+        scrubProfile(
+            random, double(p.x) - arena.rooms[room].center.x, false,
+            [&](double u, double v, double w, double r, double angle) {
+                const float sc = 1.84f * scale * float(r) / std::max(shape.x, shape.z);
+                const auto leaf = add(p, mul({float(u), float(v), float(w)}, scale));
+                const auto pad = mul(shape, .5f * sc);
+                plants.push_back(
+                    {crown, {sub(leaf, pad), add(leaf, pad)}, float(angle), true, room, sc, threshold});
+            });
+    }
 
     void apply() {
         sample();

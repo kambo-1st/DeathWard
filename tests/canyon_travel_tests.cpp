@@ -10,6 +10,8 @@
 #include "render/CanyonMapInk.hpp"
 #include "render/CanyonPassages.hpp"
 #include "render/CanyonCreekBend.hpp"
+#include "render/CanyonDryBasin.hpp"
+#include "render/CanyonCollapse.hpp"
 #include "render/CanyonTrailScenes.hpp"
 #include "render/CanyonHomestead.hpp"
 #include "platform/Assets.hpp"
@@ -168,6 +170,30 @@ void riverTravel(std::ostream *samples) {
             check(!dry.canyon->basin()->ford && dry.canyon->river.empty(),"disabled river");
             for(int i=0;i<count;++i)check(distance(a.rooms[i].center,dry.rooms[i].center)==0,"river moved room");
             auto &ref=*dry.canyon;
+            // The upstream extension behind the falls used to dig a round
+            // pool into room 13. At 150% even its centre crosses the ridge.
+            if(seed==6 && count==15 && percent>=110) {
+                const auto &head=planarDistance(f.fall,t.river.front().position)<planarDistance(f.fall,t.river.back().position)
+                    ?t.river.front():t.river.back();
+                check(mesh.insideSurvey(head.position)==(percent==150),"changed waterfall end fixture");
+                const Vector3 side{-f.flow.z,0,f.flow.x};
+                int floor=0;
+                for(float x=-6;x<=6;x+=.25f)for(float z=-5;z<=5;z+=.25f) {
+                    auto p=add(sub(head.position,mul(f.flow,x)),mul(side,z));
+                    if(!mesh.insideSurvey(p))continue;
+                    const float h=ref.height(p.x,p.z);
+                    check(std::abs(t.height(p.x,p.z)-h)<.001f && !t.waterBlocked(p),
+                          "buried waterfall channel carved another clearing");
+                    if(h<.01f)++floor;
+                }
+                check(floor>100 && t.height(f.fall.x,f.fall.z)<t.WaterLevel,"missing dry floor or plunge pool");
+                auto centre=sub(head.position,mul(f.flow,2.f));
+                centre.y=.85f;
+                auto start=sub(centre,side),end=add(centre,side);
+                check(!a.blocked(start,radius) && a.clear(start,end,radius),"invisible water behind falls");
+                for(int i=0;i<32;++i)start=a.move(start,mul(side,1.f/16),radius);
+                check(planarDistance(start,end)<.005f,"walking the restored river end");
+            }
             planCanyonRiver(dry,ref);
             check(t.riverKind==ref.riverKind && t.riverRooms==ref.riverRooms &&
                   t.river.size()==ref.river.size() && !t.river.empty(),"wrong course");
@@ -384,6 +410,51 @@ void checkWindArch(const Arena &a,const CanyonAppearance &view,const CanyonPassa
     }
     check(spansRoad,"arch does not cross passage");
 }
+void checkDryBasin(const Arena &a, const CanyonAppearance &view, const CanyonTrailDetail &trails,
+                   int seed, int scale) {
+    CreekStyles styles;
+    check(!CanyonDryBasin::plan(a,view,trails,styles),"basin must be opt-in");
+    styles.dryRiverBasin=true;
+    check(!CanyonDryBasin::plan(a,view,{},styles),"basin without a dry creek");
+    auto basin=CanyonDryBasin::plan(a,view,trails,styles);
+    if (scale==110 && (seed==42 || seed==72))
+        check(basin && basin->room==(seed==42 ? 1 : 5),"missing reviewed dry basin");
+    if (scale==110 && seed==8) check(!basin,"basin in a through bend or river room");
+    if (!basin) return;
+    const auto &r=a.rooms.at(basin->room);
+    check(basin->room>0 && r.kind==RoomKind::Combat && !r.secret && !r.flooded && r.center.y<1,
+          "basin in protected room");
+    int mouths=0;
+    for (const auto &patch:trails.patches) if (patch.creek) {
+        const auto &edge=a.passages.at(patch.link);
+        for (int end:{0,1}) if (edge.rooms[end]==basin->room) {
+            ++mouths;
+            const auto &tip=trails.deposits.at(patch.channelStart+(end ? patch.channelSamples-1 : 0));
+            check(patch.link==basin->link && planarDistance(tip.centre,basin->bed.at(0).centre)<tip.radius,
+                  "detached dry basin");
+            for (const auto &d:basin->bed)
+                check(d.strength*tip.strength>0 && d.mask==GroundMask::Soil,"basin changed creek material");
+        }
+    }
+    check(mouths==1 && !basin->gravel.empty(),"basin interrupted the continuous creek");
+    auto clear=[&](Vector3 p,float radius) {
+        check(CanyonTrailDetail::clearGround(a,view,p,radius,0,true) && view.supports(p,radius,.045f),
+              "basin outside supported dry edge");
+        for (const auto &edge:a.passages) for (const auto &gate:edge.gates)
+            check(planarDistance(p,Vector3Clamp(p,gate.min,gate.max))>=radius+.84f,"basin on a gate");
+    };
+    for (size_t i=0;i<basin->bed.size();++i) {
+        const auto &d=basin->bed[i];
+        clear(d.centre,d.radius);
+        check(!i || std::any_of(basin->bed.begin(),basin->bed.begin()+i,[&](const auto &other) {
+            return planarDistance(d.centre,other.centre)<.8f*(d.radius+other.radius);
+        }),"isolated mud patch");
+    }
+    for (const auto &stone:basin->gravel) clear(stone.position,stone.span*.6f);
+    auto again=CanyonDryBasin::plan(a,view,trails,styles);
+    check(again && again->room==basin->room && again->gravel.size()==basin->gravel.size() &&
+          distance(again->gravel.front().position,basin->gravel.front().position)==0,"basin rerolled");
+}
 void checkCreekBend(const Arena &a, const CanyonAppearance &view, int seed, int scale) {
     constexpr auto mixed=PassageScenery::CreeksAndSlides;
     CreekStyles styles;
@@ -395,6 +466,7 @@ void checkCreekBend(const Arena &a, const CanyonAppearance &view, int seed, int 
     check(!CanyonCreekBend::extend(a,view,paths,styles),"disabled creek extension");
     styles.continuousCreeks=true;
     const bool joined=CanyonCreekBend::extend(a,view,paths,styles);
+    checkDryBasin(a,view,d,seed,scale);
     if (scale==110 && (seed==42 || seed==26))
         check(joined && d.patches.back().link==(seed==42 ? 8u : 7u),"reviewed creek bend");
     if (scale==110 && seed==72) check(!joined,"no suitable second passage");
@@ -1039,7 +1111,32 @@ void openVistas() {
     std::cout<<"Cabins "<<cabins<<" barns "<<barns<<std::endl;
     std::cout<<"PASS "<<openings<<" overlooks, "<<fallback<<" unchanged"<<std::endl;
 }
+void checkCollapsedShelf(const Arena &a) {
+    CanyonProps props;
+    const auto &view=*a.canyon->basin();
+    const CanyonRoomEdge rim{a,view,{},{},props};
+    const auto site=CanyonCollapse::plan(rim,{},-1,-1);
+    check(site.has_value(),"expected a suitable dry cliff");
+    const auto &r=a.rooms.at(site->room);
+    check(site->room && r.kind==RoomKind::Combat && !r.secret && !r.flooded && r.center.y<1,
+          "collapse entered a protected room");
+    const auto alternate=CanyonCollapse::plan(rim,{},site->room,-1);
+    check(!alternate || alternate->room!=site->room,"collapse shared an occupied room");
+    // The mirrored profile on seed 12 used to offset shadows into the rock.
+    const auto surface=site->mesh(rim,{},{});
+    const auto top=cliffPalette(canyonRock::shelves[4].colour);
+    int caps=0;
+    for (size_t i=0;i<surface.triangles.size();++i) {
+        const auto tint=surface.colors[i];
+        if (tint.r!=top.r || tint.g!=top.g || tint.b!=top.b) continue;
+        const auto &[p,q,t]=surface.triangles[i];
+        check(Vector3CrossProduct(sub(q,p),sub(t,p)).y>0,"inverted collapse cap");
+        ++caps;
+    }
+    check(caps>0,"missing sandstone cap");
+}
 void wagonTracks() {
+    checkCollapsedShelf(canyon(12,1.10f,7,9).arena);
     {
         auto s=canyon(38,1.10f,7,9);
         checkTrailScenes(s.arena,*s.arena.canyon->basin(),38,110);
@@ -1131,6 +1228,7 @@ void wagonTracks() {
                 check(markAt(p.position).g>190,"gap in the painted road");
         }
         if(seed==72 && scale==110) {
+            checkCollapsedShelf(a);
             check(visual.roadRooms==std::vector<int>{4,0,1},"seed 72 keeps only the wagon bend");
             const auto center=a.rooms.front().center;
             const auto turn=std::min_element(road.begin(),road.end(),[&](const auto &l,const auto &r) {

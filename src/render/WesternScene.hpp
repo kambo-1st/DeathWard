@@ -78,7 +78,7 @@ struct WesternPlacement {
     CanyonContact contact{};
     Lamp lamp=Lamp::Unlit;
     float plantDensity = 1.f;
-    bool hiddenByVista = false;
+    bool hiddenByTerrain = false;
 };
 
 // Static, instanced scenery; generated gameplay geometry remains authoritative.
@@ -123,7 +123,10 @@ class WesternScene {
     void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) { lighting_.setFireLights(lights,camp); }
     void setVisualStyle(VisualStyle style) { lighting_.setVisualStyle(style); }
     void setGroundDetail(bool enabled) {
-        if (ground_.enabled != enabled) lighting_.invalidate();
+        if (ground_.enabled != enabled) {
+            lighting_.invalidate();
+            if (creekStyles_.dryRiverBasin) lastArena_ = nullptr;
+        }
         ground_.enabled = enabled;
     }
     void draw(Vector3 focus,double sceneTime=0);
@@ -218,6 +221,8 @@ class WesternScene {
         bool pickFaded = false;
         std::vector<std::array<Vector3, 2>> floorOutline;
         bool rock = false, sandstone = false, faded = false, elevated = false, deck = false;
+        bool oasis = false, eroded = false, settlement = false, ruins = false;
+        bool decorative = false; // Rendered and shadowed, never a mouse target.
         Approach approach = Approach::None;
     };
     std::vector<TerrainChunk> terrain_;
@@ -252,13 +257,19 @@ class WesternScene {
             },emit);
         }
     };
-    std::array<VistaCreek,2> creeks_;
+    // First two slots are for distant valleys. The last is the walkable spring.
+    std::array<VistaCreek,3> creeks_;
     void clearTerrain();
     struct GroundPlan {
         CanyonTrailDetail trails;
         size_t beforeBend = 0;
+        size_t basinSamples = 0;
+        int basinRoom = -1;
+        CanyonCrossing::Section springBlock;
+        std::vector<WesternPlacement> windDetails;
     };
     void generateCanyon(const Arena &arena, GroundPlan &plan);
+    void addRoomScenery(const Arena &arena, const GroundPlan &plan, int cactusRoom);
     void drawTerrain(Vector3 focus,double sceneTime);
     void updateTerrainOcclusion();
     void updateDrawState(Vector3 focus);

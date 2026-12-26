@@ -52,6 +52,13 @@ struct OverrideView {
         if (!creekStyles.floodDebris) key+="/no-flood-debris";
         if (!creekStyles.wagonWreck) key+="/no-wagon-wreck";
         if (creekStyles.cactusValley) key+="/cactus-valley";
+        if (creekStyles.dryRiverBasin) key+="/dry-river-basin";
+        if (!creekStyles.collapsedCanyon) key+="/no-collapsed-canyon";
+        if (creekStyles.desertOasis) key+="/desert-oasis";
+        if (!creekStyles.abandonedSettlement) key+="/no-abandoned-settlement";
+        if (creekStyles.windExposedPlateau) key+="/wind-exposed-plateau";
+        if (creekStyles.ancientRuins) key+="/ancient-ruins";
+        if (creekStyles.erodedSandstone) key+="/eroded-sandstone";
         if (creekStyles.openVistas) key+="/open-vistas";
         if (creekStyles.vistas!=VistaSettings{}) {
             key+="/vistas-"+std::to_string(creekStyles.vistas.limit)+std::to_string(creekStyles.vistas.eagle);

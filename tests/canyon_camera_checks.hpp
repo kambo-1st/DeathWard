@@ -3,6 +3,8 @@
 #include "render/CanyonCrossingMesh.hpp"
 #include "render/CanyonFordMesh.hpp"
 #include "render/CanyonSlope.hpp"
+#include "render/CanyonCollapse.hpp"
+#include "render/CanyonOasis.hpp"
 #include "render/CanyonVista.hpp"
 #include "render/PlayerOcclusion.hpp"
 #include "world/CanyonPlan.hpp"
@@ -11,6 +13,338 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
+    static void windPlateau(const Path &directory) {
+        using junction::require;
+        const char *key="view.wind_exposed_plateau";
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        for(int rooms:{9,15}) {
+            auto game=std::make_unique<Game>(directory/("winds-"+std::to_string(rooms)+".save"));
+            game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+            game->rememberBalancePreset();
+            game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+            game->seedText="3";
+            game->enableCanyonExpedition(true,60);
+            auto profile=game->currentOverrides();
+            require(!profile.value(key),"wind preview must be opt-in");
+            profile.setValue("canyon.rooms",rooms);
+            game->applyOverrides(profile,game->overrideEditRevision());
+            auto *run=game->run.get();
+            const auto canyon=run->arena.canyon;
+            const auto &crossing=*canyon->basin()->crossing;
+            require(crossing.rises.size()==(rooms==9?1u:3u),"wind plateau fixture");
+            run->jumpDebug(crossing.rises.front().room);
+            game->updateCamera(10);
+            auto render=[&](bool enabled) {
+                profile.setValue(key,enabled);
+                require(!game->overridesNeedRebuild(profile),"wind requested a new floor");
+                game->applyOverrides(profile,game->overrideEditRevision());
+                BeginDrawing();
+                renderer->draw(*game);
+                EndDrawing();
+                require(game->run.get()==run && run->arena.canyon==canyon,"wind replaced a floor");
+                require((GetShaderLocation(scene.terrainShader_,"plateauTime")>=0)==enabled,"wind shader");
+                std::vector<float> surfaces;
+                int drifts=0;
+                for(const auto &chunk:scene.terrain_) {
+                    if(!chunk.elevated)continue;
+                    const auto &m=chunk.mesh;
+                    if(!chunk.decorative) {
+                        surfaces.insert(surfaces.end(),m.vertices,m.vertices+3*m.vertexCount);
+                        continue;
+                    }
+                    require(enabled && m.triangleCount%8==0,"unexpected sand mesh");
+                    drifts+=m.triangleCount/8;
+                    for(int i=0;i<m.vertexCount*3;i+=3)
+                        require(m.normals[i+1]>.0f,"inverted wind drift");
+                }
+                require(!surfaces.empty() && (drifts>0)==enabled,"missing elevated surfaces");
+                return surfaces;
+            };
+            const auto surfaces=render(false);
+            const auto original=scene.allPlacements_;
+            const auto &current=scene.allPlacements_;
+            auto preserved=[&] {
+                require(current.size()>=original.size(),"wind removed scenery");
+                for(size_t i=0;i<original.size();++i) {
+                    const auto &a=original[i],&b=current[i];
+                    require(a.asset==b.asset && a.yaw==b.yaw && a.vegetationLevel==b.vegetationLevel &&
+                            distance(a.bounds.min,b.bounds.min)==0 && distance(a.bounds.max,b.bounds.max)==0,
+                            "wind moved existing scenery");
+                }
+            };
+            require(render(true)==surfaces,"wind changed plateau or approach geometry");
+            preserved();
+            require(current.size()>original.size(),"missing sheltered pockets");
+            for(size_t i=original.size();i<current.size();++i) {
+                const auto &p=current[i];
+                const auto *rise=crossing.rise(p.decorationRoom);
+                const auto centre=mul(add(p.bounds.min,p.bounds.max),.5f);
+                require(rise && run->arena.rooms[rise->room].kind!=RoomKind::Boss &&
+                        rise->distanceToRim(centre)<0 && std::abs(p.bounds.min.y-rise->profile.height)<.06f,
+                        "wind decoration outside a supported rim");
+                for(int j=0;j<rise->stairCount();++j) {
+                    const auto q=rise->stairLocal(j,centre);
+                    require(q.z<=0 || std::abs(q.x)>C::Rise::HalfWidth,"wind decoration on approach");
+                }
+            }
+            require(render(false)==surfaces && current.size()==original.size(),"wind did not reset");
+            preserved();
+        }
+        renderer->unload();
+    }
+    static void cliffScenery(const Path &directory,const std::string &setting) {
+        using junction::require;
+        const bool settlement=setting=="view.abandoned_settlement";
+        const bool ruins=setting=="view.ancient_ruins";
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        // A tight clearing may legitimately have no site. The first
+        // suitable fixture must round-trip without moving the D4 slabs.
+        bool found=false;
+        for(int seed:{72,12,7,2,5,42}) {
+            auto game=std::make_unique<Game>(directory/("sandstone-"+std::to_string(seed)+".save"));
+            game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+            game->rememberBalancePreset();
+            game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+            game->seedText=std::to_string(seed);
+            game->enableCanyonExpedition(true,60);
+            game->updateCamera(10);
+            const auto *run=game->run.get();
+            const auto canyon=run->arena.canyon;
+            auto profile=game->currentOverrides();
+            require(profile.value("view.abandoned_settlement") && !profile.value("view.ancient_ruins") &&
+                    !profile.value("view.eroded_sandstone") && !profile.value("view.desert_oasis") &&
+                    profile.value("view.collapsed_canyon"),"unexpected scenery defaults");
+            if(!settlement && !ruins)profile.setValue("view.abandoned_settlement",0);
+            auto apply=[&](bool enabled) {
+                profile.setValue(setting,enabled);
+                require(!game->overridesNeedRebuild(profile),"cliff scenery requested a new floor");
+                game->applyOverrides(profile,game->overrideEditRevision());
+                BeginDrawing();
+                renderer->draw(*game);
+                EndDrawing();
+                require(game->run.get()==run && run->arena.canyon==canyon,"cliff scenery replaced a floor");
+                // Preserve both existing batches when switching the ruins.
+                std::array<std::vector<float>,3> data;
+                for(const auto &chunk:scene.terrain_) {
+                    require(!chunk.oasis,"room oasis appeared with cliff scenery");
+                    require((ruins || !chunk.ruins) && (!(ruins || settlement) || !chunk.eroded) &&
+                            (settlement || ruins || !chunk.settlement),"unrequested cliff scenery");
+                    const bool target=ruins ? chunk.ruins : settlement ? chunk.settlement : chunk.eroded;
+                    if(!target && !(chunk.decorative && chunk.rock)) continue;
+                    auto &vertices=data[target ? 1 : chunk.settlement ? 2 : 0];
+                    require(vertices.empty() && chunk.decorative && chunk.sandstone && chunk.rock,
+                            "extra or interactive sandstone batch");
+                    const auto &m=chunk.mesh;
+                    vertices.assign(m.vertices,m.vertices+3*m.vertexCount);
+                    if(!target)continue;
+                    if(settlement || ruins) {
+                        require(enabled && chunk.bounds.min.y>1 && chunk.bounds.max.y>4,
+                                "cliff structure missing or placed on the arena floor");
+                        for(int i=0;i<m.vertexCount*3;i+=3) {
+                            const Vector3 p{vertices[i],vertices[i+1],vertices[i+2]};
+                            require(!scene.canyonAppearance()->insideSurvey(p),"building intrudes on playable ground");
+                            require(length(Vector3{m.normals[i],m.normals[i+1],m.normals[i+2]})>.99f,
+                                    "degenerate masonry or timber facet");
+                        }
+                        continue;
+                    }
+                    require(enabled && chunk.bounds.min.y<-.05f && chunk.bounds.max.y>1,
+                            "missing or ungrounded ledges");
+                    for(int i=0;i<m.vertexCount*3;i+=3) {
+                        const Vector3 n{m.normals[i],m.normals[i+1],m.normals[i+2]};
+                        require(length(n)>.99f,"degenerate sandstone facet");
+                    }
+                    // Both ends of the strip close inside the parent cliff.
+                    for(int i:{0,3*m.vertexCount-3})
+                        require(scene.canyonAppearance()->height(vertices[i],vertices[i+2])>vertices[i+1],
+                                "open end of weathered wall");
+                }
+                return data;
+            };
+            const auto original=apply(false);
+            const auto count=scene.allPlacements_.size();
+            const auto active=apply(true);
+            require(active[0]==original[0] && active[2]==original[2] && scene.allPlacements_.size()==count,
+                    "cliff scenery displaced existing scenery");
+            if(active[1].empty())continue;
+            require(original==apply(false) && active==apply(true),"cliff scenery changed after reapply");
+            found=true;
+            break;
+        }
+        renderer->unload();
+        require(found,"no cliff scenery on any fixture");
+    }
+    static void desertOasis(const Path &directory) {
+        using junction::require;
+        auto game=std::make_unique<Game>(directory/"oasis.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="72";
+        game->enableCanyonExpedition(true,60);
+        game->updateCamera(10);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        auto *run=game->run.get();
+        const auto canyon=run->arena.canyon;
+        auto profile=game->currentOverrides();
+        require(profile.value("view.desert_oasis")==0,"spring must start off");
+        auto apply=[&](bool enabled) {
+            profile.setValue("view.desert_oasis",enabled);
+            require(!game->overridesNeedRebuild(profile),"spring requested floor regeneration");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+            require(game->run.get()==run && run->arena.canyon==canyon,"spring changed floor");
+            std::vector<float> data;
+            for (const auto &chunk:scene.terrain_) if (chunk.oasis) {
+                require(data.empty() && chunk.decorative && !chunk.rock,"extra or interactive spring");
+                const auto &m=chunk.mesh;
+                data.assign(m.vertices,m.vertices+3*m.vertexCount);
+            }
+            require(enabled==!data.empty() && enabled==(scene.creeks_.back().details.vertexCount>0),
+                    "pool and moving water did not switch together");
+            return data;
+        };
+        apply(false);
+        const auto count=scene.allPlacements_.size();
+        const auto bank=apply(true);
+        const auto &a=run->arena;
+        const auto &creek=scene.creeks_.back();
+        require(!creek.motion.glints.empty() && creek.motion.streaks.size()==11 && creek.motion.foam.size()==44,
+                "spring is missing moving water");
+        require(scene.allPlacements_.size()>count,"missing spring plants");
+        const auto p=add(creek.course.at(1).position,{0,.85f,0});
+        const int room=a.roomAt(p);
+        require(room>0 && a.rooms[room].kind==RoomKind::Combat && !a.blocked(p,.48f),"inaccessible spring");
+        const CanyonRoomEdge rim{a,*scene.canyonAppearance(),{},scene.vistas_,scene.canyonProps_};
+        const Box occupied=a.bounds;
+        require(!CanyonOasis::plan(rim,{&occupied,1},-1,-1,-1),"spring forced through occupied scenery");
+        auto camera=game->camera;
+        camera.position=add(p,sub(camera.position,camera.target));
+        camera.target=p;
+        auto frame=[&](double t) {
+            BeginDrawing();
+            renderer->drawWorld(*run,camera,false,0,0,0,false,0,t);
+            EndDrawing();
+            const auto &m=creek.details;
+            require(creek.time==t,"spring clock stopped");
+            return std::vector<float>(m.vertices,m.vertices+3*m.vertexCount);
+        };
+        const auto still=frame(0);
+        require(still!=frame(.5) && still==frame(0),"spring motion did not follow scene time");
+        apply(false);
+        require(scene.allPlacements_.size()==count && scene.creeks_.back().course.empty(),"stale spring");
+        require(apply(true)==bank,"spring moved after reapply");
+        renderer->unload();
+    }
+    static void collapsedCanyon(const Path &directory) {
+        using junction::require;
+        auto game=std::make_unique<Game>(directory/"collapse.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="72";
+        game->enableCanyonExpedition(true,60);
+        game->updateCamera(10);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        const auto *run=game->run.get();
+        const auto canyon=run->arena.canyon;
+        auto profile=game->currentOverrides();
+        require(profile.value("view.collapsed_canyon")==1,"collapse must start enabled");
+        auto draw=[&](bool enabled) {
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+            require(game->run.get()==run && run->arena.canyon==canyon,"collapse changed the live floor");
+            std::vector<float> vertices;
+            for (const auto &chunk : scene.terrain_) if (chunk.decorative && chunk.rock && !chunk.settlement) {
+                require(vertices.empty() && chunk.sandstone,"unexpected collapse batch");
+                require(chunk.bounds.min.y<0 && chunk.bounds.max.y>1.5f,"missing buried or fractured slabs");
+                const auto &mesh=chunk.mesh;
+                vertices.assign(mesh.vertices,mesh.vertices+3*mesh.vertexCount);
+            }
+            require(enabled==!vertices.empty(),"collapse did not follow live setting");
+            return vertices;
+        };
+        const auto vertices=draw(true);
+        const auto count=scene.allPlacements_.size();
+        auto apply=[&](bool enabled) {
+            profile.setValue("view.collapsed_canyon",enabled);
+            require(!game->overridesNeedRebuild(profile),"collapse required a new floor");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            return draw(enabled);
+        };
+        apply(false);
+        require(count==scene.allPlacements_.size(),"collapse displaced scenery");
+        const auto &a=run->arena;
+        const CanyonRoomEdge rim{a,*scene.canyonAppearance(),{},scene.vistas_,scene.canyonProps_};
+        const Box occupied=a.bounds;
+        require(!CanyonCollapse::plan(rim,{&occupied,1},-1,-1),"forced collapse in occupied scenery");
+        require(vertices==apply(true),"collapse moved after reapply");
+        renderer->unload();
+    }
+    static void dryBasin(const Path &directory) {
+        using junction::require;
+        auto game=std::make_unique<Game>(directory/"dry-basin.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="72";
+        game->enableCanyonExpedition(true,60);
+        game->updateCamera(10);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=renderer->westernScene_;
+        const auto *run=game->run.get();
+        const auto canyon=run->arena.canyon;
+        auto profile=game->currentOverrides();
+        auto apply=[&](bool enabled,bool detail) {
+            profile.setValue("view.dry_river_basin",enabled);
+            profile.setValue("view.ground_detail",detail);
+            require(!game->overridesNeedRebuild(profile),"basin required a new floor");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+            require(game->run.get()==run && run->arena.canyon==canyon,"basin changed the live floor");
+            const auto batches=std::count_if(scene.terrain_.begin(),scene.terrain_.end(),
+                                             [](const auto &chunk){return chunk.decorative && !chunk.rock;});
+            require(batches==int(enabled && detail),"wrong number of decorative gravel batches");
+        };
+        // One of these rays used to stop on a pebble in room six. Compare
+        // all four directions to the original ground with the same camera.
+        auto picks=[&] {
+            std::vector<RayCollision> hits;
+            auto camera=game->camera;
+            auto eye=sub(camera.position,camera.target);
+            camera.target={-41.369934f,.85f,16.473457f};
+            for(int turn=0;turn<4;++turn) {
+                camera.position=add(camera.target,eye);
+                for(int y=1;y<8;++y)for(int x=1;x<10;++x) {
+                    const auto ray=GetScreenToWorldRayEx({144.f*x,112.5f*y},camera,1440,900);
+                    hits.push_back(renderer->pickScenery(*run,camera,ray).value());
+                }
+                eye={-eye.z,eye.y,eye.x};
+            }
+            return hits;
+        };
+        apply(false,true);
+        const auto original=picks();
+        apply(true,true);
+        const auto withGravel=picks();
+        for(size_t i=0;i<original.size();++i)
+            require(original[i].hit==withGravel[i].hit &&
+                    (!original[i].hit || distance(original[i].point,withGravel[i].point)<.0001f),
+                    "new gravel intercepted a movement or aim ray");
+        apply(true,false);
+        apply(true,true);
+        apply(false,true);
+        renderer->unload();
+    }
     static void cactusValley(const Path &directory) {
         using junction::require;
         auto game=std::make_unique<Game>(directory/"valley.save");
@@ -607,10 +941,16 @@ struct CanyonCameraChecks {
         std::vector<const Chunk*> pieces;
         const Chunk *deck=nullptr;
         for(const auto &chunk:scene.terrainChunks()) {
-            if(chunk.approach!=A::None)pieces.push_back(&chunk);
+            if(chunk.approach==A::Surface || chunk.approach==A::Guard)pieces.push_back(&chunk);
             if(chunk.deck)deck=&chunk;
         }
-        require(pieces.size()==9 && deck,"three slopes, stairs, chute and trestle");
+        // Temple Pass has a second incline at its west exit. Check each
+        // generated side in upload order before the two guarded timber runs.
+        std::vector<std::pair<const C::Rise*,int>> slopes;
+        for(const auto &rise:crossing.rises)
+            for(int side=0;side<rise.stairCount();++side)slopes.emplace_back(&rise,side);
+        const int count=int(slopes.size());
+        require(pieces.size()==slopes.size()+6 && deck,"slope surfaces, stairs, chute and trestle");
         const auto &asset=scene.assets_[size_t(WesternAsset::RockA)];
         const auto rocks=crossingArt::fordRock(scene.model_,asset.firstMesh,asset.meshCount,asset.bounds);
         game.updateCamera(10);
@@ -631,16 +971,17 @@ struct CanyonCameraChecks {
             trace.open(out/"visibility.tsv");
             trace<<"flight\tturn\tspan\tlane\tfraction\tx\ty\tz\tboards\tleft\tright\n"<<std::setprecision(9);
         }
-        for(int i=0;i<5;++i) {
-            const auto *rise=i<3?&crossing.rises[i]:nullptr;
-            const bool chute=i==4;
-            const int index=rise?i:3+(i-3)*3;
+        for(int i=0;i<count+2;++i) {
+            const auto *rise=i<count?slopes[i].first:nullptr;
+            const int side=rise?slopes[i].second:0;
+            const bool chute=i==count+1;
+            const int index=rise?i:count+(i-count)*3;
             const auto &floor=*pieces.at(index);
             const auto *left=rise?nullptr:pieces[index+1],*right=rise?nullptr:pieces[index+2];
             require(floor.approach==A::Surface && (rise?floor.sandstone:
                     left->approach==A::Guard && right->approach==A::Guard),"surface and timber rail grouping");
             // Compare all uploaded triangles including scatter and separated rails.
-            const auto whole=rise?canyonSlope::build(*rise,0,rocks).mesh:chute?parts.chute:parts.stairs;
+            const auto whole=rise?canyonSlope::build(*rise,side,rocks).mesh:chute?parts.chute:parts.stairs;
             size_t face=0;
             for(const auto *piece:{&floor,left,right}) {
                 if(!piece)continue;
@@ -662,7 +1003,7 @@ struct CanyonCameraChecks {
                 for(int lane:{-1,0,1})for(float t:{.08f,.25f,.5f,.75f,.92f}) {
                     const float x=lane*(edge-.48f),y=.85f+height*t;
                     const float z=C::Foot-C::Run*t;
-                    const auto p=rise?rise->world(x,y,C::Rise::Foot-C::Rise::Run*t):
+                    const auto p=rise?rise->stairWorld(side,x,y,rise->foot()-C::Rise::Run*t):
                         Vector3{(chute?C::Offset:-C::Offset)+x,y,chute?z:-z};
                     const auto cam=observe(p,turn,span);
                     require(!floor.faded && !deck->faded,"standing on transparent steps or unrelated span");
@@ -853,6 +1194,21 @@ struct CanyonCameraChecks {
         }
         if(!out.empty())require(record.good(),"landmark measurements");
         std::cout<<"PASS west and east cargo, two fences and four flags on five sites\n";
+
+        // The landmark floor only exercises single-entry elevations. Cover
+        // both inclines of the same elevated room on an ordinary expedition.
+        auto pass=std::make_unique<Game>(directory/"pass-visibility.save");
+        pass->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        pass->rememberBalancePreset();
+        pass->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        pass->seedText="3";
+        pass->enableCanyonExpedition(true);
+        const auto &arena=pass->run->arena;
+        const auto &rises=arena.canyon->basin()->crossing->rises;
+        require(std::any_of(rises.begin(),rises.end(),[](const auto &rise){return rise.stairCount()==2;}),
+                "missing two-sided Temple Pass");
+        scene.prepare(arena);
+        approachVisibility(*pass,renderer,{});
     }
     static void checkHat(Game &game,Renderer &renderer,const Path &out,Shader solid) {
         using junction::require;

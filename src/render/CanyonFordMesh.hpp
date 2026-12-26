@@ -218,4 +218,48 @@ Section fordMesh(const Parts &parts,const std::vector<Triangle> &rock,const Cany
     }
     return result;
 }
+// Waterfalls feeding either a distant stream or a shallow spring in a clearing.
+inline void springMesh(const RiverMotion::Falls &fall,const Section &block,const std::vector<Triangle> &rock,
+                       uint64_t seed,Section &bank,Section &water,RiverMotion &motion,
+                       const std::vector<RiverPoint> &path,float glintScale) {
+    const auto flow=fall.flow;
+    const Vector3 across{-flow.z,0,flow.x};
+    motion.prepare(path);
+    using P=crossingArt::FordPiece;
+    int index=0;
+    crossingArt::layoutFord(seed,[&](P kind,Color color,Vector3 centre,Vector3 size,float yaw,float roll) {
+        if(kind==P::Glint) {
+            // Narrower channel than the ford. Keep the same colour mix,
+            // speed and angular shapes at the scale of the banks.
+            motion.addGlints(centre,mul(size,glintScale),yaw,index++,color,path.back().along);
+            return;
+        }
+        if(index || (kind==P::Water && size.z>8))return;
+        if(kind==P::Cascade)motion.streaks.push_back({size.y,centre.z});
+        const bool stone=kind==P::Rock;
+        const bool spray=kind==P::Foam;
+        if(stone)size.y*=1.14f;
+        else if(!spray)size.z*=1.15f;
+        auto origin=add(fall.origin,add(mul(flow,fall.run*(centre.x+14.5f)),
+                                        mul(across,fall.width*centre.z)));
+        origin.y+=centre.y*fall.rise-(stone?.22f:0);
+        auto offset=[&](Vector3 q) {
+            Vector3 p{q.x*size.x,q.y*size.y,q.z*size.z};
+            p=rotateY({p.x*std::cos(roll)-p.y*std::sin(roll),
+                       p.x*std::sin(roll)+p.y*std::cos(roll),p.z},yaw);
+            return add(add(mul(flow,fall.run*p.x),mul(across,fall.width*p.z)),{0,p.y*fall.rise,0});
+        };
+        if(spray) {
+            auto &part=motion.foam.emplace_back();
+            part.centre=origin;
+            part.color=color;
+            for(const auto &[a,b,c]:rock)part.faces.push_back({offset(a),offset(b),offset(c)});
+            return;
+        }
+        const auto &faces=stone ? rock : block.triangles;
+        auto &dst=stone ? bank : water;
+        for(const auto &[a,b,c]:faces)dst.add(add(origin,offset(a)),add(origin,offset(b)),add(origin,offset(c)),color);
+    });
+}
+
 } // namespace dw::crossingArt

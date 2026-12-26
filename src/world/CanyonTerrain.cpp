@@ -5,6 +5,8 @@
 #include "world/Dungeon.hpp"
 #include "world/SourceShopHeart.hpp"
 #include "world/CanyonSurfaceCuts.hpp"
+#include "world/CanyonCliff.hpp"
+#include "world/CanyonShelves.hpp"
 #include <memory>
 
 namespace dw {
@@ -66,8 +68,8 @@ float boundaryHeight(const Arena &arena,const CanyonTerrain &field,Vector3 p,flo
     }
     return height;
 }
-float interiorHeight(const CanyonTerrain &field,Vector3 p,float height,const std::vector<TrailSegment> &reserved) {
-    const auto water = field.riverSample(p);
+constexpr float BankFade=1.15f;
+float interiorHeight(const RiverSample &water,Vector3 p,float height,const std::vector<TrailSegment> &reserved) {
     const float bank = water.distance - water.width;
     // A low, eroded shoulder softens the canyon beside the channel.
     // It remains raised wherever the original terrain was a wall.
@@ -75,7 +77,7 @@ float interiorHeight(const CanyonTerrain &field,Vector3 p,float height,const std
         const float shoulder = std::max(.35f, .8f + std::max(0.f, bank) * .45f);
         height = std::lerp(std::min(height, shoulder), height, smooth(1.5f, 7.f, bank));
     }
-    if (bank < 1.15f) {
+    if (bank < BankFade) {
         float crossing = 0;
         // Fords only occupy existing floor: carving the river through
         // a mesa must never create a route around gates or room locks.
@@ -85,12 +87,56 @@ float interiorHeight(const CanyonTerrain &field,Vector3 p,float height,const std
                                                          lineDistance(p, route.a, route.b)));
         }
         const float depth = std::lerp(1.7f, .065f, crossing);
-        const float channel = 1 - smooth(-water.width * .65f, 1.15f, bank);
+        const float channel = 1 - smooth(-water.width * .65f, BankFade, bank);
         // Eroded banks meet the riverbed continuously, including where
         // the river disappears into the canyon beyond its end rooms.
         height = std::lerp(height, -depth, channel);
     }
     return height;
+}
+
+// Two shelf corners can round to the same XZ on opposite sides of a
+// grid edge. Levelling the far bank then brings the two faces together.
+// Drop only exact reverse pairs. Never weld or move the remaining corners.
+void removeFoldedBanks(CanyonAppearance &mesh,size_t stride) {
+    auto &faces=mesh.triangles;
+    auto &offset=mesh.cellOffsets;
+    auto same=[](Vector3 a,Vector3 b){return a.x==b.x && a.y==b.y && a.z==b.z;};
+    auto opposite=[&](const auto &a,const auto &b) {
+        for(int i=0;i<3;++i)
+            if(same(a[0],b[i]) && same(a[1],b[(i+2)%3]) && same(a[2],b[(i+1)%3]))return true;
+        return false;
+    };
+    std::vector<bool> discard;
+    for(size_t cell=0;cell+1<offset.size();++cell) {
+        for(size_t i=offset[cell];i<offset[cell+1];++i) {
+            if(faces[i].rock)continue;
+            auto cancel=[&](size_t first,size_t end) {
+                for(size_t j=first;j<end;++j) {
+                    if(faces[j].rock || (!discard.empty() && discard[j]))continue;
+                    if(!opposite(faces[i].vertices,faces[j].vertices))continue;
+                    if(discard.empty())discard.resize(faces.size());
+                    discard[i]=discard[j]=true;
+                    return true;
+                }
+                return false;
+            };
+            // Only edge neighbours share a full shelf segment.
+            const size_t left=cell%stride ? cell-1 : cell;
+            if(!cancel(offset[left],i) && cell>=stride)
+                cancel(offset[cell-stride],offset[cell-stride+1]);
+        }
+    }
+    if(discard.empty())return;
+    size_t dst=0;
+    for(size_t cell=0;cell+1<offset.size();++cell) {
+        const auto first=offset[cell];
+        offset[cell]=dst;
+        for(size_t i=first;i<offset[cell+1];++i)
+            if(!discard[i])faces[dst++]=faces[i];
+    }
+    offset.back()=dst;
+    faces.resize(dst);
 }
 } // namespace
 
@@ -376,6 +422,34 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     auto near=[&](Vector3 p) {
         return p.x>=minX-13 && p.x<=maxX+13 && p.z>=minZ-13 && p.z<=maxZ+13;
     };
+    // The planned channel extends past the last basin. Its round end can
+    // reach another clearing, even when the centre of the end is in rock.
+    // Only close a straight inlet where the dry survey has a solid ridge
+    // across the channel behind the spillway lip. Leave open forks alone.
+    constexpr float lipEnd=4.5f, ridgeEnd=lipEnd+3.f;
+    const float mouth=head?field.riverSample(f.fall).along:0.f;
+    const float direction=head && head->along>mouth?1.f:-1.f;
+    auto leaksPastRidge=[&]() {
+        if(!head || std::abs(head->along-mouth)<ridgeEnd)return false;
+        // Keep buried ends that never reach a playable clearing unchanged.
+        const bool reachesFloor=std::any_of(course.begin(),course.end(),[&](const RiverPoint &point) {
+            if(direction*(point.along-mouth)<ridgeEnd)return false;
+            auto floor=point.position;
+            mesh.constrain(floor);
+            return planarDistance(point.position,floor)<=point.width+BankFade;
+        });
+        if(!reachesFloor)return false;
+        const Vector3 side{-f.flow.z,0,f.flow.x};
+        for(float x=lipEnd;x<=ridgeEnd;x+=1.f) {
+            const auto centre=sub(f.fall,mul(f.flow,x));
+            for(int i=-4;i<=4;++i) {
+                const auto p=add(centre,mul(side,i*head->width/4));
+                if(mesh.insideSurvey(p) || mesh.height(p.x,p.z)<=CanyonTerrain::WalkableHeight)return false;
+            }
+        }
+        return true;
+    };
+    const bool sealed=leaksPastRidge();
     auto carve=[&](Vector3 p,bool &lowland) {
         const auto d=sub(p,f.centre);
         const float u=std::abs(dot(d,f.tangent())),v=dot(d,f.across);
@@ -402,7 +476,16 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
                 const float lip=std::lerp(std::min(h,-.68f),0.f,smooth(-1.25f,-.1f,edge));
                 h=std::lerp(h,lip,weight);
             }
-        } else h=interiorHeight(field,p,h,reserved);
+        } else {
+            const auto water=field.riverSample(p);
+            // Fade out the actual cut, including its eroded banks. Use
+            // course distance so a later bend cannot be filled by mistake.
+            const float upstream=direction*(water.along-mouth);
+            if(!sealed || upstream<ridgeEnd) {
+                h=interiorHeight(water,p,h,reserved);
+                if(sealed && upstream>lipEnd)h=std::lerp(h,p.y,smooth(lipEnd,ridgeEnd,upstream));
+            }
+        }
         // Lower only the spillway mouth, retaining the cliff at its back.
         const auto offset=sub(p,f.fall);
         const float x=dot(offset,f.flow);
@@ -448,6 +531,10 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
     if(head && mesh.insideSurvey(head->position))head=nullptr;
     struct Vertex { Vector3 source,bed; bool lowland=false; };
     auto spillway=[&](const CanyonSurfaceTriangle &face,const std::array<Vertex,3> &points) {
+        constexpr float water=CanyonTerrain::WaterLevel;
+        if(!face.rock && std::none_of(points.begin(),points.end(),[](const Vertex &p){
+            return p.bed.y<water;
+        }))return;
         auto roof=face.vertices;
         bool exposed=false;
         for(int i=0;i<3;++i) {
@@ -456,17 +543,49 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             const float bed=points[i].bed.y;
             const float drop=p.y-bed;
             float weight=0;
-            if(upstream>1.5f && drop>0) {
-                // Embed the front in the landmark's backing rocks. Beyond
-                // the stream blend back under the banks to avoid coplanar faces.
+            if(upstream>1.5f && drop>=0) {
                 const float bank=lineDistance(p,f.fall,head->position)-head->width;
-                if(bank<6 && !mesh.insideSurvey(p))
-                    weight=smooth(1.5f,4.5f,upstream)*(1-smooth(2,6,bank))*smooth(0,.6f,drop);
+                weight=smooth(1.5f,lipEnd,upstream)*(1-smooth(2,6,bank));
             }
-            p.y=std::lerp(bed-.25f,p.y,weight);
+            // Keep the lowest sandstone lip above the water where the
+            // channel cuts the sand plane, then tuck it under the dry bank.
+            const float top=std::max(water+.03f,std::lerp(bed-.25f,p.y,smooth(0,.6f,drop)));
+            p.y=std::lerp(bed-.25f,top,weight);
             exposed|=p.y>bed;
         }
-        if(exposed)mesh.spillwayCliff.add(roof[0],roof[1],roof[2],face.tint,face.gain);
+        if(!exposed)return;
+        // A shelf can meet a second room behind the falls. Trim the roof at
+        // the survey boundary instead of dragging the whole face underwater
+        // when just one corner enters that room.
+        const bool inside[]={mesh.insideSurvey(roof[0]),mesh.insideSurvey(roof[1]),mesh.insideSurvey(roof[2])};
+        std::array<Vector3,4> rim;
+        Vector3 exit{},entry{};
+        int n=0;
+        for(int i=0;i<3;++i) {
+            int next=(i+1)%3;
+            auto a=roof[i],b=roof[next];
+            if(!inside[i])rim[n++]=a;
+            if(inside[i]==inside[next])continue;
+            // Always bisect from the outside so adjacent faces agree.
+            if(inside[i])std::swap(a,b);
+            for(int j=0;j<14;++j) {
+                const auto mid=mul(add(a,b),.5f);
+                if(mesh.insideSurvey(mid))b=mid;
+                else a=mid;
+            }
+            rim[n++]=a;
+            (inside[i]?entry:exit)=a;
+        }
+        auto &cliff=mesh.spillwayCliff;
+        const auto lip=cliffPalette(canyonRock::shelves[1].colour);
+        for(int i=2;i<n;++i)cliff.add(rim[0],rim[i-1],rim[i],face.rock?face.tint:lip,face.gain);
+        // Return the cut edge below the waterline when seen from the other room.
+        if(n && (inside[0] || inside[1] || inside[2]) && std::max(exit.y,entry.y)>water) {
+            auto a=exit,b=entry;
+            a.y=b.y=std::min({entry.y,exit.y,water})-.05f;
+            cliff.add(entry,exit,a,lip);
+            cliff.add(entry,a,b,lip);
+        }
     };
     // Both incident faces resample an edge that crosses the waterline.
     // On the third edge only one face may refine. Save its linear midpoint
@@ -518,11 +637,12 @@ void carveSurveyRiver(Arena &arena,CanyonAppearance &mesh) {
             const auto &face=original[i];
             const auto &v=face.vertices;
             const std::array<Vertex,3> points{vertex(v[0]),vertex(v[1]),vertex(v[2])};
-            if(head && face.rock)spillway(face,points);
+            if(head)spillway(face,points);
             emit(emit,cell,face,points,2);
         }
     }
     mesh.cellOffsets.back()=mesh.triangles.size();
+    if(boundary)removeFoldedBanks(mesh,field.width-1);
     // A linear split preserves shape but changes floating point intersection
     // results. Do it only when preparing the ground and water draw meshes.
     mesh.bankCuts=std::move(cuts);
@@ -744,7 +864,7 @@ void buildCanyon(Arena &arena, bool river) {
             }
             if (field->riverKind == CanyonRiverKind::Interior) {
                 dryHeights[size_t(z * field->width + x)] = height;
-                height=interiorHeight(*field,p,height,reserved);
+                height=interiorHeight(field->riverSample(p),p,height,reserved);
             }
             field->heights[size_t(z * field->width + x)] = height;
         }

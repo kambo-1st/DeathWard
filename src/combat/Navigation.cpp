@@ -24,7 +24,14 @@ std::vector<Vector3> floorPath(const Arena &arena, Vector3 from, Vector3 target,
                              const std::set<FloorCell> &cells, int flightRoom=-1, float step=FloorTile,bool swimming=false,Vector3 origin={}) {
     auto blocked=[&](Vector3 p){return swimming?arena.swimBlocked(p,radius,flightRoom):flightRoom<0?arena.blocked(p,radius):arena.flightBlocked(p,radius,flightRoom);};
     auto clear=[&](Vector3 a,Vector3 b){return swimming?arena.swimClear(a,b,radius,flightRoom):flightRoom<0?arena.clear(a,b,radius):arena.flightClear(a,b,radius,flightRoom);};
-    auto atCell=[&](FloorCell c){return add(center(c,from.y,step),origin);};
+    const auto *grade=flightRoom<0 && arena.isCanyonFloor() && arena.canyon->basin()->crossing->relief ?
+        &*arena.canyon->basin()->crossing->relief : nullptr;
+    auto grounded=[&](Vector3 p){
+        if(grade && std::abs(p.y-.85f)<.12f)p.y=.85f+grade->height(p);
+        return p;
+    };
+    target=grounded(target);
+    auto atCell=[&](FloorCell c){return grounded(add(center(c,from.y,step),origin));};
     const bool targetWasBlocked = blocked(target);
     // A demolished source-rock pocket can fit the player between coarse grid
     // nodes. Accept a physically clear segment before requiring grid anchors.
@@ -125,7 +132,12 @@ std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Ve
 // Query the existing fine grid explicitly when a narrow river bank or an
 // interaction point falls between the ordinary floor samples.
 std::vector<Vector3> localRoomPath(const Arena &arena,int room,Vector3 from,Vector3 target,float radius) {
-    if(room<0 || room>=arena.roomCount() || std::abs(from.y-target.y)>.01f)return {};
+    if(room<0 || room>=arena.roomCount())return {};
+    if(std::abs(from.y-target.y)>.01f) {
+        if(!arena.isCanyonFloor())return {};
+        const auto &grade=arena.canyon->basin()->crossing->relief;
+        if(!grade || grade->room!=room || std::abs(from.y-.85f)>.12f || std::abs(target.y-.85f)>.12f)return {};
+    }
     return sourceRockPath(arena,room,from,target,radius,true);
 }
 std::vector<Vector3> Arena::flightPath(Vector3 from,Vector3 target,float radius,int room) const {
@@ -146,8 +158,15 @@ std::vector<Vector3> Arena::swimPath(Vector3 from,Vector3 target,float radius,in
     return floorPath(*this,from,target,radius,cells,room,1,true);
 }
 std::vector<Vector3> Arena::path(Vector3 from, Vector3 target, float radius) const {
-    if (isCanyonCrossing() && (!isCanyonFloor() || std::abs(from.y-.85f)>.01f || std::abs(target.y-.85f)>.01f))
-        return canyon->basin()->crossing->path(*this,from,target,radius);
+    if (isCanyonCrossing()) {
+        const auto &crossing=*canyon->basin()->crossing;
+        auto ground=[&](Vector3 p){
+            return std::abs(p.y-.85f)<=.01f || (crossing.relief &&
+                   std::abs(p.y-.85f-crossing.reliefHeight(p))<=.01f);
+        };
+        if(!isCanyonFloor() || !ground(from) || !ground(target))
+            return crossing.path(*this,from,target,radius);
+    }
     target.y = from.y;
     if (!floorCells.empty()) {
         auto route=floorPath(*this,from,target,radius,floorCells);

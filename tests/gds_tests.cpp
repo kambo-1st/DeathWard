@@ -13,6 +13,7 @@
 #include "canyon_cliff_checks.hpp"
 #include "canyon_light_checks.hpp"
 #include "canyon_camera_checks.hpp"
+#include "canyon_relief_checks.hpp"
 #include "canyon_dust_checks.hpp"
 #include "canyon_camp_checks.hpp"
 #include "canyon_barricade_checks.hpp"
@@ -741,6 +742,54 @@ int main(int argc,char **argv) {
         }
         if(argc>1 && std::string(argv[1])=="--canyon-dust") {
             CanyonDustChecks::run(directory,argc>2 ? argv[2] : "");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--room-relief") {
+            checkRoomRelief(directory);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--wind-plateau") {
+            CanyonCameraChecks::windPlateau(directory);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--ancient-ruins") {
+            CanyonCameraChecks::cliffScenery(directory,"view.ancient_ruins");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--abandoned-settlement") {
+            CanyonCameraChecks::cliffScenery(directory,"view.abandoned_settlement");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--eroded-sandstone") {
+            CanyonCameraChecks::cliffScenery(directory,"view.eroded_sandstone");
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--desert-oasis") {
+            CanyonCameraChecks::desertOasis(directory);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--collapsed-canyon") {
+            CanyonCameraChecks::collapsedCanyon(directory);
+            CloseWindow();
+            std::filesystem::remove_all(directory);
+            return 0;
+        }
+        if(argc>1 && std::string(argv[1])=="--canyon-dry-basin") {
+            CanyonCameraChecks::dryBasin(directory);
             CloseWindow();
             std::filesystem::remove_all(directory);
             return 0;

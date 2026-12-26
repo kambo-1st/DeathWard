@@ -284,6 +284,9 @@ void WesternScene::prepare(const Arena &arena) {
             if ((p.asset == WesternAsset::RockA || p.asset == WesternAsset::RockB) && p.bounds.min.y < .2f)
                 groundRocks.push_back(p.bounds);
         ground_.prepare(arena, groundRocks, plan.trails.deposits);
+        // The extra sediment belongs to the soil atlas only. Existing prop
+        // and plant planners must see the same creek with either setting.
+        plan.trails.deposits.resize(plan.trails.deposits.size() - plan.basinSamples);
         if (terrainMaterial_.maps) {
             terrainMaterial_.maps[MATERIAL_MAP_OCCLUSION].texture = ground_.texture();
             terrainMaterial_.maps[MATERIAL_MAP_HEIGHT].texture = ground_.slideTexture();
@@ -338,12 +341,24 @@ void WesternScene::prepare(const Arena &arena) {
                     scenery.push_back(p.bounds);
             const auto sites = CanyonTrailScenes::plan(arena, *canyonAppearance_, plan.trails, scenery);
             canyonProps_.prepare(stops, sites);
+            int cactusRoom = -1;
             if (creekStyles_.cactusValley) {
                 auto plants = CanyonCactusValley(arena, *canyonAppearance_, *this, plan.trails.deposits,
                                                  vistas_, canyonProps_, allPlacements_).plan();
+                if (!plants.empty()) cactusRoom = plants.front().decorationRoom;
                 allPlacements_.insert(allPlacements_.end(), plants.begin(), plants.end());
                 applyVegetationDensity();
             }
+            if (loaded() && (creekStyles_.collapsedCanyon || creekStyles_.desertOasis ||
+                             creekStyles_.erodedSandstone || creekStyles_.abandonedSettlement ||
+                             creekStyles_.ancientRuins))
+                addRoomScenery(arena, plan, cactusRoom);
+        }
+        // Add wind pockets last. Their grasses have independent density
+        // thresholds, and their stones must not reserve other scenery sites.
+        if (!plan.windDetails.empty()) {
+            allPlacements_.insert(allPlacements_.end(),plan.windDetails.begin(),plan.windDetails.end());
+            applyVegetationDensity();
         }
         lastArena_ = &arena;
         lastSeed_ = arena.visualSeed;
@@ -373,7 +388,7 @@ void WesternScene::applyVegetationDensity() {
     contacts_.clear();
     placements_.clear();
     for (const auto &p : allPlacements_)
-        if (!p.hiddenByVista && p.vegetationLevel <= vegetationDensity_)
+        if (!p.hiddenByTerrain && p.vegetationLevel <= vegetationDensity_)
             placements_.push_back(p);
     occluders_.clear();
     for (auto &batch : batches_)
@@ -983,7 +998,7 @@ void WesternScene::updateDrawState(Vector3 focus) {
             const Vector3 base{(box.min.x + box.max.x) * .5f, 32, (box.min.z + box.max.z) * .5f};
             // Props on a faded cliff share its opacity instead of appearing to float above it.
             blocked = std::any_of(terrain_.begin(), terrain_.end(), [&](const auto &section) {
-                return section.faded && section.approach!=TerrainChunk::Approach::WindArch &&
+                return section.faded && !section.decorative && section.approach!=TerrainChunk::Approach::WindArch &&
                        base.x >= section.bounds.min.x && base.x <= section.bounds.max.x &&
                        base.z >= section.bounds.min.z && base.z <= section.bounds.max.z &&
                        GetRayCollisionMesh({base, {0, -1, 0}}, section.mesh, MatrixIdentity()).hit;
@@ -1031,7 +1046,7 @@ RayCollision WesternScene::pick(Ray ray, Vector3 focus) {
             nearest = hit;
     };
     for (auto &chunk : terrain_) {
-        if (chunk.elevated) continue;
+        if (chunk.elevated || chunk.decorative) continue;
         if (chunk.pickVertices.empty()) {
             if (!chunk.faded && couldHit(chunk.bounds)) meshHit(chunk.mesh, MatrixIdentity());
         } else if (!chunk.pickFaded && couldHit(chunk.pickBounds)) {

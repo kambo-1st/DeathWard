@@ -319,6 +319,28 @@ int main(int argc,char**argv){
        "older View files inherit watering stops");
  check(original.value("view.cactus_valley")==0 && original.json().find("cactus_valley")==std::string::npos,
        "older View files preserve existing vegetation");
+ check(original.value("view.dry_river_basin")==0 && original.json().find("dry_river_basin")==std::string::npos,
+       "older View files preserve existing creek mouths");
+ check(original.value("view.abandoned_settlement")==1 && original.json().find("abandoned_settlement")==std::string::npos,
+       "old presets inherit the accepted settlement");
+ check(original.value("canyon.room_relief")==0 && original.baselineValue("canyon.room_relief")==0 &&
+       original.json().find("canyon.room_relief")==std::string::npos,"ordinary rooms stay flat by default");
+ for(int amount:{1,50,100}) {
+     auto edited=original;
+     edited.setValue("canyon.room_relief",amount);
+     check(OverrideProfile::parse(edited.json())==edited && edited.landscape.roomRelief==amount,
+           "room slopes lost in export");
+ }
+ check(original.value("view.wind_exposed_plateau")==0 && original.json().find("wind_exposed_plateau")==std::string::npos,
+       "old presets keep the wind-exposed plateau off");
+ check(original.value("view.ancient_ruins")==0 && original.json().find("ancient_ruins")==std::string::npos,
+       "old presets keep the ruins off");
+ check(original.value("view.eroded_sandstone")==0 && original.json().find("eroded_sandstone")==std::string::npos,
+       "old presets keep the unweathered cliff");
+ check(original.value("view.desert_oasis")==0 && original.json().find("desert_oasis")==std::string::npos,
+       "old presets should keep the playable spring off");
+ check(original.value("view.collapsed_canyon")==1 && original.json().find("collapsed_canyon")==std::string::npos,
+       "older View files inherit collapsed canyon");
  check(original.value("view.open_vistas")==0 && original.json().find("open_vistas")==std::string::npos,
        "older View files preserve enclosed cliffs");
  check(original.value("view.vista_limit")==2 && original.value("view.vista_ridges")==0 &&
@@ -367,6 +389,35 @@ int main(int argc,char**argv){
      std::ofstream(path)<<text;
      check(loadVisualSettings(path)==prefs,"retired bit shifted other scene settings");
  }
+ {
+     auto basin=original;
+     basin.setValue("view.dry_river_basin",1);
+     auto preview=nlohmann::json::parse(basin.json());
+     preview["settings"]["view"]["mine_excavation"]=false;
+     auto restored=OverrideProfile::parse(preview.dump());
+     check(restored==basin && restored.json().find("mine_excavation")==std::string::npos,
+           "retired excavation should not disable collapsed canyon");
+     preview["settings"]["view"]["collapsed_canyon"]=true;
+     check(OverrideProfile::parse(preview.dump())==basin,"explicit preview setting remains enabled");
+     auto disabled=basin;
+     disabled.setValue("view.collapsed_canyon",0);
+     check(nlohmann::json::parse(disabled.json()).at("settings").at("view").at("collapsed_canyon")==false &&
+           disabled.view->revision()!=basin.view->revision(),"disabled collapse must export and change revision");
+     auto prefs=viewGame.visualSettings;
+     basin.view->applyVisuals(prefs);
+     const auto path=dir/"retired-cliff.cfg";
+     check(saveVisualSettings(path,prefs),"write v32 fixture");
+     std::ifstream input(path);
+     std::string text((std::istreambuf_iterator<char>(input)),{});
+     input.close();
+     check(text.starts_with("DEATHWARD_VISUAL 32"),"expected v32 fixture");
+     text.replace(text.find("32"),2,"33");
+     std::ofstream(path)<<text<<"0\n";
+     check(loadVisualSettings(path)==prefs,"retired v33 scene must not disable new scenery");
+     text.replace(text.find("33"),2,"34");
+     std::ofstream(path)<<text<<"1\n";
+     check(loadVisualSettings(path)==prefs,"explicit v34 preview must still load");
+ }
  check(original.value("view.vista_scale")==0,"old presets keep the original valley size");
  for (int scale=0;scale<=4;++scale) {
      auto trial=original;
@@ -403,9 +454,16 @@ int main(int argc,char**argv){
            "vista scenes survive visual preferences");
  }
  for(int limit:{0,3})rejects([&]{v.setValue("view.vista_limit",limit);},"invalid vista limit");
- for(int mask=0;mask<128;++mask) {
+ for(int mask=0;mask<16384;++mask) {
      auto trial=original;
-     trial.setValue("view.cactus_valley",mask>>6);
+     trial.setValue("view.cactus_valley",(mask>>6)&1);
+     trial.setValue("view.dry_river_basin",(mask>>7)&1);
+     trial.setValue("view.collapsed_canyon",(mask>>8)&1);
+     trial.setValue("view.desert_oasis",(mask>>9)&1);
+     trial.setValue("view.eroded_sandstone",(mask>>10)&1);
+     trial.setValue("view.abandoned_settlement",(mask>>11)&1);
+     trial.setValue("view.ancient_ruins",(mask>>12)&1);
+     trial.setValue("view.wind_exposed_plateau",mask>>13);
      trial.setValue("view.wagon_wreck",mask&1);
      trial.setValue("view.flood_debris",(mask>>1)&1);
      trial.setValue("view.prospector",(mask>>2)&1);
@@ -441,7 +499,7 @@ int main(int argc,char**argv){
  }
  for(const char *id:{"view.creek_erosion","view.creek_dried_mud","view.dry_lakes","view.mountain_passes","view.riverbank_trails","view.wind_arch","view.riverbank_plants",
                      "view.cliff_stones","view.riverbank_stones","view.continuous_creeks","view.mine_approach",
-                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas","view.cactus_valley",
+                     "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas","view.cactus_valley","view.dry_river_basin","view.collapsed_canyon","view.desert_oasis","view.eroded_sandstone","view.abandoned_settlement","view.ancient_ruins","view.wind_exposed_plateau",
                      "view.vista_cabin","view.vista_ranch","view.vista_mine","view.vista_oasis",
                      "view.vista_canyon","view.vista_ridges","view.vista_eagle","view.vista_chimney","view.vista_horses",
                   "view.vista_windmill","view.vista_campfire"}) {
@@ -513,6 +571,11 @@ int main(int argc,char**argv){
          bad["settings"]["view"]["background_cliff_percent"]=lift;
          rejects([&]{OverrideProfile::parse(bad.dump());},"invalid background cliff lift");
      }
+     bad=bytes;
+     bad["settings"]["canyon.room_relief"]=101;
+     rejects([&]{OverrideProfile::parse(bad.dump());},"room slope too steep");
+     bad["settings"]["canyon.room_relief"]=false;
+     rejects([&]{OverrideProfile::parse(bad.dump());},"room slope needs an integer");
      bad=bytes;
      bad["settings"]["canyon.rock_shelves"]=0;
      rejects([&]{OverrideProfile::parse(bad.dump());},"rock shelves require a boolean");

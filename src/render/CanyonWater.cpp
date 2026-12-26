@@ -144,6 +144,11 @@ void CanyonWater::prepare(const CanyonTerrain &field,const Box *dryArea,const Ca
             if(dryArea&&d.x>=dryArea->min.x&&a.x<=dryArea->max.x&&
                 d.z>=dryArea->min.z&&a.z<=dryArea->max.z)continue;
             if(survey) {
+                // A dry combat hollow can dip below the waterline. The
+                // generator has already checked this entire patch and rim
+                // against the river, including displaced shore vertices.
+                if(survey->crossing && survey->crossing->relief &&
+                   survey->crossing->relief->contains(mul(add(a,d),.5f)))continue;
                 size_t cell=z*(field.width-1)+x;
                 for(size_t i=survey->cellOffsets[cell];i<survey->cellOffsets[cell+1];++i)
                     clip(survey->triangles[i].vertices,x,z);

@@ -419,7 +419,7 @@ function(deathward_assets target)
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/props/donation"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/donation/donation.glb" "$<TARGET_FILE_DIR:deathward>/assets/props/donation/donation.glb"
         VERBATIM)
-    foreach(western_file western.glb western.catalog crossing.mesh scrub.mesh flag.mesh homestead.mesh overlook.mesh windmill.mesh)
+    foreach(western_file western.glb western.catalog crossing.mesh scrub.mesh flag.mesh homestead.mesh overlook.mesh windmill.mesh settlement.mesh)
         set(western_asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/western/${western_file}")
         add_custom_command(TARGET deathward_runtime_assets POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:deathward>/assets/western"
@@ -482,7 +482,7 @@ if(EMSCRIPTEN)
     set(web_assets
         assets/ui/title.ttf assets/ui/body.ttf assets/ui/LICENSE.txt
         assets/ui/deathward-display/DeathWardDisplay-Regular.otf assets/ui/deathward-display/OFL.txt
-        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog assets/western/crossing.mesh assets/western/scrub.mesh assets/western/flag.mesh assets/western/homestead.mesh assets/western/overlook.mesh assets/western/windmill.mesh
+        assets/bandit/bandit.glb assets/cowgirl/cowgirl.glb assets/western/western.glb assets/western/western.catalog assets/western/crossing.mesh assets/western/scrub.mesh assets/western/flag.mesh assets/western/homestead.mesh assets/western/overlook.mesh assets/western/windmill.mesh assets/western/settlement.mesh
         assets/enemies/quarry/engine.glb assets/enemies/quarry/cart.glb assets/enemies/quarry/ore.glb
         assets/enemies/western/frontier_bandit.glb assets/enemies/western/miner.glb
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
@@ -1452,6 +1452,14 @@ if(BUILD_TESTING)
     add_test(NAME canyon_travel COMMAND deathward_canyon_travel_tests)
     add_test(NAME canyon_fire_walk COMMAND deathward_canyon_travel_tests --fires)
     add_test(NAME canyon_canoes COMMAND deathward_canyon_travel_tests --canoes)
+    add_test(NAME canyon_abandoned_settlement COMMAND deathward_gds_tests --abandoned-settlement)
+    add_test(NAME canyon_room_relief COMMAND deathward_gds_tests --room-relief)
+    add_test(NAME canyon_wind_plateau COMMAND deathward_gds_tests --wind-plateau)
+    add_test(NAME canyon_ancient_ruins COMMAND deathward_gds_tests --ancient-ruins)
+    add_test(NAME canyon_eroded_sandstone COMMAND deathward_gds_tests --eroded-sandstone)
+    add_test(NAME canyon_desert_oasis COMMAND deathward_gds_tests --desert-oasis)
+    add_test(NAME canyon_collapse COMMAND deathward_gds_tests --collapsed-canyon)
+    add_test(NAME canyon_dry_basin COMMAND deathward_gds_tests --canyon-dry-basin)
     add_test(NAME canyon_cactus_valley COMMAND deathward_gds_tests --canyon-cactus-valley)
     add_test(NAME canyon_vista_shadows COMMAND deathward_gds_tests --canyon-vista-shadows)
     add_test(NAME canyon_open_vistas COMMAND deathward_canyon_travel_tests --vistas)

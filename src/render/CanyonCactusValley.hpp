@@ -1,5 +1,6 @@
 #pragma once
 #include "render/WesternScene.hpp"
+#include "render/CanyonRoomEdge.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -12,9 +13,7 @@ class CanyonCactusValley {
     const Arena &arena;
     const CanyonAppearance &view;
     const WesternScene &scene;
-    std::span<const GroundDeposit> deposits;
-    std::span<const CanyonVista> vistas;
-    const CanyonProps &props;
+    CanyonRoomEdge rim;
     std::span<const WesternPlacement> original;
 
     int room = 0;
@@ -23,44 +22,7 @@ class CanyonCactusValley {
     std::vector<Vector3> groups;
 
     bool clear(Vector3 p, float radius) const {
-        const auto &r = arena.rooms[room];
-        const float gap = radius + .35f;
-        const auto half = mul(sub(r.bounds.max, r.bounds.min), .5f);
-        const auto delta = sub(p, r.center);
-        if (std::abs(delta.x) > half.x + 3 || std::abs(delta.z) > half.z + 3 ||
-            (std::abs(delta.x) < half.x * .58f && std::abs(delta.z) < half.z * .58f) ||
-            planarDistance(p, r.center) < 5 + gap || planarDistance(p, r.entry) < 2 + gap ||
-            planarDistance(p, r.exit) < 2 + gap || planarDistance(p, r.objective) < 2 + gap ||
-            planarDistance(p, r.reward) < 2 + gap || view.nearWater(p))
-            return false;
-        auto near = [&](const Box &b, float pad) {
-            return planarDistance(p, Vector3Clamp(p, b.min, b.max)) < radius + pad;
-        };
-        for (const auto &other : arena.rooms)
-            if (&other != &r && near(other.bounds, 2)) return false;
-        for (const auto &site : vistas)
-            if (site.covers(p)) return false;
-        for (const auto &rise : view.crossing->rises)
-            if (rise.distanceToRim(p) < CanyonCrossing::Rise::Run + gap) return false;
-        for (const auto &link : arena.passages)
-            for (const auto &gate : link.gates)
-                if (near(gate, link.secret ? 4.f : 1.5f)) return false;
-        if (view.camp && (planarDistance(p, view.camp->ring) < 3 + gap ||
-                          planarDistance(p, view.camp->wood) < 2 + gap)) return false;
-        if (view.ford && view.ford->excludesPlant(p, gap + .8f)) return false;
-        for (const auto &boat : view.canoes)
-            for (const auto &stop : boat.stops)
-                if (planarDistance(p, stop.shore) < 3 + gap) return false;
-        const auto road = view.surface.roadSample(p);
-        if (road.distance < road.width + gap) return false;
-        for (const auto &d : deposits)
-            if (planarDistance(p, d.centre) < d.radius + gap) return false;
-        for (const auto &piece : arena.floorProps) if (near(piece.bounds, .45f)) return false;
-        for (const auto &piece : arena.breakables) if (near(piece.bounds, .45f)) return false;
-        for (const auto &b : arena.movementBodies) if (near(b, .45f)) return false;
-        for (const auto &b : arena.obstacles) if (near(b, .45f)) return false;
-        if (props.nearScenery(p, gap)) return false;
-        for (const auto &b : occupied) if (near(b, .06f)) return false;
+        if (!rim.clear(room, p, radius, occupied)) return false;
         // Keep roots separate while allowing the arms to overlap in
         // projection, especially for seedlings below the main branches.
         for (const auto &other : plants) {
@@ -183,7 +145,7 @@ class CanyonCactusValley {
     CanyonCactusValley(const Arena &a, const CanyonAppearance &v, const WesternScene &s,
                        std::span<const GroundDeposit> trails, std::span<const CanyonVista> openings,
                        const CanyonProps &scenery, std::span<const WesternPlacement> existing)
-        : arena(a), view(v), scene(s), deposits(trails), vistas(openings), props(scenery), original(existing) {}
+        : arena(a), view(v), scene(s), rim{a, v, trails, openings, scenery}, original(existing) {}
 
     std::vector<WesternPlacement> plan() {
         if (!scene.loaded() || !view.crossing || arena.roomCount() <= 5) return {};
@@ -192,7 +154,7 @@ class CanyonCactusValley {
             const auto &r = arena.rooms[i];
             if (r.secret || r.kind == RoomKind::Boss || r.flooded || r.center.y > 1 ||
                 std::find(view.surface.riverRooms.begin(), view.surface.riverRooms.end(), i) != view.surface.riverRooms.end() ||
-                std::any_of(vistas.begin(), vistas.end(), [i](const auto &v){return v.room == i;})) continue;
+                std::any_of(rim.vistas.begin(), rim.vistas.end(), [i](const auto &v){return v.room == i;})) continue;
             dry.push_back(i);
         }
         Random rng(arena.visualSeed ^ 0x434143545553ULL);

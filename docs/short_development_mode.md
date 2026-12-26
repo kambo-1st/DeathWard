@@ -433,6 +433,64 @@ Use **Esc → Game Tuning → View → Scenery → Cactus valley** and **Apply c
 
 [Compare the room](/mnt/e/Roughshod/canyon-transfer/cactus-valley/Compare.html) at `E:\Roughshod\canyon-transfer\cactus-valley\Compare.html`. Try `E:\Roughshod\canyon-transfer\cactus-valley\Play Fight 42.cmd` for live combat or `E:\Roughshod\canyon-transfer\cactus-valley\Play Valley 42.cmd` for a quiet inspection of the same ledge.
 
+#### Dry river basin
+
+Use **Esc → Game Tuning → View → Scenery → Dry river basin** and **Apply changes**. Start with **Ground detail** enabled and a passage setting that includes dry creeks. The switch starts off. It lets one creek end spread along the sandy edge of a dry combat room. A+ retains eroded sand and B shows cracked clay. Gravel uses the same rock model as the ford.
+
+The small **Dry lake beds** switch and its size and chance controls still work independently. A creek that bends through a clearing can spread at either outer end. If neither bank fits, switching this on leaves the original floor visible. **Save**, **Open** and `--overrides` use `settings.view.dry_river_basin`. The default is omitted from exported profiles.
+
+[Compare six playable examples](/mnt/e/Roughshod/canyon-transfer/dry-river-basin/Compare.html) at `E:\Roughshod\canyon-transfer\dry-river-basin\Compare.html`. Start with `E:\Roughshod\canyon-transfer\dry-river-basin\Play Basin 72.cmd` or `E:\Roughshod\canyon-transfer\dry-river-basin\Play Fight 72.cmd`. Both use a private save in room 6 with the basin enabled.
+
+#### Collapsed canyon
+
+Open **Esc → Game Tuning → View → Scenery → Collapsed canyon** and select **Apply changes**. The switch starts **On**. It can add one broken sandstone shelf with fallen slabs and a fan of small rocks at the edge of a dry combat room. Look along the back wall. Some floors have no suitable ledge.
+
+The change is live. It leaves the floor layout, collision, aiming and combat unchanged. Switching it off records `"collapsed_canyon": false` under `settings.view` on **Save**. **Open** and `--overrides` restore that choice. Older presets without the field inherit **On**. The retired excavation switch is ignored.
+
+#### Desert oasis (room)
+
+D5 was skipped. The earlier preview remains available and defaults to Off.
+
+Open **Esc → Game Tuning → View → Scenery → Desert oasis (room)** and select **Apply changes**. The preview starts **Off**. It looks for a dry cliff beside an ordinary encounter. The spring fills a shallow pool you can walk through at normal speed. The player can still shoot and dodge across the bank. If the floor has no suitable site, the setting stays enabled for later floors.
+
+**Vegetation** controls the bank plants. Switch the oasis off to restore the dry ground cover. **Save** records `"desert_oasis": true` under `settings.view` when enabled. **Open** and `--overrides` restore it independently of **View → Vista scenes → Desert oasis**, which controls distant scenery.
+
+[Compare the room with and without water](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Compare.html) at `E:\Roughshod\canyon-transfer\desert-oasis\Compare.html`.
+
+#### Eroded sandstone basin
+
+D6 was skipped. The earlier preview remains available and defaults to Off.
+
+Open **Esc → Game Tuning → View → Scenery → Eroded sandstone basin** and select **Apply changes**. The preview starts **Off**. Look along the cliff for worn sandstone ledges above the sand. The game skips sites where a passage, river, another room identity or nearby scenery would interrupt the formation. The floor stays flat.
+
+This switch works without regenerating the floor. **Save** records `"eroded_sandstone": true` under `settings.view` when enabled. **Open** and `--overrides` restore it independently of **Collapsed canyon** and **Desert oasis (room)**.
+
+[Compare the wall at different room sizes](/mnt/e/Roughshod/canyon-transfer/eroded-sandstone/Compare.html) at `E:\Roughshod\canyon-transfer\eroded-sandstone\Compare.html`.
+
+#### Abandoned frontier settlement
+
+Open **Esc → Game Tuning → View → Scenery → Abandoned frontier settlement** and select **Apply changes**. The switch starts **On**. The game places the boarded storefront and its well together on a suitable dry ledge above a combat room. They are scenery. The route and the fight stay the same.
+
+**Save** records `"abandoned_settlement": false` under `settings.view` when disabled. **Open** and `--overrides` restore the setting. The switch applies live and works independently of Open vistas.
+
+[Compare the room with and without the settlement](/mnt/e/Roughshod/canyon-transfer/abandoned-settlement/Compare.html) at `E:\Roughshod\canyon-transfer\abandoned-settlement\Compare.html`.
+
+#### Ancient ruins
+
+Open **Esc → Game Tuning → View → Scenery → Ancient ruins** and select **Apply changes**. This preview starts **Off**. Look for a sun emblem above two sandstone pillars on the far rim of an ordinary combat room. The opening is part of the scenery. It has no route or interaction.
+
+The game looks for one dry shelf that can support the entire structure after placing other room scenery. The settlement keeps its location. If no suitable shelf remains, the floor stays as it was. Apply works without rebuilding the floor. **Save** records `"ancient_ruins": true` under `settings.view` when enabled. **Open** and `--overrides` restore it.
+
+[Compare the room with and without the ruins](/mnt/e/Roughshod/canyon-transfer/ancient-ruins/Compare.html) at `E:\Roughshod\canyon-transfer\ancient-ruins\Compare.html`.
+
+#### Wind-exposed plateau
+
+Use **Esc → Game Tuning → View → Scenery → Wind-exposed plateau → Apply changes**. The switch starts **Off**. On seed 3, climb to Temple Pass and watch the sand cross the rock on either side of the paving. Signal Ridge, Smuggler’s Perch and Sun Temple use the same wind direction. Grass responds to the existing vegetation setting.
+
+**Save** records `"wind_exposed_plateau": true` under `settings.view`. **Open** and `--overrides` restore it. Switching the effect on or off keeps the current encounter. Only a floor with a suitable elevated room will show a change. The setting works independently of Open vistas and leaves the trestle alone.
+
+[View the matched comparisons](/mnt/e/Roughshod/canyon-transfer/wind-exposed-plateau/Compare.html) at `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Compare.html`. To play with the effect enabled, open `E:\Roughshod\canyon-transfer\wind-exposed-plateau\Play Pass 3.cmd`.
+
 #### Open vistas
 
 In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. The preview defaults to **Off**. It rebuilds the visible terrain in place. Walk up to the sandstone rim to look down. Movement, shots and mouse targeting retain the original wall boundary.
@@ -517,6 +575,14 @@ Under **Rooms → Canyon terrain**, three switches shape the generated ground. U
 | Varied passage banks | Widens sections of the approaches between rooms. |
 
 The three switches and Cliff extension default to on, including when opening an older experiment. To compare with the previous terrain, select Original passage scenery, set Background cliff lift to 0%, turn all four switches off and rebuild. Save the experiment to reuse it with `--overrides`. The two-, four- and five-room review layouts keep their original terrain.
+
+### Shallow room slopes
+
+In a generated expedition, open **Esc → Game Tuning → Rooms → Canyon terrain → Shallow room slopes**. Type a whole percentage from **0** to **100**. Choose **Rebuild floor** when ready to return to the entrance. Live-only Apply leaves the floor unchanged. The setting’s help shows which room received a slope or whether the floor had no suitable site.
+
+**0%** keeps the original flat floor. **50%** halves the depth and height of the same formation. **100%** allows an 8 cm hollow and an 11 cm bank. A floor gets at most one patch in a dry ordinary combat room. The feature is independent of elevated rooms and the wind preview. **Save** records a nonzero value as `settings["canyon.room_relief"]`. **Open** or `--overrides` restores it. Older experiments keep flat rooms.
+
+[Compare the three strengths](/mnt/e/Roughshod/canyon-transfer/room-relief/Compare.html) at `E:\Roughshod\canyon-transfer\room-relief\Compare.html`. Open `E:\Roughshod\canyon-transfer\room-relief\Play Fight 42.cmd` to test the bank during combat using a private copy of the inspection save.
 
 ### Elevated room size
 

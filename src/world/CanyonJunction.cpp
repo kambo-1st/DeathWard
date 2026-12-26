@@ -5,6 +5,7 @@
 #include "world/CanyonShelves.hpp"
 #include "world/CanyonSurfaceCuts.hpp"
 #include "world/CanyonPlan.hpp"
+#include "world/CanyonRelief.hpp"
 #include "world/Dungeon.hpp"
 #include "world/SourceCombatRoom.hpp"
 #include <bit>
@@ -1255,5 +1256,6 @@ void buildCanyonJunction(Arena &arena, const FloorDimensions &dimensions,bool se
                 if(d.excluded==CanyonDecoration::Exclusion::None &&
                    planarDistance(d.position,landing.shore)<1.15f+.5f*d.span)
                     d.excluded=CanyonDecoration::Exclusion::Crossing;
+    canyonRelief::build(arena,terrain->mesh);
 }
 } // namespace dw

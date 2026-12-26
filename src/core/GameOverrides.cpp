@@ -100,6 +100,10 @@ std::string Game::overrideSettingContext(const std::string &id) const {
         for(int i=0;i<s.expedition.floorCount;++i) {
             out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
         }
+    } else if(id=="canyon.room_relief" && s.arena.isCanyonFloor()) {
+        const auto &mesh=*s.arena.canyon->basin();
+        if(mesh.crossing->relief)out<<"Slopes in room "<<mesh.crossing->relief->room+1<<" at "<<mesh.landscape.roomRelief<<"%.";
+        else out<<(mesh.landscape.roomRelief?"No dry combat room fits a slope on this floor.":"Ordinary rooms are flat.");
     } else if(id=="canyon.elevated_size" && s.arena.isCanyonFloor()) {
         const auto &rises=s.arena.canyon->basin()->crossing->rises;
         if(rises.empty())out<<"No standalone elevated rooms on this floor.";

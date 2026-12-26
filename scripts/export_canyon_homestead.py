@@ -116,3 +116,81 @@ sandstone = np.rint(swatches * [1.50, 1.13, .86]).clip(0, 255).astype(int)
 pieces = {"portal": [frame, (wall, sandstone)]}
 pieces.update({name: building(ids) for name, ids in overlook.items()})
 write_mesh("overlook.mesh", pieces)
+
+
+# Roofless false front. Build from the original modular Town parts. Keep
+# the window and door frames empty, then salvage rails to board them up.
+town = Pack("town/town.glb")
+
+
+def piece(index, offset=(0, 0, 0), yaw=0, lean=0, selection=slice(None)):
+    t, c = town.mesh(f"part_{index:04}", np.eye(4))
+    t = t[selection]
+    a, b = np.cos(yaw), np.sin(yaw)
+    s, h = np.sin(lean), np.cos(lean)
+    rot = np.array([[a, 0, b], [0, 1, 0], [-b, 0, a]]) @ np.array([[h, -s, 0], [s, h, 0], [0, 0, 1]])
+    return t @ rot.T + offset, c[selection]
+
+
+def ruin(index, plane):
+    # Clip each affected triangle to a half-space, retaining face winding
+    # and atlas colour. The two sides break off at different lengths.
+    triangles, colours = piece(index)
+    out, swatches = [], []
+    for tri, tint in zip(triangles, colours):
+        poly = []
+        for a, b in zip(tri, np.roll(tri, -1, axis=0)):
+            da, db = plane(*a), plane(*b)
+            if da >= 0:
+                poly.append(a)
+            if (da >= 0) != (db >= 0):
+                poly.append(a + da / (da - db) * (b - a))
+        for j in range(2, len(poly)):
+            out.append((poly[0], poly[j-1], poly[j]))
+            swatches.append(tint)
+    return np.array(out), np.array(swatches)
+
+
+def storefront():
+    yield piece(48)  # Open window frames and door jambs.
+    yield piece(15)  # Stepped false front.
+    yield ruin(49, lambda x, y, z: 2.45 + z - .48*y - .19*x)
+    deck, colours = piece(357)
+    deck[:, :, 1] = np.where(deck[:, :, 1] < -.5, -.72, deck[:, :, 1])
+    yield deck, colours
+    # Match the porch sill to the deeper posts using a salvaged fence rail.
+    sill, colours = piece(21, selection=slice(44))
+    sill[:, :, 0] = (sill[:, :, 0] - 1.51) * 1.55
+    sill[:, :, 1] = (sill[:, :, 1] - 1.02) * 3.35 - .11
+    yield sill + [0, 0, 1.78], colours
+    # The left support survives. The canopy and its beam have sheared
+    # away from the missing post at the other end.
+    roof, colours = ruin(92, lambda x, y, z: .13 - x + .32*z)
+    roof[:, :, 1] -= np.maximum(0, roof[:, :, 0] + 2.45) * roof[:, :, 2] * .18
+    yield roof, colours
+    # Each of the first three 44-face groups in Town fence 02 is a rail.
+    for x, y, slope, length, rail in [(-2.31, .48, .18, .86, 0), (-2.21, 1.65, -.21, .78, 1),
+                                       (.59, .54, .38, .56, 0), (.48, 1.18, -.4, .61, 2)]:
+        plank, colours = piece(21, selection=slice(44*rail, 44*(rail+1)))
+        plank[:, :, 0] *= length
+        plank[:, :, 1] += y + slope*plank[:, :, 0]
+        yield plank + [x, 0, .21 + .07*(slope > 0)], colours
+    yield piece(98, (-1.35, -.03, .44), yaw=1.36, lean=.18)
+    yield piece(167, (.44, -.045, 1.19), yaw=-.19)
+
+
+def yard():
+    yield piece(224)
+    # A sagging length of fence still attached to its post.
+    yield piece(21, (-1.12, -.18, -.58), yaw=2.98, lean=-.26)
+
+
+def solid(parts):
+    # Discard zero-area remnants after welding, before computing normals.
+    for t, c in parts:
+        a, b, d = np.rint(t * 1000).astype(int).transpose(1, 0, 2)
+        keep = np.any(np.cross(b - a, d - a), axis=1)
+        yield t[keep], c[keep]
+
+
+write_mesh("settlement.mesh", {"storefront": solid(storefront()), "well": solid(yard())})

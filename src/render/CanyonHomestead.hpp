@@ -326,59 +326,19 @@ struct CanyonHomestead {
         const float side=site.valley && site.valley->river ? std::copysign(1.f,-site.joinedX) : site.bankSide();
         const auto flow=add(mul(site.across(),-.9165f*side),mul(site.outward,-.4f));
         const Motion::Falls fall{path.front().position,flow,.81f*site.span(),.88f*site.span(),.82f*site.span()};
-        const Vector3 across{-flow.z,0,flow.x};
-        motion.prepare(path);
-        using P=crossingArt::FordPiece;
-        int index=0;
-        crossingArt::layoutFord(seed,[&](P kind,Color color,Vector3 centre,Vector3 size,float yaw,float roll) {
-            if(kind==P::Glint) {
-                // Narrower channel than the ford. Keep the same colour mix,
-                // speed and angular shapes at the scale of the distant banks.
-                motion.addGlints(centre,mul(size,GlintScale),yaw,index++,color,path.back().along);
-                return;
-            }
-            if(index || (kind==P::Water && size.z>8))return;
-            if(kind==P::Cascade)motion.streaks.push_back({size.y,centre.z});
-            const bool stone=kind==P::Rock;
-            const bool spray=kind==P::Foam;
-            if(stone)size.y*=1.14f;
-            else if(!spray)size.z*=1.15f;
-            auto origin=add(fall.origin,add(mul(flow,fall.run*(centre.x+14.5f)),
-                                            mul(across,fall.width*centre.z)));
-            origin.y+=centre.y*fall.rise-(stone?.22f:0);
-            auto offset=[&](Vector3 q) {
-                Vector3 p{q.x*size.x,q.y*size.y,q.z*size.z};
-                p=rotateY({p.x*std::cos(roll)-p.y*std::sin(roll),
-                           p.x*std::sin(roll)+p.y*std::cos(roll),p.z},yaw);
-                return add(add(mul(flow,fall.run*p.x),mul(across,fall.width*p.z)),{0,p.y*fall.rise,0});
-            };
-            if(spray) {
-                auto &part=motion.foam.emplace_back();
-                part.centre=origin;
-                part.color=color;
-                for(const auto &[a,b,c]:rock)part.faces.push_back({offset(a),offset(b),offset(c)});
-                return;
-            }
-            const auto &faces=stone ? rock : parts.upright.triangles;
-            auto &dst=stone ? bank : water;
-            for(const auto &[a,b,c]:faces)dst.add(add(origin,offset(a)),add(origin,offset(b)),add(origin,offset(c)),color);
-        });
+        crossingArt::springMesh(fall,parts.upright,rock,seed,bank,water,motion,path,GlintScale);
         return fall;
     }
 
     using Library=std::array<Section,Count>;
-    static void read(Library &library,const std::filesystem::path &path,int first,int end) {
+    static void readParts(const std::filesystem::path &path,std::span<Section> sections,
+                          std::span<const char *const> names) {
         std::ifstream in(path);
         std::string name;
         int version=0;
-        if(!(in>>name>>version) || name!="HOMESTEAD" || version!=1)
+        if(sections.size()!=names.size() || !(in>>name>>version) || name!="HOMESTEAD" || version!=1)
             throw std::runtime_error("Missing or invalid canyon homestead");
-        constexpr const char *names[]={"cabin","barn","fence","woodpile","barrel","water_tower",
-                                       "cactus_a","bush","green_bush","desert_grass","desert_tree",
-                                       "portal","boards","headframe","shed","timbers","crate",
-                                       "dead_tree","reeds","desert_tree_b","sapling","windmill","rotor"};
-        static_assert(std::size(names)==Count);
-        for(int i=first;i<end;++i) {
+        for(size_t i=0;i<sections.size();++i) {
             size_t n=0,f=0;
             if(!(in>>name>>n>>f) || name!=names[i] || !n || n>50000 || !f || f>50000)
                 throw std::runtime_error("Invalid homestead mesh");
@@ -392,9 +352,17 @@ struct CanyonHomestead {
                 unsigned colour;
                 if(!(in>>a>>b>>c>>colour) || std::max({a,b,c})>=n || colour>0xffffff)
                     throw std::runtime_error("Invalid homestead face");
-                library[i].add(points[a],points[b],points[c],cliffPalette(colour));
+                sections[i].add(points[a],points[b],points[c],cliffPalette(colour));
             }
         }
+    }
+    static void read(Library &library,const std::filesystem::path &path,int first,int end) {
+        constexpr const char *names[]={"cabin","barn","fence","woodpile","barrel","water_tower",
+                                       "cactus_a","bush","green_bush","desert_grass","desert_tree",
+                                       "portal","boards","headframe","shed","timbers","crate",
+                                       "dead_tree","reeds","desert_tree_b","sapling","windmill","rotor"};
+        static_assert(std::size(names)==Count);
+        readParts(path,std::span(library).subspan(first,end-first),std::span(names).subspan(first,end-first));
     }
     static Library load(const std::filesystem::path &path) {
         Library library;

@@ -7,6 +7,7 @@ struct CanyonLandscape {
     bool roomOutlines = true;
     bool rockShelves = true;
     bool passageBanks = true;
+    int roomRelief = 0; // 0 keeps ordinary interiors flat. 100 is the full shallow grade.
     bool operator==(const CanyonLandscape &) const = default;
 };
 } // namespace dw

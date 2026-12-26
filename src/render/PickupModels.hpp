@@ -1,5 +1,6 @@
 #pragma once
 #include "combat/Simulation.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "render/StaticPropModel.hpp"
 
 namespace dw {
@@ -9,6 +10,10 @@ class PickupModels {
  public:
     enum Slot {Heart,HalfHeart,Penny,Nickel,Dime,Dynamite,Count};
     static float floorY(const Simulation &s,Vector3 anchor) {
+        if(s.arena.isCanyonFloor()) {
+            const auto &grade=s.arena.canyon->basin()->crossing->relief;
+            if(grade && grade->contains(anchor))return grade->height(anchor);
+        }
         return s.arena.isCanyonCrossing() ? anchor.y-.85f : 0.f;
     }
     struct Instance {Slot slot;Matrix transform;Color tint=WHITE;bool solid=false;};
