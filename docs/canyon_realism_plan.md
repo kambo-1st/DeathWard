@@ -220,6 +220,14 @@ The [first mirrored view](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Chec
 
 [Fresh Windows runs](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/check-default.log) with no overrides reproduced the approved 165% screenshots byte for byte on [seed 12, room 2](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/win12/default.png) and [seed 72, room 6](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/win72/default.png). [Six Linux checks passed](/mnt/e/Roughshod/canyon-transfer/collapsed-canyon/Checks/default-on/tests.log) with D4 on by default, including live removal and reapplication, explicit Off export, old preferences and the D1, D2, vista and soil regressions.
 
+#### Loose stones on the sand · 26 December 2026
+
+The visible sand sits 0.05 units below the gameplay floor. Small fragments at the foot of a collapse could hover above it. The renderer now lowers a chip only as far as needed to seat its base 0.002 units into the sand. The five large slabs, horizontal positions, random sequence and collision stay unchanged.
+
+The [seed 50 comparison](/mnt/e/Roughshod/canyon-transfer/stone-fragments-d9dbbfb2/Integrated.html) at `E:\Roughshod\canyon-transfer\stone-fragments-d9dbbfb2\Integrated.html` shows room 5 at normal zoom and through a low inspection camera. On the 33 floors with D4 in the original 100-seed audit, [all 1,195 fragments](/mnt/e/Roughshod/canyon-transfer/stone-fragments-d9dbbfb2/Integration/Measurements.csv) touched terrain after the fix. Measured gaps above 0.001 units fell from 372 to zero. The check used the default flat interiors.
+
+Run `E:\Roughshod\canyon-transfer\stone-fragments-d9dbbfb2\Play 50.cmd` and inspect the stones beneath the fractured ledge in room 5. The [seed 12 regression](/mnt/e/Roughshod/canyon-transfer/stone-fragments-d9dbbfb2/Integration/test-before.log) reproduced the issue before the fix. [Four Linux suites](/mnt/e/Roughshod/canyon-transfer/stone-fragments-d9dbbfb2/Integration/linux-test.log) and the [Windows launcher check](/mnt/e/Roughshod/canyon-transfer/stone-fragments-d9dbbfb2/Integration/launcher.log) passed.
+
 ### D5 · Desert oasis · 25 December 2026
 
 **Skipped on 25 December.** This optional experiment stays off. The distant oasis remains available independently. [Open the earlier views](/mnt/e/Roughshod/canyon-transfer/desert-oasis/Compare.html) at `E:\Roughshod\canyon-transfer\desert-oasis\Compare.html`. Press **Space** to switch, **S** for a draggable divider or **G** for both frames. The camera list includes the view from the water, a second moment in the animation, the opposite angle, an overhead view and the boss room.
@@ -820,6 +828,14 @@ Each Windows launcher starts a fresh expedition with a private save. The first t
 The old camera check counted a wind arch among the inclines. It now checks the uploaded walking surfaces and timber guards for each generated side. The [camera sweep](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/temple-camera.log) passed 900 views on the landmark floor and 720 on the two-sided Temple Pass floor. A separate ray check compared the 0% and 8% background lift at 12,647 walkable positions on seeds 3 and 72 across four angles. All 252,940 body sightlines agreed, including those already obstructed at 0%. This measures the effect of the lift on the cliff mesh. It does not establish visibility in every possible layout.
 
 [All 17 focused Linux suites passed](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/regression.log). The extra Temple Pass camera case passed separately after that run. Before and after the river repairs, [the full autoplay traces](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/verification.log) matched byte for byte on seeds 3, 72 and 42, completing the floor in 13,624, 10,957 and 10,872 ticks respectively. The first seed 6 launcher resolved the preset after changing directories. The corrected version resolves it first. [All four Windows runs](/mnt/e/Roughshod/canyon-transfer/canyon-review/Checks/windows-verified.log) opened the rebuilt game, closed and wrote isolated saves. Review files are on E under `E:\Roughshod\canyon-transfer\canyon-review\Checks`. Human review of the joins and route continuity remains open.
+
+### Player visibility · Accepted limitation · 26 December 2026
+
+**Fix deferred by choice.** At the default angle, rock can hide the player beneath the trestle, beside stairs and chutes, and near some waterfalls. Turning the camera a quarter turn cleared every complete obstruction in the sample. Keep the 8% background cliff lift.
+
+The [100-seed terrain audit](/mnt/e/Roughshod/canyon-transfer/terrain-audit-d9dbbfb2/Report.html) at `d9dbbfb2` confirmed 571 reachable positions with all five body sightlines blocked out of 705,780 samples (0.081%). The trestle accounted for 194 of those positions across all 100 seeds. The percentage describes where the player can be hidden. The audit did not measure how long the player stays out of view.
+
+If revisited, start with seed 72 at the trestle and both approaches. Test selective fading of whichever rock blocks the player while preserving terrain and collision. The matched views are at `E:\Roughshod\canyon-transfer\terrain-audit-d9dbbfb2\Report.html`.
 
 ## How to compare the current game
 

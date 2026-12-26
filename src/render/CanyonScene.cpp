@@ -27,6 +27,7 @@
 
 namespace dw {
 namespace {
+constexpr float sandHeight=-.05f;
 constexpr const char *TerrainVertex = R"GLSL(#version 330
 in vec3 vertexPosition;
 in vec3 vertexNormal;
@@ -446,7 +447,6 @@ void WesternScene::generateCanyon(const Arena &arena, GroundPlan &plan) {
     terrainShader_.locs[SHADER_LOC_MAP_EMISSION] = GetShaderLocation(terrainShader_, "groundTrails");
     terrainShader_.locs[SHADER_LOC_MAP_HEIGHT] = GetShaderLocation(terrainShader_, "groundSlides");
     using Triangle = std::array<Vector3, 3>;
-    constexpr float sandHeight=-.05f;
     const auto *relief=canyonAppearance_->crossing && canyonAppearance_->crossing->relief ?
         &*canyonAppearance_->crossing->relief : nullptr;
     auto reliefFacet=[&](const CanyonSurfaceTriangle &face) {
@@ -1315,7 +1315,7 @@ void WesternScene::addRoomScenery(const Arena &arena, const GroundPlan &plan, in
         append(roomMesh(ruins->mesh(rim,blocks,rock)),false);
         terrain_.back().ruins=true;
     }
-    if (collapse) append(roomMesh(collapse->mesh(rim,occupied,rock)),false);
+    if (collapse) append(roomMesh(collapse->mesh(rim,occupied,rock,sandHeight)),false);
     if (!oasis) return;
 
     auto &creek=creeks_.back();

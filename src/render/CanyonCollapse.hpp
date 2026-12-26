@@ -38,7 +38,7 @@ struct CanyonCollapse {
     }
 
     CanyonCrossing::Section mesh(const CanyonRoomEdge &rim, std::span<const Box> occupied,
-                                 std::span<const CanyonCrossing::Triangle> rock) const {
+                                 std::span<const CanyonCrossing::Triangle> rock, float sandHeight) const {
         CanyonCrossing::Section out;
         Random rng(rim.arena.visualSeed ^ 0x54414c5553ULL ^ uint64_t(room));
         const float side = rng.bounded(2) ? 1.f : -1.f;
@@ -102,13 +102,19 @@ struct CanyonCollapse {
                 const float spread=.38f+.74f*t;
                 const float x=seam+drift*t+rng.real(-spread,spread);
                 const float z=.72f+2.6f*t*t;
-                const auto p=local(side*x,z);
+                auto p=local(side*x,z);
                 const float span=scale*rng.real(.29f,.88f)*(1-.83f*t);
                 if (!rim.clear(room,p,span*.7f,occupied) || !rim.view.supports(p,span*.45f,.04f)) continue;
                 const auto tint=cliffPalette(canyonRock::shelves[rng.bounded(3)].colour);
                 const float turn=rng.real(0,2*Pi);
+                // fordRock normalizes Y to [-.5,.5]. Seat the base just
+                // inside the visible sand, leaving deeper fragments alone.
+                constexpr float scaleY=.68f, lift=.06f, embed=.002f;
+                const float bottom=span*(lift-.5f*scaleY);
+                const float sand=sandHeight+rim.view.crossing->reliefHeight(p);
+                p.y=std::min(p.y,sand-embed-bottom);
                 auto at=[&](Vector3 q) {
-                    return add(p,rotateY(mul({q.x,.68f*q.y+.06f,.81f*q.z},span),turn));
+                    return add(p,rotateY(mul({q.x,scaleY*q.y+lift,.81f*q.z},span),turn));
                 };
                 for (const auto &[a,b,c] : rock) out.add(at(a),at(b),at(c),tint);
             }

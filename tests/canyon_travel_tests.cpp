@@ -1123,7 +1123,8 @@ void checkCollapsedShelf(const Arena &a) {
     const auto alternate=CanyonCollapse::plan(rim,{},site->room,-1);
     check(!alternate || alternate->room!=site->room,"collapse shared an occupied room");
     // The mirrored profile on seed 12 used to offset shadows into the rock.
-    const auto surface=site->mesh(rim,{},{});
+    constexpr float sandHeight=-.05f;
+    const auto surface=site->mesh(rim,{},{},sandHeight);
     const auto top=cliffPalette(canyonRock::shelves[4].colour);
     int caps=0;
     for (size_t i=0;i<surface.triangles.size();++i) {
@@ -1134,6 +1135,25 @@ void checkCollapsedShelf(const Arena &a) {
         ++caps;
     }
     check(caps>0,"missing sandstone cap");
+
+    // One normalized triangle per chip exposes the full height of each
+    // fragment without loading the Western asset pack or a graphics context.
+    constexpr CanyonCrossing::Triangle chip[] = {
+        {Vector3{-.5f,-.5f,0},Vector3{.5f,-.5f,0},Vector3{0,.5f,0}}
+    };
+    const auto scattered=site->mesh(rim,{},chip,sandHeight);
+    bool small=false,large=false;
+    for(size_t i=surface.triangles.size();i<scattered.triangles.size();++i) {
+        const auto &[base,other,peak]=scattered.triangles[i];
+        check(base.y<=sandHeight && peak.y>sandHeight,"floating or buried collapse fragment");
+        const float span=(peak.y-base.y)/.68f;
+        if(span<.15f)small=true;
+        if(span>.25f) {
+            large=true;
+            check(std::abs(base.y+.28f*span)<.00001f,"grounded collapse fragment moved");
+        }
+    }
+    check(small && large,"expected both small and large collapse fragments");
 }
 void wagonTracks() {
     checkCollapsedShelf(canyon(12,1.10f,7,9).arena);
