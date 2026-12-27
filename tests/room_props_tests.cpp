@@ -42,7 +42,19 @@ void behavior() {
     auto p=std::find_if(s.arena.breakables.begin(),s.arena.breakables.end(),[&](const auto &b){return b.room==room&&b.kind==BreakableKind::Dung;});
     check(p!=s.arena.breakables.end()&&p->health==4&&s.arena.blocked(p->rewardPosition,.48f),"source poop has four hit steps and solid collision");
     const auto poopId=p->id;const auto poopAt=p->rewardPosition;s.player.position=add(poopAt,{-3,0,0});const auto hp=s.player.hp;
-    Input shoot;shoot.fire=true;shoot.aim=poopAt;for(int n=0;n<240&&!p->destroyed;++n)s.step(shoot);
+    Input shoot;shoot.fire=true;shoot.aim=poopAt;
+    for(int n=0;n<240&&!p->destroyed;++n) {
+        const auto before=p->health;
+        s.combatBursts.clear();
+        s.step(shoot);
+        const auto expected=p->destroyed ? CombatBurst::CoverBreak : CombatBurst::CoverHit;
+        int impacts=0;
+        for(const auto &cue:s.combatBursts)if(cue.kind==CombatBurst::CoverBreak||cue.kind==CombatBurst::CoverHit) {
+            ++impacts;
+            check(cue.kind==expected,"only the finishing shot releases the collapse burst");
+        }
+        check(impacts==(before>p->health?1:0),"each damaging shot emits exactly one cover cue");
+    }
     check(p->destroyed&&!s.arena.blocked(poopAt,.48f)&&s.player.hp==hp,"real shots destroy poop, opening collision without contact damage");
     const auto paid=p->propReward;check(paid.resolved,"destruction resolves reward once");
     s.enterRoom(0);s.enterRoom(room);

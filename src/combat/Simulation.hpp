@@ -1909,7 +1909,8 @@ class Simulation {
     void performEnemyAttack(Enemy &enemy);
     void updateHazards(float dt);
     void resolveExplosion(const Event &event);
-    void hitBreakable(Breakable &prop, float damage, bool hard);
+    void hitBreakable(Breakable &prop, float damage, bool hard, const Event *source = nullptr);
+    void coverImpact(const Breakable &prop, Vector3 direction, std::optional<Vector3> contact = {});
     void advanceRockWave(Hazard &wave, float dt);
     void advanceSteppedRockWave(Hazard &wave, float dt);
     bool pulseRockWave(const Hazard &wave, Vector3 at);

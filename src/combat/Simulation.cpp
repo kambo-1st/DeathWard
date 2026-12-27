@@ -2035,13 +2035,16 @@ void Simulation::updateProjectiles(float dt) {
                 event.returning=p.returning;
             }
             if (wall) {
+                bool hitCover=false;
                 for (auto &prop : arena.breakables) {
                     if (!prop.solid() || (prop.kind != BreakableKind::PowderBarrel&&prop.kind!=BreakableKind::Dung&&prop.kind!=BreakableKind::SourceTnt)) continue;
-                    if (p.blastRadius<=0&&sphereBox(p.position, p.radius + .025f, prop.bounds))
-                        hitBreakable(prop, p.damage, false);
+                    if (p.blastRadius<=0&&sphereBox(p.position, p.radius + .025f, prop.bounds)) {
+                        hitCover |= prop.kind==BreakableKind::Dung;
+                        hitBreakable(prop, p.damage, false, &event);
+                    }
                 }
                 audioCues.push(AudioCueKind::StoneHit, p.position);
-                particleEffect(impactMaterial(p.position, normal), p.position, normal);
+                if(!hitCover)particleEffect(impactMaterial(p.position, normal), p.position, normal);
                 if ((p.bounces > 0 || (p.repeatWallBounce&&std::abs(normal.y)<.5f)) && length(normal) > 0.5f) {
                     if(p.bounces>0)--p.bounces;
                     ++stats.bounces;

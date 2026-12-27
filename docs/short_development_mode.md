@@ -529,6 +529,16 @@ On seed 42, stand beside the bridge in camp. Go to **Esc → Game Tuning → Vie
 
 Use **Save** and **Open** to keep the setting. The checkbox uses `view.riverbank_plants`. Turning it off writes `"riverbank_plants": false` under `settings.view`. An omitted key uses On.
 
+#### Breakable cover
+
+**Dried buffalo dung** is the default. In **Esc → Game Tuning → View → Scenery → Breakable cover**, choose **Pack rat nests** or **Tumbleweed clusters** to try another model. **Apply changes** switches every pile immediately, including damaged piles and debris. Save the experiment to use that choice on the next launch.
+
+On seed 72, press **F12** once from the starting room for the pair beside the river in room 2. Room 6 has larger groups. Look for the same variation on a return visit. Shots strip the pile down and dynamite can clear it. The path opens once only debris remains.
+
+Each hit kicks up dust and throws fragments in the direction of the shot. Nests shed wood splinters, tumbleweeds shed straw and buffalo dung breaks into dark crumbs. The final hit adds a larger burst. In **View**, the **Enemy hit effects** controls also set the contact effect for cover. **Enemy death effects** controls the extra burst when cover breaks. Setting either intensity to zero turns off that layer for both enemies and cover.
+
+The editor field is `view.breakable_cover`. In an exported experiment, `settings.view.breakable_cover` uses 0 for pack rat nests, 1 for tumbleweeds and 2 for dried buffalo dung. Files without this field use the current default, including older exports that left out the original nest default. Existing saves keep their placement, health and reward state.
+
 #### Loose stones
 
 Use **Esc → Game Tuning → View → Scenery**. Both switches default to On. Press **Apply changes** to update the current floor. Save the experiment to reuse the selection on the next launch.

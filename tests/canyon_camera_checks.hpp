@@ -13,6 +13,62 @@ namespace dw {
 struct CanyonCameraChecks {
     using C=CanyonCrossing;
     using Path=std::filesystem::path;
+    static void breakableCover(const Path &directory) {
+        using junction::require;
+        auto renderer=std::make_unique<Renderer>();
+        auto game=std::make_unique<Game>(directory/"cover.save");
+        game->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        game->rememberBalancePreset();
+        game->visualSettings=loadVisualSettings(sourceAssetDirectory()/"gds/visual.cfg");
+        game->seedText="2";
+        game->enableCanyonExpedition(true,60);
+        auto *run=game->run.get();
+        const auto terrain=run->arena.canyon;
+        run->jumpDebug(5,false);
+        run->clearRoomDebug();
+        const auto &props=run->arena.breakables;
+        auto pile=std::find_if(props.begin(),props.end(),[&](const Breakable &p) {
+            return p.room==run->room && p.kind==BreakableKind::Dung && p.solid();
+        });
+        require(pile!=props.end(),"missing seed 2 cover");
+        const auto original=*pile;
+        run->player.position=add(pile->rewardPosition,{-2,0,3});
+        game->updateCamera(10);
+        auto profile=game->currentOverrides();
+        require(profile.value("view.breakable_cover")==2,"expected dried buffalo dung");
+        auto &models=renderer->breakableModels_;
+        for (int style : {2,0,1,2}) {
+            profile.setValue("view.breakable_cover",style);
+            require(!game->overridesNeedRebuild(profile),"cover should apply live");
+            game->applyOverrides(profile,game->overrideEditRevision());
+            BeginDrawing();
+            renderer->draw(*game);
+            EndDrawing();
+            require(game->run.get()==run && run->arena.canyon==terrain,"cover replaced the floor");
+            require(models.ready(original),"cover fell back to the old pile");
+            // Exercise every exported variant and each hit step, including the
+            // intermediate heights and low debris. Keep actual room state intact.
+            for (int id=0; id<4; ++id) {
+                auto p=original;
+                p.id=id;
+                float lastTop=p.bounds.max.y;
+                for (p.health=p.initialHealth; p.health>=0; --p.health) {
+                    p.destroyed=p.health==0;
+                    const auto box=models.bounds(p,&run->arena);
+                    require(box && box->min.x>=p.bounds.min.x && box->max.x<=p.bounds.max.x &&
+                            box->min.z>=p.bounds.min.z && box->max.z<=p.bounds.max.z,
+                            "cover outside gameplay footprint");
+                    require(box->min.y<=-.05f && box->max.y>-.05f && box->max.y<lastTop,
+                            "floating, buried or unchanged cover after hit");
+                    if (p.destroyed) require(box->max.y<.10f,"remnants still look solid");
+                    lastTop=box->max.y;
+                }
+            }
+        }
+        renderer->unload();
+        require(!models.ready(original),"cover did not unload");
+    }
+
     static void windPlateau(const Path &directory) {
         using junction::require;
         const char *key="view.wind_exposed_plateau";

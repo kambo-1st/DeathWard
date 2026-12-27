@@ -13,8 +13,11 @@ struct OverrideView {
     int backgroundCliffLift=VisualSettings::MaxBackgroundCliffLift;
     PassageScenery passageScenery=VisualSettings{}.passageScenery;
     CreekStyles creekStyles;
+    BreakableCover breakableCover=DefaultBreakableCover;
     bool operator==(const OverrideView &) const=default;
     void validate()const {
+        if(!validBreakableCover(int(breakableCover)))
+            throw std::runtime_error("Unknown breakable cover model");
         if(!validPassageScenery(int(passageScenery)))
             throw std::runtime_error("Unknown canyon passage scenery");
         if(!creekStyles.vistas.valid())throw std::runtime_error("Invalid vista chance, count or scale");
@@ -33,6 +36,7 @@ struct OverrideView {
         v.backgroundCliffLift=backgroundCliffLift;
         v.passageScenery=passageScenery;
         v.creekStyles=creekStyles;
+        v.breakableCover=breakableCover;
         v.combatEffects=combatEffects;
     }
     std::string revision()const {
@@ -41,6 +45,8 @@ struct OverrideView {
         for(const auto &s:{combatEffects.dodge,combatEffects.hit,combatEffects.death})
             key+="/"+std::to_string(s.count)+"/"+std::to_string(s.intensity)+"/"+std::to_string(s.size)+"/"+std::to_string(s.lifetime);
         if (!extendCliffs) key+="/detached";
+        if (breakableCover!=DefaultBreakableCover)
+            key+="/cover-"+std::to_string(int(breakableCover));
         if (backgroundCliffLift!=VisualSettings::MaxBackgroundCliffLift)
             key+="/cliffs-"+std::to_string(backgroundCliffLift);
         if (passageScenery!=PassageScenery::Original)

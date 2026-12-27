@@ -239,6 +239,12 @@ constexpr std::array registry{
         +[](const OverrideView &v)->double{return v.creekStyles.riverbankStones;},
         +[](OverrideView &v,double x){v.creekStyles.riverbankStones=bool(x);}},
     OverrideSetting{"view.ground_detail","View","Ground detail","ground_detail rendering presentation","Draws the existing detailed ground surface. Off simplifies presentation without changing collision, room size or navigation.","","After Apply; rendering only",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Scenery","",false,false,0,nullptr,+[](const OverrideView&v)->double{return v.groundDetail;},+[](OverrideView&v,double x){v.groundDetail=bool(x);}},
+    OverrideSetting{"view.breakable_cover","View","Breakable cover","pack rat nest tumbleweed cluster dried buffalo dung poop pile",
+        "Changes the look of every shootable pile, including damaged piles and debris. Placement, collision, health and rewards stay the same.",
+        "","After Apply, appearance only",OverrideValueKind::Choice,0,int(BreakableCover::BuffaloDung),1,nullptr,nullptr,nullptr,
+        "Scenery","Pack rat nests|Tumbleweed clusters|Dried buffalo dung",false,false,0,nullptr,
+        +[](const OverrideView &v)->double{return int(v.breakableCover);},
+        +[](OverrideView &v,double x){v.breakableCover=BreakableCover(int(x));}},
     OverrideSetting{"view.passage_scenery","View","Passage scenery","canyon gorge valley dry trails C1 C2 creek landslide gravel rubble",
         "Creeks and slides defaults to one of each on separate trails. Dry creek beds and Landslides show just one kind. Change limits in Trail placement. Original turns off all passage scenery.",
         "","After Apply, scenery only",OverrideValueKind::Choice,0,int(PassageScenery::Landslide),1,nullptr,nullptr,nullptr,
@@ -437,28 +443,28 @@ constexpr std::array registry{
         "Dust lasts 480 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200),
     effectField<&CombatEffects::hit, &BurstStyle::count>(
         "view.hit_count", "Enemy hit particle count", "Enemy hit effects",
-        "Sparks on each damaging hit, including a killing blow. Zero leaves the flash.", 0, 48),
+        "Sparks on enemy hits and fragments on cover hits. Zero keeps the flash and dust.", 0, 48),
     effectField<&CombatEffects::hit, &BurstStyle::intensity>(
         "view.hit_intensity_percent", "Enemy hit intensity", "Enemy hit effects",
-        "Opacity of the impact flash and sparks. Set to zero to switch this effect off.", 0, 100),
+        "Opacity of the flash and particles on enemies and cover. Zero switches off this layer.", 0, 100),
     effectField<&CombatEffects::hit, &BurstStyle::size>(
         "view.hit_size_percent", "Enemy hit size", "Enemy hit effects",
-        "Visual size of the impact flash and sparks. Collision and damage stay unchanged.", 25, 200),
+        "Size of enemy and cover hit effects. Collision and damage stay unchanged.", 25, 200),
     effectField<&CombatEffects::hit, &BurstStyle::lifetime>(
         "view.hit_lifetime_percent", "Enemy hit lifetime", "Enemy hit effects",
-        "The hit flash lasts 180 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200),
+        "Enemy and cover hit timing. At 100% the flash lasts 180 ms and flecks last 140 to 420 ms.", 25, 200),
     effectField<&CombatEffects::death, &BurstStyle::count>(
         "view.death_count", "Enemy death particle count", "Enemy death effects",
-        "Extra debris when a kill is confirmed. Zero keeps the larger flash.", 0, 48),
+        "Extra debris when an enemy dies or cover breaks. Zero keeps the flash and dust.", 0, 48),
     effectField<&CombatEffects::death, &BurstStyle::intensity>(
         "view.death_intensity_percent", "Enemy death intensity", "Enemy death effects",
-        "Opacity of the extra flash and debris. Set to zero to switch this effect off.", 0, 100),
+        "Opacity of extra effects on enemy death or cover destruction. Zero switches off this layer.", 0, 100),
     effectField<&CombatEffects::death, &BurstStyle::size>(
         "view.death_size_percent", "Enemy death size", "Enemy death effects",
-        "Visual size of the extra flash and debris. Collision and damage stay unchanged.", 25, 200),
+        "Size of enemy death and cover destruction effects. Collision and damage stay unchanged.", 25, 200),
     effectField<&CombatEffects::death, &BurstStyle::lifetime>(
         "view.death_lifetime_percent", "Enemy death lifetime", "Enemy death effects",
-        "The death flash lasts 340 ms at 100%. Flecks last 140 to 420 ms. Changes only the effect duration.", 25, 200)
+        "Enemy death and cover destruction timing. At 100% the flash lasts 340 ms and debris lasts 140 to 420 ms.", 25, 200)
 };
 void require(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
 void keys(const Json &j,std::initializer_list<const char*> names) {
@@ -469,6 +475,7 @@ Json viewJson(const OverrideView &v) {
     Json result={{"vegetation_percent",v.vegetation},{"shot_size_percent",v.shotSize},{"fps_cap",v.frameCap},
         {"ground_detail",v.groundDetail},{"visual_helpers",v.visualHelpers},{"sandstorm",v.sandstorm},{"style",visualStyleSlug(v.style)}};
     if (!v.extendCliffs) result["extend_cliffs"]=false;
+    if (v.breakableCover!=DefaultBreakableCover) result["breakable_cover"]=int(v.breakableCover);
     if (v.passageScenery!=PassageScenery::Original) result["passage_scenery"]=int(v.passageScenery);
     if (!v.creekStyles.erosion) result["creek_erosion"]=false;
     if (!v.creekStyles.driedMud) result["creek_dried_mud"]=false;
@@ -583,6 +590,13 @@ OverrideView readView(Json j) {
                 "Trail placement expects a whole number in the allowed range");
         s.viewWrite(v,n.get<int>());
         j.erase(key);
+    }
+    if (j.contains("breakable_cover")) {
+        const auto &style=j.at("breakable_cover");
+        require(style.is_number_integer() && style.get<double>()>=0 && style.get<double>()<=int(BreakableCover::BuffaloDung),
+                "Unknown breakable cover model");
+        v.breakableCover=BreakableCover(style.get<int>());
+        j.erase("breakable_cover");
     }
     if (j.contains("passage_scenery")) {
         const auto &mode=j.at("passage_scenery");

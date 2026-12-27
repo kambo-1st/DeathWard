@@ -8,6 +8,14 @@
 #include <string>
 
 namespace dw {
+// Presentation only. All three use the same saved breakable and reward roll.
+enum class BreakableCover { PackRatNest = 0, Tumbleweeds = 1, BuffaloDung = 2 };
+// Keep saved choices stable when changing the default for unconfigured games.
+inline constexpr BreakableCover DefaultBreakableCover = BreakableCover::BuffaloDung;
+inline bool validBreakableCover(int value) {
+    return value >= 0 && value <= int(BreakableCover::BuffaloDung);
+}
+
 // Preserve the original bank experiment's saved IDs. The ground treatments
 // always start from the original cliff geometry.
 enum class PassageScenery { Original, Mixed, Gorge, Valley, CreeksAndSlides, DryCreek, Landslide };
@@ -88,6 +96,7 @@ struct VisualSettings {
     int backgroundCliffLift = MaxBackgroundCliffLift;
     PassageScenery passageScenery = PassageScenery::CreeksAndSlides;
     CreekStyles creekStyles;
+    BreakableCover breakableCover = DefaultBreakableCover;
     bool operator==(const VisualSettings &) const = default;
 };
 inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
@@ -96,7 +105,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 39) || settings.vegetation < 0 ||
+        (version < 1 || version > 40) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -207,12 +216,17 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     if(version>=37 && !(file >> settings.creekStyles.abandonedSettlement))return {};
     if(version>=38 && !(file >> settings.creekStyles.ancientRuins))return {};
     if(version>=39 && !(file >> settings.creekStyles.windExposedPlateau))return {};
+    if (version >= 40) {
+        int style;
+        if (!(file >> style) || !validBreakableCover(style)) return {};
+        settings.breakableCover = BreakableCover(style);
+    }
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
     const auto &t = settings.creekStyles.placement;
     if (!settings.creekStyles.vistas.valid() || !t.valid() || !settings.combatEffects.valid() || !validPassageScenery(int(settings.passageScenery)) ||
-        settings.backgroundCliffLift < 0 ||
+        !validBreakableCover(int(settings.breakableCover)) || settings.backgroundCliffLift < 0 ||
         settings.backgroundCliffLift > VisualSettings::MaxBackgroundCliffLift) return false;
     if (path.empty())
         return true;
@@ -225,7 +239,8 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
     const auto &v=settings.creekStyles.vistas;
-    const int version = settings.creekStyles.windExposedPlateau ? 39 :
+    const int version = settings.breakableCover != DefaultBreakableCover ? 40 :
+                        settings.creekStyles.windExposedPlateau ? 39 :
                         settings.creekStyles.ancientRuins ? 38 :
                         !settings.creekStyles.abandonedSettlement ? 37 :
                         settings.creekStyles.erodedSandstone ? 36 :
@@ -320,6 +335,7 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     if(version>=37)file << settings.creekStyles.abandonedSettlement << '\n';
     if(version>=38)file << settings.creekStyles.ancientRuins << '\n';
     if(version>=39)file << settings.creekStyles.windExposedPlateau << '\n';
+    if (version >= 40) file << int(settings.breakableCover) << '\n';
     file.close();
     if (!file)
         return false;

@@ -135,7 +135,11 @@ void Simulation::updateHardy(Enemy &e,float dt) {
                         const auto hit=segmentBox(from,to,b.bounds,e.radius);
                         if(!hit.hit||std::abs(hit.t-contact.t)>.0001f)continue;
                         if(b.kind==BreakableKind::PowderBarrel)hitBreakable(b,10000,true);
-                        else {b.destroyed=true;arena.rebuildWalls();for(auto &other:enemies)other.pathTime=0;payBreakables();}
+                        else {
+                            b.destroyed=true;
+                            if(b.kind==BreakableKind::Dung)coverImpact(b,velocity);
+                            arena.rebuildWalls();for(auto &other:enemies)other.pathTime=0;payBreakables();
+                        }
                         break;
                     }
                     hardyImpact(e,contact.normal);

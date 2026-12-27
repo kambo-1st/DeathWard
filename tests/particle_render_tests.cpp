@@ -146,6 +146,38 @@ int main() {
         prepareAge(.22f);
         check(effects.count("hit-glow")==1 && effects.count("hit-spark")==12,"Live count and lifetime changes");
         effects.combatSettings={};
+        const auto coverTest=[&](BreakableCover style,const char *label) {
+            effects.coverStyle=style;
+            mission.combatBursts={{CombatBurst::CoverHit,at,contact,17,.08f,false,{1,0,0}}};
+            auto base=combatRender(false,false),hit=combatRender(true,false),repeat=combatRender(true,false);
+            check(changed(base,hit)>20 && !changed(hit,repeat),"visible cover hit is stable when paused");
+            check(effects.count(label)==6 && effects.count("cover-hit-glow")==1 &&
+                  effects.count("cover-dust")==1 && !effects.count("cover-break-glow"),"material-specific contact burst");
+            const auto forward=effects.bounds(label);
+            mission.combatBursts.front().direction.x=-1;
+            prepareAge(.08f);
+            const auto back=effects.bounds(label);
+            check(forward && back && forward->min.x-back->min.x>.35f,"fragments follow incoming shot direction");
+            mission.combatBursts.front().kind=CombatBurst::CoverBreak;
+            auto broken=combatRender(true,false);
+            check(changed(hit,broken)>20 && effects.count(label)==22 && effects.count("cover-hit-glow")==1 &&
+                  effects.count("cover-break-glow")==1,"finishing hit adds a distinct debris burst");
+            for(auto image:{base,hit,repeat,broken})UnloadImage(image);
+            prepareAge(.481f);
+            check(!effects.particleCount(),"cover burst expires");
+            effects.combatSettings.hit.intensity=0;
+            prepareAge(.08f);
+            check(effects.count(label)==16 && !effects.count("cover-hit-glow"),"contact can be muted independently");
+            effects.combatSettings.death.intensity=0;
+            prepareAge(.08f);
+            check(!effects.particleCount(),"both cover layers follow the combat effects controls");
+            effects.combatSettings={};
+        };
+        check(effects.coverStyle==BreakableCover::BuffaloDung,"unconfigured cover scatters dung crumbs");
+        coverTest(BreakableCover::PackRatNest,"nest-splinter");
+        coverTest(BreakableCover::Tumbleweeds,"tumbleweed-straw");
+        coverTest(BreakableCover::BuffaloDung,"dung-crumb");
+        effects.coverStyle=DefaultBreakableCover;
         // Player injury is independent of the enemy spark and glow styles.
         effects.combatSettings.hit.intensity=0;
         mission.combatBursts={{CombatBurst::PlayerHurt,at,at,731,0}};

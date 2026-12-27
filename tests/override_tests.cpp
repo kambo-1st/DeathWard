@@ -284,6 +284,21 @@ int main(int argc,char**argv){
  check(OverrideProfile::parse(v.json()).value("view.background_cliff_percent")==0,
        "zero lift survives experiment export");
  v.setValue("view.background_cliff_percent",4);
+ check(original.value("view.breakable_cover")==2 && original.json().find("breakable_cover")==std::string::npos,
+       "unconfigured visual profiles default to dried buffalo dung");
+ for(double value:{-1.,.5,3.})
+     rejects([&]{v.setValue("view.breakable_cover",value);},"invalid cover choice");
+ for(int style:{0,1,2}) {
+     v.setValue("view.breakable_cover",style);
+     auto saved=OverrideProfile::parse(v.json());
+     check(saved.value("view.breakable_cover")==style && saved.baselineValue("view.breakable_cover")==2,
+           "cover selection and original baseline survive export");
+     auto settings=viewGame.visualSettings;
+     saved.view->applyVisuals(settings);
+     const auto path=dir/"cover.cfg";
+     check(int(settings.breakableCover)==style && saveVisualSettings(path,settings) &&
+           loadVisualSettings(path)==settings,"cover survives visual settings roundtrip");
+ }
  check(original.value("view.passage_scenery")==4 && original.value("view.creek_erosion")==1 &&
        original.value("view.creek_dried_mud")==1 && original.json().find("creek_")==std::string::npos,
        "fresh floors enable mixed scenery with both creek surfaces");
@@ -565,6 +580,9 @@ int main(int argc,char**argv){
          bad=bytes;
          bad["settings"]["view"]["passage_scenery"]=mode;
          rejects([&]{OverrideProfile::parse(bad.dump());},"invalid passage scenery mode");
+         bad=bytes;
+         bad["settings"]["view"]["breakable_cover"]=mode;
+         rejects([&]{OverrideProfile::parse(bad.dump());},"invalid breakable cover model");
      }
      for(const auto &lift:{nlohmann::json(9),nlohmann::json(-1),nlohmann::json(0.5),nlohmann::json(4294967297ULL)}) {
          bad=bytes;

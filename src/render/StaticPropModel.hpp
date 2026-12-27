@@ -29,6 +29,7 @@ class StaticPropModel {
         model_=LoadModel(p.string().c_str());return ready();
     }
     bool ready()const{return model_.meshCount>0;}
+    int meshCount() const { return model_.meshCount; }
     void unload() {
         std::unordered_set<unsigned> textures;
         if(ready()) {
@@ -37,8 +38,9 @@ class StaticPropModel {
         }
         attempted_=false;
     }
-    Box bounds(Matrix transform=MatrixIdentity())const {
-        const auto b=GetModelBoundingBox(model_);transform=MatrixMultiply(model_.transform,transform);
+    Box bounds(Matrix transform=MatrixIdentity(),int part=-1)const {
+        const auto b=part>=0 && part<model_.meshCount ? GetMeshBoundingBox(model_.meshes[part]) : GetModelBoundingBox(model_);
+        transform=MatrixMultiply(model_.transform,transform);
         Box out{{1e20f,1e20f,1e20f},{-1e20f,-1e20f,-1e20f}};
         for(int i=0;i<8;++i){auto p=Vector3Transform({i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z},transform);out.min=Vector3Min(out.min,p);out.max=Vector3Max(out.max,p);}return out;
     }
@@ -49,10 +51,11 @@ class StaticPropModel {
                 return true;
         return false;
     }
-    void draw(Matrix transform,Shader shader={},Texture2D shadow={},Color tint=WHITE,bool solid=false)const {
-        if(!ready())return;
+    void draw(Matrix transform,Shader shader={},Texture2D shadow={},Color tint=WHITE,bool solid=false,int part=-1)const {
+        if(!ready() || part>=model_.meshCount)return;
         transform=MatrixMultiply(model_.transform,transform);rlDrawRenderBatchActive();rlDisableBackfaceCulling();
-        for(int i=0;i<model_.meshCount;++i){auto material=model_.materials[model_.meshMaterial[i]];std::array<MaterialMap,12> maps;std::copy_n(material.maps,maps.size(),maps.begin());material.maps=maps.data();
+        const int end=part<0?model_.meshCount:part+1;
+        for(int i=part<0?0:part;i<end;++i){auto material=model_.materials[model_.meshMaterial[i]];std::array<MaterialMap,12> maps;std::copy_n(material.maps,maps.size(),maps.begin());material.maps=maps.data();
             auto &albedo=maps[MATERIAL_MAP_ALBEDO];albedo.color=solid?tint:ColorTint(albedo.color,tint);
             if(solid)albedo.texture={rlGetTextureIdDefault(),1,1,1,PIXELFORMAT_UNCOMPRESSED_R8G8B8A8};
             if(shader.id){material.shader=shader;maps[MATERIAL_MAP_METALNESS].texture=shadow;}

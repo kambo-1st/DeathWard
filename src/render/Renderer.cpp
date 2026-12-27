@@ -120,6 +120,7 @@ void breakableModel(const Breakable &p,float time,Color stone,unsigned char alph
     const auto center=mul(add(p.bounds.min,p.bounds.max),.5f),size=sub(p.bounds.max,p.bounds.min);
     const auto base=Vector3{center.x,.035f,center.z};
     if(p.kind==BreakableKind::Dung) {
+        if(!drawBody)return;
         const Color dirt=tint({88,65,39,255}),dry=tint({122,91,53,255});
         if(p.destroyed) {
             // Separate low crumbs leave visible floor between them, without a
@@ -1342,9 +1343,18 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     for(const auto &prop:run.arena.breakables)if(visible(prop.bounds))breakableModels_.prepare(prop);
     const auto drawBreakableModels=[&](Shader shader,Texture2D shadowMap,bool depthOnly=false,bool occluders=false) {
+        int coverLight=0;
+        const auto setCoverLight=[&](int enabled) {
+            if (enabled==coverLight || depthOnly || !shader.id) return;
+            coverLight=enabled;
+            SetShaderValue(shader,GetShaderLocation(shader,"breakableCover"),&coverLight,SHADER_UNIFORM_INT);
+        };
         for(const auto &prop:run.arena.breakables)if(visible(prop.bounds)&&breakableModels_.ready(prop)&&
-            (depthOnly||propOccludes(prop,camera,run.player.position)==occluders))
-            breakableModels_.draw(prop,shader,shadowMap,occluders?56:255);
+            (depthOnly||propOccludes(prop,camera,run.player.position)==occluders)) {
+            setCoverLight(prop.kind==BreakableKind::Dung);
+            breakableModels_.draw(prop,shader,shadowMap,occluders?56:255,&run.arena);
+        }
+        setCoverLight(0);
     };
     westernScene_.prepareLighting(camera, [&](Shader meshDepth, Shader primitiveDepth) {
         BeginShaderMode(primitiveDepth);
@@ -4141,12 +4151,14 @@ Action Renderer::drawContent(const Game &game) {
     visualStyle = game.visualStyle;
     shotSize = game.visualSettings.shotSize;
     missionEffects_.combatSettings = game.visualSettings.combatEffects;
+    missionEffects_.coverStyle = game.visualSettings.breakableCover;
     if (game.screen == Screen::Hub || game.screen == Screen::Expedition) {
         const float step = std::clamp(GetFrameTime(), 0.f, .1f) * .65f;
         sandstormStrength_ += std::clamp((game.sandstorm ? 1.f : 0.f) - sandstormStrength_, -step, step);
     } else
         sandstormStrength_ = 0;
     westernScene_.setCliffExtension(game.visualSettings.extendCliffs);
+    breakableModels_.setCoverStyle(game.visualSettings.breakableCover);
     westernScene_.setBackgroundCliffLift(game.visualSettings.backgroundCliffLift);
     westernScene_.setPassageScenery(game.visualSettings.passageScenery,game.visualSettings.creekStyles);
     westernScene_.setVegetationDensity(game.visualSettings.vegetation);

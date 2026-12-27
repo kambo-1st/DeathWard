@@ -71,6 +71,7 @@ in vec3 world;
 in vec3 normal;
 uniform vec2 actorClipFloor;
 uniform int vistaActor;
+uniform int breakableCover;
 uniform sampler2D texture0;
 uniform vec4 colDiffuse;
 out vec4 finalColor;
@@ -103,7 +104,9 @@ void main() {
         finalColor=vec4(frontierSurface(world,surface.rgb,n),surface.a);
         return;
     }
-    if(basinSun==1) {
+    // Cover vertex colours were authored under the same daylight as the
+    // procedural props. Keep that palette when drawing their cached meshes.
+    if(basinSun==1 && breakableCover==0) {
         finalColor=vec4(canyonScenery(surface.rgb,world,n,missionVisibility(world,n)),surface.a);
         return;
     }
@@ -111,7 +114,7 @@ void main() {
     finalColor=vec4(worldSurfaceColor(surface.rgb)*(westernDaylight(n,missionSun,missionVisibility(world,n))+missionFireLight(world,n)),surface.a);
     if(startCamp.w>0.)finalColor.rgb=campOnWestern(finalColor.rgb,surface.rgb,world,n);
 #ifndef PRIMITIVE
-    if (basinSun!=0) {
+    if (basinSun!=0 && breakableCover==0) {
         float rim=max(dot(n,normalize(vec3(.55,.45,-.8))),0.);
         finalColor.rgb+=vec3(.11,.065,.035)*rim*rim+.055*surface.rgb;
     }

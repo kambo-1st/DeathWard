@@ -519,6 +519,8 @@ if(EMSCRIPTEN)
         assets/props/breakable-models/clay-pot.glb assets/props/breakable-models/clay-pot-broken.glb
         assets/props/breakable-models/tnt-box.glb assets/props/breakable-models/tnt-box-broken.glb
         assets/props/breakable-models/powder-barrel.glb assets/props/breakable-models/powder-barrel-broken.glb
+        assets/props/breakable-models/pack-rat-nest.glb assets/props/breakable-models/tumbleweed-cluster.glb
+        assets/props/breakable-models/dried-buffalo-dung.glb
         assets/props/pickup-models/heart-faceted.glb assets/props/pickup-models/heart-faceted-half.glb
         assets/props/pickup-models/coin-1.glb assets/props/pickup-models/coin-5.glb assets/props/pickup-models/coin-10.glb
         assets/props/pickup-models/dynamite-stick.glb
@@ -1454,6 +1456,7 @@ if(BUILD_TESTING)
     add_test(NAME canyon_canoes COMMAND deathward_canyon_travel_tests --canoes)
     add_test(NAME canyon_abandoned_settlement COMMAND deathward_gds_tests --abandoned-settlement)
     add_test(NAME canyon_room_relief COMMAND deathward_gds_tests --room-relief)
+    add_test(NAME canyon_breakable_cover COMMAND deathward_gds_tests --breakable-cover)
     add_test(NAME canyon_wind_plateau COMMAND deathward_gds_tests --wind-plateau)
     add_test(NAME canyon_ancient_ruins COMMAND deathward_gds_tests --ancient-ruins)
     add_test(NAME canyon_eroded_sandstone COMMAND deathward_gds_tests --eroded-sandstone)

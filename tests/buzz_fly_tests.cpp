@@ -89,11 +89,17 @@ void transformationAndDung() {
     auto blast=fixture();dung(blast);check(!blast.arena.sight({0,.85f,-3},{0,.85f,3}),"intact dung blocks shots");
     Event bomb;bomb.type=EventType::Explosion;bomb.position={0,.85f,-2};bomb.radius=4;bomb.damage=80;bomb.demolition=Demolition::SpentDynamite;
     blast.queueRoot(bomb);blast.drainEvents();check(blast.arena.breakables[0].destroyed&&blast.arena.sight({0,.85f,-3},{0,.85f,3}),"bomb destroys dung and opens collision");
+    blast.queueRoot(bomb);blast.drainEvents();
+    check(blast.combatBursts.size()==1 && blast.combatBursts.front().kind==CombatBurst::CoverBreak &&
+          blast.combatBursts.front().direction.z>.99f,"a blast scatters cover away from its source only once");
     auto shot=fixture();dung(shot);shot.player.position={0,.85f,-3};Input fire;fire.fire=true;fire.aim={0,.85f,0};shot.step(fire);
     // Accepted player shot travel reaches this prop after17 ticks. Wait for
     // the impact within a bounded flight window rather than the old15-tick pace.
     for(int frame=0;frame<60&&shot.arena.breakables[0].health==4;++frame)tick(shot);
     check(shot.arena.breakables[0].health<4&&!shot.arena.breakables[0].destroyed,"ordinary player shot damages dung without requiring bomb");
+    check(shot.combatBursts.size()==1 && shot.combatBursts.front().kind==CombatBurst::CoverHit &&
+          shot.combatBursts.front().direction.z>.99f && shot.combatBursts.front().impact.z<-.6f,
+          "the first shot emits one directional impact on the near side of the cover");
 }
 void superPooter() {
     Content config;

@@ -1,4 +1,6 @@
 #pragma once
+#include "core/VisualSettings.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
 #include "render/StaticPropModel.hpp"
 
@@ -7,6 +9,9 @@ namespace dw {
 // collision and lifecycle; drawing never changes those values.
 class BreakableModels {
   public:
+    void setCoverStyle(BreakableCover style) {
+        cover_ = validBreakableCover(int(style)) ? style : DefaultBreakableCover;
+    }
     static int slot(BreakableKind kind) {
         switch(kind) {
         case BreakableKind::BasementAltRock:return 0;
@@ -18,6 +23,11 @@ class BreakableModels {
         }
     }
     bool prepare(const Breakable &p) {
+        if (p.kind == BreakableKind::Dung) {
+            auto &model = covers_[size_t(cover_)];
+            if (!model.ready()) model.prepare(CoverFiles[size_t(cover_)]);
+            return ready(p);
+        }
         const int i=slot(p.kind);if(i<0)return false;
         auto &a=assets_[size_t(i)];
         if(!a.attempted) {
@@ -29,15 +39,27 @@ class BreakableModels {
         }
         return a.ready;
     }
-    bool ready(const Breakable &p) const {const int i=slot(p.kind);return i>=0&&assets_[size_t(i)].ready;}
-    void unload(){for(auto &a:assets_){a.intact.unload();a.broken.unload();a.attempted=a.ready=false;}}
-    std::optional<Box> bounds(const Breakable &p) {
+    bool ready(const Breakable &p) const {
+        if (p.kind == BreakableKind::Dung) return covers_[size_t(cover_)].meshCount() == 3 * Variations;
+        const int i=slot(p.kind);return i>=0&&assets_[size_t(i)].ready;
+    }
+    void unload(){
+        for (auto &model : covers_) model.unload();
+        for(auto &a:assets_){a.intact.unload();a.broken.unload();a.attempted=a.ready=false;}
+    }
+    std::optional<Box> bounds(const Breakable &p, const Arena *arena=nullptr) {
         if(!prepare(p))return {};
+        if (p.kind == BreakableKind::Dung)
+            return covers_[size_t(cover_)].bounds(coverTransform(p,arena),coverPart(p));
         const auto &a=assets_[size_t(slot(p.kind))];
         return (p.destroyed?a.broken:a.intact).bounds(transform(p,a));
     }
-    void draw(const Breakable &p,Shader shader={},Texture2D shadow={},unsigned char alpha=255) const {
+    void draw(const Breakable &p,Shader shader={},Texture2D shadow={},unsigned char alpha=255,const Arena *arena=nullptr) const {
         if(!ready(p))return;
+        if (p.kind == BreakableKind::Dung) {
+            covers_[size_t(cover_)].draw(coverTransform(p,arena),shader,shadow,{255,255,255,alpha},false,coverPart(p));
+            return;
+        }
         const auto &a=assets_[size_t(slot(p.kind))];
         // Intact textures keep their identity; debris is slightly scorched for explosives.
         const Color tint=p.destroyed&&(p.kind==BreakableKind::SourceTnt||p.kind==BreakableKind::PowderBarrel)
@@ -45,6 +67,38 @@ class BreakableModels {
         (p.destroyed?a.broken:a.intact).draw(transform(p,a),shader,shadow,tint);
     }
   private:
+    static constexpr int Variations = 4;
+    static constexpr std::array<const char *,3> CoverFiles{
+        "props/breakable-models/pack-rat-nest.glb",
+        "props/breakable-models/tumbleweed-cluster.glb",
+        "props/breakable-models/dried-buffalo-dung.glb"
+    };
+    BreakableCover cover_ = DefaultBreakableCover;
+    std::array<StaticPropModel,CoverFiles.size()> covers_;
+
+    // The exported GLBs store intact, damaged and remnant meshes in that order.
+    // Stay on the same variation through damage, reloads and live style changes.
+    static int coverPart(const Breakable &p) {
+        const int stage = p.destroyed ? 2 : (2*p.health <= p.initialHealth ? 1 : 0);
+        const auto id = p.id;
+        return stage*Variations + int((id ^ (id>>4) ^ (id>>9)) % Variations);
+    }
+    static Matrix coverTransform(const Breakable &p, const Arena *arena) {
+        const auto size = sub(p.bounds.max,p.bounds.min);
+        auto base = mul(add(p.bounds.min,p.bounds.max),.5f);
+        base.y = p.bounds.min.y;
+        if (arena && arena->isCanyonJunction()) {
+            if (arena->isCanyonCrossing())
+                base.y = arena->canyon->basin()->crossing->floor(base,0).value_or(base.y);
+            // The flat visual sand in CanyonScene is below the logical floor.
+            if (base.y == 0) base.y = -.05f;
+        }
+        // Between authored stages, settle the surviving material on each hit.
+        // A four-hit pile has full, compressed, torn, flattened and spent poses.
+        const float fraction = float(p.health)/std::max(1,p.initialHealth);
+        const float height = p.destroyed ? 1.f : (fraction > .5f ? .3f+.7f*fraction : .4f+1.2f*fraction);
+        return MatrixMultiply(MatrixScale(size.x,size.y*height,size.z),MatrixTranslate(base.x,base.y,base.z));
+    }
     struct Asset {StaticPropModel intact,broken;std::array<Box,2> bounds{};bool attempted=false,ready=false;};
     std::array<Asset,5> assets_;
     static constexpr std::array<const char *,5> Names{{"props/breakable-models/clay-pot","props/breakable-models/tnt-box","props/breakable-models/powder-barrel","props/hazard-models/rock-angular","props/hazard-models/rock-ore"}};

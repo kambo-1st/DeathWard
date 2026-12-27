@@ -1,5 +1,5 @@
 #pragma once
-#include "core/CombatEffects.hpp"
+#include "core/VisualSettings.hpp"
 #include "render/CanyonLantern.hpp"
 #include "render/PlayerGunfire.hpp"
 #include "world/ObjectAnimation.hpp"
@@ -28,6 +28,7 @@ class ParticleEffects {
     void prepare(const Camera3D &camera);
     bool artDust = false;
     CombatEffects combatSettings;
+    BreakableCover coverStyle = DefaultBreakableCover;
     struct AttachedFire { Vector3 position; float scale; uint32_t id; };
     void prepareMission(const Simulation &run, const Camera3D &camera, Vector3 muzzle, float sandstorm = 0,
                         const std::vector<AttachedFire> &burning = {});
@@ -61,7 +62,7 @@ class ParticleEffects {
         Vector3 position{};
         Color color{};
         float size = 1, rotation = 0, depth = 0;
-        enum Kind { Library, Cube, Dust, Glow } kind = Library;
+        enum Kind { Library, Cube, Splinter, Straw, Crumb, Dust, Glow } kind = Library;
         const char *effect = nullptr;
     };
     PlayerGunfire gunfire_;
@@ -85,6 +86,7 @@ class ParticleEffects {
                           float scale,Matrix view);
     void appendFireHit(const ParticleBurst &burst,Matrix view);
     void appendCombat(const CombatBurst &burst, Matrix view);
+    void appendCoverImpact(const CombatBurst &burst, Matrix view);
     void sort();
 };
 } // namespace dw

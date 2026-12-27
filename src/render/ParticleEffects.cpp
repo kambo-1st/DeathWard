@@ -254,7 +254,73 @@ std::optional<Box> ParticleEffects::bounds(const std::string &emitter) const {
     }
     return result;
 }
+void ParticleEffects::appendCoverImpact(const CombatBurst &burst, Matrix view) {
+    // Use the enemy impact timing and gravity, but throw pieces of the
+    // selected material. A finishing shot gets both the contact and collapse.
+    struct Material {
+        DrawParticle::Kind kind;
+        const char *name;
+        Color chips[3], dust, flash;
+    };
+    constexpr Material nest{DrawParticle::Splinter, "nest-splinter",
+        {{255,211,129,255},{181,106,52,255},{107,56,31,255}}, {218,157,94,96}, {255,186,87,192}};
+    constexpr Material brush{DrawParticle::Straw, "tumbleweed-straw",
+        {{255,233,148,255},{239,173,63,255},{176,103,33,255}}, {235,186,104,93}, {255,216,103,188}};
+    constexpr Material dung{DrawParticle::Crumb, "dung-crumb",
+        {{198,139,84,255},{114,64,39,255},{67,38,28,255}}, {176,111,70,126}, {255,159,83,165}};
+    const auto &material=coverStyle==BreakableCover::Tumbleweeds ? brush :
+                         coverStyle==BreakableCover::BuffaloDung ? dung : nest;
+    const auto layer=[&](bool broken) {
+        const auto &style=broken ? combatSettings.death : combatSettings.hit;
+        if(!style.intensity)return;
+        const float t=burst.age*100.f/style.lifetime;
+        if(t>=.48f)return;
+        const auto emit=[&](DrawParticle::Kind kind,const char *name,Vector3 pos,float size,Color tint,float angle=0) {
+            if(particles_.size()>=4096)return;
+            tint.a=static_cast<unsigned char>((int(tint.a)*style.intensity+50)/100);
+            particles_.push_back({0,{},pos,tint,size*style.size*.01f,angle,-Vector3Transform(pos,view).z,kind,name});
+        };
+        auto origin=broken ? burst.position : burst.impact;
+        origin.y=std::max(origin.y,burst.position.y)+.1f;
+        const float life=broken ? .34f : .18f;
+        if(t<life)
+            emit(DrawParticle::Glow,broken?"cover-break-glow":"cover-hit-glow",origin,
+                 (broken?3.5f:2.35f)*(1-t/life),material.flash);
+        const float fade=t/(broken?.48f:.3f);
+        if(fade<1) {
+            auto dust=material.dust;
+            dust.a=static_cast<unsigned char>(dust.a*(1-fade));
+            auto pos=add(origin,mul(burst.direction,t*.85f));
+            pos.y+=t*.84f;
+            emit(DrawParticle::Dust,"cover-dust",pos,(broken?2.45f:1.28f)*(.7f+fade),dust);
+        }
+        Random rng(burst.seed ^ (broken ? 0x914cd2b3u : 0u));
+        const float phase=rng.real(0,2*Pi);
+        for(int i=0;i<style.count && particles_.size()<4096;++i) {
+            const float a=phase+i*2.399963f;
+            // Lift chips clear of the standing pile. Debris from the
+            // collapsing centre can scatter lower across the ground.
+            const float speed=broken ? rng.real(2.1f,5.9f) : rng.real(3.9f,6.f);
+            const float lift=broken ? rng.real(1.7f,5.3f) : rng.real(4.1f,6.6f);
+            Vector3 velocity{std::cos(a)*speed,lift,std::sin(a)*speed};
+            velocity=add(velocity,mul(burst.direction,broken ? 1.25f : 2.45f));
+            const float duration=rng.real(.14f,.42f);
+            const float size=rng.real(.105f,.165f)*(broken?1.18f:1.f);
+            if(t>=duration)continue;
+            auto p=add(origin,mul(velocity,t));
+            p.y-=7*t*(t+Tick);
+            emit(material.kind,material.name,p,size*std::min(1.f,(duration-t)/.065f),
+                 material.chips[i%3],(a+(i%2 ? -13.f : 10.f)*t)*RAD2DEG);
+        }
+    };
+    layer(false);
+    if(burst.kind==CombatBurst::CoverBreak)layer(true);
+}
 void ParticleEffects::appendCombat(const CombatBurst &burst, Matrix view) {
+    if (burst.kind==CombatBurst::CoverHit || burst.kind==CombatBurst::CoverBreak) {
+        appendCoverImpact(burst,view);
+        return;
+    }
     const bool dodge = burst.kind == CombatBurst::Dodge, death = burst.kind == CombatBurst::Death;
     const bool hurt = burst.kind == CombatBurst::PlayerHurt;
     constexpr BurstStyle playerHurt{13};
@@ -575,10 +641,16 @@ void ParticleEffects::draw(const Camera3D &camera) {
         for (const auto &p : particles_) {
             if (p.kind != DrawParticle::Library) {
                 if ((p.kind == DrawParticle::Glow) != additive) continue;
-                if (p.kind == DrawParticle::Cube) {
+                if (p.kind != DrawParticle::Glow && p.kind != DrawParticle::Dust) {
                     rlPushMatrix();
                     rlTranslatef(p.position.x,p.position.y,p.position.z);
                     rlRotatef(p.rotation,1,0,0);
+                    if (p.kind!=DrawParticle::Cube) {
+                        rlRotatef(p.rotation*.72f,0,1,0);
+                        if(p.kind==DrawParticle::Splinter)rlScalef(.62f,2.4f,.55f);
+                        if(p.kind==DrawParticle::Straw)rlScalef(.38f,2.95f,.33f);
+                        if(p.kind==DrawParticle::Crumb)rlScalef(1.3f,.84f,1.f);
+                    }
                     DrawCube({},p.size,p.size,p.size,p.color);
                     rlPopMatrix();
                 } else {

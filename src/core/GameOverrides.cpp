@@ -12,6 +12,7 @@ OverrideView Game::currentOverrideView() const {
     v.backgroundCliffLift=visualSettings.backgroundCliffLift;
     v.passageScenery=visualSettings.passageScenery;
     v.creekStyles=visualSettings.creekStyles;
+    v.breakableCover=visualSettings.breakableCover;
     v.combatEffects=visualSettings.combatEffects;
     v.style=visualStyle;v.sandstorm=sandstorm;v.frameCap=exhibition?exhibition->frameCap:60;return v;
 }

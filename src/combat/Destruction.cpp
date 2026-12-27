@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "world/SourceSecretRoom.hpp"
 #include "world/SourceSacrificeRoom.hpp"
 #include "world/SourceDestructibles.hpp"
@@ -76,6 +77,7 @@ bool Simulation::pulseRockWave(const Hazard &wave,Vector3 at) {
         auto &b=arena.breakables[i];
         if(b.kind==BreakableKind::PowderBarrel){hitBreakable(b,p.monsterDamage,true);continue;}
         b.destroyed=true;changed=true;
+        if(b.kind==BreakableKind::Dung)coverImpact(b,sub(b.rewardPosition,at));
     }
     if(changed){arena.rebuildWalls();for(auto &e:enemies)e.pathTime=0;payBreakables();}
     particleEffect(ParticleEffect::Stone,at,{0,1,0},.4f);return true;
@@ -103,7 +105,22 @@ void Simulation::advanceSteppedRockWave(Hazard &wave,float dt) {
         if(hit.hit||frame>=p.lifeFrames)wave.alive=false;
     }
 }
-void Simulation::hitBreakable(Breakable &prop,float damage,bool hard) {
+// Use the transient combat stream just like enemy hits. Debris belongs to
+// destruction, even for cover that was marked paid when it was spawned.
+void Simulation::coverImpact(const Breakable &prop, Vector3 direction, std::optional<Vector3> contact) {
+    auto center=mul(add(prop.bounds.min,prop.bounds.max),.5f);
+    if(arena.isCanyonCrossing()) {
+        const auto floor=arena.canyon->basin()->crossing->floor(center,0);
+        if(floor)center.y+=*floor-prop.bounds.min.y;
+    }
+    combatBurst(prop.destroyed ? CombatBurst::CoverBreak : CombatBurst::CoverHit, center);
+    auto &burst=combatBursts.back();
+    burst.impact=contact.value_or(center);
+    direction=horizontal(direction);
+    if(length(direction)>.0001f)burst.direction=unit(direction);
+}
+
+void Simulation::hitBreakable(Breakable &prop,float damage,bool hard,const Event *source) {
     if (!prop.solid() || prop.kind==BreakableKind::CacheSide || damage<=0) return;
     if(prop.kind==BreakableKind::SourceTnt) {
         prop.health=4-sourceTntHitState(4-prop.health,hard?4:1,combatRng.next());
@@ -117,7 +134,12 @@ void Simulation::hitBreakable(Breakable &prop,float damage,bool hard) {
         const auto &profile=*content->dung();
         const int loss=hard?profile.hits:1+int(combatRng.bounded(unsigned(profile.bonusChance))==0)+int(combatRng.bounded(unsigned(profile.bonusChance))==0);
         prop.health=std::max(0,prop.health-loss);prop.destroyed=prop.health==0;
-        particleEffect(ParticleEffect::Dirt,mul(add(prop.bounds.min,prop.bounds.max),.5f),{0,1,0},.4f);
+        if(source && source->type==EventType::Explosion)
+            coverImpact(prop,sub(mul(add(prop.bounds.min,prop.bounds.max),.5f),source->position));
+        else if(source)
+            coverImpact(prop,source->direction,source->position);
+        else
+            coverImpact(prop,{});
         if(prop.destroyed){arena.rebuildWalls();for(auto &enemy:enemies)enemy.pathTime=0;payBreakables();}
         return;
     }
@@ -216,7 +238,7 @@ void Simulation::resolveExplosion(const Event &e) {
     for(auto index:bloodMachineHits)destroyBloodMachine(index);
     for(auto index:beggarHits)destroyCoinBeggar(index);
     for(auto i:props)hitBreakable(arena.breakables[i],e.damage,
-        e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb||e.demolition==Demolition::SourceTnt);
+        e.demolition==Demolition::SpentDynamite||e.demolition==Demolition::SuppliedBomb||e.demolition==Demolition::EnemyBomb||e.demolition==Demolition::SourceTnt,&e);
     const bool discovered=!secretEntrances.empty();
     for(size_t i:secretEntrances) {
         auto &door=arena.passages[i];door.discovered=true;
@@ -266,7 +288,8 @@ void Simulation::payBreakables() {
             arena.keys.push_back({p.room,add(p.rewardPosition,{.6f,0,0}),false});
         }
         if(coins>0)moneyPickups.push_back({p.rewardPosition,coins,0,true});
-        particleEffect(p.kind==BreakableKind::Dung?ParticleEffect::Dirt:ParticleEffect::Stone,mul(add(p.bounds.min,p.bounds.max),.5f),{0,1,0},.65f);
+        if(p.kind!=BreakableKind::Dung)
+            particleEffect(ParticleEffect::Stone,mul(add(p.bounds.min,p.bounds.max),.5f),{0,1,0},.65f);
         checkpointNeeded=true;
     }
 }
