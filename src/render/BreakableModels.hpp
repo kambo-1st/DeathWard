@@ -57,7 +57,12 @@ class BreakableModels {
     void draw(const Breakable &p,Shader shader={},Texture2D shadow={},unsigned char alpha=255,const Arena *arena=nullptr) const {
         if(!ready(p))return;
         if (p.kind == BreakableKind::Dung) {
-            covers_[size_t(cover_)].draw(coverTransform(p,arena),shader,shadow,{255,255,255,alpha},false,coverPart(p));
+            // The sun and warm fill both catch the pale upper sticks. Keep
+            // the dry fibres matte without reducing the light on other props.
+            const Color tint = cover_ == BreakableCover::PackRatNest ? Color{209,198,226,alpha} :
+                               cover_ == BreakableCover::Tumbleweeds ? Color{188,187,247,alpha} :
+                               Color{255,255,255,alpha};
+            covers_[size_t(cover_)].draw(coverTransform(p,arena),shader,shadow,tint,false,coverPart(p));
             return;
         }
         const auto &a=assets_[size_t(slot(p.kind))];

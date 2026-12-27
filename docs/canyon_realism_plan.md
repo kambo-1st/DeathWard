@@ -4,6 +4,14 @@ The floor should feel like a journey through one landscape. Keep the rooms for e
 
 This plan records the 21–22 December 2026 brainstorm and the work that followed it. The original starting point was **A + B + C**. The order below is a recommendation. Unfinished ideas still need a separate decision before implementation.
 
+## Visual checkpoint · 27 December 2026
+
+**The selected canyon features are playable.** The original goal was to disguise the edges of encounters while preserving the room graph, configurable dimensions, navigation, combat and rewards. The seven directions below have each had a review. Rejected experiments stay retired or off. Vistas remain optional, background cliffs retain the 8% lift and interior slopes start at 0%. [Shootable cover](roughshod_breakable_cover_options.md) defaults to dried buffalo dung.
+
+**What remains open.** The [100-seed audit](/mnt/e/Roughshod/canyon-transfer/terrain-audit-d9dbbfb2/Report.html) found matching joins on all 211 raised rooms and no blocked pickup targets. Seed 68 failed exact terrain edge pairing at a single horizontal point, 137.6 units from the nearest room centre. The vertical difference was about 0.00000048 units, with no visible opening established. The [small stone repair](#loose-stones-on-the-sand--26-december-2026) grounded all 1,195 sampled fragments. The [player visibility limitation](#player-visibility--accepted-limitation--26-december-2026) was accepted for now.
+
+The [separate Dust Devils transfer](dust_devils_transfer.md#what-remains) covers ten areas of the game. Exact cliff shading, character contrast and map rendering still differ from the reference. The [matched canyon views](#canyon-review--26-december-2026) remain available for a final check of joins and route continuity in motion.
+
 ## Priorities and progress
 
 | Priority | Direction | Visual impact | Gameplay risk | Current state |

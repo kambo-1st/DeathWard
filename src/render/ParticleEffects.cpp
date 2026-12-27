@@ -263,9 +263,9 @@ void ParticleEffects::appendCoverImpact(const CombatBurst &burst, Matrix view) {
         Color chips[3], dust, flash;
     };
     constexpr Material nest{DrawParticle::Splinter, "nest-splinter",
-        {{255,211,129,255},{181,106,52,255},{107,56,31,255}}, {218,157,94,96}, {255,186,87,192}};
+        {{210,159,108,255},{155,96,60,255},{96,57,38,255}}, {182,137,101,96}, {205,149,104,104}};
     constexpr Material brush{DrawParticle::Straw, "tumbleweed-straw",
-        {{255,233,148,255},{239,173,63,255},{176,103,33,255}}, {235,186,104,93}, {255,216,103,188}};
+        {{218,188,135,255},{179,135,82,255},{126,82,46,255}}, {192,157,112,93}, {208,164,111,100}};
     constexpr Material dung{DrawParticle::Crumb, "dung-crumb",
         {{198,139,84,255},{114,64,39,255},{67,38,28,255}}, {176,111,70,126}, {255,159,83,165}};
     const auto &material=coverStyle==BreakableCover::Tumbleweeds ? brush :

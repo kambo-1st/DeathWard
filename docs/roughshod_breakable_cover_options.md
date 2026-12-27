@@ -14,7 +14,9 @@ The player should be able to tell at a glance that this object blocks the path, 
 | **B — Tumbleweed cluster** | Two or three dry bushes tangled together, flattened at the base. Shots break off clumps until only twigs remain. | Does it look firmly lodged enough to block movement, or would players expect it to roll away? |
 | **C — Dried buffalo dung** | A low, broad pile of cracked, sun-dried clods. Hits break chunks off the top and leave crumbs on the ground. | Can players distinguish it from rocks and ordinary ground debris? |
 
-**Visual review.** The warm lighting made the nests and tumbleweeds look too bright. Dried buffalo dung has a darker silhouette, so it became the default. The other models keep their original lighting.
+**Visual review.** The warm lighting made the nests and tumbleweeds look too bright. Dried buffalo dung has a darker silhouette, so it became the default. The 27 December revision darkens the wood and straw on those two models, mutes the chips and dust and reduces the gold in their impact flashes. The level lighting, effect timing and default model stay unchanged.
+
+[Compare the same shots](/mnt/e/Roughshod/canyon-transfer/cover-light/Compare.html) at `E:\Roughshod\canyon-transfer\cover-light\Compare.html`. Use the close-up replay for the flash and **Gameplay · 165%** for the intact, hit and broken views. Seed 2, room 6 was cleared before the shot sequence. All 42 buffalo dung control frames matched the prior build outside the top 24 rows containing the FPS counter. The new wood and straw colours still need a visual decision.
 
 For A and B, start with the existing [Synty tumbleweed model](../assets/town/source/Models/SM_Prop_Tumbleweed_01.fbx). For C, revisit the [earlier mound and remnant comparison](reports/first-floor-model-batch-10/candidates/poop-detail.png). That review retained the current pile.
 
