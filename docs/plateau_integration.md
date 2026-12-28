@@ -2,17 +2,17 @@
 
 **28 December 2026 · Main game defaults.** Extra plateaus, extra high bridges and open vistas start enabled. Presets that omit these options inherit the new defaults. An explicit `false` keeps that option off. The gallery and test results below describe the earlier opt-in build.
 
-Run `E:\Roughshod\tuning\M01\Play Terrain 34.cmd` to see a high bridge from room 4 to room 6 and an overlook in room 5. On seed 72 the plateau occupies room 6, which rules out the original ground-level overlook there. Both layouts use the same 2× preset.
+Run `F:\Roughshod\tuning\M01\Play Terrain 34.cmd` to see a high bridge from room 4 to room 6 and an overlook in room 5. On seed 72 the plateau occupies room 6, which rules out the original ground-level overlook there. Both layouts use the same 2× preset.
 
-The campaign reload check on seed 715 caught a second-floor problem in Rourke’s story. The loader surveyed bare terrain before accounting for quiet rooms and door locks. It raised room 6 instead of room 7 and lost the bridge to room 4. Floors with added plateaus now reconstruct the original room assignments and locks before replaying the saved survey. The checkpoint still owns current doors, rewards and combat progress. The test logs are in `E:\Roughshod\tuning\M01\Checks\Terrain-defaults`.
+The campaign reload check on seed 715 caught a second-floor problem in Rourke’s story. The loader surveyed bare terrain before accounting for quiet rooms and door locks. It raised room 6 instead of room 7 and lost the bridge to room 4. Floors with added plateaus now reconstruct the original room assignments and locks before replaying the saved survey. The checkpoint still owns current doors, rewards and combat progress. The test logs are in `F:\Roughshod\tuning\M01\Checks\Terrain-defaults`.
 
 ## 28 December · Roadside shelf correction
 
-The bend in `E:\Roughshod\canyon-transfer\IMG_20261228_092447.jpg` is on seed 9 between rooms 6 and 2. Open `E:\Roughshod\canyon-transfer\plateau-join-28\Compare.html` to compare four matched camera angles. Press Space to switch between builds. Run `E:\Roughshod\canyon-transfer\plateau-join-28\Play Bend 9.cmd` to start at the photographed position in a fresh copy of the review checkpoint. Room 6 is cleared for inspection. Use `E:\Roughshod\canyon-transfer\plateau-join-28\Play Expedition 9.cmd` for the whole floor from the entrance. The older launchers below retain the previous build.
+The bend in `E:\Roughshod\canyon-transfer\IMG_20261228_092447.jpg` is on seed 9 between rooms 6 and 2. Open `F:\Roughshod\canyon-transfer\plateau-join-28\Compare.html` to compare four matched camera angles. Press Space to switch between builds. Run `F:\Roughshod\canyon-transfer\plateau-join-28\Play Bend 9.cmd` to start at the photographed position in a fresh copy of the review checkpoint. Room 6 is cleared for inspection. Use `F:\Roughshod\canyon-transfer\plateau-join-28\Play Expedition 9.cmd` for the whole floor from the entrance. The older launchers below retain the previous build.
 
 The bank used to taper twice at the next clearing. The contour turned back while the entire wall lost height, pinching the lower ledge down toward the sand. The revised pass checks nearby native rock, turns the strata along the clearing and merges the exposed surfaces. The terrain mesh and bank collision use the same cut. Rock placement is recalculated against the revised terrain. The default switches, room sizes and plateau height settings are unchanged.
 
-The seed 9 regression samples 25 points along the ledge, checks the player's position on the road and checks collision on the shelf. The sampled heights changed from 1.11–2.40 to 2.25–2.39 world units. The four matched views with plateaus disabled are pixel-identical before and after the correction. Evidence is under `E:\Roughshod\canyon-transfer\plateau-join-28\Checks`.
+The seed 9 regression samples 25 points along the ledge, checks the player's position on the road and checks collision on the shelf. The sampled heights changed from 1.11–2.40 to 2.25–2.39 world units. The four matched views with plateaus disabled are pixel-identical before and after the correction. Evidence is under `F:\Roughshod\canyon-transfer\plateau-join-28\Checks`.
 
 ### Rebuilding the bend checkpoint
 
@@ -20,7 +20,7 @@ The [review files](../tools/plateau_review) preserve the launcher, preset, check
 
 Build the game first. Link `tools/plateau_review/Corner.cpp` in place of the game entry point using the finished game's objects, libraries and build flags. Run the helper beside the executable and assets. Pass a new output directory and the absolute path to `Presets/Integrated.json`. The helper creates the checkpoint and tests a reload at the bend. Place the resulting save and its balance directory under `Windows/Corner` or `Linux/Corner` for the matching platform.
 
-The first Windows helper linked stale objects. It could read its own save, but the game rejected that save. Relinking after the game build and regenerating the checkpoint fixed the mismatch. Run `E:\Roughshod\canyon-transfer\plateau-join-28\Checks\LauncherFix\Verify.ps1` to check the Windows build and schema identifiers, then launch `E:\Roughshod\canyon-transfer\plateau-join-28\Play Bend 9.cmd` and confirm the game resumes. The launcher's `--check` option alone only checks paths.
+The first Windows helper linked stale objects. It could read its own save, but the game rejected that save. Relinking after the game build and regenerating the checkpoint fixed the mismatch. Run `F:\Roughshod\canyon-transfer\plateau-join-28\Checks\LauncherFix\Verify.ps1` to check the Windows build and schema identifiers, then launch `F:\Roughshod\canyon-transfer\plateau-join-28\Play Bend 9.cmd` and confirm the game resumes. The launcher's `--check` option alone only checks paths.
 
 ## 27 December · Morning review
 

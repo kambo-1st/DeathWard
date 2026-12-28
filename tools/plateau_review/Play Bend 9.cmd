@@ -16,7 +16,7 @@ deathward.exe --short-dev --canyon-expedition --dev-map --seed 9 --save "%run%\c
 if errorlevel 1 goto fail
 exit /b 0
 :linux
-wsl.exe -d Ubuntu --exec /bin/bash /mnt/e/Roughshod/canyon-transfer/plateau-join-28/Linux/play.sh Integrated 9 bend %2
+wsl.exe -d Ubuntu --cd "%CD%" --exec /bin/bash ./Linux/play.sh Integrated 9 bend %2
 if errorlevel 1 goto fail
 exit /b 0
 :fail

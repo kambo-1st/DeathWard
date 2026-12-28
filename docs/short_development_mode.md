@@ -76,15 +76,15 @@ The frozen GDS release packages do not contain this new development option.
 
 ### Map tuning without restarting
 
-For the M01 comparison, launch `E:\Roughshod\tuning\M01\Play 2x.cmd`. The 1x, 2x, 3x and 4x launchers use seed 72 and a new save each time. The multiplier controls ordinary groups. The canyon uses its own encounters, so even 4x can differ from the fair demo. Pass another seed as the first argument and an optional full path to a Game Tuning export as the second.
+For the M01 comparison, launch `F:\Roughshod\tuning\M01\Play 2x.cmd`. The 1x, 2x, 3x and 4x launchers use seed 72 and a new save each time. The multiplier controls ordinary groups. The canyon uses its own encounters, so even 4x can differ from the fair demo. Pass another seed as the first argument and an optional full path to a Game Tuning export as the second.
 
-To see all three terrain features together, open `E:\Roughshod\tuning\M01\Play Terrain 34.cmd`. This uses the same 2× preset with seed 34. On the first floor, room 5 has an open vista and an extra high bridge connects room 4 to the plateau in room 6. With seed 72, the same settings raise room 6 and leave the other cliffs enclosed. No extra bridge appears on that layout.
+To see all three terrain features together, open `F:\Roughshod\tuning\M01\Play Terrain 34.cmd`. This uses the same 2× preset with seed 34. On the first floor, room 5 has an open vista and an extra high bridge connects room 4 to the plateau in room 6. With seed 72, the same settings raise room 6 and leave the other cliffs enclosed. No extra bridge appears on that layout.
 
 On Linux, use a separate save for a fresh test. The seed belongs to the launch. Resuming a save restores its existing map and experiment.
 
 ```sh
 session=$(mktemp -d "$HOME/roughshod-tuning.XXXXXXXX")
-/home/kambo/workspace/DeathWard/build/deathward --short-dev --canyon-expedition --seed 72 --save "$session/campaign.save" --overrides /mnt/e/Roughshod/tuning/M01/Presets/Canyon-2x.json
+/home/kambo/workspace/DeathWard/build/deathward --short-dev --canyon-expedition --seed 72 --save "$session/campaign.save" --overrides /mnt/f/Roughshod/tuning/M01/Presets/Canyon-2x.json
 ```
 
 In the game, press **Esc → Game Tuning**. The editor opens in a separate window. Type values, then use **Review** to check the draft.
@@ -98,7 +98,7 @@ In the game, press **Esc → Game Tuning**. The editor opens in a separate windo
 
 Use **Save as** once all changes are applied. Keep this version 3 JSON for **Open** and `--overrides`. It includes the reset baseline, balance patch, sparse canyon options and View settings. No need to edit shipped files. This workflow covers the exposed settings. Changes to C++ rendering or generation code still require a new build.
 
-For a changes-only file, open `E:\Roughshod\tuning\M01\Map changes.html` in a browser. The comparison page includes the 1x preset. If you started from another file, select that file first. Choose your edited export and click **Save diff**. To restore, select the same starting file and the diff, then **Save game preset**. The game opens the restored preset. The page checks both file fingerprints locally. The [standalone page](../tools/tuning/map-changes.html) in the repository takes both files as inputs.
+For a changes-only file, open `F:\Roughshod\tuning\M01\Map changes.html` in a browser. The comparison page includes the 1x preset. If you started from another file, select that file first. Choose your edited export and click **Save diff**. To restore, select the same starting file and the diff, then **Save game preset**. The game opens the restored preset. The page checks both file fingerprints locally. The [standalone page](../tools/tuning/map-changes.html) in the repository takes both files as inputs.
 
 Fresh canyon expeditions from the hub take the GDS player movement, fire rate, projectile speed, range, damage and luck unless a preset is already selected. The campaign keeps its own route scale, population and progression. Development canyon runs use the GDS route scale of 26%. The player and shooting changes leave the original GDS package untouched.
 
@@ -545,7 +545,7 @@ Try [the interactive frequency review](/mnt/e/Roughshod/canyon-transfer/vista-fl
 
 The two scenes must have the same floor height. Deep canyon has a unique depth and Varied uses different depths, so those views stay independent. If the terrain or enabled scenes cannot support a pair, the generator keeps the independent views. The cap of **1** selects the first independent site, which can differ from either end of a shared valley.
 
-Turn **Join nearby vistas** off and choose **Apply changes** to see the independent placement on the same map. **Save** records this as `"vista_join": false` under `settings.view`. Open the [paired comparison](/mnt/e/Roughshod/canyon-transfer/vista-pairs/Compare.html) at `E:\Roughshod\canyon-transfer\vista-pairs\Compare.html`. Run `E:\Roughshod\canyon-transfer\vista-pairs\Play From Start 87.cmd` to play the full floor.
+Turn **Join nearby vistas** off and choose **Apply changes** to see the independent placement on the same map. **Save** records this as `"vista_join": false` under `settings.view`. Open the [paired comparison](/mnt/f/Roughshod/canyon-transfer/vista-pairs/Compare.html) at `F:\Roughshod\canyon-transfer\vista-pairs\Compare.html`. Run `F:\Roughshod\canyon-transfer\vista-pairs\Play From Start 87.cmd` to play the full floor.
 
 [Compare the original, wider and connected views](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) at `E:\Roughshod\canyon-transfer\vista-join\Compare.html`. Run `E:\Roughshod\canyon-transfer\vista-join\Play Ranch 43.cmd` or `E:\Roughshod\canyon-transfer\vista-join\Play Cabin 43.cmd` to inspect opposite ends of one creek. Both launchers use a private save with the local fight cleared.
 

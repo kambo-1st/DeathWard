@@ -73,9 +73,9 @@ def main():
     if root is None:
         root = (Path(os.environ['LOCALAPPDATA']) / 'Roughshod/canyon-transfer'
                 if os.name == 'nt' else Path(__file__).resolve().parents[1] / 'build')
-        # Current Windows reviews live on E:. Keep earlier local sessions
-        # available when a checkpoint only exists in the old location.
-        bases = (Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
+        # Prefer the current Windows scratch drive. Earlier checkpoints
+        # can still live on E: or under the local application data folder.
+        bases = (Path('F:/Roughshod/canyon-transfer'), Path('E:/Roughshod/canyon-transfer'), root) if os.name == 'nt' else (root,)
         # Snapshots include a source fingerprint. Keep the executable and
         # recordings together, even during a new build in the parent folder.
         versions = ('rimrock', 'sepia', 'relief', 'spurs', 'quill', 'felt', 'prism', 'wick', 'parchment', 'cornice', 'pocket', 'kindling', 'eddy', 'umber', 'mesquite', 'calico', 'switchyard', 'inkwell', 'shale', 'cutbank', 'strata', 'gauntlet', 'stencil', 'current', 'denim', 'brim', 'footwork', 'footholds', 'watershed', 'packing', 'sole', 'thread', 'boardwalk', 'switchback' if os.name == 'nt' else 'switchback-stairs', 'foothold', 'tracer', 'spur', 'homing', 'relay', 'glint', 'ochre', 'sunrise', 'footfall', 'sundown', 'compass', 'ledger', 'bedrock', 'horizon', 'waterline', 'stride', 'planks', 'ink', 'silhouette', 'markers', 'wayfinder', 'creek', 'bend', 'air', 'banks', 'river')
