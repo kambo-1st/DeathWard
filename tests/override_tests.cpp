@@ -18,6 +18,65 @@ size_t additions(const Simulation&s){return std::count_if(s.bombPickups.begin(),
 void configure(Game&g){g.loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");g.rememberBalancePreset();g.seedText=exhibitionSeed();g.enableExhibition(true);}
 std::vector<int> combats(const Game&g){std::vector<int> out;for(int i=1;i<g.run->finalRoom();++i)if(g.run->arena.rooms[size_t(i)].kind==RoomKind::Combat)out.push_back(i);return out;}
 void clear(Game&g,int room){g.run->jumpDebug(room);g.run->clearRoomDebug();}
+void checkCanyonTuning(const std::filesystem::path &dir) {
+    auto start=[&](const char *name) {
+        auto g=std::make_unique<Game>(dir/name);
+        g->loadBalancePreset(sourceAssetDirectory()/"gds/preset.json");
+        g->rememberBalancePreset();
+        g->seedText="72";
+        g->enableCanyonExpedition(true);
+        return g;
+    };
+    auto game=start("canyon.save");
+    const auto original=game->currentOverrides();
+    const auto restored=OverrideProfile::parse(original.json());
+    auto off=original;
+    for(auto id:{"canyon.plateaus","canyon.bridges","view.open_vistas"}) {
+        check(original.value(id)==1 && original.baselineValue(id)==1 && restored.value(id)==1,
+              "canyon terrain and vistas default on in the game, Reset and sparse presets");
+        off.setValue(id,0);
+    }
+    check(OverrideProfile::parse(off.json())==off && game->overridesNeedRebuild(off),
+          "explicit terrain and vista opt-outs survive export");
+    game->applyOverrides(off,game->overrideEditRevision());
+    check(game->currentOverrides()==off && !game->overridesNeedRebuild(off) &&
+          !game->visualSettings.creekStyles.openVistas,"disabled terrain and vistas applied");
+    game->applyOverrides(original,game->overrideEditRevision());
+    check(game->currentOverrides()==original && !game->overridesNeedRebuild(original) &&
+          game->visualSettings.creekStyles.openVistas,"terrain and vistas restored");
+    const auto terrain=game->run->arena.canyon;
+    auto draft=original;
+    draft.setValue("room_size_scale",115);
+    draft.setValue("route_length_scale",35);
+    draft.setValue("canyon.population",2);
+    draft.setValue("view.vegetation_percent",310);
+    game->applyOverrides(draft,game->overrideEditRevision(),true);
+    check(game->run->arena.canyon==terrain && game->visualSettings.vegetation==310 &&
+          game->exhibition->population()==1 && game->overridesNeedRebuild(draft),
+          "live rendering keeps the original expedition and pending map edits");
+    game->run->player.hp=4;
+    game->applyOverrides(draft,game->overrideEditRevision());
+    check(game->run->arena.canyon!=terrain && game->run->expedition.seed==72 &&
+          game->run->roomSizeScale==1.15f && game->run->routeLengthScale==.35f &&
+          game->run->player.hp==4 && game->exhibition->population()==2 &&
+          !game->overridesNeedRebuild(draft),"apply regenerates on the same seed and retains health");
+    const auto file=dir/"map-and-view.json";
+    game->currentOverrides().save(file);
+    const auto json=nlohmann::json::parse(game->currentOverrides().json());
+    const auto &settings=json.at("settings");
+    check(!settings.at("balance_patch").empty() && settings.at("canyon.population")==2 &&
+          !settings.contains("canyon.rooms"),"sparse balance and canyon edits");
+    game->applyOverrides(original,game->overrideEditRevision());
+    check(game->currentOverrides()==original,"restore baseline without restarting");
+    game->loadOverrides(file);
+    check(game->currentOverrides()==draft && game->run->player.hp==4,"reapply saved map and rendering in the same game");
+    auto fresh=start("canyon-fresh.save");
+    fresh->loadOverrides(file);
+    check(fresh->currentOverrides()==draft && fresh->visualSettings.vegetation==310 &&
+          fresh->run->arena.canyon->heights==game->run->arena.canyon->heights,
+          "fresh game reproduces saved terrain and rendering settings");
+    std::cout<<"PASS canyon live rendering, staged map, same-seed rebuild, reset and v3 reload\n";
+}
 int main(int argc,char**argv){
  const auto dir=std::filesystem::temp_directory_path()/("roughshod-override-check-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
  try{
@@ -356,8 +415,14 @@ int main(int argc,char**argv){
        "old presets should keep the playable spring off");
  check(original.value("view.collapsed_canyon")==1 && original.json().find("collapsed_canyon")==std::string::npos,
        "older View files inherit collapsed canyon");
- check(original.value("view.open_vistas")==0 && original.json().find("open_vistas")==std::string::npos,
-       "older View files preserve enclosed cliffs");
+ check(original.value("view.open_vistas")==1 && original.json().find("open_vistas")==std::string::npos,
+       "older View files inherit open vistas");
+ {
+     auto prefs=viewGame.visualSettings;
+     prefs.creekStyles.openVistas=false;
+     check(saveVisualSettings(dir/"closed.cfg",prefs) && loadVisualSettings(dir/"closed.cfg")==prefs,
+           "closed cliffs survive saving with otherwise default visual preferences");
+ }
  check(original.value("view.vista_limit")==2 && original.value("view.vista_ridges")==0 &&
        original.value("view.vista_chance")==100 && original.json().find("vista_")==std::string::npos,
        "default vista options stay sparse");
@@ -628,6 +693,7 @@ int main(int argc,char**argv){
  std::cout<<"PASS T01 independent player/shooting/view consumers, immutable baseline, pure drafts, old imports, v2 one-file/retry, map import, stale/patch validation\n";
  std::cout<<"PASS exact seeded state/RNG and ordinary rewards, chance thresholds, order independence, collection, no retroactive reroll, snapshots, retries, deferred delivery, file validation, booth isolation\n";
  }
+ checkCanyonTuning(dir);
  CloseWindow();std::filesystem::remove_all(dir);return 0;
  }catch(const std::exception&e){std::cerr<<"FAIL "<<e.what()<<" artifacts="<<dir<<'\n';return 1;}
 }

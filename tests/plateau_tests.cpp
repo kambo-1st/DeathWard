@@ -119,6 +119,7 @@ int main(int argc,char** argv){
         std::unique_ptr<Simulation> run;
         if(compare){
             o=PlateauOptions{};
+            o.enabled=o.bridges=false;
             p.roomSizeScale=d.roomSizeScale;p.routeLengthScale=d.routeLengthScale;
             auto snapshot=[&]{
                 auto s=generateFloor(seed,d,p);
@@ -129,7 +130,7 @@ int main(int argc,char** argv){
             o.bridges=true;o.chance=o.bridgeChance=100;o.height=110;
             o.automatic=false;o.limit=3;o.bridgeLimit=2;o.gap=0;o.maxLength=95;o.maxSlope=30;
             if(before!=snapshot())throw std::runtime_error("Disabled switches affected gameplay");
-            std::cout<<seed<<" disabled matches default"<<std::endl;
+            std::cout<<seed<<" disabled ignores bridge and plateau tuning"<<std::endl;
             continue;
         }
         if(survey){

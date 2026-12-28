@@ -74,6 +74,36 @@ The frozen GDS release packages do not contain this new development option.
 
 ## Persistent canyon expedition
 
+### Map tuning without restarting
+
+For the M01 comparison, launch `E:\Roughshod\tuning\M01\Play 2x.cmd`. The 1x, 2x, 3x and 4x launchers use seed 72 and a new save each time. The multiplier controls ordinary groups. The canyon uses its own encounters, so even 4x can differ from the fair demo. Pass another seed as the first argument and an optional full path to a Game Tuning export as the second.
+
+To see all three terrain features together, open `E:\Roughshod\tuning\M01\Play Terrain 34.cmd`. This uses the same 2× preset with seed 34. On the first floor, room 5 has an open vista and an extra high bridge connects room 4 to the plateau in room 6. With seed 72, the same settings raise room 6 and leave the other cliffs enclosed. No extra bridge appears on that layout.
+
+On Linux, use a separate save for a fresh test. The seed belongs to the launch. Resuming a save restores its existing map and experiment.
+
+```sh
+session=$(mktemp -d "$HOME/roughshod-tuning.XXXXXXXX")
+/home/kambo/workspace/DeathWard/build/deathward --short-dev --canyon-expedition --seed 72 --save "$session/campaign.save" --overrides /mnt/e/Roughshod/tuning/M01/Presets/Canyon-2x.json
+```
+
+In the game, press **Esc → Game Tuning**. The editor opens in a separate window. Type values, then use **Review** to check the draft.
+
+| What you want to test | Action | Effect |
+|---|---|---|
+| Rendering, vegetation, scenery, zoom | **Apply changes** | Keeps the current floor. Resume to inspect the result. |
+| Just the live edits from a mixed draft | **Apply live changes only** | Keeps the floor edits pending. |
+| Room size, room count, connection length, rivers, plateaus, bridges or enemy population | **Apply & rebuild floor** | Regenerates on the same seed. Encounters and pickups reset. The player retains health, inventory and upgrades. |
+| Switch experiments during play | **Open**, review and apply | Loading edits the draft. The button tells you if a rebuild is needed. |
+
+Use **Save as** once all changes are applied. Keep this version 3 JSON for **Open** and `--overrides`. It includes the reset baseline, balance patch, sparse canyon options and View settings. No need to edit shipped files. This workflow covers the exposed settings. Changes to C++ rendering or generation code still require a new build.
+
+For a changes-only file, open `E:\Roughshod\tuning\M01\Map changes.html` in a browser. The comparison page includes the 1x preset. If you started from another file, select that file first. Choose your edited export and click **Save diff**. To restore, select the same starting file and the diff, then **Save game preset**. The game opens the restored preset. The page checks both file fingerprints locally. The [standalone page](../tools/tuning/map-changes.html) in the repository takes both files as inputs.
+
+Fresh canyon expeditions from the hub take the GDS player movement, fire rate, projectile speed, range, damage and luck unless a preset is already selected. The campaign keeps its own route scale, population and progression. Development canyon runs use the GDS route scale of 26%. The player and shooting changes leave the original GDS package untouched.
+
+### Earlier review builds
+
 Open `E:\Roughshod\canyon-transfer\rimrock\Play Canyon.cmd` to start or resume seed 42. Use the [cliff comparison](reports/dust-devils/rimrock/compare.html) to switch between Dust Devils in desktop Chrome and its software renderer. **Play Junction.cmd** opens [seed 42 at 110%](reports/dust-devils/shale/compare.html) and **Play Cutbank.cmd** opens [seed 879 at 150%](reports/dust-devils/cutbank/compare.html). Both disable the river only in that session. **Play Perch.cmd** opens a cleared plateau on seed 424. [Inspect the plateau mesh](reports/dust-devils/cornice/compare.html) on the same layout. Press **Esc**, walk to the stair lip and rotate the camera. [Compare the walls with Dust Devils](reports/dust-devils/strata/compare.html). **Play Ambush.cmd** opens a riverside fight with half a heart. **Play Late Floors.cmd** offers [ten later starts](reports/dust-devils/gauntlet/README.md#play).
 
 Run `python3 scripts/canyon-review.py --list` to see the available starting points. Use an option from the list with the same command, for example `python3 scripts/canyon-review.py --site span`. Pass `--root` to select a specific build. Directories with full fight recordings still list the original fight keys.
@@ -202,7 +232,7 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 
 ### Optional plateaus and high bridges
 
-Open **Game Tuning → Rooms → Elevated terrain** in a generated canyon. Enable **Extra plateaus**, then **Apply** to rebuild the floor. **High bridges** controls new wooden links and **Bridge designs** selects and weights the five families. The existing crossing and river bridges have their own rules. Turning **Extra plateaus** off and applying removes both additions. Save the settings as a named experiment to reuse them with `--overrides`. The [integration guide](plateau_integration.md) has the limits, review seeds and test commands.
+Generated canyons start with **Extra plateaus** and **Extra high bridges** enabled. Each eligible slot has a 65% chance of a plateau and each bridge slot has a 75% chance to try a crossing. Both require suitable terrain. Use **Game Tuning → Rooms → Elevated terrain** and **Apply & rebuild floor** to change the plateau settings. **High bridges** controls new wooden links and **Bridge designs** selects and weights the five families. The existing crossing and river bridges have their own rules. Turning **Extra plateaus** off and applying removes both additions. Save the settings as a named experiment to reuse them with `--overrides`. The [integration guide](plateau_integration.md) has the limits, review seeds and test commands.
 
 ### Canyon rivers and fire
 
@@ -497,13 +527,13 @@ Use **Esc → Game Tuning → View → Scenery → Wind-exposed plateau → Appl
 
 #### Open vistas
 
-In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. The preview defaults to **Off**. It rebuilds the visible terrain in place. Walk up to the sandstone rim to look down. Movement, shots and mouse targeting retain the original wall boundary.
+In an expedition, use **Esc → Game Tuning → View → Scenery → Open vistas** and **Apply changes**. Open vistas defaults to **On**. Applying it rebuilds the visible terrain in place. Walk up to the sandstone rim to look down. Movement, shots and mouse targeting retain the original wall boundary.
 
 Under **View → Vista scenes**, set **Vistas per floor** to **1** or **2**. Choose any combination of **Riverside cabin**, **Riverside ranch**, **Abandoned mine**, **Desert oasis** and **Deep canyon**. Only eligible outer walls open, and each scene can appear once per floor. Turning off all five closes every overlook. **Circling eagle** adds one decorative bird per floor with a suitable vista. It favours the deep canyon. Vegetation density affects plants on the banks.
 
 **Vista chance** accepts a whole percentage from **0** to **100**. The floor seed determines a single threshold for the entire floor. At **100%** every floor with a suitable site opens. At **0%** every wall stays closed. Changing the chance and applying it again keeps the same sites and landscapes. **Vistas per floor** caps the number of openings on a floor that passes this check.
 
-Try [the interactive frequency review](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) at `E:\Roughshod\canyon-transfer\vista-floors\Review.html` or run `E:\Roughshod\canyon-transfer\vista-floors\Play Cabin 43.cmd`. At the usual 110% room scale, seed 43 opens a ranch and a cabin at 76%. Enter 75% and choose **Apply changes** to close both. Return to 76% and set the cap to one to keep only the ranch. **Save**, **Open** and `--overrides` use `settings.view.vista_chance`. The default 100% is omitted from exports. Older profiles retain their previous placements and master switch.
+Try [the interactive frequency review](/mnt/e/Roughshod/canyon-transfer/vista-floors/Review.html) at `E:\Roughshod\canyon-transfer\vista-floors\Review.html` or run `E:\Roughshod\canyon-transfer\vista-floors\Play Cabin 43.cmd`. At the usual 110% room scale, seed 43 opens a ranch and a cabin at 76%. Enter 75% and choose **Apply changes** to close both. Return to 76% and set the cap to one to keep only the ranch. **Save**, **Open** and `--overrides` use `settings.view.vista_chance`. The default 100% is omitted from exports. Existing profiles keep their explicit choices.
 
 **View → Vista scenes → Valley scale** applies live and exports as `settings.view.vista_scale`. Choose **Original** (0, default), **Intimate** (1), **Expansive** (2), **Varied** (3) or **Wide** (4). Intimate brings the landscape closer and raises its floor. Expansive makes the valley wider and deeper. Varied uses the floor seed to choose a size and alternates sizes when two overlooks fit. If a larger opening could expose nearby terrain or encroach on a protected route, that site retains Original. The room and camera stay put.
 
@@ -513,13 +543,13 @@ Try [the interactive frequency review](/mnt/e/Roughshod/canyon-transfer/vista-fl
 
 [Compare the three sizes and the ranch revision](/mnt/e/Roughshod/canyon-transfer/vista-depth/Compare.html) at `E:\Roughshod\canyon-transfer\vista-depth\Compare.html`. Use **1**, **2** and **3** for Original, Intimate and Expansive, **S** to drag a divider or **G** for all three. The new ranch has just the turning windmill. Earlier galleries show the retired water tower.
 
-Under **View → Vista scenes** you can also turn **Chimney smoke**, **Distant campfire**, **Grazing horses** and **Ranch windmill** on or off separately. The four switches default to On within Open vistas. Older profiles retain their master setting. The two cabin effects need a cabin. The horses and windmill need a ranch with enough dry ground. To see the previous quiet version, uncheck all four and apply. These use `vista_chimney`, `vista_campfire`, `vista_horses` and `vista_windmill` in the same View export. [Compare the activity](/mnt/e/Roughshod/canyon-transfer/vista-life/Compare.html) at `E:\Roughshod\canyon-transfer\vista-life\Compare.html`.
+Under **View → Vista scenes** you can also turn **Chimney smoke**, **Distant campfire**, **Grazing horses** and **Ranch windmill** on or off separately. The four switches default to On within Open vistas. The two cabin effects need a cabin. The horses and windmill need a ranch with enough dry ground. To see the previous quiet version, uncheck all four and apply. These use `vista_chimney`, `vista_campfire`, `vista_horses` and `vista_windmill` in the same View export. [Compare the activity](/mnt/e/Roughshod/canyon-transfer/vista-life/Compare.html) at `E:\Roughshod\canyon-transfer\vista-life\Compare.html`.
 
 The earlier **View → Vista scenes → Continuous sandstone** experiment stays off in the scale study. Enabling it bends the ledges along the far wall. Some streams turn behind a rock spur before coming back into view. The option starts off, applies live and exports as `settings.view.vista_ridges`. It only affects open vistas. [Compare the ridges](/mnt/e/Roughshod/canyon-transfer/vista-ridge/Compare.html) at `E:\Roughshod\canyon-transfer\vista-ridge\Compare.html`. Older settings that include the removed settlement still load. The editor discards the obsolete switch.
 
 [Compare the scenes](/mnt/e/Roughshod/canyon-transfer/vista-scenes/Compare.html) at `E:\Roughshod\canyon-transfer\vista-scenes\Compare.html`. Try **seed 10, room 6** or **seed 2, room 5** with one scene selected. **Seed 5** at **150% room size** with both nominal size fields set to **20 tiles** shows two sites with the default selection. **Seed 42** stays enclosed at the standard development size. See the [Windows launchers](canyon_realism_plan.md#e-open-vistas).
 
-**Save** records `open_vistas`, `vista_limit`, `vista_cabin`, `vista_ranch`, `vista_mine`, `vista_oasis`, `vista_canyon` and `vista_eagle` under `settings.view` when they differ from defaults. **Open** and `--overrides` restore the choices. Older files without `open_vistas` keep enclosed walls.
+**Save** records `open_vistas`, `vista_limit`, `vista_cabin`, `vista_ranch`, `vista_mine`, `vista_oasis`, `vista_canyon` and `vista_eagle` under `settings.view` when they differ from defaults. **Open** and `--overrides` restore the choices. Files without `open_vistas` inherit the enabled default. Save with Open vistas off to keep the walls enclosed.
 
 #### Watering stop
 

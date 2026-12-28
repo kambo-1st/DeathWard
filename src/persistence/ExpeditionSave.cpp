@@ -1,4 +1,5 @@
 #include "world/plateau/Surface.hpp"
+#include "world/SourceRecordedShop.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "overrides/OverrideProfile.hpp"
 #include "persistence/SnapshotArchive.hpp"
@@ -44,6 +45,7 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in) {
         d.landscape=profile.landscape;
     }
     d.roomSizeScale=s.roomSizeScale;
+    d.routeLengthScale=s.routeLengthScale;
     require(std::isfinite(d.roomSizeScale)&&d.roomSizeScale>=.75f&&d.roomSizeScale<=1.5f);
     if(s.roomMinHalfTiles||s.roomMaxHalfTiles) {
         d.smallerRooms=true;
@@ -52,11 +54,6 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in) {
         require(d.minHalfTiles>=5&&d.maxHalfTiles<=10&&d.minHalfTiles<=d.maxHalfTiles);
     }
     Arena layout;
-    layout.visualSeed=saved.visualSeed;
-    layout.theme=saved.theme;
-    layout.profile=saved.profile;
-    const bool secrets=!s.surveyTutorial&&!s.floor;
-    buildCanyonJunction(layout,d,secrets&&s.sourceSecretRooms,secrets&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
     if(in.offset<in.bytes.size()){
         highRoutes::SurveyInputs inputs;
         auto& options=d.landscape.plateaus;
@@ -65,8 +62,23 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in) {
 #define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) require(int(options.member)>=low&&int(options.member)<=high);
 #include "overrides/PlateauOptions.inc"
 #undef PLATEAU_OPTION
+        // The original survey ran after room roles, flood zones and initial
+        // locks were assigned. Bare junctions still have combat rooms where
+        // services may have reserved a site, and live doors may be unlocked.
+        layout=Arena(saved.visualSeed,saved.theme,SnapshotAccess::river(s),s.surveyTutorial,
+                     s.expedition.storyAt(s.floor),s.expedition.roomsOnFloor(s.floor),d,saved.profile,
+                     s.sourceCombatRoom,s.roomHeartLayouts,s.sourceRoomLocks,s.roomProps.layouts,
+                     s.sourceTreasureUpgrade?s.treasureCollectiblePool:-1,
+                     s.sourceShopHeart&&s.sourceShopVariation&&matchesRecordedShop(saved.visualSeed,s.shopCollectiblePool),
+                     s.sourceSecretRooms,s.sourceSuperSecretRooms,s.sourceSacrificeRooms,s.sourceFloorContents);
         highRoutes::restore(layout,options,std::move(inputs));
         require(highRoutes::get(layout)!=nullptr,"Missing plateau from saved survey");
+    }else{
+        layout.visualSeed=saved.visualSeed;
+        layout.theme=saved.theme;
+        layout.profile=saved.profile;
+        const bool secrets=!s.surveyTutorial&&!s.floor;
+        buildCanyonJunction(layout,d,secrets&&s.sourceSecretRooms,secrets&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
     }
     require(saved.rooms.size()==layout.rooms.size() && saved.passages.size()==layout.passages.size() &&
             saved.secretRoom==layout.secretRoom && saved.superSecretRoom==layout.superSecretRoom &&

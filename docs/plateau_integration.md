@@ -1,6 +1,10 @@
 # Optional plateaus and high bridges
 
-**27 December 2026 · Main game, opt-in.** Both switches default to off. Existing presets without these fields retain the original canyon. The new code lives in the normal game and simulation targets. The earlier studies remain separate.
+**28 December 2026 · Main game defaults.** Extra plateaus, extra high bridges and open vistas start enabled. Presets that omit these options inherit the new defaults. An explicit `false` keeps that option off. The gallery and test results below describe the earlier opt-in build.
+
+Run `E:\Roughshod\tuning\M01\Play Terrain 34.cmd` to see a high bridge from room 4 to room 6 and an overlook in room 5. On seed 72 the plateau occupies room 6, which rules out the original ground-level overlook there. Both layouts use the same 2× preset.
+
+The campaign reload check on seed 715 caught a second-floor problem in Rourke’s story. The loader surveyed bare terrain before accounting for quiet rooms and door locks. It raised room 6 instead of room 7 and lost the bridge to room 4. Floors with added plateaus now reconstruct the original room assignments and locks before replaying the saved survey. The checkpoint still owns current doors, rewards and combat progress. The test logs are in `E:\Roughshod\tuning\M01\Checks\Terrain-defaults`.
 
 ## 28 December · Roadside shelf correction
 
@@ -58,11 +62,11 @@ Use **Esc → Game Tuning → Rooms** in a development canyon. Search for **plat
 
 | Group | Settings | Defaults |
 |---|---|---|
-| Elevated terrain | Extra plateaus, automatic count, manual limit, chance per slot, minimum separation, height | Off, automatic, 1, 65%, 8 units, 100% |
-| High bridges | Extra high bridges, manual limit, chance per slot, maximum length, maximum grade | Off, 1, 75%, 65 units, 20% |
+| Elevated terrain | Extra plateaus, automatic count, manual limit, chance per slot, minimum separation, height | On, automatic, 1, 65%, 8 units, 100% |
+| High bridges | Extra high bridges, manual limit, chance per slot, maximum length, maximum grade | On, 1, 75%, 65 units, 20% |
 | Bridge designs | A–E can each be disabled or weighted from 0 to 500. Zero excludes that family. | All allowed with weight 100 |
 
-Automatic counts use the generated floor size. Floors with 9–10 rooms allow one additional plateau, 11–12 allow two, and 13–15 allow three. The bridge cap is one below 13 rooms and two above that threshold. Manual limits allow 0–3 and 0–2 respectively. Terrain, reservations, chance and access checks can reduce either count to zero.
+Automatic counts use the generated floor size. Floors with 9–10 rooms allow one additional plateau, 11–12 allow two, and 13–15 allow three. The bridge cap is one below 13 rooms and two from 13 rooms onward. Manual limits allow 0–3 and 0–2 respectively. Terrain, reservations, chance and access checks can reduce either count to zero.
 
 **To restore the previous terrain, turn off Extra plateaus and use the full Apply action.** The rebuild removes both additions even if the bridge switch and all its weights remain on. Turning off only Extra high bridges keeps the new rooms. The mandatory high crossing, native elevated sites, stairs, river bridges, boats and original floor layout have independent rules.
 

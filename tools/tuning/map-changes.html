@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roughshod · Map changes</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:44px 20px;max-width:980px;background:#f6f1e7;color:#33281f;font:16px/1.5 system-ui,sans-serif}
+header{border-top:5px solid #aa502d;padding-top:14px;color:#8d3617;font-size:13px;font-weight:800;letter-spacing:2px}
+h1{font:700 clamp(32px,6vw,52px)/1.1 Georgia,serif;margin:14px 0}p{max-width:75ch}section{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 16px}
+label{flex:1;min-width:260px;padding:20px;background:#fffdf9;border:1px solid #d6c6b3;border-radius:8px;font-weight:700}
+input,small{display:block;font-weight:400;margin-top:8px;max-width:100%}button,input::file-selector-button{border:0;background:#215b52;color:white;padding:10px 15px;border-radius:5px;cursor:pointer;font:600 14px system-ui}
+button:disabled{opacity:.42;cursor:default}#message{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#2e2a26;color:#faf3e6;padding:20px;border-radius:8px;font:14px/1.7 monospace}
+footer{color:#695a4a;font-size:14px;border-top:1px solid #d6c6b3;margin-top:30px}
+</style>
+<header>ROUGHSHOD &nbsp; / &nbsp; GAME TUNING</header>
+<h1>Map changes</h1>
+<p>Choose a saved experiment to see what changed from your starting preset. Download a small diff for archiving. To restore it, select the same starting preset and open the diff in the second box.</p>
+<section>
+<label>1 &nbsp; Starting preset<input type="file" id="base" accept=".json"><small id="source"></small></label>
+<label>2 &nbsp; Edited preset or saved diff<input type="file" id="edit" accept=".json"><small>Choose a Game Tuning export or a diff from this page.</small></label>
+</section>
+<p id="message" role="status"></p>
+<button id="patch" disabled>Save diff</button>
+<button id="full" disabled>Save game preset</button>
+<pre id="preview" hidden></pre>
+<footer><p>In the game, use Esc → Game Tuning → Open with the <b>game preset</b>, then Apply. The diff requires this page and the original preset. Keep the world seed separately. Files stay on this computer.</p></footer>
+<script type="application/json" id="starter">null</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const base=byId('base'), edit=byId('edit'), patch=byId('patch'), full=byId('full');
+const initial=JSON.parse(byId('starter').textContent);
+function check(ok,msg){if(!ok)throw new Error(msg)}
+const plain=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
+const canonical=x=>JSON.stringify(sorted(x));
+async function digest(x){
+  const bytes=new TextEncoder().encode(canonical(x));
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function readFile(file){
+  check(file.size<=1024*1024,'Choose a smaller JSON file.');
+  return JSON.parse(await file.text());
+}
+function validate(p){
+  check(p?.format==='roughshod.overrides' && p.schema_version===3 && plain(p.base) &&
+        plain(p.settings?.view) && Array.isArray(p.settings.balance_patch),'Choose a version 3 Game Tuning export.');
+}
+function changes(a,b,path=[],result=[]){
+  if(canonical(a)===canonical(b))return result;
+  if(plain(a)&&plain(b)){
+    for(const key of new Set([...Object.keys(a),...Object.keys(b)])){
+      changes(Object.hasOwn(a,key)?a[key]:undefined,Object.hasOwn(b,key)?b[key]:undefined,[...path,key],result);
+    }
+  }else result.push(b===undefined?{path,remove:true}:{path,value:b});
+  return result;
+}
+function restore(a,ops){
+  check(Array.isArray(ops),'Invalid changes.');
+  const result=structuredClone(a);
+  for(const op of ops){
+    const path=op.path;
+    check(Array.isArray(path) && path.length>0 && path.length<=16 &&
+          ['settings','name'].includes(path[0]) &&
+          path.every(k=>typeof k==='string' && !['__proto__','constructor','prototype'].includes(k)),'Unsupported change.');
+    let obj=result;
+    for(const k of path.slice(0,-1)){
+      check(plain(obj) && Object.hasOwn(obj,k),'Invalid path.');
+      obj=obj[k];
+    }
+    check(plain(obj),'Invalid change.');
+    if(op.remove===true)delete obj[path.at(-1)];
+    else obj[path.at(-1)]=op.value;
+  }
+  return result;
+}
+function save(filename,obj){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+'\n'],{type:'application/json'}));
+  link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+let revision=0;
+async function review(){
+  const rev=++revision;
+  const message=byId('message'), preview=byId('preview');
+  patch.disabled=full.disabled=preview.hidden=true;
+  const start=base.files[0], file=edit.files[0];
+  byId('source').textContent=start?start.name:initial?'Using the included '+initial.name+' preset. Choose a file to change it.':'Choose your original game preset.';
+  message.textContent='Select both inputs to compare.';
+  if(!file || (!start&&!initial))return;
+  try{
+    const original=start?await readFile(start):initial;
+    validate(original);
+    const from=await digest(original);
+    let next=await readFile(file);
+    if(next.format==='roughshod.diff.v1'){
+      check(next.from===from,'This diff needs a different starting preset.');
+      const restored=restore(original,next.changes);
+      check(await digest(restored)===next.to,'The diff is damaged or incomplete.');
+      next=restored;
+    }
+    validate(next);
+    check(canonical(original.base)===canonical(next.base),'These experiments use different baselines. Choose their matching starting preset.');
+    const ops=changes(original,next);
+    const diff={format:'roughshod.diff.v1',from,to:await digest(next),changes:ops};
+    check(canonical(restore(original,ops))===canonical(next),'Cannot recreate this experiment.');
+    if(rev!==revision)return;
+    const stem=file.name.replace(/(\.diff)?\.json$/i,'');
+    message.textContent=ops.length?ops.length+' changed '+(ops.length===1?'field':'fields'):'These presets are identical.';
+    preview.textContent=ops.map(op=>op.path.join(' / ')+'  →  '+(op.remove?'default':JSON.stringify(op.value,null,2))).join('\n');
+    preview.hidden=patch.disabled=!ops.length;
+    full.disabled=false;
+    patch.onclick=()=>save(stem+'.diff.json',diff);
+    full.onclick=()=>save(stem+'.restored.json',next);
+  }catch(e){if(rev===revision)message.textContent=e.message}
+}
+base.onchange=edit.onchange=review;review();
+</script>
+</html>

@@ -2,6 +2,7 @@
 #include "core/Game.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "render/Renderer.hpp"
+#include "world/CanyonAppearance.hpp"
 #include "canyon_cliff_checks.hpp"
 
 namespace junction {
@@ -76,6 +77,21 @@ inline void hubExpedition(const std::filesystem::path &directory,const std::file
     game->seedText="715";
     draw("board");
     launch();
+    const auto &landscape=game->run->arena.canyon->basin()->landscape;
+    require(landscape.plateaus.enabled && landscape.plateaus.bridges && landscape.roomRelief==0 &&
+            game->visualSettings.creekStyles.openVistas,"hub enables plateau, bridge and vista generation");
+    const auto gds=BalancePreset::load(sourceAssetDirectory()/"gds/preset.json",defaultMechanics()->fingerprint());
+    const auto &player=game->run->player;
+    require(player.attributes.speed==gds.playerSpeed && player.attributes.tearsPerSecond==gds.tearsPerSecond &&
+            player.attributes.shotSpeed==gds.shotSpeed && player.attributes.rangeTiles==gds.rangeTiles &&
+            player.attributes.luck==gds.playerLuck && player.attributes.damage==gds.playerDamage &&
+            player.shotDamage==gds.playerDamage*CombatHealthUnitsPerSource && player.hp==6,
+            "fresh hub canyon starts with the GDS player and weapon settings");
+    const BalancePreset campaignDefaults{};
+    require(game->run->routeLengthScale==campaignDefaults.routeLengthScale &&
+            game->exhibition->population()==1 && game->balancePreset.seededBosses==campaignDefaults.seededBosses &&
+            game->balancePreset.sourceSacrificeRooms==campaignDefaults.sourceSacrificeRooms,
+            "hub retains campaign routes, population and room rules");
     draw("hub");
     game->update(Tick);
     key(KEY_M);require(game->canyonMap.open,"atlas opens");draw("map");
@@ -154,9 +170,12 @@ inline void hubExpedition(const std::filesystem::path &directory,const std::file
     game->missionMenu=true;
     game->perform(Action::ToggleCanyonRiver);
     game->setDefaultZoom(177);
+    game->setPlayerSpeed(.85f);
     launch();
+    require(game->run->player.attributes.speed==.85f,"selected speed takes precedence over GDS");
     require(std::abs(game->cameraZoomPercent()-177)<.01f && !game->visualSettings.canyonRiver,"board options");
     reopen();
+    require(game->run->player.attributes.speed==.85f,"resumed expedition retains selected speed");
     for(size_t attempt=1;attempt<=2;++attempt) {
         game->run->dead=true;
         game->perform(Action::RetryExpedition);

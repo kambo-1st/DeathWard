@@ -494,7 +494,7 @@ Json viewJson(const OverrideView &v) {
     if (v.creekStyles.windExposedPlateau) result["wind_exposed_plateau"]=true;
     if (v.creekStyles.ancientRuins) result["ancient_ruins"]=true;
     if (v.creekStyles.erodedSandstone) result["eroded_sandstone"]=true;
-    if (v.creekStyles.openVistas) result["open_vistas"]=true;
+    if (!v.creekStyles.openVistas) result["open_vistas"]=false;
     const auto &vista=v.creekStyles.vistas;
     if(vista.chance!=100)result["vista_chance"]=vista.chance;
     if(vista.scale!=VistaScale::Original)result["vista_scale"]=int(vista.scale);

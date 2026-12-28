@@ -7,6 +7,7 @@
 #include "world/FlightNavigation.hpp"
 #include "world/CanyonLandings.hpp"
 #include "world/CanyonAppearance.hpp"
+#include "world/plateau/Surface.hpp"
 #include "render/CanyonMapInk.hpp"
 #include "render/CanyonPassages.hpp"
 #include "render/CanyonCreekBend.hpp"
@@ -289,11 +290,11 @@ void edgeThrow(Arena arena) {
     arena.canyon.reset();
     check(!thrownStepClear(arena,start,start,radius,0),"other arenas retain original bounds");
 }
-Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9) {
+Simulation canyon(int seed,float scale,int minimum,int maximum,int count=9,CanyonLandscape landscape={}) {
     return Simulation(seed,1,{},MissionTheme::Canyon,true,false,WitnessAccount::None,0,
                  ExpeditionPacing::Compact,defaultMechanics(),scale,minimum,maximum,.26f,
                  true,1,true,true,true,true,true,true,1,1,MonstroTuning{},DukeTuning{},
-                 false,25,RoomPropsTuning{},true,true,false,true,true,true,count);
+                 false,25,RoomPropsTuning{},true,true,false,true,true,true,count,100,landscape);
 }
 void checkDryChannels(const Arena &a, const CanyonAppearance &view) {
     const CanyonPassages dry(a,view,PassageScenery::DryCreek);
@@ -750,12 +751,18 @@ void vistaDistribution(int first,int last) {
     }
 }
 
+// The original paired valleys need both of their outer clearings at ground level.
+Simulation vistaFixture(int seed,float scale,int minimum,int maximum) {
+    CanyonLandscape landscape;
+    landscape.plateaus.enabled=false;
+    return canyon(seed,scale,minimum,maximum,9,landscape);
+}
 void connectedValleys() {
     using Yard=CanyonHomestead;
     VistaSettings options;
     options.scale=VistaScale::Wide;
     for(int seed:{43,100,87,42,72}) {
-        const auto sim=canyon(seed,1.1f,7,9);
+        const auto sim=vistaFixture(seed,1.1f,7,9);
         const auto &a=sim.arena;
         const auto &view=*a.canyon->basin();
         options.join=false;
@@ -812,6 +819,18 @@ void connectedValleys() {
 }
 
 void openVistas() {
+    for(int seed:{34,72}) {
+        const auto sim=canyon(seed,1.1f,7,9);
+        const auto &a=sim.arena;
+        const auto *routes=highRoutes::get(a);
+        check(routes && routes->lifted(5),"missing default plateau in room 6");
+        const auto sites=CanyonVista::plan(a,*a.canyon->basin(),{});
+        if(seed==34)
+            check(routes->links.size()==1 && sites.size()==1 && sites.front().room==4,
+                  "default bridge and vista should coexist with the plateau");
+        else
+            check(sites.empty() && routes->links.empty(),"raised room must not retain its ground-level vista");
+    }
     connectedValleys();
     // Opposite windings must agree on every new ledge crossing. A gap
     // between sectors would expose the hidden plane beneath the wash.
@@ -842,7 +861,7 @@ void openVistas() {
     check(library[Yard::Windmill].triangles.size()==1913 && library[Yard::Rotor].triangles.size()==356,
           "incomplete Western wind pump");
     {
-        const auto sim=canyon(5,1.5f,10,10);
+        const auto sim=vistaFixture(5,1.5f,10,10);
         const auto &a=sim.arena;
         const auto &v=*a.canyon->basin();
         VistaSettings settings;
@@ -869,7 +888,7 @@ void openVistas() {
     int openings=0, fallback=0, cabins=0, barns=0;
     for (int seed:{2,42,72,34,10}) for (int scale:{75,110,150}) {
         const int lo=scale==75?5:scale==150?10:7, hi=scale==110?9:lo;
-        const auto sim=canyon(seed,scale*.01f,lo,hi);
+        const auto sim=vistaFixture(seed,scale*.01f,lo,hi);
         const auto &a=sim.arena;
         const auto &v=*a.canyon->basin();
         checkVistaDistribution(a,v,CanyonVista::plan(a,v,{}));

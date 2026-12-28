@@ -1,5 +1,26 @@
 # Roughshod autoplay and balance experiments
 
+## M01 · Canyon population, 28 December 2026
+
+Fresh canyon launches from the campaign board use the GDS movement and shooting settings. The hub retains campaign routes, pacing and encounters. Explicit and remembered presets take priority. The exhibition still uses four copies and the standalone canyon default remains one copy. See [map tuning and saving changes](short_development_mode.md#map-tuning-without-restarting).
+
+The pilot used the main Linux game in headless mode, one floor per attempt, with regular player stats and the standard development canyon. It used 110% room scale, 26% connection length and nine rooms. Extra plateaus, high bridges and open vistas were off. Current M01 launchers enable all three by default. The room generator differs from the original exhibition map. Test the final campaign layouts again before selecting a default.
+
+| Ordinary enemy copies | Beginner clears | Average clears | Expert clears | Total clears | Deaths | Room timeouts | Reached boss |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1× | 15 | 20 | 20 | 55/60 | 5 | 0 | 57 |
+| 2× | 9 | 15 | 18 | 42/60 | 18 | 0 | 43 |
+| 3× | 8 | 10 | 16 | 34/60 | 26 | 0 | 34 |
+| 4× | 5 | 7 | 7 | 19/60 | 31 | 10 | 19 |
+
+Each profile played seeds 42, 72, 715, 4, 20, 7, 33, 34, 35, 9 and 101 through 110 with behavior seed 1 and balanced risk. The 1×/2× and 3×/4× trials matched layouts and player starts in every pair. A further 1×/3× comparison on all 20 maps checked the two batches against each other. The 40 repeated average-profile results agreed and are excluded from the totals. All 140 pairs passed technical validation. The first batch resumed with four completed pairs after a worker priority change.
+
+Try **2×** first. On seed 72 the average bot cleared at 1× and 2× and died at 3× and 4×. All profiles are synthetic. At 4× the 120-second bot limit interrupted combat on seeds 7, 9, 33, 34 and 42. Inspect the traces before attributing these timeouts to enemy health or changing any combat stat.
+
+- Open `E:\Roughshod\tuning\M01\Density.html` for the interactive breakdown and `E:\Roughshod\tuning\M01\Live rendering.html` for the one-session render check. The restored frame matched the original outside the FPS counter.
+- `E:\Roughshod\tuning\M01\Checks\Runs.zip` contains the three experiments, manifests, per-room records and raw inputs. The launchers in the parent M01 directory use independent saves.
+- To repeat the pilot with the original terrain switches, run `/home/kambo/workspace/DeathWard/build/deathward --headless --experiment /mnt/e/Roughshod/tuning/M01/Checks/Terrain-defaults/Previous/Presets/Compare-1-2.json --workers 4 --cpu-percent 95 --output /mnt/e/Roughshod/tuning/M01/repeats`. Substitute `Compare-3-4.json` or `Compare-1-3.json` for the other comparisons.
+
 **Status — later-floor combat, 19 December 2026.** A01 and the headless runner are playable. A02 and A03 cover ordinary open and locked trails, canoes, visible free pickups, first-floor walk-up shops, inventory dynamite, three active items, treasure choices, boss rewards and a real floor transition. A04 and A05 support resuming paired experiments and browsing the recorded inputs for each attempt. Linux can distribute pairs across up to four local processes. Windows runs one at a time. A06 can play a selected number of floors or continue through the expedition. The [first multi-floor checks](autoplay/floors/README.md) include two four-floor victory fixtures. The [combat update](autoplay/targeting/README.md) covers moving targets, fleeing spawners, closed hatches, supplied bombs, exposed armor and overlapping door prompts. Reliable full expeditions with ordinary stats and human calibration remain open.
 
 ## Next steps

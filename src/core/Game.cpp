@@ -460,9 +460,15 @@ void Game::launch(bool freeMission) {
         visualSettings.canyonRiver=!exhibition->overrides || exhibition->overrides->canyonRiver;
     auto preset=nextBalancePreset.value_or(BalancePreset{1,defaultMechanics()->fingerprint()});
     if(fromHub && !nextBalancePreset) {
-        // Match the shipped canyon framing and room sizes without importing
-        // booth combat balance, visitor resets or a fixed demonstration seed.
+        // Share the GDS player and weapon baseline with canyon development.
+        // Campaign pacing, routes, encounters and rewards remain independent.
         const auto defaults=BalancePreset::load(sourceAssetDirectory()/"gds/preset.json",preset.mechanicsFingerprint);
+        preset.playerSpeed=defaults.playerSpeed;
+        preset.tearsPerSecond=defaults.tearsPerSecond;
+        preset.shotSpeed=defaults.shotSpeed;
+        preset.rangeTiles=defaults.rangeTiles;
+        preset.playerDamage=defaults.playerDamage;
+        preset.playerLuck=defaults.playerLuck;
         preset.defaultZoomPercent=defaults.defaultZoomPercent;
         preset.roomSizeScale=defaults.roomSizeScale;
         preset.roomMinHalfTiles=defaults.roomMinHalfTiles;

@@ -69,7 +69,7 @@ struct CreekStyles {
     bool prospector = true;
     bool overnightCamp = true;
     bool wateringStop = true;
-    bool openVistas = false;
+    bool openVistas = true;
     VistaSettings vistas;
     bool cactusValley = false;
     bool dryRiverBasin = false;
@@ -254,7 +254,7 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
                         !v.defaultLife() ? 26 :
                         settings.creekStyles.cactusValley ? 25 :
                         v != VistaSettings{} ? 24 :
-                        settings.creekStyles.openVistas ? 23 :
+                        !settings.creekStyles.openVistas ? 23 :
                         !settings.creekStyles.wateringStop ? 22 :
                         !settings.creekStyles.overnightCamp ? 21 :
                         !settings.creekStyles.prospector ? 20 :

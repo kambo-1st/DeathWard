@@ -4,9 +4,9 @@ The floor should feel like a journey through one landscape. Keep the rooms for e
 
 This plan records the 21–22 December 2026 brainstorm and the work that followed it. The original starting point was **A + B + C**. The order below is a recommendation. Unfinished ideas still need a separate decision before implementation.
 
-## Optional plateaus and high bridges · 27 December 2026
+## Canyon defaults · 28 December 2026
 
-The [plateau integration and test report](plateau_integration.md) covers the new opt-in terrain, the five timber designs, the underpass check and the original-game comparison. The main canyon generator keeps both additions disabled by default. The [matched views](/mnt/e/Roughshod/canyon-transfer/plateau-integration/Compare.html) are available at `E:\Roughshod\canyon-transfer\plateau-integration\Compare.html`.
+The [plateau integration and test report](plateau_integration.md) covers the five timber designs, the underpass check and the original-game comparison. Extra plateaus, extra high bridges and open vistas now start enabled. The earlier studies below describe the defaults at the time of each review. The [matched views](/mnt/e/Roughshod/canyon-transfer/plateau-integration/Compare.html) are available at `E:\Roughshod\canyon-transfer\plateau-integration\Compare.html`.
 
 ## Visual checkpoint · 27 December 2026
 
@@ -24,7 +24,7 @@ The [separate Dust Devils transfer](dust_devils_transfer.md#what-remains) covers
 | 2 | [B. Continuous geological formations](#b-continuous-geological-formations) | Very high | Medium | Shared ridges, shelves and gullies in game. [Matched route and camera views](#canyon-review--26-december-2026) are ready for a visual check. |
 | 3 | [C. Natural transitions](#c-natural-transitions-between-rooms) | Very high | Medium | C1 and C3 rejected. C2 active with approved landslides and alternating A+ and B creek beds. C4 Wind arch A is active and switchable on generated floors. |
 | 4 | [F. Environmental continuity](#f-environmental-continuity) | High | Low | F1 plants, F2 stones, F3 continuous creeks and [F4 mine approaches](#f4-mine-approaches) are on and independently switchable. [Wagon wreck and flood debris](#wagon-wreck-and-flood-debris) accepted. [Prospector’s wash](#riverbank-washing-station) accepted. [Last night’s camp](#last-nights-camp) accepted. [Watering stop](#watering-stop) accepted. |
-| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors at `6471ae9b`. [Wider, connected valleys](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) accepted. Open vistas remains off by default. |
+| 5 | [E. Open vistas](#e-open-vistas) | Very high | Medium | Five landscapes and E6 Signs of life are integrated. E7 was removed and E8 stays off by request. E9 offers three sizes and a single ranch windmill. E10 measured 700 floors at `6471ae9b`. [Wider, connected valleys](/mnt/e/Roughshod/canyon-transfer/vista-join/Compare.html) accepted. Open vistas is on by default. |
 | 6 | [D. Geographical identities](#d-geographical-identities) | High | Low | D1 Cactus Valley accepted, off by default. D2 Dry river basin accepted, off by default. D3 removed. D4 Collapsed canyon accepted and on by default. D5 and D6 skipped and off. D7 Abandoned frontier settlement accepted and on by default. D8 skipped and off. D9 skipped. D10 declined and off. |
 | 7 | [G. Subtle elevation within ordinary rooms](#g-subtle-elevation-within-ordinary-rooms) | High | High | Keep G1 at 0%. Ordinary interiors stay flat. Higher strengths remain available for experiments. |
 
@@ -869,7 +869,7 @@ Start a short development expedition with seed 3 for Temple Pass or seed 72 for 
 | View → Scenery → Abandoned frontier settlement | On | Apply live and export. Requires a dry shelf for both structures. |
 | View → Scenery → Ancient ruins | Off | Apply live and export. Requires a separate dry shelf with solid footing. |
 | View → Scenery → Wind-exposed plateau | Off | Apply live and export. Requires a generated elevated room. |
-| View → Scenery → Open vistas | Off | Apply live and export. The creek valley requires a suitable outer wall. |
+| View → Scenery → Open vistas | On | Apply live and export. The creek valley requires a suitable outer wall. |
 | View → Vista scenes → Vista chance | 100% | Apply live and export. One seeded threshold per floor, from 1 to 100. Set 0% to close every overlook. |
 | View → Vista scenes → Vistas per floor | 2 | Apply live and export. A cap of 1 keeps the first suitable site. |
 | View → Vista scenes → Valley scale | Original | Apply live and export. Wide keeps the original valley depth. |
