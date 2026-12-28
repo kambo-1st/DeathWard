@@ -71,7 +71,8 @@ struct OverrideView {
             for (bool enabled:creekStyles.vistas.enabled)key+=std::to_string(enabled);
             const auto &v=creekStyles.vistas;
             if(v.chance!=100)key+="/vista-chance-"+std::to_string(v.chance);
-            if(v.join)key+="/join-vistas";
+            if(!v.join)key+="/separate-vistas";
+            if(!v.openBanks)key+="/enclosed-banks";
             if(v.scale!=VistaScale::Original)key+="/vista-scale-"+std::to_string(int(v.scale));
             if(v.ridges)key+="/ridges";
             if (!v.defaultLife())

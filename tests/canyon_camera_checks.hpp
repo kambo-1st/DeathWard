@@ -583,6 +583,15 @@ struct CanyonCameraChecks {
             require(game->run.get()==&sim && sim.arena.canyon==terrain && scene.hasVista() &&
                     distance(scene.vistas_.front().lip,initialLip)==0,"activity moved the vista or player floor");
         };
+        const auto initialPosition=sim.player.position;
+        const float initialReach=scene.vistas_.front().reach();
+        toggle("view.vista_open_banks",false);
+        require(!scene.vistas_.front().openBanks && scene.vistas_.front().reach()==CanyonVista::Reach &&
+                scene.vistas_.front().halfWidth()==CanyonVista::Width,"old vista shape not restored");
+        toggle("view.vista_open_banks",true);
+        require(scene.vistas_.front().openBanks && scene.vistas_.front().reach()==initialReach &&
+                distance(sim.player.position,initialPosition)==0 && scene.vistaShadows_[0].depth.id &&
+                scene.creeks_[0].details.vertexCount,"wider banks lost the player, shadow or creek");
         auto atHearth=[&]{
             BeginDrawing();
             renderer->drawWorld(sim,camera,false,0,0,0,false,0,1.25);
@@ -664,6 +673,7 @@ struct CanyonCameraChecks {
         game->enableCanyonExpedition(true,60);
         profile=game->currentOverrides();
         profile.setValue("view.open_vistas",1);
+        profile.setValue("view.vista_join",0);
         for(auto id:{"view.vista_cabin","view.vista_canyon","view.vista_mine"})profile.setValue(id,0);
         game->applyOverrides(profile,game->overrideEditRevision());
         game->updateCamera(10);

@@ -48,6 +48,9 @@ struct CanyonVista {
     VistaScale scale=VistaScale::Original;
     std::optional<CanyonValley> valley{};
     float joinedX=0;
+    bool openBanks=false;
+    // Extra rock available beyond the original walls, in unscaled vista units.
+    float flank=0, retreat=0;
     static constexpr float Width = 24, Reach = 41;
     // Keep room, player and prop coordinates in world units. The valley
     // expands from the far edge of the rim, never through the player.
@@ -56,12 +59,15 @@ struct CanyonVista {
                scale==VistaScale::Wide ? 1.125f : 1.f;
     }
     float along(float z) const { return z<=2 || span()==1 ? z : 2+(z-2)*span(); }
-    float halfWidth() const { return Width*span(); }
-    float reach() const { return along(Reach); }
+    float halfWidth() const { return (Width+flank)*span(); }
+    float reach() const { return along(Reach+retreat); }
     Box opening() const { return {{-halfWidth(),0,1.8f},{halfWidth(),0,reach()}}; }
     float waterEdge() const { return 20*span(); }
+    float flare(float z) const {
+        return flank*(.4f+.6f*fade(0,14,z));
+    }
     float widthAt(float z) const {
-        return std::min(16.f*std::max(1.f,span())+.55f*std::max(0.f,z),halfWidth());
+        return std::min(16.f*std::max(1.f,span())+.55f*std::max(0.f,z)+span()*flare(z/span()),halfWidth());
     }
 
     Vector3 across() const { return {-outward.z,0,outward.x}; }
@@ -96,76 +102,14 @@ struct CanyonVista {
         return 1+int(draw()*100);
     }
 
-    static std::vector<CanyonVista> plan(const Arena &arena, const CanyonAppearance &view,
-                                         const VistaSettings &settings) {
-        if(!settings.valid() || settings.chance<floorRoll(arena.visualSeed))return {};
-        std::vector<VistaKind> kinds;
-        for(size_t i=0;i<settings.enabled.size();++i)
-            if(settings.enabled[i])kinds.push_back(VistaKind(i));
-        if(kinds.empty())return {};
-        std::vector<CanyonVista> result;
-        CliffRandom rng{uint32_t(arena.visualSeed)^0x56495335u};
-        if (!arena.isCanyonFloor() || arena.roomCount() <= 5 || !view.parameters.enabled ||
-            !view.crossing || view.triangles.empty()) return {};
-        const auto &grid = view.surface;
-        struct Candidate { float cost; CanyonVista vista; };
-        std::vector<Candidate> options;
-        for (int i=1;i<arena.roomCount();++i) {
-            const auto &r=arena.rooms[i];
-            if (r.secret || r.center.y>1 || (r.kind!=RoomKind::Combat && r.kind!=RoomKind::Empty)) continue;
-            // Prefer a broad opening facing away from the standard camera.
-            // Find the actual rim instead of using the configured room radius.
-            for (int turn : {0,-1,1,-2,2,-3,3,-4,4}) {
-                const float angle=Pi*(.25f+turn/16.f);
-                const Vector3 dir{-std::cos(angle),0,-std::sin(angle)};
-                Vector3 p=horizontal(r.center);
-                const float limit=planarDistance(r.center,r.bounds.max)+4;
-                float radius=0;
-                for (; radius<limit && view.insideSurvey(p);radius+=.25f) p=add(p,mul(dir,.25f));
-                if (radius>=limit || radius<8) continue;
-                CanyonVista v{i,p,dir,float((arena.visualSeed ^ (i*7127u))%628)*.01f};
-                if (!v.clear(arena,grid)) continue;
-                float score=std::abs(turn)*.7f;
-                bool ok=true;
-                for (float x : {-6.f,-3.f,0.f,3.f,6.f}) {
-                    auto near=v.world({x,0,-4});
-                    if (view.height(near.x,near.z)>.1f || !view.insideSurvey(near)) ok=false;
-                    auto edge=v.world({x,0,1.35f});
-                    if (view.height(edge.x,edge.z)<.55f || view.insideSurvey(edge)) ok=false;
-                    auto at=v.world({x,0,0});
-                    score+=.17f*view.height(at.x,at.z);
-                }
-                if (!ok || arena.blocked(v.world({0,.85f,-2.5f}),.55f)) continue;
-                options.push_back({score,v});
-            }
-        }
-        std::stable_sort(options.begin(),options.end(),[](auto &a,auto &b){return a.cost<b.cost;});
-        for (const auto &candidate : options) {
-            // The rectangular cut in the hidden sand plane must be covered
-            // entirely by unbroken rock, including its jittered triangle edges.
-            const auto &v=candidate.vista;
-            if(std::any_of(result.begin(),result.end(),[&](const auto &other){return !v.separate(other);}))
-                continue;
-            if (v.solid(view)) {
-                const auto pick=std::min(size_t(rng()*kinds.size()),kinds.size()-1);
-                result.push_back(v);
-                result.back().kind=kinds[pick];
-                result.back().ridges=settings.ridges;
-                kinds.erase(kinds.begin()+pick);
-                if(int(result.size())>=settings.limit || kinds.empty())break;
-            }
-        }
-        // Resolve sizes only after choosing the original sites. A wider
-        // valley must never displace another overlook or alter the seed.
-        resize(result,settings.scale,arena,view);
-        if(settings.join && result.size()==2)connect(result,arena,view);
-        return result;
-    }
+    static std::vector<CanyonVista> plan(const Arena &arena,const CanyonAppearance &view,
+                                         const VistaSettings &settings);
 
     bool solid(const CanyonAppearance &view) const;
     static void resize(std::vector<CanyonVista> &sites,VistaScale selection,
                        const Arena &arena,const CanyonAppearance &view);
     static void connect(std::vector<CanyonVista> &sites,const Arena &arena,const CanyonAppearance &view);
+    static void widen(std::vector<CanyonVista> &sites,const Arena &arena,const CanyonAppearance &view);
 
     // Reject the whole site if a route, another room, a hidden entrance
     // or either river type needs this part of the outer wall.
@@ -235,9 +179,12 @@ struct CanyonVista {
         const float z=q.z<=2 || span()==1 ? q.z : 2+(q.z-2)/span();
         const float x=q.x/std::lerp(1.f,span(),fade(0,10,z));
         const float wave=std::sin(x*.48f+phase)+.44f*std::sin(z*.72f-x*.84f+phase);
-        const float width=std::clamp(14.7f+.55f*z,13.f,22.45f);
-        const float weight=fade(-6,-1,z)*(1-fade(31,40,z))*
-            (1-fade(width-4.9f,width,std::abs(x)+wave));
+        const float width=openBanks ? bankWidth(x,z) : std::clamp(14.7f+.55f*z,13.f,22.45f);
+        const float sweep=openBanks ? .64f+.36f*std::sin(.19f*x+phase+.07f*z) : 0;
+        const float back=z-(3.4f+retreat)*sweep*fade(18,29+retreat,z);
+        const float shoulder=openBanks ? std::lerp(3.4f,6.f,fade(8,21,z)) : 4.9f;
+        const float weight=fade(-6,-1,z)*(1-fade(31+retreat*sweep,40+retreat*sweep,z))*
+            (1-fade(width-shoulder,width,std::abs(x)+wave));
         if (weight<=0) return y;
         const float roll=std::sin(x*.23f+phase);
         const float rim=.45f+.08f*wave+.07f*roll;
@@ -249,28 +196,50 @@ struct CanyonVista {
         const bool yard=kind==VistaKind::Ranch || kind==VistaKind::Cabin;
         const float recess=scale==VistaScale::Intimate && yard ?
             2.45f*(1-fade(4,11,std::abs(x-5.6f*bankSide()))) : 0;
-        const float bank=z-26.8f-1.64f*roll-.82f*wave-recess;
+        const float bank=back-26.8f-1.64f*roll-.82f*wave-recess;
         const float slot=x-2.f*std::sin(z*.42f+phase)-.39f*wave;
         const float far=bank-4.f*(1-fade(1,8,std::abs(slot)))*fade(1,9,bank);
         // Ease the shoulder before the first drop. A sharp change here
         // folds the small triangles of the original rim into a false ridge.
         const float u=std::clamp((verge-1.6f)/2.4f,0.f,1.f);
         const float slope=1.2f*u*u+std::max(0.f,verge-4.f);
-        const float depth=std::min(slope/6.9f,1-far/9.3f);
-        const float cut=std::clamp(depth,0.f,1.f)*(1-fade(17.5f,21.f,std::abs(x)));
+        const float depth=std::min(slope/(openBanks?5.4f:6.9f),1-far/9.3f);
+        const float side=openBanks ? sideWall(x,z,width,wave) : fade(17.5f,21.f,std::abs(x));
+        const float cut=std::clamp(depth,0.f,1.f)*(1-side);
         // A flat bed keeps the room's sand free of tall, thin rock facets.
         float target=std::lerp(rim,bed(),cut)+std::max(0.f,far-9.3f)*1.6f;
         if(kind==VistaKind::Mine) {
             // A steep rock face directly behind the boarded tunnel.
-            const float wall=fade(20.1f,22.4f,z)*(1-fade(3.2f,7.f,std::abs(x-bankSide()*2.2f)+.28f*wave));
+            const float drift=openBanks ? .48f*std::max(0.f,z-23.f) : 0;
+            const float wall=fade(20.1f,22.4f,z)*(1-fade(3.2f,7.f,std::abs(x-bankSide()*(2.2f+drift))+.28f*wave));
             target=std::max(target,bed()+(6.75f+.39f*wave)*wall);
         } else if(kind==VistaKind::Canyon) {
             // An incised meander flanked by broad benches of sandstone.
             const float bend=z-17.7f-3.1f*std::sin(.26f*x+phase)-.6f*wave;
-            target=std::max(target,bed()+depthScale()*6.2f*fade(2.4f,6.6f,std::abs(bend)));
+            // A second winding bench leads the eye into the newly exposed
+            // back country instead of stretching one flat shelf to the wall.
+            const float terrace=openBanks ? 5.2f*fade(27,35,z)*fade(0,4,bend-10-3.1f*roll+.76f*wave) : 0;
+            target=std::max(target,bed()+depthScale()*(6.2f*fade(2.4f,6.6f,std::abs(bend))+terrace));
         }
-        if(ridges)target=ridgeHeight(target,x,z,wave);
+        if(ridges)target=ridgeHeight(target,x,back,wave);
         return std::lerp(y,std::min(y,target),weight);
+    }
+
+    float bankWidth(float x,float z) const;
+    float sideWall(float x,float z,float width,float wave) const;
+
+    // Pockets of fallen stone and scrub near the toes of the new cliffs.
+    // The positions stay in local units until the terrain contact query.
+    template<class Emit> void banks(Emit emit) const {
+        if(retreat>=3) {
+            emit(-bankSide()*6,26.f+.22f*retreat);
+            emit(bankSide()*3.5f,26.8f+.17f*retreat);
+            emit(-bankSide()*11,26.f+.51f*retreat);
+        }
+        if(flank>=6)for(float side:{-1.f,1.f}) {
+            emit(side*(15+.6f*flank),22.2f+side*1.6f);
+            if(!hasWater() || flank>=10)emit(side*(15+.45f*flank),11.f);
+        }
     }
 
     // Follow the same ledges and colours as the main basin. Split the
@@ -378,6 +347,14 @@ struct CanyonVista {
         spire(0,-side*14.1f,11.1f,.35f,.25f,-6.2f,-.67f);
         spire(1,-side*11.6f,11.3f,.21f,.19f,-8.5f,-.82f);
 
+        if(retreat>=6) {
+            const float far=29.f+.44f*retreat;
+            spire(1,-side*7.4f,far,.44f,.38f,-1.7f,.63f);
+            spire(0,-side*4.4f,far-1.4f,.26f,.26f,-4.8f,.3f);
+        }
+        if(flank>=10)
+            spire(0,side*(15+.66f*flank),21.f,.35f,.31f,-3.3f,-.42f);
+
         if(kind==VistaKind::Canyon) {
             spire(0,side*7.7f,23.5f,.34f,.3f,-6.8f,.3f);
             spire(1,side*4.8f,19.5f,.19f,.17f,-10.65f,-.46f);
@@ -435,6 +412,12 @@ struct CanyonVista {
             const float z=.95f+.9f*float(rng());
             scatter(px,z,(i?.15f:.42f)+.23f*float(rng()),true);
         }
+        banks([&](float x,float z) {
+            for(int i=0;i<16;++i) {
+                const float dx=4.f*float(rng())-2, dz=3.f*float(rng())-1.5f;
+                scatter(x+dx,z+dz,(i<2?.83f:.17f)+.33f*float(rng()));
+            }
+        });
         return part;
     }
 };

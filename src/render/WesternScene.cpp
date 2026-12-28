@@ -1207,8 +1207,8 @@ void WesternScene::prepareLighting(const Camera3D &camera,
             Matrix projection{};
             auto &shadow=vistaShadows_[i];
             const auto &site=vistas_[i];
-            const auto focus=site.world({0,-4*site.depthScale(),site.along(19)});
-            const float span=site.valley ? 108.f : 72.f*std::max(1.f,site.span());
+            const auto focus=site.world({0,-4*site.depthScale(),site.along(19+site.retreat*.5f)});
+            const float span=site.valley ? 108.f : std::max(72.f, (72.f+std::max(2*site.flank,site.retreat))*site.span());
             shadow=lighting_.bakeLandscape(focus,span,projection,[&](Shader depth) {
                 auto material=terrainMaterial_;
                 material.shader=depth;

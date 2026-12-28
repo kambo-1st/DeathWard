@@ -424,6 +424,7 @@ int main(int argc,char**argv){
            "closed cliffs survive saving with otherwise default visual preferences");
  }
  check(original.value("view.vista_limit")==2 && original.value("view.vista_ridges")==0 &&
+       original.value("view.vista_open_banks")==1 && original.value("view.vista_join")==1 &&
        original.value("view.vista_chance")==100 && original.json().find("vista_")==std::string::npos,
        "default vista options stay sparse");
  for(int chance:{0,1,37,99,100}) {
@@ -501,13 +502,15 @@ int main(int argc,char**argv){
  check(original.value("view.vista_scale")==0,"old presets keep the original valley size");
  for (int scale=0;scale<=4;++scale) {
      auto trial=original;
-     trial.setValue("view.vista_join",scale!=0);
+     trial.setValue("view.vista_join",scale>1);
+     trial.setValue("view.vista_open_banks",scale%2);
      trial.setValue("view.vista_scale",scale);
      check(OverrideProfile::parse(trial.json())==trial && !viewGame.overridesNeedRebuild(trial),
            "valley scale must survive export and apply live");
      auto prefs=viewGame.visualSettings;
      trial.view->applyVisuals(prefs);
-     check(saveVisualSettings(dir/"depth.cfg",prefs) && loadVisualSettings(dir/"depth.cfg")==prefs,
+     check(prefs.creekStyles.vistas.openBanks==bool(scale%2) && prefs.creekStyles.vistas.join==(scale>1) &&
+           saveVisualSettings(dir/"depth.cfg",prefs) && loadVisualSettings(dir/"depth.cfg")==prefs,
            "valley scale preference did not round trip");
  }
  for(double bad:{-1.,1.5,5.}) {
@@ -580,7 +583,7 @@ int main(int argc,char**argv){
  for(const char *id:{"view.creek_erosion","view.creek_dried_mud","view.dry_lakes","view.mountain_passes","view.riverbank_trails","view.wind_arch","view.riverbank_plants",
                      "view.cliff_stones","view.riverbank_stones","view.continuous_creeks","view.mine_approach",
                      "view.wagon_wreck","view.flood_debris","view.prospector","view.overnight_camp","view.watering_stop","view.open_vistas","view.cactus_valley","view.dry_river_basin","view.collapsed_canyon","view.desert_oasis","view.eroded_sandstone","view.abandoned_settlement","view.ancient_ruins","view.wind_exposed_plateau",
-                     "view.vista_cabin","view.vista_ranch","view.vista_mine","view.vista_oasis",
+                     "view.vista_open_banks","view.vista_cabin","view.vista_ranch","view.vista_mine","view.vista_oasis",
                      "view.vista_canyon","view.vista_ridges","view.vista_eagle","view.vista_chimney","view.vista_horses",
                   "view.vista_windmill","view.vista_campfire"}) {
      rejects([&]{v.setValue(id,2);},"creek switches are boolean");

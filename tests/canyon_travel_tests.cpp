@@ -707,17 +707,31 @@ void checkVistaDistribution(const Arena &arena,const CanyonAppearance &view,
         if(i)check(site.kind!=sites.front().kind && site.separate(sites.front()),
                    "duplicate or overlapping landscapes");
     }
+    // A cap of one or a single enabled kind always follows the independent
+    // planner, even on a floor where choosing a pair moves the first lip.
+    options.join=false;
+    const auto independent=CanyonVista::plan(arena,view,options);
+    if(sites.size()==2 && sites[0].valley) {
+        check(sites[1].valley && sites[0].valley->safe(arena,view) &&
+              sites[0].bed()==sites[1].bed(),"invalid paired site");
+    } else {
+        check(sites.size()==independent.size(),"pair search lost an independent vista");
+        for(size_t i=0;i<sites.size();++i)
+            check(same(sites[i],independent[i]),"pair fallback moved an overlook");
+    }
+    options.join=true;
     options.limit=1;
     const auto one=CanyonVista::plan(arena,view,options);
-    check(one.size()==std::min(size_t(1),sites.size()) &&
-          (one.empty() || same(one.front(),sites.front())),"cap changed first vista");
+    check(one.size()==std::min(size_t(1),independent.size()) &&
+          (one.empty() || (same(one.front(),independent.front()) && !one.front().valley)),
+          "cap changed first independent vista");
     options.limit=2;
     options.enabled.fill(false);
     check(CanyonVista::plan(arena,view,options).empty(),"closed selection exposed a valley");
-    if(!sites.empty()) {
-        options.enabled[size_t(sites.front().kind)]=true;
+    if(!independent.empty()) {
+        options.enabled[size_t(independent.front().kind)]=true;
         const auto single=CanyonVista::plan(arena,view,options);
-        check(single.size()==1 && same(single.front(),sites.front()),"single scene repeated or moved");
+        check(single.size()==1 && same(single.front(),independent.front()),"single scene repeated or moved");
     }
 }
 
@@ -776,6 +790,7 @@ void connectedValleys() {
                   distance(site.lip,old[i].lip)==0 && site.scale==old[i].scale &&
                   site.bed()==old[i].bed(),"a shared valley changed an existing site");
             check(site.valley.has_value()==(seed==43 || seed==100),"wrong shared valley eligibility");
+            check(site.openBanks==!site.valley,"independent cut through a shared valley");
         }
         if(sites.size()!=2 || !sites.front().valley)continue;
         const auto &link=*sites.front().valley;
@@ -818,6 +833,47 @@ void connectedValleys() {
     }
 }
 
+void preferredVistaPairs() {
+    // Default plateaus, bridges and room sizing. The independent planner
+    // has one opening on 10 and 55, and two unrelated ones on 56.
+    for(int seed:{10,55,56}) {
+        const auto sim=canyon(seed,1.1f,7,9);
+        const auto &a=sim.arena;
+        const auto &view=*a.canyon->basin();
+        VistaSettings settings;
+        settings.join=false;
+        const auto old=CanyonVista::plan(a,view,settings);
+        check(old.size()==(seed==56 ? 2 : 1) && !old.front().valley,"independent controls changed");
+        const auto sites=CanyonVista::plan(a,view,{});
+        checkVistaDistribution(a,view,sites);
+        check(sites.size()==2 && sites[0].valley && sites[1].valley &&
+              sites[0].room!=sites[1].room && !sites[0].openBanks && !sites[1].openBanks,
+              "failed to prefer a connected pair");
+        const auto &link=*sites[0].valley;
+        check(link.river && sites[0].hasWater() && sites[1].hasWater(),"paired creek missing");
+        auto floorAt=[&](Vector3 p) {
+            const auto &site=sites[sites[1].covers(p)?1:0];
+            const auto q=site.local(p);
+            auto hit=site.contact(view,q.x,q.z);
+            check(hit.hit && std::abs(hit.point.y-site.bed())<.05f,"break across shared valley floor");
+        };
+        for(float d=0;d<link.length;d+=.25f)floorAt(link.position(d));
+        const auto rows=CanyonHomestead::riverRows(sites[link.source],sites[1-link.source]);
+        for(size_t i=1;i<rows.size();++i) {
+            const auto &l=rows[i-1],&r=rows[i];
+            const auto forward=sub(r.p,l.p);
+            check(length(forward)<1.25f && Vector3CrossProduct(forward,r.half).y>0 &&
+                  Vector3CrossProduct(forward,l.half).y>0,"folded stream at a paired vista");
+            if(link.covers(r.p))floorAt(r.p);
+        }
+        settings.join=true;
+        settings.enabled={false,false,true,false,true};
+        auto incompatible=CanyonVista::plan(a,view,settings);
+        check(incompatible.size()==old.size() && !incompatible[0].valley,
+              "joined mine and deep canyon at unequal depths");
+    }
+}
+
 void openVistas() {
     for(int seed:{34,72}) {
         const auto sim=canyon(seed,1.1f,7,9);
@@ -825,13 +881,34 @@ void openVistas() {
         const auto *routes=highRoutes::get(a);
         check(routes && routes->lifted(5),"missing default plateau in room 6");
         const auto sites=CanyonVista::plan(a,*a.canyon->basin(),{});
-        if(seed==34)
+        if(seed==34) {
             check(routes->links.size()==1 && sites.size()==1 && sites.front().room==4,
                   "default bridge and vista should coexist with the plateau");
-        else
+            const auto &view=*a.canyon->basin();
+            VistaSettings compact;
+            compact.openBanks=false;
+            const auto prior=CanyonVista::plan(a,view,compact);
+            const auto &site=sites.front();
+            check(prior.size()==1 && prior.front().kind==site.kind && prior.front().room==site.room &&
+                  distance(prior.front().lip,site.lip)==0 && distance(prior.front().outward,site.outward)==0 &&
+                  prior.front().bed()==site.bed(),"widening moved a single overlook");
+            const auto &old=prior.front();
+            check(!old.openBanks && old.halfWidth()==24 && old.reach()==41 && site.openBanks &&
+                  site.clear(a,view.surface) && site.solid(view),"unsafe or irreversible larger cut");
+            int before=0,after=0;
+            for(float z=1;z<site.reach();z+=.5f)for(float x=-site.halfWidth();x<site.halfWidth();x+=.5f) {
+                const auto p=site.world({x,5,z});
+                before+=old.height(p)<.5f*site.bed();
+                after+=site.height(p)<.5f*site.bed();
+            }
+            std::cout<<"single vista "<<before<<" -> "<<after<<" samples below half depth, "
+                     <<site.halfWidth()*2<<" by "<<site.reach()<<std::endl;
+            check(after>before*1.1f,"single vista still feels enclosed at half depth");
+        } else
             check(sites.empty() && routes->links.empty(),"raised room must not retain its ground-level vista");
     }
     connectedValleys();
+    preferredVistaPairs();
     // Opposite windings must agree on every new ledge crossing. A gap
     // between sectors would expose the hidden plane beneath the wash.
     const Vector3 a{0,CanyonVista::Floor,0},b{10,.55f,0};
@@ -865,8 +942,9 @@ void openVistas() {
         const auto &a=sim.arena;
         const auto &v=*a.canyon->basin();
         VistaSettings settings;
+        settings.join=false;
         const auto sites=CanyonVista::plan(a,v,settings);
-        checkVistaDistribution(a,v,sites);
+        checkVistaDistribution(a,v,CanyonVista::plan(a,v,{}));
         check(sites.size()==2 && sites[0].separate(sites[1]) && sites[0].kind!=sites[1].kind,
               "lost a second independent overlook or repeated a landscape");
         settings.scale=VistaScale::Varied;
@@ -893,6 +971,7 @@ void openVistas() {
         const auto &v=*a.canyon->basin();
         checkVistaDistribution(a,v,CanyonVista::plan(a,v,{}));
         VistaSettings classic;
+        classic.join=false;
         classic.enabled={true,true,false,false,false};
         const auto sites=CanyonVista::plan(a,v,classic);
         auto settings=classic;

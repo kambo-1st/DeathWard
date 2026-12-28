@@ -45,10 +45,11 @@ struct VistaSettings {
     int chance = 100;
     std::array<bool, size_t(VistaKind::Count)> enabled{true,true,true,true,true};
     VistaScale scale = VistaScale::Original;
-    bool join = false;
+    bool join = true;
     bool ridges = false;
     bool eagle = true;
     bool chimney = true, horses = true, windmill = true, campfire = true;
+    bool openBanks = true;
     bool defaultLife() const { return chimney && horses && windmill && campfire; }
     bool valid() const {
         return limit>=1 && limit<=2 && chance>=0 && chance<=100 &&
@@ -105,7 +106,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
     int version = 0;
     VisualSettings settings;
     if (!(file >> magic >> version >> settings.vegetation) || magic != "DEATHWARD_VISUAL" ||
-        (version < 1 || version > 40) || settings.vegetation < 0 ||
+        (version < 1 || version > 41) || settings.vegetation < 0 ||
         settings.vegetation > VisualSettings::MaxVegetation)
         return {};
     if (version >= 2) {
@@ -221,6 +222,7 @@ inline VisualSettings loadVisualSettings(const std::filesystem::path &path) {
         if (!(file >> style) || !validBreakableCover(style)) return {};
         settings.breakableCover = BreakableCover(style);
     }
+    if (version >= 41 && !(file >> settings.creekStyles.vistas.openBanks)) return {};
     return settings;
 }
 inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings settings) {
@@ -239,7 +241,8 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     const auto &fx = settings.combatEffects;
     const bool custom = fx != CombatEffects{};
     const auto &v=settings.creekStyles.vistas;
-    const int version = settings.breakableCover != DefaultBreakableCover ? 40 :
+    const int version = !v.openBanks ? 41 :
+                        settings.breakableCover != DefaultBreakableCover ? 40 :
                         settings.creekStyles.windExposedPlateau ? 39 :
                         settings.creekStyles.ancientRuins ? 38 :
                         !settings.creekStyles.abandonedSettlement ? 37 :
@@ -247,7 +250,7 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
                         settings.creekStyles.desertOasis ? 35 :
                         !settings.creekStyles.collapsedCanyon ? 34 :
                         settings.creekStyles.dryRiverBasin ? 32 :
-                        v.join || v.scale==VistaScale::Wide ? 31 :
+                        !v.join || v.scale==VistaScale::Wide ? 31 :
                         v.chance!=100 ? 30 :
                         v.scale!=VistaScale::Original ? 29 :
                         v.ridges ? 28 :
@@ -336,6 +339,7 @@ inline bool saveVisualSettings(const std::filesystem::path &path, VisualSettings
     if(version>=38)file << settings.creekStyles.ancientRuins << '\n';
     if(version>=39)file << settings.creekStyles.windExposedPlateau << '\n';
     if (version >= 40) file << int(settings.breakableCover) << '\n';
+    if (version >= 41) file << v.openBanks << '\n';
     file.close();
     if (!file)
         return false;

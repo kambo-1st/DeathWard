@@ -99,8 +99,10 @@ struct CanyonHomestead {
         CliffRandom rng{uint32_t(view.seed)^0x42524f4fu};
         auto plant=[&](Kind kind,float x,float z,float scale,bool ledge=false) {
             const float margin=kind==DesertTree || kind==Sapling ? .6f : .08f;
-            if(settlement && !ledge && z>17.9f && side*x>-.4f)return;
-            if(!ledge && side*x>12.f)return;
+            if(!ledge && z<26.f && std::abs(x)<16.f) {
+                if(settlement && z>17.9f && side*x>-.4f)return;
+                if(side*x>12.f)return;
+            }
             if(!ledge){ x*=site.span(); z=site.along(z); }
             if(site.hasWater() && std::abs(z-site.stream(x))<site.streamWidth(x)+margin)return;
             const auto hit=site.contact(view,x,z);
@@ -154,6 +156,13 @@ struct CanyonHomestead {
                 plant(j?(j==1?Shrub:Grass):Bush,px,pz,.51f+float(rng())*.39f,true);
             }
         }
+        if(site.kind!=VistaKind::Canyon)site.banks([&](float x,float z) {
+            plant(oasis?Sapling:Cactus,x,z,.88f);
+            for(int i=0;i<9;++i) {
+                const float dx=4.8f*float(rng())-2.4f,dz=2.8f*float(rng())-1.4f;
+                plant(i<2?Bush:Grass,x+dx,z+dz,.55f+.4f*float(rng()));
+            }
+        });
         return yard;
     }
 
