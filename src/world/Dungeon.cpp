@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/SourceRecordedShop.hpp"
 #include "world/Dungeon.hpp"
 #include "world/FlightNavigation.hpp"
@@ -782,6 +783,8 @@ Vector3 Arena::doorPosition(int passage, int side) const {
 Vector3 Arena::doorApproach(int passage, int side) const {
     const auto &p = passages[size_t(passage)];
     const auto at = doorPosition(passage, side);
+    const auto* routes=highRoutes::get(*this);
+    if(routes)if(auto* l=routes->link(passage))return l->landing(side,2.4f);
     if(p.secret)return add(at,mul(p.mineFacing[size_t(side)],2.4f));
     if(isCanyonFloor()) {
         const auto *rise=canyon->basin()->crossing->rise(p.rooms[1]);
@@ -838,6 +841,7 @@ Vector3 Arena::doorApproach(int passage, int side) const {
             }
         }
     }
+    if(routes && routes->lifted(p.rooms[side]))point.y=.85f+routes->ground(point);
     return point;
 }
 float RoomLayout::usableArea() const {
@@ -855,6 +859,13 @@ float RoomLayout::usableArea() const {
     return std::max(0.0f, area);
 }
 int Arena::roomAt(Vector3 p) const {
+    if(auto* routes=highRoutes::get(*this)){
+        if(routes->onDeck(p))return -1;
+        for(auto& t:routes->sites){
+            auto& box=rooms[t.id].bounds;
+            if(p.x>=box.min.x&&p.x<=box.max.x&&p.z>=box.min.z&&p.z<=box.max.z&&contains(p))return t.id;
+        }
+    }
     if (isCanyonCrossing() && (!isCanyonFloor() || p.y>1.1f)) {
         const int id=canyon->basin()->crossing->roomAt(p);
         // Generated upper rooms can use any combat index. Ground-level
@@ -925,7 +936,7 @@ bool Arena::clear(Vector3 from, Vector3 to, float radius) const {
                 const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.15f)));
                 for(int i=1;i<=steps;++i) {
                     const auto p=add(from,mul(sub(to,from),float(i)/steps));
-                    if(!mesh.insideSurvey(p)) return false;
+                    if(!mesh.insideSurvey(p)&&!(mesh.crossing&&mesh.crossing->highRoutes&&mesh.crossing->highRoutes->onDeck(p)))return false;
                 }
                 if(raised) for(const auto &rise:mesh.crossing->rises)
                     for(auto site:canyonEncounter::obstacles(rise)) {
@@ -989,7 +1000,7 @@ Vector3 Arena::move(Vector3 from, Vector3 delta, float radius) const {
         const float dx = delta.x / steps, dz = delta.z / steps;
         auto attempt = [&](float x, float z) {
             Vector3 p{from.x + x, from.y, from.z + z};
-            if (radius==pedestalGeometry::PlayerRadius)
+            if (radius==pedestalGeometry::PlayerRadius && !(surface && surface->highRoutes && surface->highRoutes->onDeck(p)))
                 canyon->basin()->constrain(p);
             if (surface) {
                 const auto floor = surface->floor(p, CanyonCrossing::walkingPad(radius));

@@ -200,6 +200,10 @@ Save the experiment from Game Tuning. Load it in a new session with the same see
 ./build/deathward --short-dev --canyon-floor --seed 42 --overrides /path/to/experiment.json
 ```
 
+### Optional plateaus and high bridges
+
+Open **Game Tuning → Rooms → Elevated terrain** in a generated canyon. Enable **Extra plateaus**, then **Apply** to rebuild the floor. **High bridges** controls new wooden links and **Bridge designs** selects and weights the five families. The existing crossing and river bridges have their own rules. Turning **Extra plateaus** off and applying removes both additions. Save the settings as a named experiment to reuse them with `--overrides`. The [integration guide](plateau_integration.md) has the limits, review seeds and test commands.
+
 ### Canyon rivers and fire
 
 **Bridge landing** — Open `E:\Roughshod\canyon-transfer\bridge-715\Play Bridge 715.cmd` on Windows. Press **Esc** to resume the walk across the bridge. Follow the boards to the canoe and press **E** to reach undiscovered room 8. Press **E** at the other shore to return, then walk back over the bridge. **Play Bridge 72.cmd** starts at a second crossing in cleared room 2. Each launcher copies a private checkpoint. Use **Play Seed 715.cmd** to start at the entrance.

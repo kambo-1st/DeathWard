@@ -4,6 +4,10 @@ The floor should feel like a journey through one landscape. Keep the rooms for e
 
 This plan records the 21–22 December 2026 brainstorm and the work that followed it. The original starting point was **A + B + C**. The order below is a recommendation. Unfinished ideas still need a separate decision before implementation.
 
+## Optional plateaus and high bridges · 27 December 2026
+
+The [plateau integration and test report](plateau_integration.md) covers the new opt-in terrain, the five timber designs, the underpass check and the original-game comparison. The main canyon generator keeps both additions disabled by default. The [matched views](/mnt/e/Roughshod/canyon-transfer/plateau-integration/Compare.html) are available at `E:\Roughshod\canyon-transfer\plateau-integration\Compare.html`.
+
 ## Visual checkpoint · 27 December 2026
 
 **The selected canyon features are playable.** The original goal was to disguise the edges of encounters while preserving the room graph, configurable dimensions, navigation, combat and rewards. The seven directions below have each had a review. Rejected experiments stay retired or off. Vistas remain optional, background cliffs retain the 8% lift and interior slopes start at 0%. [Shootable cover](roughshod_breakable_cover_options.md) defaults to dried buffalo dung.

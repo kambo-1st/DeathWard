@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "combat/Simulation.hpp"
 #include "content/Mechanics.hpp"
 #include <stdexcept>
@@ -209,7 +210,9 @@ void Simulation::flushMonsterSpawns(Random *placement, float playerClearance) {
         }
         Vector3 at = request.position;
         auto thrown=request.thrown;
-        at.y = .85f;
+        const auto* terraces=highRoutes::get(arena);
+        auto level=[&](Vector3 q){return .85f+(terraces&&terraces->lifted(room)?terraces->ground(q):0.f);};
+        at.y=level(at);
         bool placed = false;
         if(request.dukeChild){at.y=arena.flightHeight(at,d->radius);placed=true;}
         if(attachedFly){at=findEnemy(request.partner)->position;placed=true;}
@@ -238,7 +241,7 @@ void Simulation::flushMonsterSpawns(Random *placement, float playerClearance) {
                 at = add(request.position,
                          rotateY({.8f + float(attempt / 8) * .45f, 0, 0}, float(attempt % 8) * Pi / 4));
             if(thrown&&attempt==64)at=thrown->origin; // A vertical birth remains possible in narrow spaces.
-            at.y = .85f;
+            at.y=level(at);
             // Offspring can be requested on the far side of a thin seal.
             // Test ownership even for the fallback steps of a live birth.
             if ((placement && !roomSpawnClear(at, d->radius)) ||
@@ -324,7 +327,7 @@ void Simulation::flushMonsterSpawns(Random *placement, float playerClearance) {
 
         if(thrown) {
             e.thrownOffspring=thrown;
-            e.position=thrown->origin;e.position.y=.85f-thrown->height*thrown->profile.heightScale;
+            e.position=thrown->origin;e.position.y=level(e.position)-thrown->height*thrown->profile.heightScale;
             e.velocity={};e.lift=0;
         }
         if(request.contactRetention>0) {

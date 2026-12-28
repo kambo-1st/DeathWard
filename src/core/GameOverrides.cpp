@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "core/Game.hpp"
 #include "editor/OverridesEditor.hpp"
 #include "world/CanyonAppearance.hpp"
@@ -100,6 +101,16 @@ std::string Game::overrideSettingContext(const std::string &id) const {
         out<<"Applied floor sizes";
         for(int i=0;i<s.expedition.floorCount;++i) {
             out<<" "<<(i==s.floor?"[":"")<<p.roomsOnFloor(s.expedition,i)<<(i==s.floor?"]":"");
+        }
+    } else if(s.arena.isCanyonFloor()&&(id.starts_with("canyon.plateau")||id.starts_with("canyon.bridge"))){
+        auto* routes=highRoutes::get(s.arena);
+        if(!routes)out<<(currentOverrides().landscape.plateaus.enabled?
+            "No eligible plateau selected on this floor.":"Extra plateaus and bridges are off.");
+        else{
+            out<<"Applied to room";
+            for(auto& site:routes->sites)out<<" "<<site.id+1;
+            out<<". Extra bridges "<<routes->links.size();
+            for(auto& link:routes->links)out<<" "<<char('A'+int(link.design))<<" ("<<link.from()+1<<" to "<<link.to()+1<<")";
         }
     } else if(id=="canyon.room_relief" && s.arena.isCanyonFloor()) {
         const auto &mesh=*s.arena.canyon->basin();

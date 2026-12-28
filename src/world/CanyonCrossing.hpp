@@ -2,9 +2,11 @@
 #include "world/CanyonCliff.hpp"
 #include <optional>
 #include <span>
+#include <memory>
 
 namespace dw {
 struct Arena;
+namespace highRoutes { struct Surface; }
 namespace canyonPlan { struct Layout; }
 // Local coordinates are centred on the crossing. The road and bridge have
 // identical XZ at the origin. A position includes the actor's .85 body offset.
@@ -109,6 +111,7 @@ struct CanyonCrossing {
         float height(Vector3 p) const;
     };
     std::optional<Relief> relief;
+    std::shared_ptr<const highRoutes::Surface> highRoutes;
     float reliefHeight(Vector3 p) const {return relief ? relief->height(p) : 0.f;}
     int elevatedRoomPercent=100;
     std::vector<Rise> rises;

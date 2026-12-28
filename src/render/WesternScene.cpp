@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "render/CanyonSlope.hpp"
 #include "render/WesternScene.hpp"
 #include "render/CanyonLight.hpp"
@@ -16,6 +17,49 @@
 #include <set>
 
 namespace dw {
+namespace {
+void groundPlateauProps(const highRoutes::Surface& routes,const CanyonAppearance& source,
+                        std::vector<WesternPlacement>& placements){
+    float parent=0;
+    bool omit=false;
+    using A=WesternAsset;
+    for(auto& o:placements){
+        auto raise=[&](float dy){
+            o.bounds.min.y+=dy;o.bounds.max.y+=dy;o.contact.center.y+=dy;
+        };
+        if(isCrown(o.asset)){raise(parent);o.hiddenByTerrain|=omit;continue;}
+        parent=0;omit=false;
+        if(o.hiddenByTerrain||o.lamp!=WesternPlacement::Lamp::Unlit||o.asset==A::Sandstone)continue;
+        auto p=mul(add(o.bounds.min,o.bounds.max),.5f);
+        auto size=sub(o.bounds.max,o.bounds.min);
+        float support=routes.bare->height(p.x,p.z),native=source.height(p.x,p.z);
+        float change=support-native;
+        if(o.bounds.min.y>native+1.2f)continue;
+        float width=std::max(size.x,size.z),height=size.y;
+        auto reject=[&]{omit=o.hiddenByTerrain=true;};
+        if(routes.nearTimber(p,width*.5f,o.bounds.max.y+change)){reject();continue;}
+        if(std::abs(change)<.008f)continue;
+        bool stone=o.asset==A::RockA||o.asset==A::RockB;
+        bool trunk=o.asset==A::CactusA||o.asset==A::CactusB||o.asset==A::FlowerCactus||o.asset==A::DesertTree;
+        bool solid=(stone&&width>=.77f&&height>=.38f)||(trunk&&height>=.76f);
+        if(solid&&!routes.hasSolid(p)){reject();continue;}
+        if(!stone&&!isVegetation(o.asset)&&width>.75f){reject();continue;}
+        float lo=support,hi=support;
+        float radius=solid?(trunk?std::clamp(.24f*width,.15f,.46f):.39f*width):.25f*std::min(width,.7f);
+        for(int i=0;i<8;i++){
+            float y=routes.bare->height(p.x+radius*cosf(i*Pi/4),p.z+radius*sinf(i*Pi/4));
+            lo=std::min(lo,y);hi=std::max(hi,y);
+        }
+        if(!solid&&hi-lo>.25f){reject();continue;}
+        float base=o.bounds.min.y+change;
+        if(stone||trunk)base=std::min(base,lo-.012f);
+        if(solid)o.vegetationLevel=0;
+        parent=base-o.bounds.min.y;
+        raise(parent);
+    }
+}
+}
+
 namespace {
 constexpr std::array<const char *, size_t(WesternAsset::Scrub)> Names{
     "crate",       "barrel",   "sacks",      "woodpile",     "lantern",      "coffin",
@@ -360,6 +404,10 @@ void WesternScene::prepare(const Arena &arena) {
             allPlacements_.insert(allPlacements_.end(),plan.windDetails.begin(),plan.windDetails.end());
             applyVegetationDensity();
         }
+        if(auto* routes=highRoutes::get(arena)){
+            groundPlateauProps(*routes,*canyonAppearance_,allPlacements_);
+            applyVegetationDensity();
+        }
         lastArena_ = &arena;
         lastSeed_ = arena.visualSeed;
         lastLayoutSignature_=layoutSignature;
@@ -456,7 +504,9 @@ void WesternScene::generate(const Arena &arena, GroundPlan &plan) {
                     placements_.back().lamp=WesternPlacement::Lamp::Deck;
                     crossingLanterns_.push_back({{x,y+1.4f,z},.78f});
                 }
+                const auto* routes=highRoutes::get(arena);
                 auto detail=[&](int room,Vector3 p,float yaw,const MesaAnchor &anchor) {
+                    if(routes&&routes->inLanding(room,p,anchor.radius))return;
                     const bool cactus=anchor.kind==MesaDetail::Cactus;
                     const auto asset=cactus ? WesternAsset::FlowerCactus : WesternAsset::RockA;
                     const auto bounds=assetBounds(asset);
@@ -468,6 +518,15 @@ void WesternScene::generate(const Arena &arena, GroundPlan &plan) {
                     else p.y+=anchor.height-scale*size.y;
                     place(asset,p,anchor.yaw+yaw,scale,room);
                 };
+                if(routes)for(const auto& rock:routes->talus)
+                    detail(-2,rock.p,0,{MesaDetail::RimRock,{},rock.r,rock.r*.91f,rock.yaw});
+                if(routes)for(auto& link:routes->links)for(int side:{0,1})for(float z:{-1.56f,1.56f}){
+                    auto& part=link.end(side);
+                    auto p=part.point(side?part.length:0,z);
+                    place(WesternAsset::Lantern,add(p,{0,1.13f,0}),0,.69f*.78f/(lamp.max.y-lamp.min.y),-1);
+                    placements_.back().lamp=WesternPlacement::Lamp::Deck;
+                    crossingLanterns_.push_back({add(p,{0,1.4f,0}),.78f});
+                }
                 float cactusYaw=0;
                 for (auto room : {C::West,C::East}) {
                     auto centre=arena.rooms[room].center;
@@ -486,6 +545,7 @@ void WesternScene::generate(const Arena &arena, GroundPlan &plan) {
                     dressLookout(r,arena.visualSeed,[&](MesaAnchor a) {
                         detail(r.room,r.world(a.local.x,h,a.local.z),yaw,a);
                     },[&](float u,float v,float rotation,float length) {
+                        if(routes&&routes->inLanding(r.room,r.world(u,h,v),length*.5f))return;
                         const auto asset=WesternAsset::Fence;
                         const auto box=assetBounds(asset);
                         place(asset,r.world(u,h-.05f,v),yaw+rotation,length/(box.max.x-box.min.x),r.room);

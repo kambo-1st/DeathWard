@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/CanyonTerrain.hpp"
 #include "world/CanyonCrossing.hpp"
 #include "world/PedestalGeometry.hpp"
@@ -166,6 +167,10 @@ bool CanyonTerrain::blocked(Vector3 p, float radius) const {
     if (crossing()) {
         const auto level=basin()->crossing->floor(p,CanyonCrossing::walkingPad(radius));
         if (!level || std::abs(p.y-.85f-*level)>.25f) return true;
+        if(auto& routes=basin()->crossing->highRoutes){
+            if(routes->blocked(p,radius))return true;
+            if(routes->onDeck(p,CanyonCrossing::walkingPad(radius)))return false;
+        }
     }
     if(radius==pedestalGeometry::PlayerRadius && basin())
         return !basin()->insideSurvey(p) || !waterClear(p,p,radius);

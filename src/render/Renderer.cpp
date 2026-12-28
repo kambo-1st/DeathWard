@@ -1,3 +1,4 @@
+#include "render/PlateauCollision.hpp"
 #include "core/ExhibitionText.hpp"
 #include "combat/CanyonCampfire.hpp"
 #include "render/CanyonLight.hpp"
@@ -2629,6 +2630,10 @@ Action Renderer::expedition(const Game &game) {
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_, game.visualSettings.visualHelpers,
               game.canyonDust.visible.value_or(0.),game.canyonSceneTime);
+    if(game.collisionDebug&&highRoutes::get(run.arena)){
+        static highRoutes::CollisionView survey;
+        survey.draw(run,game.camera);
+    }
     if(!game.balanceOpen&&!game.buildOpen&&!game.paused) {
         if(game.reviewSceneModels)for(const auto &b:run.suppliedBombs)if(b.room==run.room&&b.state==SuppliedBombState::Pickup){
             const auto at=GetWorldToScreen(b.charge.position,game.camera);const float x=at.x/sx_-85,y=at.y/sy_+12;

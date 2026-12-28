@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/FlightNavigation.hpp"
 
 namespace dw {
@@ -6,6 +7,10 @@ bool blockedWithin(const Arena &arena,Vector3 p,float radius,const Box &area) {
     if(p.x-radius<area.min.x||p.x+radius>area.max.x||p.z-radius<area.min.z||p.z+radius>area.max.z)
         return true;
     p.y=.85f;
+    if(auto* routes=highRoutes::get(arena)){
+        if(routes->bank(p,radius))return true;
+        p.y+=routes->ground(p);
+    }
     for(const auto &body:arena.movementBodies)if(sphereBox(p,radius,body))return true;
     if(arena.canyon) {
         if(arena.canyon->height(p.x,p.z,true)>CanyonTerrain::WalkableHeight)return true;
@@ -22,6 +27,12 @@ bool blockedWithin(const Arena &arena,Vector3 p,float radius,const Box &area) {
 bool clearWithin(const Arena &arena,Vector3 from,Vector3 to,float radius,const Box &area) {
     if(blockedWithin(arena,from,radius,area)||blockedWithin(arena,to,radius,area))return false;
     from.y=to.y=.85f;
+    if(auto* routes=highRoutes::get(arena)){
+        from.y+=routes->ground(from);
+        to.y+=routes->ground(to);
+        int n=int(std::ceil(planarDistance(from,to)/.18f));
+        for(int i=1;i<n;i++)if(routes->bank(add(from,mul(sub(to,from),float(i)/n)),radius))return false;
+    }
     for(const auto &body:arena.movementBodies)if(segmentBox(from,to,body,radius).hit)return false;
     for(const auto &wall:arena.flightCollisionPrepared?arena.flightWalls:arena.walls)
         if(segmentBox(from,to,wall,radius).hit)return false;
@@ -68,6 +79,7 @@ float Arena::flightHeight(Vector3 p,float radius) const {
             support=std::max(support,canyon->height(edge.x,edge.z));
         }
     }
+    if(auto* routes=highRoutes::get(*this))support=std::max(support,routes->ground(p));
     for(const auto &cover:flightCover) {
         const float dx=std::max({cover.min.x-p.x,0.f,p.x-cover.max.x});
         const float dz=std::max({cover.min.z-p.z,0.f,p.z-cover.max.z});

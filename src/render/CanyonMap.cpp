@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "render/Renderer.hpp"
 #include "render/CanyonMapInk.hpp"
 #include "render/ShaderPlatform.hpp"
@@ -202,7 +203,8 @@ class RouteInk : private canyonInk::Canvas {
             const auto &link=arena.passages[i];
             if(link.secret || !arena.roomShownOnMap(link.rooms[0]) || !arena.roomShownOnMap(link.rooms[1]))continue;
             if(arena.isCanyonCrossing() && (i==C::Stairs || i==C::Chute || i==C::Deck))continue;
-            mark(trails.at(i));
+            const auto* routes=highRoutes::get(arena);
+            mark(trails.at(i),routes&&routes->link(int(i)));
         }
         if(arena.isCanyonCrossing()) {
             const auto &branches=arena.canyon->basin()->crossing->branches;

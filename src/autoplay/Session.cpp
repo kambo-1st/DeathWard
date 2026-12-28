@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "autoplay/Session.hpp"
 #include "combat/CanyonCampfire.hpp"
 #include "combat/PlayerShooting.hpp"
@@ -197,7 +198,18 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
         const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
                                 mul(right,std::round(std::sin(i*Pi/4)))));
         auto free=[&](float d) {
-            return s.arena.clear(v.position,add(v.position,mul(dir,d)),pedestalGeometry::PlayerRadius);
+            auto end=add(v.position,mul(dir,d));
+            // A horizontal probe hits the far side of the grade even when
+            // the same WASD hold walks uphill. Keep the current layer and
+            // let the normal swept movement check reject discontinuities.
+            if(auto* routes=highRoutes::get(s.arena);routes&&
+               (routes->lifted(s.room)||routes->onDeck(v.position))){
+                auto level=s.arena.canyon->basin()->crossing->floor(end,
+                    CanyonCrossing::walkingPad(pedestalGeometry::PlayerRadius));
+                if(!level)return false;
+                end.y=*level+.85f;
+            }
+            return s.arena.clear(v.position,end,pedestalGeometry::PlayerRadius);
         };
         const auto ticks=v.fighting?combatTicks:Controller::TravelTicks;
         const bool walk=free(std::clamp(v.pace*ticks*Tick,.35f,1.3f));
@@ -502,7 +514,10 @@ Vector3 Session::walk(const Simulation &s) {
             if(s.arena.isCanyonFloor()) {
                 const auto &crossing=*s.arena.canyon->basin()->crossing;
                 const auto *rise=crossing.rise(s.arena.passages[link].rooms[1]);
-                if(rise && rise->stairCount()>1)waypoints_=stairSteps(crossing,here,waypoints_);
+                const auto& roads=crossing.highRoutes;
+                const auto ends=s.arena.passages[link].rooms;
+                if((rise && rise->stairCount()>1)||(roads&&(roads->lifted(ends[0])||roads->lifted(ends[1]))))
+                    waypoints_=stairSteps(crossing,here,waypoints_);
             }
         } else {
             waypoints_=s.arena.path(here,goal,Body);

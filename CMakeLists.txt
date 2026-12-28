@@ -194,6 +194,12 @@ add_library(deathward_core
     src/world/CanyonTerrain.cpp
     src/world/CanyonJunction.cpp
     src/world/CanyonCrossing.cpp
+    src/world/plateau/Contours.cpp
+    src/world/plateau/Sandstone.cpp
+    src/world/plateau/Rim.cpp
+    src/world/plateau/Generation.cpp
+    src/world/plateau/Bridges.cpp
+    src/world/plateau/Movement.cpp
     src/world/CanyonAppearance.cpp
     src/render/CanyonVista.cpp
     src/world/CliffWallTopology.cpp
@@ -1448,6 +1454,12 @@ if(BUILD_TESTING)
     # Record real inputs, then replay without using the combat planner.
     add_test(NAME canyon_six_floor_replay COMMAND deathward_gds_tests --canyon-completion 2)
     add_test(NAME canyon_eight_floor_replay COMMAND deathward_gds_tests --canyon-completion 15)
+    add_executable(deathward_plateau_tests tests/plateau_tests.cpp)
+    target_link_libraries(deathward_plateau_tests PRIVATE deathward_core)
+    deathward_assets(deathward_plateau_tests)
+    add_test(NAME canyon_plateaus COMMAND deathward_plateau_tests)
+    add_test(NAME canyon_plateau_bridges COMMAND deathward_plateau_tests designs)
+    add_test(NAME canyon_plateaus_disabled COMMAND deathward_plateau_tests disabled 9 9)
     add_executable(deathward_canyon_travel_tests tests/canyon_travel_tests.cpp src/render/GroundSurface.cpp)
     target_link_libraries(deathward_canyon_travel_tests PRIVATE deathward_core)
     deathward_assets(deathward_canyon_travel_tests)

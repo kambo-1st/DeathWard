@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "overrides/OverrideProfile.hpp"
 #include "persistence/SnapshotArchive.hpp"
@@ -18,7 +19,14 @@ void validate(const Simulation &s,const RunSummary &pending) {
     require(!s.dead&&!s.finished,"Completed expeditions cannot resume");
     if(s.activeItem)s.activeItem->validate();
 }
-void restoreCanyon(Simulation &s) {
+// This extension exists only on promoted floors. Persist birth-time
+// reservations, never the transient contents of a partly cleared encounter.
+template<class Archive,class Options,class Survey>
+void archivePlateaus(Archive& ar,Options& o,Survey& survey){
+    ar(o.enabled,o.automatic,o.limit,o.chance,o.gap,o.height,o.bridges,o.bridgeLimit,
+       o.bridgeChance,o.maxLength,o.maxSlope,o.allow,o.weight,survey.occupants,survey.cover);
+}
+void restoreCanyon(Simulation &s,snapshot::Reader& in) {
     auto &saved=s.arena;
     using snapshot::require;
     require(!saved.canyon && saved.theme==MissionTheme::Canyon &&
@@ -49,6 +57,17 @@ void restoreCanyon(Simulation &s) {
     layout.profile=saved.profile;
     const bool secrets=!s.surveyTutorial&&!s.floor;
     buildCanyonJunction(layout,d,secrets&&s.sourceSecretRooms,secrets&&s.sourceSuperSecretRooms,SnapshotAccess::river(s));
+    if(in.offset<in.bytes.size()){
+        highRoutes::SurveyInputs inputs;
+        auto& options=d.landscape.plateaus;
+        archivePlateaus(in,options,inputs);
+        require(options.enabled&&inputs.occupants.size()<=8192&&inputs.cover.size()<=8192);
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) require(int(options.member)>=low&&int(options.member)<=high);
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
+        highRoutes::restore(layout,options,std::move(inputs));
+        require(highRoutes::get(layout)!=nullptr,"Missing plateau from saved survey");
+    }
     require(saved.rooms.size()==layout.rooms.size() && saved.passages.size()==layout.passages.size() &&
             saved.secretRoom==layout.secretRoom && saved.superSecretRoom==layout.superSecretRoom &&
             saved.floorCells==layout.floorCells,"Generated surface does not match the saved floor");
@@ -136,7 +155,10 @@ std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,
     out.regenerateCanyon=generated;
     out(std::string(fromHub?"ROUGHSHOD HUB CANYON 1":generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
         run.content->fingerprint(),run.content->regularHealthMultiplier(),hub,applied,draft,next,run);
-    if(generated)out(dust);
+    if(generated){
+        out(dust);
+        if(auto* routes=highRoutes::get(run.arena))archivePlateaus(out,routes->options,routes->inputs);
+    }
     return std::move(out.bytes);
 }
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,std::shared_ptr<const MechanicsLibrary> mechanics) {
@@ -153,10 +175,10 @@ ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pendi
     snapshot::require(result.applied.mechanicsFingerprint==fingerprint&&result.draft.mechanicsFingerprint==fingerprint);
     result.run=SnapshotAccess::empty();in(*result.run);
     if(generated)result.dust=readDust(in);
-    in.end();
     result.run->content=mechanics->withRegularHealthMultiplier(health);
     validate(*result.run,pending);
-    if(generated)restoreCanyon(*result.run);
+    if(generated)restoreCanyon(*result.run,in);
+    in.end();
     snapshot::require(result.run->validCanoeTrip(),"Invalid canoe trip");
     SnapshotAccess::rebuild(*result.run);
     // The derived name is not part of the archive. Match Simulation's

@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #pragma once
 #include "world/CanyonAppearance.hpp"
 #include "world/Dungeon.hpp"
@@ -92,6 +93,7 @@ struct Site {
             if(stride<.0001f) break;
             auto next=add(q,mul(inward(q),stride));
             if(ground.nearWater(next))break;
+            if(ground.crossing->highRoutes&&ground.crossing->highRoutes->nearTimber(next,1.05f))break;
             float after=distance(next);
             if(after>=d)break;
             d=after;q=next;
@@ -114,6 +116,7 @@ inline void extend(const Arena &arena,CanyonAppearance &out) {
             if(d<nearest){nearest=d;best=&s;}
         }
         if(!best)return p;
+        if(crossing.highRoutes&&crossing.highRoutes->nearTimber(p,.9f))return p;
         return best->drag(p,nearest,out);
     };
     // Work on shared nodes. The existing faces include very thin strata and

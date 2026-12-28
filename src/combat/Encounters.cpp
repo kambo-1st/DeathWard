@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/SourceFullFlyRoom.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "world/CanyonEncounter.hpp"
@@ -45,6 +46,8 @@ EntityId Simulation::spawn(EnemyKind kind, Vector3 position) {
     enemy.position = position;
     enemy.position.y = arena.isCanyonCrossing() ? arena.rooms[size_t(room)].center.y : .85f;
     if(arena.isCanyonFloor())enemy.position.y+=arena.canyon->basin()->crossing->reliefHeight(position);
+    if(auto* routes=highRoutes::get(arena);routes&&routes->lifted(room))
+        enemy.position.y=.85f+routes->ground(position);
     enemy.hp = enemy.maxHp = definition.hp;
     enemy.radius = definition.radius;
     enemy.facing = unit(sub(player.position, enemy.position));

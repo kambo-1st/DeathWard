@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "audio/AudioSystem.hpp"
 #include "autoplay/Headless.hpp"
 #include "combat/CanyonCampfire.hpp"
@@ -70,6 +71,7 @@ int main(int argc, char **argv) {
     dw::autoplay::Profile playerProfile;
     bool gdsDemo = false, shortDev = false, canyonJunction = false, canyonCrossing = false, canyonFloor = false, canyonExpedition = false, fullscreen = false;
     std::optional<int> developmentFrameCap;
+    std::string plateauReview;
     std::filesystem::path gdsDataDirectory;
     std::optional<bool> canyonRiver;
     std::optional<dw::CanyonBarricades::Style> barricade;
@@ -138,6 +140,7 @@ int main(int argc, char **argv) {
             catch(const std::invalid_argument &e){std::cerr<<e.what()<<'\n';return 2;}
         }
         else if(arg=="--dev-map")developerMap=true;
+        else if(arg=="--plateau-review"&&i+1<argc)plateauReview=argv[++i];
         else if(arg=="--canyon-expedition")canyonExpedition=true;
         else if(arg=="--canyon-floor")canyonFloor=true;
         else if(arg=="--canyon-junction")canyonJunction=true;
@@ -447,6 +450,7 @@ int main(int argc, char **argv) {
                          "  --autoplay-profile NAME|FILE   beginner, average, expert (default), JSON, or all in headless mode\n"
                          "  --behavior-seed N   Repeat virtual aim and dodge variation independently of the world seed\n"
                          "  --autoplay-risk NAME   Override the profile style with cautious, balanced or bold\n"
+                         "  --plateau-review room|gate|bridge    Start at an extra height in a fresh development canyon\n"
                          "  --canyon-expedition   Persistent multi-floor canyon. Add --short-dev for Game Tuning.\n"
                          "  --canyon-floor      Generated canyon, bridge, shop, upgrades and boss with --short-dev\n"
                          "  --canyon-junction   Playable canyon and atlas review with --short-dev\n"
@@ -572,6 +576,11 @@ int main(int argc, char **argv) {
     }
     if(!overridesPath.empty()&&!shortDev){std::cerr<<"--overrides requires --short-dev\n";return 2;}
     if(developmentFrameCap&&!shortDev){std::cerr<<"--fps-cap requires --short-dev\n";return 2;}
+    if(!plateauReview.empty()&&(!shortDev||!canyonExpedition||
+        (plateauReview!="gate"&&plateauReview!="bridge"&&plateauReview!="room"))){
+        std::cerr<<"--plateau-review room|gate|bridge requires --short-dev --canyon-expedition\n";
+        return 2;
+    }
     gdsDemo=gdsDemo||shortDev||canyonExpedition;
     if(gdsDemo) {
         for(int i=1;i<argc;++i) {
@@ -580,6 +589,7 @@ int main(int argc, char **argv) {
             if(autoplay&&(option=="--autoplay"||option=="--autoplay-floor"))continue;
             if(dw::autoplay::ProfileOptions::accepts(option)){++i;continue;}
             if(canyonExpedition&&option=="--canyon-expedition")continue;
+            if(shortDev&&option=="--plateau-review"){++i;continue;}
             if((canyonExpedition||shortDev)&&option=="--dev-map")continue;
             if(canyonExpedition&&option=="--save"){++i;continue;}
             if((canyonExpedition||canyonFloor)&&option=="--canyon-river"){++i;continue;}
@@ -780,6 +790,28 @@ int main(int argc, char **argv) {
             std::optional<dw::OverrideProfile> initial;
             if(!resumedCanyon&&!overridesPath.empty())initial=dw::OverrideProfile::load(overridesPath);
             game.enableCanyonExpedition(shortDev,developmentFrameCap,initial?&*initial:nullptr,canyonRiver);
+            if(!resumedCanyon&&!plateauReview.empty()&&game.run){
+                auto& s=*game.run;
+                auto& a=s.arena;
+                auto* routes=dw::highRoutes::get(a);
+                const bool bridge=plateauReview=="bridge";
+                if(!routes||(bridge&&routes->links.empty()))
+                    throw std::runtime_error("No matching plateau or bridge on this seed and preset");
+                int id=bridge?routes->links.front().from():routes->sites.front().id;
+                s.jumpDebug(id,false);
+                if(plateauReview=="gate"){
+                    for(int e:a.rooms[id].passages)if(!routes->link(e)){
+                        auto q=a.doorApproach(e,a.passages[e].rooms[1]==id);
+                        if(!a.blocked(q,.48f)){s.player.position=q;break;}
+                    }
+                }else if(bridge){
+                    s.clearRoomDebug();
+                    s.player.position=routes->links.front().landing(0,2.4f);
+                }
+                std::cout<<"Plateau review "<<plateauReview<<" room "<<id+1
+                         <<" extra bridges "<<routes->links.size()<<std::endl;
+                game.updateCamera(1);
+            }
             if(resumedCanyon)std::cout<<"Resumed saved canyon and tuning on floor "<<game.run->floor+1
                 <<". Seed and preset arguments apply to new runs only."<<std::endl;
         } else {

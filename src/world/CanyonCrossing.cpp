@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/CanyonEncounter.hpp"
 #include "world/PedestalGeometry.hpp"
 #include "world/CanyonFormations.hpp"
@@ -222,7 +223,7 @@ SegmentHit CanyonCrossing::trace(Vector3 from,Vector3 to,float radius) const {
     // Test both sides of the raised surfaces. A shot under a bridge has the
     // same XZ as one on top, so a height-field lookup cannot decide this.
     const auto delta=sub(to,from);
-    SegmentHit best;
+    SegmentHit best=highRoutes?highRoutes->trace(from,to,radius):SegmentHit{};
     auto test=[&](const Triangle &face) {
         const auto &a=face[0],&b=face[1],&c=face[2];
         Vector3 n=unit(cross(sub(b,a),sub(c,a)));
@@ -285,6 +286,10 @@ int CanyonCrossing::roomAt(Vector3 p) const {
     return -1;
 }
 bool CanyonCrossing::onCombatSurface(int room,Vector3 p) const {
+    if(highRoutes&&highRoutes->lifted(room)){
+        for(auto& t:highRoutes->sites)if(t.id==room)
+            return t.rim(p)<8.f&&!highRoutes->onDeck(p)&&std::abs(p.y-.85f-highRoutes->ground(p))<.25f;
+    }
     // Landing ownership is stable before the seal closes. Once the upper
     // room is active, it also owns the stair back to the closed foot.
     if(room==West && std::abs(p.x+Offset)<=1.6f && p.z>=-Foot && p.z<=-Ledge) return true;
@@ -319,6 +324,7 @@ float CanyonCrossing::Relief::height(Vector3 p) const {
 }
 
 std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
+    if(highRoutes)if(auto h=highRoutes->deck(p,pad))return h;
     const float ax=std::abs(p.x),az=std::abs(p.z);
     const int room=p.x<0 ? West : East;
     if (p.y>2.85f && ax<=6.7f && az<=1.64f-pad) return deck(p.x);
@@ -348,6 +354,7 @@ std::optional<float> CanyonCrossing::floor(Vector3 p,float pad) const {
         }
         if(pad>0 && d<pad)return {};
     }
+    if(highRoutes)if(float h=highRoutes->ground(p);h>.001f)return h;
     return reliefHeight(p);
 }
 
@@ -364,6 +371,7 @@ bool CanyonCrossing::traversable(Vector3 from,Vector3 to,float radius,std::span<
         const auto h=floor(p,walkingPad(radius));
         if (!h || std::abs(*h+.85f-previous.y)>.32f) return false;
         p.y=*h+.85f;
+        if(highRoutes&&highRoutes->blocked(p,radius))return false;
         // A straight 3D chord from a room centre to the top of a stair
         // can pass above the seal at its foot. Sweep the actual walk.
         for(const auto &wall:walls) {
@@ -431,6 +439,25 @@ std::vector<Vector3> CanyonCrossing::path(const Arena &arena,Vector3 from,Vector
         for(auto q:r.profile.rim)
             nodes.push_back(r.world(float(q.x*.75),.85f+r.profile.height,float(q.y*.75)));
     }
+    if(highRoutes){
+        for(auto& l:highRoutes->links){
+            for(int side:{0,1}){
+                nodes.push_back(l.landing(side,2.4f));
+                nodes.push_back(l.landing(side,-.75f));
+            }
+            for(auto p:l.seats)nodes.push_back(add(p,{0,.85f,0}));
+        }
+        for(auto& site:highRoutes->sites)for(int e:arena.rooms[site.id].passages){
+            if(highRoutes->link(e))continue;
+            const auto& line=arena.canyon->trails.at(e);
+            Vector3 last=site.origin;
+            for(auto p:line)if(planarDistance(last,p)>3.5f){
+                p.y=.85f+highRoutes->ground(p);
+                nodes.push_back(p);
+                last=p;
+            }
+        }
+    }
     // Dijkstra on directed visibility edges. Defer the full terrain sweep
     // until an edge can actually settle its destination. Equal path costs
     // keep the original node order and the first predecessor to reach it.
@@ -481,7 +508,13 @@ std::optional<Vector3> CanyonCrossing::pick(Ray ray,Vector3 player) const {
     }
     // Project the pointer onto the same surfaces used by movement. Below
     // the bridge, the boards do not steal a click intended for the road.
-    for (float h=std::max(3.8f,height(West));h>=-.02f;h-=.025f) {
+    float top=std::max(3.8f,height(West));
+    if(highRoutes){
+        for(const auto& site:highRoutes->sites)top=std::max(top,site.shape.height);
+        if(player.y>2.85f)for(const auto& link:highRoutes->links)
+            for(const auto& r:link.parts)top=std::max(top,std::max(r.a.y,r.b.y)+r.lift);
+    }
+    for (float h=top;h>=-.02f;h-=.025f) {
         auto p=add(ray.position,mul(ray.direction,(h-ray.position.y)/ray.direction.y));
         p.y=player.y;
         const auto y=floor(p,0);

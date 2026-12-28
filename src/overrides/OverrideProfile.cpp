@@ -75,6 +75,9 @@ constexpr std::array registry{
     OverrideSetting{"default_zoom_percent","View","Default zoom","camera view zoom magnification", "Default camera zoom. Higher percentages bring the camera closer. Apply updates this view and the next retry; it does not change room geometry.","%","Immediately after Apply",decimal,25,500,1,&BalancePreset::defaultZoomPercent,nullptr,nullptr,"Camera"},
     OverrideSetting{"room_clear.extra_dynamite_chance","Loot","Extra dynamite chance","bomb dynamite reward drop chance probability percent room clear", "Independent extra roll after the first ordinary room clear. 0 keeps normal drops. No bonus when the normal reward is dynamite; already cleared rooms are never rerolled. This is a testing override.","%","Future first room clears",decimal,0,100,1,nullptr,nullptr,nullptr,"Extra dynamite"},
     OverrideSetting{"canyon.rooms","Rooms","Rooms per floor","generated canyon number rooms count temple pass","Includes both bridge fights, shop, upgrades and boss. Floors of 13–15 rooms have one to three lookouts. On 9–14 room floors a bend can become Temple Pass. Changing the count returns you to the entrance.","rooms","Rebuild floor",OverrideValueKind::Integer,9,15,1,nullptr,nullptr,nullptr,"Size and routes","",true},
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) OverrideSetting{"canyon." key,"Rooms",label,"elevation plateau bridge terrain frequency","" help,units,"Rebuild floor",OverrideValueKind::kind,low,high,1,nullptr,nullptr,nullptr,group,"",true},
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
     OverrideSetting{"canyon.elevated_size","Rooms","Elevated room size","plateau lookout ridge perch sun temple pass slope stairs scale","Changes the width and depth of Temple Pass and standalone lookouts. 100% restores the original size. The trestle, path width and climbing height stay fixed. A crowded site keeps its original size.","%","Rebuild floor",OverrideValueKind::Integer,75,150,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.growth","Rooms","Grow on later floors","generated canyon number rooms progression growth schedule","Use Rooms per floor for the first floor. Add Roughshod’s usual floor increments up to 15. Turn off to repeat the selected count on every floor.","","Rebuild floor",OverrideValueKind::Boolean,0,1,1,nullptr,nullptr,nullptr,"Size and routes","",true},
     OverrideSetting{"canyon.room_outlines","Rooms","Irregular room edges","wild canyon terrain canyon.room_outlines",
@@ -651,6 +654,9 @@ bool OverrideProfile::operator==(const OverrideProfile&o)const {
         viewBaseline==o.viewBaseline&&view==o.view&&bool(baseline)==bool(o.baseline)&&bool(balance)==bool(o.balance)&&(!baseline||baseline->json()==o.baseline->json())&&(!balance||balance->json()==o.balance->json());
 }
 double OverrideProfile::value(const std::string&id)const {
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) if(id=="canyon." key)return landscape.plateaus.member;
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
     if(id=="canyon.room_relief")return landscape.roomRelief;
     if(id=="canyon.room_outlines")return landscape.roomOutlines;
     if(id=="canyon.rock_shelves")return landscape.rockShelves;
@@ -665,6 +671,9 @@ double OverrideProfile::value(const std::string&id)const {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 double OverrideProfile::baselineValue(const std::string&id)const {
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) if(id=="canyon." key)return PlateauOptions{}.member;
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
     if(id=="canyon.room_relief")return 0;
     if(id=="canyon.room_outlines"||id=="canyon.rock_shelves"||id=="canyon.passage_banks")return 1;
     if(id=="canyon.growth"||id=="canyon.mine_map"||id=="canyon.river")return 1;
@@ -681,6 +690,9 @@ void OverrideProfile::setValue(const std::string&id,double v) {
         if(s.kind!=OverrideValueKind::Decimal&&std::floor(v)!=v)throw std::runtime_error(label+"enter a whole number or select a named choice");
         if(s.quantum&&std::abs(v/s.quantum-std::round(v/s.quantum))>1e-6)throw std::runtime_error(label+"use steps of "+number(s.quantum)+" "+s.units);
         if(s.readOnly&&v!=value(id))throw std::runtime_error(label+"disabled in this mode");
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) if(id=="canyon." key){landscape.plateaus.member=int(v);return;}
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
         if(id=="canyon.room_relief"){landscape.roomRelief=int(v);return;}
         if(id=="canyon.room_outlines"){landscape.roomOutlines=bool(v);return;}
         if(id=="canyon.rock_shelves"){landscape.rockShelves=bool(v);return;}
@@ -697,6 +709,9 @@ void OverrideProfile::setValue(const std::string&id,double v) {
     throw std::runtime_error("Unsupported setting: "+id);
 }
 void OverrideProfile::validate()const {
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) require(double(landscape.plateaus.member)>=low && double(landscape.plateaus.member)<=high,"Invalid " key);
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
     require(elevatedRoomPercent>=75&&elevatedRoomPercent<=150,"Invalid elevated room size");
     require(canyonRooms>=9&&canyonRooms<=15&&canyonPopulation>=1&&canyonPopulation<=4,"Invalid generated canyon counts");
     require(!name.empty()&&name.size()<=80&&name.find_first_of("\r\n\t")==std::string::npos,"Profile name must contain 1-80 characters on one line");
@@ -753,6 +768,9 @@ std::string OverrideProfile::dynamiteSummary()const {
 }
 std::string OverrideProfile::json()const {
     validate();auto settings=Json::object();auto base=Json{{"profile","gds"},{"revision",baseRevision}};
+#define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) if(landscape.plateaus.member!=PlateauOptions{}.member)settings["canyon." key]=landscape.plateaus.member;
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
     if(landscape.roomRelief)settings["canyon.room_relief"]=landscape.roomRelief;
     if(!landscape.roomOutlines)settings["canyon.room_outlines"]=false;
     if(!landscape.rockShelves)settings["canyon.rock_shelves"]=false;
@@ -794,6 +812,9 @@ OverrideProfile OverrideProfile::parse(const std::string &bytes) {
     }
     if(version==3){p.viewBaseline=readView(base.at("view"));p.view=readView(settings.at("view"));}
     for(auto it=settings.begin();it!=settings.end();++it){
+#define PLATEAU_OPTION(optionKey, member, low, high, kind, label, units, group, help) if(version==3 && it.key()=="canyon." optionKey){require(high==1?it.value().is_boolean():it.value().is_number_integer(),"Invalid " optionKey);p.setValue(it.key(),high==1?double(it.value().get<bool>()):it.value().get<double>());continue;}
+#include "overrides/PlateauOptions.inc"
+#undef PLATEAU_OPTION
         if((it.key()=="canyon.mine_map"||it.key()=="canyon.growth"||it.key()=="canyon.river"||
             it.key()=="canyon.room_outlines"||it.key()=="canyon.rock_shelves"||it.key()=="canyon.passage_banks")&&version==3) {
             require(it.value().is_boolean(),"Canyon setting must be on or off");

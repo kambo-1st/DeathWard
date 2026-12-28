@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/SourceRecordedShop.hpp"
@@ -116,6 +117,7 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
             enemies.push_back(entranceFire(*camp,*content,arena.profile.sourceStage));
     }
     enterRoom(0);
+    if(landscape.plateaus.enabled && arena.isCanyonFloor()) highRoutes::generate(*this);
     if(surveyTutorial)announce("THE LOST SURVEY / One floor. Recover Bell's records and return to Fort Mercy.",6);
     else if(testimony())announce(std::string(accountName(expedition.account))+" / Follow his route; examine what remains.",6);
 

@@ -1,3 +1,4 @@
+#include "world/plateau/Surface.hpp"
 #pragma once
 #include "combat/Simulation.hpp"
 #include "render/CanyonFooting.hpp"
@@ -22,8 +23,11 @@ class CanyonBarricades {
         Vector3 base, outward;
         float width;
         Style style;
+        const highRoutes::Surface* slope=nullptr;
         Vector3 at(float u,float y,float depth) const {
-            return add(base,{u*outward.z+depth*outward.x,y,depth*outward.z-u*outward.x});
+            auto q=add(base,{u*outward.z+depth*outward.x,y,depth*outward.z-u*outward.x});
+            if(slope)q.y=slope->ground(q)+y;
+            return q;
         }
     };
     // Classify the actual seal. The stair foot can belong to either room,
@@ -60,6 +64,14 @@ class CanyonBarricades {
         // Measure the exposed cut on this layer, including asymmetric bends.
         // Both stair seals are at the foot, even when the owner is upstairs.
         g.base.y=arena.isCanyonCrossing()?center.y-.85f:0;
+        if(auto* routes=highRoutes::get(arena)){
+            for(auto& l:routes->links)if(&arena.passages[l.passage]==&p)
+                return {add(l.endpoint(side),mul(l.outward(side),1.4f)),l.outward(side),3.5f,Style::Timber};
+            if(routes->lifted(p.rooms[side])){
+                g.slope=routes;
+                g.base.y=routes->ground(g.base);
+            }
+        }
         auto edge=[&](float sign) {
             float u=0;
             while(u+.125f<g.width*.5f && arena.contains(g.at(sign*(u+.125f),.85f,0)))u+=.125f;
