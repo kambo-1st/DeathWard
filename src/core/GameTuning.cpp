@@ -274,7 +274,8 @@ RunSummary Game::configuredSummary() const {
 }
 void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset preset,bool retry) {
     if(!balanceRestoreError_.empty())throw std::runtime_error(balanceRestoreError_);
-    preset.validate();archiveBalance(preset);
+    preset.validate();
+    if(!tales.active)archiveBalance(preset);
     candidate->tunePlayer(playerHealth,playerDamage);
     candidate->applyCombatBalance(preset.playerDamage,preset.regularHealthMultiplier);
     candidate->configureShopLevel(preset.shopLevelOverride);
@@ -595,7 +596,17 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset p
     const RetrySetup setup{candidate->expedition.seed,candidate->arena.theme,river,
                            candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing,
                            !exhibition && candidate->arena.isCanyonFloor()};
-    if(signalJourney()) {
+    if(tales.active) {
+        if(!setup.hubCanyon || setup.account!=tales.account() || !taleUnlocked(tales.book,tales.hero))
+            throw std::runtime_error("This printing is unavailable.");
+        if(tales.rider()==WitnessAccount::Rourke)candidate->grant(ItemId::Ricochet);
+        if(tales.rider()==WitnessAccount::Eleanor)candidate->player.attributes.speed*=1.1f;
+        if(tales.rider()==WitnessAccount::Mercer) {
+            candidate->grant(ItemId::Rail);
+            candidate->player.attributes.speed*=.9f;
+        }
+        candidate->announce(std::string(signalTitle(setup.account))+"   /   "+tales.name()+"   /   M  Map    J  Notes",5);
+    } else if(signalJourney()) {
         if(!ArrivalQuest::testimonyReady(campaign.data().world)||!setup.hubCanyon)throw std::runtime_error("The witness must depart through the gate.");
         candidate->announce(playingMercer()?"Fit the spare at the ruined homestead.     M  Map":
                             playingEleanor()?"Find the camp pipe.     M  Map     J  Journal":
@@ -693,6 +704,11 @@ void Game::showStoryModelReview(int index) {
 }
 void Game::retryExpedition() {
     if(!canRetryExpedition())return;
+    if(tales.active) {
+        finish(EndReason::Death);
+        taleAction(Action::TalePlay);
+        return;
+    }
     if(reviewStoryModel>=0&&reviewStoryModel<5){nextBalancePreset=balancePreset;showStoryModelReview(reviewStoryModel);return;}
     const auto setup=*retrySetup_;
     if(run)finish(EndReason::Death); // Resolve consequences once; never reset the campaign.

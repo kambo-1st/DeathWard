@@ -8,6 +8,7 @@
 #include "rlgl.h"
 #include <chrono>
 #include <iostream>
+#include <fstream>
 
 namespace dw {
 struct CanyonCameraChecks {
@@ -97,6 +98,151 @@ void leave(Game &game,bool foot=false) {
     s.interact();
     check(s.finished || s.floorExitRequested,"exit");
     game.advanceRun(0,{});
+}
+// End-to-end chapter gates and challenge exits on disposable copies.
+// Combat is cleared with the existing review tools. The normal interaction,
+// evidence, oil and descent logic must still work with every rider.
+void talesReview(const Path &dir,const Path &signal,const Path &drain,const Path &signedFile) {
+    auto renderer=std::make_unique<Renderer>();
+    const auto fresh=dir/"fresh.save";
+    CampaignStore(fresh).startJourney(Journey::Signal);
+    auto g=std::make_unique<Game>(fresh,HubKind::Redstone);
+    g->perform(Action::TallTales);
+    check(!g->tales.open,"books before first rescue");
+    auto key=[&](int k) {
+        for(unsigned type:{2u,1u}) {
+            PlayAutomationEvent({0,type,{k}});
+            g->update(0);
+            BeginDrawing();EndDrawing();
+        }
+    };
+    auto click=[&](int x,int y,Action expected) {
+        PlayAutomationEvent({0,7,{x,y}});
+        PlayAutomationEvent({0,6,{MOUSE_BUTTON_LEFT}});
+        g->update(0);
+        BeginDrawing();renderer->draw(*g);EndDrawing();
+        PlayAutomationEvent({0,5,{MOUSE_BUTTON_LEFT}});
+        g->update(0);
+        BeginDrawing();
+        const auto action=renderer->draw(*g);
+        EndDrawing();
+        check(action==expected,"shelf click "+std::to_string(int(expected)));
+        g->perform(action);
+    };
+    for(int stage=1;stage<=3;++stage) {
+        const auto src=stage==1?signal:stage==2?drain:signedFile;
+        const auto file=dir/("story"+std::to_string(stage)+".save");
+        std::filesystem::copy_file(src,file);
+        g=std::make_unique<Game>(file,HubKind::Redstone);
+        auto intact=[&] {
+            std::ifstream a(file,std::ios::binary),b(src,std::ios::binary);
+            check(a && b && std::equal(std::istreambuf_iterator<char>(a),{},std::istreambuf_iterator<char>(b),{}),
+                  "campaign bytes changed");
+            check(!g->campaign.data().pending && g->campaign.data().liveExpedition.empty(),"campaign snapshot");
+        };
+        if(stage==3) {
+            draw(*g,*renderer,dir/"station.png");
+            click(1140,730,Action::TallTales);
+        } else key(KEY_B);
+        check(g->tales.open,"shelf not available at stage "+std::to_string(stage));
+        for(int book=0;book<3;++book)for(int hero=0;hero<4;++hero)
+            check(g->taleUnlocked(book,hero)==(stage==3?hero<3:book==hero&&book<stage),"book locks");
+        draw(*g,*renderer,dir/("shelf"+std::to_string(stage)+".png"));
+        if(stage<3) {
+            key(KEY_THREE);key(KEY_E);
+            check(g->tales.book==0 && g->tales.hero==0,"locked selection");
+            key(stage==1?KEY_ONE:KEY_TWO);
+            g->tales.seed="13";
+            key(KEY_ENTER);
+            check(g->run && g->tales.active && g->tales.hero==stage-1,"original replay");
+            g->perform(Action::Retreat);
+            key(KEY_ESCAPE);
+            check(!g->tales.open && g->canBrowseTales(),"back to fort");
+            intact();
+            const auto follow=dir/("resume"+std::to_string(stage)+".save");
+            std::filesystem::copy_file(file,follow);
+            g=std::make_unique<Game>(follow,HubKind::Redstone);
+            talk(*g);
+            check(g->arrivalStage()==(stage==1?ArrivalStage::DrainGate:ArrivalStage::WheelGate),"story handover after replay");
+            continue;
+        }
+        const auto storySeed=g->seedText;
+        const auto originalFlags=g->campaign.data().world.flags;
+        key(KEY_N);
+        g->tales.seed="13";
+        click(720,494,Action::TaleEdition);
+        click(1046,212,Action::TaleWheel);
+        click(824,355,Action::TaleEleanor);
+        draw(*g,*renderer,dir/"special.png");
+        click(975,684,Action::TalePlay);
+        check(g->run && g->run->shopBombPrice==10 && g->tales.hero==1,"Price of Lead");
+        g->run->dead=true;
+        g->perform(Action::RetryExpedition);
+        check(g->run && !g->run->dead && g->tales.active && g->run->shopBombPrice==10 &&
+              g->run->expedition.seed==13 && g->tales.hero==1,"challenge retry");
+        g->perform(Action::Retreat);
+        intact();
+        key(KEY_TAB);
+        for(int book=0;book<3;++book)for(int rider=0;rider<3;++rider) {
+            const std::string id=std::to_string(book)+"-"+std::to_string(rider);
+            key(KEY_ONE+book);
+            key(rider==0?KEY_Q:rider==1?KEY_W:KEY_E);
+            check(g->tales.book==book && g->tales.hero==rider,"selection "+id);
+            std::cout<<"Starting "<<id<<std::endl;
+            key(KEY_ENTER);
+            check(g->run && g->tales.active && g->hubCanyon() && g->journalEntries().empty(),
+                  "launch "+id+" "+g->tales.result);
+            auto &s=*g->run;
+            const auto floors=s.expedition.floorCount;
+            check(s.expedition.account==WitnessAccount(1+book) && s.expedition.seed==13 &&
+                  floors>=4 && floors<=8 && s.shopBombPrice==5 && s.money()==0,"book and economy "+id);
+            const auto speed=g->balancePreset.playerSpeed*(rider==0?1.f:rider==1?1.1f:.9f);
+            check(s.itemStacks(ItemId::Ricochet)==(rider==0) && s.itemStacks(ItemId::Rail)==(rider==2) &&
+                  !s.itemStacks(ItemId::Scatter) && std::abs(s.player.attributes.speed-speed)<.001f,"kit "+id);
+            if(rider==(book+1)%3) {
+                draw(*g,*renderer,dir/("ride"+id+".png"));
+                const auto &player=CanyonCameraChecks::player(*renderer);
+                check(player.eleanor==(rider==1) && player.guide==(rider==0) && !player.passenger &&
+                      CanyonCameraChecks::scene(*renderer).lighting().storyLead()==s.expedition.account,"model and light "+id);
+            }
+            int sites=0;
+            for(int level=0;level<floors;++level) {
+                check(g->run && s.floor==level,"descent "+id);
+                const int room=s.storyRoomIndex();
+                if(room>=0) {
+                    const auto site=s.arena.rooms[room].story;
+                    check(int(site)==int(StoryRoom::SignalCamp)+4*book+sites,"site schedule "+id);
+                    s.jumpDebug(room);s.clearRoomDebug();
+                    s.player.position=s.arena.rooms[room].objective;
+                    s.interact();
+                    check(s.storyOpen==site,"read "+std::string(storyRoomName(site)));
+                    if(site==StoryRoom::OilFreight) {
+                        check(s.awaitingOilOrder(),"oil required");
+                        g->perform(rider==2?Action::SaveOil:Action::SpendOil);
+                        g->perform(Action::ConfirmOil);
+                        check(spentOil(s.oilOrder)==(rider!=2),"oil decision "+id);
+                    }
+                    ++sites;
+                    check(s.storySeen() && g->journalEntries().size()==size_t(sites),"evidence "+id);
+                    if(site==StoryRoom::BlindBend && rider==1)draw(*g,*renderer,dir/"guest-bend.png");
+                    g->perform(Action::CloseJournal);
+                }
+                leave(*g);
+                intact();
+            }
+            check(sites==4 && !g->run && g->tales.open && g->tales.wins[0][3*book+rider]==1 &&
+                  g->seedText==storySeed && g->campaign.data().world.flags==originalFlags,"challenge settlement "+id);
+            std::cout<<"PASS "<<id<<" 4 sites, exit, stamp, unchanged story"<<std::endl;
+        }
+        g=std::make_unique<Game>(file,HubKind::Redstone);
+        key(KEY_B);
+        for(int i=0;i<9;++i)check(g->tales.wins[0][i]==1 && !g->tales.wins[1][i],"separate editions on reload");
+        draw(*g,*renderer,dir/"collection.png");
+        key(KEY_ENTER);
+        check(g->tales.active,"replay after reload");
+        g->close();
+        intact();
+    }
 }
 // Enter through the actual handovers. Only the disposable probe is moved for photos.
 void viewsReview(const Path &dir,const std::string &seed,const Path &drain,const Path &wheel) {
@@ -1756,9 +1902,10 @@ int main(int argc,char **argv){
     const bool wheel=mode=="--wheel" && argc==5;
     const bool report=mode=="--report" && argc==5;
     const bool views=mode=="--views" && argc==6;
-    const bool test=views || report || wheel || camp || (generated?argc==4:argc==3);
-    if(argc!=1 && !views && !report && !generated && !camp && !wheel && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
-        std::cerr<<"Test --views SEED COMPLETED_SIGNAL_SAVE COMPLETED_DRAIN_SAVE NEW_DIR, --report SAVED_OIL_SAVE SPENT_OIL_SAVE NEW_DIR or --wheel SEED COMPLETED_DRAIN_SAVE NEW_DIR. Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
+    const bool tales=mode=="--tales" && argc==6;
+    const bool test=tales || views || report || wheel || camp || (generated?argc==4:argc==3);
+    if(argc!=1 && !tales && !views && !report && !generated && !camp && !wheel && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
+        std::cerr<<"Test --tales SIGNAL_SAVE DRAIN_SAVE DEPARTED_SAVE NEW_DIR, --views SEED COMPLETED_SIGNAL_SAVE COMPLETED_DRAIN_SAVE NEW_DIR, --report SAVED_OIL_SAVE SPENT_OIL_SAVE NEW_DIR or --wheel SEED COMPLETED_DRAIN_SAVE NEW_DIR. Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
         return 2;
     }
     const Path dir=test?Path(argv[argc-1]):std::filesystem::temp_directory_path()/
@@ -1771,7 +1918,8 @@ int main(int argc,char **argv){
     SetTargetFPS(60);
     int status=0;
     try {
-        if(views)viewsReview(dir,argv[2],argv[3],argv[4]);
+        if(tales)talesReview(dir,argv[2],argv[3],argv[4]);
+        else if(views)viewsReview(dir,argv[2],argv[3],argv[4]);
         else if(report)reportReview(dir,argv[2],argv[3]);
         else if(wheel)wheelReview(dir,argv[2],argv[3]);
         else if(journey)journeyReview(dir,argv[2],mode=="--fight");

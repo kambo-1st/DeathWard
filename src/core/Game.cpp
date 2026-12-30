@@ -14,6 +14,8 @@
 #include "render/TownScene.hpp"
 #include <charconv>
 #include <chrono>
+#include <fstream>
+#include <sstream>
 
 namespace dw {
 namespace {
@@ -435,19 +437,110 @@ bool Game::selectHub(HubKind hub) {
     snapCamera();
     return true;
 }
+bool Game::taleUnlocked(int book,int hero) const {
+    if(!signalJourney() || book<0 || book>2 || hero<0 || hero>2)return false;
+    const auto &flags=campaign.data().world.flags;
+    if(flags.contains("report.departed"))return true;
+    return book==hero && ((book==0 && flags.contains("signal.returned")) ||
+                          (book==1 && flags.contains("drain.returned")));
+}
+
+bool Game::canBrowseTales() const {
+    return screen==Screen::Hub && !run && !exhibition && !campaign.data().pending &&
+           !paused && !controlsOpen && !questDialogueOpen() && !walkingToQuest_ &&
+           !journalVisible() && !letterVisible() && !sleeping() && taleUnlocked(0,0) &&
+           (arrivalStage()!=ArrivalStage::Departed || departureSeconds>=6.f);
+}
+
+void Game::taleAction(Action action) {
+    if(!canBrowseTales())return;
+    if(!tales.open) {
+        if(action!=Action::TallTales)return;
+        town.stop();
+        resetPointerInput();
+        tales.open=true;
+        tales.wins={};
+        auto path=campaign.path();path+=".tales";
+        std::ifstream records(path);
+        for(std::string line;std::getline(records,line);) {
+            std::istringstream row(line);
+            int edition,book,hero,reason,floors;
+            uint64_t seed;
+            double seconds,damage;
+            if(row>>edition>>book>>hero>>seed>>reason>>floors>>seconds>>damage &&
+               edition>=0 && edition<2 && book>=0 && book<3 && hero>=0 && hero<3 &&
+               reason==int(EndReason::Victory))++tales.wins[edition][3*book+hero];
+        }
+        if(!tales.seed.empty())return;
+        action=Action::TaleSeed;
+    }
+    const int book=int(action)-int(Action::TaleSignal);
+    const int hero=int(action)-int(Action::TaleRourke);
+    if(action==Action::TaleClose || action==Action::TallTales) {
+        tales.open=false;
+        resetPointerInput();
+    } else if(book>=0 && book<3 && taleUnlocked(book,book)) {
+        tales.book=book;
+        if(!taleUnlocked(book,tales.hero))tales.hero=book;
+    } else if(taleUnlocked(tales.book,hero)) {
+        tales.hero=hero;
+    } else if(action==Action::TaleEdition) {
+        tales.priceOfLead=!tales.priceOfLead;
+    } else if(action==Action::TaleSeed) {
+        static Random draws(uint64_t(std::chrono::steady_clock::now().time_since_epoch().count()));
+        tales.seed=std::to_string(draws.next()%1000000000);
+    } else if(action==Action::TalePlay && taleUnlocked(tales.book,tales.hero)) {
+        tales.storySeed=seedText;
+        tales.storyStorm=sandstorm;
+        seedText=tales.seed;
+        sandstorm=tales.book==0;
+        tales.active=true;
+        tales.result.clear();
+        try {launch();}
+        catch(const std::exception &e) {tales.result=e.what();}
+        if(!run) {
+            seedText=tales.storySeed;
+            sandstorm=tales.storyStorm;
+            tales.active=false;
+            return;
+        }
+        tales.open=false;
+        journalIndex=0;
+        proposedOil=OilOrder::Pending;
+    }
+}
+
+// One result per line beside this slot. A partial final line cannot damage
+// the campaign or any earlier score. The collection stamps are derived wins.
+void Game::recordTale(EndReason reason) {
+    const auto &stats=run->stats;
+    const bool won=reason==EndReason::Victory;
+    tales.result=std::string(won?"CLEARED":reason==EndReason::Death?"FELL":"RETIRED")+
+        "   /   "+signalTitle(tales.account())+"   /   "+tales.name()+"   /   "+
+        std::to_string(int(stats.duration))+"s   /   "+std::to_string(stats.kills)+" kills";
+    auto path=campaign.path();path+=".tales";
+    std::ofstream out(path,std::ios::app);
+    out<<int(tales.priceOfLead)<<' '<<tales.book<<' '<<tales.hero<<' '<<run->expedition.seed
+       <<' '<<int(reason)<<' '<<run->floor+1<<' '<<stats.duration<<' '<<stats.damageTaken<<'\n';
+    out.close();
+    if(!out)tales.result+="   /   SCORE NOT SAVED";
+    else if(won)++tales.wins[tales.priceOfLead][3*tales.book+tales.hero];
+}
+
 void Game::launch(bool freeMission) {
     // --expedition may be used on every invocation. An existing live run wins;
     // starting another run requires the explicit Retreat/death/retry workflow.
     if(run){seedText=std::to_string(run->expedition.seed);return;}
 
     const bool storyReview=reviewStoryModel>=0&&reviewStoryModel<5;
-    if(signalJourney()) {
+    if(tales.active)expeditionPacing=ExpeditionPacing::Compact;
+    else if(signalJourney()) {
         const auto gate=questMarker();
         if(!ArrivalQuest::testimonyReady(campaign.data().world) || !gate || !nearQuest(*gate) || !questDialogueOpen() ||
            conversationStage_!=arrivalStage() || freeMission || storyReview || exhibition)return;
         expeditionPacing=ExpeditionPacing::Compact;
     }
-    if(!storyReview&&!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
+    if(!tales.active&&!storyReview&&!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
         requestQuestAction();return;
     }
     uint64_t seed = 0;
@@ -457,8 +550,8 @@ void Game::launch(bool freeMission) {
         return;
     }
     const bool search=storyReview?reviewStoryModel==0:!freeMission&&arrivalActive()&&ArrivalQuest::tutorialReady(campaign.data().world);
-    const bool account=storyReview?reviewStoryModel>0:!freeMission&&arrivalActive()&&ArrivalQuest::testimonyReady(campaign.data().world);
-    const auto witness=!account?WitnessAccount::None:
+    const bool account=tales.active || (storyReview?reviewStoryModel>0:!freeMission&&arrivalActive()&&ArrivalQuest::testimonyReady(campaign.data().world));
+    const auto witness=tales.active?tales.account():!account?WitnessAccount::None:
                        signalJourney()?campaign.data().world.signalLead():WitnessAccount::Rourke;
     int firstFloor=0;
     if(storyReview&&account){
@@ -492,7 +585,16 @@ void Game::launch(bool freeMission) {
     }
     const int canyonRooms=exhibition && exhibition->canyonFloor ?
         (exhibition->overrides ? exhibition->overrides->canyonRooms : OverrideProfile::DefaultCanyonRooms) : hubRooms;
-    auto candidate = std::make_unique<Simulation>(seed,campaign.data().nextRunId,campaign.data().world,
+    // The book owns the site schedule. The rider only supplies a kit and model.
+    WorldState printing;
+    if(tales.active) {
+        printing.flags.insert("journey.signal");
+        if(tales.book>=1)printing.flags.insert("drain.started");
+        if(tales.book==2)printing.flags.insert("wheel.started");
+        if(tales.priceOfLead)preset.shopBombPrice=10;
+    }
+    auto candidate = std::make_unique<Simulation>(seed,tales.active?1:campaign.data().nextRunId,
+        tales.active?printing:campaign.data().world,
         theme,visualSettings.canyonRiver,search,witness,firstFloor,
         expeditionPacing,defaultMechanics(),preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,
         preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.coinClearRewards,
@@ -515,6 +617,10 @@ void Game::launch(bool freeMission) {
     if(search)run->announce("THE LOST SURVEY / Recover Bell's records from the near camp.",6);
 }
 void Game::checkpoint() {
+    if(tales.active) {
+        if(run)run->checkpointNeeded=false;
+        return;
+    }
     // A terminal Signal run is settled in one write. Never strip its live snapshot first.
     if(run && signalJourney() && (run->dead||run->finished))return;
     if(run && run->arena.isCanyonJunction() && !canyonExpedition()) {run->checkpointNeeded=false;return;}
@@ -536,9 +642,10 @@ void Game::finish(EndReason reason) {
     pilot.stop("Run ended");
     if(signalJourney()&&reason==EndReason::Victory&&(!hubCanyon()||reviewStoryModel>=0||!run->finished))
         throw std::runtime_error("The Signal requires the normal canyon exit.");
-    lastSummary = campaign.resolve(configuredSummary(), reason);
+    if(tales.active)recordTale(reason);
+    else lastSummary = campaign.resolve(configuredSummary(), reason);
     if(signalJourney())error.clear();
-    if(!retainTrialState)run.reset();
+    if(tales.active || !retainTrialState)run.reset();
     if(hubCanyon()) {
         const auto view=*exhibition->returnView;
         camera.projection=CAMERA_PERSPECTIVE;
@@ -552,6 +659,19 @@ void Game::finish(EndReason reason) {
     buildOpen=balanceOpen=balancePathEditing=false;
     ++audioContext;
     audioCues.clear();
+    if(tales.active) {
+        tales.active=false;
+        tales.open=true;
+        seedText=tales.storySeed;
+        sandstorm=tales.storyStorm;
+        retrySetup_.reset();
+        screen=Screen::Hub;
+        paused=journalOpen=controlsOpen=false;
+        accumulator=0;
+        resetPointerInput();
+        snapCamera();
+        return;
+    }
     town.reset();
     if(rourkeReleased())stageSignal();
     newSeed();
@@ -574,6 +694,7 @@ void Game::resetPointerInput() {
 }
 void Game::close() {
     pilot.stop("Closed");
+    if(tales.active && run && !run->dead && !run->finished)finish(EndReason::Interrupted);
     if(run) {
         if(run->dead||run->finished)finish(run->dead?EndReason::Death:EndReason::Victory);
         else {run->checkpointNeeded=true;checkpoint();}
@@ -582,6 +703,11 @@ void Game::close() {
 }
 void Game::perform(Action action) {
     try {
+        if(action>=Action::TallTales && action<=Action::TaleClose) {
+            taleAction(action);
+            return;
+        }
+        if(tales.open && action!=Action::Quit)return;
         if(signalJourney()&&run&&run->finished&&!run->dead) {
             // A failed atomic exit is still on the same live run. Retry the
             // settlement before accepting any other transition, including retreat.
@@ -683,7 +809,7 @@ void Game::perform(Action action) {
         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
         // An interrupted field page reopens beneath the canyon pause screen.
         if(action==Action::SaveOil || action==Action::SpendOil || action==Action::ConfirmOil) {
-            if(!playingMercer() || !run || paused || !run->awaitingOilOrder())return;
+            if(!run || run->expedition.account!=WitnessAccount::Mercer || paused || !run->awaitingOilOrder())return;
             if(action!=Action::ConfirmOil) {
                 proposedOil=action==Action::SaveOil?OilOrder::Saved:OilOrder::Armed;
                 keyboardFocus_=Action::ConfirmOil;
@@ -1755,7 +1881,7 @@ void Game::updateCamera(float dt) {
     camera.position = add(camera.target, cameraOffset());
 }
 bool Game::pointerOverControls(Vector2 mouse) const {
-    if(canyonMap.open)return true;
+    if(tales.open||canyonMap.open)return true;
     if(balanceOpen)return true;
     if(controlsOpen||buildOpen||journalVisible()||letterVisible())return true;
     const float x = mouse.x * 1280.0f / float(viewWidth());
@@ -1767,7 +1893,7 @@ bool Game::pointerOverControls(Vector2 mouse) const {
         return true;
     if(screen==Screen::Hub&&!signalJourney()&&x>=24&&x<=202&&y>=636&&y<=668)return true;
     if(screen==Screen::Hub&&signalJourney())
-        return questDialogueOpen() || paused || (x>=24&&x<=514&&y>=24&&y<=106) ||
+        return (canBrowseTales()&&x>=1032&&x<=1256&&y>=701&&y<=762) || questDialogueOpen() || paused || (x>=24&&x<=514&&y>=24&&y<=106) ||
                (x>=24&&x<=544&&y>=701&&y<=762);
     if (screen == Screen::Hub)
         return questDialogueOpen()||sleeping()||(arrivalActive()&&x>=880&&x<=1256&&y>=30&&y<=257)||
@@ -2426,6 +2552,19 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
 }
 void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
     try {
+        if(tales.open) {
+            if(IsKeyPressed(KEY_ESCAPE)||IsKeyPressed(KEY_B))perform(Action::TaleClose);
+            else if(IsKeyPressed(KEY_ENTER))perform(Action::TalePlay);
+            else if(IsKeyPressed(KEY_N))perform(Action::TaleSeed);
+            else if(IsKeyPressed(KEY_TAB))perform(Action::TaleEdition);
+            else if(IsKeyPressed(KEY_Q))perform(Action::TaleRourke);
+            else if(IsKeyPressed(KEY_W))perform(Action::TaleEleanor);
+            else if(IsKeyPressed(KEY_E))perform(Action::TaleMercer);
+            else for(int i=0;i<3;++i)
+                if(IsKeyPressed(KEY_ONE+i))perform(Action(int(Action::TaleSignal)+i));
+            return;
+        }
+        if(canBrowseTales() && IsKeyPressed(KEY_B)) {perform(Action::TallTales);return;}
         pollOverridesEditor();
         if(shortDevelopment()&&!canyonMap.open&&overridesEditorVisible()&&!IsWindowFocused()) {
             resetPointerInput();

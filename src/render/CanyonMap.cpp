@@ -708,7 +708,7 @@ void Renderer::drawCanyonMap(const Game &game) {
             const float inset=13+.45f*.76f*em;
             label(title,{row.x+inset,row.y,row.width-inset,row.height},.64f*em,hover(row)?Here:sand);
         };
-        if(camp>=0)checkbox(ui.showCamp(),game.playingEleanor()?"SHOW CAMP":"SHOW SURVEY CAMP",map.markedCamp==camp);
+        if(camp>=0)checkbox(ui.showCamp(),game.run->expedition.account==WitnessAccount::Eleanor?"SHOW CAMP":"SHOW SURVEY CAMP",map.markedCamp==camp);
         checkbox(reveal,"DEV  /  REVEAL MAP",map.reveal);
     } else {
         label("SELECT A CLEARED ROOM",reveal,.64f*em,sand);
@@ -716,7 +716,7 @@ void Renderer::drawCanyonMap(const Game &game) {
     atlasStyle_.box(ui.location);
     const bool known=map.visible(run,map.selected,mines);
     const bool mine=known && arena.rooms[map.selected].secret;
-    const auto name=mine?"OLD MINE":known&&map.selected==camp?(game.playingEleanor()?"CAMP":"SURVEY CAMP"):known?legend(arena,map.selected).name:"UNDISCOVERED";
+    const auto name=mine?"OLD MINE":known&&map.selected==camp?(game.run->expedition.account==WitnessAccount::Eleanor?"CAMP":"SURVEY CAMP"):known?legend(arena,map.selected).name:"UNDISCOVERED";
     const float loc=ui.locationEm,left=ui.location.x+1+loc,top=ui.location.y+1+.7f*loc;
     const float column=ui.ride().x-left-loc;
     label(selection.status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);

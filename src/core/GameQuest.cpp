@@ -10,7 +10,7 @@ std::vector<StoryEvidence> Game::journalEntries() const {
             if(it==entries.end())entries.push_back(record);else *it=record;
         }
     };
-    for(const auto &history:campaign.data().history)include(history.evidence);
+    if(!tales.active)for(const auto &history:campaign.data().history)include(history.evidence);
     if(run) {
         // Put this attempt last, in field order, even after a same-seed retry.
         if(rourkeReleased())std::erase_if(entries,[&](const auto &old) {

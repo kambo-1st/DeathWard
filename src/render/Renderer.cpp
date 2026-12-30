@@ -2441,6 +2441,8 @@ Action Renderer::hub(const Game &game) {
             return Action::None;
         }
         if(!game.questDialogueOpen()) {
+            if(game.canBrowseTales() && button(Action::TallTales,"TALL TALES   [B]",1032,701,224,61,true))
+                return Action::TallTales;
             panel(24,701,520,61,Panel);
             text("WASD   Move      E   Talk      J   Notes      Esc   Pause",42,723,16,Paper,485);
         }
@@ -2634,12 +2636,12 @@ void Renderer::wheelPage(StoryRoom site,const Game &game,OilOrder order) const {
         text("Spare fitted. The wagon stands level.",240,252,22,Gold);
         text("TOM",240,346,15,Teal);
         text("I could've got up that ladder easy enough.",240,376,20,Paper);
-        text("MERCER",240,455,15,Teal);
+        text(game.tales.active?game.tales.name():"MERCER",240,455,15,Teal);
         text("I know.",240,485,20,Paper);
         text("Clear the road. Tom will follow when it's safe.",240,592,18,Gold);
     } else if(site==StoryRoom::WhiteStake) {
         text("[R]  REPLAY",893,157,15,Gold);
-        text("MERCER",240,250,15,Teal);
+        text(game.tales.active?game.tales.name():"MERCER",240,250,15,Teal);
         text("The road doubles back behind the pump.",240,280,21,Paper);
         constexpr Color ink{83,56,36,255};
         panel(240,346,800,154,{233,210,167,255});
@@ -2659,7 +2661,7 @@ void Renderer::wheelPage(StoryRoom site,const Game &game,OilOrder order) const {
         text("WHITE STAKE",402,411,15,ink);
         if(fold==1) {
             text("TOM",240,543,15,Teal);
-            text("You've walked this line before.",240,573,21,Paper);
+            text(game.tales.active?"That bend gives us cover.":"You've walked this line before.",240,573,21,Paper);
         }
     } else if(site==StoryRoom::OilFreight) {
         text(spentOil(order)?"SEALS BROKEN":"OIL SAVED",240,258,23,Gold);
@@ -2670,14 +2672,14 @@ void Renderer::wheelPage(StoryRoom site,const Game &game,OilOrder order) const {
     } else {
         text("The road is clear. I waved Tom through.",240,270,22,Paper);
         text("TOM",240,364,15,Teal);
-        text("I've got the reins. Get us home, Lieutenant.",240,398,20,Paper);
+        text(game.tales.active?"I've got the reins. Get us home.":"I've got the reins. Get us home, Lieutenant.",240,398,20,Paper);
         text("Use the exit to bring the wagon home.",240,571,19,Gold);
     }
 }
-void Renderer::drainPage(StoryRoom site,float seconds) const {
+void Renderer::drainPage(StoryRoom site,float seconds,const char *rider) const {
     if(site==StoryRoom::Homestead) {
         wrap(storyObservation(site),240,258,776,20,Paper);
-        text("ELEANOR",240,361,15,Teal);
+        text(rider,240,361,15,Teal);
         text(storyClaim(site),240,390,21,Paper);
         text("TOM",240,451,15,Teal);
         text("He can't.",240,480,23,Paper);
@@ -2711,7 +2713,7 @@ void Renderer::drainPage(StoryRoom site,float seconds) const {
             const float x=i<3?369+65*i:771+65*(i-3);
             DrawCircleV({x*sx_,385*sy_},10*sx_,i<count?(i<3?Gold:Teal):Border);
         }
-        text(pump?"ELEANOR":"BELOW THE CAMP",350,321,15,ink);
+        text(pump?rider:"BELOW THE CAMP",350,321,15,ink);
         if(pump)text("BELOW THE PUMP",751,321,15,ink);
         const auto taps=std::to_string(std::min(count,3));
         text(pump?"I tap  "+taps+" / 3       Faster reply  "+std::to_string(std::max(count-3,0))+" / 3":
@@ -2973,7 +2975,7 @@ void Renderer::floorExitMarker(const Game &game) {
     } else {
         if(game.signalJourney()) {
             const auto story=run.expedition.storyAt(run.floor,Journey::Signal);
-            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):game.playingMercer()?"Wave Tom through":game.playingEleanor()?"Talk to Tom":"Use the mast"):
+            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):run.expedition.account==WitnessAccount::Mercer?"Wave Tom through":run.expedition.account==WitnessAccount::Eleanor?"Talk to Tom":"Use the mast"):
                             std::string("Inspect ")+storyRoomName(story);
             text(hint,x-103,y+10,12,Paper,206);
         } else text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
@@ -3209,7 +3211,7 @@ Action Renderer::expedition(const Game &game) {
             panel(330,568,620,88,Panel);
             wrap(run.tutorialHint(),348,584,584,17,Paper);
         } else if(run.testimony()) {
-            text(accountName(run.expedition.account),982,37,12,Gold);
+            text(game.tales.active?game.tales.name():accountName(run.expedition.account),982,37,12,Gold);
             const auto site=run.expedition.storyAt(run.floor,game.signalJourney()?Journey::Signal:Journey::Legacy);
             wrap(site==StoryRoom::None?"Follow the trails to the next floor.":
                 std::string(run.storySeen()?"[+] Examined: ":"[?] Examine: ")+storyRoomName(site),982,65,256,16,Paper);
@@ -4526,7 +4528,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
         text("TIME "+timeLabel(stats.duration)+"  /  KILLS "+number(stats.kills),84,400,20,Gold);
         choose(Action::ExhibitionRestart,demo.canyonExpedition?"RETRY SEED  [ENTER]":"PLAY AGAIN  [ENTER]",480,true);
         if(game.hubCanyon()) {
-            choose(Action::Hub,"RETURN TO TOWN",550);
+            choose(Action::Hub,game.tales.active?"RETURN TO BOOKS":"RETURN TO TOWN",550);
             choose(Action::Quit,"QUIT",620);
         } else if(demo.canyonExpedition)choose(Action::Quit,"QUIT",550);
         else {
@@ -4547,9 +4549,9 @@ Action Renderer::exhibitionPanel(const Game &game) {
         choose(Action::AudioMute,soundLabel,456);
         choose(Action::ExhibitionFullscreen,"TOGGLE FULLSCREEN",524);
         if(demo.canyonExpedition) {
-            choose(Action::Quit,"SAVE AND QUIT",592);
+            choose(Action::Quit,game.tales.active?"END TALE AND QUIT":"SAVE AND QUIT",592);
             if(game.hubCanyon()) {
-                choose(Action::Retreat,"RETREAT TO TOWN",660);
+                choose(Action::Retreat,game.tales.active?"END TALE":"RETREAT TO TOWN",660);
                 text("Retreat ends this expedition.",84,730,16,Muted);
             } else text("Reopen the same save to resume.",84,665,16,Muted);
         } else {
@@ -4627,9 +4629,94 @@ Action Renderer::draw(const Game &game) {
     }
     return action;
 }
+Action Renderer::taleShelf(const Game &game) const {
+    const auto &s=game.tales;
+    const auto &wins=s.wins[s.priceOfLead];
+    const int cleared=int(std::count_if(wins.begin(),wins.end(),[](auto n){return n>0;}));
+    const bool dusk=s.book==1;
+    const Color sky=dusk?Color{97,85,134,255}:s.book==0?Color{211,96,55,255}:Color{215,157,92,255};
+    const Color rock=dusk?Color{54,47,83,255}:Color{136,61,44,255};
+    auto rect=[&](float x,float y,float w,float h,Color c){DrawRectangleRec({x*sx_,y*sy_,w*sx_,h*sy_},c);};
+    auto line=[&](float x,float y,float a,float b,float w,Color c){
+        DrawLineEx({x*sx_,y*sy_},{a*sx_,b*sy_},w*std::min(sx_,sy_),c);
+    };
+    text("TALL TALES",82,48,44,Paper);
+    text("FORT MERCY   /   RAILWAY EDITIONS",85,101,15,Teal);
+    text(std::to_string(cleared)+" / 9   CLEARED",788,72,18,Gold);
+    if(button(Action::TaleClose,"BACK   [ESC]",1000,54,196,48))return Action::TaleClose;
+    // A printed canyon, with one silhouette for each book.
+    rect(88,168,370,453,{9,14,16,255});
+    const auto first=wins.begin()+s.book*3;
+    const bool mastered=std::all_of(first,first+3,[](auto n){return n>0;});
+    rect(80,158,370,453,mastered?Gold:Paper);
+    rect(88,166,354,437,sky);
+    rect(105,166,5,437,rock);
+    text("NO. 0"+std::to_string(s.book+1),132,193,16,Ink);
+    text(signalTitle(s.account()),132,229,37,Paper,290);
+    const auto px=std::min(sx_,sy_);
+    DrawCircleV({301*sx_,364*sy_},64*px,dusk?Paper:Gold);
+    rect(110,354,58,139,rock);rect(168,377,33,116,rock);
+    rect(201,399,39,94,rock);rect(357,387,85,106,rock);
+    rect(390,338,52,155,rock);rect(110,438,332,58,rock);
+    rect(110,463,332,140,Ink);
+    if(s.book==0) {
+        line(180,463,208,310,7,Ink);line(236,463,208,310,7,Ink);
+        line(187,342,229,342,6,Ink);line(194,380,223,380,6,Ink);
+        line(184,419,226,419,6,Ink);line(208,323,236,300,8,Ink);
+        DrawCircleV({208*sx_,310*sy_},7*px,Paper);
+    } else if(dusk) {
+        line(139,386,412,421,14,Ink);
+        for(float x:{172.f,365.f}) {
+            const float y=386+(x-139)*.128f;
+            line(x,y-30,x,464,8,Ink);line(x+37,y+5,x+37,464,8,Ink);
+            line(x,y,x+37,464,5,Ink);line(x+37,y,x,464,5,Ink);
+            DrawCircleV({x*sx_,(y-32)*sy_},8*px,Gold);
+        }
+    } else {
+        for(int i=0;i<8;i++) {
+            const float a=Pi*float(i)/4;
+            line(286,408,286+56*std::cos(a),408+56*std::sin(a),6,Ink);
+        }
+        DrawRing({286*sx_,408*sy_},50*px,59*px,0,360,36,Ink);
+        DrawCircleV({286*sx_,408*sy_},12*px,Ink);
+    }
+    text(mastered?"GOLD EDITION":"STARRING",132,489,15,mastered?Gold:Teal);
+    text(s.name(),132,521,27,Paper);
+    text(wins[3*s.book+s.hero]?"CLEARED   *   "+std::to_string(wins[3*s.book+s.hero]):"FIRST PRINTING",132,565,16,Gold);
+    for(int row=0;row<2;++row) {
+        float y=row?310:158;
+        text(row?"RIDER":"BOOK",514,y,16,Teal);
+        for(int i=0;i<3;++i) {
+            float x=514+i*232.f;
+            const bool available=row?game.taleUnlocked(s.book,i):game.taleUnlocked(i,i);
+            const auto action=Action(int(row?Action::TaleRourke:Action::TaleSignal)+i);
+            const char *names[]{"Q   ROURKE","W   ELEANOR","E   MERCER"};
+            const auto label=row?std::string(names[i]):std::to_string(i+1)+"   "+signalTitle(WitnessAccount(i+1));
+            if(available) {
+                if(button(action,label,x,y+30,218,54,(row?s.hero:s.book)==i))return action;
+            } else {
+                panel(x,y+30,218,54,Panel);
+                text("LOCKED",x+19,y+48,16,Muted);
+            }
+            if(row && wins[3*s.book+i])rect(x,y+88,218,4,Teal);
+        }
+    }
+    text(game.taleUnlocked(0,1)?"Any rider can take any book.":"Finish Act I to mix books and riders.",514,260,17,Paper);
+    text(s.hero==0?"Revolver   /   Ricochet Coin":s.hero==1?"Revolver   /   10% faster movement":
+         "Rifle   /   Rail Spike   /   10% slower movement",514,412,18,Paper);
+    if(button(Action::TaleEdition,s.priceOfLead?"THE PRICE OF LEAD   [TAB]":"STANDARD EDITION   [TAB]",514,473,332,48))
+        return Action::TaleEdition;
+    text(s.priceOfLead?"1 dynamite   /   10 before discounts":"Ordinary shop prices.",515,536,17,Paper,332);
+    if(button(Action::TaleSeed,"NEW SEED   [N]",884,473,312,48))return Action::TaleSeed;
+    text("SEED   "+s.seed,885,536,17,Paper,310);
+    text("Closing the game ends the run. Scores save separately.",514,587,17,Muted);
+    text(s.result.empty()?"Finish four inspections and take the final exit.":s.result,83,683,19,Paper,781);
+    if(button(Action::TalePlay,"RIDE OUT   [ENTER]",884,655,312,73,true))return Action::TalePlay;
+    return Action::None;
+}
 Action Renderer::drawContent(const Game &game) {
-    playerModel_.eleanor=game.playingEleanor();
-    playerModel_.guide=game.rourkeReleased()&&!playerModel_.eleanor&&!game.playingMercer();
+    playerModel_.eleanor=game.tales.active?game.tales.hero==1:game.playingEleanor();
+    playerModel_.guide=game.tales.active?game.tales.hero==0:game.rourkeReleased()&&!playerModel_.eleanor&&!game.playingMercer();
     playerModel_.passenger=game.signalJourney()&&!game.rourkeReleased();
     exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
@@ -4655,6 +4742,7 @@ Action Renderer::drawContent(const Game &game) {
     sx_ = float(GetScreenWidth()) / 1280;
     sy_ = float(GetScreenHeight()) / 800;
     ClearBackground(Ink);
+    if(game.tales.open)return taleShelf(game);
     if(game.exhibition&&game.exhibition->attract) {
         ClearBackground(BLACK);
         if(!trailer_.start(sourceAssetDirectory()/"gds/attract")) {
@@ -4684,7 +4772,7 @@ Action Renderer::drawContent(const Game &game) {
             action = expedition(game);
         if(game.signalToolsEnabled() && preview && !game.journalVisible() && !game.letterVisible()) {
             panel(570,4,140,22,Panel);
-            text(game.playingEleanor()?"F8   TWILIGHT":game.playingMercer()?"F8   DAYLIGHT":"F8   SUNSET",585,9,13,Gold);
+            text(game.run->expedition.account==WitnessAccount::Eleanor?"F8   TWILIGHT":game.run->expedition.account==WitnessAccount::Mercer?"F8   DAYLIGHT":"F8   SUNSET",585,9,13,Gold);
         }
         break;
     case Screen::Summary:
@@ -4815,12 +4903,12 @@ Action Renderer::drawContent(const Game &game) {
             } else if(game.run && game.run->awaitingOilOrder()) {
                 text("THE OIL ORDER",240,151,27,Paper);
                 text("TOM PIKE",240,215,16,Teal);
-                wrap("I can rig a fire charge. But that's the families' lamp oil, Lieutenant.",240,250,772,20,Paper);
+                wrap(game.tales.active?"I can rig a fire charge with the families' lamp oil.":"I can rig a fire charge. But that's the families' lamp oil, Lieutenant.",240,250,772,20,Paper);
                 text("SAVE",240,335,19,Gold);
                 wrap("No extra blast. The lamps stay lit.",374,335,652,18,Paper);
                 text("SPEND",240,398,19,Gold);
                 wrap("One extra blast on your first direct gun hit in the final fight.",374,398,655,18,Paper);
-                wrap("The lamps go dark. The Pikes owe for the oil even if you never fire.",374,465,655,17,Paper);
+                wrap(game.tales.active?"Only this printing changes. The signed account stays intact.":"The lamps go dark. The Pikes owe for the oil even if you never fire.",374,465,655,17,Paper);
                 if(button(Action::SaveOil,"SAVE OIL",240,556,240,44,game.proposedOil==OilOrder::Saved))return Action::SaveOil;
                 if(button(Action::SpendOil,"SPEND OIL",518,556,240,44,game.proposedOil==OilOrder::Armed))return Action::SpendOil;
                 if(button(Action::CloseJournal,"LATER",796,556,240,44))return Action::CloseJournal;
@@ -4843,12 +4931,14 @@ Action Renderer::drawContent(const Game &game) {
                             if(std::find(trip.evidence.begin(),trip.evidence.end(),entry)!=trip.evidence.end())order=trip.oilOrder;
                     wheelPage(site,game,order);
                 } else if(entry.account==WitnessAccount::Eleanor) {
-                    drainPage(site,game.knockSeconds);
+                    drainPage(site,game.knockSeconds,game.tales.active?game.tales.name():"ELEANOR");
                 } else if(site==StoryRoom::SignalMast) {
                     signalExchange(game.mastSeconds);
                 } else {
-                    wrap(storyObservation(site),240,254,790,20,Paper);
-                    if(site==StoryRoom::BlindBend)signalSketch(340,game.campaign.data().world.flags.contains("signal.corrected"));
+                    const bool guest=game.tales.active && game.tales.rider()!=WitnessAccount::Rourke;
+                    wrap(guest && site==StoryRoom::SignalCamp?"Bell crossed out the wagon road and drew a new trail uphill.":
+                         storyObservation(site),240,254,790,20,Paper);
+                    if(site==StoryRoom::BlindBend)signalSketch(340,!game.tales.active&&game.campaign.data().world.flags.contains("signal.corrected"));
                     else {
                         constexpr Color pencil{86,58,40,255};
                         panel(240,340,800,154,{226,206,164,255});
@@ -4872,9 +4962,29 @@ Action Renderer::drawContent(const Game &game) {
                             line(570,418,625,476,Rust);line(570,476,625,418,Rust);
                         }
                     }
-                    wrap(storyClaim(site),240,520,790,19,Paper);
-                    wrap(storyQuestion(site),240,605,790,18,Gold);
+                    if(guest && site==StoryRoom::BlindBend) {
+                        wrap("Rourke says he saw Bell draw on this step from the white stake.",240,520,790,19,Paper);
+                        wrap("Could Rourke see the step from the stake?",240,605,790,18,Gold);
+                    } else {
+                        wrap(guest && site==StoryRoom::SignalCamp?"The new trail takes twice as long.":storyClaim(site),240,520,790,19,Paper);
+                        wrap(storyQuestion(site),240,605,790,18,Gold);
+                    }
                 }
+            } else if(game.tales.active && game.journalIndex==1) {
+                const auto &t=game.tales;
+                text(t.priceOfLead?"THE PRICE OF LEAD":"STANDARD EDITION",240,151,27,Paper);
+                text("SEED   "+t.seed,240,240,19,Gold);
+                text(t.priceOfLead?"Single dynamite costs 10 before discounts.":"Ordinary shop prices.",240,295,18,Paper);
+                text("Clear this book with all three riders to earn its gold cover.",240,421,18,Teal);
+            } else if(game.tales.active && game.run) {
+                const auto &s=*game.run;
+                text(signalTitle(s.expedition.account),240,151,27,Paper);
+                text(std::string("TALL TALES   /   ")+game.tales.name(),240,211,18,Gold);
+                const auto site=s.expedition.storyAt(s.floor,Journey::Signal);
+                text(std::to_string(s.evidence.size())+" / 4   INSPECTED",240,303,21,Teal);
+                wrap(site==StoryRoom::None || s.storySeen()?"Reach the exit.":std::string("Inspect ")+storyRoomName(site),240,375,780,20,Paper);
+                if(s.oilOrder!=OilOrder::Pending)
+                    text(s.oilOrder==OilOrder::Saved?"Oil sealed":s.oilOrder==OilOrder::Armed?"Fire charge ready":"Fire charge used",240,462,19,Gold);
             } else if(game.journalIndex==0) {
                 if(game.arrivalStage()>=ArrivalStage::Boarding) {
                     const auto &record=game.campaign.data();

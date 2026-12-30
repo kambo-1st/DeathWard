@@ -150,7 +150,9 @@ enum class Action {
     ToggleVisualHelpers, NextStoryModelReview, ShotSizeLess, ShotSizeMore, // Append to preserve existing action IDs.
     ExhibitionPlay, ExhibitionNewVisitor, ExhibitionRestart, ExhibitionCancel, ExhibitionTitle, ExhibitionFullscreen,
     ExhibitionTrailer, DevelopmentFpsDown, DevelopmentFpsUp, DevelopmentFpsUncapped,
-    OpenOverridesEditor
+    OpenOverridesEditor,
+    TallTales, TaleSignal, TaleDrain, TaleWheel, TaleRourke, TaleEleanor, TaleMercer,
+    TaleEdition, TaleSeed, TalePlay, TaleClose
 };
 class Game {
   public:
@@ -192,9 +194,23 @@ class Game {
     // regular debug overlay and the saved expedition never grant access.
     bool developerMap = false;
     bool signalToolsEnabled() const { return developerMap && hubCanyon() && signalJourney(); }
+    struct TallTales {
+        bool open=false,active=false,priceOfLead=false;
+        int book=0,hero=0;
+        std::string seed,result,storySeed;
+        bool storyStorm=false;
+        std::array<std::array<unsigned,9>,2> wins{};
+        WitnessAccount account() const { return WitnessAccount(int(WitnessAccount::Rourke)+book); }
+        WitnessAccount rider() const { return WitnessAccount(int(WitnessAccount::Rourke)+hero); }
+        const char *name() const {
+            return hero==0?"ROURKE":hero==1?"ELEANOR":"MERCER";
+        }
+    } tales;
+    bool taleUnlocked(int book,int hero) const;
+    bool canBrowseTales() const;
     bool actVisuals=false;
     bool storyVisuals() const {
-        return run && hubCanyon() && signalJourney() && (actVisuals != (developerMap && exhibition->compareStoryView));
+        return run && hubCanyon() && signalJourney() && ((actVisuals || tales.active) != (developerMap && exhibition->compareStoryView));
     }
     bool mapToolsEnabled() const { return shortDevelopment() || (developerMap && canyonExpedition()); }
     int surveyCampTarget() const {
@@ -461,6 +477,8 @@ class Game {
     double lastLiveCheckpoint_ = 0;
     void updateHub(float dt);
     void newSeed();
+    void taleAction(Action action);
+    void recordTale(EndReason reason);
     struct RetrySetup {
         uint64_t seed;
         MissionTheme theme;
