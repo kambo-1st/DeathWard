@@ -1678,14 +1678,14 @@ struct SnapshotAccess {
         a(v.nativeGaperPursuit,v.gaperMovementMultiplier,v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning);
         a(v.inventoryBombTuning,v.keyedDoorCost,v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards);
         a(v.redHeartClearRewards,v.surveyTutorial,v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen);
-        a(v.evidence,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind);
-        a(v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies,v.canoeTrip);
-        a(v.playerStepStart_,v.seed_,v.runId_,v.nextEntity_,v.nextChain_,v.nextParticle_);
-        a(v.canyonRiver_,v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_,v.waypoint_);
-        a(v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_);
-        a(v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_,v.squeezyRng_);
-        a(v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_);
-        a(v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
+        a(v.evidence,v.oilOrder,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt);
+        a(v.messageKind,v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies);
+        a(v.canoeTrip,v.playerStepStart_,v.seed_,v.runId_,v.nextEntity_,v.nextChain_);
+        a(v.nextParticle_,v.canyonRiver_,v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_);
+        a(v.waypoint_,v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_);
+        a(v.charmContactFrame_,v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_);
+        a(v.squeezyRng_,v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_);
+        a(v.activeChargeClears_,v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
     }
     template<class A> static void fields(A &a,const dw::Simulation &v) {
         a(v.expedition,v.floor,v.roomSizeScale,v.routeLengthScale,v.sourceRoomLocks,v.sourceTreasureUpgrade);
@@ -1717,14 +1717,14 @@ struct SnapshotAccess {
         a(v.nativeGaperPursuit,v.gaperMovementMultiplier,v.frowningMovementMultiplier,v.attackFlyMovementMultiplier,v.spiderMovementMultiplier,v.pooterTuning);
         a(v.inventoryBombTuning,v.keyedDoorCost,v.redHeartAppearanceSpeed,v.bombClearRewards,v.keyClearRewards,v.coinClearRewards);
         a(v.redHeartClearRewards,v.surveyTutorial,v.surveyRecovered,v.letterOpen,v.floorExitRequested,v.storyOpen);
-        a(v.evidence,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt,v.messageKind);
-        a(v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies,v.canoeTrip);
-        a(v.playerStepStart_,v.seed_,v.runId_,v.nextEntity_,v.nextChain_,v.nextParticle_);
-        a(v.canyonRiver_,v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_,v.waypoint_);
-        a(v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_,v.charmContactFrame_);
-        a(v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_,v.squeezyRng_);
-        a(v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_,v.activeChargeClears_);
-        a(v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
+        a(v.evidence,v.oilOrder,v.room,v.messageTime,v.roomEnteredAt,v.roomClearedAt);
+        a(v.messageKind,v.message,v.heartPickups,v.blueFlies,v.brotherBobbies,v.haloFlies);
+        a(v.canoeTrip,v.playerStepStart_,v.seed_,v.runId_,v.nextEntity_,v.nextChain_);
+        a(v.nextParticle_,v.canyonRiver_,v.debugVictory_,v.startingWorld_,v.queue_,v.movePath_);
+        a(v.waypoint_,v.interactOnArrival_,v.doorOnArrival_,v.mineArrivalPassage_,v.pendingMonsters_,v.charmFollowers_);
+        a(v.charmContactFrame_,v.haloPhase_,v.brotherBobbyClock_,v.temperanceRng_,v.ivBagAvailable_,v.purseRng_);
+        a(v.squeezyRng_,v.latchKeyRng_,v.pillUseHeld_,v.pillDropHeld_,v.activeInputHeld_,v.trinketInputHeld_);
+        a(v.activeChargeClears_,v.blueFlyClock_,v.blueFlyFrame_,v.reviveRoom_,v.pendingHealthEvents_);
     }
     template<class A> static void fields(A &a,dw::SlideRuntime &v) {
         a(v.momentum,v.clock,v.animation,v.phase,v.frame,v.slideFrames);
@@ -1993,5 +1993,5 @@ struct SnapshotAccess {
             if(const auto *d=s.content->statue(e.monster)) s.statueAttractors_.push_back({e.position,d});
     }
 };
-inline constexpr char SnapshotSchema[]="969d7cf8e205e4c946fc733fa5240e03a2d64c69299084bd37b953cc36498222";
+inline constexpr char SnapshotSchema[]="02fbae2bc5254d372923645f1b7d23f1f441a43f497f72e1aa24fae7e5968b6f";
 } // namespace dw

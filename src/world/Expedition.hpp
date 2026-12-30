@@ -10,9 +10,14 @@ enum class Journey { Legacy, Signal };
 // Persistent page IDs. The investigation retains 1–4, even at shared sites.
 enum class StoryRoom { None, SurveyCamp, SplitRock, RailwayCutting, DryCreek,
                        SignalCamp = 5, BlindBend, SignalCutting, SignalMast,
-                       DrainCamp, PumpDrain, ShaftLadder, Homestead };
+                       DrainCamp, PumpDrain, ShaftLadder, Homestead,
+                       SpareWheel, WhiteStake, OilFreight, Blockade };
+enum class OilOrder { Pending, Saved, Armed, Fired };
+constexpr bool spentOil(OilOrder order) {
+    return order==OilOrder::Armed || order==OilOrder::Fired;
+}
 constexpr bool finalSignalSite(StoryRoom room) {
-    return room==StoryRoom::SignalMast || room==StoryRoom::Homestead;
+    return room==StoryRoom::SignalMast || room==StoryRoom::Homestead || room==StoryRoom::Blockade;
 }
 enum class ExpeditionPacing { Growing, Classic, ShortCorridors, SmallRooms, Compact };
 const char *expeditionPacingName(ExpeditionPacing pacing);

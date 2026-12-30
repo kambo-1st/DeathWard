@@ -34,8 +34,10 @@ void Game::configureArrival(const TownDocument &document) {
                 if(c.id!="story-outlaw" && c.id!="story-guard" && c.id!="story-spiritualist" && c.id!="story-passenger-one")
                     residents.characters.push_back(c);
             characters.reset(residents,town);
-            sandstorm=true;
+            sandstorm=arrivalStage()!=ArrivalStage::Departed;
             stageSignal();
+            if(arrivalStage()==ArrivalStage::Departed) {departureSeconds=0;moveWestbound(6);}
+            if(arrivalStage()==ArrivalStage::Unsigned)requestQuestAction();
             return;
         }
         arrival_.locate(document,town);
@@ -53,30 +55,58 @@ Vector3 Game::lampPosition() const {
     return p;
 }
 void Game::stageSignal(bool handover) {
+    // Both live handovers and restored saves pass through here.
+    if(playingEleanor() || playingMercer())sandstorm=false;
     const bool atGate=arrivalStage()==ArrivalStage::EleanorReady;
-    if(playingEleanor()||atGate) {
+    const bool mercerGate=arrivalStage()==ArrivalStage::MercerReady;
+    const bool returned=arrivalStage()>=ArrivalStage::Wheelwright;
+    if(playingEleanor()||atGate||returned) {
         TownDocument remaining;
         for(const auto &resident:characters.residents())
-            if(resident.definition.id!="story-wife")remaining.characters.push_back(resident.definition);
+            if(resident.definition.id!="story-wife" && !(returned&&resident.definition.id=="story-scout"))
+                remaining.characters.push_back(resident.definition);
         characters.reset(remaining,town);
     }
     TownDocument cast;
+    std::optional<Vector3> wagonArrival;
     auto place=[&](const char *id,const char *model,Vector3 offset,float yaw) {
         TownCharacter actor;
         actor.id=id;actor.model=model;actor.position=add(town.spawn,offset);
         actor.yaw=yaw;actor.speed=0;
         cast.characters.push_back(actor);
     };
-    place("quest-conductor","conductor",{-4,0,-1},95);
+    place("quest-conductor","conductor",returned?Vector3{-6,0,2}:Vector3{-4,0,-1},95);
     place("mrs-pike","cowgirl",{6,0,-1},-105);
-    place("lt-mercer","bandit",{18,0,-11},-60);
-    if(atGate) {
+    if(!playingMercer()&&!mercerGate)place("lt-mercer","bandit",{18,0,-11},-60);
+    if(playingMercer()) {
+        // Rourke is still waiting for his hearing.
+        place("story-outlaw","bandit",{16,0,-13},135);
+        if(campaign.data().world.flags.contains("wheel.returned")) {
+            // The rail workers' tent doubles as the infirmary. Use the existing public approach.
+            place("wheelwright","bandit",{-4,0,-4},90);
+            if(!town.walkable(cast.characters.back().position))
+                cast.characters.back().position=add(town.spawn,{0,0,-5});
+            const auto stop=cast.characters.back().position;
+            place("story-scout","bandit",sub(add(stop,{-1.8f,0,.7f}),town.spawn),100);
+            place("story-wife","cowgirl",sub(add(stop,{1.9f,0,.5f}),town.spawn),-90);
+            place("railway-clerk","conductor",{2,0,-1},-90);
+            for(auto p:{Vector3{-23,0,15},Vector3{-25,0,16},Vector3{-21,0,14},town.spawn}) {
+                auto driver=add(p,{-1,0,-1.7f});
+                if(!town.walkable(driver)||!town.walkable(p)||!town.findRoute(p,stop))continue;
+                place("tom-pike","bandit",sub(driver,town.spawn),-70);
+                wagonArrival=p;
+                break;
+            }
+        }
+    }
+    if(atGate||mercerGate) {
         auto gate=town.mission;
         for(auto offset:{Vector3{1.4f,0,0},Vector3{0,0,1.4f},Vector3{0,0,-1.4f}}) {
             const auto p=add(town.mission,offset);
             if(town.walkable(p)){gate=p;break;}
         }
-        place("story-wife","cowgirl",sub(gate,town.spawn),-90);
+        if(mercerGate)place("lt-mercer","bandit",sub(gate,town.spawn),-80);
+        else place("story-wife","cowgirl",sub(gate,town.spawn),-90);
     }
     const Vector3 captive{16,0,-13};
     if(rourkeReleased()) {
@@ -87,13 +117,31 @@ void Game::stageSignal(bool handover) {
             const Vector3 desk{-1.5f,0,-19.3f};
             if(town.walkable(desk))offset=sub(desk,town.spawn);
         }
-        place("graduate","bandit",offset,0);
+        if(returned)offset={3.6f,0,-.8f};
+        if(arrivalStage()==ArrivalStage::Boarding || departureSeconds<0) {
+            // End the walk on the platform side of the carriage collision margin.
+            for(float x:{-4.f,-3.5f,-3.f,-2.5f}) {
+                const auto start=add(town.spawn,{x,0,1.3f});
+                const auto stop=add(start,{0,0,1.55f});
+                if(!town.canTraverse(start,stop))continue;
+                offset=sub(start,town.spawn);
+                break;
+            }
+        }
+        if(arrivalStage()!=ArrivalStage::Departed || departureSeconds<0)
+            place("graduate","bandit",offset,0);
+        if(departureSeconds<0) {
+            auto &passenger=cast.characters.back();
+            passenger.speed=1.3f;
+            passenger.dwell=0;
+            passenger.stops.push_back(add(passenger.position,{0,0,1.55f}));
+        }
     } else {
         place("story-outlaw","bandit",captive,135);
         place("story-guard","bandit",{14,0,-13},90);
     }
-    if(playingEleanor()) {
-        place("story-outlaw","bandit",captive,135);
+    if(playingEleanor()||playingMercer()) {
+        if(playingEleanor())place("story-outlaw","bandit",captive,135);
         if(campaign.data().world.flags.contains("drain.returned")) {
             // The cook and the shelter are part of the existing Fort Mercy scene.
             const auto cook=std::find_if(characters.residents().begin(),characters.residents().end(),
@@ -117,11 +165,30 @@ void Game::stageSignal(bool handover) {
     }
     questCharacters.reset(cast,town);
     town.stop();
-    if(handover && atGate) {
+    if(handover && (atGate||mercerGate)) {
         // Keep Rourke where the sketch was discussed. Walk to the gate normally.
         return;
     }
-    if(handover && playingEleanor()) {
+    if(returned&&handover) {
+        // Keep Mercer's position when the graduate moves from the desk to the platform.
+        snapCamera();
+        return;
+    }
+    if(returned&&(arrivalStage()!=ArrivalStage::Wheelwright || ArrivalQuest::benchLine(campaign.data().world))) {
+        const auto marker=questMarker();
+        const auto at=marker?marker->approach:add(town.spawn,{-6,0,2});
+        for(auto offset:{Vector3{0,0,1.2f},Vector3{1.4f,0,0},Vector3{0,0,-1.2f},Vector3{}}) {
+            auto pos=add(at,offset);
+            if(!town.walkable(pos)||!town.canTraverse(pos,at))continue;
+            pos.y=town.height(pos)+.85f;
+            town.player.position=pos;
+            town.player.facing=unit(horizontal(sub(at,pos)));
+            break;
+        }
+    } else if(wagonArrival) {
+        town.player.position=add(*wagonArrival,{0,town.height(*wagonArrival)+.85f,0});
+        town.player.facing=unit(Vector3{-1,0,-1});
+    } else if(handover && (playingEleanor()||playingMercer())) {
         town.player.facing=unit(horizontal(sub(town.mission,town.player.position)));
     } else if(handover) {
         auto here=add(town.spawn,captive);
@@ -167,15 +234,19 @@ void Game::requestQuestAction() {
     const auto marker=questMarker();if(!marker)return;
     conversationStage_=arrivalStage();
     error.clear();walkingToMission=missionMenu=false;
-    if(conversationStage_==ArrivalStage::MercerReady) {
-        walkingToQuest_=false;
-        if(!nearQuest(*marker))town.moveTo(marker->approach);
-        return;
-    }
     if(nearQuest(*marker)) {
         lampSeconds=0;
         walkingToQuest_=false;town.stop();resetPointerInput();
-        questDialogue_=ArrivalQuest::dialogue(conversationStage_);questLine_=0;
+        const auto &world=campaign.data().world;
+        questDialogue_=conversationStage_==ArrivalStage::Boarding?
+            ArrivalQuest::farewell(world):ArrivalQuest::dialogue(conversationStage_);
+        questLine_=conversationStage_==ArrivalStage::Wheelwright?ArrivalQuest::benchLine(world):0;
+        reportChoice=Action::None;
+        if(conversationStage_==ArrivalStage::Boarding) {
+            // Look across the platform from inside the fort, clear of the carriage roof.
+            cameraYaw_=-65*DEG2RAD;
+            snapCamera();
+        }
         if(signalJourney())town.player.facing=unit(horizontal(sub(marker->position,town.player.position)));
     } else {
         walkingToQuest_=town.moveTo(marker->approach);
@@ -186,7 +257,10 @@ void Game::nextQuestLine() {
     if(!questDialogueOpen()||sleeping())return;
     if(signalJourney())error.clear();
     if(conversationStage_!=arrivalStage()) {questDialogue_.clear();return;}
+    if(atDocument())return; // Only the explicit signature button can file the report.
     if(!questLastLine()) {
+        if(conversationStage_==ArrivalStage::Wheelwright)
+            campaign.setFlag("report.bench."+std::to_string(questLine_+1),true);
         ++questLine_;
         if(conversationStage_==ArrivalStage::CorrectSketch && questLastLine())sketchMove=0;
         return;
@@ -198,8 +272,30 @@ void Game::nextQuestLine() {
         if(!run)return;
     } else {
         ArrivalQuest::advance(campaign,conversationStage_);
+        if(conversationStage_==ArrivalStage::ReportDesk) {
+            conversationStage_=ArrivalStage::Unsigned;
+            questDialogue_=ArrivalQuest::dialogue(conversationStage_);
+            questLine_=0;
+            keyboardFocus_=Action::DraftReport;
+            resetPointerInput();
+            return;
+        }
+        if(conversationStage_==ArrivalStage::Boarding) {
+            sandstorm=false;
+            departureSeconds=-1.2f;
+            stageSignal(true);
+        }
         if(conversationStage_==ArrivalStage::Release || conversationStage_==ArrivalStage::RecognisePump ||
-           conversationStage_==ArrivalStage::EleanorReady)stageSignal(true);
+           conversationStage_==ArrivalStage::EleanorReady || conversationStage_==ArrivalStage::CorrectPistol ||
+           conversationStage_==ArrivalStage::MercerReady) {
+            if(conversationStage_==ArrivalStage::MercerReady) {
+                // Restore Eleanor at her authored shelter without moving Mercer off the gate.
+                const auto player=town.player;
+                if(!reloadTownObjects())throw std::runtime_error(error);
+                town.player=player;
+                snapCamera();
+            } else stageSignal(true);
+        }
         if(conversationStage_==ArrivalStage::ReportSignal) {
             lampTurn=0;
             audioCues.push(AudioCueKind::Shutter);
@@ -236,6 +332,11 @@ void Game::updateSignal(float dt,StoryRoom inspecting) {
         }
     }
     const auto site=journalSite();
+    if(site==StoryRoom::WhiteStake) {
+        if((inspecting!=site&&run&&run->storyOpen==site)||IsKeyPressed(KEY_R))unfoldSeconds=0;
+        unfoldSeconds=std::min(2.f,unfoldSeconds+step);
+    } else unfoldSeconds=2;
+    if(!run || !run->awaitingOilOrder())proposedOil=OilOrder::Pending;
     if(site==StoryRoom::DrainCamp || site==StoryRoom::PumpDrain) {
         if((inspecting!=site&&run&&run->storyOpen==site)||IsKeyPressed(KEY_R))knockSeconds=0;
         const float was=knockSeconds;
@@ -258,7 +359,34 @@ float Game::sleepFade() const {
     if(sleepTime_<0)return 0;
     return std::min(std::clamp(sleepTime_/.75f,0.f,1.f),std::clamp((3.2f-sleepTime_)/.85f,0.f,1.f));
 }
+// Move the existing convoy along the authored Redstone rail. Resume a completed
+// departure at the far end of this movement without playing a second send-off.
+void Game::moveWestbound(float seconds) {
+    while(seconds>0 && departureSeconds<6.f) {
+        // Split at the braking cue even when a frame straddles it.
+        const bool leaving=departureSeconds<5.f;
+        const float cue=leaving?5.f:6.f;
+        const float step=std::min({seconds,.1f,cue-departureSeconds});
+        if(departureSeconds==0 || departureSeconds==5.f)
+            townObjects.setPathMotion("redstone-rail",leaving?18.f:0.f,leaving?6.f:24.f);
+        townObjects.update(step,[&](Vector3 p){return town.height(p);});
+        departureSeconds+=step;
+        if(cue-departureSeconds<.00001f)departureSeconds=cue;
+        seconds-=step;
+    }
+    town.setMovingSolids(townObjects.solids());
+}
 bool Game::updateQuest(float dt) {
+    if(arrivalStage()==ArrivalStage::Departed && departureSeconds<6.f && !paused) {
+        const float step=std::clamp(dt,0.f,.1f);
+        if(departureSeconds<0) {
+            questCharacters.update(step,town);
+            departureSeconds=std::min(0.f,departureSeconds+step);
+            if(departureSeconds==0)stageSignal(true);
+        } else moveWestbound(step);
+        updateCamera(dt);
+        return true;
+    }
     if(sleeping()) {
         sleepTime_+=std::clamp(dt,0.f,.1f);
         if(sleepTime_>=1.15f&&arrivalStage()==ArrivalStage::Tent)
@@ -268,7 +396,7 @@ bool Game::updateQuest(float dt) {
     }
     if(questDialogueOpen()) {
         if(IsKeyPressed(KEY_ESCAPE))perform(Action::QuestCancel);
-        else if(IsKeyPressed(KEY_ENTER)||IsKeyPressed(KEY_SPACE)||(signalJourney()&&IsKeyPressed(KEY_E)))perform(Action::QuestNext);
+        else if(!atDocument()&&(IsKeyPressed(KEY_ENTER)||IsKeyPressed(KEY_SPACE)||(signalJourney()&&IsKeyPressed(KEY_E))))perform(Action::QuestNext);
         return true;
     }
     return false;

@@ -44,6 +44,34 @@ class StoryPropModels {
         }
     }
     // These small props mark a walkable inspection point, never a new obstacle.
+    static void freight(Vector3 p,bool oil) {
+        // Fort-marked tins sit on the back of the wagon. An empty rack survives a spent order.
+        const Color iron{54,61,60,255},canvas{214,188,139,255};
+        DrawCube(add(p,{-1.45f,1.1f,.79f}),1.42f,.11f,.48f,iron);
+        if(oil)for(float x:{-1.92f,-1.46f,-1.f}) {
+            DrawCube(add(p,{x,1.44f,.79f}),.38f,.62f,.34f,{92,122,116,255});
+            DrawCube(add(p,{x,1.51f,.97f}),.26f,.18f,.035f,canvas);
+            DrawCylinder(add(p,{x,1.75f,.79f}),.1f,.1f,.07f,8,iron);
+        }
+        // The stretcher bridges the shafts just beyond the canvas roof.
+        DrawCube(add(p,{1.16f,.74f,0}),2,.18f,.72f,{92,57,38,255});
+        DrawCube(add(p,{.99f,1,0}),1.6f,.37f,.65f,canvas);
+        DrawSphere(add(p,{1.99f,1,0}),.21f,{159,107,74,255});
+        DrawCube(add(p,{2.05f,1.12f,0}),.28f,.13f,.4f,RAYWHITE);
+    }
+    static void wheelSite(Vector3 p,StoryRoom site,bool seen,bool oil) {
+        if(site==StoryRoom::WhiteStake||site==StoryRoom::Blockade) {
+            DrawCube(add(p,{-.46f,.85f,-.41f}),.14f,1.7f,.14f,RAYWHITE);
+            if(site==StoryRoom::WhiteStake) {
+                DrawCube(add(p,{0,.08f,0}),1.25f,.07f,.84f,{233,210,167,255});
+                DrawCube(add(p,{.35f,.13f,0}),.51f,.04f,.84f,{184,152,115,255});
+            } else DrawCube(add(p,{-.18f,1.48f,-.41f}),.62f,.34f,.06f,seen?GREEN:MAROON);
+        } else {
+            if(site==StoryRoom::SpareWheel&&!seen)drainSite(p,StoryRoom::Homestead);
+            else signalHead(add(p,{-.88f,.34f,-.5f}),{0,0,1},true);
+            freight(add(p,{0,0,-2.5f}),oil);
+        }
+    }
     static void drainSite(Vector3 at,StoryRoom kind) {
         constexpr Color iron{54,61,60,255},brass{190,124,52,255},wood{105,61,32,255};
         auto p=[&](float x,float y,float z){return add(at,{x,y,z});};

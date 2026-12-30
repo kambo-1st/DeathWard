@@ -176,6 +176,7 @@ class Renderer {
     void signalSketch(float y,bool corrected=false,float move=1) const;
     void signalExchange(float seconds) const;
     void drainPage(StoryRoom site,float seconds) const;
+    void wheelPage(StoryRoom site,const Game &game,OilOrder order) const;
     Action questUI(const Game &game);
     Action expedition(const Game &game);
     Action exhibitionPanel(const Game &game);

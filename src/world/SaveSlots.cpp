@@ -21,7 +21,9 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
         result.expeditions = data.history.size();
         result.journey = data.world.journey();
         if(result.journey==Journey::Signal) {
-            result.chapter = stage==ArrivalStage::EleanorReady?DrainExpeditionTitle:signalTitle(data.world.signalLead());
+            result.chapter = stage>=ArrivalStage::ReportDesk?"The Railway Report":
+                             stage==ArrivalStage::MercerReady?WheelExpeditionTitle:
+                             stage==ArrivalStage::EleanorReady?DrainExpeditionTitle:signalTitle(data.world.signalLead());
             result.detail = data.pending ? "Resume floor "+std::to_string(data.pending->floor+1)+
                 " / "+std::to_string(data.pending->floorCount) : result.opening ? "Westbound" :
                 stage==ArrivalStage::Station ? "Ask the conductor" :
@@ -33,6 +35,12 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
                 stage==ArrivalStage::DrainGate ? "Leave as Eleanor" :
                 stage==ArrivalStage::ReportDrain ? "Tell Mrs. Pike about Tom" :
                 stage==ArrivalStage::CorrectPistol ? "Check the graduate's notes" :
+                stage==ArrivalStage::WheelGate ? "Leave as Mercer" :
+                stage==ArrivalStage::Wheelwright ? "Settle the wheel account" :
+                stage==ArrivalStage::ReportDesk ? "Meet the clerk" :
+                stage==ArrivalStage::Unsigned ? "Unsigned railway report" :
+                stage==ArrivalStage::Boarding ? "See the graduate off" :
+                stage==ArrivalStage::Departed ? "Act I complete" :
                 stage==ArrivalStage::MercerReady ? "Mercer ready" :
                 stage==ArrivalStage::EleanorReady ? "Eleanor ready" : "Caleb Rourke at the gate";
             return result;

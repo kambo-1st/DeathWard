@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
 #endif
     std::filesystem::path save = dw::CampaignStore::defaultPath();
     bool smoke = false, benchmark = false, startEditor = false, artPoc = false, startExpedition = false;
-    bool developerMap = false;
+    bool developerMap = false,actVisuals=false;
     int practiceBatch=0;
     std::optional<dw::VisualStyle> styleChoice;
     bool signalReview = false, startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
@@ -140,6 +140,7 @@ int main(int argc, char **argv) {
             catch(const std::invalid_argument &e){std::cerr<<e.what()<<'\n';return 2;}
         }
         else if(arg=="--dev-map")developerMap=true;
+        else if(arg=="--act-visuals")actVisuals=true;
         else if(arg=="--plateau-review"&&i+1<argc)plateauReview=argv[++i];
         else if(arg=="--canyon-expedition")canyonExpedition=true;
         else if(arg=="--canyon-floor")canyonFloor=true;
@@ -439,6 +440,7 @@ int main(int argc, char **argv) {
         } else if (arg == "--help") {
             std::cout << "  --gds-demo          Roughshod single-floor exhibition / fresh visitor setup\n"
                          "  --short-dev         GDS-based development: FPS, tools, no idle reset\n"
+                         "  --act-visuals       Start Act I expeditions with the lead's lighting and scenery\n"
                          "  --dev-map           Developer atlas reveal and teleport in campaign or standalone canyons\n"
                          "  --headless          Autoplay with no window or sound. Defaults to one fight on seed 72.\n"
                          "                      --runs N --encounters N --cpu-percent 1..100 (default 35) --output DIR\n"
@@ -766,6 +768,7 @@ int main(int argc, char **argv) {
         }
         dw::Game game(save, initialHub);
         game.developerMap=developerMap;
+        game.actVisuals=actVisuals;
         const bool resumedCanyon=game.canyonExpedition();
         if(resumedCanyon&&!game.hubCanyon()&&!canyonExpedition)
             throw std::runtime_error("Resume this file with --canyon-expedition and the same --save path");
@@ -777,7 +780,7 @@ int main(int argc, char **argv) {
             game.loadBalancePreset(balancePresetPath);
             game.rememberBalancePreset();
         }
-        game.sandstorm = sandstorm || game.arrivalActive();
+        if(sandstorm)game.sandstorm=true; // Otherwise keep the chapter weather set on arrival.
         game.themeChoice = themeChoice;
         if(!game.run)game.expeditionPacing = expeditionPacing;
         game.reviewSupportDetails=reviewSupportDetails;

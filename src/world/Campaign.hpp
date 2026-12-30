@@ -13,7 +13,9 @@ inline constexpr const char *SurveyExpeditionTitle = "The Lost Survey";
 inline constexpr const char *RourkeExpeditionTitle = "Rourke's Account";
 inline constexpr const char *SignalExpeditionTitle = "The Signal";
 inline constexpr const char *DrainExpeditionTitle = "The Drain";
+inline constexpr const char *WheelExpeditionTitle = "The Wheel";
 inline constexpr const char *signalTitle(WitnessAccount account) {
+    if(account==WitnessAccount::Mercer)return WheelExpeditionTitle;
     return account==WitnessAccount::Eleanor?DrainExpeditionTitle:SignalExpeditionTitle;
 }
 enum class EndReason : int { Victory, Death, Retreat, Interrupted };
@@ -33,6 +35,7 @@ struct WorldState {
     std::set<std::string> flags;
     Journey journey() const;
     WitnessAccount signalLead() const {
+        if(flags.contains("wheel.started"))return WitnessAccount::Mercer;
         return flags.contains("drain.started")?WitnessAccount::Eleanor:WitnessAccount::Rourke;
     }
     std::array<Npc, 5> npcs{
@@ -48,6 +51,7 @@ struct RunSummary {
     ExpeditionPacing pacing = ExpeditionPacing::Classic;
     WitnessAccount account = WitnessAccount::None;
     std::vector<StoryEvidence> evidence;
+    OilOrder oilOrder=OilOrder::Pending;
     Stats stats;
     uint64_t moneyCollected = 0;
     uint64_t moneySpent = 0;
@@ -86,6 +90,8 @@ class CampaignStore {
     bool recover();
     void reset();
     void setFlag(const std::string &flag, bool value);
+    static const char *reportLine(bool spent,bool amend);
+    void signReport(bool amend);
     static std::string worldContext(const WorldState &world);
     static std::filesystem::path defaultPath();
 

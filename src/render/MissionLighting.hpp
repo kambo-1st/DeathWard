@@ -1,5 +1,6 @@
 #pragma once
 #include "core/VisualStyle.hpp"
+#include "world/Expedition.hpp"
 #include "core/Types.hpp"
 #include "render/ParticleEffects.hpp"
 #include <functional>
@@ -49,15 +50,24 @@ class MissionLighting {
     void drawInstanced(Mesh mesh, Material material, const Matrix *transforms, int count) const;
     static std::string withShadows(const char *fragment);
     static Vector3 sun(bool basin=false);
-    float rourkeProgress() const { return survey() ? -1.f : rourkeProgress_; }
-    bool setRourkeProgress(float progress) {
-        if(rourkeProgress_==progress)return false;
-        rourkeProgress_=progress;
+    float storyProgress() const { return survey() ? -1.f : storyProgress_; }
+    WitnessAccount storyLead() const { return survey()?WitnessAccount::None:lead_; }
+    float storyTime() const { return storyTime_; }
+    bool setStoryLight(WitnessAccount lead,float progress,float time) {
+        storyTime_=time;
+        if(lead_==lead && storyProgress_==progress)return false;
+        lead_=lead;
+        storyProgress_=progress;
         invalidate();
         return true;
     }
     Vector3 canyonSunOffset() const {
-        return rourkeProgress()<0 ? Vector3{-13,16,3} : Vector3{-18,11-3.5f*rourkeProgress(),6};
+        switch(storyLead()) {
+        case WitnessAccount::Rourke:return {-18,11-3.5f*storyProgress(),6};
+        case WitnessAccount::Eleanor:return {-15,9,-7};
+        case WitnessAccount::Mercer:return {-8,23,4};
+        default:return {-13,16,3};
+        }
     }
     bool basinSun() const { return basinSun_; }
     bool originalCanyonView() const { return basinSun_ && !survey() && visualStyle_==VisualStyle::Original; }
@@ -79,7 +89,9 @@ class MissionLighting {
     Matrix view_{}, lightVP_{};
     Vector3 focus_{}, basinFocus_{};
     bool basinSun_ = false;
-    float span_ = 0, surveyWidth_ = 0, rourkeProgress_ = -1;
+    WitnessAccount lead_=WitnessAccount::None;
+    float storyTime_=0;
+    float span_ = 0, surveyWidth_ = 0, storyProgress_ = -1;
     bool attempted_ = false, dirty_ = true, prepared_ = false;
     VisualStyle visualStyle_ = VisualStyle::Original;
     bool load();

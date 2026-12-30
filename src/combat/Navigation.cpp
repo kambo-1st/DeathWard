@@ -487,6 +487,10 @@ std::string Simulation::nearbyInteraction() const {
         case StoryRoom::SignalCamp:return "INSPECT THE CROSSED-OUT TRAIL";
         case StoryRoom::BlindBend:return "CHECK THE VIEW FROM THE STEP";
         case StoryRoom::SignalCutting:return "READ THE SIGNAL CARD";
+        case StoryRoom::SpareWheel:return storySeen()?"CHECK THE REPAIRED WAGON":"FIT THE SPARE WHEEL";
+        case StoryRoom::WhiteStake:return "UNFOLD THE SURVEY";
+        case StoryRoom::OilFreight:return storySeen()?"READ THE ORDER":"DECIDE ABOUT THE OIL";
+        case StoryRoom::Blockade:return storySeen()?"CHECK THE ROAD":"WAVE TOM THROUGH";
         case StoryRoom::DrainCamp:return "LISTEN AT THE PIPE";
         case StoryRoom::PumpDrain:return storySeen()?"READ THE REPLY":"TAP THE PIPE";
         case StoryRoom::ShaftLadder:return "CHECK THE RUNG";

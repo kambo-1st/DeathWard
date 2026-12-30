@@ -1,5 +1,6 @@
 #pragma once
 #include "core/Types.hpp"
+#include "world/Expedition.hpp"
 #include "rlgl.h"
 #include <algorithm>
 #include <cmath>
@@ -40,16 +41,15 @@ struct CanyonLight {
         SetShaderValue(shader,GetShaderLocation(shader,"cliffIntensity"),&powers,SHADER_UNIFORM_VEC2);
     }
 
-    static CanyonLight at(Vector3 player,float rourke=-1) {
-        // Keep the sun at the same hour on both banks and on backtracking.
-        if(rourke>=0) {
-            auto light=sample(.64f+.36f*rourke);
-            light.sky={.43f,.52f,.91f};
-            light.fog={.94f-.17f*rourke,.42f-.13f*rourke,.22f+.055f*rourke};
-            light.intensity=4.25f+1.05f*rourke;
-            light.fill=1.36f;
-            return light;
-        }
+    static CanyonLight at(Vector3 player,WitnessAccount lead=WitnessAccount::None,float progress=0) {
+        // These are linear light colours. Only a descent changes the hour.
+        if(lead==WitnessAccount::Rourke)
+            return {{1,.52f-.11f*progress,.18f},{.58f,.39f,.66f},
+                    {1,.42f-.11f*progress,.19f},5.55f+1.5f*progress,1.04f};
+        if(lead==WitnessAccount::Eleanor)
+            return {{1,.38f,.54f},{.31f,.43f,1.f},{.19f,.22f,.39f},1.6f-.36f*progress,1.14f};
+        if(lead==WitnessAccount::Mercer)
+            return {{1,.83f,.59f},{.55f,.64f,.87f},{1,.67f,.38f},3.62f,.98f};
         return sample(std::min(1.f,std::hypot(player.x,player.z)/136.f)*2.8f);
     }
 
@@ -84,6 +84,34 @@ struct CanyonLight {
 inline constexpr const char *CanyonMaterial = R"GLSL(
 uniform vec3 cliffEye, cliffView, cliffSun, cliffSky, cliffFog;
 uniform vec2 cliffIntensity;
+uniform int storyLead;
+uniform float storyClock;
+uniform int storyLampCount;
+uniform vec3 storyLamps[8];
+// Local light from the actual fixtures. Stop before lighting the road under a high deck.
+vec3 lanternPool(vec3 p,vec3 n) {
+    vec3 glow=vec3(0.);
+    for(int i=0;i<storyLampCount;i++) {
+        vec3 ray=storyLamps[i]-p;
+        float d2=dot(ray,ray);
+        float falloff=1.-smoothstep(2.,21.,d2);
+        glow+=max(dot(n,ray),0.)*falloff*falloff/((.6+d2)*sqrt(.08+d2))*vec3(1.,.345,.055);
+    }
+    return glow*(storyLead==2?7.2:2.6);
+}
+// Low, wind-streaked mist belongs to the lower road, never to the HUD,
+// characters or projectiles. Coordinates stay attached to the world on orbit.
+vec3 storyAir(vec3 lit,vec3 p,vec3 n) {
+    if(storyLead==2) {
+        float low=1.-smoothstep(.15,2.7,p.y);
+        vec2 q=p.xz+storyClock*vec2(.31,-.17);
+        float drift=sin(.51*q.x+.89*q.y+.88*sin(.29*q.x-.2*q.y));
+        float wisp=sin(1.81*q.y+.97*q.x+.34*drift+.4*sin(.61*q.x));
+        float bank=low*(.085+.064*drift+.043*wisp)*smoothstep(-.4,.74,n.y);
+        return mix(lit,vec3(.21,.29,.46),max(0.,bank));
+    }
+    return lit;
+}
 float vistaMist(vec3 world) {
     return .08*smoothstep(0.,12.,-world.y)+.11*smoothstep(12.,20.,-world.y)
           +.105*smoothstep(20.,27.,-world.y);
@@ -95,6 +123,8 @@ float canyonHaze(vec3 position) {
     // Farther geometry occupies fewer pixels in the hub's perspective view.
     depth=44.6+(depth-hubLens.x)*min(1.,21.6/max(.001,depth*hubLens.y));
 #endif
+    if(storyLead==2)return .72*smoothstep(47.,66.,depth);
+    if(storyLead==3)return .7*smoothstep(46.,65.,depth);
     return smoothstep(48.,65.,depth);
 }
 // Match Three's 5-sample Vogel disk PCF. The shared depth texture is
@@ -174,12 +204,21 @@ vec3 canyonLighting(vec3 n,vec3 position,vec3 base,float visibility,vec3 emissio
     float multi=single*avg/(1.-(1.-ess)*avg)*(1.-ess);
     float comp=1.+.04*(1./ess-1.);
     vec3 sky=mix(cliffLinear(vec3(174.,86.,112.)/255.),cliffSky,n.y*.5+.5)*cliffIntensity.y;
+    if(storyLead==2) {
+        // The blue skylight catches sand and red rock differently at dusk.
+        float value=dot(base,vec3(.34,.48,.18));
+        base=mix(base,vec3(value),.54);
+        sky*=vec3(.68,.77,1.13);
+    }
     vec3 lit=base*sky/3.14159265*(1.-single-multi);
     vec3 fire=startCamp.xyz-position;
     if(startCamp.w>0. && dot(n,fire)>0. && dot(fire,fire)<36.)
         lit+=cliffDirect(n,normalize(fire),campFlux(fire),base,nv,comp);
     lit+=cliffDirect(n,missionSun,cliffSun*cliffIntensity.x*visibility,base,nv,comp);
-    lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),cliffLinear(vec3(255.,172.,101.)/255.)*.49,base,nv,comp);
+    vec3 bounce=storyLead==2?vec3(.07,.09,.19):cliffLinear(vec3(255.,172.,101.)/255.)*.49;
+    lit+=cliffDirect(n,normalize(vec3(6.,5.,-11.)),bounce,base,nv,comp);
+    if(storyLead==2)lit*=mix(vec3(.48,.52,.79),vec3(.87,.75,.91),smoothstep(.3,4.,position.y));
+    if(storyLead!=0)lit=storyAir(lit,position,n)+base*lanternPool(position,n);
     return lit+emission;
 }
 vec3 canyonRadiance(vec3 n,vec3 position,vec3 base,float visibility,vec3 emission) {
@@ -304,6 +343,7 @@ vec3 frontierSurface(vec3 position,vec3 palette,vec3 n) {
     float edge=pow(1.-clamp(dot(n,normalize(cliffEye-position)),0.,1.),3.);
     lit+=edge*vec3(.69,.31,.095)*smoothstep(-.45,.54,dot(n,up-right));
     lit+=base*(vec3(.19,.15,.13)+missionFireLight(position,n));
+    if(storyLead==2)lit+=base*(vec3(.08,.105,.18)+lanternPool(position,n)*.65);
     // The hero now uses the source response throughout. Individual enemy
     // materials still have their own adjustment before fog.
     lit*=1.+canyonLightAdjustment;

@@ -18,6 +18,7 @@ struct CanyonCameraChecks {
     }
     static const PlayerModel &player(Renderer &renderer) { return renderer.playerModel_; }
     static bool revolver(const PlayerModel &model) {return model.sidearm()&&model.revolver_.meshCount()==4;}
+    static size_t gusts(const Renderer &renderer) { return renderer.missionEffects_.count("sandstorm"); }
     static WesternScene &scene(Renderer &renderer) { return renderer.westernScene_; }
     static bool scenery(const WesternScene &scene,PassageScenery mode,const CreekStyles &styles) {
         return scene.passageScenery_==mode && scene.creekStyles_==styles;
@@ -97,6 +98,83 @@ void leave(Game &game,bool foot=false) {
     check(s.finished || s.floorExitRequested,"exit");
     game.advanceRun(0,{});
 }
+// Enter through the actual handovers. Only the disposable probe is moved for photos.
+void viewsReview(const Path &dir,const std::string &seed,const Path &drain,const Path &wheel) {
+    using Lead=WitnessAccount;
+    for(auto lead:{Lead::Rourke,Lead::Eleanor,Lead::Mercer}) {
+        const std::string name=lead==Lead::Rourke?"Rourke":lead==Lead::Eleanor?"Eleanor":"Mercer";
+        const auto folder=dir/name;
+        std::filesystem::create_directories(folder);
+        const auto file=SaveSlots(folder).path(0);
+        if(lead==Lead::Rourke)SaveSlots(folder).start(0,Journey::Signal);
+        else std::filesystem::copy_file(lead==Lead::Eleanor?drain:wheel,file);
+        auto g=std::make_unique<Game>(file,HubKind::Redstone);
+        g->seedText=seed;
+        const bool storm=lead==Lead::Rourke;
+        for(int i=0;i<(storm?4:2);++i) {
+            talk(*g);
+            check(g->sandstorm==storm,name+" handover weather");
+        }
+        check(g->run && g->hubCanyon() && g->run->expedition.account==lead &&
+              std::to_string(g->run->expedition.seed)==seed,name+" entrance");
+        g->close();
+        g.reset();
+        const auto probe=folder/"probe.save";
+        std::filesystem::copy_file(file,probe);
+        g=std::make_unique<Game>(probe,HubKind::Redstone);
+        g->developerMap=true;
+        g->actVisuals=true;
+        check(g->run && g->paused && g->storyVisuals(),name+" launcher");
+        check(g->sandstorm==storm,name+" restored weather");
+        g->perform(Action::Resume);
+        g->update(0);
+        auto renderer=std::make_unique<Renderer>();
+        const auto &scene=CanyonCameraChecks::scene(*renderer);
+        auto &s=*g->run;
+        auto toggle=[&] {
+            for(unsigned type:{2u,1u}) {
+                PlayAutomationEvent({0,type,{KEY_F8}});
+                g->update(0);
+                BeginDrawing();EndDrawing();
+            }
+        };
+        // Exercise the emitter after its zero-age frame in the disposable probe.
+        s.stats.duration=6;
+        renderer->setSandstormStrength(storm?1.f:0.f);
+        auto compare=[&](std::string location) {
+            // Complete any debug travel checkpoint before the F8 baseline.
+            g->update(0);
+            g->updateCamera(10);
+            const auto before=bendChecks::encode(s);
+            const auto settings=g->visualSettings;
+            draw(*g,*renderer,folder/(location+"-on.png"));
+            const auto geometry=CanyonCameraChecks::geometry(scene);
+            const auto &light=scene.lighting();
+            const auto height=lead==Lead::Rourke?11:lead==Lead::Eleanor?9:23;
+            check(scene.loaded() && scene.terrainReady() && light.storyLead()==lead &&
+                  light.canyonSunOffset().y==height,name+" light");
+            for(bool enabled:{false,true}) {
+                toggle();
+                draw(*g,*renderer,folder/(location+(enabled?"-again.png":"-off.png")));
+                check(g->storyVisuals()==enabled && light.storyLead()==(enabled?lead:Lead::None) &&
+                      light.canyonSunOffset().y==(enabled?height:16),name+" F8");
+                check(g->sandstorm==storm && (CanyonCameraChecks::gusts(*renderer)>0)==storm,name+" F8 weather");
+                check(geometry==CanyonCameraChecks::geometry(scene),name+" terrain or placements changed");
+                check(settings==g->visualSettings,name+" settings changed");
+                check(before==bendChecks::encode(s),name+" simulation changed");
+            }
+            std::cout<<"PASS "<<name<<" "<<location<<" F8, terrain, placements, settings, state, gusts="<<CanyonCameraChecks::gusts(*renderer)<<std::endl;
+        };
+        compare("entrance");
+        if(s.arena.isCanyonCrossing()) {
+            const auto &crossing=*s.arena.canyon->basin()->crossing;
+            s.player.position={0,crossing.deck(0)+.85f,0};
+            compare("bridge");
+        }
+        s.jumpDebug(s.storyRoomIndex());
+        compare("site");
+    }
+}
 void campReview(const Path &dir,const std::string &seed) {
     auto slot=SaveSlots(dir).start(0,Journey::Signal);
     auto g=std::make_unique<Game>(slot.file,HubKind::Redstone);
@@ -128,7 +206,7 @@ void campReview(const Path &dir,const std::string &seed) {
     const auto &map=g->canyonMap;
     check(camp>0 && !CanyonMap::seen(s,camp),"unvisited camp");
     key(KEY_F8);
-    check(!g->exhibition->previewRourke && !s.finished,"F8 inactive outside developer review");
+    check(!g->exhibition->compareStoryView && !s.finished,"F8 inactive outside developer review");
     key(KEY_M);click(ui.showCamp());
     check(map.open && g->surveyCampTarget()<0 && map.markedCamp<0 && !map.visible(s,camp),"ordinary map unchanged");
     key(KEY_M);
@@ -144,20 +222,20 @@ void campReview(const Path &dir,const std::string &seed) {
     draw(*g,*renderer,dir/"preview.png");
     check(CanyonCameraChecks::scenery(scene,original.passageScenery,original.creekStyles) &&
           geometry==CanyonCameraChecks::geometry(scene) &&
-          scene.lighting().rourkeProgress()==0 && scene.lighting().canyonSunOffset().y==11 &&
+          scene.lighting().storyProgress()==0 && scene.lighting().canyonSunOffset().y==11 &&
           g->visualSettings==original && before==bendChecks::encode(s),"preview preserves settings and expedition");
     key(KEY_F8);
     draw(*g,*renderer,dir/"after.png");
     check(CanyonCameraChecks::scenery(scene,original.passageScenery,original.creekStyles) &&
           geometry==CanyonCameraChecks::geometry(scene) &&
-          scene.lighting().rourkeProgress()<0 && scene.lighting().canyonSunOffset().y==16 &&
+          scene.lighting().storyProgress()<0 && scene.lighting().canyonSunOffset().y==16 &&
           g->visualSettings==original && before==bendChecks::encode(s),"restore original scenery");
     key(KEY_ESCAPE);key(KEY_F8);
-    check(g->paused && g->exhibition->previewRourke,"pause panel switch");
+    check(g->paused && g->exhibition->compareStoryView,"pause panel switch");
     draw(*g,*renderer,dir/"paused.png");
     check(geometry==CanyonCameraChecks::geometry(scene),"paused F8 changed geometry");
     key(KEY_F8);key(KEY_ESCAPE);
-    check(!g->paused && !g->exhibition->previewRourke,"resume without preview");
+    check(!g->paused && !g->exhibition->compareStoryView,"resume without preview");
     std::cout<<"W9 live and paused F8, meshes, placements, View and expedition unchanged"<<std::endl;
     key(KEY_M);
     check(g->surveyCampTarget()==camp && map.markedCamp<0 && !map.visible(s,camp),"default off");
@@ -439,7 +517,7 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool
         const auto floor=g->run->floor;
         g->close();g.reset();
         g=std::make_unique<Game>(slot.file,HubKind::Redstone);
-        check(!g->exhibition->previewRourke,"preview must not persist");
+        check(!g->exhibition->compareStoryView,"preview must not persist");
         check(g->paused&&g->run&&g->run->floor==floor&&g->run->evidence==evidence&&
               g->run->storyOpen==open&&distance(g->run->player.position,position)<.001f,"restore "+g->error);
         key(KEY_ESCAPE);
@@ -493,13 +571,13 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool
             draw(*g,*renderer,dir/("original"+name+".png"));
             geometry=CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer));
             key(KEY_F8);
-            check(g->rourkePreview(),"developer comparison on");
+            check(g->storyVisuals(),"developer comparison on");
         }
         draw(*g,*renderer,dir/("site"+name+".png"));
         if(preview) {
             check(geometry==CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer)),"site geometry changed");
             const auto &lighting=CanyonCameraChecks::scene(*renderer).lighting();
-            check(lighting.ready() && lighting.rourkeProgress()==float(f)/(floors-1),"floor sun");
+            check(lighting.ready() && lighting.storyProgress()==float(f)/(floors-1),"floor sun");
             if(story==StoryRoom::BlindBend) {
                 const auto bend=*BlindBend::read(s.arena);
                 s.checkpointNeeded=true;
@@ -640,6 +718,285 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool
         check(SaveSlots(dir).inspect(0).detail=="Mercer ready","completed slot");
         std::cout<<"PASS The Drain, four pages, timed knocks, final exit and return"<<std::endl;
     } else checkReturn(g,*renderer,dir);
+    renderer->unload();
+}
+// Start only from a completed, inactive Drain save. All branches use disposable copies.
+void wheelReview(const Path &dir,const std::string &seed,const Path &source) {
+    auto file=SaveSlots(dir).path(0);
+    std::filesystem::copy_file(source,file);
+    auto g=std::make_unique<Game>(file,HubKind::Redstone);
+    auto renderer=std::make_unique<Renderer>();
+    const auto history=g->campaign.data().history.size();
+    check(g->arrivalStage()==ArrivalStage::MercerReady && g->playingEleanor(),"need completed Drain slot");
+    auto key=[&](int k) {
+        for(int type:{2,1}) {
+            PlayAutomationEvent({0,(unsigned)type,{k}});
+            g->update(.05f);BeginDrawing();EndDrawing();
+            check(g->error.empty(),g->error);
+        }
+    };
+    auto open=[&](const Path &path) {
+        g->close();g.reset();
+        g=std::make_unique<Game>(path,HubKind::Redstone);
+        if(g->run) {
+            check(g->paused&&g->playingMercer(),"Mercer snapshot");
+            key(KEY_ESCAPE);
+            check(!g->paused,"resume");
+        }
+    };
+    auto capturePage=[&](const std::string &name) {draw(*g,*renderer,dir/(name+".png"));};
+    capturePage("handoff");
+    talk(*g);
+    check(g->playingMercer()&&g->arrivalStage()==ArrivalStage::WheelGate,"Mercer handover");
+    open(file);
+    g->seedText=seed;
+    const auto wallet=g->campaign.data().world.money;
+    talk(*g);
+    check(g->run && g->hubCanyon() && g->run->expedition.account==WitnessAccount::Mercer &&
+          g->run->items.empty() && g->run->money()==wallet && !g->run->activeItem,"free spare");
+    auto inspect=[&](StoryRoom expected) {
+        // Release the transition input guard just as the first idle frame after descent does.
+        g->update(0);
+        auto &s=*g->run;
+        const int room=s.storyRoomIndex();
+        check(room>=0 && s.arena.rooms[room].story==expected,"scheduled site");
+        s.jumpDebug(room);
+        s.clearRoomDebug();
+        walk(s,s.arena.rooms[room].objective);
+        check(g->expeditionNotice().starts_with("E   "),"missing prompt "+g->expeditionNotice());
+        g->updateCamera(10);
+        key(KEY_E);
+        check(g->journalVisible() && s.storyOpen==expected,"open "+std::string(storyRoomName(expected)));
+    };
+    for(auto page:{StoryRoom::SpareWheel,StoryRoom::WhiteStake,StoryRoom::OilFreight}) {
+        while(g->run->storyRoomIndex()<0)leave(*g);
+        std::cout<<storyRoomName(page)<<std::endl;
+        const auto count=g->run->evidence.size();
+        g->run->jumpDebug(g->run->finalRoom());
+        g->run->clearRoomDebug();
+        check(!g->run->canUseFloorExit(),"marker holds exit");
+        if(page==StoryRoom::SpareWheel) {
+            auto &s=*g->run;
+            s.jumpDebug(s.storyRoomIndex());s.clearRoomDebug();
+            walk(s,s.arena.rooms[s.room].objective);
+            capturePage("broken");
+            const auto &player=CanyonCameraChecks::player(*renderer);
+            check(!player.guide&&!player.eleanor&&!player.passenger&&!CanyonCameraChecks::revolver(player),"Mercer rifle");
+        }
+        inspect(page);
+        if(page==StoryRoom::OilFreight) {
+            check(g->run->awaitingOilOrder()&&!g->run->storySeen(),"no implicit order");
+            capturePage("order");
+            key(KEY_DOWN);key(KEY_ENTER);
+            check(g->proposedOil==OilOrder::Armed && g->run->evidence.size()==count,"preview only");
+            key(KEY_ESCAPE);
+            check(!g->run->storySeen()&&!g->journalVisible(),"cancel leaves freight");
+            key(KEY_E);
+            open(file);
+            check(g->run->awaitingOilOrder() && g->proposedOil==OilOrder::Pending,"pending order restored");
+            break;
+        }
+        if(page==StoryRoom::WhiteStake) {
+            check(g->unfoldSeconds<1.2f,"Mercer speaks first");capturePage("folded");
+            for(int i=0;i<22;++i)g->update(.1f);
+            check(g->unfoldSeconds==2,"turn revealed");capturePage("turn");
+        }
+        open(file);
+        check(g->run->storySeen()&&g->run->storyOpen==page,"restored observation");
+        key(KEY_ESCAPE);
+        if(page==StoryRoom::SpareWheel)capturePage("repaired");
+        key(KEY_E);key(KEY_ESCAPE);
+        check(g->run->evidence.size()==count+1,"one observation");
+        leave(*g);
+    }
+    const auto choice=dir/"order.save";
+    std::filesystem::copy_file(file,choice);
+    for(const std::string branch:{"spent","unused","saved"}) {
+        const auto copy=dir/(branch+".save");
+        std::filesystem::copy_file(choice,copy);
+        open(copy);
+        std::cout<<"Order "<<branch<<std::endl;
+        const bool spend=branch!="saved";
+        if(spend)key(KEY_DOWN);
+        key(KEY_ENTER);
+        check(g->proposedOil==(spend?OilOrder::Armed:OilOrder::Saved),"select order");
+        capturePage(branch+"-confirm");
+        key(KEY_ENTER);
+        check(g->run->storySeen()&&g->run->evidence.size()==3,"confirmed freight");
+        open(copy);
+        check(g->run->oilOrder==(spend?OilOrder::Armed:OilOrder::Saved),"saved decision");
+        key(KEY_ESCAPE);key(KEY_E);
+        check(!g->run->awaitingOilOrder()&&g->run->evidence.size()==3,"immutable order");
+        key(KEY_ESCAPE);
+        do {leave(*g);}while(!g->run->lastFloor());
+        auto &s=*g->run;
+        s.jumpDebug(s.finalRoom());
+        check(s.storyRoomIndex()==s.finalRoom() && !s.roomClear && !s.bossKilled,"live blockade");
+        if(branch=="spent") {
+            s.godMode=true;
+            s.grant(ItemId::Split);
+            const auto before=s.stats.explosions;
+            for(int t=0;t<900 && s.oilOrder==OilOrder::Armed;++t) {
+                Input shot;
+                for(const auto &e:s.enemies)if(e.alive&&!e.friendly&&!e.environment) {
+                    shot.fire=true;shot.aim=e.position;break;
+                }
+                s.step(shot);
+            }
+            check(s.oilOrder==OilOrder::Fired && s.stats.explosions==before+1,"one direct-hit blast");
+            g->advanceRun(0,{});
+            open(copy);
+            check(g->run->oilOrder==OilOrder::Fired,"used charge saved");
+            const auto failure=dir/"failed.save";
+            std::filesystem::copy_file(copy,failure);
+            open(failure);
+            g->run->dead=true;
+            g->perform(Action::RetryExpedition);
+            check(g->run && g->playingMercer() && g->run->oilOrder==OilOrder::Pending &&
+                  g->run->evidence.empty() && g->run->floor==0 && !g->campaign.data().world.flags.contains("wheel.oil_spent"),
+                  "failed order discarded "+g->error);
+            open(copy);
+        }
+        inspect(StoryRoom::Blockade);
+        open(copy);
+        check(g->run->storySeen() && g->run->canUseFloorExit() && !g->run->rescued &&
+              !g->campaign.data().world.flags.contains("wheel.returned"),"wave alone cannot settle");
+        key(KEY_ESCAPE);
+        leave(*g,true);
+        check(!g->run && g->lastSummary.rescued && g->lastSummary.expedition==WheelExpeditionTitle,"rescue");
+        g->campaign.resolve(g->lastSummary,EndReason::Victory);
+        open(copy);
+        const auto &c=g->campaign.data();
+        check(c.history.size()==history+1 && c.world.completed==3 && c.world.flags.contains("wheel.returned") &&
+              c.world.flags.contains("wheel.oil_spent")==spend && g->playingMercer() &&
+              g->arrivalStage()==ArrivalStage::Wheelwright,"one rescue with correct cost");
+        const auto &cast=g->questCharacters.residents();
+        check(std::count_if(cast.begin(),cast.end(),[](const auto &actor){
+            return actor.definition.id=="tom-pike";
+        })==1,"Tom at the infirmary");
+        capturePage(branch+"-return");
+        const auto marker=g->questMarker();
+        check(marker&&g->town.moveTo(marker->approach),"walk to the wheelwright");
+        for(int i=0;i<1500&&!g->nearQuest(*marker);++i)g->update(.1f);
+        check(g->nearQuest(*marker),"reached wheelwright");
+        g->perform(Action::Launch);check(!g->run,"no fourth departure");
+    }
+    g->close();renderer->unload();
+    std::cout<<"PASS Mercer repair, survey, order, blast, retry, cargo and return"<<std::endl;
+}
+// Both inputs are completed Wheel saves. Never open either source for writing.
+void reportReview(const Path &dir,const Path &saved,const Path &spent) {
+    auto renderer=std::make_unique<Renderer>();
+    for(bool oil:{false,true})for(bool amend:{false,true}) {
+        const auto name=std::string(oil?"spent":"saved")+(amend?"-amend":"-draft");
+        std::cout<<name<<std::endl;
+        const auto folder=dir/name;
+        std::filesystem::create_directory(folder);
+        const auto file=SaveSlots(folder).path(0);
+        std::filesystem::copy_file(oil?spent:saved,file);
+        auto g=std::make_unique<Game>(file,HubKind::Redstone);
+        auto open=[&] {
+            g->close();
+            g=std::make_unique<Game>(file,HubKind::Redstone);
+            check(g->error.empty()&&g->playingMercer()&&!g->run,"reload "+g->error);
+        };
+        auto key=[&](int k) {
+            for(int type:{2,1}) {
+                PlayAutomationEvent({0,(unsigned)type,{k}});
+                g->update(.05f);BeginDrawing();EndDrawing();
+                check(g->error.empty(),g->error);
+            }
+        };
+        auto approach=[&](ArrivalStage stage) {
+            const auto marker=g->questMarker();
+            check(marker && g->arrivalStage()==stage,"stage "+std::to_string(int(stage)));
+            if(!g->nearQuest(*marker)) {
+                check(g->town.moveTo(marker->approach),"route to "+marker->action);
+                for(int i=0;i<1200&&!g->nearQuest(*marker);++i)g->update(.05f);
+            }
+            check(g->nearQuest(*marker),"walk to "+marker->action);
+            key(KEY_E);
+            check(g->conversation()==stage,"interaction "+marker->action);
+        };
+        const auto &before=g->campaign.data();
+        const auto money=before.world.money,history=before.history.size(),entries=before.history.back().consequences.size();
+        check(before.world.flags.contains("wheel.oil_spent")==oil && before.world.completed==3,"cargo");
+        approach(ArrivalStage::Wheelwright);
+        if(!oil&&!amend)draw(*g,*renderer,folder/"bench.png");
+        for(int i=0;i<8;++i)key(KEY_E);
+        check(g->showingCompass(),"compass");
+        if(!oil&&!amend)draw(*g,*renderer,folder/"compass.png");
+        const auto reveal=g->questLine()->text;
+        key(KEY_ESCAPE);open();
+        approach(ArrivalStage::Wheelwright);
+        check(g->questLine()->text==reveal,"resume at compass");
+        for(int i=0;i<15 && g->questDialogueOpen();++i)key(KEY_E);
+        check(g->arrivalStage()==ArrivalStage::ReportDesk,"bench complete");
+        open();
+        approach(ArrivalStage::ReportDesk);
+        key(KEY_E);
+        check(g->atDocument(),"open report");
+        key(KEY_ENTER);key(KEY_ESCAPE);
+        check(!g->questDialogueOpen()&&g->arrivalStage()==ArrivalStage::Unsigned,"cancel unsigned");
+        open();
+        check(g->atDocument()&&g->reportChoice==Action::None,"restore unsigned");
+        key(KEY_E);
+        check(g->atDocument()&&g->reportChoice==Action::None,"dialogue key cannot sign");
+        if(amend)key(KEY_DOWN);
+        key(KEY_ENTER);
+        check(g->atDocument()&&g->reportChoice==(amend?Action::AmendReport:Action::DraftReport),"preview only");
+        draw(*g,*renderer,folder/"choice.png");
+        const auto blocked=Path(file.string()+".tmp");
+        std::filesystem::create_directory(blocked);
+        g->perform(Action::SignReport);
+        check(!g->error.empty()&&g->atDocument()&&ArrivalQuest::stage(CampaignStore(file).data().world)==ArrivalStage::Unsigned,
+              "failed signature stays unsigned");
+        std::filesystem::remove(blocked);
+        g->error.clear();
+        key(KEY_ENTER);
+        check(!g->questDialogueOpen()&&g->arrivalStage()==ArrivalStage::Boarding,"signed");
+        const std::string expected=oil?(amend?"Lt. Mercer ordered the oil used. Charge our family account.":"Oil lost in the storm."):
+            (amend?"Tom Pike took the reins. Lt. Mercer covered him.":"Lt. Mercer brought the wagon through.");
+        auto verify=[&] {
+            const auto &c=g->campaign.data();
+            check(c.history.size()==history&&c.history.back().consequences.size()==entries+1&&
+                  c.history.back().consequences.back()==expected&&c.world.money==money&&c.world.completed==3&&
+                  c.world.flags.contains("wheel.oil_spent")==oil&&c.world.flags.contains("report.amended")==amend,
+                  "one exact sentence, cargo and purse intact");
+        };
+        verify();open();verify();
+        g->perform(Action::SignReport);
+        approach(ArrivalStage::Boarding);
+        key(KEY_E);
+        check(g->questLine()&&g->questLine()->speaker=="MRS. PIKE","Mrs. Pike");
+        draw(*g,*renderer,folder/"pike.png");
+        for(int i=0;i<10&&g->questDialogueOpen();++i)key(KEY_E);
+        check(g->arrivalStage()==ArrivalStage::Departed&&!g->sandstorm,"departure");
+        for(int i=0;i<8;++i)g->update(.1f);
+        const auto &actors=g->questCharacters.residents();
+        check(std::any_of(actors.begin(),actors.end(),[](const auto &actor) {
+            return actor.definition.id=="graduate"&&!actor.blocked&&actor.position.z>actor.definition.position.z+.5f;
+        }),"graduate walks up to carriage");
+        if(!amend)draw(*g,*renderer,folder/"boarding.png");
+        for(int i=0;i<16;++i)g->update(.1f);
+        check(g->townObjects.pathDistance()>1 && g->townObjects.pathSpeed()>0,"moving train");
+        if(amend)open();
+        else for(int i=0;i<50;++i)g->update(.1f);
+        const auto travel=g->townObjects.pathDistance();
+        check(travel>55 && g->townObjects.pathSpeed()==0,"train clear");
+        open();verify();
+        for(int i=0;i<10;++i)g->update(.1f);
+        check(!g->questMarker() && g->arrivalStage()==ArrivalStage::Departed &&
+              std::abs(g->townObjects.pathDistance()-travel)<.5 && SaveSlots(folder).inspect(0).detail=="Act I complete",
+              "no second departure");
+        for(const auto &actor:g->questCharacters.residents())check(actor.definition.id!="graduate","graduate aboard");
+        draw(*g,*renderer,folder/"westbound.png");
+        key(KEY_J);check(g->journalVisible(),"filed report in journal");
+        draw(*g,*renderer,folder/"journal.png");
+        key(KEY_ESCAPE);g->perform(Action::Launch);check(!g->run,"no fourth run");
+        g->close();
+        std::cout<<"PASS "<<expected<<"  train "<<travel<<std::endl;
+    }
     renderer->unload();
 }
 void signalReview(const Path &dir) {
@@ -1396,9 +1753,12 @@ int main(int argc,char **argv){
     const bool generated=mode=="--generated" && (argc==3 || argc==4);
     const bool journey=mode=="--walk"||mode=="--fight";
     const bool camp=(mode=="--camp"||mode=="--field"||mode=="--w9"||mode=="--drain"||journey) && argc==4;
-    const bool test=camp || (generated?argc==4:argc==3);
-    if(argc!=1 && !generated && !camp && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
-        std::cerr<<"Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
+    const bool wheel=mode=="--wheel" && argc==5;
+    const bool report=mode=="--report" && argc==5;
+    const bool views=mode=="--views" && argc==6;
+    const bool test=views || report || wheel || camp || (generated?argc==4:argc==3);
+    if(argc!=1 && !views && !report && !generated && !camp && !wheel && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
+        std::cerr<<"Test --views SEED COMPLETED_SIGNAL_SAVE COMPLETED_DRAIN_SAVE NEW_DIR, --report SAVED_OIL_SAVE SPENT_OIL_SAVE NEW_DIR or --wheel SEED COMPLETED_DRAIN_SAVE NEW_DIR. Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
         return 2;
     }
     const Path dir=test?Path(argv[argc-1]):std::filesystem::temp_directory_path()/
@@ -1411,7 +1771,10 @@ int main(int argc,char **argv){
     SetTargetFPS(60);
     int status=0;
     try {
-        if(journey)journeyReview(dir,argv[2],mode=="--fight");
+        if(views)viewsReview(dir,argv[2],argv[3],argv[4]);
+        else if(report)reportReview(dir,argv[2],argv[3]);
+        else if(wheel)wheelReview(dir,argv[2],argv[3]);
+        else if(journey)journeyReview(dir,argv[2],mode=="--fight");
         else if(mode=="--drain") {
             fieldReview(dir/"signal",argv[2]);
             std::filesystem::copy_file(SaveSlots(dir/"signal").path(0),SaveSlots(dir).path(0));

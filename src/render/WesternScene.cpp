@@ -1093,7 +1093,9 @@ void WesternScene::updateDrawState(Vector3 focus) {
                 blocked = occlusion_.blocks(modelFor(placement.asset).meshes[mesh], transform);
         if (blocked)
             occluders_.push_back(&placement);
-        else if(placement.lamp==WesternPlacement::Lamp::Fixed && lighting_.originalCanyonView())
+        else if(lighting_.originalCanyonView() &&
+                (placement.lamp==WesternPlacement::Lamp::Fixed ||
+                 (placement.asset==WesternAsset::Lantern && lighting_.storyLead()==WitnessAccount::Eleanor)))
             litLamps_.push_back(transform);
         else {
             batches_[index].push_back(transform);
@@ -1172,9 +1174,38 @@ void WesternScene::prepareLighting(const Camera3D &camera,
     if (lighting_.basinSun()) {
         lighting_.setBasinFocus(occlusion_.player,surveyWidth);
     }
+    const auto lead=lighting_.storyLead();
+    const auto climate=CanyonLight::at(occlusion_.player,lead,lighting_.storyProgress());
+    const int mode=int(lead);
+    const float clock=lighting_.storyTime();
+    std::array<Vector3,8> lamps{};
+    int count=0;
+    if(lead==WitnessAccount::Eleanor || lead==WitnessAccount::Rourke) {
+        // Keep the closest lamps as the camera travels. The meshes, instances
+        // and static depth pass belong to the unchanged generated canyon.
+        for(const auto &prop:placements_) {
+            if(prop.asset!=WesternAsset::Lantern || prop.hiddenByTerrain)continue;
+            const auto p=mul(add(prop.bounds.min,prop.bounds.max),.5f);
+            const float distanceToLamp=distance(camera.target,p);
+            if(distanceToLamp>38)continue;
+            int at=count;
+            while(at>0 && distance(camera.target,lamps[at-1])>distanceToLamp) {
+                if(at<int(lamps.size()))lamps[at]=lamps[at-1];
+                --at;
+            }
+            if(at<int(lamps.size())) {
+                lamps[at]=p;
+                count=std::min(count+1,int(lamps.size()));
+            }
+        }
+    }
     const auto bindClimate=[&](Shader shader) {
         if(!lighting_.basinSun() || !shader.id)return;
-        CanyonLight::at(occlusion_.player,lighting_.rourkeProgress()).bind(shader,camera);
+        climate.bind(shader,camera);
+        SetShaderValue(shader,GetShaderLocation(shader,"storyLead"),&mode,SHADER_UNIFORM_INT);
+        SetShaderValue(shader,GetShaderLocation(shader,"storyClock"),&clock,SHADER_UNIFORM_FLOAT);
+        SetShaderValue(shader,GetShaderLocation(shader,"storyLampCount"),&count,SHADER_UNIFORM_INT);
+        if(count)SetShaderValueV(shader,GetShaderLocation(shader,"storyLamps[0]"),lamps.data(),SHADER_UNIFORM_VEC3,count);
     };
     lighting_.prepare(
         camera,

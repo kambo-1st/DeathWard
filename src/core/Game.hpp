@@ -82,6 +82,8 @@ enum class Action {
     CloseJournal,
     JournalPrevious,
     JournalNext,
+    SaveOil, SpendOil, ConfirmOil,
+    DraftReport, AmendReport, SignReport,
     Controls,
     CloseControls,
     InspectBuild,
@@ -171,7 +173,7 @@ class Game {
         Vector2 lastPointer{};
         bool development=false;
         bool canyonJunction=false,canyonCrossing=false,canyonFloor=false,canyonExpedition=false;
-        bool previewRourke=false; // Developer comparison for this expedition only.
+        bool compareStoryView=false; // Developer comparison for this expedition only.
         int frameCap=60; // Rendering only; zero means uncapped.
         std::optional<OverrideProfile> overrides;
         std::optional<BalancePreset> overrideBaseline;
@@ -190,7 +192,10 @@ class Game {
     // regular debug overlay and the saved expedition never grant access.
     bool developerMap = false;
     bool signalToolsEnabled() const { return developerMap && hubCanyon() && signalJourney(); }
-    bool rourkePreview() const { return signalToolsEnabled() && exhibition->previewRourke && run; }
+    bool actVisuals=false;
+    bool storyVisuals() const {
+        return run && hubCanyon() && signalJourney() && (actVisuals != (developerMap && exhibition->compareStoryView));
+    }
     bool mapToolsEnabled() const { return shortDevelopment() || (developerMap && canyonExpedition()); }
     int surveyCampTarget() const {
         if(!mapToolsEnabled() || !signalJourney() || !run || run->floor!=0)return -1;
@@ -235,6 +240,13 @@ class Game {
     bool signalJourney() const { return campaign.data().world.journey()==Journey::Signal; }
     ArrivalStage conversation() const { return questDialogueOpen()?conversationStage_:ArrivalStage::None; }
     bool nearQuest(const QuestMarker &marker) const;
+    bool playingMercer() const { return signalJourney()&&campaign.data().world.signalLead()==WitnessAccount::Mercer; }
+    OilOrder proposedOil=OilOrder::Pending;
+    Action reportChoice=Action::None;
+    float departureSeconds=0;
+    bool atDocument() const { return conversation()==ArrivalStage::Unsigned; }
+    bool showingCompass() const { return conversation()==ArrivalStage::Wheelwright && questLine_>=8 && !questLastLine(); }
+    float unfoldSeconds=2;
     bool playingEleanor() const { return signalJourney()&&campaign.data().world.signalLead()==WitnessAccount::Eleanor; }
     bool rourkeReleased() const { return signalJourney()&&campaign.data().world.flags.contains("signal.released"); }
     Vector3 lampPosition() const;
@@ -253,7 +265,7 @@ class Game {
     static constexpr std::array<float,6> knocks{.28f,.98f,1.68f,2.52f,2.82f,3.12f};
     float knockSeconds=4;
     float mastWindGain() const {
-        if(!rourkePreview() || mastSeconds>=mastEnd || !mastPage())return 1;
+        if(!storyVisuals() || mastSeconds>=mastEnd || !mastPage())return 1;
         // Ease the canyon loop down after the second reply, then bring it
         // back under the tail of the extra flash. Keep all five clicks.
         const float elapsed=mastSeconds-(mastBeats[3]+flashLength);
@@ -478,6 +490,7 @@ class Game {
     void stageSignal(bool handover=false);
     void requestQuestAction();
     void nextQuestLine();
+    void moveWestbound(float seconds);
     bool updateQuest(float dt);
 };
 } // namespace dw

@@ -597,7 +597,8 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset p
                            !exhibition && candidate->arena.isCanyonFloor()};
     if(signalJourney()) {
         if(!ArrivalQuest::testimonyReady(campaign.data().world)||!setup.hubCanyon)throw std::runtime_error("The witness must depart through the gate.");
-        candidate->announce(playingEleanor()?"Find the camp pipe.     M  Map     J  Journal":
+        candidate->announce(playingMercer()?"Fit the spare at the ruined homestead.     M  Map":
+                            playingEleanor()?"Find the camp pipe.     M  Map     J  Journal":
                             "Find Survey Camp.     WASD  Move     M  Map     J  Journal",6);
         auto live=encodeExpedition(*candidate,preset,preset,nextBalancePreset,activeHub,{},true);
         campaign.beginSignal(candidate->summary(),std::move(live));

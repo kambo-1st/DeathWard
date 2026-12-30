@@ -93,19 +93,18 @@ uint64_t ExpeditionPlan::floorSeed(int floor) const {
     return floor==0?seed:mix(seed+uint64_t(floor)*0x9e3779b97f4a7c15ULL);
 }
 StoryRoom ExpeditionPlan::storyAt(int floor, Journey journey) const {
-    if(journey==Journey::Signal && account==WitnessAccount::Eleanor) {
-        if(floor==0)return StoryRoom::DrainCamp;
-        if(floor==floorCount/3)return StoryRoom::PumpDrain;
-        if(floor==2*floorCount/3)return StoryRoom::ShaftLadder;
-        if(floor==floorCount-1)return StoryRoom::Homestead;
-        return StoryRoom::None;
-    }
-    if(account!=WitnessAccount::Rourke)return StoryRoom::None;
-    const bool signal=journey==Journey::Signal;
-    if(floor==0)return signal?StoryRoom::SignalCamp:StoryRoom::SurveyCamp;
-    if(floor==floorCount/3)return signal?StoryRoom::BlindBend:StoryRoom::SplitRock;
-    if(floor==2*floorCount/3)return signal?StoryRoom::SignalCutting:StoryRoom::RailwayCutting;
-    if(floor==floorCount-1)return signal?StoryRoom::SignalMast:StoryRoom::DryCreek;
+    using Pages=std::array<StoryRoom,4>;
+    constexpr Pages legacy{StoryRoom::SurveyCamp,StoryRoom::SplitRock,StoryRoom::RailwayCutting,StoryRoom::DryCreek};
+    constexpr Pages signal{StoryRoom::SignalCamp,StoryRoom::BlindBend,StoryRoom::SignalCutting,StoryRoom::SignalMast};
+    constexpr Pages drain{StoryRoom::DrainCamp,StoryRoom::PumpDrain,StoryRoom::ShaftLadder,StoryRoom::Homestead};
+    constexpr Pages wheel{StoryRoom::SpareWheel,StoryRoom::WhiteStake,StoryRoom::OilFreight,StoryRoom::Blockade};
+    const Pages *pages=nullptr;
+    if(account==WitnessAccount::Rourke)pages=journey==Journey::Signal?&signal:&legacy;
+    if(journey==Journey::Signal && account==WitnessAccount::Eleanor)pages=&drain;
+    if(journey==Journey::Signal && account==WitnessAccount::Mercer)pages=&wheel;
+    if(!pages)return StoryRoom::None;
+    const std::array<int,4> levels{0,floorCount/3,2*floorCount/3,floorCount-1};
+    for(size_t i=0;i<levels.size();++i)if(floor==levels[i])return (*pages)[i];
     return StoryRoom::None;
 }
 const char *accountName(WitnessAccount account) {
@@ -119,6 +118,10 @@ const char *accountName(WitnessAccount account) {
 }
 const char *storyRoomName(StoryRoom room) {
     switch(room) {
+    case StoryRoom::SpareWheel:return "Ruined Homestead";
+    case StoryRoom::WhiteStake:return "White Stake";
+    case StoryRoom::OilFreight:return "The Oil Order";
+    case StoryRoom::Blockade:return "The Blockade";
     case StoryRoom::DrainCamp:return "Camp";
     case StoryRoom::PumpDrain:return "Pump Drain";
     case StoryRoom::ShaftLadder:return "Shaft Ladder";

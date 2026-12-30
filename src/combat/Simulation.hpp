@@ -1449,6 +1449,9 @@ class Simulation {
     bool floorExitRequested = false;
     StoryRoom storyOpen = StoryRoom::None;
     std::vector<StoryEvidence> evidence;
+    OilOrder oilOrder=OilOrder::Pending;
+    bool awaitingOilOrder() const { return storyOpen==StoryRoom::OilFreight && oilOrder==OilOrder::Pending; }
+    void orderOil(bool spend);
     bool testimony() const { return expedition.account!=WitnessAccount::None; }
     bool lastFloor() const { return floor+1==expedition.floorCount; }
     int storyRoomIndex() const;

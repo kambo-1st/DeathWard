@@ -1,4 +1,5 @@
 #include "world/Campaign.hpp"
+#include "world/ArrivalQuest.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "world/ShopProgress.hpp"
 #include "platform/Browser.hpp"
@@ -55,7 +56,10 @@ void writeSummary(std::ostream &out, const RunSummary &s) {
         << ' ' << s.altarDestroyed << ' ' << s.interrupted << ' ' << s.moneyCollected << ' ' << s.moneySpent
         << ' ' << s.surveyRecovered << ' ' << s.floor << ' ' << s.floorCount << ' ' << int(s.account)
         << ' ' << int(s.pacing) << ' ' << std::quoted(s.mechanicsFingerprint) << ' ' << s.donationBank << ' ' << s.donationUnlocks;
-    if(s.journey==Journey::Signal)out << ' ' << int(s.journey);
+    if(s.journey==Journey::Signal) {
+        out << ' ' << int(s.journey);
+        if(s.account==WitnessAccount::Mercer)out << ' ' << int(s.oilOrder);
+    }
     out << '\n';
     writeStats(out, s.stats);
     out << s.items.size();
@@ -112,6 +116,11 @@ RunSummary readSummary(std::istream &in, int version) {
         int journey=-1;
         if(!(in>>journey)||journey!=int(Journey::Signal))throw std::runtime_error("Invalid Signal run identity");
         s.journey=Journey::Signal;
+        if(s.account==WitnessAccount::Mercer) {
+            int order=-1;
+            if(!(in>>order)||order<0||order>int(OilOrder::Fired))throw std::runtime_error("Invalid oil order");
+            s.oilOrder=OilOrder(order);
+        }
     }
     readStats(in, s.stats);
     size_t n = count(in, 4096);
@@ -160,16 +169,20 @@ RunSummary readSummary(std::istream &in, int version) {
     }
     return s;
 }
-// The reply belongs to the winning record. The three conversations can
-// only advance in order, and never while the expedition is still live.
+// Only a winning record advances the lead or commits the cargo outcome.
 void validateSignalReturn(const Campaign &c) {
     if(c.world.journey()!=Journey::Signal)return;
     const auto &flags=c.world.flags;
     unsigned victories=0;
+    bool oilSpent=false;
     auto validLead=[&](const RunSummary &run) {
-        return run.journey==Journey::Signal && victories<2 &&
-            (victories==0 ? run.account==WitnessAccount::Rourke
-                          : run.account==WitnessAccount::Eleanor && flags.contains("drain.started"));
+        if(run.journey!=Journey::Signal)return false;
+        switch(victories) {
+        case 0:return run.account==WitnessAccount::Rourke;
+        case 1:return run.account==WitnessAccount::Eleanor && flags.contains("drain.started");
+        case 2:return run.account==WitnessAccount::Mercer && flags.contains("wheel.started");
+        default:return false;
+        }
     };
     for(const auto &s:c.history) {
         if(!validLead(s) || s.rescued!=(s.reason==EndReason::Victory))
@@ -177,18 +190,31 @@ void validateSignalReturn(const Campaign &c) {
         if(s.reason!=EndReason::Victory)continue;
         if(!s.bossKilled||s.evidence.size()!=4||s.floor+1!=s.floorCount||s.interrupted||!flags.contains("signal.released"))
             throw std::runtime_error("Incomplete expedition victory. Save preserved.");
+        if(s.account==WitnessAccount::Mercer)oilSpent=spentOil(s.oilOrder);
         ++victories;
     }
-    if(flags.contains("signal.returned")!=(victories>=1) || flags.contains("drain.returned")!=(victories==2) ||
+    if(flags.contains("signal.returned")!=(victories>=1) || flags.contains("drain.returned")!=(victories>=2) ||
+       flags.contains("wheel.returned")!=(victories==3) || flags.contains("wheel.oil_spent")!=oilSpent ||
        c.world.completed!=victories || (c.pending&&!validLead(*c.pending)))
         throw std::runtime_error("Return does not match history. Save preserved.");
     bool previous=victories>=1;
     for(auto flag:{"signal.answered","signal.corrected","signal.eleanor_ready","drain.started",
-                   "drain.returned","drain.reported","drain.confessed"}) {
+                   "drain.returned","drain.reported","drain.confessed","wheel.started","wheel.returned"}) {
         const bool current=flags.contains(flag);
         if(current&&!previous)throw std::runtime_error("Invalid conversation order. Save preserved.");
         previous=current;
     }
+    const bool draft=flags.contains("report.draft"),amend=flags.contains("report.amended");
+    const bool filed=draft||amend;
+    const auto bench=ArrivalQuest::benchLine(c.world);
+    if((bench && victories!=3) || (flags.contains("report.bench") &&
+        bench+1!=ArrivalQuest::dialogue(ArrivalStage::Wheelwright).size()) ||
+       (flags.contains("report.open")&&!flags.contains("report.bench")) ||
+       (filed && (!flags.contains("report.open") || draft==amend || c.history.empty() ||
+        c.history.back().consequences.empty() ||
+        c.history.back().consequences.back()!=CampaignStore::reportLine(oilSpent,amend))) ||
+       (flags.contains("report.departed")&&!filed))
+        throw std::runtime_error("Invalid railway report. Save preserved.");
 }
 std::string serialize(const Campaign &c) {
     std::ostringstream out;
@@ -303,7 +329,7 @@ Journey WorldState::journey() const {
 }
 void RunSummary::validateEvidence() const {
     const ExpeditionPlan plan(seed,false,account,pacing);
-    if(journey==Journey::Signal && ((account!=WitnessAccount::Rourke && account!=WitnessAccount::Eleanor) ||
+    if(journey==Journey::Signal && ((account!=WitnessAccount::Rourke && account!=WitnessAccount::Eleanor && account!=WitnessAccount::Mercer) ||
        expedition!=signalTitle(account) || pacing!=ExpeditionPacing::Compact ||
        floorCount!=plan.floorCount || floor<0 || floor>=floorCount))
         throw std::runtime_error("Invalid Signal expedition");
@@ -314,6 +340,13 @@ void RunSummary::validateEvidence() const {
            plan.storyAt(e.floor,journey)!=e.room || plan.floorSeed(e.floor)!=e.floorSeed)
             throw std::runtime_error("Evidence does not match its expedition");
     }
+    if(seen.contains(StoryRoom::OilFreight)!=(oilOrder!=OilOrder::Pending) ||
+       (oilOrder==OilOrder::Fired && floor+1!=floorCount) ||
+       (journey==Journey::Signal && account==WitnessAccount::Mercer &&
+        ((floor>2*floorCount/3 && oilOrder==OilOrder::Pending) ||
+         (floor>0 && !seen.contains(StoryRoom::SpareWheel)) ||
+         (floor>floorCount/3 && !seen.contains(StoryRoom::WhiteStake)))))
+        throw std::runtime_error("Wagon progress does not match this expedition");
 }
 CampaignStore::CampaignStore(std::filesystem::path path) : path_(std::move(path)) {
     if (!std::filesystem::exists(path_))
@@ -373,8 +406,10 @@ uint64_t CampaignStore::begin(uint64_t seed, const std::string &expedition, Expe
 }
 void CampaignStore::beginSignal(const RunSummary &s, std::string liveExpedition) {
     if(campaign_.world.journey()!=Journey::Signal || s.journey!=Journey::Signal || campaign_.pending ||
-       s.account!=campaign_.world.signalLead() || campaign_.world.flags.contains("drain.returned") ||
-       (s.account==WitnessAccount::Rourke && campaign_.world.flags.contains("signal.returned")) || s.id!=campaign_.nextRunId || s.floor!=0 || !s.evidence.empty() ||
+       s.account!=campaign_.world.signalLead() || campaign_.world.flags.contains("wheel.returned") ||
+       (s.account==WitnessAccount::Eleanor && campaign_.world.flags.contains("drain.returned")) ||
+       (s.account==WitnessAccount::Rourke && campaign_.world.flags.contains("signal.returned")) ||
+       s.id!=campaign_.nextRunId || s.floor!=0 || !s.evidence.empty() ||
        s.startingContext!=worldContext(campaign_.world))
         throw std::runtime_error("Invalid Signal departure");
     // Allocate the ID only with the first resumable snapshot. A failed write
@@ -393,6 +428,8 @@ void CampaignStore::checkpoint(const RunSummary &s, std::string liveExpedition) 
     if(s.journey==Journey::Signal) {
         const auto &active=*campaign_.pending;
         if(s.account!=active.account || s.seed!=active.seed || s.startingContext!=active.startingContext || s.floor<active.floor ||
+           (s.oilOrder!=active.oilOrder && !(active.oilOrder==OilOrder::Armed && s.oilOrder==OilOrder::Fired) &&
+            !(active.oilOrder==OilOrder::Pending && s.oilOrder!=OilOrder::Fired)) ||
            s.evidence.size()<active.evidence.size() ||
            !std::equal(active.evidence.begin(),active.evidence.end(),s.evidence.begin()))
             throw std::runtime_error("Cannot replace the active Signal expedition");
@@ -419,12 +456,14 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     if(input.journey==Journey::Signal) {
         const auto &active=*campaign_.pending;
         if(input.account!=active.account || input.seed!=active.seed || input.startingContext!=active.startingContext ||
+           (input.oilOrder!=active.oilOrder && !(reason!=EndReason::Victory &&
+            active.oilOrder==OilOrder::Armed && input.oilOrder==OilOrder::Fired)) ||
            input.floor!=active.floor || input.evidence!=active.evidence || input.expedition!=active.expedition)
             throw std::runtime_error("Signal result does not match the active expedition");
         if(reason==EndReason::Victory && (!input.rescued||!input.bossKilled||!active.bossKilled||
            input.floor+1!=input.floorCount||input.evidence.size()!=4||input.expedition!=signalTitle(input.account)||
            !campaign_.world.flags.contains("signal.released")))
-            throw std::runtime_error("Return through the cleared exit after recording the reply.");
+            throw std::runtime_error("Record every observation before returning through the cleared exit.");
     }
     Campaign next = campaign_;
     next.liveExpedition.clear();
@@ -442,7 +481,17 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     w.donationUnlocks|=s.donationUnlocks;
     if(s.journey==Journey::Signal) {
         const bool drain=s.account==WitnessAccount::Eleanor;
-        if(reason==EndReason::Victory) {
+        if(s.account==WitnessAccount::Mercer) {
+            if(reason==EndReason::Victory) {
+                w.flags.insert("wheel.returned");
+                ++w.completed;
+                note("Tom brought the wounded man to the infirmary.");
+                if(spentOil(s.oilOrder)) {
+                    w.flags.insert("wheel.oil_spent");
+                    note("The lamps went dark early. The shortage is against Tom Pike's name.");
+                } else note("The oil came home. The lamps are lit.");
+            } else note("The wagon still needs a way home. Take a fresh load on the next attempt.");
+        } else if(reason==EndReason::Victory) {
             w.flags.insert(drain?"drain.returned":"signal.returned");
             ++w.completed;
             note(drain?"The walkers made it up the shaft. Tom stayed with the wounded man.":
@@ -535,7 +584,22 @@ void CampaignStore::reset() {
                                    std::filesystem::copy_options::overwrite_existing);
     commit(Campaign{});
 }
+const char *CampaignStore::reportLine(bool spent,bool amend) {
+    if(spent)return amend?"Lt. Mercer ordered the oil used. Charge our family account.":"Oil lost in the storm.";
+    return amend?"Tom Pike took the reins. Lt. Mercer covered him.":"Lt. Mercer brought the wagon through.";
+}
+void CampaignStore::signReport(bool amend) {
+    if(ArrivalQuest::stage(campaign_.world)!=ArrivalStage::Unsigned || campaign_.pending)
+        throw std::runtime_error("There is no unsigned railway report.");
+    Campaign next=campaign_;
+    next.world.flags.insert(amend?"report.amended":"report.draft");
+    // Keep the exact sentence in the winning ledger, in the same write as the signature.
+    next.history.back().consequences.emplace_back(reportLine(next.world.flags.contains("wheel.oil_spent"),amend));
+    commit(std::move(next));
+}
 void CampaignStore::setFlag(const std::string &flag, bool value) {
+    if(flag.starts_with("report.") && (!value || flag=="report.amended" || flag=="report.draft"))
+        throw std::runtime_error("Railway records cannot be rewritten.");
     if(flag==SignalFlag || (flag=="journey.started" && campaign_.world.journey()==Journey::Signal))
         throw std::runtime_error("Journey identity is fixed at creation");
     Campaign next = campaign_;
@@ -563,7 +627,10 @@ std::filesystem::path CampaignStore::defaultPath() {
     return "deathward-campaign.save";
 }
 std::string outcomeTitle(const RunSummary &s) {
-    if(s.journey==Journey::Signal&&s.reason==EndReason::Victory)return s.account==WitnessAccount::Eleanor?"THE WALKERS ARE HOME":"SOMEONE ANSWERED";
+    if(s.journey==Journey::Signal&&s.reason==EndReason::Victory) {
+        if(s.account==WitnessAccount::Mercer)return "THE WAGON IS HOME";
+        return s.account==WitnessAccount::Eleanor?"THE WALKERS ARE HOME":"SOMEONE ANSWERED";
+    }
     if(s.expedition==SurveyExpeditionTitle&&s.surveyRecovered)return "THE PAPERS CAME BACK";
     if (s.reason == EndReason::Death)
         return "THE FRONTIER TOOK ITS DUE";

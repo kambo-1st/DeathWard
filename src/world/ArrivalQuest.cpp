@@ -20,7 +20,12 @@ ArrivalStage ArrivalQuest::stage(const WorldState &world) {
             if(!world.flags.contains("drain.returned"))return ArrivalStage::DrainGate;
             if(!world.flags.contains("drain.reported"))return ArrivalStage::ReportDrain;
             if(!world.flags.contains("drain.confessed"))return ArrivalStage::CorrectPistol;
-            return ArrivalStage::MercerReady;
+            if(!world.flags.contains("wheel.started"))return ArrivalStage::MercerReady;
+            if(!world.flags.contains("wheel.returned"))return ArrivalStage::WheelGate;
+            if(!world.flags.contains("report.bench"))return ArrivalStage::Wheelwright;
+            if(!world.flags.contains("report.open"))return ArrivalStage::ReportDesk;
+            if(!world.flags.contains("report.draft")&&!world.flags.contains("report.amended"))return ArrivalStage::Unsigned;
+            return world.flags.contains("report.departed")?ArrivalStage::Departed:ArrivalStage::Boarding;
         }
         if(world.flags.contains("signal.released"))return ArrivalStage::SignalGate;
         if(!world.flags.contains("signal.crew"))return ArrivalStage::Station;
@@ -51,12 +56,38 @@ void ArrivalQuest::advance(CampaignStore &campaign, ArrivalStage expected) {
         else if(expected==ArrivalStage::CorrectSketch)campaign.setFlag("signal.corrected",true);
         else if(expected==ArrivalStage::EleanorReady)campaign.setFlag("drain.started",true);
         else if(expected==ArrivalStage::ReportDrain)campaign.setFlag("drain.reported",true);
+        else if(expected==ArrivalStage::MercerReady)campaign.setFlag("wheel.started",true);
+        else if(expected==ArrivalStage::Wheelwright)campaign.setFlag("report.bench",true);
+        else if(expected==ArrivalStage::ReportDesk)campaign.setFlag("report.open",true);
+        else if(expected==ArrivalStage::Boarding)campaign.setFlag("report.departed",true);
         else if(expected==ArrivalStage::CorrectPistol)campaign.setFlag("drain.confessed",true);
         else if(expected==ArrivalStage::RecognisePump)campaign.setFlag("signal.eleanor_ready",true);
         return;
     }
     const int next=int(expected);
     if(next>0&&next<int(std::size(Flags)))campaign.setFlag(Flags[next],true);
+}
+size_t ArrivalQuest::benchLine(const WorldState &world) {
+    size_t index=0;
+    while(world.flags.contains("report.bench."+std::to_string(index+1)))++index;
+    if(index && index>=dialogue(ArrivalStage::Wheelwright).size())
+        throw std::runtime_error("Invalid wheel account. Save preserved.");
+    return index;
+}
+const char *ArrivalQuest::reportEffect(bool spent,bool amend) {
+    if(spent)return amend?"The graduate promises to pay for the oil.":"The Pikes owe for the oil.";
+    return amend?"The crew asks Tom to lead the next crossing.":"The clerk gives Mercer the credit.";
+}
+std::vector<QuestLine> ArrivalQuest::farewell(const WorldState &world) {
+    const bool spent=world.flags.contains("wheel.oil_spent"),amend=world.flags.contains("report.amended");
+    return {{"CONDUCTOR","The crew's cleared the cut. Safe all the way west."},
+            {"MRS. PIKE",spent?(amend?"The graduate signed for the oil. We'll eat before dark tonight.":
+                                  "They put the oil on our bill. I'll get the children to bed before dark."):
+                               (amend?"They've asked Tom to lead the next crossing. He'll be home late. I'll leave the lamp on.":
+                                  "They thanked the lieutenant. Tom let it pass. I've left his lamp on.")},
+            {"ELEANOR BELL","I'm keeping my ticket east. Rourke still has a hearing to face."},
+            {"GRADUATE","Mercer says he never saw past the stake. Tom heard him name the bend."},
+            {"CONDUCTOR","All aboard for the west!"}};
 }
 std::vector<QuestLine> ArrivalQuest::dialogue(ArrivalStage at) {
     switch(at) {
@@ -89,6 +120,33 @@ std::vector<QuestLine> ArrivalQuest::dialogue(ArrivalStage at) {
         {"ELEANOR BELL","I know that pump. There's a footpath below the ridge."},
         {"CALEB ROURKE","The ruined homestead's across the wash. I couldn't get across."},
         {"ELEANOR BELL","I can take the path underneath. You can hear somebody up there as plain as I hear you."}};
+    case ArrivalStage::Wheelwright:return {
+        {"ELIAS COLE","Bell fell over trying to get his gun out. Rourke was begging him to stay down."},
+        {"ELIAS COLE","The lieutenant lost his hat. Spent half a minute chasing the bloody thing."},
+        {"LT. MERCER","It was windy."},
+        {"ELIAS COLE","I saw them scatter. Found Bell dead at dawn."},
+        {"LT. MERCER","Put the wheel on the army's account."},
+        {"WHEELWRIGHT","Already paid for."},
+        {"LT. MERCER","By whom?"},
+        {"WHEELWRIGHT","Cole."},
+        {"WHEELWRIGHT","Gave me this silver compass for it. Here, look inside the lid."},
+        {"ELEANOR BELL","S. B. That's Father's. There's only a stub of leather left."},
+        {"LT. MERCER","The patrol listed a long strap among Bell's effects. Cut clean through."},
+        {"ELIAS COLE","I cut it."},
+        {"ELEANOR BELL","Was he dead when you took it?"},
+        {"ELIAS COLE","Yes."},
+        {"MRS. PIKE","Who do we thank for the wheel?"}};
+    case ArrivalStage::ReportDesk:return {{"RAILWAY CLERK","I've got the lieutenant's account. Which line goes west?"}};
+    case ArrivalStage::Unsigned:return {{"GRADUATE","Railway report"}};
+    case ArrivalStage::MercerReady:return {
+        {"RAIL HAND","The drift's open at the wagon cut. We've got a spare wheel for Tom."},
+        {"LT. MERCER","Here. Take the road below the crossing to the white stake."},
+        {"GRADUATE","How did you know that turn was there?"},
+        {"LT. MERCER","Bell showed me the approach. Offered me a share in the land along it. I refused."},
+        {"GRADUATE","Did he show you the rest of the survey?"},
+        {"LT. MERCER","Never saw past the stake."}};
+    case ArrivalStage::WheelGate:return {
+        {"LT. MERCER","The spare's aboard. I'll clear the road for Tom and bring the lamp oil back if I can."}};
     case ArrivalStage::EleanorReady:return {
         {"ELEANOR BELL","Father was alive when Caleb ran. He asked me to pass him the gun."},
         {"ELEANOR BELL","I left it lying there."},
@@ -167,7 +225,18 @@ std::optional<QuestMarker> ArrivalQuest::marker(const WorldState &world, const T
     } else if(at==ArrivalStage::DrainGate) {
         result={"ELEANOR BELL   /   THE DRAIN","Bring home everyone who can climb.","Leave on foot",">",ground.mission,ground.mission};
     } else if(at==ArrivalStage::MercerReady) {
-        result={"THE DRAIN   /   COMPLETE","Tom and the wounded man need a wagon.","Mercer ready",">",ground.mission,ground.mission};
+        result={"THE WHEEL","Meet Lt. Mercer at the gate.","Lt. Mercer",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::WheelGate) {
+        result={"LT. MERCER   /   THE WHEEL","Bring the spare wheel to Tom.","Leave with the wheel",">",ground.mission,ground.mission};
+    } else if(at>=ArrivalStage::Wheelwright && at<=ArrivalStage::Boarding) {
+        const bool bench=at==ArrivalStage::Wheelwright,boarding=at==ArrivalStage::Boarding;
+        const char *id=bench?"wheelwright":boarding?"quest-conductor":"railway-clerk";
+        const auto &cast=residents.residents();
+        auto actor=std::find_if(cast.begin(),cast.end(),[&](const auto &c){return c.definition.id==id;});
+        if(actor==cast.end())return {};
+        result={bench?"THE WHEEL":boarding?"WESTBOUND":"THE RAILWAY REPORT",
+                bench?"Settle the wheel account.":boarding?"See the graduate off at the train.":"Meet the graduate at the clerk's desk.",
+                bench?"Settle the wheel account":boarding?"Conductor":"Clerk's desk","!",actor->position,actor->position};
     } else if(at==ArrivalStage::ReportSignal||at==ArrivalStage::CorrectSketch||at==ArrivalStage::RecognisePump||
               at==ArrivalStage::ReportDrain||at==ArrivalStage::CorrectPistol) {
         const bool report=at==ArrivalStage::ReportSignal||at==ArrivalStage::ReportDrain;

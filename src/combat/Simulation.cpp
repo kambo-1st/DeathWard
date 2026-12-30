@@ -92,7 +92,7 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
       combatRng(expedition.floorSeed(level) ^ 0x434f4d424154524eULL), seed_(expedition.floorSeed(level)),
       runId_(runId), canyonRiver_(canyonRiver), startingWorld_(world) {
     if(account!=WitnessAccount::None && account!=WitnessAccount::Rourke &&
-       !(world.journey()==Journey::Signal && account==WitnessAccount::Eleanor))
+       !(world.journey()==Journey::Signal && (account==WitnessAccount::Eleanor||account==WitnessAccount::Mercer)))
         throw std::invalid_argument("This testimony has not been authored yet.");
     if(treasureCollectiblePool<0||treasureCollectiblePool>7)throw std::invalid_argument("Invalid treasure pool");
     donation.bank=world.donationBank;donation.unlocks=world.donationUnlocks;
@@ -261,7 +261,7 @@ void Simulation::resizeRooms(float scale,int minimum,int maximum,float routeScal
     next.items=items;next.keys=keys;next.goldenKey=goldenKey;next.powerUpsTaken=powerUpsTaken;
     next.dynamite=dynamite;next.dynamiteCooldown=dynamiteCooldown;
     next.moneyCollected=moneyCollected;next.moneySpent=moneySpent;
-    next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;
+    next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;next.oilOrder=oilOrder;
     next.surveyRecovered=surveyRecovered;
     // The full encounter must exist before testing the player's return point.
     // In particular, a previously empty mesa slot can receive a new enemy.
@@ -403,7 +403,7 @@ bool Simulation::advanceFloor(int canyonRooms,int population) {
     next.goldenKey=false;
     next.items=items;next.keys=keys;next.dynamite=dynamite;next.dynamiteCooldown=dynamiteCooldown;
     next.moneyCollected=moneyCollected;next.moneySpent=moneySpent;
-    next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;
+    next.rescued=rescued;next.altarDestroyed=altarDestroyed;next.evidence=evidence;next.oilOrder=oilOrder;
     next.godMode=godMode;next.limits=limits;next.audioEpoch=audioEpoch+1;
     for(const auto &bomb:suppliedBombs)if(bomb.state==SuppliedBombState::Carried) {
         auto carried=bomb;carried.id=next.nextEntity_++;carried.supplier=0;carried.room=next.room;
@@ -965,7 +965,8 @@ void Simulation::beginBossEncounter() {
                  " / "+(e->bossKind==BossKind::Isaac?content->monster(e->monster)->name:bossName(e->bossKind))+". "+bossHint(*e),6);return;
     }
     if(startingWorld_.journey()==Journey::Signal) {
-        announce(lastFloor()?(expedition.account==WitnessAccount::Eleanor?"Defeat the guardian to reach Tom.":
+        announce(lastFloor()?(expedition.account==WitnessAccount::Mercer?"Clear the blockade for the wagon.":
+                               expedition.account==WitnessAccount::Eleanor?"Defeat the guardian to reach Tom.":
                                "Defeat the guardian to reach the mast.") :"Defeat the guardian to open the exit.",4);
         return;
     }
@@ -1171,12 +1172,21 @@ void Simulation::startStress() {
     drainEvents();
     debugNotice("STRESS / 100 enemies, 600 shots, all five effects", 6);
 }
+void Simulation::orderOil(bool spend) {
+    if(!awaitingOilOrder() || expedition.account!=WitnessAccount::Mercer || !canExamineStory(*this) ||
+       arena.rooms[room].story!=StoryRoom::OilFreight || storySeen())
+        throw std::runtime_error("Return to the freight to give the order.");
+    evidence.push_back({StoryRoom::OilFreight,expedition.account,floor,seed_});
+    oilOrder=spend?OilOrder::Armed:OilOrder::Saved;
+    checkpointNeeded=true;
+}
 void Simulation::interact() {
     if(canoeTrip || boardCanoe())return;
     cancelMove();
     const auto &site=arena.rooms[size_t(room)];
     if(site.story==expedition.storyAt(floor,startingWorld_.journey()) && canExamineStory(*this)) {
-        if(!storySeen()) {
+        // Opening the freight page is reversible. Only the confirmed order releases the exit.
+        if(!storySeen() && site.story!=StoryRoom::OilFreight) {
             evidence.push_back({site.story,expedition.account,floor,seed_});
             audioCues.push(AudioCueKind::Pickup,site.objective);checkpointNeeded=true;
         }
@@ -1236,7 +1246,7 @@ RunSummary Simulation::summary() const {
     RunSummary s;
     s.id = runId_;
     s.seed = expedition.seed;
-    s.floor=floor;s.floorCount=expedition.floorCount;s.pacing=expedition.pacing;s.account=expedition.account;s.evidence=evidence;
+    s.floor=floor;s.floorCount=expedition.floorCount;s.pacing=expedition.pacing;s.account=expedition.account;s.evidence=evidence;s.oilOrder=oilOrder;
     s.journey = startingWorld_.journey();
     s.expedition = s.journey==Journey::Signal?signalTitle(expedition.account):
                    surveyTutorial?SurveyExpeditionTitle:testimony()?RourkeExpeditionTitle:missionTheme(arena.theme).title;
@@ -1425,6 +1435,26 @@ void Simulation::process(const Event &e) {
         Event damage = e;
         damage.type = EventType::Damage;
         emit(damage, e.context);
+        // A primary bullet emits its hit one generation after the shot. Exclude
+        // split descendants, ghosts, familiars, scenery and reflected enemy shots.
+        if(oilOrder==OilOrder::Armed && lastFloor() && room==finalRoom() && !bossKilled && !roomClear &&
+           e.projectileImpact && e.attack && !e.hostile && !e.ghost && !e.areaDamage &&
+           e.context.generation==1 && !e.context.sourceEntity && !e.context.sourceItem && !e.context.familiarAttack) {
+            const auto *enemy=findEnemy(e.target);
+            if(enemy && enemy->alive && !enemy->friendly && !enemy->environment && !enemy->returningBody) {
+                // Use the ordinary powder blast independently of the bullet's chain budget.
+                Event blast;
+                blast.type=EventType::Explosion;
+                blast.origin=blast.position=enemy->position;
+                blast.damage=35;
+                blast.radius=3.5f;
+                if(queueRoot(blast)) {
+                    oilOrder=OilOrder::Fired;
+                    checkpointNeeded=true;
+                    announce("Tom's fire charge went off.",2);
+                }
+            }
+        }
         break;
     }
     case EventType::Damage: {

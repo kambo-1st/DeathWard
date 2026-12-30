@@ -16,7 +16,7 @@ void validate(const Simulation &s,const RunSummary &pending) {
     pending.validateEvidence();
     require(live.seed==pending.seed && live.floor==pending.floor && live.id==pending.id &&
             live.journey==pending.journey && live.account==pending.account && live.floorCount==pending.floorCount &&
-            live.pacing==pending.pacing && live.evidence==pending.evidence,
+            live.pacing==pending.pacing && live.evidence==pending.evidence && live.oilOrder==pending.oilOrder,
             "Expedition snapshot does not match campaign checkpoint");
     if(live.journey==Journey::Signal)
         require(!s.surveyTutorial && !s.rescued && !pending.rescued && live.bossKilled==pending.bossKilled &&
@@ -44,7 +44,7 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in,Journey journey) {
             (s.surveyTutorial ? saved.roomCount()==5 && s.expedition.floorCount==1 :
              saved.roomCount()>=9 && saved.roomCount()<=15) &&
             (s.expedition.account==WitnessAccount::None || s.expedition.account==WitnessAccount::Rourke ||
-             (journey==Journey::Signal && s.expedition.account==WitnessAccount::Eleanor)) &&
+             (journey==Journey::Signal && (s.expedition.account==WitnessAccount::Eleanor || s.expedition.account==WitnessAccount::Mercer))) &&
             saved.visualSeed==s.expedition.floorSeed(s.floor),"Invalid generated canyon identity");
     auto d=s.expedition.dimensionsOnFloor(s.floor);
     d.canyonJunction=d.canyonCrossing=true;
@@ -72,7 +72,8 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in,Journey journey) {
         require(count==int(expected!=StoryRoom::None) && (!count || (site>0 && saved.rooms[site].story==expected &&
                 !saved.rooms[site].secret && !saved.rooms[site].superSecret &&
                 finalSignalSite(expected)==(site==s.finalRoom()))),"Invalid Signal site. Save preserved.");
-        require(s.storyOpen==StoryRoom::None || (s.storyOpen==expected && s.room==site && s.storySeen()),
+        require(s.storyOpen==StoryRoom::None || (s.storyOpen==expected && s.room==site &&
+                (s.storySeen() || (s.awaitingOilOrder() && s.roomClear && s.rooms[site].cleared))),
                 "Invalid open Signal page. Save preserved.");
     }
     const auto tagged=std::count_if(saved.rooms.begin(),saved.rooms.end(),[](auto &r){return r.story==StoryRoom::BlindBend;});

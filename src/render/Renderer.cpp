@@ -832,9 +832,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
     const auto &lighting = westernScene_.lighting();
-    const bool rourke=lighting.rourkeProgress()>=0 && run.arena.isCanyonFloor();
-    const auto climate=CanyonLight::at(run.player.position,lighting.rourkeProgress());
-    const auto sunlight=rourke ? unit(lighting.canyonSunOffset()) : MissionLighting::sun(run.arena.isCanyonJunction());
+    const auto lead=lighting.storyLead();
+    const bool rourke=lead==WitnessAccount::Rourke;
+    const auto climate=CanyonLight::at(run.player.position,lead,lighting.storyProgress());
+    const auto sunlight=lead!=WitnessAccount::None ? unit(lighting.canyonSunOffset()) : MissionLighting::sun(run.arena.isCanyonJunction());
     // Both banks share one route. Keep the canoe on the player's bank,
     // including the return trip after entering the far room.
     const auto drawCanoes=[&](Shader shader,Texture2D shadowMap) {
@@ -869,6 +870,18 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         return p;
     };
     const auto drawStoryProps=[&](Shader shader,Texture2D shadowMap){
+        if(run.expedition.account==WitnessAccount::Mercer) {
+            const int index=run.storyRoomIndex();
+            if(index>=0 && run.rooms[index].cleared) {
+                const auto &site=run.arena.rooms[index];
+                const auto p=evidenceBase(site);
+                if((site.story==StoryRoom::SpareWheel || site.story==StoryRoom::OilFreight) &&
+                   distance(p,run.player.position)<60) {
+                    shopCartModel_.drawAt(add(p,{0,0,-2.5f}),site.story==StoryRoom::SpareWheel&&!run.storySeen(),shader,shadowMap);
+                    characterModels_.drawRailHands(add(p,{1.6f,0,0}),shader,shadowMap,true);
+                }
+            }
+        }
         if(run.expedition.account==WitnessAccount::Eleanor && run.lastFloor() && run.bossKilled &&
            run.rooms[run.finalRoom()].cleared) {
             const auto &site=run.arena.rooms[run.finalRoom()];
@@ -1188,6 +1201,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &site:run.arena.rooms) {
             if(bend||site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
             const auto p=evidenceBase(site);
+            if(site.story>=StoryRoom::SpareWheel) {
+                if(run.rooms[run.storyRoomIndex()].cleared)
+                    StoryPropModels::wheelSite(p,site.story,run.storySeen(),!spentOil(run.oilOrder));
+                continue;
+            }
             if(site.story>=StoryRoom::DrainCamp) {
                 if(site.story!=StoryRoom::Homestead || run.rooms[run.finalRoom()].cleared)
                     StoryPropModels::drainSite(p,site.story);
@@ -1390,8 +1408,43 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         setCoverLight(0);
     };
+    // Tie the cloth to the parked wagon. Both render passes use the same
+    // expedition clock, so the folds and their shadows freeze together.
+    const auto wagonDetails=[&] {
+        const bool military=lead==WitnessAccount::Mercer;
+        if(!military && lead!=WitnessAccount::Eleanor)return;
+        for(const auto &prop:run.arena.floorProps) {
+            if(prop.kind!=StoryPropKind::Cart || !visible(prop.bounds))continue;
+            auto p=mul(add(prop.bounds.min,prop.bounds.max),.5f);
+            p.y=0;
+            const auto peak=add(p,{-1.14f,military?3.35f:2.55f,-.41f});
+            DrawCylinderEx(add(p,{-1.14f,.5f,-.41f}),peak,.054f,.036f,7,{100,62,34,255});
+            const Color cloth=military?Color{200,37,25,255}:Color{239,225,199,255};
+            const float time=lighting.storyTime();
+            auto edge=[&](int i,bool bottom) {
+                const float t=i/8.f;
+                const float wave=std::sin(7*t-3*time);
+                const float width=military?.79f-.62f*t:.43f+.055f*std::sin(18*t);
+                return add(peak,{t*(military?1.72f:1.04f),
+                       -.08f-(bottom?width:0.f)+t*(.1f*wave-(military?.17f:.93f)),
+                       t*(.28f+.24f*wave)});
+            };
+            for(int i=0;i<8;++i) {
+                const auto a=edge(i,false),b=edge(i,true),c=edge(i+1,false),d=edge(i+1,true);
+                DrawTriangle3D(a,b,c,cloth);DrawTriangle3D(c,b,d,cloth);
+                DrawTriangle3D(c,b,a,cloth);DrawTriangle3D(d,b,c,cloth);
+            }
+            if(!military)continue;
+            const auto head=add(p,{.64f,1.96f,.03f});
+            for(auto foot:{Vector3{.31f,.55f,.34f},Vector3{.99f,.55f,.3f},Vector3{.7f,.55f,-.4f}})
+                DrawCylinderEx(add(p,foot),head,.036f,.06f,6,{128,73,34,255});
+            DrawCylinderEx(add(head,{-.43f,0,-.17f}),add(head,{.52f,.06f,.21f}),.084f,.13f,9,{205,148,61,255});
+            DrawCylinderEx(add(head,{.5f,.06f,.2f}),add(head,{.57f,.06f,.23f}),.14f,.14f,9,{42,44,48,255});
+        }
+    };
     westernScene_.prepareLighting(camera, [&](Shader meshDepth, Shader primitiveDepth) {
         BeginShaderMode(primitiveDepth);
+        wagonDetails();
         solids(true);
         enemies(true);
         drawRailEncounter(run,railGates,passengerModels);
@@ -1444,7 +1497,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     });
     postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle,canyonView);
     BeginMode3D(camera);
-    postProcess_.sandstorm(rourke?0:sandstorm, float(run.stats.duration));
+    postProcess_.sandstorm(lead!=WitnessAccount::None?0:sandstorm, float(run.stats.duration));
     if (run.arena.isCanyonJunction())
         postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), climate.sun);
     lighting.beginPrimitives();
@@ -1530,6 +1583,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             }
         }
     };
+    wagonDetails();
     deposits(run.arena.scorchPatches,{63,49,43,255});
     deposits(run.arena.dampPatches,{62,88,89,255});
     drawRailEncounter(run,railGates,passengerModels);
@@ -2276,12 +2330,21 @@ Action Renderer::hub(const Game &game) {
     characterModels_.prepare(game.characters);
     characterModels_.prepare(game.questCharacters);
     storyPropModels_.prepareBoard();
+    std::optional<Vector3> wagon;
+    if(game.playingMercer()&&world.flags.contains("wheel.returned"))
+        for(const auto &actor:game.questCharacters.residents())if(actor.definition.id=="tom-pike") {
+            // Park east of the tent with Tom beside the rear wheel.
+            wagon=add(actor.position,{2.65f,0,-1.6f});
+            wagon->y=town.height(*wagon);
+            shopCartModel_.prepare();
+        }
     townScene_.setPlayerOcclusion(game.camera, town.player.position);
     townScene_.prepareLighting(game.camera, [&](Shader depth) {
         playerModel_.draw(town.player, false, depth);
         animalModels_.draw(game.animals, depth);
         characterModels_.draw(game.characters, depth);
         characterModels_.draw(game.questCharacters, depth);
+        if(wagon)shopCartModel_.drawAt(*wagon,false,depth,{});
         if(storyPropModels_.boardReady())storyPropModels_.board(town.mission,depth);
     });
     townScene_.prepareSandstorm(game.camera, sandstormStrength_, [&](Vector3 p) { return town.height(p); });
@@ -2305,6 +2368,29 @@ Action Renderer::hub(const Game &game) {
     characterLighting(0);
     if(const auto marker=game.questMarker();game.visualSettings.visualHelpers&&marker&&!game.questDialogueOpen())
         DrawCircle3D(add(marker->approach,{0,.08f,0}),.85f,{1,0,0},90,Gold);
+    if(wagon) {
+        shopCartModel_.drawAt(*wagon,false,townScene_.actorShader(),townScene_.shadowTexture());
+        StoryPropModels::freight(*wagon,!world.flags.contains("wheel.oil_spent"));
+    }
+    if(world.flags.contains("wheel.returned")) {
+        for(const auto &actor:game.questCharacters.residents()) {
+            const bool bench=actor.definition.id=="wheelwright";
+            if(!bench && actor.definition.id!="railway-clerk")continue;
+            const auto top=add(actor.position,{0,.93f,-.89f});
+            DrawCube(top,2.4f,.14f,1.f,DARKBROWN);
+            for(float x:{-1.f,1.f})for(float z:{-.39f,.39f})
+                DrawCube(add(top,{x,-.47f,z}),.13f,.94f,.13f,BROWN);
+            if(bench) {
+                DrawCylinder(add(top,{-.61f,.07f,0}),.39f,.39f,.09f,16,BROWN);
+                DrawCylinder(add(top,{-.61f,.16f,0}),.09f,.09f,.13f,12,GRAY);
+                if(game.showingCompass()||world.flags.contains("report.bench"))
+                    DrawCylinder(add(top,{.46f,.08f,0}),.18f,.18f,.08f,16,LIGHTGRAY);
+            } else {
+                DrawCube(add(top,{.25f,.095f,0}),.89f,.05f,.64f,Paper);
+                DrawCylinder(add(top,{-.57f,.1f,0}),.12f,.1f,.2f,10,Ink);
+            }
+        }
+    }
     const auto board = town.mission;
     if(storyPropModels_.boardReady())storyPropModels_.board(board,townScene_.actorShader(),townScene_.shadowTexture());
     else {
@@ -2321,7 +2407,7 @@ Action Renderer::hub(const Game &game) {
         const float turn=turned?game.lampTurn:0.f;
         const float angle=std::atan2(ridge.x,ridge.z)*turn*turn*(3-2*turn);
         const Vector3 facing{std::sin(angle),0,std::cos(angle)};
-        const bool lit=turned||game.lampFlashing();
+        const bool lit=(turned&&!world.flags.contains("wheel.oil_spent"))||game.lampFlashing();
         StoryPropModels::signalHead(lamp,facing,lit);
         if(lit) {
             auto ground=add(lamp,mul(facing,.8f));
@@ -2543,6 +2629,51 @@ void Renderer::signalExchange(float seconds) const {
     }
     text("[R]  REPLAY SIGNAL",838,157,15,Gold);
 }
+void Renderer::wheelPage(StoryRoom site,const Game &game,OilOrder order) const {
+    if(site==StoryRoom::SpareWheel) {
+        text("Spare fitted. The wagon stands level.",240,252,22,Gold);
+        text("TOM",240,346,15,Teal);
+        text("I could've got up that ladder easy enough.",240,376,20,Paper);
+        text("MERCER",240,455,15,Teal);
+        text("I know.",240,485,20,Paper);
+        text("Clear the road. Tom will follow when it's safe.",240,592,18,Gold);
+    } else if(site==StoryRoom::WhiteStake) {
+        text("[R]  REPLAY",893,157,15,Gold);
+        text("MERCER",240,250,15,Teal);
+        text("The road doubles back behind the pump.",240,280,21,Paper);
+        constexpr Color ink{83,56,36,255};
+        panel(240,346,800,154,{233,210,167,255});
+        auto line=[&](float x,float y,float a,float b) {
+            DrawLineEx({x*sx_,y*sy_},{a*sx_,b*sy_},4*sx_,ink);
+        };
+        line(283,460,546,460);
+        line(546,460,837,460);line(837,460,877,398);line(877,398,618,398);
+        text("PUMP",625,366,15,ink);
+        const float fold=std::clamp((game.unfoldSeconds-1.2f)/.65f,0.f,1.f);
+        if(fold<1) {
+            const float edge=546+494*fold;
+            panel(edge,346,1040-edge,154,{198,172,129,255});
+            DrawTriangle({edge*sx_,346*sy_},{edge*sx_,411*sy_},{(edge+60*(1-fold))*sx_,346*sy_},Paper);
+        }
+        panel(539,414,13,51,WHITE);
+        text("WHITE STAKE",402,411,15,ink);
+        if(fold==1) {
+            text("TOM",240,543,15,Teal);
+            text("You've walked this line before.",240,573,21,Paper);
+        }
+    } else if(site==StoryRoom::OilFreight) {
+        text(spentOil(order)?"SEALS BROKEN":"OIL SAVED",240,258,23,Gold);
+        wrap(spentOil(order)?"I ordered Tom to make a charge. His name is on the tins.":
+             "The seals stay on. Bring every tin home.",240,340,772,20,Paper);
+        if(order==OilOrder::Armed)text("First direct gun hit at the blockade sets off one blast.",240,495,18,Teal);
+        if(order==OilOrder::Fired)text("Charge used.",240,495,18,Teal);
+    } else {
+        text("The road is clear. I waved Tom through.",240,270,22,Paper);
+        text("TOM",240,364,15,Teal);
+        text("I've got the reins. Get us home, Lieutenant.",240,398,20,Paper);
+        text("Use the exit to bring the wagon home.",240,571,19,Gold);
+    }
+}
 void Renderer::drainPage(StoryRoom site,float seconds) const {
     if(site==StoryRoom::Homestead) {
         wrap(storyObservation(site),240,258,776,20,Paper);
@@ -2633,6 +2764,48 @@ Action Renderer::questUI(const Game &game) {
         const bool final=game.questLastLine();
         const auto stage=game.conversation();
         if(game.signalJourney()) {
+            if(game.atDocument()) {
+                const bool spent=game.campaign.data().world.flags.contains("wheel.oil_spent");
+                panel(175,99,930,602,Panel);
+                text("RAILWAY REPORT",211,127,30,Paper);
+                text("UNSIGNED",916,134,17,Gold);
+                text(spent?"The oil is gone. Who pays?":"The oil came home. Who gets credit?",211,188,21,Teal);
+                for(bool amended:{false,true}) {
+                    const auto choice=amended?Action::AmendReport:Action::DraftReport;
+                    const float y=amended?398:238;
+                    const bool chosen=game.reportChoice==choice;
+                    panel(211,y,858,140,chosen?Color{56,64,59,255}:Ink);
+                    if(button(choice,amended?"AMEND":"DRAFT",228,y+39,143,54,chosen))return choice;
+                    wrap(CampaignStore::reportLine(spent,amended),397,y+22,645,20,Paper);
+                    text(ArrivalQuest::reportEffect(spent,amended),397,y+98,16,Gold,642);
+                }
+                if(button(Action::QuestCancel,"LATER  [ESC]",211,594,217,58))return Action::QuestCancel;
+                if(game.reportChoice==Action::None)
+                    text("Choose a line for the graduate to sign.",475,613,18,Paper);
+                else if(button(Action::SignReport,game.reportChoice==Action::AmendReport?
+                        "SIGN THE AMENDMENT":"SIGN THE DRAFT",454,594,615,58,true))return Action::SignReport;
+                return Action::None;
+            }
+            if(game.showingCompass()) {
+                // A close view of the open lid, needle and severed leather.
+                panel(423,291,434,212,Panel);
+                const Color silver{195,204,205,255},leather{147,86,47,255};
+                auto circle=[&](float x,float r,Color color) {
+                    DrawCircleV({x*sx_,394*sy_},r*std::min(sx_,sy_),color);
+                };
+                panel(519,383,182,21,silver);
+                panel(765,382,48,24,leather);
+                for(float x:{547,704}) {
+                    circle(x,76,silver);
+                    circle(x,69,Ink);
+                    circle(x,66,x==547?Color{158,172,174,255}:Paper);
+                }
+                text("S. B.",519,382,24,Ink);
+                text("N",698,337,15,Ink);
+                DrawTriangle({677*sx_,433*sy_},{716*sx_,401*sy_},{692*sx_,386*sy_},Ink);
+                DrawTriangle({731*sx_,355*sy_},{692*sx_,386*sy_},{716*sx_,401*sy_},MAROON);
+                circle(704,6,Gold);
+            }
             if(stage==ArrivalStage::Release && line->text==ArrivalQuest::Claim)signalSketch(344);
             if(stage==ArrivalStage::CorrectSketch)signalSketch(344,final,game.sketchMove);
             if(stage==ArrivalStage::RecognisePump)signalSketch(344,true);
@@ -2653,6 +2826,10 @@ Action Renderer::questUI(const Game &game) {
             text(line->speaker,226,592,17,Gold);
             wrap(line->text,226,621,828,19,Paper);
             const char *label=!final?"NEXT   [E]":stage==ArrivalStage::Release?"PLAY AS ROURKE   [E]":
+                stage==ArrivalStage::ReportDesk?"READ THE REPORT   [E]":
+                stage==ArrivalStage::Boarding?"SEND THE GRADUATE WEST   [E]":
+                stage==ArrivalStage::MercerReady?"PLAY AS MERCER   [E]":
+                stage==ArrivalStage::WheelGate?"TAKE THE WHEEL   [E]":
                 stage==ArrivalStage::EleanorReady?"PLAY AS ELEANOR   [E]":
                 stage==ArrivalStage::DrainGate?"LEAVE ON FOOT   [E]":
                 stage==ArrivalStage::SignalGate?"LEAVE FOR SURVEY CAMP   [E]":
@@ -2701,8 +2878,13 @@ Action Renderer::questUI(const Game &game) {
         const int meters=int(std::round(distance(game.town.player.position,marker->approach)));
         const float labelY=game.signalJourney()?p.y-56:p.y+27;
         panel(p.x-110,labelY,220,29,Panel);
-        const bool close=game.signalJourney()&&game.arrivalStage()!=ArrivalStage::MercerReady&&game.nearQuest(*marker);
-        text(close?"[E]  "+marker->action:marker->action+" / "+std::to_string(meters)+"m",p.x-101,labelY+9,12,Paper);
+        const bool close=game.signalJourney()&&game.nearQuest(*marker);
+        text(close?"[E]  "+marker->action:marker->action+" / "+std::to_string(meters)+"m",p.x-101,labelY+9,12,Paper,202);
+    } else if(game.arrivalStage()==ArrivalStage::Departed) {
+        const auto &record=game.campaign.data();
+        panel(24,24,640,120,Panel);
+        text("ACT I COMPLETE   /   WESTBOUND",42,39,20,Gold);
+        wrap(record.history.back().consequences.back(),42,79,602,18,Paper);
     } else if(game.arrivalStage()==ArrivalStage::AccountComplete) {
         panel(880,30,376,160,Panel);
         text("ACCOUNTS DISAGREE",898,47,19,Teal);
@@ -2791,7 +2973,7 @@ void Renderer::floorExitMarker(const Game &game) {
     } else {
         if(game.signalJourney()) {
             const auto story=run.expedition.storyAt(run.floor,Journey::Signal);
-            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):game.playingEleanor()?"Talk to Tom":"Use the mast"):
+            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):game.playingMercer()?"Wave Tom through":game.playingEleanor()?"Talk to Tom":"Use the mast"):
                             std::string("Inspect ")+storyRoomName(story);
             text(hint,x-103,y+10,12,Paper,206);
         } else text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
@@ -3080,7 +3262,7 @@ Action Renderer::expedition(const Game &game) {
     const float inventoryScale=CanyonMap::inventoryScale(GetScreenWidth(),GetScreenHeight());
     const float heartXScale=basin?std::min(inventoryScale,1.15f):sx_;
     const float heartYScale=basin?heartXScale:sy_;
-    if(game.rourkeReleased() && !game.playingEleanor() && !run.dead && hp.shootPose>0) {
+    if(playerModel_.guide && !run.dead && hp.shootPose>0) {
         // Six chamber positions, independent of projectile count and build.
         const auto center=GetWorldToScreen(add(hp.position,{0,1.65f,0}),game.camera);
         const int fired=(hp.nextRound+4)%6;
@@ -3371,9 +3553,12 @@ Action Renderer::summary(const Game &game, const RunSummary &s, bool history) {
     if(!history&&s.journey==Journey::Signal&&s.reason==EndReason::Victory) {
         panel(300,229,680,338,Panel);
         const bool drain=s.account==WitnessAccount::Eleanor;
-        text(drain?"THE DRAIN":"THE SIGNAL",340,263,16,Gold);
+        const bool wheel=s.account==WitnessAccount::Mercer;
+        text(wheel?"THE WHEEL":drain?"THE DRAIN":"THE SIGNAL",340,263,16,Gold);
         text(outcomeTitle(s),340,312,30,Paper);
-        wrap(drain?"Tom stayed with the wounded man. They still need a wagon.":
+        wrap(wheel?(spentOil(s.oilOrder)?"Tom got the patient home. The oil shortage is against his name.":
+                    "Tom got the patient home. There is oil for the lamps."):
+             drain?"Tom stayed with the wounded man. They still need a wagon.":
              "Two flashes from the ruined homestead. Then one more.",340,376,600,19,Paper);
         return button(Action::Hub,"RETURN TO FORT MERCY   [ENTER]",340,476,600,50,true)?Action::Hub:Action::None;
     }
@@ -4377,7 +4562,7 @@ Action Renderer::exhibitionPanel(const Game &game) {
             text("F2   Invincible       F3   Kill enemies",681,359,17,Paper);
             text("Shift + F3   Clear room       F12   Next room",681,397,17,Paper);
             text("M   Map       Reveal Map       T   Teleport",681,435,17,Paper);
-            text(game.exhibition->previewRourke?"F8   W9 ON":"F8   W9 OFF",681,473,17,Gold);
+            text(game.storyVisuals()?"F8   STORY LIGHT":"F8   ORIGINAL",681,473,17,Gold);
             text(game.debug?"F1   Disable shortcuts":"F1   Enable shortcuts",681,513,14,Muted);
         }
         if(game.shortDevelopment()) {
@@ -4444,7 +4629,7 @@ Action Renderer::draw(const Game &game) {
 }
 Action Renderer::drawContent(const Game &game) {
     playerModel_.eleanor=game.playingEleanor();
-    playerModel_.guide=game.rourkeReleased()&&!playerModel_.eleanor;
+    playerModel_.guide=game.rourkeReleased()&&!playerModel_.eleanor&&!game.playingMercer();
     playerModel_.passenger=game.signalJourney()&&!game.rourkeReleased();
     exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
@@ -4460,8 +4645,10 @@ Action Renderer::drawContent(const Game &game) {
     westernScene_.setCliffExtension(game.visualSettings.extendCliffs);
     breakableModels_.setCoverStyle(game.visualSettings.breakableCover);
     westernScene_.setBackgroundCliffLift(game.visualSettings.backgroundCliffLift);
-    const bool preview=game.rourkePreview();
-    westernScene_.setRourkeProgress(preview?float(game.run->floor)/std::max(1,game.run->expedition.floorCount-1):-1.f);
+    const bool preview=game.storyVisuals();
+    westernScene_.setStoryLight(preview?game.run->expedition.account:WitnessAccount::None,
+        preview?float(game.run->floor)/std::max(1,game.run->expedition.floorCount-1):-1.f,
+        preview?float(game.run->stats.duration):0.f);
     westernScene_.setPassageScenery(game.visualSettings.passageScenery,game.visualSettings.creekStyles);
     westernScene_.setVegetationDensity(game.visualSettings.vegetation);
     setGroundDetail(game.visualSettings.groundDetail);
@@ -4495,9 +4682,9 @@ Action Renderer::drawContent(const Game &game) {
     case Screen::Expedition:
         if (game.run)
             action = expedition(game);
-        if(preview && !game.journalVisible() && !game.letterVisible()) {
-            panel(586,4,108,22,Panel);
-            text("W9 ON   F8",600,9,13,Gold);
+        if(game.signalToolsEnabled() && preview && !game.journalVisible() && !game.letterVisible()) {
+            panel(570,4,140,22,Panel);
+            text(game.playingEleanor()?"F8   TWILIGHT":game.playingMercer()?"F8   DAYLIGHT":"F8   SUNSET",585,9,13,Gold);
         }
         break;
     case Screen::Summary:
@@ -4625,6 +4812,22 @@ Action Renderer::drawContent(const Game &game) {
                 if(game.arrivalStage()!=ArrivalStage::Station)
                     wrap("The track crew is missing. Tom Pike went to bring them supplies.",240,358,766,19,Paper);
                 if(game.arrivalStage()==ArrivalStage::Release)wrap(ArrivalQuest::Lesson,240,441,766,19,Gold);
+            } else if(game.run && game.run->awaitingOilOrder()) {
+                text("THE OIL ORDER",240,151,27,Paper);
+                text("TOM PIKE",240,215,16,Teal);
+                wrap("I can rig a fire charge. But that's the families' lamp oil, Lieutenant.",240,250,772,20,Paper);
+                text("SAVE",240,335,19,Gold);
+                wrap("No extra blast. The lamps stay lit.",374,335,652,18,Paper);
+                text("SPEND",240,398,19,Gold);
+                wrap("One extra blast on your first direct gun hit in the final fight.",374,398,655,18,Paper);
+                wrap("The lamps go dark. The Pikes owe for the oil even if you never fire.",374,465,655,17,Paper);
+                if(button(Action::SaveOil,"SAVE OIL",240,556,240,44,game.proposedOil==OilOrder::Saved))return Action::SaveOil;
+                if(button(Action::SpendOil,"SPEND OIL",518,556,240,44,game.proposedOil==OilOrder::Armed))return Action::SpendOil;
+                if(button(Action::CloseJournal,"LATER",796,556,240,44))return Action::CloseJournal;
+                if(game.proposedOil!=OilOrder::Pending &&
+                   button(Action::ConfirmOil,spentOil(game.proposedOil)?"CONFIRM   /   SPEND THE OIL":"CONFIRM   /   SAVE THE OIL",
+                          240,638,796,50,true))return Action::ConfirmOil;
+                return Action::None;
             } else if(!entries.empty()&&((game.run&&game.run->storyOpen!=StoryRoom::None)||game.journalIndex>=2)) {
                 if(!game.run||game.run->storyOpen==StoryRoom::None)
                     index=std::clamp(game.journalIndex-2,0,int(entries.size())-1);
@@ -4632,8 +4835,14 @@ Action Renderer::drawContent(const Game &game) {
                 const auto site=entry.room;
                 const bool live=game.run&&std::find(game.run->evidence.begin(),game.run->evidence.end(),entry)!=game.run->evidence.end();
                 text(storyRoomName(site),240,151,27,Paper);
-                text((live?"THIS EXPEDITION":entry.account==WitnessAccount::Eleanor?"THE DRAIN":game.campaign.data().world.flags.contains("signal.returned")?"THE SIGNAL":"EARLIER EXPEDITION")+std::string("    /    FLOOR ")+std::to_string(entry.floor+1),240,199,14,Teal);
-                if(entry.account==WitnessAccount::Eleanor) {
+                text((live?"THIS EXPEDITION":entry.account==WitnessAccount::Mercer?"THE WHEEL":entry.account==WitnessAccount::Eleanor?"THE DRAIN":game.campaign.data().world.flags.contains("signal.returned")?"THE SIGNAL":"EARLIER EXPEDITION")+std::string("    /    FLOOR ")+std::to_string(entry.floor+1),240,199,14,Teal);
+                if(entry.account==WitnessAccount::Mercer) {
+                    auto order=live?game.run->oilOrder:OilOrder::Pending;
+                    if(!live && site==StoryRoom::OilFreight)
+                        for(const auto &trip:game.campaign.data().history)
+                            if(std::find(trip.evidence.begin(),trip.evidence.end(),entry)!=trip.evidence.end())order=trip.oilOrder;
+                    wheelPage(site,game,order);
+                } else if(entry.account==WitnessAccount::Eleanor) {
                     drainPage(site,game.knockSeconds);
                 } else if(site==StoryRoom::SignalMast) {
                     signalExchange(game.mastSeconds);
@@ -4667,7 +4876,29 @@ Action Renderer::drawContent(const Game &game) {
                     wrap(storyQuestion(site),240,605,790,18,Gold);
                 }
             } else if(game.journalIndex==0) {
-                if(game.playingEleanor()) {
+                if(game.arrivalStage()>=ArrivalStage::Boarding) {
+                    const auto &record=game.campaign.data();
+                    const auto &flags=record.world.flags;
+                    const bool spent=flags.contains("wheel.oil_spent");
+                    text("SIGNED RAILWAY REPORT",240,151,27,Paper);
+                    wrap(record.history.back().consequences.back(),240,251,772,22,Gold);
+                    wrap(ArrivalQuest::reportEffect(spent,flags.contains("report.amended")),240,361,772,19,Paper);
+                    text(spent?"The lamps went dark early.":"The lamps stayed lit.",240,416,19,Paper);
+                    text("The wheelwright kept Bell's compass.",240,500,18,Teal);
+                    text("Rourke still faces a hearing.",240,543,18,Teal);
+                } else if(game.playingMercer()) {
+                    text("THE WHEEL   /   LT. MERCER",240,151,27,Paper);
+                    if(game.campaign.data().world.flags.contains("wheel.returned")) {
+                        wrap("Tom set the brake at the infirmary. The rail hand is in the doctor's care.",240,242,760,20,Paper);
+                        if(auto marker=game.questMarker())wrap(marker->instruction,240,385,780,19,Gold);
+                    } else {
+                        wrap("Get the wagon through. Bring back the lamp oil if we can.",240,236,760,20,Paper);
+                        text(game.run&&!game.run->evidence.empty()?"Spare wheel fitted":"Spare wheel secured",240,329,20,Gold);
+                        if(game.run && game.run->oilOrder!=OilOrder::Pending)
+                            text(game.run->oilOrder==OilOrder::Saved?"Oil sealed":
+                                 game.run->oilOrder==OilOrder::Armed?"Fire charge ready":"Fire charge used",240,390,19,Teal);
+                    }
+                } else if(game.playingEleanor()) {
                     text("THE DRAIN   /   ELEANOR BELL",240,151,27,Paper);
                     if(game.campaign.data().world.flags.contains("drain.returned")) {
                         wrap("Everyone who could climb is home. Tom stayed with the wounded man.",240,231,780,20,Paper);

@@ -41,10 +41,16 @@ class ShopCartModel {
         model_=LoadModel(path.string().c_str());return ready();
     }
     void draw(Vector3 center,Shader shader={},Texture2D shadowMap={}) {
+        drawAt({center.x,.02f,center.z},false,shader,shadowMap);
+    }
+    void drawAt(Vector3 center,bool broken,Shader shader,Texture2D shadowMap) {
         if(!prepare())return;
-        const auto transform=MatrixMultiply(model_.transform,MatrixTranslate(center.x,.02f,center.z));
+        const auto pose=broken?MatrixMultiply(model_.transform,MatrixRotateZ(.135f)):model_.transform;
+        const auto transform=MatrixMultiply(pose,MatrixTranslate(center.x,center.y,center.z));
         rlDrawRenderBatchActive();rlDisableBackfaceCulling();
         for(int i=0;i<model_.meshCount;++i) {
+            // The Fort wagon's near rear wheel is its fourth baked mesh.
+            if(broken && model_.meshCount==13 && i==3)continue;
             auto material=model_.materials[model_.meshMaterial[i]];
             std::array<MaterialMap,12> maps;std::copy_n(material.maps,maps.size(),maps.begin());material.maps=maps.data();
             if(shader.id){material.shader=shader;maps[MATERIAL_MAP_METALNESS].texture=shadowMap;}

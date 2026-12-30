@@ -122,9 +122,9 @@ class WesternScene {
     }
     void setFireLights(const std::vector<ParticleLight> &lights,Vector4 camp={}) { lighting_.setFireLights(lights,camp); }
     void setVisualStyle(VisualStyle style) { lighting_.setVisualStyle(style); }
-    void setRourkeProgress(float progress) {
+    void setStoryLight(WitnessAccount lead,float progress,float time) {
         // The sun changes the distant shadow maps, never the canyon meshes.
-        if(lighting_.setRourkeProgress(progress))vistaShadowAttempted_=false;
+        if(lighting_.setStoryLight(lead,progress,time))vistaShadowAttempted_=false;
     }
     void setGroundDetail(bool enabled) {
         if (ground_.enabled != enabled) {

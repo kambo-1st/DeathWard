@@ -24,13 +24,13 @@ class TownActorModels {
 #endif
     }
     void unload() { cowgirl_.unload(); bandit_.unload(); conductor_.unload(); }
-    void drawRailHands(Vector3 at,Shader shader,Texture2D shadow) {
+    void drawRailHands(Vector3 at,Shader shader,Texture2D shadow,bool tomOnly=false) {
         if(!bandit_.attempted() && bandit_.load(modelPath("bandit"),true)) {
             const auto bounds=GetModelBoundingBox(bandit_.model());
             banditScale_=2.05f/std::max(.1f,bounds.max.y-bounds.min.y);
         }
         if(bandit_.pose(0,0,0))bandit_.draw(add(at,{0,0,-1}),{.6f,0,.8f},banditScale_,shader,shadow);
-        if(bandit_.pose(.8f,0,0))bandit_.draw(add(at,{.6f,0,-1}),{-.3f,0,.95f},banditScale_,shader,shadow);
+        if(!tomOnly && bandit_.pose(.8f,0,0))bandit_.draw(add(at,{.6f,0,-1}),{-.3f,0,.95f},banditScale_,shader,shadow);
     }
     void prepare(const TownCharacters &characters) {
         for (const auto &c : characters.residents()) {

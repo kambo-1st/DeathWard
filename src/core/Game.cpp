@@ -591,6 +591,21 @@ void Game::perform(Action action) {
             }
             return;
         }
+        if(action==Action::DraftReport || action==Action::AmendReport || action==Action::SignReport) {
+            if(!atDocument() || screen!=Screen::Hub || paused)return;
+            if(action!=Action::SignReport) {
+                reportChoice=action;
+                keyboardFocus_=Action::SignReport;
+            } else if(reportChoice==Action::DraftReport || reportChoice==Action::AmendReport) {
+                campaign.signReport(reportChoice==Action::AmendReport);
+                questDialogue_.clear();
+                reportChoice=Action::None;
+                stageSignal(true);
+                resetPointerInput();
+            }
+            error.clear();
+            return;
+        }
         if(signalJourney() && questDialogueOpen() && action!=Action::QuestNext && action!=Action::QuestCancel &&
            action!=Action::QuestAction && action!=Action::Quit)return;
         if(signalJourney() && (action==Action::Reset || action==Action::EditTown || action==Action::TravelHub ||
@@ -627,6 +642,7 @@ void Game::perform(Action action) {
             case Action::BuyShop0: case Action::BuyShop1: case Action::BuyShop2: case Action::BuyShop3:
             case Action::AudioMute: break;
             case Action::Retreat:
+            case Action::SaveOil: case Action::SpendOil: case Action::ConfirmOil:
             case Action::ReadJournal: case Action::CloseJournal: case Action::JournalPrevious: case Action::JournalNext:
             case Action::ReadLetter: case Action::CloseLetter:
                 if(!hubCanyon()&&!shortDevelopment())return;
@@ -666,6 +682,27 @@ void Game::perform(Action action) {
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
         // An interrupted field page reopens beneath the canyon pause screen.
+        if(action==Action::SaveOil || action==Action::SpendOil || action==Action::ConfirmOil) {
+            if(!playingMercer() || !run || paused || !run->awaitingOilOrder())return;
+            if(action!=Action::ConfirmOil) {
+                proposedOil=action==Action::SaveOil?OilOrder::Saved:OilOrder::Armed;
+                keyboardFocus_=Action::ConfirmOil;
+                return;
+            }
+            if(proposedOil==OilOrder::Pending)return;
+            run->orderOil(proposedOil==OilOrder::Armed);
+            // Do not show a binding decision until the same snapshot holds the order and page.
+            try {checkpoint();}
+            catch(...) {
+                run->evidence.pop_back();
+                run->oilOrder=OilOrder::Pending;
+                throw;
+            }
+            proposedOil=OilOrder::Pending;
+            audioCues.push(AudioCueKind::Pickup);
+            error.clear();
+            return;
+        }
         if(journalVisible()&&!(paused&&action==Action::Resume)&&action!=Action::CloseJournal&&
            action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
         switch (action) {
@@ -1253,6 +1290,7 @@ void Game::perform(Action action) {
             if(rourkeReleased()&&run&&!run->evidence.empty())journalIndex=1+int(journalEntries().size());
             resetPointerInput();town.stop();break;
         case Action::CloseJournal:
+            proposedOil=OilOrder::Pending;
             journalOpen=false;
             if(run&&run->storyOpen!=StoryRoom::None) {
                 run->storyOpen=StoryRoom::None;
@@ -1261,6 +1299,7 @@ void Game::perform(Action action) {
             accumulator=0;resetPointerInput();break;
         case Action::JournalPrevious:
         case Action::JournalNext: {
+            if(run&&run->awaitingOilOrder())return;
             const auto entries=journalEntries();
             if(run&&run->storyOpen!=StoryRoom::None) {
                 for(size_t i=0;i<entries.size();++i)if(entries[i].room==run->storyOpen)journalIndex=int(i)+(rourkeReleased()?2:0);
@@ -1281,6 +1320,7 @@ void Game::perform(Action action) {
         case Action::QuestAction: requestQuestAction(); break;
         case Action::QuestNext: nextQuestLine(); break;
         case Action::QuestCancel:
+            reportChoice=Action::None;
             if(signalJourney())error.clear();
             questDialogue_.clear();walkingToQuest_=false;town.stop();resetPointerInput();break;
         case Action::ToggleSandstorm:
@@ -1764,6 +1804,8 @@ std::string Game::expeditionNotice() const {
          (run->messageKind==MessageKind::Debug&&debug&&debugPanelOpen));
     if(rourkeReleased()) {
         const auto site=run->expedition.storyAt(run->floor,Journey::Signal);
+        if(site==StoryRoom::Blockade&&run->storySeen()&&run->canUseFloorExit())
+            return "Take the exit to bring the wagon home.";
         if(site==StoryRoom::Homestead&&run->storySeen()&&run->canUseFloorExit())
             return "Take the exit to bring the walkers home.";
         if(site==StoryRoom::SignalMast&&run->storySeen()&&run->canUseFloorExit())
@@ -1773,6 +1815,10 @@ std::string Game::expeditionNotice() const {
         if(!run->roomClear)return run->floor==0?"Clear the area.     Hold RMB to fire     Space to dodge":"";
         if(!run->storySeen()) {
             if(run->room==run->storyRoomIndex())switch(site) {
+            case StoryRoom::SpareWheel:return "Fit the spare wheel.";
+            case StoryRoom::WhiteStake:return "Read the folded survey.";
+            case StoryRoom::OilFreight:return "Give Tom the oil order.";
+            case StoryRoom::Blockade:return "Wave Tom through.";
             case StoryRoom::DrainCamp:return "Listen at the camp pipe.";
             case StoryRoom::PumpDrain:return "Answer the knocks.";
             case StoryRoom::ShaftLadder:return "Try the bottom rung.";
@@ -1944,10 +1990,18 @@ std::vector<Action> Game::menuActions() const {
     if(context==Menu::Controls)return {Action::CloseControls};
     if(context==Menu::Build)return {Action::CloseBuild};
     if(context==Menu::Journal) {
+        if(run&&run->awaitingOilOrder()) {
+            if(proposedOil==OilOrder::Pending)return {Action::SaveOil,Action::SpendOil,Action::CloseJournal};
+            return {Action::ConfirmOil,Action::SaveOil,Action::SpendOil,Action::CloseJournal};
+        }
         if(rourkeReleased()||journalEntries().size()>1)return {Action::CloseJournal,Action::JournalPrevious,Action::JournalNext};
         return {Action::CloseJournal};
     }
     if(context==Menu::Letter)return {Action::CloseLetter};
+    if(context==Menu::Dialogue && atDocument()) {
+        if(reportChoice==Action::None)return {Action::DraftReport,Action::AmendReport,Action::QuestCancel};
+        return {Action::SignReport,Action::DraftReport,Action::AmendReport,Action::QuestCancel};
+    }
     if(context==Menu::Dialogue)return {Action::QuestNext,Action::QuestCancel};
     if(context==Menu::HubPause||context==Menu::ExpeditionPause) {
         std::vector<Action> result;result.reserve(32);
@@ -2013,7 +2067,7 @@ bool Game::updateMenuInput() {
     if(controlsOpen&&IsKeyPressed(KEY_ESCAPE)) {perform(Action::CloseControls);return true;}
     if(paused&&!controlsOpen&&IsKeyPressed(KEY_H)) {perform(Action::Controls);return true;}
     // Preserve journal/history page shortcuts; Tab still visits their buttons.
-    if(journalVisible()||screen==Screen::History) {
+    if((journalVisible()&&!(run&&run->awaitingOilOrder()))||screen==Screen::History) {
         if(IsKeyPressed(KEY_LEFT)||IsKeyPressed(KEY_RIGHT)) {
             perform(journalVisible()?(IsKeyPressed(KEY_LEFT)?Action::JournalPrevious:Action::JournalNext):
                 (IsKeyPressed(KEY_LEFT)?Action::Previous:Action::Next));
@@ -2425,7 +2479,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
             // F8 compares scenery in play and on the developer pause panel.
             if(signalToolsEnabled() && debug && run && !run->dead && !run->finished &&
                !controlsOpen && !exhibition->confirmRestart && !canyonMap.open && IsKeyPressed(KEY_F8))
-                exhibition->previewRourke=!exhibition->previewRourke;
+                exhibition->compareStoryView=!exhibition->compareStoryView;
             if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||
                (run&&run->dead)||screen==Screen::Summary) {
                 resetPointerInput();accumulator=0;
