@@ -29,7 +29,8 @@ void CinematicEditor::playStory(bool rewind) {
     runtimeIntro_=false;
     screening_=cleanPreview_=true;storyFinished=storyCancelled=false;player_.play();
 }
-void CinematicEditor::playIntro(bool rewind) {
+void CinematicEditor::playIntro(bool rewind, bool graduate) {
+    if(graduate)for(auto &actor:document_.cast)if(actor.id=="hero")actor.name="GRADUATE";
     playStory(rewind);
     runtimeIntro_=true;
 }

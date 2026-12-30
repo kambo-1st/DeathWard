@@ -28,7 +28,7 @@ class PlayerModel {
     friend struct PlayerModelChecks;
   public:
     PlayerModel() = default;
-    bool artPoc = false;
+    bool artPoc = false, guide = false, passenger = false;
     ~PlayerModel();
     PlayerModel(const PlayerModel &) = delete;
     PlayerModel &operator=(const PlayerModel &) = delete;
@@ -68,7 +68,8 @@ class PlayerModel {
         float duration = 0;
     };
     Model model_{};
-    StaticPropModel rifle_;
+    StaticPropModel rifle_, revolver_;
+    bool sidearm() const { return guide && revolver_.ready(); }
     mutable ArtWardrobe wardrobe_;
     std::array<Clip, size_t(PlayerAnimation::Count)> clips_;
     std::vector<Transform> pose_, worldPose_, blendFrom_;

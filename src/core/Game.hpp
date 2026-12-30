@@ -189,6 +189,13 @@ class Game {
     // regular debug overlay and the saved expedition never grant access.
     bool developerMap = false;
     bool mapToolsEnabled() const { return shortDevelopment() || (developerMap && canyonExpedition()); }
+    int surveyCampTarget() const {
+        if(!mapToolsEnabled() || !signalJourney() || !run || run->floor!=0)return -1;
+        const int room=run->storyRoomIndex();
+        if(room<0)return -1;
+        const auto story=run->arena.rooms[room].story;
+        return story==StoryRoom::SurveyCamp || story==StoryRoom::SignalCamp ? room : -1;
+    }
     bool canTeleportOnMap() const;
     void setDevelopmentFrameCap(int cap);
     void restartExhibition(bool title);
@@ -222,6 +229,23 @@ class Game {
     Animals animals;
     TownCharacters characters;
     TownCharacters questCharacters;
+    bool signalJourney() const { return campaign.data().world.journey()==Journey::Signal; }
+    ArrivalStage conversation() const { return questDialogueOpen()?conversationStage_:ArrivalStage::None; }
+    bool nearQuest(const QuestMarker &marker) const;
+    bool rourkeReleased() const { return signalJourney()&&campaign.data().world.flags.contains("signal.released"); }
+    Vector3 lampPosition() const;
+    // Transient presentation only. The saved observation always contains the full reply.
+    static constexpr std::array<float,5> mastBeats{.30f,.94f,2.24f,2.88f,4.68f};
+    static constexpr float flashLength=.34f;
+    static constexpr float mastEnd=mastBeats.back()+flashLength;
+    float lampSeconds=0, mastSeconds=mastEnd, lampTurn=1, sketchMove=1;
+    static constexpr float lessonBeat(size_t i) {return mastBeats[i+2]-mastBeats[2]+mastBeats[0];}
+    bool mastFlashing(size_t i) const {
+        return mastSeconds>=mastBeats[i] && mastSeconds<mastBeats[i]+flashLength;
+    }
+    bool lampFlashing() const;
+    bool mastPage() const;
+    void updateSignal(float dt, bool inspectingMast);
     ArrivalStage arrivalStage() const { return ArrivalQuest::stage(campaign.data().world); }
     bool arrivalActive() const { return activeHub==HubKind::Redstone&&arrivalStage()!=ArrivalStage::None; }
     std::optional<QuestMarker> questMarker() const;
@@ -437,9 +461,9 @@ class Game {
     bool walkingToQuest_ = false;
     float sleepTime_ = -1;
     void configureArrival(const TownDocument &document);
+    void stageSignal(bool handover=false);
     void requestQuestAction();
     void nextQuestLine();
     bool updateQuest(float dt);
-    bool nearQuest(const QuestMarker &marker) const;
 };
 } // namespace dw

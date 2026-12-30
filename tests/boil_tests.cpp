@@ -1,5 +1,6 @@
 #include "combat/Simulation.hpp"
 #include "combat/LobFlight.hpp"
+#include "world/plateau/Surface.hpp"
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -95,6 +96,44 @@ void attacks() {
  }
  std::cout<<"PASS Shoot24/event12, blood and Ipecac trajectories, atomic volley retention and damage interruption\n";
 }
+void raisedCampThrow() {
+ // Seed 5 used to retain every Walking Sack throw below the raised camp,
+ // keeping the inspection locked even after the last visible enemy died.
+ WorldState world;
+ world.flags={"journey.started","journey.signal"};
+ Pack pack;
+ Simulation s(5,1,world,MissionTheme::Canyon,true,false,WitnessAccount::Rourke,0,
+              ExpeditionPacing::Compact,pack.load(force(pack.original)),1.1f,7,9,1,
+              true,1,true,true,true,true,true,true,1,1,{},{},true,25,{},true,true,true,true,false,false,9);
+ const int site=s.storyRoomIndex();
+ const auto *terrain=highRoutes::get(s.arena);
+ check(site>=0&&terrain&&terrain->lifted(site)&&s.arena.rooms[site].story==StoryRoom::SignalCamp,"seed 5 raised camp");
+ s.jumpDebug(site,false);
+ std::erase_if(s.enemies,[](const Enemy &e){return e.monster!=monsterId(88,2);});
+ check(s.enemies.size()==1,"camp Walking Sack");
+ const auto parent=s.enemies.front().id;
+ for(int i=0;i<120&&s.enemies.size()==1;++i)tick(s);
+ check(s.enemies.size()==2&&s.enemies.back().thrownOffspring,"raised throw admitted");
+ const auto child=s.enemies.back().id;
+ damage(s,parent,1000);
+ for(int i=0;i<100;++i) {
+  const auto *e=s.findEnemy(child);
+  check(e&&e->alive&&!s.roomClear,"offspring keeps the room sealed");
+  const float ground=terrain->ground(e->position);
+  const auto &flight=e->thrownOffspring;
+  const float lift=flight?-flight->height*flight->profile.heightScale:0.f;
+  check(ground>0&&near(e->position.y,ground+.85f+lift),"camp throw follows the local ground");
+  if(!flight)break;
+  tick(s);
+ }
+ check(!s.findEnemy(child)->thrownOffspring&&s.findEnemy(child)->spider,"spider landed");
+ damage(s,child,1000);tick(s,2);
+ check(s.roomClear,"no pending throw after the last kill");
+ s.player.position=s.arena.rooms[site].objective;
+ s.interact();
+ check(s.storyOpen==StoryRoom::SignalCamp&&s.evidence.size()==1,"camp available after combat");
+ std::cout<<"PASS raised camp throw, landing, clear and inspection\n";
+}
 void throwAndMotion() {
  Pack pack;auto lib=pack.load(force(pack.original));
  for(bool wet:{false,true}) {
@@ -184,4 +223,4 @@ void natural() {
  check(wanted.empty(),"all six family members occur in actual seeded stage pools");
 }
 }
-int main(){try{growth();volleyOrder();attacks();throwAndMotion();immunityAndConfig();flightAndBlast();natural();std::cout<<"PASS Boil family\n";return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}
+int main(){try{raisedCampThrow();growth();volleyOrder();attacks();throwAndMotion();immunityAndConfig();flightAndBlast();natural();std::cout<<"PASS Boil family\n";return 0;}catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}}

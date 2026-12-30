@@ -1,17 +1,43 @@
 #include "combat/Simulation.hpp"
+#include "world/PedestalGeometry.hpp"
+#include "world/ShopCartGeometry.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace dw;
 namespace {
 void check(bool value,const std::string &message) {if(!value)throw std::runtime_error(message);}
 bool overlap(Box a,Box b) {return a.min.x<b.max.x&&a.max.x>b.min.x&&a.min.z<b.max.z&&a.max.z>b.min.z;}
+// Use the same interaction points as Simulation::requestMove. A usable counter
+// or pedestal needs a clear approach from the door and a way back out.
+bool canUseFixture(const Arena &arena,const RoomLayout &room,Vector3 door) {
+    constexpr float radius=pedestalGeometry::PlayerRadius;
+    auto reachable=[&](Vector3 point) {
+        return !arena.blocked(point,radius) && arena.sight(point,room.objective) &&
+               !arena.path(door,point,radius).empty() && !arena.path(point,door,radius).empty();
+    };
+    if(room.kind==RoomKind::Shop) {
+        for(float side:{-1.f,1.f})
+            if(reachable(add(room.center,{0,0,side*(shopCartGeometry::HalfDepth+.6f)})))return true;
+    } else {
+        for(auto normal:pedestalGeometry::Normals)
+            if(reachable(pedestalGeometry::approach(room.objective,normal,door.y)))return true;
+    }
+    return false;
+}
 void paths(Arena &arena) {
     for(const auto &room:arena.rooms) {
-        check(!arena.blocked(room.center,.48f),"room center remains walkable");
-        check(!arena.path(room.center,room.objective,.48f).empty(),"objective reachable");
+        const bool solid=room.kind==RoomKind::Shop || room.kind==RoomKind::Power;
+        if(solid) {
+            check(arena.blocked(room.objective,.48f)&&!room.passages.empty(),"solid shop or pedestal with an entrance");
+        } else {
+            check(!arena.blocked(room.center,.48f),"room center remains walkable");
+            check(!arena.path(room.center,room.objective,.48f).empty(),"objective reachable");
+        }
         for(int link:room.passages) {
             const auto &p=arena.passages[size_t(link)];const int side=p.rooms[0]==int(&room-arena.rooms.data())?0:1;
-            check(!arena.path(room.objective,arena.doorApproach(link,side),.48f).empty(),"door approach reachable");
+            const auto door=arena.doorApproach(link,side);
+            if(solid)check(canUseFixture(arena,room,door),"shop or pedestal reachable from passage "+std::to_string(link));
+            else check(!arena.path(room.objective,door,.48f).empty(),"door approach reachable");
         }
     }
     for(size_t i=0;i<arena.rooms.size();++i)for(size_t j=i+1;j<arena.rooms.size();++j)

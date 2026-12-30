@@ -30,7 +30,9 @@ constexpr std::array<Clip, size_t(AudioCueKind::Count)> Clips{{{"canyon-shot", 1
                                                                {"step_wood", 3, .45f, .16f},
                                                                {"step_mine", 3, .5f, .16f},
                                                                {"revolver", 1, .45f, .07f},
-                                                               {"monster_attack", 1, .45f, .07f}}};
+                                                               {"monster_attack", 1, .45f, .07f},
+                                                               {"step_wood_0", 1, .64f, .08f},
+                                                               {"ui", 1, .44f, .08f}}};
 constexpr std::array<const char *, 4> AmbienceNames{"town", "frontier", "canyon", "mine"};
 float volume(float value) {
     return std::isfinite(value) ? std::clamp(value, 0.f, 1.f) : 0.f;
@@ -240,7 +242,9 @@ void AudioSystem::play(AudioCue cue, bool positional, const AudioFrame &frame,
     const bool gunshot = cue.kind == AudioCueKind::Shot || cue.kind == AudioCueKind::EnemyShot;
     // Keep consuming the shot's pitch draw so later effects keep their variants.
     const float pitch = tune ? 1.f : gunshot ? random_.real(.98f, 1.02f) : random_.real(.94f, 1.06f);
-    SetSoundPitch(voice->alias, playerTone ? 1.f : pitch);
+    // A close wooden shutter and a lighter, distant reply. Keep the two counts distinct.
+    SetSoundPitch(voice->alias, cue.kind==AudioCueKind::Shutter ? 1.45f :
+                  cue.kind==AudioCueKind::SignalReply ? 1.22f : playerTone ? 1.f : pitch);
     PlaySound(voice->alias);
     nextCue_[index] = time_ + clip.cooldown;
     ++played_;

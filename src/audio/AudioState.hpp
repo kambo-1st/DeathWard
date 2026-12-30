@@ -23,6 +23,8 @@ enum class AudioCueKind {
     StepMine,
     EnemyShot,
     MonsterAttack,
+    Shutter,
+    SignalReply,
     Count
 };
 inline int audioPriority(AudioCueKind kind) {
@@ -37,6 +39,8 @@ inline int audioPriority(AudioCueKind kind) {
     case AudioCueKind::Pickup:
     case AudioCueKind::RoomClear:
     case AudioCueKind::Dodge:
+    case AudioCueKind::Shutter:
+    case AudioCueKind::SignalReply:
     case AudioCueKind::UI:
         return 3;
     case AudioCueKind::EnemyDeath:

@@ -13,6 +13,9 @@ namespace {
 constexpr Vector3 BarrelTip = {0, .05058f, .68185025f};
 constexpr Vector3 Stock = {0, -.06f, -.264f};
 constexpr float RifleScale = 1.10f;
+// Centre of the +Z bore on SM_Wep_Revolver_01, separate from the front sight.
+constexpr Vector3 RevolverTip{0,.0642f,.3329843f};
+constexpr float RevolverScale=1.23f;
 constexpr float GripTime = .15f;
 
 // Bend the elbow toward the outside of the coat, preserving the lengths
@@ -111,6 +114,7 @@ PlayerModel::~PlayerModel() {
 }
 void PlayerModel::unload() {
     rifle_.unload();
+    revolver_.unload();
     wardrobe_.unload();
     // raylib's UnloadModel deliberately leaves textures owned by the caller.
     std::set<unsigned int> textures;
@@ -271,6 +275,7 @@ void PlayerModel::fitRifle() {
 }
 
 void PlayerModel::poseRifle(const Player &player, bool firing, bool dodge, float targetYaw) {
+    const bool pistol=sidearm();
     const auto right = worldPose_[right_.shoulder].translation;
     const auto left = worldPose_[left_.shoulder].translation;
     const auto aim = sub(player.aim, player.position);
@@ -284,16 +289,26 @@ void PlayerModel::poseRifle(const Player &player, bool firing, bool dodge, float
     // Bring both ends above the rails while walking out of a diagonal slide.
     const auto carry = sliding ? QuaternionFromEuler(.06f, 1.12f, 0)
                                : QuaternionFromEuler(.45f - .60f * carryBlend_, 1.28f, 0);
-    const auto rotation = QuaternionSlerp(carry, bearing, raised);
+    const auto low = pistol ? QuaternionFromEuler(sliding?.13f:.86f,sliding?1.f:.32f,0) : carry;
+    const auto rotation = QuaternionSlerp(low, bearing, raised);
     const auto rotate = [&](Vector3 v) { return Vector3RotateByQuaternion(v, rotation); };
     const auto rest = add(Vector3Lerp(right, left, .5f),
                           sliding ? Vector3{-.12f, -.07f, .27f} : Vector3{-.15f, -.30f + .11f * carryBlend_, .24f});
     const auto shouldered = sub(add(right, {.030f, -.045f, .063f}), rotate(mul(Stock, RifleScale)));
     auto origin = Vector3Lerp(rest, shouldered, raised);
+    if(pistol) {
+        // One-handed draw. Retreat along the bore after each real shot so
+        // the flash stays aligned, even on a full-speed directional volley.
+        const float kick=std::clamp((player.shootPose-.22f)*10,0.f,1.f);
+        const auto hip=add(right,sliding?Vector3{.03f,-.21f,.31f}:Vector3{-.06f,-.36f,.28f});
+        origin=Vector3Lerp(hip,add(right,{.04f,-.035f,.64f}),raised);
+        origin=sub(origin,rotate({0,0,kick*(player.nextRound==1?.085f:.05f)}));
+    }
 
     // In a long stride the support shoulder can trail the stock. Pull the
     // whole weapon back within reach instead of stretching the forearm.
     for (const auto *arm : {&left_, &right_}) {
+        if(pistol && arm==&left_)continue;
         const auto shoulder = worldPose_[arm->shoulder].translation;
         const auto elbow = worldPose_[arm->elbow].translation;
         const float reach = distance(shoulder, elbow) + distance(elbow, worldPose_[arm->hand].translation);
@@ -303,13 +318,23 @@ void PlayerModel::poseRifle(const Player &player, bool firing, bool dodge, float
     }
     for (const auto *arm : {&left_, &right_}) {
         auto &hand = worldPose_[arm->hand];
+        if(pistol && arm==&left_) {
+            // Brace the free hand near the belt instead of gripping an absent fore-end.
+            if(raised>0) {
+                const auto shoulder=worldPose_[arm->shoulder].translation;
+                const auto target=Vector3Lerp(hand.translation,add(shoulder,{-.08f,-.43f,.24f}),raised);
+                reachGrip(worldPose_[arm->shoulder],worldPose_[arm->elbow],hand,target,{.8f,-1,-.28f});
+            }
+            continue;
+        }
         reachGrip(worldPose_[arm->shoulder], worldPose_[arm->elbow], hand,
                   add(origin, rotate(arm->wristOffset)), {arm == &left_ ? .55f : -.85f, -1, -.28f});
         hand.rotation = QuaternionMultiply(rotation, arm->wristRotation);
     }
     for (const auto &[bone, grip] : fingers_)
         worldPose_[bone] = worldTransform(worldPose_[model_.bones[bone].parent], grip);
-    riflePose_ = MatrixMultiply(MatrixScale(RifleScale, RifleScale, RifleScale), QuaternionToMatrix(rotation));
+    const float scale=pistol?RevolverScale:RifleScale;
+    riflePose_ = MatrixMultiply(MatrixScale(scale,scale,scale),QuaternionToMatrix(rotation));
     riflePose_ = MatrixMultiply(riflePose_, MatrixTranslate(origin.x, origin.y, origin.z));
 }
 
@@ -421,7 +446,8 @@ void PlayerModel::update(const Player &player, double time, const void *context,
             head = QuaternionSlerp(head, idleHead_, firingBlend_ * .72f);
         }
     }
-    if (!dead && rifle_.ready())
+    if (guide && rifle_.ready())revolver_.prepare("props/actor-models/revolver.glb");
+    if (!passenger && !dead && rifle_.ready())
         poseRifle(player, firing, dodge, targetYaw);
     skin(model_,worldPose_);
     yaw_ += std::remainder(targetYaw - yaw_, 2 * Pi) * (firing || dodge ? 1.0f : 1 - std::exp(-18 * dt));
@@ -437,7 +463,7 @@ Matrix PlayerModel::rifleTransform(const Player &player) const {
 Vector3 PlayerModel::muzzlePosition(const Player &player) const {
     if (!rifle_.ready())
         return add(player.position, mul(unit(sub(player.aim, player.position)), .7f));
-    return Vector3Transform(BarrelTip, rifleTransform(player));
+    return Vector3Transform(sidearm()?RevolverTip:BarrelTip, rifleTransform(player));
 }
 void PlayerModel::draw(const Simulation &run) const {
     draw(run.player, run.dead);
@@ -468,9 +494,10 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
         }
         DrawMesh(model_.meshes[i], material, transform);
     }
-    if (artPoc)
-        wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, 1);
+    if (passenger)return;
+    if (artPoc || guide)
+        wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, guide ? 5 : 1);
     if (!dead && rifle_.ready())
-        rifle_.draw(rifleTransform(player), shader, shadowMap);
+        (sidearm()?revolver_:rifle_).draw(rifleTransform(player), shader, shadowMap);
 }
 } // namespace dw

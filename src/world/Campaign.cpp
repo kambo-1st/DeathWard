@@ -1,4 +1,5 @@
 #include "world/Campaign.hpp"
+#include "persistence/ExpeditionSave.hpp"
 #include "world/ShopProgress.hpp"
 #include "platform/Browser.hpp"
 #include <cstdlib>
@@ -19,6 +20,7 @@
 
 namespace dw {
 namespace {
+constexpr const char *SignalFlag = "journey.signal";
 uint64_t checksum(const std::string &text) {
     uint64_t h = 14695981039346656037ULL;
     for (unsigned char c : text) {
@@ -52,7 +54,9 @@ void writeSummary(std::ostream &out, const RunSummary &s) {
         << std::quoted(s.startingContext) << ' ' << int(s.reason) << ' ' << s.rescued << ' ' << s.bossKilled
         << ' ' << s.altarDestroyed << ' ' << s.interrupted << ' ' << s.moneyCollected << ' ' << s.moneySpent
         << ' ' << s.surveyRecovered << ' ' << s.floor << ' ' << s.floorCount << ' ' << int(s.account)
-        << ' ' << int(s.pacing) << ' ' << std::quoted(s.mechanicsFingerprint) << ' ' << s.donationBank << ' ' << s.donationUnlocks << '\n';
+        << ' ' << int(s.pacing) << ' ' << std::quoted(s.mechanicsFingerprint) << ' ' << s.donationBank << ' ' << s.donationUnlocks;
+    if(s.journey==Journey::Signal)out << ' ' << int(s.journey);
+    out << '\n';
     writeStats(out, s.stats);
     out << s.items.size();
     for (auto id : s.items)
@@ -104,6 +108,11 @@ RunSummary readSummary(std::istream &in, int version) {
     if(version>=13){uint64_t bank=0;in>>bank;if(!in||bank>UINT32_MAX)throw std::runtime_error("Invalid donation bank");s.donationBank=uint32_t(bank);}
     if(version>=14){unsigned flags=0;in>>flags;if(!in||flags>AllDonationMilestones)throw std::runtime_error("Invalid donation milestones");s.donationUnlocks=uint16_t(flags);}
     else s.donationUnlocks=donationMilestonesAt(s.donationBank);
+    if(version==16) {
+        int journey=-1;
+        if(!(in>>journey)||journey!=int(Journey::Signal))throw std::runtime_error("Invalid Signal run identity");
+        s.journey=Journey::Signal;
+    }
     readStats(in, s.stats);
     size_t n = count(in, 4096);
     for (size_t i = 0; i < n; ++i) {
@@ -123,18 +132,13 @@ RunSummary readSummary(std::istream &in, int version) {
         s.consequences.push_back(line);
     }
     if(version>=5) {
-        const auto entries=count(in,4);std::set<int> seen;
+        const auto entries=count(in,4);
         for(size_t i=0;i<entries;++i) {
             int room=0,account=0;StoryEvidence e;in>>room>>account>>e.floor>>e.floorSeed;
-            if(room<1||room>4||account!=int(s.account)||s.account!=WitnessAccount::Rourke||
-               e.floor<0||e.floor>s.floor||!seen.insert(room).second)
-                throw std::runtime_error("Invalid evidence provenance in save");
             e.room=StoryRoom(room);e.account=WitnessAccount(account);
-            const ExpeditionPlan plan(s.seed,false,s.account);
-            if(s.floorCount!=plan.floorCount||plan.storyAt(e.floor)!=e.room||plan.floorSeed(e.floor)!=e.floorSeed)
-                throw std::runtime_error("Evidence does not match its expedition");
             s.evidence.push_back(e);
         }
+        s.validateEvidence();
     }
     if(version>=8) {
         const auto occupied=count(in,1);
@@ -155,6 +159,30 @@ RunSummary readSummary(std::istream &in, int version) {
         }
     }
     return s;
+}
+// The reply belongs to the winning record. The three conversations can
+// only advance in order, and never while the expedition is still live.
+void validateSignalReturn(const Campaign &c) {
+    if(c.world.journey()!=Journey::Signal)return;
+    const auto &flags=c.world.flags;
+    bool won=false;
+    for(const auto &s:c.history) {
+        if(won || s.rescued!=(s.reason==EndReason::Victory))
+            throw std::runtime_error("Invalid Signal history. Save preserved.");
+        if(s.reason!=EndReason::Victory)continue;
+        if(!s.bossKilled||s.evidence.size()!=4||s.floor+1!=s.floorCount||
+           s.expedition!=SignalExpeditionTitle||s.interrupted||!flags.contains("signal.released"))
+            throw std::runtime_error("Incomplete Signal victory. Save preserved.");
+        won=true;
+    }
+    if(flags.contains("signal.returned")!=won||c.world.completed!=uint64_t(won)||(won&&c.pending))
+        throw std::runtime_error("Signal return does not match history. Save preserved.");
+    bool previous=won;
+    for(auto flag:{"signal.answered","signal.corrected","signal.eleanor_ready"}) {
+        const bool current=flags.contains(flag);
+        if(current&&!previous)throw std::runtime_error("Invalid Signal conversation order. Save preserved.");
+        previous=current;
+    }
 }
 std::string serialize(const Campaign &c) {
     std::ostringstream out;
@@ -203,6 +231,9 @@ Campaign deserialize(const std::string &payload, int version) {
     for (size_t i = 0; i < n; ++i)
         c.history.push_back(readSummary(in, version));
     if(version>=15)in>>std::quoted(c.liveExpedition);
+    if((version==16)!=(w.journey()==Journey::Signal) ||
+       (version==16 && (!w.flags.contains("journey.started") || (c.pending && c.liveExpedition.empty()))))
+        throw std::runtime_error("Invalid journey or missing Signal snapshot. Original save preserved.");
     if(!c.liveExpedition.empty()&&!c.pending)throw std::runtime_error("Snapshot without a pending expedition");
     if (!in || c.nextRunId == 0 || w.population < 0 || w.prosperity < 0 || w.prosperity > 100 ||
         w.mineDebt < 0 || w.mineDebt > 50 || w.money > MaxMoney)
@@ -217,6 +248,7 @@ Campaign deserialize(const std::string &payload, int version) {
             throw std::runtime_error("Invalid history IDs");
     if (c.pending && (c.pending->id == 0 || c.pending->id >= c.nextRunId || ids.contains(c.pending->id)))
         throw std::runtime_error("Invalid pending run ID");
+    validateSignalReturn(c);
     return c;
 }
 void saveAtomic(const std::filesystem::path &path, const Campaign &c) {
@@ -229,7 +261,8 @@ void saveAtomic(const std::filesystem::path &path, const Campaign &c) {
         std::ofstream out(temp, std::ios::binary | std::ios::trunc);
         if (!out)
             throw std::runtime_error("Cannot create save: " + temp.string());
-        out << "DEATHWARD 15 " << checksum(payload) << '\n' << payload;
+        const int version=c.world.journey()==Journey::Signal?16:15;
+        out << "DEATHWARD " << version << ' ' << checksum(payload) << '\n' << payload;
         out.flush();
         if (!out)
             throw std::runtime_error("Cannot write campaign save");
@@ -259,6 +292,22 @@ void saveAtomic(const std::filesystem::path &path, const Campaign &c) {
 }
 } // namespace
 
+Journey WorldState::journey() const {
+    return flags.contains(SignalFlag)?Journey::Signal:Journey::Legacy;
+}
+void RunSummary::validateEvidence() const {
+    const ExpeditionPlan plan(seed,false,account,pacing);
+    if(journey==Journey::Signal && (account!=WitnessAccount::Rourke || pacing!=ExpeditionPacing::Compact ||
+       floorCount!=plan.floorCount || floor<0 || floor>=floorCount))
+        throw std::runtime_error("Invalid Signal expedition");
+    std::set<StoryRoom> seen;
+    for(const auto &e:evidence) {
+        if(account!=WitnessAccount::Rourke || e.account!=account || e.floor<0 || e.floor>floor ||
+           floorCount!=plan.floorCount || e.room==StoryRoom::None || !seen.insert(e.room).second ||
+           plan.storyAt(e.floor,journey)!=e.room || plan.floorSeed(e.floor)!=e.floorSeed)
+            throw std::runtime_error("Evidence does not match its expedition");
+    }
+}
 CampaignStore::CampaignStore(std::filesystem::path path) : path_(std::move(path)) {
     if (!std::filesystem::exists(path_))
         return;
@@ -271,12 +320,13 @@ CampaignStore::CampaignStore(std::filesystem::path path) : path_(std::move(path)
     in >> magic >> version >> hash;
     in.get();
     std::string payload((std::istreambuf_iterator<char>(in)), {});
-    if (magic != "DEATHWARD" || version < 1 || version > 15 || checksum(payload) != hash)
+    if (magic != "DEATHWARD" || version < 1 || version > 16 || checksum(payload) != hash)
         throw std::runtime_error("Campaign save is damaged or unsupported. Original file was preserved: " +
                                  path_.string());
     campaign_ = deserialize(payload, version);
 }
 void CampaignStore::commit(Campaign next) {
+    validateSignalReturn(next);
     saveAtomic(path_, next);
     campaign_ = std::move(next);
 }
@@ -285,7 +335,16 @@ std::string CampaignStore::worldContext(const WorldState &w) {
     c.world = w;
     return serialize(c);
 }
+void CampaignStore::startJourney(Journey journey) {
+    if(std::filesystem::exists(path_))throw std::runtime_error("This save slot is occupied");
+    Campaign next;
+    next.world.flags.insert("journey.started");
+    if(journey==Journey::Signal)next.world.flags.insert(SignalFlag);
+    commit(std::move(next));
+}
 uint64_t CampaignStore::begin(uint64_t seed, const std::string &expedition, ExpeditionPacing pacing) {
+    if(campaign_.world.journey()!=Journey::Legacy)
+        throw std::runtime_error("The Signal requires a live expedition");
     if (campaign_.pending)
         throw std::runtime_error("An expedition is already pending");
     Campaign next = campaign_;
@@ -305,9 +364,32 @@ uint64_t CampaignStore::begin(uint64_t seed, const std::string &expedition, Expe
     commit(std::move(next));
     return s.id;
 }
+void CampaignStore::beginSignal(const RunSummary &s, std::string liveExpedition) {
+    if(campaign_.world.journey()!=Journey::Signal || s.journey!=Journey::Signal || campaign_.pending ||
+       campaign_.world.flags.contains("signal.returned") || s.id!=campaign_.nextRunId || s.floor!=0 || !s.evidence.empty() ||
+       s.startingContext!=worldContext(campaign_.world))
+        throw std::runtime_error("Invalid Signal departure");
+    // Allocate the ID only with the first resumable snapshot. A failed write
+    // leaves the original slot, including its next run ID, untouched.
+    decodeExpedition(liveExpedition,s);
+    Campaign next=campaign_;
+    ++next.nextRunId;
+    next.pending=s;
+    next.liveExpedition=std::move(liveExpedition);
+    commit(std::move(next));
+}
 void CampaignStore::checkpoint(const RunSummary &s, std::string liveExpedition) {
-    if (!campaign_.pending || campaign_.pending->id != s.id)
+    if (!campaign_.pending || campaign_.pending->id != s.id || campaign_.pending->journey!=s.journey)
         throw std::runtime_error("Cannot checkpoint an inactive expedition");
+    s.validateEvidence();
+    if(s.journey==Journey::Signal) {
+        const auto &active=*campaign_.pending;
+        if(s.seed!=active.seed || s.startingContext!=active.startingContext || s.floor<active.floor ||
+           s.evidence.size()<active.evidence.size() ||
+           !std::equal(active.evidence.begin(),active.evidence.end(),s.evidence.begin()))
+            throw std::runtime_error("Cannot replace the active Signal expedition");
+        decodeExpedition(liveExpedition,s);
+    }
     Campaign next = campaign_;
     next.pending = s;
     next.liveExpedition=std::move(liveExpedition);
@@ -317,11 +399,25 @@ void CampaignStore::checkpoint(const RunSummary &s, std::string liveExpedition) 
     commit(std::move(next));
 }
 RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
+    if(campaign_.world.journey()!=input.journey ||
+       (input.journey==Journey::Signal && reason!=EndReason::Death && reason!=EndReason::Retreat && reason!=EndReason::Victory))
+        throw std::runtime_error("Invalid settlement for this journey");
     for (const auto &previous : campaign_.history)
         if (previous.id == input.id)
             return previous;
     if (!campaign_.pending || campaign_.pending->id != input.id)
         throw std::runtime_error("Cannot resolve an inactive expedition");
+    input.validateEvidence();
+    if(input.journey==Journey::Signal) {
+        const auto &active=*campaign_.pending;
+        if(input.seed!=active.seed || input.startingContext!=active.startingContext ||
+           input.floor!=active.floor || input.evidence!=active.evidence || input.expedition!=active.expedition)
+            throw std::runtime_error("Signal result does not match the active expedition");
+        if(reason==EndReason::Victory && (!input.rescued||!input.bossKilled||!active.bossKilled||
+           input.floor+1!=input.floorCount||input.evidence.size()!=4||input.expedition!=SignalExpeditionTitle||
+           !campaign_.world.flags.contains("signal.released")))
+            throw std::runtime_error("Return through the cleared exit after recording the reply.");
+    }
     Campaign next = campaign_;
     next.liveExpedition.clear();
     auto &w = next.world;
@@ -336,6 +432,15 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     w.donationBank=s.donationBank;
     if(s.donationUnlocks>AllDonationMilestones)throw std::runtime_error("Invalid donation milestones");
     w.donationUnlocks|=s.donationUnlocks;
+    if(s.journey==Journey::Signal) {
+        if(reason==EndReason::Victory) {
+            w.flags.insert("signal.returned");
+            ++w.completed;
+            note("The ruined homestead answered. Two flashes, then one more.");
+            note("Tell Mrs. Pike what you saw.");
+        } else note("Caleb Rourke returns to Fort Mercy. The crew is still missing.");
+        next.history.push_back(s);next.pending.reset();commit(std::move(next));return s;
+    }
     if(s.account!=WitnessAccount::None) {
         note(std::string(accountName(s.account))+": the route has left questions that his story does not answer.");
         if(reason==EndReason::Victory&&s.account==WitnessAccount::Rourke&&s.floor+1==s.floorCount&&s.evidence.size()==4) {
@@ -420,6 +525,8 @@ void CampaignStore::reset() {
     commit(Campaign{});
 }
 void CampaignStore::setFlag(const std::string &flag, bool value) {
+    if(flag==SignalFlag || (flag=="journey.started" && campaign_.world.journey()==Journey::Signal))
+        throw std::runtime_error("Journey identity is fixed at creation");
     Campaign next = campaign_;
     if (value)
         next.world.flags.insert(flag);
@@ -445,6 +552,7 @@ std::filesystem::path CampaignStore::defaultPath() {
     return "deathward-campaign.save";
 }
 std::string outcomeTitle(const RunSummary &s) {
+    if(s.journey==Journey::Signal&&s.reason==EndReason::Victory)return "SOMEONE ANSWERED";
     if(s.expedition==SurveyExpeditionTitle&&s.surveyRecovered)return "THE PAPERS CAME BACK";
     if (s.reason == EndReason::Death)
         return "THE FRONTIER TOOK ITS DUE";

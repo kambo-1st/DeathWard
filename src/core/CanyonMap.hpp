@@ -10,7 +10,7 @@ namespace dw {
 struct CanyonMap {
     bool open=false, reveal=false, suppressInput=false;
     bool landingBlocked=false;
-    int selected=-1, walkTo=-1;
+    int selected=-1, walkTo=-1, markedCamp=-1;
     // A one-site itinerary has no passages but still walks to the pin.
     // Keep the remaining survey corners local to this atlas command.
     int legRoom=-1;
@@ -203,6 +203,11 @@ struct CanyonMap {
             r.width=(3.779f+1.1f)*.73f*logEm+9+2;
             return r;
         }
+        Rectangle showCamp() const {
+            auto r=exportMap();
+            r.width=log.width-2*(logEm+1);
+            return r;
+        }
         Rectangle reveal() const {
             const auto r=exportMap();
             return {r.x,r.y+r.height+.7f*.76f*logEm,log.width-2*(logEm+1),1.48f*.76f*logEm};
@@ -307,7 +312,7 @@ struct CanyonMap {
     bool visible(const Simulation &run,int room,bool mines=false) const {
         if(room<0 || room>=run.arena.roomCount())return false;
         if(run.arena.rooms[room].secret)return mines && marker(run.arena,room,true).has_value();
-        return reveal || seen(run,room);
+        return reveal || room==markedCamp || seen(run,room);
     }
     static bool linkShown(const Simulation &run,const Passage &link) {
         return !link.secret && run.arena.roomShownOnMap(link.rooms[0]) &&

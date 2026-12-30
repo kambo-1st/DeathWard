@@ -4,6 +4,7 @@
 #include "persistence/ExpeditionSave.hpp"
 #include "core/Game.hpp"
 #include "combat/CanyonCampfire.hpp"
+#include "combat/Navigation.hpp"
 #include "core/ExhibitionConfig.hpp"
 #include "platform/WindowMode.hpp"
 #include "core/ExpeditionHud.hpp"
@@ -65,8 +66,10 @@ PointerTarget pickTarget(const Simulation &run, Ray ray, const std::optional<Ray
     };
     if (run.surveyTutorial && run.room==run.finalRoom() && run.roomClear)
         objective(run.surveyPosition(),1.1f,1.4f);
-    if(run.arena.rooms[size_t(run.room)].story!=StoryRoom::None&&run.roomClear)
-        objective(run.arena.rooms[size_t(run.room)].objective,1.2f,1.6f);
+    const auto &site=run.arena.rooms[size_t(run.room)];
+    if(site.story!=StoryRoom::None && run.roomClear &&
+       hits(site.objective,1.2f,site.story==StoryRoom::SignalMast?3.5f:1.6f,site.story==StoryRoom::SplitRock||site.story>=StoryRoom::SignalCamp?site.objective.y-.85f:0.f))
+        result.objective=site.objective;
     if (run.canUseFloorExit())
         objective(run.arena.exit, 2.0f, 3.2f);
     if (run.rewardAvailable(run.room))
@@ -192,6 +195,11 @@ PointerSample resolveControls(Game &game,const PlayerControls &keys,const Game::
 } // namespace
 
 Game::Game(const std::filesystem::path &save, HubKind initialHub) : campaign(save), activeHub(initialHub) {
+    if(signalJourney() && campaign.data().pending && !rourkeReleased())
+        throw std::runtime_error("Signal expedition has no recorded release. Save preserved.");
+    if(signalJourney() && activeHub!=HubKind::Redstone &&
+       (activeHub!=HubKind::BlackCreek || arrivalStage()!=ArrivalStage::None || campaign.data().pending))
+        throw std::runtime_error("Open The Signal from its story slot. Save preserved.");
     if (campaign.data().liveExpedition.empty() && campaign.recover()) {
         lastSummary = campaign.data().history.back();
         screen = Screen::Summary;
@@ -400,7 +408,7 @@ bool Game::reloadTownObjects() {
     return loaded;
 }
 bool Game::selectHub(HubKind hub) {
-    if (screen != Screen::Hub || run || editorRequested)
+    if (screen != Screen::Hub || run || editorRequested || (signalJourney() && hub!=HubKind::Redstone))
         return false;
     HubWorld candidate;
     if (!candidate.load(TownScene::assetDirectory(hub) / "town.nav")) {
@@ -433,6 +441,12 @@ void Game::launch(bool freeMission) {
     if(run){seedText=std::to_string(run->expedition.seed);return;}
 
     const bool storyReview=reviewStoryModel>=0&&reviewStoryModel<5;
+    if(signalJourney()) {
+        const auto gate=questMarker();
+        if(arrivalStage()!=ArrivalStage::SignalGate || !gate || !nearQuest(*gate) || !questDialogueOpen() ||
+           conversationStage_!=ArrivalStage::SignalGate || freeMission || storyReview || exhibition)return;
+        expeditionPacing=ExpeditionPacing::Compact;
+    }
     if(!storyReview&&!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
         requestQuestAction();return;
     }
@@ -499,13 +513,17 @@ void Game::launch(bool freeMission) {
     if(search)run->announce("THE LOST SURVEY / Recover Bell's records from the near camp.",6);
 }
 void Game::checkpoint() {
+    // A terminal Signal run is settled in one write. Never strip its live snapshot first.
+    if(run && signalJourney() && (run->dead||run->finished))return;
     if(run && run->arena.isCanyonJunction() && !canyonExpedition()) {run->checkpointNeeded=false;return;}
     if(run&&(run->checkpointNeeded||run->stats.duration-lastLiveCheckpoint_>=10)) {
         const bool needed=run->checkpointNeeded;run->checkpointNeeded=false;
         try {
             if(canyonExpedition()&&!hubCanyon())run->developmentOverrideProfile=currentOverrides().json();
             auto live=run->dead||run->finished?std::string{}:encodeExpedition(*run,balancePreset,balanceDraft,nextBalancePreset,activeHub,canyonDust.checkpoint,hubCanyon());
-            campaign.checkpoint(configuredSummary(),std::move(live));
+            // Signal verifies the raw mechanics fingerprint against the simulation.
+            // Its balance revision is already in the archived preset.
+            campaign.checkpoint(signalJourney()?run->summary():configuredSummary(),std::move(live));
             lastLiveCheckpoint_=run->stats.duration;
         } catch(...) {run->checkpointNeeded=needed;throw;}
     }
@@ -514,7 +532,10 @@ void Game::finish(EndReason reason) {
     if (!run)
         return;
     pilot.stop("Run ended");
+    if(signalJourney()&&reason==EndReason::Victory&&(!hubCanyon()||reviewStoryModel>=0||!run->finished))
+        throw std::runtime_error("The Signal requires the normal canyon exit.");
     lastSummary = campaign.resolve(configuredSummary(), reason);
+    if(signalJourney())error.clear();
     if(!retainTrialState)run.reset();
     if(hubCanyon()) {
         const auto view=*exhibition->returnView;
@@ -530,6 +551,7 @@ void Game::finish(EndReason reason) {
     ++audioContext;
     audioCues.clear();
     town.reset();
+    if(rourkeReleased())stageSignal();
     newSeed();
     screen = Screen::Summary;
     paused = false;
@@ -558,6 +580,19 @@ void Game::close() {
 }
 void Game::perform(Action action) {
     try {
+        if(signalJourney()&&run&&run->finished&&!run->dead) {
+            // A failed atomic exit is still on the same live run. Retry the
+            // settlement before accepting any other transition, including retreat.
+            if(action==Action::Resume||action==Action::Quit) {
+                finish(EndReason::Victory);
+                if(action==Action::Quit)quit=true;
+            }
+            return;
+        }
+        if(signalJourney() && questDialogueOpen() && action!=Action::QuestNext && action!=Action::QuestCancel &&
+           action!=Action::QuestAction && action!=Action::Quit)return;
+        if(signalJourney() && (action==Action::Reset || action==Action::EditTown || action==Action::TravelHub ||
+           action==Action::TravelRedstone || action==Action::TravelFrontier))return;
         if(exhibition) {
             if(canyonExpedition()) {
                 if(action==Action::ExhibitionTitle||action==Action::ExhibitionNewVisitor||
@@ -628,7 +663,9 @@ void Game::perform(Action action) {
         if(buildOpen&&action!=Action::CloseBuild&&action!=Action::Quit)return;
         if(controlsOpen && action!=Action::CloseControls && action!=Action::Quit)return;
         if(letterVisible()&&action!=Action::CloseLetter&&action!=Action::Quit)return;
-        if(journalVisible()&&action!=Action::CloseJournal&&action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
+        // An interrupted field page reopens beneath the canyon pause screen.
+        if(journalVisible()&&!(paused&&action==Action::Resume)&&action!=Action::CloseJournal&&
+           action!=Action::JournalPrevious&&action!=Action::JournalNext&&action!=Action::Quit)return;
         switch (action) {
         case Action::DevelopmentFpsDown:case Action::DevelopmentFpsUp:case Action::DevelopmentFpsUncapped:
             if(shortDevelopment()) {
@@ -1209,18 +1246,26 @@ void Game::perform(Action action) {
         case Action::CloseBuild: buildOpen=false;accumulator=0;resetPointerInput();break;
         case Action::Controls: controlsOpen=true;resetPointerInput();break;
         case Action::CloseControls: controlsOpen=false;resetPointerInput();break;
-        case Action::ReadJournal: journalOpen=true;journalIndex=0;resetPointerInput();town.stop();break;
+        case Action::ReadJournal:
+            journalOpen=true;journalIndex=0;
+            if(rourkeReleased()&&run&&!run->evidence.empty())journalIndex=1+int(journalEntries().size());
+            resetPointerInput();town.stop();break;
         case Action::CloseJournal:
-            journalOpen=false;if(run)run->storyOpen=StoryRoom::None;
+            journalOpen=false;
+            if(run&&run->storyOpen!=StoryRoom::None) {
+                run->storyOpen=StoryRoom::None;
+                if(rourkeReleased())run->checkpointNeeded=true;
+            }
             accumulator=0;resetPointerInput();break;
         case Action::JournalPrevious:
         case Action::JournalNext: {
             const auto entries=journalEntries();
             if(run&&run->storyOpen!=StoryRoom::None) {
-                for(size_t i=0;i<entries.size();++i)if(entries[i].room==run->storyOpen)journalIndex=int(i);
+                for(size_t i=0;i<entries.size();++i)if(entries[i].room==run->storyOpen)journalIndex=int(i)+(rourkeReleased()?2:0);
                 run->storyOpen=StoryRoom::None;journalOpen=true;
+                if(rourkeReleased())run->checkpointNeeded=true;
             }
-            journalIndex=std::clamp(journalIndex+(action==Action::JournalNext?1:-1),0,std::max(0,int(entries.size())-1));
+            journalIndex=std::clamp(journalIndex+(action==Action::JournalNext?1:-1),0,rourkeReleased()?1+int(entries.size()):std::max(0,int(entries.size())-1));
             break;
         }
         case Action::ReadLetter:
@@ -1234,6 +1279,7 @@ void Game::perform(Action action) {
         case Action::QuestAction: requestQuestAction(); break;
         case Action::QuestNext: nextQuestLine(); break;
         case Action::QuestCancel:
+            if(signalJourney())error.clear();
             questDialogue_.clear();walkingToQuest_=false;town.stop();resetPointerInput();break;
         case Action::ToggleSandstorm:
             sandstorm = !sandstorm;
@@ -1471,7 +1517,8 @@ void Game::perform(Action action) {
             audioCues.push(AudioCueKind::UI);
     } catch (const std::exception &e) {
         error = e.what();
-        paused = true;
+        // Keep a failed briefing or departure write retryable in its own dialogue.
+        paused = !(signalJourney() && screen==Screen::Hub && questDialogueOpen());
     }
 }
 const RunSummary *Game::inspectedHistory() const {
@@ -1479,7 +1526,8 @@ const RunSummary *Game::inspectedHistory() const {
     return historyIndex >= 0 && size_t(historyIndex) < h.size() ? &h[size_t(historyIndex)] : nullptr;
 }
 void Game::debugInput() {
-    if(exhibition&&!shortDevelopment())return;
+    const bool signalTools=hubCanyon() && developerMap && signalJourney();
+    if(exhibition&&!shortDevelopment()&&!signalTools)return;
     if (IsKeyPressed(KEY_F1)) {
         debug = !debug;
         if (!debug) {
@@ -1559,7 +1607,8 @@ void Game::debugInput() {
         paused = false;
         snapCamera();
     }
-    if (IsKeyPressed(KEY_F8)) {
+    // Developer traversal is useful in the review. Never fake a story victory or rescue.
+    if (!signalTools && IsKeyPressed(KEY_F8)) {
         run->finishDebug(true);
         finish(EndReason::Victory);
         return;
@@ -1588,7 +1637,7 @@ void Game::debugInput() {
         paused = !paused;
     if (IsKeyPressed(KEY_O))
         slow = !slow;
-    if (IsKeyPressed(KEY_M) && (!run->arena.isCanyonJunction() || IsKeyDown(KEY_LEFT_CONTROL))) {
+    if (!signalTools && IsKeyPressed(KEY_M) && (!run->arena.isCanyonJunction() || IsKeyDown(KEY_LEFT_CONTROL))) {
         run->rescued = true;
         run->checkpointNeeded = true;
     }
@@ -1674,7 +1723,10 @@ bool Game::pointerOverControls(Vector2 mouse) const {
         return true;
     if (x >= 1040 && x <= 1256 && y >= 2 && y <= 20)
         return true;
-    if(screen==Screen::Hub&&x>=24&&x<=202&&y>=636&&y<=668)return true;
+    if(screen==Screen::Hub&&!signalJourney()&&x>=24&&x<=202&&y>=636&&y<=668)return true;
+    if(screen==Screen::Hub&&signalJourney())
+        return questDialogueOpen() || paused || (x>=24&&x<=514&&y>=24&&y<=106) ||
+               (x>=24&&x<=544&&y>=701&&y<=762);
     if (screen == Screen::Hub)
         return questDialogueOpen()||sleeping()||(arrivalActive()&&x>=880&&x<=1256&&y>=30&&y<=257)||
                missionMenu || paused || (x >= 24 && x <= 410 && y >= 24 && y <= 122) ||
@@ -1708,6 +1760,26 @@ std::string Game::expeditionNotice() const {
     const bool visible=run->messageTime>0&&
         (run->messageKind==MessageKind::Notice||
          (run->messageKind==MessageKind::Debug&&debug&&debugPanelOpen));
+    if(rourkeReleased()) {
+        const auto site=run->expedition.storyAt(run->floor,Journey::Signal);
+        if(site==StoryRoom::SignalMast&&run->storySeen()&&run->canUseFloorExit())
+            return "Reply recorded. Return to Fort Mercy at the exit.";
+        if(canExamineStory(*run))return "E   "+run->nearbyInteraction();
+        if(visible)return run->message;
+        if(!run->roomClear)return run->floor==0?"Clear the area.     Hold RMB to fire     Space to dodge":"";
+        if(!run->storySeen()) {
+            if(run->room==run->storyRoomIndex())switch(site) {
+            case StoryRoom::SignalCamp:return "Walk up to the papers.";
+            case StoryRoom::BlindBend:return "Stand on the pump step.";
+            case StoryRoom::SignalCutting:return "Approach the crew's signal card.";
+            case StoryRoom::SignalMast:return "Walk to the signal mast.";
+            default:break;
+            }
+            return std::string("Find ")+storyRoomName(site)+"     M  Map     J  Journal";
+        }
+        if(run->canUseFloorExit())return {};
+        return run->bossKilled?"Head back to the exit.     M  Map":"Find the guardian.     M  Map     J  Journal";
+    }
     if(visible)return run->message;
     if(hubCanyon() && run->surveyTutorial) {
         if(run->surveyRecovered)return "Return to Fort Mercy at the lantern. Press L to reread the letter.";
@@ -1749,6 +1821,7 @@ std::vector<Action> Game::menuActions() const {
             return {Action::ExhibitionRestart,Action::ExhibitionTitle,Action::ExhibitionTrailer};
         }
         if(paused) {
+            if(signalJourney()&&run&&run->finished)return {Action::Resume,Action::Quit};
             std::vector<Action> actions{Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::ExhibitionNewVisitor,Action::ExhibitionTrailer};
             if(canyonExpedition())actions={Action::Resume,Action::Controls,Action::AudioMute,Action::ExhibitionFullscreen,Action::Quit};
             if(hubCanyon())actions.push_back(Action::Retreat);
@@ -1863,7 +1936,7 @@ std::vector<Action> Game::menuActions() const {
     if(context==Menu::Controls)return {Action::CloseControls};
     if(context==Menu::Build)return {Action::CloseBuild};
     if(context==Menu::Journal) {
-        if(journalEntries().size()>1)return {Action::CloseJournal,Action::JournalPrevious,Action::JournalNext};
+        if(rourkeReleased()||journalEntries().size()>1)return {Action::CloseJournal,Action::JournalPrevious,Action::JournalNext};
         return {Action::CloseJournal};
     }
     if(context==Menu::Letter)return {Action::CloseLetter};
@@ -1872,7 +1945,8 @@ std::vector<Action> Game::menuActions() const {
         std::vector<Action> result;result.reserve(32);
         result.push_back(Action::Resume);result.push_back(Action::Controls);result.push_back(Action::OpenBalance);
         if(screen==Screen::Hub) {
-            result.insert(result.end(),{Action::EditTown,Action::Quit,Action::TravelHub,
+            if(signalJourney())return {Action::Resume,Action::Quit};
+            else result.insert(result.end(),{Action::EditTown,Action::Quit,Action::TravelHub,
                 secondaryTravelHub(activeHub)==HubKind::Redstone?Action::TravelRedstone:Action::TravelFrontier});
         } else result.insert(result.end(),{Action::InspectBuild,Action::Retreat,Action::Quit});
         result.insert(result.end(),{Action::MasterDown,Action::MasterUp,Action::EffectsDown,Action::EffectsUp,
@@ -1907,6 +1981,7 @@ std::vector<Action> Game::menuActions() const {
         return {Action::Hub};
     }
     if(context==Menu::Summary) {
+        if(signalJourney()&&lastSummary.reason==EndReason::Victory)return {Action::Hub};
         if(canRetryExpedition())return {Action::RetryExpedition,Action::Hub,Action::History};
         return {Action::Hub,Action::History};
     }
@@ -1980,7 +2055,7 @@ void Game::updateHub(float dt) {
         perform(Action::EditTown);
         return;
     }
-    if (debug && IsKeyPressed(KEY_G)) {
+    if (!signalJourney() && debug && IsKeyPressed(KEY_G)) {
         const bool set = campaign.data().world.flags.contains("something_followed");
         campaign.setFlag("something_followed", !set);
     }
@@ -2036,7 +2111,7 @@ void Game::updateHub(float dt) {
         const auto icon=questMarkerScreen();
         const auto mouse=GetMousePosition();
         const Vector2 normalized{mouse.x*1280.f/viewWidth(),mouse.y*800.f/viewHeight()};
-        if(marker&&(CheckCollisionPointRec(normalized,{icon.x-110,icon.y-27,220,83})||
+        if(marker&&(CheckCollisionPointRec(normalized,{icon.x-110,icon.y-(signalJourney()?56:27),220,83})||
             GetRayCollisionBox(ray,{add(marker->position,{-.65f,0,-.65f}),add(marker->position,{.65f,2.6f,.65f})}).hit)) {
             requestQuestAction();leftCommand_=LeftCommand::Interact;
         }
@@ -2057,8 +2132,12 @@ void Game::updateHub(float dt) {
         }
         mouseMoveCooldown_ = .1f;
     }
-    if (IsKeyPressed(KEY_E) || IsKeyPressed(KEY_ENTER))
-        perform(arrivalActive()?Action::QuestAction:Action::Missions);
+    if (IsKeyPressed(KEY_E) || IsKeyPressed(KEY_ENTER)) {
+        if(signalJourney()) {
+            if(auto marker=questMarker();marker&&nearQuest(*marker))perform(Action::QuestAction);
+        }
+        else perform(arrivalActive()?Action::QuestAction:Action::Missions);
+    }
     town.step(movement, std::min(dt, .1f));
     animals.update(std::min(dt, .1f), town);
     characters.update(std::min(dt, .1f), town);
@@ -2232,6 +2311,11 @@ bool Game::updateCanyonMap() {
     if (toggle || IsKeyPressed(KEY_ESCAPE) || pressed(controls.back)) {
         map={};
         map.suppressInput=true;
+    } else if (const int camp=surveyCampTarget(); camp>=0 && pressed(controls.showCamp())) {
+        map.markedCamp=map.markedCamp<0?camp:-1;
+        map.landingBlocked=false;
+        if(map.markedCamp>=0)map.selected=camp;
+        else if(!map.visible(*run,map.selected,mines))map.selected=CanyonMap::location(*run,mines);
     } else if (mapToolsEnabled() && pressed(controls.reveal())) {
         map.reveal=!map.reveal;
         map.landingBlocked=false;
@@ -2269,7 +2353,9 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
     // campsite clock keeps running while the airborne dust is hidden.
     if(run && run->arena.isCanyonJunction() && dt>0)
         canyonSceneTime+=std::min(.05,double(dt));
+    const bool inspectingMast=run&&run->storyOpen==StoryRoom::SignalMast;
     updateFrame(dt,pickScenery);
+    if(signalJourney())updateSignal(dt,inspectingMast);
     // Only advance after resolving map input. The world is hidden in the
     // atlas, on the title screen and during trailer playback.
     if(!quit && run && screen==Screen::Expedition && run->arena.isCanyonJunction() &&
@@ -2376,7 +2462,7 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
         if(updateMenuInput())return;
         if(journalVisible()) {
             resetPointerInput();checkpoint();
-            if(IsKeyPressed(KEY_ESCAPE)||IsKeyPressed(KEY_ENTER))perform(Action::CloseJournal);
+            if(IsKeyPressed(KEY_ESCAPE)||IsKeyPressed(KEY_ENTER)||IsKeyPressed(KEY_J))perform(Action::CloseJournal);
             else if(IsKeyPressed(KEY_LEFT))perform(Action::JournalPrevious);
             else if(IsKeyPressed(KEY_RIGHT))perform(Action::JournalNext);
             return;

@@ -1,16 +1,27 @@
 #include "combat/Simulation.hpp"
 #include "world/FlightNavigation.hpp"
+#include "world/plateau/Surface.hpp"
 
 namespace dw {
+namespace {
+// Match the spawn height in Monsters.cpp. The throw profile measures height
+// relative to the floor, which can change between launch and landing.
+float throwY(const Arena &arena,int room,Vector3 position,float lift) {
+    const auto *routes=highRoutes::get(arena);
+    const float ground=routes&&routes->lifted(room)?routes->ground(position):0.f;
+    return .85f+ground+lift;
+}
+}
 bool Simulation::planThrownOffspring(ThrownOffspringRuntime &r,Vector3 target,float radius,bool overPits) const {
     r.clock=0;r.frames=0;r.height=r.profile.initialHeight;r.verticalVelocity=r.profile.initialVelocity;
     r.step=mul(horizontal(sub(target,r.origin)),r.profile.planar);
-    auto p=r.origin;p.y=.85f-r.height*r.profile.heightScale;
+    auto p=r.origin;p.y=throwY(arena,room,p,-r.height*r.profile.heightScale);
     float height=r.height,velocity=r.verticalVelocity;
     for(int frame=1;frame<=256;++frame) {
         velocity+=r.profile.gravity;height+=velocity;
         const bool landed=height>-velocity;
-        auto next=add(p,r.step);next.y=landed?.85f:.85f-height*r.profile.heightScale;
+        auto next=add(p,r.step);
+        next.y=throwY(arena,room,next,landed?0.f:-height*r.profile.heightScale);
         // Source walls-only airborne collision is adapted to actual 3D cover:
         // a birth may fly over a rock/pit, but may not pass through its mesh.
         if(!thrownStepClear(arena,p,next,radius,room)||arena.trace(p,next,radius).hit)return false;
@@ -29,7 +40,8 @@ void Simulation::updateThrownOffspring(Enemy &e,float dt) {
         r.clock=std::max(0.f,r.clock-1.f/30);
         r.verticalVelocity+=r.profile.gravity;r.height+=r.verticalVelocity;++r.frames;
         const bool landed=r.frames>=r.duration;
-        auto next=add(e.position,r.step);next.y=landed?.85f:.85f-r.height*r.profile.heightScale;
+        auto next=add(e.position,r.step);
+        next.y=throwY(arena,room,next,landed?0.f:-r.height*r.profile.heightScale);
         // The entire arc and endpoint were checked before admission. Dynamic
         // actors do not collide with this source entity-collision-zero state.
         e.velocity=mul(sub(next,e.position),30);e.position=next;

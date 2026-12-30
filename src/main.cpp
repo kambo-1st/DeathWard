@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
     bool developerMap = false;
     int practiceBatch=0;
     std::optional<dw::VisualStyle> styleChoice;
-    bool startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
+    bool signalReview = false, startCinematic = false, intro = false, fullExperience = false, explicitSave = false;
     bool mute = false, explicitAudio = false, sandstorm = false;
     bool autoplay = false;
     int autoplayFloors = 0;
@@ -219,6 +219,8 @@ int main(int argc, char **argv) {
             }
             reviewSourceRoom=variant;
         }
+        else if (arg == "--signal-review")
+            signalReview = true;
         else if (arg == "--full-experience")
             fullExperience = true;
         else if(arg=="--practice-batch4"){practiceBatch=4;startExpedition=true;}
@@ -530,6 +532,7 @@ int main(int argc, char **argv) {
                          "  --sandstorm         Start with the sandstorm on; K toggles in any map\n"
                          "  --intro             Play the Westbound opening (combine with --cinematic to edit)\n"
                          "  --full-experience   Logos, three save slots, settings and the story opening\n"
+                         "  --signal-review     Start The Signal in empty slots (requires --full-experience and --slots)\n"
                          "  --slots DIRECTORY   Store full-experience slots in a separate folder\n"
                          "  --cinematic         Open the separate Cinematic Editor\n"
                          "  --sequence PATH     Cinematic file to edit (default: arrival.cinematic in hub)\n"
@@ -616,6 +619,10 @@ int main(int argc, char **argv) {
                            !editorDirectory.empty() || !sequenceFile.empty())) {
         std::cerr << "--full-experience starts the story menu; use --slots DIRECTORY for separate saves. "
                      "Run editor, cinematic and scripted checks separately.\n";
+        return 2;
+    }
+    if (signalReview && (!fullExperience || slotsDirectory.empty())) {
+        std::cerr << "--signal-review requires --full-experience --slots DIRECTORY\n";
         return 2;
     }
     if (!fullExperience && !slotsDirectory.empty()) {
@@ -721,6 +728,7 @@ int main(int argc, char **argv) {
 #ifdef __EMSCRIPTEN__
             EM_ASM({ if (Module.gameReady) Module.gameReady(); });
 #endif
+            if(signalReview)frontEnd.newJourney=dw::Journey::Signal;
             while (!frontEnd.launch && !frontEnd.quit) {
 #ifdef __EMSCRIPTEN__
                 nextBrowserFrame();
@@ -863,7 +871,7 @@ int main(int argc, char **argv) {
                                  startEditor&&!intro?&editor.document():nullptr,sequenceFile))
                 throw std::runtime_error(cinematic.status);
             if(cinematicTime) cinematic.seek(*cinematicTime);
-            if(intro&&!startCinematic)cinematic.playIntro(!cinematicTime.has_value());
+            if(intro&&!startCinematic)cinematic.playIntro(!cinematicTime.has_value(),game.signalJourney());
             else if(smoke&&!cinematicTime) cinematic.play();
             SetWindowTitle(intro&&!startCinematic?"DeathWard | Westbound":"DeathWard | Cinematic Editor");
         }

@@ -181,6 +181,7 @@ add_library(deathward_core
     src/world/Campaign.cpp
     src/world/Expedition.cpp
     src/world/Dungeon.cpp
+    src/world/BlindBend.cpp
     src/world/SecretRoom.cpp
     src/world/RailNetwork.cpp
     src/world/RailArena.cpp
@@ -380,6 +381,7 @@ function(deathward_assets target)
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/crate.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/canoe.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/rifle.glb"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/revolver.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/skull.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/bone.glb"
             "${CMAKE_CURRENT_SOURCE_DIR}/assets/props/actor-models/lantern.glb"
@@ -476,6 +478,18 @@ deathward_assets(deathward)
 deathward_assets(deathward_movement_review)
 deathward_assets(deathward_projectile_review)
 deathward_assets(deathward_damage_health_review)
+if(NOT EMSCRIPTEN)
+    # Opt-in, disposable hub verification and a single playable sightline study.
+    add_executable(deathward_rourke_review EXCLUDE_FROM_ALL tests/rourke_review.cpp
+        src/core/FrontEnd.cpp src/audio/AudioSystem.cpp src/audio/MusicDirector.cpp
+        src/cinematic/CinematicAudio.cpp src/editor/CinematicEditor.cpp
+        src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp
+        src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp
+        src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
+    target_compile_definitions(deathward_rourke_review PRIVATE ROURKE_REVIEW)
+    target_link_libraries(deathward_rourke_review PRIVATE deathward_core raylib)
+    deathward_assets(deathward_rourke_review)
+endif()
 if(EMSCRIPTEN)
     set_target_properties(deathward PROPERTIES OUTPUT_NAME index SUFFIX ".html")
     target_link_options(deathward PRIVATE
@@ -494,7 +508,7 @@ if(EMSCRIPTEN)
         assets/enemies/western/thug.glb assets/enemies/western/thug_02.glb
         assets/enemies/western/thug_headless.glb assets/enemies/western/thug_02_headless.glb
         assets/npcs/coin-beggar/miner_01.glb assets/props/actor-models/crate.glb
-        assets/props/actor-models/canoe.glb assets/props/actor-models/rifle.glb
+        assets/props/actor-models/canoe.glb assets/props/actor-models/rifle.glb assets/props/actor-models/revolver.glb
         assets/props/actor-models/skull.glb assets/props/actor-models/bone.glb assets/props/actor-models/lantern.glb
         assets/props/actor-models/wheel.glb
         assets/props/actor-models/gold-pan.glb assets/props/actor-models/wood-box.glb

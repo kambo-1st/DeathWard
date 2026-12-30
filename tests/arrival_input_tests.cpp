@@ -81,6 +81,8 @@ int main() {
         const int floors=game.run->expedition.floorCount;
         for(int floor=0;floor<floors;++floor) {
             check(game.run&&game.run->floor==floor,"game loads the next floor without returning to the hub");
+            // Even a floor with no story site needs a released-input frame after descent.
+            if(game.hubCanyon()&&!game.exhibition->inputReady)frame(false);
             const int site=game.run->storyRoomIndex();
             if(site>=0) {
                 game.run->jumpDebug(site);game.run->clearRoomDebug();
@@ -89,7 +91,7 @@ int main() {
                 for(int i=0;i<25;++i)frame(false);
                 capture(("rourke-site-"+std::to_string(floor+1)).c_str());
                 const auto p=game.run->arena.rooms[size_t(site)].objective;
-                const auto at=GetWorldToScreen({p.x,.33f,p.z},game.camera);click(at.x,at.y);
+                const auto at=GetWorldToScreen(sub(p,{0,.52f,0}),game.camera);click(at.x,at.y);
                 if(!game.journalVisible())capture("inspection-failure");
                 check(game.journalVisible(),"visible evidence takes priority over overlapping passage click areas");
                 capture(("rourke-journal-"+std::to_string(floor+1)).c_str());

@@ -1222,7 +1222,7 @@ class Simulation {
                WitnessAccount account = WitnessAccount::None, int floor = 0,
                ExpeditionPacing pacing = ExpeditionPacing::Compact,
                std::shared_ptr<const MechanicsLibrary> content = defaultMechanics(), float roomSizeScale = 1, int roomMinHalfTiles = 0, int roomMaxHalfTiles = 0, float routeLengthScale = 1, bool sourceCombatRoom = false, int roomHeartLayouts = 0, bool coinClearRewards = false, bool sourceRoomLocks = false, bool sourceTreasureUpgrade = false, bool sourceShopHeart = false, bool sourceShopKey = false, bool sourceShopVariation = false, int shopCollectiblePool = 0, int treasureCollectiblePool = 0, MonstroTuning monstro = {false}, DukeTuning duke = {}, bool seededBosses = false, int bossRewardItem = 25, RoomPropsTuning roomProps = {0}, bool sourceSecretRooms = false, bool sourceSuperSecretRooms = false, bool sourceSacrificeRooms = false, bool sourceFloorContents = false, bool canyonJunction = false, bool canyonCrossing = false, int canyonRooms = 0, int elevatedRoomPercent = 100,
-               CanyonLandscape landscape = {});
+               CanyonLandscape landscape = {}, size_t bendAttempt = 0);
     std::shared_ptr<const MechanicsLibrary> content;
     ExpeditionPlan expedition;
     int floor = 0;

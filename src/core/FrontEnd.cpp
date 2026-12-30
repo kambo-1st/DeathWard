@@ -8,6 +8,7 @@ constexpr Color Ink{18, 24, 27, 255}, Paper{236, 225, 199, 255}, Gold{205, 158, 
     Muted{161, 164, 153, 255}, Border{70, 77, 73, 255};
 constexpr Rectangle Start{440, 610, 400, 58}, Settings{452, 698, 176, 44}, Exit{652, 698, 176, 44},
     Apply{662, 675, 294, 52}, Cancel{324, 675, 294, 52};
+constexpr Rectangle Train{440,566,400,38};
 Rectangle card(int i) { return {140.f + i * 340.f, 333, 320, 230}; }
 Rectangle settingRow(int i) { return {324, 242.f + i * 43, 632, 40}; }
 float scale() { return std::min(GetScreenWidth() / 1280.f, GetScreenHeight() / 800.f); }
@@ -24,6 +25,11 @@ FrontEnd::FrontEnd(std::filesystem::path slots,std::filesystem::path audioFile,
 }
 FrontEnd::~FrontEnd() = default;
 void FrontEnd::refresh() { for(size_t i=0;i<slots_.size();++i)slots_[i]=store_.inspect(i); }
+bool FrontEnd::offersTrain() const {
+    const auto &slot=slots_[size_t(selected_)];
+    return slot.state==SlotState::Empty ? newJourney==Journey::Signal :
+        slot.state==SlotState::Ready && slot.journey==Journey::Signal && slot.opening;
+}
 void FrontEnd::openSettings() {
     beforeAudio_=audioSettings;beforeVisual_=visualSettings;
     page=FrontPage::Settings;focus_=0;dragging_=-1;error_.clear();
@@ -34,8 +40,10 @@ void FrontEnd::activate(int control) {
         else if(control==3) {
             try {
                 if(slots_[size_t(selected_)].state==SlotState::Unavailable)return;
-                launch=store_.start(size_t(selected_));
+                const auto &slot=slots_[size_t(selected_)];
+                launch=store_.start(size_t(selected_),slot.state==SlotState::Empty?newJourney:slot.journey);
                 if(launch->state==SlotState::Unavailable)throw std::runtime_error(launch->error);
+                if(launch->journey==Journey::Signal && !showTrain_)launch->opening=false;
                 page=FrontPage::Loading;
             } catch(const std::exception &e) {launch.reset();error_="Could not open this journey. Your save has been kept.";TraceLog(LOG_WARNING,"SAVE SLOT: %s",e.what());refresh();}
         } else if(control==4)openSettings();
@@ -71,6 +79,11 @@ void FrontEnd::update(float dt) {
         return;
     }
     if(page==FrontPage::Loading)return;
+    if(page==FrontPage::Slots && offersTrain() &&
+       (IsKeyPressed(KEY_T)||(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)&&hit(Train)))) {
+        showTrain_=!showTrain_;
+        return;
+    }
     const int count=page==FrontPage::Settings?11:6;
     if(IsKeyPressed(KEY_TAB))focus_=(focus_+(IsKeyDown(KEY_LEFT_SHIFT)||IsKeyDown(KEY_RIGHT_SHIFT)?count-1:1))%count;
     if(IsKeyPressed(KEY_DOWN))focus_=(focus_+1)%count;
@@ -183,14 +196,17 @@ void FrontEnd::draw() const {
                 text("0"+std::to_string(i+1),r.x+22,r.y+18,34,selected?Gold:Muted,false,true);
                 text(slot.state==SlotState::Empty?"EMPTY SLOT":slot.state==SlotState::Ready?"SAVED JOURNEY":"UNAVAILABLE",r.x+84,r.y+31,13,Muted);
                 DrawLineEx({r.x+22,r.y+75},{r.x+298,r.y+75},1,Border);
-                text(slot.chapter,r.x+22,r.y+100,21,Paper,false,true,r.width-44);
+                text(slot.state==SlotState::Empty&&newJourney==Journey::Signal?SignalExpeditionTitle:slot.chapter,r.x+22,r.y+100,21,Paper,false,true,r.width-44);
                 text(slot.detail,r.x+22,r.y+139,13,Muted,false,false,r.width-44);
                 const auto note=slot.state==SlotState::Empty?"The west is waiting.":slot.state==SlotState::Unavailable?"This slot cannot be overwritten.":std::to_string(slot.expeditions)+" expeditions recorded";
                 text(note,r.x+22,r.y+193,13,selected?Gold:Muted);
                 if(selected)DrawPoly({r.x+291,r.y+36},4,5,0,Gold);
             }
             const auto &slot=slots_[size_t(selected_)];
-            text(error_.empty()?(slot.state==SlotState::Unavailable?"This save could not be read. Choose another slot.":"Progress is saved at story and expedition checkpoints."):error_,640,579,14,error_.empty()?Muted:Gold,true);
+            if(page==FrontPage::Slots && offersTrain() && error_.empty()) {
+                DrawRectangleLinesEx(Train,1,hit(Train)?Gold:Border);
+                text(showTrain_?"[T]   PLAY TRAIN INTRO   ON":"[T]   PLAY TRAIN INTRO   OFF",640,577,15,showTrain_?Gold:Paper,true);
+            } else text(error_.empty()?(slot.state==SlotState::Unavailable?"This save could not be read. Choose another slot.":"Progress is saved at story and expedition checkpoints."):error_,640,579,14,error_.empty()?Muted:Gold,true);
             button(Start,page==FrontPage::Loading?"LOADING YOUR JOURNEY...":slot.state==SlotState::Empty?"BEGIN JOURNEY":"CONTINUE JOURNEY",focus_==3,slot.state!=SlotState::Unavailable);
             button(Settings,"SETTINGS",focus_==4);button(Exit,"EXIT",focus_==5);
         } else if(page==FrontPage::Settings) {

@@ -1,4 +1,6 @@
 #include "combat/Navigation.hpp"
+#include "combat/CanoeBoarding.hpp"
+#include "world/BlindBend.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "world/SourcePropRooms.hpp"
 #include "combat/Simulation.hpp"
@@ -455,6 +457,18 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         announce("That point cannot be reached.", 2);
     }
 }
+bool canExamineStory(const Simulation &s) {
+    const auto &site=s.arena.rooms[size_t(s.room)];
+    if(site.story==StoryRoom::None || !s.roomClear || s.canoeTrip || canoeOffer(s).route>=0 ||
+       distance(s.player.position,site.objective)>=2.6f || !s.arena.sight(s.player.position,site.objective))return false;
+    if(site.story==StoryRoom::BlindBend) {
+        const auto bend=BlindBend::read(s.arena);
+        return bend && !s.player.launch && s.player.dodge<=0 && bend->onStep(s.player.position);
+    }
+    if(site.story==StoryRoom::SignalMast)
+        return s.room==s.finalRoom() && s.bossKilled && s.rooms[size_t(s.room)].bossPaid;
+    return true;
+}
 std::string Simulation::nearbyInteraction() const {
     const auto &site=arena.rooms[size_t(room)];
     if(hasSourceShop(room)&&shopVariationActive()&&!shopUpgradeSold&&planarDistance(player.position,shopUpgradePosition())<2.6f)
@@ -468,8 +482,15 @@ std::string Simulation::nearbyInteraction() const {
         if(player.hp>=player.redHealthCapacity())return "RED HEART / HEALTH FULL";
         return "RED HEART / "+std::to_string(shopPrice(shopHeartPrice,shopHeartSlot))+" COINS / WALK UP TO BUY";
     }
-    if(site.story!=StoryRoom::None&&roomClear&&distance(player.position,site.objective)<2.6f&&arena.sight(player.position,site.objective))
-        return "EXAMINE SITE";
+    if(canExamineStory(*this)) {
+        switch(site.story) {
+        case StoryRoom::SignalCamp:return "INSPECT THE CROSSED-OUT TRAIL";
+        case StoryRoom::BlindBend:return "CHECK THE VIEW FROM THE STEP";
+        case StoryRoom::SignalCutting:return "READ THE SIGNAL CARD";
+        case StoryRoom::SignalMast:return storySeen()?"READ THE REPLY":"SIGNAL THE CREW";
+        default:return "EXAMINE SITE";
+        }
+    }
     if(surveyTutorial && room==finalRoom() && roomClear && distance(player.position,surveyPosition())<2.6f &&
        arena.sight(player.position,surveyPosition()))return surveyRecovered?"READ LETTER":"RECOVER RECORDS";
     if ((room == arena.shopRoom&&!hasSourceShop(room)) && distance(player.position, arena.rooms[size_t(room)].objective) <= 2.6f &&

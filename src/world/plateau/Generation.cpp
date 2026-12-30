@@ -137,6 +137,15 @@ void install(Arena& a,Surface& data){
     for(auto& t:data.sites){
         auto& r=a.rooms[t.id];
         for(auto* q:{&r.center,&r.entry,&r.exit,&r.objective,&r.reward})raise(*q);
+        // The two halves are structural cover, dressed before promotion.
+        // Use the surface under each half before rebuilding walls and flight cover.
+        if(r.story==StoryRoom::SplitRock)for(auto& prop:a.storyProps){
+            if(prop.kind!=StoryPropKind::SplitRock)continue;
+            auto& box=prop.bounds;
+            const float h=data.ground(mul(add(box.min,box.max),.5f));
+            box.min.y+=h;
+            box.max.y+=h;
+        }
         auto spawn=[&](auto& list){for(auto& v:list)raise(v.preferred);};
         spawn(r.heartSpawns);spawn(r.coinSpawns);spawn(r.chestSpawns);spawn(r.bombSpawns);spawn(r.keySpawns);
         r.bounds.max.y+=t.shape.height;

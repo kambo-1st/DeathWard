@@ -1,4 +1,5 @@
 #include "render/PlateauCollision.hpp"
+#include "render/BendMarkers.hpp"
 #include "core/ExhibitionText.hpp"
 #include "combat/CanyonCampfire.hpp"
 #include "render/CanyonLight.hpp"
@@ -23,6 +24,9 @@
 #include <sstream>
 
 namespace dw {
+#ifdef ROURKE_REVIEW
+void drawBendMarkers(const Simulation &run);
+#endif
 namespace {
 constexpr Color Ink{17, 23, 26, 255}, Panel{26, 34, 36, 245}, Border{62, 72, 70, 255},
     Paper{236, 226, 201, 255}, Muted{148, 158, 146, 255}, Gold{224, 168, 86, 255}, Teal{112, 204, 180, 255},
@@ -787,6 +791,11 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
     westernScene_.prepare(run.arena);
     westernScene_.setPlayerOcclusion(camera, run.player.position);
     auto best=westernScene_.pick(ray, run.player.position);
+    if(auto bend=BlindBend::read(run.arena)) {
+        auto b=bend->shoulder();
+        auto hit=GetRayCollisionBox(ray,{b.min,b.max});
+        if(hit.hit&&(!best.hit||hit.distance<best.distance))best=hit;
+    }
     for(const auto &room:run.arena.rooms)if(room.kind==RoomKind::Shop&&!room.keeper.destroyed) {
         const auto box=shopCartGeometry::bounds(room.center);
         const auto hit=GetRayCollisionBox(ray,{box.min,box.max});
@@ -806,7 +815,7 @@ std::optional<RayCollision> Renderer::pickScenery(const Simulation &run, const C
 }
 void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool collisions,
                          EntityId hoveredEnemy, float deathTime, float sandstorm, bool visualHelpers,
-                         double dustTime,double sceneTime) {
+                         double dustTime,double sceneTime,bool mastFlash) {
     const auto *terrain=run.arena.isCanyonCrossing()?run.arena.canyon->basin():nullptr;
     enemyModels_.setCanyonPresentation(run.arena.isCanyonJunction(),
         terrain?&*terrain->crossing:nullptr,run.content.get(),terrain && terrain->ford?&*terrain->ford:nullptr);
@@ -847,15 +856,21 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             canoeModel_.draw(MatrixMultiply(model,MatrixTranslate(p.x,p.y,p.z)),shader,shadowMap);
         }
     };
+    const auto bend=BlindBend::read(run.arena);
     if(run.surveyTutorial)storyPropModels_.prepareSurvey();
-    for(const auto &site:run.arena.rooms)if(site.story!=StoryRoom::None&&distance(run.player.position,site.objective)<60)
+    for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&distance(run.player.position,site.objective)<60)
         storyPropModels_.prepareEvidence(site.story);
+    const auto evidenceBase=[](const RoomLayout &site){
+        auto p=site.objective;
+        p.y=site.story==StoryRoom::SplitRock||site.story>=StoryRoom::SignalCamp?p.y-.85f:0.f;
+        return p;
+    };
     const auto drawStoryProps=[&](Shader shader,Texture2D shadowMap){
         if(run.surveyTutorial&&storyPropModels_.surveyReady()&&distance(run.player.position,run.surveyPosition())<60){
             const auto p=run.surveyPosition();storyPropModels_.survey({p.x,0,p.z},shader,shadowMap);
         }
-        for(const auto &site:run.arena.rooms)if(site.story!=StoryRoom::None&&storyPropModels_.evidenceReady(site.story)&&distance(run.player.position,site.objective)<60){
-            const auto p=site.objective;storyPropModels_.evidence({p.x,0,p.z},site.story,shader,shadowMap);
+        for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&storyPropModels_.evidenceReady(site.story)&&distance(run.player.position,site.objective)<60){
+            storyPropModels_.evidence(evidenceBase(site),site.story,shader,shadowMap);
         }
     };
     auto visible = [&](Box box) {
@@ -1031,6 +1046,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             lanternPostModel_.draw(MatrixTranslate(p.x,0,p.z),shader,shadowMap);
     };
     auto solids = [&](bool depthOnly) {
+        if(bend && visible(bend->shoulder()))drawBlindBend(*bend);
+#ifdef ROURKE_REVIEW
+        drawBendMarkers(run);
+#endif
         barricades.drawSolids();
         for(const auto &m:run.coinBeggars)if(m.room==run.room)coinBeggarModel_.cupFallback(m);
         // Pickups and deployed dynamite share geometry and scene lighting.
@@ -1158,15 +1177,15 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawCube({p.x,.53f,p.z-.18f},.74f,.02f,.025f,Muted);
         }
         for(const auto &site:run.arena.rooms) {
-            if(site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
-            const auto p=site.objective;
+            if(bend||site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
+            const auto p=evidenceBase(site);
             if(storyPropModels_.evidenceReady(site.story)){
-                storyPropModels_.evidenceCues({p.x,0,p.z},site.story);continue;
+                storyPropModels_.evidenceCues(p,site.story,mastFlash&&!depthOnly);continue;
             }
             // Low evidence displays stay walkable; substantial dressing uses the
             // same generated collision boxes as the imported scenery models.
-            DrawCube({p.x,.13f,p.z},1.25f,.26f,.85f,{91,55,32,255});
-            DrawCube({p.x,.27f,p.z},1.08f,.025f,.72f,Paper);
+            DrawCube(add(p,{0,.13f,0}),1.25f,.26f,.85f,{91,55,32,255});
+            DrawCube(add(p,{0,.27f,0}),1.08f,.025f,.72f,Paper);
             if(site.story==StoryRoom::DryCreek) {
                 DrawCube({p.x-.06f,.34f,p.z-.08f},.63f,.09f,.12f,Border);
                 DrawCylinderEx({p.x+.04f,.34f,p.z-.08f},{p.x+.26f,.34f,p.z-.08f},.105f,.105f,8,Muted);
@@ -1175,8 +1194,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 for(int i=0;i<4;++i)
                     DrawCylinderEx({p.x-.32f+i*.2f,.31f,p.z-.13f},{p.x-.3f+i*.2f,.31f,p.z+.03f},.035f,.035f,6,Gold);
             } else {
-                DrawCube({p.x,.3f,p.z-.12f},.8f,.02f,.018f,Muted);
-                DrawCube({p.x+.14f,.3f,p.z+.04f},.018f,.02f,.39f,Muted);
+                DrawCube(add(p,{0,.3f,-.12f}),.8f,.02f,.018f,Muted);
+                DrawCube(add(p,{.14f,.3f,.04f}),.018f,.02f,.39f,Muted);
             }
         }
         for(const auto &progress:run.rooms)for(const auto &plate:progress.plates) {
@@ -1186,7 +1205,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
         if(!westernScene_.loaded())for(const auto &prop:run.arena.floorProps)
             if(visible(prop.bounds))DrawCubeV(mul(add(prop.bounds.min,prop.bounds.max),.5f),sub(prop.bounds.max,prop.bounds.min),theme.stone);
-        if(!westernScene_.loaded())for(const auto &prop:run.arena.storyProps)
+        if(!bend&&!westernScene_.loaded())for(const auto &prop:run.arena.storyProps)
             if(visible(prop.bounds))DrawCubeV(mul(add(prop.bounds.min,prop.bounds.max),.5f),sub(prop.bounds.max,prop.bounds.min),theme.stone);
         for (int i = 0; i < run.arena.roomCount(); ++i) {
             const auto &room = run.arena.rooms[size_t(i)];
@@ -1839,9 +1858,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     }
     for(size_t i=0;i<run.arena.rooms.size();++i) {
         const auto &site=run.arena.rooms[i];
-        if(visualHelpers&&site.story!=StoryRoom::None&&run.rooms[i].cleared&&distance(run.player.position,site.objective)<60) {
-            const auto p=site.objective;
-            DrawCircle3D({p.x,.07f,p.z},1.4f,{1,0,0},90,run.storySeen()?Teal:Gold);
+        if((visualHelpers||(site.story>=StoryRoom::SignalCamp&&!run.storySeen()))&&site.story!=StoryRoom::None&&run.rooms[i].cleared&&distance(run.player.position,site.objective)<60) {
+            DrawCircle3D(add(evidenceBase(site),{0,.07f,0}),1.4f,{1,0,0},90,run.storySeen()?Teal:Gold);
         }
     }
     if(!run.arena.isCanyonJunction()||run.arena.isCanyonFloor())
@@ -2264,6 +2282,22 @@ Action Renderer::hub(const Game &game) {
     DrawCube({board.x, board.y + 1.6f, board.z + .075f}, 1.05f, .65f, .025f, Paper);
     }
     if(game.visualSettings.visualHelpers) DrawCircle3D({board.x, board.y + .06f, board.z}, 1.2f, {1, 0, 0}, 90, Gold);
+    if(game.signalJourney()) {
+        const auto lamp=game.lampPosition();
+        DrawCylinder(add(lamp,{0,-1.45f,0}),.05f,.08f,1.29f,6,DARKBROWN);
+        const bool turned=world.flags.contains("signal.answered");
+        const auto ridge=sub(town.mission,lamp);
+        const float turn=turned?game.lampTurn:0.f;
+        const float angle=std::atan2(ridge.x,ridge.z)*turn*turn*(3-2*turn);
+        const Vector3 facing{std::sin(angle),0,std::cos(angle)};
+        const bool lit=turned||game.lampFlashing();
+        StoryPropModels::signalHead(lamp,facing,lit);
+        if(lit) {
+            auto ground=add(lamp,mul(facing,.8f));
+            ground.y=town.height(ground)+.029f;
+            DrawCylinder(ground,1.2f,1.2f,.012f,24,{255,191,68,61});
+        }
+    }
     if (playerModel_.loaded()) {
         characterLighting(2);
         playerModel_.draw(town.player, false, townScene_.actorShader(), townScene_.shadowTexture());
@@ -2280,6 +2314,21 @@ Action Renderer::hub(const Game &game) {
     townScene_.draw(town.player.position, true);
     EndMode3D();
     postProcess_.end();
+    if(game.signalJourney()) {
+        if(game.paused) {
+            panel(415,240,450,295,Panel);
+            text("FORT MERCY",445,269,26,Gold);
+            text("WASD   Move      E   Talk      J   Notes",445,328,16,Paper);
+            if(button(Action::Resume,"RESUME",445,379,390,48,true))return Action::Resume;
+            if(button(Action::Quit,"QUIT",445,447,390,48))return Action::Quit;
+            return Action::None;
+        }
+        if(!game.questDialogueOpen()) {
+            panel(24,701,520,61,Panel);
+            text("WASD   Move      E   Talk      J   Notes      Esc   Pause",42,723,16,Paper,485);
+        }
+        return questUI(game);
+    }
     if (game.activeHub == HubKind::Redstone) {
         const TownCharacterState *nearest = nullptr;
         const char *caption = nullptr;
@@ -2408,6 +2457,91 @@ Action Renderer::hub(const Game &game) {
     }
     return Action::None;
 }
+void Renderer::signalExchange(float seconds) const {
+    // A field illustration, independent of the generated horizon and camera.
+    // Leave the completed marks on paper even when the light goes dark.
+    auto point=[&](float x,float y){return Vector2{x*sx_,y*sy_};};
+    auto stroke=[&](float x,float y,float x2,float y2,float width,Color ink) {
+        DrawLineEx(point(x,y),point(x2,y2),width*sx_,ink);
+    };
+    constexpr Color sky{48,69,75,255},mesa{91,91,78,255},ridge{43,52,49,255};
+    panel(240,239,800,189,sky);
+    auto peak=[&](float l,float x,float y,float r,Color color) {
+        DrawTriangle(point(l,427),point(r,427),point(x,y),color);
+    };
+    peak(240,426,327,707,mesa);peak(441,619,355,951,mesa);peak(595,892,303,1040,mesa);
+    peak(240,318,362,673,ridge);peak(584,894,349,1040,ridge);
+    peak(240,292,385,586,Ink);peak(647,939,372,1040,Ink);
+    stroke(377,307,377,405,7,Ink);stroke(350,323,404,323,5,Ink);
+    stroke(377,349,355,322,3,Ink);stroke(377,349,399,322,3,Ink);
+    panel(366,290,22,25,Ink);panel(362,287,30,5,Ink);
+    panel(828,335,118,50,Ink);panel(921,307,11,26,Ink);
+    DrawTriangle(point(813,338),point(961,338),point(866,304),Ink);
+    int sent=0,reply=0;
+    for(size_t i=0;i<Game::mastBeats.size();++i) {
+        const float age=seconds-Game::mastBeats[i];
+        if(age<0)continue;
+        const bool out=i<2;
+        const int n=out?sent++:reply++;
+        const Color color=out?Gold:Teal;
+        const auto mark=point((out?356.f:847.f)+n*25+(n==2?32:0),458);
+        DrawCircleV(mark,7*sx_,color);
+        if(age>=Game::flashLength)continue;
+        const float x=out?377:868,y=out?302:351;
+        const auto source=point(x,y);
+        for(int ring=4;ring>0;--ring)DrawCircleV(source,ring*13*sx_,Fade(color,.16f));
+        stroke(x-33,y,x+33,y,2,Paper);stroke(x,y-22,x,y+22,2,Paper);
+        DrawCircleV(source,9*sx_,WHITE);
+    }
+    text("MAST",257,253,16,Gold);
+    text("HOMESTEAD",884,253,16,Teal);
+    text("SENT",255,448,16,Gold);
+    text("REPLY",745,448,16,Teal);
+    if(reply==3)text("+",895,446,19,Muted);
+    const bool done=seconds>=Game::mastEnd;
+    const char *caption=done?"Two back. A pause. One more.":
+        seconds>=Game::mastBeats[4]?"One more!":
+        seconds>=Game::mastBeats[3]+Game::flashLength?"[ Silence ]":
+        reply==2?"Two back.":reply==1?"One back.":
+        seconds>=Game::mastBeats[1]+Game::flashLength?"Waiting...":sent==2?"Two sent.":"Sending...";
+    text(caption,240,496,24,Paper);
+    if(done) {
+        text(storyClaim(StoryRoom::SignalMast),240,537,20,Paper);
+        text(storyObservation(StoryRoom::SignalMast),240,574,17,Paper,790);
+        text(storyQuestion(StoryRoom::SignalMast),240,617,18,Gold,790);
+    }
+    text("[R]  REPLAY SIGNAL",838,157,15,Gold);
+}
+void Renderer::signalSketch(float y,bool corrected,float move) const {
+    constexpr Color ink{64,46,34,255},rust{144,50,29,255},faded{128,103,76,255};
+    panel(240,y,800,154,{230,210,168,255});
+    text("ROURKE'S SKETCH",265,y+12,14,ink);
+    auto stroke=[&](float x,float v,float u,float w,float width,Color color) {
+        DrawLineEx({x*sx_,(y+v)*sy_},{u*sx_,(y+w)*sy_},width*sx_,color);
+    };
+    auto mark=[&](float x,float v,Color color) {
+        for(float sign:{-1.f,1.f})stroke(x-8,v-sign*8,x+8,v+sign*8,3,color);
+    };
+    // Two witness marks, never an illustration of the shooting.
+    stroke(277,60,277,100,10,ink);stroke(277,60,277,100,6,WHITE);
+    stroke(689,92,740,92,5,ink);stroke(705,91,705,42,8,ink);
+    stroke(705,42,687,42,4,ink);stroke(687,42,674,62,4,ink);
+    stroke(705,61,721,61,5,ink);stroke(721,61,721,70,4,ink);
+    text("WHITE STAKE",302,y+87,14,ink);
+    text("BELL   /   PUMP STEP",776,y+57,17,ink);
+    mark(753,66,ink);
+    mark(315,64,corrected?faded:rust);
+    text(corrected?"At":"Rourke",338,y+54,18,corrected?faded:ink);
+    if(corrected) {
+        const float t=move*move*(3-2*move);
+        stroke(334,65,363,61,2,rust);
+        for(int i=0;i<9&&i<t*9;++i)stroke(383+i*13,63-i*2,390+i*13,62-i*2,2,faded);
+        mark(315+203*t,64-20*t,rust);
+        if(t>.85f)text("Near",544,y+35,18,rust);
+    }
+    stroke(265,112,1014,112,1,faded);
+    text("Bell's effects   /   Long leather strap, cut at one end",265,y+123,14,ink);
+}
 Action Renderer::questUI(const Game &game) {
     if(game.sleeping()) {
         const auto alpha=static_cast<unsigned char>(255*game.sleepFade());
@@ -2417,12 +2551,40 @@ Action Renderer::questUI(const Game &game) {
         return Action::None;
     }
     if(const auto *line=game.questLine()) {
+        const bool final=game.questLastLine();
+        const auto stage=game.conversation();
+        if(game.signalJourney()) {
+            if(stage==ArrivalStage::Release && line->text==ArrivalQuest::Claim)signalSketch(344);
+            if(stage==ArrivalStage::CorrectSketch)signalSketch(344,final,game.sketchMove);
+            if(stage==ArrivalStage::RecognisePump)signalSketch(344,true);
+            if(stage==ArrivalStage::Lamp && line->text==ArrivalQuest::Lesson) {
+                panel(422,493,436,60,Panel);
+                for(size_t i=0;i<3;++i) {
+                    const auto age=game.lampSeconds-Game::lessonBeat(i);
+                    const bool flash=age>=0&&age<Game::flashLength;
+                    const float x=i==2?753:481+61.f*i;
+                    if(flash)DrawCircleV({x*sx_,523*sy_},23*sx_,Fade(Gold,.32f));
+                    DrawCircleV({x*sx_,523*sy_},10*sx_,flash?WHITE:age>=0?Gold:Border);
+                }
+                if(game.lampSeconds>=Game::lessonBeat(1)+Game::flashLength)
+                    text("PAUSE",612,513,16,game.lampSeconds<Game::lessonBeat(2)?Paper:Muted);
+                if(game.lampSeconds>=Game::lessonBeat(2))text("+1",784,513,17,Gold);
+            }
+            panel(200,575,880,180,Panel);
+            text(line->speaker,226,592,17,Gold);
+            wrap(line->text,226,621,828,19,Paper);
+            const char *label=!final?"NEXT   [E]":stage==ArrivalStage::Release?"PLAY AS ROURKE   [E]":
+                stage==ArrivalStage::SignalGate?"LEAVE FOR SURVEY CAMP   [E]":
+                stage==ArrivalStage::ReportSignal?"TELL MRS. PIKE   [E]":
+                stage==ArrivalStage::CorrectSketch?"KEEP THE CORRECTION   [E]":"DONE   [E]";
+            if(button(Action::QuestNext,label,568,696,486,40,true))return Action::QuestNext;
+            if(button(Action::QuestCancel,"BACK   [ESC]",226,696,310,40))return Action::QuestCancel;
+            return Action::None;
+        }
         panel(0,0,1280,800,{8,12,16,110});
         panel(200,440,880,318,Panel);
         text(line->speaker,226,462,22,Gold);
         wrap(line->text,226,506,824,22,Paper);
-        const bool final=game.questLastLine();
-        const auto stage=game.arrivalStage();
         const std::string label=!final?"CONTINUE":stage==ArrivalStage::Tent?"SLEEP UNTIL MORNING":
             (stage==ArrivalStage::RourkeTrail||stage==ArrivalStage::RourkeSearching)?"FOLLOW HIS ACCOUNT":
             (stage==ArrivalStage::Trail||stage==ArrivalStage::Searching)?"RECOVER THE RECORDS":"CONTINUE";
@@ -2433,10 +2595,16 @@ Action Renderer::questUI(const Game &game) {
     if(game.campaign.data().world.flags.contains("redstone.survey_recovered"))
         if(button(Action::ReadLetter, "READ ELEANOR'S LETTER",898,225,340,32))return Action::ReadLetter;
     if(const auto marker=game.questMarker()) {
-        panel(880,30,376,188,Panel);
-        text(marker->title,898,46,17,Gold);
-        wrap(marker->instruction,898,79,340,18,Paper);
-        if(button(Action::QuestAction, game.walkingToQuest()?"WALKING...":marker->action,898,166,340,36,true))return Action::QuestAction;
+        if(game.signalJourney()) {
+            panel(24,24,490,82,Panel);
+            text(marker->title,42,37,14,Gold);
+            text(marker->instruction,42,68,17,Paper,454);
+        } else {
+            panel(880,30,376,188,Panel);
+            text(marker->title,898,46,17,Gold);
+            wrap(marker->instruction,898,79,340,18,Paper);
+            if(button(Action::QuestAction, game.walkingToQuest()?"WALKING...":marker->action,898,166,340,36,true))return Action::QuestAction;
+        }
         const auto p=game.questMarkerScreen();
         const Vector2 top{p.x*sx_,(p.y-25)*sy_}, left{(p.x-18)*sx_,p.y*sy_},
                       right{(p.x+18)*sx_,p.y*sy_}, bottom{p.x*sx_,(p.y+25)*sy_};
@@ -2450,8 +2618,10 @@ Action Renderer::questUI(const Game &game) {
             DrawTriangle(vertex(13,0),vertex(-8,-8),vertex(-8,8),Ink);
         } else text(marker->symbol,p.x-6,p.y-12,24,Ink);
         const int meters=int(std::round(distance(game.town.player.position,marker->approach)));
-        panel(p.x-110,p.y+27,220,29,Panel);
-        text(marker->action+" / "+std::to_string(meters)+"m",p.x-101,p.y+36,12,Paper);
+        const float labelY=game.signalJourney()?p.y-56:p.y+27;
+        panel(p.x-110,labelY,220,29,Panel);
+        const bool close=game.signalJourney()&&game.arrivalStage()!=ArrivalStage::EleanorReady&&game.nearQuest(*marker);
+        text(close?"[E]  "+marker->action:marker->action+" / "+std::to_string(meters)+"m",p.x-101,labelY+9,12,Paper);
     } else if(game.arrivalStage()==ArrivalStage::AccountComplete) {
         panel(880,30,376,160,Panel);
         text("ACCOUNTS DISAGREE",898,47,19,Teal);
@@ -2538,7 +2708,12 @@ void Renderer::floorExitMarker(const Game &game) {
         const int meters=int(std::round(distance(run.player.position,run.arena.exit)));
         text(distance(run.player.position,run.arena.exit)<2.8f?"E or Enter to continue":std::to_string(meters)+" m / click to approach",x-103,y+9,12,Paper);
     } else {
-        text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
+        if(game.signalJourney()) {
+            const auto story=run.expedition.storyAt(run.floor,Journey::Signal);
+            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):"Use the mast"):
+                            std::string("Inspect ")+storyRoomName(story);
+            text(hint,x-103,y+10,12,Paper,206);
+        } else text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
     }
     if(!game.visualSettings.visualHelpers)return; // Keep the visible exit button usable.
     // A screen-space arrow remains readable through rock and at the view edge.
@@ -2629,7 +2804,8 @@ Action Renderer::expedition(const Game &game) {
     const auto &run = *game.run;
     drawWorld(run, game.camera, game.collisionDebug, game.hoveredEnemy, game.deathTime,
               sandstormStrength_, game.visualSettings.visualHelpers,
-              game.canyonDust.visible.value_or(0.),game.canyonSceneTime);
+              game.canyonDust.visible.value_or(0.),game.canyonSceneTime,
+              game.mastFlashing(0)||game.mastFlashing(1));
     if(game.collisionDebug&&highRoutes::get(run.arena)){
         static highRoutes::CollisionView survey;
         survey.draw(run,game.camera);
@@ -2771,7 +2947,7 @@ Action Renderer::expedition(const Game &game) {
             wrap(run.tutorialHint(),348,584,584,17,Paper);
         } else if(run.testimony()) {
             text(accountName(run.expedition.account),982,37,12,Gold);
-            const auto site=run.expedition.storyAt(run.floor);
+            const auto site=run.expedition.storyAt(run.floor,game.signalJourney()?Journey::Signal:Journey::Legacy);
             wrap(site==StoryRoom::None?"Follow the trails to the next floor.":
                 std::string(run.storySeen()?"[+] Examined: ":"[?] Examine: ")+storyRoomName(site),982,65,256,16,Paper);
             if(button(Action::ReadJournal, "FIELD JOURNAL",982,120,256,26))return Action::ReadJournal;
@@ -2823,6 +2999,16 @@ Action Renderer::expedition(const Game &game) {
     const float inventoryScale=CanyonMap::inventoryScale(GetScreenWidth(),GetScreenHeight());
     const float heartXScale=basin?std::min(inventoryScale,1.15f):sx_;
     const float heartYScale=basin?heartXScale:sy_;
+    if(game.rourkeReleased() && !run.dead && hp.shootPose>0) {
+        // Six chamber positions, independent of projectile count and build.
+        const auto center=GetWorldToScreen(add(hp.position,{0,1.65f,0}),game.camera);
+        const int fired=(hp.nextRound+4)%6;
+        for(int i=0;i<6;++i) {
+            const Vector2 p{center.x+(i-2.5f)*9*sx_,center.y-7*sy_};
+            DrawCircleV(p,4.2f*sx_,Ink);
+            DrawCircleV(p,(i==fired?3.f:2.f)*sx_,i==fired?(i==5?WHITE:Gold):i==5?Gold:Muted);
+        }
+    }
     const float heartY=basin?(GetScreenHeight()*.035f+3)/heartYScale:705.f;
     const int redSlots=int(std::ceil(hp.maxHp/2));
     const int protectiveSlots=(hp.soulHearts+1)/2+hp.boneHearts;
@@ -3101,6 +3287,13 @@ Action Renderer::expedition(const Game &game) {
     return controls;
 }
 Action Renderer::summary(const Game &game, const RunSummary &s, bool history) {
+    if(!history&&s.journey==Journey::Signal&&s.reason==EndReason::Victory) {
+        panel(300,229,680,338,Panel);
+        text("THE SIGNAL",340,263,16,Gold);
+        text(outcomeTitle(s),340,312,30,Paper);
+        wrap("Two flashes from the ruined homestead. Then one more.",340,376,600,19,Paper);
+        return button(Action::Hub,"RETURN TO FORT MERCY   [ENTER]",340,476,600,50,true)?Action::Hub:Action::None;
+    }
     text(std::string(hubName(game.activeHub)) + (history ? " / RUN HISTORY" : " / EXPEDITION RESOLVED"), 60,
          42, 14, Gold);
     text(outcomeTitle(s), 58, 92, 38, Paper);
@@ -3179,12 +3372,12 @@ void Renderer::debugPanel(const Game &game) {
     text("F3 kill enemies    Shift+F3 clear whole room", 41, 199, 13, Paper);
     text("F4 spawn 20    F5 spawn 100    Shift+F4 selected", 41, 219, 13, Paper);
     text("F6 all items       Shift+F6 add 3 keys", 41, 239, 13, Paper);
-    text("F7 final encounter  F8 win   F9 die", 41, 259, 13, Paper);
+    text(game.signalJourney()?"F7 final encounter   F9 die":"F7 final encounter  F8 win   F9 die", 41, 259, 13, Paper);
     text("F10 collisions     F11 stress scene", 41, 279, 13, Paper);
     text("F12 next room      Shift+F12 restart room", 41, 299, 13, Paper);
     text("P freeze " + std::string(game.paused ? "ON" : "OFF") + "    O slow " + (game.slow ? "ON" : "OFF"),
          41, 319, 13, Paper);
-    text("[/] item   I grant   V five   M rescue   ,/. enemy", 41, 339, 13, Paper);
+    text(game.signalJourney()?"M map   Reveal Map   T teleport":"[/] item   I grant   V five   M rescue   ,/. enemy", 41, 339, 13, Paper);
     const auto &testEnemy = monsterCatalog()[size_t(game.selectedMonster)];
     text(monsterIdText(testEnemy.id) + " / " + testEnemy.name, 41, 366, 14, Gold);
     text("ENEMIES " + number(run.livingEnemies()) + "   PROJECTILES " + number(run.projectiles.size()) +
@@ -4073,6 +4266,13 @@ Action Renderer::exhibitionPanel(const Game &game) {
             choose(Action::ExhibitionTrailer,"PLAY TRAILER",620);
         }
     } else {
+        if(game.signalJourney()&&game.run&&game.run->finished) {
+            text("RETURN NOT SAVED",84,235,32,Paper);
+            choose(Action::Resume,"RETRY RETURN   [ESC]",320,true);
+            choose(Action::Quit,"RETRY AND QUIT",388);
+            wrap(game.error,84,504,1024,16,Rust);
+            return action;
+        }
         text("TAKE A BREATH",84,235,34,Paper);
         choose(Action::Resume,"KEEP GOING  [ESC]",320,true);
         choose(Action::Controls,"CONTROLS",388);
@@ -4087,6 +4287,14 @@ Action Renderer::exhibitionPanel(const Game &game) {
         } else {
             choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
             choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
+        }
+        if(game.signalJourney()&&game.mapToolsEnabled()) {
+            panel(650,282,550,238,Panel);
+            text("DEVELOPER TOOLS",681,308,21,Gold);
+            text("F2   Invincible       F3   Kill enemies",681,359,17,Paper);
+            text("Shift + F3   Clear room       F12   Next room",681,397,17,Paper);
+            text("M   Map       Reveal Map       T   Teleport",681,435,17,Paper);
+            text(game.debug?"F1   Disable shortcuts":"F1   Enable shortcuts",681,475,14,Muted);
         }
         if(game.shortDevelopment()) {
             panel(650,252,550,450,Panel);
@@ -4151,6 +4359,8 @@ Action Renderer::draw(const Game &game) {
     return action;
 }
 Action Renderer::drawContent(const Game &game) {
+    playerModel_.guide=game.rourkeReleased();
+    playerModel_.passenger=game.signalJourney()&&!playerModel_.guide;
     exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
@@ -4277,7 +4487,8 @@ Action Renderer::drawContent(const Game &game) {
         text("Space   Dodge     Q   Dynamite",982,105,13,Paper,256);
         text("E   Interact     Esc   Pause",982,127,13,Paper,256);
     }
-    if(keyboardFocus_!=Action::None&&!game.controlsOpen&&!game.buildOpen) {
+    if(keyboardFocus_!=Action::None&&!game.controlsOpen&&!game.buildOpen&&
+       !(game.signalJourney()&&game.questDialogueOpen())) {
         panel(380,778,520,20,Panel);
         text("Tab / arrows select    Enter confirm    Esc back",394,783,12,Teal);
     }
@@ -4306,7 +4517,7 @@ Action Renderer::drawContent(const Game &game) {
         text("Walk into lit dynamite to nudge it. T while paused retreats.",267,636,14,Muted);
         return button(Action::CloseControls,"BACK",644,672,365,38,true)?Action::CloseControls:Action::None;
     }
-    if(game.screen==Screen::Hub&&!game.paused&&!game.questDialogueOpen()&&!game.sleeping()&&!game.missionMenu)
+    if(game.screen==Screen::Hub&&!game.signalJourney()&&!game.paused&&!game.questDialogueOpen()&&!game.sleeping()&&!game.missionMenu)
         if(button(Action::ReadJournal, "JOURNAL",24,636,178,32))action=Action::ReadJournal;
     if(game.journalVisible()) {
         panel(0,0,1280,800,{8,12,16,225});panel(208,78,864,660,Panel);
@@ -4315,7 +4526,79 @@ Action Renderer::drawContent(const Game &game) {
         if(game.run&&game.run->storyOpen!=StoryRoom::None)
             for(size_t i=0;i<entries.size();++i)if(entries[i].room==game.run->storyOpen)index=int(i);
         text("FIELD JOURNAL",240,102,16,Gold);
-        if(entries.empty()) {
+        if(game.signalJourney()) {
+            if(!game.rourkeReleased()) {
+                text("FORT MERCY",240,151,27,Paper);
+                if(auto marker=game.questMarker())text(marker->instruction,240,206,21,Gold);
+                wrap("My family sent for me out west. A sandstorm stopped our train at Fort Mercy.",240,271,766,19,Paper);
+                if(game.arrivalStage()!=ArrivalStage::Station)
+                    wrap("The track crew is missing. Tom Pike went to bring them supplies.",240,358,766,19,Paper);
+                if(game.arrivalStage()==ArrivalStage::Release)wrap(ArrivalQuest::Lesson,240,441,766,19,Gold);
+            } else if(!entries.empty()&&((game.run&&game.run->storyOpen!=StoryRoom::None)||game.journalIndex>=2)) {
+                if(!game.run||game.run->storyOpen==StoryRoom::None)
+                    index=std::clamp(game.journalIndex-2,0,int(entries.size())-1);
+                const auto &entry=entries[size_t(index)];
+                const auto site=entry.room;
+                const bool live=game.run&&std::find(game.run->evidence.begin(),game.run->evidence.end(),entry)!=game.run->evidence.end();
+                text(storyRoomName(site),240,151,27,Paper);
+                text((live?"THIS EXPEDITION":game.campaign.data().world.flags.contains("signal.returned")?"THE SIGNAL":"EARLIER EXPEDITION")+std::string("    /    FLOOR ")+std::to_string(entry.floor+1),240,199,14,Teal);
+                if(site==StoryRoom::SignalMast) {
+                    signalExchange(game.mastSeconds);
+                } else {
+                    wrap(storyObservation(site),240,254,790,20,Paper);
+                    if(site==StoryRoom::BlindBend)signalSketch(340,game.campaign.data().world.flags.contains("signal.corrected"));
+                    else {
+                        constexpr Color pencil{86,58,40,255};
+                        panel(240,340,800,154,{226,206,164,255});
+                        auto line=[&](float x,float y,float endX,float endY,Color color) {
+                            DrawLineEx({x*sx_,y*sy_},{endX*sx_,endY*sy_},3*std::min(sx_,sy_),color);
+                        };
+                        if(site==StoryRoom::SignalCutting) {
+                            text("TRACK CREW",267,363,16,pencil);
+                            text("Reply with two flashes",267,413,21,pencil);
+                            line(728,413,807,368,pencil);line(807,368,960,368,pencil);
+                            line(807,368,866,413,pencil);line(960,368,1019,413,pencil);
+                            line(866,413,1019,413,pencil);
+                            for(int i=0;i<6;++i)line(859+i*7,380,885+i*7,402,pencil);
+                            for(float x:{746.f,866.f,997.f})line(x,413,x,466,pencil);
+                            line(746,466,997,466,pencil);
+                        } else {
+                            text("BELL'S MAP",267,363,16,pencil);
+                            text("Wagon road",779,449,16,pencil);
+                            text("Uphill",779,362,16,pencil);
+                            line(298,448,744,448,pencil);line(437,448,570,373,pencil);line(570,373,744,373,pencil);
+                            line(570,418,625,476,Rust);line(570,476,625,418,Rust);
+                        }
+                    }
+                    wrap(storyClaim(site),240,520,790,19,Paper);
+                    wrap(storyQuestion(site),240,605,790,18,Gold);
+                }
+            } else if(game.journalIndex==0) {
+                if(game.campaign.data().world.flags.contains("signal.returned")) {
+                    text("THE SIGNAL",240,151,27,Paper);
+                    wrap("Rourke reported two flashes from the ruined homestead. Then one more.",240,231,780,20,Paper);
+                    if(game.campaign.data().world.flags.contains("signal.answered"))
+                        wrap("Mrs. Pike lit the lamp and turned it toward the ridge. Tom's place at the table is empty.",240,340,780,19,Paper);
+                    if(auto marker=game.questMarker())wrap(marker->instruction,240,488,780,20,Gold);
+                } else {
+                text("THE MISSING CREW",240,151,27,Paper);
+                text(ArrivalQuest::Objective,240,206,21,Gold);
+                wrap("Sand buried the tracks. The crew went to clear them. Tom Pike took them supplies. Nobody came back.",240,271,766,19,Paper);
+                text("MRS. PIKE'S LAMP",240,393,16,Teal);
+                text("1     2          PAUSE          + 1",240,439,26,Gold);
+                wrap(ArrivalQuest::Lesson,240,496,766,19,Paper);
+                text("She put the lamp out to save oil.",240,542,17,Muted);
+                }
+            } else {
+                text("BELL'S SHOOTING   /   THREE DAYS EARLIER",240,151,22,Paper);
+                wrap("Silas Bell rode with Eleanor, Mercer and me. Cole was nearby. Tom wasn't with us.",240,204,780,18,Paper);
+                wrap("Shots at dusk. Then the storm. Cole reported a body next morning. A patrol brought Bell back.",240,278,780,18,Paper);
+                const bool corrected=game.campaign.data().world.flags.contains("signal.corrected");
+                signalSketch(362,corrected);
+                wrap(ArrivalQuest::Claim,240,537,790,18,Gold);
+                if(corrected)wrap("I saw him move his mark. Now he says he was near the stake.",240,601,790,17,Paper);
+            }
+        } else if(entries.empty()) {
             text("No sites examined yet",240,151,28,Paper);
             wrap("Listen to the witnesses at Fort Mercy, then inspect the marked sites on their routes. Their claims, your observations and unanswered questions will be kept here.",240,244,794,22,Paper);
         } else {
@@ -4331,7 +4614,7 @@ Action Renderer::drawContent(const Game &game) {
             wrap(storyQuestion(entry.room),240,541,794,18,Paper);
             text(std::to_string(index+1)+" / "+std::to_string(entries.size()),240,630,14,Muted);
         }
-        if(entries.size()>1) {
+        if(game.rourkeReleased()||entries.size()>1) {
             if(button(Action::JournalPrevious, "PREVIOUS",240,671,210,38))return Action::JournalPrevious;
             if(button(Action::JournalNext, "NEXT",466,671,210,38))return Action::JournalNext;
         }

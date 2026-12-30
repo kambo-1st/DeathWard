@@ -15,6 +15,10 @@ struct PlayerModelChecks {
             return model.worldPoint(add(wrist.translation, Vector3RotateByQuaternion(offset, wrist.rotation)), player);
         };
         const auto triggerHand = palm(model.right_.hand, {-.090f, .026f, .011f});
+        if(model.guide)
+            return model.sidearm() && model.revolver_.meshCount()==4 &&
+                   distance(triggerHand,Vector3Transform({0,-.019f,.008f},gun))<.001f &&
+                   distance(model.muzzlePosition(player),Vector3Transform({0,.0642f,.3329843f},gun))<.0001f;
         const auto supportHand = palm(model.left_.hand, {.084f, -.037f, .003f});
         return distance(triggerHand, Vector3Transform({0, -.021f, .009f}, gun)) < .0001f &&
                distance(supportHand, Vector3Transform({0, .027f, .270f}, gun)) < .0001f &&
@@ -37,7 +41,7 @@ struct PlayerModelChecks {
     }
     static Vector3 barrel(const PlayerModel &model, const Player &player) {
         const auto gun = model.rifleTransform(player);
-        return unit(sub(model.muzzlePosition(player), Vector3Transform({0, .05058f, 0}, gun)));
+        return unit(sub(model.muzzlePosition(player), Vector3Transform({0, model.guide?.0642f:.05058f, 0}, gun)));
     }
 };
 } // namespace dw
@@ -78,8 +82,8 @@ void verifyRifle(PlayerModel &model) {
     const auto step = [&] {
         model.update(p, time, &p);
         time += Tick;
-        check(PlayerModelChecks::armsIntact(model), "neither arm stretches to reach the rifle");
-        check(PlayerModelChecks::attached(model, p), "both hands stay on the rifle and flash stays at barrel tip");
+        check(PlayerModelChecks::armsIntact(model), "weapon pose preserves arm lengths");
+        check(PlayerModelChecks::attached(model, p), "grip and flash stay registered to the weapon");
     };
     p.facing = {0, 0, 1};
     step();
@@ -209,8 +213,8 @@ void verifyHeldFire(PlayerModel &model) {
     input.fire = true;
     for (int i = 0; i < 180; ++i) {
         step();
-        check(PlayerModelChecks::stockGap(model, run.player) < .14f, "stock stays at the firing shoulder");
-        check(PlayerModelChecks::attached(model, run.player), "both hands stay locked through the cooldown");
+        if(!model.guide)check(PlayerModelChecks::stockGap(model, run.player) < .14f, "stock stays at the firing shoulder");
+        check(PlayerModelChecks::attached(model, run.player), "grip stays locked through the cooldown");
         check(model.animation() == PlayerAnimation::Fire, "held fire never drops to idle between shots");
         for (const int ankle : ankles)
             check(distance(model.pose()[ankle].translation, standing[ankle].translation) < .0001f,
@@ -251,9 +255,14 @@ void verifyModel() {
     std::filesystem::current_path(std::filesystem::temp_directory_path());
     check(model.load(), "model loads independently of the current working directory");
     std::filesystem::current_path(previousDirectory);
-    verifyRifle(model);
-    verifyRifleLaunch(model);
-    verifyHeldFire(model);
+    for(bool guide:{false,true}) {
+        model.guide=guide;
+        verifyRifle(model);
+        verifyRifleLaunch(model);
+        verifyHeldFire(model);
+        std::cout<<(guide?"Guide revolver":"Ordinary rifle")<<" grip, muzzle, eight directions and six-shot timing passed\n";
+    }
+    model.guide=false;
     check(model.model().boneCount == 48 && model.model().meshCount == 1,
           "converted asset has one mesh and the original 48-bone skeleton");
     bool textured = false;

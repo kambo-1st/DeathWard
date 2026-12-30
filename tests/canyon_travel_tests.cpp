@@ -1810,6 +1810,19 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
                 std::cout<<' '<<p.rooms[0]<<(p.locked?'L':'-')<<p.rooms[1];
             std::cout<<std::endl;
         }
+        if(seed==13 && level==2 && scale==.75f && minimum==5 && maximum==5) {
+            // Room 5's bank used to bury the west stair and its approach.
+            const auto *routes=highRoutes::get(a);
+            check(routes && routes->lifted(5),"preserve the plateau beside the west stair");
+            const auto view=routes->paint(a,buildCanyonAppearance(a));
+            const auto &branch=a.canyon->basin()->crossing->branches[0];
+            check(!branch.empty(),"west stair survey");
+            for(auto p:branch) {
+                if(p.z > -CanyonCrossing::Ledge)continue;
+                check(!a.blocked(p,.48f),"west stair blocked by plateau");
+                check(view.height(p.x,p.z)<.1f,"sandstone covers the west stair");
+            }
+        }
         if(seed==15 && level==3 && scale==1.5f && minimum==10 && maximum==10) {
             const Box old{{-15.962663f,0,-12.448848f},{-14.125163f,1.155f,-10.611348f}};
             check(obstructsCanyonLanding(a,1,old),"original pile should overlap the west stair");
@@ -1821,10 +1834,10 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
             std::cout<<"PILE "<<pile->id<<" room "<<pile->room<<" from "<<location(pile->bounds.min)
                      <<" to "<<location(pile->bounds.max)<<std::endl;
         }
-        auto walk=[&](Vector3 target,int room,std::string what) {
+        auto walk=[&](Vector3 target,int room,std::string what,bool alreadyRouted=false) {
             const int from=s.room;
             const auto start=s.player.position;
-            s.walkWithoutInteraction(target);
+            if(!alreadyRouted)s.walkWithoutInteraction(target);
             int steps=0;
             while(s.moveDestination()&&s.roomClear&&steps<3500){s.step({});++steps;}
             const auto p=s.player.position;
@@ -1848,12 +1861,16 @@ void travel(int seed,float scale,int minimum,int maximum,bool recordLayout=false
             const auto &p=a.passages[link];
             const int side=p.rooms[0]==s.room?0:1,target=p.rooms[1-side];
             walk(a.doorApproach(link,side),s.room,"approach "+std::to_string(link));
-            if(p.locked) {
+            const bool locked=p.locked;
+            if(locked) {
                 const int before=s.keys;
                 check(s.useDoor(link,side)&&!p.locked&&s.keys==before-1,"once-only payment");
+                // Follow the actual unlock route, including seed 3's downhill landing on floor 3.
+                const auto goal=s.moveDestination();
+                check(goal&&distance(*goal,a.doorApproach(link,1-side))<=.05f,"unlock routes to far landing");
                 ++locks;
             }
-            walk(a.doorApproach(link,1-side),target,"cross "+std::to_string(link));
+            walk(a.doorApproach(link,1-side),target,"cross "+std::to_string(link),locked);
             ++passages;
             if(!s.roomClear) {
                 check(!p.open(),"active encounter seals the route");

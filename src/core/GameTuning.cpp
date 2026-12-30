@@ -14,6 +14,7 @@
 #include "core/SceneModelReview.hpp"
 #include "core/SupportDetailReview.hpp"
 #include "world/ShopCartGeometry.hpp"
+#include "persistence/ExpeditionSave.hpp"
 #include <iostream>
 
 namespace dw {
@@ -594,12 +595,18 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset p
     const RetrySetup setup{candidate->expedition.seed,candidate->arena.theme,river,
                            candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing,
                            !exhibition && candidate->arena.isCanyonFloor()};
-    campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);
+    if(signalJourney()) {
+        if(arrivalStage()!=ArrivalStage::SignalGate||!setup.hubCanyon)throw std::runtime_error("Rourke must depart through the gate.");
+        candidate->announce("Find Survey Camp.     WASD  Move     M  Map     J  Journal",6);
+        auto live=encodeExpedition(*candidate,preset,preset,nextBalancePreset,activeHub,{},true);
+        campaign.beginSignal(candidate->summary(),std::move(live));
+    } else campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);
     balancePreset=balanceDraft=preset;retrySetup_=setup;seedText=std::to_string(setup.seed);
     run=std::move(candidate);canyonDust={};
     if(setup.hubCanyon)beginCanyonMode(true);
     buildOpen=balanceOpen=balancePathEditing=false;
-    run->checkpointNeeded=true;checkpoint();
+    if(signalJourney()) {run->checkpointNeeded=false;lastLiveCheckpoint_=0;}
+    else {run->checkpointNeeded=true;checkpoint();}
     walkingToQuest_=false;++audioContext;audioCues.clear();
     missionMenu=walkingToMission=false;town.stop();screen=Screen::Expedition;
     deathTime=0;paused=false;accumulator=0;error.clear();resetArmed=false;

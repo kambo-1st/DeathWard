@@ -1,4 +1,5 @@
 #include "world/plateau/Surface.hpp"
+#include "world/BlindBend.hpp"
 #include "world/SourceRecordedShop.hpp"
 #include "persistence/ExpeditionSave.hpp"
 #include "overrides/OverrideProfile.hpp"
@@ -11,7 +12,16 @@ void validate(const Simulation &s,const RunSummary &pending) {
     using snapshot::require;
     require(s.expedition.floorCount>=1&&s.expedition.floorCount<=8&&s.floor>=0&&s.floor<s.expedition.floorCount);
     require(s.room>=0&&size_t(s.room)<s.rooms.size()&&s.rooms.size()==s.arena.rooms.size()&&s.rooms.size()<=64);
-    require(s.expedition.seed==pending.seed&&s.floor==pending.floor&&s.summary().id==pending.id,"Expedition snapshot does not match campaign checkpoint");
+    const auto live=s.summary();
+    pending.validateEvidence();
+    require(live.seed==pending.seed && live.floor==pending.floor && live.id==pending.id &&
+            live.journey==pending.journey && live.account==pending.account && live.floorCount==pending.floorCount &&
+            live.pacing==pending.pacing && live.evidence==pending.evidence,
+            "Expedition snapshot does not match campaign checkpoint");
+    if(live.journey==Journey::Signal)
+        require(!s.surveyTutorial && !s.rescued && !pending.rescued && live.bossKilled==pending.bossKilled &&
+                live.startingContext==pending.startingContext &&
+                live.mechanicsFingerprint==pending.mechanicsFingerprint,"Invalid Signal checkpoint");
     require(s.arena.shopRoom>=-1&&s.arena.shopRoom<int(s.rooms.size()));
     for(const auto &r:s.arena.rooms)for(int p:r.passages)require(p>=0&&size_t(p)<s.arena.passages.size());
     for(const auto &p:s.arena.passages)for(int r:p.rooms)require(r>=0&&size_t(r)<s.rooms.size());
@@ -27,7 +37,7 @@ void archivePlateaus(Archive& ar,Options& o,Survey& survey){
     ar(o.enabled,o.automatic,o.limit,o.chance,o.gap,o.height,o.bridges,o.bridgeLimit,
        o.bridgeChance,o.maxLength,o.maxSlope,o.allow,o.weight,survey.occupants,survey.cover);
 }
-void restoreCanyon(Simulation &s,snapshot::Reader& in) {
+void restoreCanyon(Simulation &s,snapshot::Reader& in,Journey journey) {
     auto &saved=s.arena;
     using snapshot::require;
     require(!saved.canyon && saved.theme==MissionTheme::Canyon &&
@@ -53,26 +63,51 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in) {
         d.maxHalfTiles=s.roomMaxHalfTiles;
         require(d.minHalfTiles>=5&&d.maxHalfTiles<=10&&d.minHalfTiles<=d.maxHalfTiles);
     }
+    const auto expected=s.expedition.storyAt(s.floor,journey);
+    const bool bend=expected==StoryRoom::BlindBend;
+    const int site=s.storyRoomIndex();
+    if(journey==Journey::Signal) {
+        const auto count=std::count_if(saved.rooms.begin(),saved.rooms.end(),[](const auto &r){return r.story!=StoryRoom::None;});
+        require(count==int(expected!=StoryRoom::None) && (!count || (site>0 && saved.rooms[site].story==expected &&
+                !saved.rooms[site].secret && !saved.rooms[site].superSecret &&
+                (expected==StoryRoom::SignalMast)==(site==s.finalRoom()))),"Invalid Signal site. Save preserved.");
+        require(s.storyOpen==StoryRoom::None || (s.storyOpen==expected && s.room==site && s.storySeen()),
+                "Invalid open Signal page. Save preserved.");
+    }
+    const auto tagged=std::count_if(saved.rooms.begin(),saved.rooms.end(),[](auto &r){return r.story==StoryRoom::BlindBend;});
+    require(tagged==int(bend) && (!bend || (site>0 && saved.rooms[site].story==StoryRoom::BlindBend)),
+            "Missing or unexpected Blind Bend. Save preserved.");
     Arena layout;
-    if(in.offset<in.bytes.size()){
-        highRoutes::SurveyInputs inputs;
-        auto& options=d.landscape.plateaus;
+    const bool promoted=in.offset<in.bytes.size();
+    highRoutes::SurveyInputs inputs;
+    auto& options=d.landscape.plateaus;
+    if(promoted){
         archivePlateaus(in,options,inputs);
         require(options.enabled&&inputs.occupants.size()<=8192&&inputs.cover.size()<=8192);
 #define PLATEAU_OPTION(key, member, low, high, kind, label, units, group, help) require(int(options.member)>=low&&int(options.member)<=high);
 #include "overrides/PlateauOptions.inc"
 #undef PLATEAU_OPTION
+    }
+    if(promoted || bend) {
         // The original survey ran after room roles, flood zones and initial
         // locks were assigned. Bare junctions still have combat rooms where
         // services may have reserved a site, and live doors may be unlocked.
-        layout=Arena(saved.visualSeed,saved.theme,SnapshotAccess::river(s),s.surveyTutorial,
-                     s.expedition.storyAt(s.floor),s.expedition.roomsOnFloor(s.floor),d,saved.profile,
+        // The saved story tag identifies the reserved site even if an earlier
+        // candidate failed. Rebuild only birth roles, never current occupants.
+        do {
+            layout=Arena(saved.visualSeed,saved.theme,SnapshotAccess::river(s),s.surveyTutorial,
+                     s.expedition.storyAt(s.floor,journey),s.expedition.roomsOnFloor(s.floor),d,saved.profile,
                      s.sourceCombatRoom,s.roomHeartLayouts,s.sourceRoomLocks,s.roomProps.layouts,
                      s.sourceTreasureUpgrade?s.treasureCollectiblePool:-1,
                      s.sourceShopHeart&&s.sourceShopVariation&&matchesRecordedShop(saved.visualSeed,s.shopCollectiblePool),
                      s.sourceSecretRooms,s.sourceSuperSecretRooms,s.sourceSacrificeRooms,s.sourceFloorContents);
-        highRoutes::restore(layout,options,std::move(inputs));
-        require(highRoutes::get(layout)!=nullptr,"Missing plateau from saved survey");
+            require(layout.rooms.size()==saved.rooms.size());
+            ++d.bendAttempt;
+        } while(bend && layout.rooms[site].story!=StoryRoom::BlindBend);
+        if(promoted) {
+            highRoutes::restore(layout,options,std::move(inputs));
+            require(highRoutes::get(layout)!=nullptr,"Missing plateau from saved survey");
+        }
     }else{
         layout.visualSeed=saved.visualSeed;
         layout.theme=saved.theme;
@@ -92,6 +127,12 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in) {
     // All mutable objects including destroyed cover, gates and the player's
     // current vertical position remain the ones from the checkpoint.
     saved.canyon=std::move(layout.canyon);
+    if(bend) {
+        const auto marks=BlindBend::read(saved);
+        require(marks && marks->valid(saved,site),"Invalid Blind Bend placement. Save preserved.");
+        saved.rebuildWalls();
+        require(marks->valid(saved,site),"Blind Bend no longer accessible. Save preserved.");
+    }
 }
 // Presentation data is outside the gameplay archive. Cameras, replays and
 // combat snapshots never own a render clock.
@@ -160,12 +201,18 @@ std::unique_ptr<Simulation> loadCrossing(const std::filesystem::path &file,const
 std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,const BalancePreset &draft,const std::optional<BalancePreset> &next,HubKind hub,
                              std::optional<double> dust,bool fromHub) {
     const bool generated=run.arena.isCanyonFloor();
+    const auto summary=run.summary();
+    const bool signal=summary.journey==Journey::Signal;
+    if(signal) {
+        summary.validateEvidence();
+        snapshot::require(fromHub && hub==HubKind::Redstone && !run.surveyTutorial,"Invalid Signal origin");
+    }
     snapshot::require(!fromHub||generated);
     snapshot::require(generated||!run.arena.isCanyonJunction(),"Fixed canyon reviews support session saves only");
     applied.validate();draft.validate();if(next)next->validate();
     snapshot::Writer out;
     out.regenerateCanyon=generated;
-    out(std::string(fromHub?"ROUGHSHOD HUB CANYON 1":generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
+    out(std::string(signal?"ROUGHSHOD SIGNAL 1":fromHub?"ROUGHSHOD HUB CANYON 1":generated?"ROUGHSHOD CANYON 3":"DEATHWARD LIVE 1"),std::string(SnapshotSchema),std::string(ExpeditionBuild),
         run.content->fingerprint(),run.content->regularHealthMultiplier(),hub,applied,draft,next,run);
     if(generated){
         out(dust);
@@ -175,21 +222,24 @@ std::string encodeExpedition(const Simulation &run,const BalancePreset &applied,
 }
 ExpeditionSave decodeExpedition(const std::string &bytes,const RunSummary &pending,std::shared_ptr<const MechanicsLibrary> mechanics) {
     snapshot::Reader in(bytes);std::string magic,schema,build,fingerprint;in(magic,schema,build,fingerprint);
-    const bool fromHub=magic=="ROUGHSHOD HUB CANYON 1";
+    const bool signal=magic=="ROUGHSHOD SIGNAL 1";
+    const bool fromHub=signal||magic=="ROUGHSHOD HUB CANYON 1";
     const bool generated=fromHub||magic=="ROUGHSHOD CANYON 3";
     snapshot::require((generated||magic=="DEATHWARD LIVE 1")&&schema==SnapshotSchema&&build==ExpeditionBuild,
         "Expedition was saved by an incompatible game build. Save preserved; use its original build to continue.");
     snapshot::require(fingerprint==mechanics->fingerprint(),"Expedition mechanics have changed. Save preserved.");
+    snapshot::require(signal==(pending.journey==Journey::Signal),"Expedition belongs to a different journey");
     float health=1;in(health);snapshot::require(std::isfinite(health)&&health>=.05f&&health<=4);
     ExpeditionSave result;result.fromHub=fromHub;in(result.hub,result.applied,result.draft,result.next);
     snapshot::require(int(result.hub)>=0&&int(result.hub)<=int(HubKind::Redstone));
+    snapshot::require(!signal||result.hub==HubKind::Redstone,"Invalid Signal hub");
     result.applied.validate();result.draft.validate();if(result.next)result.next->validate();
     snapshot::require(result.applied.mechanicsFingerprint==fingerprint&&result.draft.mechanicsFingerprint==fingerprint);
     result.run=SnapshotAccess::empty();in(*result.run);
     if(generated)result.dust=readDust(in);
     result.run->content=mechanics->withRegularHealthMultiplier(health);
     validate(*result.run,pending);
-    if(generated)restoreCanyon(*result.run,in);
+    if(generated)restoreCanyon(*result.run,in,pending.journey);
     in.end();
     snapshot::require(result.run->validCanoeTrip(),"Invalid canoe trip");
     SnapshotAccess::rebuild(*result.run);

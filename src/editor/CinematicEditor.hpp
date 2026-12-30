@@ -32,7 +32,7 @@ class CinematicEditor {
     static std::filesystem::path openingDirectory();
     bool openingRequested = false, storyFinished = false, storyCancelled = false;
     void playStory(bool rewind = true);
-    void playIntro(bool rewind = true);
+    void playIntro(bool rewind = true, bool graduate = false);
     void previewDestination();
     bool screening() const { return screening_; }
     bool runtimeIntro() const { return runtimeIntro_; }

@@ -22,8 +22,11 @@ class FrontEnd {
     std::optional<SaveSlot> launch;
     AudioSettings audioSettings;
     VisualSettings visualSettings;
+    Journey newJourney = Journey::Legacy;
     bool quit = false;
   private:
+    bool showTrain_ = false;
+    bool offersTrain() const;
     SaveSlots store_;
     std::array<SaveSlot, SaveSlots::Count> slots_;
     std::filesystem::path audioFile_, visualFile_;

@@ -1,4 +1,5 @@
 #include "world/SaveSlots.hpp"
+#include "persistence/ExpeditionSave.hpp"
 #include <stdexcept>
 
 namespace dw {
@@ -18,7 +19,22 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
         result.opening = stage == ArrivalStage::None && data.liveExpedition.empty();
         result.interrupted = data.pending.has_value() && data.liveExpedition.empty();
         result.expeditions = data.history.size();
+        result.journey = data.world.journey();
+        if(result.journey==Journey::Signal) {
+            result.chapter = SignalExpeditionTitle;
+            result.detail = data.pending ? "Resume floor "+std::to_string(data.pending->floor+1)+
+                " / "+std::to_string(data.pending->floorCount) : result.opening ? "Westbound" :
+                stage==ArrivalStage::Station ? "Ask the conductor" :
+                stage==ArrivalStage::Lamp ? "Find Mrs. Pike" :
+                stage==ArrivalStage::Release ? "Talk to Lt. Mercer" :
+                stage==ArrivalStage::ReportSignal ? "Tell Mrs. Pike" :
+                stage==ArrivalStage::CorrectSketch ? "Check the sketch" :
+                stage==ArrivalStage::RecognisePump ? "Show Eleanor the pump" :
+                stage==ArrivalStage::EleanorReady ? "Eleanor ready" : "Caleb Rourke at the gate";
+            return result;
+        }
         switch (stage) {
+        default: throw std::runtime_error("Invalid stage for the original journey");
         case ArrivalStage::None: result.chapter = "Westbound"; result.detail = "Aboard the evening train"; break;
         case ArrivalStage::Conductor: result.chapter = "An unexpected stop"; result.detail = "Speak to the conductor"; break;
         case ArrivalStage::Tent: result.chapter = "Shelter for the night"; result.detail = "Find your tent in the camp"; break;
@@ -44,13 +60,22 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
     }
     return result;
 }
-SaveSlot SaveSlots::start(size_t slot) const {
+SaveSlot SaveSlots::start(size_t slot, Journey journey) const {
     const auto info = inspect(slot);
     if (info.state == SlotState::Unavailable) throw std::runtime_error(info.error);
     if (info.state == SlotState::Empty) {
         CampaignStore campaign(info.file);
-        campaign.setFlag("journey.started", true);
+        campaign.startJourney(journey);
+        return inspect(slot);
     }
-    return inspect(slot);
+    if(info.journey!=journey)throw std::runtime_error("Slot belongs to a different journey. Save preserved.");
+    if(journey==Journey::Signal && !info.opening) {
+        // Only a selected slot pays for reconstruction. Browsing stays read-only.
+        CampaignStore campaign(info.file);
+        if(campaign.data().world.journey()!=journey)
+            throw std::runtime_error("Selected journey changed. Save preserved.");
+        if(campaign.data().pending)decodeExpedition(campaign.data().liveExpedition,*campaign.data().pending);
+    }
+    return info;
 }
 }

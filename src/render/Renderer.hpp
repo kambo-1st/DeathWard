@@ -75,7 +75,7 @@ class Renderer {
     }
     void drawWorld(const Simulation &run, const Camera3D &camera, bool collisions, EntityId hoveredEnemy = 0,
                    float deathTime = 0, float sandstorm = 0, bool visualHelpers = false,
-                   double dustTime = 0, double sceneTime = 0);
+                   double dustTime = 0, double sceneTime = 0, bool mastFlash = false);
     void unload() {
         trailer_.stop();
         if (surveyTexture_.id) UnloadTexture(surveyTexture_);
@@ -173,6 +173,8 @@ class Renderer {
     Action buildStrip(const Game &game);
     Action buildDetails(const Game &game);
     Action hub(const Game &game);
+    void signalSketch(float y,bool corrected=false,float move=1) const;
+    void signalExchange(float seconds) const;
     Action questUI(const Game &game);
     Action expedition(const Game &game);
     Action exhibitionPanel(const Game &game);

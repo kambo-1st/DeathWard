@@ -2,7 +2,9 @@
 #include "world/SaveSlots.hpp"
 #include <chrono>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 using namespace dw;
 void check(bool ok,const char *why){if(!ok)throw std::runtime_error(why);}
 std::string bytes(const std::filesystem::path &p){std::ifstream f(p,std::ios::binary);return {std::istreambuf_iterator<char>(f),{}};}
@@ -38,7 +40,161 @@ void inheritedMotion(const BalancePreset &preset) {
     exercise(&Enemy::brain);
     std::cout<<"PASS five controllers retain all eight inherited movement fields\n";
 }
+template<class F> void mustReject(F action,const char *why) {
+    try {action();}catch(const std::exception &){return;}
+    throw std::runtime_error(why);
+}
+void journeySaves(const std::filesystem::path &root) {
+    SaveSlots slots(root/"journeys");
+    BalancePreset preset;
+    preset.mechanicsFingerprint=defaultMechanics()->fingerprint();
+    const ExpeditionPlan plan(3,false,WitnessAccount::Rourke);
+    auto canyon=[&](const Campaign &campaign,int floor) {
+        return Simulation(plan.seed,campaign.pending?campaign.pending->id:campaign.nextRunId,campaign.world,
+            MissionTheme::Canyon,true,false,plan.account,floor,plan.pacing,defaultMechanics(),1.1f,7,9,1,
+            true,1,true,true,true,true,true,true,1,1,{},{},true,25,{},true,true,true,true,false,false,plan.roomsOnFloor(floor));
+    };
+    auto encode=[&](const Simulation &run) {
+        return encodeExpedition(run,preset,preset,{},HubKind::Redstone,{},true);
+    };
+    CampaignStore legacy(slots.start(0).file);
+    auto old=canyon(legacy.data(),0);
+    old.evidence.push_back({StoryRoom::SurveyCamp,plan.account,0,plan.floorSeed(0)});
+    legacy.begin(plan.seed,RourkeExpeditionTitle);
+    const auto oldLive=encode(old);
+    legacy.checkpoint(old.summary(),oldLive);
+    CampaignStore reopened(slots.start(0).file);
+    auto resume=decodeExpedition(reopened.data().liveExpedition,*reopened.data().pending);
+    check(resume.fromHub && resume.run->evidence==old.evidence && encode(*resume.run)==oldLive,"legacy live testimony resumes exactly");
+    reopened.resolve(old.summary(),EndReason::Death);
+    check(CampaignStore(legacy.path()).data().history.back().evidence==old.evidence,"legacy failed pages persist");
+    legacy=CampaignStore(legacy.path());
+    legacy.begin(plan.seed,SignalExpeditionTitle);
+    check(legacy.data().pending->journey==Journey::Legacy && legacy.data().pending->account==WitnessAccount::None,
+          "title alone never selects rescue");
+
+    CampaignStore signal(slots.start(1,Journey::Signal).file);
+    auto run=canyon(signal.data(),0);
+    const auto first=encode(run),opening=bytes(signal.path());
+    mustReject([&]{signal.begin(plan.seed,RourkeExpeditionTitle);},"pending-only rescue accepted");
+    mustReject([&]{signal.beginSignal(run.summary(),oldLive);},"legacy snapshot accepted as rescue");
+    auto temp=signal.path();temp+=".tmp";
+    std::filesystem::create_directory(temp);
+    mustReject([&]{signal.beginSignal(run.summary(),first);},"blocked departure succeeded");
+    check(bytes(signal.path())==opening && !signal.data().pending && signal.data().nextRunId==1,"failed departure consumed an ID");
+    std::filesystem::remove(temp);
+    signal.beginSignal(run.summary(),first);
+    const auto slot=slots.start(1,Journey::Signal);
+    check(!slot.opening && !slot.interrupted && slot.journey==Journey::Signal && slot.chapter==SignalExpeditionTitle,
+          "selected Signal checkpoint reopens as a live run");
+    const auto durable=bytes(signal.path());
+    mustReject([&]{signal.recover();},"Signal treated as interrupted");
+    mustReject([&]{signal.checkpoint(run.summary());},"empty checkpoint replaced Signal");
+    mustReject([&]{signal.resolve(run.summary(),EndReason::Victory);},"Signal entered legacy settlement");
+    for(int field=0;field<5;++field) {
+        auto wrong=run.summary();
+        switch(field) {
+        case 0:++wrong.id;break;
+        case 1:++wrong.seed;break;
+        case 2:wrong.journey=Journey::Legacy;break;
+        case 3:wrong.account=WitnessAccount::Eleanor;break;
+        case 4:wrong.evidence.push_back({StoryRoom::SignalCamp,plan.account,0,plan.floorSeed(0)});break;
+        }
+        mustReject([&]{signal.checkpoint(wrong,first);},"changed pending identity or evidence accepted");
+    }
+    check(bytes(signal.path())==durable,"invalid checkpoint replaced durable bytes");
+
+    // These are archive fixtures only. No observation interaction is simulated.
+    auto last=canyon(signal.data(),plan.floorCount-1);
+    for(int floor=0;floor<plan.floorCount;++floor) {
+        auto site=plan.storyAt(floor,Journey::Signal);
+        if(site!=StoryRoom::None)last.evidence.push_back({site,plan.account,floor,plan.floorSeed(floor)});
+    }
+    check(last.evidence.size()==4 && last.evidence[1].room==StoryRoom::BlindBend &&
+          last.evidence.back().room==StoryRoom::SignalMast,"distinct Signal schedule");
+    const auto saved=encode(last);
+    // Block the replacement itself, after the temporary file can be written.
+    const auto previous=root/"before-replace.save";
+    std::filesystem::rename(slot.file,previous);
+    std::filesystem::create_directory(slot.file);
+    mustReject([&]{signal.checkpoint(last.summary(),saved);},"replacement over a directory succeeded");
+    check(std::filesystem::is_regular_file(temp) && signal.data().liveExpedition==first,
+          "failed replacement advanced in-memory state");
+    std::filesystem::remove(slot.file);
+    std::filesystem::rename(previous,slot.file);
+    check(bytes(slot.file)==durable,"previous snapshot changed during failed replacement");
+    signal.checkpoint(last.summary(),saved);
+    mustReject([&]{signal.checkpoint(run.summary(),first);},"stale checkpoint erased later progress");
+    CampaignStore loaded(slot.file);
+    auto live=decodeExpedition(loaded.data().liveExpedition,*loaded.data().pending);
+    check(live.fromHub && live.hub==HubKind::Redstone && live.run->evidence==last.evidence &&
+          encode(*live.run)==saved && loaded.data().nextRunId==2,"Signal pages and live archive round trip");
+    for(size_t i=0;i<last.evidence.size();++i) {
+        auto mixed=last.summary();
+        mixed.evidence[i].room=plan.storyAt(mixed.evidence[i].floor);
+        mustReject([&]{mixed.validateEvidence();},"legacy page accepted");
+    }
+    auto bad=last.summary();
+    bad.evidence[1]=bad.evidence.front();
+    mustReject([&]{bad.validateEvidence();},"duplicate page accepted");
+    bad=last.summary();++bad.evidence.front().floorSeed;
+    mustReject([&]{bad.validateEvidence();},"wrong floor seed accepted");
+
+    const auto atMast=bytes(slot.file);
+    mustReject([&]{loaded.resolve(last.summary(),EndReason::Victory);},"four pages alone won");
+    last.finishDebug(true);
+    mustReject([&]{loaded.resolve(last.summary(),EndReason::Victory);},"debug victory settled");
+    mustReject([&]{loaded.setFlag("signal.answered",true);},"lamp before victory");
+    check(bytes(slot.file)==atMast,"prior save preserved");
+
+    // Staged failed trip. No rescue or new story credit on loss, even with a full notebook.
+    auto loss=last.summary();
+    ++loss.seed;
+    mustReject([&]{loaded.resolve(loss,EndReason::Retreat);},"wrong trip settled");
+    loss=last.summary();
+    loss.evidence.clear();
+    mustReject([&]{loaded.resolve(loss,EndReason::Death);},"lost checkpoint observations");
+    loss=last.summary();
+    loss.moneyCollected=7;loss.moneySpent=2;loss.donationBank=2;
+    const auto wallet=loaded.data().world.money;
+    loaded.resolve(loss,EndReason::Retreat);
+    const auto settled=bytes(slot.file);
+    loaded.resolve(loss,EndReason::Retreat);
+    CampaignStore returned(slot.file);
+    check(bytes(slot.file)==settled && !returned.data().pending && returned.data().liveExpedition.empty() &&
+          returned.data().history.size()==1 && returned.data().history.front().evidence==loss.evidence &&
+          returned.data().world.money==wallet+5 && returned.data().world.donationBank==2 &&
+          returned.data().world.completed==0 && !returned.data().world.flags.contains("redstone.rourke_returned"),
+          "Signal retreat settles once without awarding story completion");
+
+    // Replace only the quoted live field in a disposable copy. Recompute the
+    // outer checksum so rejection has to come from journey/snapshot validation.
+    std::ostringstream field;field<<std::quoted(first)<<'\n';
+    check(durable.ends_with(field.str()),"live field located");
+    const size_t start=durable.find('\n')+1;
+    const auto prefix=durable.substr(start,durable.size()-field.str().size()-start);
+    for(int fault=0;fault<5;++fault) {
+        auto broken=first;
+        const auto schema=8+std::string("ROUGHSHOD SIGNAL 1").size()+8;
+        if(fault==0)broken.clear();
+        if(fault==1)broken.resize(first.size()/2);
+        if(fault==2)broken.at(schema)^=1;
+        if(fault==3)broken.at(schema+64+8)^=1;
+        if(fault==4)broken=oldLive;
+        std::ostringstream payload;payload<<prefix<<std::quoted(broken)<<'\n';
+        uint64_t hash=14695981039346656037ULL;
+        for(unsigned char c:payload.str())hash=(hash^c)*1099511628211ULL;
+        std::ofstream(slots.path(2),std::ios::binary)<<"DEATHWARD 16 "<<hash<<'\n'<<payload.str();
+        const auto original=bytes(slots.path(2));
+        check(!slots.inspect(2).interrupted,"damaged rescue offered as interrupted");
+        mustReject([&]{slots.start(2,Journey::Signal);},"damaged rescue opened");
+        mustReject([&]{CampaignStore(slots.path(2)).recover();},"damaged rescue settled");
+        check(bytes(slots.path(2))==original,"damaged rescue overwritten");
+    }
+    std::cout<<"PASS legacy and Signal hub archives, atomic departure, page isolation and damaged save preservation\n";
+}
 int main(){const auto root=std::filesystem::temp_directory_path()/("dw-live-save-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));try{
+    journeySaves(root);
     BalancePreset p;p.mechanicsFingerprint=defaultMechanics()->fingerprint();p.regularHealthMultiplier=.75f;
     inheritedMotion(p);
     auto draft=p;draft.roomSizeScale=1.01f;std::optional<BalancePreset> next=draft;

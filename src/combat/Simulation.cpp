@@ -1,4 +1,6 @@
 #include "world/plateau/Surface.hpp"
+#include "world/BlindBend.hpp"
+#include "combat/Navigation.hpp"
 #include "world/CanyonAppearance.hpp"
 #include "world/FlightNavigation.hpp"
 #include "world/SourceRecordedShop.hpp"
@@ -30,11 +32,40 @@
 #include <stdexcept>
 
 namespace dw {
+namespace {
+// Use the original objective wherever it has a dry, unobstructed approach.
+// Only the marker moves. Do not reroll a room or move a reward or canoe.
+void placeSignalMarker(Arena &arena,int index) {
+    auto &room=arena.rooms.at(index);
+    const auto &mesh=*arena.canyon->basin();
+    auto accept=[&](Vector3 p) {
+        const auto h=mesh.crossing->floor(p,.48f);
+        if(!h)return false;
+        p.y=*h+.85f;
+        if(!mesh.insideSurvey(p)||mesh.nearWater(p)||arena.roomAt(p)!=index||arena.blocked(p,.55f))return false;
+        for(const auto &route:mesh.canoes)for(const auto &end:route.stops)
+            if(end.room==index && planarDistance(p,end.shore)<5.f)return false;
+        for(int link:room.passages)
+            if(planarDistance(p,arena.doorApproach(link,arena.passages[link].rooms[0]==index?0:1))<3.f)return false;
+        if(room.story==StoryRoom::SignalMast &&
+            (planarDistance(p,arena.exit)<5.5f||planarDistance(p,room.reward)<5.3f||planarDistance(p,room.center)<4.f))return false;
+        if(!arena.clear(room.center,p,.48f)&&arena.path(room.center,p,.48f).empty())return false;
+        room.objective=p;
+        return true;
+    };
+    if(accept(room.objective))return;
+    for(float radius:{5.6f,6.f,6.6f,4.f,3.f,2.f})
+        for(int n=0;n<24;++n)
+            if(accept(add(room.center,rotateY({radius,0,0},n*Pi/12))))return;
+    throw std::runtime_error(std::string("No clear inspection point at ")+storyRoomName(room.story));
+}
+}
 Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, MissionTheme theme,
                        bool canyonRiver, bool tutorial, WitnessAccount account, int level, ExpeditionPacing pacing, std::shared_ptr<const MechanicsLibrary> library, float requestedRoomScale, int roomMinimum, int roomMaximum, float requestedRouteScale, bool requestedSourceRoom, int requestedHeartLayouts, bool requestedCoins, bool requestedRoomLocks, bool requestedTreasureUpgrade, bool requestedShopHeart, bool requestedShopKey, bool requestedShopVariation, int requestedCollectiblePool, int requestedTreasurePool, MonstroTuning requestedMonstro,DukeTuning requestedDuke,bool requestedSeededBosses,int requestedBossReward,RoomPropsTuning requestedProps,bool requestedSecretRooms,bool requestedSuperSecretRooms,bool requestedSacrificeRooms,bool requestedSourceFloor,bool canyonJunction,bool canyonCrossing,int canyonRooms,int elevatedRoomPercent,
-                       CanyonLandscape landscape)
+                       CanyonLandscape landscape,size_t bendAttempt)
     : content(library ? std::move(library) : defaultMechanics()), expedition(seed,tutorial,account,pacing),floor(level),roomSizeScale(requestedRoomScale),routeLengthScale(requestedRouteScale),sourceRoomLocks(requestedRoomLocks),sourceTreasureUpgrade(requestedTreasureUpgrade),monstroTuning(requestedMonstro),dukeTuning(requestedDuke),bossRewardItem(requestedBossReward),roomProps(requestedProps),seededBosses(requestedSeededBosses),treasureCollectiblePool(requestedTreasurePool),sourceShopHeart(requestedShopHeart),sourceShopKey(requestedShopKey),sourceShopVariation(requestedShopVariation),shopCollectiblePool(requestedCollectiblePool),sourceSecretRooms(requestedSecretRooms),sourceSuperSecretRooms(requestedSuperSecretRooms),sourceFloorContents(requestedSourceFloor),sourceSacrificeRooms(requestedSacrificeRooms),sourceCombatRoom(requestedSourceRoom),roomHeartLayouts(requestedHeartLayouts),roomMinHalfTiles(roomMinimum),roomMaxHalfTiles(roomMaximum),
-      arena(expedition.floorSeed(level), theme, canyonRiver, tutorial, expedition.storyAt(level),
+      arena(expedition.floorSeed(level), theme, canyonRiver, tutorial,
+            expedition.storyAt(level,world.journey()),
             expedition.roomsOnFloor(level),[&]{auto dimensions=expedition.dimensionsOnFloor(level);
                 dimensions.roomSizeScale=roomSizeScale;dimensions.routeLengthScale=routeLengthScale;
                 dimensions.canyonJunction=canyonJunction||canyonCrossing||canyonRooms;
@@ -42,6 +73,7 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
                 dimensions.canyonRooms=canyonRooms;
                 dimensions.elevatedRoomPercent=elevatedRoomPercent;
                 dimensions.landscape=landscape;
+                dimensions.bendAttempt=bendAttempt;
                 if(roomMinHalfTiles||roomMaxHalfTiles) {
                     if(roomMinHalfTiles<5||roomMaxHalfTiles<roomMinHalfTiles||roomMaxHalfTiles>10)
                         throw std::invalid_argument("Room range must be 10-20 tiles, minimum no larger than maximum");
@@ -118,7 +150,30 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
     }
     enterRoom(0);
     if(landscape.plateaus.enabled && arena.isCanyonFloor()) highRoutes::generate(*this);
+    const auto scheduled=expedition.storyAt(floor,world.journey());
+    if(world.journey()==Journey::Signal && arena.isCanyonFloor() &&
+       scheduled!=StoryRoom::None && scheduled!=StoryRoom::BlindBend)
+        placeSignalMarker(arena,storyRoomIndex());
+    if(scheduled==StoryRoom::BlindBend) {
+        if(!arena.isCanyonFloor())throw std::runtime_error("Blind Bend requires a generated canyon");
+        // The story tag reserves the room before services and dressing. Only
+        // commit the solid after spawns, pickups and any raised routes exist.
+        if(!BlindBend::place(*this,storyRoomIndex())) {
+            // Repeat from pristine inputs, including the original random streams.
+            // Arena bounds this search by the number of eligible rooms.
+            auto next=std::make_unique<Simulation>(seed,runId,world,theme,canyonRiver,tutorial,account,level,pacing,
+                content,requestedRoomScale,roomMinimum,roomMaximum,requestedRouteScale,requestedSourceRoom,
+                requestedHeartLayouts,requestedCoins,requestedRoomLocks,requestedTreasureUpgrade,requestedShopHeart,
+                requestedShopKey,requestedShopVariation,requestedCollectiblePool,requestedTreasurePool,requestedMonstro,
+                requestedDuke,requestedSeededBosses,requestedBossReward,requestedProps,requestedSecretRooms,
+                requestedSuperSecretRooms,requestedSacrificeRooms,requestedSourceFloor,canyonJunction,canyonCrossing,
+                canyonRooms,elevatedRoomPercent,landscape,bendAttempt+1);
+            *this=std::move(*next);
+            return;
+        }
+    }
     if(surveyTutorial)announce("THE LOST SURVEY / One floor. Recover Bell's records and return to Fort Mercy.",6);
+    else if(world.journey()==Journey::Signal)announce(scheduled==StoryRoom::None?"Find the next exit.":storyRoomName(scheduled),3);
     else if(testimony())announce(std::string(accountName(expedition.account))+" / Follow his route; examine what remains.",6);
 
 }
@@ -127,12 +182,26 @@ int Simulation::storyRoomIndex() const {
     return -1;
 }
 bool Simulation::storySeen() const {
-    const auto expected=expedition.storyAt(floor);
+    const auto expected=expedition.storyAt(floor,startingWorld_.journey());
     return expected==StoryRoom::None||std::any_of(evidence.begin(),evidence.end(),[&](const auto &e) {
         return e.floor==floor&&e.floorSeed==seed_&&e.account==expedition.account&&e.room==expected;
     });
 }
 bool Simulation::canUseFloorExit() const {
+    if(lastFloor() && startingWorld_.journey()==Journey::Signal) {
+        if(!arena.isCanyonFloor()||room!=finalRoom()||!roomClear||!bossKilled||
+           !rooms[room].cleared||!rooms[room].bossPaid||dead||player.totalHealth()<=0||
+           debugVictory_||debugScenario||powerupReview||expedition.account!=WitnessAccount::Rourke||
+           evidence.size()!=4)return false;
+        size_t i=0;
+        for(int level=0;level<=floor;++level) {
+            const auto site=expedition.storyAt(level,Journey::Signal);
+            if(site==StoryRoom::None)continue;
+            if(i>=evidence.size()||evidence[i++]!=StoryEvidence{site,expedition.account,level,expedition.floorSeed(level)})
+                return false;
+        }
+        return i==evidence.size();
+    }
     return (!arena.isCanyonJunction()||arena.isCanyonFloor())&&room==finalRoom()&&roomClear&&(!surveyTutorial||surveyRecovered)&&storySeen();
 }
 bool Simulation::canResizeRooms() const {
@@ -836,7 +905,9 @@ bool Simulation::useDoor(int passage, int side) {
         // Canyon navigation is an adaptation: an unusable crossing must not
         // consume a key or leave a half-applied unlock.
         auto opened=arena;opened.passages[size_t(passage)].locked=false;opened.rebuildWalls();
-        auto target=opened.doorApproach(passage,1-side);target.y=player.position.y;
+        auto target=opened.doorApproach(passage,1-side);
+        // Match requestMove. Across a canyon slope the far landing has its own elevation.
+        if(!opened.isCanyonCrossing())target.y=player.position.y;
         auto route=opened.path(player.position,target,.48f);
         if(route.empty()||distance(route.back(),target)>.05f) {
             announce("The passage is blocked. No key spent.",3);return false;
@@ -891,6 +962,10 @@ void Simulation::beginBossEncounter() {
         }
         announce(std::string(testimony()?accountName(expedition.account):arena.profile.name)+
                  " / "+(e->bossKind==BossKind::Isaac?content->monster(e->monster)->name:bossName(e->bossKind))+". "+bossHint(*e),6);return;
+    }
+    if(startingWorld_.journey()==Journey::Signal) {
+        announce(lastFloor()?"Defeat the guardian to reach the mast.":"Defeat the guardian to open the exit.",4);
+        return;
     }
     if(testimony()) {announce(std::string(accountName(expedition.account))+
         (lastFloor()?" / THE DRY CREEK. Clear the room, then examine the evidence.":" / Clear the final room to continue deeper."),6);return;}
@@ -1098,12 +1173,14 @@ void Simulation::interact() {
     if(canoeTrip || boardCanoe())return;
     cancelMove();
     const auto &site=arena.rooms[size_t(room)];
-    if(site.story!=StoryRoom::None&&roomClear&&distance(player.position,site.objective)<2.6f&&arena.sight(player.position,site.objective)) {
+    if(site.story==expedition.storyAt(floor,startingWorld_.journey()) && canExamineStory(*this)) {
         if(!storySeen()) {
             evidence.push_back({site.story,expedition.account,floor,seed_});
             audioCues.push(AudioCueKind::Pickup,site.objective);checkpointNeeded=true;
         }
-        storyOpen=site.story;return;
+        storyOpen=site.story;
+        if(startingWorld_.journey()==Journey::Signal)checkpointNeeded=true;
+        return;
     }
     if(surveyTutorial && room==finalRoom() && roomClear &&
        distance(player.position,surveyPosition())<2.6f && arena.sight(player.position,surveyPosition())) {
@@ -1124,8 +1201,10 @@ void Simulation::interact() {
         return;
     }
     if (canUseFloorExit() && distance(player.position, arena.exit) < 2.8f) {
-        if(lastFloor())finished=true;
-        else floorExitRequested=true;
+        if(lastFloor()) {
+            if(startingWorld_.journey()==Journey::Signal)rescued=true;
+            finished=true;
+        } else floorExitRequested=true;
         return;
     }
     if(room==finalRoom()&&roomClear&&!storySeen()&&distance(player.position,arena.exit)<2.8f) {
@@ -1156,10 +1235,17 @@ RunSummary Simulation::summary() const {
     s.id = runId_;
     s.seed = expedition.seed;
     s.floor=floor;s.floorCount=expedition.floorCount;s.pacing=expedition.pacing;s.account=expedition.account;s.evidence=evidence;
-    s.expedition = surveyTutorial?SurveyExpeditionTitle:testimony()?RourkeExpeditionTitle:missionTheme(arena.theme).title;
+    s.journey = startingWorld_.journey();
+    s.expedition = s.journey==Journey::Signal?SignalExpeditionTitle:
+                   surveyTutorial?SurveyExpeditionTitle:testimony()?RourkeExpeditionTitle:missionTheme(arena.theme).title;
     s.startingContext = CampaignStore::worldContext(startingWorld_);
     if(powerupReview)s.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";
     s.bossKilled = !surveyTutorial&&!testimony()&&bossKilled&&(lastFloor()||debugVictory_);
+    if(s.journey==Journey::Signal) {
+        s.bossKilled=lastFloor()&&bossKilled&&rooms[finalRoom()].bossPaid&&rooms[finalRoom()].cleared;
+        // Only the normal exit sets the Signal result. A reply is still a live page.
+        s.rescued=rescued&&finished&&canUseFloorExit()&&distance(player.position,arena.exit)<2.8f;
+    }
     s.surveyRecovered = surveyTutorial&&surveyRecovered;
     s.stats = stats;
     s.items = items;
@@ -1618,7 +1704,9 @@ void Simulation::updatePlayer(const Input &input, float dt) {
         if (!movePath_.empty() && interactOnArrival_ &&
             distance(player.position,arena.rooms[size_t(room)].kind==RoomKind::Power?rewardPosition(room):
                 arena.rooms[size_t(room)].kind==RoomKind::Shop?arena.rooms[size_t(room)].center:movePath_.back())<2.0f &&
-            arena.sight(player.position, movePath_.back())) {
+            arena.sight(player.position, movePath_.back()) &&
+            (arena.rooms[room].story!=StoryRoom::BlindBend ||
+             planarDistance(movePath_.back(),arena.rooms[room].objective)>.1f || canExamineStory(*this))) {
             interact();
         }
         while (!movePath_.empty() && (arena.isCanyonCrossing() ?

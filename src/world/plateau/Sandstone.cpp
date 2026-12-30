@@ -124,6 +124,10 @@ struct Carve {
             auto extent=sub(r.bounds.max,r.center);
             if(extent.x>0&&extent.z>0)clearings.push_back({r.center,extent.x,extent.z});
         }
+        // The west stair can meet a fork outside both room bounds. Keep its
+        // surveyed approach and steps clear of the neighbouring plateau bank.
+        if(m.crossing)for(auto p:m.crossing->branches[0])
+            if(p.z<=-CanyonCrossing::Ledge)clearings.push_back({p,1.6f,1.6f});
         const auto& g=m.surface;
         if(!m.waterCells.empty())for(int j=0;j<g.depth-1;++j)for(int i=0;i<g.width-1;++i){
             if(!m.waterCells[j*(g.width-1)+i])continue;

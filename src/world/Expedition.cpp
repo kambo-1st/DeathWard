@@ -92,14 +92,15 @@ uint64_t ExpeditionPlan::floorSeed(int floor) const {
     // Preserve the original first-floor layout of ordinary expeditions.
     return floor==0?seed:mix(seed+uint64_t(floor)*0x9e3779b97f4a7c15ULL);
 }
-StoryRoom ExpeditionPlan::storyAt(int floor) const {
+StoryRoom ExpeditionPlan::storyAt(int floor, Journey journey) const {
     // Only Rourke's first account is currently authored. Future accounts must
     // supply their own claims and schedule, never reuse his text as objective truth.
     if(account!=WitnessAccount::Rourke)return StoryRoom::None;
-    if(floor==0)return StoryRoom::SurveyCamp;
-    if(floor==floorCount/3)return StoryRoom::SplitRock;
-    if(floor==2*floorCount/3)return StoryRoom::RailwayCutting;
-    if(floor==floorCount-1)return StoryRoom::DryCreek;
+    const bool signal=journey==Journey::Signal;
+    if(floor==0)return signal?StoryRoom::SignalCamp:StoryRoom::SurveyCamp;
+    if(floor==floorCount/3)return signal?StoryRoom::BlindBend:StoryRoom::SplitRock;
+    if(floor==2*floorCount/3)return signal?StoryRoom::SignalCutting:StoryRoom::RailwayCutting;
+    if(floor==floorCount-1)return signal?StoryRoom::SignalMast:StoryRoom::DryCreek;
     return StoryRoom::None;
 }
 const char *accountName(WitnessAccount account) {
@@ -113,7 +114,11 @@ const char *accountName(WitnessAccount account) {
 }
 const char *storyRoomName(StoryRoom room) {
     switch(room) {
+    case StoryRoom::SignalCamp:
     case StoryRoom::SurveyCamp:return "Survey Camp";
+    case StoryRoom::BlindBend:return "Blind Bend";
+    case StoryRoom::SignalCutting:return "Old Railway Cutting";
+    case StoryRoom::SignalMast:return "Signal Mast";
     case StoryRoom::SplitRock:return "The Split Rock";
     case StoryRoom::RailwayCutting:return "Old Railway Cutting";
     case StoryRoom::DryCreek:return "The Dry Creek";
@@ -122,6 +127,10 @@ const char *storyRoomName(StoryRoom room) {
 }
 const char *storyClaim(StoryRoom room) {
     switch(room) {
+    case StoryRoom::SignalCamp:return "That was two days' riding for one day's pay.";
+    case StoryRoom::BlindBend:return "I was at the white stake. Bell was on the pump step. I saw him draw first.";
+    case StoryRoom::SignalCutting:return "That's the ruined homestead across the wash.";
+    case StoryRoom::SignalMast:return "Well, I'll be damned.";
     case StoryRoom::SurveyCamp:return "Rourke says Bell hired him to reach the northern survey line, against Lieutenant Mercer's objections.";
     case StoryRoom::SplitRock:return "Rourke says Bell carried an old military map marking a lost payroll wagon. He demanded a share of the money.";
     case StoryRoom::RailwayCutting:return "Rourke says Mercer fled before the shooting. He remembers only himself and Bell exchanging fire across the creek.";
@@ -131,6 +140,10 @@ const char *storyClaim(StoryRoom room) {
 }
 const char *storyObservation(StoryRoom room) {
     switch(room) {
+    case StoryRoom::SignalCamp:return "Bell crossed out the wagon road and drew a new trail uphill. I asked him for more money.";
+    case StoryRoom::BlindBend:return "From the step I can see the top of the rock. The stake's on the other side.";
+    case StoryRoom::SignalCutting:return "The crew's card says to answer with two flashes. Someone pencilled a patched roof beside it.";
+    case StoryRoom::SignalMast:return "Someone answered from the homestead. I can't cross the wash from here.";
     case StoryRoom::SurveyCamp:return "An abandoned camp contains survey pegs and a weathered route sketch. It establishes a stop along this route, not the party's motives.";
     case StoryRoom::SplitRock:return "The distinctive cleft matches the landmark Rourke described. No payroll cache or money has been recovered here.";
     case StoryRoom::RailwayCutting:return "Spent cartridges and rock impacts mark a firing position outside the duel route Rourke described. Their exact timing is unknown.";
@@ -140,6 +153,10 @@ const char *storyObservation(StoryRoom room) {
 }
 const char *storyQuestion(StoryRoom room) {
     switch(room) {
+    case StoryRoom::SignalCamp:return "Why did Bell change the route?";
+    case StoryRoom::BlindBend:return "What could I see from the stake?";
+    case StoryRoom::SignalCutting:return "Watch the patched roof when I signal from the mast.";
+    case StoryRoom::SignalMast:return "Was that extra flash Tom's?";
     case StoryRoom::SurveyCamp:return "Why did Bell choose this route? A camp does not establish a treasure hunt.";
     case StoryRoom::SplitRock:return "Did the map show payroll money, something else, or only what Rourke wanted to see?";
     case StoryRoom::RailwayCutting:return "Who fired from this position, and when? Rourke's account leaves it unexplained.";

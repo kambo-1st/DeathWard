@@ -7,6 +7,7 @@ using namespace dw;
 namespace {
 void check(bool ok,const std::string &message){if(!ok)throw std::runtime_error(message);}
 void pools() {
+    const auto shadow=parseItemKey("isaac:collectible:433");
     std::set<ItemKey> all;
     for(auto pool:{ItemPool::Armory,ItemPool::Shop,ItemPool::Boss,ItemPool::Bargain}) {
         std::set<ItemKey> seen;
@@ -17,15 +18,13 @@ void pools() {
         }
         for(const auto &item:defaultMechanics()->items())
             check(seen.contains(item.id)==(itemPoolWeight(pool,item.id)>0),"all eligible namespaced items represented");
+        check(seen.contains(shadow)==(pool==ItemPool::Bargain),"My Shadow stays exclusive to the historical bargain pool");
     }
-    // Skatole currently supplies only the Pooter reaction contract. Keep it
-    // outside rewards until its other fly effects are ported, and reject any
-    // accidental pool leak. H17's explicit-grant 1up dependency is also outside
-    // natural pools until item/reward distributions are selected.
-    const auto dependency=parseItemKey("isaac:collectible:9");
-    check(!all.contains(dependency),"unfinished Skatole dependency stays outside natural pools");
-    for(const auto &item:defaultMechanics()->items())
-        check(all.contains(item.id)==(item.id!=dependency&&item.id!=parseItemKey("isaac:collectible:11")),"all supported items obtainable across pools");
+    // The four legacy offer tables are separate from source treasure, shop,
+    // trinket and boss rewards, and from explicit grants such as 1up.
+    std::set<ItemKey> expected{shadow};
+    for(int id=0;id<int(ItemId::Count);++id)expected.emplace(ItemId(id));
+    check(all==expected,"legacy offers cover exactly the original powers and My Shadow");
     check(itemPoolWeights(ItemPool::Armory)!=itemPoolWeights(ItemPool::Shop)&&
           itemPoolWeights(ItemPool::Boss)!=itemPoolWeights(ItemPool::Bargain),"destinations have distinct weights and membership");
 }

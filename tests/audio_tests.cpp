@@ -271,6 +271,25 @@ void verify(bool noDevice) {
     frame.music=MusicScene::Silent;
     frame.camera.projection=CAMERA_ORTHOGRAPHIC;
     frame.player={};
+    // The Signal runs while the world is held behind a journal page.
+    frame.paused=true;
+    AudioSettings signal;
+    signal.music=signal.ambience=0;
+    AttachAudioMixedProcessor(meter);
+    for(auto kind:{AudioCueKind::Shutter,AudioCueKind::SignalReply}) {
+        const auto played=audio.played();
+        const std::array<AudioCue,1> flash{{{kind}}};
+        signal.muted=true;
+        audio.update(frame,signal,{},flash);
+        check(audio.played()==played,"muted signal is silent");
+        signal.muted=false;
+        const auto samples=nonzeroFrames.load();
+        audio.update(frame,signal,{},flash);
+        for(int i=0;i<20;++i){audio.update(frame,signal,{});wait();}
+        check(audio.played()==played+1&&nonzeroFrames>samples,"signal cue reaches the mixer over the journal");
+    }
+    DetachAudioMixedProcessor(meter);
+    frame.paused=false;
     const auto playedBefore=audio.played();
     std::array<AudioCue,2> pair{{{AudioCueKind::Shot},{AudioCueKind::EnemyShot}}};
     audio.update(frame,AudioSettings{},pair);

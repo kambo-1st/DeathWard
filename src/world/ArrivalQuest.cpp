@@ -10,6 +10,19 @@ constexpr const char *Flags[]={"redstone.arrived", "redstone.evening_conductor",
     "redstone.rourke_departed", "redstone.rourke_returned", "redstone.eleanor_response"};
 }
 ArrivalStage ArrivalQuest::stage(const WorldState &world) {
+    if(world.journey()==Journey::Signal) {
+        if(!world.flags.contains("signal.arrived"))return ArrivalStage::None;
+        if(world.flags.contains("signal.returned")) {
+            if(!world.flags.contains("signal.answered"))return ArrivalStage::ReportSignal;
+            if(!world.flags.contains("signal.corrected"))return ArrivalStage::CorrectSketch;
+            if(!world.flags.contains("signal.eleanor_ready"))return ArrivalStage::RecognisePump;
+            return ArrivalStage::EleanorReady;
+        }
+        if(world.flags.contains("signal.released"))return ArrivalStage::SignalGate;
+        if(!world.flags.contains("signal.crew"))return ArrivalStage::Station;
+        if(!world.flags.contains("signal.lesson"))return ArrivalStage::Lamp;
+        return ArrivalStage::Release;
+    }
     // Require the complete prefix; unrelated/debug flags cannot skip a conversation.
     int completed=0;
     for(const auto *flag:Flags) {
@@ -20,15 +33,55 @@ ArrivalStage ArrivalQuest::stage(const WorldState &world) {
     return ArrivalStage(completed);
 }
 void ArrivalQuest::begin(CampaignStore &campaign) {
-    if(stage(campaign.data().world)==ArrivalStage::None)campaign.setFlag(Flags[0],true);
+    const auto &world=campaign.data().world;
+    if(stage(world)==ArrivalStage::None)
+        campaign.setFlag(world.journey()==Journey::Signal?"signal.arrived":Flags[0],true);
 }
 void ArrivalQuest::advance(CampaignStore &campaign, ArrivalStage expected) {
     if(stage(campaign.data().world)!=expected)throw std::runtime_error("That quest action is no longer available.");
+    if(campaign.data().world.journey()==Journey::Signal) {
+        if(expected==ArrivalStage::Station)campaign.setFlag("signal.crew",true);
+        else if(expected==ArrivalStage::Lamp)campaign.setFlag("signal.lesson",true);
+        else if(expected==ArrivalStage::Release)campaign.setFlag("signal.released",true);
+        else if(expected==ArrivalStage::ReportSignal)campaign.setFlag("signal.answered",true);
+        else if(expected==ArrivalStage::CorrectSketch)campaign.setFlag("signal.corrected",true);
+        else if(expected==ArrivalStage::RecognisePump)campaign.setFlag("signal.eleanor_ready",true);
+        return;
+    }
     const int next=int(expected);
     if(next>0&&next<int(std::size(Flags)))campaign.setFlag(Flags[next],true);
 }
 std::vector<QuestLine> ArrivalQuest::dialogue(ArrivalStage at) {
     switch(at) {
+    case ArrivalStage::Station:return {
+        {"CONDUCTOR","Sand buried the tracks. Our crew went to clear them. Nobody came back."},
+        {"CONDUCTOR","Tom Pike took them supplies. His wife is by the lamp. Ask her."}};
+    case ArrivalStage::Lamp:return {
+        {"MRS. PIKE","The railway men answer a signal with two flashes. Watch."},
+        {"MRS. PIKE",Lesson},
+        {"MRS. PIKE","Best save the oil. Tell Lieutenant Mercer my husband's still out there."}};
+    case ArrivalStage::Release:return {
+        {"GRADUATE","Mrs. Pike says Tom's still out there. Why keep your guide under guard?"},
+        {"LT. MERCER","Caleb Rourke stands accused of murdering Silas Bell three days ago."},
+        {"CALEB ROURKE",Claim},
+        {"LT. MERCER","My patrol couldn't get through. Rourke, you know the upper trail. Will you come back?"},
+        {"CALEB ROURKE","I run, you call me a murderer. I come back, you tell them I came back."},
+        {"LT. MERCER","You're free until the hearing, Rourke. Get to the mast and signal the crew."}};
+    case ArrivalStage::SignalGate:return {{"THE SIGNAL",Objective}};
+    case ArrivalStage::ReportSignal:return {
+        {"MRS. PIKE","How many?"},
+        {"CALEB ROURKE","Two. Then one more."}};
+    case ArrivalStage::CorrectSketch:return {
+        {"CALEB ROURKE","Worst place in the canyon to stand guard. That white stake."},
+        {"GRADUATE","Why?"},
+        {"CALEB ROURKE","You can't see the pump step from there."},
+        {"GRADUATE","But you could?"},
+        {"CALEB ROURKE","..."},
+        {"CALEB ROURKE","I said I was near the stake."}};
+    case ArrivalStage::RecognisePump:return {
+        {"ELEANOR BELL","I know that pump. There's a footpath below the ridge."},
+        {"CALEB ROURKE","The ruined homestead's across the wash. I couldn't get across."},
+        {"ELEANOR BELL","I can take the path underneath. You can hear somebody up there as plain as I hear you."}};
     case ArrivalStage::Conductor:return {
         {"YOU","When will we be leaving? How long will it take to clear the tracks?"},
         {"CONDUCTOR","Probably tomorrow morning, if the wind lets up. The crew can't keep ahead of the sand tonight."},
@@ -85,7 +138,30 @@ std::optional<QuestMarker> ArrivalQuest::marker(const WorldState &world, const T
                                                const HubWorld &ground) const {
     const auto at=stage(world);
     QuestMarker result;
-    if(at==ArrivalStage::Conductor||at==ArrivalStage::MorningConductor) {
+    if(at==ArrivalStage::SignalGate) {
+        result={"CALEB ROURKE   /   THE SIGNAL",Objective,"Go to the gate",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::EleanorReady) {
+        result={"THE SIGNAL   /   COMPLETE","Eleanor is ready to leave. Rourke awaits his hearing.",
+                "Eleanor ready",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::ReportSignal||at==ArrivalStage::CorrectSketch||at==ArrivalStage::RecognisePump) {
+        const bool report=at==ArrivalStage::ReportSignal,sketch=at==ArrivalStage::CorrectSketch;
+        const auto id=report?"mrs-pike":sketch?"graduate":"story-wife";
+        const auto &cast=residents.residents();
+        auto actor=std::find_if(cast.begin(),cast.end(),[&](const auto &c){return c.definition.id==id;});
+        if(actor==cast.end())return {};
+        result={"CALEB ROURKE   /   FORT MERCY",
+                report?"Tell Mrs. Pike what you saw.":sketch?"Check the sketch with the graduate.":"Show Eleanor the pump on the sketch.",
+                report?"Mrs. Pike":sketch?"Graduate":"Eleanor Bell","!",actor->position,actor->position};
+    } else if(at==ArrivalStage::Station||at==ArrivalStage::Lamp||at==ArrivalStage::Release) {
+        const bool station=at==ArrivalStage::Station,lamp=at==ArrivalStage::Lamp;
+        const auto id=station?"quest-conductor":lamp?"mrs-pike":"lt-mercer";
+        const auto &cast=residents.residents();
+        auto actor=std::find_if(cast.begin(),cast.end(),[&](const auto &c){return c.definition.id==id;});
+        if(actor==cast.end())return {};
+        result={"GRADUATE   /   FORT MERCY",
+                station?"Ask the conductor why the train stopped.":lamp?"Ask Mrs. Pike about Tom.":"Take Mrs. Pike's message to Lt. Mercer.",
+                station?"Conductor":lamp?"Mrs. Pike":"Lt. Mercer","!",actor->position,actor->position};
+    } else if(at==ArrivalStage::Conductor||at==ArrivalStage::MorningConductor) {
         result={at==ArrivalStage::Conductor?"STRANDED AT FORT MERCY":"STILL NO DEPARTURE",
                 at==ArrivalStage::Conductor?"Ask the conductor when the train will leave.":"Ask the conductor about today's departure.",
                 "Talk to conductor","!",conductor.position,conductor.position};

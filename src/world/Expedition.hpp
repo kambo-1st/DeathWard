@@ -6,7 +6,10 @@
 
 namespace dw {
 enum class WitnessAccount { None, Rourke, Eleanor, Mercer, Cole };
-enum class StoryRoom { None, SurveyCamp, SplitRock, RailwayCutting, DryCreek };
+enum class Journey { Legacy, Signal };
+// Persistent page IDs. The investigation retains 1–4, even at shared sites.
+enum class StoryRoom { None, SurveyCamp, SplitRock, RailwayCutting, DryCreek,
+                       SignalCamp = 5, BlindBend, SignalCutting, SignalMast };
 enum class ExpeditionPacing { Growing, Classic, ShortCorridors, SmallRooms, Compact };
 const char *expeditionPacingName(ExpeditionPacing pacing);
 ExpeditionPacing nextExpeditionPacing(ExpeditionPacing pacing);
@@ -51,6 +54,7 @@ struct FloorDimensions {
     int canyonRooms = 0; // Positive counts include both occupied mesas.
     int elevatedRoomPercent = 100;
     CanyonLandscape landscape;
+    size_t bendAttempt = 0; // Index into this floor's public story sites, never a layout retry.
 };
 const char *accountName(WitnessAccount account);
 const char *storyRoomName(StoryRoom room);
@@ -71,7 +75,7 @@ struct ExpeditionPlan {
     FloorDimensions dimensionsOnFloor(int floor) const;
     FloorProfile profileOnFloor(int floor) const;
     BossKind bossOnFloor(int floor) const;
-    StoryRoom storyAt(int floor) const;
+    StoryRoom storyAt(int floor, Journey journey = Journey::Legacy) const;
 };
 struct StoryEvidence {
     StoryRoom room = StoryRoom::None;

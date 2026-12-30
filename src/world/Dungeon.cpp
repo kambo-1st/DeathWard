@@ -114,7 +114,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
             // Evidence must be accessible without opening a mine or spending
             // a key. The final Dry Creek clue belongs in the guardian room.
             int chosen=roomCount()-1;
-            if(story!=StoryRoom::DryCreek) {
+            if(story!=StoryRoom::DryCreek && story!=StoryRoom::SignalMast) {
                 std::vector<int> sites;
                 for(int i=1;i<roomCount()-1;++i) {
                     const auto &r=rooms[size_t(i)];
@@ -123,7 +123,11 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
                 }
                 if(sites.empty())throw std::runtime_error("No public clearing for the evidence");
                 Random placement(seed^0x53544f5259524f4fULL);
-                chosen=sites[placement.bounded(uint32_t(sites.size()))];
+                const auto first=placement.bounded(uint32_t(sites.size()));
+                const auto attempt=story==StoryRoom::BlindBend?dimensions.bendAttempt:0;
+                if(attempt>=sites.size())
+                    throw std::runtime_error("No safe Blind Bend placement on floor seed "+std::to_string(seed));
+                chosen=sites[(first+attempt)%sites.size()];
             }
             rooms[size_t(chosen)].story=story;
         }
@@ -732,9 +736,12 @@ void Arena::dressStoryRoom() {
         };
         std::vector<std::pair<StoryPropKind,Vector3>> props;
         switch(room.story) {
+        case StoryRoom::SignalCamp:
         case StoryRoom::SurveyCamp:props={{StoryPropKind::Cart,{2.8f,1.8f,4.f}},{StoryPropKind::Crate,{1.1f,.8f,1.1f}}};break;
         case StoryRoom::SplitRock:props={{StoryPropKind::SplitRock,{4.f,2.8f,2.4f}}};break;
+        case StoryRoom::SignalCutting:
         case StoryRoom::RailwayCutting:props={{StoryPropKind::Rail,{3.4f,.16f,6.f}},{StoryPropKind::Timber,{1.4f,.65f,2.4f}}};break;
+        case StoryRoom::SignalMast:
         case StoryRoom::DryCreek:props={{StoryPropKind::Crate,{1.2f,.65f,1.2f}}};break;
         default:break;
         }
@@ -801,10 +808,12 @@ Vector3 Arena::doorApproach(int passage, int side) const {
         }
     }
     auto point=add(at,mul(unit(sub(rooms[size_t(p.rooms[size_t(side)])].center,at)),2));
-    if(isCanyonFloor() && !p.locked && rooms[p.rooms[0]].center.y<1.1f && rooms[p.rooms[1]].center.y<1.1f) {
-        // A winding trail can place its gate farther out than the nominal
-        // .65 margin. End the walk past the 1.1 room-entry threshold even
-        // after the last .04 of a click path is consumed.
+    const int other=p.rooms[1-side];
+    if(isCanyonFloor() && !p.locked && rooms[p.rooms[side]].center.y<1.1f &&
+       (rooms[other].center.y<1.1f || (routes && routes->lifted(other)))) {
+        // Winding trails can put gates beyond the usual .65 margin, including
+        // at the foot of a plateau. Allow for the final .04 of a click path
+        // so the walk still crosses the 1.1 room-entry threshold.
         const auto &bounds=rooms[p.rooms[side]].bounds;
         point.x=std::clamp(point.x,bounds.min.x+1.2f,bounds.max.x-1.2f);
         point.z=std::clamp(point.z,bounds.min.z+1.2f,bounds.max.z-1.2f);

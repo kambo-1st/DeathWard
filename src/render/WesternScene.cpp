@@ -1,3 +1,4 @@
+#include "world/BlindBend.hpp"
 #include "world/plateau/Surface.hpp"
 #include "render/CanyonSlope.hpp"
 #include "render/WesternScene.hpp"
@@ -365,10 +366,13 @@ void WesternScene::prepare(const Arena &arena) {
             }
         }
         allPlacements_ = std::move(placements_);
+        const auto bend=BlindBend::read(arena);
+        const Box reserved=bend?bend->reservation():Box{};
         applyVegetationDensity();
         canyonProps_.clear();
         if (arena.isCanyonFloor() && canyonAppearance_ && canyonAppearance_->parameters.enabled) {
             std::vector<Box> scenery;
+            if(bend)scenery.push_back(reserved);
             for (const auto &p : placements_)
                 if (!isCrown(p.asset) && p.bounds.min.y <= 2.9f && p.bounds.max.y >= .245f)
                     scenery.push_back(p.bounds);
@@ -406,6 +410,23 @@ void WesternScene::prepare(const Arena &arena) {
         }
         if(auto* routes=highRoutes::get(arena)){
             groundPlateauProps(*routes,*canyonAppearance_,allPlacements_);
+            applyVegetationDensity();
+        }
+        // Junction generation skips the legacy story-prop pass. Structural
+        // cover must follow collision bounds, never a scenery-only height shift.
+        if(bend) {
+            // Remove only local cosmetic dressing after all density rolls.
+            // Structural cover is drawn and picked at its exact collision faces.
+            const auto *routes=highRoutes::get(arena);
+            std::erase_if(allPlacements_,[&](const WesternPlacement &p){
+                if(routes && routes->hasSolid(mul(add(p.bounds.min,p.bounds.max),.5f)))return false;
+                return (p.decorationRoom>=0 || isVegetation(p.asset)) && overlaps(p.bounds,reserved);
+            });
+            applyVegetationDensity();
+        } else if (loaded() && arena.isCanyonJunction() && !arena.storyProps.empty()) {
+            for (const auto &prop : arena.storyProps)
+                if (prop.kind == StoryPropKind::SplitRock)
+                    allPlacements_.push_back({WesternAsset::RockA, prop.bounds});
             applyVegetationDensity();
         }
         lastArena_ = &arena;

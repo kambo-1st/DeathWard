@@ -34,9 +34,10 @@ void ArtWardrobe::build(const Model &rig, int style) {
     std::vector<Color> colors;
     const Color fabric = style == 1   ? Color{136, 60, 43, 255}
                          : style == 2 ? Color{59, 96, 94, 255}
+                         : style == 5 ? Color{37, 111, 111, 255}
                          : style == 3 ? Color{169, 150, 109, 255}
                                       : Color{106, 67, 79, 255};
-    const Color stripe = style == 3 ? Color{76, 88, 91, 255} : Color{184, 158, 113, 255};
+    const Color stripe = style == 5 ? Color{232,179,93,255} : style == 3 ? Color{76, 88, 91, 255} : Color{184, 158, 113, 255};
     // An open neck and an asymmetric hem leave the revolver arm free. The
     // protagonist's rust poncho, scout's teal wrap and wife's shawl share one rig.
     const auto point = [&](int ring, int i) {
@@ -49,6 +50,9 @@ void ArtWardrobe::build(const Model &rig, int style) {
             drop *= sx > .3f ? .73f : 1;
         if (style == 3)
             drop *= .5f;
+        // Rourke wears the wrap short above his right holster.
+        if (style == 5 && ring>1)
+            drop *= sx<-.3f?.59f:.9f;
         return add(center, mul({sx * width, -drop, sz * depth}, unit));
     };
     const auto addVertex = [&](Vector3 p, Color c, int ring) {

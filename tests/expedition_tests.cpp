@@ -1,4 +1,6 @@
 #include "combat/Simulation.hpp"
+#include "combat/Navigation.hpp"
+#include "world/BlindBend.hpp"
 #include "world/ArrivalQuest.hpp"
 #include <chrono>
 #include <fstream>
@@ -10,6 +12,133 @@
 using namespace dw;
 namespace {
 void check(bool ok,const std::string &why) {if(!ok)throw std::runtime_error(why);}
+void signalFloors() {
+    WorldState world;
+    world.flags={"journey.started","journey.signal"};
+    constexpr int sites[5][4]={{1,2,3,4},{1,2,4,5},{1,3,5,6},{1,3,5,7},{1,3,6,8}};
+    const StoryRoom pages[]={StoryRoom::SignalCamp,StoryRoom::BlindBend,StoryRoom::SignalCutting,StoryRoom::SignalMast};
+    std::set<int> lengths;
+    for(int seed=1;seed<256 && lengths.size()<5;++seed) {
+        const ExpeditionPlan plan(seed,false,WitnessAccount::Rourke);
+        if(!lengths.insert(plan.floorCount).second)continue;
+        Simulation s(seed,1,world,MissionTheme::Canyon,true,false,plan.account,0,plan.pacing,defaultMechanics(),
+                     1.1f,7,9,1,true,1,true,true,true,true,true,true,1,1,{},{},true,25,{},true,true,true,true,false,false,plan.roomsOnFloor(0));
+        s.godMode=true;
+        int n=0;
+        std::set<int> bands;
+        for(int floor=0;floor<plan.floorCount;++floor) {
+            const auto context=" seed "+std::to_string(seed)+" floor "+std::to_string(floor+1);
+            const auto expected=sites[plan.floorCount-4][n]==floor+1?pages[n]:StoryRoom::None;
+            const auto &a=s.arena;
+            const int site=s.storyRoomIndex(),boss=s.finalRoom();
+            check(s.floor==floor && a.roomCount()==plan.roomsOnFloor(floor)&&a.shopRoom>0,"growth and shop"+context);
+            bands.insert(a.profile.band);
+            check(plan.storyAt(floor,Journey::Signal)==expected && (site>=0)==(expected!=StoryRoom::None),"schedule"+context);
+            const auto reachable=[&](int goal) {
+                std::set<int> seen{0};
+                for(int pass=0;pass<a.roomCount();++pass)for(auto &link:a.passages)
+                    if(!link.locked&&!link.secret&&(seen.contains(link.rooms[0])||seen.contains(link.rooms[1])))
+                        seen.insert(link.rooms.begin(),link.rooms.end());
+                return seen.contains(goal);
+            };
+            check(reachable(boss)&&(site<0||reachable(site)),"free public path"+context);
+            s.jumpDebug(boss);
+            if(s.lastFloor()&&(plan.floorCount==4||plan.floorCount==8)) {
+                if(plan.floorCount==8)s.tunePlayer(24,500);
+                const auto shots=s.stats.shots;
+                for(int tick=0;tick<7200&&!s.roomClear;++tick) {
+                    Input fire;
+                    for(const auto &enemy:s.enemies)if(enemy.alive) {
+                        fire.fire=true;
+                        fire.aim=enemy.position;
+                        const auto d=horizontal(sub(enemy.position,s.player.position));
+                        if(length(d)>6)fire.movement=unit(d);
+                        break;
+                    }
+                    s.step(fire);
+                }
+                check(s.roomClear&&s.bossKilled&&s.stats.shots>shots&&s.rooms[boss].bossPaid&&!s.storySeen(),
+                      "shooting the guardian pays once without inspection"+context);
+            } else s.clearRoomDebug();
+            // The four-floor sample takes the ordinary rewards first. The
+            // other lengths leave them for later and use the same clue gates.
+            if(plan.floorCount==4) {
+                check(s.rewardAvailable(boss),"boss payout"+context);
+                if(s.hasSourceBoss(boss)) {
+                    Input pickup;pickup.moveTarget=s.rewardPosition(boss);s.step(pickup);
+                    for(int t=0;t<2000&&!s.rooms[boss].rewardTaken;++t)s.step({});
+                } else {
+                    s.player.position=s.rewardPosition(boss);s.interact();
+                    check(s.rewardOpen&&s.offers.size()==2,"choice before examination"+context);
+                    s.chooseReward(0);s.chooseReward(1);
+                }
+                check(s.rooms[boss].rewardTaken&&!s.rewardAvailable(boss)&&!s.rewardOpen,"single reward"+context);
+            }
+            s.player.position=a.exit;s.interact();
+            if(site>=0) {
+                check(!s.storySeen()&&!s.finished&&!s.floorExitRequested,"bypass held"+context);
+                const auto &r=a.rooms[site];
+                check(r.story==expected && (s.lastFloor()?site==boss:r.kind==RoomKind::Combat),"public room role"+context);
+                if(site!=boss)s.jumpDebug(site);
+                s.player.position=r.objective;
+                if(!s.roomClear) {s.interact();check(!s.storySeen(),"uncleared"+context);s.clearRoomDebug();}
+                if(expected==StoryRoom::BlindBend) {
+                    const auto bend=BlindBend::read(a);
+                    check(bool(bend),"pump exists"+context);
+                    for(auto p:{bend->point(.75f,0),bend->stake(),add(bend->step,{0,.2f,0})}) {
+                        s.player.position=p;s.interact();check(!s.storySeen()&&!canExamineStory(s),"outside step"+context);
+                    }
+                }
+                if(s.lastFloor()) {
+                    auto &paid=s.rooms[boss].bossPaid;
+                    check(paid && distance(a.exit,r.objective)>5.4f && distance(s.rewardPosition(boss),r.objective)>5.2f,"paid boss and separate mast"+context);
+                    paid=false;s.interact();check(!s.storySeen(),"unpaid mast"+context);paid=true;
+                }
+                s.player.position=add(r.objective,{2.7f,0,0});s.interact();
+                check(!s.storySeen()&&!canExamineStory(s),"too far"+context);
+                s.player.position=r.objective;
+                check(!a.blocked(r.objective,.48f)&&s.canoePrompt().empty()&&canExamineStory(s),"usable objective"+context);
+                const auto wallet=s.money();
+                s.checkpointNeeded=false;
+                s.interact();
+                check(s.storyOpen==expected && s.checkpointNeeded && s.storySeen() && s.evidence.size()==size_t(++n),"read page"+context);
+                s.storyOpen=StoryRoom::None;s.interact();s.storyOpen=StoryRoom::None;
+                check(s.evidence.size()==size_t(n)&&!s.surveyRecovered&&!s.rescued&&s.money()==wallet,"once only"+context);
+                if(expected==StoryRoom::BlindBend) {
+                    const auto bend=BlindBend::read(a);
+                    s.player.position=bend->approach();
+                    Input move;move.moveTarget=r.objective;s.step(move);
+                    for(int t=0;t<500&&s.storyOpen==StoryRoom::None;++t)s.step({});
+                    check(s.storyOpen==expected&&bend->onStep(s.player.position)&&s.evidence.size()==size_t(n),
+                          "click-to-step reread"+context);
+                    s.storyOpen=StoryRoom::None;
+                }
+                if(site!=boss)s.jumpDebug(boss);
+                s.player.position=a.exit;
+                if(s.lastFloor()) {
+                    auto &paid=s.rooms[boss].bossPaid;
+                    paid=false;s.interact();check(!s.finished,"exit without payment"+context);paid=true;
+                    s.dead=true;s.interact();check(!s.finished,"dead exit"+context);s.dead=false;
+                    auto &page=s.evidence.front();
+                    ++page.floorSeed;s.interact();check(!s.finished,"wrong seed exit"+context);--page.floorSeed;
+                    std::swap(s.evidence[0],s.evidence[1]);s.interact();
+                    check(!s.finished,"wrong page order"+context);
+                    std::swap(s.evidence[0],s.evidence[1]);
+                    auto cheated=std::make_unique<Simulation>(s);
+                    cheated->finishDebug(true);
+                    check(!cheated->summary().rescued,"debug victory rejected"+context);
+                }
+                s.interact();
+            }
+            if(s.lastFloor())check(n==4&&s.finished&&s.summary().rescued&&s.summary().bossKilled&&!s.floorExitRequested,
+                                   "only the normal winning exit"+context);
+            else check(s.advanceFloor()&&s.evidence.size()==size_t(n),"ordinary descent"+context);
+        }
+        check(bands.size()==4,"four escalating bands");
+        std::cout<<"PASS Signal seed "<<seed<<" length "<<plan.floorCount<<std::endl;
+    }
+    check(lengths.size()==5,"all Signal lengths");
+}
 void plans() {
     std::set<int> counts;
     for(uint64_t seed=0;seed<256;++seed) {
@@ -201,32 +330,25 @@ void saveCompatibility(const std::filesystem::path &path) {
     const std::string valid=std::to_string(int(e.room))+" 1 "+std::to_string(e.floor)+" "+std::to_string(e.floorSeed)+"\n";
     const auto at=payload.find(valid);check(at!=std::string::npos,"saved provenance record is present");
     for(const auto &invalid:{"1 4 0 42\n","1 1 8 42\n","4 1 0 42\n","1 1 0 43\n"}) {
-        auto bad=payload;bad.replace(at,valid.size(),invalid);write(7,bad);
+        auto bad=payload;bad.replace(at,valid.size(),invalid);write(15,bad);
         bool rejected=false;try{CampaignStore corrupt(path);}catch(const std::exception &){rejected=true;}
         check(rejected,"invalid witness, floor, site or floor seed is rejected even with a valid checksum");
     }
-    write(7,payload);check(CampaignStore(path).data().pending->evidence==run.evidence,"valid provenance reloads");
-    // This fixture has no items. Format 6 lacks only the final fingerprint field;
-    // legacy numeric inventory migration is covered in mechanics_tests.
-    std::string v6=payload;size_t position=0;
-    while((position=v6.find("\"deathward-",position))!=std::string::npos) {
-        std::istringstream summary(v6.substr(position));std::string version,title,context;
-        summary>>std::quoted(version)>>std::quoted(title)>>std::quoted(context);
-        const size_t end=v6.find('\n',position+size_t(summary.tellg())),field=v6.rfind(' ',end);
-        v6.erase(field,end-field);position=field+1;
+    write(15,payload);check(CampaignStore(path).data().pending->evidence==run.evidence,"valid provenance reloads");
+    // Formats 5–7 predate donation fields, equipment slots and live archives.
+    // Reuse the old world prefix and write their actual summary layouts.
+    const auto prefix=old.substr(0,old.find("1 42 \"deathward-"));
+    for(int version:{7,6,5}) {
+        std::ostringstream fixture;
+        fixture<<prefix<<"1 42 \"deathward-m1-53\" \"Rourke's Account\" \"\" 2 0 0 0 0 0 0 0 0 "
+               <<run.expedition.floorCount<<" 1";
+        if(version>=6)fixture<<" "<<int(ExpeditionPacing::Compact);
+        if(version>=7)fixture<<" \"old-mechanics\"";
+        fixture<<"\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0\n0\n1\n"<<valid<<"0\n";
+        write(version,fixture.str());
+        check(CampaignStore(path).data().pending->evidence==run.evidence,"old evidence survives migration");
     }
-    write(6,v6);check(CampaignStore(path).data().pending->evidence==run.evidence,"format-6 evidence survives migration");
-    // Downgrade the fixture's summary lines to the previous format, preserving
-    // stats/evidence. Real format-5 saves did not have a pacing field.
-    std::string v5=v6;size_t cursor=0;
-    while((cursor=v5.find("\"deathward-",cursor))!=std::string::npos) {
-        std::istringstream summary(v5.substr(cursor));std::string version,title,context;
-        summary>>std::quoted(version)>>std::quoted(title)>>std::quoted(context);
-        const size_t end=v5.find('\n',cursor+size_t(summary.tellg()));
-        const size_t field=v5.rfind(' ',end);
-        v5.erase(field,end-field);cursor=field+1;
-    }
-    write(5,v5);CampaignStore previous(path);
+    CampaignStore previous(path);
     check(previous.data().pending->pacing==ExpeditionPacing::Classic&&previous.data().pending->evidence==run.evidence,"format-5 evidence survives and keeps original pacing");
     previous.recover();previous.begin(42,RourkeExpeditionTitle,ExpeditionPacing::Classic);
     check(CampaignStore(path).data().pending->pacing==ExpeditionPacing::Classic,"explicit Classic preset survives current-format save");
@@ -238,6 +360,6 @@ void saveCompatibility(const std::filesystem::path &path) {
 }
 int main() {
     const auto path=std::filesystem::temp_directory_path()/("deathward-expedition-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count())+".save");
-    try {plans();layouts();journey(path);witnesses();saveCompatibility(path);std::filesystem::remove(path);std::cout<<"PASS multi-floor plans, full room networks, embedded sites, build carry-over, evidence provenance, save migration/validation and witness approaches\n";}
+    try {signalFloors();plans();layouts();journey(path);witnesses();saveCompatibility(path);std::filesystem::remove(path);std::cout<<"PASS multi-floor plans, full room networks, embedded sites, build carry-over, evidence provenance, save migration/validation and witness approaches\n";}
     catch(const std::exception &e) {std::filesystem::remove(path);std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}
 }

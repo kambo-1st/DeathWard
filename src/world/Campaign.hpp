@@ -11,6 +11,7 @@ namespace dw {
 inline constexpr const char *LegacyDaughterExpeditionTitle = "Before First Light";
 inline constexpr const char *SurveyExpeditionTitle = "The Lost Survey";
 inline constexpr const char *RourkeExpeditionTitle = "Rourke's Account";
+inline constexpr const char *SignalExpeditionTitle = "The Signal";
 enum class EndReason : int { Victory, Death, Retreat, Interrupted };
 struct Npc {
     std::string name;
@@ -26,6 +27,7 @@ struct WorldState {
     uint32_t donationBank=0;
     uint16_t donationUnlocks=0;
     std::set<std::string> flags;
+    Journey journey() const;
     std::array<Npc, 5> npcs{
         {{"Sheriff Cole"}, {"Mary Bell"}, {"Father Gabriel"}, {"Silas Reed"}, {"Dr. Whitmore"}}};
 };
@@ -49,6 +51,8 @@ struct RunSummary {
     std::optional<ItemKey> heldTrinket;
     std::string mechanicsFingerprint;
     std::vector<std::string> consequences;
+    Journey journey = Journey::Legacy;
+    void validateEvidence() const;
 };
 struct Campaign {
     WorldState world;
@@ -66,8 +70,10 @@ class CampaignStore {
     const std::filesystem::path &path() const {
         return path_;
     }
+    void startJourney(Journey journey);
     uint64_t begin(uint64_t seed, const std::string &expedition = "Red Hollow Mine",
                    ExpeditionPacing pacing = ExpeditionPacing::Compact);
+    void beginSignal(const RunSummary &summary, std::string liveExpedition);
     void checkpoint(const RunSummary &summary, std::string liveExpedition = {});
     RunSummary resolve(const RunSummary &summary, EndReason reason);
     bool recover();

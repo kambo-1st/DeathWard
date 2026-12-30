@@ -74,6 +74,7 @@ struct KeyEntry {
 Legend legend(const Arena &arena,int index) {
     const std::string number=std::to_string(labelFor(arena,index));
     const auto &r=arena.rooms[index];
+    if(r.story>=StoryRoom::SignalCamp)return {"CLUE",Gold,storyRoomName(r.story)};
     if(arena.isCanyonCrossing() && (!arena.isCanyonFloor() || index==CanyonCrossing::West || index==CanyonCrossing::East))
         return {index==0?"START":r.center.y>2.85f?"RIDGE":"",index==0?Gold:r.center.y>2.85f?Color{143,224,220,255}:Cream,
                 CanyonCrossing::names[index]};
@@ -587,16 +588,29 @@ void Renderer::drawCanyonMap(const Game &game) {
         }
         if(layer.texture.id)DrawTexture(layer.texture,layer.x,layer.y,WHITE);
     }
-    for(const auto &pin:Map::pins(arena,GetScreenWidth(),GetScreenHeight(),mines)) {
-        if(!map.visible(run,pin.room,mines))continue;
-        if(pin.center.x!=pin.anchor.x || pin.center.y!=pin.anchor.y) {
+    const int camp=game.surveyCampTarget();
+    const int clue=game.signalJourney()?run.storyRoomIndex():-1;
+    const bool debugCamp=camp>=0&&map.markedCamp==camp;
+    const int marked=debugCamp?camp:!run.storySeen()?clue:-1;
+    const auto ink=debugCamp?Teal:Gold;
+    const auto pins=Map::pins(arena,GetScreenWidth(),GetScreenHeight(),mines);
+    for(const auto &pin:pins) {
+        // The public lead is ink only. Keep hidden pins out of hit testing and travel.
+        const bool visible=map.visible(run,pin.room,mines);
+        if(!visible&&pin.room!=marked)continue;
+        if(visible&&(pin.center.x!=pin.anchor.x || pin.center.y!=pin.anchor.y)) {
             DrawLineEx(pin.anchor,pin.center,2,Cream);
             DrawCircleV(pin.anchor,3,Cream);
         }
         const int symbol=Map::pinSymbol(run,pin.room,mines);
         const auto radii=Map::pinRadii(GetScreenWidth(),GetScreenHeight(),symbol);
         const bool active=map.selected==pin.room || Map::pinContains(mouse,pin.center,radii,false);
-        atlasStyle_.pin(pin.center,radii,active,pin.room,symbol);
+        if(visible)atlasStyle_.pin(pin.center,radii,active,pin.room,symbol);
+        if(pin.room==marked) {
+            const float radius=std::max(radii.x,radii.y)*Map::SelectedScale+5;
+            DrawRing(pin.center,radius-3,radius+4,0,360,48,Ink);
+            DrawRing(pin.center,radius-1,radius+2,0,360,48,ink);
+        }
     }
     // Keep Roughshod lettering, measured in physical cap heights. Compute
     // the same line boxes and pointer targets at wide and compact sizes.
@@ -617,6 +631,24 @@ void Renderer::drawCanyonMap(const Game &game) {
         label(name,{r.x+pad,r.y,r.width-2*pad,r.height},cap,active?Ink:enabled?color:Fade(color,.6f),true);
     };
 
+    if(marked>=0) {
+        const float gap=Map::pinClearance(GetScreenWidth(),GetScreenHeight())*Map::SelectedScale+10;
+        const float em=ui.logEm;
+        for(const auto &pin:pins)if(pin.room==marked) {
+            const auto p=pin.center;
+            for(Vector2 direction:{Vector2{0,-1},{0,1},{1,0},{-1,0}}) {
+                Rectangle tag{p.x-4*em+direction.x*(gap+4*em),p.y-.8f*em+direction.y*(gap+.8f*em),8*em,1.6f*em};
+                if(tag.x<1 || tag.y<1 || tag.x+tag.width>GetScreenWidth() || tag.y+tag.height>GetScreenHeight() ||
+                   CheckCollisionRecs(tag,ui.log)||CheckCollisionRecs(tag,ui.back)||CheckCollisionRecs(tag,ui.location))continue;
+                if(std::any_of(pins.begin(),pins.end(),[&](const auto &other) {
+                    return other.room!=marked && CheckCollisionCircleRec(other.center,gap,tag);
+                }))continue;
+                atlasStyle_.box(tag);
+                label(storyRoomName(arena.rooms[marked].story),tag,.76f*em,ink,true);
+                break;
+            }
+        }
+    }
     atlasStyle_.box(ui.log);
     const float em=ui.logEm,x=ui.log.x+em+1,w=ui.log.width-2*(em+1),lineHeight=1.48f*em;
     label("CANYON TRAILS",{x,ui.headingTop(),w,1.25f*em},em,Gold);
@@ -640,12 +672,13 @@ void Renderer::drawCanyonMap(const Game &game) {
         task("Recover the records",run.surveyRecovered);
         task("Return to Fort Mercy",run.finished);
     } else if(arena.isCanyonCrossing()) {
-        task("Clear the bridge",Map::cleared(run,CanyonCrossing::West)&&Map::cleared(run,CanyonCrossing::East));
+        task(game.signalJourney()?"Bridge (optional)":"Clear the bridge",Map::cleared(run,CanyonCrossing::West)&&Map::cleared(run,CanyonCrossing::East));
         if(arena.isCanyonFloor()) {
             bool found=false;
             for(int i=0;i<arena.roomCount();++i) if(arena.rooms[i].kind==RoomKind::Power) found|=Map::seen(run,i);
-            if(run.storyRoomIndex()>=0)task("Examine the evidence",run.storySeen());
-            else task("Find the treasure",found);
+            if(clue>=0)task(storyRoomName(arena.rooms[clue].story),run.storySeen());
+            else if(run.storyRoomIndex()>=0)task("Examine the evidence",run.storySeen());
+            else task(game.signalJourney()?"Treasure (optional)":"Find the treasure",found);
             task("Defeat the guardian",run.bossKilled);
         } else {
             task("Climb the west side",Map::seen(run,CanyonCrossing::West));
@@ -660,27 +693,30 @@ void Renderer::drawCanyonMap(const Game &game) {
     if(game.shortDevelopment()) {
         control(ui.exportMap(),"\xe2\x86\x93 MAP",.59f*em,true,false,Gold);
         control(ui.exportTerrain(),"\xe2\x86\x93 TERRAIN",.59f*em,true,false,Gold);
-    } else {
+    } else if(camp<0) {
         label(run.surveyTutorial?"The Lost Survey":std::string(run.arena.profile.name),{x,ui.exportMap().y,w,ui.exportMap().height},.84f*em,Gold);
     }
     const bool tools=game.mapToolsEnabled();
     if(tools) {
-        const Rectangle check{reveal.x,reveal.y+(reveal.height-13)*.5f,13,13};
-        DrawRectangleRec(check,map.reveal?Here:Cream);
-        if(map.reveal) {
-            DrawLineEx({check.x+2,check.y+6},{check.x+5,check.y+10},2,Ink);
-            DrawLineEx({check.x+4,check.y+10},{check.x+11,check.y+2},2,Ink);
-        }
-        const float inset=13+.45f*.76f*em;
-        label("DEV  /  REVEAL MAP",{reveal.x+inset,reveal.y,reveal.width-inset,reveal.height},
-              .64f*em,hover(reveal)?Here:sand);
+        auto checkbox=[&](Rectangle row,const char *title,bool on) {
+            const Rectangle check{row.x,row.y+(row.height-13)*.5f,13,13};
+            DrawRectangleRec(check,on?Here:Cream);
+            if(on) {
+                DrawLineEx({check.x+2,check.y+6},{check.x+5,check.y+10},2,Ink);
+                DrawLineEx({check.x+4,check.y+10},{check.x+11,check.y+2},2,Ink);
+            }
+            const float inset=13+.45f*.76f*em;
+            label(title,{row.x+inset,row.y,row.width-inset,row.height},.64f*em,hover(row)?Here:sand);
+        };
+        if(camp>=0)checkbox(ui.showCamp(),"SHOW SURVEY CAMP",map.markedCamp==camp);
+        checkbox(reveal,"DEV  /  REVEAL MAP",map.reveal);
     } else {
         label("SELECT A CLEARED ROOM",reveal,.64f*em,sand);
     }
     atlasStyle_.box(ui.location);
     const bool known=map.visible(run,map.selected,mines);
     const bool mine=known && arena.rooms[map.selected].secret;
-    const auto name=mine?"OLD MINE":known?legend(arena,map.selected).name:"UNDISCOVERED";
+    const auto name=mine?"OLD MINE":known&&map.selected==camp?"SURVEY CAMP":known?legend(arena,map.selected).name:"UNDISCOVERED";
     const float loc=ui.locationEm,left=ui.location.x+1+loc,top=ui.location.y+1+.7f*loc;
     const float column=ui.ride().x-left-loc;
     label(selection.status,{left,top,column,.77f*1.2f*loc},.64f*loc,Gold);
