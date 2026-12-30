@@ -241,16 +241,23 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
 
     // Close on a mobile source of new waves while taking shots at nearby
     // threats when the source is out of range.
-    const Threat *target=nullptr;
+    const Threat *target=nullptr, *chaser=nullptr;
     float best=std::numeric_limits<float>::max();
     for(const auto &body:v.targets) {
+        // Keep the movement goal independent. A fast pursuer can close
+        // the gap before the next shot, but never chase it through cover.
+        if(body.fastChaser && body.clearShot && distance(here,body.position)<v.reach+body.radius &&
+           (!chaser || distance(here,body.position)<distance(here,chaser->position)))
+            chaser=&body;
         const float score=distance(here,body.position)-body.radius
                          +(body.clearShot?0.f:v.reach)+(body.armored?2*v.reach:0.f)
                          -(pursuit && body.spawner?2*v.reach:0.f)
                          -(siege && body.boss && !body.armored?v.reach:0.f);
         if(score<best){best=score;target=&body;}
     }
-    if(target && target->clearShot && distance(here,target->position)<v.reach+target->radius)
+    if(chaser)
+        out.aim=chaser->lead.value_or(chaser->position);
+    else if(target && target->clearShot && distance(here,target->position)<v.reach+target->radius)
         out.aim=target->lead.value_or(target->position);
     else if(target && target->spawner) {
         float nearest=v.reach;

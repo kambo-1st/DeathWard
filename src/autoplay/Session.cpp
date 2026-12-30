@@ -256,7 +256,11 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
            (e.adultLeech && e.adultLeech->intangible) || (e.environment && e.environment->spent) ||
            !onScreen(e.position))continue;
         const auto *body=e.kind==EnemyKind::Monster?s.content->monster(e.monster):nullptr;
-        if(groundCampfire(e) || (body && body->roomHazard) || (e.segmentHead && s.content->shell(e.monster)))
+        // A returning attack is a moving hazard, even though its owner
+        // created an enemy body rather than a projectile.
+        if(e.returningBody)
+            v.dangers.push_back({e.position,e.velocity,e.radius});
+        else if(groundCampfire(e) || (body && body->roomHazard) || (e.segmentHead && s.content->shell(e.monster)))
             v.dangers.push_back({e.position,{},e.radius});
         else {
             // Hitting a closed hatch delays its next opening. Recognise
@@ -267,9 +271,10 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             // enemy archetypes. Never inspect a destination or spawn timer.
             const bool armored=e.segmentedEncounter && e.segmentArmor>0;
             const bool flees=body && body->motion==MonsterMotion::Flee;
+            const auto *legs=body?s.content->longLegs(e.monster):nullptr;
             v.targets.push_back({e.position,e.radius,!closed && !armored && s.arena.sight(v.position,e.position) &&
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
-                flees && body->attack==MonsterAttack::Spawn,closed,armored,flees});
+                flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee});
         }
     }
     for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
@@ -824,6 +829,19 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
                 revisit=shop_;
             }
             if(!v.fighting && (!berths_.empty() || revisit>=0))explore(s,sample,berths_,revisit);
+            if(collectAfterFight && !floorLimit && !v.fighting) {
+                // Finish free local pickups with the ordinary movement and
+                // collision rules. Leave shops, story interactions and exits
+                // to the caller, even if the exit is already available.
+                std::erase_if(v.objectives,[](const Objective &site) {
+                    return site.goal!=Goal::Heal && site.goal!=Goal::Supply &&
+                           site.goal!=Goal::Upgrade && site.goal!=Goal::Key && site.goal!=Goal::Coin;
+                });
+                if(v.objectives.empty() && !v.litCharge && !v.carrying) {
+                    stop("Encounter cleared");
+                    return;
+                }
+            }
             // Pursue mobile spawners immediately. Close on an elusive last
             // enemy after a dry spell, or any target halfway into a long fight.
             const bool pursuit=v.fighting && ((ticks-startTick_)*Tick>=RoomLimitSeconds*.5f ||
@@ -972,7 +990,7 @@ void Session::after(const Simulation &s,const Input &input,int reward) {
     }
     else if(fighting_ && s.roomClear) {
         ++clears;
-        if(!floorLimit)stop("Encounter cleared");
+        if(!floorLimit && !collectAfterFight)stop("Encounter cleared");
         else startTick_=ticks;
     }
     else if(driving && s.floorExitRequested)return; // Game confirms the actual descent.

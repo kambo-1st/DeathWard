@@ -6,6 +6,7 @@
 #include "render/Renderer.hpp"
 #include "canyon_cliff_checks.hpp"
 #include <iostream>
+#include <set>
 #include <sstream>
 
 namespace dw::pilotChecks {
@@ -73,6 +74,23 @@ inline void targeting() {
     v.carrying=false;
     v.litCharge=Danger{{-1,0,0},{},4.5f};
     check(bot.decide(v).goal==Goal::Escape,"avoid thrown charge before resuming fire");
+
+    View chase;
+    chase.fighting=true;
+    chase.reach=11;
+    chase.targets={{{-3,0,0},.4f,true},{{8,0,0},.4f,true}};
+    auto &fast=chase.targets.back();
+    fast.fastChaser=true;
+    const auto aimsAt=[&](float x) {
+        const auto aim=Controller{}.decide(chase).aim;
+        return aim && aim->x==x;
+    };
+    check(aimsAt(8),"fire at the closing spider first");
+    fast.clearShot=false;
+    check(aimsAt(-3),"do not prioritize through cover");
+    fast.clearShot=true;
+    fast.position.x=12;
+    check(aimsAt(-3),"do not prioritize beyond reach");
     std::cout<<"PASS visible motion, drift, pursuit, armor and supplied bombs\n";
 }
 
@@ -166,6 +184,31 @@ inline void profiles(const std::filesystem::path &directory) {
     auto bold=players[2];bold.risk=Risk::Bold;
     check(Controller{}.decide(v,players[2]).dodge && !Controller{}.decide(v,bold).dodge,"independent risk override");
     check(s.combatRng.state==rng && !IsWindowReady() && !IsAudioDeviceReady(),"independent player randomness");
+
+    // The adapter must distinguish a pursuer from its fleeing relative and
+    // preserve a moving attack's velocity without exposing offscreen actors.
+    s.hazards.clear();
+    target.kind=EnemyKind::Monster;
+    const auto sample=[&] {return observe(s,game->camera,1280,800).view;};
+    target.monster=monsterId(207);
+    auto observed=sample();
+    check(observed.targets.size()==1 && observed.targets.front().fastChaser,"recognize chasing spider");
+    target.monster=monsterId(206);
+    observed=sample();
+    check(observed.targets.size()==1 && !observed.targets.front().fastChaser,"keep fleeing spider distinct");
+    target.monster=monsterId(39,22);
+    target.returningBody.emplace();
+    target.velocity={24,0,0};
+    target.radius=1.3f;
+    observed=sample();
+    check(observed.targets.empty() && observed.dangers.size()==1 &&
+          observed.dangers.front().velocity.x==24,"returning attack is a moving hazard");
+    observed.steps[0]={{0,0,1},true,true};
+    check(Controller{}.decide(observed).dodge,"evade incoming attack before contact");
+    target.velocity.x=-24;
+    check(!Controller{}.decide(sample()).dodge,"do not dodge a departing attack");
+    target.position.x+=1000;
+    check(sample().dangers.empty(),"offscreen attack stays hidden");
     std::cout<<"PASS profiles, reaction, dodge, aim, risk, exports and unchanged game state\n";
 }
 
@@ -195,6 +238,15 @@ inline void pickups(const std::filesystem::path &directory) {
     }
     check(s.player.hp==6 && game->pilot.healed==1 && game->pilot.driving,"ordinary half-heart collection");
     game->togglePilot();
+
+    const int room=s.room;
+    s.player.hp-=1;
+    check(s.spawnHeartPickup(HeartKind::Red,s.player.position,1),"post-fight heart");
+    game->pilot.start(s,directory/"collect.save",true);
+    game->pilot.collectAfterFight=true;
+    for(int t=0;t<600 && game->pilot.active();++t)game->advanceRun(Tick,{});
+    check(s.player.hp==6 && s.room==room && game->pilot.result=="Encounter cleared" &&
+          !game->pilot.active(),"collect free health and hand the route back");
 }
 
 // Without starting pickup detours, the closest trail is the quiet dead end
@@ -287,7 +339,9 @@ inline void economy(const std::filesystem::path &directory) {
     bot.profile.canoes=Canoes::Off;
     bot.profile.adaptiveShop=false;
     game->togglePilot(true,1);
-    bool placed=false,blast=false,previous=false;
+    std::set<int> chargedRooms;
+    int safeBlasts=0;
+    bool previous=false;
     while(bot.active() && !bot.purchases) {
         const auto money=s.money();
         const auto sticks=s.dynamite;
@@ -306,15 +360,16 @@ inline void economy(const std::filesystem::path &directory) {
             check(std::any_of(s.hazards.begin(),s.hazards.end(),[&](auto &h){
                 return h.kind==HazardKind::PlayerDynamite && h.alive && planarDistance(last,h.position)<.3f;
             }),"charge at player feet");
-            placed=true;
+            check(chargedRooms.insert(s.room).second,"only one charge per fight");
         }
         previous=bot.controls.place;
-        if(expires && s.stats.damageDealt>damage && hp==s.player.totalHealth())blast=true;
+        if(expires && s.stats.damageDealt>damage && hp==s.player.totalHealth())++safeBlasts;
         if(s.shopUpgradeSold)
             check(bot.intent.goal==Goal::Buy && bot.intent.objective->price==price && money-s.money()==uint64_t(price),
                   "deliberate purchase at displayed discount");
     }
-    check(placed && blast && bot.chargesPlaced==1,"successful blast and retreat");
+    check(!chargedRooms.empty() && bot.chargesPlaced==int(chargedRooms.size()) &&
+          safeBlasts==bot.chargesPlaced,"successful blast and retreat on each placement");
     check(s.shopUpgradeSold && bot.purchases==1 && bot.coinsSpent==uint64_t(price) &&
           bot.coinsFound==s.money()+bot.coinsSpent,"purchase and wallet totals");
     check(!IsWindowReady() && !IsAudioDeviceReady(),"no graphics or audio device");

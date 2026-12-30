@@ -33,6 +33,7 @@ class Session {
   public:
     Profile profile;
     bool driving=false, frozen=false, overlay=true;
+    bool collectAfterFight=false; // Scripted routes own the next crossing.
     int floorLimit=0, floorsCompleted=0;
     int clears=0, keysFound=0, doorsOpened=0, upgrades=0;
     uint64_t coinsFound=0, coinsSpent=0;

@@ -549,11 +549,12 @@ void journeyReview(const Path &dir,const std::string &seed,bool fight) {
                              <<" seconds "<<s.stats.duration<<" shots "<<s.stats.shots<<std::endl;
                 }
                 if(s.dead)return false;
-                if(!s.roomClear) {
+                if(!s.roomClear || (fight && g->pilot.active())) {
                     if(!fight){s.clearRoomDebug();continue;}
                     if(!g->pilot.active()) {
                         s.stopClickMovement();
                         g->pilot.start(s,slot.file,true);
+                        g->pilot.collectAfterFight=true;
                     }
                     g->advanceRun(Tick,{});
                     check(g->pilot.driving||s.dead||(s.roomClear&&g->pilot.result=="Encounter cleared"),
@@ -2050,10 +2051,12 @@ int main(int argc,char **argv){
         ("roughshod-bend-"+std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     if(!std::filesystem::create_directories(dir)){std::cerr<<"Use a new directory\n";return 2;}
     SetTraceLogLevel(LOG_ERROR);
-    if(test)SetConfigFlags(FLAG_WINDOW_HIDDEN);
-    InitWindow(1280,800,"Roughshod | Blind Bend");
-    SetExitKey(KEY_NULL);
-    SetTargetFPS(60);
+    if(!journey) {
+        if(test)SetConfigFlags(FLAG_WINDOW_HIDDEN);
+        InitWindow(1280,800,"Roughshod | Blind Bend");
+        SetExitKey(KEY_NULL);
+        SetTargetFPS(60);
+    }
     int status=0;
     try {
         if(tales)talesReview(dir,argv[2],argv[3],argv[4]);
@@ -2107,7 +2110,7 @@ int main(int argc,char **argv){
         std::cerr<<"FAIL "<<e.what()<<std::endl;
         status=1;
     }
-    CloseWindow();
+    if(!journey)CloseWindow();
     if(!test){std::error_code ec;std::filesystem::remove_all(dir,ec);}
     return status;
 }
