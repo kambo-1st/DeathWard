@@ -171,6 +171,7 @@ class Game {
         Vector2 lastPointer{};
         bool development=false;
         bool canyonJunction=false,canyonCrossing=false,canyonFloor=false,canyonExpedition=false;
+        bool previewRourke=false; // Developer comparison for this expedition only.
         int frameCap=60; // Rendering only; zero means uncapped.
         std::optional<OverrideProfile> overrides;
         std::optional<BalancePreset> overrideBaseline;
@@ -188,6 +189,8 @@ class Game {
     // A campaign can opt into just the atlas tools for this process. The
     // regular debug overlay and the saved expedition never grant access.
     bool developerMap = false;
+    bool signalToolsEnabled() const { return developerMap && hubCanyon() && signalJourney(); }
+    bool rourkePreview() const { return signalToolsEnabled() && exhibition->previewRourke && run; }
     bool mapToolsEnabled() const { return shortDevelopment() || (developerMap && canyonExpedition()); }
     int surveyCampTarget() const {
         if(!mapToolsEnabled() || !signalJourney() || !run || run->floor!=0)return -1;
@@ -245,6 +248,13 @@ class Game {
     }
     bool lampFlashing() const;
     bool mastPage() const;
+    float mastWindGain() const {
+        if(!rourkePreview() || mastSeconds>=mastEnd || !mastPage())return 1;
+        // Ease the canyon loop down after the second reply, then bring it
+        // back under the tail of the extra flash. Keep all five clicks.
+        const float elapsed=mastSeconds-(mastBeats[3]+flashLength);
+        return std::clamp(std::max(1-elapsed/.38f,(mastSeconds-mastBeats[4])/flashLength),0.f,1.f);
+    }
     void updateSignal(float dt, bool inspectingMast);
     ArrivalStage arrivalStage() const { return ArrivalQuest::stage(campaign.data().world); }
     bool arrivalActive() const { return activeHub==HubKind::Redstone&&arrivalStage()!=ArrivalStage::None; }

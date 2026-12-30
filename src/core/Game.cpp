@@ -1526,7 +1526,7 @@ const RunSummary *Game::inspectedHistory() const {
     return historyIndex >= 0 && size_t(historyIndex) < h.size() ? &h[size_t(historyIndex)] : nullptr;
 }
 void Game::debugInput() {
-    const bool signalTools=hubCanyon() && developerMap && signalJourney();
+    const bool signalTools=signalToolsEnabled();
     if(exhibition&&!shortDevelopment()&&!signalTools)return;
     if (IsKeyPressed(KEY_F1)) {
         debug = !debug;
@@ -2414,6 +2414,10 @@ void Game::updateFrame(float dt, const SceneryPicker &pickScenery) {
                 if(!updateBalanceInput())updateMenuInput();
                 return;
             }
+            // F8 compares scenery in play and on the developer pause panel.
+            if(signalToolsEnabled() && debug && run && !run->dead && !run->finished &&
+               !controlsOpen && !exhibition->confirmRestart && !canyonMap.open && IsKeyPressed(KEY_F8))
+                exhibition->previewRourke=!exhibition->previewRourke;
             if(exhibition->title||exhibition->confirmRestart||paused||controlsOpen||
                (run&&run->dead)||screen==Screen::Summary) {
                 resetPointerInput();accumulator=0;

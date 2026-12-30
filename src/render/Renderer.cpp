@@ -832,6 +832,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     const auto &theme = missionTheme(run.arena.theme);
     const bool canyon = run.arena.theme == MissionTheme::Canyon;
     const auto &lighting = westernScene_.lighting();
+    const bool rourke=lighting.rourkeProgress()>=0 && run.arena.isCanyonFloor();
+    const auto climate=CanyonLight::at(run.player.position,lighting.rourkeProgress());
+    const auto sunlight=rourke ? unit(lighting.canyonSunOffset()) : MissionLighting::sun(run.arena.isCanyonJunction());
     // Both banks share one route. Keep the canoe on the player's bank,
     // including the return trip after entering the far room.
     const auto drawCanoes=[&](Shader shader,Texture2D shadowMap) {
@@ -927,7 +930,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
                 }
                 const auto bound=enemyVisibilityEnabled_?enemyModels_.conservativeBounds(e):std::nullopt;
                 const bool onCamera=!bound||actorVisibility.camera(*bound);
-                const bool onShadow=!bound||actorVisibility.shadow(*bound,MissionLighting::sun(run.arena.isCanyonJunction()));
+                const bool onShadow=!bound||actorVisibility.shadow(*bound,sunlight);
                 if(onCamera||onShadow) {
                     assetEnemies.push_back(&e);++enemyVisibilityStats_.retained;
                     if(!onCamera)++enemyVisibilityStats_.shadowOnly;
@@ -1412,12 +1415,27 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         drawShopCarts(meshDepth,{});
         drawChests(meshDepth,{});
         drawBatteries(meshDepth,{});drawKeys(meshDepth,{});drawDonations(meshDepth,{});
+        // Cast the existing eagle's shadow across the lower road in quiet moments.
+        if(rourke && run.roomClear && run.player.position.y<2 && length(run.player.position)<20) {
+            const float t=float(std::fmod(sceneTime,19.));
+            if(t<4.f) {
+                Animal bird;
+                bird.kind=AnimalKind::Eagle;
+                bird.activity={true,.72f,{"Fly"}};
+                bird.phase=sceneTime;
+                bird.scale=1.15f;
+                bird.facing=unit({1,0,-.32f});
+                const Vector3 road{-10+5*t,0,9-1.6f*t};
+                bird.position=add(road,mul(sunlight,7.f/sunlight.y));
+                animalModels_.draw(bird,meshDepth,{});
+            }
+        }
     });
     postProcess_.begin(WorldSky, distance(camera.position, camera.target), false, visualStyle,canyonView);
     BeginMode3D(camera);
-    postProcess_.sandstorm(sandstorm, float(run.stats.duration));
+    postProcess_.sandstorm(rourke?0:sandstorm, float(run.stats.duration));
     if (run.arena.isCanyonJunction())
-        postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), CanyonLight::at(run.player.position).sun);
+        postProcess_.basinLight(lighting.texture(), lighting.shadowMatrix(), climate.sun);
     lighting.beginPrimitives();
     // Keep the backdrop under the deepest shelf of the open canyon.
     const float backdrop=westernScene_.hasVista() ? westernScene_.vistaBackdrop() : (canyon ? -3.f : -.5f);
@@ -1852,6 +1870,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         }
     }
     if(!run.arena.isCanyonJunction())lantern(run.arena.entrance, Gold, westernScene_.loaded());
+    if(rourke && bend && run.roomClear && run.room==run.storyRoomIndex())
+        drawBendSight(*bend,run.arena,run.player.position);
     if(visualHelpers&&run.surveyTutorial&&distance(run.player.position,run.surveyPosition())<60) {
         const auto p=run.surveyPosition();
         DrawCircle3D({p.x,.07f,p.z},1.5f,{1,0,0},90,run.surveyRecovered?Teal:Gold);
@@ -2169,12 +2189,12 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     westernScene_.drawGlass();
     if(run.arena.isCanyonCrossing()) {
         const auto &lamps=westernScene_.crossingLanterns();
-        if(!postProcess_.drawLanterns(lamps,missionEffects_.canyonGlow(),CanyonLight::at(run.player.position).fog))
+        if(!postProcess_.drawLanterns(lamps,missionEffects_.canyonGlow(),climate.fog))
             missionEffects_.drawLanterns(camera,lamps);
     }
     if(canyonView) {
         const auto glow=missionEffects_.canyonGlow();
-        postProcess_.drawContacts(contacts,glow,CanyonLight::at(run.player.position).fog);
+        postProcess_.drawContacts(contacts,glow,climate.fog);
         postProcess_.drawDust(run.arena,camera,dustTime,glow);
     }
     EndMode3D();
@@ -4288,13 +4308,14 @@ Action Renderer::exhibitionPanel(const Game &game) {
             choose(Action::ExhibitionNewVisitor,"NEW VISITOR",592);
             choose(Action::ExhibitionTrailer,"PLAY TRAILER",660);
         }
-        if(game.signalJourney()&&game.mapToolsEnabled()) {
-            panel(650,282,550,238,Panel);
+        if(game.signalToolsEnabled()) {
+            panel(650,282,550,276,Panel);
             text("DEVELOPER TOOLS",681,308,21,Gold);
             text("F2   Invincible       F3   Kill enemies",681,359,17,Paper);
             text("Shift + F3   Clear room       F12   Next room",681,397,17,Paper);
             text("M   Map       Reveal Map       T   Teleport",681,435,17,Paper);
-            text(game.debug?"F1   Disable shortcuts":"F1   Enable shortcuts",681,475,14,Muted);
+            text(game.exhibition->previewRourke?"F8   W9 ON":"F8   W9 OFF",681,473,17,Gold);
+            text(game.debug?"F1   Disable shortcuts":"F1   Enable shortcuts",681,513,14,Muted);
         }
         if(game.shortDevelopment()) {
             panel(650,252,550,450,Panel);
@@ -4375,6 +4396,8 @@ Action Renderer::drawContent(const Game &game) {
     westernScene_.setCliffExtension(game.visualSettings.extendCliffs);
     breakableModels_.setCoverStyle(game.visualSettings.breakableCover);
     westernScene_.setBackgroundCliffLift(game.visualSettings.backgroundCliffLift);
+    const bool preview=game.rourkePreview();
+    westernScene_.setRourkeProgress(preview?float(game.run->floor)/std::max(1,game.run->expedition.floorCount-1):-1.f);
     westernScene_.setPassageScenery(game.visualSettings.passageScenery,game.visualSettings.creekStyles);
     westernScene_.setVegetationDensity(game.visualSettings.vegetation);
     setGroundDetail(game.visualSettings.groundDetail);
@@ -4408,6 +4431,10 @@ Action Renderer::drawContent(const Game &game) {
     case Screen::Expedition:
         if (game.run)
             action = expedition(game);
+        if(preview && !game.journalVisible() && !game.letterVisible()) {
+            panel(586,4,108,22,Panel);
+            text("W9 ON   F8",600,9,13,Gold);
+        }
         break;
     case Screen::Summary:
         action = summary(game, game.lastSummary, false);

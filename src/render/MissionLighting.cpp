@@ -164,7 +164,8 @@ const vec3 westernSun = normalize(vec3(-.55,.85,.38));
 #ifdef TOWN_LIGHTS
 #define missionSun lightDirections[0]
 #else
-#define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? normalize(vec3(-13.,16.,3.)) : westernSun)
+uniform vec3 canyonSunDirection;
+#define missionSun (basinSun==2 ? normalize(vec3(-115.,150.,33.)) : basinSun!=0 ? canyonSunDirection : westernSun)
 #endif
 float missionVisibility(vec3 position, vec3 n) {
     if (shadowEnabled==0) return 1.;
@@ -310,7 +311,7 @@ void MissionLighting::prepare(const Camera3D &camera, const std::function<void(S
         }
     }
     span_ = span;
-    Camera3D light{add(focus_, survey() ? Vector3{-115,150,33} : basinSun_ ? Vector3{-13,16,3} : mul(direction,180)), focus_, up, span, CAMERA_ORTHOGRAPHIC};
+    Camera3D light{add(focus_, survey() ? Vector3{-115,150,33} : basinSun_ ? canyonSunOffset() : mul(direction,180)), focus_, up, span, CAMERA_ORTHOGRAPHIC};
     const auto projection = MatrixOrtho(-span * .5, span * .5, -span * .5, span * .5, 1, survey() ? 460 : basinSun_ ? 75 : 360);
     view_ = GetCameraMatrix(light);
     lightVP_ = MatrixMultiply(view_, projection);
@@ -350,7 +351,7 @@ RenderTexture2D MissionLighting::bakeLandscape(Vector3 focus, float span, Matrix
     if (!ready()) return {};
     auto depth = target(1536);
     if (!depth.id) return {};
-    Camera3D light{add(focus,mul(sun(true),48)),focus,{0,1,0},span,CAMERA_ORTHOGRAPHIC};
+    Camera3D light{add(focus,mul(unit(canyonSunOffset()),48)),focus,{0,1,0},span,CAMERA_ORTHOGRAPHIC};
     const auto projection = MatrixOrtho(-span*.5,span*.5,-span*.5,span*.5,1,96);
     lightVP = MatrixMultiply(GetCameraMatrix(light),projection);
     BeginTextureMode(depth);
@@ -369,6 +370,10 @@ void MissionLighting::bind(Shader shader) const {
         return;
     const int basin=survey()?2:int(basinSun_);
     SetShaderValue(shader,GetShaderLocation(shader,"basinSun"),&basin,SHADER_UNIFORM_INT);
+    if(basin==1) {
+        const auto direction=unit(canyonSunOffset());
+        SetShaderValue(shader,GetShaderLocation(shader,"canyonSunDirection"),&direction,SHADER_UNIFORM_VEC3);
+    }
     const Vector4 camp=basin==1?campLight_:Vector4{};
     SetShaderValue(shader,GetShaderLocation(shader,"startCamp"),&camp,SHADER_UNIFORM_VEC4);
     const int fireCount=int(fireLights_.size());

@@ -31,6 +31,23 @@ inline void bendMarkers(Vector3 stake,Vector3 step,Vector3 right,float width,flo
     slab(add(add(pump,mul(right,.22f)),{0,1.12f,0}),.64f,.16f,.16f,iron);
     slab(add(add(pump,mul(right,.46f)),{0,1,0}),.16f,.24f,.16f,iron);
 }
+// Only the two short strips at the marks. This is a body-height sight
+// comparison after combat, never an aim assist or an inspection trigger.
+inline void drawBendSight(const BlindBend &b,const Arena &arena,Vector3 from) {
+    const auto delta=sub(from,b.step);
+    const float side=dot(delta,b.right),along=dot(delta,b.forward);
+    if(side<-.65f || side>4.65f || std::abs(delta.y)>.15f)return;
+    const bool nearStep=std::abs(along)<.65f;
+    if(!nearStep && std::abs(along-2*b.reach)>.65f)return;
+    const auto target=nearStep?b.stake():b.step;
+    const auto wall=segmentBox(from,target,b.shoulder());
+    if(!wall.hit && !arena.sight(from,target))return;
+    const auto end=add(from,mul(sub(target,from),wall.t));
+    const auto axis=unit(sub(end,from));
+    const Color ink=wall.hit?Color{255,192,87,255}:Color{145,229,206,255};
+    DrawCylinderEx(add(from,mul(axis,.55f)),end,.025f,.025f,5,ink);
+    if(wall.hit)DrawSphereEx(end,.095f,4,8,ink);
+}
 inline void drawBlindBend(const BlindBend &b) {
     // Match the structural bounds exactly, including the edge of a grazing
     // shot. Rounded decorative rock meshes leave a misleading open corner.

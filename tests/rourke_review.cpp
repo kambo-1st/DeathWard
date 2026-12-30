@@ -19,6 +19,26 @@ struct CanyonCameraChecks {
     static const PlayerModel &player(Renderer &renderer) { return renderer.playerModel_; }
     static bool revolver(const PlayerModel &model) {return model.sidearm()&&model.revolver_.meshCount()==4;}
     static WesternScene &scene(Renderer &renderer) { return renderer.westernScene_; }
+    static bool scenery(const WesternScene &scene,PassageScenery mode,const CreekStyles &styles) {
+        return scene.passageScenery_==mode && scene.creekStyles_==styles;
+    }
+    // Include the live buffer IDs as well as coordinates so an unnecessary
+    // rebuild of the same canyon also fails the comparison.
+    static std::string geometry(const WesternScene &scene) {
+        std::string bytes;
+        auto add=[&](const auto &v){bytes.append(reinterpret_cast<const char*>(&v),sizeof(v));};
+        auto mesh=[&](const Mesh &m) {
+            add(m.vaoId);
+            add(m.vertexCount);
+            if(m.vertexCount)bytes.append(reinterpret_cast<const char*>(m.vertices),3*m.vertexCount*sizeof(float));
+        };
+        mesh(scene.terrainBase_);
+        for(const auto &chunk:scene.terrain_)mesh(chunk.mesh);
+        for(const auto &p:scene.placements_) {
+            add(p.asset);add(p.bounds.min);add(p.bounds.max);add(p.yaw);add(p.naturalScale);
+        }
+        return bytes;
+    }
 };
 }
 namespace {
@@ -107,10 +127,38 @@ void campReview(const Path &dir,const std::string &seed) {
     const int camp=s.storyRoomIndex();
     const auto &map=g->canyonMap;
     check(camp>0 && !CanyonMap::seen(s,camp),"unvisited camp");
+    key(KEY_F8);
+    check(!g->exhibition->previewRourke && !s.finished,"F8 inactive outside developer review");
     key(KEY_M);click(ui.showCamp());
     check(map.open && g->surveyCampTarget()<0 && map.markedCamp<0 && !map.visible(s,camp),"ordinary map unchanged");
     key(KEY_M);
     g->developerMap=true;
+    const auto original=g->visualSettings;
+    const auto before=bendChecks::encode(s);
+    const auto &scene=CanyonCameraChecks::scene(*renderer);
+    draw(*g,*renderer,dir/"before.png");
+    check(scene.loaded() && scene.terrainReady() && CanyonCameraChecks::scenery(scene,original.passageScenery,original.creekStyles),
+          "original scenery by default");
+    const auto geometry=CanyonCameraChecks::geometry(scene);
+    key(KEY_F8);
+    draw(*g,*renderer,dir/"preview.png");
+    check(CanyonCameraChecks::scenery(scene,original.passageScenery,original.creekStyles) &&
+          geometry==CanyonCameraChecks::geometry(scene) &&
+          scene.lighting().rourkeProgress()==0 && scene.lighting().canyonSunOffset().y==11 &&
+          g->visualSettings==original && before==bendChecks::encode(s),"preview preserves settings and expedition");
+    key(KEY_F8);
+    draw(*g,*renderer,dir/"after.png");
+    check(CanyonCameraChecks::scenery(scene,original.passageScenery,original.creekStyles) &&
+          geometry==CanyonCameraChecks::geometry(scene) &&
+          scene.lighting().rourkeProgress()<0 && scene.lighting().canyonSunOffset().y==16 &&
+          g->visualSettings==original && before==bendChecks::encode(s),"restore original scenery");
+    key(KEY_ESCAPE);key(KEY_F8);
+    check(g->paused && g->exhibition->previewRourke,"pause panel switch");
+    draw(*g,*renderer,dir/"paused.png");
+    check(geometry==CanyonCameraChecks::geometry(scene),"paused F8 changed geometry");
+    key(KEY_F8);key(KEY_ESCAPE);
+    check(!g->paused && !g->exhibition->previewRourke,"resume without preview");
+    std::cout<<"W9 live and paused F8, meshes, placements, View and expedition unchanged"<<std::endl;
     key(KEY_M);
     check(g->surveyCampTarget()==camp && map.markedCamp<0 && !map.visible(s,camp),"default off");
     click(ui.showCamp());
@@ -337,20 +385,22 @@ void journeyReview(const Path &dir,const std::string &seed,bool fight) {
              <<" shots "<<g->lastSummary.stats.shots<<std::endl;
     g->close();
 }
-void fieldReview(const Path &dir,const std::string &seed) {
+void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
     auto slot=SaveSlots(dir).start(0,Journey::Signal);
     auto g=std::make_unique<Game>(slot.file,HubKind::Redstone);
     g->seedText=seed;
     for(int i=0;i<4;++i)talk(*g);
     check(g->run&&g->hubCanyon()&&g->run->expedition.seed==std::stoull(seed),"native departure");
     auto renderer=std::make_unique<Renderer>();
-    auto frame=[&] {
-        g->update(.05f);BeginDrawing();EndDrawing();
+    auto frame=[&](float dt=.05f) {
+        g->update(dt);BeginDrawing();EndDrawing();
         check(g->error.empty(),g->error);
     };
     auto key=[&](int k) {
-        PlayAutomationEvent({0,2,{k}});frame();
-        PlayAutomationEvent({0,1,{k}});frame();
+        // Compare from the exact same camera and simulation tick, even mid-stride.
+        const float dt=k==KEY_F8?0.f:.05f;
+        PlayAutomationEvent({0,2,{k}});frame(dt);
+        PlayAutomationEvent({0,1,{k}});frame(dt);
     };
     auto restore=[&] {
         const auto evidence=g->run->evidence;
@@ -359,6 +409,7 @@ void fieldReview(const Path &dir,const std::string &seed) {
         const auto floor=g->run->floor;
         g->close();g.reset();
         g=std::make_unique<Game>(slot.file,HubKind::Redstone);
+        check(!g->exhibition->previewRourke,"preview must not persist");
         check(g->paused&&g->run&&g->run->floor==floor&&g->run->evidence==evidence&&
               g->run->storyOpen==open&&distance(g->run->player.position,position)<.001f,"restore "+g->error);
         key(KEY_ESCAPE);
@@ -406,7 +457,45 @@ void fieldReview(const Path &dir,const std::string &seed) {
         walk(s,p);
         if(story==StoryRoom::BlindBend&&!BlindBend::read(s.arena)->onStep(s.player.position))s.player.position=p;
         check(g->expeditionNotice().starts_with("E   "),"E prompt "+g->expeditionNotice());
+        std::string geometry;
+        if(preview) {
+            g->developerMap=true;
+            draw(*g,*renderer,dir/("original"+name+".png"));
+            geometry=CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer));
+            key(KEY_F8);
+            check(g->rourkePreview(),"developer comparison on");
+        }
         draw(*g,*renderer,dir/("site"+name+".png"));
+        if(preview) {
+            check(geometry==CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer)),"site geometry changed");
+            const auto &lighting=CanyonCameraChecks::scene(*renderer).lighting();
+            check(lighting.ready() && lighting.rourkeProgress()==float(f)/(floors-1),"floor sun");
+            if(story==StoryRoom::BlindBend) {
+                const auto bend=*BlindBend::read(s.arena);
+                s.checkpointNeeded=true;
+                g->advanceRun(0,{});
+                std::filesystem::copy_file(slot.file,dir/"at-bend.save");
+                const auto start=s.player.position;
+                for(bool blocked:{true,false}) {
+                    s.player.position=blocked?bend.stake():bend.opening();
+                    const auto target=blocked?bend.step:bend.stake();
+                    const auto hit=segmentBox(s.player.position,target,bend.shoulder());
+                    check(hit.hit==blocked && s.arena.sight(s.player.position,target)!=blocked,"sight preview");
+                    draw(*g,*renderer,dir/(blocked?"stake.png":"flank.png"));
+                }
+                s.player.position=start;
+            }
+            if(story==StoryRoom::SignalCamp) {
+                const auto start=s.player.position;
+                const auto &crossing=*s.arena.canyon->basin()->crossing;
+                s.player.position={-16,crossing.height(CanyonCrossing::West)+.85f,0};
+                draw(*g,*renderer,dir/"rail.png");
+                s.player.position={0,.85f,6};
+                g->canyonSceneTime=2;
+                draw(*g,*renderer,dir/"road.png");
+                s.player.position=start;
+            }
+        }
         if(story==StoryRoom::SignalMast) {
             s.checkpointNeeded=true;
             g->advanceRun(0,{});
@@ -428,6 +517,7 @@ void fieldReview(const Path &dir,const std::string &seed) {
                 }
                 if(!silence && g->mastSeconds>3.7f) {
                     check(flashes==4,"pause after two returns");
+                    check(g->mastWindGain()==(preview?0.f:1.f),"wind between replies");
                     draw(*g,*renderer,dir/"silence.png");
                     silence=true;
                 }
@@ -435,7 +525,7 @@ void fieldReview(const Path &dir,const std::string &seed) {
             std::vector<AudioCueKind> heard;
             for(auto cue:g->audioCues.cues())if(cue.kind==AudioCueKind::Shutter||cue.kind==AudioCueKind::SignalReply)
                 heard.push_back(cue.kind);
-            check(flashes==5 && silence && g->mastSeconds==Game::mastEnd &&
+            check(flashes==5 && silence && g->mastSeconds==Game::mastEnd && g->mastWindGain()==1 &&
                   heard==std::vector<AudioCueKind>{AudioCueKind::Shutter,AudioCueKind::Shutter,
                   AudioCueKind::SignalReply,AudioCueKind::SignalReply,AudioCueKind::SignalReply},"two out, two back, one extra");
             draw(*g,*renderer,dir/"caption.png");
@@ -1239,10 +1329,10 @@ int main(int argc,char **argv){
     }
     const bool generated=mode=="--generated" && (argc==3 || argc==4);
     const bool journey=mode=="--walk"||mode=="--fight";
-    const bool camp=(mode=="--camp"||mode=="--field"||journey) && argc==4;
+    const bool camp=(mode=="--camp"||mode=="--field"||mode=="--w9"||journey) && argc==4;
     const bool test=camp || (generated?argc==4:argc==3);
     if(argc!=1 && !generated && !camp && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
-        std::cerr<<"Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
+        std::cerr<<"Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
         return 2;
     }
     const Path dir=test?Path(argv[argc-1]):std::filesystem::temp_directory_path()/
@@ -1256,7 +1346,7 @@ int main(int argc,char **argv){
     int status=0;
     try {
         if(journey)journeyReview(dir,argv[2],mode=="--fight");
-        else if(mode=="--field")fieldReview(dir,argv[2]);
+        else if(mode=="--field"||mode=="--w9")fieldReview(dir,argv[2],mode=="--w9");
         else if(camp)campReview(dir,argv[2]);
         else if(mode=="--signal")signalReview(dir);
         else if(mode=="--split" || mode=="--raised")verify(dir,mode=="--split"?1:3);

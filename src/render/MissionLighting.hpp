@@ -49,6 +49,16 @@ class MissionLighting {
     void drawInstanced(Mesh mesh, Material material, const Matrix *transforms, int count) const;
     static std::string withShadows(const char *fragment);
     static Vector3 sun(bool basin=false);
+    float rourkeProgress() const { return survey() ? -1.f : rourkeProgress_; }
+    bool setRourkeProgress(float progress) {
+        if(rourkeProgress_==progress)return false;
+        rourkeProgress_=progress;
+        invalidate();
+        return true;
+    }
+    Vector3 canyonSunOffset() const {
+        return rourkeProgress()<0 ? Vector3{-13,16,3} : Vector3{-18,11-3.5f*rourkeProgress(),6};
+    }
     bool basinSun() const { return basinSun_; }
     bool originalCanyonView() const { return basinSun_ && !survey() && visualStyle_==VisualStyle::Original; }
     bool survey() const { return basinSun_ && surveyWidth_>0; }
@@ -69,7 +79,7 @@ class MissionLighting {
     Matrix view_{}, lightVP_{};
     Vector3 focus_{}, basinFocus_{};
     bool basinSun_ = false;
-    float span_ = 0, surveyWidth_ = 0;
+    float span_ = 0, surveyWidth_ = 0, rourkeProgress_ = -1;
     bool attempted_ = false, dirty_ = true, prepared_ = false;
     VisualStyle visualStyle_ = VisualStyle::Original;
     bool load();

@@ -1174,7 +1174,7 @@ void WesternScene::prepareLighting(const Camera3D &camera,
     }
     const auto bindClimate=[&](Shader shader) {
         if(!lighting_.basinSun() || !shader.id)return;
-        CanyonLight::at(occlusion_.player).bind(shader,camera);
+        CanyonLight::at(occlusion_.player,lighting_.rourkeProgress()).bind(shader,camera);
     };
     lighting_.prepare(
         camera,
@@ -1220,13 +1220,14 @@ void WesternScene::prepareLighting(const Camera3D &camera,
         },
         actors);
     // The wash lies beyond the 38-unit player shadow map. Its cliffs and
-    // stones are fixed for the lifetime of this terrain, even during a fade.
+    // stones stay fixed. Only rebake their shadows when the sun changes.
     if (hasVista() && !vistaShadowAttempted_ && lighting_.ready()) {
         vistaShadowAttempted_ = true;
         int enabled=0;
         for(size_t i=0;i<vistas_.size();++i) {
             Matrix projection{};
             auto &shadow=vistaShadows_[i];
+            if(shadow.id)UnloadRenderTexture(shadow);
             const auto &site=vistas_[i];
             const auto focus=site.world({0,-4*site.depthScale(),site.along(19+site.retreat*.5f)});
             const float span=site.valley ? 108.f : std::max(72.f, (72.f+std::max(2*site.flank,site.retreat))*site.span());
@@ -1236,8 +1237,8 @@ void WesternScene::prepareLighting(const Camera3D &camera,
                 for(const auto &chunk:terrain_)
                     if(chunk.sandstone)DrawMesh(chunk.mesh,material,MatrixIdentity());
             });
-            if(!shadow.id)continue;
             terrainMaterial_.maps[i ? MATERIAL_MAP_NORMAL : MATERIAL_MAP_ROUGHNESS].texture=shadow.depth;
+            if(!shadow.id)continue;
             SetShaderValueMatrix(terrainShader_,GetShaderLocation(terrainShader_,i?"vistaVP2":"vistaVP"),projection);
             enabled|=1<<i;
         }

@@ -40,7 +40,16 @@ struct CanyonLight {
         SetShaderValue(shader,GetShaderLocation(shader,"cliffIntensity"),&powers,SHADER_UNIFORM_VEC2);
     }
 
-    static CanyonLight at(Vector3 player) {
+    static CanyonLight at(Vector3 player,float rourke=-1) {
+        // Keep the sun at the same hour on both banks and on backtracking.
+        if(rourke>=0) {
+            auto light=sample(.64f+.36f*rourke);
+            light.sky={.43f,.52f,.91f};
+            light.fog={.94f-.17f*rourke,.42f-.13f*rourke,.22f+.055f*rourke};
+            light.intensity=4.25f+1.05f*rourke;
+            light.fill=1.36f;
+            return light;
+        }
         return sample(std::min(1.f,std::hypot(player.x,player.z)/136.f)*2.8f);
     }
 
