@@ -43,9 +43,10 @@ class ShopCartModel {
     void draw(Vector3 center,Shader shader={},Texture2D shadowMap={}) {
         drawAt({center.x,.02f,center.z},false,shader,shadowMap);
     }
+    static constexpr float BrokenTilt=.135f;
     void drawAt(Vector3 center,bool broken,Shader shader,Texture2D shadowMap) {
         if(!prepare())return;
-        const auto pose=broken?MatrixMultiply(model_.transform,MatrixRotateZ(.135f)):model_.transform;
+        const auto pose=broken?MatrixMultiply(model_.transform,MatrixRotateZ(BrokenTilt)):model_.transform;
         const auto transform=MatrixMultiply(pose,MatrixTranslate(center.x,center.y,center.z));
         rlDrawRenderBatchActive();rlDisableBackfaceCulling();
         for(int i=0;i<model_.meshCount;++i) {

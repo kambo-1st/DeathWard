@@ -869,24 +869,24 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         p.y=site.story==StoryRoom::SplitRock||site.story>=StoryRoom::SignalCamp?p.y-.85f:0.f;
         return p;
     };
+    const auto rescueWagon=[&](StoryRoom site) {
+        if(site==StoryRoom::Homestead)
+            return run.expedition.account==WitnessAccount::Eleanor && run.lastFloor() && run.bossKilled;
+        return run.expedition.account==WitnessAccount::Mercer &&
+               (site==StoryRoom::SpareWheel || site==StoryRoom::OilFreight);
+    };
+    const auto brokenWagon=[&](StoryRoom site) {
+        return site==StoryRoom::Homestead || (site==StoryRoom::SpareWheel && !run.storySeen());
+    };
     const auto drawStoryProps=[&](Shader shader,Texture2D shadowMap){
-        if(run.expedition.account==WitnessAccount::Mercer) {
-            const int index=run.storyRoomIndex();
-            if(index>=0 && run.rooms[index].cleared) {
-                const auto &site=run.arena.rooms[index];
-                const auto p=evidenceBase(site);
-                if((site.story==StoryRoom::SpareWheel || site.story==StoryRoom::OilFreight) &&
-                   distance(p,run.player.position)<60) {
-                    shopCartModel_.drawAt(add(p,{0,0,-2.5f}),site.story==StoryRoom::SpareWheel&&!run.storySeen(),shader,shadowMap);
-                    characterModels_.drawRailHands(add(p,{1.6f,0,0}),shader,shadowMap,true);
-                }
+        const int index=run.storyRoomIndex();
+        if(index>=0 && run.rooms[index].cleared) {
+            const auto &site=run.arena.rooms[index];
+            const auto p=evidenceBase(site);
+            if(rescueWagon(site.story) && distance(p,run.player.position)<60) {
+                shopCartModel_.drawAt(add(p,{0,0,-2.5f}),brokenWagon(site.story),shader,shadowMap);
+                characterModels_.drawTom(add(p,{1.6f,0,-1}),shader,shadowMap);
             }
-        }
-        if(run.expedition.account==WitnessAccount::Eleanor && run.lastFloor() && run.bossKilled &&
-           run.rooms[run.finalRoom()].cleared) {
-            const auto &site=run.arena.rooms[run.finalRoom()];
-            if(site.story==StoryRoom::Homestead && distance(run.player.position,site.objective)<60)
-                characterModels_.drawRailHands(evidenceBase(site),shader,shadowMap);
         }
         if(run.surveyTutorial&&storyPropModels_.surveyReady()&&distance(run.player.position,run.surveyPosition())<60){
             const auto p=run.surveyPosition();storyPropModels_.survey({p.x,0,p.z},shader,shadowMap);
@@ -1201,9 +1201,9 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &site:run.arena.rooms) {
             if(bend||site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
             const auto p=evidenceBase(site);
-            if(site.story>=StoryRoom::SpareWheel) {
+            if(site.story>=StoryRoom::SpareWheel || rescueWagon(site.story)) {
                 if(run.rooms[run.storyRoomIndex()].cleared)
-                    StoryPropModels::wheelSite(p,site.story,run.storySeen(),!spentOil(run.oilOrder));
+                    StoryPropModels::wheelSite(p,site.story,run.storySeen(),brokenWagon(site.story),!spentOil(run.oilOrder));
                 continue;
             }
             if(site.story>=StoryRoom::DrainCamp) {
@@ -2310,6 +2310,10 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
             DrawRectangle(int(at.x) - 18, int(at.y) - 5, int(36 * std::max(0.0f, e.hp / e.maxHp)), 4, e.friendly?Teal:Rust);
         }
 }
+static bool showingDeparture(const Game &game) {
+    return game.screen==Screen::Hub && game.signalJourney() && game.arrivalStage()==ArrivalStage::Departed &&
+           game.departureSeconds<6;
+}
 Action Renderer::hub(const Game &game) {
     if (!loadedHub_ || *loadedHub_ != game.activeHub) {
         townScene_.load(game.hubDirectory());
@@ -2338,22 +2342,31 @@ Action Renderer::hub(const Game &game) {
             wagon->y=town.height(*wagon);
             shopCartModel_.prepare();
         }
-    townScene_.setPlayerOcclusion(game.camera, town.player.position);
-    townScene_.prepareLighting(game.camera, [&](Shader depth) {
+    // Frame the existing walk and train departure without changing the player's camera.
+    auto camera=game.camera;
+    const bool departing=showingDeparture(game);
+    float framing=0;
+    if(departing) {
+        const float t=std::clamp(std::min((game.departureSeconds+1.2f)/1.8f,(6-game.departureSeconds)/2),0.f,1.f);
+        framing=t*t*(3-2*t);
+        camera.fovy*=1-.10f*framing;
+    }
+    townScene_.setPlayerOcclusion(camera, town.player.position);
+    townScene_.prepareLighting(camera, [&](Shader depth) {
         playerModel_.draw(town.player, false, depth);
         animalModels_.draw(game.animals, depth);
         characterModels_.draw(game.characters, depth);
-        characterModels_.draw(game.questCharacters, depth);
+        characterModels_.draw(game.questCharacters, depth, {}, game.signalJourney());
         if(wagon)shopCartModel_.drawAt(*wagon,false,depth,{});
         if(storyPropModels_.boardReady())storyPropModels_.board(town.mission,depth);
     });
-    townScene_.prepareSandstorm(game.camera, sandstormStrength_, [&](Vector3 p) { return town.height(p); });
+    townScene_.prepareSandstorm(camera, sandstormStrength_, [&](Vector3 p) { return town.height(p); });
     const bool sunset = game.arrivalActive() && !ArrivalQuest::morning(world);
     postProcess_.begin(sunset ? Color{158,127,115,255} : WorldSky,
-                       distance(game.camera.position, game.camera.target), townScene_.artPoc(), visualStyle, canyonPalette);
+                       distance(camera.position, camera.target), townScene_.artPoc(), visualStyle, canyonPalette);
     if (canyonPalette)
         postProcess_.basinLight(townScene_.shadowTexture(), townScene_.shadowMatrix(), CanyonLight::hub(sunset).sun);
-    BeginMode3D(game.camera);
+    BeginMode3D(camera);
     postProcess_.sandstorm(sandstormStrength_, float(town.time));
     townScene_.draw(town.player.position);
     const auto characterLighting = [&](int mode) {
@@ -2364,7 +2377,7 @@ Action Renderer::hub(const Game &game) {
     characterLighting(1);
     animalModels_.draw(game.animals, townScene_.actorShader(), townScene_.shadowTexture());
     characterModels_.draw(game.characters, townScene_.actorShader(), townScene_.shadowTexture());
-    characterModels_.draw(game.questCharacters, townScene_.actorShader(), townScene_.shadowTexture());
+    characterModels_.draw(game.questCharacters, townScene_.actorShader(), townScene_.shadowTexture(), game.signalJourney());
     characterLighting(0);
     if(const auto marker=game.questMarker();game.visualSettings.visualHelpers&&marker&&!game.questDialogueOpen())
         DrawCircle3D(add(marker->approach,{0,.08f,0}),.85f,{1,0,0},90,Gold);
@@ -2377,18 +2390,8 @@ Action Renderer::hub(const Game &game) {
             const bool bench=actor.definition.id=="wheelwright";
             if(!bench && actor.definition.id!="railway-clerk")continue;
             const auto top=add(actor.position,{0,.93f,-.89f});
-            DrawCube(top,2.4f,.14f,1.f,DARKBROWN);
-            for(float x:{-1.f,1.f})for(float z:{-.39f,.39f})
-                DrawCube(add(top,{x,-.47f,z}),.13f,.94f,.13f,BROWN);
-            if(bench) {
-                DrawCylinder(add(top,{-.61f,.07f,0}),.39f,.39f,.09f,16,BROWN);
-                DrawCylinder(add(top,{-.61f,.16f,0}),.09f,.09f,.13f,12,GRAY);
-                if(game.showingCompass()||world.flags.contains("report.bench"))
-                    DrawCylinder(add(top,{.46f,.08f,0}),.18f,.18f,.08f,16,LIGHTGRAY);
-            } else {
-                DrawCube(add(top,{.25f,.095f,0}),.89f,.05f,.64f,Paper);
-                DrawCylinder(add(top,{-.57f,.1f,0}),.12f,.1f,.2f,10,Ink);
-            }
+            StoryPropModels::workTable(top,bench,game.showingCompass()||world.flags.contains("report.bench"),
+                                      world.flags.contains("report.amended")||world.flags.contains("report.draft"));
         }
     }
     const auto board = town.mission;
@@ -2412,7 +2415,11 @@ Action Renderer::hub(const Game &game) {
         if(lit) {
             auto ground=add(lamp,mul(facing,.8f));
             ground.y=town.height(ground)+.029f;
-            DrawCylinder(ground,1.2f,1.2f,.012f,24,{255,191,68,61});
+            for(int layer=7;layer>0;--layer) {
+                const float radius=.17f*layer;
+                DrawCylinder(ground,radius,radius,.012f,24,{255,191,68,16});
+                ground.y+=.003f;
+            }
         }
     }
     if (playerModel_.loaded()) {
@@ -2426,7 +2433,7 @@ Action Renderer::hub(const Game &game) {
     if (game.visualSettings.visualHelpers && game.collisionDebug)
         for (auto p : town.route())
             DrawCube(add(p, {0, .07f, 0}), .16f, .1f, .16f, Teal);
-    townScene_.drawEffects(game.camera);
+    townScene_.drawEffects(camera);
     townScene_.drawOccluders();
     townScene_.draw(town.player.position, true);
     EndMode3D();
@@ -2438,6 +2445,12 @@ Action Renderer::hub(const Game &game) {
             text("WASD   Move      E   Talk      J   Notes",445,328,16,Paper);
             if(button(Action::Resume,"RESUME",445,379,390,48,true))return Action::Resume;
             if(button(Action::Quit,"QUIT",445,447,390,48))return Action::Quit;
+            return Action::None;
+        }
+        if(departing) {
+            const int bar=int(40*sy_*framing);
+            DrawRectangle(0,0,GetScreenWidth(),bar,Ink);
+            DrawRectangle(0,GetScreenHeight()-bar,GetScreenWidth(),bar,Ink);
             return Action::None;
         }
         if(!game.questDialogueOpen()) {
@@ -2791,22 +2804,48 @@ Action Renderer::questUI(const Game &game) {
             if(game.showingCompass()) {
                 // A close view of the open lid, needle and severed leather.
                 panel(423,291,434,212,Panel);
-                const Color silver{195,204,205,255},leather{147,86,47,255};
-                auto circle=[&](float x,float r,Color color) {
-                    DrawCircleV({x*sx_,394*sy_},r*std::min(sx_,sy_),color);
+                constexpr Color silver{195,204,205,255},patina{92,112,113,255},leather{147,86,47,255};
+                const float scale=std::min(sx_,sy_);
+                auto point=[&](float x,float y){return Vector2{640*sx_+(x-640)*scale,394*sy_+y*scale};};
+                auto circle=[&](float x,float r,Color color) {DrawCircleV(point(x,0),r*scale,color);};
+                auto stroke=[&](float x,float y,float endX,float endY,float width,Color color) {
+                    DrawLineEx(point(x,y),point(endX,endY),width*scale,color);
                 };
-                panel(519,383,182,21,silver);
-                panel(765,382,48,24,leather);
+                stroke(765,0,813,0,24,leather);
+                for(float y:{-8.f,8.f})for(int x=781;x<811;x+=7)stroke(x,y,x+4,y,1,Paper);
+                for(int i=0;i<5;++i)stroke(810,i*5-10,816+i%3*3,i*5-10,4,leather);
+                stroke(617,0,635,0,34,patina);
+                for(int i=-1;i<=1;++i)stroke(616,i*10,635,i*10,7,silver);
                 for(float x:{547,704}) {
+                    circle(x,78,patina);
                     circle(x,76,silver);
-                    circle(x,69,Ink);
+                    circle(x,72,patina);
+                    circle(x,70,silver);
+                    circle(x,68,Ink);
                     circle(x,66,x==547?Color{158,172,174,255}:Paper);
                 }
-                text("S. B.",519,382,24,Ink);
-                text("N",698,337,15,Ink);
-                DrawTriangle({677*sx_,433*sy_},{716*sx_,401*sy_},{692*sx_,386*sy_},Ink);
-                DrawTriangle({731*sx_,355*sy_},{692*sx_,386*sy_},{716*sx_,401*sy_},MAROON);
-                circle(704,6,Gold);
+                circle(547,60,patina);
+                circle(547,58,silver);
+                circle(547,56,{158,172,174,255});
+                for(float y:{-23.f,23.f}) {
+                    stroke(522,y,572,y,1,patina);
+                    DrawPoly(point(547,y),4,4*scale,0,patina);
+                }
+                const auto initials=point(519,-12);
+                text("S. B.",initials.x/sx_,initials.y/sy_,24,Ink);
+                for(int i=0;i<60;++i) {
+                    const float x=std::cos(i*Pi/30),y=std::sin(i*Pi/30);
+                    const float length=i%5?59.f:54.f;
+                    stroke(704+length*x,length*y,704+64*x,64*y,i%5?1.f:2.f,Ink);
+                }
+                for(int i=0;i<4;++i) {
+                    const auto label=point(698+44*std::sin(i*Pi/2),-7-44*std::cos(i*Pi/2));
+                    text(std::string(1,"NESW"[i]),label.x/sx_,label.y/sy_,14,i?Ink:MAROON);
+                }
+                DrawTriangle(point(677,39),point(712,5),point(696,-5),Ink);
+                DrawTriangle(point(731,-39),point(696,-5),point(712,5),MAROON);
+                circle(704,7,Ink);
+                circle(704,5,Gold);
             }
             if(stage==ArrivalStage::Release && line->text==ArrivalQuest::Claim)signalSketch(344);
             if(stage==ArrivalStage::CorrectSketch)signalSketch(344,final,game.sketchMove);
@@ -4715,6 +4754,7 @@ Action Renderer::taleShelf(const Game &game) const {
     return Action::None;
 }
 Action Renderer::drawContent(const Game &game) {
+    playerModel_.mercer=game.tales.active?game.tales.hero==2:game.playingMercer();
     playerModel_.eleanor=game.tales.active?game.tales.hero==1:game.playingEleanor();
     playerModel_.guide=game.tales.active?game.tales.hero==0:game.rourkeReleased()&&!playerModel_.eleanor&&!game.playingMercer();
     playerModel_.passenger=game.signalJourney()&&!game.rourkeReleased();
@@ -4838,14 +4878,15 @@ Action Renderer::drawContent(const Game &game) {
         panel(24, 560, 1232, 81, Color{76, 34, 30, 250});
         wrap(game.error, 42, 578, 1196, 15, Paper);
     }
-    if (game.screen == Screen::Hub || game.screen == Screen::Expedition) {
+    const bool hideStats=showingDeparture(game) && !game.paused;
+    if (!hideStats && (game.screen == Screen::Hub || game.screen == Screen::Expedition)) {
         panel(1040, 2, 116, 18, Panel);
         text("ZOOM " + std::to_string(int(std::lround(game.cameraZoomPercent()))) + "%", 1050, 5, 12, Teal);
     }
-    if(!game.exhibition) {
+    if(!game.exhibition && !hideStats) {
         panel(1160, 2, 96, 18, Panel);
         text(std::to_string(GetFPS()) + " FPS", 1170, 5, 12, Teal);
-    } else if(!game.exhibition->canyonJunction&&game.run&&!game.buildOpen&&game.run->stats.duration<35) {
+    } else if(game.exhibition&&!game.exhibition->canyonJunction&&game.run&&!game.buildOpen&&game.run->stats.duration<35) {
         panel(964,22,292,131,Panel);
         text("CONTROLS",982,37,13,Gold);
         text("WASD   Move",982,61,13,Paper);

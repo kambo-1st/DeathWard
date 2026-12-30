@@ -33,7 +33,7 @@ class PlayerModel {
     PlayerModel(const PlayerModel &) = delete;
     PlayerModel &operator=(const PlayerModel &) = delete;
     bool load(const std::filesystem::path &path = assetPath());
-    bool eleanor = false;
+    bool eleanor = false, mercer = false;
     void unload();
     void update(const Simulation &run, float deathTime = 0);
     void draw(const Simulation &run) const;

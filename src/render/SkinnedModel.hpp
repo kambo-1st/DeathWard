@@ -52,7 +52,7 @@ class SkinnedModel {
     bool restorePose(const PoseSnapshot &snapshot);
   private:
     uint64_t generation_ = 0;
-    std::array<ArtWardrobe, 4> wardrobe_;
+    std::array<ArtWardrobe, 6> wardrobe_;
     friend struct CanyonActorChecks;
     friend class EnemyModels;
     struct Clip { std::vector<std::vector<Transform>> frames; float duration = 0; };

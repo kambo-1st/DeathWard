@@ -719,6 +719,7 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool
             key(KEY_F8);
             check(g->storyVisuals(),"developer comparison on");
         }
+        if(drain)g->actVisuals=true;
         draw(*g,*renderer,dir/("site"+name+".png"));
         if(preview) {
             check(geometry==CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer)),"site geometry changed");
@@ -890,7 +891,10 @@ void wheelReview(const Path &dir,const std::string &seed,const Path &source) {
             check(!g->paused,"resume");
         }
     };
-    auto capturePage=[&](const std::string &name) {draw(*g,*renderer,dir/(name+".png"));};
+    auto capturePage=[&](const std::string &name) {
+        g->actVisuals=true;
+        draw(*g,*renderer,dir/(name+".png"));
+    };
     capturePage("handoff");
     talk(*g);
     check(g->playingMercer()&&g->arrivalStage()==ArrivalStage::WheelGate,"Mercer handover");
@@ -1127,7 +1131,19 @@ void reportReview(const Path &dir,const Path &saved,const Path &spent) {
         for(int i=0;i<16;++i)g->update(.1f);
         check(g->townObjects.pathDistance()>1 && g->townObjects.pathSpeed()>0,"moving train");
         if(amend)open();
-        else for(int i=0;i<50;++i)g->update(.1f);
+        else {
+            draw(*g,*renderer,folder/"leaving.png");
+            const auto time=g->departureSeconds;
+            key(KEY_J);
+            check(g->journalVisible() && g->departureSeconds==time,"journal pauses the departure");
+            if(!oil)draw(*g,*renderer,folder/"departure-journal.png");
+            key(KEY_J);
+            check(!g->journalVisible(),"return to the train");
+            for(int i=0;i<50;++i) {
+                g->update(.1f);
+                if(i==21)draw(*g,*renderer,folder/"passing.png");
+            }
+        }
         const auto travel=g->townObjects.pathDistance();
         check(travel>55 && g->townObjects.pathSpeed()==0,"train clear");
         open();verify();

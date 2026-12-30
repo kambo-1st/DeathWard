@@ -24,13 +24,12 @@ class TownActorModels {
 #endif
     }
     void unload() { cowgirl_.unload(); bandit_.unload(); conductor_.unload(); }
-    void drawRailHands(Vector3 at,Shader shader,Texture2D shadow,bool tomOnly=false) {
+    void drawTom(Vector3 at,Shader shader,Texture2D shadow) {
         if(!bandit_.attempted() && bandit_.load(modelPath("bandit"),true)) {
             const auto bounds=GetModelBoundingBox(bandit_.model());
             banditScale_=2.05f/std::max(.1f,bounds.max.y-bounds.min.y);
         }
-        if(bandit_.pose(0,0,0))bandit_.draw(add(at,{0,0,-1}),{.6f,0,.8f},banditScale_,shader,shadow);
-        if(!tomOnly && bandit_.pose(.8f,0,0))bandit_.draw(add(at,{.6f,0,-1}),{-.3f,0,.95f},banditScale_,shader,shadow);
+        if(bandit_.pose(0,0,0))bandit_.draw(at,{-.35f,0,.94f},banditScale_,shader,shadow,1);
     }
     void prepare(const TownCharacters &characters) {
         for (const auto &c : characters.residents()) {
@@ -42,13 +41,14 @@ class TownActorModels {
             }
         }
     }
-    void draw(const TownCharacters &characters, Shader shader = {}, Texture2D shadow = {}) {
+    void draw(const TownCharacters &characters, Shader shader = {}, Texture2D shadow = {}, bool signal = false) {
         prepare(characters);
         for (const auto &c : characters.residents()) {
             auto &model = modelFor(c.definition.model);
             const float scale = c.definition.scale * (c.definition.model == "bandit" ? banditScale_ : c.definition.model=="conductor"?conductorScale_:1);
             const auto &id = c.definition.id;
-            const int costume = !artPoc                   ? 0
+            const int costume = signal ? signalCostume(id)
+                                : !artPoc                   ? 0
                                 : id == "story-scout"     ? 2
                                 : id == "story-commander" ? 3
                                 : id == "story-wife"      ? 4
@@ -58,6 +58,15 @@ class TownActorModels {
         }
     }
   private:
+    static int signalCostume(const std::string &id) {
+        if(id=="tom-pike")return 1;
+        if(id=="story-scout")return 2;
+        if(id=="wheelwright")return 3;
+        if(id=="mrs-pike")return 4;
+        if(id=="story-outlaw")return 5;
+        if(id=="lt-mercer")return 6;
+        return 0;
+    }
     SkinnedModel cowgirl_, bandit_, conductor_;
     float banditScale_ = 1, conductorScale_ = 1;
     SkinnedModel &modelFor(const std::string &name) { return name=="bandit"?bandit_:name=="conductor"?conductor_:cowgirl_; }

@@ -509,8 +509,8 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
         DrawMesh(body.meshes[i], material, transform);
     }
     if (passenger)return;
-    if (!eleanor && (artPoc || guide))
-        wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, guide ? 5 : 1);
+    if (!eleanor && (artPoc || guide || mercer))
+        wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, mercer ? 6 : guide ? 5 : 1);
     if (!dead && rifle_.ready())
         (sidearm()?revolver_:rifle_).draw(rifleTransform(player), shader, shadowMap);
 }
