@@ -12,6 +12,10 @@ inline constexpr const char *LegacyDaughterExpeditionTitle = "Before First Light
 inline constexpr const char *SurveyExpeditionTitle = "The Lost Survey";
 inline constexpr const char *RourkeExpeditionTitle = "Rourke's Account";
 inline constexpr const char *SignalExpeditionTitle = "The Signal";
+inline constexpr const char *DrainExpeditionTitle = "The Drain";
+inline constexpr const char *signalTitle(WitnessAccount account) {
+    return account==WitnessAccount::Eleanor?DrainExpeditionTitle:SignalExpeditionTitle;
+}
 enum class EndReason : int { Victory, Death, Retreat, Interrupted };
 struct Npc {
     std::string name;
@@ -28,6 +32,9 @@ struct WorldState {
     uint16_t donationUnlocks=0;
     std::set<std::string> flags;
     Journey journey() const;
+    WitnessAccount signalLead() const {
+        return flags.contains("drain.started")?WitnessAccount::Eleanor:WitnessAccount::Rourke;
+    }
     std::array<Npc, 5> npcs{
         {{"Sheriff Cole"}, {"Mary Bell"}, {"Father Gabriel"}, {"Silas Reed"}, {"Dr. Whitmore"}}};
 };

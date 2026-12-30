@@ -465,7 +465,7 @@ bool canExamineStory(const Simulation &s) {
         const auto bend=BlindBend::read(s.arena);
         return bend && !s.player.launch && s.player.dodge<=0 && bend->onStep(s.player.position);
     }
-    if(site.story==StoryRoom::SignalMast)
+    if(finalSignalSite(site.story))
         return s.room==s.finalRoom() && s.bossKilled && s.rooms[size_t(s.room)].bossPaid;
     return true;
 }
@@ -487,6 +487,10 @@ std::string Simulation::nearbyInteraction() const {
         case StoryRoom::SignalCamp:return "INSPECT THE CROSSED-OUT TRAIL";
         case StoryRoom::BlindBend:return "CHECK THE VIEW FROM THE STEP";
         case StoryRoom::SignalCutting:return "READ THE SIGNAL CARD";
+        case StoryRoom::DrainCamp:return "LISTEN AT THE PIPE";
+        case StoryRoom::PumpDrain:return storySeen()?"READ THE REPLY":"TAP THE PIPE";
+        case StoryRoom::ShaftLadder:return "CHECK THE RUNG";
+        case StoryRoom::Homestead:return "TALK TO TOM";
         case StoryRoom::SignalMast:return storySeen()?"READ THE REPLY":"SIGNAL THE CREW";
         default:return "EXAMINE SITE";
         }

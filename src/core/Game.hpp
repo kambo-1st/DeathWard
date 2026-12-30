@@ -197,7 +197,7 @@ class Game {
         const int room=run->storyRoomIndex();
         if(room<0)return -1;
         const auto story=run->arena.rooms[room].story;
-        return story==StoryRoom::SurveyCamp || story==StoryRoom::SignalCamp ? room : -1;
+        return story==StoryRoom::SurveyCamp || story==StoryRoom::SignalCamp || story==StoryRoom::DrainCamp ? room : -1;
     }
     bool canTeleportOnMap() const;
     void setDevelopmentFrameCap(int cap);
@@ -235,6 +235,7 @@ class Game {
     bool signalJourney() const { return campaign.data().world.journey()==Journey::Signal; }
     ArrivalStage conversation() const { return questDialogueOpen()?conversationStage_:ArrivalStage::None; }
     bool nearQuest(const QuestMarker &marker) const;
+    bool playingEleanor() const { return signalJourney()&&campaign.data().world.signalLead()==WitnessAccount::Eleanor; }
     bool rourkeReleased() const { return signalJourney()&&campaign.data().world.flags.contains("signal.released"); }
     Vector3 lampPosition() const;
     // Transient presentation only. The saved observation always contains the full reply.
@@ -247,7 +248,10 @@ class Game {
         return mastSeconds>=mastBeats[i] && mastSeconds<mastBeats[i]+flashLength;
     }
     bool lampFlashing() const;
-    bool mastPage() const;
+    StoryRoom journalSite() const;
+    bool mastPage() const { return journalSite()==StoryRoom::SignalMast; }
+    static constexpr std::array<float,6> knocks{.28f,.98f,1.68f,2.52f,2.82f,3.12f};
+    float knockSeconds=4;
     float mastWindGain() const {
         if(!rourkePreview() || mastSeconds>=mastEnd || !mastPage())return 1;
         // Ease the canyon loop down after the second reply, then bring it
@@ -255,7 +259,7 @@ class Game {
         const float elapsed=mastSeconds-(mastBeats[3]+flashLength);
         return std::clamp(std::max(1-elapsed/.38f,(mastSeconds-mastBeats[4])/flashLength),0.f,1.f);
     }
-    void updateSignal(float dt, bool inspectingMast);
+    void updateSignal(float dt, StoryRoom inspecting);
     ArrivalStage arrivalStage() const { return ArrivalQuest::stage(campaign.data().world); }
     bool arrivalActive() const { return activeHub==HubKind::Redstone&&arrivalStage()!=ArrivalStage::None; }
     std::optional<QuestMarker> questMarker() const;

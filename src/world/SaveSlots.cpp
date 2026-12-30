@@ -21,7 +21,7 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
         result.expeditions = data.history.size();
         result.journey = data.world.journey();
         if(result.journey==Journey::Signal) {
-            result.chapter = SignalExpeditionTitle;
+            result.chapter = stage==ArrivalStage::EleanorReady?DrainExpeditionTitle:signalTitle(data.world.signalLead());
             result.detail = data.pending ? "Resume floor "+std::to_string(data.pending->floor+1)+
                 " / "+std::to_string(data.pending->floorCount) : result.opening ? "Westbound" :
                 stage==ArrivalStage::Station ? "Ask the conductor" :
@@ -30,6 +30,10 @@ SaveSlot SaveSlots::inspect(size_t slot) const {
                 stage==ArrivalStage::ReportSignal ? "Tell Mrs. Pike" :
                 stage==ArrivalStage::CorrectSketch ? "Check the sketch" :
                 stage==ArrivalStage::RecognisePump ? "Show Eleanor the pump" :
+                stage==ArrivalStage::DrainGate ? "Leave as Eleanor" :
+                stage==ArrivalStage::ReportDrain ? "Tell Mrs. Pike about Tom" :
+                stage==ArrivalStage::CorrectPistol ? "Check the graduate's notes" :
+                stage==ArrivalStage::MercerReady ? "Mercer ready" :
                 stage==ArrivalStage::EleanorReady ? "Eleanor ready" : "Caleb Rourke at the gate";
             return result;
         }

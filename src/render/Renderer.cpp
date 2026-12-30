@@ -861,7 +861,7 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
     };
     const auto bend=BlindBend::read(run.arena);
     if(run.surveyTutorial)storyPropModels_.prepareSurvey();
-    for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&distance(run.player.position,site.objective)<60)
+    for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&site.story<StoryRoom::DrainCamp&&distance(run.player.position,site.objective)<60)
         storyPropModels_.prepareEvidence(site.story);
     const auto evidenceBase=[](const RoomLayout &site){
         auto p=site.objective;
@@ -869,10 +869,16 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         return p;
     };
     const auto drawStoryProps=[&](Shader shader,Texture2D shadowMap){
+        if(run.expedition.account==WitnessAccount::Eleanor && run.lastFloor() && run.bossKilled &&
+           run.rooms[run.finalRoom()].cleared) {
+            const auto &site=run.arena.rooms[run.finalRoom()];
+            if(site.story==StoryRoom::Homestead && distance(run.player.position,site.objective)<60)
+                characterModels_.drawRailHands(evidenceBase(site),shader,shadowMap);
+        }
         if(run.surveyTutorial&&storyPropModels_.surveyReady()&&distance(run.player.position,run.surveyPosition())<60){
             const auto p=run.surveyPosition();storyPropModels_.survey({p.x,0,p.z},shader,shadowMap);
         }
-        for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&storyPropModels_.evidenceReady(site.story)&&distance(run.player.position,site.objective)<60){
+        for(const auto &site:run.arena.rooms)if(!bend&&site.story!=StoryRoom::None&&site.story<StoryRoom::DrainCamp&&storyPropModels_.evidenceReady(site.story)&&distance(run.player.position,site.objective)<60){
             storyPropModels_.evidence(evidenceBase(site),site.story,shader,shadowMap);
         }
     };
@@ -1182,6 +1188,11 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         for(const auto &site:run.arena.rooms) {
             if(bend||site.story==StoryRoom::None||distance(run.player.position,site.objective)>60)continue;
             const auto p=evidenceBase(site);
+            if(site.story>=StoryRoom::DrainCamp) {
+                if(site.story!=StoryRoom::Homestead || run.rooms[run.finalRoom()].cleared)
+                    StoryPropModels::drainSite(p,site.story);
+                continue;
+            }
             if(storyPropModels_.evidenceReady(site.story)){
                 storyPropModels_.evidenceCues(p,site.story,mastFlash&&!depthOnly);continue;
             }
@@ -2532,6 +2543,54 @@ void Renderer::signalExchange(float seconds) const {
     }
     text("[R]  REPLAY SIGNAL",838,157,15,Gold);
 }
+void Renderer::drainPage(StoryRoom site,float seconds) const {
+    if(site==StoryRoom::Homestead) {
+        wrap(storyObservation(site),240,258,776,20,Paper);
+        text("ELEANOR",240,361,15,Teal);
+        text(storyClaim(site),240,390,21,Paper);
+        text("TOM",240,451,15,Teal);
+        text("He can't.",240,480,23,Paper);
+    } else if(site==StoryRoom::ShaftLadder) {
+        wrap(storyClaim(site),240,261,750,20,Paper);
+        for(float x:{570.f,700.f})panel(x,335,11,132,Gold);
+        for(int i=0;i<5;++i)panel(578,347+25*i,122,6,Muted);
+        wrap(storyObservation(site),240,512,765,20,Paper);
+    } else {
+        const bool pump=site==StoryRoom::PumpDrain;
+        text("[R]  REPLAY KNOCKS",826,157,15,Gold);
+        wrap(storyClaim(site),240,245,780,20,Paper);
+        // Keep the stroke count after each impact, even on a silent replay.
+        const int beats=pump?6:3;
+        int count=0;
+        float lift=0;
+        for(int i=0;i<beats;++i) {
+            const float age=seconds-Game::knocks[i];
+            if(age<0)break;
+            ++count;
+            if(age<.23f)lift=20*std::sin(age*Pi/.23f);
+        }
+        constexpr Color ink{58,55,49,255},brass{152,84,38,255},sheet{230,210,168,255};
+        panel(240,302,800,154,sheet);
+        panel(287,368,704,35,ink);
+        panel(287,372,704,6,Muted);
+        panel(602,356-lift,76,59,brass);
+        for(float x:{598.f,664.f})panel(x,350-lift,17,70,ink);
+        if(lift>0)for(float x:{577.f,690.f})panel(x,340-lift,6,16,brass);
+        for(int i=0;i<beats;++i) {
+            const float x=i<3?369+65*i:771+65*(i-3);
+            DrawCircleV({x*sx_,385*sy_},10*sx_,i<count?(i<3?Gold:Teal):Border);
+        }
+        text(pump?"ELEANOR":"BELOW THE CAMP",350,321,15,ink);
+        if(pump)text("BELOW THE PUMP",751,321,15,ink);
+        const auto taps=std::to_string(std::min(count,3));
+        text(pump?"I tap  "+taps+" / 3       Faster reply  "+std::to_string(std::max(count-3,0))+" / 3":
+                  "Knocks from below  "+taps+" / 3",240,477,18,Teal);
+        if(pump && seconds>=3.45f)text("A man's voice    \"We're still here.\"",240,517,21,Paper);
+        if(seconds>=(pump?3.45f:1.9f))wrap(storyObservation(site),240,560,790,17,Paper);
+        else return;
+    }
+    wrap(storyQuestion(site),240,610,790,18,Gold);
+}
 void Renderer::signalSketch(float y,bool corrected,float move) const {
     constexpr Color ink{64,46,34,255},rust{144,50,29,255},faded{128,103,76,255};
     panel(240,y,800,154,{230,210,168,255});
@@ -2594,6 +2653,8 @@ Action Renderer::questUI(const Game &game) {
             text(line->speaker,226,592,17,Gold);
             wrap(line->text,226,621,828,19,Paper);
             const char *label=!final?"NEXT   [E]":stage==ArrivalStage::Release?"PLAY AS ROURKE   [E]":
+                stage==ArrivalStage::EleanorReady?"PLAY AS ELEANOR   [E]":
+                stage==ArrivalStage::DrainGate?"LEAVE ON FOOT   [E]":
                 stage==ArrivalStage::SignalGate?"LEAVE FOR SURVEY CAMP   [E]":
                 stage==ArrivalStage::ReportSignal?"TELL MRS. PIKE   [E]":
                 stage==ArrivalStage::CorrectSketch?"KEEP THE CORRECTION   [E]":"DONE   [E]";
@@ -2640,7 +2701,7 @@ Action Renderer::questUI(const Game &game) {
         const int meters=int(std::round(distance(game.town.player.position,marker->approach)));
         const float labelY=game.signalJourney()?p.y-56:p.y+27;
         panel(p.x-110,labelY,220,29,Panel);
-        const bool close=game.signalJourney()&&game.arrivalStage()!=ArrivalStage::EleanorReady&&game.nearQuest(*marker);
+        const bool close=game.signalJourney()&&game.arrivalStage()!=ArrivalStage::MercerReady&&game.nearQuest(*marker);
         text(close?"[E]  "+marker->action:marker->action+" / "+std::to_string(meters)+"m",p.x-101,labelY+9,12,Paper);
     } else if(game.arrivalStage()==ArrivalStage::AccountComplete) {
         panel(880,30,376,160,Panel);
@@ -2730,7 +2791,7 @@ void Renderer::floorExitMarker(const Game &game) {
     } else {
         if(game.signalJourney()) {
             const auto story=run.expedition.storyAt(run.floor,Journey::Signal);
-            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):"Use the mast"):
+            const auto hint=run.lastFloor()?(run.storySeen()?std::string("Check the guardian and journal"):game.playingEleanor()?"Talk to Tom":"Use the mast"):
                             std::string("Inspect ")+storyRoomName(story);
             text(hint,x-103,y+10,12,Paper,206);
         } else text(run.surveyTutorial&&!run.surveyRecovered?"Recover the survey records":"Examine the story site first",x-103,y+10,12,Paper);
@@ -3019,7 +3080,7 @@ Action Renderer::expedition(const Game &game) {
     const float inventoryScale=CanyonMap::inventoryScale(GetScreenWidth(),GetScreenHeight());
     const float heartXScale=basin?std::min(inventoryScale,1.15f):sx_;
     const float heartYScale=basin?heartXScale:sy_;
-    if(game.rourkeReleased() && !run.dead && hp.shootPose>0) {
+    if(game.rourkeReleased() && !game.playingEleanor() && !run.dead && hp.shootPose>0) {
         // Six chamber positions, independent of projectile count and build.
         const auto center=GetWorldToScreen(add(hp.position,{0,1.65f,0}),game.camera);
         const int fired=(hp.nextRound+4)%6;
@@ -3309,9 +3370,11 @@ Action Renderer::expedition(const Game &game) {
 Action Renderer::summary(const Game &game, const RunSummary &s, bool history) {
     if(!history&&s.journey==Journey::Signal&&s.reason==EndReason::Victory) {
         panel(300,229,680,338,Panel);
-        text("THE SIGNAL",340,263,16,Gold);
+        const bool drain=s.account==WitnessAccount::Eleanor;
+        text(drain?"THE DRAIN":"THE SIGNAL",340,263,16,Gold);
         text(outcomeTitle(s),340,312,30,Paper);
-        wrap("Two flashes from the ruined homestead. Then one more.",340,376,600,19,Paper);
+        wrap(drain?"Tom stayed with the wounded man. They still need a wagon.":
+             "Two flashes from the ruined homestead. Then one more.",340,376,600,19,Paper);
         return button(Action::Hub,"RETURN TO FORT MERCY   [ENTER]",340,476,600,50,true)?Action::Hub:Action::None;
     }
     text(std::string(hubName(game.activeHub)) + (history ? " / RUN HISTORY" : " / EXPEDITION RESOLVED"), 60,
@@ -4380,8 +4443,9 @@ Action Renderer::draw(const Game &game) {
     return action;
 }
 Action Renderer::drawContent(const Game &game) {
-    playerModel_.guide=game.rourkeReleased();
-    playerModel_.passenger=game.signalJourney()&&!playerModel_.guide;
+    playerModel_.eleanor=game.playingEleanor();
+    playerModel_.guide=game.rourkeReleased()&&!playerModel_.eleanor;
+    playerModel_.passenger=game.signalJourney()&&!game.rourkeReleased();
     exhibitionPresentation_=game.exhibition.has_value();
     keyboardFocus_=game.keyboardFocus();
     visualStyle = game.visualStyle;
@@ -4568,8 +4632,10 @@ Action Renderer::drawContent(const Game &game) {
                 const auto site=entry.room;
                 const bool live=game.run&&std::find(game.run->evidence.begin(),game.run->evidence.end(),entry)!=game.run->evidence.end();
                 text(storyRoomName(site),240,151,27,Paper);
-                text((live?"THIS EXPEDITION":game.campaign.data().world.flags.contains("signal.returned")?"THE SIGNAL":"EARLIER EXPEDITION")+std::string("    /    FLOOR ")+std::to_string(entry.floor+1),240,199,14,Teal);
-                if(site==StoryRoom::SignalMast) {
+                text((live?"THIS EXPEDITION":entry.account==WitnessAccount::Eleanor?"THE DRAIN":game.campaign.data().world.flags.contains("signal.returned")?"THE SIGNAL":"EARLIER EXPEDITION")+std::string("    /    FLOOR ")+std::to_string(entry.floor+1),240,199,14,Teal);
+                if(entry.account==WitnessAccount::Eleanor) {
+                    drainPage(site,game.knockSeconds);
+                } else if(site==StoryRoom::SignalMast) {
                     signalExchange(game.mastSeconds);
                 } else {
                     wrap(storyObservation(site),240,254,790,20,Paper);
@@ -4601,7 +4667,19 @@ Action Renderer::drawContent(const Game &game) {
                     wrap(storyQuestion(site),240,605,790,18,Gold);
                 }
             } else if(game.journalIndex==0) {
-                if(game.campaign.data().world.flags.contains("signal.returned")) {
+                if(game.playingEleanor()) {
+                    text("THE DRAIN   /   ELEANOR BELL",240,151,27,Paper);
+                    if(game.campaign.data().world.flags.contains("drain.returned")) {
+                        wrap("Everyone who could climb is home. Tom stayed with the wounded man.",240,231,780,20,Paper);
+                        if(auto marker=game.questMarker())wrap(marker->instruction,240,488,780,20,Gold);
+                    } else {
+                        wrap("I know a path under the ridge. I can bring back anyone who can climb.",240,231,780,20,Paper);
+                        if(game.run) {
+                            const auto site=game.run->expedition.storyAt(game.run->floor,Journey::Signal);
+                            text(game.run->storySeen()?"Reach the exit.":std::string("Inspect ")+storyRoomName(site),240,380,19,Gold);
+                        }
+                    }
+                } else if(game.campaign.data().world.flags.contains("signal.returned")) {
                     text("THE SIGNAL",240,151,27,Paper);
                     wrap("Rourke reported two flashes from the ruined homestead. Then one more.",240,231,780,20,Paper);
                     if(game.campaign.data().world.flags.contains("signal.answered"))
@@ -4617,7 +4695,7 @@ Action Renderer::drawContent(const Game &game) {
                 text("She put the lamp out to save oil.",240,542,17,Muted);
                 }
             } else {
-                text("BELL'S SHOOTING   /   THREE DAYS EARLIER",240,151,22,Paper);
+                text("ROURKE'S ACCOUNT   /   THREE DAYS EARLIER",240,151,22,Paper);
                 wrap("Silas Bell rode with Eleanor, Mercer and me. Cole was nearby. Tom wasn't with us.",240,204,780,18,Paper);
                 wrap("Shots at dusk. Then the storm. Cole reported a body next morning. A patrol brought Bell back.",240,278,780,18,Paper);
                 const bool corrected=game.campaign.data().world.flags.contains("signal.corrected");

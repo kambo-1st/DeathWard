@@ -596,8 +596,9 @@ void Game::startExpedition(std::unique_ptr<Simulation> candidate,BalancePreset p
                            candidate->surveyTutorial,candidate->expedition.account,candidate->expedition.pacing,
                            !exhibition && candidate->arena.isCanyonFloor()};
     if(signalJourney()) {
-        if(arrivalStage()!=ArrivalStage::SignalGate||!setup.hubCanyon)throw std::runtime_error("Rourke must depart through the gate.");
-        candidate->announce("Find Survey Camp.     WASD  Move     M  Map     J  Journal",6);
+        if(!ArrivalQuest::testimonyReady(campaign.data().world)||!setup.hubCanyon)throw std::runtime_error("The witness must depart through the gate.");
+        candidate->announce(playingEleanor()?"Find the camp pipe.     M  Map     J  Journal":
+                            "Find Survey Camp.     WASD  Move     M  Map     J  Journal",6);
         auto live=encodeExpedition(*candidate,preset,preset,nextBalancePreset,activeHub,{},true);
         campaign.beginSignal(candidate->summary(),std::move(live));
     } else campaign.begin(setup.seed,candidate->summary().expedition,setup.pacing);

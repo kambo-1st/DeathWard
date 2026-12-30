@@ -43,6 +43,42 @@ class StoryPropModels {
             DrawSphere(tip,.57f,{255,182,55,52});
         }
     }
+    // These small props mark a walkable inspection point, never a new obstacle.
+    static void drainSite(Vector3 at,StoryRoom kind) {
+        constexpr Color iron{54,61,60,255},brass{190,124,52,255},wood{105,61,32,255};
+        auto p=[&](float x,float y,float z){return add(at,{x,y,z});};
+        if(kind==StoryRoom::ShaftLadder) {
+            for(float x:{-.43f,.43f})DrawCube(p(x,1.35f,-.5f),.1f,2.7f,.13f,wood);
+            for(int i=0;i<7;++i)DrawCube(p(0,.2f+.37f*i,-.5f),.94f,.073f,.09f,i?wood:brass);
+        } else if(kind==StoryRoom::Homestead) {
+            DrawCube(p(-.85f,.7f,-.6f),.11f,1.4f,.12f,wood);
+            signalHead(p(-.85f,1.53f,-.6f),{0,0,1},true);
+            auto rim=[&](int i){return p(1+.64f*std::cos(i*Pi/8),.07f,.64f*std::sin(i*Pi/8));};
+            for(int i=1;i<15;++i) {
+                DrawCylinderEx(rim(i),rim(i+1),.065f,.065f,6,wood);
+                if(i%2==0)DrawCylinderEx(p(1,.07f,0),rim(i),.032f,.032f,5,wood);
+            }
+            DrawCylinder(p(1,.05f,0),.12f,.14f,.22f,8,iron);
+        } else {
+            const bool camp=kind==StoryRoom::DrainCamp;
+            auto base=p(-.66f,0,-.54f);
+            DrawCylinder(base,.14f,.18f,1.18f,10,iron);
+            DrawCylinder(add(base,{0,.82f,0}),.21f,.21f,.18f,10,brass);
+            DrawCylinderEx(add(base,{0,1.1f,0}),p(-.22f,1.1f,-.54f),.1f,.1f,8,iron);
+            if(camp) {
+                DrawCylinder(p(.48f,0,0),.57f,.65f,.06f,10,GRAY);
+                for(float x:{-.1f,1.06f})DrawCylinder(p(x,0,0),.04f,.05f,1.02f,6,wood);
+                DrawCylinderEx(p(-.1f,1,0),p(1.06f,1,0),.035f,.035f,6,wood);
+                DrawCylinder(p(.48f,.56f,0),.022f,.022f,.44f,6,iron);
+                DrawCylinder(p(.48f,.23f,0),.29f,.22f,.36f,10,iron);
+                DrawCylinder(p(.48f,.59f,0),.3f,.3f,.03f,10,brass);
+            } else {
+                DrawCylinderEx(p(-.72f,1.3f,-.54f),p(.58f,1.54f,-.54f),.055f,.06f,7,wood);
+                DrawCylinder(p(-.66f,1.15f,-.54f),.07f,.11f,.22f,8,brass);
+                DrawCylinder(p(-.08f,0,-.54f),.46f,.48f,.12f,10,iron);
+            }
+        }
+    }
     void evidenceCues(Vector3 at,StoryRoom kind,bool flash)const{
         if(kind==StoryRoom::SignalMast) {
             DrawCube(add(at,{0,1.65f,-.5f}),.19f,3.3f,.19f,{106,67,40,255});

@@ -9,7 +9,11 @@ enum class WitnessAccount { None, Rourke, Eleanor, Mercer, Cole };
 enum class Journey { Legacy, Signal };
 // Persistent page IDs. The investigation retains 1–4, even at shared sites.
 enum class StoryRoom { None, SurveyCamp, SplitRock, RailwayCutting, DryCreek,
-                       SignalCamp = 5, BlindBend, SignalCutting, SignalMast };
+                       SignalCamp = 5, BlindBend, SignalCutting, SignalMast,
+                       DrainCamp, PumpDrain, ShaftLadder, Homestead };
+constexpr bool finalSignalSite(StoryRoom room) {
+    return room==StoryRoom::SignalMast || room==StoryRoom::Homestead;
+}
 enum class ExpeditionPacing { Growing, Classic, ShortCorridors, SmallRooms, Compact };
 const char *expeditionPacingName(ExpeditionPacing pacing);
 ExpeditionPacing nextExpeditionPacing(ExpeditionPacing pacing);

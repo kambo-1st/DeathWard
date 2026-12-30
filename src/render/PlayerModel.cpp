@@ -116,17 +116,19 @@ void PlayerModel::unload() {
     rifle_.unload();
     revolver_.unload();
     wardrobe_.unload();
-    // raylib's UnloadModel deliberately leaves textures owned by the caller.
-    std::set<unsigned int> textures;
-    for (int i = 0; i < model_.materialCount; ++i)
-        for (int map = MATERIAL_MAP_ALBEDO; map <= MATERIAL_MAP_BRDF; ++map) {
-            const auto texture = model_.materials[i].maps[map].texture;
-            if (texture.id && texture.id != rlGetTextureIdDefault() && textures.insert(texture.id).second)
-                UnloadTexture(texture);
-        }
-    if (model_.meshCount)
-        UnloadModel(model_);
-    model_ = {};
+    for(Model *body:{&model_,&cowgirl_}) {
+        // raylib's UnloadModel deliberately leaves textures owned by the caller.
+        std::set<unsigned int> textures;
+        for (int i = 0; i < body->materialCount; ++i)
+            for (int map = MATERIAL_MAP_ALBEDO; map <= MATERIAL_MAP_BRDF; ++map) {
+                const auto texture = body->materials[i].maps[map].texture;
+                if (texture.id && texture.id != rlGetTextureIdDefault() && textures.insert(texture.id).second)
+                    UnloadTexture(texture);
+            }
+        if (body->meshCount)
+            UnloadModel(*body);
+        *body = {};
+    }
     clips_ = {};
     pose_.clear();
     worldPose_.clear();
@@ -446,10 +448,21 @@ void PlayerModel::update(const Player &player, double time, const void *context,
             head = QuaternionSlerp(head, idleHead_, firingBlend_ * .72f);
         }
     }
-    if (guide && rifle_.ready())revolver_.prepare("props/actor-models/revolver.glb");
+    if ((guide || eleanor) && rifle_.ready())revolver_.prepare("props/actor-models/revolver.glb");
     if (!passenger && !dead && rifle_.ready())
         poseRifle(player, firing, dodge, targetYaw);
-    skin(model_,worldPose_);
+    // Both Western bodies use the same bind pose. Keep combat, IK and clip timing on one rig.
+    if(eleanor && !cowgirl_.meshCount) {
+        const auto path=assetPath().parent_path().parent_path()/"cowgirl"/"cowgirl.glb";
+        cowgirl_=LoadModel(path.string().c_str());
+        if(!cowgirl_.meshCount || !cowgirl_.bones || cowgirl_.boneCount!=model_.boneCount)
+            throw std::runtime_error("Missing or incompatible Eleanor model");
+        for(int i=0;i<model_.boneCount;++i)
+            if(cowgirl_.bones[i].parent!=model_.bones[i].parent ||
+               std::strcmp(cowgirl_.bones[i].name,model_.bones[i].name))
+                throw std::runtime_error("Incompatible Eleanor skeleton");
+    }
+    skin(eleanor?cowgirl_:model_,worldPose_);
     yaw_ += std::remainder(targetYaw - yaw_, 2 * Pi) * (firing || dodge ? 1.0f : 1 - std::exp(-18 * dt));
 }
 Vector3 PlayerModel::worldPoint(Vector3 point, const Player &player) const {
@@ -478,8 +491,9 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
     if (!loaded())
         return;
     const auto transform=drawTransform(player);
-    for (int i = 0; i < model_.meshCount; ++i) {
-        auto material = model_.materials[model_.meshMaterial[i]];
+    const Model &body=eleanor&&cowgirl_.meshCount?cowgirl_:model_;
+    for (int i = 0; i < body.meshCount; ++i) {
+        auto material = body.materials[body.meshMaterial[i]];
         // raylib 5.5 DrawMesh reads all 12 slots, including the reserved slot after BRDF.
         std::array<MaterialMap, 12> maps;
         std::copy_n(material.maps, maps.size(), maps.begin());
@@ -492,10 +506,10 @@ void PlayerModel::draw(const Player &player, bool dead, Shader shader, Texture2D
             maps[MATERIAL_MAP_ALBEDO].color.g *= 155.0f / 255;
             maps[MATERIAL_MAP_ALBEDO].color.b *= 135.0f / 255;
         }
-        DrawMesh(model_.meshes[i], material, transform);
+        DrawMesh(body.meshes[i], material, transform);
     }
     if (passenger)return;
-    if (artPoc || guide)
+    if (!eleanor && (artPoc || guide))
         wardrobe_.draw(model_, worldPose_, transform, shader, shadowMap, guide ? 5 : 1);
     if (!dead && rifle_.ready())
         (sidearm()?revolver_:rifle_).draw(rifleTransform(player), shader, shadowMap);

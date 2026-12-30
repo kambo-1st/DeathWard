@@ -53,6 +53,13 @@ Vector3 Game::lampPosition() const {
     return p;
 }
 void Game::stageSignal(bool handover) {
+    const bool atGate=arrivalStage()==ArrivalStage::EleanorReady;
+    if(playingEleanor()||atGate) {
+        TownDocument remaining;
+        for(const auto &resident:characters.residents())
+            if(resident.definition.id!="story-wife")remaining.characters.push_back(resident.definition);
+        characters.reset(remaining,town);
+    }
     TownDocument cast;
     auto place=[&](const char *id,const char *model,Vector3 offset,float yaw) {
         TownCharacter actor;
@@ -63,6 +70,14 @@ void Game::stageSignal(bool handover) {
     place("quest-conductor","conductor",{-4,0,-1},95);
     place("mrs-pike","cowgirl",{6,0,-1},-105);
     place("lt-mercer","bandit",{18,0,-11},-60);
+    if(atGate) {
+        auto gate=town.mission;
+        for(auto offset:{Vector3{1.4f,0,0},Vector3{0,0,1.4f},Vector3{0,0,-1.4f}}) {
+            const auto p=add(town.mission,offset);
+            if(town.walkable(p)){gate=p;break;}
+        }
+        place("story-wife","cowgirl",sub(gate,town.spawn),-90);
+    }
     const Vector3 captive{16,0,-13};
     if(rourkeReleased()) {
         // Leave the passenger behind as control passes to the guide.
@@ -77,9 +92,38 @@ void Game::stageSignal(bool handover) {
         place("story-outlaw","bandit",captive,135);
         place("story-guard","bandit",{14,0,-13},90);
     }
+    if(playingEleanor()) {
+        place("story-outlaw","bandit",captive,135);
+        if(campaign.data().world.flags.contains("drain.returned")) {
+            // The cook and the shelter are part of the existing Fort Mercy scene.
+            const auto cook=std::find_if(characters.residents().begin(),characters.residents().end(),
+                [](const auto &actor){return actor.definition.id=="story-cook";});
+            if(cook!=characters.residents().end()) {
+                const auto mess=sub(cook->position,town.spawn);
+                int n=0;
+                for(auto offset:{Vector3{-2,0,0},Vector3{-1,0,2},Vector3{1,0,2},Vector3{2,0,0},Vector3{0,0,-2}}) {
+                    const auto point=add(cook->position,offset);
+                    if(!town.walkable(point)||!town.findRoute(cook->position,point))continue;
+                    place(n?"walker-two":"walker-one","bandit",add(mess,offset),n?-130:80);
+                    if(n==0) {
+                        auto &walker=cast.characters.back();
+                        walker.speed=1.1f;
+                        walker.stops.push_back(add(town.spawn,{4,0,-2}));
+                    }
+                    if(++n==2)break;
+                }
+            }
+        }
+    }
     questCharacters.reset(cast,town);
     town.stop();
-    if(handover) {
+    if(handover && atGate) {
+        // Keep Rourke where the sketch was discussed. Walk to the gate normally.
+        return;
+    }
+    if(handover && playingEleanor()) {
+        town.player.facing=unit(horizontal(sub(town.mission,town.player.position)));
+    } else if(handover) {
         auto here=add(town.spawn,captive);
         here.y=town.height(here)+.85f;
         town.player.position=here;
@@ -123,7 +167,7 @@ void Game::requestQuestAction() {
     const auto marker=questMarker();if(!marker)return;
     conversationStage_=arrivalStage();
     error.clear();walkingToMission=missionMenu=false;
-    if(conversationStage_==ArrivalStage::EleanorReady) {
+    if(conversationStage_==ArrivalStage::MercerReady) {
         walkingToQuest_=false;
         if(!nearQuest(*marker))town.moveTo(marker->approach);
         return;
@@ -154,7 +198,8 @@ void Game::nextQuestLine() {
         if(!run)return;
     } else {
         ArrivalQuest::advance(campaign,conversationStage_);
-        if(conversationStage_==ArrivalStage::Release)stageSignal(true);
+        if(conversationStage_==ArrivalStage::Release || conversationStage_==ArrivalStage::RecognisePump ||
+           conversationStage_==ArrivalStage::EleanorReady)stageSignal(true);
         if(conversationStage_==ArrivalStage::ReportSignal) {
             lampTurn=0;
             audioCues.push(AudioCueKind::Shutter);
@@ -170,15 +215,15 @@ bool Game::lampFlashing() const {
     }
     return false;
 }
-bool Game::mastPage() const {
-    if(!journalVisible())return false;
-    if(run&&run->storyOpen!=StoryRoom::None)return run->storyOpen==StoryRoom::SignalMast;
-    if(journalIndex<2)return false;
+StoryRoom Game::journalSite() const {
+    if(!journalVisible())return StoryRoom::None;
+    if(run&&run->storyOpen!=StoryRoom::None)return run->storyOpen;
+    if(journalIndex<2)return StoryRoom::None;
     const auto entries=journalEntries();
     const auto i=size_t(journalIndex-2);
-    return i<entries.size()&&entries[i].room==StoryRoom::SignalMast;
+    return i<entries.size()?entries[i].room:StoryRoom::None;
 }
-void Game::updateSignal(float dt,bool inspectingMast) {
+void Game::updateSignal(float dt,StoryRoom inspecting) {
     if(paused)return;
     const float step=std::clamp(dt,0.f,.1f);
     if(screen==Screen::Hub) {
@@ -190,10 +235,18 @@ void Game::updateSignal(float dt,bool inspectingMast) {
             if(!lit&&lampFlashing())audioCues.push(AudioCueKind::Shutter);
         }
     }
-    if(!mastPage()) {mastSeconds=mastEnd;return;}
+    const auto site=journalSite();
+    if(site==StoryRoom::DrainCamp || site==StoryRoom::PumpDrain) {
+        if((inspecting!=site&&run&&run->storyOpen==site)||IsKeyPressed(KEY_R))knockSeconds=0;
+        const float was=knockSeconds;
+        knockSeconds=std::min(4.f,was+step);
+        for(size_t i=0;i<(site==StoryRoom::DrainCamp?3u:knocks.size());++i)
+            if(was<knocks[i]&&knockSeconds>=knocks[i])audioCues.push(AudioCueKind::Shutter);
+    } else knockSeconds=4;
+    if(site!=StoryRoom::SignalMast) {mastSeconds=mastEnd;return;}
     // Inspection plays once. A restored page and ordinary rereads show the
     // complete caption immediately. Replay never re-enters Simulation.
-    if((!inspectingMast&&run&&run->storyOpen==StoryRoom::SignalMast)||IsKeyPressed(KEY_R))
+    if((inspecting!=StoryRoom::SignalMast&&run&&run->storyOpen==StoryRoom::SignalMast)||IsKeyPressed(KEY_R))
         mastSeconds=0;
     const float before=mastSeconds;
     mastSeconds=std::min(mastEnd,before+step);

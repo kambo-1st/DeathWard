@@ -47,7 +47,7 @@ void placeSignalMarker(Arena &arena,int index) {
             if(end.room==index && planarDistance(p,end.shore)<5.f)return false;
         for(int link:room.passages)
             if(planarDistance(p,arena.doorApproach(link,arena.passages[link].rooms[0]==index?0:1))<3.f)return false;
-        if(room.story==StoryRoom::SignalMast &&
+        if(finalSignalSite(room.story) &&
             (planarDistance(p,arena.exit)<5.5f||planarDistance(p,room.reward)<5.3f||planarDistance(p,room.center)<4.f))return false;
         if(!arena.clear(room.center,p,.48f)&&arena.path(room.center,p,.48f).empty())return false;
         room.objective=p;
@@ -91,7 +91,8 @@ Simulation::Simulation(uint64_t seed, uint64_t runId, const WorldState &world, M
       rewardRng(expedition.floorSeed(level) ^ 0x5245574152445354ULL),
       combatRng(expedition.floorSeed(level) ^ 0x434f4d424154524eULL), seed_(expedition.floorSeed(level)),
       runId_(runId), canyonRiver_(canyonRiver), startingWorld_(world) {
-    if(account!=WitnessAccount::None&&account!=WitnessAccount::Rourke)
+    if(account!=WitnessAccount::None && account!=WitnessAccount::Rourke &&
+       !(world.journey()==Journey::Signal && account==WitnessAccount::Eleanor))
         throw std::invalid_argument("This testimony has not been authored yet.");
     if(treasureCollectiblePool<0||treasureCollectiblePool>7)throw std::invalid_argument("Invalid treasure pool");
     donation.bank=world.donationBank;donation.unlocks=world.donationUnlocks;
@@ -191,7 +192,7 @@ bool Simulation::canUseFloorExit() const {
     if(lastFloor() && startingWorld_.journey()==Journey::Signal) {
         if(!arena.isCanyonFloor()||room!=finalRoom()||!roomClear||!bossKilled||
            !rooms[room].cleared||!rooms[room].bossPaid||dead||player.totalHealth()<=0||
-           debugVictory_||debugScenario||powerupReview||expedition.account!=WitnessAccount::Rourke||
+           debugVictory_||debugScenario||powerupReview||expedition.account!=startingWorld_.signalLead()||
            evidence.size()!=4)return false;
         size_t i=0;
         for(int level=0;level<=floor;++level) {
@@ -964,7 +965,8 @@ void Simulation::beginBossEncounter() {
                  " / "+(e->bossKind==BossKind::Isaac?content->monster(e->monster)->name:bossName(e->bossKind))+". "+bossHint(*e),6);return;
     }
     if(startingWorld_.journey()==Journey::Signal) {
-        announce(lastFloor()?"Defeat the guardian to reach the mast.":"Defeat the guardian to open the exit.",4);
+        announce(lastFloor()?(expedition.account==WitnessAccount::Eleanor?"Defeat the guardian to reach Tom.":
+                               "Defeat the guardian to reach the mast.") :"Defeat the guardian to open the exit.",4);
         return;
     }
     if(testimony()) {announce(std::string(accountName(expedition.account))+
@@ -1236,7 +1238,7 @@ RunSummary Simulation::summary() const {
     s.seed = expedition.seed;
     s.floor=floor;s.floorCount=expedition.floorCount;s.pacing=expedition.pacing;s.account=expedition.account;s.evidence=evidence;
     s.journey = startingWorld_.journey();
-    s.expedition = s.journey==Journey::Signal?SignalExpeditionTitle:
+    s.expedition = s.journey==Journey::Signal?signalTitle(expedition.account):
                    surveyTutorial?SurveyExpeditionTitle:testimony()?RourkeExpeditionTitle:missionTheme(arena.theme).title;
     s.startingContext = CampaignStore::worldContext(startingWorld_);
     if(powerupReview)s.startingContext+=" / PW-C01 CATEGORY REVIEW: staged test offerings and direct travel";

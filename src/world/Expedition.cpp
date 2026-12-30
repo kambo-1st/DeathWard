@@ -93,8 +93,13 @@ uint64_t ExpeditionPlan::floorSeed(int floor) const {
     return floor==0?seed:mix(seed+uint64_t(floor)*0x9e3779b97f4a7c15ULL);
 }
 StoryRoom ExpeditionPlan::storyAt(int floor, Journey journey) const {
-    // Only Rourke's first account is currently authored. Future accounts must
-    // supply their own claims and schedule, never reuse his text as objective truth.
+    if(journey==Journey::Signal && account==WitnessAccount::Eleanor) {
+        if(floor==0)return StoryRoom::DrainCamp;
+        if(floor==floorCount/3)return StoryRoom::PumpDrain;
+        if(floor==2*floorCount/3)return StoryRoom::ShaftLadder;
+        if(floor==floorCount-1)return StoryRoom::Homestead;
+        return StoryRoom::None;
+    }
     if(account!=WitnessAccount::Rourke)return StoryRoom::None;
     const bool signal=journey==Journey::Signal;
     if(floor==0)return signal?StoryRoom::SignalCamp:StoryRoom::SurveyCamp;
@@ -114,6 +119,10 @@ const char *accountName(WitnessAccount account) {
 }
 const char *storyRoomName(StoryRoom room) {
     switch(room) {
+    case StoryRoom::DrainCamp:return "Camp";
+    case StoryRoom::PumpDrain:return "Pump Drain";
+    case StoryRoom::ShaftLadder:return "Shaft Ladder";
+    case StoryRoom::Homestead:return "Ruined Homestead";
     case StoryRoom::SignalCamp:
     case StoryRoom::SurveyCamp:return "Survey Camp";
     case StoryRoom::BlindBend:return "Blind Bend";
@@ -127,6 +136,10 @@ const char *storyRoomName(StoryRoom room) {
 }
 const char *storyClaim(StoryRoom room) {
     switch(room) {
+    case StoryRoom::DrainCamp:return "Cold ashes. Nobody touched the pot.";
+    case StoryRoom::PumpDrain:return "I hear you. Stand back from the iron.";
+    case StoryRoom::ShaftLadder:return "A boot scraped a rung high overhead. I tried the bottom one. It held.";
+    case StoryRoom::Homestead:return "You can make the ladder.";
     case StoryRoom::SignalCamp:return "That was two days' riding for one day's pay.";
     case StoryRoom::BlindBend:return "I was at the white stake. Bell was on the pump step. I saw him draw first.";
     case StoryRoom::SignalCutting:return "That's the ruined homestead across the wash.";
@@ -140,6 +153,10 @@ const char *storyClaim(StoryRoom room) {
 }
 const char *storyObservation(StoryRoom room) {
     switch(room) {
+    case StoryRoom::DrainCamp:return "I put my hand on the pipe. Somebody struck it from below.";
+    case StoryRoom::PumpDrain:return "I could hear his words through the stone. I couldn't see his face.";
+    case StoryRoom::ShaftLadder:return "The ladder comes out above the drift. A man needs both hands to climb it.";
+    case StoryRoom::Homestead:return "Tom steadied the rail hand beside the broken wheel. The man couldn't stand alone.";
     case StoryRoom::SignalCamp:return "Bell crossed out the wagon road and drew a new trail uphill. I asked him for more money.";
     case StoryRoom::BlindBend:return "From the step I can see the top of the rock. The stake's on the other side.";
     case StoryRoom::SignalCutting:return "The crew's card says to answer with two flashes. Someone pencilled a patched roof beside it.";
@@ -153,6 +170,10 @@ const char *storyObservation(StoryRoom room) {
 }
 const char *storyQuestion(StoryRoom room) {
     switch(room) {
+    case StoryRoom::DrainCamp:return "Follow the pipe to the pump drain.";
+    case StoryRoom::PumpDrain:return "The foot passage is open. Find the shaft ladder.";
+    case StoryRoom::ShaftLadder:return "Find the crew at the ruined homestead.";
+    case StoryRoom::Homestead:return "Tom will stay with him. Take the walkers up the shaft.";
     case StoryRoom::SignalCamp:return "Why did Bell change the route?";
     case StoryRoom::BlindBend:return "What could I see from the stake?";
     case StoryRoom::SignalCutting:return "Watch the patched roof when I signal from the mast.";

@@ -278,7 +278,9 @@ void checkReturn(std::unique_ptr<Game> &g,Renderer &renderer,const Path &dir) {
     check(gate&&g->town.moveTo(gate->approach),"ready gate approach");
     for(int i=0;i<1000&&!g->nearQuest(*gate);++i)frame();
     check(g->nearQuest(*gate),"walk to ready gate");
-    key(KEY_E);checkStage(ArrivalStage::EleanorReady);
+    key(KEY_E);
+    check(g->conversation()==ArrivalStage::EleanorReady,"gate handoff");
+    key(KEY_ESCAPE);checkStage(ArrivalStage::EleanorReady);
     draw(*g,renderer,dir/"ready.png");
     check(CanyonCameraChecks::player(renderer).guide,"Eleanor stays an NPC");
     g->close();
@@ -385,11 +387,39 @@ void journeyReview(const Path &dir,const std::string &seed,bool fight) {
              <<" shots "<<g->lastSummary.stats.shots<<std::endl;
     g->close();
 }
-void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
+void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool drain=false) {
     auto slot=SaveSlots(dir).start(0,Journey::Signal);
     auto g=std::make_unique<Game>(slot.file,HubKind::Redstone);
     g->seedText=seed;
-    for(int i=0;i<4;++i)talk(*g);
+    if(drain) {
+        check(g->arrivalStage()==ArrivalStage::EleanorReady,"Rourke checkpoint");
+        talk(*g);
+        check(g->playingEleanor()&&g->arrivalStage()==ArrivalStage::DrainGate,"Eleanor takes control");
+        g->close();
+        g=std::make_unique<Game>(slot.file,HubKind::Redstone);
+        g->seedText=seed;
+        talk(*g);
+        check(g->run && g->run->expedition.account==WitnessAccount::Eleanor &&
+              g->run->itemStacks(ItemId::Scatter)==0,"Eleanor kit");
+    } else for(int i=0;i<4;++i)talk(*g);
+    // Fail after one real inspection. Notes survive, but the fresh exit must stay locked.
+    if(drain) {
+        auto &first=*g->run;
+        const int room=first.storyRoomIndex();
+        first.jumpDebug(room);
+        first.clearRoomDebug();
+        first.player.position=first.arena.rooms[room].objective;
+        first.interact();
+        check(first.storySeen() && first.evidence.size()==1,"camp on failed attempt");
+        first.storyOpen=StoryRoom::None;
+        g->advanceRun(0,{});
+        first.dead=true;
+        g->perform(Action::RetryExpedition);
+        check(g->run && g->playingEleanor() && !g->run->storySeen() && g->run->evidence.empty() &&
+              g->run->itemStacks(ItemId::Scatter)==0 && g->journalEntries().size()==5 &&
+              !g->campaign.data().world.flags.contains("drain.returned"),"fresh Eleanor retry "+g->error);
+    }
+    const size_t prior=drain?2:0;
     check(g->run&&g->hubCanyon()&&g->run->expedition.seed==std::stoull(seed),"native departure");
     auto renderer=std::make_unique<Renderer>();
     auto frame=[&](float dt=.05f) {
@@ -504,6 +534,22 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
         }
         key(KEY_E);
         check(g->journalVisible()&&s.storyOpen==story&&s.evidence.size()==++count&&s.storySeen(),"E records page");
+        if(drain) {
+            check(CanyonCameraChecks::player(*renderer).eleanor &&
+                  CanyonCameraChecks::revolver(CanyonCameraChecks::player(*renderer)) && s.evidence.back()==StoryEvidence{
+                story,WitnessAccount::Eleanor,f,s.expedition.floorSeed(f)} && !s.rescued,"Eleanor page");
+            if(story==StoryRoom::DrainCamp || story==StoryRoom::PumpDrain) {
+                check(g->knockSeconds<Game::knocks.front(),"knocks start");
+                g->audioCues.clear();
+                for(int i=0;i<83;++i)frame();
+                size_t heard=0;
+                for(auto cue:g->audioCues.cues())heard+=cue.kind==AudioCueKind::Shutter;
+                check(heard==(story==StoryRoom::DrainCamp?3u:6u),"knocks and fast reply");
+                draw(*g,*renderer,dir/("exchange"+name+".png"));
+                key(KEY_R);
+                check(g->knockSeconds<Game::knocks.front()&&s.evidence.size()==count&&!s.rescued,"replay only");
+            }
+        }
         if(story==StoryRoom::SignalMast) {
             const auto evidence=s.evidence;
             const auto wallet=s.money();
@@ -536,8 +582,8 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
         }
         draw(*g,*renderer,dir/("page"+name+".png"));
         restore();
-        key(KEY_J);check(g->journalVisible()&&g->journalIndex==1+int(count),"latest journal");
-        key(KEY_LEFT);check(g->journalIndex==int(count),"previous record");
+        key(KEY_J);check(g->journalVisible()&&g->journalIndex==1+int(count+(drain?4:0)),"latest journal");
+        key(KEY_LEFT);check(g->journalIndex==int(count+(drain?4:0)),"previous record");
         key(KEY_RIGHT);key(KEY_J);
         check(!g->journalVisible(),"close reread");
         key(KEY_E);
@@ -549,7 +595,7 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
         key(KEY_E);
     }
     check(count==4&&g->run&&!g->run->finished&&!g->run->rescued&&g->campaign.data().pending&&
-          g->campaign.data().history.empty(),"unsettled reply");
+          g->campaign.data().history.size()==prior,"unsettled reply");
     restore();
     auto &s=*g->run;
     check(s.storySeen()&&s.canUseFloorExit()&&s.rooms[s.finalRoom()].bossPaid,"mast checkpoint");
@@ -559,21 +605,41 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false) {
     PlayAutomationEvent({0,2,{KEY_E}});g->update(.05f);BeginDrawing();EndDrawing();
     PlayAutomationEvent({0,1,{KEY_E}});g->update(.05f);BeginDrawing();EndDrawing();
     check(g->paused&&s.finished&&!g->error.empty()&&g->campaign.data().pending&&
-          g->campaign.data().history.empty(),"failed win is retryable");
+          g->campaign.data().history.size()==prior,"failed win is retryable");
     g->perform(Action::Retreat);
     check(g->campaign.data().pending&&g->run,"blocked return cannot retreat");
     CampaignStore durable(slot.file);
-    check(durable.data().pending&&durable.data().pending->evidence.size()==4&&durable.data().history.empty(),"mast preserved");
+    check(durable.data().pending&&durable.data().pending->evidence.size()==4&&durable.data().history.size()==prior,"mast preserved");
     std::filesystem::remove(blocked);
     key(KEY_ESCAPE);
     check(!g->run&&g->screen==Screen::Summary&&!g->canRetryExpedition()&&g->lastSummary.rescued,"winning exit");
     draw(*g,*renderer,dir/"win.png");
     const auto money=g->campaign.data().world.money;
     g->campaign.resolve(g->lastSummary,EndReason::Victory);
-    check(g->campaign.data().history.size()==1&&g->campaign.data().world.money==money,"one settlement");
+    check(g->campaign.data().history.size()==prior+1&&g->campaign.data().world.money==money,"one settlement");
     std::filesystem::copy_file(slot.file,dir/"after-exit.save");
     key(KEY_ENTER);
-    checkReturn(g,*renderer,dir);
+    if(drain) {
+        check(g->playingEleanor() && g->arrivalStage()==ArrivalStage::ReportDrain &&
+              g->campaign.data().world.flags.contains("drain.returned"),"walkers home");
+        for(auto stage:{ArrivalStage::ReportDrain,ArrivalStage::CorrectPistol}) {
+            g->close();
+            g=std::make_unique<Game>(slot.file,HubKind::Redstone);
+            check(g->arrivalStage()==stage && g->playingEleanor(),"return persists");
+            int walkers=0;
+            for(const auto &actor:g->questCharacters.residents())
+                if(actor.definition.id.starts_with("walker-") && !actor.blocked)++walkers;
+            check(walkers==2,"survivors by the mess");
+            draw(*g,*renderer,dir/(stage==ArrivalStage::ReportDrain?"walkers.png":"pistol.png"));
+            talk(*g);
+        }
+        check(g->arrivalStage()==ArrivalStage::MercerReady&&g->campaign.data().world.completed==2,"return complete");
+        g->perform(Action::Launch);
+        check(!g->run,"Mercer held");
+        g->close();
+        check(SaveSlots(dir).inspect(0).detail=="Mercer ready","completed slot");
+        std::cout<<"PASS The Drain, four pages, timed knocks, final exit and return"<<std::endl;
+    } else checkReturn(g,*renderer,dir);
     renderer->unload();
 }
 void signalReview(const Path &dir) {
@@ -1329,10 +1395,10 @@ int main(int argc,char **argv){
     }
     const bool generated=mode=="--generated" && (argc==3 || argc==4);
     const bool journey=mode=="--walk"||mode=="--fight";
-    const bool camp=(mode=="--camp"||mode=="--field"||mode=="--w9"||journey) && argc==4;
+    const bool camp=(mode=="--camp"||mode=="--field"||mode=="--w9"||mode=="--drain"||journey) && argc==4;
     const bool test=camp || (generated?argc==4:argc==3);
     if(argc!=1 && !generated && !camp && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
-        std::cerr<<"Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
+        std::cerr<<"Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
         return 2;
     }
     const Path dir=test?Path(argv[argc-1]):std::filesystem::temp_directory_path()/
@@ -1346,6 +1412,11 @@ int main(int argc,char **argv){
     int status=0;
     try {
         if(journey)journeyReview(dir,argv[2],mode=="--fight");
+        else if(mode=="--drain") {
+            fieldReview(dir/"signal",argv[2]);
+            std::filesystem::copy_file(SaveSlots(dir/"signal").path(0),SaveSlots(dir).path(0));
+            fieldReview(dir,argv[2],false,true);
+        }
         else if(mode=="--field"||mode=="--w9")fieldReview(dir,argv[2],mode=="--w9");
         else if(camp)campReview(dir,argv[2]);
         else if(mode=="--signal")signalReview(dir);

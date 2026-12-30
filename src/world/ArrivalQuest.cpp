@@ -16,7 +16,11 @@ ArrivalStage ArrivalQuest::stage(const WorldState &world) {
             if(!world.flags.contains("signal.answered"))return ArrivalStage::ReportSignal;
             if(!world.flags.contains("signal.corrected"))return ArrivalStage::CorrectSketch;
             if(!world.flags.contains("signal.eleanor_ready"))return ArrivalStage::RecognisePump;
-            return ArrivalStage::EleanorReady;
+            if(!world.flags.contains("drain.started"))return ArrivalStage::EleanorReady;
+            if(!world.flags.contains("drain.returned"))return ArrivalStage::DrainGate;
+            if(!world.flags.contains("drain.reported"))return ArrivalStage::ReportDrain;
+            if(!world.flags.contains("drain.confessed"))return ArrivalStage::CorrectPistol;
+            return ArrivalStage::MercerReady;
         }
         if(world.flags.contains("signal.released"))return ArrivalStage::SignalGate;
         if(!world.flags.contains("signal.crew"))return ArrivalStage::Station;
@@ -45,6 +49,9 @@ void ArrivalQuest::advance(CampaignStore &campaign, ArrivalStage expected) {
         else if(expected==ArrivalStage::Release)campaign.setFlag("signal.released",true);
         else if(expected==ArrivalStage::ReportSignal)campaign.setFlag("signal.answered",true);
         else if(expected==ArrivalStage::CorrectSketch)campaign.setFlag("signal.corrected",true);
+        else if(expected==ArrivalStage::EleanorReady)campaign.setFlag("drain.started",true);
+        else if(expected==ArrivalStage::ReportDrain)campaign.setFlag("drain.reported",true);
+        else if(expected==ArrivalStage::CorrectPistol)campaign.setFlag("drain.confessed",true);
         else if(expected==ArrivalStage::RecognisePump)campaign.setFlag("signal.eleanor_ready",true);
         return;
     }
@@ -82,6 +89,21 @@ std::vector<QuestLine> ArrivalQuest::dialogue(ArrivalStage at) {
         {"ELEANOR BELL","I know that pump. There's a footpath below the ridge."},
         {"CALEB ROURKE","The ruined homestead's across the wash. I couldn't get across."},
         {"ELEANOR BELL","I can take the path underneath. You can hear somebody up there as plain as I hear you."}};
+    case ArrivalStage::EleanorReady:return {
+        {"ELEANOR BELL","Father was alive when Caleb ran. He asked me to pass him the gun."},
+        {"ELEANOR BELL","I left it lying there."},
+        {"AT THE GATE","Eleanor folds her eastbound ticket and slips it into her pocket."}};
+    case ArrivalStage::DrainGate:return {{"ELEANOR BELL","I'll go in on foot. Anyone who can climb can come back with me."}};
+    case ArrivalStage::ReportDrain:return {
+        {"MRS. PIKE","I counted them twice. Where's Tom?"},
+        {"ELEANOR BELL","One man couldn't climb. Tom stayed with him."},
+        {"MRS. PIKE","Then I'll leave the lamp lit. Keep that bunk clear."}};
+    case ArrivalStage::CorrectPistol:return {
+        {"GRADUATE","I'll put down that you never touched the pistol."},
+        {"ELEANOR BELL","I picked it up."},
+        {"GRADUATE","The gun?"},
+        {"ELEANOR BELL","I pointed it at him. He kept calling for me. I stayed where I was."},
+        {"ELEANOR BELL","I heard him stop. And I was glad he'd stopped."}};
     case ArrivalStage::Conductor:return {
         {"YOU","When will we be leaving? How long will it take to clear the tracks?"},
         {"CONDUCTOR","Probably tomorrow morning, if the wind lets up. The crew can't keep ahead of the sand tonight."},
@@ -141,15 +163,22 @@ std::optional<QuestMarker> ArrivalQuest::marker(const WorldState &world, const T
     if(at==ArrivalStage::SignalGate) {
         result={"CALEB ROURKE   /   THE SIGNAL",Objective,"Go to the gate",">",ground.mission,ground.mission};
     } else if(at==ArrivalStage::EleanorReady) {
-        result={"THE SIGNAL   /   COMPLETE","Eleanor is ready to leave. Rourke awaits his hearing.",
-                "Eleanor ready",">",ground.mission,ground.mission};
-    } else if(at==ArrivalStage::ReportSignal||at==ArrivalStage::CorrectSketch||at==ArrivalStage::RecognisePump) {
-        const bool report=at==ArrivalStage::ReportSignal,sketch=at==ArrivalStage::CorrectSketch;
+        result={"THE DRAIN","Meet Eleanor at the gate.","Eleanor Bell",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::DrainGate) {
+        result={"ELEANOR BELL   /   THE DRAIN","Bring home everyone who can climb.","Leave on foot",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::MercerReady) {
+        result={"THE DRAIN   /   COMPLETE","Tom and the wounded man need a wagon.","Mercer ready",">",ground.mission,ground.mission};
+    } else if(at==ArrivalStage::ReportSignal||at==ArrivalStage::CorrectSketch||at==ArrivalStage::RecognisePump||
+              at==ArrivalStage::ReportDrain||at==ArrivalStage::CorrectPistol) {
+        const bool report=at==ArrivalStage::ReportSignal||at==ArrivalStage::ReportDrain;
+        const bool sketch=at==ArrivalStage::CorrectSketch||at==ArrivalStage::CorrectPistol;
         const auto id=report?"mrs-pike":sketch?"graduate":"story-wife";
         const auto &cast=residents.residents();
         auto actor=std::find_if(cast.begin(),cast.end(),[&](const auto &c){return c.definition.id==id;});
         if(actor==cast.end())return {};
-        result={"CALEB ROURKE   /   FORT MERCY",
+        result={world.signalLead()==WitnessAccount::Eleanor?"ELEANOR BELL   /   FORT MERCY":"CALEB ROURKE   /   FORT MERCY",
+                at==ArrivalStage::ReportDrain?"Tell Mrs. Pike about Tom.":
+                at==ArrivalStage::CorrectPistol?"Check the graduate's notes.":
                 report?"Tell Mrs. Pike what you saw.":sketch?"Check the sketch with the graduate.":"Show Eleanor the pump on the sketch.",
                 report?"Mrs. Pike":sketch?"Graduate":"Eleanor Bell","!",actor->position,actor->position};
     } else if(at==ArrivalStage::Station||at==ArrivalStage::Lamp||at==ArrivalStage::Release) {

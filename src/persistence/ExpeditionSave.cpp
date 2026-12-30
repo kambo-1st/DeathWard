@@ -43,7 +43,8 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in,Journey journey) {
     require(!saved.canyon && saved.theme==MissionTheme::Canyon &&
             (s.surveyTutorial ? saved.roomCount()==5 && s.expedition.floorCount==1 :
              saved.roomCount()>=9 && saved.roomCount()<=15) &&
-            (s.expedition.account==WitnessAccount::None || s.expedition.account==WitnessAccount::Rourke) &&
+            (s.expedition.account==WitnessAccount::None || s.expedition.account==WitnessAccount::Rourke ||
+             (journey==Journey::Signal && s.expedition.account==WitnessAccount::Eleanor)) &&
             saved.visualSeed==s.expedition.floorSeed(s.floor),"Invalid generated canyon identity");
     auto d=s.expedition.dimensionsOnFloor(s.floor);
     d.canyonJunction=d.canyonCrossing=true;
@@ -70,7 +71,7 @@ void restoreCanyon(Simulation &s,snapshot::Reader& in,Journey journey) {
         const auto count=std::count_if(saved.rooms.begin(),saved.rooms.end(),[](const auto &r){return r.story!=StoryRoom::None;});
         require(count==int(expected!=StoryRoom::None) && (!count || (site>0 && saved.rooms[site].story==expected &&
                 !saved.rooms[site].secret && !saved.rooms[site].superSecret &&
-                (expected==StoryRoom::SignalMast)==(site==s.finalRoom()))),"Invalid Signal site. Save preserved.");
+                finalSignalSite(expected)==(site==s.finalRoom()))),"Invalid Signal site. Save preserved.");
         require(s.storyOpen==StoryRoom::None || (s.storyOpen==expected && s.room==site && s.storySeen()),
                 "Invalid open Signal page. Save preserved.");
     }

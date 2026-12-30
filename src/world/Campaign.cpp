@@ -165,22 +165,28 @@ RunSummary readSummary(std::istream &in, int version) {
 void validateSignalReturn(const Campaign &c) {
     if(c.world.journey()!=Journey::Signal)return;
     const auto &flags=c.world.flags;
-    bool won=false;
+    unsigned victories=0;
+    auto validLead=[&](const RunSummary &run) {
+        return run.journey==Journey::Signal && victories<2 &&
+            (victories==0 ? run.account==WitnessAccount::Rourke
+                          : run.account==WitnessAccount::Eleanor && flags.contains("drain.started"));
+    };
     for(const auto &s:c.history) {
-        if(won || s.rescued!=(s.reason==EndReason::Victory))
-            throw std::runtime_error("Invalid Signal history. Save preserved.");
+        if(!validLead(s) || s.rescued!=(s.reason==EndReason::Victory))
+            throw std::runtime_error("Invalid expedition history. Save preserved.");
         if(s.reason!=EndReason::Victory)continue;
-        if(!s.bossKilled||s.evidence.size()!=4||s.floor+1!=s.floorCount||
-           s.expedition!=SignalExpeditionTitle||s.interrupted||!flags.contains("signal.released"))
-            throw std::runtime_error("Incomplete Signal victory. Save preserved.");
-        won=true;
+        if(!s.bossKilled||s.evidence.size()!=4||s.floor+1!=s.floorCount||s.interrupted||!flags.contains("signal.released"))
+            throw std::runtime_error("Incomplete expedition victory. Save preserved.");
+        ++victories;
     }
-    if(flags.contains("signal.returned")!=won||c.world.completed!=uint64_t(won)||(won&&c.pending))
-        throw std::runtime_error("Signal return does not match history. Save preserved.");
-    bool previous=won;
-    for(auto flag:{"signal.answered","signal.corrected","signal.eleanor_ready"}) {
+    if(flags.contains("signal.returned")!=(victories>=1) || flags.contains("drain.returned")!=(victories==2) ||
+       c.world.completed!=victories || (c.pending&&!validLead(*c.pending)))
+        throw std::runtime_error("Return does not match history. Save preserved.");
+    bool previous=victories>=1;
+    for(auto flag:{"signal.answered","signal.corrected","signal.eleanor_ready","drain.started",
+                   "drain.returned","drain.reported","drain.confessed"}) {
         const bool current=flags.contains(flag);
-        if(current&&!previous)throw std::runtime_error("Invalid Signal conversation order. Save preserved.");
+        if(current&&!previous)throw std::runtime_error("Invalid conversation order. Save preserved.");
         previous=current;
     }
 }
@@ -297,12 +303,13 @@ Journey WorldState::journey() const {
 }
 void RunSummary::validateEvidence() const {
     const ExpeditionPlan plan(seed,false,account,pacing);
-    if(journey==Journey::Signal && (account!=WitnessAccount::Rourke || pacing!=ExpeditionPacing::Compact ||
+    if(journey==Journey::Signal && ((account!=WitnessAccount::Rourke && account!=WitnessAccount::Eleanor) ||
+       expedition!=signalTitle(account) || pacing!=ExpeditionPacing::Compact ||
        floorCount!=plan.floorCount || floor<0 || floor>=floorCount))
         throw std::runtime_error("Invalid Signal expedition");
     std::set<StoryRoom> seen;
     for(const auto &e:evidence) {
-        if(account!=WitnessAccount::Rourke || e.account!=account || e.floor<0 || e.floor>floor ||
+        if(e.account!=account || e.floor<0 || e.floor>floor ||
            floorCount!=plan.floorCount || e.room==StoryRoom::None || !seen.insert(e.room).second ||
            plan.storyAt(e.floor,journey)!=e.room || plan.floorSeed(e.floor)!=e.floorSeed)
             throw std::runtime_error("Evidence does not match its expedition");
@@ -366,7 +373,8 @@ uint64_t CampaignStore::begin(uint64_t seed, const std::string &expedition, Expe
 }
 void CampaignStore::beginSignal(const RunSummary &s, std::string liveExpedition) {
     if(campaign_.world.journey()!=Journey::Signal || s.journey!=Journey::Signal || campaign_.pending ||
-       campaign_.world.flags.contains("signal.returned") || s.id!=campaign_.nextRunId || s.floor!=0 || !s.evidence.empty() ||
+       s.account!=campaign_.world.signalLead() || campaign_.world.flags.contains("drain.returned") ||
+       (s.account==WitnessAccount::Rourke && campaign_.world.flags.contains("signal.returned")) || s.id!=campaign_.nextRunId || s.floor!=0 || !s.evidence.empty() ||
        s.startingContext!=worldContext(campaign_.world))
         throw std::runtime_error("Invalid Signal departure");
     // Allocate the ID only with the first resumable snapshot. A failed write
@@ -384,7 +392,7 @@ void CampaignStore::checkpoint(const RunSummary &s, std::string liveExpedition) 
     s.validateEvidence();
     if(s.journey==Journey::Signal) {
         const auto &active=*campaign_.pending;
-        if(s.seed!=active.seed || s.startingContext!=active.startingContext || s.floor<active.floor ||
+        if(s.account!=active.account || s.seed!=active.seed || s.startingContext!=active.startingContext || s.floor<active.floor ||
            s.evidence.size()<active.evidence.size() ||
            !std::equal(active.evidence.begin(),active.evidence.end(),s.evidence.begin()))
             throw std::runtime_error("Cannot replace the active Signal expedition");
@@ -410,11 +418,11 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     input.validateEvidence();
     if(input.journey==Journey::Signal) {
         const auto &active=*campaign_.pending;
-        if(input.seed!=active.seed || input.startingContext!=active.startingContext ||
+        if(input.account!=active.account || input.seed!=active.seed || input.startingContext!=active.startingContext ||
            input.floor!=active.floor || input.evidence!=active.evidence || input.expedition!=active.expedition)
             throw std::runtime_error("Signal result does not match the active expedition");
         if(reason==EndReason::Victory && (!input.rescued||!input.bossKilled||!active.bossKilled||
-           input.floor+1!=input.floorCount||input.evidence.size()!=4||input.expedition!=SignalExpeditionTitle||
+           input.floor+1!=input.floorCount||input.evidence.size()!=4||input.expedition!=signalTitle(input.account)||
            !campaign_.world.flags.contains("signal.released")))
             throw std::runtime_error("Return through the cleared exit after recording the reply.");
     }
@@ -433,12 +441,15 @@ RunSummary CampaignStore::resolve(const RunSummary &input, EndReason reason) {
     if(s.donationUnlocks>AllDonationMilestones)throw std::runtime_error("Invalid donation milestones");
     w.donationUnlocks|=s.donationUnlocks;
     if(s.journey==Journey::Signal) {
+        const bool drain=s.account==WitnessAccount::Eleanor;
         if(reason==EndReason::Victory) {
-            w.flags.insert("signal.returned");
+            w.flags.insert(drain?"drain.returned":"signal.returned");
             ++w.completed;
-            note("The ruined homestead answered. Two flashes, then one more.");
-            note("Tell Mrs. Pike what you saw.");
-        } else note("Caleb Rourke returns to Fort Mercy. The crew is still missing.");
+            note(drain?"The walkers made it up the shaft. Tom stayed with the wounded man.":
+                       "The ruined homestead answered. Two flashes, then one more.");
+            note(drain?"Tell Mrs. Pike about Tom.":"Tell Mrs. Pike what you saw.");
+        } else note(drain?"Eleanor returns alone. The crew still needs a way out.":
+                          "Caleb Rourke returns to Fort Mercy. The crew is still missing.");
         next.history.push_back(s);next.pending.reset();commit(std::move(next));return s;
     }
     if(s.account!=WitnessAccount::None) {
@@ -552,7 +563,7 @@ std::filesystem::path CampaignStore::defaultPath() {
     return "deathward-campaign.save";
 }
 std::string outcomeTitle(const RunSummary &s) {
-    if(s.journey==Journey::Signal&&s.reason==EndReason::Victory)return "SOMEONE ANSWERED";
+    if(s.journey==Journey::Signal&&s.reason==EndReason::Victory)return s.account==WitnessAccount::Eleanor?"THE WALKERS ARE HOME":"SOMEONE ANSWERED";
     if(s.expedition==SurveyExpeditionTitle&&s.surveyRecovered)return "THE PAPERS CAME BACK";
     if (s.reason == EndReason::Death)
         return "THE FRONTIER TOOK ITS DUE";

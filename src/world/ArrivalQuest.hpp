@@ -5,7 +5,8 @@
 namespace dw {
 enum class ArrivalStage { None, Conductor, Tent, MorningConductor, Commander, Trail, Searching, Report, Complete,
                           RourkeTrail, RourkeSearching, EleanorResponse, AccountComplete,
-                          Station, Lamp, Release, SignalGate, ReportSignal, CorrectSketch, RecognisePump, EleanorReady };
+                          Station, Lamp, Release, SignalGate, ReportSignal, CorrectSketch, RecognisePump, EleanorReady,
+                          DrainGate, ReportDrain, CorrectPistol, MercerReady };
 struct QuestLine { std::string speaker, text; };
 struct QuestMarker {
     std::string title, instruction, action, symbol;
@@ -19,7 +20,7 @@ class ArrivalQuest {
     static ArrivalStage stage(const WorldState &world);
     static bool morning(const WorldState &world) { const auto s=stage(world);return s>=ArrivalStage::MorningConductor && s<=ArrivalStage::AccountComplete; }
     static bool tutorialReady(const WorldState &world) { const auto s=stage(world);return s==ArrivalStage::Trail||s==ArrivalStage::Searching; }
-    static bool testimonyReady(const WorldState &world) { const auto s=stage(world);return s==ArrivalStage::RourkeTrail||s==ArrivalStage::RourkeSearching||s==ArrivalStage::SignalGate; }
+    static bool testimonyReady(const WorldState &world) { const auto s=stage(world);return s==ArrivalStage::RourkeTrail||s==ArrivalStage::RourkeSearching||s==ArrivalStage::SignalGate||s==ArrivalStage::DrainGate; }
     static bool ready(const WorldState &world) { return tutorialReady(world)||testimonyReady(world); }
     static void begin(CampaignStore &campaign);
     static void advance(CampaignStore &campaign, ArrivalStage expected);

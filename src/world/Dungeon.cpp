@@ -114,7 +114,7 @@ Arena::Arena(uint64_t seed, MissionTheme missionTheme, bool canyonRiver, bool tu
             // Evidence must be accessible without opening a mine or spending
             // a key. The final Dry Creek clue belongs in the guardian room.
             int chosen=roomCount()-1;
-            if(story!=StoryRoom::DryCreek && story!=StoryRoom::SignalMast) {
+            if(story!=StoryRoom::DryCreek && !finalSignalSite(story)) {
                 std::vector<int> sites;
                 for(int i=1;i<roomCount()-1;++i) {
                     const auto &r=rooms[size_t(i)];

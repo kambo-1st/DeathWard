@@ -443,8 +443,8 @@ void Game::launch(bool freeMission) {
     const bool storyReview=reviewStoryModel>=0&&reviewStoryModel<5;
     if(signalJourney()) {
         const auto gate=questMarker();
-        if(arrivalStage()!=ArrivalStage::SignalGate || !gate || !nearQuest(*gate) || !questDialogueOpen() ||
-           conversationStage_!=ArrivalStage::SignalGate || freeMission || storyReview || exhibition)return;
+        if(!ArrivalQuest::testimonyReady(campaign.data().world) || !gate || !nearQuest(*gate) || !questDialogueOpen() ||
+           conversationStage_!=arrivalStage() || freeMission || storyReview || exhibition)return;
         expeditionPacing=ExpeditionPacing::Compact;
     }
     if(!storyReview&&!freeMission&&arrivalActive()&&!ArrivalQuest::ready(campaign.data().world)) {
@@ -458,6 +458,8 @@ void Game::launch(bool freeMission) {
     }
     const bool search=storyReview?reviewStoryModel==0:!freeMission&&arrivalActive()&&ArrivalQuest::tutorialReady(campaign.data().world);
     const bool account=storyReview?reviewStoryModel>0:!freeMission&&arrivalActive()&&ArrivalQuest::testimonyReady(campaign.data().world);
+    const auto witness=!account?WitnessAccount::None:
+                       signalJourney()?campaign.data().world.signalLead():WitnessAccount::Rourke;
     int firstFloor=0;
     if(storyReview&&account){
         const ExpeditionPlan plan(seed,false,WitnessAccount::Rourke,expeditionPacing);
@@ -467,7 +469,7 @@ void Game::launch(bool freeMission) {
     // The story and mission board keep their own seeds, campaign flags, river
     // switch and pacing. Fixed reviews and the Western Mine use their own maps.
     const bool fromHub=!freeMission && !storyReview && !exhibition && theme==MissionTheme::Canyon;
-    const int hubRooms=fromHub?ExpeditionPlan(seed,search,account?WitnessAccount::Rourke:WitnessAccount::None,expeditionPacing).roomsOnFloor(0):0;
+    const int hubRooms=fromHub?ExpeditionPlan(seed,search,witness,expeditionPacing).roomsOnFloor(0):0;
     // The booth preset controls legacy boundary rivers. Generated floors
     // use their own exported choice, also when restarting a visitor run.
     if(exhibition && exhibition->canyonFloor)
@@ -491,7 +493,7 @@ void Game::launch(bool freeMission) {
     const int canyonRooms=exhibition && exhibition->canyonFloor ?
         (exhibition->overrides ? exhibition->overrides->canyonRooms : OverrideProfile::DefaultCanyonRooms) : hubRooms;
     auto candidate = std::make_unique<Simulation>(seed,campaign.data().nextRunId,campaign.data().world,
-        theme,visualSettings.canyonRiver,search,account?WitnessAccount::Rourke:WitnessAccount::None,firstFloor,
+        theme,visualSettings.canyonRiver,search,witness,firstFloor,
         expeditionPacing,defaultMechanics(),preset.roomSizeScale,preset.roomMinHalfTiles,preset.roomMaxHalfTiles,
         preset.routeLengthScale,preset.sourceCombatRoom,preset.roomHeartLayouts,preset.coinClearRewards,
         preset.sourceRoomLocks,preset.sourceTreasureUpgrade,preset.sourceShopHeart,preset.sourceShopKey,
@@ -1762,6 +1764,8 @@ std::string Game::expeditionNotice() const {
          (run->messageKind==MessageKind::Debug&&debug&&debugPanelOpen));
     if(rourkeReleased()) {
         const auto site=run->expedition.storyAt(run->floor,Journey::Signal);
+        if(site==StoryRoom::Homestead&&run->storySeen()&&run->canUseFloorExit())
+            return "Take the exit to bring the walkers home.";
         if(site==StoryRoom::SignalMast&&run->storySeen()&&run->canUseFloorExit())
             return "Reply recorded. Return to Fort Mercy at the exit.";
         if(canExamineStory(*run))return "E   "+run->nearbyInteraction();
@@ -1769,6 +1773,10 @@ std::string Game::expeditionNotice() const {
         if(!run->roomClear)return run->floor==0?"Clear the area.     Hold RMB to fire     Space to dodge":"";
         if(!run->storySeen()) {
             if(run->room==run->storyRoomIndex())switch(site) {
+            case StoryRoom::DrainCamp:return "Listen at the camp pipe.";
+            case StoryRoom::PumpDrain:return "Answer the knocks.";
+            case StoryRoom::ShaftLadder:return "Try the bottom rung.";
+            case StoryRoom::Homestead:return "Speak to Tom by the wagon.";
             case StoryRoom::SignalCamp:return "Walk up to the papers.";
             case StoryRoom::BlindBend:return "Stand on the pump step.";
             case StoryRoom::SignalCutting:return "Approach the crew's signal card.";
@@ -2353,9 +2361,9 @@ void Game::update(float dt, const SceneryPicker &pickScenery) {
     // campsite clock keeps running while the airborne dust is hidden.
     if(run && run->arena.isCanyonJunction() && dt>0)
         canyonSceneTime+=std::min(.05,double(dt));
-    const bool inspectingMast=run&&run->storyOpen==StoryRoom::SignalMast;
+    const auto inspecting=run?run->storyOpen:StoryRoom::None;
     updateFrame(dt,pickScenery);
-    if(signalJourney())updateSignal(dt,inspectingMast);
+    if(signalJourney())updateSignal(dt,inspecting);
     // Only advance after resolving map input. The world is hidden in the
     // atlas, on the title screen and during trailer playback.
     if(!quit && run && screen==Screen::Expedition && run->arena.isCanyonJunction() &&

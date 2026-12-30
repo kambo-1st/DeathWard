@@ -33,6 +33,7 @@ class PlayerModel {
     PlayerModel(const PlayerModel &) = delete;
     PlayerModel &operator=(const PlayerModel &) = delete;
     bool load(const std::filesystem::path &path = assetPath());
+    bool eleanor = false;
     void unload();
     void update(const Simulation &run, float deathTime = 0);
     void draw(const Simulation &run) const;
@@ -67,9 +68,9 @@ class PlayerModel {
         std::vector<std::vector<Transform>> frames;
         float duration = 0;
     };
-    Model model_{};
+    Model model_{}, cowgirl_{};
     StaticPropModel rifle_, revolver_;
-    bool sidearm() const { return guide && revolver_.ready(); }
+    bool sidearm() const { return (guide || eleanor) && revolver_.ready(); }
     mutable ArtWardrobe wardrobe_;
     std::array<Clip, size_t(PlayerAnimation::Count)> clips_;
     std::vector<Transform> pose_, worldPose_, blendFrom_;
