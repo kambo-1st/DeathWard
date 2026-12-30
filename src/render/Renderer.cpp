@@ -883,6 +883,8 @@ void Renderer::drawWorld(const Simulation &run, const Camera3D &camera, bool col
         if(index>=0 && run.rooms[index].cleared) {
             const auto &site=run.arena.rooms[index];
             const auto p=evidenceBase(site);
+            if(!bend && distance(p,run.player.position)<60)
+                storyPropModels_.fieldDetails(p,site.story,shader,shadowMap);
             if(rescueWagon(site.story) && distance(p,run.player.position)<60) {
                 shopCartModel_.drawAt(add(p,{0,0,-2.5f}),brokenWagon(site.story),shader,shadowMap);
                 characterModels_.drawTom(add(p,{1.6f,0,-1}),shader,shadowMap);

@@ -719,7 +719,14 @@ void fieldReview(const Path &dir,const std::string &seed,bool preview=false,bool
             key(KEY_F8);
             check(g->storyVisuals(),"developer comparison on");
         }
-        if(drain)g->actVisuals=true;
+        if(drain) {
+            g->actVisuals=true;
+            if(story!=StoryRoom::Homestead) {
+                s.checkpointNeeded=true;
+                g->advanceRun(0,{});
+                std::filesystem::copy_file(slot.file,dir/("site"+name+".save"));
+            }
+        }
         draw(*g,*renderer,dir/("site"+name+".png"));
         if(preview) {
             check(geometry==CanyonCameraChecks::geometry(CanyonCameraChecks::scene(*renderer)),"site geometry changed");
@@ -915,6 +922,8 @@ void wheelReview(const Path &dir,const std::string &seed,const Path &source) {
         walk(s,s.arena.rooms[room].objective);
         check(g->expeditionNotice().starts_with("E   "),"missing prompt "+g->expeditionNotice());
         g->updateCamera(10);
+        if(expected==StoryRoom::WhiteStake)capturePage("stake-before");
+        if(expected==StoryRoom::Blockade)capturePage("road-before");
         key(KEY_E);
         check(g->journalVisible() && s.storyOpen==expected,"open "+std::string(storyRoomName(expected)));
     };
@@ -955,6 +964,7 @@ void wheelReview(const Path &dir,const std::string &seed,const Path &source) {
         check(g->run->storySeen()&&g->run->storyOpen==page,"restored observation");
         key(KEY_ESCAPE);
         if(page==StoryRoom::SpareWheel)capturePage("repaired");
+        if(page==StoryRoom::WhiteStake)capturePage("stake-after");
         key(KEY_E);key(KEY_ESCAPE);
         check(g->run->evidence.size()==count+1,"one observation");
         leave(*g);
@@ -1012,6 +1022,7 @@ void wheelReview(const Path &dir,const std::string &seed,const Path &source) {
         check(g->run->storySeen() && g->run->canUseFloorExit() && !g->run->rescued &&
               !g->campaign.data().world.flags.contains("wheel.returned"),"wave alone cannot settle");
         key(KEY_ESCAPE);
+        capturePage("road-after-"+branch);
         leave(*g,true);
         check(!g->run && g->lastSummary.rescued && g->lastSummary.expedition==WheelExpeditionTitle,"rescue");
         g->campaign.resolve(g->lastSummary,EndReason::Victory);
@@ -1161,7 +1172,117 @@ void reportReview(const Path &dir,const Path &saved,const Path &spent) {
     }
     renderer->unload();
 }
-void signalReview(const Path &dir) {
+// Keep one train passenger's slot through all three rescues. Like the individual
+// chapter reviews, assist travel and combat in the canyon, never the quest flags.
+void actReview(std::unique_ptr<Game> g,const Path &file) {
+    using Lead=WitnessAccount;
+    constexpr int seeds[]={3,5,2,1,12};
+    constexpr int pages[][4]={{1,2,3,4},{1,2,4,5},{1,3,5,6},{1,3,5,7},{1,3,6,8}};
+    for(int chapter=0;chapter<3;++chapter)for(int n=0;n<5;++n) {
+        ExpeditionPlan plan(seeds[n],false,Lead(1+chapter),ExpeditionPacing::Compact);
+        check(plan.floorCount==4+n,"length fixture");
+        int found=0;
+        for(int f=0;f<plan.floorCount;++f) {
+            const auto site=plan.storyAt(f,Journey::Signal);
+            if(site==StoryRoom::None)continue;
+            check(found<4 && f+1==pages[n][found] &&
+                  int(site)==int(StoryRoom::SignalCamp)+4*chapter+found,"wrong observation schedule");
+            ++found;
+        }
+        check(found==4,"missing observation");
+    }
+    std::cout<<"PASS 15 account and floor schedules"<<std::endl;
+    auto reopen=[&] {
+        g->close();
+        g=std::make_unique<Game>(file,HubKind::Redstone);
+        check(g->error.empty(),g->error);
+        if(g->run) {
+            check(g->paused,"live save must pause");
+            g->perform(Action::Resume);
+        }
+    };
+    auto ride=[&](Lead lead,int seed,int floors,bool loseOil) {
+        if(!g->run) {
+            g->seedText=std::to_string(seed);
+            for(int i=0;i<5 && !g->run;++i)talk(*g);
+        }
+        check(g->run && g->run->expedition.account==lead && g->run->expedition.seed==uint64_t(seed) &&
+              g->run->expedition.floorCount==floors && g->run->evidence.empty(),"fresh expedition");
+        int count=0;
+        for(int f=0;f<floors;++f) {
+            check(g->run && g->run->floor==f,"floor progression");
+            auto &s=*g->run;
+            const auto index=s.storyRoomIndex();
+            std::cout<<accountName(lead)<<" seed "<<seed<<" floor "<<f+1<<"/"<<floors
+                     <<" rooms "<<s.arena.roomCount()<<" marker "<<index<<std::endl;
+            if(index>=0) {
+                s.jumpDebug(index);
+                s.clearRoomDebug();
+                s.player.position=s.arena.rooms[index].objective;
+                s.interact();
+                check(s.storyOpen==s.arena.rooms[index].story && !s.rescued,"live inspection");
+                if(s.awaitingOilOrder()) {
+                    g->perform(loseOil?Action::SpendOil:Action::SaveOil);
+                    g->perform(Action::ConfirmOil);
+                    check(s.oilOrder==(loseOil?OilOrder::Armed:OilOrder::Saved),"oil confirmation");
+                }
+                check(s.storySeen() && s.evidence.size()==size_t(++count),"one inspection");
+                g->perform(Action::CloseJournal);
+            }
+            if(f+1==floors) {
+                check(count==4 && s.canUseFloorExit(),"last inspection");
+                s.checkpointNeeded=true;
+                g->advanceRun(0,{});
+                reopen();
+                check(g->run && g->run->canUseFloorExit() && g->run->evidence.size()==4 &&
+                      !g->run->rescued,"interrupted before exit");
+                if(loseOil) {
+                    check(g->run->oilOrder==OilOrder::Armed,"armed order restored");
+                    g->run->dead=true;
+                    g->perform(Action::RetryExpedition);
+                    check(g->run && g->run->oilOrder==OilOrder::Pending &&
+                          !g->campaign.data().world.flags.contains("wheel.oil_spent"),"failed cargo leaked");
+                    return;
+                }
+            }
+            leave(*g);
+        }
+        check(!g->run && g->lastSummary.rescued && g->campaign.data().world.completed==int(lead),"settlement");
+        g->perform(Action::Hub);
+        reopen();
+        check(!g->run && !g->campaign.data().pending && g->journalEntries().size()==4*size_t(lead),"return reload");
+    };
+    ride(Lead::Rourke,3,4,false);
+    ride(Lead::Eleanor,12,8,false);
+    ride(Lead::Mercer,3,4,true);
+    ride(Lead::Mercer,3,4,false);
+    check(g->arrivalStage()==ArrivalStage::Wheelwright && !g->campaign.data().world.flags.contains("wheel.oil_spent"),
+          "only the winning oil order counts");
+    talk(*g);
+    check(g->arrivalStage()==ArrivalStage::ReportDesk,"wheelwright");
+    g->perform(Action::QuestAction);
+    for(int i=0;i<2000 && !g->questDialogueOpen();++i)g->update(.1f);
+    g->perform(Action::QuestNext);
+    check(g->atDocument(),"railway desk");
+    g->perform(Action::AmendReport);
+    reopen();
+    check(g->atDocument() && g->reportChoice==Action::None,"confirmation cannot sign on reload");
+    g->perform(Action::AmendReport);
+    g->perform(Action::SignReport);
+    check(g->arrivalStage()==ArrivalStage::Boarding,"signature");
+    talk(*g);
+    for(int i=0;i<80;++i)g->update(.1f);
+    check(g->departureSeconds>=6 && g->townObjects.pathDistance()>55,"outgoing train");
+    reopen();
+    const auto &data=g->campaign.data();
+    check(g->arrivalStage()==ArrivalStage::Departed && g->canBrowseTales() && data.history.size()==4 &&
+          data.history[2].reason==EndReason::Death && !data.history.back().consequences.empty() &&
+          data.history.back().consequences.back()=="Tom Pike took the reins. Lt. Mercer covered him.",
+          "signed credit or defeat history");
+    g->close();
+    std::cout<<"PASS train to departure, 12 observations, spent loss to saved win, signed credit and replay access"<<std::endl;
+}
+void signalReview(const Path &dir,bool fullAct=false) {
     FrontEnd menu(dir,dir/"a",dir/"v",{},{},{});
     menu.newJourney=Journey::Signal;
     auto event=[](unsigned type,int a,int b=0){PlayAutomationEvent({0,type,{a,b}});};
@@ -1201,6 +1322,7 @@ void signalReview(const Path &dir) {
     check(passenger->arrivalStage()==ArrivalStage::Station,"passenger starts with the conductor");
     passenger->perform(Action::Launch);
     check(!passenger->rourkeReleased()&&!passenger->run,"no early release");
+    if(fullAct)return actReview(std::move(passenger),train.launch->file);
     passenger.reset();
     auto renderer=std::make_unique<Renderer>();
     renderer->setSandstormStrength(1);
@@ -1920,8 +2042,8 @@ int main(int argc,char **argv){
     const bool views=mode=="--views" && argc==6;
     const bool tales=mode=="--tales" && argc==6;
     const bool test=tales || views || report || wheel || camp || (generated?argc==4:argc==3);
-    if(argc!=1 && !tales && !views && !report && !generated && !camp && !wheel && !(test && (mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
-        std::cerr<<"Test --tales SIGNAL_SAVE DRAIN_SAVE DEPARTED_SAVE NEW_DIR, --views SEED COMPLETED_SIGNAL_SAVE COMPLETED_DRAIN_SAVE NEW_DIR, --report SAVED_OIL_SAVE SPENT_OIL_SAVE NEW_DIR or --wheel SEED COMPLETED_DRAIN_SAVE NEW_DIR. Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --signal, --split, --raised or --verify with a new capture directory.\n";
+    if(argc!=1 && !tales && !views && !report && !generated && !camp && !wheel && !(test && (mode=="--act" || mode=="--signal" || mode=="--split" || mode=="--raised" || mode=="--verify"))){
+        std::cerr<<"Test --tales SIGNAL_SAVE DRAIN_SAVE DEPARTED_SAVE NEW_DIR, --views SEED COMPLETED_SIGNAL_SAVE COMPLETED_DRAIN_SAVE NEW_DIR, --report SAVED_OIL_SAVE SPENT_OIL_SAVE NEW_DIR or --wheel SEED COMPLETED_DRAIN_SAVE NEW_DIR. Play with no arguments or --generated SEED [new capture directory]. Test with --camp, --field, --w9, --drain, --walk or --fight SEED NEW_DIR. Use --bend-checks for headless tests or --act, --signal, --split, --raised or --verify with a new capture directory.\n";
         return 2;
     }
     const Path dir=test?Path(argv[argc-1]):std::filesystem::temp_directory_path()/
@@ -1946,7 +2068,7 @@ int main(int argc,char **argv){
         }
         else if(mode=="--field"||mode=="--w9")fieldReview(dir,argv[2],mode=="--w9");
         else if(camp)campReview(dir,argv[2]);
-        else if(mode=="--signal")signalReview(dir);
+        else if(mode=="--act" || mode=="--signal")signalReview(dir,mode=="--act");
         else if(mode=="--split" || mode=="--raised")verify(dir,mode=="--split"?1:3);
         else {
             BeginDrawing();ClearBackground(BLACK);DrawText("Preparing Blind Bend...",480,380,26,RAYWHITE);EndDrawing();

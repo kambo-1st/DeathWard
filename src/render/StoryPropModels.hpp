@@ -6,7 +6,7 @@ namespace dw {
 // Presentation only: existing quest sites retain their walkability and interactions.
 class StoryPropModels {
  public:
-    void unload(){case_.unload();map_.unload();gun_.unload();board_.unload();mount_.unload();}
+    void unload(){case_.unload();map_.unload();gun_.unload();board_.unload();mount_.unload();bed_.unload();cup_.unload();lantern_.unload();}
     bool prepareSurvey(){return case_.prepare("props/scene-models/survey-case.glb")&&map_.prepare("props/scene-models/story-map.glb");}
     bool surveyReady()const{return case_.ready()&&map_.ready();}
     bool prepareEvidence(StoryRoom kind){return map_.prepare("props/scene-models/story-map.glb")&&(kind!=StoryRoom::DryCreek||gun_.prepare("props/scene-models/evidence-revolver.glb"));}
@@ -148,13 +148,53 @@ class StoryPropModels {
             DrawCylinderEx(p(-.77f,.54f,-.06f),p(-.99f,.84f,-.13f),.077f,.01f,5,paper);
         }
     }
+    // Optional dressing uses the same ground pivots as the trail decorator.
+    // These meshes only appear after the fight and never enter the obstacle list.
+    void fieldDetails(Vector3 at,StoryRoom site,Shader shader,Texture2D shadow) {
+        if(site==StoryRoom::DrainCamp) {
+            if(bed_.prepare("props/actor-models/camp-bed.glb")) {
+                auto pose=MatrixMultiply(MatrixScale(.76f,.76f,.76f),MatrixRotateY(1.38f));
+                bed_.draw(MatrixMultiply(pose,MatrixTranslate(at.x-.43f,at.y,at.z-1.42f)),shader,shadow);
+            }
+            if(cup_.prepare("props/actor-models/camp-cup.glb"))
+                cup_.draw(transform(add(at,{1.44f,.035f,.43f}),1.2f),shader,shadow);
+        } else if(site==StoryRoom::ShaftLadder && lantern_.prepare("props/actor-models/lantern.glb")) {
+            lantern_.draw(transform(add(at,{1.41f,1.98f,-1.23f}),1.15f),shader,shadow);
+        }
+    }
     static void wheelSite(Vector3 p,StoryRoom site,bool seen,bool broken,bool oil) {
         if(site==StoryRoom::WhiteStake||site==StoryRoom::Blockade) {
-            DrawCube(add(p,{-.46f,.85f,-.41f}),.14f,1.7f,.14f,RAYWHITE);
+            constexpr Color wood{122,72,37,255},iron{53,57,51,255},paint{248,234,201,255};
+            const auto post=add(p,{-1.03f,0,.26f});
+            DrawCube(add(post,{0,.93f,0}),.17f,1.86f,.17f,wood);
+            DrawCube(add(post,{0,1.18f,0}),.18f,1.27f,.18f,paint);
+            for(float y:{.16f,.54f,1.72f})DrawCube(add(post,{0,y,0}),.205f,.067f,.205f,iron);
             if(site==StoryRoom::WhiteStake) {
-                DrawCube(add(p,{0,.08f,0}),1.25f,.07f,.84f,{233,210,167,255});
-                DrawCube(add(p,{.35f,.13f,0}),.51f,.04f,.84f,{184,152,115,255});
-            } else DrawCube(add(p,{-.18f,1.48f,-.41f}),.62f,.34f,.06f,seen?GREEN:MAROON);
+                // The covered part of the survey stays blank until the inspection.
+                const auto paper=add(p,{.68f,.13f,-.69f});
+                DrawCube(add(paper,{0,-.071f,0}),1.64f,.116f,1.03f,wood);
+                DrawCube(paper,1.53f,.028f,.94f,{240,216,167,255});
+                auto mark=[&](float x,float z){return add(paper,{x,.028f,z});};
+                DrawCylinderEx(mark(-.68f,.22f),mark(-.06f,.22f),.032f,.032f,6,iron);
+                if(seen) {
+                    DrawCylinderEx(mark(-.06f,.22f),mark(.44f,.22f),.032f,.032f,6,iron);
+                    DrawCylinderEx(mark(.44f,.22f),mark(.62f,-.19f),.032f,.032f,6,iron);
+                    DrawCylinderEx(mark(.62f,-.19f),mark(.08f,-.19f),.032f,.032f,6,iron);
+                } else {
+                    DrawCube(mark(.35f,0),.78f,.026f,.94f,{192,156,111,255});
+                    DrawTriangle3D(mark(-.04f,-.47f),mark(-.04f,-.06f),add(mark(.31f,-.47f),{0,.17f,0}),paint);
+                }
+                DrawCylinder(mark(-.07f,.22f),.055f,.065f,.075f,8,MAROON);
+            } else {
+                // The raised arm changes the silhouette as well as the signal colour.
+                const auto pivot=add(post,{0,1.43f,.15f});
+                const auto tip=add(pivot,{seen?-.64f:-1.07f,seen?.93f:0,0});
+                const Color flag=seen?Color{56,151,108,255}:Color{191,53,35,255};
+                DrawCylinderEx(pivot,tip,.097f,.125f,6,flag);
+                DrawCylinderEx(Vector3Lerp(pivot,tip,.72f),Vector3Lerp(pivot,tip,.85f),.13f,.13f,6,paint);
+                DrawCylinderEx(add(pivot,{0,0,-.11f}),add(pivot,{0,0,.14f}),.135f,.135f,8,iron);
+                signalHead(add(post,{0,2.1f,0}),{0,0,1},seen);
+            }
         } else {
             if(broken)drainSite(p,StoryRoom::Homestead);
             else signalHead(add(p,{-.88f,.34f,-.5f}),{0,0,1},true);
@@ -165,29 +205,70 @@ class StoryPropModels {
         constexpr Color iron{54,61,60,255},brass{190,124,52,255},wood{105,61,32,255};
         auto p=[&](float x,float y,float z){return add(at,{x,y,z});};
         if(kind==StoryRoom::ShaftLadder) {
-            for(float x:{-.43f,.43f})DrawCube(p(x,1.35f,-.5f),.1f,2.7f,.13f,wood);
-            for(int i=0;i<7;++i)DrawCube(p(0,.2f+.37f*i,-.5f),.94f,.073f,.09f,i?wood:brass);
+            // Lean the ladder into a braced shaft frame, clear of the inspection point.
+            for(float x:{-.21f,1.32f}) {
+                DrawCube(p(x,1.29f,-1.52f),.17f,2.58f,.19f,wood);
+                DrawCylinderEx(p(x,.08f,-2.16f),p(x,2.36f,-1.52f),.081f,.081f,6,wood);
+                for(float y:{.18f,2.28f})DrawCube(p(x,y,-1.52f),.196f,.112f,.22f,iron);
+            }
+            DrawCube(p(.61f,2.58f,-1.52f),2.16f,.2f,.25f,wood);
+            DrawCube(p(1.38f,1.93f,-1.25f),.52f,.1f,.5f,wood);
+            for(float x:{.12f,.98f})
+                DrawCylinderEx(p(x,.02f,-.57f),p(x,2.93f,-1.49f),.077f,.077f,7,{172,114,64,255});
+            for(int i=0;i<7;++i) {
+                const float y=.22f+.37f*i,z=-.57f-.316f*y;
+                DrawCylinderEx(p(.07f,y,z),p(1.03f,y,z),.055f,.055f,7,i?Color{181,129,76,255}:brass);
+                for(float x:{.12f,.98f})DrawCylinderEx(p(x,y,z),p(x,y+.012f,z+.091f),.036f,.036f,7,iron);
+            }
         } else if(kind==StoryRoom::Homestead) {
             DrawCube(p(-.85f,.7f,-.6f),.11f,1.4f,.12f,wood);
             signalHead(p(-.85f,1.53f,-.6f),{0,0,1},true);
             wheel(p(1,.07f,0),.61f,true);
         } else {
             const bool camp=kind==StoryRoom::DrainCamp;
-            auto base=p(-.66f,0,-.54f);
-            DrawCylinder(base,.14f,.18f,1.18f,10,iron);
-            DrawCylinder(add(base,{0,.82f,0}),.21f,.21f,.18f,10,brass);
-            DrawCylinderEx(add(base,{0,1.1f,0}),p(-.22f,1.1f,-.54f),.1f,.1f,8,iron);
+            const Color enamel{59,114,104,255};
+            const auto base=p(-1.28f,0,.24f);
+            auto ring=[&](float y,float radius,float height,Color color) {
+                DrawCylinder(add(base,{0,y,0}),radius,radius,height,12,color);
+            };
+            ring(0,.35f,.13f,iron);
+            ring(.13f,.184f,1.27f,camp?iron:enamel);
+            ring(.94f,.235f,.24f,brass);
+            for(float y:{.22f,.9f,1.17f,1.37f})ring(y,.255f,.067f,iron);
+            for(int i=0;i<6;++i)
+                DrawCylinder(add(base,{.285f*std::cos(i*Pi/3),.13f,.285f*std::sin(i*Pi/3)}),.035f,.04f,.05f,6,brass);
+            DrawCylinderEx(p(-1.28f,1.25f,.24f),p(-.75f,1.25f,.24f),.11f,.11f,8,iron);
+            DrawCylinder(p(-.75f,1.06f,.24f),.118f,.129f,.29f,8,iron);
+            DrawCylinder(p(-.75f,1.04f,.24f),.132f,.132f,.072f,8,brass);
             if(camp) {
-                DrawCylinder(p(.48f,0,0),.57f,.65f,.06f,10,GRAY);
-                for(float x:{-.1f,1.06f})DrawCylinder(p(x,0,0),.04f,.05f,1.02f,6,wood);
-                DrawCylinderEx(p(-.1f,1,0),p(1.06f,1,0),.035f,.035f,6,wood);
-                DrawCylinder(p(.48f,.56f,0),.022f,.022f,.44f,6,iron);
-                DrawCylinder(p(.48f,.23f,0),.29f,.22f,.36f,10,iron);
-                DrawCylinder(p(.48f,.59f,0),.3f,.3f,.03f,10,brass);
+                // Cold ash, a full pot and an abandoned plate. Nothing here is a pickup.
+                const auto pit=p(.93f,0,-.39f);
+                DrawCylinder(pit,.54f,.56f,.049f,12,{77,69,62,255});
+                for(int i=0;i<10;++i) {
+                    auto rock=add(pit,{.55f*std::cos(i*Pi/5),.016f,.55f*std::sin(i*Pi/5)});
+                    DrawSphereEx(rock,.14f+.024f*(i%2),3,5,i%2?Color{140,109,89,255}:Color{106,88,77,255});
+                }
+                for(float side:{-1.f,1.f}) {
+                    DrawCylinderEx(add(pit,{-.33f,.081f,.21f*side}),add(pit,{.33f,.081f,-.21f*side}),.065f,.065f,5,iron);
+                    DrawCylinder(add(pit,{.69f*side,0,0}),.042f,.062f,1.23f,6,wood);
+                    DrawCylinderEx(add(pit,{0,.95f,0}),add(pit,{.33f*side,.69f,0}),.021f,.021f,6,iron);
+                }
+                DrawCylinderEx(add(pit,{-.8f,1.15f,0}),add(pit,{.8f,1.15f,0}),.052f,.052f,6,wood);
+                DrawCylinder(add(pit,{0,.94f,0}),.025f,.025f,.22f,6,iron);
+                DrawCylinder(add(pit,{0,.27f,0}),.35f,.245f,.39f,10,iron);
+                DrawCylinder(add(pit,{0,.66f,0}),.366f,.366f,.055f,10,brass);
+                DrawCylinder(add(pit,{0,.715f,0}),.30f,.30f,.012f,10,{122,64,33,255});
+                DrawCylinder(p(.94f,.016f,.55f),.28f,.22f,.057f,10,{205,192,158,255});
+                DrawCylinder(p(.94f,.073f,.55f),.21f,.21f,.02f,10,{156,85,42,255});
             } else {
-                DrawCylinderEx(p(-.72f,1.3f,-.54f),p(.58f,1.54f,-.54f),.055f,.06f,7,wood);
-                DrawCylinder(p(-.66f,1.15f,-.54f),.07f,.11f,.22f,8,brass);
-                DrawCylinder(p(-.08f,0,-.54f),.46f,.48f,.12f,10,iron);
+                ring(1.43f,.115f,.245f,brass);
+                DrawCylinderEx(p(-1.02f,1.72f,.24f),p(-1.89f,1.27f,.24f),.058f,.07f,7,iron);
+                DrawCylinderEx(p(-1.89f,1.27f,.24f),p(-2.16f,.86f,.24f),.082f,.074f,7,wood);
+                DrawCylinderEx(p(-1.28f,1.593f,.11f),p(-1.28f,1.593f,.37f),.087f,.087f,8,brass);
+                // Open slats expose the dark drain without cutting the generated ground.
+                DrawCube(p(-.68f,.048f,.24f),.98f,.09f,.91f,iron);
+                for(int i=0;i<6;++i)DrawCube(p(-.99f+i*.144f,.112f,.24f),.067f,.04f,.84f,{128,133,118,255});
+                for(float z:{-.21f,.69f})DrawCube(p(-.68f,.12f,z),1.04f,.085f,.1f,brass);
             }
         }
     }
@@ -226,6 +307,6 @@ class StoryPropModels {
     }
  private:
     static Matrix transform(Vector3 at,float scale){return MatrixMultiply(MatrixScale(scale,scale,scale),MatrixTranslate(at.x,at.y,at.z));}
-    StaticPropModel case_,map_,gun_,board_,mount_;
+    StaticPropModel case_,map_,gun_,board_,mount_,bed_,cup_,lantern_;
 };
 }
