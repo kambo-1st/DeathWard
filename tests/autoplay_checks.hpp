@@ -94,9 +94,52 @@ inline void targeting() {
     std::cout<<"PASS visible motion, drift, pursuit, armor and supplied bombs\n";
 }
 
+inline void dodging() {
+    using namespace autoplay;
+    View v;
+    v.fighting=v.dodgeReady=true;
+    v.pace=6;
+    v.interval=.3f;
+    v.reach=11;
+    v.steps[0]={{1,0,0},true,true,true};
+    v.steps[1]={{-1,0,0},true,true,true};
+    v.litCharge=Danger{{-1,0,0},{},4};
+    v.targets={{{-4,0,0},1.2f,true,true,12}};
+    auto &boss=v.targets.front();
+    boss.velocity={15,0,0};
+    auto intent=Controller{}.decide(v);
+    check(intent.goal==Goal::Escape && intent.dodge && intent.direction.x>0,
+          "dodge an approaching boss away from the fuse");
+    v.steps[0].dash=false;
+    check(!Controller{}.decide(v).dodge,"do not roll through the charge or into a wall");
+    v.steps[0].dash=true;
+    boss.velocity={-15,0,0};
+    check(!Controller{}.decide(v).dodge,"walk out when the boss moves away");
+    v.litCharge.reset();
+    v.canPlace=true;v.dynamite=1;v.fuse=2;v.blastRadius=4;
+    boss.position.x=-2;
+    boss.velocity={};
+    intent=Controller{}.decide(v);
+    check(intent.dodge && !intent.place,"evade contact before considering dynamite");
+
+    // The left lane clears during the roll. A second shot crosses the
+    // right landing just as protection ends.
+    v.canPlace=false;
+    boss.position={0,0,-10};
+    v.dangers={{{0,0,-2},{0,0,12},.3f},
+               {{-RollDistance,0,0},{-14,0,0},.3f},
+               {{RollDistance,0,-3},{0,0,12},.3f}};
+    intent=Controller{}.decide(v);
+    check(intent.dodge && intent.direction.x<0,"prefer the clear landing");
+    v.dodgeReady=false;
+    check(!Controller{}.decide(v).dodge,"respect dodge cooldown");
+    std::cout<<"PASS boss approach, dynamite escape and roll landing\n";
+}
+
 inline void profiles(const std::filesystem::path &directory) {
     using namespace autoplay;
     targeting();
+    dodging();
     ProfileOptions options;
     options.set("--autoplay-profile","all");
     const auto players=options.resolve(true);

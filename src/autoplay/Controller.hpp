@@ -3,6 +3,10 @@
 #include <optional>
 
 namespace dw::autoplay {
+// A moving roll in Simulation::step covers 14 fixed steps at 3.4 x 6.
+// Check the full lane and score the landing as protection wears off.
+inline constexpr float RollTime=14*Tick;
+inline constexpr float RollDistance=RollTime*3.4f*6.f;
 // Only the adapter knows about maps, entities, input bindings and simulation state.
 enum class Goal { Travel, Search, Close, Retreat, Strafe, Evade, Aim, Blocked,
                   Heal, Key, Upgrade, Unlock, Descend, Coin, Supply, Buy, Place, Escape, Browse, React,
@@ -32,6 +36,7 @@ struct Threat {
     bool spawner=false, closed=false, armored=false, flees=false;
     std::optional<Vector3> lead{};
     bool fastChaser=false;
+    Vector3 velocity{};
 };
 // Only estimate motion between consecutive observations of the same visible body.
 std::optional<Vector3> leadShot(const Threat &target,const std::vector<Threat> &previous,
@@ -66,6 +71,11 @@ struct View {
     Tool ready=Tool::None;
     bool carrying=false;
     int missingRed=0, healing=0;
+    bool bossVisible() const {
+        return std::any_of(targets.begin(),targets.end(),[](const Threat &t){return t.boss;});
+    }
+    // Keep the ordinary combat probe outside visible boss encounters.
+    float dodgeProbe() const { return bossVisible()?RollDistance:3.5f; }
 };
 struct Intent {
     Goal goal=Goal::Search;

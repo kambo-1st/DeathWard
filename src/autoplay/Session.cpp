@@ -193,28 +193,6 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
     const auto onScreen=[&](Vector3 p) {
         return onScreenAt(p,camera,width,height);
     };
-    // Probe only short local steps. A clear line for a shot need not be walkable.
-    for(int i=0;i<8;++i) {
-        const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
-                                mul(right,std::round(std::sin(i*Pi/4)))));
-        auto free=[&](float d) {
-            auto end=add(v.position,mul(dir,d));
-            // A horizontal probe hits the far side of the grade even when
-            // the same WASD hold walks uphill. Keep the current layer and
-            // let the normal swept movement check reject discontinuities.
-            if(auto* routes=highRoutes::get(s.arena);routes&&
-               (routes->lifted(s.room)||routes->onDeck(v.position))){
-                auto level=s.arena.canyon->basin()->crossing->floor(end,
-                    CanyonCrossing::walkingPad(pedestalGeometry::PlayerRadius));
-                if(!level)return false;
-                end.y=*level+.85f;
-            }
-            return s.arena.clear(v.position,end,pedestalGeometry::PlayerRadius);
-        };
-        const auto ticks=v.fighting?combatTicks:Controller::TravelTicks;
-        const bool walk=free(std::clamp(v.pace*ticks*Tick,.35f,1.3f));
-        v.steps[i]={dir,walk,free(3.5f),walk && v.canPlace && free(v.blastRadius+1.6f)};
-    }
     if(!v.fighting) {
         explore(s,o);
         // The atlas exposes the active site's purpose and exit. Loose
@@ -276,6 +254,29 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
                 flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee});
         }
+    }
+    // Probe only short local steps. A clear line for a shot need not be walkable.
+    const float probe=v.dodgeProbe();
+    for(int i=0;i<8;++i) {
+        const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
+                                mul(right,std::round(std::sin(i*Pi/4)))));
+        auto free=[&](float d) {
+            auto end=add(v.position,mul(dir,d));
+            // A horizontal probe hits the far side of the grade even when
+            // the same WASD hold walks uphill. Keep the current layer and
+            // let the normal swept movement check reject discontinuities.
+            if(auto* routes=highRoutes::get(s.arena);routes&&
+               (routes->lifted(s.room)||routes->onDeck(v.position))){
+                auto level=s.arena.canyon->basin()->crossing->floor(end,
+                    CanyonCrossing::walkingPad(pedestalGeometry::PlayerRadius));
+                if(!level)return false;
+                end.y=*level+.85f;
+            }
+            return s.arena.clear(v.position,end,pedestalGeometry::PlayerRadius);
+        };
+        const auto ticks=v.fighting?combatTicks:Controller::TravelTicks;
+        const bool walk=free(std::clamp(v.pace*ticks*Tick,.35f,1.3f));
+        v.steps[i]={dir,walk,free(probe),walk && v.canPlace && free(v.blastRadius+1.6f)};
     }
     for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
         v.dangers.push_back({p.position,p.velocity,p.radius});
@@ -790,6 +791,15 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
         sample=observe(s,camera,width,height,profile.combatTicks);
         if(driving) {
             auto &v=sample.view;
+            // Only project a visible boss from consecutive sightings. A
+            // teleport or a reappearance gives us no reliable heading.
+            for(auto &body:v.targets)if(body.boss && sampleSeconds>0) {
+                const auto old=std::find_if(previous.begin(),previous.end(),
+                    [&](const Threat &other){return other.id==body.id;});
+                if(old==previous.end())continue;
+                const auto delta=horizontal(sub(body.position,old->position));
+                if(length(delta)<=RollDistance)body.velocity=mul(delta,1/sampleSeconds);
+            }
             river(s,camera,width,height);
             // A coin at the viewport edge can slip behind the minimap on
             // the first step. Remember its last seen location until we can

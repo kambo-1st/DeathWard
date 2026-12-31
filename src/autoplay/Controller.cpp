@@ -34,17 +34,22 @@ const char *Intent::description() const {
     return "";
 }
 namespace {
-float dangerAt(const View &view,Vector3 position,float horizon) {
+// Compare the player's path and a moving threat at the same instant.
+// During a roll only the exposed end of the move needs to be clear.
+float dangerAt(const View &view,Vector3 position,float horizon,float start=0,Vector3 motion={}) {
+    auto clearance=[&](const auto &threat) {
+        const auto relative=horizontal(sub(position,threat.position));
+        const auto v=horizontal(sub(threat.velocity,motion));
+        const float time=std::clamp(dot(relative,v)/std::max(.01f,dot(v,v)),start,horizon);
+        return length(sub(relative,mul(v,time)))-threat.radius;
+    };
     float risk=0;
     for(const auto &d:view.dangers) {
-        const auto relative=horizontal(sub(position,d.position));
-        const auto v=horizontal(d.velocity);
-        const float time=std::clamp(dot(relative,v)/std::max(.01f,dot(v,v)),0.f,horizon);
-        const float gap=length(sub(relative,mul(v,time)))-d.radius;
+        const float gap=clearance(d);
         risk+=std::clamp(1.25f-gap,0.f,2.f)*6;
     }
     for(const auto &body:view.targets) {
-        const float gap=planarDistance(position,body.position)-body.radius;
+        const float gap=clearance(body);
         risk+=std::max(0.f,2.1f-gap)*4;
     }
     return risk;
@@ -113,6 +118,10 @@ std::optional<Vector3> leadShot(const Threat &target,const std::vector<Threat> &
 Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     Intent out;
     const auto here=v.position;
+    const bool bossFight=v.bossVisible();
+    const bool bold=profile.risk==Risk::Bold,balanced=profile.risk==Risk::Balanced;
+    const float risk=dangerAt(v,here,bold?.14f:balanced?.23f:.32f);
+    const bool evade=v.dodgeReady && risk>=(bold?6.f:balanced?5.25f:4.5f);
     if(v.carrying) {
         // A supply pickup is already lit. Throw with the normal fire button,
         // favoring groups of armored segments within throwing distance.
@@ -140,14 +149,17 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         out.goal=Goal::Escape;
         const auto &charge=*v.litCharge;
         const auto gap=planarDistance(here,charge.position);
-        if(gap<charge.radius+1.6f || dangerAt(v,here,.3f)>0) {
+        if(gap<charge.radius+1.6f || (bossFight?risk:dangerAt(v,here,.3f))>0) {
             float best=-std::numeric_limits<float>::max();
             for(const auto &step:v.steps)if(step.walk) {
                 const int ticks=v.fighting?profile.combatTicks:TravelTicks;
-                const auto at=add(here,mul(step.heading,std::max(.4f,v.pace*ticks*Tick)));
+                // A boss can overtake a walking retreat. Keep moving away
+                // from the fuse and use Space only for an incoming threat.
+                const bool dash=bossFight && evade && step.dash && dot(step.heading,sub(here,charge.position))>=0;
+                const auto at=add(here,mul(step.heading,dash?RollDistance:std::max(.4f,v.pace*ticks*Tick)));
                 const auto score=4*(planarDistance(at,charge.position)-gap)+dot(step.heading,lastDirection_)
-                                 -dangerAt(v,at,.25f);
-                if(score>best){best=score;out.direction=step.heading;}
+                                 -dangerAt(v,at,bossFight?.36f:.25f,dash?RollTime-Tick:0);
+                if(score>best){best=score;out.direction=step.heading;out.dodge=dash;}
             }
             lastDirection_=out.direction;
         }
@@ -231,7 +243,8 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
             out.objective=site;
         if(out.objective){out.goal=Goal::Supply;return out;}
     }
-    if(!usedCharge_)if(auto lane=escapeLane(v)) {
+    // Placing a charge consumes the input that would otherwise start a dodge.
+    if((!bossFight || !evade) && !usedCharge_)if(auto lane=escapeLane(v)) {
         usedCharge_=true;
         out.place=true;
         out.direction=lastDirection_=*lane;
@@ -283,11 +296,10 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     }
     // Keep style independent of the reaction and motor settings. The
     // cautious policy retains the original distance and danger threshold.
-    const bool bold=profile.risk==Risk::Bold,balanced=profile.risk==Risk::Balanced;
-    const float standOff=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f);
+    const float standOff=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f)
+                         +(target && target->boss?target->radius:0.f);
     const float gap=target?planarDistance(target->position,here):0;
     out.goal=!target?Goal::Search:gap<standOff*.7f?Goal::Retreat:gap>standOff*1.2f?Goal::Close:Goal::Strafe;
-    const auto risk=dangerAt(v,here,bold?.14f:balanced?.23f:.32f);
     // Lateral movement carries into the bullet. Steady the shot when there
     // is room, but keep watching for incoming fire and approaching bodies.
     // A lone moving target can stay just inside the preferred range
@@ -299,14 +311,16 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         lastDirection_={};
         return out;
     }
-    const bool evade=v.dodgeReady && risk>=(bold?6.f:balanced?5.25f:4.5f);
+    const float probe=v.dodgeProbe();
     const float stride=v.pace*std::clamp(v.interval,.2f,.38f);
     float winner=-std::numeric_limits<float>::max();
     for(const auto &step:v.steps) {
         if(!step.walk)continue;
         const bool dash=evade && step.dash;
-        const auto at=add(here,mul(step.heading,dash?3.5f:stride));
-        float score=-dangerAt(v,at,.36f)+.6f*dot(lastDirection_,step.heading);
+        const auto at=add(here,mul(step.heading,dash?probe:stride));
+        float score=-dangerAt(v,at,.36f,dash && bossFight?RollTime-Tick:0)+.6f*dot(lastDirection_,step.heading);
+        if(bossFight && !dash && !v.dangers.empty())
+            score-=dangerAt(v,here,profile.combatTicks*Tick,0,mul(step.heading,v.pace));
         if(searching_) {
             const float desired=target?standOff:0;
             score-=std::abs(planarDistance(at,lastContact_)-desired);
