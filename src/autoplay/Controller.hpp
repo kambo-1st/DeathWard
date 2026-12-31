@@ -35,7 +35,7 @@ struct Threat {
     EntityId id=0;
     bool spawner=false, closed=false, armored=false, flees=false;
     std::optional<Vector3> lead{};
-    bool fastChaser=false, homingShooter=false;
+    bool fastChaser=false, homingShooter=false, stationaryGrowth=false;
     Vector3 velocity{};
 };
 // Only estimate motion between consecutive observations of the same visible body.

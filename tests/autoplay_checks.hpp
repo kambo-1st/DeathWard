@@ -285,6 +285,39 @@ inline void profiles(const std::filesystem::path &directory) {
     s.hazards.clear();
     target.kind=EnemyKind::Monster;
     const auto sample=[&] {return observe(s,game->camera,1280,800).view;};
+    for(auto id:{monsterId(30),monsterId(30,1),monsterId(30,2),monsterId(88),monsterId(88,1),monsterId(88,2)}) {
+        target.monster=id;
+        const auto sight=sample();
+        check(sight.targets.size()==1 && sight.targets.front().stationaryGrowth==(id.type==30),
+              "distinguish stationary growths from their walking relatives");
+    }
+    View duelView;
+    duelView.fighting=duelView.dodgeReady=true;
+    duelView.pace=5;
+    duelView.reach=11;
+    duelView.interval=.3f;
+    duelView.steps[0]={{1,0,0},true,true};
+    duelView.steps[1]={{-1,0,0},true,true};
+    duelView.targets={{{-5,0,0},.4f,true},{{7,0,0},.4f,true}};
+    auto &growth=duelView.targets.back();
+    growth.stationaryGrowth=true;
+    auto focus=[&](bool pursuit=true){return Controller{}.decide(duelView,{},pursuit);};
+    auto aimsLeft=[](const Intent &i){return i.aim && i.aim->x<0;};
+    check(aimsLeft(focus(false)),"ordinary opening priority");
+    auto action=focus();
+    check(action.aim && action.aim->x==7 && action.direction.x>0,"close on a regenerating target");
+    growth.clearShot=false;
+    check(aimsLeft(focus()),"ignore covered growth");
+    growth.clearShot=true;
+    growth.position.x=14;
+    check(aimsLeft(focus()),"keep shooting in-range threats");
+    growth.position.x=.8f;
+    action=focus();
+    check(action.goal==Goal::Aim && !action.dodge,"hold close fire without a contact dodge");
+    duelView.dangers.push_back({{1,0,0},{-10,0,0},.25f});
+    check(focus().dodge,"still dodge incoming shots beside a growth");
+    std::cout<<"PASS stationary growth recognition, pursuit and dodging\n";
+
     target.monster=monsterId(207);
     auto observed=sample();
     check(observed.targets.size()==1 && observed.targets.front().fastChaser,"recognize chasing spider");

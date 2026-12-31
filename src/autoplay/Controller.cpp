@@ -63,6 +63,8 @@ float dangerAt(const View &view,Vector3 position,float horizon,float start=0,Vec
         risk+=std::clamp(1.25f-gap,0.f,2.f)*6;
     }
     for(const auto &body:view.targets) {
+        // Stationary Boils and Sacks have no contact damage.
+        if(body.stationaryGrowth)continue;
         const float gap=clearance(body,position,motion,start,horizon);
         risk+=std::max(0.f,2.1f-gap)*4;
     }
@@ -277,6 +279,12 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     // Close on a mobile source of new waves while taking shots at nearby
     // threats when the source is out of range.
     const Threat *target=nullptr, *chaser=nullptr;
+    // Scattered hits let stationary growths heal between rounds. During
+    // pursuit, close on one in range and keep shooting until it falls.
+    const auto finishGrowth=[&](const Threat &body) {
+        return pursuit && !bossFight && body.stationaryGrowth && body.clearShot &&
+               distance(here,body.position)<v.reach+body.radius;
+    };
     float best=std::numeric_limits<float>::max();
     for(const auto &body:v.targets) {
         // Keep the movement goal independent. A fast pursuer can close
@@ -287,7 +295,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         const float score=distance(here,body.position)-body.radius
                          -(!bossFight && body.homingShooter?2*v.reach:0.f)
                          +(body.clearShot?0.f:v.reach)+(body.armored?2*v.reach:0.f)
-                         -(pursuit && body.spawner?2*v.reach:0.f)
+                         -((pursuit && body.spawner) || finishGrowth(body)?2*v.reach:0.f)
                          -(siege && body.boss && !body.armored?v.reach:0.f);
         if(score<best){best=score;target=&body;}
     }
@@ -327,7 +335,8 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     const float gap=target?planarDistance(target->position,here):0;
     const bool circle=closing && !v.dodgeReady && gap<v.blastRadius+target->radius;
     const float preferred=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f);
-    const float standOff=closing?(circle?v.blastRadius:2.5f):preferred+(target && target->boss?target->radius:0.f);
+    const bool focus=target && finishGrowth(*target);
+    const float standOff=focus?1.f:closing?(circle?v.blastRadius:2.5f):preferred+(target && target->boss?target->radius:0.f);
     out.goal=!target?Goal::Search:gap<standOff*.7f?Goal::Retreat:gap>standOff*1.2f?Goal::Close:Goal::Strafe;
     // Lateral movement carries into the bullet. Steady the shot when there
     // is room, but keep watching for incoming fire and approaching bodies.
@@ -335,7 +344,8 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     // indefinitely. Let the player settle before the next shot as long as
     // the target is outside retreat distance and the danger check is clear.
     const float steadyDistance=v.targets.size()==1?standOff*.7f:standOff;
-    if(!closing && !intercept && target && out.aim && risk==0 && gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f)) {
+    const bool steady=focus?gap<=1.5f:gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f);
+    if(!closing && !intercept && target && out.aim && risk==0 && steady) {
         out.goal=Goal::Aim;
         lastDirection_={};
         return out;
@@ -354,7 +364,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
             const float gap=interceptGap(v,step);
             if(gap<PlayerHitRadius)score+=16-10*gap;
         }
-        if(closing) {
+        if(closing || (focus && !dash)) {
             const float approach=dot(step.heading,unit(horizontal(sub(target->position,here))));
             score+=4*(circle?-std::abs(approach):approach);
         }

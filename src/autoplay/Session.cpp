@@ -251,10 +251,12 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             const bool flees=body && body->motion==MonsterMotion::Flee;
             const auto *legs=body?s.content->longLegs(e.monster):nullptr;
             const auto *maw=body?s.content->maw(e.monster):nullptr;
+            const auto *boil=body?s.content->boil(e.monster):nullptr;
+            const bool stationaryGrowth=(boil && !boil->walking) || (body && s.content->sack(e.monster));
             v.targets.push_back({e.position,e.radius,!closed && !armored && s.arena.sight(v.position,e.position) &&
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
                 flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee,
-                maw && maw->homing});
+                maw && maw->homing,stationaryGrowth});
         }
     }
     // The purple homing shots are visually distinct. Only use shots on screen.
