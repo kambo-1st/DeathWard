@@ -135,7 +135,7 @@ def combat_stats(folder):
                     continue
                 counts["fights"] += 1
                 trace = folder / "run" / "autoplay" / Path(event["trace"]).name
-                with trace.open(newline="", encoding="utf-8") as f:
+                with trace.open(newline="", encoding="utf-8", buffering=262144) as f:
                     reader = csv.reader(f)
                     header = next(reader)
                     ix = [header.index(k) for k in ("shots", "damage_dealt", "health_lost")]
@@ -206,9 +206,15 @@ def location(row):
     return f"{actor} {row.get('phase', 'startup')} stage {row.get('stage', '?')}"
 
 
+def reached_fourth(row):
+    # A continuous run counts once, even when several riders reach this floor.
+    return any(key.endswith("/4") for key in row["layouts"])
+
+
 def rates(rows):
     return {hero: {"completed": sum(r["status"] == "complete" for r in group),
-                   "attempts": len(group), "outcomes": dict(Counter(r["status"] for r in group))}
+                   "fourth": sum(map(reached_fourth, group)), "attempts": len(group),
+                   "outcomes": dict(Counter(r["status"] for r in group))}
             for hero in HEROES if (group := [r for r in rows if r["case"]["hero"] == hero])}
 
 
@@ -226,6 +232,7 @@ def compare(rows, old, old_watchdog=None):
         fields = ("status", "reason", "actor", "phase", "stage", "floor", "room", "ticks", "health",
                   "notes", "decisions", "completed", "position")
         changes[row["key"]] = dict(
+            fourth_before=reached_fourth(prev), fourth_after=reached_fourth(row),
             before=prev["status"], after=row["status"], previous_location=location(prev),
             location=location(row), changed=[k for k in fields if row.get(k) != prev.get(k)],
             changed_layouts=sorted(k for k in a.keys() & b.keys() if a[k] != b[k]),
@@ -277,7 +284,8 @@ def summary(batch, results):
              "Only campaign counts a continuous Act I clear.", ""]
     for hero, counts in results["rates"].items():
         n, total = counts["completed"], counts["attempts"]
-        lines.append(f"{hero:9} {n}/{total} completed ({100*n/total:.1f}%)")
+        lines.append(f"{hero:9} {n}/{total} completed ({100*n/total:.1f}%)"
+                     f"   {counts['fourth']}/{total} reached floor 4")
     failures = {}
     for row in results["rows"]:
         if row["status"] != "complete":
@@ -297,6 +305,13 @@ def summary(batch, results):
         lines += ["", f"Compared with {results['baseline']}",
                   f"{len(pairs)} matched. Completions {wins('before')} -> {wins('after')}. "
                   f"{len(changed)} changed results. {len(maps)} cases with map changes."]
+        if pairs:
+            def survival(side):
+                counts = Counter(pair[side] for pair in pairs.values())
+                fourth = sum(pair["fourth_" + side] for pair in pairs.values())
+                return (f"{fourth} reached floor 4, {counts['death']} deaths, "
+                        f"{counts['timeout']} timeouts, {counts['wall_timeout']} watchdogs")
+            lines.append(f"{survival('before')} -> {survival('after')}")
         combat = [c["combat"] for c in pairs.values() if "combat" in c]
         if combat:
             def totals(side):

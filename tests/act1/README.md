@@ -28,6 +28,8 @@ Replay reruns the recorded inputs on the selected build. It checks the starting 
 
 Matched cases with intact combat traces also compare fights cleared, health lost during combat and story notes. The JSON includes shots and damage dealt. Health lost sums the Session trace, so later healing never cancels earlier damage. A longer run can take more total damage while clearing more fights.
 
+Floor 4 coverage counts one case when the game reports its fourth layout for any rider. A campaign that reaches floor 4 several times still counts once. Compare per-rider coverage using the independent starts. Matched comparisons separate simulation timeouts from process watchdogs.
+
 Deaths are normal bot losses. Stalls, blocked routes and combat limits need trace review. Progression failures identify a failed expectation for investigation. None alone proves a game defect. A killed process reports its last flushed location. The defaults are 480 ticks without displacement during requested movement, the existing encounter limit, 500000 ticks total and a 1800-second process watchdog. Use `--stuck-ticks`, `--max-ticks` and `--timeout` for shorter probes.
 
 Exit code 0 allows ordinary deaths. Use `--fail-on-death` to require clears. Other stops and tool failures return nonzero. Run driver checks with `python3 -B tests/act1/test_runner.py`.

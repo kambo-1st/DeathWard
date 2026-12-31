@@ -88,6 +88,16 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(rates["campaign"]["completed"], 0)
         self.assertEqual(rates["eleanor"]["completed"], 1)
 
+    def test_floor_coverage_uses_observed_layouts_once_per_case(self):
+        early = self.execute("death")
+        self.assertFalse(runner.reached_fourth(dict(early, floor=4)))
+        later = dict(early, layouts={"rourke/4": "a", "eleanor/4": "b"})
+        diff = runner.compare([later], [early])[early["key"]]
+        self.assertFalse(diff["fourth_before"])
+        self.assertTrue(diff["fourth_after"])
+        campaign = dict(later, case={"hero": "campaign"}, completed=["rourke"])
+        self.assertEqual(runner.rates([campaign])["campaign"]["fourth"], 1)
+
     def test_combat_metrics_read_legacy_traces_without_editing_baseline(self):
         case = self.root / "eleanor-3"
         traces = case / "run" / "autoplay"
