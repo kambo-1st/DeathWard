@@ -80,7 +80,7 @@ float dangerAt(const View &view,Vector3 position,float horizon,float start=0,Vec
 
 // Keep an exit on at least one side. A short step can be legal even if
 // another step along the same heading will run into the canyon wall.
-float crowdCost(const View &v,size_t i,Vector3 at,bool dash,float reaction) {
+float crowdCost(const View &v,size_t i,Vector3 at,bool dash,float reaction,float buffer) {
     const auto &step=v.steps[i];
     const auto motion=mul(step.heading,v.pace);
     float cost=0;
@@ -94,7 +94,7 @@ float crowdCost(const View &v,size_t i,Vector3 at,bool dash,float reaction) {
     for(const auto &body:v.targets)if(!body.stationaryGrowth) {
         const auto predicted=add(body.position,mul(body.velocity,dash?RollTime:reaction));
         const float gap=planarDistance(at,predicted)-body.radius;
-        cost+=1.2f*std::max(0.f,6.f-gap);
+        cost+=1.2f*std::max(0.f,buffer-gap);
         if(!dash && reaction<.45f && length(body.velocity)>v.pace) {
             // Keep moving across a fast pursuer's path. Backpedalling
             // directly away can leave the player in front of it.
@@ -418,7 +418,9 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         const bool dash=evade && step.dash;
         const auto at=add(here,mul(step.heading,dash?probe:stride));
         float score=-dangerAt(v,at,.36f,dash && (bossFight || crowd)?RollTime-Tick:0)+.6f*dot(lastDirection_,step.heading);
-        if(crowd)score-=crowdCost(v,i,at,dash,profile.combatTicks*Tick);
+        // When closing a long fight, don't let the group's spacing penalty
+        // push us farther back than the intended firing distance.
+        if(crowd)score-=crowdCost(v,i,at,dash,profile.combatTicks*Tick,pursuit?preferred:6.f);
         if(bossFight && !dash && !v.dangers.empty())
             score-=dangerAt(v,here,profile.combatTicks*Tick,0,mul(step.heading,v.pace));
         // Prefer the nearer side of the beam over walking through it.

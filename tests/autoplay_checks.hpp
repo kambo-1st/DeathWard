@@ -250,6 +250,10 @@ inline void crowdMovement() {
     slow.combatTicks=60;
     v.dodgeReady=false;
     check(length(Controller{}.decide(v,slow).direction)>0,"long key holds already cover the pursuit horizon");
+    v.targets={{{6,0,0},.4f,true},{{6,0,1},.4f,true}};
+    v.steps[4].dash=true;
+    check(Controller{}.decide(v).direction.x<0 && Controller{}.decide(v,{},true).direction.x>0,
+          "close on a passive group during pursuit without dropping collision checks");
     std::cout<<"PASS crowd targeting, roll landing and exit space\n";
 }
 

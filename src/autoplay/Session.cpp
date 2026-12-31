@@ -954,12 +954,18 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
             }
             // After several seconds without a hit, look around cover for
             // a firing position. Never override an escape or dodge.
-            if(v.fighting && idle_*Tick>3 && !intent.aim && !v.targets.empty() &&
-               (intent.goal==Goal::Close || intent.goal==Goal::Strafe)) {
+            // Do not shuttle across the same marginal sightline. After a
+            // long dry spell against a stationary target, look for a closer
+            // lane even if the current shot nominally has line of sight.
+            const bool stale=v.testimony && idle_*Tick>8 && v.dangers.empty() &&
+                v.targets.size()==1 && previous.size()==1 && previous.front().id==v.targets.front().id &&
+                !v.targets.front().boss && planarDistance(previous.front().position,v.targets.front().position)<.05f;
+            if(v.fighting && idle_*Tick>3 && (!intent.aim || stale) && !v.targets.empty() &&
+               (intent.goal==Goal::Close || intent.goal==Goal::Strafe || (stale && intent.goal==Goal::Aim))) {
                 const auto radius=primaryPlayerAttack(s,s.player.shotDamage,s.player.nextRound==6).radius;
                 // A closed hatch can stay closed behind cover. Find a
                 // shorter two-way sight line and wait there for it to open.
-                const bool nearLane=idle_*Tick>8 && v.targets.size()==1 && v.targets.front().closed && v.dangers.empty();
+                const bool nearLane=stale || (idle_*Tick>8 && v.targets.size()==1 && v.targets.front().closed && v.dangers.empty());
                 auto lane=[&](Vector3 at) {
                     for(const auto &target:v.targets)
                         if(distance(at,target.position)<v.reach*(nearLane?.3f:.8f) &&
