@@ -79,7 +79,7 @@ struct View {
     float pace=0, reach=0, interval=0;
     bool fighting=false, dodgeReady=false;
     Tool ready=Tool::None;
-    bool carrying=false;
+    bool carrying=false, testimony=false;
     int missingRed=0, healing=0;
     bool bossVisible() const {
         return std::any_of(targets.begin(),targets.end(),[](const Threat &t){return t.boss;});
@@ -87,8 +87,8 @@ struct View {
     bool homingShotVisible() const {
         return std::any_of(dangers.begin(),dangers.end(),[](const Danger &d){return d.homing;});
     }
-    bool crowd() const { return targets.size()>1 && !bossVisible(); }
-    float dodgeProbe() const { return RollDistance; }
+    bool crowd() const { return testimony && targets.size()>1 && !bossVisible(); }
+    float dodgeProbe() const { return testimony || bossVisible()?RollDistance:3.5f; }
 };
 struct Intent {
     Goal goal=Goal::Search;

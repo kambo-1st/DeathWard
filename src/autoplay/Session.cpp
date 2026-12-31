@@ -161,6 +161,7 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
     Observation o;
     auto &v=o.view;
     v.position=s.player.position;
+    v.testimony=s.testimony();
     v.fighting=!s.roomClear;
     v.dodgeReady=s.player.dodgeCooldown<=0;
     v.coins=s.money();
@@ -292,7 +293,7 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
     for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
         v.dangers.push_back({p.position,p.velocity,p.radius,p.kind==ProjectileKind::Homing && p.sourceHoming});
     // Probe only short local steps. A clear line for a shot need not be walkable.
-    const float probe=v.dodgeProbe();
+    const float probe=v.homingShotVisible()?RollDistance:v.dodgeProbe();
     for(int i=0;i<8;++i) {
         const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
                                 mul(right,std::round(std::sin(i*Pi/4)))));

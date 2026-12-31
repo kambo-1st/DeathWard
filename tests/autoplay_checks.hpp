@@ -215,6 +215,7 @@ inline void homingShots() {
 inline void crowdMovement() {
     using namespace autoplay;
     View v;
+    v.testimony=true;
     v.fighting=v.dodgeReady=true;
     v.pace=6;v.interval=.3f;v.reach=11;
     v.steps[0]={{1,0,0},true,true};
