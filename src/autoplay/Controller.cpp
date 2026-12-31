@@ -174,8 +174,13 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
                 // from the fuse and use Space only for an incoming threat.
                 const bool dash=(bossFight || tracking) && evade && step.dash && dot(step.heading,sub(here,charge.position))>=0;
                 const auto at=add(here,mul(step.heading,dash?RollDistance:std::max(.4f,v.pace*ticks*Tick)));
-                const auto score=4*(planarDistance(at,charge.position)-gap)+dot(step.heading,lastDirection_)
-                                 -dangerAt(v,at,bossFight?.36f:.25f,dash?RollTime-Tick:0);
+                float score=4*(planarDistance(at,charge.position)-gap)+dot(step.heading,lastDirection_)
+                            -dangerAt(v,at,bossFight?.36f:.25f,dash?RollTime-Tick:0);
+                // A faster shot can follow a straight retreat and catch the
+                // player just after the roll. Cross its path on the way out.
+                if(dash && tracking)for(const auto &shot:v.dangers)
+                    if(shot.homing && dot(horizontal(sub(shot.position,here)),shot.velocity)<0)
+                        score-=8*std::abs(dot(step.heading,unit(horizontal(shot.velocity))));
                 if(score>best){best=score;out.direction=step.heading;out.dodge=dash;}
             }
             lastDirection_=out.direction;
@@ -317,9 +322,12 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     // Approach the shooter while a charge is available. The placement
     // decision still requires a clear shot and a safe walking escape.
     const bool closing=target && !bossFight && target->homingShooter && v.canPlace && !usedCharge_;
-    const float standOff=closing?2.5f:std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f)
-                         +(target && target->boss?target->radius:0.f);
+    // Inside blast range, a failed placement means we still need a clear
+    // angle or escape lane. Strafe instead of crowding the shooter on cooldown.
     const float gap=target?planarDistance(target->position,here):0;
+    const bool circle=closing && !v.dodgeReady && gap<v.blastRadius+target->radius;
+    const float preferred=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f);
+    const float standOff=closing?(circle?v.blastRadius:2.5f):preferred+(target && target->boss?target->radius:0.f);
     out.goal=!target?Goal::Search:gap<standOff*.7f?Goal::Retreat:gap>standOff*1.2f?Goal::Close:Goal::Strafe;
     // Lateral movement carries into the bullet. Steady the shot when there
     // is room, but keep watching for incoming fire and approaching bodies.
@@ -346,7 +354,20 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
             const float gap=interceptGap(v,step);
             if(gap<PlayerHitRadius)score+=16-10*gap;
         }
-        if(closing)score+=4*dot(step.heading,unit(horizontal(sub(target->position,here))));
+        if(closing) {
+            const float approach=dot(step.heading,unit(horizontal(sub(target->position,here))));
+            score+=4*(circle?-std::abs(approach):approach);
+        }
+        // A charge outruns a walking retreat. Keep moving toward the
+        // nearer side of its path until another dodge is available.
+        if(!v.dodgeReady && !bossFight)for(const auto &body:v.targets)if(length(body.velocity)>0) {
+            const auto dir=unit(body.velocity);
+            const auto offset=horizontal(sub(here,body.position));
+            const auto side=sub(offset,mul(dir,dot(offset,dir)));
+            // On the centreline either perpendicular direction works.
+            const Vector3 across{-dir.z,0,dir.x};
+            score+=4*(length(side)>.0001f?dot(step.heading,unit(side)):std::abs(dot(step.heading,across)));
+        }
         if(searching_) {
             const float desired=target?standOff:0;
             score-=std::abs(planarDistance(at,lastContact_)-desired);

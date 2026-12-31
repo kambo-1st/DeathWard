@@ -794,14 +794,22 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
         sample=observe(s,camera,width,height,profile.combatTicks);
         if(driving) {
             auto &v=sample.view;
-            // Only project a visible boss from consecutive sightings. A
-            // teleport or a reappearance gives us no reliable heading.
-            for(auto &body:v.targets)if(body.boss && sampleSeconds>0) {
+            // Estimate a charge from consecutive sightings, without reading
+            // the enemy's attack destination, clock or private movement state.
+            const bool recovering=!v.dodgeReady && !v.bossVisible();
+            for(auto &body:v.targets)if((body.boss || recovering) && sampleSeconds>0) {
+                if(!body.boss) {
+                    const auto *enemy=s.findEnemy(body.id);
+                    if(!enemy || !s.content->knight(enemy->monster))continue;
+                }
                 const auto old=std::find_if(previous.begin(),previous.end(),
                     [&](const Threat &other){return other.id==body.id;});
                 if(old==previous.end())continue;
                 const auto delta=horizontal(sub(body.position,old->position));
-                if(length(delta)<=RollDistance)body.velocity=mul(delta,1/sampleSeconds);
+                if(length(delta)>RollDistance)continue;
+                const auto velocity=mul(delta,1/sampleSeconds);
+                if(body.boss || (length(velocity)>2*v.pace && dot(velocity,sub(v.position,body.position))>0))
+                    body.velocity=velocity;
             }
             river(s,camera,width,height);
             // A coin at the viewport edge can slip behind the minimap on

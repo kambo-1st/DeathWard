@@ -168,6 +168,22 @@ inline void homingShots() {
     check(Controller{}.decide(v).place,"use a safe charge against a homing shooter");
     v.steps[0].escape=v.steps[1].escape=false;
     check(!Controller{}.decide(v).place,"require a walking escape");
+    v.dodgeReady=false;
+    v.steps[2]={{0,0,1},true,true};
+    action=Controller{}.decide(v);
+    check(!action.place && !action.dodge && action.direction.z>0,
+          "strafe inside blast range while waiting for a safe placement");
+
+    v.targets.clear();
+    v.steps={};
+    v.steps[0]={unit(Vector3{1,0,1}),true,true};
+    v.steps[1]={{1,0,0},true,true};
+    v.dodgeReady=true;
+    v.litCharge=Danger{{-4,0,-3},{},4.5f};
+    v.dangers={{{-2,0,-3.4f},{12,0,20},.33f,true}};
+    action=Controller{}.decide(v);
+    check(action.goal==Goal::Escape && action.dodge && action.direction.x==1,
+          "cross the incoming shot while rolling away from the fuse");
     std::cout<<"PASS homing shots, interception timing and safe dynamite use\n";
 }
 
@@ -275,6 +291,42 @@ inline void profiles(const std::filesystem::path &directory) {
     target.monster=monsterId(206);
     observed=sample();
     check(observed.targets.size()==1 && !observed.targets.front().fastChaser,"keep fleeing spider distinct");
+    target.monster=monsterId(41);
+    target.id=1;
+    target.radius=.7f;
+    s.player.dodgeCooldown=.6f;
+    Session recovering;
+    recovering.start(s,directory/"recovering.save",true);
+    auto sighting=[&](float x) {
+        target.position=add(s.player.position,{x,0,-.8f});
+        for(int i=0;i<recovering.profile.combatTicks;++i) {
+            recovering.before(s,game->camera,1280,800);
+            ++recovering.ticks;
+        }
+        return recovering.sample.view;
+    };
+    auto velocity=[](const View &v) {
+        check(v.targets.size()==1,"visible charger");
+        return v.targets.front().velocity.x;
+    };
+    check(velocity(sighting(-4))==0,"a single sighting cannot predict a charge");
+    auto lane=sighting(-2.25f);
+    check(velocity(lane)>10,"estimate the approach from successive sightings");
+    lane.steps={};
+    lane.steps[0]={{1,0,0},true,true};
+    lane.steps[1]={{0,0,1},true,true};
+    const auto sidestep=Controller{}.decide(lane);
+    check(!sidestep.dodge && sidestep.direction.z>0,"step out of the charge on cooldown");
+    lane.targets.front().position=add(lane.position,{0,0,4});
+    lane.targets.front().velocity={0,0,-12};
+    lane.steps[1].heading={0,0,-1};
+    check(Controller{}.decide(lane).direction.x>0,"leave the centreline of a head-on charge");
+    check(velocity(sighting(-4))==0,"ignore a departing charger");
+    s.player.dodgeCooldown=0;
+    check(velocity(sighting(-2.25f))==0,"preserve the ready dodge policy");
+    recovering.stop("Fixture");
+    target.position=add(s.player.position,{-3,0,0});
+    std::cout<<"PASS cooldown movement and observed charge direction\n";
     target.monster=monsterId(39,22);
     target.returningBody.emplace();
     target.velocity={24,0,0};
