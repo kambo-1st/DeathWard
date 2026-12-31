@@ -250,13 +250,18 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             const bool armored=e.segmentedEncounter && e.segmentArmor>0;
             const bool flees=body && body->motion==MonsterMotion::Flee;
             const auto *legs=body?s.content->longLegs(e.monster):nullptr;
+            const auto *maw=body?s.content->maw(e.monster):nullptr;
             v.targets.push_back({e.position,e.radius,!closed && !armored && s.arena.sight(v.position,e.position) &&
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
-                flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee});
+                flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee,
+                maw && maw->homing});
         }
     }
+    // The purple homing shots are visually distinct. Only use shots on screen.
+    for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
+        v.dangers.push_back({p.position,p.velocity,p.radius,p.kind==ProjectileKind::Homing && p.sourceHoming});
     // Probe only short local steps. A clear line for a shot need not be walkable.
-    const float probe=v.dodgeProbe();
+    const float probe=v.homingShotVisible()?RollDistance:v.dodgeProbe();
     for(int i=0;i<8;++i) {
         const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
                                 mul(right,std::round(std::sin(i*Pi/4)))));
@@ -278,8 +283,6 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
         const bool walk=free(std::clamp(v.pace*ticks*Tick,.35f,1.3f));
         v.steps[i]={dir,walk,free(probe),walk && v.canPlace && free(v.blastRadius+1.6f)};
     }
-    for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
-        v.dangers.push_back({p.position,p.velocity,p.radius});
     for(const auto &h:s.hazards)if(h.alive && onScreen(h.position) &&
             (h.kind==HazardKind::Fire || h.kind==HazardKind::Creep || h.kind==HazardKind::MonsterBomb))
         v.dangers.push_back({h.position,{},h.radius});

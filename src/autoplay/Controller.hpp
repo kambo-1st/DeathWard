@@ -35,7 +35,7 @@ struct Threat {
     EntityId id=0;
     bool spawner=false, closed=false, armored=false, flees=false;
     std::optional<Vector3> lead{};
-    bool fastChaser=false;
+    bool fastChaser=false, homingShooter=false;
     Vector3 velocity{};
 };
 // Only estimate motion between consecutive observations of the same visible body.
@@ -44,6 +44,7 @@ std::optional<Vector3> leadShot(const Threat &target,const std::vector<Threat> &
 struct Danger {
     Vector3 position, velocity;
     float radius;
+    bool homing=false;
 };
 struct Step {
     Vector3 heading;
@@ -74,7 +75,9 @@ struct View {
     bool bossVisible() const {
         return std::any_of(targets.begin(),targets.end(),[](const Threat &t){return t.boss;});
     }
-    // Keep the ordinary combat probe outside visible boss encounters.
+    bool homingShotVisible() const {
+        return std::any_of(dangers.begin(),dangers.end(),[](const Danger &d){return d.homing;});
+    }
     float dodgeProbe() const { return bossVisible()?RollDistance:3.5f; }
 };
 struct Intent {

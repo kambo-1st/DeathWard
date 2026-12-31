@@ -136,10 +136,46 @@ inline void dodging() {
     std::cout<<"PASS boss approach, dynamite escape and roll landing\n";
 }
 
+inline void homingShots() {
+    using namespace autoplay;
+    View v;
+    v.fighting=v.dodgeReady=true;
+    v.pace=6;v.interval=.3f;v.reach=11;
+    v.steps[0]={{1,0,0},true,true,true};
+    v.steps[1]={{-1,0,0},true,true,true};
+    v.targets={{{-6,0,0},.55f,true}};
+    // A straight shot passes wide. The purple shot can turn back, and
+    // crosses the right roll while the player is still protected.
+    v.dangers={{{3,0,-3},{0,0,20},.33f}};
+    check(!Controller{}.decide(v).dodge,"let a wide straight shot pass");
+    v.dangers.front().homing=true;
+    auto action=Controller{}.decide(v);
+    check(action.dodge && action.direction.x>0,"roll through a passing homing shot");
+    v.steps[0].dash=false;
+    check(!Controller{}.decide(v).dodge,"require an open interception lane");
+    v.steps[0].dash=true;
+    Profile delayed;
+    delayed.dodgeDelayTicks=6;
+    check(!Controller{}.decide(v,delayed).dodge,"do not plan a late interception");
+    v.dangers.front().velocity.z=-20;
+    check(!Controller{}.decide(v).dodge,"do not chase a departing shot");
+
+    v.dangers.clear();
+    v.canPlace=true;v.dynamite=1;v.fuse=2;v.blastRadius=4.5f;
+    v.targets.front().position.x=-4;
+    check(!Controller{}.decide(v).place,"save a charge against a lone ordinary target");
+    v.targets.front().homingShooter=true;
+    check(Controller{}.decide(v).place,"use a safe charge against a homing shooter");
+    v.steps[0].escape=v.steps[1].escape=false;
+    check(!Controller{}.decide(v).place,"require a walking escape");
+    std::cout<<"PASS homing shots, interception timing and safe dynamite use\n";
+}
+
 inline void profiles(const std::filesystem::path &directory) {
     using namespace autoplay;
     targeting();
     dodging();
+    homingShots();
     ProfileOptions options;
     options.set("--autoplay-profile","all");
     const auto players=options.resolve(true);

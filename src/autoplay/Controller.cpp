@@ -35,27 +35,41 @@ const char *Intent::description() const {
 }
 namespace {
 // Compare the player's path and a moving threat at the same instant.
+float clearance(const auto &threat,Vector3 position,Vector3 motion,float start,float horizon) {
+    const auto relative=horizontal(sub(position,threat.position));
+    const auto v=horizontal(sub(threat.velocity,motion));
+    const float time=std::clamp(dot(relative,v)/std::max(.01f,dot(v,v)),start,horizon);
+    return length(sub(relative,mul(v,time)))-threat.radius;
+}
+
+// A moving dodge can absorb an incoming homing shot before it circles back.
+// Only count contact during the protected part of a clear roll.
+constexpr float PlayerHitRadius=.48f;
+float interceptGap(const View &view,const Step &step) {
+    float gap=PlayerHitRadius;
+    if(!step.walk || !step.dash)return gap;
+    const auto motion=mul(step.heading,RollDistance/RollTime);
+    for(const auto &shot:view.dangers)if(shot.homing &&
+        dot(horizontal(sub(shot.position,view.position)),shot.velocity)<0)
+        gap=std::min(gap,clearance(shot,view.position,motion,0,RollTime-2*Tick));
+    return gap;
+}
+
 // During a roll only the exposed end of the move needs to be clear.
 float dangerAt(const View &view,Vector3 position,float horizon,float start=0,Vector3 motion={}) {
-    auto clearance=[&](const auto &threat) {
-        const auto relative=horizontal(sub(position,threat.position));
-        const auto v=horizontal(sub(threat.velocity,motion));
-        const float time=std::clamp(dot(relative,v)/std::max(.01f,dot(v,v)),start,horizon);
-        return length(sub(relative,mul(v,time)))-threat.radius;
-    };
     float risk=0;
     for(const auto &d:view.dangers) {
-        const float gap=clearance(d);
+        const float gap=clearance(d,position,motion,start,horizon);
         risk+=std::clamp(1.25f-gap,0.f,2.f)*6;
     }
     for(const auto &body:view.targets) {
-        const float gap=clearance(body);
+        const float gap=clearance(body,position,motion,start,horizon);
         risk+=std::max(0.f,2.1f-gap)*4;
     }
     return risk;
 }
 
-// Use a single ordinary charge against a group or a large opponent. Require
+// Use a single ordinary charge against a group, boss or homing shooter. Require
 // a clear lane long enough to walk out, without counting on a dodge.
 std::optional<Vector3> escapeLane(const View &v) {
     const float safe=v.blastRadius+1.6f;
@@ -63,7 +77,7 @@ std::optional<Vector3> escapeLane(const View &v) {
     int nearby=0;
     for(const auto &body:v.targets)
         if(body.clearShot && distance(v.position,body.position)<v.blastRadius+body.radius-.3f)
-            nearby+=body.boss?2:1;
+            nearby+=body.boss || (body.homingShooter && !v.bossVisible())?2:1;
     if(nearby<2)return {};
     float best=std::numeric_limits<float>::max();
     std::optional<Vector3> lane;
@@ -121,7 +135,10 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     const bool bossFight=v.bossVisible();
     const bool bold=profile.risk==Risk::Bold,balanced=profile.risk==Risk::Balanced;
     const float risk=dangerAt(v,here,bold?.14f:balanced?.23f:.32f);
-    const bool evade=v.dodgeReady && risk>=(bold?6.f:balanced?5.25f:4.5f);
+    const bool tracking=!bossFight && v.homingShotVisible();
+    const bool intercept=tracking && v.dodgeReady && !profile.dodgeDelayTicks &&
+        std::any_of(v.steps.begin(),v.steps.end(),[&](const Step &s){return interceptGap(v,s)<PlayerHitRadius;});
+    const bool evade=intercept || (v.dodgeReady && risk>=(bold?6.f:balanced?5.25f:4.5f));
     if(v.carrying) {
         // A supply pickup is already lit. Throw with the normal fire button,
         // favoring groups of armored segments within throwing distance.
@@ -153,9 +170,9 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
             float best=-std::numeric_limits<float>::max();
             for(const auto &step:v.steps)if(step.walk) {
                 const int ticks=v.fighting?profile.combatTicks:TravelTicks;
-                // A boss can overtake a walking retreat. Keep moving away
+                // A boss or homing shot can overtake a walking retreat. Keep moving away
                 // from the fuse and use Space only for an incoming threat.
-                const bool dash=bossFight && evade && step.dash && dot(step.heading,sub(here,charge.position))>=0;
+                const bool dash=(bossFight || tracking) && evade && step.dash && dot(step.heading,sub(here,charge.position))>=0;
                 const auto at=add(here,mul(step.heading,dash?RollDistance:std::max(.4f,v.pace*ticks*Tick)));
                 const auto score=4*(planarDistance(at,charge.position)-gap)+dot(step.heading,lastDirection_)
                                  -dangerAt(v,at,bossFight?.36f:.25f,dash?RollTime-Tick:0);
@@ -244,7 +261,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         if(out.objective){out.goal=Goal::Supply;return out;}
     }
     // Placing a charge consumes the input that would otherwise start a dodge.
-    if((!bossFight || !evade) && !usedCharge_)if(auto lane=escapeLane(v)) {
+    if((!evade || !(bossFight || tracking)) && !usedCharge_)if(auto lane=escapeLane(v)) {
         usedCharge_=true;
         out.place=true;
         out.direction=lastDirection_=*lane;
@@ -263,6 +280,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
            (!chaser || distance(here,body.position)<distance(here,chaser->position)))
             chaser=&body;
         const float score=distance(here,body.position)-body.radius
+                         -(!bossFight && body.homingShooter?2*v.reach:0.f)
                          +(body.clearShot?0.f:v.reach)+(body.armored?2*v.reach:0.f)
                          -(pursuit && body.spawner?2*v.reach:0.f)
                          -(siege && body.boss && !body.armored?v.reach:0.f);
@@ -296,7 +314,10 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     }
     // Keep style independent of the reaction and motor settings. The
     // cautious policy retains the original distance and danger threshold.
-    const float standOff=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f)
+    // Approach the shooter while a charge is available. The placement
+    // decision still requires a clear shot and a safe walking escape.
+    const bool closing=target && !bossFight && target->homingShooter && v.canPlace && !usedCharge_;
+    const float standOff=closing?2.5f:std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f)
                          +(target && target->boss?target->radius:0.f);
     const float gap=target?planarDistance(target->position,here):0;
     out.goal=!target?Goal::Search:gap<standOff*.7f?Goal::Retreat:gap>standOff*1.2f?Goal::Close:Goal::Strafe;
@@ -306,7 +327,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     // indefinitely. Let the player settle before the next shot as long as
     // the target is outside retreat distance and the danger check is clear.
     const float steadyDistance=v.targets.size()==1?standOff*.7f:standOff;
-    if(target && out.aim && risk==0 && gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f)) {
+    if(!closing && !intercept && target && out.aim && risk==0 && gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f)) {
         out.goal=Goal::Aim;
         lastDirection_={};
         return out;
@@ -321,6 +342,11 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         float score=-dangerAt(v,at,.36f,dash && bossFight?RollTime-Tick:0)+.6f*dot(lastDirection_,step.heading);
         if(bossFight && !dash && !v.dangers.empty())
             score-=dangerAt(v,here,profile.combatTicks*Tick,0,mul(step.heading,v.pace));
+        if(intercept && dash) {
+            const float gap=interceptGap(v,step);
+            if(gap<PlayerHitRadius)score+=16-10*gap;
+        }
+        if(closing)score+=4*dot(step.heading,unit(horizontal(sub(target->position,here))));
         if(searching_) {
             const float desired=target?standOff:0;
             score-=std::abs(planarDistance(at,lastContact_)-desired);
