@@ -3,6 +3,7 @@
 #include "combat/CanyonCampfire.hpp"
 #include "combat/PlayerShooting.hpp"
 #include "combat/HeartPickup.hpp"
+#include "combat/LobFlight.hpp"
 #include "combat/Navigation.hpp"
 #include "combat/CanoeBoarding.hpp"
 #include "core/CanyonMap.hpp"
@@ -290,8 +291,27 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
         }
     }
     // The purple homing shots are visually distinct. Only use shots on screen.
-    for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
+    for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position)) {
         v.dangers.push_back({p.position,p.velocity,p.radius,p.kind==ProjectileKind::Homing && p.sourceHoming});
+        // A green lob can miss the player and still explode nearby. Estimate
+        // its landing from this sighting, including impacts on walls or slopes.
+        if(v.testimony && p.kind==ProjectileKind::Ipecac && p.blastRadius>0 &&
+           p.flightRetention>0 && !p.noWallCollision) {
+            auto at=p.position;
+            float up=p.velocity.y;
+            constexpr float dt=1.f/30;
+            for(int n=0;n<30;++n) {
+                auto end=add(at,mul(horizontal(p.velocity),dt));
+                end.y+=advanceLobHeight(up,p.gravity,p.flightRetention,dt);
+                const auto hit=s.arena.trace(at,end,p.radius);
+                if(hit.hit) {
+                    v.dangers.push_back({add(at,mul(sub(end,at),hit.t)),{},p.blastRadius});
+                    break;
+                }
+                at=end;
+            }
+        }
+    }
     // Probe only short local steps. A clear line for a shot need not be walkable.
     const float probe=v.homingShotVisible()?RollDistance:v.dodgeProbe();
     for(int i=0;i<8;++i) {
@@ -830,8 +850,11 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
             // the enemy's attack destination, clock or private movement state.
             const bool crowd=v.crowd();
             const bool recovering=!v.dodgeReady && !v.bossVisible();
-            for(auto &body:v.targets)if((body.boss || crowd || recovering) && sampleSeconds>0) {
-                if(!body.boss && !crowd) {
+            for(auto &body:v.targets)if(sampleSeconds>0) {
+                // Keep tracking the final sprinter after the rest of a group falls.
+                const bool track=body.boss || crowd || (v.testimony && body.fastChaser);
+                if(!track) {
+                    if(!recovering)continue;
                     const auto *enemy=s.findEnemy(body.id);
                     if(!enemy || !s.content->knight(enemy->monster))continue;
                 }
@@ -841,7 +864,7 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
                 const auto delta=horizontal(sub(body.position,old->position));
                 if(length(delta)>RollDistance)continue;
                 const auto velocity=mul(delta,1/sampleSeconds);
-                if(body.boss || crowd || (length(velocity)>2*v.pace && dot(velocity,sub(v.position,body.position))>0))
+                if(track || (length(velocity)>2*v.pace && dot(velocity,sub(v.position,body.position))>0))
                     body.velocity=velocity;
             }
             river(s,camera,width,height);

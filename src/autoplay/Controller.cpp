@@ -94,9 +94,25 @@ float crowdCost(const View &v,size_t i,Vector3 at,bool dash,float reaction) {
     for(const auto &body:v.targets)if(!body.stationaryGrowth) {
         const auto predicted=add(body.position,mul(body.velocity,dash?RollTime:reaction));
         const float gap=planarDistance(at,predicted)-body.radius;
-        cost+=.65f*std::max(0.f,4.2f-gap);
+        cost+=1.2f*std::max(0.f,6.f-gap);
+        if(!dash && reaction<.45f && length(body.velocity)>v.pace) {
+            // Keep moving across a fast pursuer's path. Backpedalling
+            // directly away can leave the player in front of it.
+            const float late=clearance(body,v.position,motion,reaction,.45f);
+            cost+=6*std::max(0.f,1.3f-late);
+        }
     }
     return cost;
+}
+
+std::optional<Vector3> nearestShot(const View &v) {
+    std::optional<Vector3> aim;
+    float nearest=v.reach;
+    for(const auto &body:v.targets)if(body.clearShot) {
+        const float gap=distance(v.position,body.position)-body.radius;
+        if(gap<nearest){nearest=gap;aim=body.lead.value_or(body.position);}
+    }
+    return aim;
 }
 
 // Use a single ordinary charge against a group, boss or homing shooter. Require
@@ -169,7 +185,10 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     const bool tracking=!bossFight && v.homingShotVisible();
     const bool intercept=tracking && v.dodgeReady && !profile.dodgeDelayTicks &&
         std::any_of(v.steps.begin(),v.steps.end(),[&](const Step &s){return interceptGap(v,s)<PlayerHitRadius;});
-    const bool evade=intercept || (v.dodgeReady && risk>=(bold?6.f:balanced?5.25f:4.5f));
+    // When surrounded, start walking early and keep the roll until
+    // contact is possible within the next two observations.
+    const float rollRisk=crowd && v.dangers.empty()?dangerAt(v,here,profile.combatTicks*Tick*1.5f):risk;
+    const bool evade=intercept || (v.dodgeReady && rollRisk>=(bold?6.f:balanced?5.25f:4.5f));
     if(v.carrying) {
         // A supply pickup is already lit. Throw with the normal fire button,
         // favoring groups of armored segments within throwing distance.
@@ -195,6 +214,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         // Even a just-cleared room can contain a live charge. Keep the
         // escape direction steady and wait outside the blast until it ends.
         out.goal=Goal::Escape;
+        if(crowd)out.aim=nearestShot(v);
         const auto &charge=*v.litCharge;
         const auto gap=planarDistance(here,charge.position);
         if(gap<charge.radius+1.6f || (bossFight?risk:dangerAt(v,here,.3f))>0) {
@@ -341,11 +361,7 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     else if(target && target->clearShot && distance(here,target->position)<v.reach+target->radius)
         out.aim=target->lead.value_or(target->position);
     else if(crowd || (target && target->spawner)) {
-        float nearest=v.reach;
-        for(const auto &body:v.targets)if(body.clearShot) {
-            const float gap=distance(here,body.position)-body.radius;
-            if(gap<nearest){nearest=gap;out.aim=body.lead.value_or(body.position);}
-        }
+        out.aim=nearestShot(v);
     }
     if(seekSpawner_ && (!target || !target->spawner) &&
        searchTicks_*Tick<3.f && planarDistance(here,lastContact_)>3.f) {
@@ -373,7 +389,8 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     const bool circle=closing && !v.dodgeReady && gap<v.blastRadius+target->radius;
     const float preferred=std::clamp(v.reach*(pursuit?.30f:.48f),1.f,4.2f)*(bold?.67f:balanced?.85f:1.f);
     const bool focus=target && finishGrowth(*target);
-    const float spacing=crowd && !pursuit?std::max(preferred,std::min(5.5f,v.reach*.62f)):preferred;
+    const bool keepAway=crowd || (v.testimony && target && target->fastChaser);
+    const float spacing=keepAway && !pursuit?std::max(preferred,std::min(8.f,v.reach*.76f)):preferred;
     const float standOff=focus?1.f:closing?(circle?v.blastRadius:2.5f):spacing+(target && target->boss?target->radius:0.f);
     out.goal=!target?Goal::Search:gap<standOff*.7f?Goal::Retreat:gap>standOff*1.2f?Goal::Close:Goal::Strafe;
     // Lateral movement carries into the bullet. Steady the shot when there
@@ -382,7 +399,11 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     // indefinitely. Let the player settle before the next shot as long as
     // the target is outside retreat distance and the danger check is clear.
     const float steadyDistance=v.targets.size()==1?standOff*.7f:standOff;
-    const bool steady=focus?gap<=1.5f:gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f);
+    const bool incoming=keepAway && std::any_of(v.targets.begin(),v.targets.end(),[&](const Threat &t){
+        return !t.stationaryGrowth && dot(t.velocity,sub(here,t.position))>0 &&
+               clearance(t,here,{},0,.65f)<3.f;
+    });
+    const bool steady=!incoming && (focus?gap<=1.5f:gap>=steadyDistance && gap<=v.reach*(pursuit?.4f:.8f));
     if(!closing && !intercept && target && out.aim && risk==0 && steady) {
         out.goal=Goal::Aim;
         lastDirection_={};

@@ -236,6 +236,20 @@ inline void crowdMovement() {
     v.targets[1].clearShot=true;
     v.targets[1].velocity={};
     check(Controller{}.decide(v).aim->z==8,"do not assume movement from proximity alone");
+    v.litCharge=Danger{{-2,0,0},{},4};
+    action=Controller{}.decide(v);
+    check(action.goal==Goal::Escape && action.direction.x>0 && action.aim && action.aim->z==-3,
+          "shoot the nearer pursuer while getting clear of dynamite");
+    v.litCharge.reset();
+    v.dodgeReady=true;
+    v.targets[1].position.z=-5;
+    v.targets[1].velocity.z=11;
+    action=Controller{}.decide(v);
+    check(!action.dodge && length(action.direction)>0,"move early without spending a roll on distant contact");
+    Profile slow;
+    slow.combatTicks=60;
+    v.dodgeReady=false;
+    check(length(Controller{}.decide(v,slow).direction)>0,"long key holds already cover the pursuit horizon");
     std::cout<<"PASS crowd targeting, roll landing and exit space\n";
 }
 
@@ -339,6 +353,29 @@ inline void profiles(const std::filesystem::path &directory) {
     s.hazards.clear();
     target.kind=EnemyKind::Monster;
     const auto sample=[&] {return observe(s,game->camera,1280,800).view;};
+    {
+        const auto account=s.expedition.account;
+        s.expedition.account=WitnessAccount::Eleanor;
+        auto &lob=s.projectiles.emplace_back();
+        lob.hostile=true;
+        lob.position=add(s.player.position,{-2,1,0});
+        lob.velocity={2,-5,0};
+        lob.gravity=50;
+        lob.flightRetention=.9f;
+        lob.blastRadius=6;
+        lob.kind=ProjectileKind::Ipecac;
+        const auto sight=sample();
+        check(sight.dangers.size()==2 && sight.dangers.front().radius==lob.radius &&
+              sight.dangers.back().radius==lob.blastRadius && sight.dangers.back().position.x>lob.position.x &&
+              sight.dangers.back().position.y<lob.position.y,"forecast the blast where the green arc hits terrain");
+        lob.kind=ProjectileKind::Bullet;
+        check(sample().dangers.size()==1,"ordinary bullets only threaten their flight path");
+        lob.kind=ProjectileKind::Ipecac;
+        lob.position.x+=1000;
+        check(sample().dangers.empty(),"do not forecast hidden lobs");
+        s.projectiles.pop_back();
+        s.expedition.account=account;
+    }
     {
         target.kind=EnemyKind::Boss;
         target.monster=monsterId(67);
