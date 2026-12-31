@@ -325,8 +325,34 @@ inline void profiles(const std::filesystem::path &directory) {
     s.player.dodgeCooldown=0;
     check(velocity(sighting(-2.25f))==0,"preserve the ready dodge policy");
     recovering.stop("Fixture");
-    target.position=add(s.player.position,{-3,0,0});
     std::cout<<"PASS cooldown movement and observed charge direction\n";
+
+    auto duel=[&](Vector3 offset,Vector3 facing,int elapsed) {
+        target.position=add(s.player.position,offset);
+        target.facing=facing;
+        Session bot;
+        bot.start(s,directory/"duel.save",true);
+        bot.ticks=elapsed;
+        bot.before(s,game->camera,1280,800);
+        check(bot.sample.view.targets.size()==1 && bot.sample.view.targets.front().clearShot,
+              "visible Knight in a clear lane");
+        auto aim=bot.intent.aim;
+        bot.stop("Fixture");
+        return aim;
+    };
+    const Vector3 forward{1,0,0};
+    constexpr int late=65*60;
+    check(duel({-3,0,0},forward,0).has_value(),"leave opening combat unchanged");
+    check(!duel({-3,0,0},forward,late),"save the round on a head-on approach");
+    for(float side:{-1.f,1.f}) {
+        const auto aim=duel({-3,0,side*1.5f},forward,late);
+        check(aim && aim->x>s.player.position.x && (aim->z-s.player.position.z)*side>0,
+              "shoot across the passing Knight from the exposed side");
+    }
+    const auto rear=duel({-3,0,0},{-1,0,0},late);
+    check(rear && rear->x<s.player.position.x,"keep a close rear shot");
+    std::cout<<"PASS late Knight duel, head-on, both sides and rear\n";
+
     target.monster=monsterId(39,22);
     target.returningBody.emplace();
     target.velocity={24,0,0};

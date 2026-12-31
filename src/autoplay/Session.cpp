@@ -915,6 +915,27 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
                 else if(auto step=detour(s.arena,v,decisionTicks(),[&](Vector3 at,auto){return lane(at);}))
                     intent.direction=*step;
             }
+            // A Knight blocks even glancing frontal shots. In a long duel
+            // save the round for a close pass, then fire across its path
+            // with a forward component so the shot enters from behind.
+            if(pursuit && v.targets.size()==1 && intent.aim && !v.carrying) {
+                const auto &body=v.targets.front();
+                const auto *enemy=s.findEnemy(body.id);
+                if(enemy && s.content->knight(enemy->monster) && s.content->maskArmor(enemy->monster)) {
+                    const auto face=enemy->facing;
+                    const auto delta=horizontal(sub(body.position,v.position));
+                    const float along=dot(delta,face);
+                    const auto across=sub(delta,mul(face,along));
+                    const float gap=length(across);
+                    constexpr float closeRange=4.f;
+                    if(along<0 && gap>.1f && gap<closeRange && -along<std::max(3.f,3.f*gap)) {
+                        auto point=add(v.position,add(across,mul(face,.6f*gap)));
+                        point.y=s.arena.isCanyonCrossing()?v.position.y-.85f:0.f;
+                        if(onScreenAt(point,camera,width,height))intent.aim=point;
+                        else intent.aim.reset();
+                    } else if(along<0 || length(delta)>closeRange)intent.aim.reset();
+                }
+            }
             const bool travel=(s.roomClear && intent.goal!=Goal::Escape && intent.goal!=Goal::Activate &&
                                intent.goal!=Goal::Throw) || intent.goal==Goal::Supply;
             pressKeys(camera,travel?walk(s):intent.direction);
