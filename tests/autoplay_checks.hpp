@@ -136,6 +136,31 @@ inline void dodging() {
     std::cout<<"PASS boss approach, dynamite escape and roll landing\n";
 }
 
+inline void visBeams() {
+    using namespace autoplay;
+    View v;
+    v.fighting=v.dodgeReady=true;
+    v.pace=5;v.interval=.4f;v.reach=11;
+    v.steps[0]={{1,0,0},true,true};
+    v.steps[1]={{0,0,1},true,true};
+    v.steps[2]={{0,0,-1},true,true};
+    v.targets={{{7,0,0},.7f,true}};
+    v.dangers.push_back({{6,0,0},{},.35f,false,Vector3{-9,0,0},true});
+    auto action=Controller{}.decide(v);
+    check(action.aim && !action.dodge && std::abs(action.direction.z)>.9f,
+          "walk out of a Vis warning while continuing to shoot");
+    v.position.z=-.5f;
+    check(Controller{}.decide(v).direction.z<0,"leave on the nearer side of the beam");
+    v.dangers.front().charging=false;
+    action=Controller{}.decide(v);
+    check(action.dodge && std::abs(action.direction.z)>.9f,"roll clear of a live beam");
+    v.dodgeReady=false;
+    action=Controller{}.decide(v);
+    check(!action.dodge && action.direction.z<0,"sidestep during dodge cooldown");
+    v.dangers.front().beamEnd=Vector3{4,0,0};
+    check(Controller{}.decide(v).goal==Goal::Aim,"do not extend a clipped beam through cover");
+}
+
 inline void homingShots() {
     using namespace autoplay;
     View v;
@@ -191,6 +216,7 @@ inline void profiles(const std::filesystem::path &directory) {
     using namespace autoplay;
     targeting();
     dodging();
+    visBeams();
     homingShots();
     ProfileOptions options;
     options.set("--autoplay-profile","all");
@@ -285,6 +311,35 @@ inline void profiles(const std::filesystem::path &directory) {
     s.hazards.clear();
     target.kind=EnemyKind::Monster;
     const auto sample=[&] {return observe(s,game->camera,1280,800).view;};
+    target.state=EnemyState::Windup;
+    target.facing={1,0,0};
+    for(int variant:{0,1,2,3}) {
+        target.monster=monsterId(39,variant);
+        const auto sight=sample();
+        const size_t lanes=variant==2?0:variant==3?4:variant==1?2:1;
+        check(sight.dangers.size()==lanes,"read visible Vis mouths and exclude Chubber");
+        for(const auto &d:sight.dangers)
+            check(d.beamEnd && d.charging,"recognize the warning before release");
+    }
+    const auto visible=target.position;
+    target.position.x+=1000;
+    check(sample().dangers.empty(),"no offscreen Vis prediction");
+    auto &laser=s.hazards.emplace_back();
+    laser.kind=HazardKind::Beam;
+    laser.ownedBeam.emplace();
+    laser.origin=add(s.player.position,{-60,0,0});
+    laser.position=add(s.player.position,{60,0,0});
+    laser.radius=.35f;
+    const auto live=sample();
+    check(live.dangers.size()==1 && live.dangers.front().beamEnd && !live.dangers.front().charging,
+          "see the middle of a live beam with both ends offscreen");
+    laser.fadeAge=0;
+    check(sample().dangers.empty(),"ignore the harmless fade");
+    s.hazards.clear();
+    target.position=visible;
+    target.state=EnemyState::Ready;
+    std::cout<<"PASS Vis windup, sidestep, live beam, cover and fade\n";
+
     for(auto id:{monsterId(30),monsterId(30,1),monsterId(30,2),monsterId(88),monsterId(88,1),monsterId(88,2)}) {
         target.monster=id;
         const auto sight=sample();

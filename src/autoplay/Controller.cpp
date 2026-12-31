@@ -59,6 +59,13 @@ float interceptGap(const View &view,const Step &step) {
 float dangerAt(const View &view,Vector3 position,float horizon,float start=0,Vector3 motion={}) {
     float risk=0;
     for(const auto &d:view.dangers) {
+        if(d.beamEnd) {
+            // Leave a charging lane on foot. Save the roll for live fire
+            // or another threat arriving during the warning.
+            const float gap=distance(position,d.nearest(position))-d.radius;
+            risk+=std::max(0.f,2.5f-gap)*(d.charging?1.5f:6.f);
+            continue;
+        }
         const float gap=clearance(d,position,motion,start,horizon);
         risk+=std::clamp(1.25f-gap,0.f,2.f)*6;
     }
@@ -360,6 +367,15 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         float score=-dangerAt(v,at,.36f,dash && bossFight?RollTime-Tick:0)+.6f*dot(lastDirection_,step.heading);
         if(bossFight && !dash && !v.dangers.empty())
             score-=dangerAt(v,here,profile.combatTicks*Tick,0,mul(step.heading,v.pace));
+        // Prefer the nearer side of the beam over walking through it.
+        if(!dash)for(const auto &d:v.dangers)if(d.beamEnd) {
+            const auto side=sub(here,d.nearest(here));
+            if(length(side)<d.radius+1.25f) {
+                const auto axis=unit(sub(*d.beamEnd,d.position));
+                score+=4*(length(side)>.001f?dot(step.heading,unit(side)):
+                          1.f-std::abs(dot(step.heading,axis)));
+            }
+        }
         if(intercept && dash) {
             const float gap=interceptGap(v,step);
             if(gap<PlayerHitRadius)score+=16-10*gap;

@@ -226,6 +226,16 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             for(const auto &b:s.bombPickups)if(loose(b))v.objectives.push_back({Goal::Supply,b.position});
         shop(s,v,onScreen);
     }
+    // Keep nearby beams even if only the middle of a live beam is visible.
+    auto beam=[&](Vector3 from,Vector3 to,float radius,bool charging) {
+        if(distance(from,to)<.01f)return;
+        const Danger lane{from,{},radius,false,to,charging};
+        const auto closest=lane.nearest(v.position);
+        if(distance(closest,v.position)<=RollDistance+2 && (charging || onScreen(closest)))
+            v.dangers.push_back(lane);
+    };
+    for(const auto &h:s.hazards)if(h.alive && h.ownedBeam && h.harmsPlayer && h.fadeAge<0)
+        beam(h.origin,h.position,h.radius,false);
     // Sight is a zero-width ray. A visible enemy can still be behind
     // cover for the current gun, especially after a projectile size change.
     const float shotRadius=primaryPlayerAttack(s,s.player.shotDamage,s.player.nextRound==6).radius;
@@ -234,6 +244,22 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
            (e.adultLeech && e.adultLeech->intangible) || (e.environment && e.environment->spent) ||
            !onScreen(e.position))continue;
         const auto *body=e.kind==EnemyKind::Monster?s.content->monster(e.monster):nullptr;
+        // Vis telegraphs every firing direction during windup. Project the
+        // visible facing only as far as the first solid piece of cover.
+        if(body && e.state==EnemyState::Windup) {
+            const auto *vis=s.content->vis(e.monster);
+            if(vis && vis->beamConfigured) {
+                const auto f=e.facing;
+                const Vector3 lanes[]{f,mul(f,-1),{-f.z,0,f.x},{f.z,0,-f.x}};
+                for(int i=0;i<vis->beams;++i) {
+                    const auto dir=lanes[i];
+                    const auto origin=add(e.position,{dir.x*vis->originX,vis->beamHeight-.85f,0});
+                    const auto line=mul(dir,vis->beamRange);
+                    const auto hit=s.arena.trace(origin,add(origin,line),.05f);
+                    beam(origin,add(origin,mul(line,hit.hit?hit.t:1.f)),vis->beamRadius,true);
+                }
+            }
+        }
         // A returning attack is a moving hazard, even though its owner
         // created an enemy body rather than a projectile.
         if(e.returningBody)

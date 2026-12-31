@@ -45,6 +45,15 @@ struct Danger {
     Vector3 position, velocity;
     float radius;
     bool homing=false;
+    std::optional<Vector3> beamEnd{};
+    bool charging=false;
+
+    Vector3 nearest(Vector3 at) const {
+        if(!beamEnd)return position;
+        const auto line=sub(*beamEnd,position);
+        const float t=dot(line,sub(at,position))/std::max(.0001f,dot(line,line));
+        return add(position,mul(line,std::clamp(t,0.f,1.f)));
+    }
 };
 struct Step {
     Vector3 heading;
