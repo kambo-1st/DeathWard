@@ -289,7 +289,7 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
     for(const auto &p:s.projectiles)if(p.alive && p.hostile && !p.ignoresPlayer && onScreen(p.position))
         v.dangers.push_back({p.position,p.velocity,p.radius,p.kind==ProjectileKind::Homing && p.sourceHoming});
     // Probe only short local steps. A clear line for a shot need not be walkable.
-    const float probe=v.homingShotVisible()?RollDistance:v.dodgeProbe();
+    const float probe=v.dodgeProbe();
     for(int i=0;i<8;++i) {
         const auto dir=unit(add(mul(forward,std::round(std::cos(i*Pi/4))),
                                 mul(right,std::round(std::sin(i*Pi/4)))));
@@ -824,9 +824,10 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
             auto &v=sample.view;
             // Estimate a charge from consecutive sightings, without reading
             // the enemy's attack destination, clock or private movement state.
+            const bool crowd=v.crowd();
             const bool recovering=!v.dodgeReady && !v.bossVisible();
-            for(auto &body:v.targets)if((body.boss || recovering) && sampleSeconds>0) {
-                if(!body.boss) {
+            for(auto &body:v.targets)if((body.boss || crowd || recovering) && sampleSeconds>0) {
+                if(!body.boss && !crowd) {
                     const auto *enemy=s.findEnemy(body.id);
                     if(!enemy || !s.content->knight(enemy->monster))continue;
                 }
@@ -836,7 +837,7 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
                 const auto delta=horizontal(sub(body.position,old->position));
                 if(length(delta)>RollDistance)continue;
                 const auto velocity=mul(delta,1/sampleSeconds);
-                if(body.boss || (length(velocity)>2*v.pace && dot(velocity,sub(v.position,body.position))>0))
+                if(body.boss || crowd || (length(velocity)>2*v.pace && dot(velocity,sub(v.position,body.position))>0))
                     body.velocity=velocity;
             }
             river(s,camera,width,height);
@@ -896,7 +897,7 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
             const bool pursuit=v.fighting && ((ticks-startTick_)*Tick>=RoomLimitSeconds*.5f ||
                 (idle_*Tick>8 && v.targets.size()==1 && v.targets.front().flees) ||
                 std::any_of(v.targets.begin(),v.targets.end(),[](const auto &t){return t.spawner;}));
-            if(pursuit && !v.carrying) {
+            if((pursuit || crowd) && !v.carrying) {
                 const auto shot=primaryPlayerAttack(s,s.player.shotDamage,s.player.nextRound==6);
                 const auto carry=shot.canonicalFlight?s.player.velocity:Vector3{};
                 for(auto &body:v.targets)if(body.clearShot && distance(v.position,body.position)<v.reach+body.radius) {

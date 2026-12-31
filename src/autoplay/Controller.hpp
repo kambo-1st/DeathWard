@@ -87,7 +87,8 @@ struct View {
     bool homingShotVisible() const {
         return std::any_of(dangers.begin(),dangers.end(),[](const Danger &d){return d.homing;});
     }
-    float dodgeProbe() const { return bossVisible()?RollDistance:3.5f; }
+    bool crowd() const { return targets.size()>1 && !bossVisible(); }
+    float dodgeProbe() const { return RollDistance; }
 };
 struct Intent {
     Goal goal=Goal::Search;

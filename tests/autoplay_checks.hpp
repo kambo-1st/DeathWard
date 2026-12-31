@@ -212,12 +212,39 @@ inline void homingShots() {
     std::cout<<"PASS homing shots, interception timing and safe dynamite use\n";
 }
 
+inline void crowdMovement() {
+    using namespace autoplay;
+    View v;
+    v.fighting=v.dodgeReady=true;
+    v.pace=6;v.interval=.3f;v.reach=11;
+    v.steps[0]={{1,0,0},true,true};
+    v.steps[4]={{-1,0,0},true,true};
+    v.targets={{{0,0,8},.4f,true},{{0,0,-3},.5f,true},{{RollDistance,0,0},.55f,true}};
+    v.targets.front().fastChaser=true;
+    v.targets[1].velocity={0,0,9};
+    auto action=Controller{}.decide(v);
+    check(action.aim && action.aim->z==-3,"aim at imminent contact before a distant pursuer");
+    check(action.dodge && action.direction.x<0,"roll to the empty side of a crowd");
+    v.steps[4].dash=false;
+    v.dodgeReady=false;
+    v.targets.pop_back();
+    action=Controller{}.decide(v);
+    check(!action.dodge && action.direction.x>0,"prefer a long lane over a short step into a corner");
+    v.targets[1].clearShot=false;
+    check(Controller{}.decide(v).aim->z==8,"do not shoot the approaching target through cover");
+    v.targets[1].clearShot=true;
+    v.targets[1].velocity={};
+    check(Controller{}.decide(v).aim->z==8,"do not assume movement from proximity alone");
+    std::cout<<"PASS crowd targeting, roll landing and exit space\n";
+}
+
 inline void profiles(const std::filesystem::path &directory) {
     using namespace autoplay;
     targeting();
     dodging();
     visBeams();
     homingShots();
+    crowdMovement();
     ProfileOptions options;
     options.set("--autoplay-profile","all");
     const auto players=options.resolve(true);
