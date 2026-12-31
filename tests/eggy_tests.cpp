@@ -115,21 +115,34 @@ void configAndPlacement() {
         }
     }
     check(found,"ordinary Eggy is naturally reachable");
-    // Original failing production witness: legal target(111.197,.214081)
-    // snapped into rock at(112,2), causing zero-bonus hopping to stall forever.
+    // Reproduce navigation-diagnostic.txt on the current canyon. The old
+    // world coordinates no longer lie in this room. Keep the same offsets
+    // from a blocked grid cell and require a clear unsnapped approach.
     Simulation actual(8,1,{},MissionTheme::Canyon,true,false,WitnessAccount::Rourke,4);
     actual.jumpDebug(10);actual.godMode=true;actual.debugScenario=true;
-    // Preserve the original terrain and actor/target coordinates independently
-    // of later roster weights. Natural placement is checked above; this case
-    // specifically guards the blocked-grid fallback, not a frozen encounter roll.
-    // Source: docs/reports/isaac-enemy-port/eggy/navigation-diagnostic.txt.
     actual.enemies.clear();
-    const Vector3 origin{106.247f,.85f,5.16383f};
-    check(!actual.arena.blocked(origin,.65f),"original navigation witness starts on legal ground");
-    const auto id=actual.spawnMonster(monsterId(29,2),origin);
-    check(id&&actual.findEnemy(id)->eggy,"navigation regression uses the real Eggy controller");
-    actual.player.position={111.197176f,.85f,.214081f};
-    check(!actual.arena.blocked(actual.player.position,.65f)&&actual.arena.blocked({112,.85f,2},.65f),"legal target and blocked snapped cell reproduce source-grid mismatch");
+    const auto& bounds=actual.arena.rooms.at(actual.room).bounds;
+    const auto& hop=*actual.content->targetHop(monsterId(29,2));
+    const float grid=hop.grid*hop.scale;
+    EntityId id=0;
+    for(float x=bounds.min.x+grid/2;!id&&x<bounds.max.x;x+=grid)
+        for(float z=bounds.min.z+grid/2;!id&&z<bounds.max.z;z+=grid){
+            const Vector3 cell{x,.85f,z};
+            if(!actual.arena.blocked(cell,.65f))continue;
+            for(int i=0;i<4;++i){
+                const auto origin=add(cell,rotateY({-5.753f,0,3.16383f},i*Pi/2));
+                const auto target=add(cell,rotateY({-.802824f,0,-1.785919f},i*Pi/2));
+                if(actual.arena.blocked(origin,.65f)||actual.arena.blocked(target,.65f)||
+                   !actual.arena.flightClear(origin,target,.65f,actual.room))continue;
+                actual.player.position=target;
+                id=actual.spawnMonster(monsterId(29,2),origin);
+                break;
+            }
+        }
+    check(id&&actual.findEnemy(id)->eggy,"real Eggy, legal approach and blocked snapped cell");
+    for(int i=0;i<60&&!actual.findEnemy(id)->targetHop->targetReady;++i)tick(actual);
+    check(distance(actual.findEnemy(id)->targetHop->destination,actual.player.position)<.001f,
+          "Eggy commits to the legal unsnapped target");
     tick(actual,500);
     check(actual.findEnemy(id)->targetHop->hops>0&&actual.findEnemy(id)->eggy->creepPatches>0,"actual seeded Eggy hops and deposits creep instead of stalling on snapped rock");
     std::cout<<"PASS config and natural Eggy placement\n";

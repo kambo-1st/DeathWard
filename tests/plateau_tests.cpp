@@ -59,6 +59,63 @@ bool checkUnderpass(Arena& a,const Link& l){
     }
     return false;
 }
+void checkHops(Simulation& s,int room){
+    const auto center=s.arena.rooms.at(room).center;
+    const auto& surface=*s.arena.canyon->basin()->crossing;
+    // The clear reward may occupy the exact center of this generated site.
+    auto start=center;
+    for(int i=0;i<16;++i){
+        auto p=add(center,rotateY({3,0,0},i*Pi/8));
+        p.y=.85f+surface.floor(p,CanyonCrossing::walkingPad(.6f)).value_or(0.f);
+        if(p.y>2.85f&&!s.arena.blocked(p,.6f)){start=p;break;}
+    }
+    if(s.arena.blocked(start,.6f))throw std::runtime_error("No clear plateau start");
+    for(int type:{29,54,34}){
+        s.jumpDebug(room,false);
+        s.enemies.clear();
+        s.projectiles.clear();
+        s.hazards.clear();
+        s.debugScenario=true;
+        s.godMode=false;
+        s.roomClear=false;
+        s.player.position=start;
+        for(int i=0;i<16;++i){
+            auto p=s.arena.move(start,rotateY({6,0,0},i*Pi/8),.48f);
+            if(planarDistance(start,p)>4 && s.arena.sight(start,p)){s.player.position=p;break;}
+        }
+        if(planarDistance(start,s.player.position)<4)throw std::runtime_error("No open plateau approach");
+        const auto id=s.spawnMonster(monsterId(type),start);
+        bool flew=false,landed=false;
+        for(int tick=0;tick<360&&!landed;++tick){
+            s.step({});
+            const auto* e=s.findEnemy(id);
+            if(!e||!e->targetHop)throw std::runtime_error("Missing plateau hopper");
+            auto supported=[&](Vector3 p){
+                auto h=surface.floor(p,CanyonCrossing::walkingPad(e->radius));
+                return h&&*h>2&&std::abs(p.y-.85f-*h)<.001f&&!s.arena.blocked(p,e->radius);
+            };
+            const auto& hop=*e->targetHop;
+            if(!hop.airborne&&!supported(e->position))
+                throw std::runtime_error("Unsupported plateau hopper, type "+std::to_string(type));
+            if(hop.targetReady&&!supported(hop.destination))
+                throw std::runtime_error("Unsupported plateau target");
+            if(hop.initialized&&!supported(hop.lastGround))
+                throw std::runtime_error("Invalid fallback on plateau");
+            flew|=hop.airborne;
+            landed=flew&&!hop.airborne&&(!e->leaper||e->leaper->bigLandings);
+            if(landed&&e->leaper){
+                const auto& leap=*s.content->leaper(e->monster);
+                if(s.projectiles.size()!=size_t(leap.shots))throw std::runtime_error("Missing landing volley");
+                for(const auto& shot:s.projectiles){
+                    const auto h=surface.floor(shot.origin,0);
+                    if(!h||std::abs(shot.origin.y-*h-leap.shotHeight)>.001f)
+                        throw std::runtime_error("Landing volley below plateau");
+                }
+            }
+        }
+        if(!landed)throw std::runtime_error("No plateau landing, type "+std::to_string(type));
+    }
+}
 std::unique_ptr<Simulation> generateFloor(int seed,FloorDimensions d,const BalancePreset& p){
     auto run=std::make_unique<Simulation>(seed,1,WorldState{},MissionTheme::Canyon,true,false,
         WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),
@@ -252,6 +309,7 @@ int main(int argc,char** argv){
             if(!after||after->links.size()!=m->links.size()||after->props.size()!=m->props.size()||
                bytes!=save(*copy.run)){++failures;std::cout<<" restore";}
             std::cout<<" gates "<<gates<<" sweeps "<<steps<<" actors "<<actors;
+            if(argc==1)checkHops(*run,m->sites.front().id);
         }
         errors+=failures;
         std::cout<<" end "<<failures<<std::endl;

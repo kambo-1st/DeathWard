@@ -1,4 +1,4 @@
-#include "combat/Simulation.hpp"
+#include "combat/HopGround.hpp"
 
 namespace dw {
 namespace {
@@ -14,7 +14,7 @@ bool airFrame(int frame,const TargetHopDefinition &p) {return frame>=p.jumpFrame
 
 bool Simulation::hopRingLanded(Enemy &e) {
     const auto &p=*content->hopRings(e.monster);auto &r=*e.hopRings;
-    auto at=e.position;at.y=.85f;
+    const auto at=hopGround(arena,e,e.position);
     r.pending.push_back({at,r.stage});
     r.stage=(r.stage+1)%int(p.stages.size());
     if(r.stage==0)++r.cycles;
@@ -50,6 +50,7 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
     const auto p=e.targetHop&&e.targetHop->transformedFlight?*e.targetHop->transformedFlight:*content->targetHop(e.monster);
     if(!e.targetHop)e.targetHop=TargetHopRuntime{};
     auto &r=*e.targetHop;
+    if(!r.airborne)e.position=hopGround(arena,e,e.position);
     const bool pending=e.landingCreep&&!e.landingCreep->pending.empty();
     if(!flushLandingCreep(e)){e.velocity={};return;}
     if(pending)e.velocity=mul(r.momentum,p.scale*30);
@@ -86,7 +87,7 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
             value=std::clamp(value,low+margin,high-margin);
             return std::clamp(low+grid*.5f+std::round((value-low-grid*.5f)/grid)*grid,low+margin,high-margin);
         };
-        return Vector3{axis(at.x,bounds.min.x,bounds.max.x),.85f,axis(at.z,bounds.min.z,bounds.max.z)};
+        return hopGround(arena,e,{axis(at.x,bounds.min.x,bounds.max.x),0,axis(at.z,bounds.min.z,bounds.max.z)});
     };
     // Source rooms have a fixed grid and flat collision. Check our actual
     // stepped steering trajectory, not a straight teleport/endpoint arc. This
@@ -98,7 +99,7 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
             const auto delta=mul(speed,p.scale);
             at=air?arena.fly(at,delta,e.radius,room):arena.move(at,delta,e.radius);
         }
-        at.y=.85f;
+        at=hopGround(arena,e,at);
         return !arena.blocked(at,e.radius)&&!arena.reservedSupplyCache(at,e.radius);
     };
     const bool wasAir=r.airborne;
@@ -134,7 +135,7 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
                 ((length(r.momentum)<p.stuckSpeed||r.counter>p.stuckFrames)&&
                  combatRng.bounded(unsigned(p.releaseChance))==0));
             if(release) {
-                auto ground=e.position;ground.y=.85f;
+                auto ground=hopGround(arena,e,e.position);
                 if(!r.airborne||!arena.blocked(ground,e.radius)) {
                     r.targetReady=false;r.counter=0;
                     if(creep&&r.airborne){r.airborne=false;r.frame=-1;++e.landingCreep->releases;}
@@ -151,7 +152,7 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
             const bool restart=landed&&((content->eggy(e.monster)&&eggyLanded(e))||
                 (e.hopRings&&hopRingLanded(e)));
             if(restart) {
-                auto ground=e.position;ground.y=.85f;
+                auto ground=hopGround(arena,e,e.position);
                 // Native2D can restart immediately. Our actual-height body
                 // must have legal ground here before ending this flight early.
                 if(!arena.blocked(ground,e.radius)) {
@@ -192,8 +193,8 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
                     auto axis=[&](float value,float low,float high) {
                         return low+margin>high-margin?(low+high)*.5f:std::clamp(value,low+margin,high-margin);
                     };
-                    destination={axis(candidate.x,bounds.min.x,bounds.max.x),.85f,
-                                 axis(candidate.z,bounds.min.z,bounds.max.z)};
+                    destination=hopGround(arena,e,{axis(candidate.x,bounds.min.x,bounds.max.x),0,
+                                                   axis(candidate.z,bounds.min.z,bounds.max.z)});
                 }
                 if(!blockedTarget(destination)&&
                     safeLanding(e.position,r.momentum,destination,r.restartAtJump?p.jumpFrame:1)) {
@@ -219,8 +220,9 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
         if(r.airborne) {
             const float frame=float((leap.phase==1?0:high.upFrames)+leap.frame)+r.clock*30;
             r.arc=std::clamp((frame-high.jumpFrame)/float(high.upFrames+high.landFrame-high.jumpFrame),0.f,1.f);
-            e.position.y=arena.flightHeight(e.position,e.radius)+high.height*std::sin(Pi*r.arc);
-        } else {e.position.y=.85f;r.arc=0;}
+            const float base=std::max(arena.flightHeight(e.position,e.radius),hopGround(arena,e,e.position).y);
+            e.position.y=base+high.height*std::sin(Pi*r.arc);
+        } else r.arc=0;
         e.velocity={};e.target=leap.target;e.facing=unit(horizontal(sub(leap.target,leap.start)));
         if(stunned&&e.stateTime>0)e.state=EnemyState::Stunned;
         else e.state=r.airborne?EnemyState::Jumping:leap.phase==1?EnemyState::Windup:EnemyState::Ready;
@@ -231,21 +233,21 @@ void Simulation::updateTargetHop(Enemy &e,float dt) {
     }
     auto before=e.position;
     if(wasAir&&!r.airborne) {
-        auto grounded=e.position;grounded.y=.85f;
+        const auto grounded=hopGround(arena,e,e.position);
         // Moving/closing geometry can invalidate the takeoff prediction. Retain
         // the last legal point rather than embedding the actor in new geometry.
         if(arena.blocked(grounded,e.radius)) {
-            e.position=r.lastGround;r.momentum={};r.targetReady=false;r.frame=-1;r.counter=0;
+            e.position=hopGround(arena,e,r.lastGround);r.momentum={};r.targetReady=false;r.frame=-1;r.counter=0;
             before=e.position; // A corrective landing is not a damaging swept attack.
         } else e.position=grounded;
     }
     const auto delta=mul(r.momentum,p.scale*30*dt);
     e.position=r.airborne?arena.fly(e.position,delta,e.radius,room):arena.move(e.position,delta,e.radius);
+    const auto ground=hopGround(arena,e,e.position);
     if(r.airborne) {
         r.arc=std::clamp((float(r.frame-p.jumpFrame)+r.clock*30)/float(p.landFrame-p.jumpFrame),0.f,1.f);
-        e.position.y+=p.height*std::sin(Pi*r.arc);
-    } else {e.position.y=.85f;r.arc=0;}
-    auto ground=e.position;ground.y=.85f;
+        e.position.y=std::max(e.position.y,ground.y)+p.height*std::sin(Pi*r.arc);
+    } else {e.position=ground;r.arc=0;}
     if(!arena.blocked(ground,e.radius))r.lastGround=ground;
     e.velocity=mul(sub(e.position,before),1/dt);
     if(length(horizontal(e.velocity))>.001f)e.facing=unit(horizontal(e.velocity));

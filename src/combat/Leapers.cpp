@@ -1,10 +1,10 @@
-#include "combat/Simulation.hpp"
+#include "combat/HopGround.hpp"
 
 namespace dw {
 void Simulation::tryLeaperJump(Enemy &e,Vector3 target) {
     const auto &p=*content->leaper(e.monster);auto &r=*e.leaper;auto &hop=*e.targetHop;
     if(r.phase||r.pending||hop.targetReady||hop.airborne||combatRng.bounded(unsigned(p.chance))!=0)return;
-    target.y=.85f;
+    target=hopGround(arena,e,target);
     auto legal=[&](Vector3 at) {
         return !arena.blocked(at,e.radius)&&!arena.reservedSupplyCache(at,e.radius)&&
             arena.flightClear(e.position,at,e.radius,room);
@@ -15,7 +15,7 @@ void Simulation::tryLeaperJump(Enemy &e,Vector3 target) {
         bool found=false;const auto wanted=target;
         for(float radius=.5f;radius<=p.searchRadius&&!found;radius+=.5f)
             for(int i=0;i<32;++i) {
-                const auto at=add(wanted,rotateY({radius,0,0},2*Pi*float(i)/32));
+                const auto at=hopGround(arena,e,add(wanted,rotateY({radius,0,0},2*Pi*float(i)/32)));
                 if(legal(at)){target=at;found=true;break;}
             }
         if(!found)return;
@@ -28,7 +28,7 @@ void Simulation::tryLeaperJump(Enemy &e,Vector3 target) {
 void Simulation::leaperLanded(Enemy &e,bool big) {
     const auto &p=*content->leaper(e.monster);auto &r=*e.leaper;
     if(!big&&!p.sticky)return;
-    auto at=e.position;at.y=.85f;
+    const auto at=hopGround(arena,e,e.position);
     // Only one committed landing can wait for capacity. Further takeoffs wait
     // until it is emitted, so the packet cannot grow without bound.
     r.pending=LeaperLanding{at,big};
@@ -44,12 +44,12 @@ void Simulation::advanceLeaper(Enemy &e) {
     if(hop.airborne) {
         r.progress=std::min(1.f,r.progress+p.progressStep);
         e.position=arena.fly(e.position,mul(horizontal(sub(r.target,e.position)),r.progress),e.radius,room);
-    } else e.position.y=.85f;
+    }
     if(r.phase==2&&r.frame==p.landFrame) {
-        auto ground=e.position;ground.y=.85f;
+        auto ground=hopGround(arena,e,e.position);
         if(arena.blocked(ground,e.radius)||arena.reservedSupplyCache(ground,e.radius)) {
             // A closing gate or newly occupied landing cannot embed the body.
-            ground=hop.lastGround;
+            ground=hopGround(arena,e,hop.lastGround);
         }
         e.position=ground;hop.lastGround=ground;++r.bigLandings;
         leaperLanded(e,true);
@@ -70,7 +70,7 @@ void Simulation::flushLeaperLanding(Enemy &e) {
         const float angle=p.sticky?combatRng.real(0,2*Pi):2*Pi*float(i)/float(count);
         const Vector3 velocity{std::cos(angle)*p.speed,combatRng.real(p.upMin,p.upMax),std::sin(angle)*p.speed};
         Event shot;shot.hostile=!e.friendly;shot.context.sourceEntity=e.id;
-        shot.position=shot.origin=landing.position;shot.position.y=shot.origin.y=p.shotHeight;
+        shot.position=shot.origin=add(landing.position,{0,p.shotHeight-.85f,0});
         shot.direction=unit(velocity);shot.speed=length(velocity);shot.damage=p.damage;shot.projectileLife=p.life;
         shot.projectileGravity=p.gravity;shot.projectileFlightRetention=p.retention;
         // This profile skips disabled rolls, unlike the fixed two-draw volleys.

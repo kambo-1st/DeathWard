@@ -1,10 +1,10 @@
-#include "combat/Simulation.hpp"
+#include "combat/HopGround.hpp"
 
 namespace dw {
 bool Simulation::eggyLanded(Enemy &e) {
     const auto &p=*content->eggy(e.monster);
     if(!e.eggy)e.eggy=EggyRuntime{};
-    auto at=e.position;at.y=.85f;
+    const auto at=hopGround(arena,e,e.position);
     // A2D creep patch cannot float above a local canyon river or solid cover.
     if(!arena.blocked(at,.1f)&&hazards.size()<limits.hazards) {
         Hazard h;h.kind=HazardKind::Tar;h.position=at;h.origin=at;h.delay=0;
@@ -20,7 +20,7 @@ bool Simulation::beginEggyDeath(Enemy &e,const Event &event) {
     if(!e.eggy)e.eggy=EggyRuntime{};
     auto &r=*e.eggy;if(r.dying)return true;
     r.dying=true;r.frame=0;r.clock=0;r.deathContext=event.context;
-    r.anchor=e.position;r.anchor.y=.85f;
+    r.anchor=hopGround(arena,e,e.position);
     // Do not strand its mandatory children in a river after an airborne kill.
     if(arena.blocked(r.anchor,e.radius)&&e.targetHop)r.anchor=e.targetHop->lastGround;
     e.position=r.anchor;e.hp=.1f;e.velocity={};e.lift=0;

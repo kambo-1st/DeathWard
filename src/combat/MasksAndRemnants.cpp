@@ -1,4 +1,4 @@
-#include "combat/Simulation.hpp"
+#include "combat/HopGround.hpp"
 
 namespace dw {
 namespace {
@@ -215,7 +215,7 @@ bool Simulation::flushLandingCreep(Enemy &e) {
     auto &r=*e.landingCreep;
     while(!r.pending.empty()) {
         if(hazards.size()>=limits.hazards)return false;
-        Hazard h;h.kind=HazardKind::Creep;h.position=h.origin=r.pending.front();h.position.y=.85f;
+        Hazard h;h.kind=HazardKind::Creep;h.origin=r.pending.front();h.position=hopGround(arena,e,h.origin);
         h.radius=p->radius;h.damage=p->damage;h.duration=float(p->frames)/30;h.delay=0;
         h.fadeDuration=float(p->fadeFrames)/30;h.fadeScale=p->fadeScale;h.fadeOnRoomClear=true;
         h.context.sourceEntity=e.id;h.tint={144,43,50,200};addHazard(h);
