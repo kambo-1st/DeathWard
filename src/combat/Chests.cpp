@@ -1,3 +1,4 @@
+#include "combat/Navigation.hpp"
 #include "combat/Simulation.hpp"
 #include "combat/ChestGeometry.hpp"
 #include "world/SourceShopStock.hpp"
@@ -64,7 +65,7 @@ bool Simulation::spawnChest(Vector3 position,uint32_t seed,bool golden) {
     syncMovementBodies();
     // Paths chosen before this birth must respect the newly occupied floor.
     if(!movePath_.empty()) {
-        auto route=arena.path(player.position,movePath_.back(),chestGeometry::PlayerRadius);
+        auto route=playerWalkPath(arena,room,player.position,movePath_.back());
         movePath_=std::move(route);waypoint_=0;
         if(movePath_.empty())cancelMove();
     }

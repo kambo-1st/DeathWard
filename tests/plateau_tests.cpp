@@ -1,4 +1,5 @@
 #include "combat/Simulation.hpp"
+#include "combat/Navigation.hpp"
 #include "world/plateau/Surface.hpp"
 #include "overrides/OverrideProfile.hpp"
 #include "persistence/ExpeditionSave.hpp"
@@ -116,15 +117,58 @@ void checkHops(Simulation& s,int room){
         if(!landed)throw std::runtime_error("No plateau landing, type "+std::to_string(type));
     }
 }
-std::unique_ptr<Simulation> generateFloor(int seed,FloorDimensions d,const BalancePreset& p){
-    auto run=std::make_unique<Simulation>(seed,1,WorldState{},MissionTheme::Canyon,true,false,
-        WitnessAccount::None,0,ExpeditionPacing::Compact,defaultMechanics(),
+std::unique_ptr<Simulation> generateFloor(int seed,FloorDimensions d,const BalancePreset& p,
+                                          WitnessAccount rider=WitnessAccount::None,int floor=0){
+    WorldState world;
+    if(rider!=WitnessAccount::None)world.flags.insert("journey.signal");
+    auto run=std::make_unique<Simulation>(seed,1,world,MissionTheme::Canyon,true,false,
+        rider,floor,ExpeditionPacing::Compact,defaultMechanics(),
         d.roomSizeScale,7,9,d.routeLengthScale,p.sourceCombatRoom,p.roomHeartLayouts,p.coinClearRewards,
         p.sourceRoomLocks,p.sourceTreasureUpgrade,p.sourceShopHeart,p.sourceShopKey,
         p.sourceShopVariation,p.shopCollectiblePool,p.treasureCollectiblePool,p.monstro,
         p.duke,p.seededBosses,p.bossRewardItem,p.roomProps,p.sourceSecretRooms,
         p.sourceSuperSecretRooms,p.sourceSacrificeRooms,p.sourceFloorContents,true,true,d.canyonRooms,d.elevatedRoomPercent,d.landscape);
     return run;
+}
+// Post-combat click origins from the headless campaign. Rebuild the floor,
+// resolve its current approach and walk it with the normal movement loop.
+void checkClickTravel(const BalancePreset& defaults){
+    using Lead=WitnessAccount;
+    struct Walk {int seed,floor,room,goal; Lead rider; Vector3 start;};
+    constexpr Walk walks[]{
+        {4,0,5,8,Lead::Rourke,{-34.857117f,5.240881f,-25.781866f}}, // cover on a raised crossing
+        {18,0,1,1,Lead::Eleanor,{-43.29180f,.85f,-38.00402f}},      // narrow approach to the camp
+        {49,0,1,5,Lead::Rourke,{4.853769f,.85f,26.38527f}},          // lower room to upper landing
+        {43,2,5,6,Lead::Rourke,{-27.832718f,.85f,24.315046f}},       // early turn beside a bank
+    };
+    for(auto [seed,floor,room,goal,rider,start]:walks){
+        FloorDimensions d;
+        d.roomSizeScale=defaults.roomSizeScale;
+        d.canyonRooms=ExpeditionPlan(seed,false,rider).roomsOnFloor(floor);
+        auto s=generateFloor(seed,d,BalancePreset{1,defaultMechanics()->fingerprint()},rider,floor);
+        s->jumpDebug(room,false);
+        s->clearRoomDebug();
+        const auto& a=s->arena;
+        if(a.roomAt(start)!=room||a.blocked(start,.48f))throw std::runtime_error("Invalid click origin "+std::to_string(seed));
+        s->player.position=start;
+        s->player.attributes.speed=defaults.playerSpeed;
+        auto target=a.rooms[goal].objective;
+        if(goal!=room){
+            const auto& links=a.rooms[room].passages;
+            auto link=std::find_if(links.begin(),links.end(),[&](int i){
+                auto& p=a.passages[i];
+                return p.rooms[0]==goal||p.rooms[1]==goal;
+            });
+            if(link==links.end())throw std::runtime_error("Missing travel passage");
+            target=a.doorApproach(*link,a.passages[*link].rooms[1]==goal);
+        }
+        Input click;
+        click.moveTarget=target;
+        s->step(click);
+        auto arrived=[&]{return room==goal?canExamineStory(*s):s->room==goal;};
+        for(int i=0;i<1200&&s->moveDestination()&&!arrived();++i)s->step({});
+        if(!arrived())throw std::runtime_error("Click failed on seed "+std::to_string(seed));
+    }
 }
 }
 int main(int argc,char** argv){
@@ -309,7 +353,10 @@ int main(int argc,char** argv){
             if(!after||after->links.size()!=m->links.size()||after->props.size()!=m->props.size()||
                bytes!=save(*copy.run)){++failures;std::cout<<" restore";}
             std::cout<<" gates "<<gates<<" sweeps "<<steps<<" actors "<<actors;
-            if(argc==1)checkHops(*run,m->sites.front().id);
+            if(argc==1){
+                checkHops(*run,m->sites.front().id);
+                checkClickTravel(*defaults.balance);
+            }
         }
         errors+=failures;
         std::cout<<" end "<<failures<<std::endl;

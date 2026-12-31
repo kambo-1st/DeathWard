@@ -23,9 +23,14 @@ Vector3 center(FloorCell c, float y, float step=FloorTile) {
     return {(float(c.first) + 0.5f) * step, y, (float(c.second) + 0.5f) * step};
 }
 std::vector<Vector3> floorPath(const Arena &arena, Vector3 from, Vector3 target, float radius,
-                             const std::set<FloorCell> &cells, int flightRoom=-1, float step=FloorTile,bool swimming=false,Vector3 origin={}) {
+                             const std::set<FloorCell> &cells, int flightRoom=-1, float step=FloorTile,bool swimming=false,Vector3 origin={},
+                             const CanyonCrossing *surface=nullptr) {
     auto blocked=[&](Vector3 p){return swimming?arena.swimBlocked(p,radius,flightRoom):flightRoom<0?arena.blocked(p,radius):arena.flightBlocked(p,radius,flightRoom);};
-    auto clear=[&](Vector3 a,Vector3 b){return swimming?arena.swimClear(a,b,radius,flightRoom):flightRoom<0?arena.clear(a,b,radius):arena.flightClear(a,b,radius,flightRoom);};
+    auto clear=[&](Vector3 a,Vector3 b){
+        if(surface)return playerWalkClear(arena,a,b);
+        if(swimming)return arena.swimClear(a,b,radius,flightRoom);
+        return flightRoom<0?arena.clear(a,b,radius):arena.flightClear(a,b,radius,flightRoom);
+    };
     const auto *grade=flightRoom<0 && arena.isCanyonFloor() && arena.canyon->basin()->crossing->relief ?
         &*arena.canyon->basin()->crossing->relief : nullptr;
     auto grounded=[&](Vector3 p){
@@ -33,7 +38,12 @@ std::vector<Vector3> floorPath(const Arena &arena, Vector3 from, Vector3 target,
         return p;
     };
     target=grounded(target);
-    auto atCell=[&](FloorCell c){return grounded(add(center(c,from.y,step),origin));};
+    auto atCell=[&](FloorCell c){
+        auto p=add(center(c,from.y,step),origin);
+        if(!surface)return grounded(p);
+        if(auto h=surface->floor(p,CanyonCrossing::walkingPad(radius)))p.y=.85f+*h;
+        return p;
+    };
     const bool targetWasBlocked = blocked(target);
     // A demolished source-rock pocket can fit the player between coarse grid
     // nodes. Accept a physically clear segment before requiring grid anchors.
@@ -119,7 +129,8 @@ std::vector<Vector3> floorPath(const Arena &arena, Vector3 from, Vector3 target,
 // Selected source rocks leave real aisles between the ordinary two-unit
 // navigation samples. Align a bounded fallback to the placed source cells.
 // This is canyon navigation, not native AI; every edge retains full collision.
-std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Vector3 target,float radius,bool local=false) {
+std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Vector3 target,float radius,bool local=false,
+                                    const CanyonCrossing *surface=nullptr) {
     const auto &layout=arena.rooms[size_t(index)];
     const auto *props=sourcePropRoom(layout.sourceObstacleTemplate);
     const float step=local?.5f:(props?sourcePropCellSize(layout,*props):sourceHeartCellSize(layout))*.5f;
@@ -128,7 +139,7 @@ std::vector<Vector3> sourceRockPath(const Arena &arena,int index,Vector3 from,Ve
     for(int x=int(std::floor((layout.bounds.min.x-origin.x-FloorTile)/step));x<int(std::ceil((layout.bounds.max.x-origin.x+FloorTile)/step));++x)
         for(int z=int(std::floor((layout.bounds.min.z-origin.z-FloorTile)/step));z<int(std::ceil((layout.bounds.max.z-origin.z+FloorTile)/step));++z)
             cells.insert({x,z});
-    return floorPath(arena,from,target,radius,cells,-1,step,false,origin);
+    return floorPath(arena,from,target,radius,cells,-1,step,false,origin,surface);
 }
 } // namespace
 // Query the existing fine grid explicitly when a narrow river bank or an
@@ -321,6 +332,72 @@ std::vector<Vector3> Arena::path(Vector3 from, Vector3 target, float radius) con
     return route;
 }
 
+bool playerWalkClear(const Arena& arena,Vector3 from,Vector3 to) {
+    constexpr float radius=pedestalGeometry::PlayerRadius;
+    if(!arena.clear(from,to,radius))return false;
+    if(!arena.isCanyonFloor())return true;
+    const auto& crossing=*arena.canyon->basin()->crossing;
+    if(!crossing.highRoutes)return true;
+
+    // Low endpoints can straddle raised cover. A bank can also clip the
+    // player between the visibility graph's .15 m samples. Check the body
+    // on the walking surface, carrying the layer through bridge crossings.
+    const int steps=std::max(1,int(std::ceil(planarDistance(from,to)/.05f)));
+    float y=from.y;
+    for(int i=1;i<=steps;++i){
+        auto p=add(from,mul(sub(to,from),float(i)/steps));
+        p.y=y;
+        auto h=crossing.floor(p,CanyonCrossing::walkingPad(radius));
+        if(!h||std::abs(*h+.85f-y)>.32f)return false;
+        p.y=*h+.85f;
+        if(arena.blocked(p,radius))return false;
+        y=p.y;
+    }
+    return std::abs(y-to.y)<.12f;
+}
+
+// Keep generation and actor placement on their original queries.
+std::vector<Vector3> playerWalkPath(const Arena& arena,int room,Vector3 from,Vector3 target) {
+    constexpr float radius=pedestalGeometry::PlayerRadius;
+    auto route=arena.path(from,target,radius);
+    if(!arena.isCanyonFloor())return route;
+    const auto& crossing=*arena.canyon->basin()->crossing;
+    auto walkable=[&](Vector3 start,const std::vector<Vector3>& path){
+        if(path.empty())return false;
+        if(!crossing.highRoutes)return true;
+        for(auto end:path){
+            if(!playerWalkClear(arena,start,end))return false;
+            start=end;
+        }
+        return true;
+    };
+    if(walkable(from,route))return route;
+    if(room<0||room>=arena.roomCount()||arena.blocked(target,radius))return {};
+    const int goal=arena.roomAt(target);
+    auto local=[&](Vector3 point){
+        auto path=sourceRockPath(arena,room,from,point,radius,true,&crossing);
+        if(!walkable(from,path))path.clear();
+        return path;
+    };
+    if(goal==room)return local(target);
+    // Join the room grid and the raised route at the actual door approach.
+    for(int link:arena.rooms[room].passages){
+        const auto& door=arena.passages[link];
+        const int side=door.rooms[0]==room?0:1;
+        if(door.rooms[1-side]!=goal||door.locked||door.secret||door.sealed[0]||door.sealed[1])continue;
+        auto near=arena.doorApproach(link,side);
+        if(arena.blocked(near,radius))continue;
+        auto across=arena.path(near,target,radius);
+        if(!walkable(near,across))continue;
+        auto first=arena.path(from,near,radius);
+        if(!walkable(from,first))first=local(near);
+        if(first.empty()||distance(first.back(),near)>.05f)continue;
+        first.insert(first.end(),across.begin(),across.end());
+        return first;
+    }
+    return {};
+}
+
 void Simulation::cancelMove() {
     movePath_.clear();
     waypoint_ = 0;
@@ -333,7 +410,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
     // An explicit passage command must reach its threshold even when an altar,
     // shop or cache happens to lie near the approach. Ground clicks may interact.
     if(!interactAtDestination) {
-        movePath_=arena.path(player.position,target,.48f);
+        movePath_=playerWalkPath(arena,room,player.position,target);
         return;
     }
     for(size_t i=0;i<arena.passages.size();++i) {
@@ -347,7 +424,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         float best=std::numeric_limits<float>::infinity();
         for(int side=0;side<8;++side){const float a=side*Pi/4;auto at=add(m.position,{std::cos(a)*1.06f,0,std::sin(a)*1.06f});
             if(arena.blocked(at,.48f))continue;
-            auto route=arena.path(player.position,at,.48f);if(route.empty())continue;
+            auto route=playerWalkPath(arena,room,player.position,at);if(route.empty())continue;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
             if(cost<best){best=cost;movePath_=std::move(route);}
@@ -359,7 +436,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         float best=std::numeric_limits<float>::infinity();
         for(int side=0;side<8;++side){const float a=side*Pi/4;auto at=add(m.position,{std::cos(a)*1.02f,0,std::sin(a)*1.02f});
             if(arena.blocked(at,.48f))continue;
-            auto route=arena.path(player.position,at,.48f);if(route.empty())continue;
+            auto route=playerWalkPath(arena,room,player.position,at);if(route.empty())continue;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
             if(cost<best){best=cost;movePath_=std::move(route);}
@@ -371,7 +448,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         float best=std::numeric_limits<float>::infinity();
         for(int side=0;side<8;++side){const float a=side*Pi/4;auto at=add(m.position,{std::cos(a)*1.06f,0,std::sin(a)*1.06f});
             if(arena.blocked(at,.48f))continue;
-            auto route=arena.path(player.position,at,.48f);if(route.empty())continue;
+            auto route=playerWalkPath(arena,room,player.position,at);if(route.empty())continue;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
             if(cost<best){best=cost;movePath_=std::move(route);}
@@ -391,7 +468,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         float best=std::numeric_limits<float>::infinity();
         for(auto point:approaches) {
             if(arena.blocked(point,chestGeometry::PlayerRadius))continue;
-            auto route=arena.path(player.position,point,chestGeometry::PlayerRadius);
+            auto route=playerWalkPath(arena,room,player.position,point);
             if(route.empty())continue;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
@@ -403,7 +480,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
     for(const auto &bomb:suppliedBombs)if(bomb.room==room&&bomb.state==SuppliedBombState::Pickup&&
         planarDistance(target,bomb.charge.position)<.65f) {
         target=bomb.charge.position;target.y=player.position.y;
-        movePath_=arena.path(player.position,target,.48f);return;
+        movePath_=playerWalkPath(arena,room,player.position,target);return;
     }
     const auto &site=arena.rooms[size_t(room)];
     if(site.kind==RoomKind::Shop&&!site.keeper.destroyed&&std::abs(target.x-site.center.x)<shopCartGeometry::HalfWidth+.2f&&
@@ -411,7 +488,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         float best=std::numeric_limits<float>::infinity();
         for(float side:{-1.f,1.f}) {
             const Vector3 point{site.center.x,target.y,site.center.z+side*(shopCartGeometry::HalfDepth+.6f)};
-            auto route=arena.path(player.position,point,.48f);if(route.empty())continue;
+            auto route=playerWalkPath(arena,room,player.position,point);if(route.empty())continue;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
             if(cost<best){best=cost;movePath_=std::move(route);}
@@ -428,7 +505,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         auto consider=[&](Vector3 direction) {
             const auto point=pedestalGeometry::approach(pedestal,direction,target.y);
             if(arena.blocked(point,pedestalGeometry::PlayerRadius))return;
-            auto route=arena.path(player.position,point,pedestalGeometry::PlayerRadius);
+            auto route=playerWalkPath(arena,room,player.position,point);
             if(route.empty())return;
             float cost=0;auto previous=player.position;
             for(auto next:route){cost+=planarDistance(previous,next);previous=next;}
@@ -451,7 +528,7 @@ void Simulation::requestMove(Vector3 target, bool interactAtDestination) {
         target = arena.exit;
         interactOnArrival_ = true;
     }
-    movePath_ = arena.path(player.position, target, 0.48f);
+    movePath_ = playerWalkPath(arena,room,player.position,target);
     if (movePath_.empty()) {
         interactOnArrival_ = false;
         announce("That point cannot be reached.", 2);

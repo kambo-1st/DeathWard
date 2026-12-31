@@ -607,7 +607,7 @@ void Simulation::admitBossPedestal() {
             const auto target=movePath_.back();
             if(planarDistance(target,at)<1.f)requestMove(at);
             else {
-                movePath_=arena.path(player.position,target,pedestalGeometry::PlayerRadius);
+                movePath_=playerWalkPath(arena,room,player.position,target);
                 waypoint_=0;
                 if(movePath_.empty())cancelMove();
             }
@@ -909,7 +909,7 @@ bool Simulation::useDoor(int passage, int side) {
         auto target=opened.doorApproach(passage,1-side);
         // Match requestMove. Across a canyon slope the far landing has its own elevation.
         if(!opened.isCanyonCrossing())target.y=player.position.y;
-        auto route=opened.path(player.position,target,.48f);
+        auto route=playerWalkPath(opened,room,player.position,target);
         if(route.empty()||distance(route.back(),target)>.05f) {
             announce("The passage is blocked. No key spent.",3);return false;
         }
@@ -1748,8 +1748,8 @@ void Simulation::updatePlayer(const Input &input, float dt) {
             if(arena.isCanyonFloor() && waypoint_+1<movePath_.size()) {
                 const auto corner=movePath_[waypoint_], next=movePath_[waypoint_+1];
                 if(planarDistance(player.position,corner)>0 &&
-                   !arena.clear(player.position,next,pedestalGeometry::PlayerRadius) &&
-                   arena.clear(corner,next,pedestalGeometry::PlayerRadius))
+                   !playerWalkClear(arena,player.position,next) &&
+                   playerWalkClear(arena,corner,next))
                     break;
             }
             if (++waypoint_ == movePath_.size()) {
