@@ -180,6 +180,14 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
     const auto here=v.position;
     const bool bossFight=v.bossVisible();
     const bool crowd=v.crowd();
+    // A frontal shield requires a close pass. A mobile boss can leave
+    // scattered escorts behind. Remember the sighting for this fight only,
+    // so an ordinary pursuit doesn't pull the player into a swarm.
+    if(!v.fighting)closePursuit_=false;
+    else if(v.testimony && !closePursuit_)
+        closePursuit_=std::any_of(v.targets.begin(),v.targets.end(),[](const Threat &t){
+            return t.frontalArmor || (t.boss && t.spawner);
+        });
     const bool bold=profile.risk==Risk::Bold,balanced=profile.risk==Risk::Balanced;
     const float risk=dangerAt(v,here,bold?.14f:balanced?.23f:.32f);
     const bool tracking=!bossFight && v.homingShotVisible();
@@ -418,9 +426,8 @@ Intent Controller::decide(const View &v,const Profile &profile,bool pursuit) {
         const bool dash=evade && step.dash;
         const auto at=add(here,mul(step.heading,dash?probe:stride));
         float score=-dangerAt(v,at,.36f,dash && (bossFight || crowd)?RollTime-Tick:0)+.6f*dot(lastDirection_,step.heading);
-        // When closing a long fight, don't let the group's spacing penalty
-        // push us farther back than the intended firing distance.
-        if(crowd)score-=crowdCost(v,i,at,dash,profile.combatTicks*Tick,pursuit?preferred:6.f);
+        if(crowd)score-=crowdCost(v,i,at,dash,profile.combatTicks*Tick,
+                                  pursuit && closePursuit_?preferred:6.f);
         if(bossFight && !dash && !v.dangers.empty())
             score-=dangerAt(v,here,profile.combatTicks*Tick,0,mul(step.heading,v.pace));
         // Prefer the nearer side of the beam over walking through it.

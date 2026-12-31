@@ -284,10 +284,11 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             // A visible Duke keeps replacing its escorts. Use the same
             // pursuit and fallback shots as other mobile spawners.
             const bool spawner=(flees && body->attack==MonsterAttack::Spawn) || bool(e.duke);
+            const bool frontalArmor=body && s.content->knight(e.monster) && s.content->maskArmor(e.monster);
             v.targets.push_back({e.position,e.radius,!closed && !armored && s.arena.sight(v.position,e.position) &&
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
                 spawner,closed,armored,flees,{},legs && !legs->flee,
-                maw && maw->homing,stationaryGrowth});
+                maw && maw->homing,stationaryGrowth,{},frontalArmor});
         }
     }
     // The purple homing shots are visually distinct. Only use shots on screen.
@@ -983,7 +984,7 @@ void Session::before(const Simulation &s,const Camera3D &camera,int width,int he
             if(pursuit && v.targets.size()==1 && intent.aim && !v.carrying) {
                 const auto &body=v.targets.front();
                 const auto *enemy=s.findEnemy(body.id);
-                if(enemy && s.content->knight(enemy->monster) && s.content->maskArmor(enemy->monster)) {
+                if(enemy && body.frontalArmor) {
                     const auto face=enemy->facing;
                     const auto delta=horizontal(sub(body.position,v.position));
                     const float along=dot(delta,face);

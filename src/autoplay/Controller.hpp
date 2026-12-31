@@ -37,6 +37,7 @@ struct Threat {
     std::optional<Vector3> lead{};
     bool fastChaser=false, homingShooter=false, stationaryGrowth=false;
     Vector3 velocity{};
+    bool frontalArmor=false;
 };
 // Only estimate motion between consecutive observations of the same visible body.
 std::optional<Vector3> leadShot(const Threat &target,const std::vector<Threat> &previous,
@@ -102,6 +103,7 @@ struct Intent {
 class Controller {
     Vector3 lastDirection_{}, lastContact_{};
     bool searching_=false, usedCharge_=false, traded_=false, seekSpawner_=false;
+    bool closePursuit_=false;
     int searchTicks_=0;
 
   public:

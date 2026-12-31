@@ -252,8 +252,20 @@ inline void crowdMovement() {
     check(length(Controller{}.decide(v,slow).direction)>0,"long key holds already cover the pursuit horizon");
     v.targets={{{6,0,0},.4f,true},{{6,0,1},.4f,true}};
     v.steps[4].dash=true;
-    check(Controller{}.decide(v).direction.x<0 && Controller{}.decide(v,{},true).direction.x>0,
-          "close on a passive group during pursuit without dropping collision checks");
+    Controller duel;
+    check(duel.decide(v,{},true).direction.x<0,"keep normal spacing when pursuing an ordinary group");
+    v.targets[0].frontalArmor=true;
+    check(duel.decide(v).direction.x<0 && duel.decide(v,{},true).direction.x>0,
+          "close on a shielded group only during pursuit");
+    v.targets[0].frontalArmor=false;
+    v.fighting=false;
+    duel.decide(v);
+    v.fighting=true;
+    check(duel.decide(v,{},true).direction.x<0,"forget the shield once the encounter ends");
+    v.targets[0].spawner=v.targets[0].boss=true;
+    duel.decide(v);
+    v.targets[0].spawner=v.targets[0].boss=false;
+    check(duel.decide(v,{},true).direction.x>0,"close on escorts after the boss leaves sight");
     std::cout<<"PASS crowd targeting, roll landing and exit space\n";
 }
 
