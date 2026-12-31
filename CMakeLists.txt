@@ -480,13 +480,15 @@ deathward_assets(deathward_projectile_review)
 deathward_assets(deathward_damage_health_review)
 if(NOT EMSCRIPTEN)
     # Opt-in, disposable hub verification and a single playable sightline study.
-    add_executable(deathward_rourke_review EXCLUDE_FROM_ALL tests/rourke_review.cpp
+    add_executable(deathward_rourke_review EXCLUDE_FROM_ALL tests/rourke_review.cpp tests/act1/runner.cpp
         src/core/FrontEnd.cpp src/audio/AudioSystem.cpp src/audio/MusicDirector.cpp
         src/cinematic/CinematicAudio.cpp src/editor/CinematicEditor.cpp
         src/render/PostProcess.cpp src/core/Game.cpp src/core/GameTuning.cpp src/core/GameQuest.cpp
         src/render/Renderer.cpp src/render/CanyonMap.cpp src/render/PlayerModel.cpp
         src/render/AnimalModels.cpp src/render/WesternScene.cpp src/render/CanyonScene.cpp src/render/TownScene.cpp)
     target_compile_definitions(deathward_rourke_review PRIVATE ROURKE_REVIEW)
+    set_property(SOURCE tests/act1/runner.cpp APPEND PROPERTY INCLUDE_DIRECTORIES
+        "${CMAKE_CURRENT_BINARY_DIR}" "$<TARGET_PROPERTY:nlohmann_json::nlohmann_json,INTERFACE_INCLUDE_DIRECTORIES>")
     target_link_libraries(deathward_rourke_review PRIVATE deathward_core raylib)
     deathward_assets(deathward_rourke_review)
 endif()

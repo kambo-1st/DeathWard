@@ -1,3 +1,4 @@
+#include "act1/route.hpp"
 #include "render/BendMarkers.hpp"
 #include "blind_bend_checks.hpp"
 #include "combat/Navigation.hpp"
@@ -531,17 +532,7 @@ void journeyReview(const Path &dir,const std::string &seed,bool fight) {
             // Choose one public crossing at a time, as in canyon_travel_tests.
             // A single click across the entire floor can miss an elevated link.
             const int goal=inspect?site:boss;
-            std::vector<int> via(s.rooms.size(),-1),queue{goal};
-            for(size_t n=0;n<queue.size();++n) {
-                const int here=queue[n];
-                for(int link:s.arena.rooms[here].passages) {
-                    const auto &p=s.arena.passages[link];
-                    const int next=p.rooms[p.rooms[0]==here?1:0];
-                    if(p.locked||p.secret||next==goal||via[next]>=0)continue;
-                    via[next]=link;
-                    queue.push_back(next);
-                }
-            }
+            const auto via=act1::route(s,goal);
             for(int t=0;t<36000;++t) {
                 if(s.room!=last||s.dead) {
                     last=s.room;
@@ -2031,6 +2022,7 @@ void drawBendMarkers(const Simulation &run) {
 }
 int main(int argc,char **argv){
     const std::string mode=argc>1?argv[1]:"";
+    if(argc==3 && mode=="--act1-case")return dw::act1::runCase(argv[2]);
     if(argc==2 && mode=="--bend-checks") {
         try {bendChecks::suite();return 0;}
         catch(const std::exception &e){std::cerr<<"FAIL "<<e.what()<<std::endl;return 1;}
