@@ -88,6 +88,26 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(rates["campaign"]["completed"], 0)
         self.assertEqual(rates["eleanor"]["completed"], 1)
 
+    def test_combat_metrics_read_legacy_traces_without_editing_baseline(self):
+        case = self.root / "eleanor-3"
+        traces = case / "run" / "autoplay"
+        traces.mkdir(parents=True)
+        events = [dict(event="fight", trace="a.csv"), dict(event="cleared"), dict(event="note")]
+        (case / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
+        trace = traces / "a.csv"
+        trace.write_text("tick,segment,room,shots,health_lost,damage_dealt,event\n"
+                         "1,0,1,1,0,3.5,\n2,0,1,0,1,0,\n2,0,,,,,Encounter cleared\n")
+        previous = runner.combat_stats(case)
+        self.assertEqual(previous, dict(fights=1, clears=1, notes=1, shots=1,
+                                        damage_dealt=3.5, health_lost=1))
+        current = dict(previous, health_lost=0)
+        pairs = {case.name: {}}
+        runner.compare_combat([dict(key=case.name, combat=current)], self.root, pairs)
+        self.assertEqual(pairs[case.name]["combat"], dict(before=previous, after=current))
+        self.assertEqual(runner.combat_stats(case), previous)
+        trace.unlink()
+        self.assertIsNone(runner.combat_stats(case))
+
     def test_automatic_baseline_uses_newest_full_match(self):
         row = self.execute("death")
         second = dict(row, key="eleanor-12", case={**row["case"], "seed": 12})

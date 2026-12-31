@@ -26,6 +26,8 @@ python3 tools/act1_headless.py --seeds 3 12 --baseline /path/to/previous-batch
 
 Replay reruns the recorded inputs on the selected build. It checks the starting save hash. For an exact repeat keep the binary, assets and platform unchanged. Each case retains the input, outcome, game log, event stream, generated routes, and combat CSVs under `run/autoplay`. Match seeds, mode, choices, limits and checkpoint before interpreting deltas. Only common floors are compared. Terrain and collision fingerprints include exact floats, so compiler or platform differences can register. Visual-only edits may leave them unchanged.
 
+Matched cases with intact combat traces also compare fights cleared, health lost during combat and story notes. The JSON includes shots and damage dealt. Health lost sums the Session trace, so later healing never cancels earlier damage. A longer run can take more total damage while clearing more fights.
+
 Deaths are normal bot losses. Stalls, blocked routes and combat limits need trace review. Progression failures identify a failed expectation for investigation. None alone proves a game defect. A killed process reports its last flushed location. The defaults are 480 ticks without displacement during requested movement, the existing encounter limit, 500000 ticks total and a 1800-second process watchdog. Use `--stuck-ticks`, `--max-ticks` and `--timeout` for shorter probes.
 
 Exit code 0 allows ordinary deaths. Use `--fail-on-death` to require clears. Other stops and tool failures return nonzero. Run driver checks with `python3 -B tests/act1/test_runner.py`.

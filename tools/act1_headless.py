@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import csv
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -120,6 +121,35 @@ def capture(path):
     return last, layouts, geometry
 
 
+def combat_stats(folder):
+    """Use the same trace columns for new runs and pre-existing baselines."""
+    counts = dict(fights=0, clears=0, notes=0, shots=0, damage_dealt=0.0, health_lost=0.0)
+    try:
+        with (folder / "events.jsonl").open("rb") as stream:
+            for line in stream:
+                event = json.loads(line)
+                kind = event["event"]
+                if kind in ("cleared", "note"):
+                    counts["clears" if kind == "cleared" else "notes"] += 1
+                if kind != "fight":
+                    continue
+                counts["fights"] += 1
+                trace = folder / "run" / "autoplay" / Path(event["trace"]).name
+                with trace.open(newline="", encoding="utf-8") as f:
+                    reader = csv.reader(f)
+                    header = next(reader)
+                    ix = [header.index(k) for k in ("shots", "damage_dealt", "health_lost")]
+                    for row in reader:
+                        if row[2]:  # Skip the terminal Session event.
+                            counts["shots"] += int(row[ix[0]])
+                            counts["damage_dealt"] += float(row[ix[1]])
+                            counts["health_lost"] += float(row[ix[2]])
+    except (OSError, ValueError, IndexError, KeyError, StopIteration, csv.Error):
+        return None  # An interrupted or archived run may lack the trace.
+    counts["damage_dealt"] = round(counts["damage_dealt"], 3)
+    return counts
+
+
 def run(binary, batch, case, timeout, expected):
     saved, start = case
     spec = dict(saved)
@@ -162,6 +192,8 @@ def run(binary, batch, case, timeout, expected):
         result.update(last)
     row = dict(case=spec, key=key, layouts=layouts, geometry=geometry, watchdog=timeout,
                seconds=round(time.monotonic() - t0, 3), **result)
+    if result["status"] in ("death", "complete", "timeout", "stuck", "controller", "navigation", "progression"):
+        row["combat"] = combat_stats(folder)
     write(folder / "outcome.json", row)
     print(f"{key}  {row['status']}  {location(row)}  {row['reason']}", flush=True)
     return row
@@ -229,6 +261,17 @@ def previous(args, rows):
     return best
 
 
+def compare_combat(rows, baseline, comparison):
+    # Read old traces only for matched cases, never during baseline selection.
+    for row in rows:
+        key = row["key"]
+        if key not in comparison or not row.get("combat"):
+            continue
+        old = combat_stats(Path(baseline) / key)
+        if old is not None:
+            comparison[key]["combat"] = {"before": old, "after": row["combat"]}
+
+
 def summary(batch, results):
     lines = ["Act I headless", "Independent starts use Fort checkpoints for Eleanor and Mercer.",
              "Only campaign counts a continuous Act I clear.", ""]
@@ -254,6 +297,15 @@ def summary(batch, results):
         lines += ["", f"Compared with {results['baseline']}",
                   f"{len(pairs)} matched. Completions {wins('before')} -> {wins('after')}. "
                   f"{len(changed)} changed results. {len(maps)} cases with map changes."]
+        combat = [c["combat"] for c in pairs.values() if "combat" in c]
+        if combat:
+            def totals(side):
+                stats = Counter()
+                for c in combat:
+                    stats.update(c[side])
+                return (f"{stats['clears']}/{stats['fights']} fights cleared, "
+                        f"{stats['health_lost']:g} health lost, {stats['notes']} notes")
+            lines.append(f"{len(combat)} trace pairs  {totals('before')} -> {totals('after')}")
         for key in list(dict.fromkeys(changed + maps))[:8]:
             c = pairs[key]
             fields = ", ".join(c["changed"])
@@ -306,6 +358,7 @@ def main():
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         rows = list(pool.map(lambda case: run(binary, batch, case, args.timeout, meta["sha256"]), todo))
     baseline, comparison = previous(args, rows)
+    compare_combat(rows, baseline, comparison)
     results = dict(version=1, build=meta, baseline=baseline, comparison=comparison, rows=rows, rates=rates(rows))
     report = summary(batch, results)
     (batch / "summary.txt").write_text(report, encoding="utf-8")
