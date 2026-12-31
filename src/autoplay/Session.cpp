@@ -279,9 +279,12 @@ Observation observe(const Simulation &s,const Camera3D &camera,int width,int hei
             const auto *maw=body?s.content->maw(e.monster):nullptr;
             const auto *boil=body?s.content->boil(e.monster):nullptr;
             const bool stationaryGrowth=(boil && !boil->walking) || (body && s.content->sack(e.monster));
+            // A visible Duke keeps replacing its escorts. Use the same
+            // pursuit and fallback shots as other mobile spawners.
+            const bool spawner=(flees && body->attack==MonsterAttack::Spawn) || bool(e.duke);
             v.targets.push_back({e.position,e.radius,!closed && !armored && s.arena.sight(v.position,e.position) &&
                 !s.arena.trace(v.position,e.position,shotRadius).hit,e.bossKind!=BossKind::None,e.id,
-                flees && body->attack==MonsterAttack::Spawn,closed,armored,flees,{},legs && !legs->flee,
+                spawner,closed,armored,flees,{},legs && !legs->flee,
                 maw && maw->homing,stationaryGrowth});
         }
     }

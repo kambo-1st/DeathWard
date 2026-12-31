@@ -338,6 +338,31 @@ inline void profiles(const std::filesystem::path &directory) {
     s.hazards.clear();
     target.kind=EnemyKind::Monster;
     const auto sample=[&] {return observe(s,game->camera,1280,800).view;};
+    {
+        target.kind=EnemyKind::Boss;
+        target.monster=monsterId(67);
+        target.duke.emplace();
+        auto fight=sample();
+        check(fight.targets.size()==1 && fight.targets[0].spawner,"recognize the visible Duke");
+        fight.targets[0].boss=true;
+        fight.targets[0].position={7,0,0};
+        fight.targets[0].clearShot=true;
+        fight.targets.push_back({{-3,0,0},.4f,true});
+        fight.position={};
+        fight.fighting=true;
+        fight.reach=11;
+        fight.canPlace=false;
+        const auto choose=[&] {return Controller{}.decide(fight,{},true).aim;};
+        auto aim=choose();
+        check(aim && aim->x==7,"keep fire on the Duke despite a closer fly");
+        fight.targets.front().clearShot=false;
+        aim=choose();
+        check(aim && aim->x==-3,"shoot a fly while the Duke is behind cover");
+        fight.targets.back().clearShot=false;
+        check(!choose(),"hold fire with both targets behind cover");
+        target.duke.reset();
+        target.kind=EnemyKind::Monster;
+    }
     target.state=EnemyState::Windup;
     target.facing={1,0,0};
     for(int variant:{0,1,2,3}) {
